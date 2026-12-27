@@ -1,4 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { formatTimeValue } from '../../lib/format-time';
@@ -21,6 +23,20 @@ describe('TimePicker (BATCH2-SPECS §1.9 + ADDENDUM §2.4)', () => {
     expect(text.textContent).toBe('4:00 م');
     // criterion 2: no native time input anywhere
     expect(container.querySelector('input')).toBeNull();
+  });
+
+  it('ع4: the digits ride the isolation alone and the ص/م letter stays OUTSIDE it', () => {
+    const { container } = render(<TimePicker label="وقت التسليم" value={960} />);
+    const text = container.querySelector('.mds-time-field-text') as HTMLElement;
+    // the whole text still reads «4:00 م»…
+    expect(text.textContent).toBe('4:00 م');
+    // …but only the digits sit inside the LTR bdi — the letter outside
+    const bdi = text.querySelector('bdi[dir="ltr"]') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.textContent).toBe('4:00');
+    // no direction:ltr CSS on the whole run anymore (the defect's cause)
+    const css = readFileSync(join(__dirname, 'TimePicker.css'), 'utf8');
+    expect(css).not.toMatch(/\.mds-time-field-text\s*\{[^}]*direction:\s*ltr/s);
   });
 
   it('the field button is named «<التسمية>، 4:00 مساءً» (§1.9-7)', () => {
@@ -66,9 +82,11 @@ describe('TimePicker (BATCH2-SPECS §1.9 + ADDENDUM §2.4)', () => {
     expect(apply.disabled).toBe(true);
     // pick an hour and a minute — the draft completes
     press(screen.getByRole('radio', { name: '4' }));
-    expect(screen.getByText('4:00 ص')).not.toBeNull();
+    // ع4: the draft text now splits (bdi digits + the letter outside) —
+    // the value node still reads «4:00 ص» as a whole
+    expect(document.querySelector('.mds-time-sheet-value')?.textContent).toBe('4:00 ص');
     press(screen.getByRole('radio', { name: '30' }));
-    expect(screen.getByText('4:30 ص')).not.toBeNull();
+    expect(document.querySelector('.mds-time-sheet-value')?.textContent).toBe('4:30 ص');
     expect(apply.disabled).toBe(false);
   });
 

@@ -53,6 +53,13 @@
   color: var(--mds-role-money-out);
 }
 
+/* §6 (القرار 85 — البند 192): hidden amounts — the debt circle keeps
+   its shape (filled «لك» / hollow «عليك») but rests text-secondary;
+   the meaning's color goes with the amount. */
+.mds-balance-row--amounts-hidden .mds-balance-row-circle {
+  color: var(--mds-color-text-secondary);
+}
+
 .mds-balance-row--pressed {
   background-color: var(--mds-color-surface-pressed);
 }

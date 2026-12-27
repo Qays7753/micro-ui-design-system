@@ -1,0 +1,228 @@
+/**
+ * IndicatorPages.tsx — الصفحات الثلاث التابعة للوحة المؤشرات
+ * (MICRO-DASHBOARD-1.0 §4.2/§4.3/§4.4): «قائمة الدخل»، و«المركز
+ * المالي»، و«مصادر صافي القيمة». أرقام فقط بلا رسم ولا زر — Statement
+ * من المكتبة، وكل رقم من معادلة §8/§8.2 (الحساب النقي في indicators/).
+ * فترة «قائمة الدخل» تتبع المختارة في اللوحة (تغييرها من اللوحة وحدها).
+ * التحميل والخطأ (§4.1) حالتا تطبيق حقيقي بلا جلب في المحاكي — بيانات
+ * المحاكي متزامنة فلا تدخلهما الشاشة (موثق، لا شاشتا هياكل بلا سبب).
+ */
+import {
+  ClockIcon,
+  ForwardIcon,
+  ObjectRow,
+  Statement,
+  Surface,
+  type StatementRow,
+  type StatementSection,
+} from '@micro/ds';
+import { useMemo } from 'react';
+import { useSim, useSimDispatch } from '../../state/store';
+import { FUNDS, SIM_TODAY } from '../../data';
+import {
+  expensesByCategory,
+  holdings,
+  netWorthFigures,
+  periodFigures,
+  periodRange,
+  type FiguresInput,
+} from '../../indicators';
+import { EXPENSE_CATEGORIES } from '../../texts';
+import { ContextBarShell, moneyText } from '../parts';
+
+/** كلمة التصنيف كما في «المالية» (§4.2: أسماء التصنيفات نفسها). */
+const CATEGORY_WORDS: Record<string, string> = Object.fromEntries([
+  ...EXPENSE_CATEGORIES.map((c) => [c.value, c.label]),
+  ['sale_delivery', 'توصيل طلب'],
+]);
+
+/** مدخلات الحساب من الحالة — مشتركة بين الصفحات الثلاث. */
+function useFiguresInput(): FiguresInput {
+  const state = useSim();
+  return useMemo(
+    () => ({
+      movements: state.movements,
+      debts: state.debts,
+      orders: state.orders,
+      funds: FUNDS,
+      today: SIM_TODAY,
+    }),
+    [state.movements, state.debts, state.orders],
+  );
+}
+
+/** عنوان فترة قائمة الدخل (§4.2: عنوان القسم هو الفترة). */
+export function periodTitleOf(period: 'week' | 'month' | 'year' | 'sinceStart', today: string): string {
+  if (period === 'sinceStart') return 'منذ البداية';
+  if (period === 'year') return `سنة ${today.slice(0, 4)}`;
+  if (period === 'month') return `شهر ${today.slice(5, 7)}/${today.slice(0, 4)}`;
+  const start = periodRange('week', today, today).start;
+  const dm = (s: string) => `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}`;
+  return `الأسبوع ${dm(start)} – ${dm(today)}`;
+}
+
+/** §4.2 «قائمة الدخل» — تتبع فترة اللوحة (المعياران 23 و24 حرفياً). */
+export function IncomeListScreen() {
+  const state = useSim();
+  const input = useFiguresInput();
+  const range = periodRange(state.dashboardPeriod, SIM_TODAY, input.movements[0]?.date ?? SIM_TODAY);
+  const f = periodFigures(input, range, { unknownOpening: state.toggles.unknownOpening });
+  const byCat = expensesByCategory(input, range);
+  const empty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0;
+
+  const rows: StatementRow[] = [
+    { mode: 'item', label: 'المبيعات', amount: { value: moneyText(f.sales) } },
+    // §4.2: المرتجعات بإشارتها — والمكوّن يرسم السالب بإشارته بلا لون.
+    { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: moneyText(f.returnsAndDiscounts) } },
+    { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: moneyText(f.netSales) } },
+    { mode: 'item', label: 'المصاريف', amount: { value: moneyText(-f.expenses) } },
+    ...byCat.map(
+      (c): StatementRow => ({
+        mode: 'item',
+        indent: 1,
+        label: CATEGORY_WORDS[c.category] ?? c.category,
+        amount: { value: moneyText(-c.amount) },
+      }),
+    ),
+    // معيار 23: 1,200 − 50 = 1,150 ثم −450 = 700 — وصافي الربح = بطل اللوحة.
+    { mode: 'total', label: 'صافي الربح', amount: { value: moneyText(f.netProfit) } },
+  ];
+  if (f.equipment !== null) {
+    rows.push({ mode: 'item', indent: 1, label: 'منها معدات', amount: { value: moneyText(f.equipment) } });
+  }
+
+  const sections: StatementSection[] = empty
+    ? [{ rows: [{ mode: 'note', label: 'لا توجد بيانات لهذه الفترة' }] }]
+    : [{ title: periodTitleOf(state.dashboardPeriod, SIM_TODAY), rows }];
+
+  return (
+    <div className="sim-screen" data-sim-screen-body="incomeList">
+      <ContextBarShell variant="sub" title="قائمة الدخل" />
+      <div className="sim-screen__body">
+        {/* البند 17: «بيانات غير مكتملة» تظهر هنا أيضاً — السطر نفسه من
+            §3.4 في سطح فوق القائمة (أولاً، لأنه يغيّر الثقة بالرقم). */}
+        {f.incomplete ? (
+          <Surface className="sim-indicator-note">
+            <ClockIcon size={14} />
+            <span>بيانات غير مكتملة</span>
+          </Surface>
+        ) : null}
+        <Statement items={sections} state={empty ? 'empty' : 'idle'} />
+      </div>
+    </div>
+  );
+}
+
+/** §4.3 «المركز المالي» — «حتى اليوم.» ثم ثلاثة أسطح، لا يتغير مع الفترة. */
+export function FinancialPositionScreen() {
+  const state = useSim();
+  const input = useFiguresInput();
+  const unknown = state.toggles.unknownOpening;
+  const h = holdings(input);
+  const nw = netWorthFigures(input, { unknownOpening: unknown });
+  const dispatch = useSimDispatch();
+
+  const haveRows: StatementRow[] = [
+    ...h.boxes.map(
+      (b): StatementRow => ({
+        mode: 'item',
+        // البند 16: صف لكل صندوق مفعّل باسمه في «المالية».
+        label: b.name,
+        amount: { value: moneyText(b.balance), unknown: unknown || undefined },
+      }),
+    ),
+    { mode: 'item', label: 'المستحقات لك', amount: { value: moneyText(h.receivables), unknown: unknown || undefined } },
+    // البند 15: المجموعان يظهران — لا يُعرف الرقم الأخير بدونهما.
+    { mode: 'subtotal', label: 'المجموع', amount: { value: moneyText(h.whatYouHave), unknown: unknown || undefined } },
+  ];
+  // «ما عليك» بلا إشارة سالب (عنوان السطح يقولها) — والصفوف الصفرية تختفي.
+  const owe: [string, number][] = [
+    ['الموردون', h.owed.suppliers],
+    ['مبالغ مستدانة', h.owed.borrowed],
+    ['ردود للعملاء', h.owed.customerRefunds],
+    ['التزامات سابقة', h.owed.priorPayables],
+    ['دفعات مقدمة لطلبات قادمة', h.owed.prepayments],
+  ];
+  const oweParts: StatementRow[] = owe
+    .filter(([, v]) => v !== 0)
+    .map(([label, v]): StatementRow => ({ mode: 'item', label, amount: { value: moneyText(v) } }));
+  const oweRows: StatementRow[] =
+    oweParts.length === 0
+      ? // كل «ما عليك» صفر: صف واحد «لا شيء عليك.» بلا مجموع.
+        [{ mode: 'note', label: 'لا شيء عليك.' }]
+      : [
+          ...oweParts,
+          { mode: 'subtotal', label: 'المجموع', amount: { value: moneyText(h.owed.total + h.owed.prepayments) } },
+        ];
+
+  return (
+    <div className="sim-screen" data-sim-screen-body="financialPosition">
+      <ContextBarShell variant="sub" title="المركز المالي" />
+      <div className="sim-screen__body">
+        <p className="mds-type-caption sim-position-caption">حتى اليوم.</p>
+        <Statement
+          items={[
+            { title: 'ما لديك', rows: haveRows },
+            { title: 'ما عليك', rows: oweRows },
+            {
+              // صافي القيمة وحده في سطح: بلا خط فوقه (سلوك المكوّن).
+              rows: [
+                {
+                  mode: 'total',
+                  label: 'صافي قيمة المشروع',
+                  amount: { value: moneyText(nw.netWorth ?? 0), unknown: unknown || undefined },
+                },
+              ],
+            },
+          ]}
+        />
+        {/* بعد السطح الثالث: صف «مصادر صافي القيمة» وفي نهايته forward 16. */}
+        <Surface density="list">
+          <ObjectRow
+            leading={false}
+            label="مصادر صافي القيمة"
+            trailing={<ForwardIcon size={16} />}
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'netWorthSources', kind: 'forward' })}
+          />
+        </Surface>
+      </div>
+    </div>
+  );
+}
+
+/** §4.4 «مصادر صافي القيمة» — سطح واحد، والرقم الأخير يساوي المركز دائماً. */
+export function NetWorthSourcesScreen() {
+  const state = useSim();
+  const input = useFiguresInput();
+  const unknown = state.toggles.unknownOpening;
+  const nw = netWorthFigures(input, { unknownOpening: unknown });
+  const s = nw.sources;
+  const rows: StatementRow[] = [];
+  if (!s) {
+    // رصيد افتتاحي غير معروف: هو وصافي القيمة «غير معروف حتى المطابقة».
+    rows.push(
+      { mode: 'item', label: 'الرصيد الافتتاحي', amount: { value: 0, unknown: true } },
+      { mode: 'total', label: 'صافي قيمة المشروع', amount: { value: 0, unknown: true } },
+    );
+  } else {
+    rows.push(
+      { mode: 'item', label: 'الرصيد الافتتاحي', amount: { value: moneyText(s.opening) } },
+      { mode: 'item', label: 'الإيداعات الشخصية', amount: { value: moneyText(s.personalDeposits) } },
+      { mode: 'item', label: 'السحوبات الشخصية', amount: { value: moneyText(-s.personalWithdrawals) } },
+      { mode: 'item', label: 'صافي الربح منذ البداية', amount: { value: moneyText(s.netProfitSinceStart) } },
+    );
+    if (s.unexplained !== 0) {
+      rows.push({ mode: 'item', label: 'الفرق غير المفسَّر', amount: { value: moneyText(s.unexplained) } });
+    }
+    // المعيار 25: الرقم الأخير = رقم «المركز المالي» ورقم اللوحة دائماً.
+    rows.push({ mode: 'total', label: 'صافي قيمة المشروع', amount: { value: moneyText(nw.netWorth ?? 0) } });
+  }
+  return (
+    <div className="sim-screen" data-sim-screen-body="netWorthSources">
+      <ContextBarShell variant="sub" title="مصادر صافي القيمة" />
+      <div className="sim-screen__body">
+        <Statement items={[{ rows }]} />
+      </div>
+    </div>
+  );
+}

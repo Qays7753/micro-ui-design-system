@@ -1,0 +1,117 @@
+{
+  "target": "ds-lab standalone / القرار 74(ج) — محاكاة visualViewport",
+  "engines": {
+    "chromium": {
+      "pass": true,
+      "opened": {
+        "inset": "300px",
+        "convBottom": 73903.1,
+        "writingTop": 73903.1,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 73903.1,
+        "convBottomEdge": 73903.1,
+        "activeIsField": false
+      },
+      "focused": {
+        "inset": "300px",
+        "convBottom": 341.1,
+        "writingTop": 341.1,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 341.1,
+        "convBottomEdge": 341.1,
+        "activeIsField": true
+      },
+      "afterTap": {
+        "inset": "300px",
+        "convBottom": 341.1,
+        "writingTop": 341.1,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 341.1,
+        "convBottomEdge": 341.1,
+        "activeIsField": true
+      },
+      "afterSwipe": {
+        "inset": "300px",
+        "convBottom": 341.1,
+        "writingTop": 341.1,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 341.1,
+        "convBottomEdge": 341.1,
+        "activeIsField": false
+      },
+      "afterDrift": {
+        "inset": "300px",
+        "convBottom": 341.1,
+        "writingTop": 341.1,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 341.1,
+        "convBottomEdge": 341.1,
+        "activeIsField": true
+      }
+    },
+    "webkit": {
+      "pass": true,
+      "opened": {
+        "inset": "300px",
+        "convBottom": 73839.6,
+        "writingTop": 73839.6,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 73839.6,
+        "convBottomEdge": 73839.6,
+        "activeIsField": false
+      },
+      "focused": {
+        "inset": "300px",
+        "convBottom": 340.6,
+        "writingTop": 340.6,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 340.6,
+        "convBottomEdge": 340.6,
+        "activeIsField": true
+      },
+      "afterTap": {
+        "inset": "300px",
+        "convBottom": 340.6,
+        "writingTop": 340.6,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 340.6,
+        "convBottomEdge": 340.6,
+        "activeIsField": true
+      },
+      "afterSwipe": {
+        "inset": "300px",
+        "convBottom": 340.6,
+        "writingTop": 340.6,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 340.6,
+        "convBottomEdge": 340.6,
+        "activeIsField": false
+      },
+      "afterDrift": {
+        "inset": "300px",
+        "convBottom": 340.6,
+        "writingTop": 340.6,
+        "scrollTop": 122,
+        "maxScroll": 122,
+        "lastAnswerBottom": 340.6,
+        "convBottomEdge": 340.6,
+        "activeIsField": true
+      }
+    }
+  },
+  "pass": true,
+  "awaiting_owner_eye": [
+    "افتح «اسأل مايكرو» على iPhone 13 ← تأكد أن مربع الكتابة يتبع حافة لوحة المفاتيح فلا يقفز ولا يختفي خلفها (visualViewport حقيقي)",
+    "لوحة مفاتيح الجهاز مفتوحة وأنت في أسفل المحادثة ← آخر رسالة تبقى ظاهرة فوق المربع",
+    "اضغط على نص جواب خامد ← لوحة المفاتيح لا تُغلق، واسحب لأسفل ← تُغلق"
+  ]
+}

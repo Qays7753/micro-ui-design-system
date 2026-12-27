@@ -177,7 +177,7 @@ function DebtSummaryGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <DebtSummary forYou={{ value: '57.500', counted: 'من عميلين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
+        <DebtSummary forYou={{ value: '57.500', counted: 'من زبونين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
         <DebtSummary forYou={{ value: '12,450.125', counted: 'من موردين' }} againstYou={{ value: 0, counted: 'لا شيء' }} />
@@ -268,7 +268,7 @@ function FinanceCompose() {
         </Surface>
       </Section>
       <Section label={t('title.debts')}>
-        <DebtSummary forYou={{ value: '57.500', counted: 'من عميلين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
+        <DebtSummary forYou={{ value: '57.500', counted: 'من زبونين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
         <div style={{ display: 'grid', gap: 12, marginTop: 12, maxWidth: '100%' }}>
           <DebtCard
             label="سلمى الحوراني"

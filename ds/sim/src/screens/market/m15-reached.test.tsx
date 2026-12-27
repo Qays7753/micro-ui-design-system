@@ -27,12 +27,20 @@ async function settle() {
 
 /** مسار المالك حتى ضغطة تواصل حقيقية في M-09 (تسجّل الوقت للمشغّل). */
 async function contactFirstListing() {
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await settle();
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
   await press(tab);
   await settle();
-  const card = document.querySelector('.sim-market-grid2 .mds-listing-card')!;
+  /* إعلان مورّد آخر قابل للتواصل: 20943 «شرنك تغليف شفاف» (khatib،
+   * منشور ومتاح). أول بطاقة بلا «إعلانك» لم يكفِ: البطاقات غير المتاحة
+   * يكبتها القالب عن وسم «إعلانك» (إعلانك أولوية الوسم لكن البطاقة
+   * غير المتاحة لا ترسم وسمه) فوقع الاختيار على 20937 غير المتاحة
+   * وهي aseel (إعلانك أنت بعد شرط البطاقة نفسه — رصد المنسق 27/12)
+   * فلا زرّي اتصال فيها أصلاً. */
+  const card = Array.from(document.querySelectorAll('.sim-market-grid2 .mds-listing-card')).find(
+    (c) => (c.textContent || '').includes('شرنك تغليف شفاف'),
+  )!;
   await press(card);
   await settle();
   expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();

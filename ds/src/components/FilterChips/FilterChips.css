@@ -13,16 +13,19 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--mds-size-touch-min);
-  /* #84 (الملحق ب، P4 + الفحص 44): لا صف فلاتر يتمرر أفقياً — «الحركات:
-     ثلاث رقائق تتسع في صف بلا تمرير». عند الضيق (320، أو خط 200%)
-     الرقاقات تلتف لسطرين بدل الفيض: wrap يمنع scrollWidth > clientWidth
-     من الأساس، وصف التمرير القديم (9.1) حلّ محلّه قرار الملحق ب. */
-  flex-wrap: wrap;
+  /* 79(…) / القسم 3 + ف20 (MICRO-POLISH-R2-1.0): سطر واحد يتحرك
+     أفقياً — «بلا لفّ على سطرين. الأحجام المختلفة طبيعية في شريط
+     واحد». التفاف القرار 65/#84 لصفوف الفلاتر ملغى هنا؛ صف
+     الاختصارات (75و) كان أول المستثنين واليوم الصف كله بالاستثناء
+     نفسه: حافة ظاهرة ≥ scroll-peek-min (ضمان المكوّن نفسه، أسفل)
+     وشريط تمرير مخفي (ف1). الخلايا layout="cells" تظل كما هي
+     (ملحق ب: أربع خلايا بلا تمرير). */
+  flex-wrap: nowrap;
   /* أ17 (#24): the row's own block padding would stack on the chip's
      touch box and grow the row past 48 — it stays 0. */
   padding-block: 0;
   padding-inline: 0;
-  overflow-x: visible;
+  overflow-x: auto;
   /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
      below hides the bar there; documented deviation like TextField's
      ::selection (REPORT S4-3). */
@@ -39,6 +42,34 @@
    the content it belongs to. */
 .mds-filter-chips > .mds-filter-chip:last-child {
   margin-inline-end: var(--mds-layout-chip-padding);
+}
+
+/* DECISION 75(و) — the quick-LINKS strip (layout="links"): the same
+   chips in ONE row that scrolls horizontally, the first owner-granted
+   scoped exception to decision 65's wrap (for the STATELESS shortcut
+   row alone: a hidden filter is a result the user can't see; a hidden
+   shortcut is just a shortcut). 79(…) / القسم 3 + ف20 widened the
+   ONE-LINE rule to the filter strip itself, so the base now carries
+   it; the class stays as the hosts' own hook and for the ≤-6 guard
+   (throw) — it changes nothing by itself anymore. NO snap (L9: chips
+   never snap), the next edge peeks ≥ layout.scroll-peek-min whenever
+   the row overflows — the component GUARANTEES it (below) on both
+   layouts now. */
+.mds-filter-chips--links {
+  /* 79(…)/ف20: القاعدة الأساسية تحمل عقد السطر الواحد كاملاً — هذا
+     الصنف يبقى علامة DOM للمضيفين وحارس الستة (throw في المكوّن) ولا
+     يضيف شيئاً بنفسه. */
+}
+
+/* The peek-LEAD pad (75و): when the strip nudges its initial scroll to
+   guarantee the ≥24 peek, the FIRST chip absorbs the nudge in its own
+   start padding — a calc of tokens (chip-padding + scroll-peek-min +
+   chip-gap = 48 of capacity vs the 28 the math ever needs), never a
+   raw value — so its label never clips: the pill rides wider, the
+   nudge cuts only the pad, and the visible padding stays ≥ the
+   chip's own 16. */
+.mds-filter-chips--links > .mds-filter-chip--peek-lead {
+  padding-inline-start: calc(var(--mds-space-12) + var(--mds-layout-scroll-peek-min) + var(--mds-layout-chip-gap));
 }
 
 /* The chip (9.1): full radius, 16 inline padding, label typography;
@@ -69,7 +100,11 @@
   box-sizing: border-box;
   min-height: var(--mds-size-touch-min);
   padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
-  padding-inline: var(--mds-layout-chip-padding);
+  /* 79(…) / القسم 3: الحشوة الجانبية space.12 (كانت 16 من 9.1) —
+     وspace.8 من جهة الأيقونة عبر الـgap نفسه؛ الرمز المشترك
+     layout.chip-padding يبقى 16 لمستخدميه الآخرين (AmountField
+     وLinkedObjects وVoiceInput). */
+  padding-inline: var(--mds-space-12);
   border: none;
   border-radius: var(--mds-radius-full);
   background-color: transparent;
@@ -148,6 +183,39 @@
 .mds-filter-chip-label {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ف12 (79/…) — the select chip's caret: on-anchor on the selected
+   chip, rotating 180° while the host's list is open (§3 motion:
+   motion.duration.xs), and reduced motion drops the spin alone (the
+   chip itself keeps its instant states). */
+.mds-filter-chip-caret {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-caret {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-chip--open .mds-filter-chip-caret {
+  transform: rotate(180deg);
+}
+
+/* The counter chip's filters icon 16 (§3: «الفلاتر» مع أيقونة) —
+   on-anchor with the selected shape, text-secondary when clean. */
+.mds-filter-chip-counter-icon {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-counter-icon {
+  color: var(--mds-color-on-anchor);
 }
 
 /* Pressed: surface-pressed background — no scale, no ripple (23.2). Both
@@ -238,43 +306,59 @@
    ================================================================== */
 
 /* The cells row (1أ): four content-width cells in ONE row, gap 8, no
-   horizontal scroll. The row is 56-high cells (size.filter-cell). */
+   horizontal scroll. The row is 56-high cells (size.filter-cell). It
+   carries the inline-size container for K1.2's narrow case below. */
 .mds-filter-cells {
   display: flex;
   align-items: stretch;
   gap: var(--mds-layout-chip-gap);
   box-sizing: border-box;
   width: 100%;
+  /* K1.2's narrow case rides the inline-size container at the end of
+     the cell section. */
+  container-type: inline-size;
   /* أ24 (#63, my share): no raw z-index anywhere in this file — the
      dropdown rides the layer token. */
   overflow: visible;
 }
 
 /* 200% text scale: when a cell can no longer hold its name, two
-   columns in two rows (1أ — ListingCard's container check pattern). */
+   columns in two rows (1أ — ListingCard's container check pattern).
+   The attr rides on ANY ancestor — the app plants data-text-scale on
+   its root with its font-scale key (OrderRow's 2ج3 contract: «يعرفها
+   المكوّن من أي سلف») — or on the row itself. */
+[data-text-scale='200'] .mds-filter-cells,
 .mds-filter-cells[data-text-scale='200'] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mds-layout-chip-gap);
 }
 
-/* The cell (1أ): content width, 56 high (size.filter-cell), 8 inline
-   padding (layout.filter-cell-padding); two lines — name + caret over
-   value. Press paints the state colors of the whole cell (23.2). */
+/* The cell (1أ): a white card with its hairline border and radius-md —
+   13-market S05/S07–S10 (.cl button: #fff, 1px surface-edge, r12). 56
+   high (size.filter-cell), 8 inline padding
+   (layout.filter-cell-padding); two lines — name + caret over value.
+   Press paints the state colors of the whole cell (23.2). */
 .mds-filter-cell {
   display: flex;
   flex: 1 1 0;
   min-width: 0;
   flex-direction: column;
   align-items: stretch;
+  /* 13-market .cl button: padding 7px 8px 0 — the block flow 18+20
+     rides centered in the asymmetric padding box (name lands y≈12.5).
+     space-8 top + 0 bottom + gap 0 reproduces the same stack with the
+     library's caption type (13/20): name y≈12.0/value y≈32.0 — both
+     within the 2px tolerance of the model's 12.5/30.5. */
   justify-content: center;
-  gap: var(--mds-space-2);
+  gap: 0;
   box-sizing: border-box;
   min-height: var(--mds-size-filter-cell);
+  padding-block: var(--mds-space-8) 0;
   padding-inline: var(--mds-layout-filter-cell-padding);
-  border: none;
-  border-radius: var(--mds-radius-sm);
-  background-color: transparent;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
   color: var(--mds-color-text-secondary);
   cursor: pointer;
   transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
@@ -328,17 +412,55 @@
   text-align: start;
 }
 
-/* The chosen cell (1أ): brand-anchor fill, BOTH lines on-anchor; NO
-   «✕» — clearing rides the menu's first option «أي…» (1ج). The fill
-   AND the value-line change are the two channels (Y7). */
+/* The chosen cell (S07 .on): brand-anchor fill with its border, BOTH
+   lines on-anchor — the name in on-anchor-secondary (#A8C4C9) and the
+   value on-anchor (#fff), exactly the model's two shades. NO «✕» —
+   clearing rides the menu's first option «أي…» (1ج). The fill AND the
+   value-line change are the two channels (Y7). */
 .mds-filter-cell--selected {
   background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
 }
 
-.mds-filter-cell--selected .mds-filter-cell-value,
 .mds-filter-cell--selected .mds-filter-cell-name-text {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-filter-cell--selected .mds-filter-cell-value {
   color: var(--mds-color-on-anchor);
+}
+
+/* The OPEN cell (S08 .op): the 2px brand-text border rides the card's
+   hairline, and the inline padding gives back the border's pixel so the
+   text holds its place (the model: padding 8→7 when .op). */
+.mds-filter-cell--open {
+  border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
+  padding-inline: calc(var(--mds-layout-filter-cell-padding) - 1px);
+}
+
+/* K1.2's narrow case — the model's ≤339 media (13-market styles.css):
+   when the row itself narrows to the 339-viewport width (339−32 = 307)
+   the cells squeeze their inline padding to 6 and the value line drops
+   to the caption size (13). The CARET STAYS (the model's own svg carries
+   an inline `display: block` that beats its media query — measured at
+   320: svg 12x12 visible, small 52 wide). ListingCard's container check
+   pattern — the component never knows the viewport. The block rides
+   AFTER the --open rule: same specificity, the later file order wins.
+   The narrow open padding (5) keeps the flex basis equal to the closed
+   cell (6+1 borders = 5+2) — the model's .op 6px→5px same arithmetic. */
+@container (max-width: 307px) {
+  .mds-filter-cell {
+    padding-inline: 6px;
+  }
+
+  .mds-filter-cell--open {
+    padding-inline: calc(6px - 1px);
+  }
+
+  .mds-filter-cell-value {
+    font-size: var(--mds-type-caption-size);
+  }
 }
 
 /* Pressed (23.2): the hook state + native :active paint the cell box. */
@@ -435,6 +557,52 @@
   visibility: hidden;
 }
 
+/* The fixed-width menus (§2.2 + MICRO-CARS-1.0, decision 90): standard
+   216 (the market's filter menus) and wide 288 (the car types, on every
+   size). The width IS the token's own value — the max-width rule above
+   still guards the very edge (288 = 320 − 2×16 exactly). The options
+   render stacked (--stacked below): the name's full line over the
+   explanation. */
+.mds-filter-menu--width-standard {
+  width: var(--mds-size-menu-width);
+}
+
+.mds-filter-menu--width-wide {
+  width: var(--mds-size-menu-width-wide);
+}
+
+/* The stacked option (§2.2 «كل خيار حتى سطرين: الاسم، وتحته الشرح»):
+   the name's own line NEVER truncates — it wraps (MICRO-CARS-1.0: «في
+   القائمة سطر كامل») — and the explanation wraps under it, also never
+   truncated. The row's min-height (56) stays a FLOOR: the two-line
+   anatomy grows past it at 200%. */
+.mds-filter-menu-option--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-line {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-value {
+  flex: 1 1 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  align-self: center;
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-caption {
+  flex: 0 1 auto;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
 @keyframes mds-filter-menu-in {
   from {
     opacity: 0;
@@ -455,6 +623,12 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: var(--mds-radius-sm);
+    /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+       iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+       rule below hides the bar there too; documented deviation like
+       FilterChips and TextField's ::selection (REPORT S4-3). */
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    scrollbar-width: none;
 }
 
 .mds-filter-menu-option {
@@ -573,4 +747,49 @@
   .mds-filter-menu--sheet {
     transform: none;
   }
+}
+
+/* Reduced motion (79/…): the caret and counter spin/transition drop —
+   the swap is instant (the chips' own reduced-motion rules above). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-chip-caret {
+    transition: none;
+  }
+}
+.mds-filter-menu-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   layout="applied"† (M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار):
+   «ينكسر أسطراً ولا يتمرر» — the wrapping of decision 65 stays in
+   force (an applied value is a result the user must SEE; only the
+   stateless shortcut strip of 75(و) and the filter strip of ف20
+   scroll). The row's own block spacing belongs to the host.
+   ══════════════════════════════════════════════════════════════════ */
+.mds-filter-chips--applied {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  min-height: 0;
+}
+
+/* The applied chip: the pill is the chip's FULL touch box — the shipped
+   M-08 shape (measured pixel-for-pixel from the simulation's
+   hand-drawn row before the transfer: box 98 = content 72 + padding 24
+   + the 1px border the pill paints, hairline surface-edge, surface
+   fill, radius full, padding 4/12, text at the body weight). The
+   transparent border RESERVES the same room the hand-drawn border
+   consumed inside the box — the ::after pill then covers the whole
+   box, border and all, so the pill's edges and the row's gaps land on
+   the exact pixels the simulation shipped.
+   The applied chip is a summary being REMOVED, not a filter being
+   toggled, so its text rides the body weight — lighter than every
+   toggled chip, exactly as the simulation shipped it. */
+.mds-filter-chips--applied .mds-filter-chip--applied-chip {
+  border: var(--mds-border-hairline) solid transparent;
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-filter-chips--applied .mds-filter-chip--applied-chip::after {
+  inset-block: 0;
 }

@@ -23,38 +23,12 @@
  *   «تغيّر».
  * - **O-13:** ورقة الاختيار بين السائق نفسه ولسائق آخر.
  */
-import {
-  ActionBar,
-  AmountField,
-  BackIcon,
-  Checkbox,
-  ConfirmSheet,
-  ContextBar,
-  DateQuickChips,
-  FilterChips,
-  IconButton,
-  InlineBanner,
-  KeyValueList,
-  Money,
-  ObjectRow,
-  PageHeader,
-  QuantityStepper,
-  Radio,
-  SegmentedControl,
-  SelectedIcon,
-  Sheet,
-  StatusBadge,
-  Surface,
-  TextArea,
-  TextField,
-  TimePicker,
-  Well,
-} from '@micro/ds';
+import { ActionBar, AmountField, BackIcon, Checkbox, ConfirmSheet, ContextBar, DateQuickChips, FilterChips, IconButton, InlineBanner, KeyValueList, Money, ObjectRow, PageHeader, QuantityStepper, Radio, SegmentedControl, SelectedIcon, Sheet, StatusBadge, Surface, TextArea, TextField, TimePicker, Well,  } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, driverNumber, moneyD } from '../../data/bookings';
-import { moneyText } from '../parts';
+import { dinarText, moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
 import { liveDriver, ScheduleBlock, loadSentence, RouteLineOf } from '../../delivery/parts';
 import { draftSameAgain } from '../../delivery/drafts';
@@ -139,12 +113,12 @@ export function BookingFormScreen() {
 
   // أقسام الرقائق.
   const kinds: readonly SegmentOption[] = [
-    { value: 'toCustomer', label: 'توصيل لعميل' },
+    { value: 'toCustomer', label: 'توصيل لزبون' },
     { value: 'pickup', label: 'إحضار أغراض' },
     ...(driver?.routes.length || true ? [{ value: 'fullDay' as const, label: 'يوم كامل' }] : []),
   ];
   const kindCaption: Record<string, string> = {
-    toCustomer: 'من مشروعك إلى عميل.',
+    toCustomer: 'من مشروعك إلى زبون.',
     pickup: 'من مكان آخر إلى مشروعك.',
     fullDay: `${driverName} لمشروعك وحده من وقت إلى وقت، بسعر ثابت.`,
   };
@@ -240,7 +214,7 @@ export function BookingFormScreen() {
   const priceCaption = (() => {
     if (draft.kind === 'fullDay') return 'يحدد السائق السعر';
     if (!draft.to?.governorate) return 'اختر المحافظتين لترى السعر';
-    return expected != null ? `السعر المتوقع ${moneyD(expected)} د` : 'يحدد السائق السعر';
+    return expected != null ? `السعر المتوقع ${dinarText(moneyD(expected))}` : 'يحدد السائق السعر';
   })();
 
   return (
@@ -278,7 +252,7 @@ export function BookingFormScreen() {
         {editing ? (
           <InlineBanner tone="info" label={`لم يرد ${driverName} بعد. سيصله إشعار بالتعديل.`} />
         ) : draft.source?.kind === 'order' ? (
-          <InlineBanner tone="info" label={`من الطلب ${draft.source.orderId}. معلومات العميل معبّأة.`} />
+          <InlineBanner tone="info" label={`من الطلب ${draft.source.orderId}. معلومات الزبون معبّأة.`} />
         ) : draft.source?.kind === 'booking' ? (
           <InlineBanner
             tone="info"
@@ -311,11 +285,11 @@ export function BookingFormScreen() {
               <p className="sim-form-section__title">المسار</p>
               <RouteLineOf b={draftToBooking(draft)} variant="full" />
               {draft.from.isProjectLocation && draft.kind !== 'pickup' ? (
-                draft.from.governorate ? (
-                  <p className="sim-form-section__caption">
-                    موقع مشروعك: {draft.from.governorate}، {draft.from.area}. {draft.from.address}
-                  </p>
-                ) : (
+                // R4-13: سطر المسار الكامل فوقه يعرض المحافظة والمنطقة
+                //  والعنوان — فلا يكررها الشرح تحته (كان «موقع مشروعك: …»
+                //  بنفس القيم حرفياً). يبقى شطر النقص وحده فهو معلومة
+                //  لا يحمّلها السطر.
+                draft.from.governorate ? null : (
                   // O-06: الموقع ناقص — يُطلب قبل الإرسال لا هنا.
                   <p className="sim-form-section__caption">
                     موقع مشروعك غير محفوظ بعد — سنطلبه منك قبل إرسال الطلب.
@@ -518,7 +492,7 @@ export function BookingFormScreen() {
               <div className="sim-form-section" data-form-error="cod">
                 <p className="sim-form-section__title">المبلغ عند التسليم</p>
                 <Checkbox
-                  label="يستلم السائق مبلغًا من العميل"
+                  label="يستلم السائق مبلغًا من الزبون"
                   selected={Boolean(draft.cod?.enabled)}
                   onChange={(sel) =>
                     patch({ cod: sel ? { enabled: true, amount: '', feePayer: 'ownerPays' } : null })
@@ -550,7 +524,7 @@ export function BookingFormScreen() {
                         : `بعد التسليم، يكون لدى السائق لك ${draft.cod.amount || '…'} د، وتدفع له الأجرة.`}
                     </p>
                     <p className="sim-form-section__caption">
-                      لا يسلّم السائق الغرض إن لم يدفع العميل المبلغ كاملًا، إلا إن سمحت له بالهاتف.
+                      لا يسلّم السائق الغرض إن لم يدفع الزبون المبلغ كاملًا، إلا إن سمحت له بالهاتف.
                     </p>
                   </>
                 ) : null}
@@ -738,7 +712,7 @@ function ReviewSheet({
   const driver = liveDriver(state.bookingDrivers, draft.driverId);
   const driverName = driver?.name ?? driverNumber(draft.driverId);
   const b = draftToBooking(draft);
-  const kindLabel = draft.kind === 'toCustomer' ? 'توصيل لعميل' : draft.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
+  const kindLabel = draft.kind === 'toCustomer' ? 'توصيل لزبون' : draft.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
 
   const send = () => {
     if (editing) {
@@ -792,7 +766,7 @@ function ReviewSheet({
           {expected != null ? (
             <KeyValueList
               items={[
-                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} mode="compact" /> },
+                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} /> },
                 { label: '', value: `يُثبَّت عند الإرسال. إن غيّره ${driverName}، يعود إليك للموافقة.` },
               ]}
             />

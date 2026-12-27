@@ -1,4 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { Money } from '../Money/index';
@@ -72,5 +74,41 @@ describe('AskAnswer A6 (K2.4)', () => {
   it('no suggestions prop: no chips row', () => {
     const { container } = render(<AskAnswer>جواب</AskAnswer>);
     expect(container.querySelector('.mds-ask-suggestions')).toBeNull();
+  });
+
+  it('Decision 74(هـ): «انسخ» renders in the COMPLETE state alone — never beside the thinking placeholder nor the error pair', () => {
+    const actions = [{ label: ar['ask.copyAnswer'].text, onPress: () => {} }];
+    const idle = render(<AskAnswer actions={actions}><p>جواب كامل.</p></AskAnswer>);
+    const row = idle.container.querySelector('.mds-ask-actions') as HTMLElement;
+    expect(row).not.toBeNull();
+    expect(row.getAttribute('role')).toBe('group');
+    expect(row.getAttribute('aria-label')).toBe(ar['ask.actions'].text);
+    const copy = idle.container.querySelector('.mds-ask-action') as HTMLElement;
+    expect(copy).not.toBeNull();
+    expect(copy.getAttribute('aria-label')).toBe(ar['ask.copyAnswer'].text);
+    const loading = render(<AskAnswer state="loading" actions={actions}><p>…</p></AskAnswer>);
+    expect(loading.container.querySelector('.mds-ask-actions')).toBeNull();
+    const errored = render(<AskAnswer state="error" actions={actions} onRetry={() => {}}><p>لم يكتمل.</p></AskAnswer>);
+    expect(errored.container.querySelector('.mds-ask-actions')).toBeNull();
+    // the press fires the action's own callback
+    const onCopy = vi.fn();
+    const withCopy = render(
+      <AskAnswer actions={[{ label: ar['ask.copyAnswer'].text, onPress: onCopy }]}>
+        <p>جواب كامل.</p>
+      </AskAnswer>,
+    );
+    press(withCopy.container.querySelector('.mds-ask-action') as HTMLElement);
+    expect(onCopy).toHaveBeenCalledTimes(1);
+  });
+
+  it('Decision 74(هـ) CSS: the actions row is a plain chip-gap row, and the suggestions\' FIRST appearance is a pure motion.duration.sm opacity that both reduce channels stop', () => {
+    const css = readFileSync(join(__dirname, 'AskAnswer.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-actions\s*\{[^}]*gap:\s*var\(--mds-space-8\)/s);
+    expect(css).toMatch(
+      /\.mds-ask-suggestions\s*\{[^}]*animation:\s*mds-ask-suggestions-in var\(--mds-motion-duration-sm\) var\(--mds-motion-ease-micro\) 1 both/s,
+    );
+    expect(css).toMatch(/@keyframes mds-ask-suggestions-in\s*\{\s*from\s*\{\s*opacity:\s*0;\s*\}\s*to\s*\{\s*opacity:\s*1;\s*\}/s);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mds-ask-suggestions\s*\{[^}]*animation:\s*none/s);
+    expect(css).toMatch(/\[data-ds-motion-reduced='true'\] \.mds-ask-suggestions\s*\{[^}]*animation:\s*none/s);
   });
 });

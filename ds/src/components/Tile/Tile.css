@@ -259,6 +259,13 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* جولة 0.20.0 (الفراغ الضائع): صيغة center تجعل .mds-tile-line inline-flex —
+   النص كله في عنصر واحد داخلها (trailing قد يحمل رقماً وكلمة) حتى لا يُقصّ
+   فراغ ما بعد bdi. بلا شكل: دوره إعادة سياق inline وحده. */
+.mds-tile-line-text {
+  display: inline;
+}
+
 /* The sparkline: 24 high, above the number, one tile max (23.9). The line
    (23.25 «آخر قيمة», addendum 1.6 أ-ج): brand-data at weight 2 — the 2px
    stroke token (border.signal-line, the value the addendum quotes) — with
@@ -342,4 +349,225 @@
   .mds-tile--pressed {
     transform: none;
   }
+}
+
+/* ============================================================
+ * القرار 88 (بطاقات «فلوسك» و«رصيدك» — MICRO-MONEY-TILES-1.0 §1/§6,
+ * اعتمده المالك 2026-12-24 ضمن 0.20.0): the money-tile variant
+ * (align="center"). The section sits LAST so the uniform 20 radius
+ * out-cascades every signature-corner rule above (§6: «الاستدارة 20
+ * للكل — زوايا الشعار (28 و8) في الشبكة الحالية تُلغى»); the hosts of
+ * the money tiles pass no corner/tone of their own.
+ * ========================================================== */
+
+/* §1: the root anatomy — height 136, padding 14, radius 20 on ALL FOUR
+   corners, surface + surface-edge, no shadow (as 23.9 kept it). */
+.mds-tile.mds-tile--center {
+  min-height: var(--mds-size-money-tile-height);
+  padding: var(--mds-layout-money-tile-padding);
+  border-radius: var(--mds-radius-money-tile);
+}
+
+/* The grid-scoped twin (0,3,0) keeps the uniform radius above the
+   grid's own position rules when a host still passes corner="auto". */
+.mds-tile-grid > .mds-tile.mds-tile--center {
+  border-radius: var(--mds-radius-money-tile);
+}
+
+/* §1: the name row — the name 15/24/500 text-primary at the START
+   (أعلى اليمين), the box icon or the money circle 22 at the END
+   (أعلى اليسار), on ONE line (justify-between spaces exactly the two). */
+.mds-tile--center .mds-tile-header {
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-height: 0;
+}
+
+.mds-tile--center .mds-tile-header-icon {
+  order: 1;
+}
+
+.mds-tile--center .mds-tile-header-label {
+  font-family: var(--mds-type-money-tile-name-font);
+  font-size: var(--mds-type-money-tile-name-size);
+  line-height: var(--mds-type-money-tile-name-line);
+  font-weight: var(--mds-type-money-tile-name-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* §1: the name row's mark is 22 (the box icons and the money circle
+   alike — «لا دائرة حول أيقونة الصندوق»: the circle is the mark
+   itself, never a ring around an icon). */
+.mds-tile--center .mds-tile-header-icon svg {
+  width: var(--mds-size-money-tile-icon);
+  height: var(--mds-size-money-tile-icon);
+}
+
+/* §1/القرار 85: the money circle — FILLED for «لك» (in) and OUTLINE
+   for «عليك» (out), the meaning's own color; §5/المبالغ المخفية: the
+   circle keeps its SHAPE and turns text-secondary gray (البند 192's
+   own rule — «الدائرتان رماديتان بشكلهما»). */
+.mds-tile-money-circle--in {
+  color: var(--mds-role-money-in);
+}
+
+.mds-tile-money-circle--out {
+  color: var(--mds-role-money-out);
+}
+
+.mds-tile-money-circle--hidden {
+  color: var(--mds-color-text-secondary);
+}
+
+/* §1: the content — the amount in the CENTER (and a little under the
+   middle via the reserved word line below), the value column centered. */
+.mds-tile--center .mds-tile-content {
+  align-items: center;
+  text-align: center;
+}
+
+.mds-tile--center .mds-tile-value {
+  text-align: center;
+}
+
+/* §2: the amount BAND — one size for the whole row (the longest amount
+   decides; the VALUE arrives as a Money node with size="inherit" so
+   THIS trio owns family/size/line/weight). The line is 34 in every
+   band: the four amounts of a row sit on ONE line whatever their band
+   (§1: «الأرقام على خط واحد في الصف»). */
+.mds-tile--amount-a .mds-tile-value {
+  font-family: var(--mds-type-money-tile-amount-a-font);
+  font-size: var(--mds-type-money-tile-amount-a-size);
+  line-height: var(--mds-type-money-tile-amount-a-line);
+  font-weight: var(--mds-type-money-tile-amount-a-weight);
+}
+
+.mds-tile--amount-b .mds-tile-value {
+  font-family: var(--mds-type-money-tile-amount-b-font);
+  font-size: var(--mds-type-money-tile-amount-b-size);
+  line-height: var(--mds-type-money-tile-amount-b-line);
+  font-weight: var(--mds-type-money-tile-amount-b-weight);
+}
+
+.mds-tile--amount-c .mds-tile-value {
+  font-family: var(--mds-type-money-tile-amount-c-font);
+  font-size: var(--mds-type-money-tile-amount-c-size);
+  line-height: var(--mds-type-money-tile-amount-c-line);
+  font-weight: var(--mds-type-money-tile-amount-c-weight);
+}
+
+/* §5: the loading skeleton fills the band's own line (the trio's 34 —
+   one line for every band); the name and the icon stay visible. */
+.mds-tile--center .mds-money-skeleton {
+  height: var(--mds-type-money-tile-amount-a-line);
+}
+
+/* §5: the unknown balance — «غير معروف» 18/500 in the amount's place
+   (Money's own cap already rests it at title-card 18 in the wide
+   bands; the weight and the line come from the tile's own trio). */
+.mds-tile--center .mds-money-unknown-text {
+  font-weight: var(--mds-type-money-tile-unknown-weight);
+  line-height: var(--mds-type-money-tile-unknown-line);
+}
+
+/* §1: the unit «د» rides the caption size on the tiles (the model's
+   fixed 13 — «9.000 د»: the unit never dwarfs the band). */
+.mds-tile--center .mds-money-unit {
+  font-size: var(--mds-type-caption-size);
+}
+
+/* §1: the word line — 24-high box RESERVED ALWAYS («ارتفاعها 24 محجوز
+   دائماً»), centered, the badge or the word or nothing at all (the
+   content column's own space-4 gap rides above it). */
+.mds-tile--center .mds-tile-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mds-layout-money-tile-word-height);
+  white-space: nowrap;
+}
+
+/* §2: the compact grid (≤310px — the 320 phone; the literal is the
+   documented token size.money-tile-compact-max, var() does not resolve
+   inside @container conditions on the supported engines — the
+   tile-grid-stack-max precedent): the padding slims and every band
+   takes its compact size; the 34 line stays so the amounts keep their
+   one line. */
+@container (max-width: 310px) {
+  .mds-tile--center {
+    padding: var(--mds-layout-money-tile-padding-compact-block)
+      var(--mds-layout-money-tile-padding-compact-inline)
+      var(--mds-layout-money-tile-padding-compact-end);
+  }
+
+  .mds-tile--amount-a .mds-tile-value {
+    font-size: var(--mds-type-money-tile-amount-a-compact-size);
+  }
+
+  .mds-tile--amount-b .mds-tile-value {
+    font-size: var(--mds-type-money-tile-amount-b-compact-size);
+  }
+
+  .mds-tile--amount-c .mds-tile-value {
+    font-size: var(--mds-type-money-tile-amount-c-compact-size);
+  }
+}
+
+/* §5 (خط 200%): in the single-column stack the height follows the
+   content — the 136 floor drops (the column's own stacked query
+   above already owns the one-column switch). */
+@container (max-width: 13rem) {
+  .mds-tile-grid > .mds-tile.mds-tile--center {
+    min-height: 0;
+  }
+}
+
+/* ============================================================
+ * القرار 89 (micro-r3-2/5-funds §2/§8 — MICRO-FUNDS-1.0): the
+ * EMPTY ghost — the dashed frame that keeps the second fund's
+ * place («أضف الحساب» F02 / «افصل الحساب» F05). The frame is 2
+ * dashed on-anchor-secondary with NO background, the word and the
+ * sub-line in the middle; the card stays pressable so no separate
+ * add/split button exists. Rides the money-tile geometry.
+ * ========================================================== */
+
+.mds-tile.mds-tile--empty {
+  background: none;
+  border: var(--mds-border-money-tile-empty) dashed var(--mds-color-on-anchor-secondary);
+}
+
+/* §2: the icon and the word on ONE centered row, the sub-line under
+   it — the ghost's whole content in the middle of the card (the
+   money-tile floor/padding/radius ride the center class). */
+.mds-tile--empty .mds-tile-ghost {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--mds-space-4);
+  min-height: 0;
+  width: 100%;
+}
+
+.mds-tile--empty .mds-tile-ghost-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-tile--empty .mds-tile-ghost-icon svg {
+  width: var(--mds-size-money-tile-icon);
+  height: var(--mds-size-money-tile-icon);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-tile--empty .mds-tile-ghost-word {
+  font-family: var(--mds-type-money-tile-ghost-font);
+  font-size: var(--mds-type-money-tile-ghost-size);
+  line-height: var(--mds-type-money-tile-ghost-line);
+  font-weight: var(--mds-type-money-tile-ghost-weight);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-tile--empty .mds-tile-ghost-sub {
+  color: var(--mds-color-text-secondary);
 }

@@ -19,21 +19,30 @@ import { AskPanel } from './AskPanel';
 const css = (rel: string) => readFileSync(join(__dirname, rel), 'utf-8');
 
 describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
-  it('ز1: the empty conversation centers the welcome — the symbol 48 then the words in title-section', () => {
+  it('§2.2 (0.20.0): the empty conversation centers the LANDING — the symbol 64 then the words in title-screen, slightly raised', () => {
     const { container } = render(
-      <AskPanel label="المالية" empty welcome="كيف أساعدك في ورشة الياسمين اليوم؟" onDismiss={() => {}}>
+      <AskPanel label="المالية" empty welcome="كيف أساعدك اليوم؟" onDismiss={() => {}}>
         <span />
       </AskPanel>,
     );
     const welcome = container.querySelector('.mds-ask-panel-welcome');
     expect(welcome).not.toBeNull();
-    // The mark: the Micro symbol at size.empty-mark (48), decorative.
+    // The mark: the Micro symbol at size.ask-landing-symbol (64), decorative.
     const mark = welcome?.querySelector('.mds-ask-panel-welcome-mark svg');
-    expect(mark?.getAttribute('width')).toBe('48');
+    expect(mark?.getAttribute('width')).toBe('64');
     expect(welcome?.querySelector('.mds-ask-panel-welcome-mark')?.getAttribute('aria-hidden')).toBe('true');
-    // The words: type.title-section.
-    expect(welcome?.querySelector('.mds-ask-panel-welcome-text.mds-type-title-section')?.textContent)
-      .toBe('كيف أساعدك في ورشة الياسمين اليوم؟');
+    // The words: type.title-screen (one line on 360 — the app's words).
+    expect(welcome?.querySelector('.mds-ask-panel-welcome-text.mds-type-title-screen')?.textContent)
+      .toBe('كيف أساعدك اليوم؟');
+    // The CSS contract: the raise, the landing (MICRO-R6: MicroLogo
+    // itself — the assemble retired with its motion), the question
+    // after the start motion's own end, and the suggestions' slide.
+    const panelCss = css('AskPanel.css');
+    expect(panelCss).toContain('translate: 0 calc(-1 * var(--mds-space-24))');
+    expect(panelCss).not.toContain('@keyframes mds-ask-landing-assemble');
+    expect(panelCss).toMatch(
+      /mds-ask-landing-question[\s\S]*?--mds-motion-brand-logo-start-back-at-ms[\s\S]*?--mds-motion-brand-logo-start-back-ms/,
+    );
   });
 
   it('ز1: the welcome never paints in a conversation that holds messages', () => {
@@ -103,9 +112,10 @@ describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
     expect(body).toContain('font-size: var(--mds-type-body-size)');
     expect(body).toContain('line-height: var(--mds-type-body-line)');
     const userCss = css('../AskUserMessage/AskUserMessage.css');
-    expect(userCss).toContain(
-      'max-inline-size: min(calc(100% - var(--mds-space-40)), var(--mds-layout-ask-measure))',
-    );
+    /* §2.3 (0.20.0): the bubble sits at the END and caps at 84% of the
+       column (then the reading measure) — the speaker from the place. */
+    expect(userCss).toContain('align-items: flex-end');
+    expect(userCss).toContain('max-inline-size: min(84%, var(--mds-layout-ask-measure))');
   });
 
   it('ز5: the writing zone FLOATS — absolute at the bottom, elevation.float on the box, the conversation passes under', () => {

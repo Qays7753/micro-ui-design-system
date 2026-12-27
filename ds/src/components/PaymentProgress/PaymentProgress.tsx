@@ -115,7 +115,7 @@ export function PaymentProgress({
       {...rest}
     >
       {hidden ? (
-        <span className="mds-payment-progress-hidden mds-type-caption">{getMoneyTexts().hidden}</span>
+        <span className="mds-type-caption">{getMoneyTexts().hidden}</span>
       ) : (
         <>
           <span className="mds-payment-progress-track">

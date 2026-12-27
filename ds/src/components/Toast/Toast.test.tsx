@@ -48,3 +48,15 @@ describe('Toast motion (ح27 — lives in the package)', () => {
     expect(css).not.toMatch(/transition[^;]*\b\d{3,}ms/);
   });
 });
+
+describe('micro-r4/1 §6 top — the deleted placement (moved to NotificationBanner)', () => {
+  it('no top classes or states remain in the component', () => {
+    const css = readFileSync(join(__dirname, 'Toast.css'), 'utf8');
+    expect(css).not.toContain('.mds-toast--top');
+    expect(css).not.toContain('.mds-toast-media');
+    expect(css).not.toContain('.mds-toast-caption');
+    expect(ToastStates).not.toContain('topCard');
+    expect(ToastStates).not.toContain('topCardWithMedia');
+  });
+});
+

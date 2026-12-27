@@ -1,0 +1,760 @@
+/**
+ * PanelScreens.css — محتوى لوحة K01 (نموذج design-kit/3-panel/K01
+ * على 390×844). كل القيم مقيسة من النموذج.
+ */
+
+.sim-pscreen {
+  position: relative;
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+.sim-pscreen .sim-start-simbar {
+  /* فوق لوحة القائمة (طبقة sheet 40) وتحت الأوراق المرفوعة. */
+  z-index: calc(var(--mds-layer-sheet, 40) + 1);
+}
+
+/* ── المحتوى: بلا حشوة جانبية — البطاقات تنزاح 16 والبطاقة
+   302 عند 72، وعناوين الأقسام من حافة اللوحة عند 72 (النموذج
+   K01: h2 عند x=72 بعرض 302) ──────────────────────────────── */
+.sim-apanel-pad {
+  padding: 0 0 var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-apanel-card {
+  margin-inline: var(--mds-space-16);
+}
+
+/* ── الرأس: 56 عند 44 من أعلى الشاشة — «حسابي» 22/600 بداية
+   الاتجاه (يمين) وزر الإغلاق نهايته ───────────────────────── */
+.sim-apanel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 56px;
+  margin-block-start: 44px;
+  padding-inline: var(--mds-space-16);
+}
+
+.sim-apanel-title {
+  margin: 0;
+  font-family: var(--mds-type-display-font, 'Rubik');
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+/* ── البطاقات: بيضاء 24 بلا حد ──────────────────────────── */
+.sim-apanel-card {
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xl, 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sim-apanel-section {
+  margin: var(--mds-space-20) var(--mds-space-16) var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+/* ── بطاقة الحساب (96): أفاتار 64 بشارّة كاميرا، والاسم 18/600
+   وسطره 13/400، وشارّة 16 عند نهاية الصف ───────────────────── */
+.sim-apanel-account {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-16);
+  /* النموذج: بلوك الحساب 96 (حشو 16 + أفاتار 64 + حشو 16). */
+  block-size: 96px;
+  padding: 0 var(--mds-space-16);
+  background: none;
+  border: none;
+  cursor: pointer;
+  inline-size: 100%;
+  text-align: start;
+  font-family: inherit;
+}
+
+.sim-apanel-account-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sim-apanel-account-name {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+  font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.sim-apanel-account-sub {
+  display: block;
+  margin-block-start: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-avatar {
+  position: relative;
+  inline-size: 64px;
+  block-size: 64px;
+  flex: none;
+}
+
+.sim-apanel-avatar-art svg {
+  inline-size: 64px;
+  block-size: 64px;
+  display: block;
+}
+
+.sim-apanel-avatar-badge {
+  position: absolute;
+  inset-block-end: -4px;
+  inset-inline-start: -4px;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: var(--mds-radius-full);
+  box-sizing: border-box;
+  border: 2px solid var(--mds-color-canvas, #E8ECEF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-full);
+}
+
+.sim-apanel-account-arrow {
+  flex: none;
+  color: var(--mds-color-text-primary);
+  /* الشارّة تشير إلى نهاية الاتجاه (يسارًا في RTL) كأسهم J03. */
+  transform: scaleX(-1);
+}
+
+/* ── الصفوف: 64 — أيقونة 20 عند البداية (24 من الحافة)، نص
+   يملأ، وعنصر نهاية اختياري (مفتاح أو «تعمل») ─────────────── */
+.sim-apanel-row {
+  display: flex;
+  align-items: center;
+  /* النموذج K01: فجوة 12 بين الدائرة والنص، والصف بحشو بداية 16. */
+  gap: var(--mds-space-12);
+  padding-inline: var(--mds-space-16) var(--mds-space-16);
+  /* النموذج K01: الصف 70 حتى بلا سطر ثانٍ. */
+  min-block-size: 70px;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: none;
+  inline-size: 100%;
+  font-family: inherit;
+  font-size: var(--mds-type-body-size);
+  line-height: 24px;
+  color: var(--mds-color-text-primary);
+}
+
+/* دائرة الأيقونة 36: الرمز 20 أبيض في وسطها، ولونها لون المجموعة
+   يُمرر من JSX (مرجاني للمشروع، داكن للحساب، أزرق رمادي للتطبيق). */
+.sim-apanel-row-circle {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--mds-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-surface);
+}
+
+.sim-apanel-row-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sim-apanel-row-title {
+  display: block;
+  font-size: var(--mds-type-body-size);
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.sim-apanel-row-line {
+  display: block;
+  /* النموذج: السطر يلائي العنوان بلا هوامش (24+20=44 من الصف). */
+  margin-block-start: 0;
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-row-icon {
+  flex: none;
+  /* الحاوية تأخذ عرض محتواها: أيقونة 20 أو مربع صورة 44/56 —
+     كان القيد 20 يُفيض المربع فوق النص (فجوة K07/K05). */
+  inline-size: auto;
+  block-size: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-row-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+/* صفوف 56 بأيقونة 24 (بطاقة بدّل الحساب): أيقونة عند 16 من
+   الحافة وفجوة 12. */
+.sim-apanel-row--f24 {
+  min-block-size: var(--mds-space-56);
+  padding: 0 var(--mds-space-16);
+  gap: var(--mds-space-12);
+}
+
+.sim-apanel-row-danger,
+.sim-apanel-row .sim-apanel-row-danger {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* ── نهايات الصفوف ─────────────────────────────────────── */
+
+/* المفتاح الشكلي: مسار 44×24 وقرص 20 عند بداية الاتجاه (يمين)
+   في الحالة المطفاة — «المبالغ ظاهرة الآن». */
+
+.sim-apanel-caption {
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-badge {
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── سطر الإصدار آخر المحتوى (13 رمادي، وسط) ───────────── */
+.sim-apanel-version {
+  margin: var(--mds-space-12) 0 0;
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+  text-align: center;
+}
+
+
+/* ── الصفحات الفرعية (K05..K10): خلفية canvas، عنوان 28 عند
+   104، رجوع دائرة 48 عند أعلى 48 ويمين 8 (النموذج: الأيقونة
+   24 عند 60 وبعدها 20)، وبطاقات بيضاء 24 عند 16 من الحافتين ── */
+.sim-ppage {
+  position: absolute;
+  inset: 0;
+  background: var(--mds-color-canvas);
+  overflow-y: auto;
+  /* فوق لوحة القائمة (طبقة sheet 40) وتحت الأوراق المرفوعة. */
+  z-index: calc(var(--mds-layer-sheet, 40) + 1);
+  padding: 0 var(--mds-space-16) var(--mds-space-16);
+}
+
+.sim-ppage-back {
+  position: absolute;
+  inset-block-start: 48px;
+  inset-inline-start: var(--mds-space-16);
+  inline-size: 48px;
+  block-size: 48px;
+}
+
+.sim-ppage-title {
+  /* النموذج: العنوان عند 104 — الرجوع فوقه absolute لا يحجز. */
+  margin: 104px 0 20px;
+  font-family: var(--mds-type-display-font, 'Rubik');
+  font-weight: 600;
+  font-size: var(--mds-type-title-screen-size, 28px);
+  line-height: var(--mds-type-title-screen-line, 36px);
+}
+
+.sim-ppage-card {
+  margin-inline: 0;
+  margin-block-end: var(--mds-space-20);
+}
+
+.sim-apanel-row.sim-ppage-row {
+  padding-inline: var(--mds-space-16);
+  min-block-size: 64px;
+}
+
+.sim-ppage-card--photo {
+  /* صف أفقي (البطاقة الأم عمود flex) — النموذج K05/K08. */
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-space-16);
+  padding: 0 var(--mds-space-16);
+  min-block-size: 88px;
+}
+
+/* بطاقة الصفحة الفرعية صفوف عمودية كما في الأم — الصفوف أزرار. */
+.sim-ppage-card > .sim-apanel-row {
+  text-align: start;
+}
+
+.sim-ppage-avatar {
+  /* سياق موضع الشارة: الأفاتار الأصغر بلا سياق كانت الشارة تلاحظ
+     أبعد سلف positioned فظهرت وحدها بزاوية الشاشة (عيب المنسق 1-2). */
+  position: relative;
+  inline-size: 56px;
+  block-size: 56px;
+  flex: none;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-entity-bg, #EAEEF1);
+  color: var(--mds-color-entity-fg, #3A464C);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 56px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.sim-ppage-avatar--sm {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 18px;
+  line-height: 44px;
+}
+
+.sim-ppage-avatar .sim-apanel-avatar-art svg {
+  inline-size: 56px;
+  block-size: 56px;
+  display: block;
+}
+
+.sim-ppage-textbtn {
+  border: none;
+  background: none;
+  color: var(--mds-color-text-primary);
+  font-family: inherit;
+  font-size: var(--mds-type-button-size);
+  font-weight: 600;
+  cursor: pointer;
+  min-block-size: 48px;
+  padding: 0;
+}
+
+.sim-ppage-section {
+  margin: var(--mds-space-20) 0 var(--mds-space-8);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ppage-note {
+  margin: var(--mds-space-12) 0 0;
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ppage-note--card {
+  margin: 0;
+  padding: var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.sim-ppage-version {
+  margin: 0;
+  font-size: var(--mds-type-label-size);
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+  text-align: center;
+}
+
+.sim-ppage-lede {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 112px;
+}
+
+.sim-ppage-lede-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mds-color-text-primary);
+}
+
+/* اللوحة تبقى محملة مخفية تحت الصفحة الفرعية — فالرجوع يعيد
+   إلى المكان نفسه من التمرير. */
+.sim-apanel-hidden {
+  /* visibility لا display: DOM يبقى وموضع التمرير يُحفظ —
+     رجوع الهاتف يعيد القائمة في المكان نفسه. */
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sim-ppage-note--flush {
+  margin-inline: 0;
+}
+
+/* «تجاوز» رحلة الدخول لا معنى له في شاشات القائمة الجانبية —
+   يُخفى على شاشة القائمة كلها (قرار المالك). */
+.sim-pscreen .sim-start-skip {
+  display: none;
+}
+
+/* بطاقة «تعمل» في K09: نص ومفتاح على الصف نفسه. */
+.sim-ppage-card--lede {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--mds-space-16);
+  min-block-size: 64px;
+}
+
+/* ── K03: قائمة تبديل المشروع (قسم مفتوح في مكانه) ─────────── */
+.sim-apanel-picker {
+  display: flex;
+  flex-direction: column;
+}
+
+/* مربع 44 radius 10 (النموذج): رسم المشروع أو أول حرف الاسم. */
+.sim-apanel-row-square {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mds-color-entity-bg, #EAEEF0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-apanel-row-square-art {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.sim-apanel-row-square-art svg,
+.sim-apanel-row-square-art span {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sim-apanel-row-square-letter {
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-row-square--icon {
+  background: var(--mds-color-brand-selected-bg, #E6EFF1);
+  color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.sim-apanel-row--picked {
+  /* صف المختار: بلا ضغط — علامة التحقق نهاية الصف (#0E3E46). */
+  cursor: default;
+}
+
+.sim-apanel-row--f56 {
+  min-block-size: 56px;
+}
+
+/* ── K04: ورقة صورة المشروع ────────────────────────────────── */
+.sim-apanel-photo-head {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-16);
+  padding: 0 var(--mds-space-16) var(--mds-space-16);
+}
+
+.sim-apanel-photo-img {
+  flex: none;
+  inline-size: 88px;
+  block-size: 88px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: block;
+}
+
+.sim-apanel-photo-img svg,
+.sim-apanel-photo-img span {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sim-apanel-photo-title {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  line-height: var(--mds-type-title-card-line, 1.625rem);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-photo-note {
+  margin: 2px 0 0;
+  font-size: var(--mds-type-label-size, 0.875rem);
+  line-height: var(--mds-type-label-line, 1.25rem);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-photo-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-apanel-photo-ic {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.sim-apanel-row-danger .sim-apanel-photo-ic {
+  color: var(--mds-color-status-problem-fg, #B3261E);
+}
+
+/* ── K05/K06: القيم والشعار والصفوف ──────────────────────────── */
+/* القيمة القابلة للتعديل بلون brand-text (#0B6A75) — النموذج K05. */
+.sim-ppage-value-editable {
+  color: var(--mds-color-brand-text, #0B6A75);
+}
+
+/* القيمة الثابتة (البريد والسطر ضمن حساب Google) ثانوية. */
+.sim-ppage-value-fixed {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+/* أفاتار K05: 56 برسم الشخص وشارّة الكاميرا (كأن الحساب في K01). */
+.sim-ppage-avatar--photo {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* شعار Google في دائرة 36 بحدود (النموذج K06). */
+.sim-apanel-google {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--mds-radius-full);
+  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+  background: var(--mds-color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-apanel-google img {
+  inline-size: 20px;
+  block-size: 20px;
+  display: block;
+}
+
+/* «مرتبط» بلون status-done-fg (#0E7550) بوزن 600 — النموذج K06. */
+.sim-ppage-linked {
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+  color: var(--mds-color-status-done-fg, #0E7550);
+}
+
+/* أيقونات صفوف K06: 24 بلون secondary، والحذف بأحمر الخطأ عبر
+   صفه (sim-apanel-row-danger يلوّن نصه والأيقونة ضمنه). */
+.sim-ppage-row-ic {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+.sim-apanel-row-danger .sim-ppage-row-ic {
+  color: var(--mds-color-status-problem-fg, #B3261E);
+}
+
+/* ── K07/K08 ─────────────────────────────────────────────────── */
+/* أنشئ مشروعاً جديداً: plus بلون brand-selected-fg (#0B6A75). */
+.sim-ppage-plus {
+  color: var(--mds-color-brand-text, #0B6A75);
+}
+
+/* أسهم صفوف الأعمال: caret-left 20 ثانوي (النموذج K07). */
+.sim-ppage-caret {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+/* رسمتا الأعمال داخل مربع 44: تحتفظ بنسبها كما في النموذج. */
+.sim-apanel-row-square > span:not(.sim-apanel-row-square-art) {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* رسمتا الأعمال داخل مربع 44: بعرض المربع بلا فيض يغطي النص
+   (كانت تغطي أوله — gap سالب بالقياس). */
+.sim-apanel-row-square > span svg {
+  /* مهم: رسومات StartArt تحمل سمات inline (width 52 وoverflow
+     visible) — فالقاعدة تهيمن عليهما ليعمل احتواء viewBox داخل
+     المربع: الرسمة كاملة بلا قص ولا تشويه (عيب المنسق 1-1). */
+  inline-size: 44px !important;
+  block-size: 44px !important;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  overflow: hidden !important;
+}
+
+/* K08: الصورة الكبيرة 112 radius-xl وسط البطاقة والكاميرا شارتها. */
+.sim-ppage-card--center {
+  flex-direction: column;
+  align-items: center;
+  padding: var(--mds-space-24) var(--mds-space-16) var(--mds-space-16);
+}
+
+.sim-ppage-photo-lg {
+  position: relative;
+  flex: none;
+  inline-size: 112px;
+  block-size: 112px;
+  border-radius: var(--mds-radius-xl, 24px);
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-ppage-photo-lg .sim-apanel-row-square-art {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ── K10: شعار مايكرو الكامل في بطاقة ────────────────────────── */
+.sim-ppage-card--logo {
+  flex-direction: column;
+  align-items: center;
+  padding: 28px var(--mds-space-16) 24px;
+}
+
+/* لوغو 120×28 كما في النموذج (img-02.svg بموضعه الأصلي -12/-9
+   على 144×45 داخل قناع). */
+.sim-ppage-logo {
+  inline-size: 120px;
+  block-size: 28px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+
+.sim-ppage-logo svg {
+  position: absolute;
+  inset-inline-start: -12px;
+  top: -9px;
+  inline-size: 144px;
+  block-size: 45px;
+  display: block;
+}
+
+/* أفاتار حرف (السائق والمورد والمراجع — بلا صورة، K11/K12). */
+.sim-apanel-avatar-letter {
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  color: var(--mds-color-surface);
+}
+
+/* بطاقة «بدّل الحساب / سجّل الخروج» تفصل عن بطاقة «إعدادات
+   التطبيق» بفجوة 20 كما في النموذج (كانتا ملتصقتين). */
+.sim-apanel-card--last {
+  margin-top: var(--mds-space-20);
+}
+
+/* طبقة داخل القائمة (المساعدة ونزّل مايكرو — الثالث): تملأ اللوحة
+   فوق محتواها وتحمل التمرير بنفسها، وفوق القشرة وتحت الأوراق. */
+.sim-apanel-layer {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--mds-layer-sheet, 40) + 1);
+  background: var(--mds-color-canvas);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── الجزء 2: القائمة تعمل فعلاً ──
+   تحرير الاسم (K08): الحقل والفعلان في بطاقة. */
+.sim-ppage-name-edit {
+  padding: var(--mds-space-12) var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.sim-ppage-name-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-16);
+}
+
+.sim-ppage-textbtn--primary {
+  color: var(--mds-color-brand-anchor);
+  font-weight: 600;
+}
+
+/* أزرار ورقة الصورة وتأكيدات الحساب. */
+.sim-apanel-photo-actions,
+.sim-apanel-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-12) var(--mds-space-16);
+}
+
+.sim-apanel-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-8) 0;
+}
+
+.sim-apanel-confirm-title {
+  font-size: var(--mds-type-title-size, 1rem);
+  font-weight: 600;
+  color: var(--mds-color-text-primary);
+  margin: 0 var(--mds-space-16);
+}
+
+.sim-apanel-confirm-note {
+  font-size: var(--mds-type-caption-size, 0.8125rem);
+  line-height: var(--mds-type-caption-line, 1.25rem);
+  color: var(--mds-color-text-secondary);
+  margin: 0 var(--mds-space-16);
+}
+
+/* أوراق الجسم (ورقة صورة المشروع K04 وتأكيدات الحساب) فوق الطبقات
+   الداخلية (sim-ppage z 41): الطبقة تبقى خلفها والورقة تُرى وتُلمس. */
+body .mds-sheet {
+  z-index: var(--mds-layer-sheet-2, 60) !important;
+}

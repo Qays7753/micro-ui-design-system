@@ -13,12 +13,53 @@ import {
   MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PriceTierBuilder, PriceTierTable,
   ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
   SelectedIcon, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, UsedIcon,
+  CATEGORY_ART,
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const FLOUR = 'https://picsum.photos/seed/flour/288/216';
 const SATIN = 'https://picsum.photos/seed/satin/288/216';
+/* MARKET 2.0 §1.4.1 (القرار 91): عينات مربعات الأقسام المرسومة — الرسمة
+ * من CATEGORY_ART كما هي (الأسماء المختصرة عينات المختبر من جدول 3.7،
+ * حتى 12 حرفاً — سطر واحد داخل المربع على 390 و360 و320، وإثباتها
+ * في اختبار QuickActions نفسه). الرئيسية: أقسام الإدارة السبعة +
+ * «كل الأقسام»؛ و«كل الأقسام»: 15 مواد ومعدات ثم 5 خدمات وغيرها. */
+const artItem = (key: string, label: string) => ({ value: key, label, art: CATEGORY_ART[key] });
+const CATEGORY_ART_HOME = [
+  artItem('01-packaging', 'التغليف'),
+  artItem('02-food', 'مواد غذائية'),
+  artItem('11-restaurant', 'المطاعم'),
+  artItem('10-tools', 'العدد'),
+  artItem('08-cleaning', 'التنظيف'),
+  artItem('16-maintenance', 'الصيانة'),
+  artItem('12-industrial', 'معدات صناعية'),
+  artItem('all', 'كل الأقسام'),
+];
+const CATEGORY_ART_MATERIALS = [
+  artItem('01-packaging', 'التغليف'),
+  artItem('02-food', 'مواد غذائية'),
+  artItem('03-produce', 'خضار وفواكه'),
+  artItem('04-fabric', 'الأقمشة'),
+  artItem('05-wood', 'الأخشاب'),
+  artItem('06-building', 'البناء'),
+  artItem('07-printing', 'الطباعة'),
+  artItem('08-cleaning', 'التنظيف'),
+  artItem('09-beauty', 'التجميل'),
+  artItem('10-tools', 'العدد'),
+  artItem('11-restaurant', 'المطاعم'),
+  artItem('12-industrial', 'معدات صناعية'),
+  artItem('13-shop-fitting', 'المتاجر'),
+  artItem('14-salon-clinic', 'صالون وعيادة'),
+  artItem('15-devices', 'الأجهزة'),
+];
+const CATEGORY_ART_SERVICES = [
+  artItem('16-maintenance', 'الصيانة'),
+  artItem('17-transport', 'النقل'),
+  artItem('18-contracting', 'المقاولات'),
+  artItem('19-business', 'خدمات أعمال'),
+  artItem('20-other', 'أخرى'),
+];
 const TIERS = [
   { value: 't1', from: 1, to: 10, price: 2.5 },
   { value: 't2', from: 11, to: 50, price: 2.25 },
@@ -103,11 +144,9 @@ function MarketCardGarden() {
           <ListingCard
             label="كراتين شحن مضلعة 40×30 سم"
             image={BOX}
-            aspect="square"
+            aspect="4:3"
             price={{ prefix: 'من', amount: 12.5, unit: 'الكرتونة' }}
-            lines={['أقل طلب: 10 كراتين', 'خلدا، عمان']}
-            postedAt="منذ 3 ساعات"
-            delivers
+            lines={['خلدا، عمان']}
             verified
             tag={{ label: 'جديد', fullLabel: 'إعلان جديد' }}
             saved={saved}
@@ -117,10 +156,9 @@ function MarketCardGarden() {
           <ListingCard
             label="خيط بوليستر 5000 م"
             image={BOX}
-            aspect="square"
+            aspect="4:3"
             price={{ byRequest: true }}
             lines={['عمان']}
-            postedAt="منذ يوم"
             stale
             notice={{ label: 'تغيّر السعر', tone: 'waiting' }}
             onPress={() => { setSavePresses((n) => n + 1); }}
@@ -300,6 +338,41 @@ function CategoriesGridGarden() {
           onPress={(v) => setPicked((p) => [...p, v])}
         />
       </div>
+      {/* MARKET 2.0 §1.4 (26/12/2026، القرار 91 «النسخ أولاً"): مربعات
+          الأقسام المرسومة — الرسومات من CATEGORY_ART كما نُقلت من
+          micro-r3-2/3-market/category-art بلا إعادة رسم، والأسماء
+          المختصرة عينات المختبر (جدول 3.7، حتى 12 حرفاً — سطر واحد
+          داخل المربع على 390 و360 و320). الرئيسية 4×2 (سبعة أقسام
+          الإدارة + «كل الأقسام»)، و«كل الأقسام» ثلاثة في الصف: 15
+          «مواد ومعدات» ثم 5 «خدمات وغيرها». */}
+      <div className="lab-row lab-row--full"><span className="lab-label">الأقسام المرسومة — الرئيسية 4×2 (§1.4)</span>
+        <QuickActions
+          items={CATEGORY_ART_HOME}
+          layout="grid"
+          art="home"
+          rows={2}
+          label="أقسام السوق"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — مواد ومعدات، 3 في الصف (§1.4)</span>
+        <QuickActions
+          items={CATEGORY_ART_MATERIALS}
+          layout="grid"
+          art="catalog"
+          label="مواد ومعدات"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — خدمات وغيرها (§1.4)</span>
+        <QuickActions
+          items={CATEGORY_ART_SERVICES}
+          layout="grid"
+          art="catalog"
+          label="خدمات وغيرها"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
       <div className="lab-row lab-row--full" role="status">
         <span className="lab-label">{picked.length > 0 ? `${t('state.opened')} ${picked[picked.length - 1]} (${picked.length})` : t('state.empty')}</span>
       </div>
@@ -447,7 +520,7 @@ function M09Detail() {
             <h2 className="mds-section-title mds-type-title-section lab-m09-title">{NAME}</h2>
             <p className="mds-type-caption lab-m09-caption">الإعلان 20931 · منذ 3 ساعات · شوهد 320 مرة</p>
             <Surface className="lab-m09-price">
-              <Money value={12.5} mode="detailed" size="lg" />
+              <Money value={12.5} size="lg" />
               <span className="mds-type-body lab-m09-unit">/ كرتونة</span>
               <div className="lab-m09-calc">
                 <QuantityStepper
@@ -458,7 +531,7 @@ function M09Detail() {
                   onChange={setQty}
                 />
                 <p className="mds-type-body-strong">
-                  {t('market.estimate')} <Money value={estimate} mode="detailed" />
+                  {t('market.estimate')} <Money value={estimate} />
                 </p>
                 <p className="mds-type-caption lab-m09-caption">{t('market.nonBinding')}</p>
               </div>

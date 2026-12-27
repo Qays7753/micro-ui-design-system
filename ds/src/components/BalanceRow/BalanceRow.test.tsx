@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { ageWords, BalanceRow } from './BalanceRow';
 
 /** A press = pointerdown+up (use-press) and click (onClick buttons). */
@@ -192,5 +193,22 @@ describe('BalanceRow القرار 85 (MICRO-MONEY-3.0 §2.3)', () => {
     const { container } = render(<BalanceRow label="سلمى" amount={45} direction="in" layout="sentence" />);
     expect(container.querySelector('.mds-balance-row--with-circle')).toBeNull();
     expect(container.querySelector('.mds-money--in')).toBeNull();
+  });
+
+  it('§6 (البند 192): hidden amounts — the debt circle rests gray, its shape intact', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <BalanceRow label="سلمى الحوراني" amount={45} direction="in" caption="مصنعية" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-balance-row--amounts-hidden')).not.toBeNull();
+    // the direction class stays — the filled/hollow shape still reads
+    expect(container.querySelector('.mds-balance-row--in')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'BalanceRow.css'), 'utf8');
+    const inIdx = css.indexOf('.mds-balance-row--in .mds-balance-row-circle');
+    const hiddenIdx = css.indexOf('.mds-balance-row--amounts-hidden .mds-balance-row-circle');
+    expect(inIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(inIdx);
+    expect(css).toMatch(/\.mds-balance-row--amounts-hidden \.mds-balance-row-circle\s*\{[^}]*--mds-color-text-secondary/s);
   });
 });

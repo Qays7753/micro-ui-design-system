@@ -1,19 +1,36 @@
 /**
  * VoiceInput.types.ts — props of the voice input (BATCH2-SPECS §1.12 +
- * ADDENDUM §2.13, 23.18).
+ * ADDENDUM §2.13, and the 0.20.0 ask rework: MICRO-ASK-CHAT-1.0 §3.2 and
+ * MICRO-ASK-VOICE-1.0 — the owner decisions 84/86, 22-23/12/2026).
  *
- * INSIDE AskPanel and the AskButton long-press ONLY — never in forms.
- * The value is the transcript; the review TextArea carries it after the
- * recording (no auto-send, criterion 1).
+ * INSIDE AskPanel and the logo's long press ONLY — never in forms. The
+ * library is SHAPE ONLY (VOICE §7): no microphone, no network, no
+ * storage — the speech text arrives from the host and every transition
+ * reports back.
  */
 import type { HTMLAttributes, Ref } from 'react';
 
+/** The three reports of VOICE §7 («تقارير: بدأ، انتهى، أُلغي») riding the
+ *  existing recording flag: `started` at the capture (step 4 — the wave
+ *  begins, never before), `ended` at ✓ and the minute's own stop, and
+ *  `cancelled` at «ألغِ» and a host stop. The boolean alone stays the
+ *  whole contract for the existing hosts (the reason is optional). */
+export type VoiceInputReportReason = 'started' | 'ended' | 'cancelled';
+
 export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'children'> {
-  /** The transcript; undefined = nothing recorded yet. */
+  /** The text that sits in the field BEFORE the recording (the review
+   *  text in the bar presentation; the host's field text in the inline
+   *  one). On ✓ the component EMITS the composed text — the field's
+   *  text + a space + the transcript, or the transcript alone when the
+   *  field is empty (VOICE §4 case 3: «الكلام يُضاف بعده بمسافة. لا
+   *  يمسحه») — through onChange; the host writes it back for review.
+   *  «ألغِ» never touches it (§3: «لا يحذف … نصاً كان مكتوباً»). */
   value?: string;
   /** idle · loading — the loading rides the Ask flow's own states. */
   state?: 'idle' | 'loading';
-  /** Reports the growing transcript while recording and after. */
+  /** Reports the composed review text: while recording the host lands
+   *  the transcript through `transcript`, and on ✓ the composed text
+   *  rides this channel (review only — never sent, criterion 1). */
   onChange?: (value: string) => void;
   /** Disables the mic and the field (23.2). */
   disabled?: boolean;
@@ -22,6 +39,44 @@ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
   /** The browser has no speech recognition: the mic button never
    *  renders (§1.12-4). */
   supported?: boolean;
+  /** Decision 74(هـ): the ask panel's inline presentation — the
+   *  recording visual renders as a FLAT cluster the host seats in its
+   *  field's own place (AskPanel swaps the placeholder for it), with
+   *  NO bar floor of its own — the host's box is the surface. The
+   *  default bar keeps the standalone size.field bar (§1.12) and its
+   *  own review row; inline seats the review in the HOST's field. */
+  presentation?: 'bar' | 'inline';
+  /** Decision 86 (§3 step 2): the host asks the recording to START
+   *  WITHOUT A PRESS — the logo's long press opens the conversation
+   *  and the recording begins on its own. The false→true edge arms the
+   *  cluster; until the host reports `capture` the cluster shows the
+   *  ARMING state: «ألغِ» and «لحظة…», NO wave, NO clock, NO ✓ (rule 4:
+   *  the wave must not appear before the microphone truly picks up, or
+   *  the user's first words are lost — ص3). A true→false edge while a
+   *  session runs is a HOST STOP: the cluster ends and the report says
+   *  `cancelled` (the interrupted-call cases 16/17 stop exactly so). */
+  recording?: boolean;
+  /** Decision 86 (§3 step 4): the host reports the microphone actually
+   *  CAPTURES — the wave, «يسجّل», the clock from 0:00 and ✓ begin,
+   *  «بدأ التسجيل» is announced politely (VOICE §6: at step 4, never
+   *  before) and the focus lands on ✓. The internal mic-press path
+   *  captures immediately (today's behaviour — no new option, no
+   *  change). */
+  capture?: boolean;
+  /** The host-fed live speech text (the app owns the microphone and
+   *  the speech service — the library is shape only). It rides the
+   *  live-word slot while recording; on ✓ the composed text is emitted
+   *  through onChange for review and NEVER sent. A non-empty transcript
+   *  also cancels the 10-second silence guard (case 14: a stray press
+   *  never leaves the microphone open). */
+  transcript?: string;
+  /** Decision 74(هـ) + VOICE §7: reports the recording's visual state
+   *  and the three reports — `true` the moment the cluster takes the
+   *  field's place (arming or live; the host hides its placeholder and
+   *  the suggestions), then the reason at each transition: `started`
+   *  at the capture, `ended` at ✓ and the minute, `cancelled` at
+   *  «ألغِ» and a host stop. An idle mount reports false harmlessly. */
+  onRecordingChange?: (recording: boolean, reason?: VoiceInputReportReason) => void;
   /** React 19 ref-as-prop on the root. */
   ref?: Ref<HTMLDivElement>;
   /** Standard pass-throughs. */

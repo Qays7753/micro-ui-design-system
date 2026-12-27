@@ -139,7 +139,27 @@ export function AgendaList({
         onScroll={onScroll}
       >
       {days.map((day) => (
-        <div className="mds-agenda-list-group" key={day.label} data-agenda-date={day.label}>
+        <div className="mds-agenda-list-group" key={day.label} data-agenda-date={day.date ?? day.label}>
+          {/* نموذج 6-orders (O02، قائمة الطلبات): حين يمرر التطبيق
+              العدد بصيغة صريحة (كلمات عربية) نحن في نمط عنوان المجموعة
+              نفسه — 48 ارتفاعاً و18/600، و«اليوم» بلونه ونقطته، والعدد
+              الكلامي بجانبه بلا فاصلة. دونها (التوصيل والسائقون) يبقى
+              العنوان القائم حرفياً. */}
+          {day.count !== undefined ? (
+            <h4 className="mds-agenda-list-heading mds-agenda-list-heading--day">
+              {day.today ? <i className="mds-agenda-list-heading-dot" aria-hidden="true" /> : null}
+              <span>
+                {day.today ? (
+                  <span className="mds-agenda-list-hl">{day.label}</span>
+                ) : (
+                  IsolatedText({ text: day.label })
+                )}
+                {day.count ? (
+                  <span className="mds-agenda-list-count mds-type-caption">{day.count}</span>
+                ) : null}
+              </span>
+            </h4>
+          ) : (
           <h4 className="mds-agenda-list-heading">
             {/* R3 (check 21): the pinned heading («اليوم · 06/12/2026») —
                 the date isolated, the word outside. The count rides INSIDE
@@ -171,13 +191,23 @@ export function AgendaList({
               </span>
             </span>
           </h4>
+          )}
           <Surface>
             {day.rows.map((row) => (
+              /* المطابقة مع الصورة/أ6: الوقت في نهاية السطر الأول بنفس
+                 صيغة ووزن صفوف التقويم — caption ثانوي لا قيمة مالية
+                 (16/600 كان يقلب «ص 10:00» بعزل ltr على السطر كله
+                 ويثقله) — وR3 يفصل أرقام الوقت في عزلها والصاد/الميم
+                 خارجَيه، والشارة تحتها في سطر النهاية الثاني؛
+                 layout="share" يبقي وقت السطر الأول فوق النص دائماً
+                 (الوصف الطويل كان يُنزله سطراً — طلب 1192). */
               <ObjectRow
                 key={`${row.label}-${row.time}`}
                 label={row.label}
+                labelEnd={row.labelEnd}
                 caption={row.caption}
-                value={<bdi dir="ltr">{row.time}</bdi>}
+                value={row.time ? <span className="mds-agenda-list-time">{IsolatedText({ text: row.time })}</span> : undefined}
+                layout="share"
                 trailing={row.badge ?? (row.tone ? <StatusBadge tone={row.tone} /> : undefined)}
                 onPress={row.onPress}
                 leading={mark === false ? false : row.label}

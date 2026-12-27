@@ -34,6 +34,7 @@ import './ReviewCard.css';
 
 export function ReviewCard({
   label,
+  labelEnd,
   caption,
   amount,
   choices,
@@ -52,6 +53,9 @@ export function ReviewCard({
   const { pressProps } = usePress({});
   const collapsed = value !== null;
   const sending = saveState === 'sending';
+  /* البندان 215/216: قارئ الشاشة يسمع العنوان كاملاً مرة واحدة —
+     الاسم وذيله («× 600») معاً في مسمى المجموعة (عقد labelEnd). */
+  const fullLabel = labelEnd ? [label, labelEnd].filter(Boolean).join(' ') : label;
   // ح39 (A10, القرار 43): the fold is IN PLACE — the surface clips through
   // the measured inset (its radius rides the round); choosing fades the open
   // blocks, closes the clip, and lands the collapsed row in the clip's last
@@ -77,7 +81,7 @@ export function ReviewCard({
         style={clipStyle}
         className="mds-surface mds-review-card-surface"
         role="group"
-        aria-label={label}
+        aria-label={fullLabel}
       >
         {collapsed && !holding ? (
           <div
@@ -86,23 +90,42 @@ export function ReviewCard({
               onReopen ? 'mds-review-card-collapsed--pressable' : '',
             ].join(' ')}
             role={onReopen ? 'button' : undefined}
-            aria-label={[label, resultLabel].filter(Boolean).join(t('sr.listSeparator'))}
+            aria-label={[fullLabel, resultLabel].filter(Boolean).join(t('sr.listSeparator'))}
             aria-disabled={!onReopen || undefined}
             {...(onReopen ? pressProps : {})}
             onClick={onReopen}
           >
-            <span className="mds-review-card-collapsed-label">{label}</span>
+            {labelEnd ? (
+              <span className="mds-review-card-collapsed-label mds-review-card-collapsed-label--with-end">
+                <span className="mds-review-card-title-main">{label}</span>
+                <span className="mds-review-card-title-end">{labelEnd}</span>
+              </span>
+            ) : (
+              <span className="mds-review-card-collapsed-label">{label}</span>
+            )}
             <span className="mds-review-card-collapsed-result">{resultLabel}</span>
             <span className="mds-visually-hidden" aria-live="polite">
-              {[label, resultLabel].filter(Boolean).join(t('sr.listSeparator'))}
+              {[fullLabel, resultLabel].filter(Boolean).join(t('sr.listSeparator'))}
             </span>
           </div>
         ) : showOpen ? (
           <>
             <div className="mds-review-card-header" data-ds-expand-content="">
-              <span className="mds-review-card-title">{label}</span>
+              {labelEnd ? (
+                /* البندان 215/216: الاسم وحده يُقص بـ«…» بعد سطرين، والكمية
+                 * («× 600») تبقى ظاهرة في نهاية العنوان — عقد labelEnd. */
+                <span className="mds-review-card-title mds-review-card-title--with-end">
+                  <span className="mds-review-card-title-main">{label}</span>
+                  <span className="mds-review-card-title-end">{labelEnd}</span>
+                </span>
+              ) : (
+                <span className="mds-review-card-title">{label}</span>
+              )}
               {amount ? (
-                <Money value={amount.value} className="mds-review-card-amount" />
+                /* البند 191: the meaning's color passes to Money — لك green
+                   (in) and عليك / payment schedules petrol (out); omitted
+                   keeps the ordinary number (the orders' price, §2.5). */
+                <Money value={amount.value} direction={amount.direction} className="mds-review-card-amount" />
               ) : null}
             </div>
             {caption ? (

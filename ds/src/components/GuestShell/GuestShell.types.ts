@@ -17,6 +17,10 @@ export interface GuestShellProps extends HTMLAttributes<HTMLDivElement> {
    *  listing cards with LockedDetails in place of the price). It
    *  scrolls INSIDE the shell under the top bar. */
   children?: ReactNode;
+  /** MICRO-R6 §4: the ref on the bar's static MicroLogo root — the
+   *  app's aim for the visitor's opening target (the bar carries no
+   *  Ask button — decision 35). */
+  markRef?: Ref<HTMLSpanElement>;
   /** React 19 ref-as-prop on the shell root. */
   ref?: Ref<HTMLDivElement>;
   /** Standard pass-throughs. */

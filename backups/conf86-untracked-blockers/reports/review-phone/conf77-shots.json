@@ -1,0 +1,22 @@
+{
+ "chromium-f100": {
+  "md5": "de84e9b056dcc1d6b6637a74a13bf681",
+  "font": 16,
+  "h1": true
+ },
+ "chromium-f200": {
+  "md5": "449ed2dbd5d82693e9fa1f2eb6139746",
+  "font": 32,
+  "h1": true
+ },
+ "webkit-f100": {
+  "md5": "6e1608ae76d7b12a90b6271df8573a91",
+  "font": 16,
+  "h1": true
+ },
+ "webkit-f200": {
+  "md5": "fb23c1403103e80a807614f47f8500c7",
+  "font": 32,
+  "h1": true
+ }
+}

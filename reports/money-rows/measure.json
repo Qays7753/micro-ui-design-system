@@ -1,0 +1,1717 @@
+{
+ "widths": [
+  320,
+  360
+ ],
+ "cases": [
+  {
+   "case": "المالية-هذا-الأسبوع@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "لك-وعليك-finance-for-you@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "لك-وعليك-finance-against-you@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "المالية-قسم-الحركات@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "شاشة-الحركات@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توزيعة عصارية — قطعة واحدة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "صيانة خلاطة الكونكريت وتغيير الشفرات",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توصيل زريعة وتربة من المشتل",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء تشرين الثاني",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تشرين الأول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — أيلول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مصاريف المدارس",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيلول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مساعدة أهل البيت",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آب 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلانات تموز — لوحات الطريق",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تموز 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — حزيران",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع حزيران 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "خلاطة كونكريت جديدة — القسط الأول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "غاز — تشغيل كثيف لصهر الشمع",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع نيسان 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "قوالب كونكريت جديدة ومجرفة تعبئة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — آذار",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آذار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلان المشروع على صفحة الحي",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع شباط 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — كانون الثاني",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الثاني 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إيجار المخزن — كانون الأول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الأول 2025",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — درج الكاش قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — الحساب قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "تفاصيل-الحركة-أطول-ملاحظة@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توزيعة عصارية — قطعة واحدة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "صيانة خلاطة الكونكريت وتغيير الشفرات",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توصيل زريعة وتربة من المشتل",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء تشرين الثاني",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تشرين الأول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — أيلول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مصاريف المدارس",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيلول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مساعدة أهل البيت",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آب 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلانات تموز — لوحات الطريق",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تموز 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — حزيران",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع حزيران 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "خلاطة كونكريت جديدة — القسط الأول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "غاز — تشغيل كثيف لصهر الشمع",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع نيسان 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "قوالب كونكريت جديدة ومجرفة تعبئة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — آذار",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آذار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلان المشروع على صفحة الحي",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع شباط 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — كانون الثاني",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الثاني 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إيجار المخزن — كانون الأول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الأول 2025",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — درج الكاش قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — الحساب قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "ورقة-دين-لك-وعليك@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "شاشة-الصناديق@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": []
+   }
+  },
+  {
+   "case": "ورقة-صندوق@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": []
+   }
+  },
+  {
+   "case": "راجع-فلوسك-بأسوأ-البيانات@320",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "توزيعة كونكريت مخصصة — شكل الزبون",
+      "lines": 2,
+      "clamp": "2",
+      "h": 52,
+      "where": "span.mds-review-card-title-main"
+     }
+    ]
+   }
+  },
+  {
+   "case": "المالية-هذا-الأسبوع@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "لك-وعليك-finance-for-you@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "لك-وعليك-finance-against-you@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "المالية-قسم-الحركات@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "شاشة-الحركات@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توزيعة عصارية — قطعة واحدة",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "صيانة خلاطة الكونكريت وتغيير الشفرات",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توصيل زريعة وتربة من المشتل",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء تشرين الثاني",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تشرين الأول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — أيلول",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مصاريف المدارس",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيلول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مساعدة أهل البيت",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آب 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلانات تموز — لوحات الطريق",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تموز 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — حزيران",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع حزيران 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "خلاطة كونكريت جديدة — القسط الأول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "غاز — تشغيل كثيف لصهر الشمع",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع نيسان 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "قوالب كونكريت جديدة ومجرفة تعبئة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — آذار",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آذار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلان المشروع على صفحة الحي",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع شباط 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — كانون الثاني",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الثاني 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إيجار المخزن — كانون الأول",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الأول 2025",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — درج الكاش قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — الحساب قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "تفاصيل-الحركة-أطول-ملاحظة@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توزيعة عصارية — قطعة واحدة",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "صيانة خلاطة الكونكريت وتغيير الشفرات",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "توصيل زريعة وتربة من المشتل",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء تشرين الثاني",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تشرين الأول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — أيلول",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مصاريف المدارس",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيلول 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "سحب شخصي — مساعدة أهل البيت",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آب 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلانات تموز — لوحات الطريق",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع تموز 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — حزيران",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع حزيران 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "خلاطة كونكريت جديدة — القسط الأول",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع أيار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "غاز — تشغيل كثيف لصهر الشمع",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع نيسان 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "قوالب كونكريت جديدة ومجرفة تعبئة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — آذار",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع آذار 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "مؤسسة الغلاف — علب وأكياس وشرائط",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إعلان المشروع على صفحة الحي",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع شباط 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "فاتورة كهرباء ومياه — كانون الثاني",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الثاني 2026",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "إيجار المخزن — كانون الأول",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "تسليم — إيراد · توزيعات وشموع كانون الأول 2025",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — درج الكاش قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "الرصيد الافتتاحي — الحساب قبل استخدام النظام",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "ورقة-دين-لك-وعليك@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "رول طباعة UV DTF — تجربة",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "معمل النور للشمع الخام والفتائل والعطور",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "أبو محمد (محل النور للهدايا)",
+      "lines": 1,
+      "clamp": "2",
+      "h": 24,
+      "where": "span.mds-balance-row-name.mds-type-body-strong"
+     },
+     {
+      "text": "مواصلات — توصيل طلبات للزرقاء",
+      "lines": 2,
+      "clamp": "2",
+      "h": 48,
+      "where": "span.mds-object-row-title.mds-type-body-strong"
+     }
+    ]
+   }
+  },
+  {
+   "case": "شاشة-الصناديق@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": []
+   }
+  },
+  {
+   "case": "ورقة-صندوق@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": []
+   }
+  },
+  {
+   "case": "راجع-فلوسك-بأسوأ-البيانات@360",
+   "audit": {
+    "clippedNumbers": [],
+    "oneLineTitles": [],
+    "overflows": [],
+    "titles": [
+     {
+      "text": "توزيعة كونكريت مخصصة — شكل الزبون",
+      "lines": 2,
+      "clamp": "2",
+      "h": 52,
+      "where": "span.mds-review-card-title-main"
+     }
+    ]
+   }
+  }
+ ],
+ "defects": []
+}

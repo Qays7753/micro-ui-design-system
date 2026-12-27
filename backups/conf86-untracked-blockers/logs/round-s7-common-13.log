@@ -1,0 +1,9 @@
+=== common-A notificationsSetup / chromium 15:24:54 ===
+A chromium exit=0
+=== common-A notificationsSetup / webkit 15:26:04 ===
+A webkit exit=0
+=== common-B main-bar first tabs / chromium 15:26:57 ===
+B chromium exit=1
+=== common-B main-bar first tabs / webkit 15:27:56 ===
+B webkit exit=1
+=== S7 COMMON 13 ROUND DONE 15:28:57 ===

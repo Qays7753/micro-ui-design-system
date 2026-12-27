@@ -1,0 +1,216 @@
+/*
+ * SidePanel.css — ACCOUNT-PANEL-1.0 §ج + ب2. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The root overlay: fixed, full inset. #37 (the repair round): the root
+   now carries an EXPLICIT layer — the old «NO z-index of its own — the
+   scrim and the panel carry their layer tokens directly (ب2)» plan
+   relied on the children's z-index (30/40) escaping to the page's own
+   stacking order, but a fixed element gets an IMPLICIT stacking context
+   in both engines (the composited-layer promotion), so the children's
+   tokens were trapped at the root's auto level — under every positive
+   z-index on the page (the context bar's layer.bars 20 swallowed the
+   panel's head: the close button sat under the «اسأل» tile and the
+   whole header clipped behind the bar). The Sheet's own precedent is
+   the fix: the ROOT owns layer.sheet 40; the children keep their
+   relative order (scrim 30 under panel 40) inside it, and a sheet-2
+   (60) opened from the panel still out-stacks it as a page sibling. */
+.mds-side-panel {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet);
+}
+
+
+/* The scrim: the same `scrim` color the sheet rides, dimming WITH the
+   panel's entrance and exit (ب2 + the motion table: معاً). The newborn
+   settle window and the ghost guard live in the component. */
+.mds-side-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--mds-layer-scrim);
+  background-color: var(--mds-color-scrim);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The panel: from the inline-START edge (the entry's own side — the
+   right in RTL). The width formula keeps a visible scrim strip wider
+   than size.touch-min on every phone (the gap token's own reason), and
+   the max-width token caps the panel before it becomes a page on big
+   phones and tablets. The content-facing (inline-END) corner pair takes
+   radius.xl; the edge pair stays flat. Canvas floor, white surfaces
+   inside — the Sheet anatomy (ب2). The panel itself is the ONE scroll
+   area: the header rides WITH the content, and the scroll is contained
+   (overscroll-behavior). The safe areas ride INSIDE the sheet padding
+   on every side (ب2's safe-edge contract). */
+.mds-side-panel-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--mds-layer-sheet);
+  /* The width formula and the paddings share ONE box (the safe areas +
+     the sheet padding ride INSIDE the formula's width — ب2), so the box
+     is border-box explicitly: the library has no global reset and
+     engines without an inherited border-box (WebKit) would otherwise
+     grow the panel past the formula by its own paddings. */
+  box-sizing: border-box;
+  width: calc(100% - var(--mds-size-side-panel-gap));
+  max-width: var(--mds-size-side-panel-max-width);
+  background-color: var(--mds-color-canvas);
+  border-start-end-radius: var(--mds-radius-xl);
+  border-end-end-radius: var(--mds-radius-xl);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  box-shadow: var(--mds-elevation-float);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block-start: calc(env(safe-area-inset-top) + var(--mds-layout-sheet-padding));
+  padding-block-end: calc(env(safe-area-inset-bottom) + var(--mds-layout-sheet-padding));
+  padding-inline: var(--mds-layout-sheet-padding);
+  /* The vertical pan stays native (the whole panel is the scroller);
+     the horizontal gesture belongs to the drag-to-close (h07). */
+  touch-action: pan-y;
+  /* The resting hide: fully past the start edge. Physical +X in RTL; the
+     logical mirror below flips it for an LTR page. */
+  transform: translateX(100%);
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+[dir='ltr'] .mds-side-panel-panel {
+  transform: translateX(-100%);
+}
+
+/* The entrance (h05 on the horizontal axis): the panel slides home and
+   the scrim fades in WITH it — the library's emphasized (360) family
+   motion carries both. */
+.mds-side-panel--open .mds-side-panel-panel {
+  transform: translateX(0);
+  /* A8/F5.6: both open transitions ride duration.lg (the panel's entrance
+     was emphasized 360, the scrim's opacity was standard 240 — the ladder
+     unifies the pair on lg). */
+  transition: transform var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+.mds-side-panel--open .mds-side-panel-scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+/* The exit (h06): the panel slides back past the start edge and the
+   scrim fades with it — the Sheet family's own exit numbers. The
+   component writes the exit target inline (from wherever a drag left
+   the panel); the class supplies the exit transition. */
+.mds-side-panel--closing .mds-side-panel-panel {
+  transform: translateX(100%);
+  /* A8/F5.6 (ح06): panels close on exit.lg with the exit curve. */
+  transition: transform var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+[dir='ltr'] .mds-side-panel--closing .mds-side-panel-panel {
+  transform: translateX(-100%);
+}
+
+.mds-side-panel--closing .mds-side-panel-scrim {
+  visibility: visible;
+  opacity: 0;
+  transition: opacity var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+/* The drag (h07): 1:1 with the finger, interruptible — no transition
+   while the finger is down. The release's return springs with the
+   `standard` motion (h07's return rule, the Sheet family's own). */
+.mds-side-panel--dragging .mds-side-panel-panel {
+  transition: none;
+}
+
+.mds-side-panel--returning .mds-side-panel-panel {
+  transform: translateX(0);
+  /* A8/F5.6: the release's return spring — a mid-distance transition on
+     the md step (was standard 240). */
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+}
+
+/* Reduced motion (h05/h06's rows): the panel stays in place and the
+   whole thing becomes an opacity fade over the fade token — the
+   library's sanctioned reduced fade (BRIEF 23.14). The drag still
+   follows the finger (an inline transform), and its completion is the
+   same fade. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-side-panel-panel {
+    transform: none;
+    opacity: 0;
+  }
+
+  [dir='ltr'] .mds-side-panel-panel {
+    transform: none;
+  }
+
+  .mds-side-panel--open .mds-side-panel-panel {
+    opacity: 1;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--open .mds-side-panel-scrim {
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--closing .mds-side-panel-panel,
+  .mds-side-panel--returning .mds-side-panel-panel {
+    opacity: 0;
+    transform: none;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--closing .mds-side-panel-scrim {
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--dragging .mds-side-panel-panel {
+    transition: none;
+  }
+}
+
+/* ج7 (MAIN-SCREENS-1.1 §5.3, the السائق column): under the driver density
+   (the driver interface's DensityProvider large) every motion duration
+   rides × 0.75 — the entrance, the exit, and the drag's return spring.
+   A8/F5.4: the multiplier is the ladder's own motion.driver-factor token
+   (the addendum's §8.1); the reduced-motion
+   row keeps the fade tokens (its own column). The component's
+   parsed-duration fallback timers read the SAME computed transition, so
+   every settle path scales with the modifier (never orphaned). */
+.mds-side-panel--driver.mds-side-panel--open .mds-side-panel-panel,
+.mds-side-panel--driver.mds-side-panel--open .mds-side-panel-scrim {
+  transition-duration: calc(var(--mds-motion-duration-lg) * var(--mds-motion-driver-factor));
+}
+
+.mds-side-panel--driver.mds-side-panel--closing .mds-side-panel-panel,
+.mds-side-panel--driver.mds-side-panel--closing .mds-side-panel-scrim {
+  transition-duration: calc(var(--mds-motion-exit-lg) * var(--mds-motion-driver-factor));
+}
+
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the focus-landing
+   CONTAINER paints no ring. The panel opens by a TOUCH, focus() lands
+   on this container for the reader's announcement — a Chromium
+   :focus-visible match there would wrap the WHOLE panel in the keyboard
+   ring. The container is never a Tab target (tabIndex=-1), so the
+   keyboard path keeps its rings on the real focusables inside. */
+.mds-side-panel-panel:focus-visible {
+  outline: none;
+}
+
+.mds-side-panel--driver.mds-side-panel--returning .mds-side-panel-panel {
+  transition-duration: calc(var(--mds-motion-duration-md) * var(--mds-motion-driver-factor));
+}
+
+
+.mds-side-panel-panel::-webkit-scrollbar {
+  display: none;
+}

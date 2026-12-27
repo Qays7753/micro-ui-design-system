@@ -27,12 +27,25 @@ export interface ObjectRowProps extends RowMotionProps {
   leading?: ReactNode | false;
   /** The mark's verification tone when it carries one (23.24(4)). */
   tone?: 'done' | 'waiting';
+  /** ع5 (COMPONENTS-AUDIT-20261225): صف تدميري («سجّل الخروج»،
+   * «احذف الحساب») — العنوان بلون status-problem-fg، كما كان
+   * يرسم في المحاكاة عبر قواعد جانبية (نُقلت إلى المكتبة).
+   * الشكل وحده؛ السلوك يبقى للعينة/التطبيق. */
+  danger?: boolean;
   /** The title: body-strong 16/24 text-primary, one line, ellipsized. A
    *  plain string always; a ReactNode rides it only for a line whose
    *  AMOUNTS hide with the page (batch-2 §1.23: the notification line —
    *  Money nodes inside, the ActivityLog text precedent; a string stays
    *  a string for every other row). */
   label: string | ReactNode;
+  /** البندان 215 و216 (فحص المنسق): نهاية العنوان التي لا تُقص —
+   * الكمية مثل «× 150». الاسم (label) وحده يُقص بـ«…»، وهذه
+   * النهاية تبقى ظاهرة دائمًا على السطر نفسه، وسطر واحد
+   * وارتفاع الصف كما هو. قارئ الشاشة يسمع العنوان كاملًا مرة
+   * واحدة (النهاية تُرى بصريًا منفصلة لكنها داخل النص المسموع
+   * نفسه). نص عادي أو عقدة، بلا افتراضي — الصف كما كان دونها. */
+  labelEnd?: string | ReactNode;
+
   /** The second line: caption 13/20 text-secondary; must NOT repeat the
    *  title (23.4). A string, or a node when the line carries amounts:
    *  و-2 item 8 lets an amount ride Money inside a sentence (the products
@@ -60,6 +73,16 @@ export interface ObjectRowProps extends RowMotionProps {
    *  trailing itself stays the caller's (ACCOUNT-PANEL 1.0: «selected
    *  (Check Bold 16) بلون brand-anchor على الحالي»). */
   selected?: boolean;
+  /** The row's arrangement under width pressure (C2.2 #104 stays the
+   *  default): `wrap` — the end column keeps its content width and the
+   *  ROW wraps it below the text («تنزل النهاية تحت النص»); `share` —
+   *  the end column SHARES the first line: the text column yields
+   *  (basis 0) so the title ellipsizes and the caption wraps INSIDE the
+   *  column, and the end's first line (the time) never falls under the
+   *  text — MICRO-ORDERS-CALENDAR أ6's day rows: «السطر الأول: اسم
+   *  الزبون، وفي نهايته الوقت». Default `wrap` keeps every existing
+   *  host exactly as before. */
+  layout?: 'wrap' | 'share';
   /** Fires when the row is pressed. */
   onPress?: () => void;
   /** Disables the row (23.24(15)). */

@@ -125,7 +125,15 @@ function SettleFundSheet({
           leading={false}
           label={debt.party}
           caption={`${DEBT_KIND_WORDS[debt.kind]} · ${debt.side === 'forYou' ? 'لك' : 'عليك'}`}
-          trailing={<Money value={filsToMoneyString(debt.remaining)} />}
+          /* القرار 85 §2.3: المبلغ بمعنى جهته (لك أخضر/عليك بترولي)
+             والقارئ يسمع كلمة الدين من srDebt. */
+          trailing={
+            <Money
+              value={filsToMoneyString(debt.remaining)}
+              direction={debt.side === 'forYou' ? 'in' : 'out'}
+              srDebt={debt.side}
+            />
+          }
         />
         <FundPicker
           label="الصندوق"
@@ -269,6 +277,16 @@ export function MoneyReviewScreen() {
   const orderCard = (o: Order) => {
     const answer = state.reviews.orders[o.id] ?? null;
     const needsPrice = o.price === null;
+    /* البندان 215/216 (أمر المالك 27/12 الجزء 2): فصل الكمية من نهاية
+     * عنوان الطلب — «توزيعة شموع — طلب كبير × 600» يعرض الاسم (يُقص
+     * بـ«…» وحده بعد سطرين) و«× 600» في labelEnd (تبقى ظاهرة أبداً) —
+     * النمط نفسه الذي أغلقه الرابع في «الطلبات» (orderTitleEnd). لا
+     * كمية في النهاية → لا فصل (البطاقة كما كانت). */
+    const endMatch = o.content.match(/\s×\s(\d+)$/u);
+    const labelEnd = endMatch ? `× ${endMatch[1]}` : undefined;
+    const label = labelEnd
+      ? o.content.slice(0, o.content.length - labelEnd.length).trimEnd()
+      : o.content;
     /* ق7 — القرار 83: العنوان المنتج، والعميل إن وُجد في السطر الثاني
      * مع الرقم والموعد. */
     const captionParts = [
@@ -279,7 +297,8 @@ export function MoneyReviewScreen() {
     return (
       <ReviewCard
         key={o.id}
-        label={o.content}
+        label={label}
+        labelEnd={labelEnd}
         caption={captionParts.join(' · ')}
         amount={o.price !== null ? { value: filsToMoneyString(o.price) } : undefined}
         choices={[
@@ -326,12 +345,15 @@ export function MoneyReviewScreen() {
     const sideWord = d.side === 'forYou' ? 'لك' : 'عليك';
     const label = d.party || DEBT_KIND_WORDS[d.kind];
     const caption = d.party ? `${DEBT_KIND_WORDS[d.kind]} · ${sideWord}` : sideWord;
+    // البند 191 (7856fac06): amount.direction في ReviewCard — دين «لك»
+    // أخضر (in) و«عليك» بترولي (out) (§2.3) — الدين نفسه بلونه الواحد
+    // في البطاقة والصف والورقة (ف5).
     return (
       <ReviewCard
         key={d.id}
         label={label}
         caption={caption}
-        amount={{ value: filsToMoneyString(d.remaining) }}
+        amount={{ value: filsToMoneyString(d.remaining), direction: d.side === 'forYou' ? 'in' : 'out' }}
         choices={[
           { value: 'settled', label: 'حُصِّل أو سُدِّد' },
           { value: 'stillOpen', label: 'ما زال قائماً' },
@@ -379,12 +401,14 @@ export function MoneyReviewScreen() {
       paid: 'دفعت',
       skipped: 'لن أدفعه هذه المرة',
     };
+    // البند 191 (7856fac06): دفعات فات موعدها عليك دفعها — بترولية
+    // (out) (§2.5 كما مواعيد الدفع عند الثاني).
     return (
       <ReviewCard
         key={g.id}
         label={g.name}
         caption={caption}
-        amount={{ value: filsToMoneyString(g.total) }}
+        amount={{ value: filsToMoneyString(g.total), direction: 'out' }}
         choices={
           multi
             ? [

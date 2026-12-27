@@ -55,9 +55,11 @@ export function FundPicker({
   ...rest
 }: FundPickerProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
+  /* البند 210 (فحص المكوّنات 25/12/2026): حُذف الصنف الجذري الميت
+     mds-fund-picker--error — الشكل الحي لخطأ الحفظ هو سطر
+     .mds-fund-picker-error وحده أسفل الصف، وentry الحارس حُذف معه. */
   const classes = [
     'mds-fund-picker',
-    state === 'error' ? 'mds-fund-picker--error' : '',
     disabled ? 'mds-fund-picker--disabled' : '',
     className,
   ]
@@ -133,7 +135,15 @@ function SingleFundRow({
   );
 }
 
-/** The 2-4 form: the label above the scrolling single-choice chips. */
+/** The 2-4 form: the label above the single-choice chips. ع3 (فحص
+ *  المكوّنات 25/12/2026) + بوابة النشر 25/12 (البند 3): with exactly
+ *  TWO funds the row is the PAIR form — the two chips share the row
+ *  equally with no scrolling and no clipping, and the stack is a COLUMN
+ *  in both chips (the name on its line, the balance a full line under
+ *  it): the free wrap left the two chips in two shapes on 360 (one
+ *  balance dropped to 60, the other stayed beside at 48), so the drop
+ *  is no longer each chip's own decision — one shape, one height.
+ *  Three or more keep the documented horizontal scroll. */
 function ChipsForm({
   label,
   items,
@@ -151,7 +161,11 @@ function ChipsForm({
   return (
     <div className="mds-fund-chips-form">
       <span className="mds-fund-chips-label mds-type-label">{label}</span>
-      <div className="mds-fund-chips" role="radiogroup" aria-label={label}>
+      <div
+        className={items.length === 2 ? 'mds-fund-chips mds-fund-chips--pair' : 'mds-fund-chips'}
+        role="radiogroup"
+        aria-label={label}
+      >
         {items.map((fund) => (
           <FundChip
             key={fund.value}
@@ -213,13 +227,24 @@ function FundChip({
       data-ds-exempt=""
       {...pressProps}
     >
-      <span className="mds-fund-chip-icon" aria-hidden="true">{fund.leading}</span>
-      <span className="mds-filter-chip-label mds-fund-chip-name">{fund.label}</span>
-      {fund.balance !== undefined ? (
-        <span className="mds-fund-chip-balance">
-          <Money value={fund.balance} />
-        </span>
+      {/* ع3: خانة الأيقونة تُبنى حين يمرّرها المضيف وحده (المختبر يمرّرها
+          والمحاكاة بلا أيقونات) — الخانة الفارغة كانت تأخذ فجوة الدرج
+          بلا محتوى فتزدحم الكومة بلا داعٍ. */}
+      {fund.leading !== undefined ? (
+        <span className="mds-fund-chip-icon" aria-hidden="true">{fund.leading}</span>
       ) : null}
+      {/* ع3 + بوابة النشر (البند 3): الاسم والرصيد في كومة عمودية واحدة
+          في صيغة الصندوقين — الرصيد سطر كامل تحت الاسم في الرقاقتين
+          معاً فالشكل والارتفاع واحدان دائماً؛ في صف التمرير (3+) الكومة
+          نفسها تُعرض سطراً واحداً كما كان. */}
+      <span className="mds-fund-chip-stack">
+        <span className="mds-filter-chip-label mds-fund-chip-name">{fund.label}</span>
+        {fund.balance !== undefined ? (
+          <span className="mds-fund-chip-balance">
+            <Money value={fund.balance} />
+          </span>
+        ) : null}
+      </span>
     </button>
   );
 }

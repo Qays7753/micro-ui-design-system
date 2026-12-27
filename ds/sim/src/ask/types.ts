@@ -8,11 +8,14 @@
  */
 import type { SimRole } from '../data/types';
 
-/** One inline piece of an answer sentence: words stay words, amounts stay amounts. */
+/** One inline piece of an answer sentence: words stay words, amounts stay
+ *  amounts — and counts ride their own part too (DIAGNOSIS 219: لا رقم
+ *  فوق كلمة؛ العدّ ليس مبلغًا فلا يُخفى مع «إخفاء المبالغ»). */
 export type AskInlinePart =
   | { t: 'word'; text: string }
   | { t: 'amount'; fils: number }
-  | { t: 'pct'; signed: number };
+  | { t: 'pct'; signed: number }
+  | { t: 'count'; n: number };
 
 /** A table cell: text or a dinar amount. */
 export type AskCell = { text: string } | { amount: number };
@@ -50,10 +53,15 @@ export interface AskQuestionRow {
   build: (state: SimStateLike, nowMinutes: number) => AskPart[];
 }
 
-/** The minimal state surface the builders need (the store satisfies it). */
+/** The minimal state surface the builders need (the store satisfies it).
+ * صدق الأرقام (أمر المالك 27/12): project — الجواب من مشروع الشاشة
+ * نفسه (projectView)، وamountsHidden — النسبة تسقط من الجواب كما
+ * تسقط من الشاشة، وop — «مبيعات اليوم» حركات «بيع» وحدها كما في البطل. */
 export interface SimStateLike {
   role: SimRole | null;
   buyer: boolean;
+  project?: string;
+  amountsHidden?: boolean;
   movements: ReadonlyArray<{
     saved: boolean;
     type: 'in' | 'out' | 'transfer';
@@ -61,6 +69,7 @@ export interface SimStateLike {
     amount: number;
     party: string | null;
     id: string;
+    op?: string;
     fund?: string;
     from?: string;
     to?: string;

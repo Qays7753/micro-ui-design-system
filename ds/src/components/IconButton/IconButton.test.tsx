@@ -153,8 +153,10 @@ describe('IconButton variant="secondary" (MAIN-SCREENS-1.1 §1.1 — ج2)', () =
     // (23.2 reads the interactive element's own computed style).
     expect(css).toContain('.mds-icon-button--secondary:active,');
     expect(css).toContain('transform: scale(var(--mds-motion-press-scale-button))');
-    // The plain circle press no longer paints behind the secondary tile.
-    expect(css).toContain('.mds-icon-button:not(.mds-icon-button--secondary):active');
+    // The plain circle press no longer paints behind the secondary tile
+    // — nor behind the primary's (MICRO-ORDERS-CALENDAR أ4: the same tile
+    // family, its own press rules below).
+    expect(css).toContain('.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary):active');
   });
 
   it('secondary still names itself and fires onPress through the same press hook', () => {
@@ -178,5 +180,29 @@ describe('IconButton variant="secondary" (MAIN-SCREENS-1.1 §1.1 — ج2)', () =
     );
     expect(container.querySelector('.mds-icon-button--large')).not.toBeNull();
     expect(container.querySelector('.mds-icon-button-tile')).not.toBeNull();
+  });
+});
+
+describe('IconButton variant="primary" (MICRO-ORDERS-CALENDAR أ4 — decision 5 «زر + ممتلئ»)', () => {
+  it('the same 40 tile, FILLED brand-anchor, the icon on-anchor — pressed brand-anchor-pressed', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <IconButton label="أضف طلباً" variant="primary" onPress={onPress}>
+        <svg />
+      </IconButton>,
+    );
+    const button = container.querySelector('button');
+    expect(button?.className).toContain('mds-icon-button--primary');
+    const tile = container.querySelector('.mds-icon-button-tile');
+    expect(tile).not.toBeNull();
+    // the CSS contract: the filled tile family
+    const css = readFileSync(join(__dirname, 'IconButton.css'), 'utf8');
+    expect(css).toMatch(/\.mds-icon-button--primary \.mds-icon-button-tile \{[^}]*background-color: var\(--mds-color-brand-anchor\)/s);
+    expect(css).toMatch(/\.mds-icon-button--primary \{[^}]*color: var\(--mds-color-on-anchor\)/s);
+    expect(css).toMatch(/--primary\.mds-icon-button--pressed \.mds-icon-button-tile \{[^}]*var\(--mds-role-pressed-on-anchor\)/s);
+    // presses through the same hook
+    fireEvent.pointerDown(button!);
+    fireEvent.pointerUp(button!);
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

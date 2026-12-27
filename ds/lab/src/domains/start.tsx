@@ -1,0 +1,156 @@
+/**
+ * start.tsx — جناح شاشات البداية في مختبر الأجنحة (micro-final/2-start
+ * §11.1، القرار 87 — دفعة 0.21.0). كل عينة تفاعلية تملك حالة حقيقية.
+ * الرسومات من art/ كما هي بلا تعديل. المكوّنات فقط — لا شاشة دخول
+ * هنا (تُبنى في المحاكاة بعد نشر 0.20.0 بأمر الجزء 3).
+ */
+import { useState } from 'react';
+import { StepList, StartCard, StartArt, PhotoCrop, Surface, Button } from '@micro/ds';
+import type { DomainSection } from './index';
+/* الرسومات من art/ كما هي بلا تعديل (§11.1 «تُستعمل كما هي») —
+   تُستورد نصًا وتُحقن داخل عنصر الرسم. */
+import { STEPLIST_STATE_ITEMS } from '@micro/ds';
+
+const STEP_LABELS: Record<string, string> = {
+  early: 'الجولة المبكرة — خطوة واحدة بعد',
+  mid: 'الوسط — done وnow وnext معًا',
+  last: 'النهاية — كلها done',
+  single: 'خطوة معزولة — بلا خط واصل',
+};
+
+function StepListGarden() {
+  const [stepState, setStepState] = useState<'early' | 'mid' | 'last' | 'single'>('mid');
+  return (
+    <div>
+      <div className="lab-row">
+        <Button variant="text" size="sm" aria-pressed={stepState === 'early'} onPress={() => setStepState('early')}>
+          مبكرة
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'mid'} onPress={() => setStepState('mid')}>
+          وسط
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'last'} onPress={() => setStepState('last')}>
+          نهاية
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'single'} onPress={() => setStepState('single')}>
+          واحدة
+        </Button>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">{STEP_LABELS[stepState]}</span>
+        <Surface>
+          <div style={{ padding: 'var(--mds-space-16)' }}>
+            <StepList label="خطوات إنشاء الحساب" items={STEPLIST_STATE_ITEMS[stepState]} />
+          </div>
+        </Surface>
+      </div>
+    </div>
+  );
+}
+
+
+function StartCardGarden() {
+  const [picked, setPicked] = useState<'project' | 'driver' | null>('project');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">choice (J05) — الأربعة، المختار صاحب مشروع</span>
+        <div style={{ display: 'grid', gap: 'var(--mds-space-12)' }}>
+          <StartCard label="صاحب مشروع" line="افتح مشروعك وادِر فلوسك" art={undefined} selected={picked === 'project'} onPress={() => setPicked('project')} />
+          <StartCard label="سائق" line="وصّل طلبات أصحاب المشاريع" art={undefined} selected={picked === 'driver'} onPress={() => setPicked('driver')} />
+          <StartCard label="مورّد" line="اعرض موادك على السوق" art={undefined} onPress={() => setPicked(null)} />
+          <StartCard label="زائر" line="تصفّح واسأل بلا حساب" art={undefined} onPress={() => setPicked(null)} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">tile (J07) — سجّل أول طلب</span>
+        <div style={{ display: 'grid', gap: 'var(--mds-space-12)' }}>
+          <StartCard variant="tile" label="سجّل أول طلب" line="يظهر في التقويم بموعده." art={undefined} onPress={() => {}} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+function StartArtGarden() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div>
+      <div className="lab-row">
+        <Button variant="text" size="sm" aria-pressed={paused} onPress={() => setPaused(!paused)}>
+          {paused ? 'استئناف الحركة' : 'أوقف الحركة (paused)'}
+        </Button>
+      </div>
+      {/* النسخ المعتمد (micro-r5): كل مشهد له scene وspace، والرسم
+          داخل المكوّن — لا art خارجي ولا variant. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">welcome</span>
+        <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">welcome + banner</span>
+        <StartArt scene="welcome" space="banner" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">account</span>
+        <StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">browser</span>
+        <StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">project</span>
+        <StartArt scene="project" label="صندوق فيه منتجات متنوعة" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">driver</span>
+        <StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">review</span>
+        <StartArt scene="review" label="لوح مراجعة وساعة" paused={paused} />
+      </div>
+    </div>
+  );
+}
+
+const CROP_SRC = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 90%27%3E%3Crect width=%27120%27 height=%2790%27 fill=%27%23E38C6E%27/%3E%3Ccircle cx=%2730%27 cy=%2730%27 r=%2718%27 fill=%27%23F2B49B%27/%3E%3Crect x=%2770%27 y=%2740%27 width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%230E3E46%27/%3E%3C/svg%3E';
+
+function PhotoCropGarden() {
+  const [shape, setShape] = useState<'square' | 'circle'>('square');
+  const [log, setLog] = useState('لم يُغيَّر شيء بعد');
+  return (
+    <div>
+      <div className="lab-row">
+        <Button variant="text" size="sm" aria-pressed={shape === 'square'} onPress={() => setShape('square')}>
+          صورة المشروع (مربع)
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={shape === 'circle'} onPress={() => setShape('circle')}>
+          صورتك (دائرة)
+        </Button>
+      </div>
+      <div className="lab-row lab-row--full">
+        {/* النسخ المعتمد (micro-r5): عنوان وأزرار وlabels
+            كلها خصائص نصية للمكوّن، والشاشة كاملة فيه. */}
+        <PhotoCrop
+          shape={shape}
+          src={CROP_SRC}
+          title="صورة المشروع"
+          hint="حرّك الصورة بإصبعك حتى تستقيم"
+          stageLabel="موضع الصورة"
+          zoomLabel="تكبير الصورة"
+          closeLabel="إغلاق"
+          changeText="صورة أخرى"
+          confirmText="استعملها"
+          onChange={(v) => setLog(`{x:${Math.round(v.x)}, y:${Math.round(v.y)}, size:${Math.round(v.size)}, zoom:${v.zoom.toFixed(2)}}`)}
+          onConfirm={(v) => setLog(`استُعملت: {x:${Math.round(v.x)}, y:${Math.round(v.y)}, size:${Math.round(v.size)}}`)}
+          onChangePhoto={() => setLog('صورة أخرى — تُختار من جهازك')}
+          onClose={() => setLog('أغلِقت')}
+        />
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">موضع القص المعطى للشاشة: {log}</span>
+      </div>
+    </div>
+  );
+}
+
+export const startSections: DomainSection[] = [
+  { id: 'step-list', name: 'StepList — الخطوات المرقّمة', content: <StepListGarden /> },
+  { id: 'start-card', name: 'StartCard — بطاقتا البداية', content: <StartCardGarden /> },
+  { id: 'start-art', name: 'StartArt — لوحة الرسم', content: <StartArtGarden /> },
+  { id: 'photo-crop', name: 'PhotoCrop — قص الصورة', content: <PhotoCropGarden /> },
+];

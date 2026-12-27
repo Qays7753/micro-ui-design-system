@@ -27,6 +27,12 @@ export const arDomains = {
   'debt.dueOn': { kind: 'help', text: 'يستحق {date}' },
   'debt.overdue': { kind: 'badge', text: 'متأخر' },
   'debt.settled': { kind: 'badge', text: 'سُدّد' },
+  // القرار 88 (بطاقات المال §3/M02 — كلمات المربعات معفية من دفعة
+  // الكلمات): «رصيدك» في «مشروعي الآن» بلاطتان — «معك الآن» تفتح
+  // «المالية» و«لك» تفتح «مين عليه لك»، والسطر تحت الرقم من البيانات.
+  'balance.withYouNow': { kind: 'badge', text: 'معك الآن' },
+  'balance.inFundsCounted': { kind: 'caption', text: 'في {counted} صناديق' },
+  'debt.oneOverdue': { kind: 'badge', text: 'متأخر واحد' },
   'metric.weekIn': { kind: 'title', text: 'الداخل هذا الأسبوع' },
   'payment.paid': { kind: 'badge', text: 'دُفع' },
   'payment.remaining': { kind: 'badge', text: 'بقي' },
@@ -138,7 +144,7 @@ export const arDomains = {
   'issue.rejectedAt': { kind: 'help', text: 'رفضت · {time}' },
   'contact.call': { kind: 'button', text: 'اتصل' },
   'contact.whatsapp': { kind: 'button', text: 'واتساب' },
-  'contact.marketNote': { kind: 'help', text: 'الشراء والتواصل خارج Micro.' },
+  'contact.marketNote': { kind: 'help', text: 'الشراء والتواصل خارج مايكرو.' },
   'contact.copyNumber': { kind: 'button', text: 'انسخ رقم {name}' },
   'contact.copied': { kind: 'help', text: 'انتهى النسخ' },
   'contact.callSheetTitle': { kind: 'title', text: 'اتصل بـ{name}' },
@@ -412,7 +418,7 @@ export const arDomains = {
   'market.estimate': { kind: 'help', text: 'القيمة التقديرية:' },
   'market.nonBinding': { kind: 'sentence', text: 'تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.' },
   'market.similar': { kind: 'title', text: 'إعلانات مشابهة' },
-  'market.bridgeNote': { kind: 'sentence', text: 'Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.' },
+  'market.bridgeNote': { kind: 'sentence', text: 'مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.' },
   'market.showMore': { kind: 'button', text: 'عرض المزيد' },
   'market.showLess': { kind: 'button', text: 'اعرض أقل' },
   'market.saveToggled': { kind: 'screen-reader', text: 'محفوظ' },
@@ -461,7 +467,7 @@ export const arDomains = {
   'ask.you': { kind: 'screen-reader', text: 'أنت:' },
   'ask.notSent': { kind: 'error', text: 'لم يُرسل' },
   'ask.resend': { kind: 'button', text: 'أعد الإرسال' },
-  'ask.microPrefix': { kind: 'screen-reader', text: 'Micro:' },
+  'ask.microPrefix': { kind: 'screen-reader', text: 'مايكرو:' },
   'ask.incomplete': { kind: 'error', text: 'لم يكتمل الجواب.' },
   'ask.retry': { kind: 'button', text: 'أعد المحاولة' },
   'ask.howCalculated': { kind: 'button', text: 'كيف حُسبت؟' },
@@ -476,6 +482,17 @@ export const arDomains = {
   'ask.historyTitle': { kind: 'button', text: 'المحادثات السابقة' },
   'ask.button_name': { kind: 'button', text: 'اسأل مايكرو' },
   'ask.fieldPlaceholder': { kind: 'placeholder', text: 'اكتب سؤالك…' },
+  // MICRO-ASK-CHAT-1.0 §2.4 (0.20.0): after caption-after the thinking
+  // line «ما زلت أبحث…» beside the symbol.
+  'ask.thinkingStill': { kind: 'help', text: 'ما زلت أبحث…' },
+  // §2.3 (التمرير): the scroll-to-latest arrow above the box — the
+  // reader hears where it goes.
+  'ask.jumpLatest': { kind: 'screen-reader', text: 'اذهب إلى آخر المحادثة' },
+  // §3.3 (decision 9): the field's hint by situation — the app owns WHICH
+  // holds (the normal text only while the actions truly work).
+  'ask.hintNormal': { kind: 'placeholder', text: 'اسأل أو اطلب…' },
+  'ask.hintQuestion': { kind: 'placeholder', text: 'أو اكتب جوابك…' },
+  'ask.hintCard': { kind: 'placeholder', text: 'أو اكتب ما تريد تغييره…' },
   // §4.2 (القرار 84) — وضع المبلغ في مربع الكتابة نفسه: الرقم number-lg
   // والوحدة في النهاية، ولوحة الأرقام تحت المربع. الصفر لا يُرسل أبداً.
   'ask.amountEntry': { kind: 'screen-reader', text: 'اكتب المبلغ' },
@@ -517,7 +534,7 @@ export const arDomains = {
   'askDraft.warningIrreversible': { kind: 'help', text: 'لا يمكن التراجع بعد التنفيذ.' },
   // §5.3: «نتيجة غير معروفة» — لا تُعرض «لم يُحفظ» قبل التحقق أبداً.
   'askDraft.unknownLine': { kind: 'help', text: 'انقطع الاتصال. نتحقق هل حُفظت.' },
-  'askDraft.offlineLine': { kind: 'help', text: 'لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.' },
+  'askDraft.offlineLine': { kind: 'help', text: 'لا يوجد إنترنت. البطاقة تنتظرك، وتؤكّدها حين يرجع.' },
   'askDraft.failedLine': { kind: 'error', text: 'لم يكتمل الحفظ. لم يتغير شيء في أرقامك.' },
   // §5.4: أسطر الإيصال الخمسة (note من التطبيق يغطيها عند الحاجة).
   'askDraft.receiptSaved': { kind: 'help', text: 'حُفظ' },
@@ -530,13 +547,16 @@ export const arDomains = {
   'ask.stateScreen': { kind: 'badge', text: 'الشاشة الكاملة' },
   'state.offline': { kind: 'badge', text: 'بلا اتصال' },
   'ask.offline': { kind: 'error', text: 'الاتصال انقطع.' },
-  'ask.thinkingSr': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
+  'ask.thinkingSr': { kind: 'screen-reader', text: 'يعمل مايكرو على الجواب' },
   'sr.howCalculated': { kind: 'screen-reader', text: 'كيف حُسبت {label}' },
   'sr.askAbout': { kind: 'screen-reader', text: 'اسأل مايكرو عن {label}' },
   'lab.h.askPanel': { kind: 'title', text: 'لوحة المساعد Ask' },
   'lab.h.askContextChip': { kind: 'title', text: 'رقاقة سياق السؤال' },
+  // MICRO-ASK-CHAT-1.0 §2.1 — the caption sample's row label (the
+  //  two-line header mode).
+  'lab.h.askContextChipCaption': { kind: 'title', text: 'سطران: المشروع والتعليق' },
   'lab.h.askUserMessage': { kind: 'title', text: 'رسالة المستخدم' },
-  'lab.h.askAnswer': { kind: 'title', text: 'جواب Micro النصي' },
+  'lab.h.askAnswer': { kind: 'title', text: 'جواب مايكرو النصي' },
   'lab.h.askComputedResult': { kind: 'title', text: 'رقم محسوب ومصدره' },
   'lab.h.askInlineTable': { kind: 'title', text: 'جدول داخل الجواب' },
   'lab.h.askNavResult': { kind: 'title', text: 'كائن من الجواب' },
@@ -554,15 +574,19 @@ export const arDomains = {
   'chart.lastWeek': { kind: 'badge', text: 'الأسبوع الماضي' },
   'chart.other': { kind: 'badge', text: 'غير ذلك' },
   'chart.all': { kind: 'button', text: 'الكل' },
-  'chart.incomplete': { kind: 'help', text: 'بيانات غير مكتملة' },
-  'chart.incompleteSr': { kind: 'screen-reader', text: 'بيانات غير مكتملة' },
+  'chart.incomplete': { kind: 'help', text: 'تسجيلك ناقص' },
+  'chart.incompleteSr': { kind: 'screen-reader', text: 'تسجيلك ناقص' },
   'lab.h.chartCard': { kind: 'title', text: 'غلاف الرسم المشترك' },
   'lab.h.chartBars': { kind: 'title', text: 'أعمدة مبيعات الأيام' },
   'lab.h.chartNegative': { kind: 'title', text: 'أعمدة فيها خسارة' },
-  'lab.h.chartRanked': { kind: 'title', text: 'أعلى العملاء بالقيمة' },
+  'lab.h.chartRanked': { kind: 'title', text: 'أعلى الزبائن بالقيمة' },
   'lab.h.chartLine': { kind: 'title', text: 'خط تغير سنة' },
   'lab.h.chartStacked': { kind: 'title', text: 'توزيع الخارج بالنسب' },
   'lab.h.chartCompare': { kind: 'title', text: 'مقارنة أسبوعين' },
+  'lab.h.chartBalance': { kind: 'title', text: 'ميزان الدخل والخرج' },
+  'lab.h.chartQuad': { kind: 'title', text: 'أرقام حول رقم' },
+  'lab.h.chartRing': { kind: 'title', text: 'حلقة المصاريف' },
+  'lab.h.chartTanks': { kind: 'title', text: 'نسب الإنجاز' },
   'lab.h.chartsCompose': { kind: 'title', text: 'تركيب الرسوم' },
   // ---- MANAGE (plan-B section ب): the §5 catalog literals + MB1's reads ----
   'manage.unknownBalance': { kind: 'badge', text: 'غير معروف' },
@@ -581,7 +605,7 @@ export const arDomains = {
   'manage.aCollectNow': { kind: 'button', text: 'تحصيل' },
   'manage.aHideTracker': { kind: 'button', text: 'حذف من المتتبّع' },
   'manage.stCancelled': { kind: 'badge', text: 'ملغى' },
-  'manage.stScheduled': { kind: 'badge', text: 'مجدول' },
+  'manage.stScheduled': { kind: 'badge', text: 'قادمة' },
   'manage.stLate': { kind: 'badge', text: 'متأخر' },
   'manage.ageToday': { kind: 'badge', text: 'اليوم' },
   'manage.ageYesterday': { kind: 'badge', text: 'أمس' },
@@ -660,7 +684,7 @@ export const arDomains = {
   'manage.catTools': { kind: 'help', text: 'أدوات' },
   'manage.catEquipment': { kind: 'help', text: 'معدات' },
   'manage.catOther': { kind: 'help', text: 'أخرى' },
-  'manage.fCustomer': { kind: 'help', text: 'العميل' },
+  'manage.fCustomer': { kind: 'help', text: 'الزبون' },
   'manage.fSupplier': { kind: 'help', text: 'المورد' },
   'manage.fName': { kind: 'help', text: 'الاسم' },
   'manage.errNameRequired': { kind: 'error', text: 'الاسم مطلوب.' },

@@ -1,0 +1,247 @@
+{
+  "chromium": {
+    "tools-360": {
+      "shot": "tools-chromium-360.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": null,
+      "wideElements": []
+    },
+    "pricing-360": {
+      "shot": "pricing-chromium-360.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "quantity-360": {
+      "shot": "quantity-chromium-360.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "hour-360": {
+      "shot": "hour-chromium-360.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "share-360": {
+      "shot": "share-chromium-360.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "idea-360": {
+      "shot": "idea-chromium-360.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "tools-320": {
+      "shot": "tools-chromium-320.png",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "scrollWidth": 320,
+      "horizontalScroll": false,
+      "actionBar": null,
+      "wideElements": []
+    },
+    "pricing-320": {
+      "shot": "pricing-chromium-320.png",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "scrollWidth": 320,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "quantity-320": {
+      "shot": "quantity-chromium-320.png",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "scrollWidth": 320,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "hour-320": {
+      "shot": "hour-chromium-320.png",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "scrollWidth": 320,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "share-320": {
+      "shot": "share-chromium-320.png",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "scrollWidth": 320,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "idea-320": {
+      "shot": "idea-chromium-320.png",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "scrollWidth": 320,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "tools-360-200": {
+      "shot": "tools-chromium-360-200.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": null,
+      "wideElements": []
+    },
+    "pricing-360-200": {
+      "shot": "pricing-chromium-360-200.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "quantity-360-200": {
+      "shot": "quantity-chromium-360-200.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "hour-360-200": {
+      "shot": "hour-chromium-360-200.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "share-360-200": {
+      "shot": "share-chromium-360-200.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    },
+    "idea-360-200": {
+      "shot": "idea-chromium-360-200.png",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "actionBar": {
+        "visible": true,
+        "bottomGap": 0
+      },
+      "wideElements": []
+    }
+  }
+}

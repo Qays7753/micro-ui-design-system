@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { offersCountWord, SupplierHeader } from './SupplierHeader';
@@ -74,5 +74,55 @@ describe('SupplierHeader market options (A9 — السوق 2.1.6)', () => {
     expect(container.querySelector('p.mds-supplier-header-name')).toBeTruthy();
     expect(container.querySelector('.mds-supplier-header-verified')).toBeNull();
     expect(container.querySelector('.mds-supplier-header-link')).toBeNull();
+  });
+});
+
+describe('SupplierHeader pressable row (هـ.3 — MICRO-VISUAL-POLISH-1.0)', () => {
+  it('onPress: الصف كله زر واحد — role=button ومساس لوحة المفاتيح Enter وSpace وذيل الفعل بالتسمية والسهم', async () => {
+    const pressed: string[] = [];
+    const { container } = render(
+      <SupplierHeader
+        size="sm"
+        label="مؤسسة الخطيب للتغليف"
+        caption="الزرقاء"
+        approved
+        actionLabel="إعلانات أخرى"
+        onPress={() => pressed.push('open')}
+      />,
+    );
+    const row = container.querySelector('.mds-supplier-header') as HTMLElement;
+    expect(row.getAttribute('role')).toBe('button');
+    expect(row.getAttribute('tabIndex')).toBe('0');
+    expect(row.className).toContain('mds-supplier-header--pressable');
+    // قارئ الشاشة: الاسم ثم التوثيق ثم المدينة ثم الفعل — جملة واحدة.
+    expect(row.getAttribute('aria-label')).toContain('مؤسسة الخطيب للتغليف');
+    expect(row.getAttribute('aria-label')).toContain(ar['quote.approved'].text);
+    expect(row.getAttribute('aria-label')).toContain('الزرقاء');
+    expect(row.getAttribute('aria-label')).toContain('إعلانات أخرى');
+    // ذيل الفعل: التسمية والسهم معاً في نهاية الصف.
+    const action = row.querySelector('.mds-supplier-header-action');
+    expect(action?.textContent).toContain('إعلانات أخرى');
+    expect(action?.querySelector('svg')).toBeTruthy();
+    // المساس: أحداث المؤشر (نمط usePress) وEnter وSpace — كلاهما يفتح،
+    // ومرة واحدة لكل ضغطة.
+    row.focus();
+    fireEvent.keyDown(row, { key: 'Enter' });
+    fireEvent.keyDown(row, { key: ' ' });
+    await waitFor(() => expect(pressed).toEqual(['open', 'open']));
+    // وضغطة المؤشر (لمس) تفتح أيضاً.
+    fireEvent.pointerDown(row, { pointerId: 1 });
+    fireEvent.pointerUp(row, { pointerId: 1 });
+    await waitFor(() => expect(pressed).toHaveLength(3));
+  });
+
+  it('بلا onPress: الصف كما كان — ليس زراً ولا مساساً ولا ذيل فعل', () => {
+    const { container } = render(
+      <SupplierHeader size="sm" label="مخبز" caption="عمان" actionLabel="إعلانات أخرى" />,
+    );
+    const row = container.querySelector('.mds-supplier-header') as HTMLElement;
+    expect(row.getAttribute('role')).toBeNull();
+    expect(row.getAttribute('tabIndex')).toBeNull();
+    expect(row.className).not.toContain('mds-supplier-header--pressable');
+    expect(row.querySelector('.mds-supplier-header-action')).toBeNull();
   });
 });

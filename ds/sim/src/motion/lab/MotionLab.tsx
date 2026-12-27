@@ -40,9 +40,8 @@ import { staggerRootAttrs, useStaggerOnce } from '../stagger';
 import { useChartMorph, type BarDatum } from '../chartMorph';
 import { useExpandInPlace } from '../expandInPlace';
 import { useLiveExpiry } from '../useLiveExpiry';
-import { MicroSymbol } from '../MicroSymbol';
-import { MICRO_SYMBOL_SIZE } from '../symbol-metrics';
-import { SymbolArrival, type ArrivalKind } from '../arrival';
+import { MicroLogo, type MicroLogoMotion } from '@micro/ds';
+import { askMarkRef } from '../logoRefs';
 import { SaveButton } from '../saveButton';
 import { useSkeletonGate } from '../skeletonGate';
 import { setSimulatedReduced } from '../reducedSim';
@@ -405,7 +404,7 @@ function ExpandDemo() {
   return (
     <span data-lab-expand={ex.expanded ? 'open' : 'closed'}>
       <div className="sim-expand" ref={ref} style={ex.clipStyle}>
-        <div className="sim-motion-lab__fake-row">المشروع: ورشة الياسمين للخياطة</div>
+        <div className="sim-motion-lab__fake-row">المشروع: Zman Greens</div>
         {ex.expanded ? (
           <div className="sim-motion-lab__fake-row" style={ex.contentStyle}>
             البيانات: أرباح الشهر ومجاميع الصناديق ومستحقات الأسبوع
@@ -536,7 +535,7 @@ function LibExpandDemo({ start }: { start: (ms: number) => void }) {
     <span data-lab-lib-expand={open ? 'open' : 'closed'}>
       <InsightCard
         title="صافي الربح"
-        sentence={['صافي ربحك ', { money: 312 }, ' د']}
+        sentence={['ربحك ', { money: 312 }, ' د']}
         expandable="inline"
         expanded={open}
         onToggle={toggle}
@@ -565,148 +564,153 @@ function LibSwapDemo({ start }: { start: (ms: number) => void }) {
   );
 }
 
-/* ── عروض M10 — الرمز بأركانه والوصول والتفكير والاستماع والجواب ── */
+/* ── عروض M10 بعد MICRO-R6 (القرار 93): حركات MicroLogo نفسها —
+   بداية «اسأل» والتفكير والاستماع والفتح والدعوة، بنسخة المكتبة
+   الحرفية (الملغاة: ح34 التجمّع ولفة ح41 وطبقة ح32/ح33). ── */
 
-/** فحص الرمز §10.4: شبكة 192 فوق الرمز بمقاس 96 تُظهر حدود الإزاحة 32
-    والترتيب الأصلي عند النهاية. */
+/** بداية «اسأل» (r6 §3): start عند 64 — الرحلة 400 من مركز الفراغ
+ *  والوصول عند 400 والإجمالي 1060 فonEnd. شبكة 192 فوقها كما كانت
+ *  الشبكة فوق الرمز القديم (§10.4): حدود الشكل وترتيبه عند النهاية. */
 function SymbolGridRow() {
-  const [assembleKey, setAssembleKey] = useState(0);
+  const [runId, setRunId] = useState(0);
   const [ended, setEnded] = useState('—');
   return (
     <span data-lab-symbol-grid="yes">
-      <div className="sim-symbol-grid" data-lab-symbol-grid-stage={assembleKey}>
+      <div className="sim-symbol-grid" data-lab-symbol-grid-stage={runId}>
         <div className="sim-symbol-grid__canvas">
           <span className="sim-symbol-grid__bounds" style={{ width: 64, height: 64 }} />
-          <MicroSymbol key={assembleKey} size={96} motion="assemble" onMotionEnd={() => setEnded('onMotionEnd عند 640 ✓')} />
+          <MicroLogo
+            key={runId}
+            size={96}
+            motion="start"
+            run={runId}
+            onEnd={(m) => setEnded(`onEnd ${m} عند ${m === 'start' ? 1060 : '—'} ✓`)}
+          />
         </div>
         <span className="sim-motion-lab__meta" data-lab-symbol-end={ended}>{ended}</span>
       </div>
-      <button type="button" className="sim-motion-lab__run" data-lab-symbol-run="yes" onClick={() => { setEnded('…'); setAssembleKey((v) => v + 1); }}>
-        أعد التجمّع (ح34)
+      <button type="button" className="sim-motion-lab__run" data-lab-symbol-run="yes" onClick={() => { setEnded('…'); setRunId((v) => v + 1); }}>
+        أعد البداية (r6 start)
       </button>
     </span>
   );
 }
 
-/** ح35 — Ask يفكر: دوران −90 كل 240 move بتوقف 120، والإنهاء بخطوات 160
-    حتى مضاعف 360 — والنص بعد 6000. */
+/** r6 §3 «يفكر» — لفة في حجم القطع (دورة 860) والشعار نفسه لا يدور؛
+ *  يكمل ما دام motion=think، وnone ينهيه بسلاسة من أي لحظة (النهاية
+ *  مطابقة للملف) — والنص «ما زلت أبحث…» بعد 6000 على المستضيف. */
 function ThinkDemo() {
   const [thinking, setThinking] = useState(false);
   const [endedAt, setEndedAt] = useState('—');
+  const motion: MicroLogoMotion = thinking ? 'think' : 'none';
   return (
     <span data-lab-think={thinking ? 'on' : 'off'}>
       <div className="sim-think-row">
-        <MicroSymbol size={MICRO_SYMBOL_SIZE.sm} motion="think" thinking={thinking} onMotionEnd={() => setEndedAt('انتهى عند مضاعف 360 ✓')} />
+        <MicroLogo size={40} motion={motion} onEnd={(m) => { if (m === 'none') setEndedAt('انتهى بسلاسة — الشكل كالملف ✓'); }} />
         {thinking ? <span className="sim-motion-lab__meta">يفكر…</span> : null}
       </div>
       <span className="sim-motion-lab__meta" data-lab-think-end={endedAt}>{endedAt}</span>
       <button type="button" className="sim-motion-lab__run" data-lab-think-toggle="yes" onClick={() => { setEndedAt('…'); setThinking((v) => !v); }}>
-        {thinking ? 'أوقف التفكير (ح35 الإنهاء)' : 'ابدأ التفكير (ح35)'}
+        {thinking ? 'أوقف التفكير (r6 الإنهاء)' : 'ابدأ التفكير (r6 think)'}
       </button>
     </span>
   );
 }
 
-/** ح36 — Ask يستمع: تنعيم τ=50/200 والإزاحة 32×L بتحويل 80 خطي. */
+/** r6 §3 «يستمع» — القطع تتبع level (نبضة كل 640) وخط يخرج حولها؛
+ *  الصوت المحاكى نفسه (level دالة أو رقم — ر6 §5: من التطبيق). عند
+ *  السكوت يبقى مفتوحاً ينتظر. */
 function ListenDemo() {
   const [level, setLevel] = useState(0);
   return (
     <span data-lab-listen={level}>
-      <div className="sim-listen-row" data-lab-listen-offset={Math.round(MOTION.brand['offset-max'] * 0) /* العرض عبر الوحدة نفسها */}>
-        <MicroSymbol size={MICRO_SYMBOL_SIZE.sm} motion="listen" level={level} />
+      <div className="sim-listen-row">
+        <MicroLogo size={40} motion="listen" level={level} />
         <span className="sim-motion-lab__meta">المستوى {Math.round(level * 100)}%</span>
       </div>
       <button type="button" className="sim-motion-lab__run" data-lab-listen-up="yes" onClick={() => setLevel(1)}>
-        مستوى كامل (32 ±1 بعد 200)
+        مستوى كامل (نبضة كاملة عند 640)
       </button>
       <button type="button" className="sim-motion-lab__run" data-lab-listen-down="yes" onClick={() => setLevel(0)}>
-        صمت (أقل من 0.5)
+        صمت (مفتوح ينتظر)
       </button>
     </span>
   );
 }
 
-/** ح32/ح33 المعدّلتان (ملحق 1.1) — طبقة الوصول بالشعار العربي الكامل
-    (240×75): الانفصال/الالتئام/خروج الاسم/طيران الرمز إلى بلاطة AskButton
-    المعدَّلة (رمزها 24). */
+/** r6 §3 — الفتح: open-first وopen-daily وopen-return من المكوّن نفسه
+    (الشعار الكامل 240 في الوسط ثم الرمز يطير إلى شعار الزر). الطبقة لا
+    تمسك اللمس (r6 §5)، وهدفها مرجع MicroLogo داخل الزر (markRef) —
+    والمسبار يقرأ data-motion على جذر الفتح وmds-micro-logo--away على
+    الهدف. splash يختبره الجهاز نفسه (iPhone). */
 function ArrivalDemo() {
-  const [kind, setKind] = useState<ArrivalKind | null>(null);
+  const [kind, setKind] = useState<MicroLogoMotion | null>(null);
   const [runId, setRunId] = useState(0);
-  const targetRef = useRef<HTMLDivElement | null>(null);
   return (
     <span data-lab-arrival={kind ?? 'none'}>
-      <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes">
-        <AskButton showLabel onPress={() => {}} />
-        <span>الهدف (AskButton 1.1)</span>
+      <div className="sim-arrival-target" data-lab-arrival-target="yes">
+        <AskButton showLabel onPress={() => {}} markRef={askMarkRef} />
+        <span>الهدف (شعار الزر — markRef)</span>
       </div>
       <button
         type="button"
         className="sim-motion-lab__run"
         data-lab-arrival-first="yes"
-        onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('first-launch'); }, 30); }}
+        onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('open-first'); }, 30); }}
       >
-        أول فتح (ح32 — الشعار الكامل)
+        أول فتح (r6 open-first — 2405)
       </button>
       <button
         type="button"
         className="sim-motion-lab__run"
         data-lab-arrival-handoff="yes"
-        onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('handoff'); }, 30); }}
+        onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('open-daily'); }, 30); }}
       >
-        فتح لاحق (ح33)
+        فتح يومي (r6 open-daily — 635)
+      </button>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-arrival-return="yes"
+        onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('open-return'); }, 30); }}
+      >
+        بعد غياب (r6 open-return — 1855)
       </button>
       {kind ? (
-        <SymbolArrival
-          key={runId}
-          kind={kind}
-          host="ask"
-          getTargetRect={() =>
-            targetRef.current?.querySelector('svg')?.getBoundingClientRect() ?? null}
-          onArrivalEnd={() => setKind(null)}
+        <MicroLogo
+          shape="lockup"
+          motion={kind}
+          run={runId}
+          to={askMarkRef}
+          onEnd={() => setKind(null)}
         />
       ) : null}
     </span>
   );
 }
 
-/** ح41 الدعوة (ملحق 1.1 §3) — AskButton بسلح الدعوة، وزر يحاكي تفاعلًا
-    (pointerdown في الصفحة) لاختبار انتظار الهدوء: أي تفاعل يعيد العدّ،
-    وبعد 3000 هدوء تلعب 1280 ثم onInviteEnd(true)؛ وبعد 20000 بلا هدوء
-    onInviteEnd(false). */
+/** r6 §3 الدعوة — السلاح يلعب الحركة فوراً (المكوّن بلا انتظار: r6 §5
+    «المواعيد كلها من التطبيق» — الهدوء وسقفه عند InviteGate). 1080
+    فonInviteEnd(true) وحدها؛ وإنزال السلاح ينهيها بسلاسة من مكانها. */
 function InviteDemo() {
   const [armed, setArmed] = useState(false);
-  const [runId, setRunId] = useState(0);
   const [end, setEnd] = useState('—');
   return (
     <span data-lab-invite={armed ? 'armed' : 'off'} data-lab-invite-end={end}>
       <AskButton
-        key={runId}
         showLabel
         onPress={() => {}}
         invite={armed}
-        inviteAllowed={() => true}
-        onInviteEnd={(played) => setEnd(played ? 'لُعبت onInviteEnd(true)' : 'أُلغيت onInviteEnd(false)')}
+        onInviteEnd={(played) => setEnd(played ? 'لُعبت onInviteEnd(true) — 1080' : 'أُلغيت (لا رد)')}
       />
       <span className="sim-motion-lab__meta">الحالة: {end}</span>
       <button
         type="button"
         className="sim-motion-lab__run"
         data-lab-invite-arm="yes"
-        onClick={() => { setEnd('…'); setRunId((v) => v + 1); setArmed(true); }}
+        onClick={() => { setEnd('…'); setArmed(true); }}
       >
-        سلّح الدعوة (انتظر 3000 هدوء)
-      </button>
-      <button
-        type="button"
-        className="sim-motion-lab__run"
-        data-lab-invite-interact="yes"
-        onClick={() => {
-          // زر يحاكي تفاعلًا في الصفحة — يعيد عدّ الهدوء (ق1).
-          const Ev = typeof PointerEvent === 'function' ? PointerEvent : Event;
-          window.dispatchEvent(new Ev('pointerdown', { bubbles: true }));
-        }}
-      >
-        حاكي تفاعلًا (يعيد العدّ)
+        سلّح الدعوة (تلعب فوراً — 1080)
       </button>
       <button
         type="button"
@@ -714,7 +718,7 @@ function InviteDemo() {
         data-lab-invite-disarm="yes"
         onClick={() => { setArmed(false); setEnd('—'); }}
       >
-        أطفئ السلاح
+        أطفئ السلاح (إنهاء بسلاسة)
       </button>
     </span>
   );
@@ -1047,7 +1051,7 @@ export function MotionLab() {
             <div className="sim-motion-lab__row-info">
               <b>ح26 «وصل هنا»</b>
               <span className="sim-motion-lab__meta">
-                فريكونت ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)} · رير {ms(MOTION.landed.rare.hold)} + {ms(MOTION.landed.rare.fade)} — بلون brand-selected-pressed (تعارض 12)
+                فريكونت ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)} · رير {ms(MOTION.landed.rare.hold)} + {ms(MOTION.landed.rare.fade)} — بلون brand-signal-tint (القرار 20، الأحدث)
               </span>
               <span className="sim-motion-lab__meta" data-lab-landed-end={landedEnd}>
                 {landedEnd} — تبدأ بعد onSaveShown ثم onClosed (ت11 الجديد)
@@ -1077,7 +1081,9 @@ export function MotionLab() {
             </div>
             <div className="sim-motion-lab__row-end">
               <div className="sim-motion-lab__landed-row" data-sim-landed={landedKind ?? 'none'}>
-                <span className={landedKind !== null ? 'mds-object-row mds-object-row--landed sim-motion-lab__fake-row' : 'mds-object-row sim-motion-lab__fake-row'}>
+                {/* ح26 بعد الحسم: الإضاءة من قواعد المكتبة (data-ds-landed)
+                    — صنف mds-object-row--landed وقواعد sim-landed حُذفت من هنا */}
+                <span className="mds-object-row sim-motion-lab__fake-row" data-ds-landed={landedKind ?? undefined}>
                   صف تجريبي يُضاء
                 </span>
               </div>
@@ -1176,9 +1182,9 @@ export function MotionLab() {
 
           <div className="sim-motion-lab__row" data-lab-motion="symbol">
             <div className="sim-motion-lab__row-info">
-              <b>ح34 التجمّع — وفحص الرمز (§10.4)</b>
+              <b>MICRO-R6: بداية «اسأل» والتفكير والاستماع (القرار 93)</b>
               <span className="sim-motion-lab__meta">
-                الإزاحة 32→0 بتأخيرات left 0/top 60/bottom 120/right 200 في 440 ميكرو — الإجمالي 640 ثم onMotionEnd؛ الحدود 32 (نصف U=64) على الشبكة 192
+                start: الرحلة عند 400 والإجمالي 1060 فonEnd؛ think: لفة في حجم القطع كل 860 وnone ينهيها بسلاسة؛ listen: يتبع level ونبضة كل 640
               </span>
               <SymbolGridRow />
               <ThinkDemo />
@@ -1188,9 +1194,9 @@ export function MotionLab() {
 
           <div className="sim-motion-lab__row" data-lab-motion="arrival">
             <div className="sim-motion-lab__row-info">
-              <b>ح32 أول فتح + ح33 كل فتح (ملحق 1.1 — الشعار العربي الكامل)</b>
+              <b>MICRO-R6: الفتح — open-first وopen-daily وopen-return (القرار 93)</b>
               <span className="sim-motion-lab__meta">
-                ح32: دخول أندرويد 120 ثم انفصال 240 والالتئام بتأخيرات 0/40/80/160 وخروج الاسم 120 بلا حركة والطيران 360 (42.35→24) إلى بلاطة Ask فonArrivalEnd عند 1000 (أندرويد 1120)؛ ح33: المرحلة ج وحدها 360 (أندرويد 480). ق1: الإطار 0 = توأم صورة البدء
+                الشعار الكامل 240 في الوسط والصفحة تحته تعمل من أول لحظة (الطبقة لا تمسك اللمس)؛ daily عند 635 (الصفحة عند 410) وfirst عند 2405 (عند 2100) وreturn عند 1855 (عند 1550) — والرمز يطير إلى شعار الزر (markRef) الذي يخفيه المحرك حتى يصل
               </span>
               <ArrivalDemo />
             </div>
@@ -1198,9 +1204,9 @@ export function MotionLab() {
 
           <div className="sim-motion-lab__row" data-lab-motion="invite">
             <div className="sim-motion-lab__row-info">
-              <b>ح41 الدعوة (ملحق 1.1 §3)</b>
+              <b>MICRO-R6: الدعوة (r6 §3 — القرار 93)</b>
               <span className="sim-motion-lab__meta">
-                هدوء 3000 بلا pointerdown/scroll/keydown (أي تفاعل يعيد العدّ) ثم لفة −360 في 1200 move والوحدات تتباعد 24 ثم تلتئم (التراكوتا آخراً 1280) وonInviteEnd(true) عند 4280 من آخر تفاعل؛ بلا هدوء حتى 20000 فonInviteEnd(false). تقليل الحركة: خلفية البلاطة تتلوّن مرة
+                السلاح يلعب invite فوراً (المواعيد كلها من التطبيق — الهدوء 3 ثوانٍ بلا لمس وسقفه 20000 عند InviteGate): 1080 فonInviteEnd(true) وحدها؛ الضغط أثناءها يفتح «اسأل» فوراً والشكل يكمل من مكانه؛ تقليل الحركة: ساكن في مكانه وonEnd بعد 120
               </span>
               <InviteDemo />
             </div>

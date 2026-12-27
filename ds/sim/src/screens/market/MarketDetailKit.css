@@ -347,19 +347,41 @@
   padding: 24px 16px;
 }
 
+/* رسالة «غير متوفر مؤقتاً» (رصد المنسق 27/12): بعرض البطاقات — الحشو
+   الجانبي 0 16 كان يضيّقها دون بطاقات الصفحة (296 مقابل 328) —
+   فبطاقة المكوّن (وضع inline) تملأ عرض الجسم كأسطح .kit-sf. */
 .kit-banner {
-  padding: 0 16px;
+  padding: 0;
   margin-top: 16px;
 }
 
-/* فراغ الشريط الثابت أسفل المحتوى. */
-.kit-contact-space {
-  height: 96px;
+/* الأيقونة بجانب النص في العرض الضيق: النص يلتف داخل سطره (min-width: 0
+   في أساس المكوّن) بلا أن ينزل سطراً كاملاً تحت الأيقونة — الالتفاف
+   إلى سطر خاص كان يرفع الأيقونة فوق النص (رصد المنسق 27/12). */
+.kit-banner .mds-inline-banner {
+  flex-wrap: nowrap;
 }
 
-/* ── الشريط السفلي (إعلانك أنت) — .act حرفياً: pad 12 16 وعمودان. ── */
+/* فراغ الشريط الثابت أسفل المحتوى (الأمر 27/12 الجزء 1): برمز
+   الشريط الثابت لا بقيمة خام — كالشاشة القديمة
+   (.sim-market-contact-space) — فيُرى آخر سطر فوق الشريط في كل
+   الأحوال وعلى الأجهزة بمنطقة الإيماء (safe-area). */
+.kit-contact-space {
+  height: calc(var(--mds-size-fixed-bar-reserve) + var(--mds-safe-bottom));
+}
+
+/* ── الشريط السفلي الثابت (S12 .act أسفل الشاشة — أمر 27/12 الجزء 1):
+   ثابت دائماً في كل صوره (شريط المورد في إعلانك، وبوابة الزائر/النصيحة،
+   وبوابة بلا إنترنت) — نمط شريطي الشاشة القديمة
+   (.sim-market-supplier-bar/.sim-market-gate-bar) ونمط ContactBar
+   نفسها في وضع sticky: fixed على الحواف السفلية، خلفية surface، خط
+   علوي شعري، وsafe-area تحت — لا يتحرك مع التمرير ولا يغطي آخر
+   سطر (فراغ .kit-contact-space فوقه). */
 .kit-act {
-  flex: none;
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--mds-layer-bars);
   background-color: var(--mds-color-surface);
   border-top: 1px solid var(--mds-color-surface-edge);
   padding: 12px 16px;
@@ -408,6 +430,24 @@
 
 .kit-bt--whatsapp:active {
   background-color: var(--mds-color-contact-whatsapp-pressed);
+}
+
+/* بلا إنترنت (S14 «بلا اتصال بالإنترنت»): الزران محايدان على
+   status-neutral-bg بلون text-secondary — كعقد زوج القنوات في
+   ContactBar نفسها (لا روابط أصلاً هناك؛ هنا الشريط البديل يبقى
+   يفتح مسوّداته المحلية: ورقة الدخول للزائر ونصيحة الأمان — كلتاهما
+   محلية تعمل بلا شبكة). */
+.kit-act--offline .kit-bt--primary,
+.kit-act--offline .kit-bt--whatsapp {
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-text-secondary);
+}
+
+.kit-act--offline .kit-bt--primary:active,
+.kit-act--offline .kit-bt--whatsapp:active,
+.kit-act--offline .kit-bt--primary.kit-pressed,
+.kit-act--offline .kit-bt--whatsapp.kit-pressed {
+  background-color: var(--mds-color-status-neutral-bg);
 }
 
 /* أيقونتا الزرين (S12 .bt.p/.bt.wa): الهاتف 20 بـcurrentColor (أبيض على

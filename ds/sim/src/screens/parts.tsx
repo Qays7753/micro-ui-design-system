@@ -88,13 +88,14 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
     const needs = todayNeedsYouList(state);
     const soon = projectView(state)
       .orders.filter((o) => o.dueDate === '2026-11-27' || o.dueDate === '2026-11-28')
-      .map((o) => ({ id: o.id, customer: o.customer, content: o.content }));
+      .map((o) => ({ id: o.id, customer: o.customer, content: o.content, dueDate: o.dueDate }));
     const todayItems: BarSearchItem[] = [
       ...needs.map((n) => ({
         key: `need:${n.ref}`,
         text: n.line,
         label: n.line,
         caption: 'يحتاجك',
+        group: 'يحتاجك',
         open: { type: 'ui/openSheet', id: 'needsYouAll' } as SimAction,
       })),
       ...soon.map((o) => ({
@@ -102,8 +103,11 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
         // القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي إن وُجد؛
         // text يبقى يحصد الاسم فالبحث يجد الطلب باسم العميل.
         text: `${o.customer} ${o.content} ${o.id}`,
+        group: 'طلبات اليوم والغد',
         label: o.content,
-        caption: o.customer || undefined,
+        // جولة عيوب البحث 27/12 (النموذج B18): السطر الثاني الاسم
+        // والموعد — «سلمى الحوراني · اليوم 4:00 م».
+        caption: [o.customer, o.dueDate === '2026-11-27' ? 'اليوم' : 'غداً'].filter(Boolean).join(' · ') || undefined,
         open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
       })),
     ];
@@ -396,6 +400,14 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                   /* r6 §4: مرجع الشعار الواحد — هدف الفتح ومرساة البطاقة
                      ومنطلق الرحلة ومقصد العودة. */
                   markRef={askMarkRef}
+                  /* r6 §3/§4 — العودة إلى الزر: إغلاق المحادثة يسلّم
+                     لقطة شعارها (ask/return: الموضع والمقاس والشكل)
+                     فيعيدها الزر إلى مكانه مرة لكل إغلاق (from + run —
+                     300 مث كالنموذج). كانت اللقطة تُخزَّن ولا يستهلكها
+                     أحد فلا رحلة عند الإغلاق (رصد قياس الجسم المتحرك:
+                     صفر لقطة بعد «أغلق» — أمر المالك 27/12 الجزء 2). */
+                  returnFrom={ui.askReturnShot}
+                  returnRun={ui.askReturnRun}
                 />
               </span>
             )}

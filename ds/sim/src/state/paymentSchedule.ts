@@ -11,6 +11,8 @@
  * معبّأً ولا يُسجَّل شيء قبل «حفظ» (PS-3/ق5)، وحفظ العملية يغلق
  * الدفعة في معاملة واحدة بمعرّف ربط (PS-4).
  */
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { Debt } from '../data/types';
 
 /** الموعد: إيجار أو كهرباء أو اشتراك يضيفه المستخدم (2.3). */
 export interface PaymentSchedule {
@@ -230,7 +232,7 @@ export interface OverduePayment {
 }
 
 export function overdueDebtPayments(
-  debts: readonly import('../data/types').Debt[],
+  debts: readonly Debt[],
   today: string,
 ): OverduePayment[] {
   return debts

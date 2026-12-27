@@ -36,6 +36,23 @@ ROOT = Path(__file__).resolve().parent.parent.parent.parent  # repo root (ds/sim
 TOKENS_CSS = ROOT / "ds" / "src" / "tokens" / "tokens.css"
 DEFAULT_URL = "http://127.0.0.1:5077/micro-ui-design-system/"
 
+
+def _sim_data_version():
+    """إصدار بيانات المحاكاة (مفتاح التخزين micro-sim:vN) — يُقرأ من مصدر
+    المحاكاة نفسه (DATA_VERSION في storage.ts) لا يُكتب حرفياً هنا: بذرة
+    الحقن كانت تكتب 'micro-sim:v2' فصارت بعد القرار 75ج (قفزة الإصدار
+    2←3) قبراً صامتاً — الكتابة تذهب إلى مفتاح لم يعد يقرؤه التطبيق فيبقى
+    خط الجذر 100% في كل جولة «بخط 200%» مزعومة. القراءة الديناميكية من
+    المصدر تجعل البذرة تنجو من قفزة الإصدار القادمة بلا تعديل هنا."""
+    try:
+        src = ROOT / "ds" / "sim" / "src" / "state" / "storage.ts"
+        m = re.search(r"DATA_VERSION\s*=\s*(\d+)", src.read_text(encoding="utf-8"))
+        if m:
+            return int(m.group(1))
+    except Exception:
+        pass
+    return 2  # آخر إصدار معروف (السلوك القديم) إن غاب المصدر
+
 VIEW = {"width": 360, "height": 780}
 
 MODES = {
@@ -494,8 +511,9 @@ class Checker:
         # المعزولة لا تصل مخزن الصفحة (ثُبت بالمِسبار)، والكتابة على الصفحة
         # الحية تُسحق بسباق مع saveState (ثُبت على WebKit). الحقن يسبق
         # إقلاع التطبيق فلا سباق أصلًا.
-        snap = {"version": 2, "state": {"identity": {"fontScale": mode["fontScale"]}, "amountsHidden": state == "hidden"}}
-        boot = "try{window.localStorage.setItem('micro-sim:v2',JSON.stringify(" + json.dumps(snap) + "))}catch(e){}"
+        _ver = _sim_data_version()
+        snap = {"version": _ver, "state": {"identity": {"fontScale": mode["fontScale"]}, "amountsHidden": state == "hidden"}}
+        boot = "try{window.localStorage.setItem('micro-sim:v" + str(_ver) + "',JSON.stringify(" + json.dumps(snap) + "))}catch(e){}"
 
         # المستند الأساس يُجلب قبل تعليم المسار لا داخله: الخادم أحادي
         # الخيط وطلب اعتراضٍ معلّق يمسكه فيغرق جلبٌ داخلي (قيس الطريق المسدود

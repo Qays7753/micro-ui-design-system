@@ -1,0 +1,608 @@
+/**
+ * ask.tsx — the B6 Ask Micro wing of the domains lab (plan B). Every
+ * example owns real state or rides a lab-sheet-stage (the press-stable
+ * discipline). Sections: the nine built Ask components + the ask
+ * compose page (§7.11).
+ *
+ * AskInlineTable composes DataTable (1.16) — an agent-1 phase-4 piece
+ * not on this branch: its place stays empty and is listed in REPORT-B
+ * under «يُكمَّل بعد الدمج».
+ */
+import { useEffect, useState } from 'react';
+import {
+  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
+  AskPanel, AskUserMessage, Button, ContextBar, CopyIcon, Metric, Money, MovementRow,
+  NotificationsButton, ObjectCard, ProjectSwitcher, Surface, ar, t,
+} from '@micro/ds';
+import type { DomainSection } from './index';
+
+const SOURCE = {
+  caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11',
+  rows: [
+    <MovementRow label="طحين أبيض 50 كغ" caption="مبيعات" direction="in" value="320" />,
+    <MovementRow label="قماش ساتان" caption="مبيعات" direction="in" value="960" />,
+  ],
+};
+
+function AskContextChipGarden() {
+  // VISUAL-REVIEW-B item 9: a context chip is a pill — it hugs its
+  // content. The full-width row stretched it to 328px of mostly empty
+  // bar; a plain lab-row (align-items: center) lets it take its content
+  // width like it does in the app's panel header.
+  return (
+    <div>
+      <div className="lab-row"><span className="lab-label">{t('state.normal')}</span>
+        <AskContextChip label="المالية · ورشة الياسمين للخياطة · مالك" />
+      </div>
+      <div className="lab-row"><span className="lab-label">{t('state.short')}</span>
+        <AskContextChip label="المالية" />
+      </div>
+    </div>
+  );
+}
+
+function AskUserMessageGarden() {
+  // Every example owns real state: the resend clears the error.
+  const [failed, setFailed] = useState(true);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.contextPrefix'].text.replace('{context}', 'صوتي')}</span>
+        <AskUserMessage label="كم بعت اليوم؟" voice />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.notSent'].text}</span>
+        <AskUserMessage
+          label="كم بعت أمس؟"
+          state={failed ? 'error' : 'idle'}
+          onRetry={() => setFailed((f) => f)}
+        />
+      </div>
+    </div>
+  );
+}
+
+function AskAnswerGarden() {
+  // The retry returns the answer (the honest state pair).
+  const [mode, setMode] = useState<'idle' | 'error'>('error');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskAnswer>
+          <p>
+            بعت هذا الأسبوع <Money value={1280} /> من 32 حركة. أعلى يوم كان الخميس.
+          </p>
+        </AskAnswer>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+        <AskAnswer state="loading"><p>…</p></AskAnswer>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.incomplete'].text}</span>
+        {/* The retry demo rides the unit tests; the garden keeps the
+            pair mounted (the 4.11 lesson: a press must not unmount the
+            button under the scan). */}
+        <AskAnswer state={mode} onRetry={() => setMode((m) => m)}>
+          <p>لم يكتمل.</p>
+        </AskAnswer>
+      </div>
+    </div>
+  );
+}
+
+function AskComputedResultGarden() {
+  // The source sheet's open/close rides the link's own press.
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
+    </div>
+  );
+}
+
+function AskNavResultGarden() {
+  // The object opens: the card's own garden shows the sheet's opening
+  // through the app press (the frozen example stays for the compose).
+  const [opened, setOpened] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskNavResult
+          label="طلب 1175"
+          onPress={() => setOpened(opened === null ? 'طلب 1175' : null)}
+        >
+          {/* The card in its PASSIVE form (no press of its own — the
+              non-nested composition). */}
+          <ObjectCard label="طلب 1175" caption="سلمى الحوراني · فستان سهرة × 2" value={45} />
+        </AskNavResult>
+        {opened ? <span className="lab-label">{opened}</span> : null}
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.gone'].text}</span>
+        <AskNavResult label="طلب 1178" gone>
+          <ObjectCard label="طلب 1178" caption="أبو محمد · طقم صلاة" value={30} />
+        </AskNavResult>
+      </div>
+    </div>
+  );
+}
+
+function AskLimitGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskLimit label={ar['ask.limitPermission'].text} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.limitData'].text}</span>
+        <AskLimit label={ar['ask.limitData'].text} />
+      </div>
+    </div>
+  );
+}
+
+function AskThinkingGarden() {
+  // VISUAL-REVIEW-B item 8: the app never shows AskThinking bare — it
+  // rides the answer bubble's loading state — so the specimen is the
+  // composed loading answer, not a 16px glyph floating on the gray.
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+      <AskAnswer state="loading" />
+    </div>
+  );
+}
+
+function AskAboutThisGarden() {
+  // The press opens the panel sample below (a real state change).
+  const [hint, setHint] = useState(false);
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      {/* On a Metric OUTSIDE HeroSurface (§7.10 item 1). */}
+      <Metric label="مبيعات الأسبوع" value="1,280" trailing="د" />
+      <AskAboutThis
+        label="مبيعات الأسبوع"
+        value="ما الذي غيّر مبيعات هذا الأسبوع؟"
+        onPress={() => setHint((h) => !h)}
+      />
+      {hint ? <span className="lab-label">{ar['ask.title'].text}</span> : null}
+    </div>
+  );
+}
+
+function AskPanelGarden() {
+  // The honest close loop: the X press plays the exit, then the app
+  // removes and remounts the sample at once. A6 adds the K2 states:
+  // busy (the stop button + the busy header), onHistory (the header's
+  // history button), suggestions under the LAST answer, offline, and
+  // the depth. 117 adds the K2.2 motion states:
+  // open (the welcome cycle) → rest, busy (the think rotation), and
+  // reduced motion (the opacity pulse).
+  const [sampleKey, setSampleKey] = useState(0);
+  // #100: the offline specimen's own remount key (see the stage below).
+  const [offlineKey, setOfflineKey] = useState(0);
+  const [sent, setSent] = useState<string | null>(null);
+  const [screenKey, setScreenKey] = useState(0);
+  const [screenBusy, setScreenBusy] = useState(false);
+  // K2.2 (117): the motion-state stages — the welcome replays per remount,
+  // busy toggles the think rotation, and the reduced specimen keeps its
+  // own busy flag (its stage carries the forced-reduce attribute).
+  const [welcomeKey, setWelcomeKey] = useState(0);
+  const [thinkKey, setThinkKey] = useState(0);
+  const [thinkBusy, setThinkBusy] = useState(true);
+  const [pulseKey, setPulseKey] = useState(0);
+  const [pulseBusy, setPulseBusy] = useState(true);
+  // The stage specimens keep their writing state after a send (the
+  // pressed send would otherwise empty the field into a LIVE mic and
+  // swap the specimen's tree mid-scan — DIAGNOSIS-PHONE #79's lesson:
+  // the lab measures states, the live recording lives in voice-input).
+  // The send press empties the field (the component's honest contract);
+  // the specimen then pushes a NEW ready question through `value`
+  // (§5.3's documented channel) so the writing state — the thing the
+  // specimen exists to show — stays on stage and measurable.
+  const [echo, setEcho] = useState('كم صافي الشهر؟');
+  const [echoScreen, setEchoScreen] = useState('قارن مع الشهر الماضي');
+  const nextEcho = () => setEcho((v) => (v === 'كم صافي الشهر؟' ? 'كم صافي العام؟' : 'كم صافي الشهر؟'));
+  const nextEchoScreen = () => setEchoScreen((v) => (v === 'قارن مع الشهر الماضي' ? 'قارن مع العام الماضي' : 'قارن مع الشهر الماضي'));
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={sampleKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            value={echo}
+            onDismiss={() => setSampleKey((k) => k + 1)}
+            onSend={(v) => { setSent(v); nextEcho(); }}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
+              onSuggestion={(s) => setSent(s)}
+            >
+              <p>
+                بعت هذا الأسبوع <Money value={1280} /> من 32 حركة. أعلى يوم كان الخميس.
+              </p>
+              <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('ask.stateBusy')}: زر history وstop</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            busy
+            onHistory={() => setSent(ar['ask.historyTitle'].text)}
+            onStop={() => setSent(ar['ask.stopAnswer'].text)}
+            onDismiss={() => {}}
+          >
+            <AskUserMessage label="لخّص مبيعات الأسبوع" />
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('ask.stateScreen')}: عمق الشاشة الكاملة</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={'screen-' + screenKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+           
+            value={echoScreen}
+            busy={screenBusy}
+            onHistory={() => setScreenBusy((b) => !b)}
+            onStop={() => setScreenBusy(false)}
+            onDismiss={() => setScreenKey((k) => k + 1)}
+            onSend={(v) => { setSent(v); nextEchoScreen(); }}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
+              onSuggestion={(s) => setSent(s)}
+            >
+              <p>بعت <Money value={1280} /> هذا الأسبوع.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* K2.2 (117) — the header symbol's motion states: open (the welcome
+          cycle) → rest, busy (the think rotation), reduced motion. The
+          screen specimen above already carries the symbol too (every
+          panel does); these rows stage each state
+          of the table so the motion is inspectable on its own. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 فتح: دورة ترحيب واحدة (motion.brand.welcome) ثم راحة — مرة لكل فتح</span>
+        <div className="lab-sheet-stage">
+          {/* Every reopen (this button, or the panel's own X — the stage's
+              remount rule) plays the welcome again. The live count keeps
+              the sample honest for the live gate (ds-lab-live): the
+              press's page change is visible, not just the animation. */}
+          <Button size="sm" variant="secondary" onPress={() => setWelcomeKey((k) => k + 1)}>
+            أعد فتح الترحيب (فتح #<span>{welcomeKey + 1}</span>)
+          </Button>
+          <AskPanel
+            key={'welcome-' + welcomeKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+           
+            onDismiss={() => setWelcomeKey((k) => k + 1)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 busy: دوران بخطوات ربع دورة (motion.brand.think — منطق AskThinking نفسه)؛ الإيقاف يسكن بلا قفز</span>
+        <div className="lab-sheet-stage">
+          <Button size="sm" variant="secondary" onPress={() => setThinkBusy((b) => !b)}>
+            {thinkBusy ? 'أنهِ التفكير' : 'أعد التفكير'}
+          </Button>
+          <AskPanel
+            key={'think-' + thinkKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+           
+            busy={thinkBusy}
+            onStop={() => setThinkBusy(false)}
+            onDismiss={() => setThinkKey((k) => k + 1)}
+          >
+            <AskUserMessage label="لخّص مبيعات الأسبوع" />
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 تقليل الحركة: لا دوران إطلاقًا؛ أثناء busy نبض شفافية (motion.skeleton.pulse)</span>
+        {/* The provider channel (§3.6): the stage itself carries the
+            forced-reduce attribute — the specimen honestly shows the
+            branch without touching the page's root or any other
+            specimen. */}
+        <div className="lab-sheet-stage" data-ds-motion-reduced="true">
+          <Button size="sm" variant="secondary" onPress={() => setPulseBusy((b) => !b)}>
+            {pulseBusy ? 'أنهِ النبض' : 'أعد النبض'}
+          </Button>
+          <AskPanel
+            key={'pulse-' + pulseKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+           
+            busy={pulseBusy}
+            onStop={() => setPulseBusy(false)}
+            onDismiss={() => setPulseKey((k) => k + 1)}
+          >
+            <AskUserMessage label="لخّص مبيعات الأسبوع" />
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.offline')}</span>
+        <div className="lab-sheet-stage">
+          {/* #100 (the 727 leak): a stage specimen's press must never
+              wreck the specimens after it (the lab's own rule, the
+              full-sheet-stage lesson). The empty onDismiss left the
+              sheet mounted with .mds-sheet--closing and its exit
+              translateY(100%) written inline FOREVER — the stage's
+              scrollHeight doubled (960 vs 480) and the overflow
+              (visible, by design for inline measurement) spilled 480px
+              over ask-compose: elementFromPoint at 727's center read
+              ask-compose's bubble/context-bar and the press never
+              reached the button. Like every sibling specimen, the
+              close remounts the sample: the exit motion plays, the app
+              removes, a fresh one takes its place. */}
+          <AskPanel
+            key={'offline-' + offlineKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            state="offline"
+            onDismiss={() => setOfflineKey((k) => k + 1)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+          </AskPanel>
+        </div>
+      </div>
+      {sent ? <div className="lab-row lab-row--full"><span className="lab-label">{sent}</span></div> : null}
+    </div>
+  );
+}
+
+function AskCompose() {
+  // Frozen like every compose page: the AskButton and the panel's wing.
+  return (
+    <div className="lab-compose-screen" data-ds-check="ask-compose">
+      <ContextBar
+        label={t('sr.switchProject')}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
+        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
+      />
+      <Surface>
+        <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+        <AskAnswer>
+          <p>بعت كثيرًا.</p>
+        </AskAnswer>
+      </Surface>
+      <div className="lab-row lab-row--full">
+        <div className="lab-touch-row">
+          <Button variant="secondary" size="sm" onPress={() => {}}>{ar['ask.title'].text}</Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Decision 74 (the owner, 18/12, after Claude Design's
+ * MICRO-CONCEPTS-ASK-TOOLS-1.0): the Ask conversation's own stage —
+ * each row stages one letter of the ruling so the numbers and the
+ * behaviors stay inspectable: (د) the 24/16/12 rhythm, (ب) the send
+ * pass and the frozen stream, (هـ) «انسخ» under the last completed
+ * answer and the suggestions' sm fade, (ج) the keyboard follow, and
+ * (أ) the icon-alone tile. 360×780 states at both font steps — the
+ * lab-sheet-stage keeps every specimen measurable inline.
+ */
+function AskDecision74Garden() {
+  // (ب) the streaming specimen's own clock: one word per tick so the
+  // answer visibly GROWS in its reserved place (the frozen-scroll
+  // contract the probe measures); the send rides the panel's real
+  // onSend.
+  const [turns74, setTurns74] = useState<Array<{ q: string; full: string; shown: number }>>([
+    { q: 'كم بعت هذا الأسبوع؟', full: 'بعت هذا الأسبوع 1,280 د من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها.', shown: 99 },
+    { q: 'وكم الخارج؟', full: 'الخارج طبيعي تماماً، والصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية.', shown: 99 },
+    { q: 'وما أعلى يوم؟', full: 'الخميس بفارق واضح، ويكاد يقارب مجموع عطلة نهاية الأسبوع كاملة في يوم واحد.', shown: 99 },
+    { q: 'قارن بالشهر الماضي', full: 'الداخل أعلى بـ5%، والخارج مستقر تماماً، فالصافي تحسن بنسبة أوضح من الداخل وحده.', shown: 99 },
+    { q: 'وكم الطلب قادم؟', full: 'أربعة طلبات في الطابور الآن، اثنان منهما جديدان والبقية قيد التوصيل منذ الصباح.', shown: 99 },
+    { q: 'وكم صندوق النقد؟', full: 'صندوق النقد في مستوى مريح، والتحصيلات المتوقعة هذا الأسبوع ستغطي كل المدفوعات المستحقة.', shown: 99 },
+    { q: 'وما مصروفات الجمعة؟', full: 'مصروفات الجمعة الماضية كانت أعلى بقليل من المعدل، بسبب صيانة الماكينة الرئيسية في المخبز.', shown: 99 },
+    { q: 'وكم دين السداد؟', full: 'دين السداد القادم بعد أسبوعين، وقيمته أقل من ربع الصافي المتوقع للشهر الجاري كاملاً.', shown: 99 },
+  ]);
+  const [draft74, setDraft74] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  useEffect(() => {
+    if (!streaming) return undefined;
+    const timer = window.setInterval(() => {
+      setTurns74((prev) => {
+        const last = prev[prev.length - 1]!;
+        if (last.shown >= last.full.split(' ').length) {
+          setStreaming(false);
+          return prev;
+        }
+        return [...prev.slice(0, -1), { ...last, shown: last.shown + 1 }];
+      });
+    }, 260);
+    return () => window.clearInterval(timer);
+  }, [streaming]);
+  const send74 = (text: string) => {
+    const q = text.trim();
+    if (!q) return;
+    setTurns74((prev) => [...prev, { q, full: 'صافي هذا الأسبوع أفضل من سابقه بفارق واضح ومستقر في كل الصناديق الرئيسية دون استثناء، والخميس أعلى أيامه بلا منازع، والتحصيلات القادمة تكفي وحدها لتغطية كل المستحقات الشهرية كاملة، فالمصروفات المتوقعة محسوبة بدقة.', shown: 0 }]);
+    setDraft74('');
+    setStreaming(true);
+  };
+  const words74 = (turn: { full: string; shown: number }) =>
+    turn.shown >= turn.full.split(' ').length || turn.shown === 99;
+  return (
+    <div>
+      {/* (د) — the rhythm by the numbers: 24 above every question
+          (layout.ask-turn-gap — the decision's new token), 16 under it
+          to its answer, 12 inside the answer's body; no time on any
+          message. Three flat turns: the probe reads the exact px. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(د) المسافات: 24 بين دور ودور، 16 بين السؤال وجوابه، 12 داخل الجواب — بلا وقت على أي رسالة</span>
+        <div className="lab-sheet-stage">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+              <p>أعلى يوم كان الخميس.</p>
+            </AskAnswer>
+            <AskUserMessage label="وكم الخارج؟" />
+            <AskAnswer>
+              <p>الخارج طبيعي، والصافي أفضل من الأسبوع الماضي.</p>
+            </AskAnswer>
+            <AskUserMessage label="وما أعلى يوم؟" />
+            <AskAnswer>
+              <p>الخميس بفارق واضح.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* (ب) — the send moment: the question appears at once, ONE pass
+          carries it to the top of the conversation area with the
+          answer's place reserved under it, and DURING the stream the
+          answer grows downward with scrollTop frozen (no scroll at
+          all). Send from the field and watch the freeze. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(ب) لحظة الإرسال: السؤال في الأعلى بتمريرة واحدة، والبث يكبر للأسفل بلا أي تمرير</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-stream">
+          <AskPanel
+            label="المالية · ورشة الياسمين · مالك"
+            value={draft74}
+            onChange={setDraft74}
+            onSend={send74}
+            busy={streaming}
+            onStop={() => {
+              setTurns74((prev) => [...prev.slice(0, -1), { ...prev[prev.length - 1]!, shown: prev[prev.length - 1]!.full.split(' ').length }]);
+              setStreaming(false);
+            }}
+            onDismiss={() => {}}
+          >
+            {turns74.map((turn, i) => {
+              const last74 = i === turns74.length - 1;
+              const complete74 = words74(turn);
+              /* 74(هـ) — the copy row rides the LAST COMPLETED answer
+                 ALONE and only AFTER its stream: while a newer turn
+                 plays, the previous answer is OLD (no actions anywhere);
+                 on completion «انسخ» appears with the sm-faded
+                 suggestions under the same completed answer. */
+              const actions74 = last74 && complete74 && !streaming
+                ? [{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]
+                : undefined;
+              /* 167 (ف38): ستة اقتراحات (سقف المكوّن §6) فتفيض
+               * الشريط عند كل عرض ويظهر العنصر التالي عند الحافة. */
+              /* 167 (ف38): الأقصر أولًا — رقاقة أول قصيرة تجعل
+               * الثانية مقطوعة ≥ scroll-peek-min داخل stage 320
+               * (الشريط 280) في كل عرض؛ ستة (سقف القناة 4 يعرضها). */
+              const sugg74 = last74 && complete74 && !streaming
+                ? ['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟',
+                   'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']
+                : undefined;
+              return (
+                <div key={`${turn.q}-${i}`}>
+                  <AskUserMessage label={turn.q} />
+                  <AskAnswer actions={actions74} suggestions={sugg74} onSuggestion={() => {}}>
+                    <p>{turn.full.split(' ').slice(0, turn.shown === 99 ? undefined : turn.shown).join(' ')}</p>
+                  </AskAnswer>
+                </div>
+              );
+            })}
+          </AskPanel>
+          <span className="lab-label">{streaming ? 'البث جارٍ' : 'اكتمال'}</span>
+        </div>
+      </div>
+      {/* (هـ) — «انسخ» (IconButton copy) under the LAST completed answer
+          ALONE (nothing under the old answers), and the suggestions'
+          first appearance fades in on motion.duration.sm. The static
+          triple keeps both contracts measurable at a glance. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) «انسخ» تحت آخر جواب مكتمل وحده، والاقتراحات بشفافية sm بعد اكتماله</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-actions">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+            </AskAnswer>
+            <AskUserMessage label="وكم الخارج؟" />
+            <AskAnswer>
+              <p>الخارج طبيعي.</p>
+            </AskAnswer>
+            <AskUserMessage label="وما أعلى يوم؟" />
+            <AskAnswer
+              actions={[{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]}
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
+              onSuggestion={() => {}}
+            >
+              <p>الخميس بفارق واضح.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* (هـ/ج) — the voice wave INSIDE the field itself: press the mic
+          and the recording cluster (the wave + «يسجّل» + the clock + the
+          trailing stop) takes the field's own place — the placeholder's
+          place — never a separate bar. The panel below is live: the
+          mic, the stop, the send are all real. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) موجة الصوت داخل الحقل نفسه مكان النص الإرشادي — و(ج) مربع الكتابة يتبع حافة لوحة المفاتيح عبر visualViewport (على جهاز حقيقي؛ «تنتظر عين المالك»)</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-voice">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>الداخل مرتفع قليلاً.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* القرار 75 (ح + ز1–ز5) — عينتا الجولة الجمالية لاسأل:
+ * الفارغة: التحية في وسط المحادثة (الرمز 48 ثم السؤال بنمط
+ * title-section) والاقتراحات فوق مربع الكتابة في المنطقة العائمة.
+ * المليئة: الأرضية البيضاء، والسؤال على البئر بلا حد، والجواب نصاً
+ * حراً بقياس القراءة، والمربع العائم فوق محادثة تمر تحته بتلاشٍ. */
+function AskDecision75Garden() {
+  const [sent75, setSent75] = useState<string | null>(null);
+  const [filledKey, setFilledKey] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الفارغة — التحية في الوسط والاقتراحات فوق المربع</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            empty
+            welcome="كيف أساعدك في ورشة الياسمين اليوم؟"
+            suggestions={['والمصروف؟', 'كم صافي الشهر؟', 'أعلى يوم مبيعاً؟', 'قارن بالشهر الماضي', 'كم في الصناديق الآن؟', 'مين عليه دين لي؟']}
+            onSuggestion={(s) => setSent75(s)}
+            onDismiss={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">المليئة — الأرضية البيضاء والسؤال على البئر والمربع العائم (المسرح العريض لقياس 328)</span>
+        <div className="lab-sheet-stage lab-sheet-stage--wide">
+          <AskPanel
+            key={filledKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            onDismiss={() => setFilledKey((k) => k + 1)}
+            onSend={(v) => setSent75(v)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع 1,280 د من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها، والتحصيل القادم يغطي كل المستحقات القادمة في الشهر نفسه.</p>
+              <p>والمصروفات مستقرة تماماً، فالصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية دون استثناء واحد.</p>
+            </AskAnswer>
+            <AskUserMessage label="والمصروف؟" />
+            <AskAnswer>الخارج طبيعي تماماً، والصافي أفضل من الأسبوع الماضي بفارق واضح في كل الصناديق.</AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {sent75 ? <div className="lab-row lab-row--full"><span className="lab-label">أُرسل: {sent75}</span></div> : null}
+    </div>
+  );
+}
+
+export const askSections: DomainSection[] = [
+  { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
+  { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
+  { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <AskAnswerGarden /> },
+  { id: 'ask-computed-result', name: t('lab.h.askComputedResult'), content: <AskComputedResultGarden /> },
+  { id: 'ask-nav-result', name: t('lab.h.askNavResult'), content: <AskNavResultGarden /> },
+  { id: 'ask-limit', name: t('lab.h.askLimit'), content: <AskLimitGarden /> },
+  { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
+  { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },
+  { id: 'ask-panel', name: t('lab.h.askPanel'), content: <AskPanelGarden /> },
+  { id: 'ask-decision-74', name: 'القرار 74 — إيقاع الإرسال والمسافات', content: <AskDecision74Garden /> },
+  { id: 'ask-decision-75', name: 'القرار 75 — التحية والقياس والمربع العائم', content: <AskDecision75Garden /> },
+  { id: 'ask-compose', name: t('lab.h.askCompose'), content: <AskCompose /> },
+];

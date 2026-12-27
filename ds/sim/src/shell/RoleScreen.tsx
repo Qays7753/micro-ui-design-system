@@ -17,12 +17,13 @@ import {
   Surface,
 } from '@micro/ds';
 import type { SimRole } from '../data/types';
-import { useSimDispatch } from '../state/store';
+import { useSim, useSimDispatch } from '../state/store';
 import type { Screen } from '../state/types';
-import { MicroSymbol } from '../motion/MicroSymbol';
+import { MicroLogo } from '@micro/ds';
 import { VersionBadge } from './VersionBadge';
 import { WhatsNewSheet } from './WhatsNewSheet';
 import { hasUnseenWhatsNew } from '../whatsNew';
+import { START_FLOW_READY } from '../state/featureFlags';
 
 /** §5.8: each role's FIRST screen. */
 const FIRST_SCREEN: Record<SimRole, Screen> = {
@@ -42,15 +43,28 @@ interface RoleRow {
 }
 
 const ROWS: readonly RoleRow[] = [
-  { mark: 'و', name: 'ورشة الياسمين للخياطة', role: 'owner', roleLabel: 'مالك' },
+  { mark: 'و', name: 'Zman Greens', role: 'owner', roleLabel: 'مالك' },
   { mark: 'ع', name: 'عمر الزعبي', role: 'driver', roleLabel: 'سائق' },
   { mark: 'م', name: 'مخبز الأصيل للجملة', role: 'supplier', roleLabel: 'مورد' },
   { mark: '', name: 'مراجعة المنصة', role: 'reviewer', roleLabel: 'مراجع', icon: true },
   { mark: '', name: 'بلا حساب', role: 'guest', roleLabel: 'زائر', icon: true },
 ];
 
-export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
+export function RoleScreen({
+  onOpenPanel,
+  onStartFlow,
+}: {
+  onOpenPanel?: () => void;
+  /** conf98 الجزء 2: يُمرَّم حين يصير المفتاح true — زر
+   * «جرّب الدخول من أول مرة» يفتح الرحلة. بلا قيمة لا زر. */
+  onStartFlow?: () => void;
+} = {}) {
   const dispatch = useSimDispatch();
+  /* الجزء 2 (الأثر المحفوظ): شاشة الأدوار تعرض اسم المشروع وصورته
+     كما حُفظا من القائمة (التحرير والشعار). */
+  const { ui, photos } = useSim();
+  const savedOwnerName = ui.settingsEdits.nameOverrides['yasmine'] ?? null;
+  const ownerPhoto = photos.project ?? ui.settingsEdits.projectLogo;
   const [confirmOpen, setConfirmOpen] = useState(false);
   // «ما الجديد» (طلب المالك، 0.3.19): زر بلون من ألوان الهوية تحت قائمة
   //  الأدوار — لا يزاحم اختيار الدور، وعليه علامة «جديد» صغيرة إن وصل
@@ -68,17 +82,21 @@ export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
   return (
     <div className="sim-role" data-sim-role-screen="">
       <main className="sim-role__body">
-        {/* ت19 — الترحيب يشغّل ح34 التجمّع (وحدات الأركان الأربعة بإزاحة
-            32 بتأخيرات 0/60/120/200 في 440 والإجمالي 640) — ت4 يمنع
-            طبقة الوصول هنا، والتجمّع مكانها على شاشة الترحيب. */}
+        {/* MICRO-R6 (القرار 93): شعار شاشة الأدوار ساكن — ح34 التجمّع
+            أُلغي بما يذكره README القسم 7، والفتح open-* فوقه يغطي
+            اللحظة الأولى (طبقة الوصول نفسها لا تمسك اللمس فالصفحة
+            تعمل من أول لحظة). */}
         <div className="sim-role__mark">
-          <MicroSymbol size={64} motion="assemble" />
+          <MicroLogo size={64} />
         </div>
         <Surface>
-          {ROWS.map((row) => (
+          {ROWS.map((row) => {
+            const isOwner = row.role === 'owner';
+            const name = isOwner && savedOwnerName ? savedOwnerName : row.name;
+            return (
             <ObjectRow
               key={row.role}
-              label={row.name}
+              label={name}
               caption={row.roleLabel}
               leading={
                 row.icon ? (
@@ -92,15 +110,26 @@ export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
                       <NavMarketIcon size={24} />
                     )}
                   </span>
+                ) : isOwner && ownerPhoto ? (
+                  <EntityMark value={name} src={ownerPhoto} />
                 ) : (
-                  <EntityMark value={row.name} />
+                  <EntityMark value={name} />
                 )
               }
               onPress={() => enter(row.role)}
             />
-          ))}
+            );
+          })}
         </Surface>
         <div className="sim-role__meta" data-sim-whatsnew-open="">
+          {/* conf98 الجزء 2 — المدخل حين يصير المفتاح true:
+              زر «جرّب الدخول من أول مرة» في شاشة الأدوار.
+              شاشة الأدوار نفسها أداة المحاكاة وتبقى كما هي. */}
+          {START_FLOW_READY && onStartFlow ? (
+            <Button variant="primary" onPress={onStartFlow}>
+              جرّب الدخول من أول مرة
+            </Button>
+          ) : null}
           <Button
             variant="secondary"
             trailing={

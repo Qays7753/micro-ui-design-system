@@ -26,8 +26,11 @@
  *   و«مكتمل/لم يكتمل»، و«ملغى»، و«بلّغ الإدارة» لا «الأدمن».
  */
 
-import { dateDisplay, time12 } from '../format';
+import { dateDisplay, time12, filsToMoneyString } from '../format';
+import { formatMoney, getMoneyTexts } from '@micro/ds';
 import type { ProjectId } from './types';
+import { OWNER_CONTACT_PHONE } from './contact';
+import { dinarText } from '../screens/parts';
 
 /** لحظة تقييم المحاكاة الافتراضية: الجمعة 27/11/2026 11:00 ص. */
 export const SIM_NOW = '2026-11-27T11:00';
@@ -354,18 +357,14 @@ export function isPast(iso: string, now: string = SIM_NOW): boolean {
   return iso <= now;
 }
 
-/** المال للجمل (ج3): «compact» — الفلوس بثلاث خانات حين توجد وبلا خانات
- *  حين تكون صفراً، وفاصل آلاف يمنع التباس «82.500» بثمانين ألفاً، ولا
- *  يُقرَّب أبدًا (قرار 25: trimZeros مهجور — كان يحذف أصفار الفلوس:
- *  «3.5 د»، والصحيح «3.500»). الوحدة «د» عند من يستدعيها. */
+/** المال للجمل (ج3، 79ز/ف2): مصدرها الوحيد منسّق المكتبة formatMoney —
+ *  الشكل الواحد: كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً
+ *  («82.500» و«1,472.000» و«9.000»)، ولا يُقرَّب أبدًا. كانت هذه يدًا
+ *  موازية (Math.floor + toLocaleString) فمكن أن تنفصل عن المكتبة —
+ *  قُطعت. الوحدة «د» عند من يستدعيها. */
 export function moneyD(fils: number): string {
-  const sign = fils < 0 ? '-' : '';
-  const abs = Math.abs(Math.trunc(fils));
-  const int = Math.floor(abs / 1000);
-  const frac = abs % 1000;
-  const intGrouped = int.toLocaleString('en-US');
-  if (frac === 0) return `${sign}${intGrouped}`;
-  return `${sign}${intGrouped}.${String(frac).padStart(3, '0')}`;
+  const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
+  return `${r.sign}${r.int}${r.frac}`;
 }
 
 /* ── 3.1: حلّ فترة الوصول ────────────────────────────────────────────── */
@@ -570,11 +569,11 @@ export function driverNumber(id: string): string {
  * «سائق جديد» بدل سطر التقييم (2.1.1).
  */
 export const BOOKING_DRIVERS: readonly BookingDriver[] = [
-  {
+{
     id: 'D-1042',
     name: 'عمر الزعبي',
-    phone: '0791234567',
-    vehicle: { kind: 'بكب', carries: 'أغراض متوسطة حتى نحو 300 كغ' },
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'بكب', carries: 'بضاعة كبيرة أو ثقيلة، مكشوفة' },
     plate: '13-55021',
     home: { area: 'ماركا', governorate: 'عمّان' },
     routes: [
@@ -584,29 +583,113 @@ export const BOOKING_DRIVERS: readonly BookingDriver[] = [
     status: 'receiving',
     favorite: true,
   },
-  {
+{
+    /** القرار 76: عشرة سائقين رجال بحالات متنوعة — بكب بخط ثابت. */
+    id: 'D-1047',
+    name: 'خالد الشوابكة',
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'بكب', carries: 'بضاعة كبيرة أو ثقيلة، مكشوفة' },
+    plate: '19-33084',
+    home: { area: 'الجبيهة', governorate: 'عمّان' },
+    routes: [{ days: 'الخميس', fromGovernorate: 'عمّان', toGovernorates: 'إربد', pickupTime: '10:30 ص', price: 3500 }],
+    rating: { value: 4.6, count: 18, deliveries: 39 },
+    status: 'receiving',
+  },
+{
+    /** القرار 76: فان صغير بلا خط ثابت. */
+    id: 'D-1050',
+    name: 'يوسف الخطيب',
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'فان صغير', carries: 'مثل كادي وبارتنر. بضاعة متوسطة، محمية من الشمس والمطر' },
+    plate: '27-11460',
+    home: { area: 'الحصن', governorate: 'إربد' },
+    routes: [],
+    rating: { value: 4.1, count: 6, deliveries: 12 },
+    status: 'receiving',
+  },
+{
+    /** القرار 76: شاحنة صغيرة (دينا) بخط ثابت. */
+    id: 'D-1053',
+    name: 'رامي الدلابيح',
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'شاحنة صغيرة', carries: 'مثل بنقو وديانا. حمولات كبيرة ومواد بناء' },
+    plate: '41-55209',
+    home: { area: 'الهاشمي', governorate: 'الزرقاء' },
+    routes: [{ days: 'الاثنين', fromGovernorate: 'الزرقاء', toGovernorates: 'عمّان', pickupTime: '8:00 ص', price: 4000 }],
+    rating: { value: 3.9, count: 4, deliveries: 7 },
+    status: 'receiving',
+  },
+{
     id: 'D-1055',
     name: 'سائد الحوراني',
-    phone: '0785550142',
-    vehicle: { kind: 'فان صغير', carries: 'أثاث خفيف وأغراض كبيرة حتى نحو 500 كغ' },
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'فان صغير', carries: 'مثل كادي وبارتنر. بضاعة متوسطة، محمية من الشمس والمطر' },
     plate: '22-48913',
     home: { area: 'حي معصوم', governorate: 'الزرقاء' },
     routes: [{ days: 'الخميس', fromGovernorate: 'الزرقاء', toGovernorates: 'إربد', pickupTime: '9:30 ص', price: 4500 }],
     rating: { value: 4.5, count: 11, deliveries: 29 },
     status: 'receiving',
   },
-  {
+{
+    /** القرار 76: سيارة صغيرة للطرود بخط ثابت. */
+    id: 'D-1058',
+    name: 'سامي الرواشدة',
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'سيارة صالون', carries: 'كراتين قليلة في صندوق السيارة' },
+    plate: '33-90261',
+    home: { area: 'وسط المدينة', governorate: 'مادبا' },
+    routes: [{ days: 'الأحد', fromGovernorate: 'مادبا', toGovernorates: 'عمّان', pickupTime: '9:00 ص', price: 3000 }],
+    rating: { value: 4.7, count: 15, deliveries: 34 },
+    status: 'receiving',
+  },
+{
     /** السائق الجديد (PLAN-DELIVERY القسم 4 البند 3: «حالات للتجربة: سائق جديد»). */
     id: 'D-1061',
     name: 'مهند العامري',
-    phone: '0777001133',
-    vehicle: { kind: 'سيارة صغيرة', carries: 'طرود صغيرة حتى نحو 80 كغ' },
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'سيارة صالون', carries: 'كراتين قليلة في صندوق السيارة' },
     plate: '36-20174',
     home: { area: 'طبربور', governorate: 'عمّان' },
     routes: [],
     rating: { isNew: true },
     status: 'pendingReview',
     submittedAt: '2026-11-26T09:15',
+  },
+{
+    /** القرار 76: بكب بلا خط ثابت. */
+    id: 'D-1064',
+    name: 'إبراهيم العموش',
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'بكب', carries: 'بضاعة كبيرة أو ثقيلة، مكشوفة' },
+    plate: '15-48733',
+    home: { area: 'سحاب', governorate: 'عمّان' },
+    routes: [],
+    rating: { value: 4.3, count: 9, deliveries: 21 },
+    status: 'receiving',
+  },
+{
+    /** القرار 76: أوقف الاستقبال بخط ثابت — الخط موقوف معه حتى يعود. */
+    id: 'D-1068',
+    name: 'أحمد الطراونة',
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'فان صغير', carries: 'مثل كادي وبارتنر. بضاعة متوسطة، محمية من الشمس والمطر' },
+    plate: '24-66018',
+    home: { area: 'الثنية', governorate: 'الكرك' },
+    routes: [{ days: 'الأربعاء', fromGovernorate: 'الكرك', toGovernorates: 'عمّان', pickupTime: '7:30 ص', price: 6000 }],
+    rating: { value: 4.9, count: 26, deliveries: 58 },
+    status: 'paused',
+  },
+{
+    /** القرار 76: شاحنة صغيرة (دينا) بخط بعيد. */
+    id: 'D-1072',
+    name: 'زياد المجالي',
+    phone: OWNER_CONTACT_PHONE,
+    vehicle: { kind: 'شاحنة صغيرة', carries: 'مثل بنقو وديانا. حمولات كبيرة ومواد بناء' },
+    plate: '48-20917',
+    home: { area: 'وادي السير', governorate: 'عمّان' },
+    routes: [{ days: 'الجمعة', fromGovernorate: 'عمّان', toGovernorates: 'العقبة', pickupTime: '6:00 ص', price: 9000 }],
+    rating: { value: 4.4, count: 12, deliveries: 26 },
+    status: 'receiving',
   },
 ];
 
@@ -628,6 +711,12 @@ export const DRIVER_REVIEWS: Record<string, readonly DriverReview[]> = {
   ],
   'D-1055': [
     { reviewer: 'أبو خالد', stars: 5, text: 'حمل الأغراض بحرص وانتظرني أقفل الدكان.', date: '25/11' },
+  ],
+  'D-1047': [
+    { reviewer: 'منال العضايلة', stars: 5, text: 'خط الخميس ثابت ولا يتأخر، والتحميل سريع.', date: '24/11' },
+  ],
+  'D-1072': [
+    { reviewer: 'فرن النخيل', stars: 4, text: 'نقل معدات الفرن كاملة بلا خدش، وسعره العاطف معقول.', date: '23/11' },
   ],
 };
 
@@ -661,8 +750,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مخزن الأقمشة', contact: { label: 'askFor', name: 'أم حسين', phone: '0791112233' }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: '0793444555' }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مشتل الزهور', contact: { label: 'askFor', name: 'أم حسين', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
     readyFrom: '2026-11-27T16:00',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'slot', slot: 'afternoon' },
@@ -670,7 +759,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3500,
     offeredPrice: null,
     cod: { amount: 7500, feePayer: 'ownerPays' },
-    load: { category: 'أقمشة', weight: 'نحو 20 كغ', pieces: 3, description: 'كوز قماش للخياطة المتعاونة' },
+    load: { category: 'عصاريات', weight: 'نحو 20 كغ', pieces: 3, description: 'توزيعات عصارية — عبوات كونكريت' },
     notes: 'الغرض مغلّف ومكتوب عليه اسم المستلمة',
     state: 'awaitingDriver',
     events: { requestedAt: '2026-11-27T09:40' },
@@ -681,8 +770,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: '0795556677' }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
     readyFrom: '2026-11-28T09:00',
     deliveryDate: '2026-11-28T00:00',
     arrival: { kind: 'anyTime' },
@@ -690,7 +779,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3000,
     offeredPrice: 3500,
     cod: null,
-    load: { category: 'خيوط', weight: 'نحو 5 كغ', pieces: 1, description: 'صناديق خيوط مزدوجة' },
+    load: { category: 'طباعة واستيكرات', weight: 'نحو 5 كغ', pieces: 1, description: 'صناديق طباعة UV DTF — شعار الزبون' },
     state: 'awaitingPriceApproval',
     events: { requestedAt: '2026-11-26T15:00', driverRespondedAt: '2026-11-27T10:30' },
   },
@@ -700,8 +789,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1055',
     kind: 'pickup',
-    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق الخياطين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: '0798889900' }, mapQuery: 'سوق الخياطين، وسط البلد، عمّان، الأردن' },
-    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق المزارعين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: OWNER_CONTACT_PHONE }, mapQuery: 'سوق المزارعين، وسط البلد، عمّان، الأردن' },
+    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
     readyFrom: '2026-11-28T10:00',
     deliveryDate: '2026-11-28T00:00',
     arrival: { kind: 'slot', slot: 'noon' },
@@ -709,7 +798,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: null,
     offeredPrice: 2750,
     cod: null,
-    load: { category: 'إكسسوارات', weight: 'نحو 8 كغ', pieces: 2 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 8 كغ', pieces: 2 },
     state: 'awaitingPriceApproval',
     events: { requestedAt: '2026-11-27T08:20', driverRespondedAt: '2026-11-27T09:50' },
   },
@@ -719,8 +808,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: '0793444555' }, mapQuery: 'حي معصوم، الزرقاء، الأردن', mapLocation: { lat: 32.0719, lng: 36.0928 } },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن', mapLocation: { lat: 32.0719, lng: 36.0928 } },
     readyFrom: '2026-11-27T10:00',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'slot', slot: 'afternoon' },
@@ -728,7 +817,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3500,
     offeredPrice: null,
     cod: { amount: 9000, feePayer: 'ownerPays' },
-    load: { category: 'أقمشة', weight: 'نحو 15 كغ', pieces: 2, description: 'بكر قماش صوف' },
+    load: { category: 'شموع', weight: 'نحو 15 كغ', pieces: 2, description: 'بكر طقم شموع معطرة' },
     linkedOrderId: '1175',
     state: 'confirmed',
     events: { requestedAt: '2026-11-26T11:00', driverRespondedAt: '2026-11-26T13:10' },
@@ -739,7 +828,7 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1055',
     kind: 'fullDay',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
     to: null,
     readyFrom: '2026-11-27T08:00',
     deliveryDate: '2026-11-27T00:00',
@@ -759,8 +848,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مخزن الأقمشة', contact: { label: 'askFor', name: 'أم حسين', phone: '0791112233' }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'الجديدة', address: 'قرب جامع الرحمة', contact: { label: 'recipient', name: 'عائشة الخطيب', phone: '0796667744' }, mapQuery: 'الجديدة، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مشتل الزهور', contact: { label: 'askFor', name: 'أم حسين', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'الجديدة', address: 'قرب جامع الرحمة', contact: { label: 'recipient', name: 'عائشة الخطيب', phone: OWNER_CONTACT_PHONE }, mapQuery: 'الجديدة، الزرقاء، الأردن' },
     readyFrom: '2026-11-27T09:00',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'slot', slot: 'evening' },
@@ -768,7 +857,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3000,
     offeredPrice: null,
     cod: null,
-    load: { category: 'أقمشة', weight: 'نحو 10 كغ', pieces: 1 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 10 كغ', pieces: 1 },
     state: 'confirmed',
     events: { requestedAt: '2026-11-26T10:00', driverRespondedAt: '2026-11-26T12:00' },
   },
@@ -778,8 +867,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'عمّان', area: 'القبليات', address: 'خلف مصرف الاستثمار', contact: { label: 'recipient', name: 'رائد النجار', phone: '0792223311' }, mapQuery: 'القبليات، عمّان، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'عمّان', area: 'القبليات', address: 'خلف مصرف الاستثمار', contact: { label: 'recipient', name: 'رائد النجار', phone: OWNER_CONTACT_PHONE }, mapQuery: 'القبليات، عمّان، الأردن' },
     readyFrom: '2026-11-27T08:30',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'slot', slot: 'morning' },
@@ -787,7 +876,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 2500,
     offeredPrice: null,
     cod: null,
-    load: { category: 'أقمشة', weight: 'نحو 12 كغ', pieces: 2 },
+    load: { category: 'عصاريات', weight: 'نحو 12 كغ', pieces: 2 },
     state: 'confirmed',
     events: { requestedAt: '2026-11-25T14:00', driverRespondedAt: '2026-11-25T16:00' },
   },
@@ -797,8 +886,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 7، الطابق الأول', contact: { label: 'recipient', name: 'فاطمة الزعبي', phone: '0799990011' }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 7، الطابق الأول', contact: { label: 'recipient', name: 'فاطمة الزعبي', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
     readyFrom: '2026-11-26T16:00',
     deliveryDate: '2026-11-30T00:00',
     arrival: { kind: 'slot', slot: 'morning' },
@@ -806,7 +895,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3500,
     offeredPrice: null,
     cod: { amount: 7500, feePayer: 'ownerPays' },
-    load: { category: 'أقمشة', weight: 'نحو 18 كغ', pieces: 3 },
+    load: { category: 'شموع', weight: 'نحو 18 كغ', pieces: 3 },
     state: 'withDriver',
     events: { requestedAt: '2026-11-25T09:00', driverRespondedAt: '2026-11-25T11:00', pickupAt: '2026-11-27T09:00' },
   },
@@ -816,8 +905,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1055',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق الخياطين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: '0798889900' }, mapQuery: 'سوق الخياطين، وسط البلد، عمّان، الأردن' },
-    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق المزارعين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: OWNER_CONTACT_PHONE }, mapQuery: 'سوق المزارعين، وسط البلد، عمّان، الأردن' },
+    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
     readyFrom: '2026-11-27T08:00',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'slot', slot: 'morning' },
@@ -825,7 +914,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 2750,
     offeredPrice: null,
     cod: { amount: 5000, feePayer: 'driverDeducts' },
-    load: { category: 'إكسسوارات', weight: 'نحو 6 كغ', pieces: 2 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 6 كغ', pieces: 2 },
     state: 'withDriver',
     events: { requestedAt: '2026-11-26T12:00', driverRespondedAt: '2026-11-26T14:00', pickupAt: '2026-11-27T09:15' },
   },
@@ -836,7 +925,7 @@ export const BOOKINGS: readonly Booking[] = [
     driverId: 'D-1042',
     kind: 'toCustomer',
     from: { governorate: 'عمّان', area: 'تلاع العلي', address: 'مجمع الصالون، المدخل الخلفي', mapQuery: 'تلاع العلي، عمّان، الأردن' },
-    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: '0795556677' }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
+    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
     readyFrom: '2026-11-27T07:30',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'specific', start: '08:00', end: '10:00' },
@@ -854,8 +943,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'الجديدة', address: 'قرب جامع الرحمة', contact: { label: 'recipient', name: 'عائشة الخطيب', phone: '0796667744' }, mapQuery: 'الجديدة، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'الجديدة', address: 'قرب جامع الرحمة', contact: { label: 'recipient', name: 'عائشة الخطيب', phone: OWNER_CONTACT_PHONE }, mapQuery: 'الجديدة، الزرقاء، الأردن' },
     readyFrom: '2026-11-27T07:00',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'slot', slot: 'noon' },
@@ -863,9 +952,9 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3000,
     offeredPrice: null,
     cod: null,
-    load: { category: 'أقمشة', weight: 'نحو 9 كغ', pieces: 1 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 9 كغ', pieces: 1 },
     state: 'failed',
-    events: { requestedAt: '2026-11-26T09:00', driverRespondedAt: '2026-11-26T10:00', pickupAt: '2026-11-27T08:00', failedAt: '2026-11-27T10:00', failedReason: 'العميل غير موجود في العنوان ورقمه لا يرد' },
+    events: { requestedAt: '2026-11-26T09:00', driverRespondedAt: '2026-11-26T10:00', pickupAt: '2026-11-27T08:00', failedAt: '2026-11-27T10:00', failedReason: 'الزبون غير موجود في العنوان ورقمه لا يرد' },
   },
   // وصل — بانتظار تأكيد صاحب المشروع — ص11/س7. استلم المبلغ من العميل.
   {
@@ -873,8 +962,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مخزن الأقمشة', contact: { label: 'askFor', name: 'أم حسين', phone: '0791112233' }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: '0793444555' }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مشتل الزهور', contact: { label: 'askFor', name: 'أم حسين', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
     readyFrom: '2026-11-27T07:30',
     deliveryDate: '2026-11-27T00:00',
     arrival: { kind: 'slot', slot: 'morning' },
@@ -882,7 +971,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3000,
     offeredPrice: null,
     cod: { amount: 12000, feePayer: 'ownerPays', collectedByDriver: true },
-    load: { category: 'أقمشة', weight: 'نحو 14 كغ', pieces: 2 },
+    load: { category: 'عصاريات', weight: 'نحو 14 كغ', pieces: 2 },
     state: 'delivered',
     events: { requestedAt: '2026-11-26T08:00', driverRespondedAt: '2026-11-26T09:00', pickupAt: '2026-11-27T08:45', deliveredAt: '2026-11-27T10:15' },
   },
@@ -892,8 +981,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1055',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق الخياطين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: '0798889900' }, mapQuery: 'سوق الخياطين، وسط البلد، عمّان، الأردن' },
-    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق المزارعين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: OWNER_CONTACT_PHONE }, mapQuery: 'سوق المزارعين، وسط البلد، عمّان، الأردن' },
+    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
     readyFrom: '2026-11-26T14:00',
     deliveryDate: '2026-11-26T00:00',
     arrival: { kind: 'slot', slot: 'afternoon' },
@@ -901,7 +990,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 2750,
     offeredPrice: null,
     cod: null,
-    load: { category: 'إكسسوارات', weight: 'نحو 7 كغ', pieces: 2 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 7 كغ', pieces: 2 },
     state: 'withAdmin',
     events: { requestedAt: '2026-11-25T11:00', driverRespondedAt: '2026-11-25T12:30', pickupAt: '2026-11-26T15:00', adminAt: '2026-11-26T18:00', adminReason: 'notArrived' },
   },
@@ -911,8 +1000,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 7، الطابق الأول', contact: { label: 'recipient', name: 'فاطمة الزعبي', phone: '0799990011' }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 7، الطابق الأول', contact: { label: 'recipient', name: 'فاطمة الزعبي', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
     readyFrom: '2026-11-26T10:00',
     deliveryDate: '2026-11-26T00:00',
     arrival: { kind: 'slot', slot: 'noon' },
@@ -920,7 +1009,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3500,
     offeredPrice: null,
     cod: null,
-    load: { category: 'أقمشة', weight: 'نحو 16 كغ', pieces: 2 },
+    load: { category: 'شموع', weight: 'نحو 16 كغ', pieces: 2 },
     state: 'done',
     events: { requestedAt: '2026-11-25T09:30', driverRespondedAt: '2026-11-25T10:30', pickupAt: '2026-11-26T11:00', deliveredAt: '2026-11-26T14:30', closedAt: '2026-11-26T20:00', ratingOpenedAt: '2026-11-26T20:00' },
   },
@@ -930,8 +1019,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مخزن الأقمشة', contact: { label: 'askFor', name: 'أم حسين', phone: '0791112233' }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: '0793444555' }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مشتل الزهور', contact: { label: 'askFor', name: 'أم حسين', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
     readyFrom: '2026-11-25T09:00',
     deliveryDate: '2026-11-25T00:00',
     arrival: { kind: 'slot', slot: 'morning' },
@@ -939,7 +1028,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 3000,
     offeredPrice: null,
     cod: { amount: 6000, feePayer: 'ownerPays', collectedByDriver: true, driverHandedToOwner: true, ownerConfirmedHandover: false },
-    load: { category: 'أقمشة', weight: 'نحو 11 كغ', pieces: 2 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 11 كغ', pieces: 2 },
     state: 'done',
     events: { requestedAt: '2026-11-24T10:00', driverRespondedAt: '2026-11-24T12:00', pickupAt: '2026-11-25T10:00', deliveredAt: '2026-11-25T11:45', closedAt: '2026-11-25T15:00', ratingOpenedAt: '2026-11-25T15:00', rating: { stars: 5, note: 'سريع ومحترم' } },
   },
@@ -949,8 +1038,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1055',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق الخياطين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: '0798889900' }, mapQuery: 'سوق الخياطين، وسط البلد، عمّان، الأردن' },
-    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    from: { governorate: 'عمّان', area: 'وسط البلد', address: 'سوق المزارعين، دكان 8', contact: { label: 'askFor', name: 'أبو خالد', phone: OWNER_CONTACT_PHONE }, mapQuery: 'سوق المزارعين، وسط البلد، عمّان، الأردن' },
+    to: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
     readyFrom: '2026-11-26T11:00',
     deliveryDate: '2026-11-26T00:00',
     arrival: { kind: 'slot', slot: 'afternoon' },
@@ -958,10 +1047,10 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 2750,
     offeredPrice: null,
     cod: null,
-    load: { category: 'إكسسوارات', weight: 'نحو 5 كغ', pieces: 1 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 5 كغ', pieces: 1 },
     state: 'notDone',
     notDoneReason: 'goodsReturned',
-    events: { requestedAt: '2026-11-25T13:00', driverRespondedAt: '2026-11-25T15:00', pickupAt: '2026-11-26T12:00', failedAt: '2026-11-26T16:00', failedReason: 'العنوان مغلق والعميل مسافر', returnedAt: '2026-11-26T17:00', closedAt: '2026-11-26T17:00' },
+    events: { requestedAt: '2026-11-25T13:00', driverRespondedAt: '2026-11-25T15:00', pickupAt: '2026-11-26T12:00', failedAt: '2026-11-26T16:00', failedReason: 'العنوان مغلق والزبون مسافر', returnedAt: '2026-11-26T17:00', closedAt: '2026-11-26T17:00' },
   },
   // لم يكتمل: «لم يحضر» واعتراض السائق قيد المهلة (48 ساعة) — ص15/س9.
   {
@@ -969,8 +1058,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'الجديدة', address: 'قرب جامع الرحمة', contact: { label: 'recipient', name: 'عائشة الخطيب', phone: '0796667744' }, mapQuery: 'الجديدة، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'الجديدة', address: 'قرب جامع الرحمة', contact: { label: 'recipient', name: 'عائشة الخطيب', phone: OWNER_CONTACT_PHONE }, mapQuery: 'الجديدة، الزرقاء، الأردن' },
     readyFrom: '2026-11-26T09:30',
     deliveryDate: '2026-11-26T00:00',
     arrival: { kind: 'slot', slot: 'morning' },
@@ -978,7 +1067,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 2500,
     offeredPrice: null,
     cod: null,
-    load: { category: 'أقمشة', weight: 'نحو 8 كغ', pieces: 1 },
+    load: { category: 'عصاريات', weight: 'نحو 8 كغ', pieces: 1 },
     state: 'notDone',
     notDoneReason: 'driverNoShow',
     events: { requestedAt: '2026-11-25T08:00', driverRespondedAt: '2026-11-25T09:00', noShowAt: '2026-11-26T12:00', closedAt: '2026-11-26T12:00', ratingOpenedAt: '2026-11-26T12:00' },
@@ -989,8 +1078,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
-    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: '0795556677' }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
+    from: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الاستوديو خلف المخابز', mapQuery: 'ماركا الشمالية، عمّان، الأردن' },
+    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
     readyFrom: '2026-11-26T13:00',
     deliveryDate: '2026-11-26T00:00',
     arrival: { kind: 'slot', slot: 'evening' },
@@ -998,7 +1087,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 4500,
     offeredPrice: null,
     cod: null,
-    load: { category: 'أقمشة', weight: 'نحو 22 كغ', pieces: 3 },
+    load: { category: 'شموع', weight: 'نحو 22 كغ', pieces: 3 },
     state: 'cancelled',
     events: { requestedAt: '2026-11-25T14:00', driverRespondedAt: '2026-11-25T16:00', cancelledAt: '2026-11-26T09:00', cancelledBy: 'owner', cancelReason: 'لم أعد بحاجة إلى التوصيل اليوم' },
   },
@@ -1009,7 +1098,7 @@ export const BOOKINGS: readonly Booking[] = [
     driverId: 'D-1055',
     kind: 'toCustomer',
     from: { governorate: 'عمّان', area: 'تلاع العلي', address: 'مجمع الصالون، المدخل الخلفي', mapQuery: 'تلاع العلي، عمّان، الأردن' },
-    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: '0795556677' }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
+    to: { governorate: 'إربد', area: 'شارع الجامعة', address: 'عمارة الطبيب، الطابق الثالث', contact: { label: 'recipient', name: 'خالد الشمالي', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع الجامعة، إربد، الأردن' },
     readyFrom: '2026-11-26T10:00',
     deliveryDate: '2026-11-26T00:00',
     arrival: { kind: 'slot', slot: 'noon' },
@@ -1027,8 +1116,8 @@ export const BOOKINGS: readonly Booking[] = [
     project: 'yasmine',
     driverId: 'D-1042',
     kind: 'toCustomer',
-    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مخزن الأقمشة', contact: { label: 'askFor', name: 'أم حسين', phone: '0791112233' }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
-    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: '0793444555' }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مشتل الزهور', contact: { label: 'askFor', name: 'أم حسين', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
     readyFrom: '2026-11-26T08:00',
     deliveryDate: '2026-11-26T00:00',
     arrival: { kind: 'slot', slot: 'morning' },
@@ -1036,7 +1125,7 @@ export const BOOKINGS: readonly Booking[] = [
     expectedPrice: 2500,
     offeredPrice: null,
     cod: null,
-    load: { category: 'أقمشة', weight: 'نحو 6 كغ', pieces: 1 },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 6 كغ', pieces: 1 },
     state: 'expired',
     events: { requestedAt: '2026-11-25T07:30', expiredAt: '2026-11-26T09:00' },
   },
@@ -1062,7 +1151,7 @@ export const BOOKINGS_BY_STATE: Record<BookingState, Booking | undefined> = {
 
 /** اسم المشروع من معرّفه (بيانات المحاكاة نفسها). */
 function projectNameOf(b: Booking): string {
-  return b.project === 'yasmine' ? 'ورشة الياسمين' : 'صالون لمسة';
+  return b.project === 'yasmine' ? 'Zman Greens' : 'صالون لمسة';
 }
 
 /** نص سبب «لدى الإدارة» (ص12/س8 — «ثم:» في الشرح). */
@@ -1147,10 +1236,10 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
         const pickupLine = t.pickup ? `الجلب ${dayDisplay(t.pickup)} ${clockOf(t.pickup)}. ` : '';
         if (b.expectedPrice != null && b.offeredPrice != null) {
           // ص2 — كان هناك سعر متوقع
-          return card('ص2', `وافق ${driver}، لكن بـ ${moneyD(b.offeredPrice)} د بدل ${moneyD(b.expectedPrice)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice)} د` }, ['ارفض'], ['بلّغ الإدارة']);
+          return card('ص2', `وافق ${driver}، لكن بـ ${moneyD(b.offeredPrice)} د بدل ${moneyD(b.expectedPrice)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${dinarText(moneyD(b.offeredPrice))}` }, ['ارفض'], ['بلّغ الإدارة']);
         }
         // ص3 — لم يكن هناك سعر متوقع
-        return card('ص3', `وافق ${driver} بـ ${moneyD(b.offeredPrice ?? 0)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice ?? 0)} د` }, ['ارفض'], ['بلّغ الإدارة']);
+        return card('ص3', `وافق ${driver} بـ ${moneyD(b.offeredPrice ?? 0)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${dinarText(moneyD(b.offeredPrice ?? 0))}` }, ['ارفض'], ['بلّغ الإدارة']);
       }
       case 'confirmed': {
         const noShowPassed = t.pickup ? isPast(shiftIso(t.pickup, 1), now) : false;
@@ -1168,7 +1257,7 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
         }
         // ص6 — بعد بداية_الوصول
         const closeAt = shiftIso(t.arrivalEnd, DAY_H);
-        return card('ص6', 'لم يسجّل السائق استلاماً ولا تسليماً.', `إن استلم العميل الغرض، أكّد وصوله. وإن لم يتحرك أحد، يُغلق الحجز «لم يكتمل» ${dayDisplay(closeAt)} ${clockOf(closeAt)}.`, { kind: 'action', label: 'وصل الغرض' }, noShowPassed ? ['لم يحضر السائق'] : [], ['اقترح تغيير السعر أو الموعد', 'ألغِ الحجز', 'بلّغ الإدارة']);
+        return card('ص6', 'لم يسجّل السائق استلاماً ولا تسليماً.', `إن استلم الزبون الغرض، أكّد وصوله. وإن لم يتحرك أحد، يُغلق الحجز «لم يكتمل» ${dayDisplay(closeAt)} ${clockOf(closeAt)}.`, { kind: 'action', label: 'وصل الغرض' }, noShowPassed ? ['لم يحضر السائق'] : [], ['اقترح تغيير السعر أو الموعد', 'ألغِ الحجز', 'بلّغ الإدارة']);
       }
       case 'withDriver': {
         if (fullDay) {

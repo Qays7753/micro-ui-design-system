@@ -20,6 +20,8 @@ import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { overduePaymentOccurrences } from './PaymentSchedulesScreen';
 import { SIM_TODAY } from '../../data';
 import { overdueDebtPayments } from '../../state/paymentSchedule';
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { Debt } from '../../data/types';
 import { fundBalance } from '../../data';
 
 afterEach(cleanup);
@@ -214,7 +216,7 @@ describe('ج3 — حساب مواعيد الدفع (conf91)', () => {
       { id: 'd-l7', kind: 'supplier', since: '2026-11-15', party: 'مورد الأقمشة', side: 'againstYou', total: 205_000, paid: 100_000, remaining: 105_000, dueDate: '2026-12-10', settled: false },
       { id: 'd-l8', kind: 'supplier', since: '2026-11-15', party: 'مورد بلا تاريخ', side: 'againstYou', total: 50_000, paid: 0, remaining: 50_000, dueDate: null, settled: false },
       { id: 'd-ref', kind: 'customerRefund', since: '2026-11-15', party: 'رد لعميل', side: 'againstYou', total: 30_000, paid: 0, remaining: 30_000, dueDate: '2026-12-20', settled: false },
-    ] as never as import('../../data/types').Debt[];
+    ] as never as Debt[];
     const overdue = overdueDebtPayments(debts, '2026-12-23');
     const l7 = overdue.find((o) => o.name === 'مورد الأقمشة');
     expect(l7).toBeTruthy();

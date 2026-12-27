@@ -20,6 +20,35 @@
   overflow-wrap: anywhere;
 }
 
+/* البندان 215/216 (أمر المالك 27/12 الجزء 2): الاسم يسطران ثم «…»
+   والكمية («× 600») والمبلغ كاملان دائماً — رقم مقصوص رقم خاطئ.
+   الاسم الرئيسي ينكمش ويُقص وحده (كلامب سطرين)، والذيل والعمود
+   النهائي flex:0 لا ينكمشان أبداً — عقد labelEnd نفسه في ObjectRow
+   (البند 215 المغلق). ‏(display:flex لا inline-flex: ابن flex في رأس
+   البطاقة — سلوكه واحد والكتلة لا تتكرر مع ObjectRow في ds-dup.) */
+.mds-review-card-title--with-end {
+  display: flex;
+  align-items: baseline;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.mds-review-card-title-main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.mds-review-card-title-end {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .mds-review-card-amount {
   margin-inline-start: auto;
 }
@@ -95,6 +124,16 @@
   line-height: var(--mds-type-body-line);
   color: var(--mds-color-text-secondary);
   overflow-wrap: anywhere;
+  /* البندان 215/216: الصف المنطوي كذلك — الاسم يسطران ثم «…» والذيل
+     («× 600») بلا قص (النتيجة في نهايته كذلك flex:0). */
+  min-inline-size: 0;
+}
+
+.mds-review-card-collapsed-label--with-end {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+  overflow-wrap: normal;
 }
 
 .mds-review-card-collapsed-result {

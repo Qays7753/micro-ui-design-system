@@ -30,7 +30,7 @@ export function PageRows() {
         trigger="علامة الوصول"
         onTrigger={() => {
           const el = document.querySelector('[data-hc-case="ObjectRow"] [data-hc-root] > *');
-          el?.setAttribute('data-landed-flash', 'run');
+          el?.setAttribute('data-ds-landed', 'frequent');
         }}
       >
         <ObjectRow

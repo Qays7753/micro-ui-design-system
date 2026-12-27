@@ -153,6 +153,16 @@ button,
   font-weight: var(--mds-type-title-section-weight);
 }
 
+/* conf97 ب2 (micro-final/2-start §11.1): رمز خط عنوان الترحيب
+   وحده — Rubik/display 32/42 بوزن 600، عبر متغيرات الرمز
+   الجديد welcome-title (الإضافة الوحيدة في tokens.json). */
+.mds-type-welcome-title {
+  font-family: var(--mds-type-welcome-title-font);
+  font-size: var(--mds-type-welcome-title-size);
+  line-height: var(--mds-type-welcome-title-line);
+  font-weight: var(--mds-type-welcome-title-weight);
+}
+
 /* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
    في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
    في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.
@@ -162,6 +172,48 @@ button,
   font-size: var(--mds-type-title-card-size);
   line-height: var(--mds-type-title-card-line);
   font-weight: var(--mds-type-title-card-weight);
+}
+
+/* شهر صف الأدوات (design-kit/6-orders .mo — القرار 91: نسخ حرفي):
+   600 بخط العرض 16/24 — أرقام «11/2026» بين سهمي الشهر. */
+.mds-type-tool-row-month {
+  font-family: var(--mds-type-tool-row-month-font);
+  font-size: var(--mds-type-tool-row-month-size);
+  line-height: var(--mds-type-tool-row-month-line);
+  font-weight: var(--mds-type-tool-row-month-weight);
+}
+
+/* الإشعارات (micro-r4/1-notifications §3–§4، دفعة 0.21.0): جملة
+   الإشعار 15/24 — غير المقروء وزن 500 والاسم 700، والمقروء 400
+   والاسم 600 — والوقت 12/16. الأوزان الأربعة برموزها الخاصة (لا
+   قيم خام في صفحة المكوّن). */
+.mds-type-notification-line,
+.mds-type-notification-line-strong,
+.mds-type-notification-name,
+.mds-type-notification-name-read,
+.mds-type-notification-time {
+  font-family: var(--mds-type-notification-line-font);
+  font-size: var(--mds-type-notification-line-size);
+  line-height: var(--mds-type-notification-line-line);
+  font-weight: var(--mds-type-notification-line-weight);
+}
+
+.mds-type-notification-line-strong {
+  font-weight: var(--mds-type-notification-line-strong-weight);
+}
+
+.mds-type-notification-name {
+  font-weight: var(--mds-type-notification-name-weight);
+}
+
+.mds-type-notification-name-read {
+  font-weight: var(--mds-type-notification-name-read-weight);
+}
+
+.mds-type-notification-time {
+  font-size: var(--mds-type-notification-time-size);
+  line-height: var(--mds-type-notification-time-line);
+  font-weight: var(--mds-type-notification-time-weight);
 }
 
 /* The body-strong quartet (BRIEF 23.x): shared by ObjectRow titles and
@@ -326,3 +378,19 @@ button,
   justify-content: center;
   padding-block: var(--mds-space-8);
 }
+
+/* ── تشريح مشترك (البند 205 — ds-dup): ما يتركب في مكوّنين حرفياً
+   يسكن هنا صنفاً واحداً لا نسختين (سابقة mds-picker-field-* وmds-clamp-2
+   القائمة فوق) ── */
+
+/* الحشوة الفنية: الرسم المار (svg أو img) يملأ صندوقه كاملاً بلا قص
+   (object-fit: contain) — إطار StartArt وصندوق رسم StartCard-tile
+   يشتركان فيه حرفياً. */
+.mds-art-fill svg,
+.mds-art-fill img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+

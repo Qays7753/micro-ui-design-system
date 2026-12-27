@@ -1,0 +1,1649 @@
+/*
+ * Lab stylesheet — the consumer-side layout of the S3 pages. Values come from
+ * the token variables shipped inside @micro/ds styles (no palette copies);
+ * class names are lab-* so nothing collides with the mds- namespace (K4).
+ */
+
+.lab-page {
+  min-height: 100vh;
+  background-color: var(--mds-color-canvas);
+  /* NO overflow-x clip here — unit 17's review tried it and the LOOK caught
+     the 200% hero number losing its leading digits (BRIEF 27/29: حتى 200%
+     بلا قص, and 23.20/23.24: the amount is NEVER clipped). The zoo page at
+     font-scale 200% scrolls horizontally instead, keeping every unbreakable
+     amount whole; the product screen (demo-compose) reflows fully clean at
+     every size and scale, so the page scroll exists only in the sample zoo. */
+}
+
+.lab-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  padding: var(--mds-space-16);
+  background-color: var(--mds-color-canvas);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.lab-stamp {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.lab-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-16);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-brand-text);
+  text-decoration: none;
+  border-radius: var(--mds-radius-md);
+}
+
+.lab-nav-link:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+  padding-block: var(--mds-space-16);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+}
+
+/* 4.17 — a lab garden stacks its fields with a real gap: the chips
+   row's internal 4px padding alone left a 4px touch gap to the garden's
+   button (m22). */
+.lab-garden {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* 4.14 — the month grid strip runs FULL-BLEED (edge to edge, its own
+   layout.month-grid-margin = 0): undo the lab's screen padding so the
+   strip sits exactly as a phone screen places it. */
+.lab-month-full {
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  inline-size: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
+}
+
+.lab-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  /* Font-scale 200% (BRIEF line "الخط المكبّر" + criterion م5): unbreakable
+     champion content (nowrap row titles, tabular Money) must not propagate
+     its min-content width up through these column wrappers and blow the
+     page horizontally — the 23.20 tight-space behaviors (the text column
+     ellipsizes; what surrounds Money is clipped, never Money itself) only
+     engage when the wrappers actually constrain their children. min-width:0
+     changes nothing at 100%, where every champion already fits its row. */
+  min-width: 0;
+}
+
+/* Same propagation cut at the champion level: a row item (a Surface, a
+   HeroSurface, a Tile grid...) may shrink to its line width so its OWN
+   23.20 tight-space rule applies, instead of stretching the line past the
+   viewport through the flex cross-axis automatic minimum. Wrap containers
+   still wrap first (two Money champions side by side wrap to two lines —
+   Money itself is never shrunk below its content, BRIEF 23.20 Money row). */
+.lab-section > *,
+.lab-row > *,
+.lab-row--full > * {
+  min-width: 0;
+}
+
+.lab-title {
+  margin: 0;
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* 2.2: the component's technical name rides small beside the plain
+   heading (owner note §3) — label 14/20/500 in text-secondary, after 8. */
+.lab-tech {
+  margin-inline-start: var(--mds-layout-badge-icon-gap);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-12);
+}
+
+.lab-label {
+  flex-basis: 100%;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-name {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.lab-entity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+/* The lab keys (font scale). Real buttons with the interaction states the
+   platform applies to every control (BRIEF 23.2). */
+.lab-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  /* flex-shrink:0 — a lab key keeps its label's width (the row wraps); at
+     font-scale 200% the shrink squeezed the 100%/200% keys under their own
+     text and clipped it (S12/2). */
+  flex-shrink: 0;
+  padding-inline: var(--mds-space-16);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  cursor: pointer;
+}
+
+.lab-key--on {
+  color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-selected-bg);
+  border-color: var(--mds-color-surface-edge);
+}
+
+.lab-key:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-key:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-surface-edge);
+  cursor: default;
+}
+
+/* Keyboard focus ring (BRIEF 23.3, 29.1-م7): visible on keyboard focus, not
+   on mouse press; width/color from the role tokens. */
+.lab-key:focus-visible,
+.lab-nav-link:focus-visible {
+  outline: var(--mds-border-field-focus) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-space-4);
+}
+
+/* The 48 touch zone that hosts sm buttons (23.3: 44 داخل منطقة لمس 48). */
+.lab-touch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-touch-min);
+}
+
+/* The density pair cells (أ2, spec 2.3.3): m24 keeps one row's same-type
+   siblings at one height — the cell (56, size.touch-driver) is the sibling
+   and the button centers inside it; the sm+large's own 48 stays visible,
+   centered in its 56 cell (the touch row still rides its gap). */
+.lab-density-slot {
+  display: inline-flex;
+  align-items: center;
+  height: var(--mds-size-touch-driver);
+}
+
+/* The delivery-icons tray (أ1, spec 3.1 §2.4): every documented weight and
+   size sits in an equal 32 slot (size.rating-star — the tray's tallest
+   specimen), so m24's same-type-siblings rule holds at the slot while each
+   icon keeps its own geometry centered inside it. */
+.lab-icon-tray {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--mds-size-rating-star);
+}
+
+/* Full-width lab rows (the horizontal-scroll chip row needs the width).
+   Two-class specificity (.lab-row.lab-row--full): these elements carry BOTH
+   classes, and .lab-row's align-items:center would otherwise win the equal-
+   specificity cascade — center cross-sizes each champion by its content
+   (fit-content), so at font-scale 200% an unbreakable inside (nowrap row
+   title, tabular Money) decided the card's width and pushed it past the
+   viewport. Stretch hands the champion the row's real width and its own
+   23.20 tight-space rule ellipsizes the inside instead. flex-wrap:nowrap
+   completes it: .lab-row's wrap on a COLUMN container would give every
+   oversized champion its own COLUMN line sized by its content, and the
+   stretch clamp would then match that line's width, not the row's. */
+.lab-row.lab-row--full {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--mds-space-12);
+}
+
+.lab-row--full .mds-filter-chips {
+  width: 100%;
+}
+
+/* Entity rows inside the list-mode Surface (the rows carry their own 16). */
+.lab-row-entity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  padding-inline: var(--mds-layout-surface-padding-phone);
+  min-height: var(--mds-size-touch-min);
+}
+
+/* ---- Sheet specimen stages (S7): a mini phone frame that contains the
+   sheet's fixed overlay inside itself (transform creates a containing
+   block for fixed descendants), so the specimen never covers the lab
+   page while ds-states measures every element. */
+.lab-sheet-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+}
+
+/* Lab-only presentation (like data-ds-exempt for 44-in-48 buttons): the
+   specimen sheet renders INLINE — the component's real fixed overlay
+   behaves exactly per 23.11 in apps; in the specimen page the inline
+   form keeps every other element measurable by the gates (a fixed
+   specimen would swallow presses). */
+.lab-sheet-stage .mds-sheet {
+  position: static;
+}
+
+.lab-sheet-stage .mds-sheet-scrim {
+  display: none;
+}
+
+.lab-sheet-stage .mds-sheet-panel {
+  max-width: none;
+  /* m23 + ds-states: the inline specimen behaves like the REAL sheet's
+     panel — a flex column whose BODY alone scrolls and the bar rides
+     BELOW the scroll flow as the panel's own last child (the real
+     composition pins the bar to the sheet's bottom edge, 23.15's
+     sheet-owned layer). Content can never pass beneath the bar at ANY
+     scroll offset — its press targets stay clear everywhere — and no
+     two specimens' bars can ever collide. The component's own
+     screen-fixed behavior stays untouched for apps. */
+  block-size: 480px;
+  max-block-size: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lab-sheet-stage .mds-sheet-body {
+  /* the scroll lives HERE and only here: the flex child that grows */
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* K2.3 + القرار 74(ب) — the ask screen's own rule (height:100%,
+   max-height:none) would strip the stage's clamp and let the specimen
+   grow past it; the ask panel NEEDS the bounded stage exactly like the
+   app's bounded window (the conversation alone scrolls — the pass's
+   seat). The stage's clamp wins for every ask specimen too. */
+.lab-sheet-stage .mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
+  block-size: 480px;
+  max-block-size: 480px;
+}
+
+/* Lab-only: the specimen's honest close flow (exit motion THEN remount)
+   is compressed — the remount is immediate on dismiss, so the next
+   press scan never races a mid-flight enter transition. The component's
+   real exit behavior is untouched for apps. */
+.lab-sheet-stage .mds-sheet--closing .mds-sheet-panel {
+  transition: none;
+}
+
+/* m23 + states: the bar is the panel's flex child AFTER the body — out
+   of the scroller entirely, at the panel's bottom edge exactly like the
+   real composition. */
+/* Lab-only presentation (the SAME stage discipline as the sheets above):
+   the gallery's fullscreen VIEWER specimen renders INLINE inside its
+   stage — without this it stays position:fixed and covers the whole
+   lab page, so the gates' presses (and the stage-exclusion contract)
+   would never reach anything below it. The component's real fixed
+   behavior stays untouched for apps. */
+.lab-sheet-stage .mds-gallery-viewer {
+  position: static;
+  inset: auto;
+  display: flex;
+  max-block-size: 480px;
+  overflow: hidden;
+}
+
+.lab-sheet-stage .mds-gallery-viewer-bg {
+  display: none;
+}
+
+.lab-sheet-stage .mds-gallery-viewer-stage {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+.lab-sheet-stage .mds-action-bar {
+  position: static;
+  inset-inline: auto;
+  z-index: auto;
+  flex: 0 0 auto;
+}
+
+/* The NARROW sheet specimen (the Surface overflow fix proof): a 240px
+   stage — narrower than size.surface-min-width — so the Surface inside
+   the sheet's body proves it rests AT the container's width (m25's
+   live case; the old uncapped floor overflowed by 80px here). */
+.lab-sheet-stage--narrow {
+  max-width: 240px;
+}
+
+/* The WRAPPED-bar sheet specimen (DIAGNOSIS-PHONE #1): a bounded phone
+   frame — 680 tall so the DETAIL panel's own 50% floor (340) leaves the
+   whole specimen content resting clear of the bar at the STAGE's static
+   presentation (a shorter frame parks the surface's tail behind the
+   stage bar — m21's at-rest reading). Hosting the SIM's own
+   composition: all the body's content (the ActionBar included) inside
+   ONE wrapper (.lab-sheet-wrapped-body). The old direct-child-only
+   reservation dropped silently here; the any-descendant rule reserves
+   under the wrapper — the body's padding-block-end is the reservation,
+   and the bar presents its real pin INSIDE the frame exactly like the
+   --full stage above (the panel is the component's own positioning
+   context). */
+.lab-sheet-stage--wrapped {
+  height: 680px;
+  overflow: hidden;
+}
+
+.lab-sheet-stage--wrapped .mds-sheet {
+  height: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+.lab-sheet-stage--wrapped .mds-action-bar {
+  position: absolute;
+}
+
+/* The wrapper itself: a plain block — exactly the sim's .sim-sheet__body
+   anatomy the diagnosis measured against (no styling of its own; it
+   exists ONLY to break the old direct-child match). */
+.lab-sheet-wrapped-body {
+  display: block;
+}
+
+/* The FULLSCREEN form sheet specimen (MA3.5, MANAGE §3.5): a bounded
+   phone frame — height 420 so the panel's 100% resolves inside the
+   stage — presenting the context-bar anatomy inline for measurement.
+   The sheet rides statically here (the stage's own override above), so
+   the component's position guard keeps the page interactive: the inert
+   background belongs to the REAL fixed overlay (the opener specimen
+   above). The bar goes static like the lab-bar-stage pattern. */
+.lab-sheet-stage--full {
+  height: 420px;
+  overflow: hidden;
+}
+
+/* m26 (ds-states, measured): the stage's 420 met a 480 panel under the
+   sheet root's align-items:flex-end — the panel's TOP escaped 58px above
+   the frame and the row label above covered the sheet's «رجوع» header
+   button (elementFromPoint read the label, not the button; the press
+   never reached it). flex-start anchors the panel's head INSIDE the
+   frame — the anatomy stays identical (the 480 panel scrolls its body;
+   the escaped tail clips at the frame's own edge like every stage). */
+.lab-sheet-stage--full .mds-sheet {
+  align-items: flex-start;
+}
+
+/* The sheet's 100% must resolve through the (static) root against the
+   stage's own 420 — without this the panel takes its content height and
+   overflows the clipped frame (measured: panel 561 in a 420 stage). */
+.lab-sheet-stage--full .mds-sheet {
+  height: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+/* The merge's sheet-stage panel rule (block-size: 480px, the flex
+   specimen anatomy from the second agent's m23 round) must not reach
+   THIS stage: the --full frame is 420 and the panel fills the SHEET
+   (100%), or it escapes 60px above the frame's clip and the header's
+   «رجوع» falls out of hit-testing (reproduced and fixed on the merged
+   tree itself — the ds-states «رجوع» [sheet] :active violation). */
+.lab-sheet-stage--full .mds-sheet-panel {
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+/* The bar presents its real pin INSIDE the frame: absolute at the
+   panel's bottom edge (the panel is the component's own positioning
+   context), exactly where the component's fixed bar overlays the body
+   in apps — and the body's own :has reservation keeps the last field
+   clear of it (the lab-bar-stage precedent keeps specimens
+   measurable). */
+.lab-sheet-stage--full .mds-action-bar {
+  position: absolute;
+}
+
+/* ---- ActionBar specimen stage (S7 unit 3): same mini-frame pattern as
+   the sheet stage above — the FIXED bar (position: fixed, safe-area,
+   layer.bars) would swallow every gate press below it on the long lab
+   page, so the specimen renders INLINE; the real fixed/keyboard
+   behavior rides in apps (the stage makes it static like the sheets). */
+.lab-bar-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+}
+
+.lab-bar-stage .mds-action-bar {
+  position: static;
+}
+
+/* جولة التصليح، البند 7د (ج2/#14): the WIDE tab-bar stage — the 320 cap
+   above mirrors the phone frame, but the standing 23.20 contract
+   («مشروع اليوم» rides ONE line at 5 items on 360) needs a bar at the
+   viewport's own width to be measurable; on the wide stage the probe
+   reads both stories (100% one line on 360 / 200% the owner-decision
+   wrap with the bar growing). The TabBar specimen only — no other bar
+   grows with its content. */
+.lab-bar-stage--wide {
+  max-width: none;
+}
+
+/* جولة التصليح، عيب 43 (DIAGNOSIS-PHONE): عمود مرن أعرض من سقف الشارة
+   (160) — الحاوية تمطط أولادها افتراضيًا (align-items: stretch)، فالشارة
+   القصيرة «مكتمل» كانت تُرسم بعرض 160 حول 24px من المحتوى؛ بعد التحصين
+   (width: max-content على جذر المكوّن) تحتضن محتواها هنا أيضًا. عرض
+   الحاوية 220 عمدًا: أوسع من السقف كي يكون الفرق مقيسًا. */
+.lab-badge-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--mds-space-8);
+  width: 220px;
+}
+
+/* GuestShell stage (4.33): the shell fills a bounded phone frame — the
+   bar stays over the content that scrolls INSIDE (the visitor's market
+   screen); the hairline appears when the content scrolls. */
+.lab-guest-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  block-size: 420px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  overflow: hidden;
+}
+
+.lab-guest-gutter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Toast stage: same frame; the fixed toast renders static inside it. */
+.lab-toast-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.lab-toast-stage .mds-toast {
+  position: static;
+  inset-inline: auto;
+}
+
+/* InlineBanner stage: the sticky strip renders static inside the frame. */
+.lab-banner-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.lab-banner-stage .mds-inline-banner {
+  position: static;
+}
+
+/* EmptyState stage: the surface frames inside the lab column. */
+.lab-empty-stage {
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+/* Skeleton section: breathing room between the specimen shapes — the
+   component itself stays per-spec (contiguous blocks); the lab presents
+   them like a composed loading state. */
+#skeleton .mds-surface > * + * {
+  margin-block-start: var(--mds-space-12);
+}
+
+.lab-skeleton-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+/* Fixed catalog index: component names only, each jumps to its section.
+   Sticky at the top; no prose. */
+.lab-index {
+  /* One 48px row that scrolls sideways inside its own strip — the sticky
+     bar stays ~one touch-target tall. ds-lab-live round 2: Playwright's
+     auto-scroll lands every section-top element UNDER this bar, and the
+     bar's background swallowed the trusted presses (54 inert across the
+     catalog). pointer-events none on the bar with auto on its links lets
+     the empty strip pass presses through to the page while the jump
+     links keep working — the bar never shadows page presses, for real. */
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-bars);
+  pointer-events: none;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--mds-space-4);
+  padding: var(--mds-space-8) var(--mds-space-16);
+  background-color: var(--mds-color-canvas);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  overflow-x: auto;
+}
+
+.lab-index a,
+.lab-index button {
+  pointer-events: auto;
+  /* Interactive: 48 touch floor (م3) + press + keyboard focus (23.2). */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mds-size-touch-min);
+  min-width: var(--mds-size-touch-min);
+  /* flex-shrink:0 — the strip scrolls sideways by design (see .lab-index);
+     a shrinkable item collapsed to its 48 floor instead, wrapping its label
+     over three lines inside a 64px box and breaking the one-row bar at BOTH
+     font scales (caught by the S12/2 200% pass). */
+  flex-shrink: 0;
+  justify-content: center;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-secondary);
+  text-decoration: none;
+  padding: var(--mds-space-4) var(--mds-space-8);
+  border-radius: var(--mds-radius-sm);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lab-index a:active {
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-text-primary);
+}
+
+.lab-index a:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.lab-index a:hover {
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-text-primary);
+}
+
+/* Demo-compose page (S10) — 3ب.0 (owner note 2026-11-27): the DEFAULT view
+   is a REAL app screen: full-bleed, full width, 100dvh tall, safe areas
+   handled by the bars themselves (env() in ContextBar/TabBar). The lab
+   tools fold behind one small button that opens a Sheet (the fab below).
+   ?tools=1 (appended by resolve_page_target for every gate) pins the
+   classic layout: the strip above the framed 680 screen, unchanged. */
+.lab-compose {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mds-color-canvas);
+}
+
+@supports (height: 100dvh) {
+  .lab-compose {
+    height: 100dvh;
+  }
+}
+
+/* ?tools=1 — the gates' pinned classic layout. */
+.lab-compose--tools {
+  height: auto;
+  min-height: 100vh;
+  align-items: center;
+  padding: var(--mds-space-16);
+}
+
+@supports (height: 100dvh) {
+  .lab-compose--tools {
+    min-height: 100dvh;
+  }
+}
+
+.lab-compose-top {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  /* The lab strip wraps instead of overflowing the phone width (K21):
+     it is not sticky, so wrapping cannot shadow presses. Gap 8 (was 4):
+     the strip's keys are independent touch targets with visible
+     boundaries — د8/م22 (layout.touch-gap-min) applies to the lab's own
+     UI too; ds-layout caught the 4px pairs. */
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  justify-content: flex-start;
+  margin-block-end: var(--mds-space-8);
+}
+
+/* K1.5 (A4): the real app's own gap — first content sits a full
+   screen-margin below the bar (MAIN-SCREENS' own world), which is
+   exactly where the invite tip's strip ends (tile bottom + 24 = bar
+   bottom + margin). The head previously hugged the bar's bottom edge
+   (a 0 gap the real screens never have). */
+.lab-compose-head {
+  padding-block-start: var(--mds-layout-screen-margin-phone);
+}
+
+.lab-compose-screen {
+  width: 100%;
+  /* 13.23 (the tablet round, 2026-12-14): on screens wider than the
+     phone the compose screens must not ride a full-bleed column — the
+     tablet rule caps the content column at breakpoint.content-max and
+     centers it. At 360/320 the stage IS the column (well under the
+     cap), so the cap and the auto margins are a no-op there; at 744
+     the stage is 712 — still under; at 1024 the column becomes 720 in
+     the middle instead of the 992 the round measured. The calc gives
+     the unitless breakpoint token a length unit (tokens.json keeps
+     breakpoints as bare numbers for the media-query gates). */
+  max-width: calc(var(--mds-breakpoint-content-max) * 1px);
+  margin-inline: auto;
+  overflow: hidden;
+  background-color: var(--mds-color-canvas);
+  /* A real app frame: bars pinned, the content column scrolls. In the
+     default view the screen IS the viewport (flex: 1 fills 100dvh). */
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* The framed screen only exists in the pinned tools layout. */
+.lab-compose--tools .lab-compose-screen {
+  flex: none;
+  max-width: 360px;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  height: min(680px, calc(100vh - 140px));
+}
+
+/* 3ب.0 → owner fix 2026-11-28: the folded lab tools — one small round
+   button in a RESERVED dock band between the content and the TabBar. It
+   covers NO content ever: the dock is furniture OUTSIDE the scroll flow
+   (the old fixed overlay rode over the tiles' text), and it still covers
+   neither ContextBar nor TabBar. Opens the tools Sheet. */
+.lab-tools-dock {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--mds-space-8);
+}
+
+.lab-tools-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(4 * var(--mds-space-8));
+  block-size: calc(4 * var(--mds-space-8));
+  border-radius: var(--mds-radius-full);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* The tools sheet body: the classic strip, full width inside the sheet. */
+.lab-tools-sheet {
+  width: 100%;
+  margin-block-end: 0;
+}
+
+.lab-compose-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+}
+
+/* The compose frame hosts its overlays INSIDE the phone frame (the
+   components' real fixed positioning rides in apps; the frame is the
+   demo's viewport). */
+.lab-compose-screen {
+  position: relative;
+}
+
+/* The sheets keep their REAL fixed behavior (full-screen overlay, as
+   verified in the S7 catalog sections — in the standalone the viewport
+   IS the device screen). Only the toast is framed: it hovers above the
+   frame's own TabBar at toast-offset 12 (23.12). */
+.lab-compose-screen .mds-toast {
+  position: absolute;
+  inset-inline: var(--mds-space-16);
+  bottom: calc(var(--mds-size-tab-bar) + var(--mds-layout-toast-offset));
+}
+
+/* The tabular specimen pair rides the compose lab strip (G2): the money
+   font's tabular figures probed by ds-tabular on the default view too. */
+.lab-tabular-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+}
+
+/* The compose content column is a fixed-height flex column with its own
+   scroller: flex children must keep their NATURAL height (flex-shrink:0)
+   — the default shrink squeezed the hero under its own content and its
+   source button spilled over the next section's title (hit-test theft). */
+.lab-compose-content > * {
+  flex-shrink: 0;
+}
+
+/* The G2 probe strip wraps too: five Money specimens exceed 360 as one
+   inline-flex row. */
+.lab-tabular-pair {
+  flex-wrap: wrap;
+}
+
+/* 3ب.5: the «مشروع اليوم» head — the date caption line under the
+   PageHeader (10.2(1) + the 5.1 table), at the screen margins. */
+.lab-compose-date {
+  margin: 0;
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* The MA3.7 order-rows badge garden: three plain rows — the neutral
+   «مجدول» calendar in every row, «متأخر» waiting between them. */
+.lab-badge-garden {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+.lab-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding-inline: var(--mds-layout-surface-padding-phone);
+  min-height: var(--mds-size-row-plain);
+  border-radius: var(--mds-radius-md);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.lab-badge-name {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* MA3.14 — the manage form sample's primary save: full-width inside the
+   Surface, the form-sheet's own bar shape (ActionBar carries it in the
+   real sheet 4.1; the lab row keeps the specimen inline). */
+.lab-form-save {
+  width: 100%;
+}
+
+/* MA5 (PLAN-MANAGE): the «يُكمَّل بعد الدمج» slot — an MB5 component's
+   PLACE in the manage composition, marked not faked (the MA4 ruling: the
+   six moved to design-system-b; their positions stay visible here).
+   The pressable variant is a real button (the lab-live contract + the
+   ds-states press probe both demand :active/:disabled styling). */
+.lab-pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px dashed var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-canvas);
+  color: var(--mds-color-text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* m24 role classes (see App.tsx): the 20px glyph never shares a height band
+   with the wrapped label — the icon keeps its own box, the label wraps. */
+.lab-pending-icon {
+  flex: 0 0 auto;
+  line-height: 20px;
+}
+
+.lab-pending-text {
+  min-width: 0;
+}
+
+button.lab-pending {
+  width: 100%;
+  min-height: 48px;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.lab-pending:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+button.lab-pending:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+/* 4.10's component rows: one horizontal line at 100%; at 200% the row
+   flips to a column (the spec's own tight-space behavior, expressed in
+   rem so it engages exactly when the root font doubles — the SlotPicker
+   precedent). */
+.lab-component-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.lab-component-row > * {
+  min-width: 0;
+}
+
+.lab-component-row .lab-component-cost {
+  flex: 0 0 120px;
+}
+
+@media (max-width: 12rem) {
+  .lab-component-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lab-component-row .lab-component-cost {
+    flex-basis: auto;
+  }
+}
+
+/* ---- SidePanel / لوحة الحساب (ACCOUNT-PANEL-1.0، أ16) — the live
+       account screen, the composed header, and the static specimen
+       stage. Lab-only presentation values (the stage discipline); the
+       component's own values stay in its CSS. ---- */
+
+/* The live mini main screen the panel opens over: the bar, the content
+   the panel inerts, and the state tools the section drives the demo
+   with. */
+.lab-account-screen {
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-canvas);
+  overflow: hidden;
+}
+
+.lab-account-behind {
+  padding: var(--mds-space-12);
+}
+
+.lab-account-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-8) var(--mds-space-12) var(--mds-space-12);
+}
+
+/* The composed account header (ب4): the first row (the lg mark button
+   with the camera badge at its bottom-END corner + the close IconButton
+   at the end), then the name (title-card), then the project line, then
+   the role. */
+.lab-account-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.lab-account-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+}
+
+/* The whole mark is the «غيّر الصورة» button (64 > 48 touch). */
+.lab-account-mark {
+  position: relative;
+  display: inline-flex;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.lab-account-mark--static {
+  cursor: default;
+}
+
+/* The camera badge (ب4-2): the entity-badge circle, surface floor,
+   hairline surface-edge border, Camera Bold 14 inside, at the mark's
+   bottom-END corner, overlapping by entity-badge-overlap (the START
+   corner stays reserved for the verification badge). */
+.lab-account-camera {
+  position: absolute;
+  bottom: calc(-1 * var(--mds-size-entity-badge-overlap));
+  inset-inline-end: calc(-1 * var(--mds-size-entity-badge-overlap));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* ج7: the badge IS size.entity-badge border included (the hairline
+     grew it to 20 before — measured). */
+  box-sizing: border-box;
+  inline-size: var(--mds-size-entity-badge);
+  block-size: var(--mds-size-entity-badge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.lab-account-close-static {
+  display: inline-flex;
+}
+
+.lab-account-name {
+  /* ج7 (MAIN-SCREENS-1.1 §5.4.3): the panel's name rides the
+     title-card quartet (18/26/600) — the h2's browser default was
+     24/700 before (caught by measurement: the a16 composition named
+     the class but the shared quartet has no title-card utility). */
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+  margin: var(--mds-space-12) 0 0;
+  color: var(--mds-color-text-primary);
+}
+
+.lab-account-line {
+  color: var(--mds-color-text-primary);
+}
+
+.lab-account-role {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-account-notif-on {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The version line (ب5د): space-16 then the tertiary caption. */
+.lab-account-version {
+  margin: var(--mds-space-16) 0 0;
+  color: var(--mds-color-text-tertiary);
+}
+
+/* The static specimen stage (the SAME stage discipline as the sheets —
+   the panel re-hosts inline without taking the page hostage; the
+   component carries `presentation` for it): stage width =
+   side-panel-max-width + side-panel-gap so the panel sits AT the cap and
+   the strip beside it measures the gap itself — the width formula's own
+   geometry. */
+.lab-side-panel-stage {
+  position: relative;
+  width: calc(var(--mds-size-side-panel-max-width) + var(--mds-size-side-panel-gap));
+  max-width: 100%;
+  margin-inline: auto;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-canvas);
+  overflow: hidden;
+}
+
+.lab-side-panel-stage .mds-side-panel {
+  position: static;
+  width: 100%;
+}
+
+.lab-side-panel-stage .mds-side-panel-scrim {
+  display: none;
+}
+
+.lab-side-panel-stage .mds-side-panel-panel {
+  position: relative;
+  inset: auto;
+  width: var(--mds-size-side-panel-max-width);
+  max-width: none;
+  block-size: 480px;
+  max-block-size: 480px;
+  transform: none;
+  transition: none;
+}
+
+/* The scrim strip beside the specimen: the leftover of the width
+   formula (the stage minus the capped panel) painted the scrim color —
+   the visible strip a real open panel keeps for the closing press. */
+.lab-side-panel-strip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--mds-size-side-panel-gap);
+  background-color: var(--mds-color-scrim);
+}
+
+/* أ9 (2.1.1 item 6): the lab's two-column driver garden at 360/320
+   (tile-gap 12). */
+.lab-driver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-tile-gap, 12px);
+  width: 100%;
+}
+
+/* #84 (ADDENDUM-B b2/P4): the result line — the count + clear + a
+   toggle chip at its end (P4: the toggle rides the result line's end);
+   and the sub-screen frame (O-01 directory) — its top border separates
+   the sub-screen's own context bar from the first screen above it. */
+.lab-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-2);
+  width: 100%;
+  padding-block: var(--mds-space-1);
+}
+.lab-sub-screen {
+  margin-block-start: var(--mds-space-4);
+  padding-block-start: var(--mds-space-2);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+/* رقاقة المفضلين في سطر نتيجة O-01 — بنمط رقاقة المكتبة نفسه
+   (mds-filter-chip في FilterChips.css) لا عنصراً خاماً (بند 102): صندوق
+   الزر هو أرضية اللمس 48 (size.touch-min — م3) والحبة المرسومة 40
+   (size.chip) عبر ::after داخل الصندوق، والحشوة الجانبية والفجوة
+   layout.chip-padding/chip-gap. الموضع بقرار الملحق ب (أ): رقاقة واحدة
+   في نهاية سطر النتيجة. الحالتان قناتان (Y7): امتلاء الحبة brand-anchor
+   + قلب Phosphor regular→fill (2.1.5). */
+.lab-fav-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  max-width: var(--mds-size-chip-max-width);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  padding-inline: var(--mds-layout-chip-padding);
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: transparent;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* الحبة المرسومة: 40 داخل صندوق اللمس 48 — مثل رقاقة المكتبة حرفياً. */
+.lab-fav-toggle::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* المختارة: امتلاء brand-anchor بلا حد (Y7) وخط label-strong —
+   والقلب fill هو القناة الثانية. */
+.lab-fav-toggle--selected {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-on-anchor);
+}
+
+.lab-fav-toggle--selected::after {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+}
+
+/* الضغط يطلي صندوق الزر نفسه والحبة معاً (نمط 23.2 — عنصر صامت مخالفة). */
+.lab-fav-toggle:active,
+.lab-fav-toggle[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-fav-toggle:active::after,
+.lab-fav-toggle[data-pressed]::after {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-fav-toggle--selected:active,
+.lab-fav-toggle--selected[data-pressed] {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.lab-fav-toggle--selected:active::after,
+.lab-fav-toggle--selected[data-pressed]::after {
+  border-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* التحويم على المؤشر الدقيق فقط، بلون الضغط نفسه (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .lab-fav-toggle:not(:disabled):hover::after {
+    background-color: var(--mds-color-surface-pressed);
+  }
+
+  .lab-fav-toggle--selected:not(:disabled):hover::after {
+    border-color: var(--mds-color-brand-selected-pressed);
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+}
+
+/* القلب بلون text-secondary ساكناً (الأيقونات الديكورية هادئة)،
+   وعلى الامتلاء on-anchor؛ والنص والقلب يرسمان فوق الحبة (::after
+   أحدث في ترتيب الرسم) بطبقة sticky — درس رقاقة المكتبة نفسه. */
+.lab-fav-toggle svg {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-fav-toggle--selected svg {
+  color: var(--mds-color-on-anchor);
+}
+
+.lab-fav-toggle svg,
+.lab-fav-toggle-label {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* النص يقتطع داخل سقف 200 (23.20) إن ضاق. */
+.lab-fav-toggle-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* حلقة التركيز: لوحة المفاتيح فقط (23.2)، على استدارة الصندوق. */
+.lab-fav-toggle:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+.lab-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+  font: inherit;
+}
+
+/* A9 (السوق 2.1.1): the market grid — two columns at tile-gap 12
+   (the spec's own geometry: 158-wide cards on 360, 138 on 320). The
+   200% collapse reads the GRID's container: two cards that just fit
+   are 2×(6em+24)+12 — under that the grid is one column and the card
+   STAYS VERTICAL at content width (القرار 72أ, 17/12/2026: بطاقة
+   الشبكة لا تنقلب أبداً — the horizontal shape is the LIST pattern
+   outside the grid, opt-in via the flip† class, which the grid never
+   passes). The em tracks the inherited font, so the grid's own
+   collapse decision keeps its exact boundary. */
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-tile-gap, 12px);
+  container-type: inline-size;
+}
+
+@container (max-width: calc(12em + 2 * var(--mds-space-24) + var(--mds-space-12))) {
+  .lab-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A9 (السوق 2.2.1): the mini rail — «شاهدتها مؤخراً» horizontal row at
+   space-8, starting and ending inside the row's own padding (the lab's
+   row is the content column; the app's screen-margin bleed is the
+   app's composition). */
+.lab-rail {
+  display: flex;
+  gap: var(--mds-space-8);
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.lab-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* ج4 (MAIN-SCREENS-1.1 §1.2.2): the main bar's bell — the unread dot on
+   the TILE's top-START corner (the secondary tile is inset 4 in the 48
+   touch; the dot rides the corner, protruding by its 2px ring — the
+   mark's own dot pattern from ج3). */
+.lab-bell-dot {
+  position: absolute;
+  top: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  inset-inline-start: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  width: var(--mds-size-dot-unread);
+  height: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-dot-unread);
+  box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
+  pointer-events: none;
+}
+
+/* ج6 (MAIN-SCREENS-1.1 §4.1): the ORDERS strip's stack — the switcher
+   row with its trailing tile, then the square grid (or the list). */
+.lab-month-orders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  width: 100%;
+}
+
+/* ---- B1 (ROLLOUT-1 §2.3, P6.1): the action row — the HOST composition
+   the page demonstrates (two Button sm in one wrapping row). flex-wrap
+   carries the 200% rule: the first button keeps the first line, the
+   second drops UNDER it at the start — never clipped, never scrolled.
+   The gap is layout.touch-gap-min (P6.1's «بين الزرين» floor); the
+   second button rides the row's end via margin-inline-start:auto (the
+   FIRST is the action, the SECOND is the destination). ---- */
+.lab-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-layout-touch-gap-min);
+  width: 100%;
+}
+
+.lab-action-row__second {
+  margin-inline-start: auto;
+}
+
+/* The O-09 «حجوزاتي» specimen stage: a real hero directly above the
+   row, on the canvas floor, 12 between them (layout.surface-to-surface,
+   P6.1 «تحت الملخص») — the composition the tone="anchor" case names. */
+.lab-action-row-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-surface-to-surface);
+  width: 100%;
+}
+
+/* ---- B3 (MARKET 2.1.7): the M-09 sticky ContactBar stage — a bounded
+   sub-screen frame with room to scroll under the fixed bar (the lab's
+   own specimen of the one fixed element of the sub-screen; the frame
+   mirrors the bar-stage pattern). ---- */
+.lab-contact-sticky-stage {
+  position: relative;
+  /* The sheet-stage discipline (see .lab-sheet-stage): the bar inside
+     is position:fixed (Decision 29 — correct for the real sub-screen),
+     and a fixed element ignores its parent unless the parent is a
+     containing block. transform makes this stage one, so the bar pins
+     to the STAGE's own bottom inline edges — the bounded sub-screen
+     frame the comment below describes — instead of escaping the stage
+     and covering the whole lab page forever (measured: ds-states on
+     WebKit, the fixed bar swallowed the presses of every element that
+     scrolled under it — the action-row «المنتجات» specimen sat at the
+     covered viewport bottom, no :active, «ورقة لا تُغلق»-class lies
+     about the elements beneath). The component's real screen-fixed
+     behavior stays untouched for apps. */
+  transform: translateZ(0);
+  /* #71 (DIAGNOSIS-PHONE): on Chromium the transformed stage is the
+     fixed bar's containing block, and the fixed box resolved 9px past
+     the page's left edge (scrollWidth 369 > 360) while WebKit contained
+     it. overflow: clip clips a fixed descendant whose containing block
+     is the clipper (the transform makes the stage one) — the bar stays
+     pinned INSIDE the stage on both engines; the component's own
+     real-screen contract (inset-inline: 0 against the app viewport) is
+     untouched. */
+  overflow: clip;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-canvas);
+  /* Room for the sticky bar's own height (the pair 76 + a line): the
+     stage's content column scrolls beneath it in the real screen; the
+     lab shows the bar's resting state over the canvas floor. */
+  min-height: 160px;
+}
+
+/* ── القسم 6 (السوق M-09): عينة تفاصيل الإعلان ─────────────────────
+   إطار شاشة فرعية حقيقي: الشريط الفرعي أعلاه، وعمود المحتوى يتمرر
+   تحته، وشريط التواصل اللاصق على قاع الإطار (القرار 29). transform
+   يجعل الإطار الكتلة الحاضنة للعنصر الثابت (نفس انضباط
+   lab-contact-sticky-stage و#71) وclip يحصره على المحركين. */
+.lab-m09-stage {
+  position: relative;
+  transform: translateZ(0);
+  overflow: clip;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-canvas);
+  height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* عمود المحتوى: هو الذي يتمرر (التمرير الداخلي وحده)، على هامش
+   الشاشة (L10)، والمعرض bleed يسحب عرضه الكامل بحاشيته السالبة. */
+.lab-m09-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--mds-layout-screen-margin-phone);
+}
+
+/* الوسوم: صف ينكسر بفجوة chip-gap (M-09 الترتيب 2). */
+.lab-m09-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-chip-gap);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* العنوان الكامل h2 (M-09 قارئ الشاشة) — ثم سطر التعريف caption. */
+.lab-m09-title {
+  margin-block-start: var(--mds-space-12);
+}
+
+.lab-m09-caption {
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-space-8);
+}
+
+/* بطاقة السعر: سطح بحشوة السطح، والمبلغ number-lg مع «/ الوحدة»،
+   والحاسبة تحته (الكمية والقيمة التقديرية والسطر الثابت). */
+.lab-m09-price {
+  display: block;
+  margin-block-start: var(--mds-space-16);
+}
+
+.lab-m09-unit {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-m09-calc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* الأقسام h3 (M-09 قارئ الشاشة: الأقسام h3) على نمط رأس القسم
+   نفسه، والمسافة section-to-section (المواصفة المادة 7 فما بعد). */
+.lab-m09-h3 {
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+.lab-m09-supplier {
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+/* الوصف: 6 أسطر ثم «عرض المزيد» (المادة 10) — القص بخط الطول. */
+.lab-m09-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+
+.lab-m09-desc[data-open='true'] {
+  display: block;
+  overflow: visible;
+}
+
+/* إعلانات مشابهة: شريط mini بتوقف L9 (proximity ومحاذاة البداية
+   وجزء ظاهر من التالي) — الشريط داخل عمود المحتوى فخط المحتوى هو
+   حافته (حاشية التمرير صفر داخل العمود). */
+.lab-m09-rail {
+  display: flex;
+  gap: var(--mds-space-8);
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.lab-m09-rail > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+
+/* السطر الثابت (2.2.7): أيقونة info 16 ثم 4 ثم caption بلا سطح. */
+.lab-m09-fixed {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-layout-section-to-section);
+  margin-block-end: 0;
+}
+
+/* المادة 14: مساحة محجوزة بارتفاع شريط التواصل (2.1.7: الزران 76 =
+   حشوتا الشريط + زر md 52) حتى لا يغطي آخر المحتوى. */
+.lab-m09-reserve {
+  flex: none;
+  block-size: calc(2 * var(--mds-layout-action-bar-padding-block) + var(--mds-size-button));
+}
+
+/* ورقة more†: الصفان بأيقونتيهما 24 (share/report) داخل جسم الورقة. */
+.lab-m09-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* القرار 75(أ) — the sub-header specimen INSIDE a list surface: a
+   plain non-row element between two row groups. The divider never
+   draws around it (only consecutive rows pair up), so the group's
+   first row carries no line above it. type.label in text-secondary —
+   the composition the screens' grouped lists use. */
+.lab-divider-group-label {
+  margin: 0;
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 75(ز4) — عينة القياس العريضة: قياس القراءة (layout.ask-measure
+   328) لا يُرى على المسرح الهاتفي (320): هذه العينة تفتح المسرح لعرض
+   الحاوية كله، فتُقاس الرسائل محدودة عند 328 على عرض التابلت (744)
+   بينما يعتم عمودها الطبيعي على الهاتف. */
+.lab-sheet-stage--wide {
+  max-width: none;
+}
+
+/* البند 154 — خلايا P3 في المختبر (نفس قاعدة المحاكاة للقرار
+   75 أ.2/ج.1): عمودان بفجوة layout.tile-gap داخل السطح، والتواء إلى
+   صفوف حين لا يتسع الرقم مع أرضية fit-content (سابقة ق1 — الرقم
+   لا يُقص أبداً). */
+.lab-p3-cells {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.lab-p3-cells > * {
+  flex: 1 1 auto;
+  min-width: fit-content;
+}
+
+/* البند 168 (جولة متابعة 79) — بطاقات داخل سطح واحد (P1: مجموعة
+   واحدة تُدمج في سطح واحد): العمود بفجوة space-12، نفس تركيب الصفوف
+   داخل أسطح المحاكاة (sim-rows/sim-cards) — فلا فجوة 8 بين سطحين
+   متجاورين (13.4: على الأقل layout.surface-to-surface). */
+.lab-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* البند 168 (جولة متابعة 79) — سطحان مجموعتان لا واحدة: فجوة العرض
+   بين آخر مجموعات الأجندة وسطح صفوف الحجز بعدها ترتقي من فجوة العمود
+   (layout.section-title-to-surface) إلى layout.surface-to-surface:
+   الهامش هو الفرق بين الرمزين، فمجموع الفجوة والهامش هو الرمز نفسه
+   بالضبط — بالرموز وحدها بلا قيم خام، ويتبع الرمزين لو تغيّر أيّ منهما. */
+.lab-surface-after-agenda {
+  margin-block-start: calc(var(--mds-layout-surface-to-surface) - var(--mds-layout-section-title-to-surface));
+}
+
+/* ============================================================
+ * MICRO-ORDERS-CALENDAR-1.0 — the LIVE fold garden (Part B):
+ * the lab's own scroller hosts the page's scroll: the grid sticks
+ * to the scroller's top, the day title sticks under the folded
+ * band (names + one row + the handle zone), and the list scrolls
+ * under both. The library's useMonthFold engine drives the draw —
+ * the same wiring the orders screen rides.
+ * ========================================================== */
+.lab-tile-fold {
+  height: calc(10 * var(--mds-space-56));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-canvas);
+}
+
+/* The sticky stack: the grid over the title (ب3-1 — both sticky in the
+   page's own scroll, no inner scroll zone). */
+.lab-tile-fold .lab-tile-fold__grid {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* The title sticks at the folded band's own bottom (ب3-3: bar + month
+   row + names + one row + the handle — this garden's band has no bar or
+   month row of its own, so its top is names + row + handle). */
+.lab-tile-fold .lab-tile-fold__title {
+  position: sticky;
+  top: calc(var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24));
+  z-index: calc(var(--mds-layer-sticky) - 1);
+  background-color: var(--mds-color-canvas);
+  display: flex;
+  align-items: center;
+  min-height: calc(2 * var(--mds-space-24));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+}
+
+/* The list: enough height to scroll both ways (ب3-5) on the card's own
+   margins, the rows tight inside their surface (أ6). */
+.lab-tile-fold .lab-tile-fold__list {
+  min-height: calc(100% - var(--mds-space-8));
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) calc(6 * var(--mds-space-24));
+}
+
+.lab-tile-fold .lab-tile-fold__rows {
+  display: flex;
+  flex-direction: column;
+}

@@ -101,6 +101,9 @@ export function DebtCard({
     'mds-card-shell',
     'mds-debt-card',
     isPressed ? 'mds-card-shell--pressed' : '',
+    /* §6 (القرار 85 — البند 192): hidden amounts — the debt circle
+       grays with them, its shape intact. */
+    contextHidden ? 'mds-debt-card--amounts-hidden' : '',
     className,
   ]
     .filter(Boolean)

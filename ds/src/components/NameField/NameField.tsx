@@ -185,7 +185,7 @@ export function NameField({
         onKeyDown={onKeyDown}
       />
       {error ? (
-        <div className="mds-name-field-error mds-field-error-row" role="alert">
+        <div className="mds-field-error-row" role="alert">
           <FieldErrorIcon size={16} weight="bold" />
           <span className="mds-type-caption-strong">{error}</span>
         </div>

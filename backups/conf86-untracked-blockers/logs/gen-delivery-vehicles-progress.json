@@ -1,0 +1,98 @@
+[
+ {
+  "file": "D-1050.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1050.png",
+  "exit": 0,
+  "secs": 39.8,
+  "prompt": "Photograph of a clean white small panel van, parked in a street in Irbid near shops, Jordan, soft daylight, no people, no faces, plain unmarked body with no readable license plate, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side three-quarter view"
+ },
+ {
+  "file": "D-1053.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1053.png",
+  "exit": 0,
+  "secs": 33.2,
+  "prompt": "Photograph of a clean white small box truck (dyna) with closed cargo box, parked in an industrial loading yard, Jordan, soft daylight, no people, no faces, plain unmarked body with no readable license plate, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side three-quarter view"
+ },
+ {
+  "file": "D-1068.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1068.png",
+  "exit": 0,
+  "secs": 43.1,
+  "prompt": "Photograph of a clean white high-roof cargo van, parked in a stone-walled town entrance in Karak, Jordan, soft daylight, no people, no faces, plain unmarked body with no readable license plate, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side three-quarter view"
+ },
+ {
+  "file": "D-1053-2.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1053-2.png",
+  "exit": 0,
+  "secs": 49.0,
+  "prompt": "Photograph of the same kind of clean white small box truck (dyna) from behind, closed cargo doors facing camera, parked in an industrial loading yard, Jordan, soft daylight, no people, no faces, plain unmarked body with no readable license plate, no text, no writing, no logos, no brand names, photorealistic, high quality"
+ },
+ {
+  "file": "D-1072.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1072.png",
+  "exit": 0,
+  "secs": 45.1,
+  "prompt": "Photograph of a clean white small box truck (dyna), parked in a warehouse yard in Wadi Al-Seer, Jordan, soft daylight, no people, no faces, plain unmarked body, completely blank grille with no manufacturer emblem or badge, license plate present but blurred and unreadable, no text, no writing, no logos, no brand names, no company names, generic unbranded vehicle, photorealistic, high quality, side three-quarter view"
+ },
+ {
+  "file": "D-1042-2.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1042-2.png",
+  "exit": 0,
+  "secs": 38.1,
+  "prompt": "Photograph of the same kind of clean white single-cab pickup truck from behind, loading bed facing camera, parked in a quiet residential street in East Amman, Jordan, soft daylight, no people, no faces, plain unmarked body, completely blank grille with no manufacturer emblem or badge, license plate present but blurred and unreadable, no text, no writing, no logos, no brand names, generic unbranded vehicle, photorealistic, high quality"
+ },
+ {
+  "file": "D-1042.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1042.png",
+  "exit": 0,
+  "secs": 36.3,
+  "prompt": "Photograph of a clean white single-cab pickup truck, parked in a quiet residential street in East Amman, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side view with the rear half of the truck toward camera"
+ },
+ {
+  "file": "D-1055.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1055.png",
+  "exit": 0,
+  "secs": 34.4,
+  "prompt": "Photograph of a clean light grey small panel van, parked in a calm street in Zarqa, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, rear three-quarter view"
+ },
+ {
+  "file": "D-1064.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1064.png",
+  "exit": 0,
+  "secs": 35.1,
+  "prompt": "Photograph of a clean dark grey double-cab pickup truck, parked in a light industrial area in Sahab, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side view with the front turned away"
+ },
+ {
+  "file": "D-1047.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1047.png",
+  "exit": 0,
+  "secs": 35.8,
+  "prompt": "Photograph of a clean silver single-cab pickup truck, parked in a wholesale warehouse loading yard, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, strict rear view, tailgate toward camera, the front not visible at all"
+ },
+ {
+  "file": "D-1055-2.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1055-2.png",
+  "exit": 0,
+  "secs": 40.5,
+  "prompt": "Photograph of the same kind of clean light grey small panel van seen from the rear, back doors toward camera, the front not visible at all, parked in a calm street in Zarqa, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, photorealistic, high quality"
+ },
+ {
+  "file": "D-1058.webp",
+  "driver": "D",
+  "png": "/home/z/my-project/delivery-img-staging/vehicles/D-1058.png",
+  "exit": 0,
+  "secs": 32.6,
+  "prompt": "Photograph of a clean silver small hatchback car, parked in a street in Madaba town center, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, strict rear view, hatch and taillights toward camera, the front not visible at all"
+ }
+]

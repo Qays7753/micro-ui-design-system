@@ -1,0 +1,100 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+
+=== عرض 360 × 740 (chromium، خط 100%) ===
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  مشروعي الآن (today): OK
+  تبويب المالية: OK
+  تبويب الطلبات: 3 عيوب
+    - قص «…» 39px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-order-row-name mds-type-body-strong
+    - قص «…» 40px: «شمعة معطرة — قارورة كونكريت × 200» @ mds-order-row-name mds-type-body-strong
+    - قص «…» 40px: «استيكر مخصص — شعار الزبون × 150» @ mds-order-row-name mds-type-body-strong
+  تبويب التوصيل: OK
+  تبويب السوق: OK
+  اسأل — البداية: OK
+  الطلبات — قائمة: 4 عيوب
+    - قص «…» 39px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 40px: «شمعة معطرة — قارورة كونكريت × 200» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 40px: «استيكر مخصص — شعار الزبون × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 60px: «توزيعة مطبوعة UV DTF — عصارية × 300» @ mds-object-row-title mds-type-body-strong
+  الطلبات — تقويم: 3 عيوب
+    - قص «…» 39px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-order-row-name mds-type-body-strong
+    - قص «…» 40px: «شمعة معطرة — قارورة كونكريت × 200» @ mds-order-row-name mds-type-body-strong
+    - قص «…» 40px: «استيكر مخصص — شعار الزبون × 150» @ mds-order-row-name mds-type-body-strong
+  الطلبات — تقويم 12/2026: 3 عيوب
+    - قص «…» 39px: «توزيعة عصارية — عبوة كونكريت × 200» @ mds-order-row-name mds-type-body-strong
+    - قص «…» 40px: «شمعة معطرة — قارورة كونكريت × 150» @ mds-order-row-name mds-type-body-strong
+    - قص «…» 40px: «استيكر مخصص — شعار الزبون × 150» @ mds-order-row-name mds-type-body-strong
+  الطلبات — قائمة 12/2026: 4 عيوب
+    - قص «…» 39px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 40px: «شمعة معطرة — قارورة كونكريت × 200» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 40px: «استيكر مخصص — شعار الزبون × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 60px: «توزيعة مطبوعة UV DTF — عصارية × 300» @ mds-object-row-title mds-type-body-strong
+  صفحة طلب 1221 (600 قطعة): 5 عيوب
+    - قص «…» 60px: «توزيعة مطبوعة UV DTF — عصارية × 300» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 82px: «توزيعة كونكريت مخصصة — شكل الزبون × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 38px: «توزيعة عرس — عصاريات وشموع × 300» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 31px: «شمعة معطرة — قارورة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 48px: «شمعة معطرة — قارورة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+  المالية — رئيسية: OK
+  الحركات — الكل (تاريخ كثيف): OK
+  الحركات — أسفل السجل: 1 عيوب
+    - قص «…» 147px: «تسليم — إيراد · توزيعات وشموع تشرين الأو» @ mds-object-row-title mds-type-body-strong mds-clamp-2
+  لوحة المؤشرات (12 شهراً): OK
+  مواعيد الدفع: OK
+  المنتجات: OK
+  أدواتي: OK
+  أداة: التكلفة والسعر: OK
+  أداة: كم أحتاج أن أبيع؟: OK
+  أداة: قيمة ساعة عملك: OK
+  أداة: نصيب المشروع من فاتورة: OK
+  أداة: راجع فكرتك: OK
+
+=== عرض 320 × 568 (chromium، خط 100%) ===
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  مشروعي الآن (today): OK
+  تبويب المالية: OK
+  تبويب الطلبات: 1 عيوب
+    - قص «…» 79px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-order-row-name mds-type-body-strong
+  تبويب التوصيل: OK
+  تبويب السوق: OK
+  اسأل — البداية: OK
+  الطلبات — قائمة: 4 عيوب
+    - قص «…» 79px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 80px: «شمعة معطرة — قارورة كونكريت × 200» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 41px: «صبارية — عبوة كونكريت × 300» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 80px: «استيكر مخصص — شعار الزبون × 150» @ mds-object-row-title mds-type-body-strong
+  الطلبات — تقويم: 1 عيوب
+    - قص «…» 79px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-order-row-name mds-type-body-strong
+  الطلبات — تقويم 12/2026: 1 عيوب
+    - قص «…» 79px: «توزيعة عصارية — عبوة كونكريت × 200» @ mds-order-row-name mds-type-body-strong
+  الطلبات — قائمة 12/2026: 4 عيوب
+    - قص «…» 79px: «توزيعة عصارية — عبوة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 80px: «شمعة معطرة — قارورة كونكريت × 200» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 41px: «صبارية — عبوة كونكريت × 300» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 80px: «استيكر مخصص — شعار الزبون × 150» @ mds-object-row-title mds-type-body-strong
+  صفحة طلب 1221 (600 قطعة): 6 عيوب
+    - قص «…» 45px: «صبار صغير — عبوة كونكريت × 200» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 78px: «توزيعة عرس — عصاريات وشموع × 300» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 71px: «شمعة معطرة — قارورة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 34px: «توزيعة شموع — طلب كبير × 600» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 62px: «شمعة معطرة — قارورة كونكريت × 18» @ mds-object-row-title mds-type-body-strong
+    - قص «…» 88px: «شمعة معطرة — قارورة كونكريت × 150» @ mds-object-row-title mds-type-body-strong
+  المالية — رئيسية: OK
+  الحركات — الكل (تاريخ كثيف): 2 عيوب
+    - قص «…» 57px: «مواصلات — توصيل طلبات للزرقاء» @ mds-object-row-title mds-type-body-strong mds-clamp-2
+    - قص «…» 28px: «رول طباعة UV DTF — تجربة» @ mds-object-row-title mds-type-body-strong mds-clamp-2
+  الحركات — أسفل السجل: OK
+  لوحة المؤشرات (12 شهراً): OK
+  مواعيد الدفع: OK
+  المنتجات: OK
+  أدواتي: OK
+  أداة: التكلفة والسعر: OK
+  أداة: كم أحتاج أن أبيع؟: OK
+  أداة: قيمة ساعة عملك: OK
+  أداة: نصيب المشروع من فاتورة: OK
+  أداة: راجع فكرتك: OK
+
+=== الخلاصة ===
+عرض 360: 23 عيباً من 24 شاشة
+عرض 320: 19 عيباً من 24 شاشة
+الإجمالي: 42

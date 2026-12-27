@@ -13,6 +13,7 @@
 import type { Order, ProjectId } from '../data/types';
 import type { Booking } from '../data/bookings';
 import type { BookingDraft } from './types';
+import { filsToMoneyString } from '../format';
 
 /** موقع المشروع الافتراضي (بيانات المحاكاة) — والحقيقة في الحالة:
  *  ما حُفظ في O-06 يعلو هذا (الياسمين مكتمل، والريف يُطلب موقعه في
@@ -98,8 +99,9 @@ export function draftFromBooking(driverId: string, b: Booking): BookingDraft {
     load: b.load
       ? { category: b.load.category, weight: b.load.weight ?? '', pieces: b.load.pieces, description: b.load.description ?? '' }
       : null,
-    // ج3: قيمة الحقل أرقام بلا تجميع ولا وحدة — moneyD مجمّعة فتُنزع فواصلها.
-    cod: b.cod ? { enabled: true, amount: String(b.cod.amount / 1000), feePayer: b.cod.feePayer } : null,
+    // 79ز (البند 159 للثالث): مدخل المال من filsToMoneyString وحدها —
+    // لا قسمة يدوية تهرّب من قاعدة الفلوس والعزل (R4-49).
+    cod: b.cod ? { enabled: true, amount: filsToMoneyString(b.cod.amount), feePayer: b.cod.feePayer } : null,
     notes: b.notes ?? '',
     source: { kind: 'booking', bookingId: b.id },
   };

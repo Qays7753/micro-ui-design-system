@@ -1,0 +1,122 @@
+[
+ {
+  "phase": "before",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": {
+    "w": 77,
+    "text": "وورشة الياسمين للخيا"
+   },
+   "startW": 133,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 62,
+    "scrollW": 62,
+    "h": 68,
+    "scrollH": 68,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "before",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": {
+    "w": 91,
+    "text": "وورشة الياسمين للخيا"
+   },
+   "startW": 147,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 22,
+    "scrollW": 63,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": true
+   }
+  }
+ },
+ {
+  "phase": "before",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": {
+    "w": 78,
+    "text": "وورشة الياسمين للخيا"
+   },
+   "startW": 134,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 68,
+    "scrollH": 68,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "before",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": {
+    "w": 91,
+    "text": "وورشة الياسمين للخيا"
+   },
+   "startW": 147,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 22,
+    "scrollW": 61,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": true
+   }
+  }
+ }
+]

@@ -242,6 +242,12 @@ export interface UiState {
   /** المجموعة 3 (MAIN-SCREENS §5): لوحة الحساب الجانبية مفتوحة — مدخلها
    *  مربع الحساب وحده، ولها مدخلها الخاص في التاريخ (ت6). */
   accountPanel: boolean;
+  /** مفاتيح الإشعارات (K09): المفتاح الرئيسي وماذا يصلك — في الحالة
+   *  كي تُحفظ على الجهاز وتظهر في كل مكان (الجزء 2، الأثر المحفوظ). */
+  notifyPrefs: { enabled: boolean; orders: boolean; finance: boolean; delivery: boolean; market: boolean };
+  /** القائمة الجديدة: طبقة داخلية مفتوحة فوقها (k05..k10 والمساعدة
+   *  ونزّل مايكرو كطبقة) — الجسر يغلقها قبل اللوحة عند رجوع الهاتف. */
+  panelPage: string | null;
   /** M7/ح26 — الوصل المعلّق: الحفظ يسجّله، وLandedWatcher يفعّله لحظة
    *  onClosed (ت11 الجديد: بعد onSaveShown ثم إغلاق الورقة). */
   landPending: LandState | null;
@@ -771,6 +777,9 @@ export type SimAction =
   | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
   | { type: 'ui/openListing'; id: string | null }
   | { type: 'ui/openSheet'; id: string | null }
+  | { type: 'ui/notifyPrefs'; patch: Partial<UiState['notifyPrefs']> } // K09: مفاتيح الإشعارات في الحالة
+  | { type: 'settings/reset' } // حذف الحساب شكليًا: تصفير تحريرات القائمة
+  | { type: 'ui/panelPage'; id: string | null } // القائمة الجديدة: طبقة داخلية فوقها
   | { type: 'ui/accountPanel'; open: boolean } // المجموعة 3: لوحة الحساب (MAIN-SCREENS §5)
   | { type: 'settings/apply'; patch: Partial<UiState['settingsEdits']> }
   | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed

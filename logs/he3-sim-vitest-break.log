@@ -1,0 +1,92 @@
+
+ RUN  v5.1.2 /home/z/my-project/micro-ui-design-system/ds/sim
+
+ ❯ src/screens/market/detail.test.tsx (8 tests | 4 failed) 2817ms
+   ✓ R2-D9 — القرار 73ج: هوية المورد قبل معلومات التعامل في M-09 (4)
+     ✓ قسم «المورد» يسبق «معلومات التعامل» بعد بطاقة السعر 538ms
+     ✓ القرار 73و (R2-D10): «مايكرو» بالعربية في نصوص السوق الظاهرة — لا «Micro» اللاتينية 348ms
+     ✓ R2-D5: سطر «تقدير غير ملزم» مع الحاسبة وحدها — لا مع «السعر عند التواصل» 527ms
+     ✓ R2-D6: وسم «إعلانك» بأيقونة ملكية محايدة لا زائد «+» 194ms
+   ❯ هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساسيات واحد وسطر مورد يُضغط ومعلومات تعامل بخليتين وعمودين (4)
+     × سطح واحد للأساسيات: العنوان ثم السعر ثم سطر «منذ … · شوهد …» داخل سطح السعر نفسه 309ms
+     × سطح المورد: صف واحد يُضغط — علامة 44 واسم وموثّق ومدينة من بيانات المورد و«إعلانات أخرى»، والضغط يفتح نتائجه 292ms
+     × معلومات التعامل: في سطح واحد، والقيم القصيرة (التوصيل والدفع وأقل طلب) خلايا بعمودين، والطويلة صفوفاً 294ms
+     × الوصف قبل المواصفات (الخيارات) — ترتيب §هـ.3: الوصف ثم المواصفات 313ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/screens/market/detail.test.tsx > هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساسيات واحد وسطر مورد يُضغط ومعلومات تعامل بخليتين وعمودين > سطح واحد للأساسيات: العنوان ثم السعر ثم سطر «منذ … · شوهد …» داخل سطح السعر نفسه
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/screens/market/detail.test.tsx:134:29
+    132|     expect(surface).toBeTruthy();
+    133|     const h2 = surface!.querySelector('h2.sim-market-detail__title');
+    134|     expect(h2?.textContent).toContain('شرنك تغليف شفاف 50 سم');
+       |                             ^
+    135|     expect(surface!.querySelector('.sim-market-price')).toBeTruthy();
+    136|     const meta = surface!.querySelector('.sim-market-detail__meta');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/screens/market/detail.test.tsx > هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساسيات واحد وسطر مورد يُضغط ومعلومات تعامل بخليتين وعمودين > سطح المورد: صف واحد يُضغط — علامة 44 واسم وموثّق ومدينة من بيانات المورد و«إعلانات أخرى»، والضغط يفتح نتائجه
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/screens/market/detail.test.tsx:150:17
+    148|     await openDetails('شرنك تغليف شفاف 50 سم');
+    149|     const row = document.querySelector('.mds-supplier-header--pressabl…
+    150|     expect(row).toBeTruthy();
+       |                 ^
+    151|     expect(row.getAttribute('role')).toBe('button');
+    152|     // المدينة مشتقة من إعلانات الخطيب نفسها (أكثر مدينة تتكرر: الزرقا…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/screens/market/detail.test.tsx > هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساسيات واحد وسطر مورد يُضغط ومعلومات تعامل بخليتين وعمودين > معلومات التعامل: في سطح واحد، والقيم القصيرة (التوصيل والدفع وأقل طلب) خلايا بعمودين، والطويلة صفوفاً
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/screens/market/detail.test.tsx:175:19
+    173|     // الخلايا القصيرة: قائمة أعمدة=2 داخل السطح.
+    174|     const cells = document.querySelector('.mds-key-value--cols-2');
+    175|     expect(cells).toBeTruthy();
+       |                   ^
+    176|     expect(cells!.closest('.mds-surface')).toBeTruthy();
+    177|     const cellText = cells!.textContent ?? '';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/screens/market/detail.test.tsx > هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساسيات واحد وسطر مورد يُضغط ومعلومات تعامل بخليتين وعمودين > الوصف قبل المواصفات (الخيارات) — ترتيب §هـ.3: الوصف ثم المواصفات
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/screens/market/detail.test.tsx:195:98
+    193|     const descHead = screen.getAllByText('الوصف')[0]!;
+    194|     const optHead = screen.getAllByText(/الخيارات المتاحة/)[0]!;
+    195|     expect((descHead.compareDocumentPosition(optHead) & Node.DOCUMENT_…
+       |                                                                                                  ^
+    196|   });
+    197| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  18:33:50
+   Duration  4.68s (tests 62%, transform 15%, import 12%, environment 9%, setup 2%)
+

@@ -1,0 +1,2770 @@
+[
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 166
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 356
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 181
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 135,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 52,
+    "scrollW": 52,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 135
+   },
+   "box": {
+    "w": 135,
+    "h": 43.8
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 22
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 62,
+    "scrollW": 62,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 112,
+    "centerW": 47
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 204
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 67,
+    "scrollW": 67,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "أحدث الإعلانات",
+    "startW": 115,
+    "centerW": 44
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": {
+    "text": "19 إعلاناً",
+    "clipped": 0,
+    "w": 204
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 130,
+  "screen": "balances",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 151,
+    "scrollW": 151,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "مبالغ لدى السائقين",
+    "startW": 48,
+    "centerW": 264
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 126
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 289
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 140
+    },
+    {
+     "t": "أقل طلب: 10 كراتين",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 2
+    },
+    {
+     "t": "أقل طلب: 10 أكياس",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 6
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 144,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 45,
+    "scrollW": 45,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 144
+   },
+   "box": {
+    "w": 144,
+    "h": 40
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 23
+    },
+    {
+     "t": "أقل طلب: 10 كراتين",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 53,
+    "scrollW": 53,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 121,
+    "centerW": 47
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 171
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 157
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 24
+    },
+    {
+     "t": "أقل طلب: 10 كراتين",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 2
+    },
+    {
+     "t": "أقل طلب: 10 أكياس",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 6
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 57,
+    "scrollW": 57,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "أحدث الإعلانات",
+    "startW": 124,
+    "centerW": 44
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": {
+    "text": "19 إعلاناً",
+    "clipped": 0,
+    "w": 171
+   }
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 166
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 356
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 181
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 52,
+    "scrollW": 52,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 135
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 126
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 289
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 140
+    },
+    {
+     "t": "أقل طلب: 10 كراتين",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 2
+    },
+    {
+     "t": "أقل طلب: 10 أكياس",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 6
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 45,
+    "scrollW": 45,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 144
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 22
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 129,
+    "scrollW": 129,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 48,
+    "centerW": 264
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 204
+   }
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 23
+    },
+    {
+     "t": "أقل طلب: 10 كراتين",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 110,
+    "scrollW": 110,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 48,
+    "centerW": 224
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 171
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 390,
+  "font": 100,
+  "screen": "marketAllCats",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 103
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 45,
+    "scrollW": 45,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "كل الأقسام",
+    "startW": 158,
+    "centerW": 39
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 390,
+  "font": 100,
+  "screen": "savedListings",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 101
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 60,
+    "scrollW": 60,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "المحفوظة",
+    "startW": 160,
+    "centerW": 37
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 157,
+    "cardW": 173
+   },
+   "link": null,
+   "title": {
+    "text": "4 إعلانات",
+    "clipped": 0,
+    "w": 326
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 390,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 119
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 55,
+    "scrollW": 55,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "إعدادات الحساب",
+    "startW": 142,
+    "centerW": 55
+   },
+   "box": null,
+   "firstCard": null,
+   "link": {
+    "w": 49,
+    "h": 48
+   },
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 390,
+  "font": 130,
+  "screen": "marketAllCats",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 162
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 6
+    },
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 15
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 55
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 22
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 60,
+    "scrollW": 60,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "كل الأقسام",
+    "startW": 147,
+    "centerW": 42
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 390,
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 176
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 20
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 64,
+    "scrollW": 64,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "إعدادات التطبيق",
+    "startW": 133,
+    "centerW": 56
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 390,
+  "font": 130,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 162
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 6
+    },
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-name",
+     "over": 41
+    },
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 56
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 134
+    },
+    {
+     "t": "خيط حرير وأزرار صدف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 14
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 151
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 137
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 48,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 22,
+    "scrollW": 63,
+    "clipped": 41,
+    "ellipsis": "ellipsis",
+    "text": "الحركات",
+    "startW": 147,
+    "centerW": 42
+   },
+   "box": {
+    "w": 48,
+    "h": 43.8
+   },
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 79,
+    "scrollW": 79,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 144
+   },
+   "box": {
+    "w": 144,
+    "h": 62
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 272,
+    "cardW": 288
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 78
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 13
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 92,
+    "scrollW": 92,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 114,
+    "centerW": 54
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 272,
+    "cardW": 288
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 169
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 79,
+    "scrollW": 79,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 115
+   },
+   "box": {
+    "w": 115,
+    "h": 62
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 312,
+    "cardW": 328
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "chromium",
+  "viewport": 390,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 119
+    },
+    {
+     "t": "سائق",
+     "cls": "mds-project-switcher-role",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 55,
+    "scrollW": 55,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "إعدادات الحساب",
+    "startW": 142,
+    "centerW": 55
+   },
+   "box": null,
+   "firstCard": null,
+   "link": {
+    "w": 49,
+    "h": 48
+   },
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 162
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 349
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 177
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 134.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 52,
+    "scrollW": 52,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 135
+   },
+   "box": {
+    "w": 134.8,
+    "h": 43.8
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 19
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 60,
+    "scrollW": 60,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 113,
+    "centerW": 46
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 204
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 65,
+    "scrollW": 65,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "أحدث الإعلانات",
+    "startW": 115,
+    "centerW": 44
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": {
+    "text": "19 إعلاناً",
+    "clipped": 0,
+    "w": 204
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 130,
+  "screen": "balances",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 149,
+    "scrollW": 149,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "مبالغ لدى السائقين",
+    "startW": 48,
+    "centerW": 264
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 132
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 298
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 146
+    },
+    {
+     "t": "أقل طلب: 10 أكياس",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 4
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 144,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 46,
+    "scrollW": 46,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 144
+   },
+   "box": {
+    "w": 144,
+    "h": 40
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 23
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 53,
+    "scrollW": 53,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 121,
+    "centerW": 47
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 170
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 161
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 25
+    },
+    {
+     "t": "أقل طلب: 10 أكياس",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 4
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 58,
+    "scrollW": 58,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "أحدث الإعلانات",
+    "startW": 123,
+    "centerW": 45
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": {
+    "text": "19 إعلاناً",
+    "clipped": 0,
+    "w": 170
+   }
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 162
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 349
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 177
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 52,
+    "scrollW": 52,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 135
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 132
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 298
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 146
+    },
+    {
+     "t": "أقل طلب: 10 أكياس",
+     "cls": "mds-listing-card-line.mds-type-caption",
+     "over": 4
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 46,
+    "scrollW": 46,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 144
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 19
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 124,
+    "scrollW": 124,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 48,
+    "centerW": 264
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 142,
+    "cardW": 158
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 204
+   }
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 23
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 109,
+    "scrollW": 109,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 48,
+    "centerW": 224
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 122,
+    "cardW": 138
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 170
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 390,
+  "font": 100,
+  "screen": "marketAllCats",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 106
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 46,
+    "scrollW": 46,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "كل الأقسام",
+    "startW": 157,
+    "centerW": 39
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 390,
+  "font": 100,
+  "screen": "savedListings",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 103
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 60,
+    "scrollW": 60,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "المحفوظة",
+    "startW": 160,
+    "centerW": 36
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 157,
+    "cardW": 173
+   },
+   "link": null,
+   "title": {
+    "text": "4 إعلانات",
+    "clipped": 0,
+    "w": 326
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 390,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 121
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 2
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 55,
+    "scrollW": 55,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "إعدادات الحساب",
+    "startW": 142,
+    "centerW": 55
+   },
+   "box": null,
+   "firstCard": null,
+   "link": {
+    "w": 47.8,
+    "h": 48
+   },
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 390,
+  "font": 130,
+  "screen": "marketAllCats",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 158
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 4
+    },
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 10
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 49
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 16
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 59,
+    "scrollW": 59,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "كل الأقسام",
+    "startW": 148,
+    "centerW": 41
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 390,
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 172
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 18
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 62,
+    "scrollW": 62,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "إعدادات التطبيق",
+    "startW": 134,
+    "centerW": 55
+   },
+   "box": null,
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 390,
+  "font": 130,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 159
+    },
+    {
+     "t": "مالك",
+     "cls": "mds-project-switcher-role",
+     "over": 5
+    },
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-name",
+     "over": 39
+    },
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 52
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 125
+    },
+    {
+     "t": "خيط حرير وأزرار صدف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 8
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 143
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 133
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 48,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 22,
+    "scrollW": 61,
+    "clipped": 39,
+    "ellipsis": "ellipsis",
+    "text": "الحركات",
+    "startW": 147,
+    "centerW": 42
+   },
+   "box": {
+    "w": 48,
+    "h": 43.8
+   },
+   "firstCard": null,
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 80,
+    "scrollW": 80,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 144
+   },
+   "box": {
+    "w": 144,
+    "h": 62
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 272,
+    "cardW": 288
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 79
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 12
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 92,
+    "scrollW": 92,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "التغليف والتعبئة",
+    "startW": 114,
+    "centerW": 54
+   },
+   "box": null,
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 272,
+    "cardW": 288
+   },
+   "link": null,
+   "title": {
+    "text": "5 إعلانات",
+    "clipped": 0,
+    "w": 169
+   }
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 80,
+    "scrollW": 80,
+    "clipped": 0,
+    "ellipsis": "ellipsis",
+    "text": "السوق",
+    "startW": 48,
+    "centerW": 116
+   },
+   "box": {
+    "w": 115.9,
+    "h": 62
+   },
+   "firstCard": {
+    "dir": "column",
+    "bodyW": 312,
+    "cardW": 328
+   },
+   "link": null,
+   "title": null
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "webkit",
+  "viewport": 390,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "ورشة الياسمين للخياطة",
+     "cls": "mds-project-switcher-name.mds-type-body-strong",
+     "over": 121
+    },
+    {
+     "t": "سائق",
+     "cls": "mds-project-switcher-role",
+     "over": 3
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "bar": {
+    "w": 55,
+    "scrollW": 55,
+    "clipped": 0,
+    "ellipsis": "clip",
+    "text": "إعدادات الحساب",
+    "startW": 142,
+    "centerW": 55
+   },
+   "box": null,
+   "firstCard": null,
+   "link": {
+    "w": 47.8,
+    "h": 48
+   },
+   "title": null
+  }
+ }
+]

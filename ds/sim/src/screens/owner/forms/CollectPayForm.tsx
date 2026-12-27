@@ -10,22 +10,13 @@
  * سابق») وفي السداد («سداد التزام سابق»: Q3 ثم Q7).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AmountField,
-  Button,
-  Checkbox,
-  DateLine,
-  InlineBanner,
-  NameField,
-  SaveState,
-  SegmentedControl,
-  Sheet,
-  TextArea,
-} from '@micro/ds';
+import { AmountField, Button, Checkbox, DateLine, InlineBanner, NameField, SaveState, SegmentedControl, Sheet, TextArea,  } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
 import type { FundId } from '../../../data/types';
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { ScheduleOcc } from './ExpenseForm';
 import { lastUsedFund } from '../../../data';
-import { moneyText } from '../../parts';
+import { dinarText, moneyText } from '../../parts';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { collectPay, openLinesFor } from '../../../state/ownerForms';
 import { fieldToFils, filsToField, FORM_ERRORS, FormBody, FundChoice, ShowMore } from './shared';
@@ -45,7 +36,7 @@ export function CollectPayForm({
   /** conf93 ج1: «دفعت» على دفعة دين «عليك» — تعبئة السداد
    *  والحفظ يمر بـform/collectPay بoccurrence: السداد وإغلاق
    *  الدفعة في معاملة reducer واحدة. */
-  scheduleOcc?: import('./ExpenseForm').ScheduleOcc | null;
+  scheduleOcc?: ScheduleOcc | null;
 }) {
   const dispatch = useSimDispatch();
   const state = useSim();
@@ -81,7 +72,7 @@ export function CollectPayForm({
     ...new Set(state.debts.filter((d) => d.side !== openSide).map((d) => d.party)),
   ].map((p) => {
     const remaining = openLinesFor(state.debts, p, openSide).reduce((s, d) => s + d.remaining, 0);
-    return remaining > 0 ? { value: p, caption: `بقي ${moneyText(remaining)} د` } : { value: p };
+    return remaining > 0 ? { value: p, caption: `بقي ${dinarText(moneyText(remaining))}` } : { value: p };
   });
   const partyRemaining = openLinesFor(state.debts, party, openSide).reduce((s, d) => s + d.remaining, 0);
   const amountFils = fieldToFils(amount);
@@ -188,7 +179,7 @@ export function CollectPayForm({
         />
         {partyRemaining > 0 ? <p className="sim-form-help">بقي {moneyText(partyRemaining)} د</p> : null}
         <Checkbox
-          label={direction === 'collect' ? 'مستحق سابق' : 'التزام سابق'}
+          label={direction === 'collect' ? 'دين قديم لك' : 'دين قديم عليك'}
           caption="لا يؤثر على ربح الفترة"
           selected={prior}
           onChange={setPrior}
@@ -197,7 +188,7 @@ export function CollectPayForm({
           label="المبلغ"
           value={amount}
           onChange={onAmountChange}
-          caption={partyRemaining > 0 && !prior ? `المتبقي ${moneyText(partyRemaining)} د` : undefined}
+          caption={partyRemaining > 0 && !prior ? `المتبقي ${dinarText(moneyText(partyRemaining))}` : undefined}
           state={amountFils <= 0 && amount.trim() !== '' ? 'error' : 'idle'}
         />
         {/* C-02 الصندوق — مقفول على صندوق الفرق ومخفي بالمطابقة. */}

@@ -56,6 +56,31 @@ describe('AgendaList (BATCH2-SPECS §3.4)', () => {
     expect(screen.getByText('مرايل عمل × 6')).not.toBeNull();
   });
 
+  it('the row\'s time rides the caption anatomy at the title line\'s end — never the amount value slot (أ6، المطابقة مع الصورة)', () => {
+    // المطابقة مع الصورة: الوقت في نهاية السطر الأول بنفس صيغة ووزن
+    // صفوف التقويم — caption ثانوي (13/400) لا قيمة مالية (16/600) —
+    // وبعزل R3 للأرقام (bdi) والصاد/الميم خارجهما فلا ينقلب «ص 10:00»،
+    // وlayout="share" يبقيه فوق النص دائماً (الوصف الطويل كان يُنزله).
+    const { container } = render(<AgendaList items={DAYS} />);
+    const time = container.querySelector('.mds-agenda-list-time');
+    expect(time).not.toBeNull();
+    expect(time?.textContent).toContain('11:05');
+    // العزل داخل فترة الوقت: أرقام في bdi والصاد/الميم نص خام خارجهما
+    expect(time?.querySelector('bdi')?.textContent).toBe('11:05');
+    expect(time?.textContent).toContain('ص');
+    // الفتحة المالية فارغة (الوقت ليس قيمة amount-row)
+    const row = time?.closest('.mds-object-row');
+    expect(row?.querySelector('.mds-object-row-value .mds-agenda-list-time')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list-time \{[^}]*var\(--mds-type-caption-size\)/s);
+    expect(css).toMatch(/\.mds-agenda-list-time \{[^}]*var\(--mds-color-text-secondary\)/s);
+    // والصف يطلب مشاركة السطر الأول (ObjectRow layout="share")
+    expect(row?.className).toContain('mds-object-row--share');
+    const objCss = readFileSync(join(__dirname, '../ObjectRow/ObjectRow.css'), 'utf8');
+    expect(objCss).toMatch(/--share \.mds-object-row-end \{[^}]*align-self: flex-start/s);
+    expect(objCss).toMatch(/--share \.mds-object-row-text \{[^}]*flex-basis: 0/s);
+  });
+
   it('rows keep the given (time) order (ق2)', () => {
     const { container } = render(<AgendaList items={DAYS} />);
     const names = [...container.querySelectorAll('.mds-object-row-title')].map((n) => n.textContent);
@@ -79,6 +104,81 @@ describe('AgendaList (BATCH2-SPECS §3.4)', () => {
     render(<AgendaList items={DAYS} />);
     const h = document.querySelector('.mds-agenda-list-heading');
     expect(h?.tagName).toBe('H4');
+  });
+});
+
+describe('AgendaList نمط 6-orders (O02 — قائمة الطلبات)', () => {
+  const ORDER_DAYS = [
+    {
+      // اليوم: نقطة وكلمة ملونة وعدد كلامي بلا فاصلة ولا تاريخ.
+      label: 'اليوم',
+      today: true,
+      count: '13 طلبًا',
+      date: '2026-11-27',
+      rows: [
+        { label: 'توزيعة شموع — طلب كبير', labelEnd: '× 600', caption: 'خالد الزعبي · طلب 1236', time: '3:00 م' },
+      ],
+    },
+    {
+      label: 'غداً',
+      count: 'طلبان',
+      date: '2026-11-28',
+      rows: [
+        { label: 'فستان خطوبة مقاس 38', caption: 'رنا العبادي · طلب 1192', time: '10:00 ص' },
+      ],
+    },
+  ];
+
+  it('count صريح يفتح عنوان O02: 48/18-600 والعدد الكلامي بلا فاصلة، والباقي كما كان', () => {
+    const { container } = render(<AgendaList items={ORDER_DAYS} />);
+    const heads = [...container.querySelectorAll('.mds-agenda-list-heading--day')];
+    expect(heads.length).toBe(2);
+    // النقطة قبل «اليوم» وحده، وكلمته بالتراكوتا (hl)، ولا نقطة في غداً
+    expect(heads[0]!.querySelector('.mds-agenda-list-heading-dot')).not.toBeNull();
+    expect(heads[0]!.querySelector('.mds-agenda-list-hl')?.textContent).toBe('اليوم');
+    expect(heads[1]!.querySelector('.mds-agenda-list-heading-dot')).toBeNull();
+    // العدد الكلامي بلا فاصلة sr.listSeparator
+    const counts = [...container.querySelectorAll('.mds-agenda-list-count')];
+    expect(counts.map((c) => c.textContent)).toEqual(['13 طلبًا', 'طلبان']);
+    // التسمية نفسها بلا تاريخ وبلا «·»
+    expect(heads[0]!.textContent?.trim()).toBe('اليوم13 طلبًا');
+    expect(heads[1]!.textContent?.trim()).toBe('غداًطلبان');
+    // القياس من ملف الأنماط: 48 (touch-min) و18/600 (title-card)
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*min-block-size: var\(--mds-size-touch-min\)/s);
+    expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*var\(--mds-type-title-card-size\)/s);
+    expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*var\(--mds-type-title-card-weight\)/s);
+    // أمر المالك 27/12 (الجزء 2 — الفجوة): النموذج .dh gap:8 — النقطة
+    // والكلمة والعدد مفصولة 8، لا ملاصقة («● اليوم13 طلباً»)
+    expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*gap: var\(--mds-space-8\)/s);
+    expect(css).toMatch(/\.mds-agenda-list-heading--day \.mds-agenda-list-count \{[^}]*margin-inline-start: var\(--mds-space-8\)/s);
+    // النقطة: 8×8 (space-8) بلون brand-signal
+    expect(css).toMatch(/\.mds-agenda-list-heading-dot \{[^}]*var\(--mds-space-8\)/s);
+    expect(css).toMatch(/\.mds-agenda-list-heading-dot \{[^}]*var\(--mds-color-brand-signal\)/s);
+  });
+
+  it('بلا count يبقى العنوان القائم حرفياً — التوصيل والسائقون لا يتغيرون', () => {
+    const { container } = render(<AgendaList items={DAYS} />);
+    expect(container.querySelector('.mds-agenda-list-heading--day')).toBeNull();
+    expect(container.querySelector('.mds-agenda-list-heading-dot')).toBeNull();
+    const labels = [...container.querySelectorAll('.mds-agenda-list-heading > span')];
+    expect(labels.map((h) => h.textContent)).toContain('اليوم · خميس 27/11، 2');
+  });
+
+  it('labelEnd يمر إلى الصف: الاسم وحده يُقص والكمية «× 600» تبقى في نهايته', () => {
+    const { container } = render(<AgendaList items={ORDER_DAYS} />);
+    const end = container.querySelector('.mds-object-row-title-end');
+    expect(end?.textContent?.trim()).toBe('× 600');
+    const title = container.querySelector('.mds-object-row-title');
+    expect(title?.className).toContain('mds-object-row-title--with-end');
+    expect(title?.textContent).toContain('× 600');
+  });
+
+  it('date يصبح مفتاح مجموعة التمرير (initialDate يصيب «اليوم» بتسمية لا ISO فيها)', () => {
+    const { container } = render(<AgendaList items={ORDER_DAYS} initialDate="2026-11-27" />);
+    const group = container.querySelector('[data-agenda-date="2026-11-27"]');
+    expect(group).not.toBeNull();
+    expect(group?.querySelector('.mds-object-row-title')?.textContent).toContain('600');
   });
 });
 
@@ -218,5 +318,19 @@ describe('AgendaList highlight (القرار 21 — DIAGNOSIS #108, نمط Objec
     // without the prop nothing paints anywhere (the composition opts in)
     const plain = render(<AgendaList items={DAYS} />);
     expect(plain.container.querySelectorAll('.mds-agenda-list-hl').length).toBe(0);
+  });
+});
+
+describe('R2-S4 (العين الجديدة): الرأس اللاصق تحت ستارة البحث — درجة layer.sticky لا layer.bars', () => {
+  it('the pinned day heading sits at layer.sticky (10) so the search scrim (30, trapped in the bar context at 20) still covers it', () => {
+    // The reviewer measured it live: with the search open, the sticky
+    // heading («اليوم · 27/11/2026، 2») painted a floating white strip OVER
+    // the darkened screen — the heading carried the BAR's rung (20) and
+    // the scrim (30) lives trapped inside the bar's own stacking context,
+    // so the later-in-DOM heading won the paint. A content heading's rung
+    // is layer.sticky — under the bar and under the scrim, sticky intact.
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-sticky\)/s);
+    expect(css).not.toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-bars\)/s);
   });
 });

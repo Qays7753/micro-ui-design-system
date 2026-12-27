@@ -87,8 +87,8 @@ export function RatingStars({
               aria-checked={value === n}
               className={['mds-rating-stars-star', isPressed ? 'mds-rating-stars-star--pressed' : ''].filter(Boolean).join(' ')}
               aria-label={t('rating.starOf', { value: String(n), label: labelOf(labels, n) })}
-              onClick={() => onChange?.(n)}
               {...pressProps}
+              onClick={() => onChange?.(n)}
             >
               <RatingIcon
                 size={32}

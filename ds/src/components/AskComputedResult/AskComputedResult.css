@@ -5,16 +5,54 @@
 
 /* The Surface with the surface-edge border (on the panel's white
    background): the metric then 8 then the source link. */
+/* MICRO-ASK-CHAT-1.0 §2.3 (0.20.0): «خط شعري فوقه وتحته، بلا بطاقة» —
+   hairlines above and below (line-table), padding-block space.12; the
+   number and «كيف حُسبت؟» share ONE row (the link at the END side),
+   the context caption stays under. */
 .mds-ask-computed {
   display: flex;
   flex-direction: column;
+  gap: var(--mds-space-8);
+  border-block: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  padding-block: var(--mds-space-12);
+}
+
+/* §2.3: the number at the start, the source link at the end — one
+   reading row between the hairlines. */
+.mds-ask-computed-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: var(--mds-space-8);
 }
 
 /* 79 (§6): الرقم أولًا بلا صندوق (ف7) — type.number-lg في text-primary،
    والسياق caption في text-secondary تحته. */
 /* القرار 85 §2.6/§8: the «اسأل» result's number takes the meaning's
-   color through the role tokens; omitted keeps the ordinary ink. */
+   color through the role tokens; omitted keeps the ordinary ink.
+   البند 197 (DIAGNOSIS): القاعدة الأساس قبل المعدّلات — بعدها كانت
+   تلغيها (خصوصية واحدة والترتيب يحكم) فتبقى ألوان المعنى ميتة. */
+/* ع5 (التصليح 0.20.0): عنقود المبلغ كما في Money — الأرقام داخل العزل
+   والوحدة أخت خارج العزل بفجوة الوحدة الرمزية نفسها (BRIEF 8)؛
+   الرقم يحمل mds-number-lg (الصنف الحقيقي للنوع number-lg مع الأرقام
+   المتساوية العرض — إذ «mds-type-number-lg» لم يكن له تعريف في
+   المكتبة فرسم الرقم بـ16 الموروث بدل 28) والوحدة ترث مقاس العنقود
+   وتستبدل عائلة خط المبالغ كوحدة Money نفسها. */
+.mds-ask-computed-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
+  color: var(--mds-color-text-primary);
+}
+
+/* ع5: نمط وحدة Money (§5 من ملفه) — text-secondary ووزن 400 وعائلة
+   سطر المبالغ؛ لا تلوّن أبدًا حتى بلون المعنى. */
+.mds-ask-computed-unit {
+  font-family: var(--mds-type-amount-row-font);
+  color: var(--mds-color-text-secondary);
+  font-weight: 400;
+}
+
 .mds-ask-computed-value--in {
   color: var(--mds-role-money-in);
 }
@@ -31,20 +69,16 @@
   color: var(--mds-role-money-below);
 }
 
-.mds-ask-computed-value {
-  color: var(--mds-color-text-primary);
-}
-
 .mds-ask-computed-context {
   color: var(--mds-color-text-secondary);
 }
 
 /* 79 (§6، ف21): «كيف حُسبت؟» زر نصي بلون brand-text بلا خط تحته —
-   العنصر كله يُضغط. لمس 48 بحشوة سفلية مع هامش معاكس فلا يزحف
-   السطر (م3 نفسها). */
+   العنصر كله يُضغط. §2.3: على سطر الرقم نفسه في النهاية — لمس 48
+   بحشوة سفلية مع هامش معاكس فلا يزحف السطر (م3 نفسها). */
 .mds-ask-computed-link {
   display: inline-grid;
-  justify-self: start;
+  justify-self: end;
   border: none;
   background: transparent;
   padding-block: var(--mds-space-12);

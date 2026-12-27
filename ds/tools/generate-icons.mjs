@@ -52,6 +52,34 @@ const ICONS = [
   { semantic: 'amounts-shown', phosphor: 'eye', weights: ['regular'], size: 24, flip: false },
   { semantic: 'amounts-hidden', phosphor: 'eye-slash', weights: ['regular'], size: 24, flip: false },
   { semantic: 'back', phosphor: 'caret-left', weights: ['regular'], size: 24, flip: true },
+  /* conf98 الجزء 2 (قرار المالك 27/12): سهم الرجوع في شاشات
+     الدخول سهم كامل «→» كالنموذج (2-start J04/J05: arrow-right
+     خام بلا انعكاس — في RTL يشير يمينًا)، لا caret. */
+  { semantic: 'arrow-back', phosphor: 'arrow-right', weights: ['regular'], size: 24, flip: false },
+  /* أيقونة زر «افتح صفحة Google» (J04): مربع يخرج منه سهم. */
+  { semantic: 'arrow-square-out', phosphor: 'arrow-square-out', weights: ['regular'], size: 24, flip: false },
+  /* أيقونات القائمة الجانبية (3-panel K01..K10) من النموذج. */
+  { semantic: 'account-circle', phosphor: 'user-circle', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'headset-help', phosphor: 'headset', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'signpost-about', phosphor: 'signpost', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'tray-inbox', phosphor: 'tray', weights: ['regular'], size: 20, flip: false },
+  /* أيقونات صفوف اللوحة (K01) — النموذج يرسمها بوزن fill أبيض
+     داخل دوائر 36 ملونة، والسهم سهم إلى أسفل (caret-down). */
+  { semantic: 'tools-calc', phosphor: 'calculator', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'account-user', phosphor: 'user', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'projects-badge', phosphor: 'identification-badge', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'safety-shield', phosphor: 'shield-check', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'amounts-fill', phosphor: 'eye-slash', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'notify-fill', phosphor: 'bell', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'install-fill', phosphor: 'device-mobile', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'help-fill', phosphor: 'question', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'about-fill', phosphor: 'info', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'chevron-down', phosphor: 'caret-down', weights: ['regular'], size: 16, flip: false },
+  /* K03/K04: قائمة تبديل المشروع وورقة صورة المشروع (النموذج). */
+  { semantic: 'picker-steering', phosphor: 'steering-wheel', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'image-picker', phosphor: 'image', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'check-select', phosphor: 'check', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'row-caret', phosphor: 'caret-left', weights: ['regular'], size: 20, flip: false },
   { semantic: 'forward', phosphor: 'caret-right', weights: ['bold'], size: 16, flip: true },
   { semantic: 'expand', phosphor: 'caret-down', weights: ['bold'], size: 16, flip: false },
   { semantic: 'close', phosphor: 'x', weights: ['regular'], size: 24, flip: false },
@@ -112,6 +140,11 @@ const ICONS = [
   { semantic: 'fund-bank', phosphor: 'bank', weights: ['regular'], size: 24, flip: false },
   { semantic: 'fund-wallet', phosphor: 'wallet', weights: ['regular'], size: 24, flip: false },
   { semantic: 'transfer', phosphor: 'arrows-left-right', weights: ['regular'], size: 24, flip: true },
+  /* MICRO-FUNDS-1.0 (F01 — رسم النموذج): ميزان «راجع فلوسك» وسهمُو
+     الداخل «ادمج الصندوقين» — الرسم من ملف النموذج نفسه (Phosphor
+     scales وarrows-merge بالوزن regular) — لا إعادة رسم ولا تقريب. */
+  { semantic: 'funds-review', phosphor: 'scales', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'funds-merge', phosphor: 'arrows-merge', weights: ['regular'], size: 24, flip: false },
   { semantic: 'debt', phosphor: 'hand-coins', weights: ['regular'], size: 24, flip: false },
   { semantic: 'quote', phosphor: 'tag', weights: ['regular'], size: 24, flip: false },
   { semantic: 'job-failed', phosphor: 'warning-circle', weights: ['regular'], size: 24, flip: false },
@@ -184,6 +217,14 @@ const ICONS = [
   { semantic: 'share', phosphor: 'share-network', weights: ['regular'], size: 24, flip: false },
   { semantic: 'filters', phosphor: 'sliders-horizontal', weights: ['regular'], size: 16, flip: false },
   { semantic: 'sort', phosphor: 'arrows-down-up', weights: ['regular'], size: 16, flip: false },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3 — BeforeAfter): سهم «بعد
+  // الحفظ» بين الآن والقيمة الجديدة — تحوّلي لا تنقلي: يشير جهة النهاية
+  // («بعد الحفظ») كما في النموذج العربي (يساراً في RTL)، فلا انقلاب
+  // (flip:false): دلالته التحوّل نحو القيمة الآتية لا اتجاه تنقل.
+  // المرجع قال 18 وسلم أيقونات النظام (رموز المكتبة، وتتقدم على
+  // النموذج) يقفز من 16 إلى 20 — 16 الأقرب من الأسفل: زينة أدنى من
+  // رقم «بعد الحفظ» (18/600) كما أراد المرجع بصرياً.
+  { semantic: 'becomes', phosphor: 'arrow-left', weights: ['regular'], size: 16, flip: false },
   { semantic: 'safety', phosphor: 'shield-check', weights: ['regular'], size: 24, flip: false },
   // --- recent-search DELETED (2026-12-14, القسم 6): the recent searches'
   //     rows use `history` at 20 (market K1.3) — ClockCounterClockwise is
@@ -302,6 +343,15 @@ const ICONS = [
   { semantic: 'hand-arrow-down', phosphor: 'hand-arrow-down', weights: ['regular'], size: 24, flip: false },
   { semantic: 'hand-arrow-up', phosphor: 'hand-arrow-up', weights: ['regular'], size: 24, flip: false },
   { semantic: 'swap-funds', aliasOf: 'sort', size: 24 },
+  // --- conf97 ب2 (micro-final/2-start §11.1): أيقونات شاشات
+  //     الدخول الست — أسماء Phosphor من المواصفة عبر المولد
+  //     وحده (القرار 87)، بوزن regular و24 كما الأغلب.
+  { semantic: 'open-out', phosphor: 'arrow-square-out', weights: ['regular'], size: 24 },
+  { semantic: 'car', phosphor: 'car-profile', weights: ['regular'], size: 24 },
+  { semantic: 'id-card', phosphor: 'identification-card', weights: ['regular'], size: 24 },
+  { semantic: 'key', phosphor: 'key', weights: ['regular'], size: 24 },
+  { semantic: 'user-plus', phosphor: 'user-plus', weights: ['regular'], size: 24 },
+  { semantic: 'user-switch', phosphor: 'user-switch', weights: ['regular'], size: 24 },
 ];
 
 // Aliases resolve from their source: the flip rides the source's own

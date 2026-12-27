@@ -1,0 +1,83 @@
+
+ RUN  v5.1.1 /home/z/my-project/micro-ui-design-system/ds
+
+ ❯ src/components/KeyValueList/KeyValueList.test.tsx (12 tests | 1 failed) 57ms
+   ✓ KeyValueList (BATCH2-SPECS §1.15) (7)
+     ✓ renders a real description list: dl > pair > dt + dd (criterion 1, §1.15-7) 20ms
+     ✓ string values isolate their direction in a bdi; the block keeps the column alignment (§1.15-2) 4ms
+     ✓ a missing value renders «—», never a zero (§1.15-4 + BRIEF 8) 3ms
+     ✓ node values render composed — Money for amounts (§1.15-2) 6ms
+     ✓ loading rests the pairs on skeletons with aria-busy (§1.15-4) 5ms
+     ✓ the pair rhythm rides the two layout tokens (criterion 2) 0ms
+     ✓ sits inside a Well as the app composes it (23.21 allow-list) 3ms
+   ✓ KeyValueList market variant (A9 — السوق 2.1.5) (3)
+     ✓ variant="icon": الأيقونة مكان المفتاح المرئي والمفتاح كلمة القارئ 2ms
+     ✓ items[].trailing: شارة بعد القيمة تنكسر سطراً عند الضيق 2ms
+     ✓ الافتراضي كما كان بلا أيقونة ولا variant 2ms
+   ❯ KeyValueList columns (هـ.3 — MICRO-VISUAL-POLISH-1.0) (2)
+     × columns={2}: خلايا بعمودين — قواعد الشبكة على الجذر نفسه وعدد الأعمدة 2 8ms
+     ✓ الافتراضي يبقى عموداً واحداً كما كان — لا صنف عمودين 1ms
+stderr | src/components/SupplierHeader/SupplierHeader.test.tsx > SupplierHeader pressable row (هـ.3 — MICRO-VISUAL-POLISH-1.0) > onPress: الصف كله زر واحد — role=button ومساس لوحة المفاتيح Enter وSpace وذيل الفعل بالتسمية والسهم
+React does not recognize the `actionLabel` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `actionlabel` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+Unknown event handler property `onPress`. It will be ignored.
+
+ ❯ src/components/SupplierHeader/SupplierHeader.test.tsx (9 tests | 1 failed) 53ms
+   ✓ SupplierHeader (BATCH2-SPECS §5.4) (5)
+     ✓ 125(ب)/#106: the caption isolates its date run — «عضو منذ 03/2025» keeps 03/2025 in one bdi dir=ltr 20ms
+     ✓ renders the name (NOT a heading — السوق 2.1.6/L7) and the area/count caption 7ms
+     ✓ the count wording follows 24.1(8) (ق1) 0ms
+     ✓ approved: the aria reads «معتمد» (§5.4 item 7) 4ms
+     ✓ loading: skeletons, no name 3ms
+   ✓ SupplierHeader market options (A9 — السوق 2.1.6) (2)
+     ✓ size="sm": سطر المورد — الاسم body-strong والرابط وحده يُضغط 5ms
+     ✓ الافتراضي md كما كان: الاسم بنمط title-section وليس heading، ولا شارة موثّق ولا سطر رابط 2ms
+   ❯ SupplierHeader pressable row (هـ.3 — MICRO-VISUAL-POLISH-1.0) (2)
+     × onPress: الصف كله زر واحد — role=button ومساس لوحة المفاتيح Enter وSpace وذيل الفعل بالتسمية والسهم 8ms
+     ✓ بلا onPress: الصف كما كان — ليس زراً ولا مساساً ولا ذيل فعل 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/KeyValueList/KeyValueList.test.tsx > KeyValueList columns (هـ.3 — MICRO-VISUAL-POLISH-1.0) > columns={2}: خلايا بعمودين — قواعد الشبكة على الجذر نفسه وعدد الأعمدة 2
+AssertionError: expected 'mds-key-value mds-key-value--icon' to contain 'mds-key-value--cols-2'
+
+Expected: "mds-key-value--cols-2"
+Received: "mds-key-value mds-key-value--icon"
+
+ ❯ src/components/KeyValueList/KeyValueList.test.tsx:137:27
+    135|     );
+    136|     const dl = container.querySelector('dl');
+    137|     expect(dl?.className).toContain('mds-key-value--cols-2');
+       |                           ^
+    138|   });
+    139|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/SupplierHeader/SupplierHeader.test.tsx > SupplierHeader pressable row (هـ.3 — MICRO-VISUAL-POLISH-1.0) > onPress: الصف كله زر واحد — role=button ومساس لوحة المفاتيح Enter وSpace وذيل الفعل بالتسمية والسهم
+AssertionError: expected null to be 'button' // Object.is equality
+
+- Expected:
+"button"
+
++ Received:
+null
+
+ ❯ src/components/SupplierHeader/SupplierHeader.test.tsx:94:38
+     92|     );
+     93|     const row = container.querySelector('.mds-supplier-header') as HTM…
+     94|     expect(row.getAttribute('role')).toBe('button');
+       |                                      ^
+     95|     expect(row.getAttribute('tabIndex')).toBe('0');
+     96|     expect(row.className).toContain('mds-supplier-header--pressable');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 19 passed (21)
+   Start at  18:33:35
+   Duration  1.66s (environment 60%, transform 12%, setup 12%, import 8%, tests 8%, worker 1%)
+
+    Isolate  2 workers spawned · ~514ms startup each (spawn + environment, per file)
+             at least ~514ms faster with isolate: false — reuses workers across files instead of one per file
+

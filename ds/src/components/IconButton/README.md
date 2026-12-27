@@ -32,3 +32,11 @@
 ## حالات القائمة (9.0)
 
 `IconButton.states.ts`: default، pressed، focused، disabled، large.
+
+## variant="primary" (MICRO-ORDERS-CALENDAR أ4 — القرار 5)
+
+زر «+» الممتلئ لصف الشهر في «الطلبات»: بلاطة `size.bar-button` (40)
+بنفس تشريح secondary (radius.md، داخل لمس 48) لكن **معبأة
+`brand-anchor`** والأيقونة `on-anchor`، والضغط
+`brand-anchor-pressed` مع مقياس الضغط نفسه، والحلقة تتبع البلاطة.
+الافتراضيات لا تتغير.

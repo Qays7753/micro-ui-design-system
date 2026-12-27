@@ -61,7 +61,6 @@ import {
   OrderRow,
   PeriodSwitcher,
   PlusIcon,
-  Section,
   StatusBadge,
   Surface,
   Toast,
@@ -82,6 +81,7 @@ import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { SIM_TODAY, orderStatusOf } from '../../data';
 import { dateDisplay, time12, weekdayAr } from '../../format';
 import { arabicCount } from '../../lib/arabicCount';
+import { ORDERS_NOUN } from '../../texts';
 import type { Order, OrderStatus } from '../../data/types';
 import { orderSearchText } from '../barSearch';
 import { nextDayIso } from '../../delivery/parts';
@@ -97,9 +97,6 @@ const STATUS: Record<OrderStatus, { tone: Tone; label: string } | null> = {
   completed: null,
   cancelled: { tone: 'neutral', label: 'ملغى' },
 };
-
-/** أ5 — صيغ العدد («لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلباً»). */
-const ORDERS_NOUN = { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' } as const;
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (MonthGrid/PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
@@ -342,6 +339,14 @@ export function OrdersScreen() {
     }
   }, [view]);
 
+  /* §4.3 + نموذج 6-orders (O02 — عناوين مجموعات القائمة): «متأخرة"
+   * أولها، ثم «اليوم» بلونه ونقطته وعدده الكلامي، فـ«غداً»، فأيام
+   * باسمها وتاريخها بلا سنة («الأحد 29/11»). لا تاريخ مع «اليوم»
+   * ولا «غداً» — والعدد كلمات عربية (arabicCount) لا رقماً خاماً.
+   * مفتاح التمرير الأولي (date) الـISO نفسه — فالاستعادة تجد المجموعة
+   * ولو كانت تسميتها «اليوم».
+   */
+  const dayDmy = (iso: string) => dateDisplay(iso)?.split('/').slice(0, 2).join('/') ?? '';
   const agendaDays: readonly AgendaDay[] = (() => {
     const byDay = new Map<string, Order[]>();
     for (const o of orders) {
@@ -354,22 +359,27 @@ export function OrdersScreen() {
     return [...byDay.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([date, dayOrders]) => ({
-        label: date === SIM_TODAY
-          ? `اليوم · ${dateDisplay(date) ?? date}`
-          : date === nextDayIso(SIM_TODAY)
-            ? `غداً · ${dateDisplay(date) ?? date}`
-            : dateDisplay(date) ?? date,
+        ...(date === SIM_TODAY ? { today: true } : {}),
+        label:
+          date === SIM_TODAY
+            ? 'اليوم'
+            : date === nextDayIso(SIM_TODAY)
+              ? 'غداً'
+              : `${weekdayAr(date)} ${dayDmy(date)}`,
+        count: arabicCount(dayOrders.length, ORDERS_NOUN),
+        date,
         rows: dayOrders
           .sort((a, b) => (a.time ?? 'zz:zz').localeCompare(b.time ?? 'zz:zz'))
           .map((o) => {
             const s = STATUS[orderStatusOf(o)];
             return {
-              /* القرار 83 (المنتج أولاً): السطر الأول عنوان الطلب (ما
-                 يبيعه المشروع) والثاني اسم العميل إن وُجد ثم رقم
-                 الطلب — لا «بدون اسم» إن غاب. الاسم المقروء بالترتيب
-                 نفسه (عنوان ثم اسم ثم رقم)، والبحث يجد الطلب باسم
-                 العميل كما كان (orderSearchText). */
-              label: orderTitle(o),
+              /* القرار 83 (المنتج أولاً) + البندان 215 و216 (أمر المنسق
+                 27/12: «في التقويم يعمل ذلك بـlabelEnd: استعمله في
+                 القائمة»): السطر الأول عنوان الطلب والكمية في نهايته
+                 لا تُقص أبداً — الاسم وحده يُختصر — والثاني اسم العميل
+                 ثم رقم الطلب. */
+              label: orderTitleBase(o),
+              labelEnd: orderTitleEnd(o),
               caption: o.customer ? `${o.customer} · طلب ${o.id}` : `طلب ${o.id}`,
               time: time12(o.time) ?? '',
               // د3: الشارة بنغمة حالتها — مجدول ومكتمل بلا شارة
@@ -383,18 +393,29 @@ export function OrdersScreen() {
     .filter((o) => orderStatusOf(o) === 'overdue')
     .filter((o) => !searchQuery || orderSearchText(o).includes(searchQuery))
     .sort((a, b) => (a.dueDate ?? '').localeCompare(b.dueDate ?? ''));
+  /* O02 — مجموعة «متأخرة» أول المجموعات لا قسماً فوقها: عنوانها
+   * كعناوين الأيام وعددها الكلامي، وصفها كصفوف الأيام لكن نهايتها
+   * تاريخ المتأخر («20/11») وتحته شارة «متأخر» — لا التاريخ في السطر
+   * الثاني كما كان. */
+  const overdueDay: AgendaDay | null = overdueRows.length
+    ? {
+        label: 'متأخرة',
+        count: arabicCount(overdueRows.length, ORDERS_NOUN),
+        date: 'متأخرة',
+        rows: overdueRows.map((o) => ({
+          label: orderTitleBase(o),
+          labelEnd: orderTitleEnd(o),
+          caption: o.customer ? `${o.customer} · طلب ${o.id}` : `طلب ${o.id}`,
+          time: dayDmy(o.dueDate ?? ''),
+          badge: <StatusBadge tone="problem" label="متأخر" />,
+          onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
+        })),
+      }
+    : null;
 
-  /* أ4/أ5 — كلمات «+» تتبع اليوم المختار (K3.3): اليوم/الغد بكلمتيهما،
-   * وباقي الأيام تاريخاً رقماً «24/12»، وفي القائمة «لليوم». */
+  /* أ4/أ5 — كلمة «+» تتبع اليوم المختار (K3.3) في وسمه المتاح
+   * لقارئ الشاشة — الشكل أيقونة دائماً في العرضين (O02). */
   const selectedDmy = dateDisplay(selected) ?? '';
-  const addOrderLabel =
-    view === 'list'
-      ? 'أضف طلباً لليوم'
-      : isToday
-        ? 'أضف طلباً لليوم'
-        : selected === nextDayIso(SIM_TODAY)
-          ? 'أضف طلباً للغد'
-          : `أضف طلباً ليوم ${selectedDmy.split('/').slice(0, 2).join('/')}`;
   const addOrderAria = `أضف طلباً ليوم ${selectedDmy}`;
 
   /** أ4 — التبديل وجهة جديدة تبدأ من الأعلى (عيب جولة 4). */
@@ -408,6 +429,18 @@ export function OrdersScreen() {
       }}
     >
       <ViewListIcon size={20} />
+    </IconButton>
+  );
+  const switchToCalendar = (
+    <IconButton
+      label="اعرض كتقويم"
+      variant="secondary"
+      onPress={() => {
+        scrollToTopOf('orders');
+        dispatch({ type: 'ui/ordersView', view: 'calendar' });
+      }}
+    >
+      <CalendarIcon size={20} />
     </IconButton>
   );
 
@@ -425,58 +458,57 @@ export function OrdersScreen() {
         data-sim-orders-view={view}
         {...staggerRootAttrs(stagger)}
       >
+        {/* أمر المنسق 27/12 (نموذج 6-orders O02): شريط الأدوات في
+            القائمة هو نفسه في التقويم — الشهر بسهميه ثم «+» الداكن فزر
+            المنتجات فزر التبديل — صف واحد يُرسم مرة في العرضين، فلا
+            يتحرك شيء عند التبديل إلا أيقونة الزر الأخير وعنوانه.
+            أثناء الطيّ للأسبوع (في التقويم وحده — لا شبكة في القائمة)
+            يسمّي السهمان الأسبوع (ج5 — weekArrows بخطوة ±7). */}
+        <div className="sim-ordcal-tools" ref={toolsRef}>
+          <PeriodSwitcher
+            value={{ size: 'month', start: `01/${selected.slice(5, 7)}/${selected.slice(0, 4)}` }}
+            items={['month']}
+            weekStart={0}
+            max={MAX_DMY}
+            today={SIM_TODAY}
+            hideJump
+            {...(view === 'calendar' && fold.isWeek
+              ? { weekArrows: { from: selected, onStep: weekStep } }
+              : {})}
+            onChange={(v) => {
+              // ج3 — الشهر التالي/السابق: 1 من ذلك الشهر، وإن كان
+              // الشهر الحالي: اليوم. التمرير يبقى 0.
+              const iso = dmyToIso(v.start);
+              dispatch({
+                type: 'ui/selectDate',
+                date: iso.slice(0, 7) === SIM_TODAY.slice(0, 7) ? SIM_TODAY : iso,
+              });
+            }}
+            /* أ4 — من اليسار إلى الداخل: القائمة ثم المنتجات ثم «+»
+                (الافتراضيان secondary والزائد primary ممتلئ). */
+            trailing={
+              <>
+                <IconButton
+                  variant="primary"
+                  label={addOrderAria}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
+                >
+                  <PlusIcon size={20} />
+                </IconButton>
+                <IconButton
+                  variant="secondary"
+                  label="المنتجات"
+                  onPress={() => dispatch({ type: 'ui/navigate', screen: 'products', kind: 'forward' })}
+                >
+                  <CategoryStoreIcon size={20} />
+                </IconButton>
+                {view === 'calendar' ? switchToList : switchToCalendar}
+              </>
+            }
+          />
+        </div>
         {view === 'calendar' ? (
           <>
-            {/* أ4 — صف الشهر والأزرار: من اليمين سهم السابق والتسمية
-                (بعرض أدنى 60) وسهم التالي، ومن اليسار إلى الداخل القائمة
-                ثم المنتجات ثم «+» الممتلئ (القرار 5). لمس كل زر 48
-                وشكله 40، والصف 56 (48 و4 فوقه وتحته). «هذا الشهر» محذوف
-                من الصف (القرار 3 — hideJump) و«ارجع لليوم» في سطر
-                العنوان. أثناء الطيّ للأسبوع يسمّي السهمان الأسبوع
-                (ج5 — weekArrows بخطوة ±7 من المختار). */}
-            <div className="sim-ordcal-tools" ref={toolsRef}>
-              <PeriodSwitcher
-                value={{ size: 'month', start: `01/${selected.slice(5, 7)}/${selected.slice(0, 4)}` }}
-                items={['month']}
-                weekStart={0}
-                max={MAX_DMY}
-                today={SIM_TODAY}
-                hideJump
-                {...(fold.isWeek
-                  ? { weekArrows: { from: selected, onStep: weekStep } }
-                  : {})}
-                onChange={(v) => {
-                  // ج3 — الشهر التالي/السابق: 1 من ذلك الشهر، وإن كان
-                  // الشهر الحالي: اليوم. التمرير يبقى 0.
-                  const iso = dmyToIso(v.start);
-                  dispatch({
-                    type: 'ui/selectDate',
-                    date: iso.slice(0, 7) === SIM_TODAY.slice(0, 7) ? SIM_TODAY : iso,
-                  });
-                }}
-                /* أ4 — من اليسار إلى الداخل: القائمة ثم المنتجات ثم «+»
-                    (الافتراضيان secondary والزائد primary ممتلئ). */
-                trailing={
-                  <>
-                    <IconButton
-                      variant="primary"
-                      label={addOrderAria}
-                      onPress={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
-                    >
-                      <PlusIcon size={20} />
-                    </IconButton>
-                    <IconButton
-                      variant="secondary"
-                      label="المنتجات"
-                      onPress={() => dispatch({ type: 'ui/navigate', screen: 'products', kind: 'forward' })}
-                    >
-                      <CategoryStoreIcon size={20} />
-                    </IconButton>
-                    {switchToList}
-                  </>
-                }
-              />
-            </div>
             {/* ب3 — التقويم لاصق تحت صف الشهر، محتفظاً بارتفاعه الكامل
                 في الصفحة دائماً (القص على الشبكة نفسها). أ2 — عرض
                 الشبكة = الشاشة − 14 من كل جهة فتقع حافة المربع الأول
@@ -627,72 +659,15 @@ export function OrdersScreen() {
             </div>
           </>
         ) : (
-          <>
-            {/* R4-5 + R2-A13: صف الأفعال في القائمة (لا صف يتيم) —
-                «أضف طلباً» أساسي و«المنتجات» ثانوي وبلاطة التقويم. */}
-            <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
-              <Button
-                variant="primary"
-                size="sm"
-                mode="canvas"
-                leading={<PlusIcon size={20} />}
-                aria-label={addOrderAria}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
-              >
-                {addOrderLabel}
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                mode="canvas"
-                className="sim-actions-row__end"
-                onPress={() => dispatch({ type: 'ui/navigate', screen: 'products', kind: 'forward' })}
-              >
-                المنتجات
-              </Button>
-              <IconButton
-                label="اعرض كتقويم"
-                variant="secondary"
-                onPress={() => {
-                  scrollToTopOf('orders');
-                  dispatch({ type: 'ui/ordersView', view: 'calendar' });
-                }}
-              >
-                <CalendarIcon size={20} />
-              </IconButton>
-            </div>
-            <AgendaList
-              mark={false}
-              items={agendaDays}
-              initialDate={SIM_TODAY}
-              headerFormat="numeric"
-              pinned={
-                overdueRows.length ? (
-                  /* مانج 3.11 ن-خ27: القسم المثبّت فوق الأيام — وجهة
-                     «N متأخرة» في العنوان. */
-                  <Section label="الطلبات المتأخرة" caption={overdueRows.length}>
-                    {/* القرار 78ج: الصفوف أبناء السطح مباشرة (بلا غلاف
-                        sim-rows) فيرسم فاصل القوائم العام الخط الشعري
-                        بينها كما في بقية قوائم الطلبات. */}
-                    <Surface>
-                      {overdueRows.map((o) => (
-                        /* القرار 83: السطر الأول عنوان الطلب والثاني
-                            الاسم إن وُجد ثم رقم الطلب ثم تاريخه (من
-                            أيام مختلفة — التاريخ تفصيله في النهاية). */
-                        <OrderRow
-                          key={o.id}
-                          label={orderTitle(o)}
-                          caption={[o.customer, `طلب ${o.id}`, dateDisplay(o.dueDate) ?? ''].filter(Boolean)}
-                          status={{ label: 'متأخر', tone: 'problem' }}
-                          onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                        />
-                      ))}
-                    </Surface>
-                  </Section>
-                ) : undefined
-              }
-            />
-          </>
+          /* O02 (أمر المنسق 27/12): القائمة بعد شريط الأدوات نفسه —
+             «متأخرة» أول المجموعات (overdueDay) ثم الأيام من اليوم،
+             بمجموعات متراصة كما في النموذج (بلا قسم مثبّت فوقها). */
+          <AgendaList
+            mark={false}
+            items={overdueDay ? [overdueDay, ...agendaDays] : agendaDays}
+            initialDate={SIM_TODAY}
+            headerFormat="numeric"
+          />
         )}
       </div>
       {/* ح38/مانج P-78 — التأكيد بنص المرجع d.hide_tracker وزره

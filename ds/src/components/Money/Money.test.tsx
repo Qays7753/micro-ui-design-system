@@ -273,10 +273,20 @@ describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', ()
     const { container } = render(<Money value="275.750" size="hero" />);
     expect(container.querySelector('.mds-money--hero')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
-    expect(css).toMatch(/\.mds-money--hero\s*\{[^}]*--mds-type-display-hero-size/s);
+    // DIAGNOSIS #193: the old 0,1,0 rule lost to the base :not(.mds-number-lg)
+    // rule (0,2,0) — hero rendered 16. The compound selector reaches the
+    // base rule's specificity and sits later in the sheet, so it wins.
+    expect(css).toMatch(/\.mds-money\.mds-money--hero\s*\{[^}]*--mds-type-display-hero-size/s);
+    // and it must appear AFTER the base rule in the sheet (cascade order)
+    const baseIdx = css.indexOf('.mds-money:not(.mds-number-lg)');
+    const heroIdx = css.indexOf('.mds-money.mds-money--hero');
+    expect(heroIdx).toBeGreaterThan(baseIdx);
     // hero + a long number steps down to number-lg (§8 fix 1)
     const shrunk = render(<Money value="10697500" size="hero" />);
     expect(shrunk.container.querySelector('.mds-money--hero.mds-money--shrunk')).not.toBeNull();
+    // the shrunk hero rule sits after the hero rule, so the step-down still wins
+    const shrunkIdx = css.indexOf('.mds-money--hero.mds-money--shrunk');
+    expect(shrunkIdx).toBeGreaterThan(heroIdx);
   });
 });
 
@@ -338,7 +348,7 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
   it('criterion 1: the priority table — hidden > unknown > missing > value', () => {
     // unknown beats missing: value={null} unknown renders the sentence.
     const { container: cUnknown } = render(<Money value={null} unknown />);
-    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف حتى المطابقة');
+    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف. راجع فلوسك');
     expect(cUnknown.querySelector('.mds-money-missing')).toBeNull();
     // a value with unknown renders the sentence, not the number.
     const { container: cValue } = render(<Money value="45" unknown />);
@@ -491,5 +501,78 @@ describe('Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-
   it('the negative keeps the real minus with the full digits («−3.000 د»)', () => {
     const { container } = render(<Money value={-3} />);
     expect(container.querySelector('.mds-money-value')?.textContent).toBe('−3.000');
+  });
+});
+
+describe('Money unit option (البند 191 — §2.1 MICRO-MONEY-3.0)', () => {
+  afterEach(() => cleanup());
+
+  it('unit="none" drops the «د» span alone — the number and the reader keep their shape', () => {
+    const { container } = render(<Money value="275.750" unit="none" />);
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('275');
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.750');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+    // the reader keeps the FULL words with the currency
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toContain('دينار');
+  });
+
+  it('the default still renders the unit («275.750 د»)', () => {
+    const { container } = render(<Money value="275.750" />);
+    expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
+  });
+
+  it('unit="none" drops the unit in the hidden state too — «••••» alone (the day-header form)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="275.750" unit="none" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-money-visual')?.textContent).toBe('••••');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+  });
+
+  it('unit="none" with a direction keeps the meaning\'s color — the header totals may be colored', () => {
+    const { container } = render(<Money value="275.750" direction="in" unit="none" />);
+    expect(container.querySelector('.mds-money--in')).not.toBeNull();
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+  });
+});
+
+describe('Money — القرار 88 (بطاقات المال §6: fils="small" وsize="inherit")', () => {
+  it('fils="small" rides its own class on the fraction alone (§1: 68%، وزن 500، شفافية 90%)', () => {
+    const { container } = render(<Money value="271.250" fils="small" />);
+    expect(container.querySelector('.mds-money--fils-small')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const rule = css.match(/\.mds-money--fils-small \.mds-money-fraction \{[^}]*\}/s)?.[0] ?? '';
+    expect(rule).toContain('var(--mds-type-money-fils-small-size)');
+    expect(rule).toContain('var(--mds-type-money-fils-small-weight)');
+    expect(rule).toContain('var(--mds-type-money-fils-small-opacity)');
+    expect(rule).toContain('color: inherit');
+  });
+
+  it('the default keeps decision 85 §5 — the ordinary number\'s fils rest at text-secondary', () => {
+    const { container } = render(<Money value="271.250" />);
+    expect(container.querySelector('.mds-money--fils-small')).toBeNull();
+    expect(container.querySelector('.mds-money .mds-money-fraction')).not.toBeNull();
+  });
+
+  it('size="inherit" carries NO trio of its own — the host slot owns it (§6)', () => {
+    const { container } = render(<Money size="inherit" value="82.500" direction="in" />);
+    const money = container.querySelector('.mds-money')!;
+    expect(money.classList.contains('mds-money--inherit')).toBe(true);
+    // the colors still apply on top: in stays green
+    expect(money.classList.contains('mds-money--in')).toBe(true);
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const rule = css.match(/\.mds-money\.mds-money--inherit \{[^}]*\}/s)?.[0] ?? '';
+    expect(rule).toContain('font-size: inherit');
+    expect(rule).toContain('font-weight: inherit');
+  });
+
+  it('size="inherit" NEVER auto-shrinks — the tile BAND owns the fit (§2)', () => {
+    const { container } = render(<Money size="inherit" value="112,472.000" />);
+    expect(container.querySelector('.mds-money--shrunk')).toBeNull();
+    // the ladder sizes still shrink as before (§8-1 untouched)
+    const lg = render(<Money size="lg" value="112,472.000" />).container;
+    expect(lg.querySelector('.mds-money--shrunk')).not.toBeNull();
   });
 });

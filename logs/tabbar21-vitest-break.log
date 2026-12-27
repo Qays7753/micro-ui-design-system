@@ -1,0 +1,158 @@
+
+ RUN  v5.1.2 /home/z/my-project/micro-ui-design-system/ds/sim
+
+ ❯ src/screens/market/tabbar21.test.tsx (8 tests | 8 failed) 1609ms
+   ❯ قرار 21 — الشريط السفلي في تصفح السوق (8)
+     × المورد: ظاهر في M-01 وM-02 وM-03 وM-04 وM-11 مع مساحته المحجوزة 287ms
+     × المورد: مخفي في S-01 وM-09 والمحرر — والرجوع من S-01 حيّ 136ms
+     × المالك: ظاهر في شاشات تصفح السوق وتبويب «السوق» مختار فيها 299ms
+     × البحث الموسّع (K1.3) يخفي الشريط وطيّه يعيده 229ms
+     × تبويب السوق من داخل السوق (M-03) يعود إلى M-01 ويمسح الفلاتر 117ms
+     × تبويب السوق في M-01 نفسه يبقى في M-01 (والتمرير للأعلى) 113ms
+     × المالك: الرجوع من تبويب آخر يستأنف آخر شاشة سوق بفلاترها وترتيبها 218ms
+     × الرجوع إلى M-01 بزره يحدّث آخر شاشة سوق (لا يعود إلى مهجورة) 208ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > المورد: ظاهر في M-01 وM-02 وM-03 وM-04 وM-11 مع مساحته المحجوزة
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterSupplier src/screens/market/tabbar21.test.tsx:53:28
+     51|   renderApp();
+     52|   await press(screen.getByText('مخبز الأصيل للجملة'));
+     53|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     54| }
+     55|
+ ❯ src/screens/market/tabbar21.test.tsx:73:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > المورد: مخفي في S-01 وM-09 والمحرر — والرجوع من S-01 حيّ
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterSupplier src/screens/market/tabbar21.test.tsx:53:28
+     51|   renderApp();
+     52|   await press(screen.getByText('مخبز الأصيل للجملة'));
+     53|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     54| }
+     55|
+ ❯ src/screens/market/tabbar21.test.tsx:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > المالك: ظاهر في شاشات تصفح السوق وتبويب «السوق» مختار فيها
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterOwner src/screens/market/tabbar21.test.tsx:60:28
+     58|   await press(screen.getByText('ورشة الياسمين للخياطة'));
+     59|   await press(screen.getByRole('tab', { name: 'السوق' }));
+     60|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     61| }
+     62|
+ ❯ src/screens/market/tabbar21.test.tsx:124:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > البحث الموسّع (K1.3) يخفي الشريط وطيّه يعيده
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterOwner src/screens/market/tabbar21.test.tsx:60:28
+     58|   await press(screen.getByText('ورشة الياسمين للخياطة'));
+     59|   await press(screen.getByRole('tab', { name: 'السوق' }));
+     60|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     61| }
+     62|
+ ❯ src/screens/market/tabbar21.test.tsx:134:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > تبويب السوق من داخل السوق (M-03) يعود إلى M-01 ويمسح الفلاتر
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterSupplier src/screens/market/tabbar21.test.tsx:53:28
+     51|   renderApp();
+     52|   await press(screen.getByText('مخبز الأصيل للجملة'));
+     53|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     54| }
+     55|
+ ❯ src/screens/market/tabbar21.test.tsx:148:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > تبويب السوق في M-01 نفسه يبقى في M-01 (والتمرير للأعلى)
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterSupplier src/screens/market/tabbar21.test.tsx:53:28
+     51|   renderApp();
+     52|   await press(screen.getByText('مخبز الأصيل للجملة'));
+     53|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     54| }
+     55|
+ ❯ src/screens/market/tabbar21.test.tsx:160:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > المالك: الرجوع من تبويب آخر يستأنف آخر شاشة سوق بفلاترها وترتيبها
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterOwner src/screens/market/tabbar21.test.tsx:60:28
+     58|   await press(screen.getByText('ورشة الياسمين للخياطة'));
+     59|   await press(screen.getByRole('tab', { name: 'السوق' }));
+     60|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     61| }
+     62|
+ ❯ src/screens/market/tabbar21.test.tsx:166:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/screens/market/tabbar21.test.tsx > قرار 21 — الشريط السفلي في تصفح السوق > الرجوع إلى M-01 بزره يحدّث آخر شاشة سوق (لا يعود إلى مهجورة)
+AssertionError: expected 'today' to be 'market' // Object.is equality
+
+Expected: "market"
+Received: "today"
+
+ ❯ enterOwner src/screens/market/tabbar21.test.tsx:60:28
+     58|   await press(screen.getByText('ورشة الياسمين للخياطة'));
+     59|   await press(screen.getByRole('tab', { name: 'السوق' }));
+     60|   expect(probe!.ui.screen).toBe('market');
+       |                            ^
+     61| }
+     62|
+ ❯ src/screens/market/tabbar21.test.tsx:181:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  22:46:02
+   Duration  6.77s (transform 59%, tests 24%, import 9%, environment 6%, setup 1%)
+

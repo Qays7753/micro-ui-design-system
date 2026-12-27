@@ -30,14 +30,19 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   AskButton,
   Button,
+  ClockIcon,
   GoogleSignInSlot,
   IconButton,
   MenuIcon,
   MicroLogo,
+  NavDeliveryIcon,
+  NavFinanceIcon,
+  NavOrdersIcon,
   NotificationsIcon,
   ObjectRow,
   PageSearch,
   Skeleton,
+  Surface,
   getToken,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -67,14 +72,25 @@ interface PageSpec {
   one: string;
   two: string;
   many: string;
+  /** صور العدد الأربع (CNT عند النموذج) — اختيارية عند المضيف القديم. */
+  counts?: CountForms;
+}
+
+interface CountForms {
+  one: string;
+  two: string;
+  few: string;
+  many: string;
 }
 
 const PAGE_SPECS: Partial<Record<Screen, PageSpec>> = {
-  finance: { barName: 'المالية', hint: 'اسم، أو تصنيف، أو صندوق', one: 'نتيجة', two: 'نتيجتان', many: 'نتائج' },
-  orders: { barName: 'الطلبات', hint: 'المنتج، أو الزبون، أو رقم الطلب', one: 'طلب', two: 'طلبان', many: 'طلبات' },
-  today: { barName: 'مشروعي الآن', hint: 'أي شيء ظاهر في صفحتك اليوم', one: 'نتيجة', two: 'نتيجتان', many: 'نتائج' },
-  delivery: { barName: 'التوصيل', hint: 'الغرض، أو السائق، أو المكان، أو رقم الحجز', one: 'توصيلة', two: 'توصيلتان', many: 'توصيلات' },
-  market: { barName: 'السوق', hint: 'المادة، أو المورّد', one: 'إعلان', two: 'إعلانان', many: 'إعلانات' },
+  /* HINT بكلمات النموذج حرفياً (MICRO-SEARCH-1.0 HINT) والأعداد بأربع
+   * صورها (CNT عند النموذج: الواحد والاثنان و3–10 و11+). */
+  finance: { barName: 'المالية', hint: 'الاسم، أو التصنيف، أو الصندوق.', one: 'نتيجة', two: 'نتيجتان', many: 'نتائج', counts: { one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة' } },
+  orders: { barName: 'الطلبات', hint: 'اسم المنتج، أو الزبون، أو رقم الطلب.', one: 'طلب', two: 'طلبان', many: 'طلبات', counts: { one: 'طلب واحد', two: 'طلبان', few: 'طلبات', many: 'طلباً' } },
+  today: { barName: 'مشروعي الآن', hint: 'أي شيء ظاهر في يومك.', one: 'نتيجة', two: 'نتيجتان', many: 'نتائج', counts: { one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة' } },
+  delivery: { barName: 'التوصيل', hint: 'الغرض، أو السائق، أو المكان، أو رقم الحجز.', one: 'توصيلة', two: 'توصيلتان', many: 'توصيلات', counts: { one: 'توصيلة واحدة', two: 'توصيلتان', few: 'توصيلات', many: 'توصيلة' } },
+  market: { barName: 'السوق', hint: 'اسم المادة، أو المورّد.', one: 'إعلان', two: 'إعلانان', many: 'إعلانات', counts: { one: 'إعلان واحد', two: 'إعلانان', few: 'إعلانات', many: 'إعلاناً' } },
 };
 
 /** §6 أثناء الكتابة: بعد 250 من آخر حرف. */
@@ -100,27 +116,42 @@ function MatchedLabel({ label, query }: { label: string; query: string }) {
   );
 }
 
-/** عدد النتائج بجمع عربي مبسّط للشارة (§7 «إعلانان»). */
+/** عدد النتائج بصور النموذج الأربع (CNT): 1 و2 و3–10 و11+. */
 function countWord(n: number, spec: PageSpec): string {
-  if (n === 1) return spec.one;
-  if (n === 2) return spec.two;
-  return `${n} ${spec.many}`;
+  const counts = spec.counts ?? { one: spec.one, two: spec.two, few: spec.many, many: spec.many };
+  if (n === 1) return counts.one;
+  if (n === 2) return counts.two;
+  if (n <= 10) return `${n} ${counts.few}`;
+  return `${n} ${counts.many}`;
+}
+
+/** أيقونة نتيجة الشاشة (النموذج: صفقة للطلبات واليوم، وشاحنة للتوصيل،
+ *  وعلامة المال للمالية) — بصندوق 48×48 استدارة 10 كإبهام النموذج. */
+function ResultThumb({ screen }: { screen: Screen }) {
+  const icon =
+    screen === 'delivery' ? <NavDeliveryIcon /> :
+    screen === 'orders' || screen === 'today' ? <NavOrdersIcon /> :
+    <NavFinanceIcon />;
+  return <span className="sim-searchnext-thumb" aria-hidden="true">{icon}</span>;
 }
 
 /** مجموعة السطر داخل شاشة البحث (§0 عمود «النتائج مقسومة إلى») — من
  *  وصف السطر نفسه (caption) لا حقل جديد في السجل: العناصر قائمة. */
+/** المجموعة الصريحة من العنصر (جولة عيوب البحث) — والاحتياط للسجل
+ *  القديم بلا حقل: اسم المجموعة المعتاد للصفحة. */
 function groupOf(screen: Screen, it: BarSearchItem): string {
+  if (it.group) return it.group;
   switch (screen) {
     case 'finance':
-      return it.caption === 'صندوق' ? 'صناديق' : it.caption === 'لك وعليك' ? 'لك وعليك' : 'حركات';
+      return 'حركات';
     case 'orders':
       return 'طلبات';
     case 'delivery':
       return 'توصيلات';
     case 'today':
-      return it.caption === 'يحتاجك' ? 'يحتاجك' : 'طلبات اليوم والغد';
+      return 'طلبات اليوم والغد';
     case 'market':
-      return it.caption === 'قسم' ? 'قسم' : it.caption === 'مورّد' ? 'مورّدون' : 'إعلانات';
+      return 'إعلانات';
     default:
       return 'نتائج';
   }
@@ -209,6 +240,7 @@ function SearchNextResults(props: {
             {recents.map((text) => (
               <div key={text} className="sim-searchnext-recent">
                 <button type="button" className="sim-searchnext-recent__press" onClick={() => props.onRecentPress(text)}>
+                  <ClockIcon />
                   {text}
                 </button>
                 <button
@@ -256,7 +288,8 @@ function SearchNextResults(props: {
     );
   }
 
-  /* النتائج (B04/B05): مجموعات، حتى 4 في كل واحدة، ثم «اعرض الكل». */
+  /* النتائج (B04/B05): «في الصفحة فقط» ثم مجموعات حتى 4 في كل واحدة،
+   *  كل مجموعة بطاقة Surface برأسها وعددها (النموذج: scp + gh0 + rs0). */
   const byGroup = new Map<string, BarSearchItem[]>();
   for (const it of matches) {
     const g = groupOf(screen, it);
@@ -264,20 +297,26 @@ function SearchNextResults(props: {
   }
   return (
     <>
+      <p className="sim-searchnext-scope">في {spec.barName} فقط</p>
       {[...byGroup.entries()].map(([group, list]) => (
         <div key={group} className="sim-searchnext-group">
-          <p className="sim-searchnext-group__title">{group}</p>
-          <div className="sim-rows">
-            {list.slice(0, 4).map((it) => (
-              <ObjectRow
-                key={it.key}
-                label={<MatchedLabel label={it.label} query={q} />}
-                caption={it.caption}
-                leading={false}
-                onPress={() => props.onItemPress(it, q)}
-              />
-            ))}
+          <div className="sim-searchnext-group__head">
+            <p className="sim-searchnext-group__title">{group}</p>
+            <span className="sim-searchnext-group__count">{list.length}</span>
           </div>
+          <Surface>
+            <div className="sim-rows">
+              {list.slice(0, 4).map((it) => (
+                <ObjectRow
+                  key={it.key}
+                  label={<MatchedLabel label={it.label} query={q} />}
+                  caption={it.caption}
+                  leading={<ResultThumb screen={screen} />}
+                  onPress={() => props.onItemPress(it, q)}
+                />
+              ))}
+            </div>
+          </Surface>
         </div>
       ))}
       {matches.length > 4 ? (

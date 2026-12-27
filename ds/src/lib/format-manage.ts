@@ -6,15 +6,10 @@
  * concern, exported, so the app itself uses the same formatting in any
  * text it builds — no place formats differently from another.
  *
- * - formatManageMoney(value, mode): the two manage modes — `detailed`
- *   (3 decimals ALWAYS, «1,250.000») and `compact` (an integer without
- *   fractions «1,250»; a fraction with 3 decimals «12.350»). Western
- *   digits, thousands ',', decimal '.', negative U+2212. The UNIT is
- *   NOT added here — Money adds it with layout.amount-unit-gap. The
- *   money DIRECTION (د4) arrives from the server as the value's own
- *   sign: the negative keeps its '−'; the '+' of the in-flow and the
- *   sign-less transfer are the caller's flow concern (the BRIEF-8
- *   formatMoney keeps owning that for the library's components).
+ * - Money: REMOVED (القرار 79(ز) / ف2, MICRO-POLISH-R2-1.0) — the ONE
+ *   money rule (three decimals + grouping ALWAYS) lives in
+ *   format-money.ts's formatMoney alone; the old parallel
+ *   formatManageMoney with its compact shape is repealed.
  * - formatManageDate(iso): «25/11/2026» — leading zeros in day and
  *   month, from an ISO «2026-03-05».
  * - formatManagePeriod({kind, start, end}): day «25/11/2026», week
@@ -29,10 +24,6 @@
  * Pure: no DOM, no clock reads, no network — same input, same output.
  */
 import { t } from '../i18n/ar';
-
-/** The manage money modes (ب1): detailed = 3 decimals always;
- *  compact = integers bare, fractions at 3. */
-export type ManageMoneyMode = 'detailed' | 'compact';
 
 /** The manage period kinds (§1.1; ج2's picker offers week/month/year/
  *  since-the-start — `day` is the single-day form). */
@@ -65,46 +56,7 @@ export function manageAgeText(age: ManageAge): string {
   return t(age.key, age.vars);
 }
 
-const MINUS = '−'; // U+2212 — the real minus (د4: the sign from the server)
 const DASH = '–'; // U+2013 — the range dash with a space each side
-
-/** Parse a decimal string/number to exact integer thousandths. */
-function parseThousandths(value: string | number): { negative: boolean; thousandths: bigint } {
-  const raw = String(value).trim();
-  const negative = raw.startsWith('-') || raw.startsWith(MINUS);
-  const unsigned = negative ? raw.slice(1) : raw;
-  const [intPart = '0', fracPart = ''] = unsigned.split('.');
-  const intDigits = intPart.replace(/[^0-9]/g, '') || '0';
-  const fracDigits = (fracPart + '000').slice(0, 3);
-  const thousandths =
-    BigInt(intDigits) * 10n ** 3n + BigInt(fracDigits || '0');
-  return { negative, thousandths };
-}
-
-/** Group integer digits with ',' every three (western grouping). */
-function groupInteger(digits: string): string {
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
-
-/** formatManageMoney — the number alone, no unit (§1.1). */
-export function formatManageMoney(
-  value: string | number,
-  mode: ManageMoneyMode = 'compact',
-): string {
-  const { negative, thousandths } = parseThousandths(value);
-  const intFils = thousandths / 1000n;
-  const fracFils = thousandths % 1000n;
-  const int = groupInteger(intFils.toString());
-  let frac: string;
-  if (mode === 'detailed') {
-    // 3 decimals ALWAYS — «1,250.000».
-    frac = `.${fracFils.toString().padStart(3, '0')}`;
-  } else {
-    // compact: an integer carries no fraction; a fraction rides 3.
-    frac = fracFils === 0n ? '' : `.${fracFils.toString().padStart(3, '0')}`;
-  }
-  return `${negative ? MINUS : ''}${int}${frac}`;
-}
 
 /** Parse an ISO date «2026-03-05» into its parts (UTC — no drift). */
 function parseIso(iso: string): { year: number; month: number; day: number } | undefined {

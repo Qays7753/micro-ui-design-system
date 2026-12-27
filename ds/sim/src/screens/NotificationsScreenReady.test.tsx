@@ -9,8 +9,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
-import { DELIVERIES, LISTINGS } from '../data';
+import { DELIVERIES, LISTINGS, ORDERS, SIM_TODAY } from '../data';
 import { moneyText } from './parts';
+import { arabicCount } from '../lib/arabicCount';
+import { ORDERS_NOUN } from '../texts';
 import type * as FeatureFlags from '../state/featureFlags';
 
 vi.mock('../state/featureFlags', async (importOriginal) => {
@@ -206,9 +208,14 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     const card = document.querySelector('.sim-morning-message');
     expect(card).not.toBeNull();
     expect(screen.getByText('يومك في Zman Greens')).toBeTruthy();
-    // §9: سطر واحد يجمع ما فيه شيء — طلبات اليوم وفلوس تأخرت.
+    // §9: سطر واحد يجمع ما فيه شيء — طلبات اليوم وفلوس تأخرت. أمر
+    // المالك 27/12 (الجزء 1): العدد الحاكم هو طلبات اليوم في البيانات
+    // (المشروع النشط ياسمين) فلا رقم اختراع بعده — والصياغة arabicCount
+    // نفسها التي في عنوان «اليوم» في قائمة «الطلبات» («13 طلباً»).
+    const ordersToday = ORDERS.filter((o) => o.project === 'yasmine' && o.dueDate === SIM_TODAY).length;
+    expect(ordersToday).toBeGreaterThan(0);
     const line = document.querySelector('.sim-morning-message-line')?.textContent ?? '';
-    expect(line).toContain('طلبان اليوم');
+    expect(line).toContain(`${arabicCount(ordersToday, ORDERS_NOUN)} اليوم`);
     expect(line).toContain('فلوس لك تأخرت');
     // الضغط يفتح «مشروعي الآن» (الشاشة الرئيسية للمالك)
     await press(screen.getByText('يومك في Zman Greens'));

@@ -49,8 +49,9 @@
  * - While open: the background outside is inert (ق2's walk — the TabBar
  *   leaves the interaction tree) and Tab is trapped inside (ب3: the wrap
  *   is explicit on top of the inert screen); focus lands on the
- *   labelledBy title after the entrance's transitionend (immediately
- *   under reduced motion) and returns to the opener after onClosed.
+ *   panel's own CONTAINER after the entrance's transitionend (R2-A2,
+ *   immediately under reduced motion) and returns to the opener after
+ *   onClosed.
  * - The scrim guards the Sheet discipline: the ghost click of the very
  *   tap that OPENED the panel is ignored (#17's module-level witness —
  *   pointer events were seen on the page, the bare click path never
@@ -172,6 +173,14 @@ export function SidePanel({
   const quietMsRef = useRef(0);
   /** Whether a drag locked in this gesture (click suppression guard). */
   const dragLockedRef = useRef(false);
+  /** بند 227 (عطل لمس المنسق): هدف آخر pointerdown داخل اللوحة. نقرة
+   *  المستخدم (ونقرة التوافق التي يولّدها usePress بعد زوجها، ونقرات
+   *  الاختبارات غير الموثوقة) هدفها هدف هبوطها أو ما يحويه، أما نقرة
+   *  الافتتاح الشبحية فهدف هبوطها الفاتح خارج اللوحة — والنقرة تُعاد
+   *  توجيهها تحت الإصبع إلى ما فتح تحتها (صورة الحساب) فتفتح طبقة
+   *  ثانية بتقليل الحركة حيث يظهر كل شيء فورًا. فالشبح وحده بلا هدف
+   *  هبوط داخل اللوحة يُكتم. */
+  const pairTargetRef = useRef<Element | null>(null);
   /** The static-presentation opt-out (the lab's specimen stage): a
    *  re-hosted presentation shows the anatomy without taking the page
    *  hostage — no scrim close, no drag, no Escape, no focus, no
@@ -359,6 +368,14 @@ export function SidePanel({
     livePanels.add(token);
     if (!presentation) sidePanelOpened(token);
     openedAtRef.current = performance.now();
+    // بند 227: هدف الهبوط يُسجَّل داخل اللوحة ويُمسح لأي هبوط خارجها —
+    // هبوط الفاتح نفسه (نقرة الافتتاح) خارج اللوحة فيمسح فلا زوج للشبح.
+    const onDocDown = (e: PointerEvent) => {
+      const t = e.target as Element | null;
+      pairTargetRef.current =
+        panelRef.current && t && panelRef.current.contains(t) ? t : null;
+    };
+    document.addEventListener('pointerdown', onDocDown, true);
     if (typeof document !== 'undefined') {
       // #16's owner token — read from the computed style; a stubbed
       // getComputedStyle (some test environments) or a page without the
@@ -397,6 +414,7 @@ export function SidePanel({
     return () => {
       livePanels.delete(token);
       if (!presentation) sidePanelClosed(token);
+      document.removeEventListener('pointerdown', onDocDown, true);
       if (inerted) for (const el of inerted) el.removeAttribute('inert');
     };
     // The session is the panel's own mount-to-screen lifetime (onScreen
@@ -442,17 +460,21 @@ export function SidePanel({
   //  transitionend, never before). ANY property settles it (the reduced
   //  fade is opacity-only) and the parsed-duration fallback timer
   //  guarantees it even when the engine swallows the event.
+  //  R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the landing target is
+  //  the panel's own CONTAINER — never the titled heading. Programmatic
+  //  focus() on the named h2 made Chromium paint the keyboard ring
+  //  around «اسم المالك» after a TOUCH (measured in owner-menu.png) — a
+  //  ring no touch user asked for, on a text that is not an input. The
+  //  container (tabIndex=-1) lands the reader's announcement and paints
+  //  NO ring (its own :focus-visible is suppressed — the container is
+  //  never a Tab target, so the keyboard path keeps its rings on the
+  //  real focusables inside). */
   useEffect(() => {
     if (!entered || !onScreen || presence === 'closing') return;
     if (presentationRef.current) return;
     const panel = panelRef.current;
     if (!panel) return;
-    const title = labelledBy
-      ? (panel.querySelector(
-          `#${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(labelledBy) : labelledBy}`,
-        ) as HTMLElement | null) ?? (document.getElementById?.(labelledBy) as HTMLElement | null) ?? null
-      : null;
-    const target = (title ?? panel) as HTMLElement;
+    const target = panel;
     let settled = false;
     const land = () => {
       if (settled) return;
@@ -697,22 +719,64 @@ export function SidePanel({
     };
   }, [presence, entered, dragOffset, dirSign, requestDismiss]);
 
-  // A drag gesture that locked suppresses its trailing click so releasing
-  // the finger on a row never activates it — once, then rearmed.
-  const onClickCapture = (e: React.MouseEvent) => {
-    if (dragLockedRef.current) {
-      e.preventDefault();
-      e.stopPropagation();
-      dragLockedRef.current = false;
-    }
-  };
-
   // ج7 (MAIN-SCREENS-1.1 §5.3, السائق column): under the driver density
   // (the driver interface's DensityProvider large) every motion duration
   // rides × 0.75 — the CSS modifier carries the calc, and the component's
   // parsed-duration fallbacks read the SAME computed duration so every
   // settle path scales with it.
   const { density } = useDensity();
+
+  // بند 227 (عطل لمس المنسق — نفس عقيدة #17 على الستار): النقرة التي
+  // فتحت اللوحة تُعاد توجيهها تحت الإصبع بعد pointerup حين يجعل تقليل
+  // الحركة اللوحة موجودة فورًا — فتقع على صورة الحساب (أو أي محتوى)
+  // وتفتح طبقة ثانية. لا تُقبل النقرة الموثوقة بلا زوج pointerdown
+  // داخل اللوحة (النقرة الحقيقية دائمًا له زوج، وغير الموثوقة نقرات
+  // السكربت والاختبارات فتمر بلا كتم)، وتفعيل لوحة المفاتيح
+  // (detail 0) ليس شبحًا. تُسحب العلامة بعد كل نقرة فيُعاد التسليح.
+  // بند 227 (عطل لمس المنسق — نفس عقيدة #17 على الستار): النقرة التي
+  // فتحت اللوحة تُعاد توجيهها تحت الإصبع بعد pointerup حين يجعل تقليل
+  // الحركة اللوحة موجودة فورًا — فتقع على صورة الحساب (أو أي محتوى)
+  // وتفتح طبقة ثانية. تُكتم النقرة الموثوقة التي هدفها ليس هدف هبوطها
+  // داخل اللوحة (الشبح وحده — هبوطه على الفاتح خارجها)؛ نقرة المستخدم
+  // ونقرة توافق usePress هدفها هدف هبوطها، وغير الموثوقة (السكربت
+  // والاختبارات) تمر بلا كتم، وتفعيل لوحة المفاتيح (detail 0) كذلك.
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (dragLockedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragLockedRef.current = false;
+      return;
+    }
+    const down = pairTargetRef.current;
+    const t = e.target as Element | null;
+    // الاقتران: تطابق أو احتواء، أو تفعيل label لعنصره (النقر على
+    // تسمية المفتاح يولّد نقرة المتصفح على input نفسه — هدفها ليس
+    // هدف الهبوط لكنها من اللمسة نفسها).
+    const labelFor =
+      down !== null && t !== null &&
+      ((down as HTMLLabelElement).control === t ||
+        (t as HTMLLabelElement).control === down);
+    const paired =
+      down !== null && t !== null &&
+      (down === t || down.contains(t) || t.contains(down) || labelFor);
+    // الكتم داخل نافذة الولادة (#16) وحدها: شبح نقرة الافتتاح يصل خلال
+    // اللمسة نفسها (أقل من duration-lg)، وأول نقرة مستخدم مشروع داخل
+    // اللوحة لا تسبق استقرار المدخل. بيئة بلا CSS للمكتبة (jsdom
+    // بلا رموز) تقرأ النافذة صفر فلا تُكتم نقرتها البرمجية أبداً.
+    const newborn =
+      performance.now() - openedAtRef.current < quietMsRef.current;
+    if (
+      pointerEventsLive.seen &&
+      !paired &&
+      newborn &&
+      e.isTrusted &&
+      e.detail > 0
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+  };
   const classes = [
     'mds-side-panel',
     density === 'large' ? 'mds-side-panel--driver' : '',

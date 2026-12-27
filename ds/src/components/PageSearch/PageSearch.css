@@ -440,8 +440,8 @@
        صفرية مؤجلة — بمدة السلّم 80 وsteps(1, end): القيمة تُمسك حتى
        نهاية المدة فتقفز، والمدة والتأخير يجمعان إلى لحظة القفز نفسها
        (fast كما كانت). */
-    visibility 80ms steps(1, end) calc(var(--mds-page-search-fast) - 80ms),
-    transform 80ms steps(1, end) calc(var(--mds-page-search-fast) - 80ms);
+    visibility var(--mds-motion-duration-press) steps(1, end) calc(var(--mds-page-search-fast) - var(--mds-motion-duration-press)),
+    transform var(--mds-motion-duration-press) steps(1, end) calc(var(--mds-page-search-fast) - var(--mds-motion-duration-press));
   /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   scrollbar-width: none;

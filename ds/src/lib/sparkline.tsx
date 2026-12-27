@@ -36,17 +36,34 @@ export interface SparkGeometry {
   endY: number;
 }
 
+/** The sparkline's vertical scale — لوحة المؤشرات §2.1/§2.4:
+ *  'period' (الافتراضي، سلوك اليوم): من أدنى قيمة في الفترة إلى
+ *  أعلاها — رصيدك يتغير قليلاً فيقول الخط شيئاً (§2.4)؛
+ *  'zero' — من صفر إلى أعلى القيم: «قاعدة المقارنة صادقة» في مبيعات
+ *  اليوم، فيوم بلا مبيعات يلامس القاعدة (§2.1)، وسلسلة كلها صفر تظل
+ *  على القاعدة. */
+export type SparkBaseline = 'period' | 'zero';
+
 /** Map the series into the 80×height viewBox: x 4→76, y inverted inside the
  *  pad (a rising value climbs), a flat series centered, a single value at
  *  the line's end. */
-export function sparkGeometry(values: readonly number[], height: number): SparkGeometry {
+export function sparkGeometry(
+  values: readonly number[],
+  height: number,
+  baseline: SparkBaseline = 'period',
+): SparkGeometry {
   const n = values.length;
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = max - min;
+  const vMin = Math.min(...values);
+  const vMax = Math.max(...values);
+  const min = baseline === 'zero' ? 0 : vMin;
+  const span = vMax - min;
   const x = (i: number) => (n === 1 ? SPARK_W - SPARK_PAD : SPARK_PAD + (i / (n - 1)) * (SPARK_W - 2 * SPARK_PAD));
+  // zero: سلسلة كلها صفر (span يساوي 0) تظل على القاعدة — تلامسها
+  // كما يطلب §2.1؛ وسالب تحت أدنى نقطة القاعدة لا يوجد في مبيعات يوم.
   const y = (v: number) =>
-    span === 0 ? height / 2 : SPARK_PAD + (1 - (v - min) / span) * (height - 2 * SPARK_PAD);
+    span === 0
+      ? (baseline === 'zero' ? height - SPARK_PAD : height / 2)
+      : SPARK_PAD + (1 - (v - min) / span) * (height - 2 * SPARK_PAD);
   const points = values.map((v, i) => `${x(i).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
   return { points, endX: x(n - 1), endY: y(values[n - 1]) };
 }
@@ -71,6 +88,10 @@ export interface SparklineSvgProps {
    *  size.chart-now-point (ق4 of VISUAL-REVIEW-1.0 — the one «now» point
    *  at its own size); the default stays the tile's dot-signal. */
   dotSize?: number;
+  /** لوحة المؤشرات §2.1/§2.4 — مقياس الخط العمودي: 'period' (أدنى
+   *  الفترة، الافتراضي والسلوك القائم في كل مكان) أو 'zero' (من صفر —
+   *  قاعدة المقارنة الصادقة لمبيعات اليوم). */
+  baseline?: SparkBaseline;
 }
 
 export function SparklineSvg({
@@ -81,9 +102,10 @@ export function SparklineSvg({
   height,
   fullWidth = false,
   dotSize,
+  baseline = 'period',
 }: SparklineSvgProps) {
   const h = height ?? tokens.size['sparkline-height'];
-  const geo = !hidden && values.length >= 1 ? sparkGeometry(values, h) : null;
+  const geo = !hidden && values.length >= 1 ? sparkGeometry(values, h, baseline) : null;
   return (
     <svg
       viewBox={`0 0 ${SPARK_W} ${h}`}

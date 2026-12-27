@@ -1,0 +1,97 @@
+/** NotificationsBell.css — منقول من MICRO-NOTIFICATIONS.html (N01). */
+.mds-notifications-bell {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--mds-size-touch-min, 48px);
+  block-size: var(--mds-size-touch-min, 48px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mds-color-text-primary, #101719);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-notifications-bell:focus-visible {
+  border-radius: var(--mds-radius-md, 12px);
+  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring, #0B6A75);
+  outline-offset: 0;
+}
+
+.mds-notifications-bell-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--mds-size-control-xs, 40px);
+  block-size: var(--mds-size-control-xs, 40px);
+  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+  border-radius: var(--mds-radius-md, 12px);
+  background-color: var(--mds-color-surface, #FFFFFF);
+}
+
+.mds-notifications-bell-swing,
+.mds-notifications-bell-icon {
+  display: block;
+  inline-size: var(--mds-size-icon-22, 22px);
+  block-size: var(--mds-size-icon-22, 22px);
+}
+
+@keyframes mds-notifications-bell-swing {
+  0%, 100% { transform: none; }
+  20% { transform: rotate(14deg); }
+  45% { transform: rotate(-11deg); }
+  70% { transform: rotate(6deg); }
+  88% { transform: rotate(-3deg); }
+}
+
+.mds-notifications-bell-swing {
+  transform-origin: 50% 12%;
+}
+
+.mds-notifications-bell-swing--on {
+  animation: mds-notifications-bell-swing var(--mds-motion-bell-swing-ms, 480ms) ease-out;
+}
+
+.mds-notifications-bell-count {
+  position: absolute;
+  inset-block-start: -5px;
+  left: -5px;
+  box-sizing: border-box;
+  min-inline-size: var(--mds-size-notification-count, 18px);
+  block-size: var(--mds-size-notification-count, 18px);
+  padding-inline: var(--mds-space-4, 4px);
+  border-radius: var(--mds-radius-full, 9999px);
+  background-color: var(--mds-color-brand-anchor, #0E3E46);
+  color: var(--mds-color-on-anchor, #FFFFFF);
+  font-family: var(--mds-font-display, 'Rubik', 'IBM Plex Sans Arabic', sans-serif);
+  font-size: var(--mds-size-notification-count-text, 11px); /* داخل دائرة 18 ثابتة، فلا يكبر مع الخط. القارئ يسمع العدد. */
+  font-weight: 600;
+  line-height: var(--mds-size-notification-count, 18px);
+  opacity: 0;
+  text-align: center;
+  transform: scale(.4);
+  transition:
+    transform var(--mds-motion-exit-xs, 80ms) var(--mds-motion-ease-micro, cubic-bezier(.22,1,.36,1)),
+    opacity var(--mds-motion-exit-xs, 80ms) linear;
+}
+
+.mds-notifications-bell--new .mds-notifications-bell-count {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--mds-motion-duration-sm, 200ms), var(--mds-motion-duration-xs, 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-notifications-bell-swing--on {
+    animation: none;
+  }
+
+  .mds-notifications-bell-count,
+  .mds-notifications-bell--new .mds-notifications-bell-count {
+    transition: none;
+  }
+}

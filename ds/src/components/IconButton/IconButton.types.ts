@@ -23,8 +23,12 @@ export interface IconButtonProps
    *  family (§1.1): a size.bar-button (40) square tile of `surface` with
    *  a hairline `surface-edge` edge and radius.md, centered inside the
    *  SAME 48 touch circle, the icon 24 in `text-primary`, pressed
-   *  `surface-pressed` + the button press scale. No default changes. */
-  variant?: 'plain' | 'secondary';
+   *  `surface-pressed` + the button press scale. No default changes.
+   *  MICRO-ORDERS-CALENDAR أ4 (decision 5 «زر + ممتلئ»): `primary` —
+   *  the SAME tile anatomy, FILLED `brand-anchor` with the icon 24 in
+   *  `on-anchor` and pressed `brand-anchor-pressed`; the orders
+   *  month-row's own filled +. No default changes. */
+  variant?: 'plain' | 'secondary' | 'primary';
   /** Fired on release unless the press was cancelled (moved > 8px). */
   onPress?: () => void;
   /** Fired after the 500ms long-press while still held (lib/use-press). */

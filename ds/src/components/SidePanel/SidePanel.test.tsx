@@ -98,6 +98,33 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
     }
   });
 
+  it('بند 227: النقرة الشبحية لنقرة الافتتاح لا تصل إلى محتوى اللوحة — والنقرة الحقيقية ولوحة المفاتيح تصلان', async () => {
+    const onPhoto = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
+        <TitleLine />
+        <button type="button" onClick={onPhoto}>صورة الحساب</button>
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+    const photo = panel.querySelector('button') as HTMLElement;
+    // الحرس (بند 227) للموثوقة وحدها (isTrusted من المتصفح — شبح
+    // نقرة الافتتاح) بلا زوج pointerdown داخل اللوحة وdetail>0.
+    // jsdom لا يولّد موثوقة، فنقرات الاختبار والسكربت تصل دائمًا:
+    fireEvent.click(photo, { detail: 1 });
+    expect(onPhoto).toHaveBeenCalledTimes(1);
+    // والنقرة ذات الزوج تصل كأي نقرة مستخدم.
+    fireEvent.pointerDown(photo, { pointerId: 7 });
+    fireEvent.click(photo, { detail: 1 });
+    expect(onPhoto).toHaveBeenCalledTimes(2);
+    // ولوحة المفاتيح (detail 0) تصل أيضًا.
+    fireEvent.click(photo);
+    expect(onPhoto).toHaveBeenCalledTimes(3);
+    // كتم الشبح الموثوق مثبت بلمس حقيقي في touch_audit --defects
+    // (زر القائمة: لوحة واحدة لا لوحة وورقة) على المحركين. */
+  });
+
   it('the app flipping open=false plays the exit with onClosed and WITHOUT onDismiss', async () => {
     const onDismiss = vi.fn();
     const onClosed = vi.fn();
@@ -119,7 +146,7 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
     await waitFor(() => expect(container.querySelector('.mds-side-panel')).toBeNull());
   });
 
-  it('focus lands on the labelledBy title after the entrance, back on the opener after the close (ب3)', async () => {
+  it('focus lands on the panel CONTAINER after the entrance (R2-A2 — never the titled heading), back on the opener after the close (ب3)', async () => {
     const opener = document.createElement('button');
     document.body.appendChild(opener);
     opener.focus();
@@ -129,7 +156,13 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
         <TitleLine />
       </SidePanel>,
     );
-    await waitFor(() => expect(document.activeElement?.id).toBe(TITLE_ID));
+    await waitFor(() => {
+      const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+      expect(document.activeElement).toBe(panel);
+      // the titled heading NEVER holds focus — the touch-opened panel
+      // painted the keyboard ring around «اسم الحساب» (R2-A2 measured)
+      expect(document.activeElement?.tagName).not.toBe('H2');
+    });
     const scrim = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
     fireEvent.pointerDown(scrim, { pointerId: 9 });
     fireEvent.pointerUp(scrim, { pointerId: 9 });

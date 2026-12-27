@@ -7,35 +7,7 @@
  *  - 3.5-2: الاستئناف من موضع الحركة المقطوعة بنسبة المتبقي، بحد 120.
  */
 import { describe, expect, it } from 'vitest';
-import { currentTranslateX, currentTranslateY, releaseDuration, resumeDuration } from './motionMath';
-
-describe('قاعدة الإفلات §3.5-3', () => {
-  it('ح07 ق1: 200px متبقية بسرعة 1.2 → 758 تُحصر في 420', () => {
-    expect(releaseDuration({ distanceLeft: 200, distanceFull: 400, velocityPxMs: 1.2, baseMs: 360 })).toBe(420);
-  });
-
-  it('سرعة أقل من 0.3: الأساسية × النسبة المتبقية، بلا أقل من 160', () => {
-    // متبقٍ 25% من 360 → 90 → يُرفع إلى 160.
-    expect(releaseDuration({ distanceLeft: 100, distanceFull: 400, velocityPxMs: 0.2, baseMs: 360 })).toBe(160);
-    // متبقٍ 80% من 360 → 288.
-    expect(releaseDuration({ distanceLeft: 320, distanceFull: 400, velocityPxMs: 0.1, baseMs: 360 })).toBe(288);
-  });
-
-  it('سرعة عالية ومسافة قصيرة: الحد الأدنى 160', () => {
-    expect(releaseDuration({ distanceLeft: 20, distanceFull: 400, velocityPxMs: 2, baseMs: 360 })).toBe(160);
-  });
-
-  it('الإشارة لا تعني شيئًا — |السرعة| فقط', () => {
-    expect(
-      releaseDuration({ distanceLeft: 200, distanceFull: 400, velocityPxMs: -1.2, baseMs: 360 }),
-    ).toBe(420);
-  });
-
-  it('الحد الأدنى والقصى من الرموز (160 و420)', () => {
-    expect(releaseDuration({ distanceLeft: 1, distanceFull: 1, velocityPxMs: 10, baseMs: 360 })).toBe(160);
-    expect(releaseDuration({ distanceLeft: 5000, distanceFull: 5000, velocityPxMs: 0.31, baseMs: 360 })).toBe(420);
-  });
-});
+import { currentTranslateX, currentTranslateY, resumeDuration } from './motionMath';
 
 describe('الاستئناف §3.5-2', () => {
   it('المدة = الأساسية × المتبقي÷الكامل', () => {

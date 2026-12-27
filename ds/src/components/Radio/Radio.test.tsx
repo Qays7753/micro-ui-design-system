@@ -42,6 +42,18 @@ describe('Radio (ADDENDUM §3.2)', () => {
     expect(css).toContain('--mds-motion-duration-xs');
   });
 
+  it('keeps 12 between the circle and the label (§3.2: الدائرة ثم 12 ثم التسمية — ملاصقة 0.18.0)', () => {
+    // الفجوة في التشريح المشترك: نص صف التحكم (base.css) يركب --mds-space-12 —
+    // الرمز القديم ‎--mds-space-3 لم يوجد على سلم المسافات قط فحسبت 0
+    // فالتصق نص الخيار بالدائرة (الوكيل الأول 12/2026: قياس ملاصقة 0.18.0).
+    const base = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    const block = base.slice(base.indexOf('.mds-control-text'), base.indexOf('}', base.indexOf('.mds-control-text')));
+    expect(block).toContain('var(--mds-space-12)');
+    expect(block).not.toContain('--mds-space-3');
+    const { container } = render(<Radio label="التوافر" items={items} />);
+    expect(container.querySelector('.mds-radio-text.mds-control-text')).not.toBeNull();
+  });
+
   it('shows «اختر التسمية» under the surface on error (§3.2-4)', () => {
     const { container } = render(<Radio label="التوافر" items={items} state="error" />);
     expect(container.textContent).toContain('اختر التوافر');

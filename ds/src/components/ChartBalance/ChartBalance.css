@@ -1,0 +1,235 @@
+/**
+ * ChartBalance.css — منقول من MICRO-FINANCE-WEEK.html.
+ * الميزان 220 × 126: نصف القطر 92، والسمك 18، والأطراف مدوّرة.
+ */
+.mds-chart-kit-card.mds-chart-balance {
+  padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-16);
+  border: 1px solid var(--mds-color-surface-edge);
+}
+
+.mds-chart-balance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-touch-min);
+}
+
+.mds-chart-balance-title {
+  margin: 0;
+  font-size: var(--mds-type-title-card-size);
+  font-weight: 600;
+  line-height: var(--mds-type-chart-balance-line);
+}
+
+.mds-chart-balance-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+.mds-chart-balance-steps {
+  display: flex;
+  flex: none;
+  margin-inline-end: calc(-1 * var(--mds-space-12));
+}
+
+.mds-chart-kit-card .mds-chart-balance-step {
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-chart-kit-card .mds-chart-balance-step:disabled {
+  cursor: default;
+  opacity: .35;
+}
+
+/* عيب مثبت بالقياس يُصلح ويُكتب (القرار 91): زر الخطوة في النموذج ساكن
+   اللمس — 23.2 لا يجيز عنصراً تفاعلياً صامت اللمس، وقياس ds-states على
+   البناء قبله صفر تغيير بين الضغط والسكون. المعيار الموحد في المكتبة
+   كله (WeekStrip وعناصر اليوم وشريحة 23.2 المقيسة 25/12): سطح الضغط
+   surface-pressed عند :active وحده — لا تغيير في السكون ولا في المقاس. */
+.mds-chart-kit-card .mds-chart-balance-step:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-chart-balance-arrow {
+  display: block;
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+}
+
+/* ── الميزان ── */
+.mds-chart-balance-scale {
+  position: relative;
+  margin-block-start: var(--mds-space-8);
+}
+
+.mds-chart-balance-art {
+  display: block;
+  inline-size: min(100%, var(--mds-size-chart-balance));
+  block-size: auto;
+  margin-inline: auto;
+}
+
+.mds-chart-balance-track,
+.mds-chart-balance-arc {
+  fill: none;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.mds-chart-balance-track { stroke: var(--mds-color-track); }
+.mds-chart-balance-arc--income { stroke: var(--mds-role-money-in); }
+.mds-chart-balance-arc--expense { stroke: var(--mds-role-money-out); }
+.mds-chart-balance-half { fill: var(--mds-color-text-secondary); }
+
+.mds-chart-balance-arc {
+  transition:
+    stroke-dasharray var(--mds-motion-chart-balance) var(--mds-motion-ease-chart-balance),
+    opacity var(--mds-motion-duration-sm);
+}
+
+.mds-chart-balance-center {
+  position: absolute;
+  inset-block-end: var(--mds-space-4);
+  inset-inline: 0;
+  text-align: center;
+}
+
+.mds-chart-balance-center p {
+  margin: 0;
+}
+
+.mds-chart-balance-word {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.mds-chart-balance-center--empty {
+  padding-block-end: var(--mds-layout-chart-balance-empty-gap);
+}
+
+.mds-chart-balance-center--empty .mds-chart-balance-word {
+  max-inline-size: var(--mds-size-chart-balance-empty);
+  margin-inline: auto;
+}
+
+.mds-chart-balance-difference,
+.mds-chart-balance-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mds-chart-balance-difference {
+  font-size: var(--mds-type-money-tile-amount-a-size);
+  line-height: var(--mds-type-money-tile-amount-a-line);
+}
+
+/* الحالة الافتراضية صريحة (تسجيل الأصناف، القرار 91): step-1 هو حجم
+   الأساس نفسه — القيمة المقيسة كما هي بالضبط، والقاعدة تسجل الصنف
+   في فهرس المكتبة (سجل المكتبة يقرأ الأصناف من نص CSS) وإلا عدّ
+   الصنف المركب mds-…--step-1 مرسوماً يدوياً على الصفحة. */
+.mds-chart-balance-difference--step-1 {
+  font-size: var(--mds-type-money-tile-amount-a-size);
+}
+
+/* 10 آلاف فأكثر، ثم 100 ألف فأكثر. */
+.mds-chart-balance-difference--step-2 { font-size: var(--mds-type-title-section-size); }
+.mds-chart-balance-difference--step-3 { font-size: var(--mds-type-number-17-size); }
+
+.mds-chart-balance--hidden .mds-chart-kit-number {
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── دخل يميناً، وخرج يساراً ── */
+.mds-chart-balance-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--mds-space-12) 0 0;
+  text-align: center;
+}
+
+.mds-chart-balance-side + .mds-chart-balance-side {
+  border-inline-start: 1px solid var(--mds-color-line-table);
+}
+
+.mds-chart-balance-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chart-legend-gap);
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+.mds-chart-balance-swatch {
+  flex: none;
+  inline-size: var(--mds-size-chart-balance-swatch);
+  block-size: var(--mds-size-chart-balance-swatch);
+  border-radius: var(--mds-radius-chart-swatch);
+}
+
+.mds-chart-balance-swatch--income { background-color: var(--mds-role-money-in); }
+.mds-chart-balance-swatch--expense { background-color: var(--mds-role-money-out); }
+
+.mds-chart-balance-amount {
+  margin: 0;
+  font-size: var(--mds-type-chart-balance-amount-size);
+  line-height: var(--mds-type-chart-balance-line);
+}
+
+/* الحالة الافتراضية صريحة كذلك (تسجيل الأصناف، القرار 91): حجم
+   الأساس نفسه — القيمة المقيسة كما هي بالضبط. */
+.mds-chart-balance-amount--step-1 {
+  font-size: var(--mds-type-chart-balance-amount-size);
+}
+
+/* المليون فأكثر على هاتف 320. */
+@container (max-width: 285px) {
+  .mds-chart-balance-amount--step-3 { font-size: var(--mds-type-body-size); }
+}
+
+/* الوحدة هنا بحجم ثابت 13، كما في كل مبالغ «المالية». */
+.mds-chart-balance .mds-chart-kit-unit {
+  display: inline-block; /* المسافة قبلها من الهامش وحده: 4. */
+  margin-inline-start: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* ── الخط الكبير: الكلمة والفرق تحت الميزان، والمبلغان تحت بعضهما ── */
+@container (max-width: 13.5rem) {
+  .mds-chart-balance-center {
+    position: static;
+    padding: 0;
+  }
+
+  .mds-chart-balance-center--empty .mds-chart-balance-word {
+    max-inline-size: none;
+  }
+
+  .mds-chart-balance-sides {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mds-space-12);
+  }
+
+  .mds-chart-balance-side + .mds-chart-balance-side {
+    padding-block-start: var(--mds-space-12);
+    border-block-start: 1px solid var(--mds-color-line-table);
+    border-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-balance-arc {
+    transition: none;
+  }
+}

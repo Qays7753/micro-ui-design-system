@@ -1,0 +1,215 @@
+{
+ "checks": [
+  {
+   "name": "390-closed",
+   "ok": true,
+   "detail": "المربع {'boxW': 210, 'boxH': 40, 'boxX': 116, 'boxRight': 326, 'barW': 390, 'open': False, 'typed': False}"
+  },
+  {
+   "name": "390-open",
+   "ok": true,
+   "detail": "المفتوح {'boxW': 366, 'boxH': 40, 'boxX': 12, 'boxRight': 378, 'barW': 390, 'open': True, 'typed': True} (المغلق 210)"
+  },
+  {
+   "name": "390-focus",
+   "ok": true,
+   "detail": "التركيز «ابحث في الطلبات»"
+  },
+  {
+   "name": "390-results",
+   "ok": true,
+   "detail": "المجموعة «طلبات» و4 صفوف"
+  },
+  {
+   "name": "390-no-results",
+   "ok": true,
+   "detail": "«لا يوجد «زربرشن» في الطلبات»"
+  },
+  {
+   "name": "390-applied",
+   "ok": true,
+   "detail": "{'expanded': 'false', 'chip': 'عصارية✕', 'count': '6 طلبات'}"
+  },
+  {
+   "name": "390-cancel-keeps",
+   "ok": true,
+   "detail": "بعد الإلغاء «عصارية✕»"
+  },
+  {
+   "name": "390-chip-clear",
+   "ok": true,
+   "detail": "الشارة مسحت والصفحة كاملة"
+  },
+  {
+   "name": "390-scroll-restore",
+   "ok": true,
+   "detail": "الموضع قبل 220 بعد 220 (فرق 0)"
+  },
+  {
+   "name": "390-market-cats",
+   "ok": true,
+   "detail": "الأقسام في الفارغ=1"
+  },
+  {
+   "name": "390-market-groups",
+   "ok": true,
+   "detail": "المجموعات ['إعلانات']"
+  },
+  {
+   "name": "390-guest-below",
+   "ok": true,
+   "detail": "بحث الزائر تحت الشريط (below)=True"
+  },
+  {
+   "name": "360-closed",
+   "ok": true,
+   "detail": "المربع {'boxW': 180, 'boxH': 40, 'boxX': 116, 'boxRight': 296, 'barW': 360, 'open': False, 'typed': False}"
+  },
+  {
+   "name": "360-open",
+   "ok": true,
+   "detail": "المفتوح {'boxW': 336, 'boxH': 40, 'boxX': 12, 'boxRight': 348, 'barW': 360, 'open': True, 'typed': True} (المغلق 180)"
+  },
+  {
+   "name": "360-focus",
+   "ok": true,
+   "detail": "التركيز «ابحث في الطلبات»"
+  },
+  {
+   "name": "360-results",
+   "ok": true,
+   "detail": "المجموعة «طلبات» و4 صفوف"
+  },
+  {
+   "name": "360-no-results",
+   "ok": true,
+   "detail": "«لا يوجد «زربرشن» في الطلبات»"
+  },
+  {
+   "name": "360-applied",
+   "ok": true,
+   "detail": "{'expanded': 'false', 'chip': 'عصارية✕', 'count': '6 طلبات'}"
+  },
+  {
+   "name": "360-cancel-keeps",
+   "ok": true,
+   "detail": "بعد الإلغاء «عصارية✕»"
+  },
+  {
+   "name": "360-chip-clear",
+   "ok": true,
+   "detail": "الشارة مسحت والصفحة كاملة"
+  },
+  {
+   "name": "360-scroll-restore",
+   "ok": true,
+   "detail": "الموضع قبل 220 بعد 220 (فرق 0)"
+  },
+  {
+   "name": "360-market-cats",
+   "ok": true,
+   "detail": "الأقسام في الفارغ=1"
+  },
+  {
+   "name": "360-market-groups",
+   "ok": true,
+   "detail": "المجموعات ['إعلانات']"
+  },
+  {
+   "name": "360-guest-below",
+   "ok": true,
+   "detail": "بحث الزائر تحت الشريط (below)=True"
+  },
+  {
+   "name": "390-scroll-المالية",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-الطلبات",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-مشروعي الآن",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-التوصيل",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-السوق",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-المالية",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-الطلبات",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-مشروعي الآن",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-التوصيل",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-السوق",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-layout",
+   "ok": true,
+   "detail": "{'scope': 'في الطلبات فقط', 'headH': 48, 'titleSize': '16px', 'titleWeight': '600', 'count': '6', 'cardBorder': '1px rgb(213, 220, 224)', 'cardRadius': '16px', 'rowH': 64, 'thumbW': 48, 'thumbH': 48, 'thumbRadius': '10px'}"
+  },
+  {
+   "name": "390-empty",
+   "ok": true,
+   "detail": "{'align': 'center', 'size': '17px', 'weight': '600', 'padTop': '32px'}"
+  },
+  {
+   "name": "390-cats",
+   "ok": true,
+   "detail": "{'cols': 3, 'h': 88}"
+  },
+  {
+   "name": "360-layout",
+   "ok": true,
+   "detail": "{'scope': 'في الطلبات فقط', 'headH': 48, 'titleSize': '16px', 'titleWeight': '600', 'count': '6', 'cardBorder': '1px rgb(213, 220, 224)', 'cardRadius': '16px', 'rowH': 84, 'thumbW': 48, 'thumbH': 48, 'thumbRadius': '10px'}"
+  },
+  {
+   "name": "360-empty",
+   "ok": true,
+   "detail": "{'align': 'center', 'size': '17px', 'weight': '600', 'padTop': '32px'}"
+  },
+  {
+   "name": "360-cats",
+   "ok": true,
+   "detail": "{'cols': 3, 'h': 88}"
+  },
+  {
+   "name": "390-guest-one-search",
+   "ok": true,
+   "detail": "قديم=0 h1=0 حقول=0 مربع أسفل=112 وأول محتوى=128 فوقه=False"
+  },
+  {
+   "name": "360-guest-one-search",
+   "ok": true,
+   "detail": "قديم=0 h1=0 حقول=0 مربع أسفل=112 وأول محتوى=128 فوقه=False"
+  }
+ ],
+ "failed": 0
+}

@@ -74,8 +74,9 @@ export function ExpenseForm({
   const [payKind, setPayKind] = useState<PayKind>(recon ? 'full' : 'full');
   const [paidAmount, setPaidAmount] = useState('');
   /** فحص المنسق البند 1 — C-03 مصدر الدفع: الافتراضي «آخر صندوق استُخدم»
-   *  (الكونسبت §6). المطابقة تقفل على صندوق الفرق (لا يُرسم الاختيار). */
-  const [source, setSource] = useState<'cash' | 'account' | 'wallet' | 'personal' | undefined>(
+   *  (الكونسبت §6). المطابقة تقفل على صندوق الفرق (لا يُرسم الاختيار).
+   *  قرار المالك 24/12/2026: صندوقان فقط — لا محفظة. */
+  const [source, setSource] = useState<'cash' | 'account' | 'personal' | undefined>(
     recon ? undefined : lastUsedFund(state.movements),
   );
   const [supplier, setSupplier] = useState(scheduleOcc?.name ?? '');
@@ -88,7 +89,11 @@ export function ExpenseForm({
    *  10 أيام، يظهر خيار غير محدد «هذا هو موعد: {الاسم}
    *  {التاريخ}». تحديده مع الحفظ يغلق الدفعة بoccurrence على الفعل نفسه
    *  — لا إغلاق تلقائي (L11). */
-  const ps11Occ = useMemo(() => {
+  /* البند 212ج (react-compiler): حذفت المذكرة اليدوية — المترجم عجز عن
+     حفظها (الإخراج لا يذكرن القيمة) فرفض تجميع المكوّن؛ الحلقة على
+     مواعيد قليلة في نموذج والمترجم يذكرن ما يشاء بعدها بنفسه. */
+  const { paymentSchedules, paymentOccurrences } = state;
+  const ps11Occ = (() => {
     if (recon || scheduleOcc) return null;
     const in10 = new Date(`${SIM_TODAY}T00:00:00Z`);
     in10.setUTCDate(in10.getUTCDate() + 10);
@@ -96,18 +101,18 @@ export function ExpenseForm({
     const past = new Date(`${SIM_TODAY}T00:00:00Z`);
     past.setUTCDate(past.getUTCDate() - 10);
     const floor = past.toISOString().slice(0, 10);
-    for (const sched of state.paymentSchedules) {
+    for (const sched of paymentSchedules) {
       if (sched.stoppedOn !== null) continue;
       // التصنيف نفسه: rent ↔ «إيجار» فقط في هذه النسخة —
       // تصنيفات الموعد الأخرى لا مفاتيح R-10 تحملها.
       if (category !== 'rent' || sched.category !== 'إيجار') continue;
-      const occ = occurrencesOf(sched, state.paymentOccurrences, SIM_TODAY).find(
+      const occ = occurrencesOf(sched, paymentOccurrences, SIM_TODAY).find(
         (o) => o.state === 'open' && o.dueOn >= floor && o.dueOn <= horizon,
       );
       if (occ) return { sched, occ };
     }
     return null;
-  }, [recon, scheduleOcc, category, state.paymentSchedules, state.paymentOccurrences]);
+  })();
   const [ps11Checked, setPs11Checked] = useState(false);
 
   const amountFils = fieldToFils(amount);
