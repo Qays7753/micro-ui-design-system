@@ -1,0 +1,125 @@
+{
+ "engine": "webkit",
+ "motions": {
+  "start": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": "start",
+   "motion2": "start",
+   "s1": [
+    163,
+    293
+   ],
+   "s2": [
+    163,
+    293
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/start.png"
+  },
+  "think": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": "think",
+   "motion2": "think",
+   "s1": [
+    330,
+    118
+   ],
+   "s2": [
+    330,
+    118
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/think.png"
+  },
+  "answer": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": "answer",
+   "motion2": "answer",
+   "s1": [
+    330,
+    168
+   ],
+   "s2": [
+    330,
+    168
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/answer.png"
+  },
+  "return": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": "none",
+   "motion2": "none",
+   "s1": [
+    20,
+    6
+   ],
+   "s2": [
+    20,
+    6
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/return.png"
+  },
+  "saved": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": "wait",
+   "motion2": "wait",
+   "s1": [
+    330,
+    391
+   ],
+   "s2": [
+    330,
+    391
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/saved.png"
+  },
+  "open-first": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": null,
+   "motion2": null,
+   "s1": [
+    252,
+    402
+   ],
+   "s2": [
+    252,
+    402
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/open-first.png"
+  },
+  "open-daily": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": null,
+   "motion2": null,
+   "s1": [
+    252,
+    402
+   ],
+   "s2": [
+    252,
+    402
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/open-daily.png"
+  },
+  "open-return": {
+   "static": true,
+   "shapeDelta": 0.0,
+   "motion1": null,
+   "motion2": null,
+   "s1": [
+    252,
+    402
+   ],
+   "s2": [
+    252,
+    402
+   ],
+   "shot": "reports/ask-logo-motion/reduced/webkit/open-return.png"
+  }
+ }
+}

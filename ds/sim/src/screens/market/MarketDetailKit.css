@@ -410,6 +410,24 @@
   background-color: var(--mds-color-contact-whatsapp-pressed);
 }
 
+/* بلا إنترنت (S14 «بلا اتصال بالإنترنت»): الزران محايدان على
+   status-neutral-bg بلون text-secondary — كعقد زوج القنوات في
+   ContactBar نفسها (لا روابط أصلاً هناك؛ هنا الشريط البديل يبقى
+   يفتح مسوّداته المحلية: ورقة الدخول للزائر ونصيحة الأمان — كلتاهما
+   محلية تعمل بلا شبكة). */
+.kit-act--offline .kit-bt--primary,
+.kit-act--offline .kit-bt--whatsapp {
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-text-secondary);
+}
+
+.kit-act--offline .kit-bt--primary:active,
+.kit-act--offline .kit-bt--whatsapp:active,
+.kit-act--offline .kit-bt--primary.kit-pressed,
+.kit-act--offline .kit-bt--whatsapp.kit-pressed {
+  background-color: var(--mds-color-status-neutral-bg);
+}
+
 /* أيقونتا الزرين (S12 .bt.p/.bt.wa): الهاتف 20 بـcurrentColor (أبيض على
    البترول) وواتساب 22 بلون السطر الأساسي — الفجوة 8 من .kit-bt نفسها. */
 .kit-bt-icon {
