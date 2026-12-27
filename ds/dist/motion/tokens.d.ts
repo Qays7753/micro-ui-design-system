@@ -38,6 +38,7 @@ export declare const MOTION: {
         readonly "chart-balance": "cubic-bezier(.2, 0, 0, 1)";
         readonly "chart-draw": "cubic-bezier(.5, 0, .2, 1)";
         readonly "chart-grow": "cubic-bezier(.3, .9, .4, 1)";
+        readonly "slide-name": "cubic-bezier(.35,0,.65,1)";
     };
     readonly "press-scale": {
         readonly surface: 0.98;
@@ -388,6 +389,13 @@ export declare const MOTION: {
     readonly "notification-returned": 1070;
     readonly "page-search-guest-return": 100;
     readonly "page-search-return": 140;
+    readonly "slide-name": {
+        readonly hold: 1300;
+        readonly "forward-rate": 32;
+        readonly "forward-min-ms": 900;
+        readonly "back-rate": 14;
+        readonly "back-min-ms": 700;
+    };
 };
 /**
  * MICRO-R6/القرار 93: the invite roll (ح41) retired with its keyframes —

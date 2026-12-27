@@ -42,7 +42,7 @@ describe('رموز الحركة 8.1', () => {
     expect(MOTION.exit).toEqual({ xs: 80, sm: 120, md: 200, lg: 250 });
   });
 
-  it('المنحنيات السبع: الأصل الأربع وثلاث chart من chart-kit (30bbb8aab)', () => {
+  it('المنحنيات الثمانية: الأصل الأربع وثلاث chart من chart-kit وslide-name من MICRO-R7 (30bbb8aab)', () => {
     expect(MOTION.ease).toEqual({
       micro: 'cubic-bezier(.22,1,.36,1)',
       exit: 'cubic-bezier(.4,0,1,1)',
@@ -52,6 +52,9 @@ describe('رموز الحركة 8.1', () => {
       'chart-balance': 'cubic-bezier(.2, 0, 0, 1)',
       'chart-draw': 'cubic-bezier(.5, 0, .2, 1)',
       'chart-grow': 'cubic-bezier(.3, .9, .4, 1)',
+      /* MICRO-R7 (06-rows §7): منحنى الاسم الذي يمشي — سرعة شبه ثابتة،
+         والقيمة من tokens.json حرفياً (tokens-add.json معتمد). */
+      'slide-name': 'cubic-bezier(.35,0,.65,1)',
     });
   });
 
