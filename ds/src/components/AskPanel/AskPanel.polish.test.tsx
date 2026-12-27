@@ -40,7 +40,7 @@ describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
     // itself — the assemble retired with its motion), the question
     // after the start motion's own end, and the suggestions' slide.
     const panelCss = css('AskPanel.css');
-    expect(panelCss).toContain('translate: 0 calc(-1 * 4vh)');
+    expect(panelCss).toContain('translate: 0 calc(-1 * 4vh + var(--mds-space-8))');
     expect(panelCss).not.toContain('@keyframes mds-ask-landing-assemble');
     expect(panelCss).toMatch(
       /mds-ask-landing-question[\s\S]*?--mds-motion-brand-logo-start-back-at-ms[\s\S]*?--mds-motion-brand-logo-start-back-ms/,

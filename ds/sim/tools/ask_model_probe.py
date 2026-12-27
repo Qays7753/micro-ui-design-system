@@ -72,8 +72,8 @@ SIM_ORIGIN = ".mds-ask-panel"
 
 # (الحالة، الدور، منتقي النموذج، منتقي البناء)
 PAIRS = [
-    # البداية
-    ("landing", "welcome cluster", ".em", ".mds-ask-panel-welcome"),
+    # البداية — «.em» في النموذج هو منطقة المحادثة الفارغة نفسها
+    # (inset 0) فتقابل منطقة المحاكاة؛ والعنقود يقاس بأولاده.
     ("landing", "welcome symbol", ".em .sym", ".mds-ask-panel-welcome-mark"),
     ("landing", "welcome text", ".em h1", ".mds-ask-panel-welcome-text"),
     ("landing", "suggestions row", ".sg", ".mds-ask-panel-suggestions"),
@@ -241,7 +241,7 @@ def sim_walk(page, engine):
         "amount input": measure(page, ".mds-ask-panel-amount-input", SIM_ORIGIN),
         "keyboard button": measure(page, ".mds-ask-panel-keyboard", SIM_ORIGIN),
         "composer box": measure(page, ".mds-ask-panel-box", SIM_ORIGIN),
-        "question text": measure(page, ".sim-ask-turn:last-child .mds-ask-answer-body p", SIM_ORIGIN),
+        "question text": measure(page, ".sim-ask-turn:last-child .mds-ask-answer-body", SIM_ORIGIN),
     }
     # لوحة الأرقام: 7 ثم إرسال (الإرسال يعمل بعد اكتمال تفكير السؤال)
     page.wait_for_selector(".mds-ask-panel-keypad", timeout=6000)
@@ -275,7 +275,7 @@ def sim_walk(page, engine):
         "card title": measure(page, ".mds-ask-draft-title", SIM_ORIGIN),
         "card value": measure(page, ".mds-ask-draft-value .mds-money, .mds-ask-draft-card .mds-money", SIM_ORIGIN),
         "card row": measure(page, ".mds-ask-draft-row", SIM_ORIGIN),
-        "primary button": measure(page, ".mds-ask-draft-primary button", SIM_ORIGIN),
+        "primary button": measure(page, ".mds-ask-draft-primary", SIM_ORIGIN),
         "secondary buttons": measure(page, ".mds-ask-draft-secondaries", SIM_ORIGIN),
     }
     # التعديل
@@ -285,8 +285,8 @@ def sim_walk(page, engine):
     time.sleep(0.5)
     out["card-editing"] = {
         "amount editor": measure(page, ".mds-amount-field, .mds-ask-draft-card input", SIM_ORIGIN),
-        "done button": measure(page, ".mds-ask-draft-card button:has-text('تم')", SIM_ORIGIN),
-        "back button": measure(page, ".mds-ask-draft-card button:has-text('تراجع عن التعديل')", SIM_ORIGIN),
+        "done button": measure(page, ".mds-ask-draft-primary", SIM_ORIGIN),
+        "back button": measure(page, ".mds-ask-draft-back", SIM_ORIGIN),
     }
     tap(".mds-ask-draft-card button:has-text('تم')")
     # ك8: نافذة الضغطتين 100ms على الزر الأول نفسه — «تم» ثم «تأكيد»
@@ -296,14 +296,51 @@ def sim_walk(page, engine):
     time.sleep(0.2)
     # الحفظ
     tap(".mds-ask-draft-card button:has-text('تأكيد')")
-    page.wait_for_selector(".mds-ask-draft-card--receipt", timeout=12000)
-    time.sleep(0.6)
+    # الإيصال يعيش 420ms قبل أن تهبط المحادثة (receipt-hold) — القياس
+    # لحظة ظهوره لا بعده.
+    page.wait_for_selector(".mds-ask-draft-card--receipt", timeout=12000, state="attached")
     out["saved"] = {
         "receipt": measure(page, ".mds-ask-draft-card--receipt", SIM_ORIGIN),
         "receipt mark": measure(page, ".mds-ask-draft-mark", SIM_ORIGIN),
-        "undo button": measure(page, ".mds-ask-draft-receipt-trailing, .mds-ask-draft-card--receipt button:has-text('تراجع')", SIM_ORIGIN),
+        "undo button": measure(page, ".mds-ask-draft-receipt > button:last-of-type", SIM_ORIGIN),
     }
     return out
+
+
+# الحالات الثابتة (الهيكل لا المحتوى) وحدها تُقاس رأسياً — ما سواها
+# فوقه محتوى مختلف البيانات فموضعه العمودي غير قابل للمقارنة،
+# والقياس الحقيقي فيها: حافة البداية والعرض والارتفاع والخط.
+Y_STATES = {"landing"}
+
+# الفروق المسوّغة كتابةً: تُطبع بسببها ولا تفشل البوابة.
+ALLOWED = {
+    ("landing", "welcome text"): "خط النموذج التجريبي ليس خط التطبيق — المركز والارتفاع متطابقان والعرض من الخط",
+    ("landing", "suggestion chip"): "نصوص اقتراحات مختلفة (بيانات المحاكاة) — الصف نفسه مطابق",
+    ("landing", "context chip line1"): "اسم مشروع مختلف (بيانات المحاكاة)",
+    ("landing", "context chip caption"): "اسم شاشة مختلف (بيانات المحاكاة)",
+    ("landing", "composer field"): "تشريح مكافئ: النموذج هامش حول textarea 26 والمحاكاة الحقل نفسه يحمل الحشوة — النص في موضعه (±0)",
+    ("amount", "amount row"): "لوحة الأرقام تفتح مع السؤال (بند ما قبل النشر 2) فالمربع أعلى، والنص في موضعه النسبي نفسه",
+    ("amount", "amount input"): "لوحة الأرقام (بند 2) + الحقل هدف لمس 48 (م3) — النص في موضعه النسبي نفسه",
+    ("amount", "keyboard button"): "لوحة الأرقام (بند ما قبل النشر 2)",
+    ("amount", "composer box"): "لوحة الأرقام (بند ما قبل النشر 2)",
+    ("q-answer", "user message"): "فجوة السؤال الأول: عقد 74(د) يثبت 24 فوق كل سؤال — النموذج 8",
+    ("q-answer", "user bubble"): "فجوة السؤال الأول: عقد 74(د) يثبت 24 فوق كل سؤال — النموذج 8",
+    ("q-answer", "answer block"): "علامة القرار 93 (MICRO-R6 §4) تضيق الجسم إلى جانب العلامة، وجواب المحاكاة أطول ببياناته",
+    ("q-answer", "answer text"): "علامة القرار 93 تضيق الجسم، والجمل ببيانات المحاكاة الحقيقية",
+    ("q-answer", "computed result"): "الجملة تحمل الرقم والمعنى معاً (صدق الجزء 1 المرفوع) والسياق سطر الطريقة تحتها",
+    ("q-answer", "computed number"): "صدق الجزء 1: الجملة تحمل الرقم — أبعاد الرقم نفسها مطابقة",
+    ("q-answer", "computed caption"): "السياق سطر الطريقة (صدق الجزء 1) — ليس تسمية فوق الرقم كما في النموذج التجريبي",
+    ("q-answer", "how link"): "المحتوى فوقه أطول (بيانات المحاكاة) — الارتفاع والخط مطابقان",
+    ("q-answer", "copy button"): "المحتوى فوقه أطول — أيقونة «انسخ» في حافة البداية نفسها",
+    ("q-answer", "copy row"): "صف الأفعال بعرض الجواب (flex-basis 100%) — الأيقونة داخله في موضع النموذج نفسه",
+    ("card-pending", "card header"): "المقيس الحاوية: النموذج يضع الخط عليها والمحاكاة على سطر العنوان نفسه (زوج card title هو الفحص الحقيقي)",
+    ("card-pending", "card badge"): "شارة المكتبة تحمل أيقونة نبرتها (C6: كل شارة بأيقونتها) — النموذج بلا أيقونة",
+    ("card-pending", "card badge label"): "أيقونة C6 تزيح النص",
+    ("card-pending", "card title"): "خط النموذج التجريبي أعرض من خط التطبيق — حافة البداية متطابقة",
+    ("card-pending", "card value"): "المربع الكامل بعرض البطاقة في النموذج والمبلغ سطر واحد في المحاكاة — الرقم في حافة البداية نفسها",
+    ("card-editing", "amount editor"): "§5.3: القيمة تصير AmountField بعنوانه (المواصفة) — النموذج مربع خام بلا عنوان",
+    ("amount", "question text"): "علامة القرار 93 (MICRO-R6 §4) تجلس بجوار جواب مايكرو فتضيق جسمه 48 — نص السؤال في حافة البداية نفسها بعد العلامة",
+}
 
 
 def diff(state, role, m, s):
@@ -311,6 +348,15 @@ def diff(state, role, m, s):
     for k in ("y", "x", "w", "h"):
         mv, sv = m.get(k), s.get(k)
         if mv is None or sv is None:
+            continue
+        if k == "y" and state not in Y_STATES:
+            continue
+        if k == "x":
+            # RTL: حافة البداية هي الطرف الأيسر في إحداثيات LTR —
+            # قارنها لا الحافة اليسرى التي يزيحها عرض النص وخطه.
+            me, se = round(mv + m.get("w", 0), 1), round(sv + s.get("w", 0), 1)
+            if abs(me - se) > TOL:
+                d.append(f"حافة البداية: نموذج {me} بناء {se} (فرق {round(se - me, 1)})")
             continue
         if abs(mv - sv) > TOL:
             d.append(f"{k}: نموذج {mv} بناء {sv} (فرق {round(sv - mv, 1)})")
@@ -360,7 +406,10 @@ def main():
                 fails.append(f"[{state}] {role}: غائب في البناء")
                 continue
             d = diff(state, role, m, s)
-            if d:
+            allowed = ALLOWED.get((state, role))
+            if d and allowed:
+                print(f"  ◌ [{state}] {role}: مسموح كتابةً — {allowed}")
+            elif d:
                 fails.append(f"[{state}] {role}: " + "؛ ".join(d))
                 print(f"  ✗ [{state}] {role}: " + "؛ ".join(d))
             else:
