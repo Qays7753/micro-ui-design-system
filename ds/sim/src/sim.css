@@ -1882,22 +1882,63 @@ button.sim-later--tap {
   background: var(--mds-color-canvas);
 }
 
-/* سطر النتيجة (الملحق ب): العدد ثم «امسح الكل» (فلترين فأكثر) ثم رقاقة
-   التشغيل والإطفاء في نهايته — منطقة حية مهذّبة (1ج). */
+/* سطر النتيجة (الملحق ب + MICRO-MARKET-2.0 §2.4 / نموذج 13-market
+   ‎.rs): 56 — العدد بوزن 600 يميناً (margin-inline-end:auto يدفعه
+   وحده)، ثم «امسح الكل» إن وُجد فلتر، و«المفضلون» يساراً على السطر
+   نفسه — منطقة حية مهذّبة (1ج). */
 .sim-result-line {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--mds-space-8);
+  gap: var(--mds-space-16);
+  min-height: var(--mds-size-row-plain);
   min-width: 0;
 }
 
 .sim-result-line__count {
   margin: 0;
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
+  margin-inline-end: auto;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: 600;
+  color: var(--mds-color-text-primary);
+}
+
+/* حبة «المفضلون» (نموذج .tg — تبديل على السطر نفسه، ليست خلية):
+   بيضاء بحدّها 40 ارتفاعاً واستدارة كاملة، قلب المكتبة 16 مع
+   الكلمة 14/500 — والمشغّلة بترولية ممتلئة كالخلية المختارة. */
+.sim-fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  /* حرفياً كما نموذج 13-market ‎.tg (gap 6 وحشوة 14) */
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--mds-color-surface);
+  border: 1px solid var(--mds-color-surface-edge);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: 500;
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+}
+
+.sim-fav-toggle--on {
+  background: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.sim-fav-toggle:active,
+.sim-fav-toggle[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.sim-fav-toggle--on:active,
+.sim-fav-toggle--on[data-pressed] {
+  background-color: var(--mds-color-brand-anchor);
 }
 
 /* رقاقة «المفضلون» تبديلاً (التشغيل والإطفاء ليس خلية — الملحق ب):
