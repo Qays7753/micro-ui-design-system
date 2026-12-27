@@ -52,6 +52,7 @@ import optionProject from '../start/art/option-project.svg?raw';
 import googleLogo from './assets/google-logo.png';
 import artSell from './assets/art-sell.svg?raw';
 import artDeliver from './assets/art-deliver.svg?raw';
+import microLogo from './assets/micro-logo.svg?raw';
 import './PanelScreens.css';
 
 /** زر رجوع صفحات القائمة الفرعية (K05..K10): دائرة 48 وأيقونة
@@ -732,17 +733,20 @@ function K10({ onBack }: { onBack: () => void }) {
   return (
     <SubPage title="عن مايكرو">
       <SubPageBack onBack={onBack} />
-      <div className="sim-ppage-lede">
-        <span className="sim-apanel-avatar-art" aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: optionProject }} />
-      </div>
-      <SubCard>
+      {/* شعار مايكرو الكامل (lockup) داخل بطاقة بيضاء ومعه سطر
+          الإصدار — لا رسمة الصندوق (النموذج K10: لوغو 120×28). */}
+      <SubCard className="sim-ppage-card--logo">
+        <span
+          className="sim-ppage-logo"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: microLogo }}
+        />
         <p className="sim-ppage-version">الإصدار 1.0، وهو الأحدث.</p>
       </SubCard>
       <SubCard>
-        <SubRow title="ما الجديد" />
-        <SubRow title="شروط الاستخدام" />
-        <SubRow title="سياسة الخصوصية" />
+        <SubRow title="ما الجديد" end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>} />
+        <SubRow title="شروط الاستخدام" end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>} />
+        <SubRow title="سياسة الخصوصية" end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>} />
       </SubCard>
     </SubPage>
   );
