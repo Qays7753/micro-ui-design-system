@@ -10,7 +10,10 @@
   visibility: hidden;
   transition:
     transform var(--mds-motion-toast-out) var(--mds-motion-ease-exit),
-    visibility 0s linear var(--mds-motion-toast-out);
+    /* البند 225 (بوابة ds-motion): الإخفاء اللحظي بعد الخروج بمدة صفرية
+       مؤجلة — بمدة السلّم نفسها (toast-out) وsteps(1, end): تُمسك
+       القيمة حتى نهايتها فتقفز عند اللحظة نفسها (المدة من السلّم). */
+    visibility var(--mds-motion-toast-out) steps(1, end);
 }
 
 .mds-notification-banner--open {
