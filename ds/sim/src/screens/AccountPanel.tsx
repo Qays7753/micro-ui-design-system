@@ -66,7 +66,7 @@ import { LaterMark, simPhotoDataUrl } from './parts';
  *  المشروع في رأس اللوحة وفي «مشاريعي» و«الواجهة الحالية» تحته.
  *  القرار 56 (الملحق أ): المورد بلا مشروع — رأس اللوحة اسم عمله
  *  «مخبز الأصيل للجملة» لا مشروع المالك. */
-const PERSON_OF_ROLE: Record<string, { name: string }> = {
+export const PERSON_OF_ROLE: Record<string, { name: string }> = {
   owner: { name: 'مها الفايز' },
   driver: { name: 'عمر الزعبي' },
   reviewer: { name: 'يزن القضاة' },
@@ -75,7 +75,7 @@ const PERSON_OF_ROLE: Record<string, { name: string }> = {
 
 /** سطر الدور في الرأس (5.4 بند 5). 21.1: رأس لوحة السائق اسمه
  *  و«السائق 1042» (رقمه الحقيقي من البيانات، لا كلمة «سائق» وحدها). */
-const ROLE_CAPTIONS: Record<string, string> = {
+export const ROLE_CAPTIONS: Record<string, string> = {
   owner: 'مالك',
   driver: `السائق ${driverNumber(SIM_DRIVER_ID)}`,
   supplier: 'مورد',

@@ -75,3 +75,15 @@ export const SEARCH_NEXT_READY = false;
  * وهو مطفأ معه.
  */
 export const PANEL_NEXT_READY = false;
+
+/**
+ * «أرقام مشروعك» القادمة (أمر المالك 27/12/2026 — الجزء 1): لوحة
+ * design-kit/4-dashboard بنموذجها وحده (D01..D06) في ملفات جديدة
+ * (screens/indicators/DashboardNext.tsx وdashboardNext.css)؛ الشاشة
+ * القائمة تبقى حين يكون المفتاح مغلقاً، والرسوم من مكوّنات المكتبة
+ * (ChartQuad وChartRing وChartTanks). المفتاح مطفأ على main: لا مدخل
+ * يصل إليها ولا يتغير شيء يراه المستخدم؛ يفتحه المنسق وحده بعد فحصه.
+ * مدخل القياس للمنسق ‎?dash=normal|hidden|loss|new يعمل والمفتاح
+ * مفتوح فقط (DashNextEntry في DashboardNext.tsx — نمط ‎?panel).
+ */
+export const DASHBOARD_NEXT_READY = false;
