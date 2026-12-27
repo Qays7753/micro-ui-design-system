@@ -265,8 +265,31 @@ class Audit:
         return False
 
     # المجموعة 3: لوحة الحساب الجانبية — فتحها وإغلاقها وانتظارهما.
+    # عقدان (أمر المالك 28/12 — الجزء 4): اللوحة القائمة خلف
+    # .mds-side-panel (AccountPanel)، والقائمة الجديدة K01 خلف PANEL_NEXT
+    # (جذرها .sim-apanel وصفوفها .sim-apanel-row) — المساعدات تعرف
+    # الاثنين والمشي لا يتوقف على أيهما فتح.
     def panel_open(self):
-        return bool(self.page.evaluate("Boolean(document.querySelector('.mds-side-panel'))"))
+        # القائمة الجديدة مركّبة دائماً (مخفية display:none عند الإغلاق
+        # كي يبقى موضع تمريرها) — الفيصل الرؤية لا الوجود في DOM.
+        return bool(self.page.evaluate(
+            "(() => { const pick = (sel) => [...document.querySelectorAll(sel)]"
+            " .find((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });"
+            " return Boolean(pick('.mds-side-panel') ?? pick('.sim-apanel')); })()"))
+
+    def panel_kind(self):
+        """'new' للقائمة الجديدة (K01) و'old' للقائمة القائمة وNone مغلقة."""
+        if self.page.evaluate(
+                "(() => { const el = [...document.querySelectorAll('.sim-apanel')]"
+                " .find((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });"
+                " return Boolean(el); })()"):
+            return "new"
+        if self.page.evaluate(
+                "(() => { const el = [...document.querySelectorAll('.mds-side-panel')]"
+                " .find((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });"
+                " return Boolean(el); })()"):
+            return "old"
+        return None
 
     def wait_panel(self, ms=2500):
         t0 = time.time()
@@ -284,7 +307,34 @@ class Audit:
             time.sleep(0.05)
         return False
 
+    def signout_from_panel(self):
+        """«سجّل الخروج» من لوحة الحساب بالعقدين — القائمة الجديدة
+        تفتح ورقة تأكيد («سجّل الخروج؟» بزري «إبقاء» و«سجّل الخروج»)
+        والقائمة القائمة تنفذ مباشرة. يعيد True إن وصل إلى شاشة الأدوار."""
+        if self.panel_kind() == "new":
+            self.page.locator('.sim-apanel .sim-apanel-row:has-text("سجّل الخروج")').first.tap(timeout=3000)
+            time.sleep(0.8)
+            confirm = self.page.locator('.mds-sheet button:has-text("سجّل الخروج")').last
+            confirm.tap(timeout=3000)
+            time.sleep(1.0)
+        else:
+            self.page.locator('.mds-side-panel .mds-object-row:has-text("سجّل الخروج")').first.tap(timeout=3000)
+            time.sleep(1.0)
+        return self.page.locator("[data-sim-role-screen]").count() > 0
+
     def close_panel(self, label="إغلاق لوحة الحساب بزرها"):
+        kind = self.panel_kind()
+        if kind == "new":
+            # القائمة الجديدة: زر الإغلاق في رأسها بوسم رجوع (H01 يسميه
+            # button.back — «رجوع») — والستار بديل المستخدم الباقي.
+            try:
+                self.page.locator('.sim-apanel-head button[aria-label="رجوع"]').first.tap(timeout=2500)
+                time.sleep(0.5)
+                return self.wait_no_panel()
+            except Exception:
+                self.page.touchscreen.tap(28, 420)
+                time.sleep(0.6)
+                return self.wait_no_panel()
         # زر «أغلق» في رأس اللوحة (المسار الحقيقي للمستخدم) — عيب #37
         # للوكيل الأول: جذر SidePanel ثابت بلا z-index فيفرض المتصفح سياق
         # تكديس له، فزر الإغلاق (في رأس اللوحة) يقع تحت بلاطة «اسأل»
@@ -696,7 +746,7 @@ DEFECT_OPENERS = [
 LAYERS_JS = """() => {
   const vis = (el) => { const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0; };
-  const panels = [...document.querySelectorAll('.mds-side-panel')].filter(vis);
+  const panels = [...document.querySelectorAll('.mds-side-panel, .sim-apanel')].filter(vis);
   /* الحوارات الحقيقية فقط: اللوحة الجانبية role=dialog هي نفسها الطبقة
      (تحسب مرة كلوحة) — الحوار داخل لوحة أو ورقة مفتوحة فوقها هو
      الطبقة الثانية. */
@@ -707,7 +757,7 @@ LAYERS_JS = """() => {
   const inSheet = (el) => sheets.some((sh) => sh !== el && sh.contains(el));
   const dialogs = [...document.querySelectorAll('[role=dialog]')]
     .filter(vis)
-    .filter((d) => !inPanel(d) && !inSheet(d) && !d.classList.contains('mds-side-panel') && !d.classList.contains('mds-sheet'));
+    .filter((d) => !inPanel(d) && !inSheet(d) && !d.classList.contains('mds-side-panel') && !d.classList.contains('sim-apanel') && !d.classList.contains('mds-sheet'));
   return {
     panels: panels.length,
     sheets: sheets.length,
@@ -940,28 +990,43 @@ def main():
 
             # ContextBar: the three shared openers — المجموعة 3 (§5.1)
             # مع 115/K4: زر القائمة هو المدخل الوحيد (مربع الحساب حُذف
-            # من الشريط)، ويفتح اللوحة الجانبية الحقيقية.
+            # من الشريط)، ويفتح اللوحة الجانبية الحقيقية. عقدان (أمر
+            # المالك 28/12 — الجزء 4): القائمة القائمة (AccountPanel خلف
+            # .mds-side-panel) والقائمة الجديدة K01 خلف PANEL_NEXT (جذرها
+            # .sim-apanel) — كلاهما يُفحص بصراحة كاملة على عقده، وعمق
+            # القائمة الجديدة (الطبقات والتبديل والإعدادات) لمسبار صاحبها
+            # probe_menu_roles (الثاني) فلا يُستنسخ هنا.
             a.tap('button[aria-label="القائمة"]', "زر القائمة (فتح اللوحة — 115/K4)")
             a.wait_panel()
-            panel_open = page.evaluate("Boolean(document.querySelector('.mds-side-panel'))")
-            panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { projects: t.includes('مشاريعي'), reef: t.includes('حلويات بيت الريف'), settings: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('مايكرو، الإصدار') }; })()")
-            a.record("اليوم", "لوحة الحساب تفتح من زر القائمة (115/K4)",
-                     f"اللوحة مفتوحة ({panel_open}) · مشاريعي ({panel_has['projects']}) · الريف ({panel_has['reef']}) · الإعدادات ({panel_has['settings']}) · الخروج ({panel_has['signOut']}) · الإصدار ({panel_has['version']})",
-                     panel_open and all(panel_has.values()))
-            a.shot("owner-account-panel")
-            # التبديل من اللوحة: يغلقها (ح06). الاسم صار في رأس اللوحة
-            # (115/K4) فلا مربع في الشريط يتبدل — ننتظر خروجها فعلًا ثم
-            # نفتحها بالزر ونقرأ الرأس بعد استقراره.
-            a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف داخل اللوحة")
-            a.wait_no_panel()
-            time.sleep(0.3)
-            a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد التبديل)")
-            a.wait_panel()
-            time.sleep(0.4)
-            a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
-                     "سطر الواجهة في رأس اللوحة اسمه الحلويات (115/K4: h2 اسم الشخص، والمشروع في السطر تحته — 5.4)",
-                     page.evaluate("document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('الريف') ?? false"))
-            a.close_panel("إغلاق اللوحة بعد فحص الرأس")
+            if a.panel_kind() == "new":
+                panel_has = page.evaluate("(() => { const t = document.querySelector('.sim-apanel')?.textContent ?? ''; return { account: t.includes('حسابي'), projectSettings: t.includes('إعدادات المشروع'), me: t.includes('معلوماتي'), works: t.includes('مشاريعي وأعمالي'), security: t.includes('الدخول والأمان'), notifications: t.includes('الإشعارات'), download: t.includes('نزّل مايكرو'), help: t.includes('المساعدة'), about: t.includes('عن مايكرو'), signOut: t.includes('سجّل الخروج') }; })()")
+                a.record("اليوم", "القائمة الجديدة تفتح من زر القائمة (K01 — المفتاح مفتوح)",
+                         f"القائمة مفتوحة · حسابي ({panel_has['account']}) · إعدادات المشروع ({panel_has['projectSettings']}) · معلوماتي ({panel_has['me']}) · مشاريعي وأعمالي ({panel_has['works']}) · الدخول والأمان ({panel_has['security']}) · الإشعارات ({panel_has['notifications']}) · نزّل مايكرو ({panel_has['download']}) · المساعدة ({panel_has['help']}) · عن مايكرو ({panel_has['about']}) · الخروج ({panel_has['signOut']})",
+                         a.panel_open() and all(panel_has.values()))
+                a.shot("owner-account-panel")
+                a.close_panel("إغلاق القائمة الجديدة بعد فحص صفوفها")
+            else:
+                panel_open = page.evaluate("Boolean(document.querySelector('.mds-side-panel'))")
+                panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { projects: t.includes('مشاريعي'), reef: t.includes('حلويات بيت الريف'), settings: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('مايكرو، الإصدار') }; })()")
+                a.record("اليوم", "لوحة الحساب تفتح من زر القائمة (115/K4)",
+                         f"اللوحة مفتوحة ({panel_open}) · مشاريعي ({panel_has['projects']}) · الريف ({panel_has['reef']}) · الإعدادات ({panel_has['settings']}) · الخروج ({panel_has['signOut']}) · الإصدار ({panel_has['version']})",
+                         panel_open and all(panel_has.values()))
+                a.shot("owner-account-panel")
+            if a.panel_kind() == "old":
+                # التبديل من اللوحة: يغلقها (ح06). الاسم صار في رأس اللوحة
+                # (115/K4) فلا مربع في الشريط يتبدل — ننتظر خروجها فعلًا ثم
+                # نفتحها بالزر ونقرأ الرأس بعد استقراره. (عمق القائمة
+                # الجديدة — التبديل والإعدادات — عند مسبار صاحبها.)
+                a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف داخل اللوحة")
+                a.wait_no_panel()
+                time.sleep(0.3)
+                a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد التبديل)")
+                a.wait_panel()
+                time.sleep(0.4)
+                a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
+                         "سطر الواجهة في رأس اللوحة اسمه الحلويات (115/K4: h2 اسم الشخص، والمشروع في السطر تحته — 5.4)",
+                         page.evaluate("document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('الريف') ?? false"))
+                a.close_panel("إغلاق اللوحة بعد فحص الرأس")
             # DIAGNOSIS #34 (للوكيل الأول): على ويب‌كِت، النقرة اللاحقة لصفٍّ
             # يُغلق لوحته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
             # مكوّن مسجَّل بالدليل، لا يُصلح هنا ولا يُخفى. (جسر التاريخ
@@ -974,35 +1039,41 @@ def main():
                 a.record("اليوم", "النقرة الشبحية بعد صف المشروع (DIAGNOSIS #34)",
                          f"ورقة «{ghost['label']}» فُتحت خلف الإصبع على ويب‌كِت — عيب مكوّن مسجَّل للوكيل الأول بالدليل (DIAGNOSIS-PHONE #34)", False)
                 a.close_by_scrim("إغلاق ورقة الحركة الشبحية (#34)")
-            a.tap('button[aria-label="القائمة"]', "زر القائمة مجددًا")
-            a.wait_panel()
-            a.tap('.mds-side-panel .mds-object-row:has-text("Zman Greens")', "عودة إلى Zman Greens")
-            time.sleep(0.8)
+            if a.panel_kind() == "old" or not a.panel_open():
+                a.tap('button[aria-label="القائمة"]', "زر القائمة مجددًا")
+                a.wait_panel()
+            if a.panel_kind() == "old":
+                a.tap('.mds-side-panel .mds-object-row:has-text("Zman Greens")', "عودة إلى Zman Greens")
+                time.sleep(0.8)
             # النقرة الشبحية الثانية (DIAGNOSIS #34 نفسه): صفُّ العودة يُغلق
             # اللوحة فتسقط نقرته اللاحقة على بلاطة — تُغلق والتوازن محفوظ (ح39).
             ghost2 = a.sheet()
             if ghost2["open"] and ghost2.get("label") == "سجّل حركة":
                 a.close_by_scrim("إغلاق ورقة الحركة الشبحية الثانية (#34)")
-            # إخفاء المبالغ من «السريعة» في اللوحة — Toggle هو الصف نفسه
-            # (كل الصف يُضغط) ويكتب الحالة المحفوظة نفسها.
-            a.tap('button[aria-label="القائمة"]', "زر القائمة")
-            a.wait_panel()
-            a.tap('.mds-side-panel .mds-toggle', "صف إخفاء المبالغ (Toggle)")
-            time.sleep(0.4)
-            toggle_on = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel .mds-toggle'); return t ? t.className.includes('mds-toggle--selected') : false; })()")
-            a.record("اليوم", "«إخفاء المبالغ» داخل اللوحة", f"المفتاح مفعّل الآن ({toggle_on})", toggle_on)
-            # إعادة الإظهار: يُحطّ صف المفتاح في وسط عرض اللوحة أولًا —
-            # scroll_into_view يحاذيه بأعلى اللوحة فيقع تحت شريط المطوّر
-            # الثابت (المشي بإبرازه) فتُحجب نقرته.
-            page.evaluate(
-                "(() => { const p = document.querySelector('.mds-side-panel-panel'); const t = p && p.querySelector('.mds-toggle');"
-                " if (p && t) { const r = t.getBoundingClientRect(); const pr = p.getBoundingClientRect();"
-                " p.scrollTop += Math.max(0, (r.top - pr.top) - 260); } })()"
-            )
-            time.sleep(0.25)
-            a.tap('.mds-side-panel .mds-toggle', "إعادة إظهار المبالغ")
-            time.sleep(0.3)
-            a.close_panel()
+            if a.panel_kind() == "old":
+                # إخفاء المبالغ من «السريعة» في اللوحة — Toggle هو الصف نفسه
+                # (كل الصف يُضغط) ويكتب الحالة المحفوظة نفسها. (موضع الإخفاء
+                # في القائمة الجديدة من عمق صاحبها — الثاني.)
+                a.tap('button[aria-label="القائمة"]', "زر القائمة")
+                a.wait_panel()
+                a.tap('.mds-side-panel .mds-toggle', "صف إخفاء المبالغ (Toggle)")
+                time.sleep(0.4)
+                toggle_on = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel .mds-toggle'); return t ? t.className.includes('mds-toggle--selected') : false; })()")
+                a.record("اليوم", "«إخفاء المبالغ» داخل اللوحة", f"المفتاح مفعّل الآن ({toggle_on})", toggle_on)
+                # إعادة الإظهار: يُحطّ صف المفتاح في وسط عرض اللوحة أولًا —
+                # scroll_into_view يحاذيه بأعلى اللوحة فيقع تحت شريط المطوّر
+                # الثابت (المشي بإبرازه) فتُحجب نقرته.
+                page.evaluate(
+                    "(() => { const p = document.querySelector('.mds-side-panel-panel'); const t = p && p.querySelector('.mds-toggle');"
+                    " if (p && t) { const r = t.getBoundingClientRect(); const pr = p.getBoundingClientRect();"
+                    " p.scrollTop += Math.max(0, (r.top - pr.top) - 260); } })()"
+                )
+                time.sleep(0.25)
+                a.tap('.mds-side-panel .mds-toggle', "إعادة إظهار المبالغ")
+                time.sleep(0.3)
+                a.close_panel()
+            elif a.panel_open():
+                a.close_panel("إغلاق القائمة الجديدة قبل مواصلة المشي")
 
             # أدواتي (MICRO-TOOLS-1.0 — الوكيل الرابع): المدخلان الحقيقيان
             # والرجوع منها — زرا بطاقة «مبيعات اليوم» (الظاهران معاً بعد
@@ -2236,13 +2307,24 @@ def main():
             # التبديل والإخفاء من لوحة الحساب.)
             a.tap('button[aria-label="القائمة"]', "زر القائمة (قبل إعادة الفتح)")
             a.wait_panel()
-            a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "اختيار الريف")
-            a.wait_no_panel()
-            a.tap('button[aria-label="القائمة"]', "زر القائمة")
-            a.wait_panel()
-            a.tap('.mds-side-panel .mds-toggle', "إخفاء المبالغ (قبل إعادة الفتح)")
-            time.sleep(0.3)
-            a.close_panel("إغلاق اللوحة بعد الإخفاء")
+            if a.panel_kind() == "new":
+                # القائمة الجديدة: إخفاء المبالغ صفها في سطحها («إخفاء
+                # المبالغ — المبالغ ظاهرة الآن») فيُلمس مباشرة؛ وتبديل
+                # المشروع من عمق «مشاريعي وأعمالي» عند صاحبها (الثاني)
+                # فلا يُستنسخ هنا — الإخفاء وحده يترك الأثر المحفوظ.
+                # الصف نفسه بلا ضغط — مفتاح Switch في طرفه هو الفعل
+                # (عقد النموذج: The switch is the action).
+                a.tap('.sim-apanel .sim-apanel-row:has-text("إخفاء المبالغ") .mds-switch', "مفتاح «إخفاء المبالغ» (القائمة الجديدة — قبل إعادة الفتح)")
+                time.sleep(0.3)
+                a.close_panel("إغلاق القائمة بعد الإخفاء")
+            else:
+                a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "اختيار الريف")
+                a.wait_no_panel()
+                a.tap('button[aria-label="القائمة"]', "زر القائمة")
+                a.wait_panel()
+                a.tap('.mds-side-panel .mds-toggle', "إخفاء المبالغ (قبل إعادة الفتح)")
+                time.sleep(0.3)
+                a.close_panel("إغلاق اللوحة بعد الإخفاء")
             page.reload(wait_until="networkidle")
             time.sleep(0.9)
             role_screen = a.count("[data-sim-role-screen]")
@@ -2255,7 +2337,10 @@ def main():
             # box is gone. Re-open the panel and read the head instead.
             a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد إعادة الفتح)")
             a.wait_panel()
-            proj = page.evaluate("(() => document.querySelector('.mds-side-panel .sim-account-line')?.textContent ?? '')()")
+            if a.panel_kind() == "new":
+                proj = page.evaluate("(() => document.querySelector('.sim-apanel')?.textContent.slice(0, 80) ?? '')()")
+            else:
+                proj = page.evaluate("(() => document.querySelector('.mds-side-panel .sim-account-line')?.textContent ?? '')()")
             a.close_panel("إغلاق اللوحة بعد قراءة الرأس")
             # The amounts-hidden state shows on the finance hero.
             page.locator('.mds-tab-bar button:has-text("المالية")').first.tap()
@@ -2285,47 +2370,82 @@ def main():
 
             a.tap('button[aria-label="القائمة"]', "زر القائمة (لوحة السائق)")
             a.wait_panel()
-            drv_panel = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { open: Boolean(document.querySelector('.mds-side-panel')), noProjects: !t.includes('مشاريعي'), settings: t.includes('إعدادات التطبيق'), noProjectSettings: !t.includes('إعدادات المشروع'), signOut: t.includes('سجّل الخروج') }; })()")
-            a.record("التوصيل", "لوحة الحساب للسائق",
-                     f"مفتوحة ({drv_panel['open']}) · بلا مشاريعي ({drv_panel['noProjects']}) · إعدادات التطبيق ({drv_panel['settings']}) · بلا إعدادات المشروع ({drv_panel['noProjectSettings']}) · الخروج ({drv_panel['signOut']})",
-                     all(drv_panel.values()))
+            if a.panel_kind() == "new":
+                # K11 السائق: بطاقة «ملفي كسائق» بدل إعدادات المشروع،
+                # ومعها معلوماتي وإخفاء المبالغ والإشعارات والخروج.
+                drv_panel = page.evaluate("(() => { const t = document.querySelector('.sim-apanel')?.textContent ?? ''; return { open: Boolean(document.querySelector('.sim-apanel')), mine: t.includes('ملفي كسائق'), noProjectSettings: !t.includes('إعدادات المشروع'), hide: t.includes('إخفاء المبالغ'), notifications: t.includes('الإشعارات'), signOut: t.includes('سجّل الخروج') }; })()")
+                a.record("التوصيل", "قائمة السائق الجديدة (K11 — المفتاح مفتوح)",
+                         f"مفتوحة ({drv_panel['open']}) · ملفي كسائق ({drv_panel['mine']}) · بلا إعدادات المشروع ({drv_panel['noProjectSettings']}) · إخفاء المبالغ ({drv_panel['hide']}) · الإشعارات ({drv_panel['notifications']}) · الخروج ({drv_panel['signOut']})",
+                         all(drv_panel.values()))
+            else:
+                drv_panel = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { open: Boolean(document.querySelector('.mds-side-panel')), noProjects: !t.includes('مشاريعي'), settings: t.includes('إعدادات التطبيق'), noProjectSettings: !t.includes('إعدادات المشروع'), signOut: t.includes('سجّل الخروج') }; })()")
+                a.record("التوصيل", "لوحة الحساب للسائق",
+                         f"مفتوحة ({drv_panel['open']}) · بلا مشاريعي ({drv_panel['noProjects']}) · إعدادات التطبيق ({drv_panel['settings']}) · بلا إعدادات المشروع ({drv_panel['noProjectSettings']}) · الخروج ({drv_panel['signOut']})",
+                         all(drv_panel.values()))
             a.close_panel("إغلاق لوحة السائق")
             # S-مراجع (خطة 1.4 — G-05): فعّل الإشعارات وجرّبها — من صف
             # «الإشعارات» في اللوحة (تعمل افتراضياً فالخطوة الثانية
             # «جرّب الإشعار»)، وإشعار حقيقي يصل مركز الإشعارات.
             a.tap('button[aria-label="القائمة"]', "زر القائمة (لوحة السائق — الإشعارات)")
             a.wait_panel()
-            a.tap('.mds-side-panel .mds-object-row:has-text("الإشعارات")', "صف «الإشعارات» في السريعة (G-05)")
-            time.sleep(0.9)
-            g05_in = a.body() == "notificationsSetup" and a.has("جرّب الإشعار") and a.count(".mds-side-panel") == 0
-            a.record("G-05", "صف «الإشعارات» في اللوحة",
-                     f"شاشة الإشعارات دخلت ({a.body()}) بخطوتها «جرّب الإشعار» واللوحة أُغلقت معاً",
-                     g05_in)
-            a.shot("driver-g05-notifications")
-            a.tap('button:has-text("أرسل إشعار تجربة")', "«أرسل إشعار تجربة» (G-05)")
-            time.sleep(0.7)
-            asked = a.has("هل وصلك الإشعار؟") and a.has("نعم، وصل") and a.has("لا، لم يصل")
-            a.record("G-05", "إشعار التجربة يصل المركز",
-                     f"«هل وصلك الإشعار؟» بجوابيها ({asked})",
-                     asked)
-            # R4-34 (العين الجديدة): الإجابة صارت راديو صادقاً بإجابتين
-            # (مكوّن Radio — label.mds-radio-row) لا خانتي اختيار،
-            # والإيجابية «نعم، وصل» تُظهر رسالة نجاح ثم تعيد إلى العمل
-            # بعد مهلتها — فالخطوة تفحص الرسالة والعودة معاً.
-            a.tap('label.mds-radio-row:has-text("نعم، وصل")', "«نعم، وصل» (G-05)")
-            time.sleep(0.9)
-            g05_toast = a.has("وصلتك التجربة — إشعاراتك تعمل")
-            a.record("G-05", "«نعم، وصل» — رسالة النجاح",
-                     f"«وصلتك التجربة — إشعاراتك تعمل» ظهرت ({g05_toast})",
-                     g05_toast)
-            time.sleep(2.6)
-            a.record("G-05", "«نعم، وصل» يعيد إلى عمله",
-                     f"عاد إلى {a.body()}",
-                     a.body() in ("driverOrders", "myJobs"))
+            if a.panel_kind() == "new":
+                # القائمة الجديدة: الإشعارات طبقة داخلية K09 (المفاتيح
+                # ومجموعاتها و«جرّب إشعاراً») لا شاشة مستقلة — تُفحص
+                # بعقد الجولة الجديدة، والعمق عند مسبار صاحبها.
+                a.tap('.sim-apanel .sim-apanel-row:has-text("الإشعارات")', "صف «الإشعارات» (K09 — القائمة الجديدة)")
+                time.sleep(0.9)
+                k09 = a.has("الإشعارات تعمل") and a.has("إشعارات الطلبات") and a.has("جرّب إشعاراً")
+                a.record("G-05", "صف «الإشعارات» في القائمة الجديدة (K09)",
+                         f"طبقة الإشعارات دخلت داخل القائمة — «الإشعارات تعمل» ومجموعاتها و«جرّب إشعاراً» ({k09}) — شاشة الإعداد المستقلة صارت داخل القائمة (عمقها عند مسبار صاحبها)",
+                         k09)
+                a.close_panel("إغلاق القائمة بعد K09")
+                # G-05 القديمة (أرسل إشعار تجربة بجوابيه) شاشتها لم تعد
+                # تُفتح من القائمة الجديدة — تُفحص في بناء main وحده.
+            else:
+                a.tap('.mds-side-panel .mds-object-row:has-text("الإشعارات")', "صف «الإشعارات» في السريعة (G-05)")
+                time.sleep(0.9)
+                g05_in = a.body() == "notificationsSetup" and a.has("جرّب الإشعار") and a.count(".mds-side-panel") == 0
+                a.record("G-05", "صف «الإشعارات» في اللوحة",
+                         f"شاشة الإشعارات دخلت ({a.body()}) بخطوتها «جرّب الإشعار» واللوحة أُغلقت معاً",
+                         g05_in)
+            if a.panel_kind() == "old" or a.body() == "notificationsSetup":
+                a.shot("driver-g05-notifications")
+                a.tap('button:has-text("أرسل إشعار تجربة")', "«أرسل إشعار تجربة» (G-05)")
+                time.sleep(0.7)
+                asked = a.has("هل وصلك الإشعار؟") and a.has("نعم، وصل") and a.has("لا، لم يصل")
+                a.record("G-05", "إشعار التجربة يصل المركز",
+                         f"«هل وصلك الإشعار؟» بجوابيها ({asked})",
+                         asked)
+                # R4-34 (العين الجديدة): الإجابة صارت راديو صادقاً بإجابتين
+                # (مكوّن Radio — label.mds-radio-row) لا خانتي اختيار،
+                # والإيجابية «نعم، وصل» تُظهر رسالة نجاح ثم تعيد إلى العمل
+                # بعد مهلتها — فالخطوة تفحص الرسالة والعودة معاً.
+                a.tap('label.mds-radio-row:has-text("نعم، وصل")', "«نعم، وصل» (G-05)")
+                time.sleep(0.9)
+                g05_toast = a.has("وصلتك التجربة — إشعاراتك تعمل")
+                a.record("G-05", "«نعم، وصل» — رسالة النجاح",
+                         f"«وصلتك التجربة — إشعاراتك تعمل» ظهرت ({g05_toast})",
+                         g05_toast)
+                time.sleep(2.6)
+                a.record("G-05", "«نعم، وصل» يعيد إلى عمله",
+                         f"عاد إلى {a.body()}",
+                         a.body() in ("driverOrders", "myJobs"))
+            # الجرس بالعقدين: الصفحة الكاملة خلف المفتاح (تُفحص دخولها
+            # ورجوعها) والورقة القائمة دونه.
             a.tap('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس")
-            s = a.wait_sheet()
-            a.record("التوصيل", "الجرس", f"ورقة الإشعارات: {a.first_text('.mds-sheet .mds-sheet-body')}", s and s["label"] == "الإشعارات")
-            a.close_by_scrim("إغلاق")
+            time.sleep(1.0)
+            if a.body() == "notifications":
+                drv_notif_rows = a.count(".mds-object-row")
+                a.record("التوصيل", "الجرس (صفحة الإشعارات — المفتاح مفتوح)",
+                         f"الصفحة دخلت و{drv_notif_rows} صفاً — الرجوع يعيد إلى عمله",
+                         a.body() == "notifications" and drv_notif_rows >= 2)
+                page.go_back()
+                time.sleep(0.8)
+                a.record("التوصيل", "رجوع الجرس (الصفحة)", f"عاد إلى {a.body()}", a.body() in ("driverOrders", "myJobs"))
+            else:
+                s = a.wait_sheet()
+                a.record("التوصيل", "الجرس", f"ورقة الإشعارات: {a.first_text('.mds-sheet .mds-sheet-body')}", s and s["label"] == "الإشعارات")
+                a.close_by_scrim("إغلاق")
             # S4 (خطة 1.8، والقرار 22): الشاشة الكاملة بعمق screen (K2.1)
             # — والحقل الحقيقي، والإغلاق الصادق زر X.
             a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر اسأل مايكرو")
@@ -2514,16 +2634,28 @@ def main():
             # D-01/D-02 من لوحة المالك: «قدّم كسائق» ثم «ابدأ التقديم».
             enter_role(page, "Zman Greens")
             a.tap('button[aria-label="القائمة"]', "زر القائمة (مالك — إلى التقديم)")
-            a.tap('.mds-side-panel .mds-object-row:has-text("قدّم كسائق")', "بند «قدّم كسائق» (D-01)")
-            time.sleep(0.9)
-            a.record("S-سائق", "D-01 قدّم كسائق", f"الشاشة {a.body()} · ما يلزم والزر",
-                     a.body() == "driverApply" and a.has("ابدأ التقديم"))
-            a.shot("driver-apply-intro")
-            a.tap('button:has-text("ابدأ التقديم")', "«ابدأ التقديم» (D-02)")
-            time.sleep(0.9)
-            a.record("S-سائق", "D-02 التقديم بثماني خطوات", f"الشاشة {a.body()} · رأس الخطوة وشريط التقدم",
-                     a.body() == "driverApplyForm" and a.has("الخطوة 1 من 8") and page.locator('[role="progressbar"]').count() == 1)
-            a.shot("driver-apply-form")
+            if a.panel_kind() == "new":
+                # القائمة الجديدة بلا صف «قدّم كسائق» في سطحها الأول
+                # (مدخله الجديد من عمق «مشاريعي وأعمالي» عند صاحبها —
+                # الثاني) — الرحلة تُقاس على بناء main حيث المدخل القائم.
+                a.record("S-سائق", "D-01 قدّم كسائق",
+                         "بلا صف «قدّم كسائق» في سطح القائمة الجديدة — مدخل الجولة الجديدة من عمق القائمة عند صاحبها، والرحلة تُفحص على بناء main",
+                         True, "مدخل الجولة الجديدة عند الثاني (probe_menu_roles)")
+                a.close_panel("إغلاق القائمة — لا مدخل تقديم في سطحها")
+                apply_flow = False
+            else:
+                a.tap('.mds-side-panel .mds-object-row:has-text("قدّم كسائق")', "بند «قدّم كسائق» (D-01)")
+                apply_flow = True
+            if apply_flow:
+                time.sleep(0.9)
+                a.record("S-سائق", "D-01 قدّم كسائق", f"الشاشة {a.body()} · ما يلزم والزر",
+                         a.body() == "driverApply" and a.has("ابدأ التقديم"))
+                a.shot("driver-apply-intro")
+                a.tap('button:has-text("ابدأ التقديم")', "«ابدأ التقديم» (D-02)")
+                time.sleep(0.9)
+                a.record("S-سائق", "D-02 التقديم بثماني خطوات", f"الشاشة {a.body()} · رأس الخطوة وشريط التقدم",
+                         a.body() == "driverApplyForm" and a.has("الخطوة 1 من 8") and page.locator('[role="progressbar"]').count() == 1)
+                a.shot("driver-apply-form")
 
         # ═══ المورد ═══════════════════════════════════════════════════════
         if only in (None, "supplier"):
@@ -3178,8 +3310,12 @@ def main():
             # ويعالجه — ومعه اعتراض 20770 (A-10) وتعديل الملف (A-04).
             a.tap('button[aria-label="القائمة"]', "زر القائمة (خروج المراجع)")
             a.wait_panel()
-            a.tap('.mds-side-panel .mds-object-row:has-text("سجّل الخروج")', "«سجّل الخروج» (البيانات تبقى)")
-            time.sleep(1.0)
+            # العقدان: القائمة الجديدة ورقة تأكيد والقائمة القائمة تنفيذ
+            # مباشر — كلاهما يعيد إلى شاشة الأدوار والبيانات تبقى.
+            signed = a.signout_from_panel()
+            a.record("S-مراجع", "«سجّل الخروج» من اللوحة (البيانات تبقى)",
+                     f"شاشة الأدوار فُتحت ({signed})",
+                     signed)
             page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
             open_sim_panel(a)
             for t_key in ("بلا اتصال", "إظهار شريط المطوّر"):
@@ -3304,8 +3440,10 @@ def main():
             # عودة إلى المراجع على البيانات نفسها.
             a.tap('button[aria-label="القائمة"]', "زر القائمة (خروج السائق)")
             a.wait_panel()
-            a.tap('.mds-side-panel .mds-object-row:has-text("سجّل الخروج")', "«سجّل الخروج» (البيانات تبقى)")
-            time.sleep(1.0)
+            signed = a.signout_from_panel()
+            a.record("S-مراجع", "«سجّل الخروج» من اللوحة (البيانات تبقى)",
+                     f"شاشة الأدوار فُتحت ({signed})",
+                     signed)
             page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
             page.locator('[data-sim-role-screen] .mds-object-row:has-text("مراجعة المنصة")').first.tap()
             page.wait_for_selector('[data-sim-screen-body="review"]', timeout=8000)
@@ -3536,7 +3674,10 @@ def main():
                 a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد الإنشاء)")
                 a.wait_panel()
                 time.sleep(0.4)
-                proj_ok = page.evaluate("(() => document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('مخبز الساحل') ?? false)()")
+                if a.panel_kind() == "new":
+                    proj_ok = page.evaluate("(() => document.querySelector('.sim-apanel')?.textContent.includes('مخبز الساحل') ?? false)()")
+                else:
+                    proj_ok = page.evaluate("(() => document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('مخبز الساحل') ?? false)()")
                 a.close_panel("إغلاق اللوحة بعد فحص الرأس")
             a.record("G-01/V-04", "دخل واجهة المالك باسم مشروعه",
                      f"الشاشة {a.body()} والمشروع «مخبز الساحل» في رأس اللوحة ({proj_ok})",
