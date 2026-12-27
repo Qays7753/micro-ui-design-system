@@ -131,7 +131,10 @@ def run_engine(pw, engine, has_start_flow):
     tap_role(page, "بلا حساب")
     settle(page, 900)
     st = app_state(page)
-    ok = not st["sheet"] and st["body"] in ("marketNext-home", None) and st["screen"] in ("market", "guestMarket")
+    # رئيسية سوق الزائر سليمة: الشاشة سوقه وبلا أي قسم/نتائج/فلاتر
+    # مفتوحة (عيب البند 228: بلاطة قسم كانت تُفتح) ولا ورقة.
+    deep = ("section" in (st["body"] or "")) or ("listing" in (st["body"] or "")) or ("results" in (st["body"] or "")) or ("filters" in (st["body"] or ""))
+    ok = not st["sheet"] and not deep and st["screen"] in ("market", "guestMarket")
     check("الزائر: دخول من الأدوار ← رئيسية سوقه", f"screen={st['screen']} · body={st['body']} · sheet={st['sheet']}",
           ok, "النقرة المصنّعة كانت تفتح بلاطة قسم/بطاقة عرض هنا")
 
