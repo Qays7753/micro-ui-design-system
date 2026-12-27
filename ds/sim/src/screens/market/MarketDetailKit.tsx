@@ -21,6 +21,7 @@
  * لا مدخل مستخدم والمفتاح مطفأ معه على main).
  */
 import {
+  ArrowBackIcon,
   BackIcon,
   ClockIcon,
   ContactBar,
@@ -133,7 +134,9 @@ export function MarketDetailKit() {
       <div className="sim-screen sim-screen--sub" data-sim-screen-body="marketListing-kit">
         <header className="kit-tb">
           <KitPress className="kit-b" sr={KIT.back} fire={() => dispatch({ type: 'ui/back' })}>
-            <span className="kit-ib"><BackIcon size={22} /></span>
+            {/* S12: سهم الرجوع الممتلئ (ArrowBackIcon — مسار النموذج
+                ‏M221.66 نفسه)، لا الشرطة ‏› (رصد المنسق 27/12). */}
+            <span className="kit-ib"><ArrowBackIcon size={22} /></span>
           </KitPress>
           <h1 className="kit-title">{KIT.title}</h1>
         </header>
@@ -190,7 +193,8 @@ export function MarketDetailKit() {
       {/* الشريط 56 (S12): رجوع، الاسم 17/500، «⋯»، اسأل. */}
       <header className="kit-tb">
         <KitPress className="kit-b" sr={KIT.back} fire={back}>
-          <span className="kit-ib"><BackIcon size={22} /></span>
+          {/* S12: سهم الرجوع الممتلئ كالنموذج (رصد المنسق 27/12) — لا ‏›. */}
+          <span className="kit-ib"><ArrowBackIcon size={22} /></span>
         </KitPress>
         <h1 className="kit-title">{KIT.title}</h1>
         {/* «⋯» يفتح ورقة خيارات النموذج (المشاركة والإبلاغ) على الإعلان
