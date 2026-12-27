@@ -84,7 +84,10 @@
   padding-block: var(--mds-space-12);
   margin-block: calc(-1 * var(--mds-space-12) + var(--mds-space-8)) calc(-1 * var(--mds-space-12));
   padding-inline: 0;
-  font: inherit;
+  /* النموذج (.lnk height:48): لمس الرابط 48 كاملاً — الحشوة وحدها 44. */
+  min-block-size: var(--mds-size-touch-min);
+  /* ف21/النموذج (.lnk): label-strong 14/600 — بلا اختزال الخط
+     الشامل (كان يلغي صنف النوع كله فسقط الرابط إلى جسم 16/400). */
   cursor: pointer;
   color: var(--mds-color-brand-text);
   text-decoration: none;

@@ -34,11 +34,13 @@ describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
     // The words: type.title-screen (one line on 360 — the app's words).
     expect(welcome?.querySelector('.mds-ask-panel-welcome-text.mds-type-title-screen')?.textContent)
       .toBe('كيف أساعدك اليوم؟');
-    // The CSS contract: the raise, the landing (MICRO-R6: MicroLogo
+    // The CSS contract: the raise (the model's own .em: an 8vh area
+    // padding around the centered cluster — half of it, 4vh, carries
+    // the raise at every height), the landing (MICRO-R6: MicroLogo
     // itself — the assemble retired with its motion), the question
     // after the start motion's own end, and the suggestions' slide.
     const panelCss = css('AskPanel.css');
-    expect(panelCss).toContain('translate: 0 calc(-1 * var(--mds-space-24))');
+    expect(panelCss).toContain('translate: 0 calc(-1 * 4vh + var(--mds-space-8))');
     expect(panelCss).not.toContain('@keyframes mds-ask-landing-assemble');
     expect(panelCss).toMatch(
       /mds-ask-landing-question[\s\S]*?--mds-motion-brand-logo-start-back-at-ms[\s\S]*?--mds-motion-brand-logo-start-back-ms/,

@@ -351,21 +351,27 @@ export function AskDraftCard({
           <button type="button" className="mds-ask-draft-receipt-body" onClick={() => { lastFire.current = Date.now(); onPress?.(); }}>
             <ReceiptMark state={state} />
             <span className="mds-ask-draft-receipt-words">
-              <span className="mds-ask-draft-receipt-title mds-type-body-strong">{title}</span>
-              {value !== undefined ? (
-                typeof value === 'number' ? (
-                  /* §2.6 (القرار 85): الإيصال يأخذ لونه — والمطفأة الرمادية
-                   * للإيصالات الميتة وحدها (أُلغي/تراجعت/قديم — §5.3). */
-                  <Money
-                    value={value}
-                    size="md"
-                    direction={direction}
-                    muted={state === 'cancelled' || state === 'undone' || state === 'expired'}
-                  />
-                ) : (
-                  <span className="mds-ask-draft-receipt-value mds-type-body-strong">{value}</span>
-                )
-              ) : null}
+              {/* §5.4/النموذج (.rc b): «العنوان والمبلغ type.body-strong»
+               * على سطر واحد (72 حده الأدنى) — والسطر الثاني للسياق
+               * وحده («حُفظ · درج الكاش»). المبلغ الطويل يلتف تحت
+               * العنوان فلا يقص (ك13). */}
+              <span className="mds-ask-draft-receipt-line">
+                <span className="mds-ask-draft-receipt-title mds-type-body-strong">{title}</span>
+                {value !== undefined ? (
+                  typeof value === 'number' ? (
+                    /* §2.6 (القرار 85): الإيصال يأخذ لونه — والمطفأة الرمادية
+                     * للإيصالات الميتة وحدها (أُلغي/تراجعت/قديم — §5.3). */
+                    <Money
+                      value={value}
+                      size="md"
+                      direction={direction}
+                      muted={state === 'cancelled' || state === 'undone' || state === 'expired'}
+                    />
+                  ) : (
+                    <span className="mds-ask-draft-receipt-value mds-type-body-strong">{value}</span>
+                  )
+                ) : null}
+              </span>
               <span className="mds-ask-draft-receipt-note mds-type-caption">{receiptLine}</span>
             </span>
           </button>
