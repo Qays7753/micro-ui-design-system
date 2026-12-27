@@ -60,6 +60,19 @@
  * خارجة أصلاً وبلا صفة enter-* (idle) فلا حركة دخول ولا نسخة قديمة
  * فوق الجديدة؛ القراءة من prefers-reduced-motion مباشرة (يرى محاكاة
  * إعداد الهاتف من reducedSim لأنها تعيد توجيه الاستعلام نفسه).
+ *
+ * البند 228 (نمط #34 عند دخول التطبيق — 27/12/2026): دخول التطبيق من
+ * شاشة الأدوار أو من رحلة الدخول (بطاقات J07 بclick وشريطها السفلي
+ * وسائر نهاياتها بusePress تفجّر عند touchend) لا يمر بنافذة انتقال
+ * — الهيكل كله يُركّب حديثاً فلا طبقة خارجة، والدرع — المسلّح في
+ * نافذة الانتقال وحدها — معطّل، فتسقط النقرة المصنّعة للّمسة نفسها
+ * (هبوطها كان على شاشة الأدوار/الرحلة قبل تركيب المضيف فلا زوج له
+ * في الدرع) على بلاطة في الشاشة الأولى فتفتحها (مقيساً على ويبكِت —
+ * DIAGNOSIS 228). التسليح لنافذة الدخول كذلك: أول تركيب للمضيف هو
+ * لحظة الدخول نفسها (الهيكل لا يُركّب إلا بعده)، فيفعّل الدرع نافذة
+ * استقرارٍ ثم يطفئه. المس الحقيقي لا يُمس: لمسة تلي الدخول يهبط
+ * عنصرها في المضيف فيمرّ زوجها سليماً — والنقرة الخالصة (jsdom بلا
+ * هبوط حي) لا يسلّح الدرعُ لها حكماً كما في Sheet (#17).
  */
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
@@ -147,9 +160,24 @@ export function ScreenPresence({
   const reduced = usePrefersReducedMotion();
   const hostElRef = useRef<HTMLDivElement | null>(null);
   const leavingElRef = useRef<HTMLDivElement | null>(null);
+  // البند 228: نافذة استقرار الدخول — أول تركيب للمضيف (دخول التطبيق
+  // من شاشة الأدوار أو من J07) يسلّم الدرع ثم يطفئه بعد النافذة. بيئة
+  // بلا حركات (jsdom) لا سلسلة مصنّعة فيها أصلاً فنافذتها صفر.
+  const [entrySettle, setEntrySettle] = useState(true);
+  useEffect(() => {
+    const ms = animated() ? MOTION.screen.forward * labScale + 80 : 0;
+    const t = window.setTimeout(() => setEntrySettle(false), ms);
+    return () => window.clearTimeout(t);
+    // نافذة الدخول تقاس مرة عند التركيب الأول وحده — لا تعاد بكل رسم
+    // (labScale لحظة الدخول، والهيكل لا يعيد دخولاً بلا role/enter جديد).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // مضيف الطبقات: الدرع (مرجع المكتبة الثابت) وموضع الالتقاط معاً —
   // callback ثابت (مرجع الدرع نفسه ثابت) فلا فك/تركيب مع كل رسم.
-  const shieldRef = useGhostClickShield(Boolean(leaving));
+  // النافذة: نافذة الخروج (leaving) أو نافذة الدخول (entrySettle —
+  // البند 228): كلاهما «حتى تستقر»، والمستمعان يعاد ربطهما عند تغيّر
+  // القيمة المنطقية وحدها فلا انفصال بين النافذتين المتتاليتين.
+  const shieldRef = useGhostClickShield(Boolean(leaving) || entrySettle);
   const setHostRef = useCallback(
     (el: HTMLDivElement | null) => {
       hostElRef.current = el;

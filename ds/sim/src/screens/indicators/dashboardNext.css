@@ -155,10 +155,15 @@
   border-block-start: 2px solid var(--mds-color-on-anchor-secondary);
   opacity: .6;
 }
-/* الصفان: دخل وخرج — فاصل علوي 1px/14% وشطر بحد بادئ. */
+/* الصفان: دخل وخرج — فاصل علوي 1px/14% وشطر بحد بادئ.
+   عيب المالك 27/12 (شارة «خرج» مقصوصة): القيمة بشارتها nowrap كانت
+   تدفع عمودي الشطر (1fr) إلى عرض محتواها الأدنى فتجاوزان الشطر
+   حافة البطاقة (البطاقة مقصوصة overflow:hidden فتُبتر الشارة) —
+   minmax(0,1fr) يثبّت الشطرين على عرضهما الصادق، ثم يقيس
+   HeroValueRow الصف فيقلّص أو يلف. */
 .sim-dash-hero-two {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin: 0 calc(-1 * var(--mds-space-16));
   border-block-start: 1px solid rgba(255, 255, 255, .14);
 }
@@ -182,6 +187,15 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+}
+/* عيب المالك 27/12 (شارة «خرج» مقصوصة عند حافة البطاقة): إن لم تسع
+   الشارة مع القيمة في عمودها التفتت سطراً ثانياً تحت القيمة من بداية
+   السطر — بلا قصّ ولا تداخل (HeroValueRow يقيس ويقرر). */
+.sim-dash-hero-value-row--wrap {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: var(--mds-space-4);
+  row-gap: 2px;
 }
 
 /* ── «يحتاجك» (at): صفوف بنقطة 8 وأيقونة انتقال، أولها بلا فاصل. ── */

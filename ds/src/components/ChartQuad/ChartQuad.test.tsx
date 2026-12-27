@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ChartQuad } from './ChartQuad';
+import { ChartQuad, quadTextCramped } from './ChartQuad';
 import type { ChartQuadProps } from './ChartQuad.types';
 
 const cell = (id: string, value: number | null) => ({ id, name: id, value, text: String(value), unit: 'د', color: 'red' });
@@ -31,5 +31,24 @@ describe('ChartQuad', () => {
     const grid = (c: HTMLElement) => c.querySelector('ul')?.outerHTML;
     expect(grid(one)).toBe(grid(two));
     expect(one.textContent).not.toMatch(/\d/);
+  });
+  it('عيب المالك 27/12: لا طبقة هالة أصلاً — نسخة نص واحدة لكل خلية بلا ظل', () => {
+    // كانت طبقة mds-chart-quad-halo المكررة ترسم النص بلون الورق
+    // وتحيطه text-shadow فتظهر «هالة بيضاء» فوق الخلايا الملونة.
+    // أُلغيت: نسخة نص واحدة لكل خلية، والعمود يقف قبل النص.
+    const { container } = render(<ChartQuad {...make([1472, 210, 43, 45])} />);
+    expect(container.querySelectorAll('.mds-chart-quad-halo')).toHaveLength(0);
+    expect(container.querySelectorAll('.mds-chart-quad-cell .mds-chart-quad-text')).toHaveLength(4);
+  });
+  it('قرار القائمة (رقم لا يتسع): لا يبقى للعمود أثر مرئي — عُشر الخلية', () => {
+    // خلية 146: حصة نص 82 تجعل العمود 60 (عُشرها 14.6) — شبكة.
+    expect(quadTextCramped(146, 82, 4)).toBe(false);
+    // مبلغ السبع خانات: حصة النص 110 لا تترك للعمود إلا 12 < 14.6 — قائمة.
+    expect(quadTextCramped(146, 110, 4)).toBe(false); // 360: يبقى 32 ≥ 14.6
+    expect(quadTextCramped(126, 110, 4)).toBe(true); // 320: يبقى 12 < 12.6
+    // حصة النص تلتهم الخلية كلها — قائمة قطعاً.
+    expect(quadTextCramped(126, 126, 4)).toBe(true);
+    // jsdom (لا قياس): صفرا العرض والارتفاع ليسا ضيقاً.
+    expect(quadTextCramped(0, 0, 4)).toBe(false);
   });
 });
