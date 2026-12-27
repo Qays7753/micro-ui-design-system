@@ -860,7 +860,7 @@ export function moneyText(fils: number): string {
  *  «عرض عمر الزعبي لتوصيل طلب 1175»، وبلا ربط بطلب: «عرض عمر الزعبي»،
  *  وبلا سائق: «عرض توصيلة». الرمز بقي يُرى لأن الجملة كانت تلاحق معرف
  *  السجل (ref) وهو رمز الداخل لا ما يقرؤه المستخدم. */
-export function quoteSentence(d: Delivery | undefined): string {
+export function quoteSentence(d: Delivery | null | undefined): string {
   if (!d) return 'عرض توصيلة';
   const who = d.driver ?? 'السائق';
   return d.linkedOrderId ? `عرض ${who} لتوصيل طلب ${d.linkedOrderId}` : `عرض ${who}`;
