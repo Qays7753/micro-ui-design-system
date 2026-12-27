@@ -26,7 +26,7 @@
  *   قاعدة react-hooks/set-state-in-effect نفسها في QuickActions).
  */
 import { useCallback } from 'react';
-import { AskButton, BackIcon, GuestShell, SegmentedControl } from '@micro/ds';
+import { ArrowBackIcon, AskButton, GuestShell, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
@@ -64,7 +64,9 @@ export function MarketNextTopBar({ title, onBack }: { title: string; onBack: () 
   return (
     <header className="sim-next-topbar">
       <button type="button" className="sim-next-topbar__back" aria-label="رجوع" onClick={onBack}>
-        <BackIcon size={22} />
+        {/* سهم رجوع النموذج الممتلئ (S12/S13: ArrowBackIcon) لا ‏›
+            (رصد المنسق 27/12 — شرطة ContextBarShell عند الأول تبقى له). */}
+        <ArrowBackIcon size={22} />
       </button>
       <h1 className="sim-next-topbar__title">{title}</h1>
       {role !== 'guest' ? <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} /> : null}

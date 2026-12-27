@@ -20,7 +20,9 @@ import {
   GoogleSignInSlot,
   InlineBanner,
   Radio,
+  ReportIcon,
   SearchField,
+  ShareIcon,
   Sheet,
   StatusBadge,
   ReportSheet,
@@ -847,7 +849,10 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
   const targetId = id && id.includes(':') ? id.slice('market-more:'.length) : state.ui.openListing;
   const reported = targetId ? state.market.reported.includes(targetId) : false;
   const listing = targetId ? state.market.listings.find((l) => l.id === targetId) : undefined;
-  const mine = state.role === 'supplier' && listing?.supplierId === 'aseel';
+  /* شرط «إعلانك» نفسه في كل السوق (البطاقات والتفاصيل بعد رصد
+   * المنسق 27/12): supplierId==='aseel' لكل داخل بغير حساب الزائر —
+   * فأفعال صاحب الإعلان (أوقف/احذف) لكل صاحب إعلان، لا للمورد وحده. */
+  const mine = listing?.supplierId === 'aseel' && !(state.role === 'guest' && !state.buyer);
   const mineMeta = listing ? LISTING_STATUS_META[listing.status] : undefined;
   return (
     <Sheet label={MK.more.options} onDismiss={onDismiss}>
@@ -855,10 +860,13 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
         {/* الجرد: صفوف ورقة ⋮ صارت ObjectRow (صفوف قائمة الإجراءات —
             23.4/23.24(7)) — والتراجع: leading={false} (56 بلا علامة)
             وحافة عنوان الورقة (الحاوية السالبة تحتضن الصفوف وحدها
-            فبقاء ملاحظة «مُبلّغ» على حافة الجسم لا يتزحزح). */}
+            فبقاء ملاحظة «مُبلّغ» على حافة الجسم لا يتزحزح).
+            الأيقونتان (رصد المنسق 27/12): المواصفة 2.3.2 تعطي لكل صف
+            أيقونته — ‏share = ShareNetwork (ShareIcon) وreport = Flag
+            ‏(ReportIcon)، Regular 24. */}
         <div className="sim-sheet-object-rows">
           <ObjectRow
-            leading={false}
+            leading={<ShareIcon size={24} />}
             label={MK.more.share}
             onPress={() => { onDismiss(); window.alert(shareTextOf(targetId, state.market.listings)); }}
           />
@@ -881,7 +889,7 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
           ) : null}
           {reported ? null : (
             <ObjectRow
-              leading={false}
+              leading={<ReportIcon size={24} />}
               label={MK.report.title}
               onPress={() => { dispatch({ type: 'ui/openSheet', id: `market-report:${targetId}` }); }}
             />
