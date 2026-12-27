@@ -29,7 +29,6 @@ import {
   DriverCard,
   DriverIcon,
   EntityMark,
-  FilterChips,
   InlineBanner,
   ObjectRow,
   PlusIcon,
@@ -48,6 +47,7 @@ import { arabicCount } from '../../lib/arabicCount';
 import { time12 } from '../../format';
 import type { BookingDriver } from '../../data/bookings';
 import {
+  DirectoryFilters,
   driverPhoto,
   liveDriver,
   needsDecisionRows,
@@ -56,23 +56,10 @@ import {
   upcomingDays,
   agendaDayLabel,
   BookingRowView,
-  driversMatchesWord,
 } from '../../delivery/parts';
 import { useDecisionToast } from '../../delivery/decisionToast';
 import { draftFromBooking, draftFromOrder } from '../../delivery/drafts';
 import type { DeliveryFilters, DeliveryUiState } from '../../delivery/types';
-import { GOVERNORATES, WEEK_DAYS, VEHICLE_TYPES } from '../../delivery/types';
-
-/** فلاتر نشطة (المطبقة) — لعدّ «امسح الكل» (فلترين فأكثر). */
-function activeFilters(f: DeliveryFilters): string[] {
-  const out: string[] = [];
-  if (f.from) out.push('from');
-  if (f.to) out.push('to');
-  if (f.day) out.push('day');
-  if (f.vehicle) out.push('vehicle');
-  if (f.favoritesOnly) out.push('favorites');
-  return out;
-}
 
 /** هل يطابق السائق فلتر المحافظة (القواعد — 3.1): محافظته أو خطوطه —
  *  يشاركه O-02 في عدّ النتيجة الحية داخل الورقة. */
@@ -156,77 +143,6 @@ function DriversDirectory() {
   const directory = directoryDrivers([...state.bookingDrivers]);
   const matched = directory.filter((d) => driverMatchesFilters(d, filters));
   const hasRouteOrDay = Boolean(filters.from || filters.to || filters.day);
-  const active = activeFilters(filters);
-
-  /* ب1/ب5/ب6 (الملحق ب): أربع خلايا ثابتة — قيمة كل خلية قيمةُ خيارها
-     المختار (عقد FilterChips cells: الخيار يكتب قيمته في مصفوفة
-     القيم، ومفتاح الخلية الثابت عند الفراغ) والمسح من أول خيار
-     («أي…») في القائمة. القوائم: المحافظات 13 خياراً ومحافظة المشروع
-     ثانية بشرح «محافظة مشروعك»، واليوم 8 خيارات مفردة، والسيارة 7
-     بخيار يحمل «ما تحمله». */
-  const projectGov = 'عمّان';
-  const govMenuOptions = (prefix: string) =>
-    GOVERNORATES.flatMap((g) =>
-      g === projectGov
-        ? [{ value: `${prefix}:عمّان`, label: g, caption: 'محافظة مشروعك' }]
-        : [{ value: `${prefix}:${g}`, label: g }],
-    );
-  const dayMenuOptions = WEEK_DAYS.map((d, i) => ({
-    value: `day:${d}`,
-    label: d,
-    ...(i === 0 ? { caption: 'غداً' } : {}),
-    ...(i === 6 ? { caption: 'اليوم' } : {}),
-  }));
-  const carMenuOptions = VEHICLE_TYPES.map((v) => ({
-    value: `car:${v.kind}`,
-    label: v.kind,
-    caption: v.carries,
-  }));
-
-  const cells = [
-    {
-      value: filters.from ? `from:${filters.from}` : 'from',
-      label: 'من',
-      selectedLabel: filters.from || undefined,
-      menu: { clearLabel: 'أي محافظة', options: govMenuOptions('from') },
-    },
-    {
-      value: filters.to ? `to:${filters.to}` : 'to',
-      label: 'إلى',
-      selectedLabel: filters.to || undefined,
-      menu: { clearLabel: 'أي محافظة', options: govMenuOptions('to') },
-    },
-    {
-      value: filters.day ? `day:${filters.day}` : 'day',
-      label: 'اليوم',
-      selectedLabel: filters.day || undefined,
-      menu: { clearLabel: 'أي يوم', options: dayMenuOptions },
-    },
-    {
-      value: filters.vehicle ? `car:${filters.vehicle}` : 'car',
-      label: 'السيارة',
-      selectedLabel: filters.vehicle || undefined,
-      menu: { clearLabel: 'أي نوع', options: carMenuOptions },
-    },
-  ];
-
-  const appliedValues = [
-    filters.from ? `from:${filters.from}` : null,
-    filters.to ? `to:${filters.to}` : null,
-    filters.day ? `day:${filters.day}` : null,
-    filters.vehicle ? `car:${filters.vehicle}` : null,
-  ].filter((x): x is string => x !== null);
-
-  const onCellsChange = (next: string[]) => {
-    const patch: Partial<DeliveryFilters> = { from: '', to: '', day: '', vehicle: '' };
-    for (const item of next) {
-      if (item.startsWith('from:')) patch.from = item.slice('from:'.length);
-      else if (item.startsWith('to:')) patch.to = item.slice('to:'.length);
-      else if (item.startsWith('day:')) patch.day = item.slice('day:'.length);
-      else if (item.startsWith('car:')) patch.vehicle = item.slice('car:'.length);
-    }
-    dispatch({ type: 'delivery/filters', patch });
-  };
 
   // التجميع بعناوين الخطوط مع فلتر طريق أو يوم (البند 6).
   const groups: Array<{ title: string | null; drivers: BookingDriver[] }> = (() => {
@@ -249,8 +165,6 @@ function DriversDirectory() {
       .filter((g): g is { title: string; drivers: BookingDriver[] } => g !== null && g.drivers.length > 0);
   })();
 
-  const noDriversAtAll = directory.length === 0;
-
   return (
     <>
       {/* وضع الاختيار: لافتة سياق تسمي من أجله، وإلغاؤه بنقرة. */}
@@ -258,44 +172,14 @@ function DriversDirectory() {
       {suspended ? (
         <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
-      {/* ب1 (1أ): صف الخلايا وحده — يلتصق تحت الشريط عند التمرير كما
-          اليوم (P8 البند 1). كل خلية تفتح قائمتها وحدها (الفحص 46). */}
-      <div className="sim-delivery-cells">
-        <FilterChips
-          leading={[]}
-          layout="cells"
-          cells={cells}
-          value={appliedValues}
-          onChange={onCellsChange}
-          label="فلاتر الدليل"
-          allLabel="الكل"
-        />
-      </div>
-      {/* سطر النتيجة (ب1): «{N} سائقاً · امسح الكل» (فلترين فأكثر) —
-          صيغة العدد الموحدة للدليلين (سائق واحد/سائقان/N سائقين)،
-          و«المفضلون» رقاقة تبديل في نهايته (التشغيل والإطفاء ليس خلية)،
-          والعدد منطقة حية مهذّبة (1ج). */}
-      <div className="sim-result-line" role="status" aria-live="polite">
-        <p className="sim-result-line__count">
-          {noDriversAtAll ? 'لا سائقون' : driversMatchesWord(matched.length)}
-        </p>
-        {active.length >= 2 ? (
-          <Button variant="text" size="sm" onPress={() => dispatch({ type: 'delivery/filtersClear' })}>
-            امسح الكل
-          </Button>
-        ) : null}
-        {/* 1ج (الجزء 3، بند 2): رقاقة «المفضلون» من المكتبة — رقاقة
-            تبديل واحدة (on/off بعلامة Check، القلب في نصها)؛ الصنف
-            الخام sim-fav-toggle حُذف. */}
-        <FilterChips
-          label="المفضلون"
-          leading={[{ value: 'favorites', label: '♡ المفضلون' }]}
-          value={filters.favoritesOnly ? ['favorites'] : []}
-          onChange={(values) =>
-            dispatch({ type: 'delivery/filters', patch: { favoritesOnly: values.includes('favorites') } })
-          }
-        />
-      </div>
+      {/* ب1 (1أ): صف الخلايا وسطر النتيجة — المكوّن المشترك للدليلين
+          (delivery/parts.tsx) حرفياً كما نموذج 13-market ‏S07–S11. */}
+      <DirectoryFilters
+        filters={filters}
+        onPatch={(patch) => dispatch({ type: 'delivery/filters', patch })}
+        onClear={() => dispatch({ type: 'delivery/filtersClear' })}
+        count={matched.length}
+      />
 
       {matched.length === 0 ? (
         <EmptyFilters />
@@ -376,7 +260,9 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
           ? { isNew: true }
           : { value: String(d.rating.value.toFixed(1)), count: d.rating.count }
       }
-      meta={`${d.vehicle.kind} · ${d.home.area} · ${'isNew' in d.rating ? 'سائق جديد' : `${d.rating.deliveries} توصيلة`}`}
+      /* S07: «بكب · 47 توصيلة» — الصنف والعدد فقط (الاسم الكامل
+         للصنف كما MICRO-CARS-1.0). */
+      meta={`${d.vehicle.kind} · ${'isNew' in d.rating ? 'سائق جديد' : `${d.rating.deliveries} توصيلة`}`}
       routeHint={
         dayFilter
           ? (() => {

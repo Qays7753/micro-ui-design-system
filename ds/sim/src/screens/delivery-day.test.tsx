@@ -52,9 +52,10 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.getByRole('button', { name: 'اليوم، الكل' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'السيارة، الكل' })).toBeTruthy();
     // القرار 76: ثمانية مستقبِلين (الموقوف أحمد والجديد مهند خارج الدليل).
-    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
-    // 1ج (الجزء 3): «المفضلون» رقاقة مكتبة (FilterChips) — القلب في نصها
-    expect(screen.getByRole('button', { name: '♡ المفضلون' })).toBeTruthy();
+    expect(screen.getByText('8 سائقين')).toBeTruthy();
+    // §2.4 + نموذج .tg: حبة «المفضلون» — قلب المكتبة 16 مع الكلمة
+    // (لا حرف مكان الأيقونة) — زر تبديل aria-pressed.
+    expect(screen.getByRole('button', { name: 'المفضلون' })).toBeTruthy();
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('سائد الحوراني')).toBeTruthy();
     expect(screen.getByText('خالد الشوابكة')).toBeTruthy();
@@ -287,7 +288,7 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
 });
 
 describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة)', () => {
-  test('كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 7، والاختيار يغلق ويحدّث فوراً، وامسح الكل عند فلترين', async () => {
+  test('كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 8 (MICRO-CARS-1.0)، والاختيار يغلق ويحدّث فوراً، وامسح الكل إن وُجد فلتر', async () => {
     await ownerDelivery();
     await press(screen.getByRole('button', { name: 'دليل السائقين' }));
     // خلية «من»: قائمة منسدلة من 13 خياراً (أي محافظة + 12)، ومحافظة
@@ -308,19 +309,22 @@ describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/�
     expect(screen.getByRole('option', { name: /السبت/ })).toBeTruthy();
     await press(screen.getByRole('option', { name: /السبت/ }));
     expect(screen.getByRole('button', { name: 'اليوم، السبت' })).toBeTruthy();
-    // فلتران فأكثر → «امسح الكل» في سطر النتيجة.
+    // §2.4: «امسح الكل» إن وُجد فلتر — وقد وُجد (عمّان وحدها تكفي).
     expect(screen.getByRole('button', { name: 'امسح الكل' })).toBeTruthy();
-    // خلية «السيارة»: 7 خيارات و«ما تحمله» شرحاً؛ مع عمّان+السبت لا يطابق
-    // السيارةَ الصغيرةَ أحد (سامي الوحيد بها من مادبا يوم الأحد) — العدد صادق.
+    // خلية «السيارة»: 8 خيارات (أي سيارة + سبعة أصناف MICRO-CARS-1.0
+    // بأسمائها وشرحها حرفياً)، والخلية تعرض الاسم القصير («صالون») —
+    // مع عمّان+السبت لا يطابق سيارةَ الصالونَ أحد (سامي الوحيد بها من
+    // مادبا يوم الأحد) — العدد صادق.
     await press(screen.getByRole('button', { name: 'السيارة، الكل' }));
-    expect(screen.getAllByRole('option').length).toBe(7);
-    expect(screen.getByRole('option', { name: /طرود صغيرة حتى نحو 80 كغ/ })).toBeTruthy();
-    await press(screen.getByRole('option', { name: /سيارة صغيرة/ }));
+    expect(screen.getAllByRole('option').length).toBe(8);
+    expect(screen.getByRole('option', { name: /كراتين قليلة في صندوق السيارة/ })).toBeTruthy();
+    await press(screen.getByRole('option', { name: /سيارة صالون/ }));
+    expect(screen.getByRole('button', { name: 'السيارة، سيارة صالون' }).textContent).toContain('صالون');
     expect(screen.getByText('لا يوجد سائقون بهذه الفلاتر.')).toBeTruthy();
     // «امسح الكل» يعيد الدليل كاملاً (ثمانية مستقبِلين).
     await press(screen.getByRole('button', { name: 'امسح الكل' }));
     expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
-    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
+    expect(screen.getByText('8 سائقين')).toBeTruthy();
     // والمسح من أول خيار في القائمة («أي…») بلا ✕ في الخلية (1أ):
     // أعد اختيار السبت ثم امسحه من أول خيار في قائمته.
     await press(screen.getByRole('button', { name: 'اليوم، الكل' }));
@@ -334,15 +338,15 @@ describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/�
   test('«المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين', async () => {
     await ownerDelivery();
     await press(screen.getByRole('button', { name: 'دليل السائقين' }));
-    const fav = screen.getByRole('button', { name: '♡ المفضلون' });
+    const fav = screen.getByRole('button', { name: 'المفضلون' });
     expect(fav.getAttribute('aria-pressed')).toBe('false');
     await press(fav);
     expect(fav.getAttribute('aria-pressed')).toBe('true');
     // عمر مفضل افتراضياً (البذرة) — الدليل يقصّ إليه.
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(1);
-    expect(screen.getByText('سائق واحد يطابق')).toBeTruthy();
+    expect(screen.getByText('سائق واحد')).toBeTruthy();
     await press(fav);
-    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
+    expect(screen.getByText('8 سائقين')).toBeTruthy();
   });
 });
 
