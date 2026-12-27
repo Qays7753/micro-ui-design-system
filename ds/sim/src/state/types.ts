@@ -860,7 +860,8 @@ export type SimAction =
   | { type: 'market/report'; id: string; reason: string; details?: string }
   | { type: 'market/reached'; id: string; yes: boolean; reason?: string }
   | { type: 'market/contact'; id: string; at?: number }
-  | { type: 'market/reachedAsk'; id: string };
+  | { type: 'market/reachedAsk'; id: string }
+  | { type: 'market/nextFlow'; views: NextFlowView[]; forward: boolean };
 
 /* ── S-سوق (مواصفة السوق): شريحة الحالة ── */
 
@@ -980,4 +981,19 @@ export interface MarketState {
   reachedAsked: string[];
   /** M-15: إعلان السؤال المفتوح (عنوانه في الورقة). */
   reachedFor: string | null;
+  /** سلسلة جولة السوق 2.0 (الرئيسية أصلها) — في المخزن لا في حاوية
+   *  الجولة: فتح تفاصيل الإعلان شاشة ui حقيقية يفكك الحاوية، فلو
+   *  بقيت السلسلة فيها لضاع الرجوع إلى القسم/النتائج نفسه بموضعه
+   *  (عيب رصد المنسق: التمرير 200 صار 0). المخزن يبقيها عبر
+   *  الجولة، وكل شاشة تعيد موضعها بمفتاحها (ت9). */
+  nextFlow: { views: NextFlowView[]; forward: boolean };
 }
+
+/** شاشات جولة السوق 2.0 المدرجة (النسخة المخزنة من MarketNextView —
+ *  عقد واحد في types.ts يستورده الحاوية ويصدّره للتوافق). */
+export type NextFlowView =
+  | { name: 'home' }
+  | { name: 'allSections' }
+  | { name: 'section'; categoryId: string }
+  | { name: 'results'; scope: 'latest' | 'search' }
+  | { name: 'filters'; from: 'section' | 'results' };

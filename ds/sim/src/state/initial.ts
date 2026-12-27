@@ -201,6 +201,8 @@ export function initialMarket(): MarketState {
     contactedAt: {},
     reachedAsked: [],
     reachedFor: null,
+    /* جولة السوق 2.0: الرئيسية أصل السلسلة، ودخولها أمامي (ت9). */
+    nextFlow: { views: [{ name: 'home' }], forward: true },
   };
 }
 
