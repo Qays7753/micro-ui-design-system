@@ -727,7 +727,9 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
         : undefined;
   return (
     <ObjectRow
-      leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
+      /* 13.37: علامة لكل صف (صورة السائق أو حرفه) — لا صفوف بأيقونة
+       * مع بلا أيقونة في السطح نفسه. */
+      leading={<EntityMark src={driver ? driverPhoto(driver) ?? undefined : undefined} value={name} />}
       label={row.sentence}
       caption={row.under ?? undefined}
       trailing={trailing}
