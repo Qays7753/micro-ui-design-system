@@ -61,6 +61,7 @@ import {
 import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
+import { useStartFlowBack } from '../../motion/startFlowBack';
 import { AccountPanel } from '../panel/AccountPanel';
 import microLogo from './art/micro-logo.svg';
 import tileAsk from './art/tile-ask.svg?raw';
@@ -296,6 +297,9 @@ export function StartFlow({
   ) => void;
 }) {
   const [screen, setScreen] = useState<StartScreenId>(startScreen);
+  /* ت6 (سطر الربط وحده): رجوع النظام في الرحلة — الخطاف في
+     motion/startFlowBack.ts (صاحب مدخلات التاريخ مكان السلسلة المحلية). */
+  useStartFlowBack(screen, setScreen);
 
   /* قرار المالك 27/12 — حركة الشعار «أول مرة» (القرار 93):
      open-first من المكتبة كما هي بلا حركة جديدة، وهدفها رمز

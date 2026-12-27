@@ -27,7 +27,11 @@ import { PhotoCropScreen } from './screens/help/PhotoCropScreen';
 import { InstallSheet } from './screens/help/InstallSheet';
 
 /** مدخل قياس شاشات المساعدة والقص: دخول المالك ثم انتقال forward
- *  حقيقي كي يعقد الشريط زر رجوعه (prevScreen مضبوط) كما في الاستعمال. */
+ *  حقيقي كي يعقد الشريط زر رجوعه (prevScreen مضبوط) كما في الاستعمال.
+ *  وت6 (أمر المنسق 27/12 الجزء 1): الدخول والانتقال في التزام واحد
+ *  يسبق تركيب جسر الشجرة الرئيسية — الجسر يدفع مدخل الشاشة عند
+ *  تركيبه المتأخر (historyBridge: التركيب المتأخر) فرجوع النظام
+ *  يعود خطوة إلى «اليوم» ولا يغادر المستند. */
 function ExtraScreenEntry({ screen }: { screen: 'help' | 'cropProject' | 'cropPerson' }) {
   const dispatch = useSimDispatch();
   const role = useSim().role;
