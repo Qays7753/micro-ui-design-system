@@ -10,6 +10,11 @@ import { SEED_SAVED, SEEN_RECENT, MARKET_LISTINGS } from '../data/marketData';
 import { PRODUCTS } from '../data/products';
 import type { MarketListing } from '../data/marketTypes';
 import { todayISO } from './clock';
+import { loadMenuSettings } from './menuPersist';
+
+/* الجزء 2 (الأثر المحفوظ): ما يغيّره المستخدم من القائمة يبقى بعد
+   إعادة فتح التطبيق — قراءة المفتاح الواحد مرة واحدة عند البناء. */
+const menuSaved = typeof window !== 'undefined' ? loadMenuSettings() : {};
 
 export function initialUi(): UiState {
   // MAIN-SCREENS 4.3: التقويم هو الافتراضي، والتطبيق يحفظ آخر عرض اختاره
@@ -26,7 +31,8 @@ export function initialUi(): UiState {
     accountPanel: false, panelPage: null, landPending: null,
   cancelToast: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
     driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, askReturnShot: null, askReturnRun: 0, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
-    settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null }, recon: null };
+    settingsEdits: menuSaved.settingsEdits ?? { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null },
+    notifyPrefs: menuSaved.notify ?? { enabled: true, orders: true, finance: true, delivery: true, market: true }, recon: null };
 }
 
 export function initialTasks(): TasksState {
@@ -227,10 +233,10 @@ export function initialState(): SimState {
   return {
     version: 1,
     role: null,
-    project: 'yasmine',
+    project: menuSaved.project === 'reef' ? 'reef' : 'yasmine',
     buyer: false,
-    amountsHidden: false,
-    photos: { project: null, person: null },
+    amountsHidden: menuSaved.amountsHidden ?? false,
+    photos: menuSaved.photos ?? { project: null, person: null },
     // §3.1: أول فتح «شهر» (معيار 8: الاختيار محفوظ بين الزيارات).
     dashboardPeriod: 'month',
     movements: MOVEMENTS.map((m) => ({ ...m })),

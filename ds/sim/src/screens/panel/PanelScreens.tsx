@@ -49,6 +49,8 @@ import { HelpScreen } from '../help/HelpScreen';
 import { InstallSheet } from '../help/InstallSheet';
 import { useEffect, useRef, useState } from 'react';
 import { Sheet } from '@micro/ds';
+import { NameField } from '@micro/ds';
+import { simPhotoDataUrl } from '../parts';
 import { AccountPanel } from './AccountPanel';
 import optionProject from '../start/art/option-project.svg?raw';
 import googleLogo from './assets/google-logo.png';
@@ -214,6 +216,19 @@ function K01Body({
    *  يغلق الطبقة بالرجوع قبل اللوحة، والعودة تعيد القائمة في موضعها. */
   const projectsOpen = initial === 'k03';
   const [photoOpen, setPhotoOpen] = useState(initial === 'k04');
+  /* تأكيدات الحساب (الجزء 2 بند 4): لا خروج ولا تبديل ولا حذف بلا
+     ورقة تأكيد — الدخول شكلي فلا ربط حقيقي. */
+  const [confirm, setConfirm] = useState<null | 'signout' | 'switch' | 'delete'>(null);
+  const exitToRoles = () => {
+    setConfirm(null);
+    dispatch({ type: 'ui/accountPanel', open: false });
+    dispatch({ type: 'role/exit' });
+  };
+  const resetAndExit = () => {
+    /* حذف شكلي: تصفير تحريرات القائمة والصور ثم العودة لشاشة الأدوار. */
+    dispatch({ type: 'settings/reset' });
+    exitToRoles();
+  };
   const page = ui.panelPage;
   const openPage = (id: string) => dispatch({ type: 'ui/panelPage', id });
   const closePage = () => dispatch({ type: 'ui/panelPage', id: null });
@@ -267,8 +282,8 @@ function K01Body({
               <span className="sim-apanel-avatar" aria-hidden="true">
                 {role === 'owner' ? (
                   <>
-                    {photos?.project ? (
-                      <img src={photos.project} alt="" />
+                    {ui.settingsEdits.projectLogo ?? photos?.project ? (
+                      <img src={ui.settingsEdits.projectLogo ?? photos.project ?? undefined} alt="" />
                     ) : (
                       <span
                         className="sim-apanel-avatar-art"
@@ -317,7 +332,15 @@ function K01Body({
                     <CheckSelectIcon size={20} />
                   </span>
                 </div>
-                <div className="sim-apanel-row">
+                {/* صف المشروع الآخر يبدّل فعلاً (الجزء 2 بند 1/2):
+                    كان بلا فعل — role/select يغيّر المشروع ويُحفظ. */}
+                <button
+                  type="button"
+                  className="sim-apanel-row"
+                  onClick={() => {
+                    dispatch({ type: 'project/switch', project: PROJECTS[1]!.id });
+                  }}
+                >
                   <span className="sim-apanel-row-square" aria-hidden="true">
                     <span className="sim-apanel-row-square-letter">{(PROJECTS[1]?.name ?? '؟').slice(0, 1)}</span>
                   </span>
@@ -325,7 +348,7 @@ function K01Body({
                     <span className="sim-apanel-row-title">{PROJECTS[1]?.name}</span>
                     <span className="sim-apanel-row-line">مالك، طلبان بانتظار قرارك</span>
                   </span>
-                </div>
+                </button>
                 <div className="sim-apanel-row">
                   <span className="sim-apanel-row-square sim-apanel-row-square--icon" aria-hidden="true">
                     <PickerSteeringIcon size={24} />
@@ -445,14 +468,81 @@ function K01Body({
           </div>
 
           <div className="sim-apanel-card sim-apanel-card--last">
-            <PanelRow title="بدّل الحساب" circleBg={CIRCLE.account} icon={<UserSwitchIcon size={20} />} small />
-            <PanelRow title="سجّل الخروج" circleBg={CIRCLE.account} icon={<SignOutIcon size={20} />} small danger />
+            <PanelRow title="بدّل الحساب" circleBg={CIRCLE.account} icon={<UserSwitchIcon size={20} />} small onPress={() => setConfirm('switch')} />
+            <PanelRow title="سجّل الخروج" circleBg={CIRCLE.account} icon={<SignOutIcon size={20} />} small danger onPress={() => setConfirm('signout')} />
           </div>
 
           <p className="sim-apanel-version">مايكرو، الإصدار 1.0</p>
         </div>
       </AccountPanel>
-      {/* K04: ورقة «صورة المشروع» فوق القائمة — من المكتبة (Sheet). */}
+      {/* تأكيدات الحساب (الجزء 2 بند 4): ورقة واحدة بنصّها وفعلها —
+          لا تنفيذ بلا تأكيد. */}
+      {confirm ? (
+        <Sheet
+          label={confirm === 'delete' ? 'احذف الحساب؟' : confirm === 'switch' ? 'بدّل الحساب؟' : 'سجّل الخروج؟'}
+          onDismiss={() => setConfirm(null)}
+        >
+          <div className="sim-apanel-confirm">
+            <h2 className="sim-apanel-confirm-title">
+              {confirm === 'delete' ? 'احذف الحساب؟' : confirm === 'switch' ? 'بدّل الحساب؟' : 'سجّل الخروج؟'}
+            </h2>
+            <p className="sim-apanel-confirm-note">
+              {confirm === 'delete'
+                ? 'يُحذف حسابك ومشاريعك نهائياً ولا رجوع. تحريرات القائمة تُصفَّر.'
+                : confirm === 'switch'
+                  ? 'سيعيدك إلى شاشة الأدوار لتدخل بحساب آخر.'
+                  : 'سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي.'}
+            </p>
+            <div className="sim-apanel-confirm-actions">
+              <button type="button" className="sim-ppage-textbtn sim-ppage-textbtn--primary" onClick={() => setConfirm(null)}>
+                إبقاء
+              </button>
+              {confirm === 'delete' ? (
+                <button type="button" className="sim-ppage-textbtn sim-apanel-row-danger" onClick={resetAndExit}>
+                  احذف نهائياً
+                </button>
+              ) : (
+                <button type="button" className="sim-ppage-textbtn sim-apanel-row-danger" onClick={exitToRoles}>
+                  {confirm === 'switch' ? 'بدّل الآن' : 'سجّل الخروج'}
+                </button>
+              )}
+            </div>
+          </div>
+        </Sheet>
+      ) : null}
+      
+      </div>
+      {/* الطبقات داخل الجسم دائمًا (قياسًا وحيًا) — الرجوع زر
+          الشاشة يعيد إلى المكان نفسه، ورجوع الهاتف يغلق الطبقة ثم
+          اللوحة (سطر الجسر المتفق معه). */}
+      {page ? (
+        <>
+          {page === 'k05' ? <K05 onBack={closePage} /> : null}
+          {page === 'k06' ? (
+            <K06
+              onBack={closePage}
+              onSwitch={() => { closePage(); setConfirm('switch'); }}
+              onSignout={() => { closePage(); setConfirm('signout'); }}
+              onDelete={() => { closePage(); setConfirm('delete'); }}
+            />
+          ) : null}
+          {page === 'k07' ? <K07 onBack={closePage} /> : null}
+          {page === 'k08' ? <K08 onBack={closePage} onOpenPhoto={() => setPhotoOpen(true)} /> : null}
+          {page === 'k09' ? <K09 onBack={closePage} /> : null}
+          {page === 'k10' ? <K10 onBack={closePage} /> : null}
+          {/* الثالث: المساعدة ونزّل مايكرو كطبقتين داخل القائمة —
+              رجوع الهاتف يعيد القائمة (فرع panelPage في الجسر) بلا
+              مساس بتوازن الجسر الداخلي. */}
+          {page === 'help' ? (
+            <div className="sim-apanel-layer" role="region" aria-label="المساعدة">
+              <HelpScreen />
+            </div>
+          ) : null}
+          {page === 'install' ? (
+            <div className="sim-apanel-layer" role="region" aria-label="نزّل مايكرو على هاتفك">
+              <InstallSheet onDismiss={closePage} />
+            </div>
+          ) : null}{/* K04: ورقة «صورة المشروع» فوق القائمة — من المكتبة (Sheet). */}
       {photoOpen ? (
       <Sheet label="صورة المشروع" onDismiss={() => setPhotoOpen(false)}>
         <div className="sim-apanel-photo-head">
@@ -493,34 +583,36 @@ function K01Body({
               <span className="sim-apanel-row-title">احذف الصورة</span>
             </span>
           </button>
+                <div className="sim-apanel-photo-actions">
+          <button
+            type="button"
+            className="sim-ppage-textbtn sim-ppage-textbtn--primary"
+            onClick={() => {
+              /* المحاكاة: بلا كاميرا — اختيار صورة ببذرة ثابتة كما في
+                 الشاشة الحية، وتُحفظ وتظهر في كل مكان. */
+              dispatch({ type: 'settings/apply', patch: { projectLogo: simPhotoDataUrl(7) } });
+              setPhotoOpen(false);
+            }}
+          >
+            اختر صورة من جهازك
+          </button>
+          {ui.settingsEdits.projectLogo ?? photos?.project ? (
+            <button
+              type="button"
+              className="sim-ppage-textbtn sim-apanel-row-danger"
+              onClick={() => {
+                dispatch({ type: 'settings/apply', patch: { projectLogo: null } });
+                setPhotoOpen(false);
+              }}
+            >
+              احذف الصورة
+            </button>
+          ) : null}
         </div>
+</div>
       </Sheet>
       ) : null}
-      </div>
-      {/* الطبقات داخل الجسم دائمًا (قياسًا وحيًا) — الرجوع زر
-          الشاشة يعيد إلى المكان نفسه، ورجوع الهاتف يغلق الطبقة ثم
-          اللوحة (سطر الجسر المتفق معه). */}
-      {page ? (
-        <>
-          {page === 'k05' ? <K05 onBack={closePage} /> : null}
-          {page === 'k06' ? <K06 onBack={closePage} /> : null}
-          {page === 'k07' ? <K07 onBack={closePage} /> : null}
-          {page === 'k08' ? <K08 onBack={closePage} /> : null}
-          {page === 'k09' ? <K09 onBack={closePage} /> : null}
-          {page === 'k10' ? <K10 onBack={closePage} /> : null}
-          {/* الثالث: المساعدة ونزّل مايكرو كطبقتين داخل القائمة —
-              رجوع الهاتف يعيد القائمة (فرع panelPage في الجسر) بلا
-              مساس بتوازن الجسر الداخلي. */}
-          {page === 'help' ? (
-            <div className="sim-apanel-layer" role="region" aria-label="المساعدة">
-              <HelpScreen />
-            </div>
-          ) : null}
-          {page === 'install' ? (
-            <div className="sim-apanel-layer" role="region" aria-label="نزّل مايكرو على هاتفك">
-              <InstallSheet onDismiss={closePage} />
-            </div>
-          ) : null}
+
         </>
       ) : null}
     </>
@@ -629,7 +721,17 @@ function K05({ onBack }: { onBack: () => void }) {
 /** K06 الدخول والأمان: حساب Google مرتبط وبدّل وسجّل واحذف
  *  (النموذج: بطاقات عند 160 h64 و272 h112 و404 h64، وملاحظة
  *  13 بينها). */
-function K06({ onBack }: { onBack: () => void }) {
+function K06({
+  onBack,
+  onSwitch,
+  onSignout,
+  onDelete,
+}: {
+  onBack: () => void;
+  onSwitch: () => void;
+  onSignout: () => void;
+  onDelete: () => void;
+}) {
   return (
     <SubPage title="الدخول والأمان">
       <SubPageBack onBack={onBack} />
@@ -654,10 +756,12 @@ function K06({ onBack }: { onBack: () => void }) {
         <SubRow
           title="بدّل الحساب"
           icon={<UserSwitchIcon size={24} className="sim-ppage-row-ic" />}
+          onPress={onSwitch}
         />
         <SubRow
           title="سجّل الخروج"
           icon={<SignOutIcon size={24} className="sim-ppage-row-ic" />}
+          onPress={onSignout}
         />
       </SubCard>
       <SubCard>
@@ -665,6 +769,7 @@ function K06({ onBack }: { onBack: () => void }) {
           title="احذف الحساب"
           className="sim-apanel-row-danger"
           icon={<TrashIcon size={24} />}
+          onPress={onDelete}
         />
       </SubCard>
       <p className="sim-ppage-note">يُحذف حسابك ومشاريعك نهائياً.</p>
@@ -751,13 +856,20 @@ function K07({ onBack }: { onBack: () => void }) {
  *  ومجموعات «ماذا يصلك؟» بمفاتيح Switch من المكتبة تعمل باللمس
  *  وتحفظ حالتها، وصف «جرّب إشعاراً». */
 function K09({ onBack }: { onBack: () => void }) {
-  const [enabled, setEnabled] = useState(true);
-  const [groups, setGroups] = useState({
-    orders: true,
-    finance: true,
-    delivery: true,
-    market: true,
-  });
+  /* مفاتيح الإشعارات في الحالة (ui.notifyPrefs): تُحفظ على الجهاز
+     وتظهر في كل مكان — سطر صف «الإشعارات» في القائمة يعكس المفتاح
+     الرئيسي (الجزء 2، الأثر المحفوظ). */
+  const dispatch = useSimDispatch();
+  const { ui } = useSim();
+  const set = (patch: Partial<typeof ui.notifyPrefs>) =>
+    dispatch({ type: 'ui/notifyPrefs', patch });
+  const enabled = ui.notifyPrefs.enabled;
+  const groups = {
+    orders: ui.notifyPrefs.orders,
+    finance: ui.notifyPrefs.finance,
+    delivery: ui.notifyPrefs.delivery,
+    market: ui.notifyPrefs.market,
+  };
   return (
     <SubPage title="الإشعارات">
       <SubPageBack onBack={onBack} />
@@ -768,7 +880,7 @@ function K09({ onBack }: { onBack: () => void }) {
         </span>
         <Switch
           selected={enabled}
-          onChange={setEnabled}
+          onChange={(v) => set({ enabled: v })}
           switchLabel="الإشعارات تعمل"
         />
       </SubCard>
@@ -780,7 +892,7 @@ function K09({ onBack }: { onBack: () => void }) {
           end={
             <Switch
               selected={groups.orders}
-              onChange={(v) => setGroups((g) => ({ ...g, orders: v }))}
+              onChange={(v) => set({ orders: v })}
               switchLabel="إشعارات الطلبات"
             />
           }
@@ -791,7 +903,7 @@ function K09({ onBack }: { onBack: () => void }) {
           end={
             <Switch
               selected={groups.finance}
-              onChange={(v) => setGroups((g) => ({ ...g, finance: v }))}
+              onChange={(v) => set({ finance: v })}
               switchLabel="إشعارات المالية"
             />
           }
@@ -802,7 +914,7 @@ function K09({ onBack }: { onBack: () => void }) {
           end={
             <Switch
               selected={groups.delivery}
-              onChange={(v) => setGroups((g) => ({ ...g, delivery: v }))}
+              onChange={(v) => set({ delivery: v })}
               switchLabel="إشعارات التوصيل"
             />
           }
@@ -813,7 +925,7 @@ function K09({ onBack }: { onBack: () => void }) {
           end={
             <Switch
               selected={groups.market}
-              onChange={(v) => setGroups((g) => ({ ...g, market: v }))}
+              onChange={(v) => set({ market: v })}
               switchLabel="إشعارات السوق"
             />
           }
@@ -854,10 +966,40 @@ function K10({ onBack }: { onBack: () => void }) {
 /** K08 إعدادات المشروع: الصورة والاسم و«هكذا يراه غيرك»
  *  (النموذج: بطاقات عند 160 h204 و376 h64 و488 h68، وزر
  *  «غيّر الصورة» نصي 48). */
-function K08({ onBack }: { onBack: () => void }) {
+function K08({
+  onBack,
+  onOpenPhoto,
+}: {
+  onBack: () => void;
+  /** ورقة «صورة المشروع» في الجسم (النموذج K04) — زر K08 يفتحها. */
+  onOpenPhoto: () => void;
+}) {
   const dispatch = useSimDispatch();
-  const { project, photos } = useSim();
+  const { project, photos, ui } = useSim();
   const current = PROJECTS.find((pr) => pr.id === project) ?? PROJECTS[0]!;
+  /** الاسم المعتمد (التحرير المحفوظ) — يظهر في كل مكان. */
+  const savedName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
+  /* تحرير الاسم: فارغ أو أطول من 40 يُبلّغ برسالة واضحة ولا يُحفظ،
+     ولا قص يخفي المعنى (الجزء 2 بند 3). */
+  /** صورة المشروع المعتمدة: الشعار المحفوظ أولًا ثم الصورة المقصوصة. */
+  const logo = ui.settingsEdits.projectLogo ?? photos?.project ?? null;
+  const [nameEditing, setNameEditing] = useState(false);
+  const [nameDraft, setNameDraft] = useState(savedName);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const saveName = () => {
+    const v = nameDraft.trim();
+    if (v === '') {
+      setNameError('اكتب اسم المشروع — لا يُحفظ فارغًا.');
+      return;
+    }
+    if (v.length > 40) {
+      setNameError('الاسم أطول من 40 حرفًا — قصّره كي يظهر كاملًا.');
+      return;
+    }
+    setNameError(null);
+    dispatch({ type: 'settings/apply', patch: { nameOverrides: { ...ui.settingsEdits.nameOverrides, [current.id]: v } } });
+    setNameEditing(false);
+  };
   return (
     <SubPage title="إعدادات المشروع">
       <SubPageBack onBack={onBack} />
@@ -865,8 +1007,8 @@ function K08({ onBack }: { onBack: () => void }) {
           نصي 48 (النموذج K08)، والكاميرا شارة على الصورة. */}
       <SubCard className="sim-ppage-card--photo sim-ppage-card--center">
         <span className="sim-ppage-photo-lg" aria-hidden="true">
-          {photos?.project ? (
-            <img src={photos.project} alt="" />
+          {logo ? (
+            <img src={logo} alt="" />
           ) : (
             <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
           )}
@@ -877,34 +1019,51 @@ function K08({ onBack }: { onBack: () => void }) {
         <button
           type="button"
           className="sim-ppage-textbtn"
-          onClick={() => {
-            dispatch({ type: 'ui/navigate', screen: 'cropProject', kind: 'forward' });
-            dispatch({ type: 'ui/accountPanel', open: false });
-          }}
+          onClick={onOpenPhoto}
         >
           غيّر الصورة
         </button>
       </SubCard>
       <SubCard>
-        <SubRow
-          title="اسم المشروع"
-          line={current.name}
-          lineClass="sim-ppage-value-editable"
-        />
+        {nameEditing ? (
+          <div className="sim-ppage-name-edit">
+            <NameField
+              label="اسم المشروع"
+              value={nameDraft}
+              onChange={setNameDraft}
+              error={nameError ?? undefined}
+            />
+            <div className="sim-ppage-name-actions">
+              <button type="button" className="sim-ppage-textbtn sim-ppage-textbtn--primary" onClick={saveName}>
+                حفظ
+              </button>
+              <button type="button" className="sim-ppage-textbtn" onClick={() => { setNameEditing(false); setNameError(null); }}>
+                إلغاء
+              </button>
+            </div>
+          </div>
+        ) : (
+          <SubRow
+            title="اسم المشروع"
+            line={savedName}
+            lineClass="sim-ppage-value-editable"
+            onPress={() => { setNameDraft(savedName); setNameError(null); setNameEditing(true); }}
+          />
+        )}
       </SubCard>
       <PageSection title="هكذا يراه غيرك" />
       <SubCard>
         {/* صف الحساب كما يراه غيرك: صورة المشروع 44 برسمه واسمه. */}
         <div className="sim-apanel-row sim-ppage-row" role="group">
           <span className="sim-apanel-row-square" aria-hidden="true">
-            {photos?.project ? (
-              <img src={photos.project} alt="" />
+            {ui.settingsEdits.projectLogo ?? photos?.project ? (
+              <img src={ui.settingsEdits.projectLogo ?? photos.project ?? undefined} alt="" />
             ) : (
               <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
             )}
           </span>
           <span className="sim-apanel-row-text">
-            <span className="sim-apanel-row-title">{current.name}</span>
+            <span className="sim-apanel-row-title">{savedName}</span>
             <span className="sim-apanel-row-line">في السوق، وعند السائق الذي يحجز معك.</span>
           </span>
         </div>
@@ -921,9 +1080,9 @@ const SCREENS: Record<string, () => React.ReactElement> = {
   k03: () => <K01Measure variant="k03" />,
   k04: () => <K01Measure variant="k04" />,
   k05: () => <K05 onBack={() => undefined} />,
-  k06: () => <K06 onBack={() => undefined} />,
+  k06: () => <K06 onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onDelete={() => undefined} />,
   k07: () => <K07 onBack={() => undefined} />,
-  k08: () => <K08 onBack={() => undefined} />,
+  k08: () => <K08 onBack={() => undefined} onOpenPhoto={() => undefined} />,
   k09: () => <K09 onBack={() => undefined} />,
   k10: () => <K10 onBack={() => undefined} />,
 };

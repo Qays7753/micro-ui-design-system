@@ -702,3 +702,59 @@
   display: flex;
   flex-direction: column;
 }
+
+/* ── الجزء 2: القائمة تعمل فعلاً ──
+   تحرير الاسم (K08): الحقل والفعلان في بطاقة. */
+.sim-ppage-name-edit {
+  padding: var(--mds-space-12) var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.sim-ppage-name-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-16);
+}
+
+.sim-ppage-textbtn--primary {
+  color: var(--mds-color-brand-anchor);
+  font-weight: 600;
+}
+
+/* أزرار ورقة الصورة وتأكيدات الحساب. */
+.sim-apanel-photo-actions,
+.sim-apanel-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-12) var(--mds-space-16);
+}
+
+.sim-apanel-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-8) 0;
+}
+
+.sim-apanel-confirm-title {
+  font-size: var(--mds-type-title-size, 1rem);
+  font-weight: 600;
+  color: var(--mds-color-text-primary);
+  margin: 0 var(--mds-space-16);
+}
+
+.sim-apanel-confirm-note {
+  font-size: var(--mds-type-caption-size, 0.8125rem);
+  line-height: var(--mds-type-caption-line, 1.25rem);
+  color: var(--mds-color-text-secondary);
+  margin: 0 var(--mds-space-16);
+}
+
+/* أوراق الجسم (ورقة صورة المشروع K04 وتأكيدات الحساب) فوق الطبقات
+   الداخلية (sim-ppage z 41): الطبقة تبقى خلفها والورقة تُرى وتُلمس. */
+body .mds-sheet {
+  z-index: var(--mds-layer-sheet-2, 60) !important;
+}

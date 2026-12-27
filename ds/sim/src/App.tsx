@@ -17,6 +17,7 @@ import { SimBar } from './shell/SimBar';
 import { SimPanel } from './shell/SimPanel';
 import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
+import { saveMenuSettings } from './state/menuPersist';
 import { StartFlow } from './screens/start/StartFlow';
 import type { StartScreenId } from './screens/start/startTexts';
 import { START_FLOW_READY, PANEL_NEXT_READY, DASHBOARD_NEXT_READY } from './state/featureFlags';
@@ -99,6 +100,24 @@ function Shell() {
    * البوابة يقرأ في رسم LogoGate قبل تأثيرات الهيكل، فتركيب المتتبع
    * بعده مأمون — أول لمسة/مفتاح داخل التطبيق بعدها هي التي تُسجّل. */
   useEffect(() => installAppUseTracking(), []);
+
+  /* الجزء 2 (الأثر المحفوظ): ما يغيّره المستخدم من القائمة — تحريرات
+     الإعدادات، الصور، إخفاء المبالغ، مفاتيح الإشعارات، والمشروع
+     المختار — يُحفظ على الجهاز مرة عند تغيّر أي شريحة، ويُقرأ عند
+     البناء في initial. */
+  const menuSavedState = useSim();
+  const menuSlices = [
+    menuSavedState.ui.settingsEdits,
+    menuSavedState.photos,
+    menuSavedState.amountsHidden,
+    menuSavedState.ui.notifyPrefs,
+    menuSavedState.project,
+  ];
+  useEffect(() => {
+    saveMenuSettings(menuSavedState);
+    // الشرائح فقط — الحالة كلها تتغير أكثر مما نراقب.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, menuSlices);
 
   // ت9 — استعادة الموضع: scrollTop في الذاكرة لكل شاشة، ويعاد في
   // useLayoutEffect قبل أول رسم بـappear=false (حالة الشاشة نفسها في

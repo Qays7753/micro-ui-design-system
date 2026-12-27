@@ -17,7 +17,7 @@ import {
   Surface,
 } from '@micro/ds';
 import type { SimRole } from '../data/types';
-import { useSimDispatch } from '../state/store';
+import { useSim, useSimDispatch } from '../state/store';
 import type { Screen } from '../state/types';
 import { MicroLogo } from '@micro/ds';
 import { VersionBadge } from './VersionBadge';
@@ -60,6 +60,11 @@ export function RoleScreen({
   onStartFlow?: () => void;
 } = {}) {
   const dispatch = useSimDispatch();
+  /* الجزء 2 (الأثر المحفوظ): شاشة الأدوار تعرض اسم المشروع وصورته
+     كما حُفظا من القائمة (التحرير والشعار). */
+  const { ui, photos } = useSim();
+  const savedOwnerName = ui.settingsEdits.nameOverrides['yasmine'] ?? null;
+  const ownerPhoto = photos.project ?? ui.settingsEdits.projectLogo;
   const [confirmOpen, setConfirmOpen] = useState(false);
   // «ما الجديد» (طلب المالك، 0.3.19): زر بلون من ألوان الهوية تحت قائمة
   //  الأدوار — لا يزاحم اختيار الدور، وعليه علامة «جديد» صغيرة إن وصل
@@ -85,10 +90,13 @@ export function RoleScreen({
           <MicroLogo size={64} />
         </div>
         <Surface>
-          {ROWS.map((row) => (
+          {ROWS.map((row) => {
+            const isOwner = row.role === 'owner';
+            const name = isOwner && savedOwnerName ? savedOwnerName : row.name;
+            return (
             <ObjectRow
               key={row.role}
-              label={row.name}
+              label={name}
               caption={row.roleLabel}
               leading={
                 row.icon ? (
@@ -102,13 +110,16 @@ export function RoleScreen({
                       <NavMarketIcon size={24} />
                     )}
                   </span>
+                ) : isOwner && ownerPhoto ? (
+                  <EntityMark value={name} src={ownerPhoto} />
                 ) : (
-                  <EntityMark value={row.name} />
+                  <EntityMark value={name} />
                 )
               }
               onPress={() => enter(row.role)}
             />
-          ))}
+            );
+          })}
         </Surface>
         <div className="sim-role__meta" data-sim-whatsnew-open="">
           {/* conf98 الجزء 2 — المدخل حين يصير المفتاح true:
