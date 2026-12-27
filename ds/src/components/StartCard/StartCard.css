@@ -184,3 +184,16 @@
     min-height: var(--mds-size-start-choice-short-h);
   }
 }
+
+/* البند 225 (ديون 230 عند الثاني): انتقال الضغط 80ms كان يصمد تحت
+   تقليل الحركة — لا انتقال متحرك في القناتين (media وdata-ds-motion-
+   reduced) بنمط إغلاق 209 نفسه. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-start-card {
+    transition: none;
+  }
+}
+
+[data-ds-motion-reduced='true'] .mds-start-card {
+  transition: none;
+}
