@@ -204,6 +204,73 @@ def open_delivery(p):
     p.wait_for_timeout(2000)
 
 
+# ── الجزء 2 (أمر المالك 27/12 — القائمة مع البحث): داخل صفحة البحث
+# (SearchNextHost خلف SEARCH_NEXT_READY) شريط أدوات القائمة ظاهر فعلاً
+# لا موجوداً في الصفحة فحسب — كل زر تُصاب مركزَ لمسته بelementsFromPoint،
+# والصف ملتصق تحت شريط البحث سطراً واحداً 56، عند القمة والمنتصف وآخر
+# القائمة. يعمل والمفتاح مفتوحاً، ويتخطى نفسه على main (المفاتيح false —
+# نمط الفحص الدائم: لا سبيل إلى الشاشة فلا يُفحص). ──────────────────────
+SEARCH_TOOLS_JS = """(scrollTo) => {
+  const sc = document.querySelector('.mds-page-search-page');
+  if (!sc) return null;
+  if (scrollTo !== null) sc.scrollTop = scrollTo;
+  const tools = document.querySelector('.sim-ordcal-tools');
+  if (!tools) return { err: 'لا شريط أدوات' };
+  const sTop = sc.getBoundingClientRect().top;
+  const r = tools.getBoundingClientRect();
+  const hitBtn = (b, clamp) => {
+    const bb = b.getBoundingClientRect();
+    if (bb.width <= 0) return { label: '', w: 0, h: 0, hit: false };
+    const cx = bb.left + bb.width / 2;
+    const lo = clamp ? sTop + 2 : 2;
+    const cy = Math.min(Math.max(bb.top + bb.height / 2, lo), (window.innerHeight || 780) - 2);
+    const stack = document.elementsFromPoint(cx, cy);
+    return {
+      label: (b.getAttribute('aria-label') || (b.textContent || '').trim()).slice(0, 30),
+      w: Math.round(bb.width), h: Math.round(bb.height),
+      hit: stack.slice(0, 5).some((e) => e === b || b.contains(e)),
+    };
+  };
+  const btns = [...tools.querySelectorAll('button')].map((b) => hitBtn(b, true));
+  // أزرار شريط البحث نفسه (القائمة والإشعارات واسأل) — ظاهرة عند الإغلاق.
+  // زرا المسح والإلغاء معطّلان مقصودَين عند الإغلاق (opacity:0 — لا
+  // يُفحصان؛ القرار 91)
+  const bar = document.querySelector('.mds-page-search-bar');
+  const barBtns = bar ? [...bar.querySelectorAll('button')]
+    .filter((b) => {
+      const cs = getComputedStyle(b);
+      return b.getBoundingClientRect().width > 0 && b.getAttribute('aria-label')
+        && cs.opacity !== '0' && !b.disabled;
+    })
+    .map((b) => hitBtn(b, false)) : [];
+  const tops = [...new Set([...tools.querySelectorAll('button')].map((b) => Math.round(b.getBoundingClientRect().top)))];
+  return {
+    stuck: Math.round(r.top - sTop), toolsH: Math.round(r.height), btnRows: tops, btns, barBtns,
+    scrollTop: sc.scrollTop, scrollH: sc.scrollHeight,
+  };
+}"""
+
+
+def search_tools_check(p, tag, where, scroll_to=None):
+    """فحص الشريط داخل صفحة البحث — يعيد None حين المفتاح مطفأ (main)."""
+    res = p.evaluate(SEARCH_TOOLS_JS, scroll_to)
+    if res is None:
+        return None  # main: لا صفحة بحث — الفحص الدائم يتخطى
+    if "err" in res:
+        check(f"{tag} بحث {where}: شريط الأدوات موجود", False, res["err"])
+        return res
+    p.wait_for_timeout(120)
+    check(f"{tag} بحث {where}: الصف ملتصق تحت شريط البحث (فارق {res['stuck']})", res["stuck"] == 0, f"stuck={res['stuck']}")
+    check(f"{tag} بحث {where}: الصف سطر واحد ارتفاع 56 (ارتفاعه {res['toolsH']})", res["toolsH"] == 56 and len(res["btnRows"]) == 1,
+          f"rows={res['btnRows']}")
+    for b in res["btns"]:
+        check(f"{tag} بحث {where}: زر «{b['label']}» ظاهر فعلاً (elementsFromPoint) ولمسه {b['w']}×{b['h']}",
+              b["hit"] and b["h"] >= 44 and b["w"] >= 44, f"hit={b['hit']} {b['w']}×{b['h']}")
+    for b in res["barBtns"]:
+        check(f"{tag} بحث {where}: زر شريط البحث «{b['label']}» ظاهر فعلاً", b["hit"], f"hit={b['hit']}")
+    return res
+
+
 def main():
     engine = sys.argv[1] if len(sys.argv) > 1 else "chromium"
     dist = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "dist"))
@@ -284,6 +351,18 @@ def main():
                         no_clip_check(p, f"{tag} القائمة", ".sim-ordcal")
                     else:
                         check(f"{tag}: صفوف القائمة موجودة", False, "لا صفوف")
+                    # ── الجزء 2 (أمر المالك 27/12): الشريط داخل صفحة
+                    # البحث — القمة فالمنتصف فآخر القائمة (المفتاح مفتوح)،
+                    # ويتخطى نفسه على main حيث لا صفحة بحث ──
+                    rtop = search_tools_check(p, tag, "القمة")
+                    if rtop is not None:
+                        mid = (rtop.get("scrollH") or 0) // 2
+                        search_tools_check(p, tag, "المنتصف", mid)
+                        search_tools_check(p, tag, "آخر القائمة", rtop.get("scrollH") or 10**6)
+                        p.evaluate(
+                            "() => { const s = document.querySelector('.mds-page-search-page');"
+                            " if (s) s.scrollTop = 0; }")
+                        p.wait_for_timeout(250)
                 # ── البناء: التقويم (صفوف اليوم المختار) ──
                 ok_cal = open_orders(p, "calendar")
                 check(f"{tag}: فتح عرض التقويم", ok_cal, f"ok={ok_cal}")
