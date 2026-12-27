@@ -1026,7 +1026,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           direction={draft.kind}
           rows={cardRowsOf(draft, turnIndex, shown)}
           state={shown}
-          /* §5.4: سطر الإيصال «حُفظ · درج الكاش» — مكان الفعل عندها وحدها. */
+          /* §5.4: سطر الإيصال «حُفظ · الكاش» — مكان الفعل عندها وحدها. */
           note={shown === 'saved' ? FUNDS.find((f) => f.id === draft.fund)?.name : undefined}
           onChange={(v) => {
             editAmount.current = v;
