@@ -694,13 +694,21 @@ function Cell({
     throw new Error('FilterChips: shortLabel needs its full name — set selectedLabel too (the reader hears it).');
   }
   const name = cell.label;
+  // «كل الفلاتر» as a manual cell (السوق 2.0 §2.1/S05 — البند 221): not
+  // a filter of its own — opens the destination, so it never reads
+  // «الكل» after its name and carries the --all contract marker
+  // (check 46 skips it: «خلية كل الفلاتر وحدها تفتح الشاشة الكاملة»).
+  const isAllCell = cell.all === true;
   // The accessible name joins through the dictionary's own list separator
   // (24.2: no Arabic literal inside the component).
-  const accessibleName = chosen && selectedLabel
+  const accessibleName = isAllCell
+    ? name
+    : chosen && selectedLabel
     ? [name, selectedLabel].join(t('sr.listSeparator'))
     : [name, allLabel].join(t('sr.listSeparator'));
   const classes = [
     'mds-filter-cell',
+    isAllCell ? 'mds-filter-cell--all' : '',
     chosen ? 'mds-filter-cell--selected' : '',
     isPressed ? 'mds-filter-cell--pressed' : '',
     open ? 'mds-filter-cell--open' : '',
@@ -718,7 +726,7 @@ function Cell({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={accessibleName}
-        data-ds-check="filter-cell"
+        data-ds-check={isAllCell ? 'filter-cell-all' : 'filter-cell'}
         {...pressProps}
       >
         <span className="mds-filter-cell-name">

@@ -1318,11 +1318,27 @@ PROBE_JS = r"""
         const siblings = [...parent.children].filter((c) => c !== s && vis(c));
         const base = siblings.find((c) => !c.className.includes('--selected') && !c.className.includes('--active'));
         if (!base) continue;
-        const a = getComputedStyle(s), b = getComputedStyle(base);
+        // البند 221 (جولة الجولة القادمة): قنوات حالة Toggle تسكن
+        // المسار والإبهام في الأبناء لا جذر الصف (كما يستنسخ فرع
+        // «بلا شقيق» أدناه) — فتُقاس الأزواج على الشجرتين المتوازيتين
+        // (الجذر والفرعان) كذلك؛ الصنوف التي حالتها على جذرها (التبويب
+        // والرقاقة) فرعاها يؤولان إلى الجذر نفسه فقياسها كما كان.
+        const branch = (root) => ({
+          root,
+          track: root.querySelector('.mds-switch-track') || root.querySelector('.mds-tab-capsule') || root,
+          thumb: root.querySelector('.mds-switch-thumb') || root,
+        });
+        const A = branch(s), B = branch(base);
         // خاصيتان مختلفتان على الأقل من الخمس المقيسة
         let diff = 0;
         for (const prop of ['backgroundColor', 'color', 'fontWeight', 'borderTopColor', 'transform']) {
-          if (a[prop] !== b[prop]) diff++;
+          let hit = false;
+          for (let i = 0; i < 3; i++) {
+            const a = getComputedStyle([A.root, A.track, A.thumb][i]);
+            const b = getComputedStyle([B.root, B.track, B.thumb][i]);
+            if (a[prop] !== b[prop]) { hit = true; break; }
+          }
+          if (hit) diff++;
         }
         if (diff < 2) {
           out.statePairs.push(desc(s) + ' وضده يفرقان بقناة واحدة (' + diff + ')');
@@ -1362,8 +1378,8 @@ PROBE_JS = r"""
             // قناتان مختلفتان على الأقل — في أي فرع متوازٍ من الشجرتين
             const branch = (root) => ({
               root,
-              track: root.querySelector('.mds-toggle-track') || root.querySelector('.mds-tab-capsule') || root,
-              thumb: root.querySelector('.mds-toggle-thumb') || root,
+              track: root.querySelector('.mds-switch-track') || root.querySelector('.mds-tab-capsule') || root,
+              thumb: root.querySelector('.mds-switch-thumb') || root,
             });
             const A = branch(s), B = branch(anti);
             let diff = 0; const where = [];
@@ -1533,6 +1549,17 @@ PROBE_JS = r"""
     const container = (track.parentElement && track.parentElement.clientWidth) || track.clientWidth;
     const xs = [...new Set(tiles.map((t) => Math.round(t.getBoundingClientRect().x)))].length;
     if (!grid.classList.contains('mds-quick-actions-grid--rows-2')) {
+      // البند 221 (السوق 2.0 — S15/§1.4): شبكة كتالوج «كل الأقسام»
+      // ثلاثة في الصف دائماً — عقد النموذج نفسه تثبته اختبارات الرحلة
+      // (repeat(3))، فلكل شبكة عقدها الصارم: الكتالوج ثلاثتها، وكل
+      // شبكة أخرى صف واحد أو انهيار 2×2 (3.3).
+      if (grid.classList.contains('mds-quick-actions-grid--art-catalog')) {
+        if (xs !== 3) {
+          out.gridColumns.push('شبكة كتالوج السوق ' + (gi + 1) + ': ' + xs
+            + ' أعمدة لـ' + tiles.length + ' بلاطات — الكتالوج ثلاثة في الصف دائماً (§1.4)');
+        }
+        return;
+      }
       if (xs !== tiles.length && xs !== 2) {
         out.gridColumns.push('شبكة العمليات ' + (gi + 1) + ': ' + xs
           + ' أعمدة لـ' + tiles.length + ' بلاطات — إما صف واحد وإما انهيار 2×2 (3.3)');
@@ -1883,11 +1910,16 @@ async (args) => {
         // التي لا قائمة لها (> 15 خياراً أو متعددة) تفتح ورقة فلتر التطبيق
         // من onCellOpen. صادقة إذا كانت الورقة ورقةَ فلتر حقيقية (بحث
         // الموقع M-08، أو مربعات/راديو القيم M-05) — وأي ورقة أخرى عيب.
+        // البند 221: صفوف M-05 صفوف Checkbox بصنف sim-filter-check (الفحص
+        // القديم سمّى sim-check ولم يعد قائمةً)، وزر «اعرض N إعلانات»
+        // يغيب حين تصفّر الفلاتر السابقة النتائج (زر معطّل بنص «لا
+        // نتائج») — فالبصمة البنيوية (الصفوف) هي الصادقة لا نص الزر وحده.
         const isFilterSheet = Boolean(
           sheet.querySelector('.mds-search-field')
           || sheet.querySelector('.sim-check')
+          || sheet.querySelector('.sim-filter-check')
           || sheet.querySelector('[role="radiogroup"]')
-          || /عرض \d+ إعلان/.test(sheet.textContent || ''));
+          || /عرض (\d+ )?إعلان/.test(sheet.textContent || ''));
         if (!isFilterSheet) {
           /* 128 (الدياغنوزس): ورقة الاختيار الواحد التي تبنيها مواصفة السوق
              نفسها (2.2.5: «صفوف ObjectRow… الضغط يختار ويغلق فوراً» —
@@ -2804,7 +2836,7 @@ def _goto_screen(page, role, screen):
         if screen == "marketNext-allSections":
             page.evaluate(
                 "() => { const b = [...document.querySelectorAll('button')]"
-                ".find((x) => x.textContent === 'كل الأقسام'); if (b) b.click(); }")
+                ".find((x) => (x.textContent || '').includes('كل الأقسام')); if (b) b.click(); }")
         elif screen == "marketNext-section":
             page.evaluate(
                 "() => { const b = [...document.querySelectorAll('button')]"
@@ -2813,13 +2845,15 @@ def _goto_screen(page, role, screen):
             tap(page, '.mds-section:has-text("أحدث الإعلانات") .mds-section-see-all',
                 "رابط «الكل» في «أحدث الإعلانات»")
         elif screen == "marketNext-filters":
-            # من القسم: خلية «الفلاتر» تفتح شاشة كل الفلاتر (§2.3).
+            # من القسم: بلاطة «التغليف» تدخل القسم، ثم خلية «الفلاتر»
+            # (علامة --all — البند 221) تفتح شاشة كل الفلاتر (§2.3).
             page.evaluate(
                 "() => { const b = [...document.querySelectorAll('button')]"
                 ".find((x) => (x.textContent || '').includes('التغليف')); if (b) b.click(); }")
             if not wait_body(page, "marketNext-section", 6000):
                 return False
             page.wait_for_timeout(400)
+            # خلية الفلتر usePress — لمسة حقيقية (click الصناعي لا يصلها).
             tap(page, '[data-market-next-filters] button[aria-label*="الفلاتر"], '
                       '[data-market-next-filters] button:has-text("الفلاتر")',
                 "خلية «الفلاتر» (شاشة كل الفلاتر)")

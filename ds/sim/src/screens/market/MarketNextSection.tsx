@@ -13,6 +13,7 @@
  * خلف MARKET_NEXT_READY.
  */
 import { Button, EmptyState, FilterChips, ListingCard, Toggle } from '@micro/ds';
+import { ListingsIcon } from '@micro/ds';
 import type { FilterChipsProps } from '@micro/ds';
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -87,8 +88,11 @@ function NextFilterCells({ withCategory, onOpenFilters }: { withCategory: boolea
       /* متعدد بأعداد (S06) — بلا قائمة: onCellOpen يفتح ورقة M-05. */
       selectedLabel: deliversCellLabel(filters.delivers, myArea.city),
     });
-    /* «الفلاتر» — بلا قائمة: تفتح شاشة كل الفلاتر (§2.3). */
-    list.push({ value: 'all', label: NEXT_FILTER_WORDS.filtersCell });
+    /* «الفلاتر» — بلا قائمة: تفتح شاشة كل الفلاتر (§2.3)؛ خلية
+     * manual بـall:true فتحمل علامة العقد --all (تتخطاها أداة 46 —
+     * «خلية كل الفلاتر وحدها تفتح الشاشة الكاملة») وقراء الشاشة
+     * يسمعون اسمها وحده، والمظهر المعتمد كما هو. */
+    list.push({ value: 'all', label: NEXT_FILTER_WORDS.filtersCell, all: true });
     return list;
   }, [withCategory, cat, filters.sub, filters.locations, filters.delivers, myArea.city]);
 
@@ -189,7 +193,10 @@ function NextListings() {
     dispatch({ type: 'market/toggleSave', id });
   };
   if (visible.length === 0) {
-    return <EmptyState label={MK.results.marketEmpty} />;
+    /* 13.39/K6: علامة الحالة الفارغة (المعيار 4.0 — لا EmptyState بلا
+     * علامة)؛ النموذج بلا حالة فارغة فالعلامة من معيار المكتبة نفسها
+     * بأيقونة إعلانات السوق. */
+    return <EmptyState label={MK.results.marketEmpty} icon={<ListingsIcon size={24} />} />;
   }
   return (
     <div className="sim-market-grid2" role="list">

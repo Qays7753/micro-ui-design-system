@@ -1888,15 +1888,10 @@ def main():
                 a.record("السوق", "البحث المعتمد «طحين» يفلتر الشبكة",
                          f"{cells} بطاقات بعد الفلترة في رئيسية الجولة القادمة",
                          0 < cells < 5)
-                # التصفير من المربع نفسه — لا رابط «امسح الفلتر» في جسم
-                # رئيسية الجولة (النموذج S01): تفريغ الحقل واعتماده يعيدان
-                # الشبكة كاملة — الدليل المقابل لسطر «امسح الفلتر».
-                a.tap('.mds-context-bar-box--search', "مربع البحث (تصفير البحث)")
-                time.sleep(0.4)
-                a.fill('.mds-context-bar-input', "")
-                page.keyboard.press("Enter")
-                time.sleep(0.4)
-                a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد التصفير)")
+                # التصفير من مزيّته الصادقة: رقاقة «البحث المطبّق» في
+                # الشريط وزر محوها (sr.clearSearch → ui/searchClear) —
+                # النموذج S01 بلا رابط «امسح الفلتر» في جسم الرئيسية.
+                a.tap('button[aria-label="امسح البحث"]', "زر محو البحث المطبّق (K1.3)")
                 time.sleep(0.8)
                 cleared = a.count(".sim-market-grid2 .mds-listing-card")
                 a.record("السوق", "تصفير البحث يعيد الشبكة كاملة",
@@ -2351,7 +2346,12 @@ def main():
             # ── شاشات السوق الجديدة: رحلة لكل شاشة (M-02/M-03/M-04/M-09/M-10) ──
             a.tap('button:has-text("كل الأقسام")', "بلاطة «كل الأقسام» (M-02)")
             time.sleep(0.9)
-            normalize_market_entry(a, page)
+            # نمط #34 (البند 120): نقرة البلاطة المصنّعة قد تسقط على بلاطة
+            # كتالوج داخل «كل الأقسام» فتفتح قسماً — سهم الرأس يرقى خطوة
+            # واحدة إلى «كل الأقسام» نفسها (لا تصفير: المقصودة هنا عمق 1).
+            if a.view() == "marketNext-section":
+                a.tap('button[aria-label="رجوع"]', "رجوع نقرة شبحية إلى «كل الأقسام» (نمط #34)")
+                time.sleep(0.8)
             m02_rows = a.count('.sim-rows .mds-object-row')
             m02_tiles = a.count('.mds-quick-actions-grid--art-catalog .mds-quick-actions-tile--art')
             # قرار 21: الشريط يبقى في شاشات تصفح السوق — M-02.
