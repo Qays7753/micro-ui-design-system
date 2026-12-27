@@ -409,3 +409,111 @@
   padding: 0 var(--mds-space-16);
   min-block-size: 64px;
 }
+
+/* ── K03: قائمة تبديل المشروع (قسم مفتوح في مكانه) ─────────── */
+.sim-apanel-picker {
+  display: flex;
+  flex-direction: column;
+}
+
+/* مربع 44 radius 10 (النموذج): رسم المشروع أو أول حرف الاسم. */
+.sim-apanel-row-square {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mds-color-entity-bg, #EAEEF0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-apanel-row-square-art {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.sim-apanel-row-square-art svg,
+.sim-apanel-row-square-art span {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sim-apanel-row-square-letter {
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-row-square--icon {
+  background: var(--mds-color-brand-selected-bg, #E6EFF1);
+  color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.sim-apanel-row--picked {
+  /* صف المختار: بلا ضغط — علامة التحقق نهاية الصف (#0E3E46). */
+  cursor: default;
+}
+
+.sim-apanel-row--f56 {
+  min-block-size: 56px;
+}
+
+/* ── K04: ورقة صورة المشروع ────────────────────────────────── */
+.sim-apanel-photo-head {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-16);
+  padding: 0 var(--mds-space-16) var(--mds-space-16);
+}
+
+.sim-apanel-photo-img {
+  flex: none;
+  inline-size: 88px;
+  block-size: 88px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: block;
+}
+
+.sim-apanel-photo-img svg,
+.sim-apanel-photo-img span {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sim-apanel-photo-title {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  line-height: var(--mds-type-title-card-line, 1.625rem);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-photo-note {
+  margin: 2px 0 0;
+  font-size: var(--mds-type-label-size, 0.875rem);
+  line-height: var(--mds-type-label-line, 1.25rem);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-photo-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-apanel-photo-ic {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.sim-apanel-row-danger .sim-apanel-photo-ic {
+  color: var(--mds-color-status-problem-fg, #B3261E);
+}
