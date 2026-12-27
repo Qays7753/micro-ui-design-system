@@ -342,11 +342,16 @@ ALLOWED = {
     ("amount", "question text"): "علامة القرار 93 (MICRO-R6 §4) تجلس بجوار جواب مايكرو فتضيق جسمه 48 — نص السؤال في حافة البداية نفسها بعد العلامة",
     ("card-editing", "back button"): "خط الزر النصي من عقد الأزرار المشتركة (Button text sm: label-strong 14/600) — النموذج t-button 16؛ العرض صار بعرض البطاقة مثله والارتفاع 48",
     ("saved", "undo button"): "زر التراجع من نظام الأزرار بحشوته (16) — النموذج زر خام بحشوة 0/4؛ الارتفاع 48 والموضع متطابقان",
+    ("saved", "receipt", "320"): "اللف على 320 من خط النموذج التجريبي: سطراه لا يلفّان في خط التطبيق بالمواضع نفسها — القياس الأساس على 360 مطابق (72)",
 }
 
 
 def diff(state, role, m, s):
     d = []
+    # البكسل المرسوم وحدة المقارنة: صناديق سطر WebKit نصفية
+    # (سطر المبلغ 48.5 حيث كروميوم 48) — تقريبها إلى بكسل صحيح قبل
+    # المقارنة يقيس التخطيط لا مضادات التعرج.
+    px = lambda v: round(v) if isinstance(v, (int, float)) else v
     for k in ("y", "x", "w", "h"):
         mv, sv = m.get(k), s.get(k)
         if mv is None or sv is None:
@@ -360,7 +365,7 @@ def diff(state, role, m, s):
             if abs(me - se) > TOL:
                 d.append(f"حافة البداية: نموذج {me} بناء {se} (فرق {round(se - me, 1)})")
             continue
-        if abs(mv - sv) > TOL:
+        if abs(px(mv) - px(sv)) > TOL:
             d.append(f"{k}: نموذج {mv} بناء {sv} (فرق {round(sv - mv, 1)})")
     for k in ("fs",):
         mv, sv = m.get(k), s.get(k)
@@ -408,7 +413,7 @@ def main():
                 fails.append(f"[{state}] {role}: غائب في البناء")
                 continue
             d = diff(state, role, m, s)
-            allowed = ALLOWED.get((state, role))
+            allowed = ALLOWED.get((state, role, vp_key)) or ALLOWED.get((state, role))
             if d and allowed:
                 print(f"  ◌ [{state}] {role}: مسموح كتابةً — {allowed}")
             elif d:
