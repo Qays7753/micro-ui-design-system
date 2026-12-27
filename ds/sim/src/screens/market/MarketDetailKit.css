@@ -119,9 +119,16 @@
   font-weight: 600;
 }
 
-.kit-price .mds-money .mds-money-fraction,
+/* كسر السعر الرئيسي بحجم الدينار نفسه (النموذج ‎.nm .f لونٌ وحده بلا
+   حجم — 24 مع 24، ثانوي اللون): كان عندنا 14 فبدا «.300» أصغر من «6»
+   (رصد المنسق). وحده «د» يصغر ‎0.6em كما في النموذج حرفياً
+   (‏.dpr .nm .u). */
+.kit-price .mds-money .mds-money-fraction {
+  font-size: inherit;
+}
+
 .kit-price .mds-money .mds-money-unit {
-  font-size: 14px;
+  font-size: 0.6em;
 }
 
 .kit-price-prefix,
@@ -403,13 +410,38 @@
   background-color: var(--mds-color-contact-whatsapp-pressed);
 }
 
+/* أيقونتا الزرين (S12 .bt.p/.bt.wa): الهاتف 20 بـcurrentColor (أبيض على
+   البترول) وواتساب 22 بلون السطر الأساسي — الفجوة 8 من .kit-bt نفسها. */
+.kit-bt-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* علامة «موثّق» (S12): seal-check ‏16 بلون brand-text بجانب الكلمة في سطر
+   المورّد — الفجوة 4 من سطر small نفسها (.kit-rw-m small). */
+.kit-verified {
+  display: inline-flex;
+  flex: none;
+  color: var(--mds-color-brand-text);
+}
+
 /* الحفظ فوق الصورة: 40 دائرة بيضاء عند 12 من طرف الصورة البعيد (S12 .sv
-   — قيس: 40×40 عند 12/12) — فوق حاشوة المعرض الافتراضية 8. */
+   — قيس: 40×40 عند 12/12). فتحة المعرض (M-09) ترسم حول مضيفها حلقة
+   معتمة ::before بلون toast-bg فوق وجه الزر فتخفي الأيقونة وتظهر
+   «دائرة سوداء بلا أيقونة» (رصد المنسق على 320/390) — الحلقة هنا
+   ملغاة: الزر نفسه هو الدائرة البيضاء والأيقونة bookmark-simple
+   بلون brand-text داخلها كما في النموذج. الخصوصية 0,2,0 تكسر قواعد
+   الفتحة (0,1,0) في الحجم والخلفية واللون معاً بلا الاعتماد على
+   ترتيب الأوراق. */
 .kit-body .mds-gallery-overlays {
   padding-block-start: 12px;
 }
 
-.kit-save {
+.kit-body .mds-gallery-overlay > .kit-save::before {
+  content: none;
+}
+
+.kit-body .kit-save {
   display: grid;
   place-items: center;
   width: 40px;
@@ -423,7 +455,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.kit-save:active {
+.kit-body .kit-save:active {
   background-color: var(--mds-color-surface-pressed);
 }
 

@@ -402,6 +402,7 @@
     "owner",
     "pages",
     "paid",
+    "pair",
     "parts",
     "paused",
     "percent",
@@ -513,6 +514,7 @@
     "tone",
     "tools",
     "total",
+    "totalLabel",
     "trailing",
     "transcript",
     "trimZeros",
@@ -810,7 +812,10 @@
     "tiles-boxes-152": "Tile",
     "surface-press-154": "Surface",
     "m09-detail": "ListingCard",
-    "ask-panel-options": "AskPanel"
+    "ask-panel-options": "AskPanel",
+    "market-kit-tiers": "PriceTierTable",
+    "market-kit-stepper": "QuantityStepper",
+    "market-kit-contact": "ContactBar"
   },
   "_unified_props_notes": {
     "danger": "ObjectRow's destructive-row tone switch (COMPONENTS-AUDIT ع5: the title paints in the problem color — the sign-out/delete-your-account rows; a library-prop style flag like muted/hidden, 23.18's unified shape).",
@@ -966,6 +971,8 @@
     "onInviteEnd": "AskButton's ح41 invite end (played true / cancelled false, ملحق الحركة 1.1 §3)",
     "inviteAllowed": "AskButton's app-side momentary conditions re-checked at the ح41 play moment (ملحق الحركة 1.1 §3)",
     "primaryChannel": "ContactBar's primary channel pick (MARKET 2.1.7, B3: that channel's button is primary and first — the app sets it per listing)",
+    "pair": "ContactBar's S14 channel pair (13-market S12/S13 — تفاصيل الإعلان من النموذج): كل زر بلون قناته نفسها — اختيار شكل بيانات، لا قيمة تصميم",
+    "totalLabel": "QuantityStepper's S12 total caption word («المجموع تقريباً» — the app's string from the model, not a design value)",
     "numberLine": "ContactBar's number-line position (MARKET 2.1.7, B3: bottom is M-09's compact line under the sticky pair)",
     "onBeforeOpen": "ContactBar's async number fetch (MARKET 2.1.7 ق1, B3: the market's numbers are not on the page — the first press calls it, awaits the value, then opens)",
     "more": "OrderRow's «⋯» options action (MARKET 2.1.9, B3: the S-01 options button at the action line's end)",

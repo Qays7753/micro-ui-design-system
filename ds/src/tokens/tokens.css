@@ -768,7 +768,7 @@
   --mds-motion-track-text: 160ms;
   --mds-motion-track-text-delay: 280ms;
   --mds-motion-pending-delay: 300;
-  --mds-motion-check-draw: 300;
+  --mds-motion-check-draw: 300ms;
   --mds-motion-landed-color: brand-signal-tint;
   --mds-motion-landed-frequent-hold: 200ms;
   --mds-motion-landed-frequent-fade: 600ms;

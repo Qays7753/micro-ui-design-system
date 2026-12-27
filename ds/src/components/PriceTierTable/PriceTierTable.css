@@ -148,7 +148,15 @@
   color: var(--mds-color-on-anchor-secondary);
 }
 
-.mds-price-tier-card--yours .mds-price-tier-card-price,
+/* The model's .ti.on: .nm as a whole — the dinars WITH their fraction and
+   unit — turns white (‹8.500› reads complete, never «.500» alone). The
+   root .mds-money carries its own text-primary (0,2,0 in Money.css) and the
+   integer inherits it, so the pair joins the explicit selectors here
+   (0,3,0): the mark's dark-on-dark died exactly there — the integer sat
+   in text-primary on brand-anchor while its fraction and unit shone
+   white (the coordinator's «يظهر السعر .500 بدل 8.500», 320/390). */
+.mds-price-tier-card--yours .mds-price-tier-card-price .mds-money,
+.mds-price-tier-card--yours .mds-price-tier-card-price .mds-money-integer,
 .mds-price-tier-card--yours .mds-price-tier-card-price .mds-money-fraction,
 .mds-price-tier-card--yours .mds-price-tier-card-price .mds-money-unit {
   color: var(--mds-color-surface);
