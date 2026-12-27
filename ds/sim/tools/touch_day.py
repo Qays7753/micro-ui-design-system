@@ -342,7 +342,7 @@ def owner_day(a: Day):
             a.fill('.mds-sheet input[inputmode="decimal"], .mds-sheet input', "35")
             time.sleep(0.3)
             # الصندوق مطلوب (الزر معطّل بسببه المكتوب «اختر الصندوق»)
-            fund = a.page.locator('.mds-sheet button:has-text("درج الكاش")')
+            fund = a.page.locator('.mds-sheet button:has-text("الكاش")')
             if fund.count():
                 fund.last.scroll_into_view_if_needed()
                 fund.last.tap()

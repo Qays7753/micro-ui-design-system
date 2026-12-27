@@ -11,6 +11,10 @@
   --mds-chart-quad-half: var(--mds-size-chart-quad-center);
   --mds-chart-quad-number: var(--mds-type-number-lg-size);
   --mds-chart-quad-center-size: var(--mds-type-chart-ring-total-size);
+  /* حصة النص من الخلية (أمر المنسق 27/12 — عيب أرقام مشروعك):
+     أوسع حصة عند رقم أوسع يقيسها المكوّن بعد الرسم فيتسع النص على
+     حساب العمود، والعمود «يقف قبل النص» فلا يمر تحته أبداً. */
+  --mds-chart-quad-text-inline: calc(100% - var(--mds-chart-quad-half) - var(--mds-space-4));
 
   position: relative;
   display: grid;
@@ -39,7 +43,7 @@
   background-color: var(--mds-color-status-neutral-bg);
 }
 
-/* ── الأعمدة: من الخط الأوسط إلى الخارج ── */
+/* ── الأعمدة: من الخط الأوسط إلى الخارج — وتقف قبل النص ── */
 @keyframes mds-chart-quad-grow {
   from { inline-size: 0; }
 }
@@ -47,7 +51,13 @@
 .mds-chart-quad-bar {
   position: absolute;
   inset-block: 0;
-  inline-size: calc(100% * var(--mds-chart-quad-size));
+  /* يقف قبل النص (عيب المالك 27/12): لا يمر تحت الكلام أبداً —
+     أقصى طول له حدّ حصة النص، والنص فوق الأرضية المحايدة وحدها
+     فتباينه ثابت (نص داكن على ‎neutral-bg ≈ 12:1 ≥ 4.5). */
+  inline-size: min(
+    calc(100% * var(--mds-chart-quad-size)),
+    calc(100% - var(--mds-chart-quad-text-inline) - var(--mds-space-4))
+  );
   background-color: var(--mds-chart-quad-color);
   animation: mds-chart-quad-grow var(--mds-motion-chart-grow) var(--mds-motion-ease-chart-grow) both;
   transition: inline-size var(--mds-motion-chart-change) var(--mds-motion-ease-chart-grow);
@@ -73,7 +83,7 @@
   inset-block: 0;
   display: flex;
   flex-direction: column;
-  inline-size: calc(100% - var(--mds-chart-quad-half) - var(--mds-space-4));
+  inline-size: var(--mds-chart-quad-text-inline);
 }
 
 .mds-chart-quad-cell:nth-child(even) .mds-chart-quad-text { right: 0; }
@@ -105,60 +115,9 @@
   white-space: nowrap;
 }
 
-/* اللون يلتف حول الكلام: نسخة من النص خلفه بلون المربع، وحولها 32
-   ظلاً على بيضوي 7 × 5، وعشرة داخله تملأ ما بين الحروف. بلا فلتر ولا قناع. */
-.mds-chart-quad-halo {
-  --mds-chart-quad-paper: var(--mds-color-status-neutral-bg);
-
-  color: var(--mds-chart-quad-paper);
-  text-shadow:
-    7.0px 0 1px var(--mds-chart-quad-paper),
-    6.9px 1.0px 1px var(--mds-chart-quad-paper),
-    6.5px 1.9px 1px var(--mds-chart-quad-paper),
-    5.8px 2.8px 1px var(--mds-chart-quad-paper),
-    4.9px 3.5px 1px var(--mds-chart-quad-paper),
-    3.9px 4.2px 1px var(--mds-chart-quad-paper),
-    2.7px 4.6px 1px var(--mds-chart-quad-paper),
-    1.4px 4.9px 1px var(--mds-chart-quad-paper),
-    0 5.0px 1px var(--mds-chart-quad-paper),
-    -1.4px 4.9px 1px var(--mds-chart-quad-paper),
-    -2.7px 4.6px 1px var(--mds-chart-quad-paper),
-    -3.9px 4.2px 1px var(--mds-chart-quad-paper),
-    -4.9px 3.5px 1px var(--mds-chart-quad-paper),
-    -5.8px 2.8px 1px var(--mds-chart-quad-paper),
-    -6.5px 1.9px 1px var(--mds-chart-quad-paper),
-    -6.9px 1.0px 1px var(--mds-chart-quad-paper),
-    -7.0px 0 1px var(--mds-chart-quad-paper),
-    -6.9px -1.0px 1px var(--mds-chart-quad-paper),
-    -6.5px -1.9px 1px var(--mds-chart-quad-paper),
-    -5.8px -2.8px 1px var(--mds-chart-quad-paper),
-    -4.9px -3.5px 1px var(--mds-chart-quad-paper),
-    -3.9px -4.2px 1px var(--mds-chart-quad-paper),
-    -2.7px -4.6px 1px var(--mds-chart-quad-paper),
-    -1.4px -4.9px 1px var(--mds-chart-quad-paper),
-    0 -5.0px 1px var(--mds-chart-quad-paper),
-    1.4px -4.9px 1px var(--mds-chart-quad-paper),
-    2.7px -4.6px 1px var(--mds-chart-quad-paper),
-    3.9px -4.2px 1px var(--mds-chart-quad-paper),
-    4.9px -3.5px 1px var(--mds-chart-quad-paper),
-    5.8px -2.8px 1px var(--mds-chart-quad-paper),
-    6.5px -1.9px 1px var(--mds-chart-quad-paper),
-    6.9px -1.0px 1px var(--mds-chart-quad-paper),
-    4.0px 0 1px var(--mds-chart-quad-paper),
-    3.2px 1.5px 1px var(--mds-chart-quad-paper),
-    1.2px 2.4px 1px var(--mds-chart-quad-paper),
-    -1.2px 2.4px 1px var(--mds-chart-quad-paper),
-    -3.2px 1.5px 1px var(--mds-chart-quad-paper),
-    -4.0px 0 1px var(--mds-chart-quad-paper),
-    -3.2px -1.5px 1px var(--mds-chart-quad-paper),
-    -1.2px -2.4px 1px var(--mds-chart-quad-paper),
-    1.2px -2.4px 1px var(--mds-chart-quad-paper),
-    3.2px -1.5px 1px var(--mds-chart-quad-paper);
-}
-
-.mds-chart-quad-halo .mds-chart-kit-unit {
-  opacity: 1;
-}
+/* هالة النص فوق العمود أُلغيت (عيب المالك 27/12 — «هالة بيضاء حول
+   النص والأرقام فوق الخلايا الملونة»: سببها text-shadow في الطبقة
+   المكررة): لا طبقة ولا ظل — العمود يقف قبل النص فلا حاجة إليها. */
 
 /* ── المربع في الوسط ── */
 .mds-chart-quad-center {
@@ -241,10 +200,6 @@
     display: block;
   }
 
-  .mds-chart-quad-halo {
-    display: none;
-  }
-
   .mds-chart-quad-center,
   .mds-chart-quad-cell {
     position: relative;
@@ -271,7 +226,7 @@
     padding-inline-start: calc(var(--mds-space-12) + var(--mds-size-swatch) + var(--mds-space-8));
   }
 
-  .mds-chart-quad-cell .mds-chart-quad-text:not(.mds-chart-quad-halo) {
+  .mds-chart-quad-cell .mds-chart-quad-text {
     position: static;
     flex: 1;
     flex-flow: row wrap;
@@ -308,6 +263,78 @@
     border-radius: var(--mds-radius-2xs);
     animation: none;
   }
+}
+
+/* ── القائمة كذلك لرقم لا يتسع (أمر المنسق 27/12 — مبلغ السبع خانات
+   لا يُقصّ ولا يتداخل): القواعد نفسها بصفة من المكوّن حين لا يبقى
+   للعمود أثر مرئي أو لا يتسع رقم المربع — النسخ حرفي من كتلة
+   الخط الكبير أعلاه (لا قيم جديدة). ── */
+.mds-chart-quad-grid--list {
+  display: block;
+}
+
+.mds-chart-quad-grid--list .mds-chart-quad-center,
+.mds-chart-quad-grid--list .mds-chart-quad-cell {
+  position: relative;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--mds-space-12);
+  block-size: auto;
+  min-block-size: var(--mds-size-touch-min);
+  padding: var(--mds-space-8) var(--mds-space-12);
+  border-radius: var(--mds-radius-entity-64);
+}
+
+.mds-chart-quad-grid--list .mds-chart-quad-center {
+  inset: auto;
+  inline-size: auto;
+  box-shadow: none;
+  transform: none;
+}
+
+.mds-chart-quad-grid--list .mds-chart-quad-cell {
+  margin-block-start: var(--mds-space-4);
+  padding-inline-start: calc(var(--mds-space-12) + var(--mds-size-swatch) + var(--mds-space-8));
+}
+
+.mds-chart-quad-grid--list .mds-chart-quad-cell .mds-chart-quad-text {
+  position: static;
+  flex: 1;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--mds-space-12);
+  inline-size: auto;
+}
+
+.mds-chart-quad-grid--list .mds-chart-quad-center-label,
+.mds-chart-quad-grid--list .mds-chart-quad-cell .mds-chart-quad-name {
+  display: block;
+  block-size: auto;
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  white-space: normal;
+}
+
+.mds-chart-quad-grid--list .mds-chart-quad-center-number,
+.mds-chart-quad-grid--list .mds-chart-quad-cell .mds-chart-quad-number {
+  flex: none;
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.mds-chart-quad-grid--list .mds-chart-quad-cell .mds-chart-quad-bar {
+  inset: 50% auto auto;
+  inset-inline-start: var(--mds-space-12);
+  inline-size: var(--mds-size-swatch);
+  block-size: var(--mds-size-swatch);
+  margin-block-start: calc(var(--mds-size-swatch) / -2);
+  border-radius: var(--mds-radius-2xs);
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

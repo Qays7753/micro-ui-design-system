@@ -273,7 +273,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       type(/المبلغ/, '45');
       await saveBar();
       // التحويل لا يمس الإجمالي — يبدّل الصندوقين (الافتراضيان:
-      // من درج الكاش إلى الحساب — نمط finance-day نفسه).
+      // من الكاش إلى الحساب — نمط finance-day نفسه).
       if (which === 'today') {
         expect(totalText()).toBe(TOTAL0); // الإجمالي كما هو
         await goFinance();

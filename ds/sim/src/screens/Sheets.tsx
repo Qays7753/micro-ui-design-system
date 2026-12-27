@@ -289,7 +289,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
   );
 }
 
-/** An object's display title for its sheet («طلب 1175»، «درج الكاش»…).
+/** An object's display title for its sheet («طلب 1175»، «الكاش»…).
  *  القرار 83 (ملاحظة شاشات فحص المكوّنات 25/12/2026): عنوان ورقة
  *  الحركة هو المنتج أو وصف الحركة — الطرف ثم الملاحظة ثم ورد العملية
  *  (نمط عنوان الصف نفسه في «الحركات» و«راجع فلوسك») — ولا يظهر رقم
