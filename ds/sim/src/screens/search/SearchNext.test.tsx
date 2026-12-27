@@ -6,7 +6,7 @@
  *
  * السلوكيات بعلم مقلوب في SearchNextReady.test.tsx (نمط البيت).
  */
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';

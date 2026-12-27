@@ -403,6 +403,7 @@ function SearchNextPage({
   const marketExtras = useMemo(() => (screen === 'market' ? marketExtraItems() : []), [screen]);
   const allItems = useMemo(() => [...items, ...marketExtras], [items, marketExtras]);
   const scrollRef = useRef<HTMLElement | null>(null);
+  const lastCommit = useRef(0);
 
   /* §6 أثناء الكتابة: بعد 250 من آخر حرف — والهيكل حتى ذلك الحين. */
   useEffect(() => {
@@ -433,6 +434,12 @@ function SearchNextPage({
     dispatch({ type: 'ui/searchApply', query: clean });
     setRecents(pushRecentSearch(screen, clean));
     dispatch({ type: 'ui/searchClose' });
+    /* §4/§9: الإغلاق يركّز زر المربع (عقد القارئ) — وkeyup لمفتاح
+       الإرسال نفسه (Enter البحث في لوحة الهاتف أو المفاتيح) يقع بعدها
+       على الزر المركّز فيفعّله فيعيد الفتح في اللحظة نفسها. الفتح خلال
+       200 من الاعتماد صدى ميكانيكي لا نية مستخدم (المس البشري أبطأ)
+       فيُتجاهل — قيس بالسجل: الإغلاق ثم فتح فوري في الإطار نفسه. */
+    lastCommit.current = Date.now();
   };
 
   return (
@@ -482,6 +489,7 @@ function SearchNextPage({
           />
         }
         onOpen={() => {
+          if (Date.now() - lastCommit.current < 200) return;
           setDraft(applied);
           setDebounced(applied);
           dispatch({ type: 'ui/searchOpen' });

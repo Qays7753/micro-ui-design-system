@@ -46,7 +46,7 @@ async function press(el: Element) {
 }
 
 /** مربع اسم الصفحة — زر الفتح داخل h1 باسم «اضغط للبحث». */
-function searchBox(): HTMLButtonElement {
+function searchBox(): HTMLElement {
   const btn = screen.getAllByRole('button').find((b) => (b.getAttribute('aria-label') ?? '').includes('اضغط للبحث'));
   if (!btn) throw new Error('مربع البحث غير موجود');
   return btn;
