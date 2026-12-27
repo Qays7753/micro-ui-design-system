@@ -149,6 +149,51 @@ def run_width(browser, width):
     ctx.close()
 
 
+def run_market(browser, width):
+    """السوق: الأقسام دائماً في الفارغ (§6)، ونتائج قسم وإعلانات،
+    وزائره حقه تحت الشريط يصعد (§8 — below)."""
+    ctx = browser.new_context(viewport={'width': width, 'height': 844},
+                              has_touch=True, is_mobile=True,
+                              device_scale_factor=3, locale='ar')
+    page = ctx.new_page()
+    page.goto(sim_server.SIM_URL, wait_until='networkidle')
+    page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+    page.reload(wait_until='networkidle')
+    page.wait_for_selector('[data-sim-role-screen]', timeout=10000)
+    page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
+    page.wait_for_selector('.mds-context-bar, .mds-page-search', timeout=8000)
+    page.wait_for_timeout(600)
+    page.locator(f'[role="tab"]:has-text("السوق")').first.tap()
+    page.wait_for_selector('.mds-page-search-opener', timeout=9000)
+    page.wait_for_timeout(500)
+    page.locator('.mds-page-search-opener').tap()
+    page.wait_for_timeout(450)
+    cats = page.locator('.sim-searchnext-cats').count()
+    check(f'{width}-market-cats', cats == 1, f'الأقسام في الفارغ={cats}')
+    page.locator('.mds-page-search-input').fill('كراتين')
+    page.wait_for_timeout(600)
+    groups = page.locator('.sim-searchnext-group__title').all_text_contents()
+    check(f'{width}-market-groups', 'إعلانات' in groups,
+          f'المجموعات {groups}')
+    page.locator('.mds-page-search-cancel').tap()
+    page.wait_for_timeout(400)
+    ctx.close()
+    # الزائر: under-the-bar (below)
+    ctx = browser.new_context(viewport={'width': width, 'height': 844},
+                              has_touch=True, is_mobile=True,
+                              device_scale_factor=3, locale='ar')
+    page = ctx.new_page()
+    page.goto(sim_server.SIM_URL, wait_until='networkidle')
+    page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+    page.reload(wait_until='networkidle')
+    page.wait_for_selector('[data-sim-role-screen]', timeout=10000)
+    page.locator('[data-sim-role-screen] .mds-object-row:has-text("بلا حساب")').first.tap()
+    page.wait_for_selector('.mds-page-search-opener', timeout=9000)
+    below = page.evaluate("() => document.querySelector('.mds-page-search')?.classList.contains('mds-page-search--below') ?? false")
+    check(f'{width}-guest-below', below, f'بحث الزائر تحت الشريط (below)={below}')
+    ctx.close()
+
+
 def main() -> int:
     dist = os.environ.get('R4_SEARCH_DIST', '/tmp/sim-search-on')
     server = sim_server.serve(dist)
@@ -157,6 +202,7 @@ def main() -> int:
             browser = pw.chromium.launch(args=['--force-device-scale-factor=3'])
             for width in (390, 360):
                 run_width(browser, width)
+                run_market(browser, width)
             browser.close()
     finally:
         server.shutdown()

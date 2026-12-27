@@ -13,7 +13,8 @@ import type * as FeatureFlags from '../../state/featureFlags';
 
 vi.mock('../../state/featureFlags', async (importOriginal) => {
   const orig = await importOriginal<typeof FeatureFlags>();
-  return { ...orig, SEARCH_NEXT_READY: true };
+  /* السوق يحتاج مفتاحيه معاً: جولة السوق الجديدة التي رُبط فيها البحث. */
+  return { ...orig, SEARCH_NEXT_READY: true, MARKET_NEXT_READY: true };
 });
 
 afterEach(cleanup);
@@ -138,4 +139,57 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(screen.getByText('توصيلات', { selector: '.sim-searchnext-group__title' })).toBeTruthy();
     expect(screen.getAllByText('عمر الزعبي').length).toBeGreaterThanOrEqual(1);
   });
+
+  test('المالية ومشروعي الآن: المربع اسم الصفحة في كل منهما، والنتائج في نطاقها', async () => {
+    await ownerTab('المالية');
+    expect(searchBox().getAttribute('aria-label')).toContain('المالية');
+    await press(searchBox());
+    const input = document.activeElement as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'الكاش' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    expect(screen.getAllByText(/الكاش/).length).toBeGreaterThanOrEqual(1);
+    await press(screen.getByRole('button', { name: 'إلغاء' }));
+    cleanup();
+    window.localStorage.clear();
+    await ownerTab('مشروعي الآن');
+    expect(searchBox().getAttribute('aria-label')).toContain('مشروعي الآن');
+    await press(searchBox());
+    const input2 = document.activeElement as HTMLInputElement;
+    // مشروعي الآن يبحث في ظاهرها وحده (§0): ما ليس فيها لا يُوجد
+    fireEvent.change(input2, { target: { value: 'زربرشن' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    expect(screen.getByText('لا يوجد «زربرشن» في مشروعي الآن')).toBeTruthy();
+  });
+
+  test('السوق (مفتاحاه معاً): الأقسام دائماً في الفارغ، والنتائج مجموعات قسم وإعلانات، والزائره تحته', async () => {
+    await ownerTab('السوق');
+    await press(searchBox());
+    // §6: السوق دائماً — الأقسام في شاشة البحث الفارغة
+    expect(document.querySelector('.sim-searchnext-cats')).not.toBeNull();
+    const input = document.activeElement as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'كراتين' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    expect(screen.getByText('إعلانات', { selector: '.sim-searchnext-group__title' })).toBeTruthy();
+    expect(screen.getAllByText(/كراتين/).length).toBeGreaterThanOrEqual(1);
+    await press(screen.getByRole('button', { name: 'إلغاء' }));
+    // الزائر: حقه تحت الشريط يصعد (§8) — placement=below
+    cleanup();
+    window.localStorage.clear();
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('بلا حساب'));
+    const guestBox = screen.getAllByRole('button').find((b) => (b.getAttribute('aria-label') ?? '').includes('اضغط للبحث'));
+    expect(guestBox).toBeTruthy();
+    expect(guestBox!.closest('.mds-page-search')?.classList.contains('mds-page-search--below')).toBe(true);
+  });
 });
+
