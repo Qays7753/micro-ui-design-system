@@ -1514,6 +1514,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
             navStack: [],
             ...seenLog,
             search: '',
+            // فقاعة المنسق (27/12): البطاقة («اسأل مايكرو عن مشروعك»)
+            // تختفي عند الانتقال — لا تعود مع الرجوع إلى التبويب.
+            tipOpen: false,
             // قرار 21 (سوق v1): المربع الموسّع يُطوى مع كل انتقال،
             // وآخر شاشة تصفح سوق تُحدَّث إن كانت الوجهة سوقاً.
             searchOpen: false,
@@ -1535,6 +1538,11 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack: [...state.ui.navStack, from],
           ...seenLog,
           search: '',
+          // فقاعة المنسق (27/12): البطاقة («اسأل مايكرو عن مشروعك»)
+          // تختفي عند الانتقال — لا تتبع الشاشة الفرعية ولا تعود
+          // مع الرجوع إلى التبويب (المكوّن عند الأول لا يُرسم في
+          // الشاشات الفرعية أصلاً — هذا يطفئ حالتها فلا تعود).
+          tipOpen: false,
           // قرار 21 (سوق v1): طيّ البحث الموسّع وتحديث آخر شاشة تصفح سوق.
           searchOpen: false,
           ...(MARKET_BROWSE_SCREENS.includes(action.screen) ? { lastMarketScreen: action.screen } : {}),
@@ -1571,6 +1579,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack,
           // S3 (K1.3): مغادرة الشاشة تمسح البحث المعتمد.
           search: '',
+          // فقاعة المنسق (27/12): البطاقة تختفي عند الانتقال — رجوع
+          // النظام بلا ضغطة يطفئها كالضغطة (تفتح في التبويب وحده).
+          tipOpen: false,
           // قرار 21 (سوق v1): الرجوع يطوي البحث الموسّع ويحدّث آخر
           // شاشة تصفح سوق إن كانت الوجهة سوقاً.
           searchOpen: false,
