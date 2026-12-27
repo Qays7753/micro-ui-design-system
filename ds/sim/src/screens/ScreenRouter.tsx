@@ -7,7 +7,7 @@
  */
 
 import { useSim, useSimDispatch } from '../state/store';
-import { MONEY_NEXT_READY, NOTIFY_ORDERS_NEXT_READY, PANEL_NEXT_READY } from '../state/featureFlags';
+import { DASHBOARD_NEXT_READY, MONEY_NEXT_READY, NOTIFY_ORDERS_NEXT_READY, PANEL_NEXT_READY } from '../state/featureFlags';
 /* المساعدة وقص الصورة وتنزيل مايكرو (MICRO-HELP-PHOTO-INSTALL) خلف
    PANEL_NEXT_READY — لا مدخل ما دام المفتاح مطفأاً؛ مداخلها صفوف
    اللوحة التي تركها الثاني للثالث. */
@@ -57,6 +57,9 @@ import { ProductsScreen } from './owner/products/ProductsScreen';
 import { MoneyReviewScreen } from './owner/MoneyReviewScreen';
 import { PricingSavedScreen } from './tools/PricingSaved';
 import { IndicatorDashboardScreen } from './indicators/DashboardScreen';
+/* «أرقام مشروعك» القادمة (4-dashboard) خلف DASHBOARD_NEXT_READY —
+   الوكيل الأول؛ المفتاح مطفأ فاللوحة القائمة كما هي. */
+import { DashboardNextScreen } from './indicators/DashboardNext';
 import { FinancialPositionScreen, IncomeListScreen, NetWorthSourcesScreen } from './indicators/IndicatorPages';
 import { HourScreen } from './tools/HourScreen';
 import { QuantityScreen } from './tools/QuantityScreen';
@@ -156,8 +159,10 @@ export function ScreenRouter() {
       // العدّ والفرق في ورقة المطابقة القائمة.
       return <MoneyReviewScreen />;
     // لوحة المؤشرات (MICRO-DASHBOARD-1.0): اللوحة (§3) وصفحاتها الثلاث (§4).
+    // الجولة القادمة (4-dashboard): خلف المفتاح تحل اللوحة الجديدة محل
+    // القائمة، والصفحات الثلاث تبقى مداخلها كما هي.
     case 'indicators':
-      return <IndicatorDashboardScreen />;
+      return DASHBOARD_NEXT_READY ? <DashboardNextScreen /> : <IndicatorDashboardScreen />;
     case 'incomeList':
       return <IncomeListScreen />;
     case 'financialPosition':
