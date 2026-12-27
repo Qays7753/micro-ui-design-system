@@ -11,6 +11,8 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
 
@@ -406,5 +408,27 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
       .find((r) => (r.textContent ?? '').includes('600'));
     expect(row600).toBeTruthy();
     expect(row600!.querySelector('.mds-object-row-title-end')?.textContent).toContain('× 600');
+  });
+
+  /* أمر المالك 27/12 الجزء 2 (القائمة مع البحث) والجزء 3 (شريط 320) —
+   * عقد CSS لا يُقاس في jsdom (التثبيت والالتفاف من المتصفح) فيثبّت
+   * بالقواعد نفسها، والقياس الحي في tools/orders_row_check.py على
+   * البناء في الحالتين (المفتاح مفتوحاً ومطفأً):
+   * (1) داخل صفحة البحث لا شريط سياق داخل حاوية التمرير فحجزه في
+   *     مواضع التثبيت يصفر — وإلا دُفع صف الأدوات لأسفل ورسم عنوان
+   *     «اليوم» فوقه فاختفى الشريط كله.
+   * (2) قائمة الأجندة بسياق رسم معزول — عنوانها المثبّت (z=sticky
+   *     نفسه لصف الأدوات، وبعده في DOM) يمرّ تحت الصف أثناء التمرير
+   *     فلا يرسم فوقه.
+   * (3) على 320 لا يلتف صف الأدوات (O03 سطر واحد 56): فجوة المبدّل
+   *     وحدها هي كل الفارق، فتُصفّر دون 360. */
+  test('أمر 27/12 ج2/ج3: عقد CSS — صف الأدوات داخل صفحة البحث لا يختفي، وعلى 320 سطر واحد', () => {
+    const css = readFileSync(join(__dirname, '../sim.css'), 'utf8');
+    // (1) حجز الشريط يصفر داخل مضيف البحث
+    expect(css).toMatch(/\.sim-screen--searchnext \.sim-ordcal \{\s*--sim-ordcal-bar-h: 0px;\s*\}/);
+    // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً
+    expect(css).toMatch(/\.sim-ordcal \.mds-agenda-list \{[^}]*isolation: isolate;/s);
+    // (3) على 320: فجوة المبدّل صفر — السطر واحد كما في O03
+    expect(css).toMatch(/@media \(max-width: 359px\) \{\s*\.sim-ordcal-tools \.mds-period-switcher \{\s*gap: 0px;\s*\}\s*\}/);
   });
 });
