@@ -50,7 +50,7 @@ def apply_webkit_env():
     return True
 
 
-MEASURE = """(sel, originSel) => {
+MEASURE = """([sel, originSel]) => {
   const origin = document.querySelector(originSel);
   if (!origin) return null;
   const o = origin.getBoundingClientRect();
@@ -191,10 +191,12 @@ def sim_walk(page, engine):
         page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
 
     def type_field(text):
-        fld = page.locator(".mds-ask-panel-field").first
-        fld.tap()
-        page.wait_for_timeout(120)
-        page.keyboard.type(text, delay=14)
+        # نمط المستودع القائم (touch_audit نفسه): fill لا نقرَ ولا تركيز —
+        # لا يتأثر بإزاحة التخطيط أثناء دخول الاقتراحات.
+        page.locator(".mds-ask-panel-field").first.fill(text, timeout=8000)
+        got = page.evaluate("() => document.querySelector('.mds-ask-panel-field').value")
+        if got != text:
+            raise RuntimeError(f"fill لم يثبت: «{got}»")
 
     tap("[data-sim-ask-target]")
     page.wait_for_selector(".mds-ask-panel", timeout=9000)
@@ -221,7 +223,10 @@ def sim_walk(page, engine):
     # رحلة الفعل: المبلغ
     type_field("سجّل مصروف طباعة ملصقات")
     tap(".mds-ask-panel-send")
-    page.wait_for_selector(".mds-ask-panel-amount-input", timeout=12000)
+    # السؤال يصل بعد التفكير (النموذج: القول ثم مربع المبلغ) — الانتظار
+    # للسؤال نفسه لا لوضع المبلغ الذي يسبقه في البناء.
+    page.wait_for_selector(".mds-ask-answer:has-text('كم دفعت؟')", timeout=12000)
+    page.wait_for_selector(".mds-ask-panel-amount-input", timeout=6000)
     time.sleep(0.6)
     out["amount"] = {
         "amount row": measure(page, ".mds-ask-panel-amount", SIM_ORIGIN),
@@ -230,10 +235,11 @@ def sim_walk(page, engine):
         "composer box": measure(page, ".mds-ask-panel-box", SIM_ORIGIN),
         "question text": measure(page, ".sim-ask-turn:last-child .mds-ask-answer-body p", SIM_ORIGIN),
     }
-    # لوحة الأرقام: 7 ثم إرسال
+    # لوحة الأرقام: 7 ثم إرسال (الإرسال يعمل بعد اكتمال تفكير السؤال)
     page.wait_for_selector(".mds-ask-panel-keypad", timeout=6000)
     tap(".mds-ask-panel-keypad button:has-text('7')")
     page.wait_for_selector(".mds-ask-panel-send", timeout=6000)
+    time.sleep(0.3)
     tap(".mds-ask-panel-send")
     page.wait_for_selector(".mds-ask-replies", timeout=12000)
     time.sleep(0.5)
@@ -265,7 +271,11 @@ def sim_walk(page, engine):
         "back button": measure(page, ".mds-ask-draft-card button:has-text('تراجع عن التعديل')", SIM_ORIGIN),
     }
     tap(".mds-ask-draft-card button:has-text('تم')")
+    # ك8: نافذة الضغطتين 100ms على الزر الأول نفسه — «تم» ثم «تأكيد»
+    # بفاصل واقعي (يد بشرية) وإلا ابتلع الفعل.
+    time.sleep(0.4)
     page.wait_for_selector(".mds-ask-draft-card button:has-text('تأكيد')", timeout=9000)
+    time.sleep(0.2)
     # الحفظ
     tap(".mds-ask-draft-card button:has-text('تأكيد')")
     page.wait_for_selector(".mds-ask-draft-card--receipt", timeout=12000)

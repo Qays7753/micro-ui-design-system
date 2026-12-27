@@ -117,6 +117,10 @@ export interface AskTurn {
 /** عقدة البطاقة (الفرع الثاني من AskJourneyNode) — لقطة مسودتها معها. */
 type CardNode = Extract<AskJourneyNode, { kind: 'card' }>;
 
+/** عقدة البطاقة الحيّة (بطاقتها موجودة) — الوصف المجرّد (card: null)
+ *  لا يمرّ هنا: لا شارة ولا أزرار ولا إيصال عليه. */
+type LiveCardNode = Extract<AskJourneyNode, { kind: 'card' }> & { card: AskJourneyCardState };
+
 /** محادثة من محادثات الجلسة (K2.6): أول سؤالها ووقتها ودوراتها. */
 export interface AskConversationRecord {
   first: string;
@@ -652,8 +656,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   };
 
   /** §5.3 التعديل بالكتابة: «خليها 8» / «من الحساب» — البطاقة نفسها
-   *  تنتقل إلى آخر المحادثة بقيمتها الجديدة (لا نسختان: العقدة القديمة
-   *  تُقصف). سؤال جديد يتركها «تُركت» (held) ويدير الرسالة للمحرك. */
+   *  تنتقل إلى آخر المحادثة بقيمتها الجديدة (لا نسختان: العقدة
+   *  القديمة تُجرّد بطاقتها ويبقى وصفها نصاً كما في النموذج —
+   *  o.remove() يحذف البطاقة وحدها). سؤال جديد يتركها «تُركت»
+   *  (held) ويدير الرسالة للمحرك. */
   const journeyWrittenEdit = (q: string) => {
     const amount = parseAmountFils(q);
     const fund = fundIdFromText(q);
@@ -677,7 +683,13 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     const draft = askJourneyLive().draft;
     if (draft === null) return;
     if (cardIndex >= 0) {
-      patchTurn(cardIndex, (t) => ({ ...t, journey: undefined }));
+      // وصف الدورة القديمة يظهر بلا بطاقته (kind: 'card'، card: null)
+      // — الكلام باق والبطاقة الراحلة، كما في النموذج.
+      patchTurn(cardIndex, (t) => {
+        const node = t.journey;
+        if (node?.kind !== 'card') return t;
+        return { ...t, journey: { ...node, card: null } };
+      });
     }
     scheduleJourneyNode(() => ({ kind: 'card', text: JOURNEY_TEXTS.edited, card: 'pending', draft }));
   };
@@ -1000,7 +1012,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   /** الحالة المعروضة: مفتاح offline في اللوحة يجمّد التأكيد (§5.3:
    *  «تأكيد معطّل… وتؤكّدها حين يرجع» — ولا يؤكد وحده أبداً). */
-  const cardStateShown = (node: CardNode): AskJourneyCardState =>
+  const cardStateShown = (node: LiveCardNode): AskJourneyCardState =>
     state.toggles.offline && (node.card === 'pending' || node.card === 'editing')
       ? 'offline'
       : node.card;
@@ -1014,7 +1026,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       <AskReplies options={[...node.options]} onPress={onReplyPress} data-sim-ask-replies="" />
     ) : null;
   };
-  const renderJourneyCard = (node: Extract<AskJourneyNode, { kind: 'card' }>, turnIndex: number) => {
+  const renderJourneyCard = (node: LiveCardNode, turnIndex: number) => {
     const draft = node.draft;
     const shown = cardStateShown(node);
     return (
@@ -1092,7 +1104,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         {...voice.panel}
         /* §4.2: وضع المبلغ — سؤال المبلغ يفتح وضع المبلغ في مربع الكتابة
            (زر keyboard وهو فارغ يرجع للكتابة عبر onModeChange). */
-        inputMode={journey.step === 'amount' && !amountKeyboard ? 'amount' : 'text'}
+        inputMode={journey.step === 'amount' && !journey.thinking && !amountKeyboard ? 'amount' : 'text'}
         onModeChange={(mode) => {
           if (mode === 'text') setAmountKeyboard(true);
         }}
@@ -1160,7 +1172,14 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           const engineWorking = last && thinking && turn.result === null && !turn.stopped && node === undefined;
           const journeyWorking = last && journey.thinking && node === undefined && !turn.stopped;
           const working = engineWorking || journeyWorking;
-          const cardNode = !working && node?.kind === 'card' ? node : null;
+          const cardNode =
+            !working && node?.kind === 'card' && node.card !== null
+              ? (node as LiveCardNode)
+              : null;
+          /* الوصف المجرّد (card: null) — بطاقته رحلت وبقي كلام مايكرو
+           * نصاً وحده (لا بطاقة تحته ولا شارة انتظار على علامته). */
+          const bareNode =
+            !working && node?.kind === 'card' && node.card === null ? node : null;
           const questionNode = !working && node?.kind === 'question' ? node : null;
           const shown = cardNode ? cardStateShown(cardNode) : null;
           const markMotion: MicroLogoSymbolMotion = working
@@ -1220,8 +1239,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       /* §2.4: «ما زلت أبحث…» بعد caption-after بجانب
                        * الشعار المفكر، وإعلان القارئ مرة واحدة. */
                       <AskThinking />
-                    ) : cardNode ? (
-                      cardNode.text
+                    ) : cardNode || bareNode ? (
+                      (cardNode ?? bareNode)!.text
                     ) : questionNode ? (
                       questionNode.text
                     ) : unknownResult ? (

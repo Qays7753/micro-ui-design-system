@@ -89,11 +89,18 @@
    LAST completed answer alone): IconButtons in one row starting at the
    answer's edge. The component renders the row in the idle state
    alone — never beside the thinking placeholder nor the error pair —
-   and the host passes it only after the stream completes. */
+   and the host passes it only after the stream completes.
+   النموذج (.cp): margin-top -12 يرفع الزر فوق حشوة النتيجة السفلية
+   (مسافة +4 من أسفل النتيجة المقيسة)، وmargin-inline-start سالبة
+   بنصف ما يفيض من هدف اللمس حول الأيقونة (14 = (48-20)/2) فتقف حافة
+   الأيقونة نفسها على حافة نص الجواب — والصف هنا يفعل ذلك بهامش
+   معاكس على الصف كله (الأس إجابة م3 نفسها). */
 .mds-ask-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--mds-space-8);
+  margin-block-start: calc(-1 * var(--mds-space-8));
+  margin-inline-start: calc(-1 * (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
 }
 
 /* K2.4 (74هـ): the suggestion chips under the answer — secondary sm

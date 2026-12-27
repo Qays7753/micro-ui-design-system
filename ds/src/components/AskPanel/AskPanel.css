@@ -24,16 +24,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--mds-space-8);
   /* §2.1: the 56 floor is the header's WHOLE box — border-box, NO block
      padding (the 48 trail buttons and the two-line chip center inside
-     the floor: 4 and 10 above/below), the sheet padding carries the
-     INLINE rhythm alone. A 200% font still grows it (a floor, never a
-     ceiling — ك13). */
+     the floor: 4 and 10 above/below), the INLINE rhythm rides the
+     screen margin (§2.3 — 16 like the conversation, and the trail
+     escapes to the model's 4 from the edge below). A 200% font still
+     grows it (a floor, never a ceiling — ك13). */
   box-sizing: border-box;
   min-block-size: var(--mds-size-context-bar);
-  padding-inline: var(--mds-layout-sheet-padding);
+  padding-inline: var(--mds-layout-screen-margin-phone);
   padding-block: 0;
+  /* النموذج (.hd): بلا فجوة — زرا النهاية متلاصقان 48+48. */
+  gap: 0;
 }
 
 /* The lead cluster: the chip (its two-line caption mode included)
@@ -44,11 +46,16 @@
   min-inline-size: 0;
 }
 
+/* The trail (history then close): the model's .hd keeps its two 48
+   buttons ADJACENT (48+48, no gap) and the close 4px from the edge —
+   the trail escapes the header's own 16 by the difference so the
+   closer's glyph reads at the same inset the model draws. */
 .mds-ask-panel-header-trail {
   display: flex;
   align-items: center;
-  gap: var(--mds-space-8);
+  gap: 0;
   flex: none;
+  margin-inline-end: calc(var(--mds-space-4) - var(--mds-layout-screen-margin-phone));
 }
 
 /* MICRO-ASK-CHAT-1.0 §2.1 (0.20.0): «لا شعار، ولا عنوان، ولا خط أسفله»
@@ -83,7 +90,10 @@
      margins cannot collapse through a flex item's box, and the
      descendant match reaches the question inside any host wrapper. */
   gap: 0;
-  padding-inline: var(--mds-layout-sheet-padding);
+  /* MICRO-ASK-CHAT-1.0 §2.3 (0.20.0): «الهامش layout.screen-margin-phone»
+     — هوامش المحادثة بين هامشي الشاشة نفسها (16)، لا حشوة الورقة
+     (20). قياس النموذج: الرسالة عند 16 من الحافة. */
+  padding-inline: var(--mds-layout-screen-margin-phone);
   min-block-size: 0;
   /* القرار 75(ز5) + البند 187 (م22): the reading port ENDS at the
      floating zone's TOP edge — the measured zone size (the panel's own
@@ -173,7 +183,9 @@
   inset-block-end: 0;
   padding-block: var(--mds-layout-toast-padding-block);
   padding-block-end: calc(var(--mds-layout-toast-padding-block) + var(--mds-safe-bottom));
-  padding-inline: var(--mds-layout-sheet-padding);
+  /* النموذج (.wr): padding 0 16px — هامش الشاشة لا حشوة الورقة (20)،
+     فالمربع عند 16 من الحافة كما الرسائل فوقه. */
+  padding-inline: var(--mds-layout-screen-margin-phone);
 }
 
 /* القرار 75(ز5) — the SHORT fade under the floating zone: passing
@@ -193,7 +205,8 @@
 /* MICRO-ASK-CHAT-1.0 §2.2 (0.20.0) — البداية: the landing cluster (the
    Micro symbol 64 then the app's words in title-screen), ONE column at
    the conversation's center RAISED SLIGHTLY (§2.2's «وسط المنطقة،
-   مرفوعاً قليلاً» — the raise rides the space scale), the cluster
+   مرفوعاً قليلاً» — the raise mirrors the model's own 8vh area
+   padding: half of it, 4vh, at every height), the cluster
    itself inert (the mark is decorative; the suggestions live in the
    writing zone). The question fits ONE line on 360 (the app's words);
    nothing clips at 200% — it wraps instead (ك13). */
@@ -202,9 +215,12 @@
   flex-direction: column;
   align-items: center;
   gap: var(--mds-space-20);
-  padding-inline: var(--mds-layout-sheet-padding);
+  padding-inline: var(--mds-layout-screen-margin-phone);
   text-align: center;
-  translate: 0 calc(-1 * var(--mds-space-24));
+  /* النموذج (.em): padding-block-end 8vh حول العنقود الموسّط —
+         «وسط المنطقة، مرفوعاً قليلاً» — فمركز العنقود يرتفع نصفها
+     (4vh) على كل ارتفاع، لا بالبكسل الثابت. */
+  translate: 0 calc(-1 * 4vh);
 }
 
 /* MICRO-R6 §4 — the landing mark: MicroLogo itself at
@@ -285,6 +301,11 @@
   gap: var(--mds-space-12);
   padding-block-end: var(--mds-space-12);
   overflow-x: auto;
+  /* النموذج (.sg): الصف يهرب إلى حافتي الشاشة (margin 0 -16px)
+     فالرقاقة الأولى عند هامش المحتوى نفسه والتمرير من الحافة
+     إلى الحافة. */
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline-start: var(--mds-layout-screen-margin-phone);
   /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
      below hides the bar there; documented deviation like FilterChips and
      TextField's ::selection (REPORT S4-3). */
