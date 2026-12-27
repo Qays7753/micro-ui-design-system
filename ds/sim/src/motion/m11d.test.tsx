@@ -247,6 +247,11 @@ describe('المدخلات العالقة — رجوع «المحفوظة» (أ�
         <span data-testid="depth">{state.market.nextFlow.views.length}</span>
         <span data-testid="view">{state.market.nextFlow.views[state.market.nextFlow.views.length - 1]?.name ?? 'none'}</span>
         <span data-testid="cal">{state.ui.ordersView}</span>
+        <span data-testid="prev">{state.ui.prevScreen ?? 'null'}</span>
+        <span data-testid="kind">{state.ui.navKind}</span>
+        <button type="button" data-testid="saved-in" onClick={() => dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: 'forward' })}>
+          saved
+        </button>
         <button type="button" data-testid="flow-deep" onClick={() => dispatch({ type: 'market/nextFlow', views: [{ name: 'home' }, { name: 'section', categoryId: 'c1' }], forward: true })}>
           deep
         </button>
@@ -333,6 +338,51 @@ describe('المدخلات العالقة — رجوع «المحفوظة» (أ�
     });
     expect(a.getByTestId('view').textContent).toBe('home');
     expect(back).not.toHaveBeenCalled();
+    a.unmount();
+    go.mockRestore();
+  });
+
+  it('البند 233: العودة بالتبويب إلى شاشة سوق عميقة (المحفظة) تدخل forward من السوق فيدفع الجسر مدخلاً — رجوع النظام يعيد إلى رئيسية السوق أولاً لا يخرج من التطبيق', () => {
+    const go = vi.spyOn(window.history, 'go').mockImplementation(() => {});
+    const pushes: unknown[][] = [];
+    vi.spyOn(window.history, 'pushState').mockImplementation((st) => {
+      pushes.push([st]);
+      return undefined;
+    }) as unknown as typeof window.history.pushState;
+    const a = renderStrand();
+    // إلى السوق ثم المحفظة دخولاً forward من الرئيسية (نمط المالك).
+    act(() => {
+      a.getByTestId('market-tab').click();
+    });
+    act(() => {
+      a.getByTestId('saved-in').click();
+    });
+    expect(a.getByTestId('screen').textContent).toBe('savedListings');
+    // مغادرة بالتبويب إلى مشروعي الآن ثم استهلاك صدى التنظيف.
+    act(() => {
+      a.getByTestId('tab-out').click();
+    });
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('screen').textContent).toBe('today');
+    // العودة بتبويب السوق: المحفظة كما تُركت لكن الآن دخولاً forward من
+    // السوق (prevScreen='market') فيدفع الجسر مدخل الشاشة.
+    act(() => {
+      a.getByTestId('market-tab').click();
+    });
+    expect(a.getByTestId('screen').textContent).toBe('savedListings');
+    expect(a.getByTestId('prev').textContent).toBe('market');
+    expect(a.getByTestId('kind').textContent).toBe('forward');
+    expect(pushes.some((args) => (args[0] as { simScreen?: string })?.simScreen === 'market')).toBe(true);
+    // رجوع الهاتف الأول: يعيد إلى رئيسية السوق (لا خروج من «المحفظة»).
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('screen').textContent).toBe('market');
+    expect(a.getByTestId('prev').textContent).toBe('null');
+    // جذر التبويب: لا مدخل فوقه — رجوع النظام الثاني لا يجد شيئاً يغلقه
+    // (الخروج من التطبيق من الجذر كما في كل التبويبات).
     a.unmount();
     go.mockRestore();
   });
