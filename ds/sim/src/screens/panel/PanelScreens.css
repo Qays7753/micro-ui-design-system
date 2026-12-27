@@ -34,7 +34,7 @@
   justify-content: space-between;
   block-size: 56px;
   margin-block-start: 44px;
-  padding-inline: 16px 0;
+  padding-inline: var(--mds-space-16);
 }
 
 .sim-apanel-title {
@@ -54,13 +54,8 @@
   overflow: hidden;
 }
 
-/* صفوف بطاقة الحساب وإعدادات المشروع 60 (النموذج: 121 لصفين). */
-.sim-apanel-card--first .sim-apanel-row {
-  min-block-size: 60px;
-}
-
 .sim-apanel-section {
-  margin: var(--mds-space-20) 0 var(--mds-space-8);
+  margin: var(--mds-space-20) var(--mds-space-16) var(--mds-space-8);
   font-family: var(--mds-type-label-font);
   font-weight: 600;
   font-size: 14px;
@@ -75,6 +70,7 @@
   display: flex;
   align-items: center;
   gap: var(--mds-space-16);
+  /* النموذج: بلوك الحساب 96 (حشو 16 + أفاتار 64 + حشو 16). */
   block-size: 96px;
   padding: 0 var(--mds-space-16);
   background: none;
@@ -146,9 +142,11 @@
 .sim-apanel-row {
   display: flex;
   align-items: center;
-  gap: var(--mds-space-20);
-  padding-inline: 24px 16px;
-  min-block-size: 64px;
+  /* النموذج K01: فجوة 12 بين الدائرة والنص، والصف بحشو بداية 16. */
+  gap: var(--mds-space-12);
+  padding-inline: var(--mds-space-16) var(--mds-space-16);
+  /* النموذج K01: الصف 70 حتى بلا سطر ثانٍ. */
+  min-block-size: 70px;
   text-align: start;
   cursor: pointer;
   background: none;
@@ -158,6 +156,19 @@
   font-size: var(--mds-type-body-size);
   line-height: 24px;
   color: var(--mds-color-text-primary);
+}
+
+/* دائرة الأيقونة 36: الرمز 20 أبيض في وسطها، ولونها لون المجموعة
+   يُمرر من JSX (مرجاني للمشروع، داكن للحساب، أزرق رمادي للتطبيق). */
+.sim-apanel-row-circle {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--mds-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-surface);
 }
 
 .sim-apanel-row-text {
@@ -174,7 +185,8 @@
 
 .sim-apanel-row-line {
   display: block;
-  margin-block-start: 3px;
+  /* النموذج: السطر يلائي العنوان بلا هوامش (24+20=44 من الصف). */
+  margin-block-start: 0;
   font-size: var(--mds-type-caption-size);
   line-height: 20px;
   font-weight: 400;
@@ -205,11 +217,6 @@
   gap: var(--mds-space-12);
 }
 
-.sim-apanel-row--f24 .sim-apanel-row-icon {
-  inline-size: 24px;
-  block-size: 24px;
-}
-
 .sim-apanel-row-danger,
 .sim-apanel-row .sim-apanel-row-danger {
   color: var(--mds-color-status-problem-fg);
@@ -219,23 +226,11 @@
 
 /* المفتاح الشكلي: مسار 44×24 وقرص 20 عند بداية الاتجاه (يمين)
    في الحالة المطفاة — «المبالغ ظاهرة الآن». */
-.sim-apanel-switch {
-  inline-size: 44px;
-  block-size: 24px;
-  border-radius: var(--mds-radius-full);
-  background: var(--mds-color-surface-edge);
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 2px;
-  box-sizing: border-box;
-}
 
-.sim-apanel-switch-knob {
-  inline-size: 20px;
-  block-size: 20px;
-  border-radius: var(--mds-radius-full);
-  background: var(--mds-color-surface);
+.sim-apanel-caption {
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
 }
 
 .sim-apanel-badge {
@@ -398,4 +393,127 @@
 
 .sim-ppage-note--flush {
   margin-inline: 0;
+}
+
+/* «تجاوز» رحلة الدخول لا معنى له في شاشات القائمة الجانبية —
+   يُخفى على شاشة القائمة كلها (قرار المالك). */
+.sim-pscreen .sim-start-skip {
+  display: none;
+}
+
+/* بطاقة «تعمل» في K09: نص ومفتاح على الصف نفسه. */
+.sim-ppage-card--lede {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--mds-space-16);
+  min-block-size: 64px;
+}
+
+/* ── K03: قائمة تبديل المشروع (قسم مفتوح في مكانه) ─────────── */
+.sim-apanel-picker {
+  display: flex;
+  flex-direction: column;
+}
+
+/* مربع 44 radius 10 (النموذج): رسم المشروع أو أول حرف الاسم. */
+.sim-apanel-row-square {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mds-color-entity-bg, #EAEEF0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-apanel-row-square-art {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.sim-apanel-row-square-art svg,
+.sim-apanel-row-square-art span {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sim-apanel-row-square-letter {
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-row-square--icon {
+  background: var(--mds-color-brand-selected-bg, #E6EFF1);
+  color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.sim-apanel-row--picked {
+  /* صف المختار: بلا ضغط — علامة التحقق نهاية الصف (#0E3E46). */
+  cursor: default;
+}
+
+.sim-apanel-row--f56 {
+  min-block-size: 56px;
+}
+
+/* ── K04: ورقة صورة المشروع ────────────────────────────────── */
+.sim-apanel-photo-head {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-16);
+  padding: 0 var(--mds-space-16) var(--mds-space-16);
+}
+
+.sim-apanel-photo-img {
+  flex: none;
+  inline-size: 88px;
+  block-size: 88px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: block;
+}
+
+.sim-apanel-photo-img svg,
+.sim-apanel-photo-img span {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sim-apanel-photo-title {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  line-height: var(--mds-type-title-card-line, 1.625rem);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-photo-note {
+  margin: 2px 0 0;
+  font-size: var(--mds-type-label-size, 0.875rem);
+  line-height: var(--mds-type-label-line, 1.25rem);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-photo-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-apanel-photo-ic {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.sim-apanel-row-danger .sim-apanel-photo-ic {
+  color: var(--mds-color-status-problem-fg, #B3261E);
 }
