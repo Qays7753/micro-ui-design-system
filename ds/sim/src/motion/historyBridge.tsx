@@ -7,7 +7,21 @@
  *
  * التوازن: دفعة واحدة لكل تسلسل فتح (الاستبدال داخل نفس المدخل لا يدفّع
  * ثانية — المفتاح هو الانتقال null→قيمة)، وعودة واحدة لكل تسلسل إغلاق،
- * والإغلاق عبر popstate نفسه لا يعود (الصمت علم closedByPop).
+ * والإغلاق عبر popstate نفسه لا يعود (الصمت علم closedByPop — عدّاد
+ * الآن: رجوعٌ واحد قد يغلق شيئين معاً كتفاصيل الإعلان وشاشتها).
+ *
+ * جولة رجوع الهاتف (أمر المنسق 27/12، الجزء 1 — عيبان مقيسان على
+ * Chromium 360):
+ * - تفاصيل الإعلان شاشة حقيقية (market/openListing يعمل forwardTo
+ *   'marketListing' ويضبط openListing معاً): كان الجسر يدفع مدخلين
+ *   (الشاشة + الإعلان) فأول رجوع يفرّغ الإعلان وحده وتظهر «لم يعد
+ *   متاحاً» والثاني وحده يعود إلى القسم. الآن مدخل واحد للفتح، ورجوع
+ *   واحد يغلق الإعلان وشاشته معاً فيعود إلى القسم بموضعه.
+ * - سلسلة السوق 2.0 (market.nextFlow — الرئيسية فأقسام/نتائج/فلاتر)
+ *   في المخزن لا في شاشات ui: لم يكن للجسر علم بها فخرج الرجوع من
+ *   قسم داخل السوق من التطبيق كله. الآن كل دخول أمامي في السلسلة
+ *   يدفع مدخلاً، ورجوع النظام يرقّيها خطوة (زر الرجوع في رأس الشاشة
+ *   نفسه)، وضغط تبويب «السوق» يصفّرها فتنظّف مدخلاتها دفعة واحدة.
  */
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
@@ -22,7 +36,9 @@ export function HistoryBridge() {
   });
 
   const ignorePopRef = useRef(0);
-  const closedByPopRef = useRef(false);
+  // عدّاد لا علم: الرجوع الواحد قد يغلق أثرين معاً (الإعلان وشاشته —
+  // دفعة واحدة لكل أثر يستهلكها).
+  const closedByPopRef = useRef(0);
   // ح39 (النقرة الشبحية، DIAGNOSIS #34): فتحُ ورقة أثناء رجوعٍ ما زال في
   // الطريق (popstate لم يصل بعد) كان يدفع pushState فوق عبور مؤجل فيترك
   // مدخلًا فانتومًا — وكل إغلاق لاحق يرجع خطوة زائدة حتى يخرج المستخدم
@@ -45,7 +61,13 @@ export function HistoryBridge() {
   // النموذج يستهلك خطوة إضافية).
   const replacedSheetRef = useRef(false);
   const prevListingRef = useRef<string | null>(state.ui.openListing);
+  // سلسلة السوق 2.0: عمقها في المخزن — الرئيسية (1) فكل دخول فوقها.
+  const prevFlowDepthRef = useRef(state.market.nextFlow.views.length);
   const prevFwdRef = useRef<string | null>(state.ui.prevScreen);
+  // أول تشغيل لأثر الشاشات: التركيب المتأخر (مدخل قياس ‎?extra طبّق
+  // الدخول والانتقال في التزام واحد قبل تركيب الجسر، أو إعادة تحميل على
+  // شاشة فرعية والسلسلة في المخزن) لا يرى انتقالاً فيدفع مدخله هنا.
+  const screensMountedRef = useRef(false);
   // بند 1 — طريقة عرض الطلبات تدخل التاريخ أيضًا (ت6): التقويم مدخل،
   // والقائمة تعود به. رجوع أندرويد من التقويم يعود إلى القائمة لا يخرج.
   // المجموعة 2: الافتراضي صار التقويم — فلا يُرجع إلا عن مدخل دُفع فعلا
@@ -63,32 +85,56 @@ export function HistoryBridge() {
         const queued = pendingPushRef.current;
         pendingPushRef.current = null;
         if (queued === '__panel__') window.history.pushState({ simPanel: 1 }, '');
-        else if (queued !== null) window.history.pushState({ simSheet: queued }, '');
+        else if (queued === '__flow__') window.history.pushState({ simFlow: 1 }, '');
+        else if (queued !== null && queued.startsWith('__listing__:')) {
+          window.history.pushState({ simListing: queued.slice('__listing__:'.length) }, '');
+        } else if (queued !== null) window.history.pushState({ simSheet: queued }, '');
         return;
       }
       const s = stateRef.current;
       if (s.ui.sheet !== null) {
-        closedByPopRef.current = true;
+        closedByPopRef.current = 1;
         dispatch({ type: 'ui/openSheet', id: null });
         return;
       }
       if (s.ui.openListing !== null) {
-        closedByPopRef.current = true;
-        dispatch({ type: 'ui/openListing', id: null });
+        if (s.ui.screen === 'marketListing' && s.ui.prevScreen !== null) {
+          // تفاصيل الإعلان شاشة حقيقية: مدخل واحد للفتح فرجوع واحد
+          // يغلق الإعلان وشاشته معاً (أثران يستهلكان العدّاد معاً).
+          closedByPopRef.current = 2;
+          dispatch({ type: 'ui/openListing', id: null });
+          dispatch({ type: 'ui/back' });
+        } else {
+          // ورقة الإعلان القديمة (من الإشعارات) أو تفصيل بلا سلسلة
+          // (دخول قياس ‎?detail): الإغلاق وحده.
+          closedByPopRef.current = 1;
+          dispatch({ type: 'ui/openListing', id: null });
+        }
         return;
       }
       if (s.ui.accountPanel) {
-        closedByPopRef.current = true;
+        closedByPopRef.current = 1;
         dispatch({ type: 'ui/accountPanel', open: false });
         return;
       }
       if (s.ui.prevScreen !== null) {
-        closedByPopRef.current = true;
+        closedByPopRef.current = 1;
         dispatch({ type: 'ui/back' });
         return;
       }
+      // سلسلة السوق 2.0: وهي على شاشة السوق وحدها (في تبويب آخر تبقى
+      // مدخلاتها بانتظار العودة إليها — لا تُرقّى من بعيد).
+      if (s.ui.screen === 'market' && s.market.nextFlow.views.length > 1) {
+        closedByPopRef.current = 1;
+        dispatch({
+          type: 'market/nextFlow',
+          views: s.market.nextFlow.views.slice(0, -1),
+          forward: false,
+        });
+        return;
+      }
       if (s.ui.ordersView === 'calendar') {
-        closedByPopRef.current = true;
+        closedByPopRef.current = 1;
         pushedOrdersViewRef.current = false;
         dispatch({ type: 'ui/ordersView', view: 'list' });
       }
@@ -117,8 +163,8 @@ export function HistoryBridge() {
       }
       return;
     }
-    if (closedByPopRef.current) {
-      closedByPopRef.current = false;
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
       return;
     }
     // البند 166: الورقة أُغلقت بدخول شاشة أمامية — مدخلها صار مدخل
@@ -146,8 +192,8 @@ export function HistoryBridge() {
       }
       return;
     }
-    if (closedByPopRef.current) {
-      closedByPopRef.current = false;
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
       return;
     }
     if (replacedPanelRef.current) {
@@ -167,16 +213,31 @@ export function HistoryBridge() {
     prevListingRef.current = listing;
     if (prev === listing) return;
     if (listing !== null) {
-      if (prev === null) window.history.pushState({ simListing: listing }, '');
+      if (prev === null) {
+        // إعلان السوق شاشة حقيقية (market/openListing — forwardTo
+        // 'marketListing'): مدخله مدخل الشاشة نفسه الذي دفعه أثر
+        // prevScreen أعلاه في الالتزام نفسه — لا ثاني فوقه (كان الرجوع
+        // الأول يفرّغ الإعلان وحده فتظهر «لم يعد متاحاً»). ورقة الإعلان
+        // القديمة (ui/openListing من الإشعارات — الشاشة غير marketListing)
+        // تدفع مدخلها وحدها كما كانت.
+        if (state.ui.screen !== 'marketListing' && ignorePopRef.current === 0) {
+          window.history.pushState({ simListing: listing }, '');
+        } else if (state.ui.screen !== 'marketListing' && ignorePopRef.current > 0) {
+          pendingPushRef.current = `__listing__:${listing}`;
+        }
+      }
       return;
     }
-    if (closedByPopRef.current) {
-      closedByPopRef.current = false;
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
       return;
     }
     ignorePopRef.current += 1;
     window.history.back();
-  }, [state.ui.openListing]);
+    /* state.ui.screen في القائمة: الأثر يعيد تشغيله عند تغير الشاشة وحده
+       فيرجع مبكراً (prev === listing) — لا سلوك جديد، والقراءة أعلاه
+       صحيحة للالتزام نفسه. */
+  }, [state.ui.openListing, state.ui.screen]);
 
   // الشاشات الفرعية: دخول forward يدفع، خروج (ui/back) يعود — وبعد #56
   // السلسلة متعددة المستويات، فانتقال prevScreen قيمة→قيمة صار يحدث في
@@ -190,6 +251,16 @@ export function HistoryBridge() {
     const fwd = state.ui.prevScreen;
     const prev = prevFwdRef.current;
     prevFwdRef.current = fwd;
+    if (!screensMountedRef.current) {
+      screensMountedRef.current = true;
+      // تركيب متأخر والسلسلة موجودة والتاريخ بلا مدخل فوق الجذر:
+      // يُدفع مدخل الشاشة الآن فيعمل رجوع النظام كزر الرجوع خطوة —
+      // لا يترك رجوعُ الهاتف المستند كله.
+      if (fwd !== null && window.history.state === null) {
+        window.history.pushState({ simScreen: fwd }, '');
+      }
+      return;
+    }
     if (prev === fwd) return;
     if (fwd !== null && state.ui.navKind === 'forward') {
       if (prevPanelRef.current) {
@@ -211,13 +282,50 @@ export function HistoryBridge() {
     // أو آخر مستوى (قيمة→null)، أو مغادرة سلسلة إلى تبويب (مثال:
     // الإرسال يفتح O-10 من التبويب). الرجوع جاء من popstate نفسه (صمت
     // علم closedByPop) أو من زر الواجهة فيعاد بالتاريخ واحدًا لواحد.
-    if (closedByPopRef.current) {
-      closedByPopRef.current = false;
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
       return;
     }
     ignorePopRef.current += 1;
     window.history.back();
   }, [state.ui.prevScreen, state.ui.navKind]);
+
+  // سلسلة السوق 2.0 (market.nextFlow — عيب رصد المنسق: الجسر لم يكن
+  // يعرفها فخرج الرجوع من قسم داخل السوق من التطبيق). الدخول الأمامي
+  // (onNavigate) يدفع مدخلاً لكل مستوى، وزر الرجوع في رأس الشاشة
+  // (forward:false) يعود خطوة، وضغط تبويب «السوق» يصفر السلسلة
+  // (forward:true مع انكماش) فتنظّف مدخلاتها دفعة واحدة — وترجيع
+  // ui/back إلى داخل السوق يطأئ forward وحده بلا تغيير عمق فلا أثر.
+  useEffect(() => {
+    const depth = state.market.nextFlow.views.length;
+    const prev = prevFlowDepthRef.current;
+    prevFlowDepthRef.current = depth;
+    if (prev === depth) return;
+    if (depth > prev) {
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = '__flow__';
+      } else {
+        window.history.pushState({ simFlow: depth }, '');
+      }
+      return;
+    }
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
+      return;
+    }
+    const steps = prev - depth;
+    if (state.market.nextFlow.forward) {
+      // تصفير التبويب: مدخلات المستويات المداسية تُنظّف معاً (go واحد
+      // يطلق popstate واحداً يُتجاهل).
+      if (steps > 0) {
+        ignorePopRef.current += 1;
+        window.history.go(-steps);
+      }
+      return;
+    }
+    ignorePopRef.current += 1;
+    window.history.back();
+  }, [state.market.nextFlow.views.length, state.market.nextFlow.forward]);
 
   // بند 1 — طريقة عرض الطلبات: التقويم يدفع، والقائمة تعود (نفس التوازن —
   // إلا التقويم الأول الذي لم يُدفع له مدخل: لا رجعة فوق مكانه).
@@ -231,8 +339,8 @@ export function HistoryBridge() {
       pushedOrdersViewRef.current = true;
       return;
     }
-    if (closedByPopRef.current) {
-      closedByPopRef.current = false;
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
       pushedOrdersViewRef.current = false;
       return;
     }
