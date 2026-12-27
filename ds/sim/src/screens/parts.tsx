@@ -88,13 +88,14 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
     const needs = todayNeedsYouList(state);
     const soon = projectView(state)
       .orders.filter((o) => o.dueDate === '2026-11-27' || o.dueDate === '2026-11-28')
-      .map((o) => ({ id: o.id, customer: o.customer, content: o.content }));
+      .map((o) => ({ id: o.id, customer: o.customer, content: o.content, dueDate: o.dueDate }));
     const todayItems: BarSearchItem[] = [
       ...needs.map((n) => ({
         key: `need:${n.ref}`,
         text: n.line,
         label: n.line,
         caption: 'يحتاجك',
+        group: 'يحتاجك',
         open: { type: 'ui/openSheet', id: 'needsYouAll' } as SimAction,
       })),
       ...soon.map((o) => ({
@@ -102,8 +103,11 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
         // القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي إن وُجد؛
         // text يبقى يحصد الاسم فالبحث يجد الطلب باسم العميل.
         text: `${o.customer} ${o.content} ${o.id}`,
+        group: 'طلبات اليوم والغد',
         label: o.content,
-        caption: o.customer || undefined,
+        // جولة عيوب البحث 27/12 (النموذج B18): السطر الثاني الاسم
+        // والموعد — «سلمى الحوراني · اليوم 4:00 م».
+        caption: [o.customer, o.dueDate === '2026-11-27' ? 'اليوم' : 'غداً'].filter(Boolean).join(' · ') || undefined,
         open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
       })),
     ];

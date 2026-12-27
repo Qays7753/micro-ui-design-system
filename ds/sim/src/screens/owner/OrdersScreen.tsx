@@ -670,7 +670,7 @@ export function OrdersScreen() {
                 overdueRows.length ? (
                   /* مانج 3.11 ن-خ27: القسم المثبّت فوق الأيام — وجهة
                      «N متأخرة» في العنوان. */
-                  <Section label="الطلبات المتأخرة" caption={overdueRows.length}>
+                  <Section label="متأخرة" caption={overdueRows.length}>
                     {/* القرار 78ج: الصفوف أبناء السطح مباشرة (بلا غلاف
                         sim-rows) فيرسم فاصل القوائم العام الخط الشعري
                         بينها كما في بقية قوائم الطلبات. */}

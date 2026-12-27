@@ -20,14 +20,16 @@
  *   تحت GuestShell (يبقى في MarketBody)، لا مربع له أصلاً.
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import { Button, ObjectRow } from '@micro/ds';
+import { Button, ObjectRow, formatMoney, getMoneyTexts } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
 import type { Screen } from '../state/types';
-import { bookingNumber } from '../data/bookings';
+import { bookingNumber, bookingStateLabel, moneyD } from '../data/bookings';
 import { HOME_CATEGORY_ORDER, MARKET_CATEGORIES, marketCategoryById } from '../data/marketCategories';
 import type { ReviewItem } from '../data/types';
 import { PROJECTS, REEF, FUNDS } from '../data/workspace';
+import { EXPENSE_CATEGORIES, QUICK_DRAWER } from '../texts';
+import { cardPriceLine } from './market/marketParts';
 import { codNetOf, liveDriver, projectNameOf } from '../delivery/parts';
 import { SIM_DRIVER_ID } from '../delivery/reducer';
 
@@ -174,6 +176,9 @@ export interface BarSearchItem {
   key: string;
   /** الحصادة: كل الحقول التي يغطيها البحث. */
   text: string;
+  /** مجموعة النتيجة في شاشة البحث (§0 «النتائج مقسومة إلى») — صريحة
+   *  لا مشتقة من السطر الثاني (جولة عيوب البحث: السطر صار معلومة). */
+  group?: string;
   /** سطر النتيجة (P1). */
   label: string;
   /** سطر صغير تحت التسمية. */
@@ -184,31 +189,94 @@ export interface BarSearchItem {
   open: SimAction | SimAction[];
 }
 
+
+/* ── جولة عيوب البحث 27/12 (أمر المنسق): عناوين النتائج — القرار 83
+ *  ونموذج 12-search: نوع الحركة/الغرض أولاً، والسطر الثاني اسم ومبلغ
+ *  وموعد مفيدة لا تكرار عنوان المجموعة. المساعدان هنا لا من parts
+ *  (parts يستورد من هذا الملف — استيراده هنا دائر). */
+const NBSP = '\u00A0';
+
+/** المبلغ بوحدته «45.000 د» — شكل dinarText نفسه (مسافة غير منكسرة). */
+function moneyDisplay(fils: number): string {
+  return `${moneyD(fils)}${NBSP}د`;
+}
+
+/** كلمة الموعد: «اليوم»/«غداً» أو اليوم من الأسبوع مع ق/ش (النموذج B12). */
+function dayWord(iso: string | null | undefined, base = '2026-11-27'): string {
+  if (!iso) return '';
+  if (iso === base) return 'اليوم';
+  const [y, m, d] = iso.split('-');
+  const day = new Date(Number(y), Number(m) - 1, Number(d));
+  const tomorrow = new Date(Number(base.split('-')[0]), Number(base.split('-')[1]) - 1, Number(base.split('-')[2]));
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  if (iso === `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`) return 'غداً';
+  try {
+    const weekday = day.toLocaleDateString('ar', { weekday: 'long' });
+    return `${weekday} ${Number(d)}/${Number(m)}`;
+  } catch {
+    return `${Number(d)}/${Number(m)}`;
+  }
+}
+
+/** كلمة العملية للنتيجة: الزر القائم، والمصروف بتصنيفه (النموذج B13). */
+const OP_REST: Record<string, string> = {
+  opening: 'رصيد افتتاحي',
+  deliver: 'تسليم طلب',
+  priorReceivable: 'دين قديم لك',
+  priorPayable: 'دين قديم عليك',
+  writeoff: 'شطب',
+};
+
+function opWordOf(m: SimState['movements'][number]): string {
+  if (m.op === 'expense') {
+    return EXPENSE_CATEGORIES.find((c) => c.value === m.category)?.label ?? 'مصروف';
+  }
+  return QUICK_DRAWER.find((q) => q.value === m.op)?.label ?? OP_REST[m.op] ?? 'حركة';
+}
+
 function financeItems(state: SimState): BarSearchItem[] {
-  // المالية: الصناديق والمسودات والمستحقات المفتوحة.
+  // المالية (§0): الحركات والصناديق ولك وعليك — كل الحركات المحفوظة
+  // لا المسودات وحدها («خالد» يجد حركاته أيضاً)، والسطر الثاني اسم
+  // ومبلغ وموعد (النموذج B13: «سلمى الحوراني · 35.250 د · اليوم»).
   const view = projectViewOf(state);
-  const drafts = view.movements.filter((m) => !m.saved);
+  const movements = view.movements
+    .filter((m) => m.saved)
+    .map((m) => ({
+      key: `movement:${m.id}`,
+      text: `${movementSearchText(m)} ${opWordOf(m)}`,
+      label: opWordOf(m),
+      caption: [m.party, moneyDisplay(m.amount), dayWord(m.date)].filter(Boolean).join(' · '),
+      group: 'حركات',
+      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+    }));
+  const drafts = view.movements
+    .filter((m) => !m.saved)
+    .map((m) => ({
+      key: `draft:${m.id}`,
+      text: `${movementSearchText(m)} ${opWordOf(m)}`,
+      label: opWordOf(m),
+      caption: `مسودة${dayWord(m.date) ? ` · ${dayWord(m.date)}` : ''}`,
+      group: 'حركات',
+      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+    }));
   const openDebts = view.debts.filter((d) => !d.settled);
   return [
+    ...movements,
+    ...drafts,
     ...FUNDS.map((f) => ({
       key: `fund:${f.id}`,
       text: f.name,
       label: f.name,
       caption: 'صندوق',
-      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
-    })),
-    ...drafts.map((m) => ({
-      key: `draft:${m.id}`,
-      text: movementSearchText(m),
-      label: m.note,
-      caption: 'مسودة',
+      group: 'صناديق',
       open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
     })),
     ...openDebts.map((d) => ({
       key: `debt:${d.party}`,
       text: d.party,
       label: d.party,
-      caption: 'لك وعليك',
+      caption: `${d.side === 'forYou' ? 'لك' : 'عليك'} ${moneyDisplay(d.remaining)}`,
+      group: 'لك وعليك',
       open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
     })),
   ];
@@ -222,11 +290,23 @@ function marketItems(state: SimState): BarSearchItem[] {
     .filter((l) => l.status === 'published')
     .map((l) => {
       const supplier = MARKET_SUPPLIER_BY_ID[l.supplierId] ?? '';
+      /* النموذج B05: «من 0.450 د · عمّان» — سطر السعر نفسه الذي ترسمه
+       * بطاقة السوق (cardPriceLine: أدنى درجة، و«عند التواصل») والمدينة. */
+      const price = cardPriceLine(l);
+      const caption = [
+        price.byRequest || price.amount == null
+          ? 'السعر عند التواصل'
+          : `${price.prefix ?? ''} ${formatMoney(String(price.amount), { texts: getMoneyTexts() }).display}`.trim(),
+        l.city,
+      ]
+        .filter(Boolean)
+        .join(' · ');
       return {
         key: `listing:${l.id}`,
         text: `${l.title} ${supplier}`,
+        group: 'إعلانات',
         label: l.title,
-        caption: supplier,
+        caption,
         open: { type: 'market/openListing', id: l.id } as SimAction,
       };
     });
@@ -270,29 +350,43 @@ function balancesItems(state: SimState): BarSearchItem[] {
 }
 
 function ordersItems(state: SimState): BarSearchItem[] {
-  // الطلبات: العميل والمحتوى والرقم (طريقتا العرض تريان القائمة نفسها).
+  // الطلبات (طريقتا العرض تريان القائمة نفسها) — القرار 83 والنموذج B12:
+  // المنتج أولاً، والسطر الثاني الاسم ورقم الطلب والموعد.
   return ordersOf(state).map((o) => ({
     key: `order:${o.id}`,
-    // القرار 83 (المنتج أولاً): العنوان المنتج والاسم سطر ثانوي إن وُجد.
-    // text يبقى يحصد اسم العميل — البحث يجد الطلب باسمه أيضاً.
     text: orderSearchText(o),
+    group: 'طلبات',
     label: o.content,
-    caption: o.customer || undefined,
+    caption: [o.customer, `طلب ${o.id}`, dayWord(o.dueDate)]
+      .filter((x) => x !== '' && x !== undefined && x !== null)
+      .join(' · ') || undefined,
     open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
   }));
 }
 
 function deliveryItems(state: SimState): BarSearchItem[] {
-  // حجوزاتي (O-09): رقم الحجز والسائق والوجهة.
+  // حجوزاتي (O-09) — القرار 83 (عيب المنسق: «أرقام فقط»): اسم الغرض
+  // أولاً ثم المكان، والسطر الثاني السائق ورقم الحجز وحاله (النموذج
+  // B21: «فستان سهرة، إلى الزرقاء / عمر الزعبي · حجز 20931 · ينتظر
+  // موافقتك»).
   return state.bookings
     .filter((b) => b.project === state.project)
     .map((b) => {
       const text = bookingSearchText(b, state);
+      const item = b.load?.description ?? b.load?.category ?? 'توصيل';
+      const label = b.to?.area ? `${item}، إلى ${b.to.area}` : item;
       return {
         key: `booking:${b.id}`,
-        text,
-        label: bookingNumber(b.id),
-        caption: liveDriver(state.bookingDrivers, b.driverId)?.name,
+        text: `${text} ${item}`,
+        group: 'توصيلات',
+        label,
+        caption: [
+          liveDriver(state.bookingDrivers, b.driverId)?.name,
+          `حجز ${bookingNumber(b.id)}`,
+          bookingStateLabel(b.state, 'owner').text,
+        ]
+          .filter(Boolean)
+          .join(' · '),
         open: { type: 'ui/navigate', screen: 'delivery' } as SimAction,
       };
     });
