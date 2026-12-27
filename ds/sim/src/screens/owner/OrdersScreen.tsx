@@ -72,7 +72,8 @@ import {
 import type { AgendaDay, MonthGridFoldHandle, Tone } from '@micro/ds';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, projectView } from '../parts';
+import { projectView } from '../parts';
+import { SearchNextHost } from '../search/SearchNext';
 import { SimEdgeBack } from '../../motion/edgeBack';
 import { useToastExit } from '../../motion/toastMotion';
 import { scrollToTopOf } from '../../motion/scrollRestore';
@@ -414,11 +415,10 @@ export function OrdersScreen() {
 
   return (
     <SimEdgeBack>
-    <div className="sim-screen" data-sim-screen-body="orders" data-ordcal-view={view}>
-      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — اسم الشاشة في
-          مربع الشريط (القرار 39) وهو h1 الوحيد. أ1: الشريط ثابت فوق هذه
-          الشاشة (لاصق أعلاها وحدها — صف الشهر لا يمر تحده أبداً، ش8). */}
-      <ContextBarShell variant="main" />
+    {/* الجزء 2 (البحث الجديد — أمر المالك 27/12): المضيف يرسم الشكل
+        القائم نفسه خلف SEARCH_NEXT_READY=false، وPageSearch عند فتحه —
+        الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */}
+    <SearchNextHost screen="orders" data-ordcal-view={view}>
       <div
         className="sim-screen__body sim-ordcal"
         ref={stackRef}
@@ -731,7 +731,7 @@ export function OrdersScreen() {
           className={toastExit.closing ? 'mds-toast--closing' : undefined}
         />
       ) : null}
-    </div>
+    </SearchNextHost>
     </SimEdgeBack>
   );
 }

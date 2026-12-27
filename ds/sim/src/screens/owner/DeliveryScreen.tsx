@@ -41,6 +41,7 @@ import {
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
+import { SearchNextHost } from '../search/SearchNext';
 import { bookingSearchText } from '../barSearch';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
 import { arabicCount } from '../../lib/arabicCount';
@@ -119,12 +120,14 @@ export function DeliveryScreen() {
   /* ب2 (الملحق ب): «حجوزاتي» الشاشة الأولى لتبويب «التوصيل» — المبدّل
      «السائقون / حجوزاتي» حُذف، والدليل شاشة فرعية تفتح من البلاطة. */
   return (
-    <div className="sim-screen" data-sim-screen-body="delivery">
-      <ContextBarShell variant="main" />
+    /* الجزء 2 (البحث الجديد — أمر المالك 27/12): المضيف يرسم الشكل
+       القائم نفسه خلف SEARCH_NEXT_READY=false، وPageSearch عند فتحه —
+       الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */
+    <SearchNextHost screen="delivery">
       <div className="sim-screen__body">
         <MyBookings needs={needs} upcomingCount={upcomingCount} />
       </div>
-    </div>
+    </SearchNextHost>
   );
 }
 

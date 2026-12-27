@@ -83,7 +83,7 @@ import type { SimAction, SimState as SimStateT } from '../state/types';
  *  الغائبة لا بحث في شريطها. الجزء 1: الشاشة تُمرَّر من الشريط
  *  (بمفتاح التثبيت في طبقة الخروج) لا من المخزن — فلا يتبدّل سجلّ
  *  بحث الصفحة المغادَرة إلى سجلّ الجديدة أثناء خروجها. */
-function simBarSearchItems(state: SimStateT, screen: string): BarSearchItem[] | null {
+export function simBarSearchItems(state: SimStateT, screen: string): BarSearchItem[] | null {
   if (state.role === 'owner' && screen === 'today') {
     const needs = todayNeedsYouList(state);
     const soon = projectView(state)
