@@ -1,14 +1,50 @@
 /**
  * The answer builders — every number comes from the LIVE state through the
- * data selectors (the addendum's own values are the ORIGINAL state's). The
- * parts mirror the Ask component vocabulary; dinar amounts ride amount
- * parts so hidden amounts (23.22) can blank every number inside answers.
+ * SAME data selectors the screens read (data/index.ts: fundBalance,
+ * totalBalance, debtsSummary, incomeBetween, outBetween, orderStatusOf) —
+ * one source, no second arithmetic. The parts mirror the Ask component
+ * vocabulary; dinar amounts ride amount parts so hidden amounts (23.22)
+ * can blank every number inside answers.
  * DIAGNOSIS 219 (الشكل النهائي): عدّ المواعيد/الأطراف/الحركات/المهام
  * يركب قناة عدّ مستقلة (t:'count') كما المبالغ — لا رقم فوق كلمة
  * في أي جزء نصي، والعدد ليس مبلغًا فلا يُخفى مع «إخفاء المبالغ».
+ *
+ * صدق الأرقام (أمر المالك 27/12/2026 — الجزء 1): البيانات صارت Zman
+ * Greens وفي اليوم 13 طلباً، و«اسأل» يقول الرقم الذي تعرضه الشاشة
+ * نفسه. كل جواب يُبنى من محددات البيانات ذاتها التي ترسم الشاشات:
+ * - الرصيد والصندوقان: totalBalance/fundBalance (مشروعي الآن «معك
+ *   الآن» وبطاقة المالية وشبكة الصناديق).
+ * - مبيعات اليوم: حركات «بيع» اليوم المسجّلة (بطل «مبيعات اليوم»).
+ * - الدخل والخرج هذا الأسبوع: incomeBetween/outBetween على نافذة
+ *   الأسبوع WEEK_START..WEEK_END (نافذة رسم الأسبوع في المالية
+ *   وبطاقة الميزان).
+ * - لك وعليك: debtsSummary (مجموعتا «لك» و«عليك» في المالية).
+ * - طلبات اليوم: orderStatusOf==='scheduled' && dueDate===SIM_TODAY
+ *   (قسم «اليوم» في مشروعي الآن — لا كل الطلبات: المكتمل لا يظهر).
+ * - المتأخر: مستحقات forYou المتأخرة وحدها (شارة «متأخر واحد» على
+ *   بطاقة «لك» وقسم يحتاجك)، والطلبات المتأخرة بعدها (المتأخرة).
+ * والمشروع كما تراه الشاشات (projectView): الريف الديمو ببياناته
+ * المجمدة وحده، والأساسي بحالته الحية.
+ * لا رقم احتياطي مخترع: المفقود «—»، والنسبة تسقط مع إخفاء المبالغ
+ * كما تسقط في الشاشة (لا يُعرف هامش الربح).
  */
 import { dateDisplay, time12 } from '../format';
-import { FUNDS } from '../data';
+import {
+  FUNDS,
+  REEF,
+  SIM_TODAY,
+  WEEK_END,
+  WEEK_START,
+  PREV_WEEK_END,
+  PREV_WEEK_START,
+  debtsSummary,
+  fundBalance,
+  incomeBetween,
+  orderStatusOf,
+  outBetween,
+  totalBalance,
+} from '../data';
+import type { Movement, Order } from '../data';
 import type { AskCell, AskInlinePart, AskPart, AskQuestionRow, SimStateLike } from './types';
 
 const w = (text: string): AskInlinePart => ({ t: 'word', text });
@@ -23,34 +59,66 @@ const cellAmount = (fils: number): AskCell => ({ amount: fils });
 /** Weekday names for the daily income table (Sunday-first, weekStart = 0). */
 const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-/** Income between two ISO dates (fils) from the saved 'in' movements. */
-function incomeBetween(s: SimStateLike, from: string, to: string): { total: number; count: number } {
-  const rows = s.movements.filter((m) => m.saved && m.type === 'in' && m.date >= from && m.date <= to);
-  return { total: rows.reduce((t, m) => t + m.amount, 0), count: rows.length };
+/** dd/mm كما في سطر المصدر (R-21 عرض التواريخ أرقامًا بلا صفر قائد). */
+function dmy(iso: string): string {
+  return `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`;
 }
 
-/** Total balance across the funds = Σ the boxes alone. الحركات بلا
- *  صندوق قيودُ إيرادٍ لا نقدٌ (ترميز Q5 في manageOps: رجل الإيراد بلا
- *  صندوق والتحصيل وحده صندوقي) فلا تدخل الأرصدة — وإلا كتب «كم في
- *  الصناديق؟» إيرادَ الفترة نقداً. قرار المالك 24/12/2026: صندوقان
- *  فقط — الكاش والحساب. */
-function totalOf(s: SimStateLike): number {
-  return (['cash', 'account'] as const).reduce((t, id) => t + fundOf(s, id), 0);
+/** غدا اليوم المثبت (نافذة «مبيعات اليوم» تقارن بأمس كما في البطل). */
+function yesterdayIso(today: string): string {
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
 }
 
-/** One fund's live balance (fils) — a transfer leaves it and enters the other. */
-function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
-  let bal = 0;
-  for (const m of s.movements) {
-    if (!m.saved) continue;
-    if (m.type === 'in' && m.fund === id) bal += m.amount;
-    else if (m.type === 'out' && m.fund === id) bal -= m.amount;
-    else if (m.type === 'transfer') {
-      if (m.from === id) bal -= m.amount;
-      if (m.to === id) bal += m.amount;
-    }
+/** مانج لحركة المال: حركة واحدة/حركتين/N حركات/N حركة — لسطر المصدر. */
+function movementsWord(n: number): string {
+  if (n === 0) return 'لا حركات';
+  if (n === 1) return 'حركة واحدة';
+  if (n === 2) return 'حركتين';
+  if (n <= 10) return `${n} حركات`;
+  return `${n} حركة`;
+}
+
+/** الحركات في الحالة ببنيتها الضيقة — المحددات في data تقرأ الحقول
+ *  نفسها التي يعلنها SimStateLike (saved/type/date/amount/fund/from/to)
+ *  فالجسر آمن: المصدر واحد، لا حساب ثانٍ إلى جانب الشاشات. */
+const asMovements = (rows: SimStateLike['movements']): readonly Movement[] =>
+  rows as unknown as readonly Movement[];
+
+/** حالة الطلب كما تحسبها الشاشات من الخمس (§4.1 — «متأخر» مشتق لا مخزّن). */
+const statusOf = (o: { status: string; dueDate: string | null }): string =>
+  orderStatusOf(o as unknown as Pick<Order, 'status' | 'dueDate'>, SIM_TODAY);
+
+/** ما تراه شاشات المشروع النشط (projectView في parts.tsx): الريف الديمو
+ *  الثابت ببياناته المجمدة وحده (لا ديون له)، والأساسي بحالته الحية —
+ *  فجواب «اسأل» في كل مشروع يقول ما تقوله شاشاته فيه. */
+function viewOf(s: SimStateLike): {
+  movements: readonly Movement[];
+  orders: SimStateLike['orders'];
+  debts: SimStateLike['debts'];
+} {
+  if (s.project === 'reef') {
+    return {
+      movements: REEF.movements,
+      orders: s.orders.filter((o) => o.project === 'reef'),
+      debts: [],
+    };
   }
-  return bal;
+  return {
+    movements: asMovements(s.movements),
+    orders: s.orders.filter((o) => o.project === 'yasmine'),
+    debts: s.debts,
+  };
+}
+
+/** مبيعات اليوم الحية كما في بطل «مشروعي الآن» (MAIN-SCREENS 2.3):
+ *  حركات «بيع» المسجّلة اليوم وحدها — الدفعات المقدمة والتحصيلات
+ *  والتسليمات ليست مبيعات اليوم. */
+function daySalesOf(movements: readonly Movement[], iso: string): number {
+  return movements
+    .filter((m) => m.saved && m.date === iso && m.type === 'in' && m.op === 'sale')
+    .reduce((t, m) => t + m.amount, 0);
 }
 
 /** Party-count grammar (DIAGNOSIS 219 — القناة المستقلة): زبون واحد /
@@ -64,9 +132,17 @@ function partiesInline(n: number): AskInlinePart[] {
   return [c(n), w(' زبائن')];
 }
 
+/** عدّ أطراف «عليك» — ليست كلها موردين فكلمة «طرف» أصدق: طرف واحد /
+ *  طرفين / N أطراف، والعدد في قناته المستقلة. */
+function againstPartiesInline(n: number): AskInlinePart[] {
+  if (n === 1) return [w('طرف واحد')];
+  if (n === 2) return [w('طرفين')];
+  return [c(n), w(' أطراف')];
+}
+
 /** Open «لك» debts, oldest overdue first. */
-function openForYou(s: SimStateLike) {
-  return s.debts.filter((d) => !d.settled && d.side === 'forYou');
+function openForYou(debts: SimStateLike['debts']) {
+  return debts.filter((d) => !d.settled && d.side === 'forYou');
 }
 
 /** The order's status word — مانج's five (§4.1) حرفيًا. */
@@ -78,15 +154,16 @@ const STATUS_WORDS: Record<string, string> = {
   cancelled: 'ملغى',
 };
 
-/** Arabic count sentence for «موعد» (DIAGNOSIS 219 — القناة المستقلة):
- *  العد في جزء عدّ مستقل، وصيغة الكلمة كما كانت (3-10 مواعيد،
- *  11+ موعدًا) — لا رقم فوق كلمة. */
-function appointmentsParts(n: number): AskInlinePart[] {
-  if (n === 0) return [w('لا مواعيد اليوم.')];
-  if (n === 1) return [w('عندك موعد واحد اليوم.')];
-  if (n === 2) return [w('عندك موعدان اليوم.')];
-  if (n <= 10) return [w('عندك '), c(n), w(' مواعيد اليوم.')];
-  return [w('عندك '), c(n), w(' موعدًا اليوم.')];
+/** Arabic count sentence for «طلب» (DIAGNOSIS 219 — القناة المستقلة):
+ *  كلمات شاشة «الطلبات» نفسها (arabicCount/ORDERS_NOUN — طلب/طلبان/
+ *  طلبات/طلبًا) فالجواب والشاشة يقولان العدد والكلمة ذاتهما، والعدد
+ *  في جزء عدّ مستقل لا رقم فوق كلمة. */
+function ordersParts(n: number): AskInlinePart[] {
+  if (n === 0) return [w('لا طلبات اليوم.')];
+  if (n === 1) return [w('عندك طلب واحد اليوم.')];
+  if (n === 2) return [w('عندك طلبان اليوم.')];
+  if (n <= 10) return [w('عندك '), c(n), w(' طلبات اليوم.')];
+  return [w('عندك '), c(n), w(' طلبًا اليوم.')];
 }
 
 /** Arabic count sentence for «مهمة جارية» (DIAGNOSIS 219 — القناة
@@ -98,6 +175,24 @@ function missionsParts(n: number): AskInlinePart[] {
   return [w('عندك '), c(n), w(' مهام جارية.')];
 }
 
+/** كلمة «متأخر» كما في شارة بطاقة «لك» في مشروعي الآن (pluralAr بنفس
+ *  الكلمات) — والعدد الأكبر في قناته المستقلة. */
+function overdueReceivablesParts(n: number, total: number, firstParty: string | null): AskInlinePart[] {
+  if (n === 0) return [w('لا متأخر لك.')];
+  if (n === 1) return [w('متأخر واحد: '), a(total), firstParty ? w(` د عند ${firstParty}.`) : w(' د.')];
+  if (n === 2) return [w('متأخران: '), a(total), w(' د.')];
+  return [w('متأخرة: '), a(total), w(' د عند '), ...partiesInline(n), w('.')];
+}
+
+/** صفوف جدول المستحقات — الاستحقاق المفقود «—» لا رقم مخترع. */
+function debtRowsOf(open: readonly { party: string; remaining: number; dueDate: string | null }[]) {
+  return open.map((d) => [
+    cell(d.party),
+    cellAmount(d.remaining),
+    cell(d.dueDate ? dateDisplay(d.dueDate)! : '—'),
+  ] as const);
+}
+
 export const QUESTIONS: readonly AskQuestionRow[] = [
   // س1 — كم دخل هذا الأسبوع؟
   {
@@ -105,26 +200,39 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     question: 'كم دخل هذا الأسبوع؟',
     keys: ['دخل', 'اسبوع'],
     build: (s) => {
-      const week = incomeBetween(s, '2026-11-22', '2026-11-27');
-      const prev = incomeBetween(s, '2026-11-15', '2026-11-21');
-      const diff = prev.total === 0 ? 0 : Math.round(((week.total - prev.total) / prev.total) * 100);
-      const dir = diff > 0 ? 'أعلى بـ' : diff < 0 ? 'أقل بـ' : 'مثل';
-      const inline: AskInlinePart[] =
-        diff === 0
-          ? [w('دخل هذا الأسبوع '), a(week.total), w(' د، مثل الأسبوع الماضي.')]
-          : [w('دخل هذا الأسبوع '), a(week.total), w(` د، ${dir} `), p(Math.abs(diff)), w('% من الأسبوع الماضي.')];
-      const days = [0, 1, 2, 3, 4, 5].map((i) => {
-        const d = new Date(`2026-11-22T00:00:00Z`);
+      const v = viewOf(s);
+      const week = incomeBetween(v.movements, WEEK_START, WEEK_END);
+      const prev = incomeBetween(v.movements, PREV_WEEK_START, PREV_WEEK_END);
+      const hidden = s.amountsHidden === true;
+      /* نافذة الأسبوع كما ترسمها الشاشات: WEEK_START..WEEK_END (الأحد
+       * إلى السبت) — لا نافذة يدوية إلى جانبها. */
+      const inline: AskInlinePart[] = (() => {
+        const head = [w('دخل هذا الأسبوع '), a(week.total), w(' د')] as AskInlinePart[];
+        if (prev.total === 0) {
+          return [...head, week.total === 0 ? w('. لا دخْل في الأسبوعين.') : w('. ولا دخْل في الأسبوع الماضي.')];
+        }
+        const diff = Math.round(((week.total - prev.total) / prev.total) * 100);
+        const dir = diff > 0 ? 'أعلى بـ' : diff < 0 ? 'أقل بـ' : 'مثل';
+        /* إخفاء المبالغ يُسقط النسبة كما تُسقطها الشاشة (لا يُعرف هامش
+         * الربح) — الكلمة وحدها تبقى. */
+        if (hidden || diff === 0) {
+          const wordOnly = diff > 0 ? '، أعلى من الأسبوع الماضي.' : diff < 0 ? '، أقل من الأسبوع الماضي.' : '، مثل الأسبوع الماضي.';
+          return [...head, w(wordOnly)];
+        }
+        return [...head, w(`، ${dir} `), p(Math.abs(diff)), w('% من الأسبوع الماضي.')];
+      })();
+      const days = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const d = new Date(`${WEEK_START}T00:00:00Z`);
         d.setUTCDate(d.getUTCDate() + i);
         const iso = d.toISOString().slice(0, 10);
-        const total = s.movements
+        const total = v.movements
           .filter((m) => m.saved && m.type === 'in' && m.date === iso)
           .reduce((t, m) => t + m.amount, 0);
         return [cell(DAY_NAMES[i]!), cellAmount(total)] as const;
       });
       return [
         { kind: 'answer', inline },
-        { kind: 'computed', fils: week.total, source: `${week.count} حركات «داخل» من 22/11 إلى 27/11` },
+        { kind: 'computed', fils: week.total, source: `${movementsWord(week.count)} «داخل» من ${dmy(WEEK_START)} إلى ${dmy(WEEK_END)}` },
         { kind: 'table', headers: ['اليوم', 'الداخل'], rows: days },
       ];
     },
@@ -135,14 +243,15 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     question: 'كم في الصناديق الآن؟',
     keys: ['صناديق'],
     build: (s) => {
-      const total = totalOf(s);
+      const v = viewOf(s);
       // قرار المالك 24/12/2026: صندوقان فقط — درج الكاش والحساب (§5.2.2).
-      const negativeFund = (['cash', 'account'] as const)
-        .filter((id) => fundOf(s, id) < 0)
-        .map((id) => FUNDS.find((f) => f.id === id)!.name);
-      const funds = (['cash', 'account'] as const).map((id) => [
-        cell(FUNDS.find((f) => f.id === id)!.name),
-        cellAmount(fundOf(s, id)),
+      const total = totalBalance(v.movements);
+      const negativeFund = FUNDS
+        .filter((id) => fundBalance(v.movements, id.id) < 0)
+        .map((id) => id.name);
+      const funds = FUNDS.map((id) => [
+        cell(id.name),
+        cellAmount(fundBalance(v.movements, id.id)),
       ] as const);
       return [
         {
@@ -162,9 +271,11 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     question: 'مين عليه دين لي؟',
     keys: ['دين', 'لي'],
     build: (s) => {
-      const open = openForYou(s);
+      const v = viewOf(s);
+      const open = openForYou(v.debts);
       const overdue = open.filter((d) => d.overdue);
-      const total = open.reduce((t, d) => t + d.remaining, 0);
+      // المجموع من محدد الشاشة نفسه (debtsSummary) لا حساب ثانٍ.
+      const total = debtsSummary(v.debts).forYou;
       const inline: AskInlinePart[] =
         open.length === 0
           ? [w('لا مستحقات لك عند أحد.')]
@@ -175,11 +286,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
               ...partiesInline(open.length),
               ...overdue.slice(0, 1).flatMap((d) => [w(` مستحق ${d.party} متأخر.`)]),
             ];
-      const rows = open.map((d) => [
-        cell(d.party),
-        cellAmount(d.remaining),
-        cell(d.dueDate ? dateDisplay(d.dueDate)! : '—'),
-      ] as const);
+      const rows = debtRowsOf(open);
       const parts: AskPart[] = [
         { kind: 'answer', inline },
         { kind: 'table', headers: ['الطرف', 'المتبقي', 'الاستحقاق'], rows },
@@ -197,9 +304,13 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     question: 'شو عندي اليوم؟',
     keys: ['عندي', 'اليوم'],
     build: (s, nowMinutes) => {
-      const today = s.orders.filter((o) => o.project === 'yasmine' && o.dueDate === '2026-11-27');
+      const v = viewOf(s);
+      /* عدّ القسم نفسه الذي ترسمه «مشروعي الآن»: المجدولة المستحقة
+       * اليوم وحدها (orderStatusOf + dueDate) — لا كل الطلبات، فما
+       * سُلّم أو أُلغي لا يظهر في «اليوم» ولا يُعدّه الجواب. */
+      const today = v.orders.filter((o) => statusOf(o) === 'scheduled' && o.dueDate === SIM_TODAY);
       const sorted = [...today].sort((x, y) => (x.time ?? '').localeCompare(y.time ?? ''));
-      const inline: AskInlinePart[] = appointmentsParts(sorted.length);
+      const inline: AskInlinePart[] = ordersParts(sorted.length);
       const rows = sorted.map((o) => [
         cell(time12(o.time) ?? '—'),
         cell(o.customer),
@@ -209,9 +320,11 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
         { kind: 'answer', inline },
         { kind: 'table', headers: ['الوقت', 'الزبون', 'الطلب'], rows },
       ];
+      /* الوقت الكامل وحده يرشّح الموعد التالي: ناقص الوقت (خانته في
+       * الجدول «—») أو ناقص دقائقه لا يُخمّن رقمه — بلا احتياطي مخترع. */
       const next = sorted.find((o) => {
-        const [h, m] = (o.time ?? '').split(':').map((x) => Number.parseInt(x, 10));
-        return Number.isFinite(h) && h * 60 + (m || 0) >= nowMinutes;
+        const mm = /^(\d{1,2}):(\d{2})$/.exec(o.time ?? '');
+        return mm !== null && Number(mm[1]) * 60 + Number(mm[2]) >= nowMinutes;
       });
       if (next) {
         parts.push({ kind: 'nav', label: `طلب ${next.id}`, target: next.id });
@@ -225,11 +338,12 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     question: 'وين طلب 1175؟',
     keys: ['1175'],
     build: (s) => {
-      const o = s.orders.find((x) => x.id === '1175');
+      const v = viewOf(s);
+      const o = v.orders.find((x) => x.id === '1175');
       if (!o) return [{ kind: 'limit', text: 'لا أعرف جواب هذا السؤال في هذه النسخة.' } as AskPart];
       const when = o.time ? `اليوم ${time12(o.time)}` : o.dueDate ? dateDisplay(o.dueDate)! : 'بلا موعد';
       return [
-        { kind: 'answer', inline: [w(`طلب 1175 ${STATUS_WORDS[o.status] ?? o.status}، وتسليمه ${when}.`)] },
+        { kind: 'answer', inline: [w(`طلب 1175 ${STATUS_WORDS[statusOf(o)] ?? o.status}، وتسليمه ${when}.`)] },
         { kind: 'nav', label: 'طلب 1175', target: '1175' },
       ];
     },
@@ -260,17 +374,21 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     question: 'مين أكثر زبون دفع هالشهر؟',
     keys: ['اكثر', 'زبون'],
     build: (s) => {
+      const v = viewOf(s);
+      /* الشهر = شهر اليوم المثبت من البيانات (SIM_TODAY) — لا سلسلة
+       * مكتوبة بيد تهرم مع البيانات. */
+      const month = SIM_TODAY.slice(0, 7);
       const map = new Map<string, { total: number; ids: string[] }>();
-      for (const m of s.movements) {
+      for (const m of v.movements) {
         if (!m.saved || m.type !== 'in' || !m.party) continue;
-        if (!m.date.startsWith('2026-11')) continue;
+        if (!m.date.startsWith(month)) continue;
         const entry = map.get(m.party) ?? { total: 0, ids: [] };
         entry.total += m.amount;
         entry.ids.push(m.id);
         map.set(m.party, entry);
       }
       const ranked = [...map.entries()]
-        .map(([party, v]) => ({ party, total: v.total, ids: [...v.ids] }))
+        .map(([party, val]) => ({ party, total: val.total, ids: [...val.ids] }))
         .sort((x, y) => y.total - x.total);
       if (ranked.length === 0) {
         return [{ kind: 'answer', inline: [w('لا حركات داخل هذا الشهر.')] }];
@@ -287,6 +405,136 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
         { kind: 'computed', fils: top.total, source: top.ids.join('، ') },
         { kind: 'table', headers: ['الزبون', 'المدفوع'], rows },
       ];
+    },
+  },
+  // س11 — كم رصيدي الآن؟ (أمر المالك 27/12: الرصيد من الشاشة نفسها)
+  {
+    role: 'owner',
+    question: 'كم رصيدي الآن؟',
+    keys: ['رصيد'],
+    build: (s) => {
+      const v = viewOf(s);
+      /* «معك الآن» في مشروعي الآن: totalBalance، وعدد الصناديق من
+       * FUNDS نفسها بكلماتها (في صندوقين). */
+      const total = totalBalance(v.movements);
+      const fundsWord = FUNDS.length === 1
+        ? 'في صندوق واحد'
+        : FUNDS.length === 2
+          ? 'في صندوقين'
+          : `في ${FUNDS.length} صناديق`;
+      return [
+        { kind: 'answer', inline: [w('رصيدك '), a(total), w(` د ${fundsWord}.`)] },
+        { kind: 'computed', fils: total, source: FUNDS.map((f) => f.name).join(' و') },
+      ];
+    },
+  },
+  // س12 — كم مبيعات اليوم؟ (بطل «مبيعات اليوم» نفسه)
+  {
+    role: 'owner',
+    question: 'كم مبيعات اليوم؟',
+    keys: ['مبيعات'],
+    build: (s) => {
+      const v = viewOf(s);
+      const today = daySalesOf(v.movements, SIM_TODAY);
+      const yesterday = daySalesOf(v.movements, yesterdayIso(SIM_TODAY));
+      const salesMovements = v.movements.filter(
+        (m) => m.saved && m.date === SIM_TODAY && m.type === 'in' && m.op === 'sale',
+      );
+      const diff = today - yesterday;
+      const up = diff >= 0;
+      /* البطل يقول: «أعلى من أمس» بلا نسبة حين الإخفاء أو حين لا دخْل
+       * لأمس (لا قسمة على صفر ولا نسبة مخترعة). والنسبة حين تظهر
+       * تركب قناتها المستقلة (219) لا رقم فوق كلمة. */
+      const tail: AskInlinePart[] =
+        diff === 0
+          ? [w('، مثل أمس.')]
+          : s.amountsHidden === true || yesterday === 0
+            ? [w(up ? '، أعلى من أمس.' : '، أدنى من أمس.')]
+            : [w('، '), p(Math.round((Math.abs(diff) / yesterday) * 100)), w(up ? '% أعلى من أمس.' : '% أدنى من أمس.')];
+      return [
+        { kind: 'answer', inline: [w('مبيعات اليوم '), a(today), w(' د'), ...tail] },
+        { kind: 'computed', fils: today, source: `${movementsWord(salesMovements.length)} «بيع» اليوم` },
+      ];
+    },
+  },
+  // س13 — كم خرج هذا الأسبوع؟ (بطاقة «هذا الأسبوع»: الخرج والصافي)
+  {
+    role: 'owner',
+    question: 'كم خرج هذا الأسبوع؟',
+    keys: ['خرج', 'اسبوع'],
+    build: (s) => {
+      const v = viewOf(s);
+      const out = outBetween(v.movements, WEEK_START, WEEK_END);
+      const income = incomeBetween(v.movements, WEEK_START, WEEK_END);
+      /* صافي الأسبوع كما في بطاقة الميزان: دخل − خرج، والموجب «زاد».
+       * الصافي signed: moneyText يعرض السالب، والشطر موجب الكلمة. */
+      const net = income.total - out.total;
+      const netWords = net > 0 ? 'زاد معك' : net < 0 ? 'نقص معك' : 'لا زاد ولا نقص';
+      const inline: AskInlinePart[] = [
+        w('خرج هذا الأسبوع '),
+        a(out.total),
+        w(` د، وصافي أسبوعك `),
+        a(net),
+        w(` د — ${netWords}.`),
+      ];
+      return [
+        { kind: 'answer', inline },
+        { kind: 'computed', fils: out.total, source: `${movementsWord(out.count)} «خارج» من ${dmy(WEEK_START)} إلى ${dmy(WEEK_END)}` },
+      ];
+    },
+  },
+  // س14 — كم ديوني؟ (مجموعة «عليك» في المالية)
+  {
+    role: 'owner',
+    question: 'كم ديوني؟',
+    keys: ['ديوني'],
+    build: (s) => {
+      const v = viewOf(s);
+      const open = v.debts.filter((d) => !d.settled && d.side === 'againstYou');
+      const total = debtsSummary(v.debts).againstYou;
+      const inline: AskInlinePart[] =
+        open.length === 0
+          ? [w('لا التزامات عليك.')]
+          : [w('عليك '), a(total), w(' د ل'), ...againstPartiesInline(open.length), w('.')];
+      const rows = debtRowsOf(open);
+      const parts: AskPart[] = [
+        { kind: 'answer', inline },
+      ];
+      if (open.length > 0) {
+        parts.push({ kind: 'table', headers: ['الطرف', 'المتبقي', 'الاستحقاق'], rows });
+        parts.push({ kind: 'nav', label: `التزام ${open[0]!.party}`, target: open[0]!.id });
+      }
+      return parts;
+    },
+  },
+  // س15 — شو المتأخر؟ (شارة «متأخر» على بطاقة «لك» وقسم «المتأخرة»)
+  {
+    role: 'owner',
+    question: 'شو المتأخر؟',
+    keys: ['متأخر'],
+    build: (s) => {
+      const v = viewOf(s);
+      /* المتأخر كما تعده الشاشات: مستحقات «لك» المتأخرة (شارة بطاقة
+       * «لك» وقسم يحتاجك) ثم الطلبات المتأخرة (قسم «المتأخرة»). */
+      const overdue = v.debts.filter((d) => !d.settled && d.side === 'forYou' && d.overdue);
+      const overdueOrders = v.orders.filter((o) => statusOf(o) === 'overdue');
+      const total = overdue.reduce((t, d) => t + d.remaining, 0);
+      const first = overdue[0]?.party ?? null;
+      let inline: AskInlinePart[] = overdueReceivablesParts(overdue.length, total, first);
+      if (overdueOrders.length > 0) {
+        const ordersWords = overdueOrders.length === 1
+          ? [w(' وعندك طلب متأخر واحد.')]
+          : overdueOrders.length === 2
+            ? [w(' وعندك طلبان متأخران.')]
+            : [w(' وعندك '), c(overdueOrders.length), w(' طلبات متأخرة.')];
+        inline = [...inline, ...ordersWords];
+      }
+      const parts: AskPart[] = [{ kind: 'answer', inline }];
+      if (overdue.length > 0) {
+        parts.push({ kind: 'table', headers: ['الطرف', 'المتبقي', 'الاستحقاق'], rows: debtRowsOf(overdue) });
+        parts.push({ kind: 'nav', label: `مستحق ${overdue[0]!.party}`, target: overdue[0]!.id });
+      }
+      return parts;
     },
   },
   // س9 — كم ربحت هالشهر؟ (AskLimit للجميع)
@@ -313,5 +561,19 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
   },
 ];
 
-/** The driver's finance scope (§5.3): these keys → خارج صلاحياتك. */
-export const DRIVER_FINANCE_KEYS: readonly string[] = ['دخل', 'صناديق', 'دين', 'ربح', 'مصروف', 'بيع'];
+/** The driver's finance scope (§5.3): these keys → خارج صلاحياتك.
+ * ومع الأسئلة المالية الجديدة (أمر المالك 27/12): رصيد ومبيعات وخرج
+ * وديوني ومتأخر — أرقام المالك كلها خارج صلاحياته. */
+export const DRIVER_FINANCE_KEYS: readonly string[] = [
+  'دخل',
+  'صناديق',
+  'دين',
+  'ربح',
+  'مصروف',
+  'بيع',
+  'رصيد',
+  'مبيعات',
+  'خرج',
+  'ديوني',
+  'متأخر',
+];

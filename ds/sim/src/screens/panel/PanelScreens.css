@@ -10,7 +10,8 @@
 }
 
 .sim-pscreen .sim-start-simbar {
-  z-index: 3;
+  /* فوق لوحة القائمة (طبقة sheet 40) وتحت الأوراق المرفوعة. */
+  z-index: calc(var(--mds-layer-sheet, 40) + 1);
 }
 
 /* ── المحتوى: بلا حشوة جانبية — البطاقات تنزاح 16 والبطاقة
@@ -118,10 +119,13 @@
 
 .sim-apanel-avatar-badge {
   position: absolute;
-  inset-block-end: 2px;
-  inset-inline-start: 2px;
-  inline-size: 14px;
-  block-size: 14px;
+  inset-block-end: -4px;
+  inset-inline-start: -4px;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: var(--mds-radius-full);
+  box-sizing: border-box;
+  border: 2px solid var(--mds-color-canvas, #E8ECEF);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,8 +199,10 @@
 
 .sim-apanel-row-icon {
   flex: none;
-  inline-size: 20px;
-  block-size: 20px;
+  /* الحاوية تأخذ عرض محتواها: أيقونة 20 أو مربع صورة 44/56 —
+     كان القيد 20 يُفيض المربع فوق النص (فجوة K07/K05). */
+  inline-size: auto;
+  block-size: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -257,7 +263,8 @@
   inset: 0;
   background: var(--mds-color-canvas);
   overflow-y: auto;
-  z-index: 3;
+  /* فوق لوحة القائمة (طبقة sheet 40) وتحت الأوراق المرفوعة. */
+  z-index: calc(var(--mds-layer-sheet, 40) + 1);
   padding: 0 var(--mds-space-16) var(--mds-space-16);
 }
 
@@ -388,7 +395,11 @@
 /* اللوحة تبقى محملة مخفية تحت الصفحة الفرعية — فالرجوع يعيد
    إلى المكان نفسه من التمرير. */
 .sim-apanel-hidden {
-  display: none;
+  /* visibility لا display: DOM يبقى وموضع التمرير يُحفظ —
+     رجوع الهاتف يعيد القائمة في المكان نفسه. */
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .sim-ppage-note--flush {
@@ -593,12 +604,17 @@
 .sim-apanel-row-square > span:not(.sim-apanel-row-square-art) {
   inline-size: 100%;
   block-size: 100%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* رسمتا الأعمال داخل مربع 44: بعرض المربع بلا فيض يغطي النص
+   (كانت تغطي أوله — gap سالب بالقياس). */
 .sim-apanel-row-square > span svg {
+  inline-size: 44px;
+  block-size: 44px;
   max-inline-size: 100%;
   max-block-size: 100%;
 }
@@ -660,4 +676,22 @@
   font-weight: 600;
   font-size: var(--mds-type-title-card-size, 1.125rem);
   color: var(--mds-color-surface);
+}
+
+/* بطاقة «بدّل الحساب / سجّل الخروج» تفصل عن بطاقة «إعدادات
+   التطبيق» بفجوة 20 كما في النموذج (كانتا ملتصقتين). */
+.sim-apanel-card--last {
+  margin-top: var(--mds-space-20);
+}
+
+/* طبقة داخل القائمة (المساعدة ونزّل مايكرو — الثالث): تملأ اللوحة
+   فوق محتواها وتحمل التمرير بنفسها، وفوق القشرة وتحت الأوراق. */
+.sim-apanel-layer {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--mds-layer-sheet, 40) + 1);
+  background: var(--mds-color-canvas);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }

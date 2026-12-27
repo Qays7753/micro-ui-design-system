@@ -1434,7 +1434,10 @@ export const arBase = {
   'photo.crop.hint': { kind: 'screen-reader', text: 'حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران' },
   'photo.crop.zoom': { kind: 'screen-reader', text: 'التكبير' },
   'photo.crop.zoomIn': { kind: 'screen-reader', text: 'كبّر' },
-  'photo.crop.zoomOut': { kind: 'screen-reader', text: 'صغّر' }
+  'photo.crop.zoomOut': { kind: 'screen-reader', text: 'صغّر' },
+  /** البند 230 (ds-copy): نص رسم بداية الرحلة الافتراضي — يُرسم داخل
+   *  band-project.svg ويُستبدل باسم المشروع الممرَّر. */
+  'start.art.projectSeed': { kind: 'sentence', text: 'ورشة الياسمين' }
 } as const;
 
 // --- Domains (plan B, stage 5): ar-domains.ts, one linking line (PLAN-B) ---
