@@ -427,7 +427,7 @@ def main():
         with sync_playwright() as pw:
             for engine in engines:
                 run_engine(pw, engine)
-    out = os.path.join(os.path.dirname(TOOLS), "..", "..", "..", "reports", "back-walk")
+    out = os.path.join(TOOLS, "..", "..", "..", "reports", "back-walk")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "results.json"), "w", encoding="utf-8") as f:
         json.dump(RESULTS, f, ensure_ascii=False, indent=1)

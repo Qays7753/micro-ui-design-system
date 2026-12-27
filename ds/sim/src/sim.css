@@ -3824,3 +3824,109 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
   font-size: var(--mds-type-label-size);
 }
+
+/* ══ جولة عيوب البحث 27/12 (أمر المنسق) — شكل النتائج والحالة الفارغة
+   كما في نموذج 12-search ══ */
+/* «في الطلبات فقط» (scp عند النموذج): سطر ثانوي أول النتائج. */
+.sim-searchnext-scope {
+  margin: 8px 0 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+.sim-searchnext-scope + .sim-searchnext-group {
+  margin-block-start: 0;
+}
+
+/* رأس المجموعة (gh0): صف 48 والعنوان 16/600 والعدد 13 ثانوي. */
+.sim-searchnext-group__head {
+  display: flex;
+  align-items: center;
+  min-block-size: 48px;
+}
+.sim-searchnext-group__title {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.sim-searchnext-group__count {
+  margin-inline-start: 4px;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+}
+
+/* إبهام النتيجة (rs0 عند النموذج): صندوق 48 استدارة 10 فوق أرضية محايدة. */
+.sim-searchnext-thumb {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 10px;
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-text-secondary);
+}
+
+/* الحالة الفارغة (nn): مركزية، العنوان 17/26/600 والسطر 14/22 ثانوي. */
+.sim-searchnext-state {
+  text-align: center;
+  padding: 32px 8px 12px;
+  margin: 0;
+}
+.sim-searchnext-state:not(.sim-searchnext-state--hint) {
+  color: var(--mds-color-text-primary);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.sim-searchnext-state--hint {
+  margin-block-start: 4px;
+}
+
+/* «الأقسام» (ga3 عند النموذج): ثلاثة أعمدة بارتفاع 88 — لا أربعة. */
+.sim-searchnext-cats {
+  grid-template-columns: repeat(3, 1fr);
+}
+.sim-searchnext-cat {
+  block-size: 88px;
+}
+
+/* السابقة (rc): أيقونة الساعة قبل الكلمة. */
+.sim-searchnext-recent__press {
+  gap: 12px;
+}
+.sim-searchnext-recent__press svg {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+/* بحث الزائر واحد (عيب المنسق): مربع الصفحة الجديد مكانه — عنوان h1
+   القديم وحقل البحث القديم (في جسم MarketNextHome) يخفيان تحته: لا
+   بحثان ولا شيء فوق شيء (§8: حقه تحت الشريط هو البحث الوحيد). */
+.sim-searchnext-guest .sim-guest-h1 {
+  display: none;
+}
+.sim-searchnext-guest .sim-market-guest-search {
+  display: none;
+}
+
+/* محتوى صفحة الزائر يفسح للمربع المغلق (النموذج t-guest: فاصل 64
+   قبل المحتوى) — فلا شيء تحت المربع ولا شيء فوق شيء. */
+.sim-searchnext-guest .mds-page-search-page {
+  padding-block-start: 64px;
+}
+
+/* صفوف نتائج البحث بطول نموذج 12-search (rs0: 64 وإبهام 48): حشوة الصف
+   8 عمودياً كالنموذج لا حشوة ObjectRow العامة — السياق وحده. */
+.sim-searchnext-group .mds-object-row {
+  padding-block: 8px;
+}
+
+/* عمود النص في صفوف نتائج البحث يبقى بجانب الإبهام (النموذج rs0: إبهام
+   48 ونص بجانبه) — عمود النص العام عريض فيلتف تحته فتصير الصفوف مضاعفة
+   الطول؛ السياق وحده: flex: 1 وأرضية صفر. */
+.sim-searchnext-group .mds-object-row > .mds-object-row-text {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}

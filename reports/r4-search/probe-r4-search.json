@@ -119,6 +119,96 @@
    "name": "360-guest-below",
    "ok": true,
    "detail": "بحث الزائر تحت الشريط (below)=True"
+  },
+  {
+   "name": "390-scroll-المالية",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-الطلبات",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-مشروعي الآن",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-التوصيل",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-scroll-السوق",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-المالية",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-الطلبات",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-مشروعي الآن",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-التوصيل",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "360-scroll-السوق",
+   "ok": true,
+   "detail": "موضع 200 (فرق 0) ورأس 56→56 [inner]"
+  },
+  {
+   "name": "390-layout",
+   "ok": true,
+   "detail": "{'scope': 'في الطلبات فقط', 'headH': 48, 'titleSize': '16px', 'titleWeight': '600', 'count': '6', 'cardBorder': '1px rgb(213, 220, 224)', 'cardRadius': '16px', 'rowH': 64, 'thumbW': 48, 'thumbH': 48, 'thumbRadius': '10px'}"
+  },
+  {
+   "name": "390-empty",
+   "ok": true,
+   "detail": "{'align': 'center', 'size': '17px', 'weight': '600', 'padTop': '32px'}"
+  },
+  {
+   "name": "390-cats",
+   "ok": true,
+   "detail": "{'cols': 3, 'h': 88}"
+  },
+  {
+   "name": "360-layout",
+   "ok": true,
+   "detail": "{'scope': 'في الطلبات فقط', 'headH': 48, 'titleSize': '16px', 'titleWeight': '600', 'count': '6', 'cardBorder': '1px rgb(213, 220, 224)', 'cardRadius': '16px', 'rowH': 84, 'thumbW': 48, 'thumbH': 48, 'thumbRadius': '10px'}"
+  },
+  {
+   "name": "360-empty",
+   "ok": true,
+   "detail": "{'align': 'center', 'size': '17px', 'weight': '600', 'padTop': '32px'}"
+  },
+  {
+   "name": "360-cats",
+   "ok": true,
+   "detail": "{'cols': 3, 'h': 88}"
+  },
+  {
+   "name": "390-guest-one-search",
+   "ok": true,
+   "detail": "قديم=0 h1=0 حقول=0 مربع أسفل=112 وأول محتوى=128 فوقه=False"
+  },
+  {
+   "name": "360-guest-one-search",
+   "ok": true,
+   "detail": "قديم=0 h1=0 حقول=0 مربع أسفل=112 وأول محتوى=128 فوقه=False"
   }
  ],
  "failed": 0
