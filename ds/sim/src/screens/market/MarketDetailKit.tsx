@@ -168,7 +168,16 @@ export function MarketDetailKit() {
   const estimate = tiered && tierIndex >= 0 ? qty * Number(tiers[tierIndex].price) : null;
 
   const back = () => dispatch({ type: 'ui/back' });
-  const toggleSave = () => dispatch({ type: 'market/toggleSave', id: listing.id });
+  /* الحفظ يحتاج حساباً (الجزء 2 بند 4): الزائر بلا حساب تقوده ضغطة
+   * الحفظ إلى ورقة الدخول كما في شاشة التفاصيل القائمة (M-12) — لا
+   * حفظ صامت لزائر. */
+  const toggleSave = () => {
+    if (isGuest) {
+      dispatch({ type: 'ui/openSheet', id: 'market-login:save' });
+      return;
+    }
+    dispatch({ type: 'market/toggleSave', id: listing.id });
+  };
 
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="marketListing-kit">
@@ -178,7 +187,11 @@ export function MarketDetailKit() {
           <span className="kit-ib"><BackIcon size={22} /></span>
         </KitPress>
         <h1 className="kit-title">{KIT.title}</h1>
-        <KitPress className="kit-b" sr={KIT.moreLabel} fire={() => dispatch({ type: 'ui/openSheet', id: 'market-more' })}>
+        {/* «⋯» يفتح ورقة خيارات النموذج (المشاركة والإبلاغ) على الإعلان
+            الظاهر نفسه: الرقم في معرف الورقة كما صفوف إعلاناتي — مدخل
+            ‎?detail= يعرض إعلاناً غير المفتوح في مسار التنقل فلو قرأت الورقة
+            رقم المفتوح لشاركت/أبلغت عن إعلان آخر غير المرئي. */}
+        <KitPress className="kit-b" sr={KIT.moreLabel} fire={() => dispatch({ type: 'ui/openSheet', id: `market-more:${listing.id}` })}>
           <span className="kit-ib"><MoreIcon size={20} /></span>
         </KitPress>
         <KitPress className="kit-b kit-b--ask" sr={KIT.askSr} fire={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}>
@@ -365,7 +378,10 @@ export function MarketDetailKit() {
 
       {/* الشريط السفلي الثابت (S13 .act وS14): اتصل بترولي وواتساب أخضر —
           أو شريط المورد في إعلانك (الحالة الثالثة)، أو الزران معطّلين
-          لغير المتاح. */}
+          لغير المتاح. وبلا إنترنت (S14): الزران محايدان — الزوج الحي
+          (ContactBar) يحمله offline بلا روابط أصلاً، والشريط البديل
+          (قبل ورقة النصيحة/للزائر) يحمل صنف الحال نفسها والمسوّدات
+          المحلية (الدخول والنصيحة) تبقى تعمل بلا شبكة. */}
       {isMine ? (
         <div className="kit-act">
           <KitPress className="kit-bt kit-bt--primary" fire={() => dispatch({ type: 'ui/openSheet', id: 'market-quick' })}>
@@ -376,7 +392,7 @@ export function MarketDetailKit() {
           </KitPress>
         </div>
       ) : isGuest || !state.market.safetySeen ? (
-        <div className="kit-act">
+        <div className={state.toggles.offline ? 'kit-act kit-act--offline' : 'kit-act'}>
           <KitPress
             className="kit-bt kit-bt--primary"
             fire={() => dispatch({ type: 'ui/openSheet', id: isGuest ? 'market-login:call' : 'market-safety' })}
@@ -407,6 +423,7 @@ export function MarketDetailKit() {
           value={revealed ? listing.phone : ''}
           channels={listing.whatsapp ? 'both' : 'call'}
           disabled={unavailable}
+          offline={state.toggles.offline}
           message={whatsappMessage(listing)}
           onBeforeOpen={async () => {
             dispatch({ type: 'market/contact', id: listing.id, at: Date.now() });
