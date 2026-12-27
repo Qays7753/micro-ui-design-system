@@ -191,5 +191,41 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(guestBox).toBeTruthy();
     expect(guestBox!.closest('.mds-page-search')?.classList.contains('mds-page-search--below')).toBe(true);
   });
+
+  test('عيوب المنسق 2+3: نتائج التوصيل غرضها أولاً والسائق والرقم ثانياً، و«خالد» في المالية يجد حركاته ودينه بمبالغها', async () => {
+    await ownerTab('التوصيل');
+    await press(searchBox());
+    const input = document.activeElement as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'عصاريات' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    // القرار 83: الغرض أولاً — لا «20931 / عمر الزعبي» أرقاماً وحدها
+    const rows = [...document.querySelectorAll('.sim-searchnext-group .mds-object-row')];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      const label = r.querySelector('.mds-object-row-label, b, [class*="label"]')?.textContent ?? r.textContent ?? '';
+      expect(label.trim().length).toBeGreaterThan(0);
+      expect(label).not.toMatch(/^\d+$/);
+    }
+    expect(document.querySelector('.sim-searchnext-group .mds-object-row')?.textContent ?? '').toMatch(/حجز/);
+    // المالية: «خالد» يجد حركاته (دينار/بيع/تحصيل) ودينه بمبلغه لا بتكرار «لك وعليك»
+    cleanup();
+    window.localStorage.clear();
+    await ownerTab('المالية');
+    await press(searchBox());
+    const input2 = document.activeElement as HTMLInputElement;
+    fireEvent.change(input2, { target: { value: 'خالد' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    const text = document.querySelector('.mds-page-search-results')?.textContent ?? '';
+    expect(text).toContain('حركات');
+    expect(text).toContain('لك وعليك');
+    // سطره الثاني مبلغ (لك X د) لا تكرار للمجموعة
+    expect(text).toMatch(/لك [\d.]+/);
+    const groupTitles = [...document.querySelectorAll('.sim-searchnext-group__title')].map((e) => e.textContent);
+    expect(groupTitles).toContain('حركات');
+  });
 });
 
