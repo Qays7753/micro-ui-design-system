@@ -48,6 +48,7 @@ import { useEffect, useState } from 'react';
 import { Sheet } from '@micro/ds';
 import { AccountPanel } from './AccountPanel';
 import optionProject from '../start/art/option-project.svg?raw';
+import googleLogo from './assets/google-logo.png';
 import './PanelScreens.css';
 
 /** زر رجوع صفحات القائمة الفرعية (K05..K10): دائرة 48 وأيقونة
@@ -82,13 +83,17 @@ function SubCard({ children, className = '' }: { children: React.ReactNode; clas
 function SubRow({
   title,
   line,
+  lineClass,
   end,
   icon,
   className = '',
   onPress,
 }: {
   title: string;
-  line?: string;
+  /** القيمة نصاً أو عقدة (bdi للهاتف والبريد بالاتجاه الصريح). */
+  line?: string | React.ReactNode;
+  /** صف القيمة (sim-ppage-value-editable بلون brand-text، وfixed ثانوي). */
+  lineClass?: string;
   end?: React.ReactNode;
   icon?: React.ReactNode;
   className?: string;
@@ -100,10 +105,18 @@ function SubRow({
       className={'sim-apanel-row sim-ppage-row ' + className}
       onClick={onPress}
     >
-      {icon ? <span className="sim-apanel-row-icon" aria-hidden="true">{icon}</span> : null}
+      {icon ? (
+        <span className={className.includes('sim-apanel-row-danger') ? 'sim-apanel-row-icon' : 'sim-apanel-row-icon sim-ppage-row-ic-wrap'} aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       <span className="sim-apanel-row-text">
         <span className="sim-apanel-row-title">{title}</span>
-        {line ? <span className="sim-apanel-row-line">{line}</span> : null}
+        {line ? (
+          <span className={'sim-apanel-row-line' + (lineClass ? ' ' + lineClass : '')}>
+            {line}
+          </span>
+        ) : null}
       </span>
       {end ? <span className="sim-apanel-row-end">{end}</span> : null}
     </button>
@@ -469,17 +482,39 @@ function K05({ onBack }: { onBack: () => void }) {
   return (
     <SubPage title="معلوماتي">
       <SubPageBack onBack={onBack} />
+      {/* صورة الحساب: أفاتار 56 برسم الشخص وشارّة كاميرا 26 (النموذج). */}
       <SubCard className="sim-ppage-card--photo">
-        <span className="sim-ppage-avatar" aria-hidden="true">س</span>
+        <span className="sim-ppage-avatar sim-ppage-avatar--photo" aria-hidden="true">
+          <span className="sim-apanel-avatar-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
+          <span className="sim-apanel-avatar-badge">
+            <CameraIcon size={14} />
+          </span>
+        </span>
         <span className="sim-apanel-row-text">
-          <span className="sim-apanel-row-title">صورتك</span>
+          <span className="sim-apanel-row-title">صورة الحساب</span>
           <span className="sim-apanel-row-line">اختيارية</span>
         </span>
       </SubCard>
       <SubCard>
-        <SubRow title="الاسم" line="مها الفايز" />
-        <SubRow title="رقم الهاتف" line="079 123 4567" />
-        <SubRow title="البريد" line="sa•••@gmail.com" />
+        {/* القيم القابلة للتعديل بلون brand-text (#0B6A75) — النموذج؛
+            والهاتف والبريد في bdi بالاتجاه الصريح (079 123 4567). */}
+        <SubRow title="الاسم" line="مها الفايز" lineClass="sim-ppage-value-editable" />
+        <SubRow
+          title="رقم الهاتف"
+          line={
+            <bdi dir="ltr" className="sim-ppage-value-editable">
+              079 123 4567
+            </bdi>
+          }
+        />
+        <SubRow
+          title="البريد"
+          line={
+            <bdi dir="ltr" className="sim-ppage-value-fixed">
+              sa•••@gmail.com
+            </bdi>
+          }
+        />
       </SubCard>
       <p className="sim-ppage-note sim-ppage-note--flush">
         البريد من حساب Google، ولا يتغير من مايكرو.
@@ -496,16 +531,40 @@ function K06({ onBack }: { onBack: () => void }) {
     <SubPage title="الدخول والأمان">
       <SubPageBack onBack={onBack} />
       <SubCard>
-        <SubRow title="حساب Google" line="sa•••@gmail.com" end={<span className="sim-apanel-badge">مرتبط</span>} />
+        <SubRow
+          title="حساب Google"
+          line={
+            <bdi dir="ltr" className="sim-ppage-value-fixed">
+              sa•••@gmail.com
+            </bdi>
+          }
+          icon={
+            <span className="sim-apanel-google" aria-hidden="true">
+              <img src={googleLogo} alt="" width={20} height={20} />
+            </span>
+          }
+          end={<span className="sim-ppage-linked">مرتبط</span>}
+        />
       </SubCard>
-      <p className="sim-ppage-note">كلمة السر عند Google. لا يديرها مايكرو.</p>
+      <p className="sim-ppage-note">كلمة السر عند Google. لا يراها مايكرو.</p>
       <SubCard>
-        <SubRow title="بدّل الحساب" />
-        <SubRow title="سجّل الخروج" className="sim-apanel-row-danger" />
+        <SubRow
+          title="بدّل الحساب"
+          icon={<UserSwitchIcon size={24} className="sim-ppage-row-ic" />}
+        />
+        <SubRow
+          title="سجّل الخروج"
+          icon={<SignOutIcon size={24} className="sim-ppage-row-ic" />}
+        />
       </SubCard>
       <SubCard>
-        <SubRow title="احذف الحساب" className="sim-apanel-row-danger" />
+        <SubRow
+          title="احذف الحساب"
+          className="sim-apanel-row-danger"
+          icon={<TrashIcon size={24} />}
+        />
       </SubCard>
+      <p className="sim-ppage-note">يُحذف حسابك ومشاريعك نهائياً.</p>
     </SubPage>
   );
 }
