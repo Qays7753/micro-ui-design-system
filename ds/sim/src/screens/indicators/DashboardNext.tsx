@@ -51,7 +51,7 @@ import {
   pluralAr,
   useAmountVisibility,
 } from '@micro/ds';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { FUNDS, SIM_TODAY, orderPaid, orderStatusOf, totalBalance } from '../../data';
 import { occurrencesOf } from '../../state/paymentSchedule';
@@ -279,6 +279,74 @@ function BigValue({ text, hidden }: { text: string; hidden: boolean }) {
       {hidden ? '••••' : text}
       <span className="mds-chart-kit-unit">{' د'}</span>
     </>
+  );
+}
+
+/** صف قيمة البطاقة العليا (دخل/خرج) مع شارة الفرق — عيب المالك
+ *  (المنسق 27/12): شارة «خرج» كانت تُقصّ عند حافة البطاقة (القيمة
+ *  بشارتها أعرض من عمودها، والبطاقة مقصوصة overflow:hidden فتُبتر
+ *  الشارة نصاً رقماً خطأ). يُقاس الصف بعد الرسم: يقلّص خط القيمة
+ *  ليسع الشارة معه إن أمكن (16px فأكثر)، وإلا تلتف الشارة سطراً
+ *  ثانياً وتقلّص القيمة وحدها (أرضية 12px) — فلا قصّ ولا تداخل على
+ *  320 و360 ولا مع مبلغ السبع خانات. */
+function HeroValueRow({ value, chip, id }: { value: ReactNode; chip: ReactNode | null; id: string }) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const wrapRef = useRef(false);
+  const [wrap, setWrap] = useState(false);
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return undefined;
+    const valueEl = row.querySelector<HTMLElement>('.sim-dash-hero-value');
+    const chipEl = row.querySelector<HTMLElement>('.sim-dash-delta');
+    if (!valueEl) return undefined;
+    let alive = true;
+    const measure = () => {
+      if (!alive) return;
+      /* القياس من الخط الطبيعي دائماً (لا من خط مقلّص سابق) ثم
+       * يُطبَّق مباشرة — القياس التالي يعيد الدورة نفسها فتستقر. */
+      valueEl.style.fontSize = '';
+      const colW = row.clientWidth;
+      const valueW = valueEl.scrollWidth;
+      if (colW <= 0 || valueW <= 0) return;
+      const fs = parseFloat(getComputedStyle(valueEl).fontSize) || 22;
+      const chipW = chipEl ? chipEl.getBoundingClientRect().width : 0;
+      const both = ((colW - 4 - chipW) / valueW) * fs;
+      const alone = (colW / valueW) * fs;
+      const beside = !chipEl || both >= 16;
+      valueEl.style.fontSize = beside
+        ? `${Math.min(fs, Math.floor(both))}px`
+        : `${Math.min(fs, Math.max(12, Math.floor(alone)))}px`;
+      if (!beside !== wrapRef.current) {
+        wrapRef.current = !beside;
+        setWrap(!beside);
+      }
+    };
+    measure();
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => measure()).catch(() => undefined);
+    }
+    let ro: ResizeObserver | undefined;
+    if (typeof ResizeObserver === 'function') {
+      ro = new ResizeObserver(measure);
+      ro.observe(row);
+    }
+    return () => {
+      alive = false;
+      ro?.disconnect();
+      valueEl.style.fontSize = '';
+    };
+  }, [value, chip]);
+  return (
+    <div
+      ref={rowRef}
+      className={`sim-dash-hero-value-row${wrap ? ' sim-dash-hero-value-row--wrap' : ''}`}
+      data-sim-hero-row={id}
+    >
+      <span className="sim-dash-hero-value mds-chart-kit-number">
+        {value}
+      </span>
+      {chip}
+    </div>
   );
 }
 
@@ -686,33 +754,37 @@ export function DashboardNextScreen() {
                 <div className="sim-dash-hero-two">
                   <div>
                     <span className="sim-dash-sub">دخل</span>
-                    <div className="sim-dash-hero-value-row">
-                      <span className="sim-dash-hero-value mds-chart-kit-number">
-                        <BigValue text={moneyText(f.netSales)} hidden={hidden} />
-                      </span>
-                      {!hidden && f.netSales !== prevF.netSales ? (
-                        <DeltaChip
-                          pct={changePercent(f.netSales, prevF.netSales) ?? 0}
-                          up={f.netSales > prevF.netSales}
-                          tone="neutral"
-                        />
-                      ) : null}
-                    </div>
+                    {/* عيب المالك 27/12: الصف يُقاس فلا تُقصّ شارة النسبة
+                        عند حافة البطاقة (HeroValueRow أعلاه). */}
+                    <HeroValueRow
+                      id="in"
+                      value={<BigValue text={moneyText(f.netSales)} hidden={hidden} />}
+                      chip={
+                        !hidden && f.netSales !== prevF.netSales ? (
+                          <DeltaChip
+                            pct={changePercent(f.netSales, prevF.netSales) ?? 0}
+                            up={f.netSales > prevF.netSales}
+                            tone="neutral"
+                          />
+                        ) : null
+                      }
+                    />
                   </div>
                   <div>
                     <span className="sim-dash-sub">خرج</span>
-                    <div className="sim-dash-hero-value-row">
-                      <span className="sim-dash-hero-value mds-chart-kit-number">
-                        <BigValue text={moneyText(f.expenses)} hidden={hidden} />
-                      </span>
-                      {!hidden && f.expenses !== prevF.expenses ? (
-                        <DeltaChip
-                          pct={changePercent(f.expenses, prevF.expenses) ?? 0}
-                          up={f.expenses > prevF.expenses}
-                          tone="neutral"
-                        />
-                      ) : null}
-                    </div>
+                    <HeroValueRow
+                      id="out"
+                      value={<BigValue text={moneyText(f.expenses)} hidden={hidden} />}
+                      chip={
+                        !hidden && f.expenses !== prevF.expenses ? (
+                          <DeltaChip
+                            pct={changePercent(f.expenses, prevF.expenses) ?? 0}
+                            up={f.expenses > prevF.expenses}
+                            tone="neutral"
+                          />
+                        ) : null
+                      }
+                    />
                   </div>
                 </div>
               </section>
