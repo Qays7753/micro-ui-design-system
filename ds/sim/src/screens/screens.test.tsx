@@ -193,7 +193,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     //  (القرار 21) و«غداً» بلون النص الثانوي، حتى 3 صفوف لكل يوم
     //  (كثافة اليوم: 13 طلباً اليوم تظهر 3 منها، وغداً 1192 و1198).
     const todayGroup = body.querySelector('.sim-day-group--today');
-    expect(todayGroup?.textContent).toBe('اليوم');
+    /* جولة عيوب 28/12 (بند 3): العنوان يحمل العدد الكلي كما في «الطلبات» —
+       المصدر واحد فلا يبدو اليوم أقصر مما هو (13 طلباً تظهر 3 منها). */
+    expect(todayGroup?.textContent).toContain('اليوم');
+    expect(todayGroup?.textContent).toContain('13 طلب');
+    expect(todayGroup?.querySelector('.sim-day-group-count')?.textContent).toBe('13 طلبًا');
     const groupsSurface = todayGroup?.closest('.mds-surface--list');
     expect(groupsSurface).toBeTruthy();
     expect(groupsSurface?.querySelectorAll('.sim-day-group').length).toBe(2);
