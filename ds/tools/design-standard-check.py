@@ -2449,6 +2449,32 @@ def _market_next_build(page, role):
         return False
 
 
+def _normalize_market_entry(page, role):
+    """البند 120 (نمط #34 — نقرة الدخول الشبحية): النقرة المصنّعة بعد
+    touchend لصف الدور تسقط على محتوى الشاشة الجديدة فتفتحه (بلاطة
+    قسم أو بطاقة عرض في رئيسية السوق — رصد الخامس في البند 221 كله
+    من هذه النقرة). تُعاد الرحلة إلى المدخل الصادق قبل المشي — في
+    العقدين كليهما (v1 والجولة القادمة)."""
+    if role not in ("supplier", "guest"):
+        return
+    for _ in range(3):
+        b = current_body(page)
+        deep = b in ("marketCategory", "marketResults", "marketAllCats", "marketListing",
+                     "marketNext-section", "marketNext-allSections", "marketNext-results",
+                     "marketNext-filters")
+        if not deep:
+            return
+        try:
+            if b.startswith("marketNext-"):
+                tap(page, 'button[aria-label="رجوع"]', "رجوع نقرة الدخول الشبحية (نمط #34)")
+            else:
+                tap(page, '.mds-tab-bar button:has-text("السوق"), button[aria-label="رجوع إلى السوق"]',
+                    "رجوع نقرة الدخول الشبحية (نمط #34)")
+        except Exception:
+            return
+        page.wait_for_timeout(800)
+
+
 def sim_data_version():
     """إصدار بيانات المحاكاة (مفتاح التخزين micro-sim:vN) — يُقرأ من مصدر
     المحاكاة نفسه (DATA_VERSION في storage.ts) فلا تنكسر كتابة خط 200%
@@ -2556,6 +2582,7 @@ def run_sim(gate, page, tokens, classes, args, engine):
                 # --fonts يحصر المقاييس أثناء العمل (بلا تغيير أي فحص).
                 for font in (tuple(args.fonts) if args.fonts else (100, 200)):
                     enter_role(page, role, font)
+                    _normalize_market_entry(page, role)
                     screens = [s for s in SIM_SCREENS if _role_has_screen(role, s)]
                     if args.screens:
                         screens = [s for s in screens if s in args.screens]

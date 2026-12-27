@@ -353,8 +353,31 @@ def enter_role(page, role_row_text, wait=".mds-context-bar"):
     page.reload(wait_until="networkidle")
     page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
     page.locator(f'[data-sim-role-screen] .mds-object-row:has-text("{role_row_text}")').first.tap()
-    page.wait_for_selector(wait, timeout=5000)
+    page.wait_for_selector(wait, timeout=8000)
     time.sleep(0.3)
+
+
+def normalize_market_entry(a, page):
+    """البند 120 (نمط #34 — نقرة الدخول الشبحية): النقرة المصنّعة بعد
+    touchend لصف الدور تسقط على محتوى الشاشة الجديدة فتفتحه — بلاطة
+    قسم أو بطاقة عرض في رئيسية السوق (رصد الخامس في البند 221: «دخل
+    marketCategory» و«صفر بطاقات» — كله النقرة نفسها لا عقد الشاشات).
+    تُعاد الرحلة إلى المدخل الصادق قبل بدء الفحص: سهم رأس الجولة في
+    الجولة القادمة، و«رجوع إلى السوق»/تبويب السوق في عقد v1 — في
+    العقدين كليهما."""
+    for _ in range(3):
+        b = a.body()
+        deep = b in ("marketCategory", "marketResults", "marketAllCats", "marketListing",
+                     "marketNext-section", "marketNext-allSections", "marketNext-results",
+                     "marketNext-filters")
+        if not deep:
+            return
+        if b.startswith("marketNext-"):
+            a.tap('button[aria-label="رجوع"]', "رجوع نقرة الدخول الشبحية (نمط #34)")
+        else:
+            a.tap('.mds-tab-bar button:has-text("السوق"), button[aria-label="رجوع إلى السوق"]',
+                  "رجوع نقرة الدخول الشبحية (نمط #34)")
+        time.sleep(0.8)
 
 
 def open_sim_panel(a: Audit):
@@ -2222,7 +2245,10 @@ def main():
 
         # ═══ المورد ═══════════════════════════════════════════════════════
         if only in (None, "supplier"):
-            enter_role(page, "مخبز الأصيل")
+            enter_role(page, "مخبز الأصيل", wait='[data-sim-screen-body^="market"]')
+            # نمط #34 (البند 120): نقرة الدخول الشبحية قد تفتح قسماً أو
+            # بطاقة تحت موضع الصف — يُعاد إلى المدخل قبل الفحص.
+            normalize_market_entry(a, page)
             # عقد البناء (البند 221): مفتاح MARKET_NEXT_READY مفتوح في بناء
             # الفحص = جولة السوق القادمة (marketNext-home) — أدوات الفحص
             # تتبع عقد بنائها (لا فحص يُحذف ولا يُضعف: لكل عقد أسطره
@@ -3037,8 +3063,11 @@ def main():
         if only in (None, "guest"):
             # The guest market has NO ContextBar by design — wait for the body.
             enter_role(page, "بلا حساب",
-                       wait='[data-sim-screen-body="market"], [data-sim-screen-body="marketNext-home"]')
+                       wait='[data-sim-screen-body^="market"]')
             time.sleep(0.4)
+            # نمط #34 (البند 120): نقرة الدخول الشبحية قد تفتح بطاقة عرض
+            # أو قسماً تحت موضع الصف — يُعاد إلى المدخل قبل الفحص.
+            normalize_market_entry(a, page)
             # عقد البناء (البند 221): مفتاح MARKET_NEXT_READY مفتوح = جولة
             # السوق القادمة بهيكل الزائر نفسه (GuestShell) — والأداة تتبع
             # عقد بنائها (لا فحص يُحذف ولا يُضعف).
@@ -3126,8 +3155,9 @@ def main():
                 # إعادة الدخول الصادقة: الجلسة الحية لا تعيش التحميل
                 # (شاشة الأدوار تعود — §5.8)، فيُلمس صف «بلا حساب» ثانية.
                 enter_role(page, "بلا حساب",
-                           wait='[data-sim-screen-body="market"], [data-sim-screen-body="marketNext-home"]')
+                           wait='[data-sim-screen-body^="market"]')
                 time.sleep(0.8)
+                normalize_market_entry(a, page)
             else:
                 a.record("سوق الزائر", "الرجوع إلى السوق", f"عاد إلى السوق ({a.body()})", True)
             a.shot("guest-market")

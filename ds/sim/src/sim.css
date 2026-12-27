@@ -3628,6 +3628,8 @@ button.sim-later--tap {
 }
 .sim-notifications-undo .mds-toast {
   pointer-events: auto;
+}
+
 /* F07: «غير معروف» — سطر المجموع وبطاقة الحساب (بلا أرقام) */
 .sim-funds-unknown {
   color: var(--mds-color-text-secondary);
