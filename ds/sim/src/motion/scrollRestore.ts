@@ -48,6 +48,13 @@ function scroller(el?: HTMLElement | null): HTMLElement | null {
  * إعادة تركيبها في نافذة الخروج كانت تستعيد/تُصفّر/تحفظ فوق ذاكرة
  * الشاشة الحية فتحرق موضع المستخدم (كان يُحفظ 0 بعد رجوعٍ يفترض
  * أن يعيد 200).
+ *
+ * أمر المالك 28/12 (الجزء 2 — §6 «ثم إلى الصفحة وموضعها»): حين يكون
+ * العنصر صريحاً (شاشة داخل صفحة البحث — حاوي التمرير .mds-page-search-page
+ * لا النافذة): مستمع التمرير يعلق عليه هو لا النافذة (حدث التمرير
+ * لا يفورق إلى النافذة)، والتنظيف يقرأ العنصر الملتقط عند التركيب —
+ * يُفصل مع الشاشة فتقرأ خصائصه صفراً فيرجع الحفظ إلى آخر موضع تتبعه
+ * المستمع (last) كما في منطق القصّ نفسه.
  */
 export function useScrollRestore(
   key: string,
@@ -66,6 +73,10 @@ export function useScrollRestore(
   useLayoutEffect(() => {
     if (opts?.enabled === false) return;
     const el = scroller(opts?.element?.());
+    // عنصر صريح = حاوي تمرير محلي (صفحة البحث): التمرير يُسمع عليه هو،
+    // لا على النافذة — وبلا عنصر النافذة كما في الشاشات الحقيقية.
+    const explicit = opts?.element?.() ?? null;
+    const listenOn: HTMLElement | Window = explicit ?? window;
     const saved = memory.get(key);
     // البند 68 (DIAGNOSIS-PHONE): إجراء اللمسة الافتراضي يركّز بعد الإزالة —
     // المتصفح يبدأ البحث التسلسلي من نقطة الضغط، والزر المضغوط غادر DOM
@@ -115,18 +126,21 @@ export function useScrollRestore(
     const onScroll = () => {
       last.current = scroller(opts?.element?.())?.scrollTop ?? window.scrollY;
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    listenOn.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       // البند 68: إلغاء تثبيت ما بعد الاستعادة إن غادر المفتاح قبل إطاره
       // (انتقال أسرع من إطارين).
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
+      listenOn.removeEventListener('scroll', onScroll);
       // عند مغادرة المفتاح: آخر موضع يُحفظ في الذاكرة. الترتيب مضبوط:
       // تنظيف الأثر القديم يسبق تركيب الأثر الجديد في الالتزام نفسه،
       // فالقيمة المقروءة هنا ما زالت موضع الشاشة المغادَرة — إلا إن قصّها
       // المتصفح لتقصّر الشاشة الداخلة: عندها الموضع الحالي مساوٍ لحد
       // التمرير الأقصى والمرجع أكبر منه، فيُحفظ المرجع (الموضع الصادق).
-      const out = scroller(opts?.element?.());
+      // (العنصر الصريح يُقرأ من الالتقاط التركيب لا بإعادة الاستعلام —
+      // صاحبه فُصل مع الشاشة نفسها؛ صفره عند الفصل يرجع الحفظ إلى آخر
+      // موضع تتبعه المستمع — نفس منطق القصّ.)
+      const out = el;
       if (out) {
         const max = out.scrollHeight - out.clientHeight;
         const lastPos = last.current;
