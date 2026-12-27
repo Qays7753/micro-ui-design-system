@@ -7,11 +7,11 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { App } from '../App';
-import { SimProvider } from '../state/store';
-import type * as FeatureFlags from '../state/featureFlags';
+import { App } from '../../App';
+import { SimProvider } from '../../state/store';
+import type * as FeatureFlags from '../../state/featureFlags';
 
-vi.mock('../state/featureFlags', async (importOriginal) => {
+vi.mock('../../state/featureFlags', async (importOriginal) => {
   const orig = await importOriginal<typeof FeatureFlags>();
   return { ...orig, SEARCH_NEXT_READY: true };
 });
@@ -19,12 +19,29 @@ vi.mock('../state/featureFlags', async (importOriginal) => {
 afterEach(cleanup);
 beforeEach(() => window.localStorage.clear());
 
+/** الدخول بدور المالك ثم تبويب بالاسم. */
+async function ownerTab(label: string) {
+  render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+  await press(screen.getByText('Zman Greens'));
+  const tab = screen.getAllByRole('tab').find((b) => b.textContent === label)!;
+  await press(tab);
+  // انتقال الشاشة أطول من نقرة التبويب — المربع يُنتظر لا يُفترض
+  await screen.findByRole('button', { name: /اضغط للبحث/ });
+}
+
 async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
+  // زر onClick المباشر (مربع البحث و«إلغاء») يحتاج النقرة نفسها؛
+  // أزرار usePress تتجاهلها كصدى (نمط ds-states نفسه).
+  fireEvent.click(target);
   await act(async () => {
-    await new Promise((r) => setTimeout(r, 60));
+    await new Promise((r) => setTimeout(r, 120));
   });
 }
 
@@ -37,12 +54,7 @@ function searchBox(): HTMLButtonElement {
 
 describe('SearchNext والمفتاح مفتوح', () => {
   test('الطلبات: المربع اسم الصفحة، والفتح يظهر «ابحث في الطلبات»، والكتابة تجد بمجموعتها، والإلغاء يغلق', async () => {
-    render(
-      <SimProvider>
-        <App />
-      </SimProvider>,
-    );
-    await press(screen.getAllByRole('button', { name: 'الطلبات' })[0]!);
+    await ownerTab('الطلبات');
     // المربع يحمل اسم الصفحة (§0) والقارئ يسمعه (§9)
     expect(screen.getAllByText('الطلبات').length).toBeGreaterThanOrEqual(1);
     expect(searchBox().getAttribute('aria-expanded')).toBe('false');
@@ -51,24 +63,19 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(document.activeElement?.getAttribute('aria-label')).toBe('ابحث في الطلبات');
     // الكتابة: بعد المهلة تظهر النتائج بمجموعتها (طلبات) والجزء عريض
     const input = document.activeElement as HTMLInputElement;
-    fireEvent.change(input, { target: { value: 'بسكويت' } });
+    fireEvent.change(input, { target: { value: 'عصارية' } });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
     await waitFor(() => expect(screen.getByText('طلبات', { selector: '.sim-searchnext-group__title' })).toBeTruthy());
-    expect(screen.getAllByText(/بسكويت/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/عصارية|عصاريات/).length).toBeGreaterThanOrEqual(1);
     // الإلغاء يغلق ويرجع اسم الصفحة
     await press(screen.getByRole('button', { name: 'إلغاء' }));
     expect(searchBox().getAttribute('aria-expanded')).toBe('false');
   });
 
   test('الطلبات: بلا نتائج — «لا يوجد …» وجملة «هذا البحث في هذه الصفحة فقط»', async () => {
-    render(
-      <SimProvider>
-        <App />
-      </SimProvider>,
-    );
-    await press(screen.getAllByRole('button', { name: 'الطلبات' })[0]!);
+    await ownerTab('الطلبات');
     await press(searchBox());
     const input = document.activeElement as HTMLInputElement;
     fireEvent.change(input, { target: { value: 'زربرشن' } });
@@ -80,15 +87,10 @@ describe('SearchNext والمفتاح مفتوح', () => {
   });
 
   test('الطلبات: «بحث» يعتمد الكلمة — شارة تحت الشريط بعدد، والمسح يعيد الصفحة كاملة، و«إلغاء» يبقيها (§7)', async () => {
-    render(
-      <SimProvider>
-        <App />
-      </SimProvider>,
-    );
-    await press(screen.getAllByRole('button', { name: 'الطلبات' })[0]!);
+    await ownerTab('الطلبات');
     await press(searchBox());
     const input = document.activeElement as HTMLInputElement;
-    fireEvent.change(input, { target: { value: 'بسكويت' } });
+    fireEvent.change(input, { target: { value: 'عصارية' } });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
@@ -100,7 +102,7 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(searchBox().getAttribute('aria-expanded')).toBe('false');
     const chip = document.querySelector('.sim-searchnext-applied__chip');
     expect(chip).not.toBeNull();
-    expect(chip!.textContent).toContain('بسكويت');
+    expect(chip!.textContent).toContain('عصارية');
     expect(document.querySelector('.sim-searchnext-applied__count')?.textContent).toMatch(/طلب|طلبان|\d+ طلبات/);
     // «إلغاء» بعد البحث يبقي الكلمة المعتمدة (§7)
     await press(searchBox());
@@ -115,12 +117,7 @@ describe('SearchNext والمفتاح مفتوح', () => {
   });
 
   test('التوصيل: البحث داخل صفحته — كلمة موجودة في السوق وحدها لا تجد شيئاً هنا (§0)', async () => {
-    render(
-      <SimProvider>
-        <App />
-      </SimProvider>,
-    );
-    await press(screen.getAllByRole('button', { name: 'التوصيل' })[0]!);
+    await ownerTab('التوصيل');
     await press(searchBox());
     const input = document.activeElement as HTMLInputElement;
     // «قماش ساتان» موجود في السوق وحده — لا نتيجة في التوصيل

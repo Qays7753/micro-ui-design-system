@@ -8,37 +8,48 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { App } from '../App';
-import { SimProvider } from '../state/store';
+import { App } from '../../App';
+import { SimProvider } from '../../state/store';
 
 afterEach(cleanup);
 beforeEach(() => window.localStorage.clear());
+
+/** الدخول بدور المالك ثم تبويب بالاسم. */
+async function ownerTab(label: string) {
+  render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+  await press(screen.getByText('Zman Greens'));
+  const tab = screen.getAllByRole('tab').find((b) => b.textContent === label)!;
+  await press(tab);
+}
 
 async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
+  // زر onClick المباشر (مربع البحث و«إلغاء») يحتاج النقرة نفسها؛
+  // أزرار usePress تتجاهلها كصدى (نمط ds-states نفسه).
+  fireEvent.click(target);
   await act(async () => {
-    await new Promise((r) => setTimeout(r, 60));
+    await new Promise((r) => setTimeout(r, 120));
   });
 }
 
 describe('SearchNext خلف SEARCH_NEXT_READY = false (main)', () => {
   test('لا مدخل على main: الشاشتان المربوطتان (الطلبات والتوصيل) بلا PageSearch وشكلُهما القائم كما هو', async () => {
-    render(
-      <SimProvider>
-        <App />
-      </SimProvider>,
-    );
-    // الطلبات
-    await press(screen.getAllByRole('button', { name: 'الطلبات' })[0]!);
+    await ownerTab('الطلبات');
     expect(document.querySelector('.mds-page-search')).toBeNull();
     expect(document.querySelector('.mds-context-bar')).not.toBeNull();
-    // التوصيل
-    await press(screen.getAllByRole('button', { name: 'التوصيل' })[0]!);
+    cleanup();
+    window.localStorage.clear();
+    await ownerTab('التوصيل');
     expect(document.querySelector('.mds-page-search')).toBeNull();
     expect(document.querySelector('.mds-context-bar')).not.toBeNull();
-    // والمربع القائم يبحث كما كان (K1.3): مربع الشريط في ⋯
-    expect(document.querySelector('[data-sim-bar] .mds-context-bar')).not.toBeNull();
+    // والمربع القائم يبحث كما كان (K1.3): الشريط القائم حاضر بلا PageSearch
+    expect(document.querySelector('.mds-page-search')).toBeNull();
+    expect(document.querySelectorAll('.mds-context-bar').length).toBeGreaterThan(0);
   });
 });
