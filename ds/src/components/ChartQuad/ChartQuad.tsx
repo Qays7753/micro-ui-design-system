@@ -74,8 +74,10 @@ export function ChartQuad({
   const words = { hidden, hiddenLabel, missingLabel };
 
   /* أرقام مشروعك (أمر المنسق 27/12): القائمة حين لا يتسع الرقم —
-   * بيانات جديدة تعيد القياس من الشبكة (قد تعود القائمة شبكة). */
+   * بيانات جديدة تعيد القياس من الشبكة (قد تعود القائمة شبكة):
+   * كل تغيير بيانات يطفئ القائمة ويرفع عهد القياس فيعاد. */
   const [list, setList] = useState(false);
+  const [epoch, setEpoch] = useState(0);
   const listKey = items.map((i) => `${i.id}:${i.text ?? ''}:${i.value ?? ''}`).join('|');
   const firstListKey = useRef(true);
   useLayoutEffect(() => {
@@ -83,15 +85,13 @@ export function ChartQuad({
       firstListKey.current = false;
     } else {
       setList(false);
+      setEpoch((e) => e + 1);
     }
   }, [listKey]);
-  const listRef2 = useRef(list);
-  listRef2.current = list;
   useLayoutEffect(() => {
     const ul = listRef.current;
-    if (!ul) return undefined;
+    if (!ul || list) return undefined;
     const measure = () => {
-      if (listRef2.current) return;
       let cramped = false;
       ul.querySelectorAll<HTMLElement>('.mds-chart-quad-cell').forEach((li) => {
         const zone = li.querySelector<HTMLElement>('.mds-chart-quad-text');
@@ -134,13 +134,28 @@ export function ChartQuad({
       if (cramped) setList(true);
     };
     measure();
+    // خط الشبكة قد يصل بعد الرسم (شبكة بطيئة): أعد القياس حين يجهز —
+    // عرض الرقم يتغير مع الخط فتتغير حصته وحدّ عموده.
+    let alive = true;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (alive) measure();
+      }).catch(() => undefined);
+    }
     if (typeof ResizeObserver === 'function') {
       const ro = new ResizeObserver(measure);
       ro.observe(ul);
-      return () => ro.disconnect();
+      return () => {
+        alive = false;
+        ro.disconnect();
+      };
     }
-    return undefined;
-  });
+    return () => {
+      alive = false;
+    };
+    // list في القائمة لا قياس فيها؛ وepoch يعيد القياس عند كل بيانات
+    // جديدة (صغيرة كانت أم أكبر) — الحصة تعاد من الخطوة الطبيعية.
+  }, [list, epoch]);
 
   return (
     <section
