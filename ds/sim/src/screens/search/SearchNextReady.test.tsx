@@ -104,7 +104,11 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(chip).not.toBeNull();
     expect(chip!.textContent).toContain('عصارية');
     expect(document.querySelector('.sim-searchnext-applied__count')?.textContent).toMatch(/طلب|طلبان|\d+ طلبات/);
-    // «إلغاء» بعد البحث يبقي الكلمة المعتمدة (§7)
+    // «إلغاء» بعد البحث يبقي الكلمة المعتمدة (§7) — الفتح بعد لحظة
+    // مستخدم حقيقية (الواقي في المضيف يتجاهل صدى مفتاح الإرسال نفسه)
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 260));
+    });
     await press(searchBox());
     await press(screen.getByRole('button', { name: 'إلغاء' }));
     expect(document.querySelector('.sim-searchnext-applied__chip')).not.toBeNull();
