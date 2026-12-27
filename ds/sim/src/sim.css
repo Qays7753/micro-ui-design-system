@@ -1003,10 +1003,18 @@ body {
   gap: var(--mds-space-8);
 }
 
-.sim-screen--guest {
-  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) var(--mds-layout-scroll-end-padding);
-  gap: var(--mds-layout-section-to-section);
+/* أمر المالك 28/12 (الجزء 2 — دليل السائقين للزائر): قيد ارتفاع الشاشة
+   — عقد GuestShell نفسه («الشريط فوق المحتوى دائماً والمحتوى يتمرر
+   داخله — نموذج تطبيق الهاتف») يحتاج ارتفاعاً معروفاً: بلا قيد نمت
+   القشرة مع محتواها فتمرّر النافذة الشريط وخلايا فلاتر الدليل اللاصقة
+   بعيداً عن الشاشة (قياس: مستند 1514 فوق شاشة 780، وخلايا الدليل بعد
+   التمرير عند ‎-65). الارتفاع المعروف يعيد الشريط فوق المحتوى والخلايا
+   لاصقة في حاويها الداخلي كما صممت. (المحدد بسياق .sim-app يعلو قاعدة
+   block-size:100% في GuestShell.css مكتبةً — ترتيب التحميل لا يُعتمد.) */
+.sim-app .sim-screen--guest {
+  block-size: 100dvh;
 }
+
 
 /* The PeriodSwitcher's place rides its own row. */
 .sim-period {
@@ -4021,6 +4029,23 @@ button.sim-later--tap {
 }
 .sim-searchnext-guest .sim-market-guest-search {
   display: none;
+}
+
+/* أمر المالك 28/12 (الجزء 2 — عيب قياس 2.2 الزائر): مضيف الزائر بلا
+   غلاف .sim-screen فلا قيد ارتفاع له — الشريط والمربع يسيلان مع
+   المستند فيمررهما التمرير بعيداً عن الشاشة (قياس: المربع صار عند
+   ‎-643 بعد تمرير ربع الرئيسية) فلا يبلغه الإصبع. القيد نفسه الذي
+   يحمله المالك (.sim-screen--searchnext): ارتفاع الشاشة عمود مرن
+   واحد — الشريط والمربع ثابتان فوقه والصفحة تتمرر في حاويها وحدها
+   كما في النموذج (B14: الشريط لاصق والمربع تحته لا يتحرك). */
+.sim-searchnext-guest {
+  block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.sim-searchnext-guest > .mds-page-search {
+  flex: 1 1 auto;
+  min-block-size: 0;
 }
 
 /* محتوى صفحة الزائر يفسح للمربع المغلق (النموذج t-guest: فاصل 64

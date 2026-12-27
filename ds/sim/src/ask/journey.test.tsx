@@ -115,6 +115,21 @@ async function walkToCard() {
 const savedCount = () => lastState?.movements.filter((m) => m.saved).length ?? -1;
 
 describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
+  test('وضع المبلغ مع سؤاله لا قبله (النموذج: think ثم say ثم box(amount)): أثناء تفكير السؤال مربع الكتابة نصي بزر الإيقاف، وبعد القول تفتح اللوحة وحدها', async () => {
+    renderAskScreen();
+    typeAndSend('سجّل مصروف');
+    // أثناء التفكير (قبل settle): لا وضع مبلغ ولا لوحة — مربع نصي
+    // وزر «أوقف الإجابة» كما في النموذج (box('text', {busy:true})).
+    expect(document.querySelector('.mds-ask-panel-amount-input')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'أوقف الإجابة' })).not.toBeNull();
+    await settle();
+    // بعد القول: السؤال نصاً ووضع المبلغ معه — واللوحة فُتحت وحدها
+    // (بند ما قبل النشر 2: لحظة يضع السؤالُ المربعَ في وضع المبلغ).
+    expect(screen.getByText('كم دفعت؟')).toBeTruthy();
+    expect(document.querySelector('.mds-ask-panel-amount-input')).not.toBeNull();
+    expect(document.querySelector('.mds-ask-panel-keypad')).not.toBeNull();
+  });
+
   test('بند ما قبل النشر 4: «دفعت كهرباء» و«اشتريت قماش» تُفهمان — الفعل أمر بذاته، والبند من كلامه', async () => {
     renderAskScreen();
     // «دفعت كهرباء»: بلا «سجّل» أمامه — رحلة مصروف وسؤال المبلغ أول ناقص
@@ -330,6 +345,14 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     const cards = document.querySelectorAll('[data-ds-check="ask-draft-card"]');
     expect(cards.length).toBe(1); // لا نسختان — انتقلت إلى آخر المحادثة
     expect(cards[0]!.textContent).toContain('8.000');
+    /* النموذج (o.remove()): البطاقة القديمة وحدها رحلت — وصفها
+       «راجعها قبل أن أحفظها:» باقٍ نصاً في دورته بلا بطاقته (وصف
+       الانتقال الذي يظهر بلا بطاقته)، لا جملة محذوفة مع بطاقتها. */
+    expect(screen.getByText('راجعها قبل أن أحفظها:')).toBeTruthy();
+    const turns = document.querySelectorAll('.sim-ask-turn');
+    const oldTurn = turns[turns.length - 2] as HTMLElement;
+    expect(oldTurn.querySelector('[data-ds-check="ask-draft-card"]')).toBeNull();
+    expect(oldTurn.textContent).toContain('راجعها قبل أن أحفظها:');
   });
 
   test('§5.3 «تعديل» بأدواتها: المبلغ حقل والصندوق ورقته، و«تم» يعيد الانتظار', async () => {

@@ -92,7 +92,7 @@ export function AskComputedResult({
               end side, between the hairlines. */}
           <button
             type="button"
-            className="mds-ask-computed-link mds-type-label"
+            className="mds-ask-computed-link mds-type-label-strong"
             aria-label={t('sr.howCalculated', { label })}
             onClick={() => setOpen(true)}
           >

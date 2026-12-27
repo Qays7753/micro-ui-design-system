@@ -198,8 +198,15 @@ export function MarketNextFlow({ guest = false }: { guest?: boolean }) {
   }
 }
 
-/** استعادة موضع الرئيسية (ت9) — مفتاح خاص بالجولة القادمة. */
+/** استعادة موضع الرئيسية (ت9) — مفتاح خاص بالجولة القادمة.
+ * أمر المالك 28/12 (الجزء 2 — §6 «ثم إلى الصفحة وموضعها»): في بناء
+ * البحث (SearchNextHost) حاوي تمرير الرئيسية صفحة PageSearch لا النافذة
+ * — العنصر الصريح يوجه الاستعادة إليها، وبلا بحث يغيب فالنافذة كما هي. */
 function HomeRestore({ resetOnEnter, enabled }: { resetOnEnter: boolean; enabled: boolean }) {
-  useScrollRestore('marketNext:home', { resetOnEnter, enabled });
+  useScrollRestore('marketNext:home', {
+    element: () => document.querySelector<HTMLElement>('.mds-page-search-page'),
+    resetOnEnter,
+    enabled,
+  });
   return null;
 }

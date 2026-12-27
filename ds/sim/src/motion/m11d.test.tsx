@@ -426,3 +426,154 @@ describe('المدخلات العالقة — رجوع «المحفوظة» (أ�
     a.unmount();
   });
 });
+
+describe('شاشة البحث المفتوح — أمر المالك 28/12 (الجزء 2، §3/§6)', () => {
+  /* البحث المفتوح مدخل كالأوراق: الفتح يدفع، والإغلاق من الواجهة يعود،
+   * ورجوع النظام يطويه «إلغاء ما كُتب» بدل الخروج من التطبيق. وفتح
+   * نتيجة شاشةً فوقه يبقي مدخله تحت مدخل الشاشة فرجوعها يهبط عليه
+   * ويستعيد ui/back شاشة البحث بجلستها (كلمتها ونتائجها). */
+  function SearchHarness() {
+    const dispatch = useSimDispatch();
+    const state = useSim();
+    return (
+      <>
+        <HistoryBridge />
+        <span data-testid="screen">{state.ui.screen}</span>
+        <span data-testid="open">{String(state.ui.searchOpen)}</span>
+        <span data-testid="session">{state.ui.searchReturn ? `${state.ui.searchReturn.screen}:${state.ui.searchReturn.query}` : 'none'}</span>
+        <button type="button" data-testid="search-open" onClick={() => dispatch({ type: 'ui/searchOpen' })}>
+          open
+        </button>
+        <button type="button" data-testid="search-close" onClick={() => dispatch({ type: 'ui/searchClose' })}>
+          close
+        </button>
+        <button
+          type="button"
+          data-testid="result-open"
+          onClick={() => {
+            dispatch({ type: 'ui/searchSession', screen: 'today', query: 'كراتين' });
+            dispatch({ type: 'market/openListing', id: 'l1' });
+          }}
+        >
+          result
+        </button>
+        <button
+          type="button"
+          data-testid="cats-pick"
+          onClick={() => {
+            dispatch({ type: 'ui/searchClose' });
+            dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+          }}
+        >
+          cats
+        </button>
+        <button type="button" data-testid="tab-out" onClick={() => dispatch({ type: 'ui/navigate', screen: 'orders', kind: 'tab' })}>
+          out
+        </button>
+      </>
+    );
+  }
+
+  function renderSearch() {
+    return render(
+      <SimProvider>
+        <SearchHarness />
+      </SimProvider>,
+    );
+  }
+
+  it('فتح البحث يدفع مدخلاً واحداً، وإغلاقه من الواجهة يعود به ويتجاهل الصدى', () => {
+    const a = renderSearch();
+    act(() => {
+      a.getByTestId('search-open').click();
+    });
+    expect(window.history.state?.simSearchOpen).toBe(1);
+    act(() => {
+      a.getByTestId('search-close').click();
+    });
+    expect(a.getByTestId('open').textContent).toBe('false');
+    expect(window.history.back).toHaveBeenCalledTimes(1);
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('open').textContent).toBe('false');
+    expect(window.history.back).toHaveBeenCalledTimes(1);
+    a.unmount();
+  });
+
+  it('رجوع النظام والبحث مفتوح يطويه «إلغاء ما كُتب» بلا خروج ولا back إضافي', () => {
+    const a = renderSearch();
+    act(() => {
+      a.getByTestId('search-open').click();
+    });
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('open').textContent).toBe('false');
+    expect(window.history.back).not.toHaveBeenCalled();
+    a.unmount();
+  });
+
+  it('فتح نتيجة يبقي مدخل البحث تحت مدخل الشاشة، ورجوعها يستعيد البحث المفتوح بجلسته', () => {
+    const a = renderSearch();
+    act(() => {
+      a.getByTestId('search-open').click();
+    });
+    expect(window.history.state?.simSearchOpen).toBe(1);
+    act(() => {
+      a.getByTestId('result-open').click();
+    });
+    // مدخل شاشة النتيجة فوق مدخل البحث — لا دفعة للبحث ثانية ولا رجعة.
+    expect(window.history.state?.simScreen).toBe('today');
+    expect(a.getByTestId('open').textContent).toBe('false');
+    expect(window.history.back).not.toHaveBeenCalled();
+    // رجوع النظام من الشاشة: يهبط على مدخل البحث ويستعيده بجلسته.
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('open').textContent).toBe('true');
+    expect(a.getByTestId('screen').textContent).toBe('today');
+    expect(a.getByTestId('session').textContent).toBe('today:كراتين');
+    // الرجعة الثانية تطوي البحث (ولا مسح للجلسة بعد استهلاكها في الإغلاق).
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('open').textContent).toBe('false');
+    expect(a.getByTestId('session').textContent).toBe('none');
+    a.unmount();
+  });
+
+  it('«الأقسام» من شاشة البحث تستبدل مدخله بمدخل الشاشة (لا مدخل ميت يبتلع رجعة)', () => {
+    const a = renderSearch();
+    act(() => {
+      a.getByTestId('search-open').click();
+    });
+    expect(window.history.state?.simSearchOpen).toBe(1);
+    act(() => {
+      a.getByTestId('cats-pick').click();
+    });
+    expect(window.history.state?.simScreen).toBe('today');
+    expect(window.history.state?.simSearchOpen).toBeUndefined();
+    expect(a.getByTestId('open').textContent).toBe('false');
+    a.unmount();
+  });
+
+  it('مغادرة التبويب تلغي جلسة البحث (لا تعود كلمة ميتة مع العودة)', () => {
+    const a = renderSearch();
+    act(() => {
+      a.getByTestId('search-open').click();
+    });
+    act(() => {
+      a.getByTestId('result-open').click();
+    });
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('session').textContent).toBe('today:كراتين');
+    act(() => {
+      a.getByTestId('tab-out').click();
+    });
+    expect(a.getByTestId('session').textContent).toBe('none');
+    a.unmount();
+  });
+});
