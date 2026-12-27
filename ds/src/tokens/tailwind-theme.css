@@ -91,6 +91,10 @@
   --color-color-art-signal-halo: var(--mds-color-color-art-signal-halo);
   --color-color-art-sky: var(--mds-color-color-art-sky);
   --color-color-photo-crop-scrim: var(--mds-color-color-photo-crop-scrim);
+  --color-contact-whatsapp: var(--mds-color-contact-whatsapp);
+  --color-contact-whatsapp-pressed: var(--mds-color-contact-whatsapp-pressed);
+  --color-scrim-gallery: var(--mds-color-scrim-gallery);
+  --color-gallery-dot-idle: var(--mds-color-gallery-dot-idle);
 
   --spacing-2: var(--mds-space-2);
   --spacing-4: var(--mds-space-4);

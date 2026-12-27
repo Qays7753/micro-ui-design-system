@@ -105,4 +105,17 @@ export interface ContactBarProps extends HTMLAttributes<HTMLDivElement> {
     onBeforeOpen?: () => Promise<string>;
     /** React 19 ref-as-prop on the root element. */
     ref?: Ref<HTMLDivElement>;
+    /** 13-market S14 (the kit): `channel` — each button wears ITS OWN
+     *  channel's color (اتصل = brand-anchor bg + surface text, واتساب =
+     *  the WhatsApp green bg + text-primary), NOT the primary/secondary
+     *  swap. `primaryChannel` then swaps the two buttons' PLACES alone —
+     *  «يتبدل المكان، لا اللون» — and a press fills the WhatsApp button
+     *  with its darker green. Default `links` keeps the current
+     *  primary/secondary pair exactly as it was. */
+    pair?: 'links' | 'channel';
+    /** 13-market S14: no internet — both buttons sit on
+     *  status-neutral-bg in text-secondary (the model's offline row) and
+     *  their links never open. Independent of `disabled` (the daily
+     *  limit keeps the pair's own colors). Default false. */
+    offline?: boolean;
 }

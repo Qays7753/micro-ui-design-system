@@ -47,6 +47,7 @@ export function Gallery({
   onChange,
   mode = 'inline',
   bleed = false,
+  dots = 'strip',
   overlays,
   onDismiss,
   className,
@@ -146,6 +147,7 @@ export function Gallery({
         'mds-gallery',
         single ? 'mds-gallery--single' : '',
         bleed ? 'mds-gallery--bleed' : '',
+        dots === 'overlay' ? 'mds-gallery--dots-overlay' : '',
         className,
       ]
         .filter(Boolean)

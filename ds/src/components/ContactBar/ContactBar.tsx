@@ -101,6 +101,8 @@ export function ContactBar({
   disabled = false,
   numberLine = 'top',
   onBeforeOpen,
+  pair = 'links',
+  offline = false,
   className,
   id,
   style,
@@ -162,8 +164,13 @@ export function ContactBar({
   /** ق1: on the FIRST press (no fetched value yet), call onBeforeOpen
    *  and await the number, then open the link. Later presses open
    *  immediately. The fetch's own failure never throws to the user —
-   *  the buttons return and the status line carries the sentence. */
+   *  the buttons return and the status line carries the sentence.
+   *  S14 offline: the links never open at all (the pair sits neutral). */
   const openLink = (channel: 'call' | 'whatsapp') => (e: React.MouseEvent) => {
+    if (offline) {
+      e.preventDefault();
+      return;
+    }
     if (!onBeforeOpen || fetched) return;
     e.preventDefault();
     setFetching(channel);
@@ -188,18 +195,18 @@ export function ContactBar({
     <a
       className={[
         'mds-button',
-        primaryChannel === 'call' ? 'mds-button--primary' : 'mds-button--secondary',
+        pair === 'channel' ? 'mds-contact-bar-channel-call' : primaryChannel === 'call' ? 'mds-button--primary' : 'mds-button--secondary',
         'mds-button--sm',
         'mds-contact-bar-link',
       ].join(' ')}
-      href={canCall ? `tel:${activeIntl}` : undefined}
+      href={offline || !canCall ? undefined : `tel:${activeIntl}`}
       role={canCall ? undefined : 'button'}
       onClick={
         canCall
           ? openLink('call')
           : (e) => { e.preventDefault(); setSheetOpen(true); }
       }
-      aria-disabled={disabled || busy ? 'true' : undefined}
+      aria-disabled={disabled || offline || busy ? 'true' : undefined}
       aria-busy={fetching === 'call' ? 'true' : undefined}
       aria-label={t('sr.contactCall', { name: label })}
     >
@@ -212,19 +219,19 @@ export function ContactBar({
     <a
       className={[
         'mds-button',
-        primaryChannel === 'whatsapp' ? 'mds-button--primary' : 'mds-button--secondary',
+        pair === 'channel' ? 'mds-contact-bar-channel-whatsapp' : primaryChannel === 'whatsapp' ? 'mds-button--primary' : 'mds-button--secondary',
         'mds-button--sm',
         'mds-contact-bar-link',
       ].join(' ')}
-      href={whatsAppLink(activeIntl, message)}
+      href={offline ? undefined : whatsAppLink(activeIntl, message)}
       target="_blank"
       rel="noreferrer"
       onClick={openLink('whatsapp')}
-      aria-disabled={disabled || busy ? 'true' : undefined}
+      aria-disabled={disabled || offline || busy ? 'true' : undefined}
       aria-busy={fetching === 'whatsapp' ? 'true' : undefined}
       aria-label={t('sr.contactWhatsapp', { name: label })}
     >
-      <span className="mds-contact-bar-icon" aria-hidden="true"><WhatsappIcon size={20} /></span>
+      <span className="mds-contact-bar-icon" aria-hidden="true"><WhatsappIcon size={pair === 'channel' ? 22 : 20} /></span>
       {whatsAppLabel || t('contact.whatsapp')}
     </a>
   );
@@ -239,6 +246,8 @@ export function ContactBar({
         density === 'large' ? 'mds-contact-bar--large' : '',
         channels === 'call' ? 'mds-contact-bar--call-only' : '',
         placement === 'sticky' ? 'mds-contact-bar--sticky' : '',
+        pair === 'channel' ? 'mds-contact-bar--channel' : '',
+        offline ? 'mds-contact-bar--offline' : '',
         className,
       ]
         .filter(Boolean)
