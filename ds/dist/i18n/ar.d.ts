@@ -4828,6 +4828,12 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "صغّر";
     };
+    /** البند 230 (ds-copy): نص رسم بداية الرحلة الافتراضي — يُرسم داخل
+     *  band-project.svg ويُستبدل باسم المشروع الممرَّر. */
+    readonly 'start.art.projectSeed': {
+        readonly kind: "sentence";
+        readonly text: "ورشة الياسمين";
+    };
 };
 export declare const ar: {
     'fund.lastMovement': {
@@ -11945,6 +11951,10 @@ export declare const ar: {
     'photo.crop.zoomOut': {
         readonly kind: "screen-reader";
         readonly text: "صغّر";
+    };
+    'start.art.projectSeed': {
+        readonly kind: "sentence";
+        readonly text: "ورشة الياسمين";
     };
 };
 export type ArKey = keyof typeof ar;
