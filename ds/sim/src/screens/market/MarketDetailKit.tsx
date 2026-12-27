@@ -145,8 +145,14 @@ export function MarketDetailKit() {
   }
 
   const supplier = marketSupplierById(listing.supplierId);
-  const isMine = listing.supplierId === 'aseel' && state.role === 'supplier';
+  /* «إعلانك» على كل القوائم (شرط البطاقة في الرئيسية والقسم:
+   * supplierId==='aseel' && !isGuest) يجب أن يفتح صفحة إعلانك نفسها
+   * (رصد المنسق 27/12: بطاقة موسومة «إعلانك» تفتح مورّداً آخر
+   * «مخبز الأصيل للجملة» بزريّ اتصال — المالك Zman Greens صاحب
+   * إعلانه). إعلانك: الإحصاءات وشريط تحديث سريع/عدّل بلا زرّي
+   * اتصال ولا مورّد آخر (المواصفة: عرض المورد لإعلته). */
   const isGuest = state.role === 'guest' && !state.buyer;
+  const isMine = listing.supplierId === 'aseel' && !isGuest;
   const unavailable = listing.availability === 'temporarilyUnavailable';
   const unit = unitSingular(listing.unit);
   const photos = Array.from({ length: Math.max(listing.photos, 1) }, (_, i) => ({

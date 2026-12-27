@@ -847,7 +847,10 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
   const targetId = id && id.includes(':') ? id.slice('market-more:'.length) : state.ui.openListing;
   const reported = targetId ? state.market.reported.includes(targetId) : false;
   const listing = targetId ? state.market.listings.find((l) => l.id === targetId) : undefined;
-  const mine = state.role === 'supplier' && listing?.supplierId === 'aseel';
+  /* شرط «إعلانك» نفسه في كل السوق (البطاقات والتفاصيل بعد رصد
+   * المنسق 27/12): supplierId==='aseel' لكل داخل بغير حساب الزائر —
+   * فأفعال صاحب الإعلان (أوقف/احذف) لكل صاحب إعلان، لا للمورد وحده. */
+  const mine = listing?.supplierId === 'aseel' && !(state.role === 'guest' && !state.buyer);
   const mineMeta = listing ? LISTING_STATUS_META[listing.status] : undefined;
   return (
     <Sheet label={MK.more.options} onDismiss={onDismiss}>
