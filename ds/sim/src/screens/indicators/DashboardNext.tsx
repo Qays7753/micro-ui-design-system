@@ -69,7 +69,7 @@ import { unresolvedAbsenceGap } from '../../state/review';
 import type { PeriodRange } from '../../indicators/periods';
 import { DASHBOARD_NEXT_READY } from '../../state/featureFlags';
 import { SCREEN_NAMES } from '../../texts';
-import { ContextBarShell, dinarText, moneyText } from '../parts';
+import { ContextBarShell, dinarText, moneyText, projectView } from '../parts';
 import { CATEGORY_WORDS, perUnitWord, qtyWord } from './DashboardScreen';
 import { periodTitleOf } from './IndicatorPages';
 import './dashboardNext.css';
@@ -245,9 +245,10 @@ function changePercent(current: number, prev: number): number | null {
   return null;
 }
 
-/** محور المبيعات: أول 50 مضاعفة فوق أكبر قيمة (النموذج: 176 → 200). */
+/** محور المبيعات: خطوة 50 فوق أكبر قيمة دائماً (النموذج: 176 → 200 —
+ *  رأس للرسم فوق أعلى عمود، و50 حداً أدنى). */
 function niceAxis(maxDinar: number): number {
-  return Math.max(50, Math.ceil(maxDinar / 50) * 50);
+  return Math.max(50, (Math.floor(maxDinar / 50) + 1) * 50);
 }
 
 /** ألوان حلقة «أين يذهب مالك» (q0..q4 من النموذج). */
@@ -300,8 +301,15 @@ export function DashboardNextScreen() {
   const movements = measure === 'new'
     ? state.movements.filter((m) => m.saved && m.op === 'opening')
     : state.movements;
-  const debts = measure === 'new' ? [] : state.debts;
-  const orders = measure === 'new' ? [] : state.orders;
+  const debts =
+    measure === 'new'
+      ? []
+      : measure === 'loss'
+        ? state.debts.filter((d) => d.since <= today)
+        : state.debts;
+  /* طلبات المشروع الحالي وحده (projectView — طلبات «حلويات بيت الريف»
+     في الحالة نفسها ليست طلباتك). */
+  const orders = measure === 'new' ? [] : projectView(state).orders;
   const input: FiguresInput = useMemo(
     () => ({ movements, debts, orders, funds: FUNDS, today }),
     [movements, debts, orders, today],
@@ -348,9 +356,16 @@ export function DashboardNextScreen() {
   const daysElapsed = Math.max(1, daysBetween(range.start, today) + 1);
   const dailyAvg = f.expenses > 0 ? Math.round(f.expenses / daysElapsed / 1000) : 0;
 
-  /* الطلبات داخل الفترة (موعد المخطط في نطاقها — الملغاة خارجها). */
+  /* الطلبات داخل الشهر/الأسبوع/السوة كاملة (لا إلى اليوم فقط — طلبات
+     بقية الشهر القادمة جزء من «طلباتك هذا الشهر»)، والملغاة خارجها. */
+  const orderWindow: PeriodRange =
+    period === 'week'
+      ? { start: range.start, end: isoAddDays(range.start, 6) }
+      : period === 'month'
+        ? { start: range.start, end: isoAddDays(isoAddMonths(range.start, 1), -1) }
+        : { start: `${today.slice(0, 4)}-01-01`, end: `${today.slice(0, 4)}-12-31` };
   const periodOrders = orders.filter(
-    (o) => o.status !== 'cancelled' && o.dueDate !== null && inRange(o.dueDate!, range),
+    (o) => o.status !== 'cancelled' && o.dueDate !== null && inRange(o.dueDate!, orderWindow),
   );
   const countStatus = (want: 'scheduled' | 'overdue' | 'deliveredUnpaid' | 'completed') =>
     periodOrders.filter((o) => orderStatusOf(o, today) === want).length;
@@ -440,7 +455,9 @@ export function DashboardNextScreen() {
         onPress: () => dispatch({ type: 'ui/navigate', screen: 'paymentSchedules', kind: 'forward' }),
       });
     }
-    const unpaidOrders = orders.filter((o) => o.status === 'deliveredUnpaid');
+    const unpaidOrders = orders.filter(
+      (o) => o.status === 'deliveredUnpaid' && o.dueDate !== null && o.dueDate <= today,
+    );
     const unpaidLeft = unpaidOrders.reduce((s, o) => s + Math.max(0, (o.price ?? 0) - orderPaid(o, input.movements)), 0);
     if (unpaidOrders.length > 0) {
       needs.push({
@@ -915,7 +932,7 @@ export function DashboardNextScreen() {
                       totalAgainst > 0
                         ? hidden
                           ? '•••• من •••• د'
-                          : `${dinarText(moneyText(paidAgainst))} من ${dinarText(moneyText(totalAgainst))}`
+                          : `${moneyText(paidAgainst)} من ${dinarText(moneyText(totalAgainst))}`
                         : undefined,
                     color: 'var(--mds-color-brand-logo)',
                     edgeColor: 'var(--mds-color-brand-anchor)',
@@ -929,7 +946,7 @@ export function DashboardNextScreen() {
                       totalFor > 0
                         ? hidden
                           ? '•••• من •••• د'
-                          : `${dinarText(moneyText(paidFor))} من ${dinarText(moneyText(totalFor))}`
+                          : `${moneyText(paidFor)} من ${dinarText(moneyText(totalFor))}`
                         : undefined,
                     color: 'var(--mds-color-brand-signal)',
                     edgeColor: 'var(--mds-color-brand-signal-text)',
