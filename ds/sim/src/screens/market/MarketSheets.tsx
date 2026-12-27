@@ -883,7 +883,7 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
             <ObjectRow
               leading={false}
               label={MK.report.title}
-              onPress={() => { dispatch({ type: 'ui/openSheet', id: 'market-report' }); }}
+              onPress={() => { dispatch({ type: 'ui/openSheet', id: `market-report:${targetId}` }); }}
             />
           )}
         </div>
@@ -908,10 +908,15 @@ function shareTextOf(id: string | null, listings: { title: string; id: string; p
 }
 
 /* ── M-14: البلاغ ── */
-function ReportMarketSheet({ onDismiss }: { onDismiss: () => void }) {
+function ReportMarketSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const l = state.market.listings.find((x) => x.id === state.ui.openListing);
+  /* رقم الإعلان الهدف في معرف الورقة (نمط market-more: نفسه): مدخل
+   * ‎?detail= يعرض إعلاناً غير المفتوح في مسار التنقل، فلو قرئ
+   * ‏ui.openListing لَسُجّل البلاغ على غير الظاهر. بلا معرف: عقد
+   * الشاشة القائمة كما هو (الرقم المفتوح). */
+  const targetId = id && id.includes(':') ? id.slice('market-report:'.length) : state.ui.openListing;
+  const l = state.market.listings.find((x) => x.id === targetId);
   return (
     <div className="sim-report-wrap">
       {l ? <p className="sim-market-count-line">{`${MK.details.listingNo(l.id)} · ${l.title}`}</p> : null}
@@ -921,7 +926,7 @@ function ReportMarketSheet({ onDismiss }: { onDismiss: () => void }) {
         detailsRequiredFor={MK.report.otherReason}
         onDismiss={onDismiss}
         onChange={(reasonIndex) => {
-          dispatch({ type: 'market/report', id: state.ui.openListing ?? '', reason: MK.report.reasons[reasonIndex] ?? '' });
+          dispatch({ type: 'market/report', id: targetId ?? '', reason: MK.report.reasons[reasonIndex] ?? '' });
           onDismiss();
         }}
       />
@@ -1323,7 +1328,7 @@ export function MarketSheets() {
   if (sheet === 'market-safety') return <SafetySheet onDismiss={dismiss} />;
   if (sheet === 'market-reached') return <ReachedSheet onDismiss={dismiss} />;
   if (sheet === 'market-more' || sheet.startsWith('market-more:')) return <MoreSheet id={sheet} onDismiss={dismiss} />;
-  if (sheet === 'market-report') return <ReportMarketSheet onDismiss={dismiss} />;
+  if (sheet === 'market-report' || sheet.startsWith('market-report:')) return <ReportMarketSheet id={sheet} onDismiss={dismiss} />;
   if (sheet === 'market-sort') return <SortSheet onDismiss={dismiss} />;
   if (sheet.startsWith('market-filter:')) return <MarketFilterSheet id={sheet} onDismiss={dismiss} />;
   if (sheet === 'market-all-filters') return <AllFiltersSheet onDismiss={dismiss} />;
