@@ -60,38 +60,41 @@ function writeRecentsMap(map: RecentsMap): void {
   }
 }
 
-/** مفتاح الشاشة في سجلّ الجهاز — الشاشة وحدها (البحث داخلها). */
-function recentsKey(screen: Screen): string {
-  return screen;
+/** مفتاح الشاشة في سجلّ الجهاز — الشاشة وحدها (البحث داخلها). الزائر
+ * وحده يُضاف إليه دوره (أمر المالك 28/12، الجزء 3: «الزائر لا يرى
+ * نتائج المالك»): «بحثت عنه» سجلّ مستخدم لا شاشة فحسب — كلمات المالك
+ * في سوقه لا تظهر لمن يتصفح بلا حساب، والعكس. */
+function recentsKey(screen: Screen, guest = false): string {
+  return guest ? `guest:${screen}` : screen;
 }
 
-export function loadRecentSearches(screen: Screen): string[] {
-  return readRecentsMap()[recentsKey(screen)] ?? [];
+export function loadRecentSearches(screen: Screen, guest = false): string[] {
+  return readRecentsMap()[recentsKey(screen, guest)] ?? [];
 }
 
 /** يُحفظ ما بُحث به فعلاً (K1.3): مقدَّماً، بلا تكرار، حتى الحد. */
-export function pushRecentSearch(screen: Screen, text: string): string[] {
+export function pushRecentSearch(screen: Screen, text: string, guest = false): string[] {
   const q = text.trim();
-  if (!q) return loadRecentSearches(screen);
+  if (!q) return loadRecentSearches(screen, guest);
   const map = readRecentsMap();
-  const next = [q, ...(map[recentsKey(screen)] ?? []).filter((t) => t !== q)].slice(0, RECENTS_MAX);
-  map[recentsKey(screen)] = next;
+  const next = [q, ...(map[recentsKey(screen, guest)] ?? []).filter((t) => t !== q)].slice(0, RECENTS_MAX);
+  map[recentsKey(screen, guest)] = next;
   writeRecentsMap(map);
   return next;
 }
 
-export function removeRecentSearch(screen: Screen, text: string): string[] {
+export function removeRecentSearch(screen: Screen, text: string, guest = false): string[] {
   const map = readRecentsMap();
-  const next = (map[recentsKey(screen)] ?? []).filter((t) => t !== text);
-  map[recentsKey(screen)] = next;
+  const next = (map[recentsKey(screen, guest)] ?? []).filter((t) => t !== text);
+  map[recentsKey(screen, guest)] = next;
   writeRecentsMap(map);
   return next;
 }
 
 /** «امسح الكل» (قرار المالك 62). */
-export function clearRecentSearches(screen: Screen): string[] {
+export function clearRecentSearches(screen: Screen, guest = false): string[] {
   const map = readRecentsMap();
-  delete map[recentsKey(screen)];
+  delete map[recentsKey(screen, guest)];
   writeRecentsMap(map);
   return [];
 }
@@ -286,10 +289,15 @@ function marketItems(state: SimState): BarSearchItem[] {
   // السوق كله (21.1): العنوان والمورد — المنشور وحده. S-سوق: المصدر
   // صار إعلانات السوق الحية (state.market.listings — البند 111: سجّل
   // عناصر سوقك إن تغيرت مصادرها)، والفتح شاشة التفاصيل M-09.
+  // أمر المالك 28/12 (الجزء 2 — «البحث في السوق يجد الإعلانات بأسمائها
+  // وأقسامها»): نص المطابقة يسع القسم أيضاً (اسمه واسمه القصير وفرعه)
+  // — فكلمة القسم تجد إعلاناته. السطر المعروض لا يتغير (label العنوان
+  // وحده) — القسم يوسّع حصاد المطابقة لا الرسم.
   return state.market.listings
     .filter((l) => l.status === 'published')
     .map((l) => {
       const supplier = MARKET_SUPPLIER_BY_ID[l.supplierId] ?? '';
+      const cat = marketCategoryById(l.category);
       /* النموذج B05: «من 0.450 د · عمّان» — سطر السعر نفسه الذي ترسمه
        * بطاقة السوق (cardPriceLine: أدنى درجة، و«عند التواصل») والمدينة. */
       const price = cardPriceLine(l);
@@ -303,7 +311,7 @@ function marketItems(state: SimState): BarSearchItem[] {
         .join(' · ');
       return {
         key: `listing:${l.id}`,
-        text: `${l.title} ${supplier}`,
+        text: [l.title, l.sub, cat?.name, cat?.short, supplier].filter(Boolean).join(' '),
         group: 'إعلانات',
         label: l.title,
         caption,
@@ -643,6 +651,13 @@ export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[],
       default:
         return null;
     }
+  }
+  /* أمر المالك 28/12 (الجزء 2 — السوق داخل البحث للزائر): سوق الزائر
+   * إعلاناته المنشورة نفسها (عامة) — يجدها بحثه بأسمائها وأقسامها كما
+   * المالك، ولا شيء من صفحات المالك (مالية وطلبات وتوصيل) في نتائجه:
+   * البحث داخل صفحته وحدها (§0). */
+  if (state.role === 'guest') {
+    return screen === 'market' ? marketItems(state) : null;
   }
   return null;
 }

@@ -87,6 +87,13 @@ export function HistoryBridge() {
   // (وإلا خرجت رجعة وهمية المستخدم من التطبيق على التقويم الأول).
   const prevOrdersViewRef = useRef<'list' | 'calendar'>(state.ui.ordersView);
   const pushedOrdersViewRef = useRef(false);
+  // أمر المالك 28/12 (الجزء 2 — §3/§6): شاشة البحث المفتوح مدخل أيضاً
+  // (نمط الأوراق): الفتح يدفع، والإغلاق من الواجهة يعود، ورجوع النظام
+  // يطوي البحث «إلغاء ما كُتب» بدل الخروج من التطبيق. وفتح نتيجة شاشةً
+  // فوقه يبقيه تحته فرجوع النتيجة يهبط على مدخله مباشرة: شاشة البحث
+  // كما كانت (كلمتها ونتائجها — الجلسة في ui.searchReturn).
+  const prevSearchOpenRef = useRef(state.ui.searchOpen);
+  const pushedSearchRef = useRef(false);
   // مغادرة التبويب والمدخلات العالقة (رجوع «المحفوظة»): هل مدخلات
   // السلسلة/التقويم خارج التاريخ الآن والسلسلة ما تزال عميقة في
   // المخزن؟ عند العودة بالتبويب تُدفع من جديد كلها.
@@ -107,6 +114,7 @@ export function HistoryBridge() {
         pendingPushRef.current = null;
         if (queued === '__panel__') window.history.pushState({ simPanel: 1 }, '');
         else if (queued === '__flow__') window.history.pushState({ simFlow: 1 }, '');
+        else if (queued === '__search__') window.history.pushState({ simSearchOpen: 1 }, '');
         else if (queued === '__calrestore__') window.history.pushState({ simOrdersView: 1 }, '');
         else if (queued !== null && queued.startsWith('__flowclean__:')) {
           // مغادرة التبويب حطّ: مدخلات السلسلة العالقة تُنظف الآن (go
@@ -166,6 +174,15 @@ export function HistoryBridge() {
         if (hs?.simPanel) return;
         closedByPopRef.current = 1;
         dispatch({ type: 'ui/accountPanel', open: false });
+        return;
+      }
+      /* أمر المالك 28/12 (الجزء 2 — §3): البحث المفتوح يُطوى برجوع
+         النظام «إلغاء ما كُتب» (ui/searchClose يمسح الجلسة والمعتمد
+         يبقى) — بدل الخروج من التطبيق على جذر التبويب. فوقه ورقة أو
+         إعلان مفتوح فتلك تُغلق أولاً (فروعها أعلاه). */
+      if (s.ui.searchOpen) {
+        closedByPopRef.current = 1;
+        dispatch({ type: 'ui/searchClose' });
         return;
       }
       if (s.ui.prevScreen !== null) {
@@ -338,7 +355,22 @@ export function HistoryBridge() {
     }
     if (prev === fwd) return;
     if (fwd !== null && state.ui.navKind === 'forward') {
-      if (prevPanelRef.current) {
+      /* أمر المالك 28/12 (الجزء 2 — §6): انتقال أمامي من داخل البحث
+       * المفتوح (فتح نتيجة، أو «الأقسام» من شاشة البحث): فتح النتيجة
+       * يبقي مدخل البحث تحت مدخل الشاشة عمداً — رجوعها يهبط عليه فتعود
+       * شاشة البحث بجلستها. وكل انتقال آخر يغلق البحث (صفحة الأقسام لا
+       * جلسة لها) يستبدل مدخله بمدخل الشاشة فلا يبقى مدخل ميت تحته
+       * تبتلع رجعة المستخدم (نمط استبدال اللوحة نفسه). */
+      const hs = window.history.state as { simSearchOpen?: number } | null;
+      const fromOpenSearch = prevSearchOpenRef.current && !state.ui.searchOpen && hs?.simSearchOpen === 1;
+      const resultSession =
+        state.ui.searchReturn !== null && state.ui.navStack.length > 0
+          ? state.ui.searchReturn.screen === state.ui.navStack[state.ui.navStack.length - 1]
+          : false;
+      if (fromOpenSearch && !resultSession) {
+        window.history.replaceState({ simScreen: fwd }, '');
+        pushedSearchRef.current = false;
+      } else if (prevPanelRef.current) {
         // اللوحة تُغلق بهذه اللحظة (ح06): مدخلها يصير مدخل الشاشة، فلا
         // دفعة فوقه ولا رجوعًا يبقى معلقًا في التاريخ.
         window.history.replaceState({ simScreen: fwd }, '');
@@ -498,6 +530,51 @@ export function HistoryBridge() {
     ignorePopRef.current += 1;
     window.history.back();
   }, [state.ui.ordersView, state.ui.screen, state.ui.navKind]);
+
+  // أمر المالك 28/12 (الجزء 2 — §3/§6): شاشة البحث المفتوح — نمط الأوراق
+  // نفسه. الفتح (false→true) يدفع مدخلاً واحداً ما لم يكن الرجوع هبط على
+  // مدخله أصلاً (استعادة الجلسة بعد نتيجة: التاريخ على مدخل البحث نفسه
+  // فلا ثاني فوقه). والإغلاق من الواجهة («إلغاء» أو «بحث» — بلا شيء فوقه:
+  // لا ورقة ولا إعلان ولا شاشة) يعود به. الإغلاق بفتح نتيجة (الانتقال
+  // الأمامي فوقه) يبقي المدخل في مكانه تحت مدخل النتيجة — فرجوع النتيجة
+  // يهبط عليه وتستعيده ui/back مفتوحاً بجلسته (لا دفعة ثانية هنا).
+  useEffect(() => {
+    const open = state.ui.searchOpen;
+    const prev = prevSearchOpenRef.current;
+    prevSearchOpenRef.current = open;
+    if (prev === open) return;
+    if (open) {
+      const hs = window.history.state as { simSearchOpen?: number } | null;
+      if (hs?.simSearchOpen) {
+        // استعادة الجلسة (ui/back): المدخل موجود تحت أقدامنا.
+        pushedSearchRef.current = true;
+        return;
+      }
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = '__search__';
+      } else {
+        window.history.pushState({ simSearchOpen: 1 }, '');
+        pushedSearchRef.current = true;
+      }
+      return;
+    }
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
+      return;
+    }
+    if (!pushedSearchRef.current) return;
+    /* الإغلاق بفتح نتيجة: مدخل الشاشة/الإعلان صار قمة التاريخ (أثر
+       الشاشات useLayoutEffect يسبق هذا الأثر) فالمدخل تحته يبقى
+       عمداً — رجوع النتيجة يهبط عليه. غير ذلك (إلغاء/بحث من الواجهة
+       أو مغادرة التبويب) القمة مدخله فيعود به. */
+    const hs = window.history.state as
+      | { simSearchOpen?: number; simScreen?: string; simListing?: string }
+      | null;
+    if (hs && (hs.simScreen !== undefined || hs.simListing !== undefined)) return;
+    pushedSearchRef.current = false;
+    ignorePopRef.current += 1;
+    window.history.back();
+  }, [state.ui.searchOpen, state.ui.screen, state.ui.prevScreen, state.ui.openListing]);
 
   return null;
 }

@@ -243,7 +243,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return {
         ...state,
         role: action.role,
-        ui: { ...state.ui, search: '', sheet: null, sheetStack: [], openListing: null },
+        // أمر المالك 28/12 (الجزء 2): الجلسة للشاشة في دورها — تبديل الدور
+        // يلغيها (لا يرث الزائر كلمة المالك ولا العكس).
+        ui: { ...state.ui, search: '', searchReturn: null, sheet: null, sheetStack: [], openListing: null },
       };
     case 'role/exit':
       // «غيّر الدور» (§5.7 item 5): the role screen opens, the data STAYS.
@@ -1514,9 +1516,15 @@ export function reducer(state: SimState, action: SimAction): SimState {
             navStack: [],
             ...seenLog,
             search: '',
+            // فقاعة المنسق (27/12): البطاقة («اسأل مايكرو عن مشروعك»)
+            // تختفي عند الانتقال — لا تعود مع الرجوع إلى التبويب.
+            tipOpen: false,
             // قرار 21 (سوق v1): المربع الموسّع يُطوى مع كل انتقال،
             // وآخر شاشة تصفح سوق تُحدَّث إن كانت الوجهة سوقاً.
             searchOpen: false,
+            // أمر المالك 28/12 (الجزء 2): مغادرة التبويب تُلغي جلسة رجوع
+            // البحث — «تبقى حتى المسح، أو الخروج من التبويب» (§7).
+            searchReturn: null,
             ...(MARKET_BROWSE_SCREENS.includes(action.screen) ? { lastMarketScreen: action.screen } : {}),
             sheet: null,
             sheetStack: [],
@@ -1535,6 +1543,11 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack: [...state.ui.navStack, from],
           ...seenLog,
           search: '',
+          // فقاعة المنسق (27/12): البطاقة («اسأل مايكرو عن مشروعك»)
+          // تختفي عند الانتقال — لا تتبع الشاشة الفرعية ولا تعود
+          // مع الرجوع إلى التبويب (المكوّن عند الأول لا يُرسم في
+          // الشاشات الفرعية أصلاً — هذا يطفئ حالتها فلا تعود).
+          tipOpen: false,
           // قرار 21 (سوق v1): طيّ البحث الموسّع وتحديث آخر شاشة تصفح سوق.
           searchOpen: false,
           ...(MARKET_BROWSE_SCREENS.includes(action.screen) ? { lastMarketScreen: action.screen } : {}),
@@ -1561,6 +1574,15 @@ export function reducer(state: SimState, action: SimAction): SimState {
       }
       const navStack = state.ui.navStack.slice(0, -1);
       const prevScreen = navStack.length ? navStack[navStack.length - 1] : null;
+      /* أمر المالك 28/12 (الجزء 2 — §6: «نتيجة ← شاشتها ← رجوع: شاشة
+       * البحث كما كانت، بكلمتها ونتائجها»): الرجعة هابطٌ على الشاشة
+       * صاحبة البحث وفي المخزن جلسته — يفتح البحث (المضيف يبني مسودته
+       * من كلمة الجلسة بلا تركيز فلا لوحة مفاتيح). الجلسة تبقى بعدها
+       * للمضيف عند تركيبه الأول ثم يستهلكها إغلاق البحث. */
+      const backSearch =
+        state.ui.searchReturn && state.ui.searchReturn.screen === state.ui.prevScreen
+          ? { searchOpen: true }
+          : {};
       return {
         ...state,
         ui: {
@@ -1571,9 +1593,13 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack,
           // S3 (K1.3): مغادرة الشاشة تمسح البحث المعتمد.
           search: '',
+          // فقاعة المنسق (27/12): البطاقة تختفي عند الانتقال — رجوع
+          // النظام بلا ضغطة يطفئها كالضغطة (تفتح في التبويب وحده).
+          tipOpen: false,
           // قرار 21 (سوق v1): الرجوع يطوي البحث الموسّع ويحدّث آخر
           // شاشة تصفح سوق إن كانت الوجهة سوقاً.
           searchOpen: false,
+          ...backSearch,
           ...(MARKET_BROWSE_SCREENS.includes(state.ui.prevScreen) ? { lastMarketScreen: state.ui.prevScreen } : {}),
           // البند 166: الرجوع مخرج إلى شاشة — السلسلة تُفرّغ كلها.
           sheet: null,
@@ -1598,7 +1624,18 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // يخفي طوال البحث (K1.3).
       return state.ui.searchOpen ? state : { ...state, ui: { ...state.ui, searchOpen: true } };
     case 'ui/searchClose':
-      return state.ui.searchOpen ? { ...state, ui: { ...state.ui, searchOpen: false } } : state;
+      // أمر المالك 28/12 (الجزء 2 — §3 «إلغاء ما كُتب»): الإغلاق يُلغي
+      // جلسة رجوع البحث معها — رجوع الهاتف بعد الإغلاق لا يعيد شاشة
+      // بحثاً ماتت. الكلمة المعتمدة (search) لا تمس (§7: «إلغاء» يبقيها).
+      return state.ui.searchOpen || state.ui.searchReturn
+        ? { ...state, ui: { ...state.ui, searchOpen: false, searchReturn: null } }
+        : state;
+    case 'ui/searchSession':
+      // أمر المالك 28/12 (الجزء 2 — §6): فتح نتيجة يذكر جلسة الرجوع —
+      // الشاشة صاحبة البحث والكلمة المكتوبة. ui/back حين يهبط على
+      // شاشتها يفتح البحث بها (المضيف يبني مسودته منها — لا تركيز ولا
+      // لوحة مفاتيح).
+      return { ...state, ui: { ...state.ui, searchReturn: { screen: action.screen, query: action.query } } };
     case 'ui/askPrefill':
       return { ...state, ui: { ...state.ui, askPrefill: action.question } };
     case 'settings/apply':
