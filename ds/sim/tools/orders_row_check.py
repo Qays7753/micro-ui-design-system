@@ -204,6 +204,52 @@ def open_delivery(p):
     p.wait_for_timeout(2000)
 
 
+# ── التمرير إلى آخر القائمة في الحالتين (المفتاح مفتوح ومغلق): أياً كان
+# الممرِّر (صفحة البحث أو نافذة الصفحة)، صف الأدوات ظاهر فعلاً عند
+# القمة والمنتصف والآخر — كل زر تُصاب لمسته بelementsFromPoint. ────────
+SCROLL_TOOLS_JS = """(target) => {
+  const sc = document.querySelector('.mds-page-search-page'); // null = النافذة (المفتاح مطفأ)
+  const maxScroll = sc
+    ? sc.scrollHeight - sc.clientHeight
+    : document.documentElement.scrollHeight - window.innerHeight;
+  const y = Math.max(0, Math.min(target, maxScroll));
+  if (sc) sc.scrollTop = y; else window.scrollTo(0, y);
+  const tools = document.querySelector('.sim-ordcal-tools');
+  if (!tools) return { err: 'لا شريط أدوات' };
+  const btns = [...tools.querySelectorAll('button')].map((b) => {
+    const bb = b.getBoundingClientRect();
+    if (bb.width <= 0) return { label: '', w: 0, h: 0, hit: false };
+    const cx = bb.left + bb.width / 2;
+    const cy = Math.min(Math.max(bb.top + bb.height / 2, 2), (window.innerHeight || 780) - 2);
+    const stack = document.elementsFromPoint(cx, cy);
+    return { label: (b.getAttribute('aria-label') || (b.textContent || '').trim()).slice(0, 30),
+             w: Math.round(bb.width), h: Math.round(bb.height),
+             hit: stack.slice(0, 5).some((e) => e === b || b.contains(e)) };
+  });
+  const inSc = !!sc;
+  const scrolled = inSc ? sc.scrollTop : (window.scrollY || document.documentElement.scrollTop);
+  return { inSc, y, scrolled, toolsH: Math.round(tools.getBoundingClientRect().height), btns };
+}"""
+
+
+def scroll_tools_check(p, tag, where, target):
+    """الشريط عند موضع تمرير ما — يعمل في الحالتين (بحث أو نافذة)."""
+    res = p.evaluate(SCROLL_TOOLS_JS, target)
+    if not res or "err" in res:
+        check(f"{tag} تمرير {where}: شريط الأدوات موجود", False, (res or {}).get("err", "لا نتيجة"))
+        return
+    p.wait_for_timeout(140)
+    # التمرير وصل موضعَه (قريباً — القائمة قد تنمو بالتقييد)
+    arrived = abs(res["scrolled"] - res["y"]) <= 2 or res["scrolled"] > 0 or res["y"] == 0
+    check(f"{tag} تمرير {where} ({'بحث' if res['inSc'] else 'نافذة'} y={res['scrolled']}): الشريط سطر واحد 56",
+          res["toolsH"] == 56, f"h={res['toolsH']}")
+    for b in res["btns"]:
+        check(f"{tag} تمرير {where}: زر «{b['label']}» ظاهر فعلاً (elementsFromPoint)",
+              b["hit"] and b["h"] >= 44, f"hit={b['hit']} {b['w']}×{b['h']}")
+    if not arrived:
+        check(f"{tag} تمرير {where}: وصل الموضع", False, f"y={res['scrolled']} والمطلوب {res['y']}")
+
+
 # ── الجزء 2 (أمر المالك 27/12 — القائمة مع البحث): داخل صفحة البحث
 # (SearchNextHost خلف SEARCH_NEXT_READY) شريط أدوات القائمة ظاهر فعلاً
 # لا موجوداً في الصفحة فحسب — كل زر تُصاب مركزَ لمسته بelementsFromPoint،
@@ -353,7 +399,9 @@ def main():
                         check(f"{tag}: صفوف القائمة موجودة", False, "لا صفوف")
                     # ── الجزء 2 (أمر المالك 27/12): الشريط داخل صفحة
                     # البحث — القمة فالمنتصف فآخر القائمة (المفتاح مفتوح)،
-                    # ويتخطى نفسه على main حيث لا صفحة بحث ──
+                    # ويتخطى نفسه على main حيث لا صفحة بحث. هناك (المفتاح
+                    # مغلق) التمرير في نافذة الصفحة — الحالة الثانية
+                    # بالأمر: آخر القائمة في الحالتين. ──
                     rtop = search_tools_check(p, tag, "القمة")
                     if rtop is not None:
                         mid = (rtop.get("scrollH") or 0) // 2
@@ -362,6 +410,12 @@ def main():
                         p.evaluate(
                             "() => { const s = document.querySelector('.mds-page-search-page');"
                             " if (s) s.scrollTop = 0; }")
+                        p.wait_for_timeout(250)
+                    else:
+                        scroll_tools_check(p, tag, "القمة", 0)
+                        scroll_tools_check(p, tag, "المنتصف", 20000)
+                        scroll_tools_check(p, tag, "آخر القائمة", 999999)
+                        p.evaluate("() => window.scrollTo(0, 0)")
                         p.wait_for_timeout(250)
                 # ── البناء: التقويم (صفوف اليوم المختار) ──
                 ok_cal = open_orders(p, "calendar")
