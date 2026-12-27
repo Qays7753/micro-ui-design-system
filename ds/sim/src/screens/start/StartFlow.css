@@ -896,9 +896,14 @@
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   font-weight: 500;
-  color: var(--mds-color-text-secondary);
-  background: none;
-  border: none;
+  color: var(--mds-color-text-primary);
+  /* الجزء 4 (قرار المالك): شارة ملموسة فوق كل رسوم الدخول —
+     سطح وحدّ من الرموز، فلا يخفت النص على الرسم المرجاني
+     وتباينه في كل الشاشات الـ16 أعلى 4.5 (النص الأساسي على
+     السطح الأبيض)، ولا يأخذ أي مساحة من التصميم (absolute). */
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  border-radius: var(--mds-radius-full);
   padding: 0;
   cursor: pointer;
   /* J07: فوق شريطها العلوي. J11/J12: فوق المعتم واللوحة والورقة. */
