@@ -311,6 +311,64 @@ def run_mode_page(browser):
     check('6-hidden-amounts', morn is not None and morn['digits'] is False,
           f'«رسالة الصباح» بلا رقم مالي: {morn}')
 
+    # ── 7. جولة عيوب الإشعارات 27/12 (أمر المالك الجزء 1) ─────────
+    # المبلغ والكسور والبقايا القديمة — على حالة نظيفة والمبالغ ظاهرة.
+    page.evaluate("() => window.localStorage.clear()")
+    page.reload(wait_until='networkidle')
+    page.wait_for_selector('[data-sim-role-screen]', timeout=10000)
+    page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
+    page.wait_for_selector('.mds-context-bar', timeout=8000)
+    page.wait_for_timeout(900)
+    open_page(page)
+    money = page.evaluate("""() => {
+      const btn = [...document.querySelectorAll('.mds-notifications-page button')]
+        .find((b) => (b.textContent ?? '').replace(/\\s|\\u00a0/g, '').includes('وافقبـ'));
+      if (!btn) return null;
+      const fraction = btn.querySelector('.mds-money-fraction');
+      const unit = btn.querySelector('.mds-money-unit');
+      const btnColor = getComputedStyle(btn).color;
+      return {
+        text: (btn.textContent ?? '').replace(/\\u00a0/g, ' '),
+        fractionColor: fraction ? getComputedStyle(fraction).color : null,
+        unitColor: unit ? getComputedStyle(unit).color : null,
+        btnColor,
+        fractionSame: fraction ? getComputedStyle(fraction).color === btnColor : null,
+        unitSame: unit ? getComputedStyle(unit).color === btnColor : null,
+      };
+    }""")
+    if money is None:
+        check('7-defects-amount', False, 'زر «وافق بـ» غير موجود')
+    else:
+        # (أ) المبلغ: بيانات العرض 3000 فلس = «3.000 د» (لا «3,000.000 د»
+        #     ولا «3000 دينار» مقروءة — الفلوس ليست دنانير). الرسم يبني
+        #     الأجزاء عقداً متجاورة (فجوة الوحدة من CSS لا حرف مسافة)،
+        #     فالمقارنة على النص بعد نزع الفراغات كله.
+        flat = ''.join(money['text'].split())
+        check('7-defects-amount',
+              '3.000د' in flat and '3,000.000' not in flat
+              and '3دينار' in flat and '3000دينار' not in flat,
+              f'المعروض «{money["text"].strip()}»')
+        # (ب) الكسور والوحدة على الزر الداكن بلون نص الزر كله (لا رمادية).
+        check('7-defects-fraction-color',
+              money['fractionSame'] and money['unitSame'],
+              f'الزر {money["btnColor"]} / الكسر {money["fractionColor"]}'
+              f' / الوحدة {money["unitColor"]}')
+    # (ج) بقايا المشروع القديم زالت: لا قماش ولا كوز في صفحة المالك،
+    #     وسياقا ت3 من وصفها نفسه والبلاغ على إعلانه ببياناته.
+    legacy = page.evaluate("""() => {
+      const page = document.querySelector('.mds-notifications-page');
+      const text = page ? (page.textContent ?? '') : '';
+      return {
+        fabric: text.includes('قماش') || text.includes('كوز'),
+        candles: text.includes('طقم شموع معطرة — 3 عطور · طبربور إلى الزرقاء، حي معصوم'),
+        reported: text.includes('طحين أبيض فاخر 50 كغ'),
+      };
+    }""")
+    check('7-defects-legacy',
+          (not legacy['fabric']) and legacy['candles'] and legacy['reported'],
+          f'لا قماش/كوز={not legacy["fabric"]}، سياق ت3 من وصفها={legacy["candles"]}'
+          f'، سياق البلاغ من بيانات ع1={legacy["reported"]}')
+
     ctx.close()
 
 
