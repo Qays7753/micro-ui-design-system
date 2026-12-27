@@ -18,6 +18,7 @@ import type { FilterChipsProps } from '@micro/ds';
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { useScrollRestore } from '../../motion/scrollRestore';
+import { useScreenPinned } from '../../motion/screenPresence';
 import { MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { MK, applyMarketFilters, countedListings, marketCardProps } from './marketParts';
 import { marketCategoryById } from '../../data/marketCategories';
@@ -274,14 +275,18 @@ export function MarketNextSectionBody({
 
   /* ت9: كل شاشة بمفتاحها — الدخول الأمامي يبدأ من الأعلى كما بقية
    * الشاشات الفرعية (resetOnEnter عند forward)، والرجوع يعيد موضع
-   * الشاشة نفسها المحفوظ. */
+   * الشاشة نفسها المحفوظ. نسخة الطبقة الخارجة المثبّتة لا تلمس الذاكرة
+   * (enabled=false): إعادة تركيبها في نافذة الخروج كانت تصفّر موضع
+   * الشاشة الحية فيضيع رجوع المستخدم إلى موضعه (عيب رصد المنسق —
+   * التمرير 200 صار 0). */
+  const pinned = useScreenPinned();
   const restoreKey =
     view.name === 'section'
       ? `marketNext:section:${view.categoryId}`
       : view.name === 'results'
         ? 'marketNext:results'
         : 'marketNext:filters';
-  useScrollRestore(restoreKey, { resetOnEnter: enteredForward });
+  useScrollRestore(restoreKey, { resetOnEnter: enteredForward, enabled: !pinned });
 
   const count = useMemo(() => applyMarketFilters(listings, filters, myArea).length, [listings, filters, myArea]);
 

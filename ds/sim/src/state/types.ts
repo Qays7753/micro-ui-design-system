@@ -811,12 +811,6 @@ export type SimAction =
      والمحرر (S-05/S-06)، والتواصل (M-09/M-13/M-15)، والبلاغ (M-14). ── */
   | { type: 'market/openHome' }
   | { type: 'market/pressTab' } // قرار 21 (سوق v1): ضغط تبويب السوق — سلوكه كامل هنا
-  /* ── السوق 2.0 (MICRO-MARKET-2.0): تنقّل جولة السوق القادمة في
-     المخفّض — ضغط التبويب يقرأ السلسلة ويعيدها إلى الرئيسية من أي
-     عمق (قرار 21 مع الجولة القادمة؛ العيبة رصدها المنسق 26/12). ── */
-  | { type: 'market/nextNavigate'; view: MarketNextView } // دخول أمامي: يثبّت القسم إن كان قسماً
-  | { type: 'market/nextBack' } // سهم الرأس: خطوة إلى الوراء ويستعيد موضع الشاشة (ت9)
-  | { type: 'market/nextReset' } // التبويب داخل الجولة: الرئيسية وتصفير تام للفلاتر
   /* ── أدواتي-1 «التكلفة والسعر» (MICRO-TOOLS-1.0 §5): المسودة
      الجارية والمحفوظات والخروج — الشاشة تقرأ ولا تحسب (الحساب
      في tools/pricing.ts دوال نقية). ── */
@@ -866,7 +860,8 @@ export type SimAction =
   | { type: 'market/report'; id: string; reason: string; details?: string }
   | { type: 'market/reached'; id: string; yes: boolean; reason?: string }
   | { type: 'market/contact'; id: string; at?: number }
-  | { type: 'market/reachedAsk'; id: string };
+  | { type: 'market/reachedAsk'; id: string }
+  | { type: 'market/nextFlow'; views: NextFlowView[]; forward: boolean };
 
 /* ── S-سوق (مواصفة السوق): شريحة الحالة ── */
 
@@ -944,26 +939,6 @@ export interface ListingDraft {
   hoursTo: string | null;
 }
 
-/** عرض من جولة السوق القادمة (خلف MARKET_NEXT_READY في
- * featureFlags.ts): الرئيسية أصل السلسلة دائماً، و«كل الأقسام» والقسم
- * والنتائج و«كل الفلاتر» تدخل أماماً وترجع بسهم الرأس. السلسلة في
- * المخفض لا حالة محلية كي يقرأها ضغط تبويب «السوق» (قرار 21: من أي
- * عمق يعيد إلى الرئيسية). */
-export type MarketNextView =
-  | { name: 'home' }
-  | { name: 'allSections' }
-  | { name: 'section'; categoryId: string }
-  | { name: 'results'; scope: 'latest' | 'search' }
-  | { name: 'filters'; from: 'section' | 'results' };
-
-/** سلسلة جولة السوق القادمة — آخر views هو المعروض، وforward يميّز
- * الدخول الأمامي (يبدأ التمرير من الأعلى) من الرجوع (يستعيد موضعه
- * المحفوظ — ت9). */
-export interface MarketNextStack {
-  views: MarketNextView[];
-  forward: boolean;
-}
-
 /** شريحة السوق. */
 export interface MarketState {
   /** الإعلانات الحية — نسخة عميقة من MARKET_LISTINGS تطبّق عليها أفعال
@@ -1006,7 +981,26 @@ export interface MarketState {
   reachedAsked: string[];
   /** M-15: إعلان السؤال المفتوح (عنوانه في الورقة). */
   reachedFor: string | null;
-  /** جولة السوق القادمة (S01..S15 خلف MARKET_NEXT_READY) — الرئيسية
-   *  أصل سلسلتها، وسلسلتها هنا كي يصح عودة التبويب منها (قرار 21). */
-  next: MarketNextStack;
+  /** سلسلة جولة السوق 2.0 (الرئيسية أصلها) — في المخزن لا في حاوية
+   *  الجولة: فتح تفاصيل الإعلان شاشة ui حقيقية يفكك الحاوية، فلو
+   *  بقيت السلسلة فيها لضاع الرجوع إلى القسم/النتائج نفسه بموضعه
+   *  (عيب رصد المنسق: التمرير 200 صار 0). المخزن يبقيها عبر
+   *  الجولة، وكل شاشة تعيد موضعها بمفتاحها (ت9). */
+  nextFlow: { views: NextFlowView[]; forward: boolean };
+  /** السوق 2.0 (خلف MARKET_NEXT_READY — عيب المالك في SIM-PENDING):
+   *  عدّاد ضغطات تبويب «السوق» أثناء الجولة نفسها: سلسلة الجولة في
+   *  المخزن فالتبويب خارجها لا يصل إليها — كل ضغطة والشاشة 'market'
+   *  تزيده فهي مفتاح تركيب الحاوية فتركب من جديد وتقرأ سلسلتها
+   *  المصفّرة إلى الرئيسية (تصفير تام كما قرار 21، وتمرير من الأعلى
+   *  كما التبويب النشط ر-17). لا يُستعمل ما دام المفتاح مطفأاً. */
+  nextHomePress: number;
 }
+
+/** شاشات جولة السوق 2.0 المدرجة (النسخة المخزنة من MarketNextView —
+ *  عقد واحد في types.ts يستورده الحاوية ويصدّره للتوافق). */
+export type NextFlowView =
+  | { name: 'home' }
+  | { name: 'allSections' }
+  | { name: 'section'; categoryId: string }
+  | { name: 'results'; scope: 'latest' | 'search' }
+  | { name: 'filters'; from: 'section' | 'results' };

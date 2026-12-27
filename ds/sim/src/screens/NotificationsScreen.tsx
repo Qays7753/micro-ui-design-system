@@ -24,7 +24,7 @@ import { useState } from 'react';
 import { AskButton, Button, NotificationsPage, Surface, Toast } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { useScrollRestore } from '../motion/scrollRestore';
-import { simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { askVoiceLongPress } from '../ask/voice';
 import type { NotificationData } from '@micro/ds';
 import type { SimNotification } from '../data';
@@ -78,7 +78,11 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         due: quote && d1.status === 'quoteArrived' ? 'ينتهي بعد ساعتين' : undefined,
         actions: quote && d1.status === 'quoteArrived'
           ? [
-              { id: 'accept', text: ['وافق بـ ', { amount: quote.amount }], tone: 'main' as const },
+              /* المبلغ من بيانات التوصيل بالفلس (جولة عيوب الإشعارات 27/12):
+                 quote.amount فلس صحيح ككل بيانات المحاكاة، وعقدة المال
+                 تأخذ دنانير — فلو مرّرنا الفلوس كما هي لظهرت «3,000.000 د»
+                 بدل «3.000 د». moneyText هو الجسر: فلس ← رقم المكتبة. */
+              { id: 'accept', text: ['وافق بـ ', { amount: moneyText(quote.amount) }], tone: 'main' as const },
               { id: 'open', text: ['ارفض'], tone: 'quiet' as const },
             ]
           : undefined,
@@ -103,7 +107,9 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         media: { kind: 'photo', src: PHOTOS.omar },
         stamp: 'truck',
         text: ['بدأ ', { name: 'عمر الزعبي' }, ' التوصيل'],
-        context: 'كوز قماش · طبربور إلى الزرقاء، حي معصوم',
+        /* المنتج أولاً ثم المكان (§4): من وصف ت3 نفسها لا نص ثابت — عيب
+           بقايا المشروع القديم: كان «كوز قماش» وسط بيانات Zman Greens. */
+        context: d3 ? `${d3.description} · ${d3.from} إلى ${d3.to}` : 'طبربور إلى الزرقاء، حي معصوم',
         time: n.time,
         unread: !n.read,
       };
@@ -123,7 +129,9 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         id: `${n.key}:${n.object}`,
         media: { kind: 'icon', icon: 'flag' },
         text: ['ردّت ', { name: 'الإدارة' }, ' على بلاغك'],
-        context: 'قماش ساتان أبيض — لفّة 25 م',
+        /* السياق عنوان الإعلان المُبلّغ عنه من بياناته لا نص ثابت — عيب
+           بقايا المشروع القديم: كان قماش المورّد وسط عالم المالك. */
+        context: state.listings.find((l) => l.id === n.object)?.title ?? 'الإعلان الذي بلّغت عنه',
         time: n.time,
         unread: !n.read,
       };
@@ -144,7 +152,7 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         media: { kind: 'photo', src: PHOTOS.omar },
         stamp: 'clock',
         text: ['أرفق إثبات التسليم قبل انتهاء المهلة'],
-        context: d3 ? 'كوز قماش · طبربور إلى الزرقاء، حي معصوم' : undefined,
+        context: d3 ? `${d3.description} · ${d3.from} إلى ${d3.to}` : undefined,
         time: n.time,
         unread: !n.read,
       };

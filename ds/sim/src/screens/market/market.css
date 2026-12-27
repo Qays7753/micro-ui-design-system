@@ -610,8 +610,8 @@
 /* 1.2-2/§1.3: صف السوق — 56 تحت الشريط، خلفية canvas، والمكان
    يميناً والأزرار الثلاثة يساراً (لمس 48 وظاهر 40 — عقد IconButton
    نفسه). بلاغ المالك 26/12 (هاتفه): التثبيت (sticky تحت شريط
-   المحاكاة) كان يعلّق الصف معلّقاً عند التمرير والشريط العلوي يختفي
-   فيمر المحتوى من فوقه ومن تحته — أُزيل التثبيت كله (position وtop
+   المحاكاة) كان يعلّق الصف عند التمرير والشريط العلوي يختفي فيمر
+   المحتوى من فوقه ومن تحته — أُزيل التثبيت كله (position وtop
    وz-index) فيتحرك الصف مع المحتوى؛ وفُحص القسم و«كل الأقسام» فلا
    تثبيت فيهما أصلاً (رأسهما .sim-next-topbar بلا position). */
 .sim-next-toolrow {
@@ -746,29 +746,6 @@
 .sim-next-section-body .sim-market-filters {
   /* 8 من الجسم + 8 من هنا = 16 فوق الخلايا كما في S05 (فراغ الرأس). */
   margin-block: var(--mds-space-8) 0;
-}
-
-/* أمر المطابقة 26/12 (عيبة المنسق: «يوصّل إلى» مقطوعة «يوصّ…» على 360):
-   أرقام سطر الاسم من نموذج S05 حرفياً — الخط 12/18 (small النموذج)
-   والسهم 12 والصف space-between بلا فجوة ثابتة، فالاسم يستلم عرضه
-   كله: 76−16−12 = 48 ≥ «يوصّل إلى» ‏44 على 360 (كان 13/20 وسهم 14
-   وفجوة 8 فلم يجد إلا 36). المكوّن نفسه (FilterChips) لعقد خلايا
-   السوق القديم كما هو (المقاس 14 بقرار المنسق هناك) — التعديل لمواضع
-   الجولة القادمة وحدها (data-market-next-filters). القياسان في
-   reports/market-next-compare/ (النموذج والبناء على 360 و390). */
-[data-market-next-filters] .mds-filter-cell-name {
-  gap: 0;
-  justify-content: space-between;
-}
-
-[data-market-next-filters] .mds-filter-cell-name-text {
-  font-size: 12px;
-  line-height: 18px;
-}
-
-[data-market-next-filters] .mds-filter-cell-caret {
-  width: 12px;
-  height: 12px;
 }
 
 .sim-next-section-body .sim-result-line {
