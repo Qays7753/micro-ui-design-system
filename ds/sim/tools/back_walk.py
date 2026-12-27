@@ -744,12 +744,12 @@ def run_tour_engine(pw, engine):
         page.evaluate("() => window.localStorage.clear()")
         page.reload(wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=12000)
-        _suppress_ghost_click(page)
+        # البند 228: بلا كبت — درع نافذة الدخول (screenPresence) يبتلع
+        # النقرة المصنّعة لمسة الدخول في الجولة كما في الدخول العادي.
         if not tap_tour(page, role="button", name=row_text, wait_ms=900):
             check(f"{role}: اختيار الدور", f"صف {row_text} لم يُلمس", False)
             ctx.close()
             continue
-        _release_ghost_click(page)
         for title, fwd, backs, root in walks:
             walk(page, role, title, fwd, backs, root)
         ctx.close()
