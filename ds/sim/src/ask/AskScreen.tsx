@@ -1033,7 +1033,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       <>
         <AskDraftCard
           title={titleOf(draft.kind)}
-          icon={draft.kind === 'out' ? <OpExpenseIcon /> : <OpSaleIcon />}
+          /* §5.1: «أيقونة 20» في رأس البطاقة — الافتراضي 24 (BRIEF
+           * 23.23) يزحزح العنوان 4 بكسل عن نموذج الرحلة. */
+          icon={draft.kind === 'out' ? <OpExpenseIcon size={20} /> : <OpSaleIcon size={20} />}
           value={draft.amount === null ? undefined : draft.amount / 1000}
           direction={draft.kind}
           rows={cardRowsOf(draft, turnIndex, shown)}

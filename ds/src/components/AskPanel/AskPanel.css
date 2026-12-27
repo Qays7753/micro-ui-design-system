@@ -181,7 +181,10 @@
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
-  padding-block: var(--mds-layout-toast-padding-block);
+  /* النموذج (.wr): بلا حشوة أعلى — الرقاقات تبدأ من حافة المنطقة
+     نفسها (فجوة الرقاقات→المربع من حشوة صفها)؛ ١٢ هنا كانت ترفع
+     منطقة القراءة فوق نموذج الرحلة ١٢بكسل. أسفل: 12 + safe-area. */
+  padding-block: 0;
   padding-block-end: calc(var(--mds-layout-toast-padding-block) + var(--mds-safe-bottom));
   /* النموذج (.wr): padding 0 16px — هامش الشاشة لا حشوة الورقة (20)،
      فالمربع عند 16 من الحافة كما الرسائل فوقه. */

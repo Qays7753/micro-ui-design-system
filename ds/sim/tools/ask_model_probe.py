@@ -83,9 +83,11 @@ PAIRS = [
     ("landing", "mic button", ".bx .gb", ".mds-ask-panel-actions button"),
     # رأس
     ("landing", "header row", ".hd", ".mds-ask-panel-header"),
-    ("landing", "context chip", ".ctx", ".mds-ask-context-chip"),
+    ("landing", "context chip line1", ".ctx b", ".mds-ask-context-chip-line"),
+    ("landing", "context chip caption", ".ctx small", ".mds-ask-context-chip-caption"),
     ("landing", "history button", ".ib[aria-label='المحادثات السابقة']", ".mds-ask-panel-history"),
     ("landing", "close button", "#cls", ".mds-ask-panel-close"),
+    ("landing", "welcome area", ".em", ".mds-ask-panel-conversation--empty"),
 ]
 
 
@@ -115,6 +117,7 @@ def model_walk(page):
     wait_sel(page, ".res")
     out["q-answer"] = {
         "user message": measure(page, ".me", MODEL_ORIGIN),
+        "user bubble": measure(page, ".me", MODEL_ORIGIN),
         "answer block": measure(page, ".an", MODEL_ORIGIN),
         "answer text": measure(page, ".an p", MODEL_ORIGIN),
         "computed result": measure(page, ".res", MODEL_ORIGIN),
@@ -122,6 +125,7 @@ def model_walk(page):
         "computed caption": measure(page, ".res span", MODEL_ORIGIN),
         "how link": measure(page, ".lnk", MODEL_ORIGIN),
         "copy button": measure(page, ".cp", MODEL_ORIGIN),
+        "copy row": measure(page, ".cp", MODEL_ORIGIN),
     }
     # رحلة الفعل: المبلغ
     page.evaluate("P.send('سجّل مصروف طباعة ملصقات')")
@@ -148,6 +152,8 @@ def model_walk(page):
         "card": measure(page, ".cd", MODEL_ORIGIN),
         "card header": measure(page, ".ch", MODEL_ORIGIN),
         "card badge": measure(page, ".bd", MODEL_ORIGIN),
+        "card badge label": measure(page, ".bd", MODEL_ORIGIN),
+        "card title": measure(page, ".ch > span", MODEL_ORIGIN),
         "card value": measure(page, ".kv", MODEL_ORIGIN),
         "card row": measure(page, ".rw", MODEL_ORIGIN),
         "primary button": measure(page, ".bs .b", MODEL_ORIGIN),
@@ -211,14 +217,16 @@ def sim_walk(page, engine):
     page.wait_for_selector(".mds-ask-computed", timeout=15000)
     time.sleep(0.6)
     out["q-answer"] = {
-        "user message": measure(page, ".mds-ask-user-message", SIM_ORIGIN),
+        "user message": measure(page, ".mds-ask-user-message-well", SIM_ORIGIN),
+        "user bubble": measure(page, ".mds-ask-user-message-well", SIM_ORIGIN),
         "answer block": measure(page, ".mds-ask-answer", SIM_ORIGIN),
         "answer text": measure(page, ".mds-ask-answer-body p", SIM_ORIGIN),
         "computed result": measure(page, ".mds-ask-computed", SIM_ORIGIN),
         "computed number": measure(page, ".mds-ask-computed-value", SIM_ORIGIN),
         "computed caption": measure(page, ".mds-ask-computed-context", SIM_ORIGIN),
         "how link": measure(page, ".mds-ask-computed-link", SIM_ORIGIN),
-        "copy button": measure(page, ".mds-ask-actions", SIM_ORIGIN),
+        "copy button": measure(page, ".mds-ask-actions .mds-ask-action", SIM_ORIGIN),
+        "copy row": measure(page, ".mds-ask-actions", SIM_ORIGIN),
     }
     # رحلة الفعل: المبلغ
     type_field("سجّل مصروف طباعة ملصقات")
@@ -251,11 +259,21 @@ def sim_walk(page, engine):
     tap(".mds-ask-reply")
     page.wait_for_selector(".mds-ask-draft-card", timeout=12000)
     time.sleep(0.6)
+    if os.environ.get("ASK_PROBE_DEBUG"):
+        print("SIM DUMP:", page.evaluate("""() => {
+          const c = document.querySelector('.mds-ask-draft-card');
+          const h = document.querySelector('.mds-ask-draft-header');
+          const p = document.querySelector('.mds-ask-panel');
+          const cards = [...document.querySelectorAll('.mds-ask-draft-card')].map((x) => Math.round(x.getBoundingClientRect().x));
+          return JSON.stringify({cardAbs: Math.round(c.getBoundingClientRect().x), headerAbs: Math.round(h.getBoundingClientRect().x), panelAbs: Math.round(p.getBoundingClientRect().x), allCardsX: cards});
+        }"""))
     out["card-pending"] = {
         "card": measure(page, ".mds-ask-draft-card", SIM_ORIGIN),
         "card header": measure(page, ".mds-ask-draft-header", SIM_ORIGIN),
-        "card badge": measure(page, ".mds-ask-draft-header .mds-status-badge, .mds-ask-draft-header [class*=badge]", SIM_ORIGIN),
-        "card value": measure(page, ".mds-ask-draft-value, .mds-ask-draft-card .mds-money", SIM_ORIGIN),
+        "card badge": measure(page, ".mds-ask-draft-header .mds-status-badge", SIM_ORIGIN),
+        "card badge label": measure(page, ".mds-ask-draft-header .mds-status-badge-label", SIM_ORIGIN),
+        "card title": measure(page, ".mds-ask-draft-title", SIM_ORIGIN),
+        "card value": measure(page, ".mds-ask-draft-value .mds-money, .mds-ask-draft-card .mds-money", SIM_ORIGIN),
         "card row": measure(page, ".mds-ask-draft-row", SIM_ORIGIN),
         "primary button": measure(page, ".mds-ask-draft-primary button", SIM_ORIGIN),
         "secondary buttons": measure(page, ".mds-ask-draft-secondaries", SIM_ORIGIN),
@@ -319,6 +337,9 @@ def main():
         mpage = ctx.new_page()
         mpage.goto(f"file://{MODEL_PATH}")
         mpage.wait_for_selector("#ph", timeout=9000)
+        # شريط العرض أعلى الهاتف يقصه: يُخفى فعرض النموذج = عرض النافذة
+        # نفسها (البناء ملء الشاشة) — وإلا فكل قياس من القاع عليه إزاحة 44.
+        mpage.evaluate("() => { document.getElementById('demo').style.display = 'none'; }")
         model = model_walk(mpage)
         spage = ctx.new_page()
         sim = sim_walk(spage, engine)

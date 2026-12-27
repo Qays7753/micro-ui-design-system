@@ -62,6 +62,35 @@ def main():
         page.wait_for_selector(".mds-ask-draft-card", timeout=12000)
         time.sleep(0.8)
         print("card:", state())
+        info = page.evaluate("""() => {
+          const c = document.querySelector('.mds-ask-draft-card');
+          const chain = [];
+          let el = c;
+          while (el && !el.classList.contains('mds-ask-panel')) {
+            const cs = getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            chain.push(el.tagName + '.' + el.className.toString().slice(0,42) + ' x=' + Math.round(r.x) + ' w=' + Math.round(r.width) + ' pad=' + cs.paddingInline + ' margin=' + cs.marginInline);
+            el = el.parentElement;
+          }
+          return chain.join(' | ');
+        }""")
+        print(info)
+        info2 = page.evaluate("""() => {
+          const c = document.querySelector('.mds-ask-draft-card');
+          const badge = c.querySelector('.mds-status-badge');
+          const bl = c.querySelector('.mds-status-badge-label');
+          const icon = c.querySelector('.mds-ask-draft-header-icon');
+          const title = c.querySelector('.mds-ask-draft-title');
+          const rows = [...c.querySelectorAll('.mds-ask-draft-row')].map((r) => Math.round(r.getBoundingClientRect().height));
+          const cs = getComputedStyle(badge);
+          const parts = [];
+          for (const [n, el] of [['badge', badge], ['label', bl], ['icon', icon], ['title', title]]) {
+            const r = el.getBoundingClientRect();
+            parts.push(n + ' x=' + Math.round(r.x) + ' w=' + Math.round(r.width) + ' h=' + Math.round(r.height) + ' fs=' + getComputedStyle(el).fontSize);
+          }
+          return parts.join(' | ') + ' | badgePad=' + cs.paddingInline + ' | rowsH=' + rows.join(',');
+        }""")
+        print(info2)
         # تعديل ثم تم
         tap(".mds-ask-draft-card button:has-text('تعديل')")
         page.wait_for_selector(".mds-ask-panel-amount-input, .mds-ask-draft-card input", timeout=9000)

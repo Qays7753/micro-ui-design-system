@@ -17,6 +17,13 @@
   animation: mds-ask-draft-appear var(--mds-motion-duration-md) var(--mds-motion-ease-micro) both;
 }
 
+/* النموذج (.cd:not(:has(.b2)) padding-bottom:16): البطاقة مع أزرارها
+   النصية الثانوية تحطّ على 4 أسفلها — الأزرار المزدوجة 48 تحمل
+   تنفسها — وبلا ثانويات (يحفظ…/تأكيد الكل/لا رجعة) تحطّ على 16. */
+.mds-ask-draft-card:has(.mds-ask-draft-secondaries) {
+  padding-block-end: var(--mds-space-4);
+}
+
 @keyframes mds-ask-draft-appear {
   from {
     opacity: 0;
@@ -61,6 +68,12 @@
    193; the switch is one line in the tsx), or the text in
    title-section up to two lines. §5.7: a value changed after an edit
    flashes (motion.value.flash) on the value ALONE. */
+/* النموذج (.kv margin: 8px 0 12px): فوق القيمة 8 وتحتها 12 — فجوة
+   الجسم 12 تحتاج تعديلاً بأربعة سالبة فوق القيمة لتطابق 8/12. */
+.mds-ask-draft-value {
+  margin-block: calc(-1 * var(--mds-space-4)) 0;
+}
+
 .mds-ask-draft-value--text {
   max-inline-size: 100%;
   display: -webkit-box;
@@ -267,11 +280,13 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
 }
 
 /* §5.1 — the actions: «تأكيد» primary md at the card's FULL width, and
-   the two text buttons 48 equal widths under it. */
+   the two text buttons 48 equal widths under it. النموذج (.bs
+   margin-top:12 و.b2 margin-top:4): أزرار الردّ الثانوية على 4 من
+   الرئيسية (فجوة الجسم تعطي 12 فوق العمود كله). */
 .mds-ask-draft-actions {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-8);
+  gap: var(--mds-space-4);
 }
 
 .mds-ask-draft-primary {
