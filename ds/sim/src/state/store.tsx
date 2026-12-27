@@ -52,6 +52,39 @@ interface SimContextValue {
 
 const SimContext = createContext<SimContextValue | null>(null);
 
+/**
+ * مرآة الحالة الحية للاستعمال من خارج React (main.tsx — أمر المالك 28/12
+ * الجزء 2): إعادة التحميل التلقائية بعد تحديث الـservice worker لا تقطع
+ * المستخدم — تنتظر حتى يغلق ما بيده، والمرآة هي كيف يقرأ main الحالة
+ * الحية بلا اشتراك React. تُحدَّث في كل رسم (تعيين مرجع متكرر بلا أثر).
+ */
+export const liveState: { current: SimState | null } = { current: null };
+
+/**
+ * هل المستخدم في منتصف عمل تخسره إعادة التحميل؟ (أمر المالك 28/12
+ * الجزء 2: «إن كانت ورقة أو نموذج مفتوحاً، فلتنتظر إغلاقه»)
+ * - ورقة مفتوحة: كل نماذج المال (بيع وتحصيل ومصروف وتحويل وتعديل حركة)
+ *   أوراق، واسأل وورقة الكائن والقصة المفتوحة كذلك.
+ * - مسودة تسعير غير محفوظة (pricing.dirty).
+ * - شاشة نموذج بحالة محلية تضيع بالتحميل: الحجز بخطواته، ومحرر الإعلان
+ *   بثلاث خطواته، والمشروع السريع، وتقديم السائق، وقصّتا الصورة.
+ */
+const MID_WORK_SCREENS: ReadonlySet<string> = new Set([
+  'bookingForm',
+  'listingEditor',
+  'quickProject',
+  'driverApply',
+  'cropProject',
+  'cropPerson',
+]);
+
+export function userIsMidWork(state: SimState | null): boolean {
+  if (state == null) return false;
+  if (state.ui.sheet !== null || state.ui.openListing !== null) return true;
+  if (state.pricing.dirty) return true;
+  return MID_WORK_SCREENS.has(state.ui.screen);
+}
+
 export function SimProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, () => loadState() ?? initialState());
 
@@ -61,6 +94,8 @@ export function SimProvider({ children }: { children: ReactNode }) {
   // التسعير فتسحب الحفظ وتُظهر توست «لم يُحفظ الحساب. حاول مرة أخرى.»
   // والمدخلات باقية. والنجاح يسقط لقطة ما قبل الحفظ فلا يسحبها فشلٌ لاحق.
   useEffect(() => {
+    // المرآة الحية للاستعمال من خارج React (main.tsx — تعليق المرآة أعلاه).
+    liveState.current = state;
     try {
       saveState(state);
       if (state.pricing.rollback != null) dispatch({ type: 'pricing/saveDone' });

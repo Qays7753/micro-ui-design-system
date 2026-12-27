@@ -100,13 +100,13 @@ function keypadAmount(digits: string[]) {
   fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
 }
 
-/** مسار الرحلة الكامل حتى البطاقة تنتظر (مصروف 7 دنانير من درج الكاش). */
+/** مسار الرحلة الكامل حتى البطاقة تنتظر (مصروف 7 دنانير من الكاش). */
 async function walkToCard() {
   typeAndSend('سجّل مصروف');
   await settle();
   keypadAmount(['سبعة']);
   await settle();
-  fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+  fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
   await act(async () => {
     await vi.advanceTimersByTimeAsync(1800); // نبضة الجواب 200 + التفكير 1200
   });
@@ -123,7 +123,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(screen.getByText('كم دفعت؟')).toBeTruthy();
     keypadAmount(['سبعة']);
     await settle();
-    fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -186,11 +186,11 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
     const replies = document.querySelector('[data-ds-check="ask-replies"]');
     expect(replies).not.toBeNull();
-    expect(replies!.textContent).toContain('درج الكاش');
+    expect(replies!.textContent).toContain('الكاش');
     expect(replies!.textContent).toContain('الحساب');
     // ك3 ما زال: بطاقة/سؤال ينتظر
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
-    fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -204,7 +204,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(card.textContent).toContain('7.000');
     expect(card.textContent).toContain('البند');
     expect(card.textContent).toContain('الصندوق');
-    expect(card.textContent).toContain('درج الكاش');
+    expect(card.textContent).toContain('الكاش');
     expect(screen.getByRole('button', { name: 'تأكيد' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'تعديل' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'إلغاء' })).toBeTruthy();
@@ -255,7 +255,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     await settle();
     // الجواب المكتوب قيمة صحيحة: 7.500 د في سؤال الصندوق
     expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -279,7 +279,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-    // قرار المالك 24/12/2026: صندوقان فقط (درج الكاش والحساب) — حُذفت
+    // قرار المالك 24/12/2026: صندوقان فقط (الكاش والحساب) — حُذفت
     // «المحفظة» فنضغط «الحساب» (سطر الصندوق وحده في ملف الخامس).
     fireEvent.click(screen.getByRole('button', { name: 'الحساب' }));
     await act(async () => {

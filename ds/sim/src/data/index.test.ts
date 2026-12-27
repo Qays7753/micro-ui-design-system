@@ -1,7 +1,7 @@
 /**
  * SA2 — the trial data (addendum §5.2) as the project model، الآن بمانج (MC2)
  * وعالم Zman Greens (القرار 92). The tests assert the addendum's own
- * arithmetic على الصندوقين: كل رصيد = مجموع حركاته بالضبط، درج الكاش
+ * arithmetic على الصندوقين: كل رصيد = مجموع حركاته بالضبط، الكاش
  * 892.750 د، والحساب 1.379.000 د، والإجمالي 2.271.750 د (الأرصدة
  * من مجموع الحركات — لا ثوابت رصيد).
  */
@@ -54,8 +54,8 @@ const FILS = {
 } as const;
 
 describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (§5.2.2 — قرار المالك 24/12/2026: حُذفت المحفظة)', () => {
-  it('درج الكاش is 892.750 د — مجموع حركاته (القرار 92: عالم Zman Greens)', () => {
-    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('درج الكاش');
+  it('الكاش is 892.750 د — مجموع حركاته (القرار 92: عالم Zman Greens)', () => {
+    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('الكاش');
     expect(fundBalance(MOVEMENTS, 'cash')).toBe(FILS.cash);
   });
   it('الحساب is 1.379.000 د — مجموع حركاته (قرار المالك: صندوقان فقط)', () => {
@@ -66,7 +66,7 @@ describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق 
     // المجموع كما في الملحق دائماً — نقل المحفظة لا يمسه
     expect(FILS.cash + FILS.account).toBe(FILS.total);
   });
-  it('the transfer counts once out of درج الكاش and once into الحساب', () => {
+  it('the transfer counts once out of الكاش and once into الحساب', () => {
     const transfer = MOVEMENTS.find((m) => m.id === 'ح21')!;
     expect(transfer.type).toBe('transfer');
     const cashWith = fundBalance(MOVEMENTS, 'cash');

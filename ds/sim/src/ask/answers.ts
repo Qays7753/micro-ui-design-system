@@ -244,7 +244,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['صناديق'],
     build: (s) => {
       const v = viewOf(s);
-      // قرار المالك 24/12/2026: صندوقان فقط — درج الكاش والحساب (§5.2.2).
+      // قرار المالك 24/12/2026: صندوقان فقط — الكاش والحساب (§5.2.2).
       const total = totalBalance(v.movements);
       const negativeFund = FUNDS
         .filter((id) => fundBalance(v.movements, id.id) < 0)

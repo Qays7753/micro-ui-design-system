@@ -109,7 +109,7 @@ out.append('''/**
  * حالات الطلب الخمس (أ1)، أنواع العمليات على كل حركة (§3 من مرجع النصوص)،
  * المستحقات والالتزامات بأنواعها السبعة وعمرها (أ5/ب7)، وطلبات ببنود
  * ودفعة مقدمة وتكلفة (أ9). الأرصدة = مجموع الحركات بلا ثوابت رصيد:
- * درج الكاش ''' + money(final['cash']) + ''' د، والحساب ''' + money(final['account']) + ''' د،
+ * الكاش ''' + money(final['cash']) + ''' د، والحساب ''' + money(final['account']) + ''' د،
  * والإجمالي ''' + money(total) + ''' د. النصوص محظورة الكلمات (§7):
  * لا عربون (دفعة مقدمة)، ولا دين (تحصيل/سداد)، ولا محفظة كاسم صندوق.
  * المبالغ بالفلس الصحيح؛ التواريخ ISO وتُعرض أرقامًا dd/mm/yyyy (R-21).
@@ -137,11 +137,11 @@ export const OTHER_PARTIES = {
 } as const;
 
 /** §5.2.2 كما في مواصفة البيانات — صندوقان فقط (قرار المالك 24/12/2026:
- *  حُذفت «المحفظة» من المحاكاة كلها): درج الكاش والحساب. الأرصدة =
- *  مجموع الحركات: درج الكاش ''' + money(final['cash']) + ''' د، والحساب ''' + money(final['account']) + ''' د،
+ *  حُذفت «المحفظة» من المحاكاة كلها): الكاش والحساب. الأرصدة =
+ *  مجموع الحركات: الكاش ''' + money(final['cash']) + ''' د، والحساب ''' + money(final['account']) + ''' د،
  *  والإجمالي ''' + money(total) + ''' د. */
 export const FUNDS: readonly Fund[] = [
-  { id: 'cash', name: 'درج الكاش', kind: 'fund-cash' },
+  { id: 'cash', name: 'الكاش', kind: 'fund-cash' },
   { id: 'account', name: 'الحساب', kind: 'fund-account' },
 ];
 
@@ -181,7 +181,7 @@ for i, mid in enumerate(NOV_ORDER):
         out.append('  // The transfer comes between ح16 and ح17 in the table\'s own order.')
     if mid == 'draft-1':
         out.append('  // The unsaved draft: never inside any balance or sum; it shows in «يحتاجك»')
-        out.append('  // and its dot rides the درج الكاش tile (§5.2.3).')
+        out.append('  // and its dot rides the الكاش tile (§5.2.3).')
     out.append('  { ' + mv_line(m) + ' },')
 out.append('];')
 out.append('''
