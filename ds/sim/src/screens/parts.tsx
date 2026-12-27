@@ -855,6 +855,17 @@ export function moneyText(fils: number): string {
   return `${r.sign}${r.int}${r.frac}`;
 }
 
+/** جولة عيوب 28/12 (أمر المالك، «مشروعي الآن» بند 1): جملة بطاقة العرض
+ *  في «يحتاجك» تعرّف صاحب العرض وطلبه — لا رمز التوصيلة الداخلي (ت1):
+ *  «عرض عمر الزعبي لتوصيل طلب 1175»، وبلا ربط بطلب: «عرض عمر الزعبي»،
+ *  وبلا سائق: «عرض توصيلة». الرمز بقي يُرى لأن الجملة كانت تلاحق معرف
+ *  السجل (ref) وهو رمز الداخل لا ما يقرؤه المستخدم. */
+export function quoteSentence(d: Delivery | null | undefined): string {
+  if (!d) return 'عرض توصيلة';
+  const who = d.driver ?? 'السائق';
+  return d.linkedOrderId ? `عرض ${who} لتوصيل طلب ${d.linkedOrderId}` : `عرض ${who}`;
+}
+
 
 /** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
  *  (EvidenceSlot وPhotoUploader وGallery) بلا ملفات: المحاكاة بلا كاميرا

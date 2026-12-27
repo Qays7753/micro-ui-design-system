@@ -524,3 +524,31 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     const plain = render(<OrderRow label="طلب عادي" caption={[]} />);
     expect(plain.container.querySelector('.mds-order-row-name--with-end')).toBeNull();
   });
+
+  it('جولة عيوب المالك 28/12 (بند 2): الرقم كامل دائماً — الجزء الأول من السطر الثاني (الاسم) هو الذي يُقص، وطلبه ووقته بعده لا ينكمشان', () => {
+    const { container } = render(
+      <OrderRow
+        label="شمعة معطرة — قارورة كونكريت"
+        caption={['سلمى الحوراني — حي معصوم بناية 12 الطابق الثاني', 'طلب 1175', '4:30 م']}
+      />,
+    );
+    const parts = [...container.querySelectorAll('.mds-order-row-caption-part')];
+    expect(parts).toHaveLength(3);
+    // الأول (الاسم) يحمل علامة الجزء المنكمش وحده
+    expect(parts[0]!.className).toContain('mds-order-row-caption-part--lead');
+    expect(parts[1]!.className).not.toContain('mds-order-row-caption-part--lead');
+    expect(parts[2]!.className).not.toContain('mds-order-row-caption-part--lead');
+    // الرقم كامل في مكانه بفواصله الثلاث
+    expect(parts[1]!.textContent).toContain('طلب 1175');
+    // CSS: السطر flex، والأول ينكمش بالقص وحده والباقي flex:none
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    const capBlock = css.split('.mds-order-row-caption {')[1] ?? '';
+    expect(capBlock).toMatch(/display:\s*flex/);
+    const leadBlock = css.split('.mds-order-row-caption-part--lead {')[1] ?? '';
+    expect(leadBlock).toMatch(/text-overflow:\s*ellipsis/);
+    const partBlock = css.split('.mds-order-row-caption-part {')[1] ?? '';
+    expect(partBlock).toMatch(/flex:\s*none/);
+    // سطر واحد: الشارة داخل السطر (statusInline) لا تمنح علامة الانكماش
+    // لغير الأول — الأول يبقى المنكمش، والشارة محفوظة الشكل بـflex:none
+    // (قاعدتها القائمة أعلاه).
+  });

@@ -205,14 +205,22 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
         };
       }
       const dest = state.ui.lastMarketScreen ?? 'market';
+      /* البند 233 (مغلق 28/12، أمر المنسق الجزء 3): وجهة عميقة (شاشة
+       * تصفح غير جذر السوق) تدخل دخولاً forward من السوق —
+       * prevScreen='market' فيدفع الجسر مدخلاً (نمط دخولها الطبيعي
+       * من الرئيسية كما في MarketNextHome للمالك) فرجوع الهاتف يعيد
+       * إلى رئيسية السوق أولاً ثم يخرج من جذر التبويب — لا يخرج من
+       * «المحفظة» بلا مدخل. جذر التبويب نفسه (dest='market') يبقى
+       * وجهة tab بلا مدخل فوقه كما كل الجذور. */
+      const deep = MARKET_BROWSE_SCREENS.includes(dest) && dest !== 'market';
       return {
         ...state,
         ui: {
           ...state.ui,
           screen: dest,
-          navKind: 'tab',
-          prevScreen: null,
-          navStack: [],
+          navKind: deep ? 'forward' : 'tab',
+          prevScreen: deep ? 'market' : null,
+          navStack: deep ? ['market'] : [],
           search: '',
           searchOpen: false,
           ...(MARKET_BROWSE_SCREENS.includes(dest) ? { lastMarketScreen: dest } : {}),

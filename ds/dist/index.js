@@ -24220,10 +24220,23 @@ function r5({
                     children: [
                       l && s ? /* @__PURE__ */ t(Fe, { tone: s.tone, label: s.label, icon: s.icon }) : null,
                       l && f ? /* @__PURE__ */ t(Fe, { tone: f.tone, label: f.label, icon: f.icon }) : null,
-                      a.map((_, G) => /* @__PURE__ */ d("span", { className: "mds-order-row-caption-part", children: [
-                        G > 0 || l && (s || f) ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: " · " }) : null,
-                        e2(_)
-                      ] }, G))
+                      a.map((_, G) => /* @__PURE__ */ d(
+                        "span",
+                        {
+                          className: [
+                            "mds-order-row-caption-part",
+                            /* جولة عيوب المالك 28/12 (بند 2): الجزء الأول (الاسم)
+                               هو الذي يُقص — «الرقم كامل دائماً»؛ الأجزاء بعده
+                               (رقم الطلب والوقت) لا تنكمش فلا يُقص رقم أبدًا. */
+                            G === 0 ? "mds-order-row-caption-part--lead" : ""
+                          ].filter(Boolean).join(" "),
+                          children: [
+                            G > 0 || l && (s || f) ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: " · " }) : null,
+                            e2(_)
+                          ]
+                        },
+                        G
+                      ))
                     ]
                   }
                 ),

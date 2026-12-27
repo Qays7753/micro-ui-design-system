@@ -152,15 +152,32 @@
 .mds-order-row-caption {
   color: var(--mds-color-text-secondary);
   min-inline-size: 0;
-  /* 2.2.12: the caption is ONE line, ellipsized (its parts never wrap to
-     a second line — m24's same-type rows keep one text line). */
+  /* 2.2.12: the caption is ONE line (its parts never wrap to a second
+     line — m24's same-type rows keep one text line). جولة عيوب المالك
+     28/12 (بند 2): the line is a flex row — the LEAD part (the name)
+     alone yields with «…», and every part after it (the order number
+     «طلب 1175», the time) keeps its whole shape: the number is always
+     complete, the name is what truncates. The parts carry their own
+     « · » separators (C2.4 #67) so the row needs no gap. */
+  display: flex;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .mds-order-row-caption-part {
-  display: inline;
+  flex: none;
+  min-inline-size: 0;
+}
+
+/* The FIRST caption part is the yielding member (the name): it alone
+   shrinks below its content and takes the ellipsis; the parts after it
+   never shrink, so a long name ends with «…» right before the number's
+   own separator — «سلمى الحوراني… · طلب 1175» — and the number stays
+   whole to its last digit. */
+.mds-order-row-caption-part--lead {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---- MARKET 2.1.9 (B3): the supplier's S-01 listing rows ---- */
