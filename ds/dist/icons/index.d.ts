@@ -57,6 +57,8 @@ export { ImagePickerIcon } from './ImagePickerIcon';
 export type { ImagePickerIconProps } from './ImagePickerIcon';
 export { CheckSelectIcon } from './CheckSelectIcon';
 export type { CheckSelectIconProps } from './CheckSelectIcon';
+export { RowCaretIcon } from './RowCaretIcon';
+export type { RowCaretIconProps } from './RowCaretIcon';
 export { ForwardIcon } from './ForwardIcon';
 export type { ForwardIconProps } from './ForwardIcon';
 export { ExpandIcon } from './ExpandIcon';

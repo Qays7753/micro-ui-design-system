@@ -34,6 +34,7 @@ import {
   ProjectsBadgeIcon,
   SafetyShieldIcon,
   TrashIcon,
+  RowCaretIcon,
   SignOutIcon,
   Switch,
   ToolsCalcIcon,
@@ -49,6 +50,9 @@ import { Sheet } from '@micro/ds';
 import { AccountPanel } from './AccountPanel';
 import optionProject from '../start/art/option-project.svg?raw';
 import googleLogo from './assets/google-logo.png';
+import artSell from './assets/art-sell.svg?raw';
+import artDeliver from './assets/art-deliver.svg?raw';
+import microLogo from './assets/micro-logo.svg?raw';
 import './PanelScreens.css';
 
 /** زر رجوع صفحات القائمة الفرعية (K05..K10): دائرة 48 وأيقونة
@@ -572,21 +576,73 @@ function K06({ onBack }: { onBack: () => void }) {
 /** K07 مشاريعي وأعمالي: مشروعك ثم أعمالك وأنشئ مشروعاً جديداً
  *  (النموذج: بطاقتان عند 188 h184 و420 h128). */
 function K07({ onBack }: { onBack: () => void }) {
+  const dispatch = useSimDispatch();
+  const { project } = useSim();
   return (
     <SubPage title="مشاريعي وأعمالي">
       <SubPageBack onBack={onBack} />
       <PageSection title="مشاريعك" />
       <SubCard>
-        <SubRow title="ورشة الياسمين" line="مالك" icon={<span className="sim-ppage-avatar sim-ppage-avatar--sm" aria-hidden="true">و</span>} />
-        <SubRow title="مخبز الأصيل" line="مالك" icon={<span className="sim-ppage-avatar sim-ppage-avatar--sm" aria-hidden="true">أ</span>} />
+        {/* كل مشروع بصورته 44 برسمه، والمختار علامة التحقق نهاية
+            الصف (النموذج K07)، و«أنشئ مشروعاً جديداً» داخل البطاقة
+            نفسها ومعه plus. الضغط يبدّل المشروع فعلياً. */}
+        {PROJECTS.map((pr) => (
+          <SubRow
+            key={pr.id}
+            title={pr.name}
+            line="مالك"
+            icon={
+              pr.id === project ? (
+                <span className="sim-apanel-row-square" aria-hidden="true">
+                  <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
+                </span>
+              ) : (
+                <span className="sim-apanel-row-square" aria-hidden="true">
+                  <span className="sim-apanel-row-square-letter">{pr.name.slice(0, 1)}</span>
+                </span>
+              )
+            }
+            end={
+              pr.id === project ? (
+                <span className="sim-apanel-row-end" aria-hidden="true">
+                  <CheckSelectIcon size={20} />
+                </span>
+              ) : null
+            }
+            onPress={pr.id === project ? undefined : () => dispatch({ type: 'project/switch', project: pr.id })}
+          />
+        ))}
+        <SubRow
+          title="أنشئ مشروعاً جديداً"
+          end={
+            <span className="sim-apanel-row-end sim-ppage-plus" aria-hidden="true">
+              <PlusIcon size={24} />
+            </span>
+          }
+        />
       </SubCard>
       <PageSection title="أعمال أخرى" />
       <SubCard>
-        <SubRow title="أبيع للمشاريع" line="اعرض موادك وخدماتك في السوق." />
-        <SubRow title="أوصّل الطلبات" line="أوراقك، ثم نراجعها." />
-      </SubCard>
-      <SubCard>
-        <SubRow title="أنشئ مشروعاً جديداً" />
+        <SubRow
+          title="أبيع للمشاريع"
+          line="اعرض موادك وخدماتك في السوق."
+          icon={
+            <span className="sim-apanel-row-square" aria-hidden="true">
+              <span dangerouslySetInnerHTML={{ __html: artSell }} />
+            </span>
+          }
+          end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>}
+        />
+        <SubRow
+          title="أوصّل الطلبات"
+          line="أوراقك، ثم نراجعها."
+          icon={
+            <span className="sim-apanel-row-square" aria-hidden="true">
+              <span dangerouslySetInnerHTML={{ __html: artDeliver }} />
+            </span>
+          }
+          end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>}
+        />
       </SubCard>
     </SubPage>
   );
@@ -677,17 +733,20 @@ function K10({ onBack }: { onBack: () => void }) {
   return (
     <SubPage title="عن مايكرو">
       <SubPageBack onBack={onBack} />
-      <div className="sim-ppage-lede">
-        <span className="sim-apanel-avatar-art" aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: optionProject }} />
-      </div>
-      <SubCard>
+      {/* شعار مايكرو الكامل (lockup) داخل بطاقة بيضاء ومعه سطر
+          الإصدار — لا رسمة الصندوق (النموذج K10: لوغو 120×28). */}
+      <SubCard className="sim-ppage-card--logo">
+        <span
+          className="sim-ppage-logo"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: microLogo }}
+        />
         <p className="sim-ppage-version">الإصدار 1.0، وهو الأحدث.</p>
       </SubCard>
       <SubCard>
-        <SubRow title="ما الجديد" />
-        <SubRow title="شروط الاستخدام" />
-        <SubRow title="سياسة الخصوصية" />
+        <SubRow title="ما الجديد" end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>} />
+        <SubRow title="شروط الاستخدام" end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>} />
+        <SubRow title="سياسة الخصوصية" end={<span className="sim-apanel-row-end sim-ppage-caret" aria-hidden="true"><RowCaretIcon size={20} /></span>} />
       </SubCard>
     </SubPage>
   );
@@ -697,25 +756,41 @@ function K10({ onBack }: { onBack: () => void }) {
  *  (النموذج: بطاقات عند 160 h204 و376 h64 و488 h68، وزر
  *  «غيّر الصورة» نصي 48). */
 function K08({ onBack }: { onBack: () => void }) {
+  const { project } = useSim();
+  const current = PROJECTS.find((pr) => pr.id === project) ?? PROJECTS[0]!;
   return (
     <SubPage title="إعدادات المشروع">
       <SubPageBack onBack={onBack} />
-      <SubCard className="sim-ppage-card--photo">
-        <span className="sim-ppage-avatar" aria-hidden="true">
-          <span className="sim-apanel-avatar-art"
-            dangerouslySetInnerHTML={{ __html: optionProject }} />
+      {/* الصورة كبيرة 112 radius-xl في وسط البطاقة وتحتها «غيّر الصورة»
+          نصي 48 (النموذج K08)، والكاميرا شارة على الصورة. */}
+      <SubCard className="sim-ppage-card--photo sim-ppage-card--center">
+        <span className="sim-ppage-photo-lg" aria-hidden="true">
+          <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
+          <span className="sim-apanel-avatar-badge">
+            <CameraIcon size={14} />
+          </span>
         </span>
         <button type="button" className="sim-ppage-textbtn">غيّر الصورة</button>
       </SubCard>
       <SubCard>
-        <SubRow title="اسم المشروع" line="ورشة الياسمين" />
+        <SubRow
+          title="اسم المشروع"
+          line={current.name}
+          lineClass="sim-ppage-value-editable"
+        />
       </SubCard>
       <PageSection title="هكذا يراه غيرك" />
       <SubCard>
-        <p className="sim-ppage-note sim-ppage-note--card">
-          <span className="sim-apanel-row-title">ورشة الياسمين</span>
-          <span className="sim-apanel-row-line">في السوق، وعند السائق الذي يحجز معك.</span>
-        </p>
+        {/* صف الحساب كما يراه غيرك: صورة المشروع 44 برسمه واسمه. */}
+        <div className="sim-apanel-row sim-ppage-row" role="group">
+          <span className="sim-apanel-row-square" aria-hidden="true">
+            <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
+          </span>
+          <span className="sim-apanel-row-text">
+            <span className="sim-apanel-row-title">{current.name}</span>
+            <span className="sim-apanel-row-line">في السوق، وعند السائق الذي يحجز معك.</span>
+          </span>
+        </div>
       </SubCard>
     </SubPage>
   );
