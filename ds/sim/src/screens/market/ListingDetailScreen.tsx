@@ -108,8 +108,11 @@ export function ListingDetailScreen() {
 
   const cat = marketCategoryById(listing.category);
   const supplier = marketSupplierById(listing.supplierId);
-  const isMine = listing.supplierId === 'aseel' && state.role === 'supplier';
+  /* «إعلانك» بشرط البطاقة نفسه (supplierId==='aseel' && !isGuest) في كل
+   * قوائم السوق — كان هنا role==='supplier' وحده فيفتح المالك بطاقة
+   * «إعلانك» فيرى مورّداً آخر بزريّ اتصال (رصد المنسق 27/12). */
   const isGuest = state.role === 'guest' && !state.buyer;
+  const isMine = listing.supplierId === 'aseel' && !isGuest;
   const publicVisible = listing.status === 'published';
   const unit = unitSingular(listing.unit);
   const photos = Array.from({ length: Math.max(listing.photos, 1) }, (_, i) => ({ value: i < listing.photos ? marketPhotoUrl(listing.id, i + 1) : photoUrl(i + 1), caption: listing.title }));
