@@ -36,8 +36,10 @@ import {
   ar,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
+import { PROJECTS } from '../../data/workspace';
+import { PERSON_OF_ROLE, ROLE_CAPTIONS } from '../AccountPanel';
 import { StartFlow } from '../start/StartFlow';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AccountPanel } from './AccountPanel';
 import optionProject from '../start/art/option-project.svg?raw';
 import './PanelScreens.css';
@@ -161,14 +163,23 @@ function PanelSection({ title }: { title: string }) {
   return <h2 className="sim-apanel-section">{title}</h2>;
 }
 
-/** K01/K02: اللسان مفتوح على شاشة اليوم — K02 حالته بعد
- *  التمرير (نفس البنية؛ القياس يمرر لأسفل). كل صف يفتح شاشته
- *  (k05..k10) والرجوع يعيد إلى اللوحة في المكان نفسه — اللوحة
- *  تبقى محملة مخفية فلا يفقد التمرير مكانه. */
-function K01() {
-  const [page, setPage] = useState<string | null>(null);
+/** جسم القائمة الحي والقياسي واحد: الأسماء من بيانات المحاكاة
+ *  (workspace.PROJECTS وأشخاص الدور من القائمة الحية) — عند تبديل
+ *  الدور أو المشروع تتغير القائمة معه. الإغلاق يعيد الأصل عبر
+ *  ui/accountPanel (نفس إجراء زر القائمة فجسر رجوع الهاتف يبقى). */
+function K01Body({
+  onClose,
+  onNavigate,
+}: {
+  onClose?: () => void;
+  /** فتح صف شاشته (القياس: setPage؛ الحي: الربط في الجزء 3). */
+  onNavigate?: (id: string) => void;
+}) {
   const dispatch = useSimDispatch();
-  const { amountsHidden } = useSim();
+  const { amountsHidden, project, role } = useSim();
+  const current = PROJECTS.find((pr) => pr.id === project) ?? PROJECTS[0]!;
+  const person = PERSON_OF_ROLE[role ?? 'owner']?.name ?? 'مها الفايز';
+  const caption = ROLE_CAPTIONS[role ?? 'owner'] ?? 'مالك';
   /* ألوان دوائر المجموعات من الرموز (النموذج K01): مرجاني للمشروع،
      داكن للحساب، أزرق رمادي للتطبيق. */
   const CIRCLE = {
@@ -177,16 +188,16 @@ function K01() {
     app: 'var(--mds-color-brand-data)',
   };
   return (
-    <div className="sim-pscreen">
-      {/* الخلفية: شاشة اليوم (النموذج: بنية J07 نفسها). */}
-      <StartFlow startScreen="firstOpen" />
-      <div className={page ? 'sim-apanel-hidden' : ''}>
+    <>
       <AccountPanel label="حسابي">
         <div className="sim-apanel-pad">
           {/* الرأس: «حسابي» 22 بداية الاتجاه والإغلاق نهايته. */}
           <div className="sim-apanel-head">
             <h1 className="sim-apanel-title">حسابي</h1>
-            <IconButton label={ar['button.back'].text} onPress={() => undefined}>
+            <IconButton
+              label={ar['button.back'].text}
+              onPress={onClose ?? (() => dispatch({ type: 'ui/accountPanel', open: false }))}
+            >
               <CloseIcon size={24} />
             </IconButton>
           </div>
@@ -204,8 +215,10 @@ function K01() {
                 </span>
               </span>
               <span className="sim-apanel-account-text">
-                <span className="sim-apanel-account-name">Zman Greens</span>
-                <span className="sim-apanel-account-sub">سلمى الحوراني، مالك</span>
+                {/* الأسماء من بيانات المحاكاة: المشروع الحالي ومالكه
+                    حسب الدور — لا أسماء نموذج ثابتة. */}
+                <span className="sim-apanel-account-name">{current.name}</span>
+                <span className="sim-apanel-account-sub">{person}، {caption}</span>
               </span>
               <span className="sim-apanel-account-arrow" aria-hidden="true">
                 <ChevronDownIcon size={16} />
@@ -216,7 +229,7 @@ function K01() {
               line="الاسم والصورة"
               circleBg={CIRCLE.project}
               icon={<NavMarketIcon size={20} weight="fill" />}
-              onPress={() => setPage('k08')}
+              onPress={onNavigate ? () => onNavigate('k08') : undefined}
             />
             <PanelRow
               title="أدواتي"
@@ -232,21 +245,21 @@ function K01() {
               line="الاسم، ورقم الهاتف، وصورتك"
               circleBg={CIRCLE.account}
               icon={<AccountUserIcon size={20} />}
-              onPress={() => setPage('k05')}
+              onPress={onNavigate ? () => onNavigate('k05') : undefined}
             />
             <PanelRow
               title="مشاريعي وأعمالي"
               line="مشروع جديد، ومورّد، وسائق"
               circleBg={CIRCLE.account}
               icon={<ProjectsBadgeIcon size={20} />}
-              onPress={() => setPage('k07')}
+              onPress={onNavigate ? () => onNavigate('k07') : undefined}
             />
             <PanelRow
               title="الدخول والأمان"
               line="حساب Google، وحذف الحساب"
               circleBg={CIRCLE.account}
               icon={<SafetyShieldIcon size={20} />}
-              onPress={() => setPage('k06')}
+              onPress={onNavigate ? () => onNavigate('k06') : undefined}
             />
           </div>
 
@@ -271,7 +284,7 @@ function K01() {
               circleBg={CIRCLE.app}
               icon={<NotifyFillIcon size={20} />}
               end={<span className="sim-apanel-caption">تعمل</span>}
-              onPress={() => setPage('k09')}
+              onPress={onNavigate ? () => onNavigate('k09') : undefined}
             />
             <PanelRow
               title="نزّل مايكرو على هاتفك"
@@ -290,7 +303,7 @@ function K01() {
               line="الإصدار، والشروط، والخصوصية"
               circleBg={CIRCLE.app}
               icon={<AboutFillIcon size={20} />}
-              onPress={() => setPage('k10')}
+              onPress={onNavigate ? () => onNavigate('k10') : undefined}
             />
           </div>
 
@@ -302,6 +315,33 @@ function K01() {
           <p className="sim-apanel-version">مايكرو، الإصدار 1.0</p>
         </div>
       </AccountPanel>
+    </>
+  );
+}
+
+/** K01 الحي: اللوحة نفسها فوق الشاشة الحية — بلا خلفية قياس. */
+export function SidePanelLive() {
+  const { ui } = useSim();
+  if (!ui.accountPanel) return null;
+  return <K01Body />;
+}
+
+/** K01/K02 للقياس: اللسان مفتوح على شاشة اليوم، وK02 حالته
+ *  بالمفتاح مشغّلاً (؟panel=k02 يعرضه مشغّلاً). كل صف يفتح
+ *  شاشته (k05..k10) والرجوع يعيد إلى اللوحة في المكان نفسه —
+ *  اللوحة تبقى محملة مخفية فلا يفقد التمرير مكانه. */
+function K01Measure({ variant }: { variant?: 'k02' }) {
+  const [page, setPage] = useState<string | null>(null);
+  const dispatch = useSimDispatch();
+  useEffect(() => {
+    if (variant === 'k02') dispatch({ type: 'amountsHidden/set', hidden: true });
+  }, [variant, dispatch]);
+  return (
+    <div className="sim-pscreen">
+      {/* الخلفية: شاشة اليوم (النموذج: بنية J07 نفسها). */}
+      <StartFlow startScreen="firstOpen" />
+      <div className={page ? 'sim-apanel-hidden' : ''}>
+        <K01Body onNavigate={setPage} />
       </div>
       {page === 'k05' ? <K05 onBack={() => setPage(null)} /> : null}
       {page === 'k06' ? <K06 onBack={() => setPage(null)} /> : null}
@@ -330,7 +370,7 @@ function K05({ onBack }: { onBack: () => void }) {
         </span>
       </SubCard>
       <SubCard>
-        <SubRow title="الاسم" line="سلمى الحوراني" />
+        <SubRow title="الاسم" line="مها الفايز" />
         <SubRow title="رقم الهاتف" line="079 123 4567" />
         <SubRow title="البريد" line="sa•••@gmail.com" />
       </SubCard>
@@ -518,8 +558,8 @@ function K08({ onBack }: { onBack: () => void }) {
 /* مداخل القياس: ‎?panel=k01 وكذلك صفحات الفرع وحدها
    (‎?panel=k05 ...) كأن النموذج يُفتح مباشرة. */
 const SCREENS: Record<string, () => React.ReactElement> = {
-  k01: K01,
-  k02: K01,
+  k01: () => <K01Measure />,
+  k02: () => <K01Measure variant="k02" />,
   k05: () => <K05 onBack={() => undefined} />,
   k06: () => <K06 onBack={() => undefined} />,
   k07: () => <K07 onBack={() => undefined} />,

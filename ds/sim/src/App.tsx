@@ -54,6 +54,7 @@ import { applyRootFontScale, identityStyle } from './shell/identityStyle';
 import { SimProvider, useSim, useSimDispatch } from './state/store';
 import { ScreenRouter } from './screens/ScreenRouter';
 import { AccountPanel } from './screens/AccountPanel';
+import { SidePanelLive } from './screens/panel/PanelScreens';
 import { SharedSheets } from './screens/Sheets';
 import { TASKS } from './tasks/tasks';
 import { installSheetMotionBridge } from './motion/sheetMotionBridge';
@@ -296,11 +297,14 @@ function Shell() {
         <SimTabBar />
       </div>
       <SharedSheets onNotice={setToast} />
-      {/* المجموعة 3 (MAIN-SCREENS §5): لوحة الحساب الجانبية — مدخلها مربع
-          الحساب وحده، وتركيبها في AccountPanel، وتُركَّب دائمًا (حالتها
+      {/* المجموعة 3 (MAIN-SCREENS §5): لوحة الحساب الجانبية — مدخلها زر
+          القائمة، وتركيبها في AccountPanel، وتُركَّب دائمًا (حالتها
           accountPanel في المخزن) فالورقة المفتوحة منها ترتفع فوقها
-          (sheet-2 عبر سجل اللوحة الحية في المكتبة). */}
-      <AccountPanel />
+          (sheet-2 عبر سجل اللوحة الحية في المكتبة). الربط (conf98 الجزء
+          3): حين PANEL_NEXT_READY يفتح زر القائمة القائمة الجديدة
+          (SidePanelLive) بدل القديمة — لكل الأدوار، والإغلاق بالإجراء
+          نفسه فلا يتغير شيء حين تُغلق. */}
+      {PANEL_NEXT_READY ? <SidePanelLive /> : <AccountPanel />}
       {/* ح26 — مراقب الوصل: يفعّل الإضاءة عند onClosed ويطفئها عند onLandedEnd. */}
       <LandedWatcher />
       {/* ت6 — جسر التاريخ: كل ورقة وشاشة فرعية مدخل، وpopstate يغلق
