@@ -19,11 +19,13 @@ function Harness(props: {
   saveState?: 'idle' | 'sending' | 'failed';
   immediateValue?: string | null;
   two?: boolean;
+  labelEnd?: string;
 }) {
   const [value, setValue] = useState<string | null>(props.immediateValue ?? null);
   return (
     <ReviewCard
       label="أبو محمد · طقم صلاة"
+      labelEnd={props.labelEnd}
       caption="مراجعة حالة الطلب"
       amount={{ value: 18 }}
       choices={props.two ? CHOICES.slice(0, 2) : CHOICES}
@@ -140,6 +142,34 @@ describe('ReviewCard', () => {
     expect(screen.getAllByRole('button').length).toBe(2);
     const grid = document.querySelector('.mds-review-card-buttons');
     expect(grid?.children.length).toBe(2);
+  });
+
+  /* البندان 215/216 (أمر المالك 27/12 الجزء 2): الكمية («× 600») ذيل
+     محفوظ من القص — الاسم وحده يُقص بـ«…» بعد سطرين، وقارئ الشاشة
+     يسمع العنوان كاملاً مرة واحدة (عقد labelEnd كما في ObjectRow). */
+  it('labelEnd: the open title splits into main + end, and the group name carries both once', () => {
+    render(<Harness labelEnd="× 600" />);
+    const group = screen.getByRole('group', { name: 'أبو محمد · طقم صلاة × 600' });
+    expect(group).toBeTruthy();
+    expect(document.querySelector('.mds-review-card-title--with-end')).toBeTruthy();
+    const main = document.querySelector('.mds-review-card-title-main');
+    const end = document.querySelector('.mds-review-card-title-end');
+    expect(main?.textContent).toBe('أبو محمد · طقم صلاة');
+    expect(end?.textContent).toBe('× 600');
+  });
+
+  it('labelEnd: the collapsed row keeps the end beside the base name too', () => {
+    render(<Harness labelEnd="× 600" immediateValue="open" />);
+    const row = document.querySelector('.mds-review-card-collapsed');
+    expect(row?.getAttribute('aria-label')).toContain('× 600');
+    expect(document.querySelector('.mds-review-card-collapsed-label--with-end')).toBeTruthy();
+    expect(document.querySelector('.mds-review-card-collapsed-label .mds-review-card-title-end')?.textContent).toBe('× 600');
+  });
+
+  it('بلا labelEnd: العنوان كما كان — صنف واحد بلا تقسيم', () => {
+    render(<Harness />);
+    expect(document.querySelector('.mds-review-card-title--with-end')).toBeNull();
+    expect(document.querySelector('.mds-review-card-title')?.textContent).toBe('أبو محمد · طقم صلاة');
   });
 
   it('\u0627\u0644\u0642\u0631\u0627\u0631 79(\u0632) (\u0627\u0644\u0628\u0646\u062f 159 \u0644\u0644\u062b\u0627\u0644\u062b): \u0627\u0644\u0645\u0628\u0644\u063a \u064a\u0642\u0628\u0644 \u0645\u062f\u062e\u0644 \u0627\u0644\u0645\u0627\u0644 \u0627\u0644\u0642\u064a\u0627\u0633\u064a (MoneyInput) \u2014 \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0645\u062b\u0644 \u0627\u0644\u0631\u0642\u0645 \u060c \u0648\u0644\u0627 \u0642\u0633\u0645\u0629 \u064a\u062f\u0648\u064a\u0629 \u0641\u064a \u0627\u0644\u0645\u0636\u064a\u0641', () => {

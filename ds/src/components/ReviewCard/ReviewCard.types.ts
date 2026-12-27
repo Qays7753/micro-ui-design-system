@@ -19,6 +19,11 @@ export type ReviewSaveState = 'idle' | 'sending' | 'failed';
 export interface ReviewCardProps {
   /** The card title («أبو محمد · طقم صلاة»). */
   label: string;
+  /** البندان 215/216 (أمر المالك 27/12 الجزء 2): ذيل العنوان المحفوظ
+   *  من القص («× 600») — يُرسم بعد الاسم على السطر نفسه ولا يُقص أبداً:
+   *  الاسم وحده يُقص بـ«…» بعد سطرين، والكمية كاملة دائماً — عقد
+   *  ‎labelEnd نفسه الذي أغلقه الثاني في ObjectRow (البند 215). */
+  labelEnd?: string;
   /** The caption under the title, text-secondary. */
   caption?: string;
   /** The optional amount — rides Money at the header's end. 79(ز) (البند

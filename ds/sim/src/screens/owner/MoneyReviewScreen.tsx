@@ -277,6 +277,16 @@ export function MoneyReviewScreen() {
   const orderCard = (o: Order) => {
     const answer = state.reviews.orders[o.id] ?? null;
     const needsPrice = o.price === null;
+    /* البندان 215/216 (أمر المالك 27/12 الجزء 2): فصل الكمية من نهاية
+     * عنوان الطلب — «توزيعة شموع — طلب كبير × 600» يعرض الاسم (يُقص
+     * بـ«…» وحده بعد سطرين) و«× 600» في labelEnd (تبقى ظاهرة أبداً) —
+     * النمط نفسه الذي أغلقه الرابع في «الطلبات» (orderTitleEnd). لا
+     * كمية في النهاية → لا فصل (البطاقة كما كانت). */
+    const endMatch = o.content.match(/\s×\s(\d+)$/u);
+    const labelEnd = endMatch ? `× ${endMatch[1]}` : undefined;
+    const label = labelEnd
+      ? o.content.slice(0, o.content.length - labelEnd.length).trimEnd()
+      : o.content;
     /* ق7 — القرار 83: العنوان المنتج، والعميل إن وُجد في السطر الثاني
      * مع الرقم والموعد. */
     const captionParts = [
@@ -287,7 +297,8 @@ export function MoneyReviewScreen() {
     return (
       <ReviewCard
         key={o.id}
-        label={o.content}
+        label={label}
+        labelEnd={labelEnd}
         caption={captionParts.join(' · ')}
         amount={o.price !== null ? { value: filsToMoneyString(o.price) } : undefined}
         choices={[
