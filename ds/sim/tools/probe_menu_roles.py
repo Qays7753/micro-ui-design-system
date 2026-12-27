@@ -45,6 +45,18 @@ def enter_role(pg, role: str) -> None:
     pg.wait_for_timeout(1500)
 
 
+def close_menu(pg) -> None:
+    """إغلاق اللوحة كاملة: رجوع تاريخي إلى مدخل ما قبل اللوحة،
+    مع انتظار أن يزول عنصرها من الشاشة."""
+    try:
+        pg.evaluate("() => window.history.back()")
+        pg.wait_for_timeout(800)
+        pg.evaluate("() => window.history.back()")
+        pg.wait_for_timeout(800)
+    except Exception:
+        pass
+
+
 def open_menu(pg) -> bool:
     btn = pg.locator('button[aria-label="القائمة"]')
     if not btn.count():
@@ -280,21 +292,33 @@ def probe_owner_deep(pg) -> None:
         }"""
     )
     check(proj_after, "المالك: تبديل المشروع يُحفظ فوراً (reef في المفتاح الدائم)")
-    # العودة إلى المشروع الأصلي لاستمرار السيناريو — التبديل يغلق
-    # القائمة فتُعاد فتحها من الزر بلمس حقيقي.
-    if not pg.locator('.sim-apanel-row:has-text("مشاريعي وأعمالي")').first.is_visible():
-        pg.locator('button[aria-label="القائمة"]').first.tap()
-        pg.wait_for_timeout(900)
-    pg.locator('.sim-apanel-row:has-text("مشاريعي وأعمالي")').first.tap()
+    # العودة إلى المشروع الأصلي لاستمرار السيناريو — بعد التبديل
+    # تُغلق القائمة بإغلاقها الكامل ثم تُعاد فتحها من الزر بلمس
+    # حقيقي (طبقات التبديل قد تعلق بعرض انتقالي).
+    close_menu(pg)
+    open_menu(pg)
+    pg.locator('.sim-apanel-row:has-text("مشاريعي وأعمالي")').first.tap(timeout=8000)
     pg.wait_for_timeout(900)
-    if not pg.locator('.sim-apanel-row:has-text("' + proj_before + '")').first.is_visible():
-        pg.locator('button[aria-label="القائمة"]').first.tap()
-        pg.wait_for_timeout(900)
-    pg.locator('.sim-apanel-row:has-text("' + proj_before + '")').first.tap()
+    close_menu(pg)
+    open_menu(pg)
+    pg.locator('.sim-apanel-row:has-text("' + proj_before + '")').first.tap(timeout=8000)
     pg.wait_for_timeout(700)
 
-    # 6) التأكيدات: سجّل الخروج بلا تأكيد لا يخرج، وبالتأكيد يخرج.
-    pg.locator('.sim-apanel-row:has-text("سجّل الخروج")').first.tap()
+
+
+def open_owner_menu(pg) -> None:
+    """جلسة نظيفة: شاشة الأدوار → دخول المالك → فتح القائمة."""
+    pg.goto(BASE)
+    pg.wait_for_timeout(1400)
+    pg.locator('.mds-object-row:has-text("' + ROLE_ROW["owner"] + '")').first.tap()
+    pg.wait_for_timeout(1500)
+    open_menu(pg)
+
+
+def probe_owner_confirm(pg) -> None:
+    """تأكيدات الحساب بجلسة نظيفة: سجّل الخروج وبدّل الحساب."""
+    open_owner_menu(pg)
+    pg.locator('.sim-apanel-row:has-text("سجّل الخروج")').first.tap(timeout=8000)
     pg.wait_for_timeout(900)
     sheet_open = pg.evaluate(
         "() => [...document.querySelectorAll('.mds-sheet')].some(s => (s.getAttribute('aria-label') ?? '').includes('سجّل الخروج'))"
@@ -304,16 +328,30 @@ def probe_owner_deep(pg) -> None:
     pg.wait_for_timeout(800)
     still_in = pg.evaluate("() => document.querySelector('[data-sim-role-screen]') === null")
     check(still_in, "المالك: «إبقاء» لا يخرج")
-    pg.locator('.sim-apanel-row:has-text("سجّل الخروج")').first.tap()
+    pg.locator('.sim-apanel-row:has-text("سجّل الخروج")').first.tap(timeout=8000)
     pg.wait_for_timeout(700)
     pg.locator('.mds-sheet button:has-text("سجّل الخروج")').first.tap()
     pg.wait_for_timeout(1000)
     exited = pg.evaluate("() => document.querySelector('[data-sim-role-screen]') !== null")
     check(exited, "المالك: التأكيد يخرج إلى شاشة الأدوار")
+    # بدّل الحساب: نفس التأكيد.
+    open_owner_menu(pg)
+    pg.locator('.sim-apanel-row:has-text("بدّل الحساب")').first.tap(timeout=8000)
+    pg.wait_for_timeout(900)
+    sheet2 = pg.evaluate(
+        "() => [...document.querySelectorAll('.mds-sheet')].some(s => (s.getAttribute('aria-label') ?? '').includes('بدّل الحساب'))"
+    )
+    check(sheet2, "المالك: بدّل الحساب يفتح ورقة تأكيد")
+    pg.locator('.mds-sheet button:has-text("إبقاء")').first.tap()
+    pg.wait_for_timeout(600)
 
-    # 7) الأثر يبقى بعد إعادة فتح التطبيق (reload).
-    enter_role(pg, "owner")
-    open_menu(pg)
+
+def probe_owner_persist(pg) -> None:
+    """الأثر يبقى بعد إعادة فتح التطبيق بجلسة نظيفة: المفتاح المحفوظ
+    من الجلسة السابقة (الاسم والصورة والإخفاء والإشعارات) يُقرأ عند
+    البناء، ويظهر في القائمة وشاشة الأدوار."""
+    pg.goto(BASE)
+    pg.wait_for_timeout(1400)
     kept = pg.evaluate(
         """() => {
           const raw = window.localStorage.getItem('micro-sim:menu-settings') ?? '{}';
@@ -330,23 +368,81 @@ def probe_owner_deep(pg) -> None:
     check(bool(kept["photo"]), "الأثر المحفوظ: صورة المشروع في المفتاح بعد إعادة الفتح")
     check(bool(kept["hidden"]), "الأثر المحفوظ: إخفاء المبالغ في المفتاح")
     check(kept["orders"] is False, "الأثر المحفوظ: مفتاح إشعارات الطلبات في المفتاح")
-    # ظهوره في كل مكان: القائمة وشاشة الأدوار.
-    in_menu = pg.evaluate(
-        "() => document.body.textContent.includes('مشروع الورشة الجديد')"
-    )
-    check(in_menu, "الأثر المحفوظ: الاسم يظهر في القائمة بعد إعادة الفتح")
-    # شاشة الأدوار: خروج ثم انظر الصف.
-    pg.locator('.sim-apanel-row:has-text("سجّل الخروج")').first.tap()
-    pg.wait_for_timeout(700)
-    pg.locator('.mds-sheet button:has-text("سجّل الخروج")').first.tap()
-    pg.wait_for_timeout(900)
     in_roles = pg.evaluate(
         "() => document.querySelector('[data-sim-role-screen]')?.textContent?.includes('مشروع الورشة الجديد') ?? false"
     )
-    check(in_roles, "الأثر المحفوظ: الاسم يظهر في شاشة الأدوار")
+    check(in_roles, "الأثر المحفوظ: الاسم يظهر في شاشة الأدوار بعد إعادة الفتح")
+    pg.locator('.mds-object-row:has-text("' + ROLE_ROW["owner"] + '")').first.tap()
+    pg.wait_for_timeout(1500)
+    open_menu(pg)
+    in_menu = pg.evaluate("() => document.body.textContent.includes('مشروع الورشة الجديد')")
+    check(in_menu, "الأثر المحفوظ: الاسم يظهر في القائمة بعد إعادة الفتح")
 
 
-def run(engine: str) -> None:
+def probe_owner_close_conditions(pg, w: int, h: int) -> None:
+    """أمر الجزء 2 — البنود الأربعة بعد سيناريو المالك:
+    1) ورقة الصورة فوق شاشة إعدادات المشروع وكل خياراتها تُضغط.
+    2) الاسم والصورة والمفاتيح تبقى بعد إعادة فتح التطبيق.
+    3) لوحة المفاتيح لا تغطي حقل الاسم (360×640: صافي الارتفاع
+       بدون لوحة افتراضية 280).
+    4) على 320: لا نص مقصوص ولا تداخل."""
+    keyboard = 280
+    # 1) الورقة فوق الشاشة وخياراتها تُضغط.
+    open_menu(pg)
+    pg.locator('.sim-apanel-row:has-text("إعدادات المشروع")').first.tap()
+    pg.wait_for_timeout(900)
+    pg.locator('button:has-text("غيّر الصورة")').first.tap()
+    pg.wait_for_timeout(900)
+    layers = pg.evaluate(
+        "() => { const sheet = document.querySelector('.mds-sheet'); const page = document.querySelector('.sim-ppage'); if (!sheet || !page) return {sheet: false}; return {sheet: true, sheetZ: getComputedStyle(sheet).zIndex, pageZ: getComputedStyle(page).zIndex, sheetOnTop: Number(getComputedStyle(sheet).zIndex) >= Number(getComputedStyle(page).zIndex)}; }"
+    )
+    check(layers.get("sheet", False) and layers.get("sheetOnTop", False),
+          "الورقة فوق شاشة الإعدادات: z=" + str(layers.get("sheetZ")) + " على " + str(layers.get("pageZ")))
+    for label in ("اختر صورة من جهازك", "احذف الصورة"):
+        loc = pg.locator('button:has-text("' + label + '")')
+        if loc.count():
+            try:
+                loc.first.tap(timeout=3000)
+                pg.wait_for_timeout(500)
+                check(True, "خيار الورقة «" + label + "» يُضغط")
+            except Exception:
+                check(False, "خيار الورقة «" + label + "» لا يُضغط")
+        else:
+            # «احذف الصورة» تظهر عند وجود صورة فقط — لا فحص فشل.
+            pass
+    try:
+        pg.locator('.mds-sheet button:has-text("إبقاء")').first.tap(timeout=2500)
+    except Exception:
+        try:
+            pg.evaluate("() => window.history.back()")
+        except Exception:
+            pass
+    pg.wait_for_timeout(500)
+    pg.locator('.sim-ppage button[aria-label="رجوع"]').first.tap()
+    pg.wait_for_timeout(700)
+
+    # 3) لوحة المفاتيح لا تغطي حقل الاسم.
+    pg.locator('.sim-apanel-row:has-text("إعدادات المشروع")').first.tap()
+    pg.wait_for_timeout(900)
+    pg.locator('.sim-ppage-row:has-text("اسم المشروع")').first.tap()
+    pg.wait_for_timeout(600)
+    box = pg.locator('input[aria-label="اسم المشروع"], input[name="اسم المشروع"]').first.bounding_box()
+    if box:
+        visible_height = h - keyboard
+        check(box["y"] + box["height"] <= visible_height,
+              "حقل الاسم فوق لوحة المفاتيح: bottom=" + str(round(box["y"] + box["height"])) + " ≤ " + str(visible_height))
+    pg.locator('.sim-ppage button[aria-label="رجوع"]').first.tap()
+    pg.wait_for_timeout(700)
+
+    # 4) لا قص ولا تداخل على عرض الشاشة الممرر.
+    overflow = pg.evaluate(
+        "() => { const bad = []; const vw = document.documentElement.clientWidth; for (const el of document.querySelectorAll('.sim-apanel *, .sim-ppage *')) { const r = el.getBoundingClientRect(); if (r.width === 0) continue; if (r.right > vw + 1 || r.left < -1) { bad.push((el.className || el.tagName).toString().slice(0, 24) + '@' + Math.round(r.right)); } } return {vw, scrollW: document.documentElement.scrollWidth, bad: bad.slice(0, 6)}; }"
+    )
+    check(overflow["scrollW"] <= w + 1 and not overflow["bad"],
+          "لا قص ولا تداخل على " + str(w) + ": scrollW=" + str(overflow["scrollW"]) + " خارج الحدود: " + str(overflow["bad"]))
+
+
+def run(engine: str, w: int = 360, h: int = 740) -> None:
     server = sim_server.serve(DIST, 5097)
     try:
         with sync_playwright() as pw:
@@ -354,12 +450,15 @@ def run(engine: str) -> None:
                 b = pw.webkit.launch()
             else:
                 b = pw.chromium.launch()
-            ctx = b.new_context(viewport={"width": 360, "height": 740},
+            ctx = b.new_context(viewport={"width": w, "height": h},
                                 has_touch=True, is_mobile=True)
             pg = ctx.new_page()
             for role in ("owner", "driver", "supplier", "reviewer", "guest"):
                 probe_role(pg, role)
             probe_owner_deep(pg)
+            probe_owner_confirm(pg)
+            probe_owner_persist(pg)
+            probe_owner_close_conditions(pg, w, h)
             ctx.close()
             b.close()
     finally:
@@ -368,7 +467,9 @@ def run(engine: str) -> None:
 
 if __name__ == "__main__":
     engine = sys.argv[1] if len(sys.argv) > 1 else "chromium"
-    run(engine)
+    wid = int(sys.argv[2]) if len(sys.argv) > 2 else 360
+    hei = int(sys.argv[3]) if len(sys.argv) > 3 else 740
+    run(engine, wid, hei)
     failed = [label for ok, label in results if not ok]
     print("total:", len(results), "failed:", len(failed), flush=True)
     sys.exit(1 if failed else 0)

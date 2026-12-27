@@ -19,7 +19,7 @@
  * بطاقات J07 إلى حساب المالك، والمورد إلى حسابه، والزائر
  * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى الزائر.
  */
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AmountsHiddenIcon,
   AskSymbolIcon,
@@ -297,6 +297,16 @@ export function StartFlow({
   ) => void;
 }) {
   const [screen, setScreen] = useState<StartScreenId>(startScreen);
+
+  /* الدخول شكلي (عيب المالك 1): J02 «ننتظر Google…» لا تبقى — بعد
+     انتظار قصير تنتقل وحدها إلى الشاشة التالية في الرحلة (اختيار
+     الدور). لا ربط حقيقي ولا شبكة. و«ألغِ» يزيل الشاشة فتنظَّف
+     المؤقت قبل انقضائه ولا انتقال بعد الإلغاء. */
+  useEffect(() => {
+    if (screen !== 'waiting') return undefined;
+    const t = window.setTimeout(() => setScreen('roles'), 2200);
+    return () => window.clearTimeout(t);
+  }, [screen]);
   /* ت6 (سطر الربط وحده): رجوع النظام في الرحلة — الخطاف في
      motion/startFlowBack.ts (صاحب مدخلات التاريخ مكان السلسلة المحلية). */
   useStartFlowBack(screen, setScreen);
@@ -656,7 +666,10 @@ export function StartFlow({
                 className={i === 0 ? 'sim-start-card sim-start-card--selected' : 'sim-start-card'}
                 onClick={() => {
                   if (i === 0) setScreen('welcome');
-                  if (i === 1) setScreen('createAccount');
+                  /* «نسيت كلمة السر» تفتح خطوتها في النموذج (J04):
+                     الخطوات بخط ثانٍ — كانت صفًا يبدو زرًا ولا
+                     يعمل (عيب المالك 2). */
+                  if (i === 1 || i === 2) setScreen('createAccount');
                 }}
               >
                 {/* أيقونات المكتبة كما في النموذج: هاتف
