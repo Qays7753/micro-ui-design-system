@@ -234,9 +234,9 @@ function SearchNextResults(props: {
   if (loading) {
     return (
       <div className="sim-searchnext-skeletons">
-        <Skeleton />
-        <Skeleton />
-        <Skeleton />
+        <Skeleton variant="body" />
+        <Skeleton variant="body" />
+        <Skeleton variant="body" />
       </div>
     );
   }
@@ -475,7 +475,7 @@ function SearchNextPage({
             onRecentRemove={(text) => setRecents(removeRecentSearch(screen, text))}
             onClearRecents={() => setRecents(clearRecentSearches(screen))}
             onCommit={commit}
-            onPickCategory={(id) => {
+            onPickCategory={() => {
               dispatch({ type: 'ui/searchClose' });
               dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
             }}
