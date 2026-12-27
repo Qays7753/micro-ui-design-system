@@ -3689,3 +3689,138 @@ button.sim-later--tap {
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
 }
+
+/* ══ البحث الجديد: مربع اسم الصفحة الذي يكبر (micro-r4/2-search —
+   أمر المالك 27/12 الجزء 2، خلف SEARCH_NEXT_READY) ══
+   الغلاف بارتفاع الشاشة نفسها (كما صفحة الإشعارات): PageSearch
+   block-size 100% يحتاج أبا بارتفاع محدد، والصفحة تتمرر داخله. */
+.sim-screen--searchnext {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  block-size: 100dvh;
+}
+.sim-screen--searchnext > .mds-page-search {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+/* شاشة البحث: حشوة وأسطر النتائج. */
+.sim-searchnext-group {
+  margin-block-end: var(--mds-space-12);
+}
+.sim-searchnext-group__title {
+  margin: 0 0 var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+.sim-searchnext-state {
+  margin: var(--mds-space-12) 0;
+  color: var(--mds-color-text-primary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-notification-notice-line);
+}
+.sim-searchnext-state--hint {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+}
+.sim-searchnext-skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-12);
+}
+.sim-searchnext-hit {
+  font-weight: 600;
+}
+
+/* «بحثت عنه» (B03): سطر لكل كلمة و✕ الخاص به. */
+.sim-searchnext-recents-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+}
+.sim-searchnext-recent {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+.sim-searchnext-recent__press {
+  flex: 1;
+  min-block-size: 44;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mds-color-text-primary);
+  font: inherit;
+  font-size: var(--mds-type-label-size);
+  text-align: start;
+}
+.sim-searchnext-recent__remove {
+  flex: none;
+  inline-size: 44;
+  block-size: 44;
+  border: 0;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-strong-size);
+}
+
+/* «الأقسام» المربعات المرسومة (§6: السوق دائماً). */
+.sim-searchnext-cats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-12);
+}
+.sim-searchnext-cat {
+  display: grid;
+  place-items: center;
+  block-size: 64;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font: inherit;
+  font-size: var(--mds-type-caption-size);
+}
+
+/* شارة الكلمة المعتمدة تحت الشريط (§7): صف 56 وشارة 40 بشكل الفلتر
+   المختار (brand-anchor ونص أبيض) ثم العدد. */
+.sim-searchnext-applied {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-block-size: 56;
+  margin: 0;
+}
+.sim-searchnext-applied__chip {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  max-inline-size: 100%;
+  min-block-size: 40;
+  padding: 0 var(--mds-space-16);
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font: inherit;
+  font-size: var(--mds-type-label-strong-size);
+}
+.sim-searchnext-applied__word {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sim-searchnext-applied__x {
+  flex: none;
+}
+.sim-searchnext-applied__count {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+}

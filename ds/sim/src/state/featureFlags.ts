@@ -55,6 +55,17 @@ export const MONEY_NEXT_READY = false;
 export const NOTIFY_ORDERS_NEXT_READY = false;
 
 /**
+ * البحث الجديد (أمر المالك 27/12/2026 — الجزء 2): مربع اسم الصفحة
+ * الذي يكبر ويصير بحثاً (micro-r4/2-search MICRO-SEARCH-1.0 و
+ * design-kit/12-search) في الصفحات الخمس (المالية والطلبات ومشروعي
+ * الآن والتوصيل والسوق). المضيف SearchNextHost في
+ * screens/search/SearchNext.tsx: مطفأ يرسم الشكل القائم نفسه،
+ * ومفتوحاً يرسم PageSearch. المفتاح مطفأ على main: لا مدخل يصل
+ * إليه ولا يتغير شيء يراه المستخدم؛ يفتحه المنسق بعد فحصه.
+ */
+export const SEARCH_NEXT_READY = false;
+
+/**
  * القائمة الجانبية وشاشات ما بعدها (conf98 الجزء 3 — أمر المالك
  * 26/12/2026): نماذج design-kit/3-panel (K01..K13). المفتاح مطفأ
  * على main: لا مدخل يصل إليها؛ الإدخال للقياس ‎?panel=<id> وحده
