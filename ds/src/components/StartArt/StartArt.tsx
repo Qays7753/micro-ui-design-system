@@ -12,6 +12,7 @@
 import { BAND_ART, WELCOME_TILES } from './StartArt.art';
 import type { StartArtProps } from './StartArt.types';
 import './StartArt.css';
+import { ar } from '../../i18n/ar';
 
 /** اسم المشروع داخل رسم «project»: النموذج J06 يرسم النص داخل
  *  الـSVG نفسه (text 15.5 وسط البطاقة 114×32 على وجه الصندوق) —
@@ -24,17 +25,16 @@ function projectSvg(
 ): string {
   const svg = BAND_ART[scene];
   if (scene !== 'project') return svg;
+  // البند 230 (ds-copy): نص الرسم الافتراضي من القاموس لا سلسلة حية.
+  const seed = ar['start.art.projectSeed'].text;
   if (!projectName) {
-    return svg.replace(
-      /<text x="131"[^>]*>ورشة الياسمين<\/text>/,
-      '',
-    );
+    return svg.replace(new RegExp(`<text x="131"[^>]*>${seed}</text>`), '');
   }
   const escaped = projectName
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
-  return svg.replace('ورشة الياسمين', escaped);
+  return svg.replace(seed, escaped);
 }
 
 export function StartArt({

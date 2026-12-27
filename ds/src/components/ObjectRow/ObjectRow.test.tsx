@@ -474,3 +474,18 @@ describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القاب�
     const plain = render(<ObjectRow label="صف عادي" leading={false} />);
     expect(plain.container.querySelector('.mds-object-row-title--with-end')).toBeNull();
   });
+
+describe('البند 231 — مُقصّ السطرين المشترك لا تبطل قاعدة nowrap', () => {
+  it('عنوان يحمل الصنف المشترك mds-clamp-2: القاعدة المخصّصة تعلو nowrap', () => {
+    const { container } = render(
+      <ObjectRow label="عنوان طويل يمتد أكثر من سطرين بلا قص" />,
+    );
+    const title = container.querySelector('.mds-object-row-title') as HTMLElement;
+    // التركيب يسمح بحمل الصنف المشترك (كما يركّبه مستعملو القص).
+    title.classList.add('mds-clamp-2');
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // البند 231: قاعدة أعلى من nowrap العامة على الجمع نفسه.
+    expect(css).toMatch(/\.mds-object-row-title\.mds-clamp-2\s*\{[^}]*white-space:\s*normal/s);
+    expect(css).toMatch(/\.mds-object-row-title\.mds-clamp-2\s*\{[^}]*overflow-wrap:\s*anywhere/s);
+  });
+});

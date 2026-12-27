@@ -154,8 +154,20 @@ describe('أدواتي-1 «التكلفة والسعر» — الشاشة الح
     // بلا تغيير: الرجوع فوري (لا ورقة).
     await press(screen.getByRole('button', { name: 'رجوع إلى مشروعي الآن' }));
     expect(screen.queryByText('تتجاهل التغييرات؟')).toBeNull();
-    // عودة إلى الأداة ثم بتغيير: يسأل.
-    await openPricingTool();
+    // عودة إلى الأداة من لوحة المطوّر في الجلسة نفسها — لا رحلة بداية
+    // من جديد ولا cleanup: التسريع المطلوب للبند المسجل كان يجعل
+    // الاختبار يتجاوز خمس ثوانٍ بفتح الرحلة كاملة مرتين.
+    const barBadge2 = document.querySelector('[data-sim-bar] [data-sim-version]')!;
+    await act(async () => {
+      fireEvent.pointerDown(barBadge2, { pointerId: 3 });
+      await new Promise((r) => setTimeout(r, 600));
+      fireEvent.pointerUp(barBadge2, { pointerId: 3 });
+    });
+    await press(document.querySelector('[data-sim-open-pricing-tool]')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    expect(document.querySelector('[data-sim-screen-body="pricingTool"]')).toBeTruthy();
     await typeAmount('تكلفة الوحدة', '7');
     await press(screen.getByRole('button', { name: 'رجوع إلى مشروعي الآن' }));
     expect(screen.getByText('تتجاهل التغييرات؟')).toBeTruthy();

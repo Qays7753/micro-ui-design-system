@@ -171,11 +171,20 @@ export function fundIdFromText(text: string): FundId | null {
   return null;
 }
 
-/** طرف البيع من «لـ…»: «لرنا العبادي» → «رنا العبادي». null حين لا ذكر. */
+/** طرف البيع من «لـ…»: «لرنا العبادي» → «رنا العبادي». null حين لا ذكر.
+ * حدود الكلمات لا تعمل مع الحروف العربية في JS (\b لا يعرفها — عيب
+ * رُصد بسيناريو س7 نفسه: «سجّل بيع 25 دينار لرنا العبادي» ما كان يقرأ
+ * الطرف فيسأل «ممن؟» بلا داعٍ) — فالحد الحقيقي: لا حرف عربي ولا رقم
+ * قبل اللام. والاسم يقف عند أول رقم أو « من » (الصندوق) أو اسم صندوق. */
 function partyFromText(text: string): string | null {
-  const m = text.match(/\b(?:ل|لـ)([\u0600-\u06FF][\u0600-\u06FF\s]{1,30})/);
+  const t = normalizeArabic(text);
+  const m = t.match(/(?:^|[^\u0600-\u06FF\d])لـ?([\u0600-\u06FF][\u0600-\u06FF\s]*)/);
   if (!m) return null;
-  const name = m[1]!.replace(/^(?:لـ|ل)/, '').trim();
+  const name = m[1]!
+    .split(/[\d\u0660-\u0669]/)[0]!
+    .split(' من ')[0]!
+    .replace(/\s+(?:من\s+)?(?:درج|الكاش|الحساب|المحفظه).*$/, '')
+    .trim();
   return name.length >= 2 ? name : null;
 }
 
