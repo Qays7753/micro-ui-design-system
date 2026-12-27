@@ -98,9 +98,11 @@ export function DashNextEntry() {
     if (entered.current) return;
     entered.current = true;
     dispatch({ type: 'role/enter', role: 'owner' });
-    if (dashMeasure() === 'hidden') dispatch({ type: 'amountsHidden/set', hidden: true });
+    /* حالة قياس حتمية: إخفاء المبالغ لhidden وحده — حامل الجهاز يحفظ
+       الإخفاء في localStorage فبدون هذا الضبط تبقى حالة سابقة عالقة
+       في مدخل لاحق. */
+    dispatch({ type: 'amountsHidden/set', hidden: dashMeasure() === 'hidden' });
     dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
   if (role === null) return null;
   return null;
@@ -290,7 +292,7 @@ export function DashboardNextScreen() {
   const { hidden } = useAmountVisibility();
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [dayOpen, setDayOpen] = useState<number | null>(null);
-  const measure = useMemo(dashMeasure, []);
+  const measure = useMemo(() => dashMeasure(), []);
   const gradientId = useId();
 
   /* بيانات القياس من البذرة نفسها: loss يثبّت اليوم على آخر يوم في
@@ -298,22 +300,29 @@ export function DashboardNextScreen() {
      مصاريف)، وnew يعرض المشروع لحظة افتتاحه (حركتا الافتتاح وحدهما:
      لا ديون ولا طلبات). */
   const today = measure === 'loss' ? LOSS_TODAY : SIM_TODAY;
-  const movements = measure === 'new'
-    ? state.movements.filter((m) => m.saved && m.op === 'opening')
-    : state.movements;
-  const debts =
-    measure === 'new'
-      ? []
-      : measure === 'loss'
-        ? state.debts.filter((d) => d.since <= today)
-        : state.debts;
-  /* طلبات المشروع الحالي وحده (projectView — طلبات «حلويات بيت الريف»
-     في الحالة نفسها ليست طلباتك). */
-  const orders = measure === 'new' ? [] : projectView(state).orders;
-  const input: FiguresInput = useMemo(
-    () => ({ movements, debts, orders, funds: FUNDS, today }),
-    [movements, debts, orders, today],
-  );
+  /* إسقاط حالة القياس على بيانات البذرة نفسها في مذكرة واحدة: حركات
+     الافتتاح وحدها للمشروع الجديد، وخطوط الدين المفتوحة قبل اليوم
+     المثبّت لشهر الخسارة، وطلبات المشروع الحالي وحده (projectView —
+     طلبات «حلويات بيت الريف» في الحالة نفسها ليست طلباتك). */
+  const { input, movements, debts, orders } = useMemo(() => {
+    const movs =
+      measure === 'new'
+        ? state.movements.filter((m) => m.saved && m.op === 'opening')
+        : state.movements;
+    const dbs =
+      measure === 'new'
+        ? []
+        : measure === 'loss'
+          ? state.debts.filter((d) => d.since <= today)
+          : state.debts;
+    const ors = measure === 'new' ? [] : projectView(state).orders;
+    return {
+      movements: movs,
+      debts: dbs,
+      orders: ors,
+      input: { movements: movs, debts: dbs, orders: ors, funds: FUNDS, today } as FiguresInput,
+    };
+  }, [measure, state, today]);
 
   /* رجوع الشاشة التي فُتحت منها (زر «المؤشرات» في «مشروعي الآن» —
      ui/back يعيد إلى الموضع نفسه بت9). */
@@ -717,7 +726,7 @@ export function DashboardNextScreen() {
                   {needs.map((row) => (
                     <button key={row.key} type="button" className="sim-dash-needs-row" onClick={row.onPress}>
                       <span className={`sim-dash-needs-dot${row.dot === 'problem' ? ' sim-dash-needs-dot--problem' : ''}`} />
-                      <span>
+                      <span className="sim-dash-needs-text">
                         <b>{row.title}</b>
                         <span className="sim-dash-sub">{row.sub}</span>
                       </span>

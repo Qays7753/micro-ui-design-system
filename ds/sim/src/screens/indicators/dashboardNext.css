@@ -14,6 +14,11 @@
 /* ── اللوحة: شبكة واحدة وفجوة 12 (surface-to-surface) وcontainer
    لاستعلامات 320 (D06). الخط واللون من الجذر كما في المحاكي. ── */
 .sim-dash {
+  /* خط اللوحة من النموذج نفسه (.db): ‏Plex ‏16/24 — أسطر الجُمل
+     والأزرار داخلها، وكل عنوان يحدد سطره بنفسه. */
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
   display: grid;
   gap: var(--mds-layout-surface-to-surface);
   container-type: inline-size;
@@ -130,15 +135,14 @@
   background: var(--mds-color-brand-signal);
   animation: sim-dash-pulse 2s 1.4s ease-out infinite;
 }
-/* محور الأسطر: الأطراف عند 16، أسفل 8، و12/16 بلون المرسي الثانوي. */
+/* محور الأسطر: صف جرٍّ عادي بعد الرسم (وسم النموذج نفسه: 12/16
+   وحشوة سفلية 10) — لا موضع مطلقاً. */
 .sim-dash-hero-axis {
-  position: absolute;
-  inset-inline: var(--mds-space-16);
   display: flex;
   justify-content: space-between;
-  inset-block-end: var(--mds-space-8);
   font-size: var(--mds-type-micro-size);
   line-height: var(--mds-type-micro-line);
+  padding-block-end: var(--mds-space-10);
   color: var(--mds-color-on-anchor-secondary);
 }
 .sim-dash-hero-legend {
@@ -160,6 +164,11 @@
 }
 .sim-dash-hero-two > div {
   padding: var(--mds-space-12) var(--mds-space-16) var(--mds-layout-chart-quad-padding-top);
+}
+/* تسميتا «دخل» و«خرج» كتلتان كنموذجهما (.s وسم div): السطر المرسوم
+   سطر التسمية نفسه (13/20)، لا سطر الخلية الحامل (16/24). */
+.sim-dash-hero-two .sim-dash-sub {
+  display: block;
 }
 .sim-dash-hero-two > div + div {
   border-inline-start: 1px solid rgba(255, 255, 255, .14);
@@ -193,7 +202,7 @@
   font: inherit;
 }
 .sim-dash-needs-row:first-of-type { border-block-start: 0; }
-.sim-dash-needs-row > span { flex: 1; min-inline-size: 0; }
+.sim-dash-needs-row > .sim-dash-needs-text { flex: 1; min-inline-size: 0; }
 .sim-dash-needs-row b {
   display: block;
   font-weight: 600;
