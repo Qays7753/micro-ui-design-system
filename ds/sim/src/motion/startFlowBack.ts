@@ -91,8 +91,9 @@ export function useStartFlowBack<T extends string>(screen: T, setScreen: (next: 
   // يُنظّف دفعة واحدة فلا مدخلات ميتة فوق التطبيق. popstate الواحد
   // يصل الجسرَ بعد التركيب ولا يطابق شيئاً على جذر تبويب — سليم.
   useEffect(() => {
+    const stack = stackRef.current;
     return () => {
-      const left = stackRef.current.length;
+      const left = stack.length;
       if (left > 0) window.history.go(-left);
     };
   }, []);

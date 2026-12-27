@@ -234,7 +234,10 @@ export function HistoryBridge() {
     }
     ignorePopRef.current += 1;
     window.history.back();
-  }, [state.ui.openListing]);
+    /* state.ui.screen في القائمة: الأثر يعيد تشغيله عند تغير الشاشة وحده
+       فيرجع مبكراً (prev === listing) — لا سلوك جديد، والقراءة أعلاه
+       صحيحة للالتزام نفسه. */
+  }, [state.ui.openListing, state.ui.screen]);
 
   // الشاشات الفرعية: دخول forward يدفع، خروج (ui/back) يعود — وبعد #56
   // السلسلة متعددة المستويات، فانتقال prevScreen قيمة→قيمة صار يحدث في
