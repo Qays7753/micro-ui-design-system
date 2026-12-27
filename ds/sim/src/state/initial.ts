@@ -201,6 +201,9 @@ export function initialMarket(): MarketState {
     contactedAt: {},
     reachedAsked: [],
     reachedFor: null,
+    // السوق 2.0 (خلف MARKET_NEXT_READY): عدّاد ضغطات تبويب «السوق»
+    // أثناء الجولة — 0 حتى أول ضغطة (توقظ الجولة إلى رئيسيتها).
+    nextHomePress: 0,
   };
 }
 

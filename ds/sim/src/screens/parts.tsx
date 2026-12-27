@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
-import { NOTIFY_ORDERS_NEXT_READY } from '../state/featureFlags';
+import { NOTIFY_ORDERS_NEXT_READY, MARKET_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
 import type { ComponentType, ReactNode } from 'react';
 import {
@@ -443,8 +443,17 @@ export function OwnerTabBar() {
       /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير إلى
        * الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01 بمسح الفلاتر،
        * ومن تبويب آخر آخر شاشة سوق كما تُركت. */
-      if (ui.screen === 'market') scrollToTopOf('market');
-      else dispatch({ type: 'market/pressTab' });
+      if (ui.screen === 'market') {
+        /* السوق 2.0 (عيب المالك في SIM-PENDING): داخل الجولة سلسلة
+         * الشاشات محلية (القسم/النتائج/الفلاتر) فإعادة التمرير لا
+         * تكفي — الضغط يمر من المخزن (pressTab يوقظ الجولة إلى
+         * رئيسيتها ويصفّر فلاترها كما قرار 21). المفتاح مطفأ فسلوك
+         * M-01 القديم كما هو تماماً. */
+        if (MARKET_NEXT_READY) dispatch({ type: 'market/pressTab' });
+        else scrollToTopOf('market');
+        return;
+      }
+      dispatch({ type: 'market/pressTab' });
       return;
     }
     // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).
