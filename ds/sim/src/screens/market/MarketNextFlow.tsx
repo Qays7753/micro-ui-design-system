@@ -61,7 +61,7 @@ export function MarketNextFlow({ variant = 'owner' }: { variant?: 'owner' | 'gue
   );
   const onBack = useCallback(() => {
     dispatch({ type: 'market/nextBack' });
-  }, []);
+  }, [dispatch]);
 
   switch (view.name) {
     case 'allSections':
