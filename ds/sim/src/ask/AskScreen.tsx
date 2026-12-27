@@ -71,6 +71,7 @@ import type { AskResult } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
 import { useToastExit } from '../motion/toastMotion';
+import { askMarkRef } from '../motion/logoRefs';
 import {
   JOURNEY_RECEIPT_HOLD_MS,
   JOURNEY_SAVE_MS,
@@ -1047,6 +1048,13 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         ref={panelRef as unknown as Ref<HTMLDivElement>}
         label={contextLabel}
         caption={contextCaption}
+        /* MICRO-R6 §3/§4 — رحلة الفتح: شعار الوسط يهبط من شعار الزر
+           (from=علامة الشريط) فيصل عند 400 ثم تكمل «start» حتى 1060
+           (الوصول في النموذج رحلة، لا ظهوراً في مكانه). كانت الرحلة
+           غائبة: landingFrom لا يُمرَّر فلا جسم انتقال عند الفتح
+           (رصد قياس الطبقة المتحركة: صفر إطار في 12 — أمر المالك
+           27/12 الجزء 2). */
+        landingFrom={askMarkRef}
         value={question}
         state={state.toggles.offline ? 'offline' : 'idle'}
         onChange={setQuestion}

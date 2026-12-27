@@ -470,21 +470,40 @@ PHYSICAL_PROPS_RE = re.compile(
 # (micro-r5/1-components §2.4 و§2.6 — القرار 91 «النسخ أولاً»)، وهندسة
 # النموذج نفسها مكتوبة بإزاحات فيزيائية (left/right لعمودي الأربعة
 # وحافة المكعب) وطبقات z-index رقمية وظل الحافة مدرّجاً خاماً، فتبقى
-# في النسخ كما نُقلت حرفياً. الإعفاء محصور بهذين الملفين وحدهما
-# وبالفحصين وحدهما: كل ملف آخر يُرصد كأمس، وشواهد bad/clean لا تمس
-# (أسماؤها مختلفة)، والمواضع المعفاة تُذكر في سطر النتيجة لا تُمسكت
-# مسكوتاً — نمط الاستثناءات الموثقة نفسه (README §5 للقرار 91).
+# في النسخ كما نُقلت حرفياً.
+#
+# وإعفاء موثّق محصور ثانٍ (أمر المنسق 27/12/2026 — البند 218 حصة
+# MicroLogo وحده، الفحصان 20 و28 وحدهما): MicroLogo.css نسخة حرفية
+# من ملف نموذج الشعار المعتمد (micro-r6/src/components/MicroLogo/
+# MicroLogo.css نفسه — القرار 93 «النسخ أولاً»)، وهندسة النموذج نفسها
+# مكتوبة بإزاحات فيزيائية من يسار لوحة الشعار (left: 0 لمواضع القطعة
+# واللوحة والانتقال وسطر الكتابة، ورأس التلميح من --mds-micro-logo-
+# tip-point) — والشعار لا يُعكس في RTL (مواضع القطع محسوبة من يسار
+# اللوحة كما في ملفه)، فتبقى في النسخة كما نُقلت حرفياً.
+#
+# الإعفاءان محصوران بهذه الملفات وحدها وبالفحصين وحدهما: كل ملف آخر
+# يُرصد كأمس، وشواهد bad/clean لا تمس (أسماؤها مختلفة)، والمواضع
+# المعفاة تُذكر في سطر النتيجة لا تُمسكت مسكوتاً — نمط الاستثناءات
+# الموثقة نفسه (README §5 للقرارين 91 و93).
 CHART_COPY_EXEMPT_SUFFIXES = (
     "components/ChartQuad/ChartQuad.css",
     "components/ChartTanks/ChartTanks.css",
 )
 
+MICROLOGO_COPY_EXEMPT_SUFFIXES = (
+    "components/MicroLogo/MicroLogo.css",
+)
+
 
 def is_chart_copy_exempt(path, target_root):
-    """الملفان المُعفيان وحدهما — بالموضع لا بالاسم: مسار نسبي ينتهي
-    بأحد لاحقتي مجلدَي ChartQuad وChartTanks داخل components."""
+    """الملفات المُعفاة وحدها — بالموضع لا بالاسم: مسار نسبي ينتهي
+    بإحدى لاحقات المجلدات المُعفاة داخل components (ChartQuad و
+    ChartTanks بقرار 91، وMicroLogo بقرار 93 — النسخ أولاً)."""
     rel = rel_of(path, target_root).replace("\\", "/")
-    return rel.endswith(CHART_COPY_EXEMPT_SUFFIXES)
+    return (
+        rel.endswith(CHART_COPY_EXEMPT_SUFFIXES)
+        or rel.endswith(MICROLOGO_COPY_EXEMPT_SUFFIXES)
+    )
 
 
 def check_css_logical(gate, target_root, files):
@@ -524,7 +543,7 @@ def check_css_logical(gate, target_root, files):
         " — " + ", ".join(violations[:6]) + ("…" if len(violations) > 6 else "")
         if violations else "")
     if waived:
-        detail = (detail or "كل الخصائص منطقية") + f"؛ {waived} مواضع معفاة موثقة (نسخ حرفي — القرار 91) في ChartQuad/ChartTanks"
+        detail = (detail or "كل الخصائص منطقية") + f"؛ {waived} مواضع معفاة موثقة (نسخ حرفي — القراران 91 و93) في ChartQuad/ChartTanks/MicroLogo"
     (gate.fail if violations else gate.ok)("13.20/physical-css", detail or "كل الخصائص منطقية")
 
 
@@ -587,7 +606,7 @@ def check_shadow_layer(gate, target_root, files):
         problems.append(f"z-index خارج layer.*: {', '.join(z_v[:6])}{'…' if len(z_v) > 6 else ''}")
     detail = "؛ ".join(problems) if problems else "كل الظلال ارتفاع وكل الطبقات رموز"
     if waived:
-        detail += f"؛ {waived} مواضع معفاة موثقة (نسخ حرفي — القرار 91) في ChartQuad/ChartTanks"
+        detail += f"؛ {waived} مواضع معفاة موثقة (نسخ حرفي — القراران 91 و93) في ChartQuad/ChartTanks/MicroLogo"
     (gate.fail if problems else gate.ok)("13.28/shadow-layer", detail)
 
 
