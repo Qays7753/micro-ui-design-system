@@ -1,4 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { MovementRow } from '../MovementRow/index';
@@ -39,9 +41,14 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     expect(screen.queryByText('مبيعات الأسبوع')).toBeNull();
     expect(container.querySelector('.mds-ask-computed-value')?.textContent).toContain('1,280');
     expect(screen.getByRole('button', { name: ar['sr.howCalculated'].text.replace('{label}', 'مبيعات الأسبوع') })).not.toBeNull();
-    /* ف21: «كيف حُسبت؟» بلا خط تحت — brand-text نصي. */
+    /* ف21: «كيف حُسبت؟» بلا خط تحت — brand-text نصي، وبنموذج
+       الرحلة (.lnk) label-strong 14/600: لا `font: inherit` في CSS
+       يلغي صنف النوع (قياس سابق: جسم 16/400). */
     const link = container.querySelector('.mds-ask-computed-link') as HTMLElement;
     expect(link.textContent).toBe(ar['ask.howCalculated'].text);
+    expect(link.className).toContain('mds-type-label-strong');
+    const css = readFileSync(join(__dirname, 'AskComputedResult.css'), 'utf8');
+    expect(css).not.toMatch(/\.mds-ask-computed-link\s*\{[^}]*font:\s*inherit/s);
   });
 
   it('the link opens the source sheet: the way line + the rows', () => {
