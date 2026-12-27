@@ -269,11 +269,14 @@ export function MarketDetailKit() {
           </>
         ) : null}
 
-        {/* غير متاح مؤقتاً: سطر الحال (الحالة الثانية) — والزران معطّلان
-            في الشريط أدناه. */}
+        {/* غير متاح مؤقتاً: رسالة المكتبة بوضعها البطاقي (inline:
+            سطح أبيض وخط شعري واستدارة البطاقات والأيقونة بجانب
+            النص — رصد المنسق 27/12: الحواف حادة والأيقونة فوق النص
+            والعرض أضيق من بطاقات الصفحة) — والزران معطّلان في الشريط
+            أدناه. */}
         {unavailable && !isMine ? (
           <div className="kit-banner">
-            <InlineBanner tone="waiting" label={MK.details.staleTemp} />
+            <InlineBanner tone="waiting" placement="inline" label={MK.details.staleTemp} />
           </div>
         ) : null}
 
