@@ -192,6 +192,120 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(guestBox!.closest('.mds-page-search')?.classList.contains('mds-page-search--below')).toBe(true);
   });
 
+  test('أمر المالك 28/12 §6: نتيجة ← شاشتها ← رجوع يعيد شاشة البحث بكلمتها ونتائجها بلا تركيز، ثم الرجعة الثانية الصفحة (السوق)', async () => {
+    await ownerTab('السوق');
+    await press(searchBox());
+    const input = document.activeElement as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'كراتين' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    // نتيجة إعلان تفتح شاشة تفاصيلها فوق البحث (الصفحة تحت النتائج
+    // تعرض العنوان نفسه — الفصل بسياق شاشة البحث لا getAllByText العام)
+    const row = document.querySelector('.mds-page-search-results .mds-object-row') as HTMLElement;
+    expect(row?.textContent).toContain('كراتين شحن');
+    await press(row);
+    expect(document.querySelector('[data-sim-screen="marketListing"], [data-sim-screen-body="marketListing"], [data-sim-screen]')?.getAttribute('data-sim-screen')).toBe('marketListing');
+    // رجوع الهاتف (popstate): يهبط على مدخل البحث — شاشة البحث كما كانت
+    // بكلمتها ونتائجها، ولا لوحة مفاتيح (الحقل ليس مركزاً — §6).
+    act(() => {
+      window.dispatchEvent(new window.PopStateEvent('popstate'));
+    });
+    const resultsText = document.querySelector('.mds-page-search-results')?.textContent ?? '';
+    expect(document.querySelector('.mds-page-search')?.classList.contains('mds-page-search--open')).toBe(true);
+    const inputBack = document.querySelector('.mds-page-search-input') as HTMLInputElement;
+    expect(inputBack.value).toBe('كراتين');
+    expect(resultsText).toContain('كراتين');
+    expect(document.activeElement).not.toBe(inputBack);
+    // الرجعة الثانية: يطوي البحث «إلغاء ما كُتب» والصفحة كما كانت
+    act(() => {
+      window.dispatchEvent(new window.PopStateEvent('popstate'));
+    });
+    expect(document.querySelector('.mds-page-search')?.classList.contains('mds-page-search--open')).toBe(false);
+    expect(screen.getAllByText(/كراتين شحن/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  test('أمر المالك 28/12 الجزء 2: البحث بالسوق يجد الإعلانات بأقسامها (كلمة القسم تجد إعلاناته)، والهمزة لا تمنع، وبلا نتيجة كلمة صحيحة', async () => {
+    await ownerTab('السوق');
+    await press(searchBox());
+    const input = document.activeElement as HTMLInputElement;
+    // كلمة القسم «التغليف» تجد إعلانات قسم التغليف (بأسمائها لا بكلمة القسم في عنوانها)
+    fireEvent.change(input, { target: { value: 'التغليف' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    const catResults = document.querySelector('.mds-page-search-results')?.textContent ?? '';
+    expect(catResults).toContain('إعلانات');
+    // بهمزة وبلا همزة كلمة واحدة (التسامح micro-r4): «أقمشة» المنشورة
+    // — إعلانها منشورة فتجدها الكلمتان معاً.
+    fireEvent.change(input, { target: { value: 'اقمشة' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    expect(document.querySelector('.mds-page-search-results')?.textContent ?? '').toContain('أقمشة');
+    fireEvent.change(input, { target: { value: 'أقمشة' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    expect(document.querySelector('.mds-page-search-results')?.textContent ?? '').toContain('أقمشة');
+    // كلمة لا نتيجة لها
+    fireEvent.change(input, { target: { value: 'غواصة' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    const none = document.querySelector('.mds-page-search-results')?.textContent ?? '';
+    expect(none).toContain('لا يوجد');
+    expect(none).toContain('هذا البحث في هذه الصفحة فقط');
+  });
+
+  test('أمر المالك 28/12 الجزء 3: الزائر يجد إعلانات السوق في بحثه، ولا يرى كلمات المالك في «بحثت عنه»', async () => {
+    // المالك بحث كلمة في سوقه أولاً — سجلّه يبقى للمالك وحده (قبل هذا
+    // الأمر كان مفتاح السجل الشاشة وحدها فتظهر كلمات المالك للزائر)
+    await ownerTab('السوق');
+    await press(searchBox());
+    const ownInput = document.activeElement as HTMLInputElement;
+    fireEvent.change(ownInput, { target: { value: 'كراتين' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    await press(screen.getByRole('button', { name: 'إلغاء' }));
+    cleanup();
+    window.localStorage.clear();
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('بلا حساب'));
+    const guestBox = screen.getAllByRole('button').find((b) => (b.getAttribute('aria-label') ?? '').includes('اضغط للبحث'))!;
+    await press(guestBox);
+    // «بحثت عنه» للزائر فارغ — لا كلمات المالك فيه
+    expect(document.querySelector('.sim-searchnext-recents')).toBeNull();
+    // وكتابة كلمة تجد إعلانات السوق العامة (نتائج الزائر سوقه وحده)
+    const gInput = document.activeElement as HTMLInputElement;
+    fireEvent.change(gInput, { target: { value: 'كراتين' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    const gText = document.querySelector('.mds-page-search-results')?.textContent ?? '';
+    expect(gText).toContain('إعلانات');
+    expect(gText).toContain('كراتين');
+    // ولا شيء من صفحات المالك في نتائجه
+    expect(gText).not.toContain('لك وعليك');
+    expect(gText).not.toContain('حركات');
+    // نتيجة الزائر: تفتح التفاصيل ورجوعها يعيد شاشة بحثه بكلمتها (§6 له أيضاً)
+    const gRow = document.querySelector('.mds-page-search-results .mds-object-row') as HTMLElement;
+    expect(gRow?.textContent).toContain('كراتين شحن');
+    await press(gRow);
+    act(() => {
+      window.dispatchEvent(new window.PopStateEvent('popstate'));
+    });
+    const gInputBack = document.querySelector('.mds-page-search-input') as HTMLInputElement;
+    expect(gInputBack.value).toBe('كراتين');
+    expect(document.querySelector('.mds-page-search-results')?.textContent ?? '').toContain('كراتين');
+    expect(document.activeElement).not.toBe(gInputBack);
+  });
+
   test('عيوب المنسق 2+3: نتائج التوصيل غرضها أولاً والسائق والرقم ثانياً، و«خالد» في المالية يجد حركاته ودينه بمبالغها', async () => {
     await ownerTab('التوصيل');
     await press(searchBox());
