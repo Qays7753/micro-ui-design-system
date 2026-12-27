@@ -90,3 +90,38 @@ describe('143 (مراجعة الهاتف): the tier table is FIXED — two equal
     expect(css).toMatch(/\.mds-price-tier-table\s*\{[^}]*table-layout:\s*fixed/s);
   });
 });
+
+describe('PriceTierTable variant="cards" (13-market S12)', () => {
+  const KIT = [
+    { from: 2, price: 8.5 },
+    { from: 10, price: 7.5 },
+    { from: 50, price: 6.3 },
+  ];
+  it('renders the chips as a NAMED list — no table element in the cards shape', () => {
+    const { container } = render(<PriceTierTable variant="cards" unit="رول" items={KIT} />);
+    expect(screen.getByRole('list', { name: ar['tier.tableName'].text })).not.toBeNull();
+    expect(container.querySelector('table')).toBeNull();
+    expect(screen.getAllByRole('listitem').length).toBe(3);
+  });
+
+  it('every chip reads «من {n} رول» and carries its unit price', () => {
+    const { container } = render(<PriceTierTable variant="cards" unit="رول" items={KIT} />);
+    expect(screen.getByText('من 2 رول')).not.toBeNull();
+    expect(screen.getByText('من 10 رول')).not.toBeNull();
+    expect(screen.getByText('من 50 رول')).not.toBeNull();
+    const text = container.textContent ?? '';
+    expect(text).toContain('8.500');
+    expect(text).toContain('7.500');
+    expect(text).toContain('6.300');
+  });
+
+  it('highlight fills exactly ONE chip and names it for screen readers (Decision 23)', () => {
+    const { container } = render(<PriceTierTable variant="cards" unit="رول" items={KIT} highlight={1} />);
+    const chips = container.querySelectorAll('.mds-price-tier-card');
+    expect(chips.length).toBe(3);
+    expect(chips[0].className).not.toContain('mds-price-tier-card--yours');
+    expect(chips[1].className).toContain('mds-price-tier-card--yours');
+    expect(chips[2].className).not.toContain('mds-price-tier-card--yours');
+    expect(screen.getAllByRole('listitem')[1].getAttribute('aria-label')).toBe(ar['tier.highlightSr'].text);
+  });
+});

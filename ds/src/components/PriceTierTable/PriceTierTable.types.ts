@@ -22,6 +22,15 @@ export interface PriceTier {
 export interface PriceTierTableProps extends HTMLAttributes<HTMLDivElement> {
   /** The tiers in order. */
   items: readonly PriceTier[];
+  /** 13-market S12/S13 (the kit): `cards` — the three tier chips in a
+   *  row (grid, gap-8): each chip radius-md, padding 8/4, centered on
+   *  status-neutral-bg, the quantity label in caption text-secondary
+   *  («من 2 رول»), the unit price in Money text-primary under it. The
+   *  highlight chip fills brand-anchor — label on-anchor-secondary,
+   *  price (with its fraction and unit) surface — a highlight, not a
+   *  selection (Decision 23 keeps its word on the SR side). Default
+   *  `table` keeps the two/three-column table exactly as it was. */
+  variant?: 'table' | 'cards';
   /** Market §2.1.4 (A9): `from` — TWO columns, «الكمية» و«سعر الوحدة»;
    *  the quantity cell reads «من {n} {unit}» (the table is ordered, so
    *  a tier's bound is the previous one's start — no «إلى»). Default
