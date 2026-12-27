@@ -63,6 +63,22 @@ const ICONS = [
   { semantic: 'headset-help', phosphor: 'headset', weights: ['regular'], size: 20, flip: false },
   { semantic: 'signpost-about', phosphor: 'signpost', weights: ['regular'], size: 20, flip: false },
   { semantic: 'tray-inbox', phosphor: 'tray', weights: ['regular'], size: 20, flip: false },
+  /* أيقونات صفوف اللوحة (K01) — النموذج يرسمها بوزن fill أبيض
+     داخل دوائر 36 ملونة، والسهم سهم إلى أسفل (caret-down). */
+  { semantic: 'tools-calc', phosphor: 'calculator', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'account-user', phosphor: 'user', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'projects-badge', phosphor: 'identification-badge', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'safety-shield', phosphor: 'shield-check', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'amounts-fill', phosphor: 'eye-slash', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'notify-fill', phosphor: 'bell', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'install-fill', phosphor: 'device-mobile', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'help-fill', phosphor: 'question', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'about-fill', phosphor: 'info', weights: ['fill'], size: 20, flip: false },
+  { semantic: 'chevron-down', phosphor: 'caret-down', weights: ['regular'], size: 16, flip: false },
+  /* K03/K04: قائمة تبديل المشروع وورقة صورة المشروع (النموذج). */
+  { semantic: 'picker-steering', phosphor: 'steering-wheel', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'image-picker', phosphor: 'image', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'check-select', phosphor: 'check', weights: ['regular'], size: 20, flip: false },
   { semantic: 'forward', phosphor: 'caret-right', weights: ['bold'], size: 16, flip: true },
   { semantic: 'expand', phosphor: 'caret-down', weights: ['bold'], size: 16, flip: false },
   { semantic: 'close', phosphor: 'x', weights: ['regular'], size: 24, flip: false },
