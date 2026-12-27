@@ -131,7 +131,8 @@ export type Screen =
   | 'usageChoice' // كيف تريد استعمال Micro؟ (G-01 — المستخدم الجديد)
   | 'notificationsSetup' // فعّل الإشعارات وجرّبها (G-05 — الإعدادات)
   | 'quickProject' // مشروع جديد بسرعة (V-04 — مستخدم بلا مشروع)
-  | 'drivers'; // السائقون (المراجع)
+  | 'drivers' // السائقون (المراجع)
+  | 'notifications'; // صفحة الإشعارات الكاملة (micro-r4/1 §1 — خلف NOTIFY_ORDERS_NEXT_READY، أمر المالك 26/12)
 
 /**
  * قرار 21 (سوق v1 — الجزء 5): شاشات تصفح السوق التي يبقى فيها شريط
@@ -463,6 +464,21 @@ export interface SimState {
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
    *  حركات الحساب القديمة تبقى باسمه. */
   fundsMerged?: boolean;
+  /** F02/F03: الحساب لم يُضَف بعد — مكانه إطار متقطع «أضف الحساب»
+   *  والصفحة تعمل بالكاش وحده. */
+  fundsAccountMissing?: boolean;
+  /** F07: رصيد الحساب غير معروف (أُضيف بـ«لا أعرف الآن») — بطاقته
+   *  «غير معروف» والمجموع كذلك، و«ادمج الصندوقين» يفتح المراجعة. */
+  fundsAccountUnknown?: boolean;
+  /** قص الصورة (MICRO-HELP-PHOTO-INSTALL §2 — أمر المالك 27/12/2026):
+   *  الصورة المقصوصة 512×512 تُحفظ على الجهاز (data URL) وتبقى بعد
+   *  إعادة الفتح — شريحة محفوظة (لا تُمسح مع ui العابر). */
+  photos: {
+    /** شعار المشروع المقصوص (مربع 22%). */
+    project: string | null;
+    /** صورة الحساب الشخصية المقصوصة (دائرة). */
+    person: string | null;
+  };
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
   paymentSchedules: PaymentSchedule[];
@@ -688,6 +704,14 @@ export type SimAction =
    *  رصيد الحساب كله إلى الكاش، والفصل تحويل بالمبلغ الذي تكتبه. ── */
   | { type: 'funds/merge' }
   | { type: 'funds/split'; amount: number }
+  /* قص الصورة (MICRO-HELP-PHOTO-INSTALL §2): حفظ المقصوص — يبقى بعد
+   *  إعادة الفتح (شريحة محفوظة). */
+  | { type: 'photos/set'; target: 'project' | 'person'; dataUrl: string | null }
+  /* F03: إضافة الحساب — بمبلغ معلوم (حركة افتتاح على الحساب) أو بلا
+   *  (رصيد غير معروف F07). */
+  | { type: 'funds/addAccount'; amount: number | null }
+  /* F07: كتابة رصيد الحساب بعد «غير معروف» — حركة افتتاح تحسمه. */
+  | { type: 'funds/writeAccountBalance'; amount: number }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
@@ -710,6 +734,7 @@ export type SimAction =
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }
   | { type: 'quote/accept'; deliveryId: string }
+  | { type: 'quote/undo'; deliveryId: string }
   | { type: 'delivery/start'; deliveryId: string }
   | { type: 'delivery/complete'; deliveryId: string; evidence: 'photo' }
   | { type: 'issue/propose'; deliveryId: string; reason: string; action: string }

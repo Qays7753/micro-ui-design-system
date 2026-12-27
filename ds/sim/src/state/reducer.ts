@@ -563,10 +563,83 @@ export function reducer(state: SimState, action: SimAction): SimState {
        *  مشطوبة بشارة «ملغاة» في مكانها. */
       const m = state.movements.find((x) => x.id === action.id);
       if (!m || !m.saved || m.cancelled) return state;
+      /* V06: وقت الإلغاء يُسجَّل في سجل الحركة (سطر «أُلغيت» بوقته) —
+       *  edit بلا before (لا شيء تغيّر: سُحبت من الرصيد). */
+      const now = new Date();
+      const cancelEdit: MovementEdit = {
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        before: {},
+      };
       return {
         ...state,
-        movements: state.movements.map((x) => (x.id === action.id ? { ...x, saved: false, cancelled: true } : x)),
+        movements: state.movements.map((x) =>
+          x.id === action.id ? { ...x, saved: false, cancelled: true, edits: [...(x.edits ?? []), cancelEdit] } : x,
+        ),
         ui: { ...state.ui, cancelToast: action.id },
+      };
+    }
+    case 'photos/set': {
+      /* قص الصورة (§2): حفظ المقصوص في الشريحة المحفوظة — يبقى بعد
+       *  إعادة الفتح، ومعه settingsEdits كي تراه لوحة الجلسة فوراً. */
+      const { target, dataUrl } = action;
+      return {
+        ...state,
+        photos: { ...state.photos, [target]: dataUrl },
+        ui: {
+          ...state.ui,
+          settingsEdits: {
+            ...state.ui.settingsEdits,
+            ...(target === 'project' ? { projectLogo: dataUrl } : { personPhoto: dataUrl }),
+          },
+        },
+      };
+    }
+    case 'funds/addAccount': {
+      /* F03 (§3): إضافة الحساب — «كم فيه الآن؟» يفتتحه برصيده، و«لا
+       *  أعرف الآن» تتركه غير معروف (F07). حركة الافتتاح باسمه. */
+      const now = new Date();
+      const opening: Movement | null =
+        action.amount !== null && action.amount > 0
+          ? {
+              id: nextMovementId(state.movements),
+              op: 'opening',
+              date: SIM_TODAY,
+              time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+              type: 'in',
+              fund: 'account',
+              amount: Math.round(action.amount),
+              party: null,
+              note: 'رصيد الحساب عند إضافته',
+              saved: true,
+            }
+          : null;
+      return {
+        ...state,
+        movements: opening ? [...state.movements, opening] : state.movements,
+        fundsAccountMissing: false,
+        fundsAccountUnknown: action.amount === null,
+      };
+    }
+    case 'funds/writeAccountBalance': {
+      /* F07: «اكتب رصيدك» — حركة افتتاح تحسم الرصيد غير المعروف. */
+      const now = new Date();
+      const opening: Movement = {
+        id: nextMovementId(state.movements),
+        op: 'opening',
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: 'in',
+        fund: 'account',
+        amount: Math.max(0, Math.round(action.amount)),
+        party: null,
+        note: 'رصيد الحساب',
+        saved: true,
+      };
+      return {
+        ...state,
+        movements: [...state.movements, opening],
+        fundsAccountUnknown: false,
       };
     }
     case 'funds/merge': {
@@ -1187,6 +1260,31 @@ export function reducer(state: SimState, action: SimAction): SimState {
         // The quote notification becomes read (ر4.2).
         notifications: state.notifications.map((n) =>
           n.key === 'quote_submitted' && n.object === d.id ? { ...n, read: true } : n,
+        ),
+      };
+    }
+    case 'quote/undo': {
+      // أمر المالك 26/12 (الجزء 3-أ): «وافق» ثم «تراجع» خلال 5 ثوانٍ —
+      // يعكس القرار فوراً: العرض المقبول يعود سارياً، والطلب يعود
+      // بانتظار القرار، وإشعار العرض يعود غير مقروء. عروضُ قُبِضت قبل
+      // هذا القبول تبقى على حالها (لا حالة تعود لغير المقبول — بيانات
+      // التجربة عرض ساري واحد لكل طلب).
+      const d = state.deliveries.find((x) => x.id === action.deliveryId);
+      const accepted = d?.quotes.find((q) => q.state === 'accepted');
+      if (!d || !accepted || d.status !== 'accepted') return state;
+      return {
+        ...state,
+        deliveries: state.deliveries.map((x) =>
+          x.id === d.id
+            ? {
+                ...x,
+                quotes: x.quotes.map((q) => (q === accepted ? { ...q, state: 'valid' as const } : q)),
+                status: 'quoteArrived',
+              }
+            : x,
+        ),
+        notifications: state.notifications.map((n) =>
+          n.key === 'quote_submitted' && n.object === d.id ? { ...n, read: false } : n,
         ),
       };
     }
