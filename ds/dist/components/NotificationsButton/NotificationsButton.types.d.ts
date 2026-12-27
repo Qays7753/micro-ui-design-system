@@ -1,25 +1,30 @@
 /**
- * NotificationsButton.types.ts — props of the notifications bell button
- * (BRIEF 9.1, 23.23 notifications row, 23.24(2)).
+ * NotificationsButton.types.ts — props of the bell (BRIEF 9.1, 23.23,
+ * 23.24(2)).
  *
- * 48 touch zone with the Bell Regular 24 icon; an 8px `brand-anchor`
- * dot ringed by 2px of the bar's own background sits in the corner
- * farthest from the icon's center when unread items exist (hidden at
- * 0). The count rides the accessible name («الإشعارات، {counted}»,
- * 23.17). Free design-value props banned (23.18).
+ * The 8px `brand-anchor` unread dot with its ring of the bar's own
+ * background — the 0.20.0 bell, unchanged. micro-r4/1 §2's count tile
+ * moved to its own component `NotificationsBell` (micro-r5/2، القرار
+ * 91); the `count` variant was deleted from here with it.
  */
-import type { Ref } from 'react';
-export interface NotificationsButtonProps {
-    /** Unread count; 0/undefined hides the dot. */
+import type { HTMLAttributes, Ref } from 'react';
+export interface NotificationsButtonProps extends Omit<HTMLAttributes<HTMLButtonElement>, 'children'> {
+    /**
+     * The unread count the accessible name carries — the dot itself shows
+     * no number. At 0 nothing shows and the name stays plain
+     * «الإشعارات».
+     */
     value?: number;
-    /** The screen-reader name, e.g. «الإشعارات، 3 غير مقروءة». */
+    /** The accessible name override — defaults to the count-aware name. */
     label?: string;
-    /** Fires when the bell is pressed (opens the notifications sheet). */
-    onPress: () => void;
-    /** React 19 ref-as-prop on the button element. */
+    /** Fires on the press (the app opens the notifications). */
+    onPress?: () => void;
+    /** React 19 ref-as-prop on the button. */
     ref?: Ref<HTMLButtonElement>;
     /** Standard pass-throughs. */
     className?: string;
     id?: string;
     style?: React.CSSProperties;
+    /** Arbitrary data attributes ride the root (the gates' data-ds-check). */
+    [key: `data-${string}`]: string | number | boolean | undefined;
 }

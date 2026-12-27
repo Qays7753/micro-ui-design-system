@@ -139,7 +139,7 @@
   padding: var(--mds-layout-surface-padding-phone);
   background-color: var(--mds-color-surface);
   border-radius: var(--mds-radius-xl);
-  border: var(--mds-border-hairline) solid var(--mds-color-border-hairline);
+  border: var(--mds-border-hairline) solid var(--mds-color-line-table);
 }
 
 .mds-contact-bar-sheet-number {
@@ -233,4 +233,53 @@
 .mds-contact-bar-number--bottom .mds-contact-bar-number-text {
   color: var(--mds-color-text-primary);
   font-variant-numeric: tabular-nums;
+}
+
+/* 13-market S14 (the kit): the channel pair — each button wears ITS OWN
+   channel's color (not the primary/secondary swap): اتصل = brand-anchor
+   bg with surface text, واتساب = the WhatsApp green bg with text-primary.
+   The pair keeps the action bar's 52 floor (control-md) with the model's
+   radius 14 (the entity-64 token's value) and the 8 icon gap; a press
+   swaps the WhatsApp green to its darker pressed green (the model's
+   #1EB457) and the call's anchor to brand-anchor-pressed. primaryChannel
+   swaps the two buttons' PLACES alone — «يتبدل المكان، لا اللون». */
+.mds-contact-bar--channel .mds-contact-bar-link {
+  min-height: var(--mds-size-control-md);
+  border-radius: var(--mds-radius-entity-64);
+  border: none;
+  font-weight: var(--mds-type-button-weight);
+  white-space: nowrap;
+}
+
+.mds-contact-bar-channel-call {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-surface);
+}
+
+.mds-contact-bar-channel-call:active {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-contact-bar-channel-whatsapp {
+  background-color: var(--mds-color-contact-whatsapp);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-contact-bar-channel-whatsapp:active {
+  background-color: var(--mds-color-contact-whatsapp-pressed);
+}
+
+/* S14 «بلا اتصال بالإنترنت»: both buttons sit on status-neutral-bg in
+   text-secondary — the links never open (the anchors carry no href). */
+.mds-contact-bar--offline .mds-contact-bar-link {
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar--offline .mds-contact-bar-link:active {
+  background-color: var(--mds-color-status-neutral-bg);
+}
+
+.mds-contact-bar--offline .mds-contact-bar-icon {
+  color: var(--mds-color-text-secondary);
 }

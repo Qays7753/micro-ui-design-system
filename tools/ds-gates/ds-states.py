@@ -297,6 +297,13 @@ OVERLAYS_JS = """
   const searching = Array.from(document.querySelectorAll('.mds-context-bar--searching'))
     .filter(vis)
     .map(() => 'context-search@');
+  // micro-r5/2 (PageSearch): the OPEN page search is the same overlay
+  // anatomy — its results layer covers the page under the bar, so an
+  // element probed under it can never answer its press. Same fixed label,
+  // same user-way isolation below (the field's own «إلغاء»).
+  const pageSearch = Array.from(document.querySelectorAll('.mds-page-search--open'))
+    .filter(vis)
+    .map(() => 'page-search@');
   // The filter dropdown (ADDENDUM-B 1ج): role="presentation" by design —
   // a transparent full-inset layer whose own pointerdown closes ONLY the
   // menu (it never presses what sits under it). It covers the page below,
@@ -305,7 +312,7 @@ OVERLAYS_JS = """
   const menus = Array.from(document.querySelectorAll('.mds-filter-menu'))
     .filter(vis)
     .map(() => 'filter-menu@');
-  return searching.concat(menus,
+  return searching.concat(pageSearch, menus,
     Array.from(document.querySelectorAll('[role="dialog"], [class*="mds-confirm"]'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el))
     .map(el => {
@@ -325,7 +332,7 @@ ISOLATE_JS = """
 async () => {
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const vis = (el) => el.getClientRects().length > 0;
-  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], .mds-side-panel, [class*="mds-confirm"], .mds-context-bar--searching, .mds-filter-menu'))
+  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], .mds-side-panel, [class*="mds-confirm"], .mds-context-bar--searching, .mds-filter-menu, .mds-page-search--open'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el));
   // Order matters (the flapping-violations lesson): a window-level
   // Escape is heard by EVERY mounted Sheet — including the lab's inline
@@ -358,6 +365,21 @@ async () => {
         }
         await sleep(450);
       }
+    }
+    // micro-r5/2 (PageSearch): the open page search closes the USER'S way
+    // first — a real press on its own «إلغاء» button (the component's
+    // documented exit; its Escape is heard on the INPUT, not on window, so
+    // the window-level Escape below can't reach it).
+    const psOpen = document.querySelector('.mds-page-search--open');
+    if (psOpen && vis(psOpen)) {
+      const cancel = psOpen.querySelector('.mds-page-search-cancel:not([disabled])');
+      if (cancel) {
+        const o = { bubbles: true, cancelable: true, composed: true, pointerId: 1, isPrimary: true, pointerType: 'touch' };
+        cancel.dispatchEvent(new PointerEvent('pointerdown', o));
+        cancel.dispatchEvent(new PointerEvent('pointerup', o));
+        cancel.dispatchEvent(new MouseEvent('click', o));
+      }
+      await sleep(450);
     }
     // 0) The filter dropdown closes the USER'S way first: a pointerdown
     //    on its transparent layer (the component's own close path — the

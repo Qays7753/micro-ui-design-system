@@ -145,3 +145,59 @@
   color: var(--mds-color-disabled-fg);
   cursor: default;
 }
+
+/* 13-market S12/S13 (the kit): the face variant — the model's .ib stepper
+   buttons: a 48 transparent zone (the same size.icon-button floor) with a
+   40 radius-md white face (hairline surface-edge), the 20 icon
+   text-primary, pressed = surface-pressed on the face alone (the 23.2 bg
+   swap). The round §1.6 circles above are untouched. */
+.mds-quantity-stepper-button--face {
+  border: none;
+  background-color: transparent;
+}
+
+.mds-quantity-stepper-face {
+  display: grid;
+  place-items: center;
+  width: var(--mds-size-bar-button);
+  height: var(--mds-size-bar-button);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-quantity-stepper-button--face.mds-quantity-stepper-button--pressed .mds-quantity-stepper-face {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-quantity-stepper-button--face:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* 13-market S12/S13: the «المجموع تقريباً» slot (the model's .to) — the
+   block lands on the group's LEFT edge (the RTL screen's end side, where
+   the model pins it): margin-inline-end auto in this dir=ltr island
+   pushes it to the far start edge. The label caption text-secondary, the
+   app's amount node under it (amount-row — the model's 20px Rubik figure
+   rides the ladder's row size; the recorded delta). */
+.mds-quantity-stepper-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-2);
+  margin-inline-end: auto;
+  padding-inline-end: var(--mds-space-4);
+  text-align: start;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-quantity-stepper-total small {
+  display: block;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-quantity-stepper-total-value {
+  display: block;
+  color: var(--mds-color-text-primary);
+}
