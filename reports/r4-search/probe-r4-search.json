@@ -46,6 +46,21 @@
    "detail": "الموضع قبل 220 بعد 220 (فرق 0)"
   },
   {
+   "name": "390-market-cats",
+   "ok": true,
+   "detail": "الأقسام في الفارغ=1"
+  },
+  {
+   "name": "390-market-groups",
+   "ok": true,
+   "detail": "المجموعات ['إعلانات']"
+  },
+  {
+   "name": "390-guest-below",
+   "ok": true,
+   "detail": "بحث الزائر تحت الشريط (below)=True"
+  },
+  {
    "name": "360-closed",
    "ok": true,
    "detail": "المربع {'boxW': 180, 'boxH': 40, 'boxX': 116, 'boxRight': 296, 'barW': 360, 'open': False, 'typed': False}"
@@ -89,6 +104,21 @@
    "name": "360-scroll-restore",
    "ok": true,
    "detail": "الموضع قبل 220 بعد 220 (فرق 0)"
+  },
+  {
+   "name": "360-market-cats",
+   "ok": true,
+   "detail": "الأقسام في الفارغ=1"
+  },
+  {
+   "name": "360-market-groups",
+   "ok": true,
+   "detail": "المجموعات ['إعلانات']"
+  },
+  {
+   "name": "360-guest-below",
+   "ok": true,
+   "detail": "بحث الزائر تحت الشريط (below)=True"
   }
  ],
  "failed": 0
