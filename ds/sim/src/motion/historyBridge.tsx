@@ -122,7 +122,13 @@ export function HistoryBridge() {
         dispatch({ type: 'ui/panelPage', id: null });
         return;
       }
+      /* لوحة مفتوحة: الإغلاق فقط إذا نزلنا فوق مدخل اللوحة (state
+         ليس simPanel) — popstate الذي يعوّض دفعة طبقة أُغلقت برمجياً
+         (رجوع تاريخي إضافي بعد إغلاقها) ينتهي على مدخل اللوحة نفسه
+         فلا يغلقها. */
       if (s.ui.accountPanel) {
+        const hs = window.history.state as { simPanel?: number } | null;
+        if (hs?.simPanel) return;
         closedByPopRef.current = 1;
         dispatch({ type: 'ui/accountPanel', open: false });
         return;

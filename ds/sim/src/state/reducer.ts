@@ -1616,6 +1616,18 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // ميتة فوق الشاشة بعد إغلاق القصة. القصة تركيب بلا سلسلة: فتحها
       // يفرّغ السلسلة كلها مع الورقة الحية.
       return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null, sheetStack: [] } };
+    case 'ui/notifyPrefs':
+      return { ...state, ui: { ...state.ui, notifyPrefs: { ...state.ui.notifyPrefs, ...action.patch } } };
+    case 'settings/reset':
+      return {
+        ...state,
+        photos: { project: null, person: null },
+        ui: {
+          ...state.ui,
+          settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null },
+          notifyPrefs: { enabled: true, orders: true, finance: true, delivery: true, market: true },
+        },
+      };
     case 'ui/panelPage':
       return { ...state, ui: { ...state.ui, panelPage: action.id } };
     case 'ui/accountPanel':
