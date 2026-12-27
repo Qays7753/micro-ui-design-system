@@ -4,9 +4,7 @@
   360,
   740
  ],
- "fails": [
-  "[fund] reply button: w: نموذج 99 بناء 72 (فرق -27)"
- ],
+ "fails": [],
  "model": {
   "landing": {
    "welcome symbol": {
