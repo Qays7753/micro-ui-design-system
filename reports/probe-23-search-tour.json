@@ -1,0 +1,317 @@
+[
+ {
+  "name": "chromium 390×844 المالية: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 390×844 المالية: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 844, 'innerH': 844, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 390×844 المالية: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 390×844 المالية: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 390×844 المالية: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 390×844 المالية: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 390×844 الطلبات: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 390×844 الطلبات: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 844, 'innerH': 844, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 390×844 الطلبات: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 390×844 الطلبات: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 390×844 الطلبات: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 390×844 الطلبات: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 390×844 مشروعي الآن: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 390×844 مشروعي الآن: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 844, 'innerH': 844, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 390×844 مشروعي الآن: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 390×844 مشروعي الآن: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 390×844 مشروعي الآن: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 390×844 مشروعي الآن: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 390×844 التوصيل: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 390×844 التوصيل: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 844, 'innerH': 844, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 390×844 التوصيل: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 390×844 التوصيل: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 390×844 التوصيل: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 390×844 التوصيل: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 390×844 السوق: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 390×844 السوق: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 844, 'innerH': 844, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 390×844 السوق: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 390×844 السوق: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 390×844 السوق: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 390×844 السوق: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 360×640 المالية: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 360×640 المالية: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 640, 'innerH': 640, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 360×640 المالية: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 360×640 المالية: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 360×640 المالية: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 360×640 المالية: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 360×640 الطلبات: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 360×640 الطلبات: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 237, 'vvH': 640, 'innerH': 640, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 360×640 الطلبات: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 360×640 الطلبات: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 360×640 الطلبات: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 360×640 الطلبات: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 360×640 مشروعي الآن: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 360×640 مشروعي الآن: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 640, 'innerH': 640, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 360×640 مشروعي الآن: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 360×640 مشروعي الآن: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 360×640 مشروعي الآن: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 360×640 مشروعي الآن: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 360×640 التوصيل: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 360×640 التوصيل: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 237, 'vvH': 640, 'innerH': 640, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 360×640 التوصيل: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 360×640 التوصيل: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 360×640 التوصيل: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 360×640 التوصيل: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium 360×640 السوق: الحقل مركز عند الفتح",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "chromium 360×640 السوق: أول نتيجة داخل الشاشة (لا تغطيها اللوحة)",
+  "ok": true,
+  "detail": "{'top': 153, 'bottom': 217, 'vvH': 640, 'innerH': 640, 'inViewport': True}"
+ },
+ {
+  "name": "chromium 360×640 السوق: النتائج بأرقام كاملة غير مقصوصة",
+  "ok": true,
+  "detail": "clipped=[]"
+ },
+ {
+  "name": "chromium 360×640 السوق: زر المسح يمسح الحقل ويبقيه مركزاً",
+  "ok": true,
+  "detail": "input='' focused=True"
+ },
+ {
+  "name": "chromium 360×640 السوق: الإغلاق لا يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "chromium 360×640 السوق: الإغلااء يطوي شاشة البحث",
+  "ok": true,
+  "detail": "open=False"
+ },
+ {
+  "name": "chromium الزائر: فتح بحثه",
+  "ok": true,
+  "detail": "open=True"
+ },
+ {
+  "name": "chromium الزائر: لا كلمات المالك في «بحثت عنه»",
+  "ok": true,
+  "detail": "recents=None"
+ },
+ {
+  "name": "chromium الزائر: كلمة المالك في ماليته لا تجد شيئاً في سوقه",
+  "ok": true,
+  "detail": "لا يوجد «خالد» في السوقهذا البحث في هذه الصفحة فقط. جرّب كلمة أقصر.الت"
+ }
+]

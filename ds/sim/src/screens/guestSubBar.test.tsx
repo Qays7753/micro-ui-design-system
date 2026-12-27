@@ -67,8 +67,11 @@ describe('البند 127 — الشريط الفرعي للزائر (القرا�
     // الشريط الفرعي نفسه موجود (زر الرجوع)، وإلا صار النفي على فراغ.
     expect(document.querySelector('.mds-context-bar')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /رجوع إلى السوق/ }).length).toBeGreaterThan(0);
-    // البند 127 / القرار 35: لا NotificationsButton ولا AskButton لفرع الزائر.
-    expect(document.querySelector('.mds-notifications-button')).toBeNull();
+    // البند 127 / القرار 35: لا جرس ولا «اسأل» لفرع الزائر. النفي على اسم
+    // الجرس نفسه لا على صنف مكوّن قديم (زر الجرس في الشاشات الفرعية صار
+    // بلاطة IconButton بمربع أبيض — أمر المنسق 27/12 الجزء 3 «طابق
+    // النموذج» — فصنف NotificationsButton لم يعد يوجد لأحد).
+    expect(screen.queryAllByRole('button', { name: /الإشعارات/ }).length).toBe(0);
     expect(document.querySelector('.mds-ask-button')).toBeNull();
     // المرساة (طبقة الوصول ح32/ح33) تسقط كلها مع الزر في فرع الزائر.
     expect(document.querySelector('.sim-ask-anchor')).toBeNull();
@@ -82,7 +85,13 @@ describe('البند 127 — الشريط الفرعي للزائر (القرا�
     await openFirstListing();
     expect(document.querySelector('.mds-context-bar')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /رجوع إلى السوق/ }).length).toBeGreaterThan(0);
-    expect(document.querySelector('.mds-notifications-button')).toBeTruthy();
+    const bell = screen
+      .getAllByRole('button', { name: /الإشعارات/ })
+      .find((b) => b.closest('.mds-context-bar'));
+    expect(bell).toBeTruthy();
+    // الجرس بمربعه الأبيض (طابق النموذج — المنسق 27/12): البلاطة 40 داخل
+    // لمس 48، نفس جرس الشاشة الرئيسية.
+    expect(bell!.querySelector('.mds-icon-button-tile')).toBeTruthy();
     expect(document.querySelector('.mds-ask-button')).toBeTruthy();
     expect(document.querySelector('.sim-ask-anchor')).toBeTruthy();
   });

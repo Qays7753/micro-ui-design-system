@@ -22,7 +22,7 @@
  * فتُكشف الراجعة تحتها بدل أن تختلطا. (4) الخارجة تُمرَّر إلى موضع
  * رؤية المستخدم (freezeY) فتتجمد الصفحة الممرَّرة بلا قفزة.
  */
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ScreenPresence, useScreenKey } from './screenPresence';
 import { MOTION } from './tokens';
@@ -225,6 +225,72 @@ describe('«خيال الصفحة السابقة» — التكديس والخل
       rectSpy.mockRestore();
       vi.useRealTimers();
     }
+  });
+});
+
+describe('البند 228 — درع نافذة الدخول (تسليح الدرع لأول تركيب للمضيف)', () => {
+  /* دخول التطبيق من شاشة الأدوار أو من J07 لا يمر بنافذة انتقال — لا
+   * طبقة خارجة. النافذة الجديدة تسلّم الدرع من أول تركيب: النقرة
+   * المصنّعة للّمسة الداخلة (هبوطها قبل تركيب المضيف فلا زوج له)
+   * تُبتلع فلا تفتح بلاطة في الشاشة الأولى، والمس الحقيقي بعدها يمر
+   * بزوجه، وبعد النافذة لا حكم للدرع. */
+  function EntryHost({ onClick }: { onClick: () => void }) {
+    return (
+      <ScreenPresence screenKey="today" navKind="tab" labScale={1}>
+        <button type="button" onClick={onClick}>بلاطة قسم</button>
+      </ScreenPresence>
+    );
+  }
+
+  it('داخل نافذة الدخول: المصنّعة بلا زوج (سلسلة mousedown ثم click بمعرف اللمسة) تُبتلع فلا تفتح البلاطة', () => {
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const onClick = vi.fn();
+    render(<EntryHost onClick={onClick} />);
+    const tile = screen.getByRole('button', { name: 'بلاطة قسم' });
+    // سلسلة المتصفح المصنّعة داخل الـ48ms (المسبار dbg — البند 120):
+    // mousedown يسلّم ثم click بمعرف لمسة الدخول التي هبطت على شاشة
+    // الأدوار قبل تركيب المضيف — لا زوج لهذا المعرف في الدرع.
+    fireEvent.mouseDown(tile);
+    fireEvent.click(tile, { pointerId: 5 });
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('المس الحقيقي داخل النافذة لا يُمس: هبوطه على المضيف قبل نقرته بمعرفه فيمر', () => {
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const onClick = vi.fn();
+    render(<EntryHost onClick={onClick} />);
+    const tile = screen.getByRole('button', { name: 'بلاطة قسم' });
+    fireEvent.pointerDown(tile, { pointerId: 1, pointerType: 'touch', isPrimary: true });
+    fireEvent.click(tile, { pointerId: 1 });
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('بعد نافذة الدخول: الدرع مطفأ — النقرة نفسها تمر بلا ابتلاع', () => {
+    vi.useFakeTimers();
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const onClick = vi.fn();
+    render(<EntryHost onClick={onClick} />);
+    const tile = screen.getByRole('button', { name: 'بلاطة قسم' });
+    // النافذة = screen.forward 280 + 80 هامش — بعدها لا مستمعين.
+    act(() => {
+      vi.advanceTimersByTime(MOTION.screen.forward + 200);
+    });
+    fireEvent.mouseDown(tile);
+    fireEvent.click(tile, { pointerId: 5 });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('بيئة بلا حركات (jsdom): نافذة الدخول صفر — النقرات الخالصة تمر كما في Sheet (#17)', async () => {
+    const onClick = vi.fn();
+    render(<EntryHost onClick={onClick} />);
+    const tile = screen.getByRole('button', { name: 'بلاطة قسم' });
+    fireEvent.click(tile, { pointerId: 11 });
+    fireEvent.click(tile);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(onClick).toHaveBeenCalledTimes(2);
   });
 });
 

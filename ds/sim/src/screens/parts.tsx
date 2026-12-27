@@ -14,7 +14,7 @@ import type { ComponentType, ReactNode } from 'react';
 import {
   AskAboutThis,
   AskButton,
-  BackIcon,
+  ArrowBackIcon,
   CalendarPlusIcon,
   ChartIcon,
   ContextBar,
@@ -22,7 +22,6 @@ import {
   DriverIcon,
   IconButton,
   Money,
-  NotificationsButton,
   MenuIcon,
   NotificationsIcon,
   HandArrowDownIcon,
@@ -253,7 +252,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
   // ويمسك بقاءها 6000 وأي ضغطة تخفيها) — تحل محل inviteTip القديم.
   // فتحها وسجل يومها عند سلاح الدعوة في الموزّع (invite/arm) — تعيش
   // بعد انتهاء الدعوة نفسها، وonDismiss وحده يطفئها.
-  const tipOpen = !isGuest && ui.tipOpen;
+  // فقاعة المنسق (27/12/2026 — «اسأل مايكرو عن مشروعك» فوق محتوى
+  // الشاشات الفرعية: غطّت فلاتر دليل السائقين وأول صف في المساعدة
+  // ومبدّل الفترة في «أرقام مشروعك»): البطاقة لشاشات التبويبات الخمس
+  // وحدها (variant="main") — لا تُرسم في شاشة فرعية أصلاً، والانتقال
+  // يطفئها (tipOpen: false في ui/navigate وui/back عند الموزّع) فلا
+  // تعود مع الرجوع إلى التبويب. شكلها وحركتها كما هما.
+  const tipOpen = variant === 'main' && !isGuest && ui.tipOpen;
 
   return (
     <>
@@ -311,7 +316,12 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                   label={`رجوع إلى ${backTo}`}
                   onPress={() => dispatch({ type: 'ui/back' })}
                 >
-                  <BackIcon size={20} />
+                  {/* سهم رجوع واحد في كل المحاكاة (أمر المنسق 27/12
+                      الجزء 3): نماذج design-kit ترسم السهم الممتلئ ‎→‎
+                      في الشاشات الفرعية، وصفحة الإشعارات وتفاصيل
+                      الإعلان تستعملان ArrowBackIcon نفسه — لا الرمز
+                      الرفيع ‎›‎ (BackIcon) الذي كان هنا. */}
+                  <ArrowBackIcon size={22} />
                 </IconButton>
               ) : null}
               {/* القرار 72ب (17/12/2026، البند 145-ب): مبدّل المشروع لا
@@ -361,8 +371,8 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 ) : null}
               </IconButton>
             ) : isGuest ? null : (
-              <NotificationsButton
-                value={unread}
+              <IconButton
+                variant="secondary"
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
                 onPress={() =>
                   // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
@@ -371,7 +381,21 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                     ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
                     : dispatch({ type: 'ui/openSheet', id: 'notifications' })
                 }
-              />
+              >
+                {/* الجرس في الشاشات الفرعية بمربعه الأبيض (أمر المنسق
+                    27/12 الجزء 3: «طابق النموذج» — جرس النماذج واحد
+                    بمربع أبيض 40 داخل لمس 48، والرئيسية كذلك): البلاطة
+                    الثانوية نفسها في الفرعين فالجرس واحد في كل
+                    المحاكاة — لا الجرس المكشوف (NotificationsButton)
+                    الذي كان هنا والذي يخالف نموذج الجرس. الزائر بلا
+                    جرس في فرعه (البند 127 — قرار 35). */}
+                <NotificationsIcon />
+                {unread ? (
+                  <span className="mds-tab-badge" aria-hidden="true">
+                    <span className="mds-tab-badge-text">{unread}</span>
+                  </span>
+                ) : null}
+              </IconButton>
             )}
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
                 الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
