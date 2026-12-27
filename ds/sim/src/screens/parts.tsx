@@ -95,6 +95,7 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
         text: n.line,
         label: n.line,
         caption: 'يحتاجك',
+        group: 'يحتاجك',
         open: { type: 'ui/openSheet', id: 'needsYouAll' } as SimAction,
       })),
       ...soon.map((o) => ({
@@ -102,6 +103,7 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
         // القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي إن وُجد؛
         // text يبقى يحصد الاسم فالبحث يجد الطلب باسم العميل.
         text: `${o.customer} ${o.content} ${o.id}`,
+        group: 'طلبات اليوم والغد',
         label: o.content,
         // جولة عيوب البحث 27/12 (النموذج B18): السطر الثاني الاسم
         // والموعد — «سلمى الحوراني · اليوم 4:00 م».

@@ -176,6 +176,9 @@ export interface BarSearchItem {
   key: string;
   /** الحصادة: كل الحقول التي يغطيها البحث. */
   text: string;
+  /** مجموعة النتيجة في شاشة البحث (§0 «النتائج مقسومة إلى») — صريحة
+   *  لا مشتقة من السطر الثاني (جولة عيوب البحث: السطر صار معلومة). */
+  group?: string;
   /** سطر النتيجة (P1). */
   label: string;
   /** سطر صغير تحت التسمية. */
@@ -243,6 +246,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       text: `${movementSearchText(m)} ${opWordOf(m)}`,
       label: opWordOf(m),
       caption: [m.party, moneyDisplay(m.amount), dayWord(m.date)].filter(Boolean).join(' · '),
+      group: 'حركات',
       open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
     }));
   const drafts = view.movements
@@ -252,6 +256,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       text: `${movementSearchText(m)} ${opWordOf(m)}`,
       label: opWordOf(m),
       caption: `مسودة${dayWord(m.date) ? ` · ${dayWord(m.date)}` : ''}`,
+      group: 'حركات',
       open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
     }));
   const openDebts = view.debts.filter((d) => !d.settled);
@@ -263,6 +268,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       text: f.name,
       label: f.name,
       caption: 'صندوق',
+      group: 'صناديق',
       open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
     })),
     ...openDebts.map((d) => ({
@@ -270,6 +276,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       text: d.party,
       label: d.party,
       caption: `${d.side === 'forYou' ? 'لك' : 'عليك'} ${moneyDisplay(d.remaining)}`,
+      group: 'لك وعليك',
       open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
     })),
   ];
@@ -297,6 +304,7 @@ function marketItems(state: SimState): BarSearchItem[] {
       return {
         key: `listing:${l.id}`,
         text: `${l.title} ${supplier}`,
+        group: 'إعلانات',
         label: l.title,
         caption,
         open: { type: 'market/openListing', id: l.id } as SimAction,
@@ -347,6 +355,7 @@ function ordersItems(state: SimState): BarSearchItem[] {
   return ordersOf(state).map((o) => ({
     key: `order:${o.id}`,
     text: orderSearchText(o),
+    group: 'طلبات',
     label: o.content,
     caption: [o.customer, `طلب ${o.id}`, dayWord(o.dueDate)]
       .filter((x) => x !== '' && x !== undefined && x !== null)
@@ -369,6 +378,7 @@ function deliveryItems(state: SimState): BarSearchItem[] {
       return {
         key: `booking:${b.id}`,
         text: `${text} ${item}`,
+        group: 'توصيلات',
         label,
         caption: [
           liveDriver(state.bookingDrivers, b.driverId)?.name,

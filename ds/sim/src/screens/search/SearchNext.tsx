@@ -137,18 +137,21 @@ function ResultThumb({ screen }: { screen: Screen }) {
 
 /** مجموعة السطر داخل شاشة البحث (§0 عمود «النتائج مقسومة إلى») — من
  *  وصف السطر نفسه (caption) لا حقل جديد في السجل: العناصر قائمة. */
+/** المجموعة الصريحة من العنصر (جولة عيوب البحث) — والاحتياط للسجل
+ *  القديم بلا حقل: اسم المجموعة المعتاد للصفحة. */
 function groupOf(screen: Screen, it: BarSearchItem): string {
+  if (it.group) return it.group;
   switch (screen) {
     case 'finance':
-      return it.caption === 'صندوق' ? 'صناديق' : it.caption === 'لك وعليك' ? 'لك وعليك' : 'حركات';
+      return 'حركات';
     case 'orders':
       return 'طلبات';
     case 'delivery':
       return 'توصيلات';
     case 'today':
-      return it.caption === 'يحتاجك' ? 'يحتاجك' : 'طلبات اليوم والغد';
+      return 'طلبات اليوم والغد';
     case 'market':
-      return it.caption === 'قسم' ? 'قسم' : it.caption === 'مورّد' ? 'مورّدون' : 'إعلانات';
+      return 'إعلانات';
     default:
       return 'نتائج';
   }
