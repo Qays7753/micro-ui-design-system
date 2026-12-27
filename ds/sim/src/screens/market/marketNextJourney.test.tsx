@@ -3,7 +3,8 @@
  * MICRO-MARKET-2.0): المفتاح يُفتح داخل هذا الملف وحده (vi.mock) —
  * لا أثر له على main؛ من الرئيسية إلى قسم، ثم فلتر «المدينة» يغيّر
  * النتائج، ثم «امسح الكل» يعيدها، ثم الرجوع يعيد الرئيسية إلى موضعها
- * نفسه (ت9 — شرط الرحلة).
+ * نفسه (ت9 — شرط الرحلة) — ورحلة الزائر بلا حساب (بلاغ المالك 26/12:
+ * بلا زر «إعلاناتي» وبلا عدده، و«+» و«المحفوظة» يقودانه إلى الدخول).
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -132,5 +133,26 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     expect(screen.getByText('صنع في الأردن')).toBeTruthy();
     /* زر «اعرض N إعلانات» (S06) — العد بصيغة حية. */
     expect(screen.getByRole('button', { name: /اعرض \d+ إعلان/ })).toBeTruthy();
+  });
+
+  test('الزائر بلا حساب: صف السوق بلا «إعلاناتي» وبلا عدده، و«+» و«المحفوظة» يقودانه إلى ورقة الدخول (بلاغ المالك 26/12)', async () => {
+    renderApp();
+    await press(screen.getByText('بلا حساب'));
+    /* الزائر يرى السوق الجديد نفسه (أمر المطابقة 26/12). */
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.querySelector('.sim-next-toolrow')).not.toBeNull();
+    /* زر «إعلاناتي» وشارة عدده محذوفان للزائر — ليست له إعلانات،
+     * والشارة كانت تظهر «4» إعلانات الأصيل عليه بلا حساب. */
+    expect(screen.queryByRole('button', { name: /إعلاناتي/ })).toBeNull();
+    expect(document.querySelector('.sim-next-toolrow__count')).toBeNull();
+    /* «+» يقوده إلى ورقة الدخول بعنوان فعله (M-12) — العنوان في
+     * جسم الورقة (عنوان الورقة نفسه يكرره فنقيد الاستعلام به). */
+    const loginTitle = () => document.querySelector('.sim-login-sheet__title')?.textContent ?? '';
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    expect(loginTitle()).toBe('سجّل دخولك لتضيف إعلاناً');
+    await press(screen.getByRole('button', { name: 'أغلق' }));
+    /* «المحفوظة» كذلك — ورقة الدخول بعنوان المحفوظة. */
+    await press(screen.getByRole('button', { name: 'المحفوظة' }));
+    expect(loginTitle()).toBe('سجّل دخولك لترى المحفوظة');
   });
 });

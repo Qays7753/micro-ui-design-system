@@ -110,6 +110,17 @@ export interface FilterCell {
     menu?: FilterCellMenu;
     /** Disables one cell only (23.2). */
     disabled?: boolean;
+    /**
+     * «كل الفلاتر» as a MANUAL cell (السوق 2.0 §2.1/S05 — البند 221):
+     * a fourth cell that opens the host's all-filters DESTINATION on
+     * `onCellOpen` (a full screen in the next market) instead of the
+     * collapsed `AllFiltersCell` (which renders only when >4 filters).
+     * Marks the cell with `mds-filter-cell--all` — the same contract
+     * marker check 46 skips — and the READER hears the bare name (it is
+     * not a filter of its own; the visible second line keeps the
+     * coordinator-approved «الكل» exactly as the plain cell renders it).
+     */
+    all?: boolean;
 }
 export interface FilterChipsProps {
     /** The chips in display order — the app defines it (default layout). */

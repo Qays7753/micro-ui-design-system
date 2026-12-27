@@ -7,7 +7,7 @@
  * lost). «ابدأ من جديد» clears the storage completely.
  */
 import { initialState } from './initial';
-import type { SimState } from './types';
+import type { MarketNextStack, SimState } from './types';
 
 /** The trial data version — bump when the §5.2 data shape changes.
  *  v2 (MC2): صندوقان «نقد»/«حساب»، حالات الطلب الخمس، أنواع العمليات،
@@ -70,6 +70,9 @@ interface Snapshot {
   state?: unknown;
 }
 
+/** بذرة جولة السوق القادمة — الرئيسية وحدها (نفس بذرة initial.ts). */
+const JOURNEY_HOME: MarketNextStack = { views: [{ name: 'home' }], forward: true };
+
 /** The stored envelope: { version, state } with the ephemeral slices stripped. */
 export function saveState(state: SimState): void {
   const { version: _version, role: _role, buyer: _buyer, ui: _ui, tasks: _tasks, ...rest } = state;
@@ -80,7 +83,13 @@ export function saveState(state: SimState): void {
   // م4 — شريط المطوّر أداة وليس جزءًا التجربة: لا يُحفظ — يبدأ مخفيًا عند
   // كل فتح ويظهر فقط بمفتاح لوحة المحاكاة.
   const toggles = { ...rest.toggles, devBar: false };
-  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
+  /* السوق 2.0: سلسلة الجولة القادمة (market.next) تمرير جلسة لا
+   * بيانات مالك — كui لا تُخزن: فتح الجهاز بعد جلسة توقفت أثناء
+   * القسم يبدأ الجولة من رئيسيتها («الرئيسية أصل السلسلة دائماً» —
+   * types.ts)، ولا تسرب لقطة جلسة إلى جلسة تليها (سبب عيبة
+   * الاختبار تحت الحمل 26/12). اللقطة تحمل البذرة كاملة الشكل. */
+  const market = rest.market ? { ...rest.market, next: JOURNEY_HOME } : rest.market;
+  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, market, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
   window.localStorage.setItem(keyFor(DATA_VERSION), JSON.stringify(snap));
 }
 
@@ -109,6 +118,9 @@ function hydrate(state: unknown): SimState {
     buyer: false,
     ui: base.ui,
     tasks: base.tasks,
+    /* السوق 2.0: الجولة القادمة تمرير لا بيانات — بذرة الرئيسية
+     * دائماً حتى لو حملت لقطة قديمة سلسلة من جلسة سابقة. */
+    market: { ...base.market, ...(s.market ?? {}), next: base.market.next },
     toggles: { ...base.toggles, ...(s.toggles ?? {}) },
     identity: { ...base.identity, ...(s.identity ?? {}) },
     // أدواتي-1: اللقطات القديمة قد تنقص حقول التسعير العابرة الجديدة —

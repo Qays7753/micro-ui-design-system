@@ -448,11 +448,19 @@ export function OwnerTabBar() {
        * السوق 2.0 (عيبة المنسق 26/12): داخل جولة السوق القادمة
        * (قسم أو كل الأقسام أو نتائج) يبقى ui.screen=market فكان
        * التبويب يمرّر فقط ولا يعيد — السلسلة صارت في المخفض فيقرؤها
-       * التبويب ويعيدها إلى رئيسية الجولة بالتصفير التام. */
-      if (MARKET_NEXT_READY && state.market.next.views.length > 1) {
-        dispatch({ type: 'market/nextReset' });
+       * التبويب ويعيدها إلى رئيسية الجولة بالتصفير التام. وشرط
+       * ui.screen=market لازم (سبب الاختبار المكسور تحت الحمل 26/12):
+       * من تبويب آخر مع عمق جولة كان التصفير يعمل ولا يفتح السوق
+       * أصلاً — ومن تبويب آخر آخر شاشة سوق كما تُركت (pressTab). */
+      if (MARKET_NEXT_READY && ui.screen === 'market') {
+        if (state.market.next.views.length > 1) {
+          dispatch({ type: 'market/nextReset' });
+          return;
+        }
+        scrollToTopOf('market');
         return;
       }
+      /* المفتاح مطفأ (main): سلوك القرار 21 نفسه بلا مساس. */
       if (ui.screen === 'market') scrollToTopOf('market');
       else dispatch({ type: 'market/pressTab' });
       return;
