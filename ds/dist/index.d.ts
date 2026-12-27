@@ -101,6 +101,7 @@ export * from './components/NameField';
 export * from './components/DateLine';
 export * from './components/LineItemRow';
 export * from './components/ReviewCard';
+export * from './components/SlideName';
 export { usePresence, PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS } from './motion/use-presence';
 export type { PresenceState, PresenceApi, PresenceOpts } from './motion/use-presence';
 export { useGhostClickShield } from './motion/use-ghost-click-shield';

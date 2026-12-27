@@ -346,6 +346,7 @@
   --mds-layout-row-gap: 12px;
   --mds-layout-row-line-gap: 4px;
   --mds-layout-row-divider-inset-44: 44px;
+  --mds-layout-row-divider-inset-40: 40px;
   --mds-layout-row-divider-inset-28: 28px;
   --mds-layout-row-divider-inset-20: 20px;
   --mds-layout-hero-padding-phone: 20px;
@@ -682,6 +683,9 @@
   --mds-size-notification-stack: 36px;
   --mds-size-notifications-art: 120px;
   --mds-size-page-search-end: 104px;
+  --mds-size-row-circle: 40px;
+  --mds-size-row-fils: 75%;
+  --mds-size-sheet-short-max: 62%;
   --mds-size-size-photo-crop-icon-small: 18px;
   --mds-size-size-start-art-project-h: 262px;
   --mds-size-movement-detail-row: 44px;
@@ -715,6 +719,7 @@
   --mds-motion-ease-chart-balance: cubic-bezier(.2, 0, 0, 1);
   --mds-motion-ease-chart-draw: cubic-bezier(.5, 0, .2, 1);
   --mds-motion-ease-chart-grow: cubic-bezier(.3, .9, .4, 1);
+  --mds-motion-ease-slide-name: cubic-bezier(.35,0,.65,1);
   --mds-motion-press-scale-surface: 0.98;
   --mds-motion-press-scale-button: 0.96;
   --mds-motion-press-scale-tile: 0.97;
@@ -976,6 +981,11 @@
   --mds-motion-notification-returned: 1070ms;
   --mds-motion-page-search-guest-return: 100ms;
   --mds-motion-page-search-return: 140ms;
+  --mds-motion-slide-name-hold: 1300ms;
+  --mds-motion-slide-name-forward-rate: 32;
+  --mds-motion-slide-name-forward-min-ms: 900ms;
+  --mds-motion-slide-name-back-rate: 14;
+  --mds-motion-slide-name-back-min-ms: 700ms;
 
   /* Breakpoints (BRIEF 7) — unitless px values, used from tokens.ts. */
   --mds-breakpoint-phone-min: 360;

@@ -1,0 +1,19 @@
+/* محتوى القائمة المعتمد سابقاً (design-kit/3-panel/K01). للعرض هنا، لا يتغير في هذه النقطة. */
+.k-card { background: var(--mds-color-surface); border: 1px solid var(--mds-color-surface-edge); border-radius: var(--mds-radius-xl); overflow: hidden; }
+.k-h { margin: 20px 4px 8px; font: 600 .875rem/1.25rem "IBM Plex Sans Arabic"; color: var(--mds-color-text-secondary); }
+.k-row { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 70px; padding: 10px 16px; }
+.k-row:active { background: var(--mds-color-surface-pressed); }
+.k-row + .k-row::before { content: ""; position: absolute; top: 0; inset-inline: 64px 16px; border-top: 1px solid var(--mds-color-line-table); }
+.k-c { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--mds-color-brand-anchor); }
+.k-c--p { background: var(--mds-color-brand-signal); } .k-c--a { background: var(--mds-color-brand-data); } .k-c--n { background: none; color: inherit; }
+.k-t { flex: 1; min-width: 0; font-weight: 500; line-height: 1.5rem; }
+.k-t small { display: block; font: 400 .8125rem/1.25rem "IBM Plex Sans Arabic"; color: var(--mds-color-text-secondary); }
+.k-row img { width: 64px; height: 64px; border-radius: 14px; flex: none; }
+.k-name { font: 600 1.125rem/1.625rem Rubik, "IBM Plex Sans Arabic"; }
+.k-end { color: var(--mds-color-text-secondary); font-size: .8125rem; }
+.k-tg { flex: none; width: 52px; height: 32px; border-radius: 16px; border: 2px solid var(--mds-color-border-field); box-sizing: border-box; position: relative; }
+.k-tg::after { content: ""; position: absolute; top: 6px; inset-inline-start: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--mds-color-border-field); }
+.k-tg--on { background: var(--mds-color-brand-anchor); border-color: var(--mds-color-brand-anchor); } .k-tg--on::after { top: 2px; inset-inline-start: 22px; width: 24px; height: 24px; background: #fff; }
+.k-danger { color: var(--mds-color-status-problem-fg); }
+.k-c.mds-skeleton { background: var(--mds-color-skeleton); }
+.k-v { text-align: center; color: var(--mds-color-text-secondary); font-size: .8125rem; margin: 16px 0 0; }

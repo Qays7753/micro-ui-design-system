@@ -1,0 +1,36 @@
+/* SlideName.css — MICRO-R7، النقطة 6. كل قيمة رمز من tokens.json. */
+
+.mds-slide-name {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+
+  /* طرف الاسم: ظاهر من أوله، ويخف عند آخر السطر. الاتجاه من dir. */
+  --mds-slide-name-to: left;
+}
+
+.mds-slide-name[dir='ltr'] {
+  --mds-slide-name-to: right;
+}
+
+.mds-slide-name-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mds-slide-name[data-at='start'] {
+  -webkit-mask-image: linear-gradient(to var(--mds-slide-name-to), #000 calc(100% - var(--mds-space-24)), transparent);
+  mask-image: linear-gradient(to var(--mds-slide-name-to), #000 calc(100% - var(--mds-space-24)), transparent);
+}
+
+.mds-slide-name[data-at='mid'] {
+  -webkit-mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24), #000 calc(100% - var(--mds-space-24)), transparent);
+  mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24), #000 calc(100% - var(--mds-space-24)), transparent);
+}
+
+.mds-slide-name[data-at='end'] {
+  -webkit-mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24));
+  mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24));
+}

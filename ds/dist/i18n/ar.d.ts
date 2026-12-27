@@ -456,6 +456,22 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "سطر واحد";
     };
+    readonly 'state.slideStatic': {
+        readonly kind: "badge";
+        readonly text: "قصير ساكن";
+    };
+    readonly 'state.slideWalks': {
+        readonly kind: "badge";
+        readonly text: "طويل يمشي";
+    };
+    readonly 'state.slideEnglish': {
+        readonly kind: "badge";
+        readonly text: "إنجليزي طويل";
+    };
+    readonly 'state.slideQueue': {
+        readonly kind: "badge";
+        readonly text: "طابور واحد";
+    };
     readonly 'state.withBadge': {
         readonly kind: "badge";
         readonly text: "مع شارة";
@@ -463,6 +479,10 @@ export declare const arBase: {
     readonly 'title.objectCard': {
         readonly kind: "title";
         readonly text: "بطاقة الكائن";
+    };
+    readonly 'title.slideName': {
+        readonly kind: "title";
+        readonly text: "الاسم المتحرك";
     };
     readonly 'state.withButton': {
         readonly kind: "badge";
@@ -3739,6 +3759,14 @@ export declare const arBase: {
     readonly 'lab.h.objectCard': {
         readonly kind: "title";
         readonly text: "بطاقة كائن موسّعة";
+    };
+    readonly 'lab.h.slideName': {
+        readonly kind: "title";
+        readonly text: "الاسم الذي يمشي";
+    };
+    readonly 'lab.slideNameHint': {
+        readonly kind: "help";
+        readonly text: "اسم واحد يتحرك في الشاشة ثم يرجع";
     };
     readonly 'lab.h.metric': {
         readonly kind: "title";
@@ -7680,6 +7708,22 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "سطر واحد";
     };
+    'state.slideStatic': {
+        readonly kind: "badge";
+        readonly text: "قصير ساكن";
+    };
+    'state.slideWalks': {
+        readonly kind: "badge";
+        readonly text: "طويل يمشي";
+    };
+    'state.slideEnglish': {
+        readonly kind: "badge";
+        readonly text: "إنجليزي طويل";
+    };
+    'state.slideQueue': {
+        readonly kind: "badge";
+        readonly text: "طابور واحد";
+    };
     'state.withBadge': {
         readonly kind: "badge";
         readonly text: "مع شارة";
@@ -7687,6 +7731,10 @@ export declare const ar: {
     'title.objectCard': {
         readonly kind: "title";
         readonly text: "بطاقة الكائن";
+    };
+    'title.slideName': {
+        readonly kind: "title";
+        readonly text: "الاسم المتحرك";
     };
     'state.withButton': {
         readonly kind: "badge";
@@ -10871,6 +10919,14 @@ export declare const ar: {
     'lab.h.objectCard': {
         readonly kind: "title";
         readonly text: "بطاقة كائن موسّعة";
+    };
+    'lab.h.slideName': {
+        readonly kind: "title";
+        readonly text: "الاسم الذي يمشي";
+    };
+    'lab.slideNameHint': {
+        readonly kind: "help";
+        readonly text: "اسم واحد يتحرك في الشاشة ثم يرجع";
     };
     'lab.h.metric': {
         readonly kind: "title";

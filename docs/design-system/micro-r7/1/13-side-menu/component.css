@@ -1,0 +1,211 @@
+/*
+ * 13 — القائمة الجانبية (MICRO-R7). الملف النهائي كاملاً، يحل محل SidePanel.css.
+ * المتغير: حافة مستقيمة بلا زوايا، ورأس ثابت (mds-side-panel-head)، والتمرير
+ * صار في mds-side-panel-body وحده. من قسم «The entrance» إلى الآخر: كما كان حرفياً،
+ * إلا آخر قاعدة (شريط التمرير انتقل مع التمرير).
+ */
+
+.mds-side-panel {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet);
+}
+
+.mds-side-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--mds-layer-scrim);
+  background-color: var(--mds-color-scrim);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* اللوحة: بكامل الارتفاع، وحافتها خط مستقيم من فوق إلى تحت. */
+.mds-side-panel-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--mds-layer-sheet);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: calc(100% - var(--mds-size-side-panel-gap));
+  max-inline-size: var(--mds-size-side-panel-max-width);
+  overflow: hidden;
+  background-color: var(--mds-color-canvas);
+  border-radius: 0;
+  box-shadow: var(--mds-elevation-float);
+  touch-action: pan-y;
+  transform: translateX(100%);
+}
+
+[dir='ltr'] .mds-side-panel-panel {
+  transform: translateX(-100%);
+}
+
+/* الرأس: العنوان على اليمين و✕ على اليسار. لا يتحرك مع التمرير. */
+.mds-side-panel-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  box-sizing: border-box;
+  min-block-size: calc(var(--mds-size-context-bar) + env(safe-area-inset-top));
+  padding-block-start: env(safe-area-inset-top);
+  padding-inline: var(--mds-layout-screen-margin-phone) var(--mds-space-8);
+  border-block-end: var(--mds-border-hairline) solid transparent;
+  background-color: var(--mds-color-canvas);
+  transition: border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* المحتوى يمر تحته: يظهر خط رفيع. */
+.mds-side-panel-head--scrolled {
+  border-block-end-color: var(--mds-color-surface-edge);
+}
+
+.mds-side-panel-title {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* المحتوى: هو وحده الذي يُمرَّر. */
+.mds-side-panel-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) calc(var(--mds-space-24) + env(safe-area-inset-bottom));
+
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+/* The entrance (h05 on the horizontal axis): the panel slides home and
+   the scrim fades in WITH it — the library's emphasized (360) family
+   motion carries both. */
+.mds-side-panel--open .mds-side-panel-panel {
+  transform: translateX(0);
+  /* A8/F5.6: both open transitions ride duration.lg (the panel's entrance
+     was emphasized 360, the scrim's opacity was standard 240 — the ladder
+     unifies the pair on lg). */
+  transition: transform var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+.mds-side-panel--open .mds-side-panel-scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+/* The exit (h06): the panel slides back past the start edge and the
+   scrim fades with it — the Sheet family's own exit numbers. The
+   component writes the exit target inline (from wherever a drag left
+   the panel); the class supplies the exit transition. */
+.mds-side-panel--closing .mds-side-panel-panel {
+  transform: translateX(100%);
+  /* A8/F5.6 (ح06): panels close on exit.lg with the exit curve. */
+  transition: transform var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+[dir='ltr'] .mds-side-panel--closing .mds-side-panel-panel {
+  transform: translateX(-100%);
+}
+
+.mds-side-panel--closing .mds-side-panel-scrim {
+  visibility: visible;
+  opacity: 0;
+  transition: opacity var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+/* The drag (h07): 1:1 with the finger, interruptible — no transition
+   while the finger is down. The release's return springs with the
+   `standard` motion (h07's return rule, the Sheet family's own). */
+.mds-side-panel--dragging .mds-side-panel-panel {
+  transition: none;
+}
+
+.mds-side-panel--returning .mds-side-panel-panel {
+  transform: translateX(0);
+  /* A8/F5.6: the release's return spring — a mid-distance transition on
+     the md step (was standard 240). */
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+}
+
+/* Reduced motion (h05/h06's rows): the panel stays in place and the
+   whole thing becomes an opacity fade over the fade token — the
+   library's sanctioned reduced fade (BRIEF 23.14). The drag still
+   follows the finger (an inline transform), and its completion is the
+   same fade. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-side-panel-panel {
+    transform: none;
+    opacity: 0;
+  }
+
+  [dir='ltr'] .mds-side-panel-panel {
+    transform: none;
+  }
+
+  .mds-side-panel--open .mds-side-panel-panel {
+    opacity: 1;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--open .mds-side-panel-scrim {
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--closing .mds-side-panel-panel,
+  .mds-side-panel--returning .mds-side-panel-panel {
+    opacity: 0;
+    transform: none;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--closing .mds-side-panel-scrim {
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-side-panel--dragging .mds-side-panel-panel {
+    transition: none;
+  }
+}
+
+/* ج7 (MAIN-SCREENS-1.1 §5.3, the السائق column): under the driver density
+   (the driver interface's DensityProvider large) every motion duration
+   rides × 0.75 — the entrance, the exit, and the drag's return spring.
+   A8/F5.4: the multiplier is the ladder's own motion.driver-factor token
+   (the addendum's §8.1); the reduced-motion
+   row keeps the fade tokens (its own column). The component's
+   parsed-duration fallback timers read the SAME computed transition, so
+   every settle path scales with the modifier (never orphaned). */
+.mds-side-panel--driver.mds-side-panel--open .mds-side-panel-panel,
+.mds-side-panel--driver.mds-side-panel--open .mds-side-panel-scrim {
+  transition-duration: calc(var(--mds-motion-duration-lg) * var(--mds-motion-driver-factor));
+}
+
+.mds-side-panel--driver.mds-side-panel--closing .mds-side-panel-panel,
+.mds-side-panel--driver.mds-side-panel--closing .mds-side-panel-scrim {
+  transition-duration: calc(var(--mds-motion-exit-lg) * var(--mds-motion-driver-factor));
+}
+
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the focus-landing
+   CONTAINER paints no ring. The panel opens by a TOUCH, focus() lands
+   on this container for the reader's announcement — a Chromium
+   :focus-visible match there would wrap the WHOLE panel in the keyboard
+   ring. The container is never a Tab target (tabIndex=-1), so the
+   keyboard path keeps its rings on the real focusables inside. */
+.mds-side-panel-panel:focus-visible {
+  outline: none;
+}
+
+.mds-side-panel--driver.mds-side-panel--returning .mds-side-panel-panel {
+  transition-duration: calc(var(--mds-motion-duration-md) * var(--mds-motion-driver-factor));
+}
+
+
+.mds-side-panel-body::-webkit-scrollbar {
+  display: none;
+}

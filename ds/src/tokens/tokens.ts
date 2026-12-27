@@ -431,6 +431,7 @@ export const tokens = {
     "row-line-gap": 4,
     "row-divider-inset": [
       44,
+      40,
       28,
       20
     ],
@@ -790,6 +791,9 @@ export const tokens = {
     "notification-stack": 36,
     "notifications-art": 120,
     "page-search-end": 104,
+    "row-circle": 40,
+    "row-fils": "75%",
+    "sheet-short-max": "62%",
     "size-photo-crop-icon-small": 18,
     "size-start-art-project-h": 262,
     "movement-detail-row": 44
@@ -827,7 +831,8 @@ export const tokens = {
       "linear": "linear",
       "chart-balance": "cubic-bezier(.2, 0, 0, 1)",
       "chart-draw": "cubic-bezier(.5, 0, .2, 1)",
-      "chart-grow": "cubic-bezier(.3, .9, .4, 1)"
+      "chart-grow": "cubic-bezier(.3, .9, .4, 1)",
+      "slide-name": "cubic-bezier(.35,0,.65,1)"
     },
     "press-scale": {
       "surface": 0.98,
@@ -1177,7 +1182,14 @@ export const tokens = {
     "start-art-welcome-cycle": 10000,
     "notification-returned": 1070,
     "page-search-guest-return": 100,
-    "page-search-return": 140
+    "page-search-return": 140,
+    "slide-name": {
+      "hold": 1300,
+      "forward-rate": 32,
+      "forward-min-ms": 900,
+      "back-rate": 14,
+      "back-min-ms": 700
+    }
   },
   "breakpoint": {
     "phone-min": 360,

@@ -400,7 +400,7 @@ export declare const tokens: {
         readonly "row-padding-block": 12;
         readonly "row-gap": 12;
         readonly "row-line-gap": 4;
-        readonly "row-divider-inset": readonly [44, 28, 20];
+        readonly "row-divider-inset": readonly [44, 40, 28, 20];
         readonly "hero-padding-phone": 20;
         readonly "hero-padding-tablet": 24;
         readonly "well-padding": 12;
@@ -726,6 +726,9 @@ export declare const tokens: {
         readonly "notification-stack": 36;
         readonly "notifications-art": 120;
         readonly "page-search-end": 104;
+        readonly "row-circle": 40;
+        readonly "row-fils": "75%";
+        readonly "sheet-short-max": "62%";
         readonly "size-photo-crop-icon-small": 18;
         readonly "size-start-art-project-h": 262;
         readonly "movement-detail-row": 44;
@@ -764,6 +767,7 @@ export declare const tokens: {
             readonly "chart-balance": "cubic-bezier(.2, 0, 0, 1)";
             readonly "chart-draw": "cubic-bezier(.5, 0, .2, 1)";
             readonly "chart-grow": "cubic-bezier(.3, .9, .4, 1)";
+            readonly "slide-name": "cubic-bezier(.35,0,.65,1)";
         };
         readonly "press-scale": {
             readonly surface: 0.98;
@@ -1114,6 +1118,13 @@ export declare const tokens: {
         readonly "notification-returned": 1070;
         readonly "page-search-guest-return": 100;
         readonly "page-search-return": 140;
+        readonly "slide-name": {
+            readonly hold: 1300;
+            readonly "forward-rate": 32;
+            readonly "forward-min-ms": 900;
+            readonly "back-rate": 14;
+            readonly "back-min-ms": 700;
+        };
     };
     readonly breakpoint: {
         readonly "phone-min": 360;

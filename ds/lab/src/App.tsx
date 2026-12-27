@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -170,6 +170,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'guest-shell', name: t('title.guestShell') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
+  { id: 'slide-name', name: t('title.slideName') },
   { id: 'metric', name: t('title.metric') },
   { id: 'metric-small', name: t('title.metricSmall') },
   { id: 'tile', name: t('title.tile') },
@@ -6066,6 +6067,41 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.default')}</span>
             <div style={{ display: 'grid', gridTemplateColumns: '280px', gap: 12 }}>
               <ObjectCard label="صندوق الكاش" value={<Money value="4,820" />} caption={t('row.sampleTime')} />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- MICRO-R7 (الأساس، 06-rows §2): SlideName — الاسم الذي يمشي.
+            سطر واحد دائماً: ما اتسع له سطره سكن، وما طال خفّ طرفه ومشى
+            إلى آخره ثم رجع، واسم واحد يتحرك في الشاشة كلها (طابور
+            lib/slide-name من الأعلى إلى الأسفل). لا أزرار هنا — الأقسام
+            بعد لوحة التحكم بلا عناصر تفاعلية (قواعد البنية). ---- */}
+        <section className="lab-section" id="slide-name">
+          <h2 className="lab-title">{t('lab.h.slideName')}<span className="lab-tech">{t('title.slideName')}</span></h2>
+          <p className="lab-note">{t('lab.slideNameHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.slideStatic')}</span>
+            <div style={{ display: 'grid', gridTemplateColumns: '240px', gap: 4 }}>
+              <SlideName className="mds-type-body-strong">خالد الزعبي</SlideName>
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.slideWalks')}</span>
+            <div style={{ display: 'grid', gridTemplateColumns: '240px', gap: 4 }}>
+              <SlideName className="mds-type-body-strong">عطور ومباخر وشموع معطرة بروائح العود والعنبر — إنتاج كانون الأول</SlideName>
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.slideEnglish')}</span>
+            <div style={{ display: 'grid', gridTemplateColumns: '240px', gap: 4 }}>
+              <SlideName className="mds-type-body-strong">Industrial and Commercial Glass Supplies Co.</SlideName>
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.slideQueue')}</span>
+            <div style={{ display: 'grid', gridTemplateColumns: '240px', gap: 4 }}>
+              <SlideName className="mds-type-body-strong">توزيعات وشموع معطرة بروائح شرقية فاخرة للضيافة</SlideName>
+              <SlideName className="mds-type-body-strong">صناديق تغليف هدايا بمقاسات صغيرة ومتوسطة مع الشرائط</SlideName>
             </div>
           </div>
         </section>

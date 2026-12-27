@@ -44,7 +44,8 @@ export const MOTION = {
     "linear": "linear",
     "chart-balance": "cubic-bezier(.2, 0, 0, 1)",
     "chart-draw": "cubic-bezier(.5, 0, .2, 1)",
-    "chart-grow": "cubic-bezier(.3, .9, .4, 1)"
+    "chart-grow": "cubic-bezier(.3, .9, .4, 1)",
+    "slide-name": "cubic-bezier(.35,0,.65,1)"
   },
   "press-scale": {
     "surface": 0.98,
@@ -394,7 +395,14 @@ export const MOTION = {
   "start-art-welcome-cycle": 10000,
   "notification-returned": 1070,
   "page-search-guest-return": 100,
-  "page-search-return": 140
+  "page-search-return": 140,
+  "slide-name": {
+    "hold": 1300,
+    "forward-rate": 32,
+    "forward-min-ms": 900,
+    "back-rate": 14,
+    "back-min-ms": 700
+  }
 } as const;
 
 /**

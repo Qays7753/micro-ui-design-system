@@ -1,0 +1,144 @@
+/*
+ * 06 — ترتيب الصفوف (MICRO-R7). كل قيمة رمز من tokens.json.
+ *
+ * هذا هو الشكل النهائي للصف المشترك. مالكه ObjectRow.css، ويستعمله
+ * MovementRow وTransferRow وBalanceRow وOrderRow بالأصناف نفسها.
+ * ما يُحذف من كل ملف مكتوب في README.md، القسم 3.
+ */
+
+.mds-object-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--mds-layout-row-line-gap) var(--mds-layout-row-gap);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-row-with-mark);
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+
+/* صف بلا سطر ثانٍ: في الوسط. */
+.mds-object-row--single {
+  align-items: center;
+}
+
+.mds-object-row:not(.mds-object-row--passive):active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ── البداية: دائرة 40 فيها سهم 20، أو صورة 40 ── */
+.mds-row-circle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-row-circle);
+  block-size: var(--mds-size-row-circle);
+  border-radius: var(--mds-radius-full);
+  color: var(--mds-color-surface);
+}
+
+.mds-row-circle--in { background-color: var(--mds-role-money-in); }
+.mds-row-circle--out { background-color: var(--mds-role-money-out); }
+.mds-row-circle--transfer { background-color: var(--mds-color-brand-signal); }
+
+.mds-row-circle--waiting {
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-row-circle--neutral {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* المبالغ مخفية، أو الحركة ملغاة: يبقى الشكل ويذهب لون المعنى. */
+.mds-row-circle--muted { background-color: var(--mds-color-text-secondary); }
+
+.mds-object-row--circle {
+  --mds-row-divider-lead: calc(var(--mds-layout-row-divider-inset-40) + var(--mds-layout-row-gap));
+}
+
+/* ── الوسط: الاسم على سطر واحد (SlideName)، والتفصيل تحته ── */
+.mds-object-row-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+
+  /* إن ضاق المكان عن هذا الحد، نزل المبلغ سطراً تحت الاسم. لا يُقص أبداً. */
+  min-inline-size: calc(var(--mds-type-body-size) * 5);
+}
+
+.mds-object-row-title {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-object-row-caption {
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* ── النهاية: المبلغ أو الوقت، وتحته التاريخ أو الحالة. لا يُقص ولا يتحرك ── */
+.mds-object-row-end {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--mds-layout-row-line-gap);
+  margin-inline-start: auto;
+}
+
+.mds-object-row-value {
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: var(--mds-font-numeric);
+  white-space: nowrap;
+}
+
+/* الفلس أصغر وأخف. والمبلغ الأقل من دينار: فلسه بالحجم الكامل. */
+.mds-object-row-value .mds-money--fils-small .mds-money-fraction {
+  font-size: var(--mds-size-row-fils);
+}
+
+/* «ص» و«م» بعد الوقت: أخف من الرقم. */
+.mds-object-row-value-word {
+  font-size: var(--mds-type-label-size);
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-object-row-time {
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}
+
+/* الحالة كلمة ملوّنة مكان الشارة. */
+.mds-object-row-time--waiting,
+.mds-object-row-time--problem,
+.mds-object-row-time--neutral {
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+.mds-object-row-time--waiting { color: var(--mds-color-status-waiting-fg); }
+.mds-object-row-time--problem { color: var(--mds-color-status-problem-fg); }
+
+/* حركة ملغاة: المبلغ مشطوب ورمادي. */
+.mds-object-row--cancelled .mds-money-value { text-decoration: line-through; }
+
+/* ── التحميل: مكان الصف نفسه، فلا يقفز شيء عند الوصول ── */
+.mds-row-skeleton {
+  align-self: center;
+  gap: var(--mds-space-12);
+}
+
+.mds-row-skeleton--end {
+  inline-size: var(--mds-size-badge);
+  min-inline-size: 22%;
+}
+
+.mds-row-skeleton--end .mds-skeleton--body { inline-size: 100%; }
