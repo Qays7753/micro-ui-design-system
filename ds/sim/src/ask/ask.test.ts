@@ -8,6 +8,17 @@ import { describe, expect, it } from 'vitest';
 import { reducer } from '../state/reducer';
 import { initialState } from '../state/initial';
 import type { SimState } from '../state/types';
+import {
+  MOVEMENTS,
+  ORDERS,
+  PREV_WEEK_END,
+  PREV_WEEK_START,
+  SIM_TODAY,
+  WEEK_END,
+  WEEK_START,
+  incomeBetween,
+  orderStatusOf,
+} from '../data';
 import { answerQuestion, askRoleOf, availableQuestions } from './ask';
 import type { AskInlinePart, AskPart, AskResult } from './types';
 
@@ -69,15 +80,33 @@ describe('SA4 · the matching normalizes then contains', () => {
 });
 
 describe('SA4 · س1: كم دخل هذا الأسبوع؟', () => {
-  it('answers 409.750 from 7 movements, 32% above last week, daily table', () => {
+  it('answers from incomeBetween on the screens week window (WEEK_START..WEEK_END), daily table of the same days', () => {
     const r = askOwner(S(), 'كم دخل هذا الأسبوع؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([409_750, 409_750, 30_000, 2_250, 0, 150_000, 175_000, 52_500]);
+    // من محدد الشاشة نفسها لا رقم بيد: نافذة الأسبوع كما في المالية
+    const week = incomeBetween(MOVEMENTS, WEEK_START, WEEK_END);
+    const prev = incomeBetween(MOVEMENTS, PREV_WEEK_START, PREV_WEEK_END);
+    const pct = Math.round(((week.total - prev.total) / prev.total) * 100);
+    const days = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const d = new Date(`${WEEK_START}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() + i);
+      const iso = d.toISOString().slice(0, 10);
+      return MOVEMENTS.filter((m) => m.saved && m.type === 'in' && m.date === iso).reduce((t, m) => t + m.amount, 0);
+    });
+    expect(amountsOf(r.parts)).toEqual([week.total, week.total, ...days]);
     const computed = r.parts.find((p) => p.kind === 'computed')!;
-    expect(computed).toMatchObject({ kind: 'computed', fils: 409_750, source: '7 حركات «داخل» من 22/11 إلى 27/11' });
+    const dmy = (iso: string) => `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`;
+    expect(computed).toMatchObject({
+      kind: 'computed',
+      fils: week.total,
+      source: `${week.count} حركات «داخل» من ${dmy(WEEK_START)} إلى ${dmy(WEEK_END)}`,
+    });
+    const answer = r.parts.find((p) => p.kind === 'answer') as { inline: readonly AskInlinePart[] };
+    expect(answer.inline).toContainEqual({ t: 'pct', signed: pct });
     const table = r.parts.find((p) => p.kind === 'table')!;
     expect(table.headers).toEqual(['اليوم', 'الداخل']);
+    expect(table.rows).toHaveLength(7);
   });
 });
 
@@ -125,19 +154,22 @@ describe('SA4 · س3: مين عليه دين لي؟', () => {
 });
 
 describe('SA4 · س4: شو عندي اليوم؟', () => {
-  it('answers «عندك 13 موعدًا اليوم» with the rows sorted by time (كثافة اليوم 27/11)', () => {
+  it('answers «عندك 13 طلبًا اليوم» — كلمات شاشة الطلبات نفسها (كثافة اليوم 27/11)', () => {
     const r = askOwner(S(), 'شو عندي اليوم؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    /* DIAGNOSIS 219 (الشكل النهائي — قناة العدّ المستقلة): العدّ في
-     * جزء عدّ مستقل كما المبالغ — لا رقم فوق كلمة، وصيغة الكلمة
-     * كما كانت (13 موعدًا — 11+ مفرد منصوب). الجملة المعروضة تُقرأ
-     * «عندك 13 موعدًا اليوم.» (الرسم يصل الجزأين في سطر واحد). */
+    /* العدّ من قسم «اليوم» نفسه: المجدولة المستحقة اليوم (orderStatusOf)
+     * — لا كل الطلبات. والكلمة «طلبًا» كما تعدّها شاشة الطلبات
+     * (arabicCount/ORDERS_NOUN) لا «موعدًا» — والعدد في قناة العدّ
+     * المستقلة (DIAGNOSIS 219) لا رقم فوق كلمة. */
+    const todayCount = ORDERS.filter(
+      (o) => orderStatusOf(o) === 'scheduled' && o.dueDate === SIM_TODAY,
+    ).length;
     const answer = r.parts.find((p) => p.kind === 'answer') as { inline: readonly AskInlinePart[] };
     expect(answer.inline).toEqual([
       { t: 'word', text: 'عندك ' },
-      { t: 'count', n: 13 },
-      { t: 'word', text: ' موعدًا اليوم.' },
+      { t: 'count', n: todayCount },
+      { t: 'word', text: ' طلبًا اليوم.' },
     ]);
     const table = r.parts.find((p) => p.kind === 'table')!;
     // كثافة اليوم (أمر المالك 26/12/2026): 13 طلباً مجدولاً اليوم —
@@ -246,7 +278,19 @@ describe('SA4 · س10 (السائق): شو مهامي اليوم؟', () => {
 });
 
 describe('SA4 · the driver asking about finances', () => {
-  it.each(['كم دخل هذا الأسبوع؟', 'كم في الصناديق الآن؟', 'مين عليه دين لي؟', 'كم ربحت هالشهر؟', 'سجّل مصروف 7 دنانير', 'سجّل بيع 25 دينار'])(
+  it.each([
+    'كم دخل هذا الأسبوع؟',
+    'كم في الصناديق الآن؟',
+    'مين عليه دين لي؟',
+    'كم ربحت هالشهر؟',
+    'سجّل مصروف 7 دنانير',
+    'سجّل بيع 25 دينار',
+    'كم رصيدي الآن؟',
+    'كم مبيعات اليوم؟',
+    'كم خرج هذا الأسبوع؟',
+    'كم ديوني؟',
+    'شو المتأخر؟',
+  ])(
     '«%s» is outside the driver scope',
     (question) => {
       expect(askDriver(S(), question)).toMatchObject({
@@ -278,8 +322,11 @@ describe('SA4 · سؤال غير موجود', () => {
     expect(r.status).toBe('unknown');
     if (r.status !== 'unknown') return;
     expect(r.text).toBe('لا أعرف جواب هذا السؤال في هذه النسخة.');
-    expect(r.available).toHaveLength(9);
+    // الأسئلة العشرة + الخمسة الجديدة (رصيد/مبيعات/خرج/ديوني/متأخر)
+    expect(r.available).toHaveLength(14);
     expect(r.available[0]).toEqual({ question: 'كم دخل هذا الأسبوع؟' });
+    expect(r.available.map((a) => a.question)).toContain('كم رصيدي الآن؟');
+    expect(r.available.map((a) => a.question)).toContain('شو المتأخر؟');
   });
   it('the driver sees only س10 available', () => {
     const r = askDriver(S(), 'شو أكلت على الغدا؟');
