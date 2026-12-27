@@ -577,3 +577,79 @@
 .sim-apanel-row-danger .sim-ppage-row-ic {
   color: var(--mds-color-status-problem-fg, #B3261E);
 }
+
+/* ── K07/K08 ─────────────────────────────────────────────────── */
+/* أنشئ مشروعاً جديداً: plus بلون brand-selected-fg (#0B6A75). */
+.sim-ppage-plus {
+  color: var(--mds-color-brand-text, #0B6A75);
+}
+
+/* أسهم صفوف الأعمال: caret-left 20 ثانوي (النموذج K07). */
+.sim-ppage-caret {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+/* رسمتا الأعمال داخل مربع 44: تحتفظ بنسبها كما في النموذج. */
+.sim-apanel-row-square > span:not(.sim-apanel-row-square-art) {
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-apanel-row-square > span svg {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+
+/* K08: الصورة الكبيرة 112 radius-xl وسط البطاقة والكاميرا شارتها. */
+.sim-ppage-card--center {
+  flex-direction: column;
+  align-items: center;
+  padding: var(--mds-space-24) var(--mds-space-16) var(--mds-space-16);
+}
+
+.sim-ppage-photo-lg {
+  position: relative;
+  flex: none;
+  inline-size: 112px;
+  block-size: 112px;
+  border-radius: var(--mds-radius-xl, 24px);
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-ppage-photo-lg .sim-apanel-row-square-art {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ── K10: شعار مايكرو الكامل في بطاقة ────────────────────────── */
+.sim-ppage-card--logo {
+  flex-direction: column;
+  align-items: center;
+  padding: 28px var(--mds-space-16) 24px;
+}
+
+/* لوغو 120×28 كما في النموذج (img-02.svg بموضعه الأصلي -12/-9
+   على 144×45 داخل قناع). */
+.sim-ppage-logo {
+  inline-size: 120px;
+  block-size: 28px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+
+.sim-ppage-logo svg {
+  position: absolute;
+  inset-inline-start: -12px;
+  top: -9px;
+  inline-size: 144px;
+  block-size: 45px;
+  display: block;
+}

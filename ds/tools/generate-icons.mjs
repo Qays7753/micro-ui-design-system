@@ -79,6 +79,7 @@ const ICONS = [
   { semantic: 'picker-steering', phosphor: 'steering-wheel', weights: ['regular'], size: 24, flip: false },
   { semantic: 'image-picker', phosphor: 'image', weights: ['regular'], size: 24, flip: false },
   { semantic: 'check-select', phosphor: 'check', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'row-caret', phosphor: 'caret-left', weights: ['regular'], size: 20, flip: false },
   { semantic: 'forward', phosphor: 'caret-right', weights: ['bold'], size: 16, flip: true },
   { semantic: 'expand', phosphor: 'caret-down', weights: ['bold'], size: 16, flip: false },
   { semantic: 'close', phosphor: 'x', weights: ['regular'], size: 24, flip: false },

@@ -78,13 +78,16 @@ export function qtyWord(qty: number, unit: string): string {
 }
 
 /** كلمة الوحدة بجنس المنتج نفسه — «5.000 د للصحن» و«للقطعة» و«للصينية»
- * (مثال 3.6/3.8: تسمية جملة الوحدة بوحدة المنتج لا بلفظ عام). */
-function perUnitWord(unit: string): string {
+ * (مثال 3.6/3.8: تسمية جملة الوحدة بوحدة المنتج لا بلفظ عام).
+ * مُصدَّرة كذلك للوحة القادمة (مصدر واحد). */
+export function perUnitWord(unit: string): string {
   return `لل${unit}`;
 }
 
-/** كلمة التصنيف — نفس أسماء «المالية» (البند 16 من القرارات). */
-const CATEGORY_WORDS: Record<string, string> = {
+/** كلمة التصنيف — نفس أسماء «المالية» (البند 16 من القرارات).
+ * مُصدَّرة للوحة «أرقام مشروعك» القادمة (DashboardNext.tsx) — مصدر
+ * واحد لخريطة التصنيفات بين الشاشتين. */
+export const CATEGORY_WORDS: Record<string, string> = {
   materials_packaging: 'المواد والتغليف',
   utilities: 'كهرباء ومياه',
   gas: 'غاز',
