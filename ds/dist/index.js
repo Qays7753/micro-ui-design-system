@@ -24389,12 +24389,12 @@ function i5({
           ) : null
         ] }),
         /* @__PURE__ */ d("div", { className: "mds-driver-card-content", children: [
-          /* @__PURE__ */ t("span", { className: "mds-driver-card-name mds-type-body-strong", children: e }),
+          /* @__PURE__ */ t("span", { className: "mds-driver-card-name mds-type-label mds-clamp-2", children: e }),
           /* @__PURE__ */ t("span", { className: "mds-driver-card-reputation", children: r && "isNew" in r && r.isNew ? /* @__PURE__ */ t(Fe, { tone: "info", label: c("driver.newDriver") }) : r && !("isNew" in r) ? /* @__PURE__ */ d(ne, { children: [
             /* @__PURE__ */ t(Ea, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ t("span", { className: "mds-driver-card-rating mds-type-label-strong", children: r.value }),
-            /* @__PURE__ */ d("span", { className: "mds-driver-card-count mds-type-caption", children: [
-              "(",
+            /* @__PURE__ */ d("span", { className: "mds-driver-card-rating mds-type-caption", children: [
+              r.value,
+              " (",
               r.count,
               ")"
             ] })
