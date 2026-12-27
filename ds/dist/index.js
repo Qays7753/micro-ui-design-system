@@ -16223,8 +16223,9 @@ function ou({
   }), h = E(null), f = e.menu, g = !s && f !== void 0 && f.options.length <= eu, x = n !== null;
   if (e.shortLabel !== void 0 && e.selectedLabel === void 0)
     throw new Error("FilterChips: shortLabel needs its full name — set selectedLabel too (the reader hears it).");
-  const v = e.label, N = x && a ? [v, a].join(c("sr.listSeparator")) : [v, r].join(c("sr.listSeparator")), y = [
+  const v = e.label, N = e.all === !0, y = N ? v : x && a ? [v, a].join(c("sr.listSeparator")) : [v, r].join(c("sr.listSeparator")), k = [
     "mds-filter-cell",
+    N ? "mds-filter-cell--all" : "",
     x ? "mds-filter-cell--selected" : "",
     p ? "mds-filter-cell--pressed" : "",
     i ? "mds-filter-cell--open" : ""
@@ -16235,12 +16236,12 @@ function ou({
       {
         ref: h,
         type: "button",
-        className: y,
+        className: k,
         disabled: s,
         "aria-haspopup": "listbox",
         "aria-expanded": i,
-        "aria-label": N,
-        "data-ds-check": "filter-cell",
+        "aria-label": y,
+        "data-ds-check": N ? "filter-cell-all" : "filter-cell",
         ...u,
         children: [
           /* @__PURE__ */ d("span", { className: "mds-filter-cell-name", children: [
