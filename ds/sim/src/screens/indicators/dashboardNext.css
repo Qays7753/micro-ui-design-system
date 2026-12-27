@@ -212,7 +212,21 @@
   outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
 }
 
+/* العين على المرسي: لون أيقونة المكتبة يقلب إلى الثانوي على الجدار
+   الغامق (نمط بطاقة البطل نفسه). */
+.sim-dash-hero .mds-amount-visibility-toggle {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
 /* ── مبيعات آخر 7 أيام (cl): عمود الرسم 168 والمحور 30. ── */
+/* رأس بطاقة المبيعات: القيمة 28/36 (number-lg) والجانب الآخر نهاية. */
+.sim-dash-sales-total {
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+}
+.sim-dash-sales-side {
+  text-align: end;
+}
 .sim-dash-bars {
   position: relative;
   display: grid;
@@ -259,14 +273,6 @@
 .sim-dash-day:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
-}
-.sim-dash-day input {
-  position: absolute;
-  opacity: 0;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: 0;
-  pointer-events: none;
 }
 .sim-dash-bar-prev {
   position: absolute;

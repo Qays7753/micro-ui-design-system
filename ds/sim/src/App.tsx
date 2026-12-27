@@ -19,12 +19,15 @@ import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
 import { StartFlow } from './screens/start/StartFlow';
 import type { StartScreenId } from './screens/start/startTexts';
-import { START_FLOW_READY, PANEL_NEXT_READY } from './state/featureFlags';
+import { START_FLOW_READY, PANEL_NEXT_READY, DASHBOARD_NEXT_READY } from './state/featureFlags';
 import { PanelScreen } from './screens/panel/PanelScreens';
 /* شاشات المساعدة والقص والتنزيل (MICRO-HELP-PHOTO-INSTALL) — الثالث */
 import { HelpScreen } from './screens/help/HelpScreen';
 import { PhotoCropScreen } from './screens/help/PhotoCropScreen';
 import { InstallSheet } from './screens/help/InstallSheet';
+/* «أرقام مشروعك» القادمة (4-dashboard — الوكيل الأول): مدخل قياس
+   ‎?dash=... خلف DASHBOARD_NEXT_READY وحده. */
+import { DashNextEntry } from './screens/indicators/DashboardNext';
 
 /** مدخل قياس شاشات المساعدة والقص: دخول المالك ثم انتقال forward
  *  حقيقي كي يعقد الشريط زر رجوعه (prevScreen مضبوط) كما في الاستعمال. */
@@ -158,6 +161,15 @@ function Shell() {
     return new URLSearchParams(window.location.search).get('extra') ?? undefined;
   });
 
+  /* «أرقام مشروعك» القادمة (4-dashboard — أمر المالك 27/12): للقياس
+     وحده خلف DASHBOARD_NEXT_READY: ‎?dash=normal|hidden|loss|new يدخل
+     المالك ويفتح اللوحة الجديدة بلا مدخل مستخدم (والشاشة القائمة كما
+     هي ما دام المفتاح مطفأأ — نمط ‎?panel نفسه). */
+  const [dashId] = useState<string | undefined>(() => {
+    if (!DASHBOARD_NEXT_READY) return undefined;
+    return new URLSearchParams(window.location.search).get('dash') ?? undefined;
+  });
+
   const openLab = useCallback(() => {
     setPanelOpen(false);
     setMotionPrefs({ labOpen: true });
@@ -201,6 +213,10 @@ function Shell() {
         screen={extraId === 'help' ? 'help' : extraId === 'cropProject' ? 'cropProject' : 'cropPerson'}
       />
     );
+  }
+
+  if (DASHBOARD_NEXT_READY && state.role === null && dashId) {
+    return <DashNextEntry />;
   }
 
   if (START_FLOW_READY && state.role === null && startOpen) {
