@@ -274,6 +274,15 @@ export interface UiState {
    *  فوق الشاشة — K1.3). يفتح بui/searchOpen ويطوى بui/searchClose،
    *  وكل انتقال يطويه. */
   searchOpen: boolean;
+  /** أمر المالك 28/12 (الجزء 2 — §6: «نتيجة ← شاشتها ← رجوع: شاشة
+   *  البحث كما كانت، بكلمتها ونتائجها. لوحة المفاتيح لا تُفتح»):
+   *  جلسة رجوع البحث — يضعها مضيف البحث عند فتح نتيجة (الشاشة
+   *  صاحبة البحث والكلمة المكتوبة فيه)، ويستهلكها ui/back حين تهبط
+   *  الرجعة على شاشتها: يفتح البحث (searchOpen=true) والمضيف يبني
+   *  مسودته من كلمتها — فترجع شاشة البحث بكلمتها ونتائجها بلا لوحة
+   *  مفاتيح (التركيب الأولي بلا تركيز). تُلغى بإغلاق البحث
+   *  (ui/searchClose — §3 «إلغاء ما كُتب») وبمغادرة التبويب. */
+  searchReturn: { screen: Screen; query: string } | null;
   /** قرار 21 (سوق v1 — سلوك TabBar): آخر شاشة تصفح سوق (M-01..M-04
    *  وM-11) كان فيها — يرجع إليها تبويب السوق من تبويب آخر، كما
    *  تُركت بفلاترها وترتيبها وموضع تمريرها. */
@@ -772,6 +781,7 @@ export type SimAction =
   | { type: 'ui/searchClear' }
   | { type: 'ui/searchOpen' } // قرار 21: مربع البحث الموسّع يخفي شريط التبويبات
   | { type: 'ui/searchClose' }
+  | { type: 'ui/searchSession'; screen: Screen; query: string } // أمر المالك 28/12: فتح نتيجة يذكر جلسة رجوع البحث (§6)
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة
   | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
