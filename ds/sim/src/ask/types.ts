@@ -53,10 +53,15 @@ export interface AskQuestionRow {
   build: (state: SimStateLike, nowMinutes: number) => AskPart[];
 }
 
-/** The minimal state surface the builders need (the store satisfies it). */
+/** The minimal state surface the builders need (the store satisfies it).
+ * صدق الأرقام (أمر المالك 27/12): project — الجواب من مشروع الشاشة
+ * نفسه (projectView)، وamountsHidden — النسبة تسقط من الجواب كما
+ * تسقط من الشاشة، وop — «مبيعات اليوم» حركات «بيع» وحدها كما في البطل. */
 export interface SimStateLike {
   role: SimRole | null;
   buyer: boolean;
+  project?: string;
+  amountsHidden?: boolean;
   movements: ReadonlyArray<{
     saved: boolean;
     type: 'in' | 'out' | 'transfer';
@@ -64,6 +69,7 @@ export interface SimStateLike {
     amount: number;
     party: string | null;
     id: string;
+    op?: string;
     fund?: string;
     from?: string;
     to?: string;
