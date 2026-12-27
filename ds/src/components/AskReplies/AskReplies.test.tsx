@@ -89,4 +89,18 @@ describe('AskReplies (MICRO-ASK-CHAT-1.0 §4.1, القرار 84)', () => {
     expect(css).toContain('var(--mds-color-brand-selected-bg)');
     expect(css).toContain('var(--mds-color-brand-anchor)');
   });
+
+  it('§4.1 المقاس: the short button is 48 EXACT (the vertical padding from the tokens — the model .rp button: min-height 48), and the long row is 56 with the 12 padding', () => {
+    render(<AskReplies options={['درج الكاش', 'الحساب']} onPress={() => {}} />);
+    const css = readFileSync(join(__dirname, 'AskReplies.css'), 'utf8');
+    // the short shape: (48 − the two hairlines − the body-strong line)/2
+    // of block padding keeps the 48 floor exact — never the 16 that
+    // measured 58 against the model.
+    expect(css).toMatch(
+      /\.mds-ask-reply\s*\{[^}]*padding-inline:\s*var\(--mds-space-16\)[^}]*padding-block:\s*calc\(\s*\(var\(--mds-size-touch-min\) - 2 \* var\(--mds-border-field\) - var\(--mds-type-body-strong-line\)\) \/ 2/s,
+    );
+    expect(css).toMatch(
+      /\.mds-ask-replies--long \.mds-ask-reply\s*\{[^}]*padding-block:\s*var\(--mds-space-12\)/s,
+    );
+  });
 });

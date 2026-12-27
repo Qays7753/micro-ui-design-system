@@ -312,6 +312,23 @@ export function AskPanel({
     }
   }, [value]);
 
+  /* §3.1 «النمو»: the box GROWS with the text — one line at a time to
+   * quality.ask-input-max-lines (4), then the field scrolls internally
+   * and the button stays at the bottom (the model's own gr(): height
+   * reset then scrollHeight). The CSS max-block-size (3 extra lines over
+   * the 48 touch floor = 126) is the cap that turns the growth into the
+   * internal scroll; jsdom's scrollHeight 0 only writes '0px' (the
+   * touch floor still owns the box there — TextArea's own pattern). */
+  useLayoutEffect(() => {
+    const el = field.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+    /* amountMode/voiceLive remount or hide the field — the growth
+     * re-runs when it returns (a kept multi-line draft must not fall
+     * back to one line). */
+  }, [text, amountMode, voiceLive]);
+
   // The first open: the focus lands in the field (§7.1 item 4) — EXCEPT
   // when the panel opens RECORDING (Decision 86: the field is hidden and
   // its focus would open the keyboard by itself, VOICE §6; the cluster's
