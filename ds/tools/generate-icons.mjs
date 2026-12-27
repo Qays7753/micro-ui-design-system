@@ -563,10 +563,19 @@ export function AskSymbolIcon({ size = 28, className, ...rest }: AskSymbolIconPr
 // above the icon threshold ONLY in Bold, and on a WHITE surface alone; the
 // fixed ↙/↗ directions never flip in RTL (the three circles stay out of
 // RTL_FLIP_ICONS).
+// جولة عيوب المالية (أمر المالك 28/12 — العيب 2): رأسا السهمين في
+// arrows-left-right Bold يبلغان 105 وحدة من مركز الصندوق والدائرة Fill
+// نصف قطرها 104 — فيخرج رأساه من حافة الدائرة (مقيساً بالبكسل: أبعد
+// بكسل سهم 105.5). السهام تُصغَّر الآن 0.95 حول المركز فيبعد رأساها
+// 99.75 — داخل الدائرة بهامش 4.25 وحدة (~4%) وتبقى كاملة الوزن Bold
+// والعقد كله (الدائرة الممتلئة بلون الإشارة والسهام البيضاء فوقها).
+const MONEY_BETWEEN_ARROWS_SCALE = 0.95;
 function moneyBetweenComponent() {
   const circleFill = svgInnerToJsx(phosphorInner('fill', 'circle'), '    ');
   const arrowsBold = svgInnerToJsx(phosphorInner('bold', 'arrows-left-right'), '    ');
-  return `${HEADER}// Semantic: money-between · Phosphor: circle (Fill) + arrows-left-right (Bold) · composite (القرار 85 §3).
+  // القيمة تُخبز في الملف المولد (لا مرجع عبر الوحدات في ملف مولد).
+  const withScale = (body) => body.replaceAll('ARROWS_SCALE_VALUE', String(MONEY_BETWEEN_ARROWS_SCALE));
+  return withScale(`${HEADER}// Semantic: money-between · Phosphor: circle (Fill) + arrows-left-right (Bold) · composite (القرار 85 §3).
 // The transfer circle: a filled circle drawn in currentColor (the row
 // paints it brand-signal through the role token) with the two arrows in
 // the white on-dark token ON TOP. Bold is MANDATORY (3.12:1, §7) and the
@@ -599,11 +608,11 @@ export function MoneyBetweenIcon({ size = 28, className, ...rest }: MoneyBetween
       {...rest}
     >
       <g fill="currentColor">{CIRCLE}</g>
-      <g fill="var(--mds-color-on-dark)">{ARROWS}</g>
+      <g fill="var(--mds-color-on-dark)" transform="translate(128 128) scale(ARROWS_SCALE_VALUE) translate(-128 -128)">{ARROWS}</g>
     </svg>
   );
 }
-`;
+`);
 }
 
 function iconsCss() {

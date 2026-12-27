@@ -65,7 +65,7 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
     expect(added.saved).toBe(true);
     expect(added.op).toBe('sale'); // الاحتياط الميكانيكي: داخل ← بيع أو طلب
   });
-  it('a transfer moves 45 between درج الكاش and الحساب and never changes the total (ر2.2)', () => {
+  it('a transfer moves 45 between الكاش and الحساب and never changes the total (ر2.2)', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'account', amount: 45_000, party: null, note: 'تحويل' },
