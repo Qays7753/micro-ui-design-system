@@ -595,7 +595,7 @@ def audit_voice_long_press(a: Audit, page, label: str, full: bool = False):
     # رحلة إلى بطاقة تنتظر: الجملة مكتوبة (نية س6 كاملة) فتظهر البطاقة
     a.tap(ask_sel, "زر اسأل (فتح عادية لرحلة البطاقة)")
     a.wait_sheet()
-    a.fill("[data-ds-check=ask-panel] textarea", "سجّل مصروف 3 دنانير مواصلات من درج الكاش")
+    a.fill("[data-ds-check=ask-panel] textarea", "سجّل مصروف 3 دنانير مواصلات من الكاش")
     a.tap('button[aria-label="أرسل"]', "«أرسل» (جملة س6)")
     time.sleep(2.4)
     card = page.evaluate("() => Boolean(document.querySelector('[data-sim-ask-card]'))")
@@ -1177,7 +1177,7 @@ def main():
             # حين يكون أحد الصناديق سالبًا — والبذرة موجبة (595.500)
             # فالزر لا يوجد في DOM أصلًا وجولة اللمس كانت تتعثر
             # عليه. الخطوة تُنشئ الحالة بنفسها (سحب شخصي 3000 من
-            # درج الكاش عبر الزر السريع «سحب») ثم تفحص البطاقة
+            # الكاش عبر الزر السريع «سحب») ثم تفحص البطاقة
             # والزر وورقة المطابقة كما كانت — بلا أي حذف للفحص.
             a.tap('button:has-text("سحب")', "الزر السريع «سحب»")
             time.sleep(1.0)

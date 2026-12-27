@@ -158,7 +158,7 @@ with sync_playwright() as pw:
     check('الرحلة تُكمل: «من أين دفعتها؟» بعد المبلغ', page.locator('text=من أين دفعتها؟').count() >= 1)
 
     # ══ البند 4 تكملة: البند من كلام المستخدم — «كهرباء» في البطاقة ══
-    page.locator('.mds-ask-replies button:has-text("درج الكاش")').first.tap()
+    page.locator('.mds-ask-replies button:has-text("الكاش")').first.tap()
     time.sleep(2.0)
     card_text = page.evaluate(
         "() => document.querySelector('[data-ds-check=\"ask-draft-card\"]')?.textContent || ''")

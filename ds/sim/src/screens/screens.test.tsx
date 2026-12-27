@@ -57,7 +57,7 @@ async function enterOwner() {
   await press(screen.getByText('Zman Greens'));
 }
 
-/** زرع تحويل اختباري كبير (900 د) من درج الكاش إلى الحساب يجعل رصيد
+/** زرع تحويل اختباري كبير (900 د) من الكاش إلى الحساب يجعل رصيد
  *  الكاش −7.250 د (تحت الصفر) دون مسّ الإجمالي 2.271.750 د — قرار المالك
  *  24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في البذرة) واختبارات
  *  «تحت الصفر» لا تُضعف فتُعطى بيانات اختبار بصندوق سالب. النمط القائم:
@@ -241,7 +241,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(draftRow!.textContent).toContain('لم يُحفظ');
     // القرار 79أ ثم 81ب-4 (22/12/2026): «حوّل» حُذف من عنوان «فلوسك» —
     // «تحويل» زر في الدرج وحده (فعل واحد في مكان واحد)، والشبكة 2×2:
-    // درج الكاش والحساب فوق و«لك» و«عليك» تحت — بلا مربع «تحويل»
+    // الكاش والحساب فوق و«لك» و«عليك» تحت — بلا مربع «تحويل»
     // (حُذف: «تحويل ليس صندوقاً»).
     expect(screen.getByRole('heading', { level: 2, name: 'فلوسك' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'حوّل' })).toBeNull(); // 81ب-4
@@ -260,7 +260,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(tiles.filter((el) => el.classList.contains('mds-tile--height-content')).length).toBe(0);
     expect(tiles.filter((el) => el.getAttribute('data-ds-corner') === 'none').length).toBe(4);
     expect(tiles.filter((el) => el.classList.contains('mds-tile--amount-a')).length).toBe(4);
-    // §3/M01: الأسماء — «الكاش» و«الحساب» (الاسم الكامل «درج الكاش»
+    // §3/M01: الأسماء — «الكاش» و«الحساب» (الاسم الكامل «الكاش»
     // يبقى في وصف الحركات وورقة الصندوق)، والمبلغ Money بمقاس inherit
     // وفلس صغير، والمسودة «حركة لم تُحفظ» مكان نقطة 79أ القديمة.
     expect(tiles.filter((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش').length).toBe(1);
@@ -362,11 +362,12 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(viaMoney(forYou)).toBe('257.500');
     expect(forYouTile.textContent).toContain(viaMoney(forYou));
     expect(againstTile.textContent).toContain(viaMoney(1_472_000));
-    // الوصف بصياغة القرار 88 §3/M01 في البطاقتين: «عند 3 زبائن»
-    // و«لـ4 مورّدين» — اللام في مورّدين كما في المواصفة نفسها، والعدد
-    // معزول بسطر الكلمة في المكتبة (IsolatedText).
-    expect(forYouTile.textContent).toContain('عند 3 زبائن');
-    expect(againstTile.textContent).toContain('لـ4 مورّدين');
+    // الوصف بصياغة القرار 88 §3/M01 في البطاقتين — والكلمة تتبع
+    // البيانات (أمر المالك 28/12): الأصناف خلطت زبائن وسلفة تحت «لك»
+    // ومورداً وديناً قديماً ومستداناً ورداً لزبون تحت «عليك» فالكلمة
+    // «أشخاص» في البطاقتين، والعدد معزول بسطر الكلمة (IsolatedText).
+    expect(forYouTile.textContent).toContain('عند 3 أشخاص');
+    expect(againstTile.textContent).toContain('لـ4 أشخاص');
     // ف3: المجموعان مرة واحدة في الشاشة — لا خلايا P3 تحملهما ثانيةً
     // (قسم «لك وعليك» حُذف).
     expect(document.querySelectorAll('.sim-p3-cells').length).toBe(0);
@@ -664,7 +665,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // القرار 83 (فحص المكوّنات 25/12/2026): لا رقم داخلي في أي عنوان —
     // الدين بطرفه، والتوصيل بوجهته، والحركة بمنتجها أو وصفها
     // (الطرف ثم الملاحظة ثم ورد العملية — نمط عنوان الصف نفسه).
-    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|أبو محمد (محل النور للهدايا)|إلى الزرقاء، حي معصوم|تحويل نهاية الأسبوع إلى الحساب|رول طباعة UV DTF — تجربة|توصيل زريعة وتربة من المشتل');
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|الكاش|أبو محمد (محل النور للهدايا)|إلى الزرقاء، حي معصوم|تحويل نهاية الأسبوع إلى الحساب|رول طباعة UV DTF — تجربة|توصيل زريعة وتربة من المشتل');
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {
