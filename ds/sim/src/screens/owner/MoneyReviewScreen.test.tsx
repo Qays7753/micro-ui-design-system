@@ -696,7 +696,12 @@ describe('ق7 — المنتج أولاً (القرار 83)', () => {
         <MoneyReviewScreen />
       </SimProvider>,
     );
-    const card = screen.getByText('شمعة معطرة — قارورة كونكريت × 18').closest('.mds-review-card')!;
+    // البندان 215/216: الاسم والكمية مفصولان — الاسم يقص وحده بعد سطرين
+    // و«× 18» في الذيل المحفوظ (قارئ الشاشة يسمع «... كونكريت × 18»).
+    const card = screen.getByText('شمعة معطرة — قارورة كونكريت').closest('.mds-review-card')!;
+    expect(card).toBeTruthy();
+    expect(card.querySelector('.mds-review-card-title-end')?.textContent).toBe('× 18');
+    expect(card.querySelector('.mds-review-card-surface')?.getAttribute('aria-label')).toContain('× 18');
     expect(card).toBeTruthy();
     const caption = card.querySelector('.mds-review-card-caption')?.textContent ?? '';
     expect(caption).toContain('سلمى الحوراني');

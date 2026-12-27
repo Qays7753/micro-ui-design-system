@@ -207,7 +207,7 @@ def enter_guest_directory(page):
 
 
 def serve_model(port):
-    """خادم النموذج بجذر خاص — sim_server يثبت جذر /tmp/serve لكل
+    """خادم النموذج بجذر خاص — sim_server يثبت جذر الخدمة لكل
     استدعاء فلا يصلح لخادمين معاً (الرمز يتبدل)."""
     import http.server
     import threading
