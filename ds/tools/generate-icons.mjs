@@ -75,6 +75,11 @@ const ICONS = [
   { semantic: 'help-fill', phosphor: 'question', weights: ['fill'], size: 20, flip: false },
   { semantic: 'about-fill', phosphor: 'info', weights: ['fill'], size: 20, flip: false },
   { semantic: 'chevron-down', phosphor: 'caret-down', weights: ['regular'], size: 16, flip: false },
+  /* K03/K04: قائمة تبديل المشروع وورقة صورة المشروع (النموذج). */
+  { semantic: 'picker-steering', phosphor: 'steering-wheel', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'image-picker', phosphor: 'image', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'check-select', phosphor: 'check', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'row-caret', phosphor: 'caret-left', weights: ['regular'], size: 20, flip: false },
   { semantic: 'forward', phosphor: 'caret-right', weights: ['bold'], size: 16, flip: true },
   { semantic: 'expand', phosphor: 'caret-down', weights: ['bold'], size: 16, flip: false },
   { semantic: 'close', phosphor: 'x', weights: ['regular'], size: 24, flip: false },

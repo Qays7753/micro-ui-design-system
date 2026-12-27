@@ -29,6 +29,9 @@ vi.mock('../../state/featureFlags', () => ({
   /* مفتاحا الرابع الجديدان (جولة البحث 27/12) — مطفأان في هذه
      الجولة كما على main. */
   SEARCH_NEXT_READY: false,
+  /* مفتاح «أرقام مشروعك» القادمة (جولة الأول 27/12) — مطفأ هنا كما
+     على main (النسخ الكاملة للمفاتيح تتسع لمفتاح كل جولة جديدة). */
+  DASHBOARD_NEXT_READY: false,
   NOTIFY_ORDERS_NEXT_READY: false,
 }));
 
