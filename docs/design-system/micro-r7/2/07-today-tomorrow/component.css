@@ -1,0 +1,8 @@
+/*
+ * 07 — اليوم وغداً (MICRO-R7). لا شكل جديد: Section وSurface وOrderRow من الدفعة الأولى.
+ * القاعدة الوحيدة الجديدة: سطر اليوم الفارغ. مكانها sim.css بجانب شاشة TodayScreen.
+ */
+.mds-day-quiet {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}

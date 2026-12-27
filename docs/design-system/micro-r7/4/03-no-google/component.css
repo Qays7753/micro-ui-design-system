@@ -1,0 +1,18 @@
+/*
+ * 03 — لوح «ليس عندك حساب Google؟» (MICRO-R7). اللوح والصفوف من الدفعة الأولى.
+ * القاعدة الوحيدة الجديدة: الشرح يظهر كاملاً ولا يُقص. مكانها StartFlow.css.
+ */
+.sim-no-google .mds-object-row-caption {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* الصف لا ينضغط داخل اللوح حين يطول الكلام. */
+.mds-sheet--choice .mds-object-row { flex: none; }
+
+/* «وصل هنا» على زر Google: إطار يبقى حتى أول لمسة. الإطار حول الخانة، لا على زر Google. */
+.sim-start-gslot:has(.sim-start-gbutton--here) {
+  border-radius: var(--mds-radius-full);
+  box-shadow: 0 0 0 var(--mds-border-focus-ring-width) var(--mds-color-brand-signal);
+}

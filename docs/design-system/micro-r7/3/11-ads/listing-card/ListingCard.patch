@@ -1,0 +1,436 @@
+diff --git a/ds/src/components/ListingCard/ListingCard.css b/ds/src/components/ListingCard/ListingCard.css
+index 87d55628f..4e69a64e5 100644
+--- a/ds/src/components/ListingCard/ListingCard.css
++++ b/ds/src/components/ListingCard/ListingCard.css
+@@ -105,8 +105,13 @@
+ /* R2 §2 (بطاقة إعلان السوق — يحل محل 75هـ.2): الجذر بلا حشوة حول
+    الصورة (يُلغى layout.card-media-padding في هذا الاستعمال) — الصورة
+    1:1 حتى الحواف وزاويتاها العلويتان من البطاقة نفسها (overflow:
+-   hidden)، والبطاقة الصغيرة (شاهدتها مؤخراً) تحتفظ بغلافها كما هو. */
+-.mds-listing-card--market:not(.mds-listing-card--mini) {
++   hidden)، والبطاقة الصغيرة (شاهدتها مؤخراً) مثلها. */
++/* The market root establishes the container the horizontal decision
++   reads: the CARD's width, never the font ratio (2.1.1). A container
++   query can never style the container ITSELF — the flip's axis switch
++   rides the inner stack below. */
++.mds-listing-card--market {
++  container-type: inline-size;
+   padding: 0;
+   border-radius: var(--mds-radius-lg);
+   overflow: hidden;
+@@ -114,7 +119,7 @@
+ 
+ /* R2 §2: الصورة مربعة دائماً في نمط السوق (كانت 4:3)، بلا إطار داخلي
+    ولا حشوة entity-image-edge — تملأ عرض البطاقة من الحافة للحافة. */
+-.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-figure {
++.mds-listing-card--market .mds-listing-card-figure {
+   aspect-ratio: 1 / 1;
+   border-radius: 0;
+   padding: 0;
+@@ -125,7 +130,7 @@
+    وspace.12 تحت — وبلا card-media-padding (الصورة تلاصق الجذر)،
+    وارتفاعها الأدنى size.listing-card-text-min (6em) حتى تتساوى
+    البطاقات في الصف حين يكون العنوان سطراً واحداً. */
+-.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-body {
++.mds-listing-card--market .mds-listing-card-body {
+   padding: var(--mds-space-8) var(--mds-space-12) var(--mds-space-12);
+   margin-block-start: 0;
+   min-block-size: var(--mds-size-listing-card-text-min);
+@@ -134,7 +139,7 @@
+ /* R2 §2 (العنوان): type.label (14/500) بلون text-primary، سطران حداً
+    ثم «…»، مع حجز السطرين دائماً — والسطر الثالث يُرخى عند ضيق
+    البطاقة نسبة لخطها (خط 200%) في استعلام الحاوية أدناه. */
+-.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-title {
++.mds-listing-card--market .mds-listing-card-title {
+   font-family: var(--mds-type-label-font);
+   font-size: var(--mds-type-label-size);
+   line-height: var(--mds-type-label-line);
+@@ -214,14 +219,6 @@
+  * unavailable/preview states.
+  * ========================================================== */
+ 
+-/* The market root establishes the container the horizontal decision
+-   reads: the CARD's width, never the font ratio (2.1.1). A container
+-   query can never style the container ITSELF — the flip's axis switch
+-   rides the inner stack below. */
+-.mds-listing-card--market {
+-  container-type: inline-size;
+-}
+-
+ /* The stack: the card's single inner box — column by default (figure
+    above body), and the flip turns IT into the row. It fills the card
+    so the grid's equal heights hold. R2 §2 صفر الجذر حشوة (صورة حتى
+@@ -425,35 +422,10 @@
+ 
+ .mds-listing-card-price-prefix,
+ .mds-listing-card-price-unit,
+-.mds-listing-card-price-amount,
+ .mds-listing-card-price--market .mds-money {
+   white-space: nowrap;
+ }
+ 
+-/* R2-D3 (العين الجديدة): the mini card's amount — the digits ride ALONE
+-   in their LTR island and the unit «د» flows AFTER them as plain text
+-   with Money's own unit gap (--mds-layout-amount-unit-gap by name), so
+-   RTL reads «من 35,000 د» exactly like the full card (measured live:
+-   the old whole-display island glued «د» inside and RTL read
+-   «من د 35,000»). */
+-.mds-listing-card-price-amount {
+-  display: inline-flex;
+-  align-items: baseline;
+-  gap: var(--mds-layout-amount-unit-gap);
+-}
+-
+-.mds-listing-card-price-digits {
+-  /* the isolation rides the BDI ELEMENT itself (dir="ltr") — the CSS
+-     property unicode-bidi is only partially supported on the iOS
+-     Safari 16.4 browserslist target (the AmountField isolation's own
+-     precedent: the element, not the property). */
+-  white-space: nowrap;
+-}
+-
+-.mds-listing-card-price-unit-mini {
+-  white-space: nowrap;
+-}
+-
+ /* The on-request price replaces the whole line (label-strong). */
+ .mds-listing-card-price-onrequest {
+   color: var(--mds-color-text-primary);
+@@ -542,35 +514,32 @@
+   margin-inline-start: calc(-1 * var(--mds-space-8));
+ }
+ 
+-/* --- The mini card: 120 wide, photo 104, one-line title, the prefix
+-   + amount alone in label-strong; no overlays, no rows.
+-   ملاحظة المالك بعد 0.17.5 (شريط «شاهدتها مؤخراً»): البطاقات في
+-   الصف الواحد ارتفاع واحد (ق2 — الجذر align-self: stretch)، فالنسخة
+-   الصغيرة لم تعد تلغيه بflex-start: بطاقة «السعر عند التواصل» بلا
+-   سطر سعر كانت أقصر 20px بخط 100% و40px بخط 200% — الآن الصف كله
+-   يتمدد لطول أطول بطاقة فيه. */
++/* «شاهدتها مؤخراً» (MICRO-R7، النقطة 11): البطاقة نفسها أصغر، بلا سطر المكان. */
+ .mds-listing-card--mini {
++  flex: none;
+   inline-size: var(--mds-size-listing-mini-width);
+ }
+ 
+-.mds-listing-card--mini .mds-listing-card-title {
+-  display: block;
+-  -webkit-line-clamp: 1;
+-  line-clamp: 1;
+-  min-block-size: 0;
+-  white-space: nowrap;
+-  overflow: hidden;
+-  text-overflow: ellipsis;
+-}
++/* أقل من دينار: المبلغ كله بلون واحد. */
++.mds-listing-card-price--under-one .mds-money .mds-money-fraction { color: inherit; }
+ 
+-.mds-listing-card-price--mini {
+-  color: var(--mds-color-text-primary);
+-  font-family: var(--mds-type-label-strong-font);
+-  font-size: var(--mds-type-label-strong-size);
+-  line-height: var(--mds-type-label-strong-line);
+-  font-weight: var(--mds-type-label-strong-weight);
++/* الصف يصل إلى حافة الشاشة، ويمر بالإصبع. position: حتى لا يوسّع النص
++   المخفي للقارئ عرض الصفحة. */
++.mds-card-strip {
++  position: relative;
++  display: flex;
++  gap: var(--mds-layout-tile-gap);
++  overflow-x: auto;
++  overscroll-behavior-x: contain;
++  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
++  padding-inline: var(--mds-layout-screen-margin-phone);
++
++  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
++  scrollbar-width: none;
+ }
+ 
++.mds-card-strip::-webkit-scrollbar { display: none; }
++
+ /* Market loading (R2 §2 التحميل): المربع 1:1 ينبض بلون الهيكل ثم
+    ثلاثة مستطيلات بعرض 50% و90% و60%. */
+ .mds-listing-card-figure-filler {
+@@ -623,25 +592,25 @@
+   /* R2 §2 (خط 200%): البطاقة تبقى عمودية في عمودين (القرار 72) —
+      والعنوان يُرخى إلى 3 أسطر حين يضيق نصيب السطر من العرض نسبة إلى
+      الخط (عملياً خط 200% على 360/320) قبل «…». */
+-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-title {
++  .mds-listing-card--market .mds-listing-card-title {
+     -webkit-line-clamp: 3;
+     line-clamp: 3;
+   }
+ 
+-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-stack {
++  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-stack {
+     flex-direction: row;
+     align-items: flex-start;
+   }
+ 
+   /* The photo: square at size.photo-tile (96), radius.inset. */
+-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-figure--square {
++  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-figure--square {
+     flex: 0 0 auto;
+     inline-size: var(--mds-size-photo-tile);
+     aspect-ratio: 1 / 1;
+     border-radius: var(--mds-radius-md); /* radius.inset — same 12 — retired by A11/sh8 */
+   }
+ 
+-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-body {
++  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-body {
+     margin-block-start: 0;
+     margin-inline-start: var(--mds-space-12);
+     min-width: 0;
+@@ -650,11 +619,11 @@
+ 
+   /* 96 does not fit the tag over the photo — the twin in the text
+      column becomes its FIRST row. */
+-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag {
++  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-tag {
+     display: none;
+   }
+ 
+-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag-inline {
++  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-tag-inline {
+     display: inline-flex;
+     max-inline-size: 100%;
+   }
+diff --git a/ds/src/components/ListingCard/ListingCard.test.tsx b/ds/src/components/ListingCard/ListingCard.test.tsx
+index 67b6da354..ff7be103f 100644
+--- a/ds/src/components/ListingCard/ListingCard.test.tsx
++++ b/ds/src/components/ListingCard/ListingCard.test.tsx
+@@ -159,7 +159,7 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
+     // نمط الدفعة الثانية يبقى 4:3 بلا خيار (اختبار الأساس أدناه)
+     const baseRule = CSS.match(/\.mds-listing-card-figure\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/);
+     expect(baseRule).not.toBeNull();
+-    const marketRule = CSS.match(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure\s*\{[^}]*aspect-ratio:\s*1 \/ 1/s);
++    const marketRule = CSS.match(/\.mds-listing-card--market \.mds-listing-card-figure\s*\{[^}]*aspect-ratio:\s*1 \/ 1/s);
+     expect(marketRule).not.toBeNull();
+   });
+ 
+@@ -262,20 +262,28 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
+     expect(container.querySelector('.mds-listing-card-figure-filler')).not.toBeNull();
+   });
+ 
+-  it('mini: 120 wide, no overlays, one-line title, prefix + amount alone in label-strong, no unit', () => {
++  it('mini (MICRO-R7): 142 wide, the same card — price first, unit, save — without the meta line, tag or verified mark', () => {
+     const { container } = render(
+-      <ListingCard {...MARKET} size="mini" verified tag={{ label: 'جديد' }} />,
++      <ListingCard {...MARKET} size="mini" verified tag={{ label: 'جديد' }} onSave={() => {}} />,
+     );
+     const root = container.querySelector('.mds-listing-card') as HTMLElement;
+     expect(root.className).toContain('mds-listing-card--mini');
+-    expect(container.querySelector('.mds-listing-card-save')).toBeNull();
++    expect(container.querySelector('.mds-listing-card-save')).not.toBeNull();
+     expect(container.querySelector('.mds-listing-card-verified')).toBeNull();
+     expect(container.querySelector('.mds-listing-card-tag')).toBeNull();
+-    expect(container.textContent).toContain('من');
+-    expect(container.textContent).toContain('12.500');
+-    expect(container.textContent).not.toContain('/ الكرتونة');
++    expect(container.querySelector('.mds-listing-card-meta')).toBeNull();
++    expect(container.textContent).toContain('/ الكرتونة');
++    const body = container.querySelector('.mds-listing-card-body') as HTMLElement;
++    expect(body.children[0].className).toContain('mds-listing-card-price--market');
++    expect(body.children[1].className).toContain('mds-listing-card-title');
+     expect(CSS).toMatch(/\.mds-listing-card--mini\s*\{[^}]*var\(--mds-size-listing-mini-width\)/);
+-    expect(CSS).toMatch(/\.mds-listing-card-price--mini\s*\{[^}]*var\(--mds-type-label-strong-font\)/);
++  });
++
++  it('under one dinar: the whole amount wears one color (MICRO-R7)', () => {
++    const { container, rerender } = render(<ListingCard {...MARKET} price={{ amount: '0.450' }} />);
++    expect(container.querySelector('.mds-listing-card-price--under-one')).not.toBeNull();
++    rerender(<ListingCard {...MARKET} price={{ amount: '1.450' }} />);
++    expect(container.querySelector('.mds-listing-card-price--under-one')).toBeNull();
+   });
+ 
+   it('ق5 (القرار 72أ): بطاقة الشبكة لا تنقلب أبداً — عمودية بعرض المحتوى عند أي خط، والقلب نمط القوائم خارج الشبكة وحدها (opt-in)', () => {
+@@ -310,7 +318,7 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
+     // every flip rule is GATED by the opt-in class (the mini card stays
+     // excluded) and the axis switch rides the inner STACK (a container
+     // query can never style the container itself)
+-    expect(block).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-stack\s*\{[^}]*flex-direction:\s*row/);
++    expect(block).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip \.mds-listing-card-stack\s*\{[^}]*flex-direction:\s*row/);
+     // تشديد: لا قاعدة قلب بلا البوابة — كل flex-direction:row داخل
+     // الاستعلام يقف خلف الصنف --flip (بطاقة الشبكة عمودية دائماً).
+     const rows = (block.match(/flex-direction:\s*row/g) || []).length;
+@@ -319,9 +327,9 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
+   });
+ 
+   it('the horizontal flip rides the card: the 96 photo (radius.inset) + 12 + the text column', () => {
+-    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-size-photo-tile\)/);
+-    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-radius-md\)/);
+-    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-body\s*\{[^}]*var\(--mds-space-12\)/);
++    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-size-photo-tile\)/);
++    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-radius-md\)/);
++    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip \.mds-listing-card-body\s*\{[^}]*var\(--mds-space-12\)/);
+   });
+ 
+   it('the market root keeps the press paint and the focus ring of the shared rules', () => {
+@@ -340,40 +348,6 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
+   });
+ });
+ 
+-describe('R2-D3 (العين الجديدة): «من 35,000 د» بعزل صحيح في البطاقة المصغرة — والوحدة تدفق نص لا داخل الجزيرة', () => {
+-  it('the digits ride ALONE in the LTR island and «د» flows after it as a separate span (Money\'s own anatomy)', () => {
+-    const { container } = render(
+-      <ListingCard {...MARKET} size="mini" price={{ prefix: 'من', amount: 35000 }} />,
+-    );
+-    const digits = container.querySelector('.mds-listing-card-price-digits') as HTMLElement;
+-    const unit = container.querySelector('.mds-listing-card-price-unit-mini') as HTMLElement;
+-    expect(digits).not.toBeNull();
+-    expect(unit).not.toBeNull();
+-    // the island carries the NUMBER ONLY — never the unit (the old
+-    // whole-display island glued «د» inside and RTL read «من د 35,000»)
+-    expect(digits.getAttribute('dir')).toBe('ltr');
+-    expect((digits.textContent ?? '').replace(/\u00A0/g, ' ')).toBe('35,000.000');
+-    expect(unit.textContent).toBe('د');
+-    // DOM order: prefix → digits island → unit (RTL flow then paints
+-    // «من» rightmost, the digits, and «د» left of them — like the full card)
+-    const price = container.querySelector('.mds-listing-card-price--mini') as HTMLElement;
+-    const order = [...price.children].map((c) => (c as HTMLElement).className);
+-    expect(order[0]).toContain('mds-listing-card-price-prefix');
+-    expect(order[1]).toContain('mds-listing-card-price-amount');
+-  });
+-
+-  it('the unit gap is Money\'s own token by name — and the VALUE passes through as-is (R4-49 belongs to the data layer, never the card)', () => {
+-    const css = readFileSync(join(__dirname, 'ListingCard.css'), 'utf8');
+-    expect(css).toMatch(/\.mds-listing-card-price-amount\s*\{[^}]*gap:\s*var\(--mds-layout-amount-unit-gap\)/s);
+-    const { container } = render(
+-      <ListingCard {...MARKET} size="mini" price={{ prefix: 'من', amount: 12.5 }} />,
+-    );
+-    // 12.5 arrives as dinars-decimal and renders 12.500 — the card never
+-    // multiplies or divides the host's value
+-    expect(container.querySelector('.mds-listing-card-price-digits')?.textContent).toBe('12.500');
+-  });
+-});
+-
+ describe('ListingCard mini strips — one height (ملاحظة المالك بعد 0.17.5)', () => {
+   it('البطاقة الصغيرة لا تلغي تمدد الصف: بطاقات الشريط الواحد ارتفاع واحد (ق2)', () => {
+     // ق2: «بطاقات في صف واحد تتشارك ارتفاعاً واحداً (الصف يتمدد)» —
+@@ -481,24 +455,24 @@ describe('R2 §2 — بطاقة إعلان السوق: سعر أولاً وثل
+   });
+ 
+   it('CSS: بلا حشوة حول الصورة — الجذر padding 0 وoverflow hidden والصورة تملأ العرض، وكتلة النص 12 جانباً و8 فوق و12 تحت وارتفاعها الأدنى 6em', () => {
+-    const marketBlock = CSS.match(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\)\s*\{[^}]*\}/s)?.[0] ?? '';
++    const marketBlock = CSS.match(/\.mds-listing-card--market\s*\{[^}]*\}/s)?.[0] ?? '';
+     expect(marketBlock).toMatch(/padding:\s*0/);
+     expect(marketBlock).toMatch(/overflow:\s*hidden/);
+     expect(marketBlock).toMatch(/border-radius:\s*var\(--mds-radius-lg\)/);
+     // كتلة النص: 12 جانباً، 8 فوق، 12 تحت، وبلا card-media-padding
+-    const bodyBlock = CSS.match(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-body\s*\{[^}]*\}/s)?.[0] ?? '';
++    const bodyBlock = CSS.match(/\.mds-listing-card--market \.mds-listing-card-body\s*\{[^}]*\}/s)?.[0] ?? '';
+     expect(bodyBlock).toMatch(/padding:\s*var\(--mds-space-8\)\s+var\(--mds-space-12\)\s+var\(--mds-space-12\)/);
+     expect(bodyBlock).not.toContain('card-media-padding');
+     expect(bodyBlock).toMatch(/min-block-size:\s*var\(--mds-size-listing-card-text-min\)/);
+     // والصورة مربعة دائماً في نمط السوق
+-    const squareBlock = CSS.match(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure\s*\{[^}]*\}/s)?.[0] ?? '';
++    const squareBlock = CSS.match(/\.mds-listing-card--market \.mds-listing-card-figure\s*\{[^}]*\}/s)?.[0] ?? '';
+     expect(squareBlock).toMatch(/aspect-ratio:\s*1 \/ 1/);
+     expect(squareBlock).toMatch(/border-radius:\s*0/);
+     expect(squareBlock).not.toContain('entity-image-edge');
+   });
+ 
+   it('CSS: العنوان type.label (14/500) بسطرين حداً وreserve لسطرين، وخط 200% يرخي إلى 3 أسطر باستعلام الحاوية نفسه', () => {
+-    const titleBlock = CSS.match(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-title\s*\{[^}]*\}/s)?.[0] ?? '';
++    const titleBlock = CSS.match(/\.mds-listing-card--market \.mds-listing-card-title\s*\{[^}]*\}/s)?.[0] ?? '';
+     expect(titleBlock).toContain('--mds-type-label-');
+     // الكلامب الفعلي بالمثلث القياسي+الويبكِت (القياسي وحده غير معرَّف
+     // في محركي هذا الجهاز — العنوان كان بلا قص)
+diff --git a/ds/src/components/ListingCard/ListingCard.tsx b/ds/src/components/ListingCard/ListingCard.tsx
+index ebb734973..a6e8b92c5 100644
+--- a/ds/src/components/ListingCard/ListingCard.tsx
++++ b/ds/src/components/ListingCard/ListingCard.tsx
+@@ -35,7 +35,7 @@
+  *   disappear, and «أزل» (a text sm button, only with `onRemove` — never
+  *   a dead button) takes their place; the card never opens (concept
+  *   §13.1). `state="preview"`: no press, no save, no focus.
+- * - `size="mini"`: the 120-wide card — photo 104, one-line title, the
++ * - `size="mini"`: «شاهدتها مؤخراً» — 142 wide, the same card without the meta line, the
+  *   prefix + amount alone in label-strong; nothing else rides it.
+  * - Large font: a container query on the CARD's width (never the font
+  *   ratio) turns it horizontal when the text column would drop under
+@@ -117,17 +117,8 @@ export function ListingCard({
+     || marketUnavailable
+     || preview,
+   );
+-  /* R2-D3 (العين الجديدة): the mini card's money — the digits ride ALONE
+-   * in their LTR island and «د» flows after them as plain text, exactly
+-   * the full card's Money anatomy (measured live: the whole-display
+-   * island glued «د» INSIDE, so RTL read «من د 35,000» with the unit
+-   * stuck between the prefix and the number). The VALUE is the host's
+-   * own — passed to formatMoney as-is (the fils→dinars conversion is
+-   * the data layer's contract, R4-49 — never the card's). */
+-  const miniMoney =
+-    mini && price && price.amount !== undefined
+-      ? formatMoney(price.amount, { texts: getMoneyTexts() })
+-      : null;
++  /* أقل من دينار: المبلغ كله بلون واحد (MICRO-R7). */
++  const underOne = price?.amount !== undefined && Math.abs(Number(price.amount)) < 1;
+   const { isPressed, pressProps } = usePress({
+     onPress: () => onPress?.(),
+     /* R2 §2 («وتبقى البطاقة قابلة للفتح»): البطاقة غير المتاحة تُفتح
+@@ -195,7 +186,7 @@ export function ListingCard({
+        in preview or mini (mini has none by spec) — and not in the
+        unavailable card (its one action is «أزل»). ق2: its press never
+        fires the card's onPress. */
+-    const saveButton = !preview && !mini && !marketUnavailable && (onSave || isSaved) ? (
++    const saveButton = !preview && !marketUnavailable && (onSave || isSaved) ? (
+       <button
+         type="button"
+         className={['mds-listing-card-save', isSaved ? 'mds-listing-card-save--saved' : ''].filter(Boolean).join(' ')}
+@@ -276,27 +267,7 @@ export function ListingCard({
+               <StatusBadge tone="neutral" label={tag.label} icon={tag.icon} />
+             </span>
+           ) : null}
+-          {mini ? (
+-            /* Mini: keeps its own anatomy — the one-line title FIRST,
+-               then the prefix + digits island (R2 §2 is the GRID card;
+-               the strip's mini rides the 75هـ.2+R2-D3 contract). */
+-            <>
+-              <span className="mds-listing-card-title">{label}</span>
+-              <span className="mds-listing-card-price mds-listing-card-price--mini">
+-                {price?.prefix ? <span className="mds-listing-card-price-prefix mds-type-label-strong">{price.prefix}</span> : null}
+-                {miniMoney ? (
+-                  <span className="mds-listing-card-price-amount mds-type-label-strong">
+-                    <bdi className="mds-listing-card-price-digits" dir="ltr">
+-                      {miniMoney.sign}
+-                      {miniMoney.int}
+-                      {miniMoney.frac ? <span className="mds-listing-card-price-frac">{miniMoney.frac}</span> : null}
+-                    </bdi>
+-                    {miniMoney.unit ? <span className="mds-listing-card-price-unit-mini">{miniMoney.unit}</span> : null}
+-                  </span>
+-                ) : null}
+-              </span>
+-            </>
+-          ) : (
++          {
+             /* R2 §2: السعر أول شيء تحت الصورة (قرار السوق)، ثم العنوان
+                سطرين، ثم سطر الميتا الواحد «{المدينة} · {منذ}». */
+             <>
+@@ -305,7 +276,7 @@ export function ListingCard({
+                    عند التواصل» لا «—» (R2 §2 «غير متاح»). */
+                 <span className="mds-listing-card-price mds-listing-card-price--unavailable mds-type-label">{t('listing.unavailablePrice')}</span>
+               ) : price ? (
+-                <span className="mds-listing-card-price mds-listing-card-price--market">
++                <span className={`mds-listing-card-price mds-listing-card-price--market${underOne ? ' mds-listing-card-price--under-one' : ''}`}>
+                   {price.byRequest || price.amount === undefined ? (
+                     /* «السعر عند التواصل» replaces the whole line. */
+                     <span className="mds-listing-card-price-onrequest mds-type-label-strong">{t('listing.priceOnRequest')}</span>
+@@ -327,7 +298,7 @@ export function ListingCard({
+               {/* R2 §2 — سطر الميتا الواحد: «{المدينة} · {منذ}» وحده،
+                   واسم المورد في M-09. الفاصل «·» ملتصق بفراغين غير
+                   قابلين للكسر (C2.4) فلا يبدأ سطراً عند الخط الكبير. */}
+-              {lines?.length ? (
++              {!mini && lines?.length ? (
+                 <span className="mds-listing-card-meta mds-type-caption">
+                   {lines.map((line, i) => (
+                     <span className="mds-listing-card-meta-part" key={i}>
+@@ -350,7 +321,7 @@ export function ListingCard({
+                 </Button>
+               ) : null}
+             </>
+-          )}
++          }
+           {!mini && !marketUnavailable && stale ? (
+             <span className="mds-listing-card-stale mds-type-caption">
+               <ToneWaitingIcon size={14} className="mds-listing-card-stale-icon" aria-hidden="true" />

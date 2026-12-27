@@ -1,0 +1,5476 @@
+/* نسخة من ملفات المكتبة الموجودة (base وstrong-line وMoney وSkeleton). للعرض هنا وحده، لا تُنسخ. */
+/**
+ * base.css — global element defaults (BRIEF 23.24 + 27). Hand-written; every
+ * design value comes from tokens.css as var(--mds-*); no raw hex/px/ms.
+ */
+
+:root {
+  /* BRIEF 23.24(12): never let browsers flip to a dark scheme. */
+  color-scheme: light;
+}
+
+html {
+  /* BRIEF 23.24(13): no automatic text inflation on rotate. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  background-color: var(--mds-color-canvas);
+}
+
+button,
+[role='button'] {
+  /* BRIEF 27.1: the touch highlight is replaced by the pressed state (23.2). */
+  -webkit-tap-highlight-color: transparent;
+  /* BRIEF 27.2: remove double-tap delay. */
+  touch-action: manipulation;
+  /* BRIEF 27.2: labels are not selectable text. */
+  user-select: none;
+}
+
+/* BRIEF 27.11 / 23.2: the focus ring is keyboard-only. */
+:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* The K6 object mark circle (ت6, Decision 48; reused verbatim by the
+   category tiles — Decision 55's «الدائرة نفسها»): a size.empty-mark
+   round brand-signal-tint disc with the icon riding in
+   brand-signal-text (the K6 contrast pair, F7/F8). One owner here —
+   EmptyState's mark and QuickActions' category tile icon keep only
+   their own svg sizing (ds-dup). */
+.mds-mark-circle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-empty-mark);
+  height: var(--mds-size-empty-mark);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal-tint);
+  color: var(--mds-color-brand-signal-text);
+}
+
+/* The number-lg type quartet (BRIEF 23.8/23.6): shared by Money--lg and
+   HeroSurface's long-number drop so component CSS keeps no duplicated
+   type blocks (ds-dup). */
+.mds-media-fill {
+  /* The shared 4:3 photo fill: absolute, all edges, cover crop — used by
+     the listing figure and the evidence photo (ds-dup: one owner). */
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.mds-truncate {
+  /* The one-line ellipsis quartet — shared on purpose (ds-dup: one owner
+     in base.css next to the .mds-type-* utilities). */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.mds-clamp-2 {
+  /* §8 fix 2 (القرار 85 / MICRO-MONEY-3.0): the money rows' long name
+     breaks to TWO lines and the amount keeps its column — the one owner
+     of the clamp pair both engines honor (the OrderRow/ListingCard
+     precedent: -webkit-line-clamp AND line-clamp together). */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.mds-number-lg {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+  font-weight: var(--mds-type-number-lg-weight);
+  /* DIAGNOSIS #47 (ل10.3): the large numbers are MONEY — equal-width
+     digits so the columns align across rows (FundCard's balance and
+     DebtSummary's two readings ride Money lg through this shared class;
+     the md sizes already carry it on Money's own root). The token is
+     tabular-nums (BRIEF 27.8/29.3-د9's own rule, wrapper-level too). */
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+/* The caption type trio (BRIEF 23.x): shared by Tile, ObjectRow and
+   ObjectCard second lines (ds-dup). */
+.mds-type-micro {
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+}
+
+.mds-type-caption {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* The amount-row quartet: shared by ObjectRow and ObjectCard values. */
+.mds-type-amount-row {
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+/* The display-hero quartet (BRIEF 23.8): shared by HeroSurface and
+   Metric (ds-dup). */
+.mds-type-display-hero {
+  font-family: var(--mds-type-display-hero-font);
+  font-size: var(--mds-type-display-hero-size);
+  line-height: var(--mds-type-display-hero-line);
+  font-weight: var(--mds-type-display-hero-weight);
+}
+
+/* The label trio (BRIEF 23.x): shared by Metric labels and Tile headers
+   (ds-dup). Weight varies by consumer (500 both, per 23.8/23.9). */
+.mds-type-label {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+/* The title-section quartet (BRIEF 23.x): shared by Section titles and
+   Sheet headers (ds-dup). */
+.mds-type-title-section {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+}
+
+/* conf97 ب2 (micro-final/2-start §11.1): رمز خط عنوان الترحيب
+   وحده — Rubik/display 32/42 بوزن 600، عبر متغيرات الرمز
+   الجديد welcome-title (الإضافة الوحيدة في tokens.json). */
+.mds-type-welcome-title {
+  font-family: var(--mds-type-welcome-title-font);
+  font-size: var(--mds-type-welcome-title-size);
+  line-height: var(--mds-type-welcome-title-line);
+  font-weight: var(--mds-type-welcome-title-weight);
+}
+
+/* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
+   في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
+   في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.
+   التعريف كما في رموزها: 18/26 بوزن 600. */
+.mds-type-title-card {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
+/* شهر صف الأدوات (design-kit/6-orders .mo — القرار 91: نسخ حرفي):
+   600 بخط العرض 16/24 — أرقام «11/2026» بين سهمي الشهر. */
+.mds-type-tool-row-month {
+  font-family: var(--mds-type-tool-row-month-font);
+  font-size: var(--mds-type-tool-row-month-size);
+  line-height: var(--mds-type-tool-row-month-line);
+  font-weight: var(--mds-type-tool-row-month-weight);
+}
+
+/* الإشعارات (micro-r4/1-notifications §3–§4، دفعة 0.21.0): جملة
+   الإشعار 15/24 — غير المقروء وزن 500 والاسم 700، والمقروء 400
+   والاسم 600 — والوقت 12/16. الأوزان الأربعة برموزها الخاصة (لا
+   قيم خام في صفحة المكوّن). */
+.mds-type-notification-line,
+.mds-type-notification-line-strong,
+.mds-type-notification-name,
+.mds-type-notification-name-read,
+.mds-type-notification-time {
+  font-family: var(--mds-type-notification-line-font);
+  font-size: var(--mds-type-notification-line-size);
+  line-height: var(--mds-type-notification-line-line);
+  font-weight: var(--mds-type-notification-line-weight);
+}
+
+.mds-type-notification-line-strong {
+  font-weight: var(--mds-type-notification-line-strong-weight);
+}
+
+.mds-type-notification-name {
+  font-weight: var(--mds-type-notification-name-weight);
+}
+
+.mds-type-notification-name-read {
+  font-weight: var(--mds-type-notification-name-read-weight);
+}
+
+.mds-type-notification-time {
+  font-size: var(--mds-type-notification-time-size);
+  line-height: var(--mds-type-notification-time-line);
+  font-weight: var(--mds-type-notification-time-weight);
+}
+
+/* The body-strong quartet (BRIEF 23.x): shared by ObjectRow titles and
+   ProjectSwitcher names (ds-dup). */
+.mds-type-body-strong {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+/* The label-strong quartet (BRIEF 23.x): shared by PageHeader collapsed
+   titles, SegmentedControl selected labels and FilterChips (ds-dup). */
+.mds-type-label-strong {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+/* The caption-strong quartet (BRIEF 23.x): the bold caption of the field
+   error lines (ChoiceGrid/DateLine/NameField/ReviewCard/LineItemRow, the
+   C-08 pattern), the collapsed ReviewCard result and the chart links
+   (ds-dup: one owner here, the components keep only their extras). */
+.mds-type-caption-strong {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+/* The body trio (BRIEF 23.x): the default reading rhythm — shared by the
+   suggestion-row values and the locked quantity text (ds-dup). */
+.mds-type-body {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+/* The field error-line row (C-08): the 16 bold error icon + the bold
+   caption at field-to-help under a field, in status-problem-fg — the one
+   pattern every MB5 field family draws (ds-dup: one owner here; a
+   component adds only its own extras, e.g. LineItemRow's row padding). */
+.mds-field-error-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-field-to-help);
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* The visually hidden REAL input of custom controls (Checkbox, Radio,
+   Toggle — plan rule 4-7: a repeated pattern lives once, here): hairline
+   sized and transparent, still focusable and fully functional for the
+   keyboard and the a11y tree. Focus rings ride the custom visual via
+   .mds-<control>-input:focus-visible + … rules in the component sheets. */
+.mds-sr-input {
+  position: absolute;
+  width: var(--mds-border-hairline);
+  height: var(--mds-border-hairline);
+  margin: 0;
+  opacity: 0;
+}
+
+/* The control row anatomy (BRIEF 23.x row-plain): shared by Radio rows and
+   the Toggle row (Checkbox keeps its own start-aligned variant — it rides
+   .mds-control-row and overrides alignment). */
+.mds-control-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-layout-row-line-gap);
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* The label column inside a control row: shared by Checkbox, Radio and
+   Toggle text blocks. Radio/Checkbox addendum references: the circle /
+   the box, «then 12, then the label» — the control→text gap is
+   --mds-space-12 (the old --mds-space-3 never existed on the ladder, so
+   the margin computed 0 and the option text sat glued to the circle and
+   the square). Toggle overrides it to 0: its anatomy starts the label at
+   the row's own padding and puts the switch at the end (addendum §1.7). */
+.mds-control-text {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: var(--mds-space-12);
+  min-width: 0;
+}
+
+/* The disabled treatment of a field input (BRIEF 23.2), shared by TextField
+   and TextArea (later fields join it): components put .mds-field-input on
+   the input element and .mds-field--disabled on the field root. */
+.mds-field--disabled .mds-field-input {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  border-color: var(--mds-color-disabled-bg);
+  cursor: default;
+}
+
+/* The field root anatomy (BRIEF 9.3/ADDENDUM §1.2): the label column with
+   the label-to-field gap, the field's min width, and the
+   fills-its-container width (1.7 kh9) — shared by TextField and TextArea
+   (ds-dup, plan rule 4-7). */
+.mds-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--mds-layout-label-to-field);
+  min-width: var(--mds-size-textfield-min-width);
+  inline-size: 100%;
+}
+
+/* The display-only picker field (BATCH2-SPECS §1.9 + ADDENDUM §3.3, the
+   shared anatomy — ds-dup, plan rule 4-7): TimePicker and DurationPicker
+   render a TextField-look TRIGGER (a real button riding the
+   .mds-text-field-input class) with the clear IconButton at its end. The
+   row, the box layout, the press/focus/disabled treatments, and the
+   sheet's centered head live HERE once; the pickers own only their own
+   grids and words. */
+.mds-picker-field-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+.mds-picker-field-box {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  cursor: pointer;
+  text-align: start;
+  font-family: inherit;
+}
+
+.mds-picker-field-box:active,
+.mds-picker-field-box[data-pressed],
+.mds-picker-field-box--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-picker-field-box:focus-visible {
+  border-color: var(--mds-color-brand-text);
+  border-width: var(--mds-border-field-focus);
+  box-shadow: 0 0 0 var(--mds-border-field-focus-halo) var(--mds-role-field-focus-halo);
+  outline: none;
+}
+
+.mds-picker-field-box:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-picker-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--mds-space-8);
+}
+
+/* ── تشريح مشترك (البند 205 — ds-dup): ما يتركب في مكوّنين حرفياً
+   يسكن هنا صنفاً واحداً لا نسختين (سابقة mds-picker-field-* وmds-clamp-2
+   القائمة فوق) ── */
+
+/* الحشوة الفنية: الرسم المار (svg أو img) يملأ صندوقه كاملاً بلا قص
+   (object-fit: contain) — إطار StartArt وصندوق رسم StartCard-tile
+   يشتركان فيه حرفياً. */
+.mds-art-fill svg,
+.mds-art-fill img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+/*
+ * strong-line.css — the shared `body-strong` typography block (plan 4
+ * rule 7: صنف مشترك، لا نسخ). DIAGNOSIS-PHONE #89-ب (ds-dup): the same
+ * four body-strong declarations lived in FilterChips.css (the chosen
+ * menu option's value line, 1ج) and MonthGrid.css (the today square's
+ * number, §4.2). One class owns the type now; both components compose
+ * it beside their own rules. Component CSS files stay under components/
+ * (ds-dup scans those); this shared class lives beside one-line.css and
+ * card-shell.css and joins the bundle through styles.css.
+ */
+.mds-strong-line {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+/*
+ * Money.css — BRIEF 8 + 23.22. Every value is a token reference; no raw
+ * hex/px/ms in this file (ds-raw-values). md = amount-row, lg = number-lg,
+ * hero = display-hero.
+ */
+
+/* :not(.mds-number-lg) — the lg size composes the shared number-lg class
+   (base.css); without the guard the component sheet (loaded after base)
+   would out-cascade it at equal specificity. */
+.mds-money:not(.mds-number-lg) {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+  color: var(--mds-color-text-primary);
+  /* The digits switch to a size-tuned fallback together with the webfont, so
+     the swap must not move anything (BRIEF 27.8); tabular-nums on the root
+     also covers wrapper-level probing of the digits (BRIEF 29.3-د9). */
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+.mds-money--lg {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+  font-weight: var(--mds-type-number-lg-weight);
+}
+
+/* MICRO-ASK-CHAT-1.0 §5.1: the «اسأل» card's prominent value —
+   type.display-hero 40/48/500 (القرار 85 §8: one per card).
+   DIAGNOSIS #193: the base rule .mds-money:not(.mds-number-lg) (0,2,0)
+   swallowed the old .mds-money--hero (0,1,0) — size="hero" rendered
+   amount-row 16 instead of display-hero 40. The compound selector
+   reaches the base rule's specificity and, sitting later in this sheet,
+   out-cascades it; the §8-1 shrunk rules below stay after it and keep
+   winning their round (hero 40 → number-lg 28 when > 7 خانات). */
+.mds-money.mds-money--hero {
+  font-family: var(--mds-type-display-hero-font);
+  font-size: var(--mds-type-display-hero-size);
+  line-height: var(--mds-type-display-hero-line);
+  font-weight: var(--mds-type-display-hero-weight);
+}
+
+/* القرار 88 (بطاقات المال §6): `inherit` carries NO trio of its own —
+ * family, size, line and weight all come from the host slot that sets
+ * them (the money TILE's band container). The compound selector (0,2,0,
+ * after the base rule in this sheet) out-cascades the amount-row base
+ * the same way the hero compound does; every other Money rule (colors,
+ * hidden, fils, unit) applies unchanged on top. §8-1's auto-shrink never
+ * arms for inherit — the tile's BAND owns the fit (spec §2). */
+.mds-money.mds-money--inherit {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+.mds-money--hero .mds-money-skeleton {
+  height: var(--mds-type-display-hero-line);
+}
+
+.mds-money.mds-money--disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* القرار 85 (MICRO-MONEY-3.0 §7) — the meaning's colors: in rides
+   role.money-in (status-done-fg #0E7550, 5.71:1), out the petrol
+   role.money-out (#1A5A66, 7.78:1), transfer the terracotta
+   role.money-transfer (#B85B19, 4.62:1 — a white-surface color), and
+   loss the below-zero red role.money-below (= status-problem-fg).
+   A KNOWN ZERO never takes any of them (§2.2) — the component drops
+   the classes; the below-zero red needs no direction at all. */
+.mds-money.mds-money--in {
+  color: var(--mds-role-money-in);
+}
+
+.mds-money.mds-money--out {
+  color: var(--mds-role-money-out);
+}
+
+.mds-money.mds-money--transfer {
+  color: var(--mds-role-money-transfer);
+}
+
+.mds-money.mds-money--loss {
+  color: var(--mds-role-money-below);
+}
+
+.mds-money.mds-money--below {
+  color: var(--mds-role-money-below);
+}
+
+/* §6 (الإخفاء): «•••• د» — every color disappears with the amount; the
+   circles keep their shape gray in the rows. */
+.mds-money.mds-money--hidden {
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.1 ن-خ14: muted rests the color at text-secondary whatever the
+   direction — the sign itself stays. */
+.mds-money.mds-money--muted {
+  color: var(--mds-color-text-secondary);
+}
+
+/* §2.6 (القرار 85): on the dark card the number is ALWAYS white —
+   every direction color, the below-zero red and the hidden rest yield
+   to the hero's own ink; the loss and below-zero states speak through
+   their badges there, never the digits. */
+.mds-hero-surface .mds-money {
+  color: inherit;
+}
+
+.mds-hero-surface .mds-money--hidden {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+/* §3.1 ن-خ15 (ب2): the unknown-balance sentence rides in place of the
+   number and unit — text-secondary, its context's own type capped at
+   title-card (the hero's display-hero would dwarf a sentence). */
+.mds-money-unknown-text {
+  color: var(--mds-color-text-secondary);
+  font-size: min(1em, var(--mds-type-title-card-size));
+}
+
+/* §3.1: inside HeroSurface the unknown sentence takes the hero's own
+   secondary color (on-anchor-secondary) — white-ish, readable on the
+   anchor. */
+.mds-hero-surface .mds-money-unknown-text {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+/* The visual part swaps shown/hidden with the quick cross-fade (BRIEF 23.22);
+   the remount replays this entry fade. */
+.mds-money-visual {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
+  animation: mds-money-swap var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+@keyframes mds-money-swap {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* BRIEF 23.14: reduced motion turns every movement into fade — here, off. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-money-visual {
+    animation: none;
+  }
+}
+
+/* Debt word «لك» / «عليك» before the number (BRIEF 8); same gap token as the
+   unit gap — the brief gives no separate word gap. */
+.mds-money-debt {
+  margin-inline-end: var(--mds-layout-amount-unit-gap);
+}
+
+/* §5 (القرار 85): the fils ride text-secondary for the ORDINARY number
+   alone — a colored number (in/out/transfer/loss/below) keeps ONE color
+   for the sign, the dinars and the fils together, and so do muted and
+   the hidden bullets. */
+.mds-money .mds-money-fraction {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-money--in .mds-money-fraction,
+.mds-money--out .mds-money-fraction,
+.mds-money--transfer .mds-money-fraction,
+.mds-money--loss .mds-money-fraction,
+.mds-money--below .mds-money-fraction,
+.mds-money--muted .mds-money-fraction,
+.mds-money--hidden .mds-money-fraction {
+  color: inherit;
+}
+
+/* القرار 88 (بطاقات المال §1/§6): fils="small" — «الفلس والنقطة قبله
+ * جزء من المبلغ»: ‏68% من حجمه، وزن 500، وشفافية 90%. ONE color with
+ * the sign and the dinars in every state (§5's text-secondary rest for
+ * the ordinary number's fils steps aside — the 90% opacity carries the
+ * lightness); the selector (0,2,0, AFTER §5's rules) wins the color
+ * round. For the money tiles and «هذا الأسبوع»'s card alone. */
+.mds-money--fils-small .mds-money-fraction {
+  font-size: var(--mds-type-money-fils-small-size);
+  font-weight: var(--mds-type-money-fils-small-weight);
+  opacity: var(--mds-type-money-fils-small-opacity);
+  color: inherit;
+}
+
+/* §5: the unit «د» — text-secondary, weight 400, NEVER colored; on the
+   hero it takes the anchor's own secondary. */
+.mds-money-unit {
+  font-family: var(--mds-type-amount-row-font);
+  color: var(--mds-color-text-secondary);
+  font-weight: 400;
+}
+
+.mds-hero-surface .mds-money-unit {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+/* The digits and the sign: LTR isolation, equal-width digits (BRIEF 8). The
+   real minus U+2212 comes from formatMoney, never a hyphen. */
+.mds-money-value {
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+/* Digit tracking only from 28 up (BRIEF 5.3): lg renders number-lg 28,
+   and hero the display-hero 40 («اسأل» card §5.1). */
+.mds-money--lg .mds-money-value,
+.mds-money--hero .mds-money-value {
+  letter-spacing: var(--mds-font-digit-tracking);
+}
+
+/* §8 fix 1 (القرار 85): a number above 7 خانات shrinks ONE step and
+   never leaves its tile — lg 28 → title-section's 22 (the display
+   family keeps its own 500 weight), hero 40 → number-lg 28 (the same
+   step HeroSurface's own value takes). The shrunk selectors (0,2,0) sit
+   AFTER the hero compound rule above, so a long hero still steps down. */
+.mds-money--lg.mds-money--shrunk {
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+}
+
+.mds-money--hero.mds-money--shrunk {
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+/* §8-1 (القرار 85) — الصفوف والبلاطات: the md amount (amount-row
+   16/24/600) steps to label-strong's 14/20 when the number exceeds
+   7 خانات («1,472.000 د» — the tile measurement): the weight stays
+   the amount's own 600 and the family stays text, the digits alone
+   lose one step so the value never leaves its tile and never pushes
+   the end column below the name (§8-2's 200% row measurement). */
+.mds-money--md.mds-money--shrunk {
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+}
+
+/* §8-1 (القرار 85) + ف18 — الدرجة الثانية داخل بلاطات 2×2 وحدها: على
+   الشاشات الضيقة (بلاطة «عليك» ‏≈136 على عرض 320) الرقم فوق 7 خانات
+   («1,472.000 د») لا يستقر في البلاطة حتى بعد درجته الأولى (lg→22 ≈
+   122px > منطقة القيمة 104px) — قياس المسبار tile-money-escapes. داخل
+   البلاطة وحدها يأخذ درجة ثانية إلى amount-row 16 (≈89px) فلا يخرج؛
+   المال خارج البلاطات لا يمسّه هذا التخصيص أبداً. */
+@media (max-width: 350px) {
+  .mds-tile .mds-money--lg.mds-money--shrunk {
+    font-size: var(--mds-type-amount-row-size);
+    line-height: var(--mds-type-amount-row-line);
+  }
+}
+
+.mds-money-missing {
+  color: inherit;
+}
+
+/* Loading state: the gray skeleton in the shape of the amount line (BRIEF 8,
+   nearest 23.10 values: line height, hairline radius, skeleton color). */
+.mds-money-skeleton {
+  display: inline-block;
+  width: var(--mds-size-row-text-min-width);
+  height: var(--mds-type-amount-row-line);
+  background-color: var(--mds-color-skeleton);
+  border-radius: var(--mds-radius-2xs);
+}
+
+.mds-money--lg .mds-money-skeleton {
+  height: var(--mds-type-number-lg-line);
+}
+
+/* Screen-reader-only text (the full-words amount of 23.17): a hairline-sized
+   box with hidden overflow paints nothing but stays in the accessibility
+   tree. Sizes come from token references — the hairline token is the 1px
+   scale — so this file stays free of raw values (ds-raw-values). */
+.mds-visually-hidden {
+  position: absolute;
+  width: var(--mds-border-hairline);
+  height: var(--mds-border-hairline);
+  margin: calc(-1 * var(--mds-border-hairline));
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ع10 (فحص المكوّنات 25/12/2026): Money عقدة داخل زر — الرقم مع كسوره
+ * و«د» يتبع لون نص الزر نفسه في كل أنواعه: on-anchor فوق الأساسي،
+ * brand-anchor فوق الثانوي المرسّى، وproblem-fg فوق الهدّام — فلا يعود
+ * داكناً على داكن (rgb(16,23,25) على brand-anchor، والكسور والوحدة
+ * text-secondary الرمادية). مثل قاعدة hero-surface أعلاه: سياق الزر
+ * يُكتب هنا في ملف Money نفسه؛ والمحدِّثات (0,2,0)/(0,3,0) بترتيب
+ * لاحق في هذا الملف تغلب القاعدة الأساسية وقواعد الأدوار وقسمَي
+ * الكسور والوحدة داخل الأزرار فقط — الرقم خارج الأزرار كما كان. */
+.mds-button .mds-money,
+.mds-button .mds-money .mds-money-fraction,
+.mds-button .mds-money .mds-money-unit {
+  color: inherit;
+}
+
+/*
+ * Skeleton.css — BRIEF 23.10 + 1650. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-skeleton {
+  display: block;
+  background-color: var(--mds-color-skeleton);
+  /* The never-stopping opacity pulse (23.10) — no shimmer, no
+     gradient. */
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse)
+    ease-in-out infinite;
+}
+
+@keyframes mds-skeleton-pulse {
+  0% {
+    opacity: var(--mds-motion-skeleton-from);
+  }
+
+  50% {
+    opacity: var(--mds-motion-skeleton-to);
+  }
+
+  100% {
+    opacity: var(--mds-motion-skeleton-from);
+  }
+}
+
+/* Shapes size to the REAL content (23.10). */
+.mds-skeleton--body {
+  height: var(--mds-size-skeleton-line-body);
+  width: 72%;
+  border-radius: var(--mds-radius-2xs);
+}
+
+.mds-skeleton--caption {
+  height: var(--mds-size-skeleton-line-caption);
+  width: 48%;
+  border-radius: var(--mds-radius-2xs);
+}
+
+.mds-skeleton--hero {
+  height: var(--mds-size-skeleton-hero-32);
+  width: var(--mds-size-skeleton-hero-160);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-skeleton--mark {
+  height: var(--mds-size-entity-44);
+  width: var(--mds-size-entity-44);
+  border-radius: var(--mds-radius-entity-44);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-skeleton {
+    animation: none;
+  }
+}
+
+/*
+ * Surface.css — BRIEF 9.2 + 23.1(5) + 23.19 + 23.21. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-surface {
+  box-sizing: border-box;
+  /* 23.20's floor (size.surface-min-width 320) CAPPED by the container:
+     min() never exceeds 100% of the containing block, so a surface
+     inside a narrow container (a 240–280px sheet body — the
+     VISUAL-REVIEW-B items 1-2 breakage: AskComputedResult,
+     DecisionCard, DriverApprovalCard pushed off-screen by up to 60px,
+     and part of the lab's horizontal scroll) rests AT the container's
+     width instead of overflowing it. Where the container allows it
+     the floor still applies — the normal screens are unchanged. */
+  min-width: min(var(--mds-size-surface-min-width), 100%);
+  padding: var(--mds-layout-surface-padding-phone);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  /* 9.2: بلا ظل — separation is border + spacing, never elevation. */
+  box-shadow: none;
+}
+
+/* Tablet: padding 20 (9.2; breakpoint.tablet-min = 744 at the 16px root
+   = 46.5rem). A CSS @media condition cannot reference custom properties
+   (var() is unresolved there — verified in Chromium/WebKit), so the
+   breakpoint is expressed in rem: gate-clean (ds-raw-values flags px only)
+   and zoom-correct — if the app scales the root font, the breakpoint
+   scales with the type. */
+@media (min-width: 46.5rem) {
+  .mds-surface {
+    padding: var(--mds-layout-surface-padding-tablet);
+  }
+}
+
+/* The focus surface (VISUAL-REVIEW-1.0 ق1 + ج2, unit أ14): ONE per screen,
+   on the top needs-you/now section of a hub screen. The background rides
+   role.surface-focus (brand-selected-bg — a middle step between white and
+   brand-anchor); the hairline border rides color.surface-focus-edge
+   because brand-selected-bg is 1.02:1 against canvas — without
+   the edge the surface reads as nothing. Allowed: «مشروعي الآن»، «المالية»،
+   «الطلبات»، «التوصيل» tops. Forbidden: data lists, history, creation
+   sheets, tiles, the empty surface. Inside it the secondary Button rides
+   mode="focus" (its own CSS) and EntityMark takes entity-bg-canvas
+   (EntityMark.css's own descendant rule). */
+.mds-surface--focus {
+  background-color: var(--mds-role-surface-focus);
+  border-color: var(--mds-color-surface-focus-edge);
+}
+
+/* A pressable focus surface presses to role.surface-focus-pressed
+   (brand-selected-pressed) — the focus pair, not the neutral
+   surface-pressed. */
+.mds-surface--focus.mds-surface--pressable:active {
+  background-color: var(--mds-role-surface-focus-pressed);
+}
+
+/* List mode (23.1(5)): vertical padding 8, inline padding 0 — the rows
+   carry their own 16. */
+.mds-surface--list {
+  padding-block: var(--mds-layout-list-surface-padding-block);
+  padding-inline: 0;
+}
+
+/* القرار 75(أ) — الخط الشعري الداخلي: between the rows of a LIST
+   surface ALONE (One UI/HIG's own group divider): border.hairline in
+   color.line-table, drawn by the SECOND row of every consecutive ROW
+   pair — so nothing sits above the first row, nothing after the last
+   (no line belongs to a lone row), and nothing anywhere else: cards
+   keep their border+spacing separation, non-row children (a group's
+   sub-header, a well) never draw one, and regular surfaces stay
+   untouched. The line starts AFTER the row's lead — at the TEXT's own
+   start (layout.row-padding-inline + the lead's width + its gap) and
+   never under the mark/icon: each row KNOWS its own lead and carries
+   --mds-row-divider-lead itself (the row-divider-inset token pair
+   44/20 is the lead's width half; the rows compose it with row-gap —
+   mark rows calc(inset-44 + gap), icon rows calc(inset-20 + gap),
+   bare rows 0). The line ends at the row's content end (one
+   row-padding-inline short of the edge) — content to content, never
+   edge to edge, so the surface still reads as ONE group. ::before
+   paints the line: no DOM node, so row FLIP measuring never sees it;
+   the paint rides above the pressed background (surface-pressed), and
+   inset-inline-start flips with the direction (RTL native). */
+.mds-surface--list > [data-ds-row] + [data-ds-row] {
+  /* The ::before's containing block — every row that draws a divider
+     gets it (rows have no absolutely positioned children of their
+     own; the rows that DO — OrderRow — already carry it). */
+  position: relative;
+}
+
+.mds-surface--list > [data-ds-row] + [data-ds-row]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(
+    var(--mds-layout-row-padding-inline) + var(--mds-row-divider-lead, 0px)
+  );
+  inline-size: calc(
+    100% - 2 * var(--mds-layout-row-padding-inline) - var(--mds-row-divider-lead, 0px)
+  );
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  pointer-events: none;
+}
+
+/* Header: the optional title-card + one action (9.2, 23.21). */
+.mds-surface-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  margin-block-end: var(--mds-space-12);
+}
+
+.mds-surface-title {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-surface-action {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Pressable surface (23.2: Surface القابلة للضغط) — البند 154: the
+   component itself now owns the contract through `onPress` (ج.1
+   «رصيدك» — والسطح كله يفتح المالية): scale(.98) + the neutral
+   surface-pressed fill (the ROLE — pressed-on-surface, not the raw
+   color); the app's own --pressable class usage keeps working. */
+.mds-surface--pressable {
+  cursor: pointer;
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              transform var(--mds-motion-duration-press) ease-out;
+}
+
+.mds-surface--pressable:active,
+.mds-surface--pressable.mds-surface--pressed {
+  background-color: var(--mds-role-pressed-on-surface);
+  transform: scale(0.98);
+}
+
+/* البند 154 (check 22): the pressable surface reaches the keyboard and
+   shows its ring — the shared focus-role pair. */
+.mds-surface--pressable:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-surface--pressable {
+    transition: none;
+  }
+
+  .mds-surface--pressable:active,
+  .mds-surface--pressable.mds-surface--pressed {
+    transform: none;
+  }
+}
+
+/*
+ * EmptyState.css — BRIEF 23.7 as amended by 1.7 ت9 + K6 (Decision 48).
+ * Every value is a token reference; no raw hex/px/ms (ds-raw-values).
+ */
+
+/* The surface: symmetric r-lg, start-aligned content (ت9: EmptyState is
+   REMOVED from the 23.1(4) centering list — the mark and the sentence
+   read from the screen's start edge like every other content line). */
+.mds-empty-state {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-layout-empty-state-gap);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-16);
+  width: 100%;
+}
+
+/* K6 (ت6, Decision 48): the object's mark — the circle anatomy itself is
+   the shared `.mds-mark-circle` in base.css (the categories' Decision 55
+   tiles draw the same disc; ds-dup owns it there once). Here only the
+   mark's own icon rule stays: the icon (24, Regular) is enforced by the
+   mark whatever size the host passed — ONE terracotta position (T5);
+   aria-hidden — the sentence is the information (Y3). */
+.mds-empty-state-mark svg {
+  width: var(--mds-size-icon-24);
+  height: var(--mds-size-icon-24);
+}
+
+/* The ONE sentence (24) in text-primary (ت9: on this surface the sentence
+   IS the content — secondary said «caption», and ghost rows in skeleton
+   color used to flank it reading as a frozen loading). */
+.mds-empty-state-sentence {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  margin: 0;
+  max-width: var(--mds-size-empty-state-content-max);
+}
+
+/* The ONE secondary action (9.1, و-1 item 14) — under the sentence,
+   start-aligned like the sentence. */
+.mds-empty-state-action {
+  display: inline-flex;
+  max-width: var(--mds-size-empty-state-content-max);
+}
+
+/*
+ * Sheet.css — BRIEF 23.11 + 23.15. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-sheet {
+  position: fixed;
+  inset: 0;
+  /* 23.15: the first sheet sits at layer.sheet(40) over layer.scrim(30). */
+  z-index: var(--mds-layer-sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mds-sheet--stacked {
+  /* 23.15: a sheet opened from inside a sheet is sheet-2(60) over
+     scrim-2(50). */
+  z-index: var(--mds-layer-sheet-2);
+}
+
+/* The scrim (layer.scrim / scrim-2 under its sheet). */
+.mds-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: var(--mds-color-scrim);
+}
+
+/* The panel: canvas background, rounded top corners (the Surface family
+   radius on the top pair), elevation-float shadow; full width on phone,
+   560 max on tablet (width table). */
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the full sheet's focus
+   lands on its CONTAINER — the same contract as SidePanel; the container
+   is never a Tab target (tabIndex=-1), so it paints no ring while the
+   keyboard rings stay on the real focusables inside. */
+.mds-sheet-panel:focus-visible {
+  outline: none;
+}
+
+.mds-sheet-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--mds-size-sheet-tablet-width);
+  background-color: var(--mds-color-canvas);
+  border-radius: var(--mds-radius-lg) var(--mds-radius-lg) 0 0;
+  box-shadow: var(--mds-elevation-float);
+  overflow: hidden;
+  /* A8/F5.6 (ح05): the open rides duration.lg (was standard 240 — +120). */
+  transition: transform var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+  /* ت6 (1.7): content height between the sheet-height pair — 50% floor,
+     92% ceiling (size.sheet-height = ["50%","92%"], not emitted as CSS
+     vars; the panel's containing block is the full-viewport sheet root). */
+  min-height: 50%;
+  max-height: 92%;
+}
+
+/* The creation/edit sheet (ت7): surface background, fields directly on it
+   — and ALWAYS 92% tall (ت6: creation, AskPanel, NotificationCenter). */
+.mds-sheet--form .mds-sheet-panel {
+  height: 92%;
+  background-color: var(--mds-color-surface);
+}
+
+/* The full sheet (batch-2 §1.23, ت6's list): the DETAIL anatomy — canvas
+   with white surfaces — at a FIXED 92% height. NotificationCenter rides
+   it: its pinned group titles and surfaces need the tall body; the empty
+   state rests inside the same fixed frame. */
+.mds-sheet--full .mds-sheet-panel {
+  height: 92%;
+}
+
+/* MANAGE §3.5 (ن-خ20): the FULLSCREEN FORM sheet — 100% of the window.
+   The top pair goes FLAT (fullscreen, no rounded crown), the safe area
+   rides above the header, and the surface background carries the fields
+   DIRECTLY (1.7 ت7 — the form anatomy). The t6 height pair does not
+   apply: nothing is taller than the window. */
+.mds-sheet--size-full .mds-sheet-panel {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  padding-block-start: env(safe-area-inset-top);
+  /* 13.20 (ف9 — R2 §8ب): الخصائص المنطقية وحدها — زاويتا الأعلى
+     بالتهجئة المنطقية (block-start)، لا بالفيزيائية. */
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  background-color: var(--mds-color-surface);
+}
+
+/* §3.5-2: the context-bar header — size.context-bar tall, the «رجوع»
+   text button at the inline start, then the label-strong title with the
+   rest of the row (the context-bar's own phone margin, 23.16). */
+.mds-sheet-contextbar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  height: var(--mds-size-context-bar);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  background-color: var(--mds-color-surface);
+  flex: 0 0 auto;
+}
+
+/* 23.16 (the system's own rule for top bars, the GuestShell and
+   NotificationCenter precedent): the bottom hairline appears ONLY while
+   content scrolls under the header. */
+.mds-sheet-contextbar--scrolled {
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The title takes the rest of the row and truncates (§3.5-2). */
+.mds-sheet-title-full {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mds-color-text-primary);
+}
+
+/* The back button never shrinks out (23.20's own rule for the bar's
+   start side). */
+.mds-sheet-contextbar .mds-sheet-back {
+  flex: 0 0 auto;
+}
+
+/* §3.5: the full sheet's body — the same scroll containment and the
+   direct-child ActionBar reservation (the ت6/ت7 contract). The body
+   itself keeps the sheet padding; the ActionBar rides the panel's
+   bottom edge. */
+.mds-sheet--size-full .mds-sheet-body {
+  padding-block-start: var(--mds-layout-sheet-padding);
+}
+
+/* ── Entry (ح05) — the opening motion LIVES HERE, in the package (the
+   host-check proof: the sheet the owner sees in the simulation is the
+   same one Micro imports, motion included). The panel slides up from
+   below the fold and the scrim fades in WITH it — duration.lg 360 on
+   the micro curve, straight from the motion tokens, with NO fill mode:
+   the animation ends at transform:none so it never fights the drag's
+   inline transform nor the closing transition after it. The component
+   moves ALONE — no MotionProvider, no app CSS. The app's remaining
+   channels (driver ×0.75, the reduced preview, «بدون») override the
+   duration from outside; the names mds-sheet-in / mds-sheet-in-reduced
+   are the animationend contract the app's focus-after-open bridge
+   listens for (the sim's sheetMotionBridge is the reference). */
+@keyframes mds-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes mds-sheet-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mds-sheet .mds-sheet-panel {
+  animation: mds-sheet-in var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+.mds-sheet .mds-sheet-scrim {
+  animation: mds-sheet-scrim-in var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+.mds-sheet--dragging .mds-sheet-panel {
+  /* The drag is 1:1 and interruptible: no transition while the finger
+     is down (23.11) — and no entry animation either: a finger on the
+     grab zone mid-entry cancels the motion at once and the sheet
+     follows the finger (ح05). */
+  transition: none;
+  animation: none;
+}
+
+/* Closing (و-2 item 30): the panel plays its own exit — slides the rest
+   of the way below the fold with the exit motion, the scrim fades with
+   it — THEN the sheet calls onDismiss and the app removes it. The
+   inline transform (drag offset or the closing target) is managed by
+   the component; the class only supplies the exit transition. */
+.mds-sheet--closing .mds-sheet-panel {
+  /* A8/F5.6 (ح06): sheets close on exit.lg with the exit curve. */
+  transition: transform var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+.mds-sheet--closing .mds-sheet-scrim {
+  opacity: 0;
+  transition: opacity var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+/* Closed: the sheet rests fully below the fold without transition when
+   not mounted open — the caller usually unmounts it instead. */
+.mds-sheet--closed {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ── Reduced motion (ح05/ح06 levels + البند 204 نصيب الأول) — BOTH
+   channels, the library's own convention: the OS query
+   (prefers-reduced-motion) and the app's preview channel
+   (data-ds-motion-reduced, planted by MotionProvider). القرار (بوابة
+   ds-motion، استثناء AskThinking وحده): كل حركة تقف — الورقة تظهر في
+   مكانها فوراً بلا تلاشٍ متحرك، والإغلاق فوري (المكوّن نفسه يسدّ مسار
+   «غير المتحرك» بإنهاء الفوري — `!animated` في Sheet.tsx — فلا تنقطع
+   دورة الإغلاق). */
+[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel {
+  animation: none;
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-scrim {
+  animation: none;
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-panel {
+  transition: none;
+  opacity: 0;
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-scrim {
+  transition: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-sheet .mds-sheet-panel {
+    animation: none;
+  }
+
+  .mds-sheet .mds-sheet-scrim {
+    animation: none;
+  }
+
+  .mds-sheet--closing .mds-sheet-panel {
+    transition: none;
+    opacity: 0;
+  }
+
+  .mds-sheet--closing .mds-sheet-scrim {
+    transition: none;
+    opacity: 0;
+  }
+}
+
+/* The grab zone: handle + header; the drag starts here (or a scrolled-
+   to-top body). */
+.mds-sheet-grab {
+  touch-action: none;
+}
+
+/* The handle: 36×5, full radius, `handle` color, 8 from the top edge
+   (23.11). */
+.mds-sheet-handle {
+  display: block;
+  width: var(--mds-size-handle-width);
+  height: var(--mds-size-handle-height);
+  margin: var(--mds-size-handle-offset) auto 0;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-handle);
+}
+
+/* The header: title Rubik 22/30/600, padding 20, close IconButton at
+   the end (23.11). */
+.mds-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding: var(--mds-layout-sheet-padding);
+  padding-top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
+}
+
+.mds-sheet-title {
+  /* type quartet shared via .mds-type-title-section (base.css, ds-dup) */
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* The body: scrollable with the scroll contained inside (23.11). */
+/* The close button sits at the header's end corner OUTSIDE the drag
+   zone (the grab area's pointer capture would swallow its :active). */
+.mds-sheet-close {
+  position: absolute;
+  top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
+  inset-inline-end: var(--mds-layout-sheet-padding);
+  /* F12 (13.28): the escape hatch rides above the body's content — the
+     sticky rung (10) keeps it over every content-level peer exactly as
+     the old raw 1 did, and loses only to token users above it (scrim,
+     sheet, toast) as before. */
+  z-index: var(--mds-layer-sticky);
+}
+
+.mds-sheet-body {
+  /* flex: 1 + min-height 0 — the body scrolls INSIDE the clamped panel
+     (the panel never grows past its 92% ceiling; ت6). */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* البند 104/7 (فحص 38): الجسم كومة عمودية أبداً — overflow-y: auto
+     وحده يجعل المحور الأفقي auto محسوبة (قاعدة «المرئي يصير auto»)،
+     فصناديق absolute غير المرئية (نص المال المقروء للقارئ داخل مكونات
+     المحتوى) تنزلق 19px خارج الجسم فيصير «ممراً» بلا توقف ولا محاذاة
+     ولا padding على 320-f200. المحور الأفقي مقصوص: كل محتوى الجسم
+     المرئي داخل عرضه بالقياس، والمقصوص صناديق لا ترسم. */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: var(--mds-layout-sheet-padding);
+  padding-top: 0;
+  /* ت6: between two surfaces (and between the body's blocks) the
+     surface-to-surface rhythm. */
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-surface-to-surface);
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+/* ت6: the sheet's ActionBar rides at the panel's bottom edge (its own
+   fixed layer inside the sheet's stacking context) — the LAST content
+   stays clear of it by scroll-end-padding, so the bar never covers a
+   field. ANY descendant of the body (DIAGNOSIS-PHONE #1's defect: the
+   direct-child-only match dropped the reservation silently whenever a
+   wrapper hosted the content — the sim's .sim-sheet__body composition,
+   a save-flow wrapper, a «يُركَّب لاحقًا» slot); the direct child is
+   merely the simple case of the same rule. The form sheet still puts
+   the bar directly in the body (ت7 drops the inner Surface). */
+.mds-sheet-body:has(.mds-action-bar) {
+  padding-block-end: calc(
+    var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block) +
+    env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-sheet-panel {
+    transition: none;
+  }
+  .mds-sheet--closing .mds-sheet-panel {
+    transition: none;
+  }
+  .mds-sheet--closing .mds-sheet-scrim {
+    transition: none;
+  }
+}
+
+/* headerActions (batch-2 §1.14): the extra header affordance beside the
+ * CLOSE at the inline end (the title starts at the inline start — a
+ * start-side slot would ride over it): the same top, the same escape
+ * from the drag zone, one touch-width apart. */
+.mds-sheet-actions {
+  position: absolute;
+  top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
+  inset-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-touch-min) + var(--mds-space-4));
+  /* F12 (13.28): the same sticky rung as the close escape hatch beside it. */
+  z-index: var(--mds-layer-sticky);
+}
+
+/* A9 (market §2.1.12): the inner navigation stack — all pages ride one
+   grid cell (the sheet's HEIGHT stays put: the cell is the tallest page),
+   the current page sits flat, the others slide off by their offset.
+   The slide is horizontal within the sheet's bounds: motion.duration.md
+   in, motion.exit.md back; reduced motion: a fade instead.
+   البند 200: the direction hook's default lives at :root with the
+   fallback's own value (-1 — pages slide toward the inline END), so the
+   var is always defined (mds-vars); a host that flips the stack sets
+   --mds-page-dir on its own element and still overrides this. */
+:root {
+  --mds-page-dir: -1;
+}
+
+.mds-sheet-pages {
+  display: grid;
+  overflow: hidden;
+}
+
+.mds-sheet-page {
+  grid-area: 1 / 1;
+  transform: translateX(calc(var(--ds-page-offset, 0) * 100% * var(--mds-page-dir, -1)));
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro),
+    opacity var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  visibility: hidden;
+}
+
+.mds-sheet-page--current {
+  visibility: visible;
+}
+
+.mds-sheet-page--before {
+  visibility: visible;
+  transition-duration: var(--mds-motion-exit-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-sheet-page {
+    transform: none;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+}
+
+/* §2.1.12: the page-back button rides the header's start corner (the
+   close keeps its own end corner). */
+.mds-sheet-page-back {
+  position: absolute;
+  inset-inline-start: var(--mds-space-8);
+  z-index: var(--mds-layer-content);
+}
+
+
+.mds-sheet-body::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * ActionBar.css — BRIEF 9.2 + 23.15 + 23.16 + 23.20 + 27.3. Every value is
+ * a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-action-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  /* 23.15: the screen's own bar sits in layer.bars. A sheet-owned bar
+     lives inside the sheet's own stacking context (23.15) which
+     out-stacks this by being rendered inside it. */
+  z-index: var(--mds-layer-bars);
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-action-bar-gap);
+  /* 13.38 (the L9 round, 2026-12-14): under font-scale 200% a bar
+     hosted in a NARROW context (a sheet body's specimen stage, a
+     320-wide phone) cannot host the two buttons side by side — the
+     primary's size.row-min-width (96) plus the secondary's single-line
+     label spilled the primary OUT of the bar and sideways out of the
+     sheet's body (a horizontal corridor the gates rightly refuse).
+     The row now folds DOWNWARD, 23.20's own big-font direction
+     («بخط 200% تنكسر لسطرين ويزيد الارتفاع»): at 100% nothing wraps
+     (room to spare — zero change); under pressure the buttons stack
+     and each keeps its full touch size. */
+  flex-wrap: wrap;
+  padding-block: var(--mds-layout-action-bar-padding-block);
+  /* 1.7 §3.1: the bar's own inline padding token (16). */
+  padding-inline: var(--mds-layout-action-bar-padding-inline);
+  /* 27.3: the safe area below the bar (home indicator). env() with no
+     fallback: every target browser evaluates the function (0 where no
+     inset applies), and the fallback literal would be a raw px value. */
+  padding-bottom: calc(var(--mds-layout-action-bar-padding-block) + env(safe-area-inset-bottom));
+  background-color: var(--mds-color-surface);
+}
+
+/* 23.16: the top hairline appears ONLY while the content above has not
+   scrolled to its end — the host app passes that signal (`leading`).
+   The transition rides the quick motion token, as 23.16 prescribes
+   «بحركة quick» for the ContextBar rule which the ActionBar rule
+   mirrors (same section, same border). */
+.mds-action-bar--more {
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The secondary action: Button variant=text keeps its own press/
+   focus/disabled styles (23.2); here it only folds under pressure.
+   The old flex: 0 0 auto refused to shrink, so at 200% its single-line
+   label pushed the primary out of the bar (13.38's root) — 23.20's own
+   big-font rule («تنكسر لسطرين ويزيد الارتفاع») makes the LABEL wrap
+   instead, and the row above stacks the buttons when even the folded
+   pair cannot fit. At 100% nothing shrinks (identical rendering). */
+.mds-action-bar-secondary {
+  flex: 0 1 auto;
+}
+
+/* #40 (DIAGNOSIS-PHONE, the repair round): the leading INFO block — the
+   booking form's price line (DELIVERY 3.3 O-05 §الترتيب العام 5: «السعر
+   في البداية، وزر «راجع الطلب» في النهاية» — a caption then Money
+   compact under it, refreshing with every change). App-owned plain
+   content: never a button, never focusable, zero pointer traps. It
+   yields before the primary (23.20: «الزر الأساسي يملأ ما يتبقى») and
+   folds inside its own width at 200% — min-width 0 keeps it from ever
+   pushing the bar past the viewport. */
+.mds-action-bar-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* The informational caption (#40): the text Button's own typography and
+   color, minus the button — flipping a caption between action and
+   information changes nothing visually, only the dead focusability
+   leaves (the #39 trap closed on this bar). */
+.mds-action-bar-caption {
+  flex: 0 1 auto;
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+  color: var(--mds-color-brand-text);
+}
+
+/* The ONE primary button fills everything the secondary left (23.20:
+   «الزر الأساسي يملأ ما يتبقى بعد الثانوي» — full width inside the
+   bar, 23.3). */
+.mds-action-bar-primary {
+  flex: 1 1 auto;
+}
+
+/*
+ * Button.css — BRIEF 9.3 + 23.2 + 23.3 + 23.24(1). Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-button-icon-gap);
+  border: none;
+  padding: 0;
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+  /* No white-space lock: the label is one line at 100% because it fits, and
+     at font-scale 200% it breaks to two lines while min-height grows the
+     button — exactly the 23.20 Button row ("بخط 200% تنكسر لسطرين ويزيد
+     الارتفاع"). A nowrap lock here made the unbreakable label the widest
+     min-content on its line and pushed whole bars past the viewport. */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* md: 52 high, radius 12 (radius.md, 1.7), padding 20, min-width 96 (23.3). */
+.mds-button--md {
+  min-height: var(--mds-size-button);
+  min-width: var(--mds-size-button-min-width);
+  padding-inline: var(--mds-layout-button-padding);
+  border-radius: var(--mds-radius-md);
+}
+
+/* sm (ش1، القرار 47): 48 high — size.control-sm — the VISIBLE height
+   IS the touch region (the old 44 pill + #23's pseudo-expansion are
+   gone); radius.md (ش8), label-strong. */
+.mds-button--sm {
+  min-height: var(--mds-size-control-sm);
+  padding-inline: var(--mds-layout-button-compact-padding);
+  border-radius: var(--mds-radius-md);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+/* أ2 (spec 2.3.3) + ش1 (القرار 47): the driver density — md+large
+   rides size.touch-driver (56); sm+large rides size.control-md (52 —
+   ش1's «وللسائق Button sm = 52»), with its 56 touch through the
+   library's OWN out-of-flow pseudo box (#23's lesson: never trust
+   the container row). The font never grows (zoom for the finger, not
+   the eye); the padding, radius and icon stay the size's own. */
+.mds-button--md.mds-button--large {
+  min-height: var(--mds-size-touch-driver);
+}
+
+.mds-button--sm.mds-button--large {
+  min-height: var(--mds-size-control-md);
+}
+
+.mds-button--sm.mds-button--large::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-control-md) - var(--mds-size-touch-driver)) / 2);
+}
+
+/* ---- Variants (9.3): filled primary/secondary, text and danger on transparent ---- */
+.mds-button--primary {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-button--secondary {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* ت3 (1.7): a SECONDARY riding the canvas floor swaps to the surface
+   background + a hairline surface-edge border — brand-selected-bg is
+   1.02:1 against canvas and reads as no button at all. On a surface it
+   stays brand-selected-bg. */
+.mds-button--secondary.mds-button--on-canvas {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* أ14 (VISUAL-REVIEW-1.0 ق1/ج2): a SECONDARY on the FOCUS surface (Surface
+   focus, role.surface-focus = brand-selected-bg) takes the SAME treatment
+   as ت3 — the surface background + a hairline surface-edge border —
+   because brand-selected-bg on itself is invisible (the composition
+   passes mode="focus"). Presses to surface-pressed like the canvas one. */
+.mds-button--secondary.mds-button--on-focus {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.mds-button--text {
+  background-color: transparent;
+  color: var(--mds-color-brand-text);
+}
+
+/* القرار 37 (P6.1, ت-ع14): tone="anchor" on SECONDARY — the action-row
+   primary next to a HeroSurface. The hero is the screen's one dark block
+   (MAIN-SCREENS 3.1), so its action is an outlined petroleum draft:
+   border.draft in brand-anchor over the surface background, and the
+   label/ink in brand-anchor; the caller's leading icon carries the Fill
+   weight (which this rule keeps visible by never recoloring the icon
+   slot). Presses like the canvas secondary: surface-pressed fill. */
+.mds-button--secondary.mds-button--tone-anchor {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-draft) solid var(--mds-color-brand-anchor);
+  color: var(--mds-color-brand-anchor);
+}
+
+.mds-button--danger {
+  background-color: transparent;
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* ---- Pressed (23.2): background swap; scale(.96) on the filled pair only.
+   Both the hook state (data-pressed, with the 8px move cancel) and the
+   native :active drive the same styles, so keyboards, mice and touches
+   behave identically. ---- */
+.mds-button--primary:active,
+.mds-button--primary[data-pressed],
+.mds-button--secondary:active,
+.mds-button--secondary[data-pressed] {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+/* ت3: the canvas-riding secondary presses to surface-pressed (its resting
+   background is the surface, not brand-selected-bg). */
+.mds-button--secondary.mds-button--on-canvas:active,
+.mds-button--secondary.mds-button--on-canvas[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* القرار 37: the anchor-toned secondary presses like the canvas one —
+   surface-pressed under the same draft border. */
+.mds-button--secondary.mds-button--tone-anchor:active,
+.mds-button--secondary.mds-button--tone-anchor[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* أ14: the focus-riding secondary presses to surface-pressed too — its
+   resting background is the surface, not brand-selected-bg. */
+.mds-button--secondary.mds-button--on-focus:active,
+.mds-button--secondary.mds-button--on-focus[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-button--primary:active,
+.mds-button--primary[data-pressed] {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-button--secondary:active,
+.mds-button--secondary[data-pressed] {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
+.mds-button--text:active,
+.mds-button--text[data-pressed],
+.mds-button--danger:active,
+.mds-button--danger[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover only on fine pointers, same colors as the press, no scale (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-button--primary:hover {
+    background-color: var(--mds-color-brand-anchor-pressed);
+  }
+
+  .mds-button--secondary:hover {
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+
+  .mds-button--text:hover,
+  .mds-button--danger:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Focus ring: 2px brand-text, offset 2, keyboard only (23.2, 23.3). */
+.mds-button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.2): the filled pair dims to disabled-bg + disabled-fg; the
+   text pair keeps its transparent background with disabled-fg text. */
+.mds-button--primary:disabled,
+.mds-button--secondary:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-button--text:disabled,
+.mds-button--danger:disabled {
+  background-color: transparent;
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-button:disabled {
+  cursor: default;
+}
+
+/* ---- Icon slot: one icon max, 20, start or end (23.3). ---- */
+.mds-button-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mds-button-icon svg {
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
+}
+
+/* ---- Loading: the 20/2 spinner with the 75% arc, spinning on the motion
+   token; reduced motion leaves the arc static (23.24(1)). The button keeps
+   its width (23.3) because the spinner replaces the icon slot in the same
+   flex line. ---- */
+.mds-button-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--mds-size-spinner);
+  height: var(--mds-size-spinner);
+  box-sizing: border-box;
+  border: var(--mds-size-spinner-stroke) solid transparent;
+  border-radius: var(--mds-radius-full);
+  /* 75% of the ring colored, one quarter transparent (motion.spinner-arc). */
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-bottom-color: currentColor;
+  animation: mds-button-spin var(--mds-motion-spinner) var(--mds-motion-ease-linear) infinite;
+}
+
+@keyframes mds-button-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-button-spinner {
+    animation: none;
+  }
+}
+
+/* MANAGE §3.4 (ح24/ح25, PLAN-MANAGE MA3) — the save lifecycle. The
+   overlay centers the spinner/✓ over the label's KEPT box (the label
+   hides without leaving the flow — visibility, never display), so the
+   width never moves between the four states (criterion 1); the panel is
+   the base .mds-button's own position: relative above. */
+.mds-button--saving .mds-button-label,
+.mds-button--saved .mds-button-label {
+  visibility: hidden;
+}
+
+.mds-button-savefx {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ح25: the ✓ reveals left-to-right (the drawing direction of a check —
+   never mirrored in RTL; the clip insets are physical). */
+.mds-button-check {
+  animation: mds-button-check-draw var(--mds-motion-check-draw)
+    ease-out 1 both;
+}
+
+@keyframes mds-button-check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* ح25: the check lands COMPLETE at once; the save-hold token carries
+     the perception (save-hold-reduced). */
+  .mds-button-check {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/*
+ * IconButton.css — BRIEF 23.2 + 23.3 + MAIN-SCREENS-1.1 §1.1 (ج2). Every
+ * value is a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-icon-button {
+  /* The tile (ج2's secondary variant) is absolutely positioned and its
+     containing block must be the button itself — the static position let
+     it escape to a distant ancestor (measured: the tile rendered 4200px
+     away from its button while every size gate stayed green; the sizes
+     were right, the PLACE was wrong). */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-icon-button);
+  height: var(--mds-size-icon-button);
+  /* أ17 (DIAGNOSIS-PHONE #25 — the owner's ruling: judge by the ACTUAL
+     touch region): a flex row (the sub-screen headers, the period
+     switchers) squeezed the 48 circle to 20–24 wide — the box IS the
+     touch ground, so it never shrinks under size.icon-button: no flex
+     shrink, and the explicit min floors hold the ground even under a
+     row that tries. The drawn circle stays 48 (the squeeze WAS the
+     defect — nothing else changes). */
+  flex: none;
+  min-width: var(--mds-size-icon-button);
+  min-height: var(--mds-size-icon-button);
+  padding: 0;
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: transparent;
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Driver density: the 56 touch circle (23.18, BRIEF 7). */
+.mds-icon-button--large {
+  width: var(--mds-size-touch-driver);
+  height: var(--mds-size-touch-driver);
+}
+
+/* Pressed: the filled circle of 23.2 — background swap only, no scale, no
+   ripple. Both the hook state (data-pressed, with the 8px move cancel) and
+   the native :active drive the same styles. The secondary and primary
+   variants (ج2 / MICRO-ORDERS-CALENDAR أ4) press on their OWN tiles
+   below — the touch box stays transparent. */
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary):active,
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary)[data-pressed],
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary).mds-icon-button--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover only on fine pointers, same color as the press (23.2) — plain
+   variant only; the secondary and primary tiles hover on their own rules
+   below. */
+@media (hover: hover) and (pointer: fine) {
+  .mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary):hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Circular focus ring: 2px brand-text, offset 2, keyboard only (23.2); the
+   full radius keeps the outline round. The secondary and primary rings
+   track their tile instead (radius.md, §1.1). */
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary):focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled: the icon dims to disabled-fg, background stays empty (23.2). */
+.mds-icon-button:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+/* ج2 (MAIN-SCREENS-1.1 §1.1 — the bar's tile family): variant secondary.
+   The SAME 48 touch circle carries a size.bar-button (40) square tile —
+   surface fill, hairline surface-edge edge, radius.md — centered inside
+   it («بلاطة 40 داخل لمس 48»), the icon 24 in text-primary. The touch box
+   itself keeps everything the plain button already guarantees (flex none +
+   the touch-min floors), so the tile never shrinks it. */
+.mds-icon-button--secondary {
+  color: var(--mds-color-text-primary);
+}
+
+/* The visible tile: centered in the touch zone by auto margins, so it
+   stays centered under the driver's 56 box too (inset: 0 + margin: auto
+   centers a sized box inside ANY sized container). Paints UNDER the icon
+   (it is positioned and first; the icon below is re-positioned so DOM
+   order wins). */
+.mds-icon-button-tile {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--mds-size-bar-button);
+  height: var(--mds-size-bar-button);
+  /* No global reset in the library: without this the hairline border grows
+     the tile to 42 (content-box) — the tile must BE 40, border included. */
+  box-sizing: border-box;
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  pointer-events: none;
+}
+
+/* The icon paints above the positioned tile (a static child would paint
+   under it): a positioned sibling later in DOM order wins the paint. */
+.mds-icon-button--secondary > svg {
+  position: relative;
+}
+
+/* Pressed (§1.1): the tile fills surface-pressed, and the press scale
+   rides the BUTTON itself — Button's own discipline (the touch box is
+   transparent, so scaling it only scales the tile inside; and 23.2's
+   contract reads the INTERACTIVE element's own computed style: the
+   silent-tile lesson — the gate measured no change on the button while
+   the tile carried it all). */
+.mds-icon-button--secondary:active,
+.mds-icon-button--secondary[data-pressed],
+.mds-icon-button--secondary.mds-icon-button--pressed {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-icon-button--secondary:active .mds-icon-button-tile,
+.mds-icon-button--secondary[data-pressed] .mds-icon-button-tile,
+.mds-icon-button--secondary.mds-icon-button--pressed .mds-icon-button-tile {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover only on fine pointers: the same surface-pressed fill (the plain
+   variant's own hover discipline — the press color is the hover color). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-icon-button--secondary:hover .mds-icon-button-tile {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Focus (§1.1): the ring tracks the VISIBLE tile at radius.md —
+   focus-ring-width in role.focus-ring, offset focus-ring-offset. */
+.mds-icon-button--secondary:focus-visible .mds-icon-button-tile {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.24(15)): the icon dims to disabled-fg, the tile keeps its
+   quiet surface, no press feedback. */
+.mds-icon-button--secondary:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-icon-button--secondary:disabled:active .mds-icon-button-tile,
+.mds-icon-button--secondary:disabled[data-pressed] .mds-icon-button-tile {
+  background-color: var(--mds-color-surface);
+  transform: none;
+}
+
+/* MICRO-ORDERS-CALENDAR أ4 (decision 5 «زر + ممتلئ»): variant primary —
+   the orders month-row's FILLED +: the same size.bar-button (40) square
+   tile as the secondary's (radius.md, centered in the 48 touch circle),
+   filled brand-anchor with the icon 24 in on-anchor; pressed the tile
+   fills brand-anchor-pressed and scales by the button press scale; the
+   focus ring tracks the tile exactly as the secondary's. */
+.mds-icon-button--primary {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-icon-button--primary .mds-icon-button-tile {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+}
+
+.mds-icon-button--primary:active,
+.mds-icon-button--primary[data-pressed],
+.mds-icon-button--primary.mds-icon-button--pressed {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-icon-button--primary:active .mds-icon-button-tile,
+.mds-icon-button--primary[data-pressed] .mds-icon-button-tile,
+.mds-icon-button--primary.mds-icon-button--pressed .mds-icon-button-tile {
+  background-color: var(--mds-role-pressed-on-anchor);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-icon-button--primary:hover .mds-icon-button-tile {
+    background-color: var(--mds-role-pressed-on-anchor);
+  }
+}
+
+/* The primary's icon paints above the positioned tile (the secondary's
+   own DOM-order rule). */
+.mds-icon-button--primary > svg {
+  position: relative;
+}
+
+.mds-icon-button--primary:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-icon-button--primary:disabled:active .mds-icon-button-tile,
+.mds-icon-button--primary:disabled[data-pressed] .mds-icon-button-tile {
+  background-color: var(--mds-color-brand-anchor);
+  transform: none;
+}
+
+/* The primary's focus ring tracks the visible tile (the secondary's own
+   rule, radius.md). */
+.mds-icon-button--primary:focus-visible .mds-icon-button-tile {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/*
+ * Section.css — BRIEF 9.2 + 23.24(16) + 23.2. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* Header → first surface (9.2: 12), applied as the gap; section-to-
+     section 32 comes from the consuming screen's rhythm. */
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
+.mds-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  /* «الكل» pinned to the line's end (23.24(16)). */
+  justify-content: flex-start;
+  /* #142 (مراجعة الهاتف): التفاف عند العجز الحقيقي وحده — الأسطر
+     التي تتسع تبقى سطراً واحداً كما كانت (فرضية السطر لا تتغير)،
+     والسطر الذي تتجاوز حدودُه الدنيا عرضَه (قياس 320×200%: العنوان
+     150 + العدد 26 + «الكل» 101 بمنطقة لمسها + الفجوتان 16 = 293 >
+     288) يُنزل فيه «الكل» سطراً ثانياً بدل أن يفيض خارج حافة
+     المستند (كانت تهرب إلى −5 محركين). */
+  flex-wrap: wrap;
+}
+
+.mds-section-title {
+  /* type quartet shared via .mds-type-title-section (base.css, ds-dup) */
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* The count (ر-05/ف-ت6 of VISUAL-REVIEW-1.0, DIAGNOSIS-PHONE #19): the
+   DEFAULT is the neutral caption-strong number in text-secondary — no
+   background, no badge anatomy («العدد ليس شارة ملوّنة»: بلا خلفية إلا في
+   needs-you). The waiting tone (the badge anatomy with the waiting pair)
+   rides ONLY the explicit countTone="waiting" the composition passes where
+   its section means «this awaits you» («يحتاجك») — 8 after the title
+   (23.24(16)) comes from the header's own gap. */
+.mds-section-count {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* The waiting count (countTone="waiting"): the badge anatomy rides the
+   badge tokens (size/padding/radius) with the micro row, and the waiting
+   pair is the tone — exactly the pre-fix styling, now opt-in only. */
+.mds-section-count--waiting {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mds-size-badge);
+  padding-inline: var(--mds-layout-badge-padding);
+  border-radius: var(--mds-radius-xs);
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+  font-weight: var(--mds-type-micro-weight);
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* «الكل»: label-strong in brand-text with the forward icon, at the line's
+   end, in a 48 touch zone (23.24(16)). */
+.mds-section-see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-inline-start: auto;
+  padding-inline: var(--mds-layout-chip-padding);
+  min-height: var(--mds-size-touch-min);
+  margin-block: calc((var(--mds-type-title-section-line) - var(--mds-type-label-strong-line)) / -2);
+  border: none;
+  background-color: transparent;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+}
+
+.mds-section-see-all-icon {
+  color: var(--mds-color-brand-text);
+}
+
+/* Press: surface-pressed behind the 48 zone — no scale, no ripple (23.2);
+   the tappable area is round-ish so the press reads as a soft block. */
+.mds-section-see-all:active,
+.mds-section-see-all[data-pressed],
+.mds-section-see-all--pressed {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-section-see-all:not(:disabled):hover {
+    background-color: var(--mds-color-surface-pressed);
+    border-radius: var(--mds-radius-sm);
+  }
+}
+
+.mds-section-see-all:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-section-see-all {
+    transition: none;
+  }
+}
+
+/* Disabled (23.24(15)): the link dims and stops responding. */
+.mds-section-see-all:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-section-see-all:disabled .mds-section-see-all-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-section-see-all:disabled:active,
+.mds-section-see-all:disabled[data-pressed] {
+  background-color: transparent;
+}
+
+/**
+ * ChartBalance.css — منقول من MICRO-FINANCE-WEEK.html.
+ * الميزان 220 × 126: نصف القطر 92، والسمك 18، والأطراف مدوّرة.
+ */
+.mds-chart-kit-card.mds-chart-balance {
+  padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-16);
+  border: 1px solid var(--mds-color-surface-edge);
+}
+
+.mds-chart-balance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-touch-min);
+}
+
+.mds-chart-balance-title {
+  margin: 0;
+  font-size: var(--mds-type-title-card-size);
+  font-weight: 600;
+  line-height: var(--mds-type-chart-balance-line);
+}
+
+.mds-chart-balance-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+.mds-chart-balance-steps {
+  display: flex;
+  flex: none;
+  margin-inline-end: calc(-1 * var(--mds-space-12));
+}
+
+.mds-chart-kit-card .mds-chart-balance-step {
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-chart-kit-card .mds-chart-balance-step:disabled {
+  cursor: default;
+  opacity: .35;
+}
+
+/* عيب مثبت بالقياس يُصلح ويُكتب (القرار 91): زر الخطوة في النموذج ساكن
+   اللمس — 23.2 لا يجيز عنصراً تفاعلياً صامت اللمس، وقياس ds-states على
+   البناء قبله صفر تغيير بين الضغط والسكون. المعيار الموحد في المكتبة
+   كله (WeekStrip وعناصر اليوم وشريحة 23.2 المقيسة 25/12): سطح الضغط
+   surface-pressed عند :active وحده — لا تغيير في السكون ولا في المقاس. */
+.mds-chart-kit-card .mds-chart-balance-step:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-chart-balance-arrow {
+  display: block;
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+}
+
+/* ── الميزان ── */
+.mds-chart-balance-scale {
+  position: relative;
+  margin-block-start: var(--mds-space-8);
+}
+
+.mds-chart-balance-art {
+  display: block;
+  inline-size: min(100%, var(--mds-size-chart-balance));
+  block-size: auto;
+  margin-inline: auto;
+}
+
+.mds-chart-balance-track,
+.mds-chart-balance-arc {
+  fill: none;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.mds-chart-balance-track { stroke: var(--mds-color-track); }
+.mds-chart-balance-arc--income { stroke: var(--mds-role-money-in); }
+.mds-chart-balance-arc--expense { stroke: var(--mds-role-money-out); }
+.mds-chart-balance-half { fill: var(--mds-color-text-secondary); }
+
+.mds-chart-balance-arc {
+  transition:
+    stroke-dasharray var(--mds-motion-chart-balance) var(--mds-motion-ease-chart-balance),
+    opacity var(--mds-motion-duration-sm);
+}
+
+.mds-chart-balance-center {
+  position: absolute;
+  inset-block-end: var(--mds-space-4);
+  inset-inline: 0;
+  text-align: center;
+}
+
+.mds-chart-balance-center p {
+  margin: 0;
+}
+
+.mds-chart-balance-word {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.mds-chart-balance-center--empty {
+  padding-block-end: var(--mds-layout-chart-balance-empty-gap);
+}
+
+.mds-chart-balance-center--empty .mds-chart-balance-word {
+  max-inline-size: var(--mds-size-chart-balance-empty);
+  margin-inline: auto;
+}
+
+.mds-chart-balance-difference,
+.mds-chart-balance-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mds-chart-balance-difference {
+  font-size: var(--mds-type-money-tile-amount-a-size);
+  line-height: var(--mds-type-money-tile-amount-a-line);
+}
+
+/* الحالة الافتراضية صريحة (تسجيل الأصناف، القرار 91): step-1 هو حجم
+   الأساس نفسه — القيمة المقيسة كما هي بالضبط، والقاعدة تسجل الصنف
+   في فهرس المكتبة (سجل المكتبة يقرأ الأصناف من نص CSS) وإلا عدّ
+   الصنف المركب mds-…--step-1 مرسوماً يدوياً على الصفحة. */
+.mds-chart-balance-difference--step-1 {
+  font-size: var(--mds-type-money-tile-amount-a-size);
+}
+
+/* 10 آلاف فأكثر، ثم 100 ألف فأكثر. */
+.mds-chart-balance-difference--step-2 { font-size: var(--mds-type-title-section-size); }
+.mds-chart-balance-difference--step-3 { font-size: var(--mds-type-number-17-size); }
+
+.mds-chart-balance--hidden .mds-chart-kit-number {
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── دخل يميناً، وخرج يساراً ── */
+.mds-chart-balance-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--mds-space-12) 0 0;
+  text-align: center;
+}
+
+.mds-chart-balance-side + .mds-chart-balance-side {
+  border-inline-start: 1px solid var(--mds-color-line-table);
+}
+
+.mds-chart-balance-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chart-legend-gap);
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+.mds-chart-balance-swatch {
+  flex: none;
+  inline-size: var(--mds-size-chart-balance-swatch);
+  block-size: var(--mds-size-chart-balance-swatch);
+  border-radius: var(--mds-radius-chart-swatch);
+}
+
+.mds-chart-balance-swatch--income { background-color: var(--mds-role-money-in); }
+.mds-chart-balance-swatch--expense { background-color: var(--mds-role-money-out); }
+
+.mds-chart-balance-amount {
+  margin: 0;
+  font-size: var(--mds-type-chart-balance-amount-size);
+  line-height: var(--mds-type-chart-balance-line);
+}
+
+/* الحالة الافتراضية صريحة كذلك (تسجيل الأصناف، القرار 91): حجم
+   الأساس نفسه — القيمة المقيسة كما هي بالضبط. */
+.mds-chart-balance-amount--step-1 {
+  font-size: var(--mds-type-chart-balance-amount-size);
+}
+
+/* المليون فأكثر على هاتف 320. */
+@container (max-width: 285px) {
+  .mds-chart-balance-amount--step-3 { font-size: var(--mds-type-body-size); }
+}
+
+/* الوحدة هنا بحجم ثابت 13، كما في كل مبالغ «المالية». */
+.mds-chart-balance .mds-chart-kit-unit {
+  display: inline-block; /* المسافة قبلها من الهامش وحده: 4. */
+  margin-inline-start: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* ── الخط الكبير: الكلمة والفرق تحت الميزان، والمبلغان تحت بعضهما ── */
+@container (max-width: 13.5rem) {
+  .mds-chart-balance-center {
+    position: static;
+    padding: 0;
+  }
+
+  .mds-chart-balance-center--empty .mds-chart-balance-word {
+    max-inline-size: none;
+  }
+
+  .mds-chart-balance-sides {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mds-space-12);
+  }
+
+  .mds-chart-balance-side + .mds-chart-balance-side {
+    padding-block-start: var(--mds-space-12);
+    border-block-start: 1px solid var(--mds-color-line-table);
+    border-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-balance-arc {
+    transition: none;
+  }
+}
+
+/**
+ * ChartQuad.css — الشكل المعتمد في 25/12: مربع في الوسط، وأربعة أعمدة تخرج
+ * منه، واللون يلتف حول الكلام. المقاسات تتبع عرض البطاقة من داخلها:
+ * 320 فأكثر (هاتف 385)، ثم 285، ثم أقل (هاتف 320).
+ */
+.mds-chart-quad {
+  padding-block-start: var(--mds-layout-chart-quad-padding-top);
+}
+
+.mds-chart-quad-grid {
+  --mds-chart-quad-half: var(--mds-size-chart-quad-center);
+  --mds-chart-quad-number: var(--mds-type-number-lg-size);
+  --mds-chart-quad-center-size: var(--mds-type-chart-ring-total-size);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-4);
+  margin: var(--mds-layout-chart-quad-gap-top) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* الحالة الافتراضية صريحة (تسجيل الأصناف، القرار 91): step-1 هو حجم
+   الأساس نفسه (تعريف .mds-chart-quad-grid أعلاه) — القيمة المقيسة كما
+   هي بالضبط، والقاعدة تسجل الصنف المركب في فهرس المكتبة (سجل المكتبة
+   يقرأ الأصناف من نص CSS) وإلا عدّ المرئي مرسوماً يدوياً. */
+.mds-chart-quad-grid--step-1 { --mds-chart-quad-number: var(--mds-type-number-lg-size); }
+.mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-title-section-size); }
+.mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-title-card-size); }
+.mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-money-tile-name-size); }
+
+.mds-chart-quad-cell {
+  position: relative;
+  min-inline-size: 0;
+  block-size: var(--mds-size-chart-quad-cell);
+  overflow: hidden;
+  border-radius: var(--mds-radius-entity-64);
+  background-color: var(--mds-color-status-neutral-bg);
+}
+
+/* ── الأعمدة: من الخط الأوسط إلى الخارج ── */
+@keyframes mds-chart-quad-grow {
+  from { inline-size: 0; }
+}
+
+.mds-chart-quad-bar {
+  position: absolute;
+  inset-block: 0;
+  inline-size: calc(100% * var(--mds-chart-quad-size));
+  background-color: var(--mds-chart-quad-color);
+  animation: mds-chart-quad-grow var(--mds-motion-chart-grow) var(--mds-motion-ease-chart-grow) both;
+  transition: inline-size var(--mds-motion-chart-change) var(--mds-motion-ease-chart-grow);
+}
+
+.mds-chart-quad-cell:nth-child(even) .mds-chart-quad-bar {
+  left: 0;
+  border-radius: 0 var(--mds-radius-xs) var(--mds-radius-xs) 0;
+}
+
+.mds-chart-quad-cell:nth-child(odd) .mds-chart-quad-bar {
+  right: 0;
+  border-radius: var(--mds-radius-xs) 0 0 var(--mds-radius-xs);
+}
+
+.mds-chart-quad-cell--2 .mds-chart-quad-bar { animation-delay: var(--mds-motion-chart-step); }
+.mds-chart-quad-cell--3 .mds-chart-quad-bar { animation-delay: calc(2 * var(--mds-motion-chart-step)); }
+.mds-chart-quad-cell--4 .mds-chart-quad-bar { animation-delay: calc(3 * var(--mds-motion-chart-step)); }
+
+/* ── النص: في المساحة التي بجانب المربع، ولا يتحرك ── */
+.mds-chart-quad-text {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  flex-direction: column;
+  inline-size: calc(100% - var(--mds-chart-quad-half) - var(--mds-space-4));
+}
+
+.mds-chart-quad-cell:nth-child(even) .mds-chart-quad-text { right: 0; }
+.mds-chart-quad-cell:nth-child(odd) .mds-chart-quad-text { left: 0; }
+
+.mds-chart-quad-cell--3 .mds-chart-quad-text,
+.mds-chart-quad-cell--4 .mds-chart-quad-text {
+  flex-direction: column-reverse;
+}
+
+.mds-chart-quad-name {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--mds-size-chart-quad-name);
+  font-size: var(--mds-type-label-size);
+  font-weight: 500;
+  line-height: var(--mds-type-label-line);
+  white-space: nowrap;
+}
+
+.mds-chart-quad-number {
+  display: block;
+  margin-block: auto;
+  font-size: var(--mds-chart-quad-number);
+  line-height: var(--mds-type-number-lg-line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* اللون يلتف حول الكلام: نسخة من النص خلفه بلون المربع، وحولها 32
+   ظلاً على بيضوي 7 × 5، وعشرة داخله تملأ ما بين الحروف. بلا فلتر ولا قناع. */
+.mds-chart-quad-halo {
+  --mds-chart-quad-paper: var(--mds-color-status-neutral-bg);
+
+  color: var(--mds-chart-quad-paper);
+  text-shadow:
+    7.0px 0 1px var(--mds-chart-quad-paper),
+    6.9px 1.0px 1px var(--mds-chart-quad-paper),
+    6.5px 1.9px 1px var(--mds-chart-quad-paper),
+    5.8px 2.8px 1px var(--mds-chart-quad-paper),
+    4.9px 3.5px 1px var(--mds-chart-quad-paper),
+    3.9px 4.2px 1px var(--mds-chart-quad-paper),
+    2.7px 4.6px 1px var(--mds-chart-quad-paper),
+    1.4px 4.9px 1px var(--mds-chart-quad-paper),
+    0 5.0px 1px var(--mds-chart-quad-paper),
+    -1.4px 4.9px 1px var(--mds-chart-quad-paper),
+    -2.7px 4.6px 1px var(--mds-chart-quad-paper),
+    -3.9px 4.2px 1px var(--mds-chart-quad-paper),
+    -4.9px 3.5px 1px var(--mds-chart-quad-paper),
+    -5.8px 2.8px 1px var(--mds-chart-quad-paper),
+    -6.5px 1.9px 1px var(--mds-chart-quad-paper),
+    -6.9px 1.0px 1px var(--mds-chart-quad-paper),
+    -7.0px 0 1px var(--mds-chart-quad-paper),
+    -6.9px -1.0px 1px var(--mds-chart-quad-paper),
+    -6.5px -1.9px 1px var(--mds-chart-quad-paper),
+    -5.8px -2.8px 1px var(--mds-chart-quad-paper),
+    -4.9px -3.5px 1px var(--mds-chart-quad-paper),
+    -3.9px -4.2px 1px var(--mds-chart-quad-paper),
+    -2.7px -4.6px 1px var(--mds-chart-quad-paper),
+    -1.4px -4.9px 1px var(--mds-chart-quad-paper),
+    0 -5.0px 1px var(--mds-chart-quad-paper),
+    1.4px -4.9px 1px var(--mds-chart-quad-paper),
+    2.7px -4.6px 1px var(--mds-chart-quad-paper),
+    3.9px -4.2px 1px var(--mds-chart-quad-paper),
+    4.9px -3.5px 1px var(--mds-chart-quad-paper),
+    5.8px -2.8px 1px var(--mds-chart-quad-paper),
+    6.5px -1.9px 1px var(--mds-chart-quad-paper),
+    6.9px -1.0px 1px var(--mds-chart-quad-paper),
+    4.0px 0 1px var(--mds-chart-quad-paper),
+    3.2px 1.5px 1px var(--mds-chart-quad-paper),
+    1.2px 2.4px 1px var(--mds-chart-quad-paper),
+    -1.2px 2.4px 1px var(--mds-chart-quad-paper),
+    -3.2px 1.5px 1px var(--mds-chart-quad-paper),
+    -4.0px 0 1px var(--mds-chart-quad-paper),
+    -3.2px -1.5px 1px var(--mds-chart-quad-paper),
+    -1.2px -2.4px 1px var(--mds-chart-quad-paper),
+    1.2px -2.4px 1px var(--mds-chart-quad-paper),
+    3.2px -1.5px 1px var(--mds-chart-quad-paper);
+}
+
+.mds-chart-quad-halo .mds-chart-kit-unit {
+  opacity: 1;
+}
+
+/* ── المربع في الوسط ── */
+.mds-chart-quad-center {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(var(--mds-chart-quad-half) * 2);
+  block-size: calc(var(--mds-chart-quad-half) * 2);
+  border-radius: var(--mds-radius-money-tile);
+  background-color: var(--mds-color-brand-anchor);
+  box-shadow: 0 0 0 var(--mds-space-4) var(--mds-color-surface);
+  color: var(--mds-color-on-anchor);
+  transform: translate(-50%, -50%);
+}
+
+/* الحالة الافتراضية صريحة كذلك (تسجيل الأصناف): تصريح محايد في كل
+   الأوضاع — nowrap قيمة الأساس نفسها، ولا تلمس كتل الأوضاع (285/320/
+   الخط الكبير) هذه الخاصية لعنصر الرقم، فلا يغلب التسجيل قاعدة وضع
+   قط (خطأ سابق: تصريح font-size هنا كان يغلب قاعدة الخط الكبير). */
+.mds-chart-quad-center--step-1 .mds-chart-quad-center-number {
+  white-space: nowrap;
+}
+.mds-chart-quad-center--step-2 { --mds-chart-quad-center-size: var(--mds-type-title-card-size); }
+.mds-chart-quad-center--step-3 { --mds-chart-quad-center-size: var(--mds-type-money-tile-name-size); }
+.mds-chart-quad-center--step-4 { --mds-chart-quad-center-size: var(--mds-type-caption-size); }
+
+.mds-chart-quad-center-label {
+  color: var(--mds-color-on-anchor-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  white-space: nowrap;
+}
+
+.mds-chart-quad-center-number {
+  font-size: var(--mds-chart-quad-center-size);
+  line-height: var(--mds-type-title-section-line);
+  white-space: nowrap;
+}
+
+/* ── هاتف 350 إلى 384 ── */
+@container (max-width: 320px) {
+  .mds-chart-quad-grid {
+    --mds-chart-quad-number: var(--mds-type-money-tile-amount-a-size);
+  }
+
+  .mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-chart-quad-number-medium-2-size); }
+  .mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-number-17-size); }
+  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-label-size); }
+}
+
+/* ── هاتف أقل من 350 ── */
+@container (max-width: 285px) {
+  .mds-chart-quad-grid {
+    --mds-chart-quad-half: var(--mds-size-chart-quad-center-small);
+    --mds-chart-quad-number: var(--mds-type-title-section-size);
+    --mds-chart-quad-center-size: var(--mds-type-title-card-size);
+  }
+
+  .mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-title-card-size); }
+  .mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-body-size); }
+  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-micro-size); }
+  .mds-chart-quad-center--step-2 { --mds-chart-quad-center-size: var(--mds-type-body-size); }
+  .mds-chart-quad-center--step-3 { --mds-chart-quad-center-size: var(--mds-type-caption-size); }
+  .mds-chart-quad-center--step-4 { --mds-chart-quad-center-size: var(--mds-type-tab-badge-size); }
+
+  .mds-chart-quad-name,
+  .mds-chart-quad-center-label {
+    font-size: var(--mds-type-caption-size);
+  }
+}
+
+/* ── الخط الكبير: قائمة بلونها واسمها ورقمها، بلا أعمدة ── */
+@container (max-width: 15.9rem) or ((min-width: 285.1px) and (max-width: 17.8rem)) {
+  .mds-chart-quad-grid {
+    display: block;
+  }
+
+  .mds-chart-quad-halo {
+    display: none;
+  }
+
+  .mds-chart-quad-center,
+  .mds-chart-quad-cell {
+    position: relative;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--mds-space-12);
+    block-size: auto;
+    min-block-size: var(--mds-size-touch-min);
+    padding: var(--mds-space-8) var(--mds-space-12);
+    border-radius: var(--mds-radius-entity-64);
+  }
+
+  .mds-chart-quad-center {
+    inset: auto;
+    inline-size: auto;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .mds-chart-quad-cell {
+    margin-block-start: var(--mds-space-4);
+    padding-inline-start: calc(var(--mds-space-12) + var(--mds-size-swatch) + var(--mds-space-8));
+  }
+
+  .mds-chart-quad-cell .mds-chart-quad-text:not(.mds-chart-quad-halo) {
+    position: static;
+    flex: 1;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--mds-space-12);
+    inline-size: auto;
+  }
+
+  .mds-chart-quad-center-label,
+  .mds-chart-quad-cell .mds-chart-quad-name {
+    display: block;
+    block-size: auto;
+    font-size: var(--mds-type-label-size);
+    line-height: var(--mds-type-label-line);
+    white-space: normal;
+  }
+
+  .mds-chart-quad-center-number,
+  .mds-chart-quad-cell .mds-chart-quad-number {
+    flex: none;
+    margin: 0;
+    margin-inline-start: auto;
+    font-size: var(--mds-type-body-size);
+    line-height: var(--mds-type-body-strong-line);
+  }
+
+  .mds-chart-quad-grid .mds-chart-quad-cell .mds-chart-quad-bar {
+    inset: 50% auto auto;
+    inset-inline-start: var(--mds-space-12);
+    inline-size: var(--mds-size-swatch);
+    block-size: var(--mds-size-swatch);
+    margin-block-start: calc(var(--mds-size-swatch) / -2);
+    border-radius: var(--mds-radius-2xs);
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-quad-bar {
+    animation: none;
+    transition: none;
+  }
+}
+
+/**
+ * chart-kit.css — البطاقة والرقم المشتركان في الرسوم الأربعة.
+ */
+.mds-chart-kit-card {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--mds-layout-chart-card-padding-block) var(--mds-space-16);
+  border-radius: var(--mds-radius-money-tile);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  container-type: inline-size;
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.mds-chart-kit-title {
+  margin: 0;
+  font-size: var(--mds-type-body-size);
+  font-weight: 600;
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.mds-chart-kit-number {
+  font-family: var(--mds-font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.mds-chart-kit-unit {
+  font-family: var(--mds-font-text);
+  font-size: .5em;
+  font-weight: 500;
+  line-height: 1;
+  opacity: .7;
+}
+
+.mds-chart-kit-fils {
+  font-size: .68em;
+  font-weight: 500;
+  opacity: .9;
+}
+
+.mds-chart-kit-reader {
+  position: absolute;
+  inline-size: var(--mds-border-hairline);
+  block-size: var(--mds-border-hairline);
+  margin: calc(-1 * var(--mds-border-hairline));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mds-chart-kit-card button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-chart-kit-card button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* قبل أن يصل المستخدم إلى الرسم: حركة الدخول واقفة عند بدايتها. */
+.mds-chart-kit-waiting * {
+  animation-play-state: paused;
+}
+
+/*
+ * ListingCard.css — BATCH2-SPECS §5.1 + MARKET 2.1.1. Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The whole card is one press target (scale press per §5.1 item 5). */
+.mds-listing-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--mds-space-8);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  text-align: start;
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  min-width: 0;
+  /* ق2: cards in one row share ONE height (the row stretches). */
+  align-self: stretch;
+}
+
+.mds-listing-card:active {
+  transform: scale(0.98);
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-listing-card:disabled {
+  background-color: var(--mds-color-surface-well);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+/* The 4:3 image box — reserved BEFORE load (ق1); r-md (= r-lg − 8). */
+.mds-listing-card-figure {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--mds-radius-lg) - var(--mds-space-8));
+  background-color: var(--mds-color-surface-well);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* the photo runs edge-to-edge (R2 §2: 1:1 to the card edges) — the old
+     --mds-size-entity-image-edge never existed (the real entity-image-edge
+     token is a color), and its invalid padding computed to 0 which is the
+     designed look, so it is gone entirely. */
+}
+
+/* Owner decision (REPORT-B fix round 2, amending §5.1): the no-photo
+   well carries the camera glyph in text-secondary instead of the
+   supplier's letter — the letter read as an empty box; the supplier
+   keeps its own mark in the line below. */
+.mds-listing-card-figure-empty {
+  color: var(--mds-color-text-secondary);
+}
+
+/* MARKET 2.1.1: the square photo (the concept §9 grid) — the ratio is
+   reserved before load (ق1), the corner rides radius.md. */
+.mds-listing-card-figure--square {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--mds-radius-md);
+}
+
+/* MARKET: the failed/absent photo — the well with the category icon
+   32 in text-secondary (concept §8.6: no empty space). */
+.mds-listing-card-figure-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--mds-color-text-secondary);
+}
+
+/* The category icon's own 32 (decision 55's size.category-icon — the
+   card forces it, the app's icon arrives at its default; same forcing
+   as the K6 mark). */
+.mds-listing-card-figure-fallback svg {
+  width: var(--mds-size-category-icon);
+  height: var(--mds-size-category-icon);
+}
+
+/* A small image centers on the well (not cropped to fill). */
+.mds-listing-card-photo--small {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+}
+
+/* The content column: 4 horizontal padding inside the card's 8.
+   75هـ.2: the rows ride layout.row-line-gap (4) and the first row
+   starts layout.card-media-padding (12) under the photo. */
+.mds-listing-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  padding-inline: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-card-media-padding);
+  flex: 1;
+}
+
+/* R2 §2 (بطاقة إعلان السوق — يحل محل 75هـ.2): الجذر بلا حشوة حول
+   الصورة (يُلغى layout.card-media-padding في هذا الاستعمال) — الصورة
+   1:1 حتى الحواف وزاويتاها العلويتان من البطاقة نفسها (overflow:
+   hidden)، والبطاقة الصغيرة (شاهدتها مؤخراً) مثلها. */
+/* The market root establishes the container the horizontal decision
+   reads: the CARD's width, never the font ratio (2.1.1). A container
+   query can never style the container ITSELF — the flip's axis switch
+   rides the inner stack below. */
+.mds-listing-card--market {
+  container-type: inline-size;
+  padding: 0;
+  border-radius: var(--mds-radius-lg);
+  overflow: hidden;
+}
+
+/* R2 §2: الصورة مربعة دائماً في نمط السوق (كانت 4:3)، بلا إطار داخلي
+   ولا حشوة entity-image-edge — تملأ عرض البطاقة من الحافة للحافة. */
+.mds-listing-card--market .mds-listing-card-figure {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* R2 §2 (كتلة النص): حشوة space.12 من الجوانب، وspace.8 فوق،
+   وspace.12 تحت — وبلا card-media-padding (الصورة تلاصق الجذر)،
+   وارتفاعها الأدنى size.listing-card-text-min (6em) حتى تتساوى
+   البطاقات في الصف حين يكون العنوان سطراً واحداً. */
+.mds-listing-card--market .mds-listing-card-body {
+  padding: var(--mds-space-8) var(--mds-space-12) var(--mds-space-12);
+  margin-block-start: 0;
+  min-block-size: var(--mds-size-listing-card-text-min);
+}
+
+/* R2 §2 (العنوان): type.label (14/500) بلون text-primary، سطران حداً
+   ثم «…»، مع حجز السطرين دائماً — والسطر الثالث يُرخى عند ضيق
+   البطاقة نسبة لخطها (خط 200%) في استعلام الحاوية أدناه. */
+.mds-listing-card--market .mds-listing-card-title {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  /* R2 §2 «سطران حداً ثم …»: الكلامب الفعلي بالمثلث القديم
+     (-webkit-box) لأن القياسي line-clamp غير معرَّف في محركي هذا
+     الجهاز (قياس مباشر: getPropertyValue('line-clamp')='' والارتفاع
+     بلا قص — البند 104/4 كتب القياسي يوم كانت نسخ المتصفح تعرفه)؛
+     يبقى القياسي بجانبه للمحركات القادمة. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-block-size: calc(2 * var(--mds-type-label-line));
+  overflow-wrap: anywhere;
+}
+
+.mds-listing-card-title {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+  /* ق2 (C2.1: سطران ثم «…»). المثلث القديم (-webkit-box مع
+     -webkit-box-orient و-webkit-line-clamp) هو الكلامب الفعلي:
+     القياسي line-clamp الذي اعتمده البند 104/4 غير معرَّف في محركي
+     هذا الجهاز (قياس مباشر: '' وwebkitLineClamp=none والعنوان بلا
+     قص) فبقي العنوان يفيض أسطره — أُعيد المثلث ويبقى القياسي بجانبه
+     للمحركات التي تعرفه. تحفظ 104/4 القديم (الكسر عند nbsp في ويبكِت)
+     لا يطالع هنا: نصوص عناوين السوق الحالية بلا لحم nbsp، والمسبار
+     يقيس القص نفسه محركين بخطي 100/200. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  /* ق2: the 2-line box reserves BOTH lines even for one-word titles. */
+  min-block-size: calc(2 * var(--mds-type-body-strong-line));
+  overflow-wrap: anywhere;
+}
+
+/* The amount-row price: number + unit on one baseline (23.5). */
+.mds-listing-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-number-lg-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.mds-listing-card-unit {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* The supplier line: mark 32 → 8 → name caption one line. */
+.mds-listing-card-supplier {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-width: 0;
+}
+
+.mds-listing-card-supplier-name {
+  color: var(--mds-color-text-secondary);
+}
+
+/* ============================================================
+ * MARKET 2.1.1 (A9) — the market form: a div role=link root, the
+ * three overlays over the photo, the structured price line, the
+ * caption rows, the mini card, the horizontal flip, and the
+ * unavailable/preview states.
+ * ========================================================== */
+
+/* The stack: the card's single inner box — column by default (figure
+   above body), and the flip turns IT into the row. It fills the card
+   so the grid's equal heights hold. R2 §2 صفر الجذر حشوة (صورة حتى
+   الحواف) — والانقلاب (قوائم خارج الشبكة وحدها) يستعيد غلافه الثماني
+   على المكدس نفسه فلا تلاصق الصورة حافة القائمة. */
+.mds-listing-card-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.mds-listing-card--flip .mds-listing-card-stack {
+  padding: var(--mds-space-8);
+}
+
+/* The pressed paint of the link form (ح01: press-scale surface +
+   surface-pressed) — usePress's class and the native :active. */
+.mds-listing-card--market:active,
+.mds-listing-card--market.mds-listing-card--pressed {
+  transform: scale(var(--mds-motion-press-scale-surface));
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Focus ring (2.1.1 states table): ring.width in role.focus-ring
+   with the focus-ring offset, radius.lg. */
+.mds-listing-card--market:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+  border-radius: var(--mds-radius-lg);
+}
+
+/* Preview: no press, no save, no focus — an inert specimen. */
+.mds-listing-card--preview {
+  cursor: default;
+}
+
+.mds-listing-card--preview:active,
+.mds-listing-card--preview.mds-listing-card--pressed {
+  transform: none;
+  background-color: var(--mds-color-surface);
+}
+
+/* R2 §2 (غير متاح): الصورة بتشبع 0 وشفافية 60% — والبطاقة تبقى
+   قابلة للفتح («وتبقى البطاقة قابلة للفتح») فيبقى ضغطها ورسمته
+   كما هو؛ الشارة والسعر المستبدل يحملان الحالة. */
+.mds-listing-card--unavailable .mds-listing-card-figure {
+  filter: grayscale(1);
+  opacity: .6;
+}
+
+/* --- The save button (R2 §2: دائرة 32 بخلفية surface بشفافية 90%
+   وأيقونته brand-text) — overlay-inset 4, top END corner; its 48
+   touch zone is centered on it and extends into the photo. The press
+   scales THE CIRCLE alone (motion.press-scale.button) and the icon
+   swaps by opacity on the quick step (A8: motion.duration.xs). */
+.mds-listing-card-save {
+  position: absolute;
+  inset-block-start: var(--mds-layout-overlay-inset);
+  inset-inline-end: var(--mds-layout-overlay-inset);
+  /* the 48 touch zone centered on the 32 circle: (48-32)/2 = 8 each
+     side → the button's box is 48 with the circle drawn centered. */
+  width: var(--mds-size-touch-min);
+  height: var(--mds-size-touch-min);
+  margin-inline-start: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2 - var(--mds-size-touch-min));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  padding: 0;
+  /* R2 §2: الأيقونة (BookmarkSimple 20 — Fill حين يُحفظ) بلون
+     brand-text على دائرة السطح الشفافة، لا الأبيض فوق الداكن. */
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+}
+
+/* the visible 32 circle itself — the press scale rides IT alone. */
+.mds-listing-card-save::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2);
+  border-radius: 50%;
+  /* R2 §2: خلفية surface بشفافية 90%. */
+  background-color: color-mix(in srgb, var(--mds-color-surface) 90%, transparent);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-listing-card-save:active::before {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+/* ds-states (23.2): the pressed and disabled elements themselves must
+   answer — the ::before circle alone painted them while the 48 touch
+   box sat silent. The box now paints both channels (the IconButton and
+   #70 precedent: the zone owns the press paint); the circle keeps its
+   own scale on :active. */
+.mds-listing-card-save:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-listing-card-save:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-listing-card-save:disabled::before {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-listing-card-save:disabled:active::before {
+  transform: none;
+}
+
+/* The two stacked icons: the Fill alone carries the state — the swap
+   rides opacity on the quick step (2.1.1 states table). */
+.mds-listing-card-save-icons {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mds-listing-card-save-icon-regular,
+.mds-listing-card-save-icon-filled {
+  display: inline-flex;
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-listing-card-save-icon-filled {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.mds-listing-card-save--saved .mds-listing-card-save-icon-regular {
+  opacity: 0;
+}
+
+.mds-listing-card-save--saved .mds-listing-card-save-icon-filled {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-listing-card-save::before {
+    transition: none;
+  }
+
+  .mds-listing-card-save-icon-regular,
+  .mds-listing-card-save-icon-filled {
+    transition: none;
+  }
+}
+
+/* --- R2 §2: موثّق — أيقونة SealCheck 16 Fill بلون brand-text على
+   الصورة في الزاوية العليا من جهة البداية، داخل دائرة 24
+   (size.badge) بخلفية surface. انتقل من سطر الميتا (75هـ.2) إلى
+   الصورة — والكلمة تُقرأ للقارئ وحدها (listing.verifiedWord). */
+.mds-listing-card-verified {
+  position: absolute;
+  inset-block-start: var(--mds-layout-overlay-inset);
+  inset-inline-start: var(--mds-layout-overlay-inset);
+  inline-size: var(--mds-size-badge);
+  block-size: var(--mds-size-badge);
+  border-radius: 50%;
+  background-color: var(--mds-color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-brand-text);
+}
+
+/* --- The status tag over the photo: bottom START corner at the same
+   inset, the neutral StatusBadge with the SHORT label; its widest run
+   is the photo minus 8 and it never clips. */
+.mds-listing-card-tag {
+  position: absolute;
+  inset-block-end: var(--mds-layout-overlay-inset);
+  inset-inline-start: var(--mds-layout-overlay-inset);
+  display: inline-flex;
+  max-inline-size: calc(100% - var(--mds-space-8));
+}
+
+/* The tag's twin in the text column — hidden while the card is
+   vertical; the horizontal flip shows THIS one (96 does not fit the
+   tag over the photo) and hides the one over the photo. */
+.mds-listing-card-tag-inline {
+  display: none;
+}
+
+/* --- The structured price line (the concept §9's most prominent
+   row): every part keeps to itself — the unit drops to its own line
+   ALONE, the amount is never clipped (ق3). */
+.mds-listing-card-price--market {
+  flex-wrap: wrap;
+  row-gap: 0;
+  align-items: baseline;
+}
+
+.mds-listing-card-price-prefix,
+.mds-listing-card-price-unit,
+.mds-listing-card-price--market .mds-money {
+  white-space: nowrap;
+}
+
+/* The on-request price replaces the whole line (label-strong). */
+.mds-listing-card-price-onrequest {
+  color: var(--mds-color-text-primary);
+}
+
+/* R2 §2 («عند التواصل» و«غير متاح» بلف واحد): كلمة بلا خط السعر
+   العريض — type.label بلون text-secondary، فالسطر يبقى في مكانه
+   ويُفهم فوراً أنه ليس رقماً (لا «—»). */
+.mds-listing-card-price--unavailable {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+}
+
+/* R2 §2 (ظهور الصورة بعد تحميلها): شفافية بمدة motion.duration.sm
+   فوق البئر/الهيكل — البئر طبقة الأساس دائماً والصورة فوقها. */
+.mds-listing-card-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-listing-card-photo--loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-listing-card-photo {
+    transition: none;
+  }
+}
+
+/* --- R2 §2 — سطر الميتا الواحد: «{المدينة} · {منذ}» وحده بلون
+   text-secondary، سطر واحد «…» عند الطول، والفاصل ملتصق
+   بفراغين غير قابلين للكسر (C2.4). اسم المورد غاب عن البطاقة
+   (في M-09) و«موثّق» أيقونة فوق الصورة. */
+.mds-listing-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.mds-listing-card-meta-part {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mds-listing-card-meta-part:first-child {
+  text-overflow: clip;
+}
+
+/* The stale hint: ToneWaiting 14, 4, then the caption. */
+.mds-listing-card-stale {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mds-listing-card-stale-icon {
+  flex-shrink: 0;
+}
+
+/* The notice badge under the price. */
+.mds-listing-card-notice {
+  display: inline-flex;
+}
+
+/* The «أزل» action of the unavailable card (its only pressable):
+   Button text sm carries its own touch floor and states. */
+.mds-listing-card-remove {
+  align-self: flex-start;
+  margin-inline-start: calc(-1 * var(--mds-space-8));
+}
+
+/* «شاهدتها مؤخراً» (MICRO-R7، النقطة 11): البطاقة نفسها أصغر، بلا سطر المكان. */
+.mds-listing-card--mini {
+  flex: none;
+  inline-size: var(--mds-size-listing-mini-width);
+}
+
+/* أقل من دينار: المبلغ كله بلون واحد. */
+.mds-listing-card-price--under-one .mds-money .mds-money-fraction { color: inherit; }
+
+/* الصف يصل إلى حافة الشاشة، ويمر بالإصبع. position: حتى لا يوسّع النص
+   المخفي للقارئ عرض الصفحة. */
+.mds-card-strip {
+  position: relative;
+  display: flex;
+  gap: var(--mds-layout-tile-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-card-strip::-webkit-scrollbar { display: none; }
+
+/* Market loading (R2 §2 التحميل): المربع 1:1 ينبض بلون الهيكل ثم
+   ثلاثة مستطيلات بعرض 50% و90% و60%. */
+.mds-listing-card-figure-filler {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.mds-listing-card-skeleton-1 {
+  inline-size: 50%;
+}
+
+.mds-listing-card-skeleton-2 {
+  inline-size: 90%;
+}
+
+.mds-listing-card-skeleton-3 {
+  inline-size: 60%;
+}
+
+/* --- The horizontal flip (2.1.1, large font) — LIST-ONLY after the
+   owner's Decision 72أ (17/12/2026): بطاقة الشبكة تبقى عمودية بعرض
+   المحتوى عند أي خط — the decision replaces «البطاقة الأفقية عند
+   الخط الكبير» FOR THE GRID (the old spec text stays the pattern of
+   lists OUTSIDE the grid: DriverCard-style rows and any card rendered
+   at content width in a list). The flip is OPT-IN: the `flip`† option
+   sets the mds-listing-card--flip class — no class, no flip anywhere
+   (the sim's market grid never passes it; check 13.47 guards that).
+   The measured geometry below is unchanged (#137's threshold): a
+   container query on the CARD's width — the text column (card − the
+   8+8 shell − the 4+4 body padding) drops under size.listing-card-text-min (6em of body).
+   The condition is a PURE LITERAL (no var(), measured on Chromium AND
+   WebKit): an em routed through a custom property — even a registered
+   one — freezes at its declaring element's font and the query never
+   re-evaluates, while the literal tracks the query container's own
+   font (the host's scale). The 4px is space-4 spelled out (the
+   allowlisted raw value of this file, with the evidence above).
+   MEASURED BOX (#137, مراجعة الهاتف): a container query evaluates the
+   container's CONTENT box (border − the 8+8 shell), while the spec's
+   «عرض النص» is the border-box arithmetic: text = border − 16 − 8,
+   so «text < 6em» ⇔ «border < 6em + 24» ⇔ «content < 6em + 8». The
+   old literal 6em + 24 measured the CONTENT box — 16px too eager:
+   360 at 130% (content 142 < 148.8) flipped and starved the text
+   column to 34px while the spec's own numbers (134 ≥ 124.8) say it
+   must NOT flip — the money (ق3: never clipped) then escaped the
+   document edge (page hscroll 90px). With 6em + 8 on the content box:
+   360 at 150% and 320 at 125% flip (ق5) while 100%–130% never does.
+   The mini card never flips. */
+@container (max-width: calc(6em + 2 * 4px)) {
+  /* R2 §2 (خط 200%): البطاقة تبقى عمودية في عمودين (القرار 72) —
+     والعنوان يُرخى إلى 3 أسطر حين يضيق نصيب السطر من العرض نسبة إلى
+     الخط (عملياً خط 200% على 360/320) قبل «…». */
+  .mds-listing-card--market .mds-listing-card-title {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-stack {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* The photo: square at size.photo-tile (96), radius.inset. */
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-figure--square {
+    flex: 0 0 auto;
+    inline-size: var(--mds-size-photo-tile);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--mds-radius-md); /* radius.inset — same 12 — retired by A11/sh8 */
+  }
+
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-body {
+    margin-block-start: 0;
+    margin-inline-start: var(--mds-space-12);
+    min-width: 0;
+    flex: 1;
+  }
+
+  /* 96 does not fit the tag over the photo — the twin in the text
+     column becomes its FIRST row. */
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-tag {
+    display: none;
+  }
+
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-tag-inline {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+}
+
+/*
+ * DriverCard.css — شكل نموذج 13-market ‏S07 (دليل السائقين — انتقل إلى
+ * الثالث 27/12؛ قبله DELIVERY 3.1 §2.1.1 أ9). Token references only.
+ */
+
+.mds-driver-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mds-driver-card--preview {
+  cursor: default;
+}
+
+/* The 4:5 photo: the space is reserved by the RATIO (aspect-ratio),
+   so the box is laid out before the image arrives. */
+.mds-driver-card-photo {
+  position: relative;
+  /* نموذج .im: مربعة (aspect-ratio 1). */
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background-color: var(--mds-color-skeleton);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-start-start-radius: var(--mds-radius-lg);
+  border-start-end-radius: var(--mds-radius-lg);
+}
+
+.mds-driver-card-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The letter fallback (2.1.6) rides the photo's center. */
+.mds-driver-card-photo-initial {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The favorite overlay button: the 32 WHITE circle (نموذج .sv) at inset 8;
+   its 48 TOUCH zone is centered on it and extends into the photo. */
+.mds-driver-card-favorite {
+  position: absolute;
+  inset-block-start: var(--mds-space-8);
+  inset-inline-end: var(--mds-space-8);
+  /* the 48 touch zone centered on the 32 circle: (48-32)/2 = 8 each side
+     → the button's box is 48 with the circle drawn centered. */
+  width: var(--mds-size-touch-min);
+  height: var(--mds-size-touch-min);
+  margin-inline-start: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2 - var(--mds-size-touch-min));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  /* نموذج .sv: القلب بلون المرساة النصي على الدائرة البيضاء. */
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+}
+
+/* Pressed (23.2): the filled circle — background swap only, no scale;
+   on-dark circle keeps its own pair. */
+.mds-driver-card-favorite:active,
+.mds-driver-card-favorite[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-driver-card-favorite:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Disabled (23.2): dims to disabled-fg, empty background. */
+.mds-driver-card-favorite:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+/* the visible 32 circle itself */
+.mds-driver-card-favorite::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2);
+  border-radius: 50%;
+  /* نموذج .sv: دائرة بيضاء (لا داكنة). */
+  background-color: var(--mds-color-surface);
+}
+
+.mds-driver-card-favorite svg {
+  position: relative;
+}
+
+/* isSelf: «أنت» in the overlay's place, the same inset. */
+.mds-driver-card-self {
+  position: absolute;
+  inset-block-start: var(--mds-space-8);
+  inset-inline-end: var(--mds-space-8);
+}
+
+/* The content: card-media-padding 12 on the three sides (the photo side 0). */
+.mds-driver-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  /* نموذج .tx: 8px 12px 12px — 8 فوق و12 في الجوانب والأسفل. */
+  padding: var(--mds-space-8) var(--mds-layout-card-media-padding) var(--mds-layout-card-media-padding);
+  min-width: 0;
+}
+
+/* نموذج .tx b: label 14/20/500 وسطران قبل القص — الكلامب من
+   mds-clamp-2 المشترك (base.css) على العقدة نفسها في tsx. */
+.mds-driver-card-name {
+  color: var(--mds-color-text-primary);
+  /* نموذج .tx b: وزن 500 — رباعية label في المكتبة تحمل العائلة
+     والمقاس والارتفاع وحدها، فالوزن هنا صريحاً. */
+  font-weight: var(--mds-type-label-weight);
+}
+
+/* The reputation line: height 20, the icon + value + count. */
+.mds-driver-card-reputation {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-badge-icon-gap);
+  min-height: var(--mds-size-reputation-line);
+}
+
+.mds-driver-card-reputation > svg {
+  color: var(--mds-color-text-primary);
+}
+
+/* نموذج .tx>small: «4.8 (23)» سطراً واحداً كله بلون ثانوي — النجمة
+   وحدها text-primary (svg أعلاه). */
+.mds-driver-card-rating {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-driver-card-meta {
+  color: var(--mds-color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The fixed-route hint: badge + the time caption. */
+.mds-driver-card-route-hint {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.mds-driver-card-route-time {
+  color: var(--mds-color-text-secondary);
+}
+
+/*
+ * FilterChips.css — BRIEF 9.1 + 23.2 + 23.16 + owner amendment to 23.1(4).
+ * Every value is a token reference; no raw hex/px/ms in this file
+ * (ds-raw-values).
+ */
+
+/* The scroll row: 48-high touch zone, horizontal scroll, no arrows, no edge
+   fades (gradients banned), hidden scrollbar; end padding 16 (23.16). */
+.mds-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mds-size-touch-min);
+  /* 79(…) / القسم 3 + ف20 (MICRO-POLISH-R2-1.0): سطر واحد يتحرك
+     أفقياً — «بلا لفّ على سطرين. الأحجام المختلفة طبيعية في شريط
+     واحد». التفاف القرار 65/#84 لصفوف الفلاتر ملغى هنا؛ صف
+     الاختصارات (75و) كان أول المستثنين واليوم الصف كله بالاستثناء
+     نفسه: حافة ظاهرة ≥ scroll-peek-min (ضمان المكوّن نفسه، أسفل)
+     وشريط تمرير مخفي (ف1). الخلايا layout="cells" تظل كما هي
+     (ملحق ب: أربع خلايا بلا تمرير). */
+  flex-wrap: nowrap;
+  /* أ17 (#24): the row's own block padding would stack on the chip's
+     touch box and grow the row past 48 — it stays 0. */
+  padding-block: 0;
+  padding-inline: 0;
+  overflow-x: auto;
+  /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
+     below hides the bar there; documented deviation like TextField's
+     ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* The last chip keeps the 16 end padding (23.16: الحشوة في نهاية القائمة
+   16) via the row's inline end padding below; the start side is flush with
+   the content it belongs to. */
+.mds-filter-chips > .mds-filter-chip:last-child {
+  margin-inline-end: var(--mds-layout-chip-padding);
+}
+
+/* DECISION 75(و) — the quick-LINKS strip (layout="links"): the same
+   chips in ONE row that scrolls horizontally, the first owner-granted
+   scoped exception to decision 65's wrap (for the STATELESS shortcut
+   row alone: a hidden filter is a result the user can't see; a hidden
+   shortcut is just a shortcut). 79(…) / القسم 3 + ف20 widened the
+   ONE-LINE rule to the filter strip itself, so the base now carries
+   it; the class stays as the hosts' own hook and for the ≤-6 guard
+   (throw) — it changes nothing by itself anymore. NO snap (L9: chips
+   never snap), the next edge peeks ≥ layout.scroll-peek-min whenever
+   the row overflows — the component GUARANTEES it (below) on both
+   layouts now. */
+.mds-filter-chips--links {
+  /* 79(…)/ف20: القاعدة الأساسية تحمل عقد السطر الواحد كاملاً — هذا
+     الصنف يبقى علامة DOM للمضيفين وحارس الستة (throw في المكوّن) ولا
+     يضيف شيئاً بنفسه. */
+}
+
+/* The peek-LEAD pad (75و): when the strip nudges its initial scroll to
+   guarantee the ≥24 peek, the FIRST chip absorbs the nudge in its own
+   start padding — a calc of tokens (chip-padding + scroll-peek-min +
+   chip-gap = 48 of capacity vs the 28 the math ever needs), never a
+   raw value — so its label never clips: the pill rides wider, the
+   nudge cuts only the pad, and the visible padding stays ≥ the
+   chip's own 16. */
+.mds-filter-chips--links > .mds-filter-chip--peek-lead {
+  padding-inline-start: calc(var(--mds-space-12) + var(--mds-layout-scroll-peek-min) + var(--mds-layout-chip-gap));
+}
+
+/* The chip (9.1): full radius, 16 inline padding, label typography;
+   capped at 200 wide (23.20).
+   أ17 (DIAGNOSIS-PHONE #24 — the owner's ruling: judge by the ACTUAL
+   touch region): the old «40 visual inside the 48 touch row» was the
+   ROW's 48, not the chip's — the diagnosis's live measurement caught
+   the chip's own region at 40. Now the chip's BOX is the touch region
+   (size.touch-min, the AskButton precedent the owner ratified: «the
+   component that grows its touch region to 48 succeeds») and the
+   DRAWN 40 pill rides an ::after inset inside that box — the drawn size
+   never changes. The padding trick (a plain hit-pseudo) does not
+   survive the row: the row is the 23.16 horizontal scroller, and its
+   overflow clip ate the out-of-flow hit box.
+   The closure round's measured repairs to #24's own restructure (the
+   drawn pill had grown to the clipped 48 and the radius had dropped
+   from the box): the box keeps its full radius — the focus ring
+   follows the chip's full radius (23.2) — and the ::after inset reads
+   the drawn 40 back inside (see the after rule). */
+.mds-filter-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  max-width: var(--mds-size-chip-max-width);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  /* 79(…) / القسم 3: الحشوة الجانبية space.12 (كانت 16 من 9.1) —
+     وspace.8 من جهة الأيقونة عبر الـgap نفسه؛ الرمز المشترك
+     layout.chip-padding يبقى 16 لمستخدميه الآخرين (AmountField
+     وLinkedObjects وVoiceInput). */
+  padding-inline: var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: transparent;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The drawn pill: size.chip 40 — the visual exactly as before, on an
+   ::after inset INSIDE the touch box (the closure round: the negative
+   inset had pushed the pill out to 56 — clipped by the row's scroller
+   to the full 48, so the pills rendered 48-high with no breathing;
+   inset by the same padding the box carries, the pill draws 40 centered,
+   pixel-verified). The state rules below repaint THIS box, never the
+   chip's own (now transparent) box. */
+.mds-filter-chip::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* The selected chip (A14, Decision 49 / Y7): the anchor FILL with
+   on-anchor text and the ✓ 16 — «مختار» = brand-anchor background
+   everywhere in the library (SlotPicker, WeekStrip, MonthGrid — and
+   now the chips), pressed with brand-anchor-pressed, NO border on
+   the selected pill («بلا حد»). Two channels at least (Y7): the fill
+   change AND the ✓ glyph. */
+.mds-filter-chip--selected {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-chip--selected::after {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+}
+
+.mds-filter-chip-check {
+  color: var(--mds-color-on-anchor);
+}
+
+/* The label and the ✓ paint ABOVE the drawn pill (the repair round):
+   the ::after is a positioned layer painted AFTER the in-flow content
+   (tree order — the pseudo is the element's last child), so the static
+   label sat under the pill's surface fill and every chip rendered an
+   EMPTY pill in the lab and the simulation. IconButton's tile pattern
+   (position: relative on a later sibling winning by tree order) cannot
+   apply here — the ::after is later than every real child — so the
+   content takes an explicit z-index above the z-auto pill. The press
+   states below repaint the SAME box, never the label's layer. */
+.mds-filter-chip-check,
+.mds-filter-chip-label {
+  position: relative;
+  /* 28/F12 (check 28, after 427a3c84's ContextBar precedent): the raw 1
+     rode no token. The drawn pill is a ::after — a LATER sibling in
+     paint order — so a content (0) rung would let the fill draw OVER
+     the label; the sticky rung keeps the content on top exactly as
+     raw 1 did, by name. */
+  z-index: var(--mds-layer-sticky);
+}
+
+/* The label truncates inside the 200 cap (23.20). */
+.mds-filter-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ف12 (79/…) — the select chip's caret: on-anchor on the selected
+   chip, rotating 180° while the host's list is open (§3 motion:
+   motion.duration.xs), and reduced motion drops the spin alone (the
+   chip itself keeps its instant states). */
+.mds-filter-chip-caret {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-caret {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-chip--open .mds-filter-chip-caret {
+  transform: rotate(180deg);
+}
+
+/* The counter chip's filters icon 16 (§3: «الفلاتر» مع أيقونة) —
+   on-anchor with the selected shape, text-secondary when clean. */
+.mds-filter-chip-counter-icon {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-counter-icon {
+  color: var(--mds-color-on-anchor);
+}
+
+/* Pressed: surface-pressed background — no scale, no ripple (23.2). Both
+   the hook state (data-pressed, with the 8px move cancel) and the native
+   :active drive the same styles.
+   The closure round's repair (measured by ds-states on both engines):
+   #24's restructure had moved EVERY press paint onto the ::after, so the
+   chip's OWN box never changed a computed style while held — a silent
+   element is 23.2's violation even when the drawn pill dims underneath.
+   The box now paints the press itself (the owner-ratified AskButton
+   pattern for exactly this 48-box-with-a-40-visual anatomy): the touch
+   zone fills with the state's pressed color, the drawn pill rides on
+   top with the same value. */
+.mds-filter-chip:active,
+.mds-filter-chip[data-pressed],
+.mds-filter-chip--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-chip--selected:active,
+.mds-filter-chip--selected[data-pressed],
+.mds-filter-chip--pressed.mds-filter-chip--selected {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-filter-chip:active::after,
+.mds-filter-chip[data-pressed]::after,
+.mds-filter-chip--pressed::after {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-chip--selected:active::after,
+.mds-filter-chip--selected[data-pressed]::after,
+.mds-filter-chip--pressed.mds-filter-chip--selected::after {
+  border-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* Hover only on fine pointers, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-filter-chip:not(:disabled):hover::after {
+    background-color: var(--mds-color-surface-pressed);
+  }
+
+  .mds-filter-chip--selected:not(:disabled):hover::after {
+    border-color: var(--mds-color-brand-selected-pressed);
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+}
+
+/* Focus ring: 2px brand-text, offset 2, keyboard only (23.2); the ring
+   follows the chip's full radius. */
+.mds-filter-chip:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled: text dims, the fill keeps the selected tint at rest (23.2,
+   23.24(15)). */
+.mds-filter-chip:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-filter-chip--selected:disabled::after {
+  border-color: var(--mds-color-disabled-bg);
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-chip--selected:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-filter-chip--selected:disabled .mds-filter-chip-check {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* Reduced motion: the xs background/border fade stops (23.14). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-chip::after {
+    transition: none;
+  }
+}
+
+/* ==================================================================
+   layout="cells"† + menu† — DESIGN-STANDARD-4.0 ADDENDUM-B (owner
+   decisions 2026-12-13: ب1/ب5/ب6). Every value is a token reference.
+   ================================================================== */
+
+/* The cells row (1أ): four content-width cells in ONE row, gap 8, no
+   horizontal scroll. The row is 56-high cells (size.filter-cell). It
+   carries the inline-size container for K1.2's narrow case below. */
+.mds-filter-cells {
+  display: flex;
+  align-items: stretch;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  width: 100%;
+  /* K1.2's narrow case rides the inline-size container at the end of
+     the cell section. */
+  container-type: inline-size;
+  /* أ24 (#63, my share): no raw z-index anywhere in this file — the
+     dropdown rides the layer token. */
+  overflow: visible;
+}
+
+/* 200% text scale: when a cell can no longer hold its name, two
+   columns in two rows (1أ — ListingCard's container check pattern).
+   The attr rides on ANY ancestor — the app plants data-text-scale on
+   its root with its font-scale key (OrderRow's 2ج3 contract: «يعرفها
+   المكوّن من أي سلف») — or on the row itself. */
+[data-text-scale='200'] .mds-filter-cells,
+.mds-filter-cells[data-text-scale='200'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-chip-gap);
+}
+
+/* The cell (1أ): a white card with its hairline border and radius-md —
+   13-market S05/S07–S10 (.cl button: #fff, 1px surface-edge, r12). 56
+   high (size.filter-cell), 8 inline padding
+   (layout.filter-cell-padding); two lines — name + caret over value.
+   Press paints the state colors of the whole cell (23.2). */
+.mds-filter-cell {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  /* 13-market .cl button: padding 7px 8px 0 — the block flow 18+20
+     rides centered in the asymmetric padding box (name lands y≈12.5).
+     space-8 top + 0 bottom + gap 0 reproduces the same stack with the
+     library's caption type (13/20): name y≈12.0/value y≈32.0 — both
+     within the 2px tolerance of the model's 12.5/30.5. */
+  justify-content: center;
+  gap: 0;
+  box-sizing: border-box;
+  min-height: var(--mds-size-filter-cell);
+  padding-block: var(--mds-space-8) 0;
+  padding-inline: var(--mds-layout-filter-cell-padding);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* Line 1: the filter name in caption + the caret at the end. The caret
+   hides when the cell's inner width drops below 56 (K1.2's hide
+   pattern — the 320 case): the name line min-width carries 56 and the
+   caret rides the same container query the name fits within. */
+.mds-filter-cell-name {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  min-width: 0;
+}
+
+.mds-filter-cell-name-text {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: start;
+}
+
+.mds-filter-cell-caret {
+  flex: 0 0 auto;
+  color: inherit;
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-filter-cell--open .mds-filter-cell-caret {
+  transform: rotate(180deg);
+}
+
+/* Line 2: the value in label-strong, or «الكل» when empty (1أ). One
+   line then «…» (Y7). */
+.mds-filter-cell-value {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+
+/* The chosen cell (S07 .on): brand-anchor fill with its border, BOTH
+   lines on-anchor — the name in on-anchor-secondary (#A8C4C9) and the
+   value on-anchor (#fff), exactly the model's two shades. NO «✕» —
+   clearing rides the menu's first option «أي…» (1ج). The fill AND the
+   value-line change are the two channels (Y7). */
+.mds-filter-cell--selected {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-cell--selected .mds-filter-cell-name-text {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-filter-cell--selected .mds-filter-cell-value {
+  color: var(--mds-color-on-anchor);
+}
+
+/* The OPEN cell (S08 .op): the 2px brand-text border rides the card's
+   hairline, and the inline padding gives back the border's pixel so the
+   text holds its place (the model: padding 8→7 when .op). */
+.mds-filter-cell--open {
+  border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
+  padding-inline: calc(var(--mds-layout-filter-cell-padding) - 1px);
+}
+
+/* K1.2's narrow case — the model's ≤339 media (13-market styles.css):
+   when the row itself narrows to the 339-viewport width (339−32 = 307)
+   the cells squeeze their inline padding to 6 and the value line drops
+   to the caption size (13). The CARET STAYS (the model's own svg carries
+   an inline `display: block` that beats its media query — measured at
+   320: svg 12x12 visible, small 52 wide). ListingCard's container check
+   pattern — the component never knows the viewport. The block rides
+   AFTER the --open rule: same specificity, the later file order wins.
+   The narrow open padding (5) keeps the flex basis equal to the closed
+   cell (6+1 borders = 5+2) — the model's .op 6px→5px same arithmetic. */
+@container (max-width: 307px) {
+  .mds-filter-cell {
+    padding-inline: 6px;
+  }
+
+  .mds-filter-cell--open {
+    padding-inline: calc(6px - 1px);
+  }
+
+  .mds-filter-cell-value {
+    font-size: var(--mds-type-caption-size);
+  }
+}
+
+/* Pressed (23.2): the hook state + native :active paint the cell box. */
+.mds-filter-cell:active,
+.mds-filter-cell[data-pressed],
+.mds-filter-cell--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-cell--selected:active,
+.mds-filter-cell--selected[data-pressed],
+.mds-filter-cell--pressed.mds-filter-cell--selected {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* Focus ring: 2px brand-text, offset 2, keyboard only (23.2). */
+.mds-filter-cell:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.2, 23.24(15)): the native pseudo paints the dim — the
+   23.2 native channel the ds-states gate flips el.disabled to read. */
+.mds-filter-cell:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-filter-cell:disabled .mds-filter-cell-value,
+.mds-filter-cell:disabled .mds-filter-cell-name-text {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* Hover only on fine pointers, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-filter-cell:not(:disabled):hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+
+  .mds-filter-cell--selected:not(:disabled):hover {
+    background-color: var(--mds-color-brand-anchor-pressed);
+  }
+}
+
+/* Reduced motion: the press fade stops (23.14); the dropdown's
+   open/close motion below drops its scale too. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-cell,
+  .mds-filter-cell-caret {
+    transition: none;
+  }
+}
+
+/* The dropdown (1ج): fixed, below the cell +8 (chip-gap), aligned to
+   the cell's start; surface fill, hairline surface-edge border,
+   elevation.float, radius.md, layer.sheet (#63: the layer token, no
+   raw z-index). */
+/* The outside-press catcher (1ج، البند 87): transparent, screen-wide,
+   BEHIND the menu box — a press anywhere outside the menu lands HERE,
+   closes the menu, and never reaches the page under it. */
+.mds-filter-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet);
+  background: transparent;
+  /* the layer is invisible chrome, not content */
+  touch-action: none;
+}
+
+.mds-filter-menu {
+  position: fixed;
+  z-index: var(--mds-layer-sheet);
+  box-sizing: border-box;
+  min-width: var(--mds-size-menu-min-width);
+  max-width: calc(100vw - 2 * var(--mds-layout-screen-margin-phone));
+  padding: var(--mds-space-2) 0;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  box-shadow: var(--mds-elevation-float);
+  cursor: default;
+  transform-origin: top right;
+  /* ABOVE the backdrop layer (both ride layer.sheet; the box wins by
+     stacking order — same layer, later sibling). */
+  animation: mds-filter-menu-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-filter-menu--above {
+  transform-origin: bottom right;
+}
+
+.mds-filter-menu--placing {
+  visibility: hidden;
+}
+
+/* The fixed-width menus (§2.2 + MICRO-CARS-1.0, decision 90): standard
+   216 (the market's filter menus) and wide 288 (the car types, on every
+   size). The width IS the token's own value — the max-width rule above
+   still guards the very edge (288 = 320 − 2×16 exactly). The options
+   render stacked (--stacked below): the name's full line over the
+   explanation. */
+.mds-filter-menu--width-standard {
+  width: var(--mds-size-menu-width);
+}
+
+.mds-filter-menu--width-wide {
+  width: var(--mds-size-menu-width-wide);
+}
+
+/* The stacked option (§2.2 «كل خيار حتى سطرين: الاسم، وتحته الشرح»):
+   the name's own line NEVER truncates — it wraps (MICRO-CARS-1.0: «في
+   القائمة سطر كامل») — and the explanation wraps under it, also never
+   truncated. The row's min-height (56) stays a FLOOR: the two-line
+   anatomy grows past it at 200%. */
+.mds-filter-menu-option--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-line {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-value {
+  flex: 1 1 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  align-self: center;
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-caption {
+  flex: 0 1 auto;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+@keyframes mds-filter-menu-in {
+  from {
+    opacity: 0;
+    /* 0.96 → 1 from the cell's corner (1ج); reduced motion below
+       keeps opacity only. */
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* The options list: rows 56 high (size.row-plain); 8 rows visible,
+   the rest scrolls inside, half the 9th row peeks (1ج). */
+.mds-filter-menu-list {
+  max-height: calc(var(--mds-quality-menu-visible-rows) * var(--mds-size-row-plain) + var(--mds-size-row-plain) / 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--mds-radius-sm);
+    /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+       iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+       rule below hides the bar there too; documented deviation like
+       FilterChips and TextField's ::selection (REPORT S4-3). */
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    scrollbar-width: none;
+}
+
+.mds-filter-menu-option {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  cursor: pointer;
+}
+
+.mds-filter-menu-option-value {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+
+.mds-filter-menu-option-caption {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+
+/* The chosen option (1ج): body-strong + selected 20 at the end — the
+   bold AND the mark are the two channels (Y7). The body-strong type
+   rides the shared class `mds-strong-line` on the value node
+   (ds/src/strong-line.css — #89-ب: صنف مشترك، لا نسخ); this file
+   keeps only the selected mark's own rules. */
+
+.mds-filter-menu-option-check {
+  flex: 0 0 auto;
+  color: var(--mds-color-brand-anchor);
+}
+
+.mds-filter-menu-option:active,
+.mds-filter-menu-option[data-pressed],
+.mds-filter-menu-option--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-menu-option[aria-disabled='true'] {
+  cursor: default;
+}
+
+.mds-filter-menu-option[aria-disabled='true'] .mds-filter-menu-option-value,
+.mds-filter-menu-option[aria-disabled='true'] .mds-filter-menu-option-caption {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-filter-menu-option:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* 200% text scale: taller than 70% of the screen → the same content
+   in a bottom sheet (1ج). The sheet rides the same fixed layer with a
+   safe-area bottom padding; NO scrim interaction of its own — the
+   same outside-press contract closes it. */
+.mds-filter-menu--sheet {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  min-width: 0;
+  max-width: none;
+  border-start-start-radius: var(--mds-radius-lg);
+  border-start-end-radius: var(--mds-radius-lg);
+  border-block-end: none;
+  border-inline: none;
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  box-shadow: var(--mds-elevation-float);
+  padding-block-end: var(--mds-safe-bottom);
+  animation: mds-filter-menu-sheet-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+  transform-origin: bottom center;
+}
+
+@keyframes mds-filter-menu-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mds-filter-menu-sheet-surface {
+  padding-block: var(--mds-space-2);
+}
+
+/* Reduced motion: opacity only (1ج) — the scale and slide stop. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-menu,
+  .mds-filter-menu--sheet {
+    animation: none;
+    transition: none;
+  }
+
+  .mds-filter-menu--sheet {
+    transform: none;
+  }
+}
+
+/* Reduced motion (79/…): the caret and counter spin/transition drop —
+   the swap is instant (the chips' own reduced-motion rules above). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-chip-caret {
+    transition: none;
+  }
+}
+.mds-filter-menu-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   layout="applied"† (M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار):
+   «ينكسر أسطراً ولا يتمرر» — the wrapping of decision 65 stays in
+   force (an applied value is a result the user must SEE; only the
+   stateless shortcut strip of 75(و) and the filter strip of ف20
+   scroll). The row's own block spacing belongs to the host.
+   ══════════════════════════════════════════════════════════════════ */
+.mds-filter-chips--applied {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  min-height: 0;
+}
+
+/* The applied chip: the pill is the chip's FULL touch box — the shipped
+   M-08 shape (measured pixel-for-pixel from the simulation's
+   hand-drawn row before the transfer: box 98 = content 72 + padding 24
+   + the 1px border the pill paints, hairline surface-edge, surface
+   fill, radius full, padding 4/12, text at the body weight). The
+   transparent border RESERVES the same room the hand-drawn border
+   consumed inside the box — the ::after pill then covers the whole
+   box, border and all, so the pill's edges and the row's gaps land on
+   the exact pixels the simulation shipped.
+   The applied chip is a summary being REMOVED, not a filter being
+   toggled, so its text rides the body weight — lighter than every
+   toggled chip, exactly as the simulation shipped it. */
+.mds-filter-chips--applied .mds-filter-chip--applied-chip {
+  border: var(--mds-border-hairline) solid transparent;
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-filter-chips--applied .mds-filter-chip--applied-chip::after {
+  inset-block: 0;
+}
+
+/*
+ * TextField.css — BRIEF 9.3 + 23.24(10). Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The root rides the shared .mds-field anatomy (base.css): the label
+   column, the label-to-field gap, the min width and the
+   fills-its-container width (kh9 — the intrinsic ~351px input used to
+   spill outside the surface and the screen in RTL). */
+
+/* The label weight and color on top of the shared .mds-type-label trio
+   (base.css) — kept ≤3 declarations so the anatomy stays shared (ds-dup). */
+.mds-text-field-label {
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* Rule 67: the optional mark rides the label row — the caption trio comes
+   from .mds-type-caption (base.css). */
+.mds-text-field-optional {
+  margin-inline-start: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-text-field-input {
+  box-sizing: border-box;
+  height: var(--mds-size-field);
+  padding-inline: var(--mds-space-16);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  caret-color: var(--mds-color-brand-text);
+  outline: none;
+}
+
+.mds-text-field-input::placeholder {
+  color: var(--mds-color-text-secondary);
+}
+
+/* iOS Safari ignores ::selection (stylelint plugin flags it): the rule
+   stays for every engine that honors it and degrades gracefully there —
+   documented deviation, REPORT S4-3. */
+/* stylelint-disable plugin/no-unsupported-browser-features */
+.mds-text-field-input::selection {
+  background-color: var(--mds-color-brand-selected-bg);
+}
+/* stylelint-enable plugin/no-unsupported-browser-features */
+
+/* Focus: 2px brand-text border + the 4px halo (9.3). A text caret is
+   keyboard interaction by definition, so :focus-visible applies. */
+.mds-text-field-input:focus-visible {
+  border-color: var(--mds-color-brand-text);
+  border-width: var(--mds-border-field-focus);
+  box-shadow: 0 0 0 var(--mds-border-field-focus-halo) var(--mds-role-field-focus-halo);
+}
+
+/* Error: the red border of 9.3 (width unchanged — the color carries it). */
+.mds-text-field--error .mds-text-field-input {
+  border-color: var(--mds-color-status-problem-fg);
+}
+
+/* The disabled input treatment is the shared .mds-field--disabled
+   .mds-field-input block (base.css); only the placeholder stays here. */
+.mds-text-field--disabled .mds-text-field-input::placeholder {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The browser autofill fill is cancelled: the surface background is painted
+   back over it (23.24(10)). The inset spread comes from a token multiple —
+   no raw px (ds-raw-values). */
+.mds-text-field-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--mds-color-text-primary);
+  -webkit-box-shadow: inset 0 0 0 calc(var(--mds-size-button-min-width) * 10) var(--mds-color-surface);
+  caret-color: var(--mds-color-brand-text);
+}
+
+/* The help line below: caption type, 4 gap to the field (9.3). */
+.mds-text-field-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-top: var(--mds-layout-field-to-help);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-text-field-caption--error {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/*
+ * Toggle.css — ADDENDUM §1.7. Every value is a token reference; no raw
+ * hex/px/ms in this file (ds-raw-values).
+ *
+ * The button at the end is the Switch drawing itself (1-toggle §4: the row
+ * carries the same .sw contract — «هذه هي رسمته التي يحملها»): the track,
+ * the thumb, the check, the ON/OFF/disabled/focus/reduced-motion colors and
+ * the slide all ride Switch.css (.mds-switch-* — input:checked + track),
+ * so this file keeps the ROW alone: the text column, the row's gap, the
+ * row-scoped press and the disabled text colors.
+ */
+
+/* The row rides the shared .mds-control-row anatomy (base.css); the real
+   switch input is visually hidden via the shared .mds-sr-input (base.css). */
+
+/* Addendum §1.7 (merged into the one selector — stylelint
+   no-duplicate-selectors): the label starts at the row's own padding
+   (no inset) — the shared .mds-control-text margin belongs to rows with
+   a leading control visual (Radio circle / Checkbox box), not to
+   Toggle's label-first anatomy. */
+.mds-toggle-text {
+  /* The label column rides the shared .mds-control-text (base.css). */
+  /* 320: the label takes the row minus the paddings, the track and 12 (§1.7-6). */
+  flex: 1;
+  margin-inline-start: 0;
+}
+
+.mds-toggle-label {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-toggle-caption {
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-space-4);
+}
+
+/* The drawing's place in the row: the track sits at the row's END with the
+   ladder's own text→switch gap — 1-تونغل §1: space-12 (the addendum's
+   «ثم 12، ثم التسمية»); the pre-Switch wrapper span is gone, so the gap
+   rides the track itself. */
+.mds-toggle .mds-switch-track {
+  flex: none;
+  margin-inline-start: var(--mds-space-12);
+}
+
+/* مضغوط: الكرة تكبر تحت الإصبع والمسار يغمق للحظة — the ROW's whole
+   label is the press zone (ق1), the model's own row rules
+   (1-toggle §3: label:active input:enabled+.sw) scoped here while the
+   drawing stays one file with the standalone Switch. */
+.mds-toggle:active .mds-switch-input:enabled + .mds-switch-track {
+  background: var(--mds-color-surface-pressed);
+}
+
+.mds-toggle:active .mds-switch-input:enabled:checked + .mds-switch-track {
+  background: var(--mds-color-brand-anchor-pressed);
+  border-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-toggle:active .mds-switch-input:enabled + .mds-switch-track .mds-switch-thumb {
+  transform: scale(0.8);
+}
+
+.mds-toggle:active .mds-switch-input:enabled:checked + .mds-switch-track .mds-switch-thumb {
+  transform: translateX(var(--mds-switch-slide)) scale(1.08);
+}
+
+.mds-toggle--disabled {
+  cursor: default;
+}
+
+/* The row's own text grays with the state; the drawing's disabled colors
+   (and the ON+disabled gray track — the model's .on.di) ride Switch.css. */
+.mds-toggle--disabled .mds-toggle-label,
+.mds-toggle--disabled .mds-toggle-caption {
+  color: var(--mds-color-disabled-fg);
+}
+
+/**
+ * Switch.css — منقول من design-kit/1-toggle/styles.css (القرار 91: النسخ
+ * أولاً). القيم موصولة برموزها المساوية لها بالضبط؛ والانتقالات كما
+ * في النموذج: .2s cubic-bezier(.22,1,.36,1) = duration-sm + ease-micro،
+ * و.12s = duration-xs. العقد كما في النموذج: input:checked + المسار.
+ */
+
+.mds-switch {
+  display: inline-flex;
+  line-height: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-switch:has(.mds-switch-input:disabled) {
+  cursor: default;
+}
+
+.mds-switch .mds-switch-input {
+  /* منطقة اللمس للزر وحده 48×48 على الأقل (نموذج 1-toggle §الخاتمة:
+   «وللزر وحده 48×48 على الأقل»): المدخل الشفاف نفسه يتّسع إليها فوق
+   الرسمة — الصندوق الظاهر يبقى 52×32 كما هو مثبّت في القياس
+   (label hugs the track)، والامتداد الثماني أعلى وأسفل داخل حشوة
+   صفّه لا فوق جاره. صفّ التبديل (Toggle) لا يمسّه هذا القانون:
+   منطقته الصف كله. */
+  width: 100%;
+  height: var(--mds-size-touch-min);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.mds-switch-track {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--mds-size-toggle-track-52);
+  block-size: var(--mds-size-toggle-track-32);
+  box-sizing: border-box;
+  border-radius: var(--mds-radius-full);
+  border: var(--mds-border-track-line) solid var(--mds-color-border-field);
+  background: var(--mds-color-surface);
+  /* مسافة الانزلاق من عقد النموذج (‏--go: 20px): المسار − الكرة −
+     الحشوان − الحدّان — تقاس 20 من الرموز نفسها. */
+  --mds-switch-slide: calc(
+    var(--mds-size-toggle-track-52) - var(--mds-size-toggle-thumb) - 2 * var(--mds-space-2) -
+      2 * var(--mds-border-track-line)
+  );
+  transition:
+    background-color var(--mds-motion-duration-sm) var(--mds-motion-ease-micro),
+    border-color var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-switch-thumb {
+  position: absolute;
+  inset-block-start: var(--mds-space-2);
+  inset-inline-start: var(--mds-space-2);
+  inline-size: var(--mds-size-toggle-thumb);
+  block-size: var(--mds-size-toggle-thumb);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-border-field);
+  /* النموذج: الكرة 24 بحجمها وتصغّر إلى ‎.667 = ‏16 بصرياً في التوقف. */
+  transform: scale(0.667);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--mds-motion-duration-sm) var(--mds-motion-ease-micro),
+    background-color var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-switch-thumb svg {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+    transform var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-switch-thumb svg path {
+  fill: var(--mds-color-brand-anchor);
+}
+
+/* ── مشغّل ── */
+.mds-switch-input:checked + .mds-switch-track {
+  background: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+}
+
+.mds-switch-input:checked + .mds-switch-track .mds-switch-thumb {
+  background: var(--mds-color-surface);
+  transform: translateX(var(--mds-switch-slide));
+}
+
+/* النهاية يسار في العربية (نحو الميكروفون البادئ من اليمين): الانزلاق
+   الجسدي يقلب إشارته — عقد النموذج نفسه (‏[dir=rtl] --go: -20px). */
+[dir='rtl'] .mds-switch-track {
+  --mds-switch-slide: calc(
+    -1 * (var(--mds-size-toggle-track-52) - var(--mds-size-toggle-thumb) - 2 * var(--mds-space-2) -
+      2 * var(--mds-border-track-line))
+  );
+}
+
+.mds-switch-input:checked + .mds-switch-track svg {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── مضغوط: الكرة تكبر تحت الإصبع، والمسار يغمق للحظة ── */
+.mds-switch:active .mds-switch-input:enabled + .mds-switch-track .mds-switch-thumb {
+  transform: scale(0.8);
+}
+
+.mds-switch:active .mds-switch-input:enabled:checked + .mds-switch-track .mds-switch-thumb {
+  transform: translateX(var(--mds-switch-slide)) scale(1.08);
+}
+
+.mds-switch:active .mds-switch-input:enabled + .mds-switch-track {
+  background: var(--mds-color-surface-pressed);
+}
+
+.mds-switch:active .mds-switch-input:enabled:checked + .mds-switch-track {
+  background: var(--mds-color-brand-anchor-pressed);
+  border-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* ── تركيز: حلقة لمن يستعمل لوحة المفاتيح ── */
+.mds-switch-input:focus-visible + .mds-switch-track {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* ── ينتظر الحفظ: الكرة واقفة وفيها دولاب يدور، و✓ مخفي ── */
+.mds-switch--busy .mds-switch-thumb {
+  transform: none;
+  background: var(--mds-color-surface);
+}
+
+.mds-switch--busy .mds-switch-thumb svg {
+  display: none;
+}
+
+.mds-switch--busy .mds-switch-input:checked + .mds-switch-track .mds-switch-thumb {
+  transform: translateX(var(--mds-switch-slide));
+}
+
+.mds-switch--busy .mds-switch-thumb::after {
+  content: '';
+  inline-size: var(--mds-size-toggle-thumb-off);
+  block-size: var(--mds-size-toggle-thumb-off);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: var(--mds-border-track-line) solid var(--mds-color-track);
+  border-block-start-color: var(--mds-color-brand-anchor);
+  animation: mds-switch-spin var(--mds-motion-switch-spin) linear infinite;
+}
+
+@keyframes mds-switch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── معطّل ── */
+.mds-switch-input:disabled + .mds-switch-track {
+  background: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-handle);
+}
+
+.mds-switch-input:disabled + .mds-switch-track .mds-switch-thumb {
+  background: var(--mds-color-handle);
+}
+
+.mds-switch-input:disabled:checked + .mds-switch-track {
+  background: var(--mds-color-handle);
+  border-color: var(--mds-color-handle);
+}
+
+.mds-switch-input:disabled:checked + .mds-switch-track .mds-switch-thumb {
+  background: var(--mds-color-surface);
+}
+
+.mds-switch-input:disabled:checked + .mds-switch-track svg path {
+  fill: var(--mds-color-disabled-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-switch-track,
+  .mds-switch-track * {
+    transition: none !important;
+  }
+}
+
+/*
+ * Tile.css — BRIEF 23.9 + 23.2. Every value is a token reference; no raw
+ * hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The 2×2 grid: tile width = (content − 12) / 2 comes from the grid itself;
+   gap 12 (23.9). On tablet the block stays 2×2 inside the 720 content.
+   البند 152: minmax(0,1fr) — a bare 1fr track's auto minimum is the
+   tile's min-content, so the money value pushed the grid 65px past the
+   viewport at 200%; the clamp lets the tracks shrink and the container
+   query below owns the real big-font behavior. container-type makes
+   the grid its own query container (the ChoiceGrid frame pattern with
+   no wrapper to add for hosts). */
+.mds-tile-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1): the row's squares take
+     the TALLEST tile's height — written here as the contract, not left
+     to the default (grid's stretch default; an align-self elsewhere
+     must not cancel it — the he-strip lesson). */
+  align-items: stretch;
+  gap: var(--mds-layout-tile-gap);
+}
+
+/* البند 152 — the library's own big-font tile behavior (replaces the
+   sim's temporary 200% accommodation 1d5980b4): the tile's min-content
+   rides the root font (the Money line at type.amount-row), so the
+   threshold is rem ON PURPOSE — the grid reads the SAME viewport
+   narrower as the font grows. 13rem is the measured fit boundary
+   (مسبار 152: قيمة 144px عند 200% فتحتاج العمودان 368px): two columns
+   hold at 100/115/130% on every phone width and the grid stacks from
+   200% wherever half the width cannot hold the value; the value keeps
+   its full line inside the one wide column.
+   NOTE (engine, قيس مباشرة): var() DOES NOT resolve inside @container
+   conditions on the supported engines (Chromium 153 وWebKit 26 —
+   اختبار أ/ب في سجل المسبار) so the threshold is the LITERAL the
+   token size.tile-grid-stack-max documents — the ListingCard
+   calc(6em + 2 * 4px) precedent; the token stays for docs/TS. */
+@container (max-width: 13rem) {
+  .mds-tile-grid > .mds-tile {
+    grid-column: 1 / -1;
+  }
+}
+
+.mds-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: var(--mds-size-tile-height);
+  padding: var(--mds-layout-tile-padding);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  cursor: pointer;
+  transition: transform var(--mds-motion-duration-press) ease-out;
+  /* base corners 8; the outer 28 corner per position below */
+  border-radius: var(--mds-radius-sm);
+  text-align: start;
+}
+
+/* The outer corner of the 2×2 block is 28 (23.9: كما في وحدات الرمز
+   تماماً). tone=start: the top-start corner (first tile in RTL = top
+   right); tone=end: the bottom-end corner (fourth tile).
+   البند 152: the block has FOUR outer corners — start-end = top-end
+   (second tile) and end-start = bottom-start (third tile) join the
+   pair, so a 2×2 grid draws all four outer corners exactly (23.9:
+   «لكل بلاطة زاوية واحدة كبيرة — الزاوية الخارجية للشبكة التي تقع
+   فيها»); the internal seam corners stay 8. */
+.mds-tile--start {
+  border-start-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile--end {
+  border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile--start-end {
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile--end-start {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+/* ============================================================
+ * القرار 78(ب) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك) —
+ * the distinctive corner BY POSITION: the whole grid reads as ONE big
+ * square with four OUTER rounded corners like the logo; the inner
+ * seam corners stay ordinary (8). The `corner` prop overrides the
+ * manual tone whenever passed.
+ * ========================================================== */
+
+/* The explicit physical corners — the escape for grids the library
+   cannot read (a host grid that is not .mds-tile-grid): same semantics
+   as the tone values, carried by the attribute alone. */
+.mds-tile[data-ds-corner='start'] {
+  border-start-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile[data-ds-corner='start-end'] {
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile[data-ds-corner='end-start'] {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile[data-ds-corner='end'] {
+  border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
+/* 'auto' — the position rules of the LIBRARY grid (.mds-tile-grid,
+   2 columns). The reading order is RTL: column 1 = start (right),
+   column 2 = end (left); odd children sit in column 1, even in
+   column 2.
+   - the FIRST tile: the top-start corner (أعلى اليمين in RTL).
+   - the SECOND tile: the top-end corner — when it is not also the
+     last (a two-tile row keeps 23.9's own start/end pair).
+   - the LAST row: its true outer corners by the count's parity —
+     an even count's last tile sits in column 2 → bottom-end; an
+     odd count's last tile sits in column 1 → bottom-start, and the
+     tile before it (even count: column 1) takes the bottom-start
+     corner of that same last row.
+   Interior rows carry NO distinctive corner. */
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child {
+  border-start-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-child(2):not(:last-child) {
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(even):not(:first-child) {
+  border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(odd):not(:first-child) {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-last-child(2):nth-child(odd):not(:first-child) {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+/* 'auto' in the single column (the big-font stack below) — the
+   2-column parity rules above misread the stacked column, so this
+   block (AFTER them in source order, matching-or-higher specificity)
+   corrects it to the approved letter (القرار 79(أ) / R2 §1، وهو تفصيل
+   أدق من صياغة 78ب): «عمود واحد (خط 200%): الأول زاويتاه العلويتان
+   28، والأخير زاويتاه السفليتان 28، وما بينهما كل زواياه 8» — the
+   stack reads as ONE tall square with FOUR outer corners like the logo,
+   and the column's parity means nothing (it is one column, not two). */
+@container (max-width: 13rem) {
+  /* the middle tiles: no distinctive corner at all */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-child(n + 2):not(:last-child):not(:first-child) {
+    border-start-start-radius: var(--mds-radius-sm);
+    border-start-end-radius: var(--mds-radius-sm);
+    border-end-start-radius: var(--mds-radius-sm);
+    border-end-end-radius: var(--mds-radius-sm);
+  }
+  /* الأول: زاويتاه العلويتان — start-start rides the wide first-child
+     rule above; its top-end corner joins HERE so the stack's top reads
+     a complete rounded square top (2-column's «second tile» corner
+     never belongs to the column's middle). */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child {
+    border-start-end-radius: var(--mds-radius-signature-outer);
+  }
+  /* الأخير: زاويتاه السفليتان معاً — whatever the 2-column parity
+     wanted (even → bottom-end, odd → bottom-start), the column's last
+     takes BOTH bottom corners; a single-tile grid is the whole square:
+     first AND last together give it all four corners. */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child {
+    border-end-start-radius: var(--mds-radius-signature-outer);
+    border-end-end-radius: var(--mds-radius-signature-outer);
+  }
+}
+
+/* Header (top): icon 20 text-secondary bare, 8, label 14/20/500. */
+.mds-tile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-icon-20);
+}
+
+.mds-tile-header-icon {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-tile-header-icon svg {
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
+}
+
+.mds-tile-header-label {
+  /* type trio shared via .mds-type-label (base.css, ds-dup) */
+  font-weight: 500;
+  color: var(--mds-color-text-secondary);
+}
+
+/* Attention dot: 8 status-waiting-fg at the header line's end (23.9). */
+.mds-tile-dot {
+  margin-inline-start: auto;
+  width: var(--mds-size-dot-attention);
+  height: var(--mds-size-dot-attention);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-dot-attention);
+  flex-shrink: 0;
+}
+
+/* Content pinned to the BOTTOM (23.9: المحتوى في أسفل البلاطة). */
+.mds-tile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  margin-block-start: auto;
+}
+
+/* The number: Rubik 28/36/500 (number-lg). «—» keeps the SAME typography
+   (owner decision 2026-11-25). */
+.mds-tile-value {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+  font-weight: var(--mds-type-number-lg-weight);
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* القرار 75(ج) — the fund-balance variant: the slot renders the Money
+   line at type.amount-row (16/24/600) instead of number-lg — the
+   «المالية» fund tiles' own anatomy (أ.1: «الرصيد Money
+   type.amount-row»). */
+.mds-tile-value--amount-row {
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+/* القرار 75(ج) — the negative balance: the text rides
+   status-problem-fg with NO background (أ.1: «بلا خلفية») — the sign
+   itself comes from the Money line as C3 draws it. */
+.mds-tile-value--problem {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* القرار 79's cents rule moved INTO Money (القرار 85 §5: the fils ride
+   text-secondary for the ordinary number alone) — the tile's scoped copy
+   is gone so a COLORED tile number (the لك/عليك circles) keeps its one
+   color for the sign, the dinars and the fils together.
+
+/* One 13/20 text-secondary line under the number. */
+.mds-tile-line {
+  /* type trio shared via .mds-type-caption (base.css, ds-dup) */
+  color: var(--mds-color-text-secondary);
+}
+
+/* جولة 0.20.0 (الفراغ الضائع): صيغة center تجعل .mds-tile-line inline-flex —
+   النص كله في عنصر واحد داخلها (trailing قد يحمل رقماً وكلمة) حتى لا يُقصّ
+   فراغ ما بعد bdi. بلا شكل: دوره إعادة سياق inline وحده. */
+.mds-tile-line-text {
+  display: inline;
+}
+
+/* The sparkline: 24 high, above the number, one tile max (23.9). The line
+   (23.25 «آخر قيمة», addendum 1.6 أ-ج): brand-data at weight 2 — the 2px
+   stroke token (border.signal-line, the value the addendum quotes) — with
+   a dot-signal endpoint in sparkline-endpoint: the ONLY terracotta in the
+   tile. Hidden amounts keep the slot, draw no values (23.22). */
+.mds-tile-sparkline {
+  display: block;
+  height: var(--mds-size-sparkline-height);
+}
+
+.mds-tile-sparkline svg {
+  display: block;
+  overflow: visible;
+}
+
+.mds-tile-sparkline-line {
+  fill: none;
+  stroke: var(--mds-color-brand-data);
+  stroke-width: var(--mds-border-signal-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mds-tile-sparkline-dot {
+  fill: var(--mds-role-sparkline-endpoint);
+}
+
+/* RTL (the system's first direction): the series mirrors so the LATEST
+   value — the endpoint dot — sits at the reading end, same as the hero. */
+:root[dir='rtl'] .mds-tile-sparkline svg {
+  transform: scaleX(-1);
+}
+
+/* Press: scale(.98) — no background change, no ripple (23.9, 23.2). */
+.mds-tile:active,
+.mds-tile[data-pressed],
+.mds-tile--pressed {
+  transform: scale(0.98);
+}
+
+.mds-tile:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1) — `contentHeight` (boolean,
+   23.18-compatible): the fixed 152 floor (size.tile-height) is DROPPED
+   for this use; the height follows the content (two lines and the 16
+   padding — no imposed blank), and the row's squares take the tallest
+   through the grid's written align-items: stretch. The token itself
+   stays for every other fixed use — this class is the escape, not the
+   default. */
+.mds-tile--height-content {
+  min-height: 0;
+}
+
+/* Disabled (23.24(15)): dims, no press motion. */
+.mds-tile:disabled {
+  cursor: default;
+}
+
+.mds-tile:disabled .mds-tile-value,
+.mds-tile:disabled .mds-tile-header-label,
+.mds-tile:disabled .mds-tile-line,
+.mds-tile:disabled .mds-tile-header-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-tile:disabled:active,
+.mds-tile:disabled[data-pressed] {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-tile {
+    transition: none;
+  }
+
+  .mds-tile:active,
+  .mds-tile[data-pressed],
+  .mds-tile--pressed {
+    transform: none;
+  }
+}
+
+/* ============================================================
+ * القرار 88 (بطاقات «فلوسك» و«رصيدك» — MICRO-MONEY-TILES-1.0 §1/§6,
+ * اعتمده المالك 2026-12-24 ضمن 0.20.0): the money-tile variant
+ * (align="center"). The section sits LAST so the uniform 20 radius
+ * out-cascades every signature-corner rule above (§6: «الاستدارة 20
+ * للكل — زوايا الشعار (28 و8) في الشبكة الحالية تُلغى»); the hosts of
+ * the money tiles pass no corner/tone of their own.
+ * ========================================================== */
+
+/* §1: the root anatomy — height 136, padding 14, radius 20 on ALL FOUR
+   corners, surface + surface-edge, no shadow (as 23.9 kept it). */
+.mds-tile.mds-tile--center {
+  min-height: var(--mds-size-money-tile-height);
+  padding: var(--mds-layout-money-tile-padding);
+  border-radius: var(--mds-radius-money-tile);
+}
+
+/* The grid-scoped twin (0,3,0) keeps the uniform radius above the
+   grid's own position rules when a host still passes corner="auto". */
+.mds-tile-grid > .mds-tile.mds-tile--center {
+  border-radius: var(--mds-radius-money-tile);
+}
+
+/* §1: the name row — the name 15/24/500 text-primary at the START
+   (أعلى اليمين), the box icon or the money circle 22 at the END
+   (أعلى اليسار), on ONE line (justify-between spaces exactly the two). */
+.mds-tile--center .mds-tile-header {
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-height: 0;
+}
+
+.mds-tile--center .mds-tile-header-icon {
+  order: 1;
+}
+
+.mds-tile--center .mds-tile-header-label {
+  font-family: var(--mds-type-money-tile-name-font);
+  font-size: var(--mds-type-money-tile-name-size);
+  line-height: var(--mds-type-money-tile-name-line);
+  font-weight: var(--mds-type-money-tile-name-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* §1: the name row's mark is 22 (the box icons and the money circle
+   alike — «لا دائرة حول أيقونة الصندوق»: the circle is the mark
+   itself, never a ring around an icon). */
+.mds-tile--center .mds-tile-header-icon svg {
+  width: var(--mds-size-money-tile-icon);
+  height: var(--mds-size-money-tile-icon);
+}
+
+/* §1/القرار 85: the money circle — FILLED for «لك» (in) and OUTLINE
+   for «عليك» (out), the meaning's own color; §5/المبالغ المخفية: the
+   circle keeps its SHAPE and turns text-secondary gray (البند 192's
+   own rule — «الدائرتان رماديتان بشكلهما»). */
+.mds-tile-money-circle--in {
+  color: var(--mds-role-money-in);
+}
+
+.mds-tile-money-circle--out {
+  color: var(--mds-role-money-out);
+}
+
+.mds-tile-money-circle--hidden {
+  color: var(--mds-color-text-secondary);
+}
+
+/* §1: the content — the amount in the CENTER (and a little under the
+   middle via the reserved word line below), the value column centered. */
+.mds-tile--center .mds-tile-content {
+  align-items: center;
+  text-align: center;
+}
+
+.mds-tile--center .mds-tile-value {
+  text-align: center;
+}
+
+/* §2: the amount BAND — one size for the whole row (the longest amount
+   decides; the VALUE arrives as a Money node with size="inherit" so
+   THIS trio owns family/size/line/weight). The line is 34 in every
+   band: the four amounts of a row sit on ONE line whatever their band
+   (§1: «الأرقام على خط واحد في الصف»). */
+.mds-tile--amount-a .mds-tile-value {
+  font-family: var(--mds-type-money-tile-amount-a-font);
+  font-size: var(--mds-type-money-tile-amount-a-size);
+  line-height: var(--mds-type-money-tile-amount-a-line);
+  font-weight: var(--mds-type-money-tile-amount-a-weight);
+}
+
+.mds-tile--amount-b .mds-tile-value {
+  font-family: var(--mds-type-money-tile-amount-b-font);
+  font-size: var(--mds-type-money-tile-amount-b-size);
+  line-height: var(--mds-type-money-tile-amount-b-line);
+  font-weight: var(--mds-type-money-tile-amount-b-weight);
+}
+
+.mds-tile--amount-c .mds-tile-value {
+  font-family: var(--mds-type-money-tile-amount-c-font);
+  font-size: var(--mds-type-money-tile-amount-c-size);
+  line-height: var(--mds-type-money-tile-amount-c-line);
+  font-weight: var(--mds-type-money-tile-amount-c-weight);
+}
+
+/* §5: the loading skeleton fills the band's own line (the trio's 34 —
+   one line for every band); the name and the icon stay visible. */
+.mds-tile--center .mds-money-skeleton {
+  height: var(--mds-type-money-tile-amount-a-line);
+}
+
+/* §5: the unknown balance — «غير معروف» 18/500 in the amount's place
+   (Money's own cap already rests it at title-card 18 in the wide
+   bands; the weight and the line come from the tile's own trio). */
+.mds-tile--center .mds-money-unknown-text {
+  font-weight: var(--mds-type-money-tile-unknown-weight);
+  line-height: var(--mds-type-money-tile-unknown-line);
+}
+
+/* §1: the unit «د» rides the caption size on the tiles (the model's
+   fixed 13 — «9.000 د»: the unit never dwarfs the band). */
+.mds-tile--center .mds-money-unit {
+  font-size: var(--mds-type-caption-size);
+}
+
+/* §1: the word line — 24-high box RESERVED ALWAYS («ارتفاعها 24 محجوز
+   دائماً»), centered, the badge or the word or nothing at all (the
+   content column's own space-4 gap rides above it). */
+.mds-tile--center .mds-tile-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mds-layout-money-tile-word-height);
+  white-space: nowrap;
+}
+
+/* §2: the compact grid (≤310px — the 320 phone; the literal is the
+   documented token size.money-tile-compact-max, var() does not resolve
+   inside @container conditions on the supported engines — the
+   tile-grid-stack-max precedent): the padding slims and every band
+   takes its compact size; the 34 line stays so the amounts keep their
+   one line. */
+@container (max-width: 310px) {
+  .mds-tile--center {
+    padding: var(--mds-layout-money-tile-padding-compact-block)
+      var(--mds-layout-money-tile-padding-compact-inline)
+      var(--mds-layout-money-tile-padding-compact-end);
+  }
+
+  .mds-tile--amount-a .mds-tile-value {
+    font-size: var(--mds-type-money-tile-amount-a-compact-size);
+  }
+
+  .mds-tile--amount-b .mds-tile-value {
+    font-size: var(--mds-type-money-tile-amount-b-compact-size);
+  }
+
+  .mds-tile--amount-c .mds-tile-value {
+    font-size: var(--mds-type-money-tile-amount-c-compact-size);
+  }
+}
+
+/* §5 (خط 200%): in the single-column stack the height follows the
+   content — the 136 floor drops (the column's own stacked query
+   above already owns the one-column switch). */
+@container (max-width: 13rem) {
+  .mds-tile-grid > .mds-tile.mds-tile--center {
+    min-height: 0;
+  }
+}
+
+/* ============================================================
+ * القرار 89 (micro-r3-2/5-funds §2/§8 — MICRO-FUNDS-1.0): the
+ * EMPTY ghost — the dashed frame that keeps the second fund's
+ * place («أضف الحساب» F02 / «افصل الحساب» F05). The frame is 2
+ * dashed on-anchor-secondary with NO background, the word and the
+ * sub-line in the middle; the card stays pressable so no separate
+ * add/split button exists. Rides the money-tile geometry.
+ * ========================================================== */
+
+.mds-tile.mds-tile--empty {
+  background: none;
+  border: var(--mds-border-money-tile-empty) dashed var(--mds-color-on-anchor-secondary);
+}
+
+/* §2: the icon and the word on ONE centered row, the sub-line under
+   it — the ghost's whole content in the middle of the card (the
+   money-tile floor/padding/radius ride the center class). */
+.mds-tile--empty .mds-tile-ghost {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--mds-space-4);
+  min-height: 0;
+  width: 100%;
+}
+
+.mds-tile--empty .mds-tile-ghost-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-tile--empty .mds-tile-ghost-icon svg {
+  width: var(--mds-size-money-tile-icon);
+  height: var(--mds-size-money-tile-icon);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-tile--empty .mds-tile-ghost-word {
+  font-family: var(--mds-type-money-tile-ghost-font);
+  font-size: var(--mds-type-money-tile-ghost-size);
+  line-height: var(--mds-type-money-tile-ghost-line);
+  font-weight: var(--mds-type-money-tile-ghost-weight);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-tile--empty .mds-tile-ghost-sub {
+  color: var(--mds-color-text-secondary);
+}
+
+/*
+ * InlineBanner.css — BRIEF 517 + 658 + 23.23 + 1649. Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-inline-banner {
+  /* Fixed at the top of the content (517), in layer.content (1242). */
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-content);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-layout-toast-padding-block);
+  padding-inline: var(--mds-layout-toast-padding-inline);
+  /* flex-wrap:wrap — the tight-space reflow the 23.20 table leaves to the
+     batch text-scale rule ("كل مكوّن يعمل حتى 200% بلا قص"): at font-scale
+     200% on a 320 screen the un-shrinkable action (flex 0 0 auto) left the
+     text 58px for an 86px word and clipped it; wrapping moves the action to
+     its own line instead. Nothing changes at 100%, where all three fit. */
+}
+
+.mds-inline-banner svg {
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
+  flex: 0 0 auto;
+}
+
+.mds-inline-banner-text {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  min-width: 0;
+}
+
+.mds-inline-banner-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+/* Tone pairs from 5.2: icon + text on the light pair, NEVER a fully
+   colored surface (1649). */
+.mds-inline-banner--offline {
+  background-color: var(--mds-color-status-problem-bg);
+  color: var(--mds-color-status-problem-fg);
+}
+
+.mds-inline-banner--locked {
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-status-neutral-fg);
+}
+
+.mds-inline-banner--info {
+  background-color: var(--mds-color-status-info-bg);
+  color: var(--mds-color-status-info-fg);
+}
+
+/* conf98 رحلة الدخول: نغمة done (J13) — الشريط الأخضر
+   «خرجت. لا يظهر شيء من حسابك هنا.» بنمط info نفسه. */
+.mds-inline-banner--done {
+  background-color: var(--mds-color-status-done-bg);
+  color: var(--mds-color-status-done-fg);
+}
+
+/* ---- MANAGE §3.6 ---- */
+
+/* ن-خ21: the INLINE placement — a Surface in the page flow (the alert
+   cards of «مشروعي الآن»): never sticky (criterion 1: not position:
+   sticky), the Surface anatomy — surface background, hairline
+   surface-edge border, radius-lg, the surface's own phone padding — and
+   the tone carried by its icon (the surface itself stays white). */
+.mds-inline-banner--inline {
+  position: static;
+  /* F12 (13.28): no z-index at all — on a static in-flow banner the old
+     raw `auto` was a no-op, and the layer vocabulary is for elements
+     that actually stack. */
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-layout-surface-padding-phone);
+  color: var(--mds-color-text-primary);
+  box-shadow: none;
+}
+
+/* The inline card's text rides body (the pinned strip keeps its label
+   type — §3.6: «والنص body»). */
+.mds-inline-banner--inline .mds-inline-banner-text {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* §3.6: the tone's ICON carries the tone on the white surface. */
+.mds-inline-banner--inline svg {
+  color: var(--mds-color-status-neutral-fg);
+}
+
+.mds-inline-banner--inline.mds-inline-banner--info svg {
+  color: var(--mds-color-status-info-fg);
+}
+
+.mds-inline-banner--inline.mds-inline-banner--waiting svg {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-inline-banner--inline.mds-inline-banner--offline svg,
+/* The delivery reference's problem tone (O-16, #55): the pair like
+   offline's, its icon the tone-problem drawing. */
+.mds-inline-banner--inline.mds-inline-banner--problem svg {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* The pinned strips keep their full tone pairs — only the inline card
+   whitens its surface. The manage tone keys (waiting, neutral) carry
+   their own pairs for the pinned register. */
+.mds-inline-banner--waiting {
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-inline-banner--neutral {
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-status-neutral-fg);
+}
+
+/* The problem pair (O-16, #55) — the same pair as offline's (network
+   loss painted it first); its own icon makes the difference. */
+.mds-inline-banner--problem {
+  background-color: var(--mds-color-status-problem-bg);
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* With actions (ن-خ22): the icon+text ride one row (top-aligned — the
+   body text may wrap to two lines), and the buttons sit under it from
+   the start a layout.row-gap below — in both placements. */
+.mds-inline-banner--actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-layout-row-gap);
+}
+
+.mds-inline-banner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+}
+
+.mds-inline-banner-row svg {
+  flex: 0 0 auto;
+}
+
+.mds-inline-banner-actions {
+  display: flex;
+  gap: var(--mds-space-8);
+}

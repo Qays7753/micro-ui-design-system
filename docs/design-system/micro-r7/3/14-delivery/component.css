@@ -1,0 +1,75 @@
+/*
+ * 14 — مربّعا التوصيل. شكل ثانٍ لـTile: layout="action". يُضاف إلى آخر Tile.css.
+ */
+.mds-tile.mds-tile--action {
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-tile-action);
+  border-radius: var(--mds-radius-money-tile);
+  color: var(--mds-color-text-primary);
+  font: inherit;
+}
+
+.mds-tile--action .mds-tile-action-label {
+  font-size: var(--mds-type-title-card-size);
+  font-weight: var(--mds-type-title-card-weight);
+  line-height: var(--mds-type-title-card-line);
+}
+
+/* الفعل الأول في الشاشة: غامق. */
+.mds-tile.mds-tile--anchor {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-tile--action:active { background-color: var(--mds-color-surface-pressed); }
+.mds-tile--anchor:active { background-color: var(--mds-color-brand-anchor-pressed); }
+
+.mds-tile--anchor:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-tile-action-money { display: grid; }
+
+.mds-tile-action-money .mds-money.mds-money {
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-type-title-section-size);
+  font-weight: var(--mds-type-title-section-weight);
+  line-height: var(--mds-type-title-section-line);
+}
+
+/* سبع خانات فأكثر: المربعان تحت بعضهما، والرقم بحجمه. */
+.mds-tile-grid:has(.mds-tile-action-money--long) { grid-template-columns: minmax(0, 1fr); }
+
+.mds-tile-action-line {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.mds-tile-action-line--late {
+  color: var(--mds-color-status-waiting-fg);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+/* ── رأس «مبالغ عند السائقين» ── */
+.mds-balance-head { display: grid; gap: var(--mds-space-12); }
+.mds-balance-head > p { margin: 0; color: var(--mds-color-text-secondary); }
+
+.mds-balance-head .mds-balance-total .mds-money.mds-money {
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-type-title-screen-size);
+  font-weight: var(--mds-type-title-screen-weight);
+  line-height: var(--mds-type-title-screen-line);
+}
+
+.mds-balance-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8) var(--mds-space-24);
+  padding-block-start: var(--mds-space-12);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}

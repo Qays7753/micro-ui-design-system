@@ -1,0 +1,30 @@
+/*
+ * 04 — صفحة الزائر (MICRO-R7). مكانها CSS الشاشة market.css.
+ */
+
+/* بطاقة الدعوة: غامقة كبطاقات الأرقام في التطبيق. */
+.sim-guest-hero {
+  margin-block-start: var(--mds-space-4);
+  padding: var(--mds-space-20);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.sim-guest-hero h2 {
+  margin: 0;
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  font-weight: var(--mds-type-title-section-weight);
+  line-height: var(--mds-type-title-section-line);
+}
+
+.sim-guest-hero p { margin: var(--mds-space-4) 0 0; }
+
+/* زر Google داخل لوح الدخول. */
+.sim-login-google { padding: 0 var(--mds-space-20) var(--mds-space-8); }
+
+/* مربعا السوق والسائقين، من شكل Tile في الدفعة 3. */
+.sim-guest-tiles { margin-block-start: var(--mds-space-12); }
+
+.sim-guest-tiles .mds-tile-action-text { display: grid; }

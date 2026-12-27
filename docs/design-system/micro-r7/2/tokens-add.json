@@ -1,0 +1,21 @@
+{
+  "size": {
+    "money-quad": {
+      "cell": 104,
+      "cell-gap": 6,
+      "center": "max(82px, 25cqi)",
+      "number": "7.2cqi",
+      "number-6": "6cqi",
+      "number-9": "4.2cqi",
+      "center-number": "6.9cqi",
+      "center-number-6": "5.8cqi",
+      "center-number-9": "4.5cqi",
+      "fils": "max(10px, 52%)"
+    },
+    "period-step": 48,
+    "period-now-min": 64
+  },
+  "radius": {
+    "money-quad-inner": 8
+  }
+}

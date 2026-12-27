@@ -1,0 +1,19 @@
+/*
+ * 08 — حالتان حول MoneyQuad. تُضافان إلى آخر MoneyQuad.css.
+ */
+
+/* الحساب لم يُضف بعد: مكانه إطار متقطع، كما في صفحة «الصناديق» (F02). */
+.mds-money-quad-cell--add {
+  border: var(--mds-border-hairline) dashed var(--mds-color-brand-data);
+  background-color: transparent;
+  color: var(--mds-color-brand-text);
+}
+
+/* التحميل: الأماكن نفسها، والأسطر بلون الهيكل. بلا أخضر ولا بترولي قبل وصول الأرقام. */
+.mds-money-quad--loading .mds-money-quad-cell {
+  gap: var(--mds-space-12);
+}
+
+.mds-money-quad--loading .mds-money-quad-center {
+  background-color: var(--mds-color-track);
+}

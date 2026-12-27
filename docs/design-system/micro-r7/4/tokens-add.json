@@ -1,0 +1,54 @@
+{
+  "type": {
+    "welcome-title": {
+      "font": "display",
+      "size": 27,
+      "line": 38,
+      "weight": 600
+    }
+  },
+  "size": {
+    "start-art-welcome-min": 200,
+    "start-logo-board": 144,
+    "start-logo-splash": 210
+  },
+  "motion": {
+    "brand": {
+      "logo": {
+        "first": {
+          "symbol-max": 116,
+          "symbol-ratio": 0.3,
+          "symbol-small": 46,
+          "gap": 16,
+          "fit-ratio": 4.2,
+          "center": 0.46,
+          "seed-rate": 1.62,
+          "resize-lead-ms": 60,
+          "resize-ms": 300,
+          "english-at-ms": 820,
+          "arabic-at-ms": 1580,
+          "name-in-ms": 300,
+          "name-hold-ms": 460,
+          "name-out-ms": 240,
+          "name-slide": 0.75,
+          "open": 32,
+          "open-more": 13,
+          "open-less": 9,
+          "pulse-at-ms": 2340,
+          "pulse-lead-ms": 200,
+          "pulse-step-ms": 230,
+          "pulse-ms": 230,
+          "pulse-scale": 0.13,
+          "pulse-spread": 10,
+          "pulse-out": 9,
+          "fly-at-ms": 2960,
+          "fly-ms": 400,
+          "fly-lift": 0.86,
+          "page-lead-ms": 60,
+          "word-ms": 340,
+          "reduced-ms": 160
+        }
+      }
+    }
+  }
+}

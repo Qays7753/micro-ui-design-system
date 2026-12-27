@@ -1,0 +1,73 @@
+/* MicroLogoFirst.css — MICRO-R7، النقطة 1. الأماكن والأحجام من first.ts. */
+.mds-logo-first {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-brand);
+  overflow: hidden;
+  direction: ltr;
+  line-height: 0;
+  touch-action: none;
+}
+
+.mds-logo-first-page {
+  position: absolute;
+  inset: 0;
+  background-color: var(--mds-color-canvas);
+}
+
+/* النافذة بعرض الشاشة، وتبدأ من حافة الرمز. overflow يخفي الاسم وراءه. */
+.mds-logo-first-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: calc(var(--mds-motion-brand-logo-first-symbol-small) * 2px);
+  visibility: hidden;
+}
+
+.mds-logo-first-name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1440 / 450;
+  fill: var(--mds-color-brand-logo);
+  transform-origin: 0 0;
+}
+
+.mds-logo-first-name svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mds-logo-first-symbol {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+
+.mds-logo-first-still {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: var(--mds-size-start-logo-splash);
+  aspect-ratio: 1440 / 450;
+  transform: translate(-50%, -50%);
+}
+
+/* ── الشعار الثابت في الشاشة الأولى ── */
+[data-logo-first='wait'] { visibility: hidden; }
+[data-logo-first='in'] { animation: mds-logo-first-word var(--mds-motion-brand-logo-first-word-ms) var(--mds-motion-ease-micro); }
+
+/* الرمز ظاهر من أول إطار، والاسم ينكشف من عنده إلى اليسار. */
+@keyframes mds-logo-first-word {
+  from { clip-path: inset(0 0 0 78%); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-logo-first='in'] { animation: none; }
+}
