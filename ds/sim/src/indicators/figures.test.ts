@@ -339,7 +339,7 @@ describe('لوحة المؤشرات §8.2 — ما لديك وما عليك وص
   it('الصندوقان بأسمائهما والمستحقات لك (البند 16: صف لكل صندوق مفعّل — قرار المالك 24/12/2026: حُذفت المحفظة وح8/ح9 في الحساب)', () => {
     const h = holdings(input);
     expect(h.boxes.map((b) => [b.name, b.balance])).toEqual([
-      ['درج الكاش', 892_750],
+      ['الكاش', 892_750],
       ['الحساب', 1_379_000],
     ]);
     expect(h.receivables).toBe(257_500);
@@ -360,7 +360,7 @@ describe('لوحة المؤشرات §8.2 — ما لديك وما عليك وص
       today: SIM_TODAY,
     };
     const h = holdings(synthetic);
-    const cash = h.boxes.find((b) => b.name === 'درج الكاش')!;
+    const cash = h.boxes.find((b) => b.name === 'الكاش')!;
     expect(cash.balance).toBe(-20_000);
   });
 

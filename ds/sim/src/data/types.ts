@@ -23,14 +23,14 @@ export interface SimProject {
   role: string;
 }
 
-/** قرار المالك 24/12/2026 — صندوقان فقط: درج الكاش والحساب (حُذفت
+/** قرار المالك 24/12/2026 — صندوقان فقط: الكاش والحساب (حُذفت
  *  «المحفظة» من المحاكاة كلها). الرقم القديم المحفوظ يُقرأ حساباً عند
  *  الفتح (storage.ts يهجره) فلا يضيع من بيانات المالك شيء. */
 export type FundId = 'cash' | 'account';
 
 export interface Fund {
   id: FundId;
-  /** أسماء مانج §5.2.2: «درج الكاش» / «الحساب». */
+  /** أسماء مانج §5.2.2: «الكاش» / «الحساب». */
   name: string;
   /** The catalog kind: fund-cash / fund-account. */
   kind: string;

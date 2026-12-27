@@ -3,7 +3,7 @@
  * حالات الطلب الخمس (أ1)، أنواع العمليات على كل حركة (§3 من مرجع النصوص)،
  * المستحقات والالتزامات بأنواعها السبعة وعمرها (أ5/ب7)، وطلبات ببنود
  * ودفعة مقدمة وتكلفة (أ9). الأرصدة = مجموع الحركات بلا ثوابت رصيد:
- * درج الكاش 892_750 د، والحساب 1_379_000 د،
+ * الكاش 892_750 د، والحساب 1_379_000 د،
  * والإجمالي 2_271_750 د. النصوص محظورة الكلمات (§7):
  * لا عربون (دفعة مقدمة)، ولا دين (تحصيل/سداد)، ولا محفظة كاسم صندوق.
  * المبالغ بالفلس الصحيح؛ التواريخ ISO وتُعرض أرقامًا dd/mm/yyyy (R-21).
@@ -31,11 +31,11 @@ export const OTHER_PARTIES = {
 } as const;
 
 /** §5.2.2 كما في مواصفة البيانات — صندوقان فقط (قرار المالك 24/12/2026:
- *  حُذفت «المحفظة» من المحاكاة كلها): درج الكاش والحساب. الأرصدة =
- *  مجموع الحركات: درج الكاش 892_750 د، والحساب 1_379_000 د،
+ *  حُذفت «المحفظة» من المحاكاة كلها): الكاش والحساب. الأرصدة =
+ *  مجموع الحركات: الكاش 892_750 د، والحساب 1_379_000 د،
  *  والإجمالي 2_271_750 د. */
 export const FUNDS: readonly Fund[] = [
-  { id: 'cash', name: 'درج الكاش', kind: 'fund-cash' },
+  { id: 'cash', name: 'الكاش', kind: 'fund-cash' },
   { id: 'account', name: 'الحساب', kind: 'fund-account' },
 ];
 
@@ -52,7 +52,7 @@ export const FUNDS: readonly Fund[] = [
  * في أي يوم (يفحصه zman_design.py واختبار المطابقة). */
 export const MOVEMENTS: readonly Movement[] = [
   // ── السدّادتان الافتتاحيتان: صافي التاريخ على كل صندوق (بالفلس) ──
-  { id: 'ح22', op: 'opening', date: '2025-12-01', time: '09:00', type: 'in', fund: 'cash', amount: 2864500, party: null, note: 'الرصيد الافتتاحي — درج الكاش قبل استخدام النظام', saved: true },
+  { id: 'ح22', op: 'opening', date: '2025-12-01', time: '09:00', type: 'in', fund: 'cash', amount: 2864500, party: null, note: 'الرصيد الافتتاحي — الكاش قبل استخدام النظام', saved: true },
   { id: 'ح23', op: 'opening', date: '2025-12-01', time: '09:05', type: 'in', fund: 'account', amount: 3014750, party: null, note: 'الرصيد الافتتاحي — الحساب قبل استخدام النظام', saved: true },
   // ── التاريخ: 12/2025 → 10/2026 (مالية كثيفة — القرار 92) ──
   // ── 2025-12: صافي 285_000 د ──
@@ -133,7 +133,7 @@ export const MOVEMENTS: readonly Movement[] = [
   { id: 'ح19', op: 'prepayment', date: '2026-11-27', time: '11:05', type: 'in', fund: 'account', amount: 40000, party: 'خالد الزعبي', note: 'دفعة مقدمة استيكرات (الطلب 1195)', linkedOrderId: '1195', saved: true },
   { id: 'ح20', op: 'expense', category: 'materials_packaging', date: '2026-11-27', time: '12:10', type: 'out', fund: 'account', amount: 18500, party: 'مشتل الزيتونة للزرايع', note: 'زريعة وتربة — فاتورة الشهر', saved: true },
   // The unsaved draft: never inside any balance or sum; it shows in «يحتاجك»
-  // and its dot rides the درج الكاش tile (§5.2.3).
+  // and its dot rides the الكاش tile (§5.2.3).
   { id: 'draft-1', op: 'expense', category: 'materials_packaging', date: '2026-11-27', time: '12:00', type: 'out', fund: 'cash', amount: 7000, party: null, note: 'رول طباعة UV DTF — تجربة', saved: false },
 ];
 

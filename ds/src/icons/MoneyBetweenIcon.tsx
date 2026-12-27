@@ -33,7 +33,7 @@ export function MoneyBetweenIcon({ size = 28, className, ...rest }: MoneyBetween
       {...rest}
     >
       <g fill="currentColor">{CIRCLE}</g>
-      <g fill="var(--mds-color-on-dark)">{ARROWS}</g>
+      <g fill="var(--mds-color-on-dark)" transform="translate(128 128) scale(0.95) translate(-128 -128)">{ARROWS}</g>
     </svg>
   );
 }

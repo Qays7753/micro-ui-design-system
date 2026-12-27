@@ -351,7 +351,7 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
     fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     await settle();
     expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800); // نبضة الجواب 200 + التفكير 1200
     });
