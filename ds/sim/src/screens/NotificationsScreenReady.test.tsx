@@ -6,8 +6,11 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
+import { DELIVERIES, LISTINGS } from '../data';
+import { moneyText } from './parts';
 import type * as FeatureFlags from '../state/featureFlags';
 
 vi.mock('../state/featureFlags', async (importOriginal) => {
@@ -51,7 +54,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
     expect(document.querySelector('.mds-notifications-page')).not.toBeNull();
     // §4: الفعل أولاً والاسم عريض، والسياق المنتج ثم المكان.
-    expect(approveButton().textContent).toContain('3,000.000');
+    expect(approveButton().textContent).toContain('3.000');
     expect(screen.getByText('ارفض')).toBeTruthy();
     expect(screen.getAllByText('طبربور إلى مرج الحمام').length).toBeGreaterThanOrEqual(1);
     // المجموعات: اليوم (3) وأمس (2)
@@ -73,7 +76,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     expect(screen.getByText('تراجع')).toBeTruthy();
     await press(screen.getByText('تراجع'));
     // بعد التراجع: العرض ساري من جديد والأزرار عادت.
-    await waitFor(() => expect(approveButton().textContent).toContain('3,000.000'));
+    await waitFor(() => expect(approveButton().textContent).toContain('3.000'));
     expect(screen.queryByText('وافقت على السعر.')).toBeNull();
   });
 
@@ -213,5 +216,53 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       await new Promise((r) => setTimeout(r, 80));
     });
     expect(document.querySelector('.mds-notifications-page')).toBeNull();
+  });
+
+  /* ── جولة عيوب الإشعارات 27/12 (أمر المالك الجزء 1) ── */
+
+  test('مبلغ «وافق بـ … د» من بيانات العرض: المعروض والمقروء يطابقان الفلس نفسها', async () => {
+    // المصدر الحاكم: بيانات التوصيل ت1 — العرض الساري فلس صحيح،
+    // والمبلغ يمرّ عبر moneyText (فلس ← رقم المكتبة) فلا يظهر
+    // «3,000.000 د» (الفلوس كأنها دنانير) بل «3.000 د».
+    const d1 = DELIVERIES.find((x) => x.id === 'ت1')!;
+    const quote = d1.quotes.find((q) => q.state === 'valid')!;
+    const expected = moneyText(quote.amount);
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('Zman Greens'));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    const btn = approveButton();
+    // المعروض: شكل المال الواحد (ثلاث كسور وفاصل آلاف) بدلالة البيانات.
+    expect(btn.textContent).toContain(expected);
+    expect(btn.textContent).not.toContain(`${quote.amount}`);
+    // المقروء: عقدة Money تكتب صيغة المال المقروءة في سطرها الخفي داخل
+    // الزر («3 دينار») — القارئ يسمع الفلس نفسها لا «3000 دينار».
+    const aria = formatMoney(expected, { texts: getMoneyTexts() }).aria;
+    expect(btn.textContent).toContain(aria);
+    expect(btn.textContent).not.toContain(`${quote.amount} دينار`);
+  });
+
+  test('لا بقايا مشروع قديم عند المالك: سياقا ت3 من وصفها، والبلاغ على إعلانه ببياناته، ولا قماش في الصفحة', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('Zman Greens'));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    const page = document.querySelector('.mds-notifications-page');
+    expect(page).not.toBeNull();
+    const text = page?.textContent ?? '';
+    // الكلمتان الباقيتان من المشروع القديم اختفتا من صفحة المالك.
+    expect(text).not.toContain('قماش');
+    expect(text).not.toContain('كوز');
+    // السياقان مشتقان من البيانات: وصف ت3 وعنوان الإعلان المُبلّغ عنه.
+    const d3 = DELIVERIES.find((x) => x.id === 'ت3')!;
+    expect(text).toContain(`${d3.description} · ${d3.from} إلى ${d3.to}`);
+    const reported = LISTINGS.find((l) => l.id === 'ع1')!;
+    expect(text).toContain(reported.title);
   });
 });
