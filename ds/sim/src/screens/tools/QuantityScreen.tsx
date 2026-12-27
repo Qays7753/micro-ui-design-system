@@ -121,7 +121,7 @@ export function QuantityScreen() {
           label="الفترة"
           trailing={<span className="mds-type-body-strong">{PERIOD_LABELS[draft.period].name}</span>}
           onPress={() => setPeriodOpen(true)}
-          leading={<ExpandIcon size={16} />}
+          leading={<ExpandIcon size={20} />}
         />
         <div onBlur={touch('expenses')} onKeyDown={(e) => toolEnterKey(e, false, calculate)}>
           <AmountField
