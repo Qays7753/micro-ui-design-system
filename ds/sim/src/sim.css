@@ -1582,16 +1582,18 @@ button.sim-later--tap {
   );
 }
 
-/* أ1: الشريط العلوي ثابت في هذه الشاشة (وحدها — صف الشهر لا يمر تحته
-   عند أي تمرير، ش8). المكتبة تملك خلفيته وطبقته (layer.bars). */
-.sim-screen[data-ordcal-view='calendar'] > .mds-context-bar {
+/* أ1: الشريط العلوي ثابت في هذه الشاشة في عرضيها (أمر المنسق 27/12،
+   O02: الشريط ثابت في القائمة كما في التقويم — وصف الأدوات نفسه
+   يلتصق تحته). المكتبة تملك خلفيته وطبقته (layer.bars). */
+.sim-screen[data-ordcal-view] > .mds-context-bar {
   position: sticky;
   top: 0;
 }
 
 /* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
-   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة الكاملة تبقى على فجوة الجسم. */
-.sim-ordcal[data-sim-orders-view='calendar'] {
+   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة (O02) كذلك: الشريط ثم
+   عنوان المجموعة الأولى ملاصق — .pd بلا حشوة عمودية. */
+.sim-ordcal[data-sim-orders-view] {
   gap: 0;
   padding-block-start: 0;
 }
@@ -1759,6 +1761,36 @@ button.sim-later--tap {
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
+}
+
+/* ══ قائمة الطلبات (O02، أمر المنسق 27/12) ═══════════════════════════
+   المجموعات متراصة كما في النموذج (.pd بلا فجوات: بطاقة فعنوان 48
+   فبطاقة) — فجوات الأجندة العامة تُصفّر في هذه الشاشة وحدها، والعنوان
+   الجديد (48/18-600) من المكوّن (heading--day). */
+.sim-ordcal .mds-agenda-list {
+  gap: 0;
+}
+
+.sim-ordcal .mds-agenda-list-group {
+  gap: 0;
+}
+
+/* الصف 64 (O01–O03، .rw): 10+24+20+10 — الحشوة 10 لا 12، والحد الأدنى
+   64 لا 72. صف الشارة أطول: 20+4+24=48 في بلوغ 68 كما في النموذج.
+   سطرا النص يُرصفان بلا فجوة (النموذج .m: b فوق small مباشرة) — الصفر
+   على عمود النص وحده؛ فجوة عمود النهاية (وقت فوق شارة) تبقى 4 كما في
+   النموذج (.e gap:4). يشمل صفوف التقويم (OrderRow) وصفوف القائمة
+   (ObjectRow) معاً — النموذج واحد (.rw في O01 وO02 وO03). السياق
+   وحده؛ سلّم الصفوف في بقية الشاشات كما هو. */
+.sim-ordcal .mds-order-row,
+.sim-ordcal .mds-agenda-list .mds-object-row {
+  min-block-size: 64px;
+  padding-block: 10px;
+}
+
+.sim-ordcal .mds-order-row-content > .mds-order-row-text,
+.sim-ordcal .mds-agenda-list .mds-object-row > .mds-object-row-text {
+  gap: 0px;
 }
 
 
@@ -3956,6 +3988,15 @@ button.sim-later--tap {
    قبل المحتوى) — فلا شيء تحت المربع ولا شيء فوق شيء. */
 .sim-searchnext-guest .mds-page-search-page {
   padding-block-start: 64px;
+}
+
+/* شريط الزائر (أمر المنسق 27/12): هامش مبدّل «السوق / دليل السائقين»
+   كبقية الصفحة — في بنية البحث الجديد يجلس محتوى الزائر مباشرة في
+   صفحة PageSearch بلا حشوة جانبية، فالمبدّل (width:100%) كان يمتد
+   إلى حافتي الشاشة ويلتصق المختار بالحافة؛ في الهيكل القديم يرث 16
+   من غلاف الشاشة، فالهامش هنا يثبت القياس نفسه في البنيتين. */
+.sim-searchnext-guest .sim-guest-seg {
+  margin-inline: var(--mds-layout-screen-margin-phone);
 }
 
 /* صفوف نتائج البحث بطول نموذج 12-search (rs0: 64 وإبهام 48): حشوة الصف

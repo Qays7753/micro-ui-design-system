@@ -29,6 +29,8 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  /* عمود تمرير واحد — لا تمرير أفقي في أي عرض (K13 و130%). */
+  overflow-x: hidden;
 }
 
 /* ── عناصر المحتوى المشتركة (K01 وK05..K10): بطاقة بيضاء 24

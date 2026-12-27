@@ -268,9 +268,11 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
     // كثافة اليوم (26/12/2026): العنوان نفسه تحمله 1235 اليوم و1212 في
     // يوم 1/12 — الصف المطلوب هو 1192 بعينه (رنا، تلاع العلي) فيُمسك
-    // بمعرّفه في سطر الصف الثاني.
-    const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت × 150/))
-      .find((el) => (el.closest('button')?.textContent ?? '').includes('طلب 1192'))!;
+    // بمعرّفه في سطر الصف الثاني. البندان 215 و216 (أمر 27/12): الكمية
+    // «× 150» في نهاية العنوان (title-end) لا داخل نص الاسم نفسه.
+    const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت/))
+      .find((el) => (el.closest('button')?.textContent ?? '').includes('طلب 1192')
+        && (el.closest('.mds-object-row')?.querySelector('.mds-object-row-title-end')?.textContent ?? '').includes('× 150'))!;
     await press(row);
     await press(screen.getByText('احجز توصيلاً'));
     await press(screen.getByRole('button', { name: 'كل السائقين' }));
