@@ -1,0 +1,27 @@
+{
+  "size": {
+    "row-circle": 40,
+    "row-fils": "75%",
+    "sheet-short-max": "62%"
+  },
+  "layout": {
+    "row-divider-inset": [
+      44,
+      40,
+      28,
+      20
+    ]
+  },
+  "motion": {
+    "ease": {
+      "slide-name": "cubic-bezier(.35,0,.65,1)"
+    },
+    "slide-name": {
+      "hold": 1300,
+      "forward-rate": 32,
+      "forward-min-ms": 900,
+      "back-rate": 14,
+      "back-min-ms": 700
+    }
+  }
+}
