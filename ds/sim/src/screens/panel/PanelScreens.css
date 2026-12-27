@@ -310,6 +310,9 @@
 }
 
 .sim-ppage-avatar {
+  /* سياق موضع الشارة: الأفاتار الأصغر بلا سياق كانت الشارة تلاحظ
+     أبعد سلف positioned فظهرت وحدها بزاوية الشاشة (عيب المنسق 1-2). */
+  position: relative;
   inline-size: 56px;
   block-size: 56px;
   flex: none;
@@ -613,10 +616,14 @@
 /* رسمتا الأعمال داخل مربع 44: بعرض المربع بلا فيض يغطي النص
    (كانت تغطي أوله — gap سالب بالقياس). */
 .sim-apanel-row-square > span svg {
-  inline-size: 44px;
-  block-size: 44px;
+  /* مهم: رسومات StartArt تحمل سمات inline (width 52 وoverflow
+     visible) — فالقاعدة تهيمن عليهما ليعمل احتواء viewBox داخل
+     المربع: الرسمة كاملة بلا قص ولا تشويه (عيب المنسق 1-1). */
+  inline-size: 44px !important;
+  block-size: 44px !important;
   max-inline-size: 100%;
   max-block-size: 100%;
+  overflow: hidden !important;
 }
 
 /* K08: الصورة الكبيرة 112 radius-xl وسط البطاقة والكاميرا شارتها. */
