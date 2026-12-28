@@ -4668,6 +4668,10 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "كانون الأول";
     };
+    readonly 'order.captionSep': {
+        readonly kind: "badge";
+        readonly text: "، ";
+    };
     readonly 'order.draft': {
         readonly kind: "badge";
         readonly text: "مسودة";
@@ -11931,6 +11935,10 @@ export declare const ar: {
     'month.12': {
         readonly kind: "screen-reader";
         readonly text: "كانون الأول";
+    };
+    'order.captionSep': {
+        readonly kind: "badge";
+        readonly text: "، ";
     };
     'order.draft': {
         readonly kind: "badge";

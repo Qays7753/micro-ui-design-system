@@ -125,13 +125,11 @@
   flex: 0 0 auto;
 }
 
-/* §3.5: the full sheet's body — the same scroll containment and the
-   direct-child ActionBar reservation (the ت6/ت7 contract). The body
-   itself keeps the sheet padding; the ActionBar rides the panel's
-   bottom edge. */
-.mds-sheet--size-full .mds-sheet-body {
-  padding-block-start: var(--mds-layout-sheet-padding);
-}
+/* §3.5: the full sheet's ActionBar reservation — the ت6/ت7 contract. The
+   body's own anatomy (gap + padding) moved to the MICRO-R7 rule below
+   (12-sheet-or-page): its padding shorthand replaces the old
+   padding-block-start here, so the two rules merged into one and the
+   no-duplicate-selectors gate stays green with the same computed values. */
 
 /* ── Entry (ح05) — the opening motion LIVES HERE, in the package (the
    host-check proof: the sheet the owner sees in the simulation is the
@@ -419,3 +417,102 @@
 .mds-sheet-body::-webkit-scrollbar {
   display: none;
 }
+
+/* ═══ MICRO-R7 (12-sheet-or-page/component.css) — منسوخ كما هو. هذه
+   القواعد وحدها تتغير؛ باقي الملف فوقها يبقى كما هو: السحب، والستارة،
+   والطبقات، والحركة. ═══ */
+
+/* ── 1. اللوح القصير: اختيار أو تأكيد أو نظرة ──
+   بطول محتواه، ولا يزيد عن 62% من الشاشة. ما زاد يُمرَّر داخله.
+   يحل محل min-height: 50% وmax-height: 92% وradius-lg في .mds-sheet-panel. */
+.mds-sheet:not(.mds-sheet--form, .mds-sheet--full, .mds-sheet--size-full) .mds-sheet-panel {
+  min-block-size: 0;
+  max-block-size: var(--mds-size-sheet-short-max);
+}
+
+.mds-sheet:not(.mds-sheet--size-full) .mds-sheet-panel {
+  border-start-start-radius: var(--mds-radius-xl);
+  border-start-end-radius: var(--mds-radius-xl);
+}
+
+/* قائمة اختيارات (variant="choice"): أبيض، والصفوف مباشرة عليه بلا بطاقة داخلية. */
+.mds-sheet--choice .mds-sheet-panel {
+  background-color: var(--mds-color-surface);
+}
+
+.mds-sheet--choice .mds-sheet-body {
+  gap: 0;
+  padding-inline: 0;
+  padding-block-end: calc(var(--mds-space-12) + env(safe-area-inset-bottom));
+}
+
+.mds-sheet--choice .mds-sheet-header {
+  padding-block-end: var(--mds-space-8);
+}
+
+/* العنوان لا يدخل تحت زر ✕ مهما كبر الخط. */
+.mds-sheet:not(.mds-sheet--size-full) .mds-sheet-header {
+  padding-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-icon-button));
+}
+
+/* الصف المختار: علامة صح في آخره. */
+.mds-sheet-check {
+  flex: none;
+  align-self: center;
+  color: var(--mds-color-brand-anchor);
+}
+
+/* الصف غير المختار يحجز مكان العلامة، فتبقى المبالغ على خط واحد. */
+.mds-sheet-check[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* نص التأكيد، وزرّاه تحت بعضهما: الآمن أولاً. */
+.mds-sheet-message {
+  margin: 0;
+  padding-inline: var(--mds-layout-sheet-padding);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-sheet-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-16) var(--mds-layout-sheet-padding) var(--mds-space-4);
+}
+
+.mds-sheet-buttons .mds-button {
+  inline-size: 100%;
+}
+
+/* ── 2. شاشة الكتابة (size="full"): بيع، تحصيل، مصروف، وكل ما فيه حقل ──
+   أرضية canvas والحقول بيضاء. الرأس: ✕ ثم العنوان. الحفظ في الأسفل دائماً. */
+.mds-sheet--size-full .mds-sheet-panel,
+.mds-sheet--size-full .mds-sheet-contextbar {
+  background-color: var(--mds-color-canvas);
+}
+
+.mds-sheet--size-full .mds-sheet-contextbar {
+  block-size: auto;
+  min-block-size: var(--mds-size-context-bar);
+  gap: var(--mds-space-4);
+  padding-inline-start: var(--mds-space-8);
+}
+
+.mds-sheet--size-full .mds-sheet-title-full {
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
+.mds-sheet--size-full .mds-sheet-body {
+  gap: var(--mds-layout-field-to-field);
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) var(--mds-layout-screen-margin-phone);
+}
+
+.mds-sheet--size-full .mds-action-bar .mds-button {
+  flex: 1;
+}
+
+/* ── 3. تقليل الحركة ── موجود في Sheet.css: يظهر في مكانه بلا انزلاق. */

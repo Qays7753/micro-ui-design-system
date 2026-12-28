@@ -1385,6 +1385,9 @@ export const arBase = {
   'month.12': { kind: 'screen-reader', text: 'كانون الأول' },
   // The TEN order states + their «next step» texts (ADDENDUM 2.2.1 — the
   // badge text and the next-step label ride the SAME table).
+  /* MICRO-R7 (06-rows TEXTS): فاصل السطر الثاني المشترك — «سلمى
+   * الحوراني، طلب 1210». قطعة ترى لا تُقرأ (aria-hidden عند التركيب). */
+  'order.captionSep': { kind: 'badge', text: '، ' },
   'order.draft': { kind: 'badge', text: 'مسودة' },
   'order.tentative': { kind: 'badge', text: 'اتفاق مبدئي' },
   'order.confirmed': { kind: 'badge', text: 'مؤكد' },

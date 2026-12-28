@@ -157,7 +157,10 @@ describe('SearchFilters (MICRO-R7)', () => {
     await waitFor(() => expect(screen.getByTestId('applied').textContent).toBe(''));
     expect(container.querySelector('.mds-filter-bar-count')).toBeNull();
     // ق3: الرجوع يخرج بلا تغيير — المسودة ضاعت والمطبَّق كما كان.
-    const back = screen.getByRole('button', { name: 'رجوع' });
+    // MICRO-R7 12 §2 (TEXTS): زر أول شاشة الكتابة صار ✕ واسمه للقارئ
+    // «أغلق» — الصفحة Sheet size="full" فيلبس العقد الجديد، وبيت الاختبار
+    // واحد: الخروج بلا تغيير.
+    const back = screen.getByRole('button', { name: 'أغلق' });
     fireEvent.pointerDown(back);
     fireEvent.pointerUp(back);
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());

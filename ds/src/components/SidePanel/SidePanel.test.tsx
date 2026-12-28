@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SidePanel } from './SidePanel';
 import { SidePanelStates } from './SidePanel.states';
+import { ar } from '../../i18n/ar';
 import { DensityProvider } from '../../lib/density';
 import type { SidePanelHandle } from './SidePanel.types';
 import { Sheet } from '../Sheet/index';
@@ -44,24 +45,31 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
     expect(SidePanelStates).toContain('open');
   });
 
-  it('the width formula, the cap, the radii and the layers ride the tokens (ب2)', () => {
+  it('the width formula, the cap, the straight edge and the layers ride the tokens (ب2 + MICRO-R7 13 §1)', () => {
     const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
-    expect(css).toContain('width: calc(100% - var(--mds-size-side-panel-gap))');
-    expect(css).toContain('max-width: var(--mds-size-side-panel-max-width)');
-    expect(css).toContain('border-start-end-radius: var(--mds-radius-xl)');
-    expect(css).toContain('border-end-end-radius: var(--mds-radius-xl)');
-    expect(css).toContain('border-start-start-radius: 0');
+    expect(css).toContain('inline-size: calc(100% - var(--mds-size-side-panel-gap))');
+    expect(css).toContain('max-inline-size: var(--mds-size-side-panel-max-width)');
+    // MICRO-R7 13 §1: حافة القائمة خط مستقيم من فوق إلى تحت، بلا زوايا مدوّرة
+    expect(css).toContain('border-radius: 0');
+    expect(css).not.toContain('border-start-end-radius: var(--mds-radius-xl)');
     expect(css).toContain('z-index: var(--mds-layer-scrim)');
     expect(css).toContain('z-index: var(--mds-layer-sheet)');
     expect(css).toContain('box-shadow: var(--mds-elevation-float)');
-    expect(css).toContain('overscroll-behavior: contain');
-    expect(css).toContain('env(safe-area-inset-top)');
-    expect(css).toContain('env(safe-area-inset-bottom)');
+    // MICRO-R7 13 §2: the scroll moved to the body alone (contain rides it)
+    expect(css).toMatch(/\.mds-side-panel-body \{[^}]*overscroll-behavior: contain/s);
+    expect(css).toMatch(/\.mds-side-panel-panel \{[^}]*overflow: hidden/s);
+    // the safe areas: the head's floor carries the top inset, the body the bottom
+    expect(css).toMatch(/\.mds-side-panel-head \{[^}]*env\(safe-area-inset-top\)/s);
+    expect(css).toMatch(/\.mds-side-panel-body \{[^}]*env\(safe-area-inset-bottom\)/s);
     // the entrance and the exit ride the sheet family's own tokens
     expect(css).toContain('transition: transform var(--mds-motion-duration-lg) var(--mds-motion-ease-micro)');
     expect(css).toContain('transition: transform var(--mds-motion-exit-lg) var(--mds-motion-ease-exit)');
     // the drag release returns with the standard motion (h07)
     expect(css).toContain('transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro)');
+    // the fixed head and its scroll hairline (13 §1/§2)
+    expect(css).toContain('.mds-side-panel-head {');
+    expect(css).toContain('.mds-side-panel-head--scrolled {\n  border-block-end-color: var(--mds-color-surface-edge);\n}');
+    expect(css).toContain('.mds-side-panel-title {');
   });
 
   it('closes from the scrim, Escape and close() — onDismiss then onClosed (ب3)', async () => {
@@ -328,6 +336,88 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
       await new Promise((r) => setTimeout(r, 30));
     });
     expect(onDismiss).not.toHaveBeenCalled();
+  });
+});
+
+describe('SidePanel fixed head (MICRO-R7 13-side-menu §2)', () => {
+  it('title draws the fixed head: the h2 «حسابي» named for the reader, the content scrolls in the body under it', async () => {
+    const { container } = host(
+      <SidePanel open title="حسابي" onDismiss={() => {}}>
+        <button type="button">صف داخل القائمة</button>
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const head = container.querySelector('.mds-side-panel-head') as HTMLElement;
+    expect(head).not.toBeNull();
+    const h2 = head.querySelector('.mds-side-panel-title') as HTMLElement;
+    expect(h2.textContent).toBe('حسابي');
+    expect(h2.className).toContain('mds-type-title-section');
+    // the h2 is the panel's accessible name (the reader hears the word)
+    const root = container.querySelector('.mds-side-panel') as HTMLElement;
+    expect(root.getAttribute('aria-labelledby')).toBe(h2.id);
+    // the content rides the BODY (the scroll moved from the panel — 13 §2)
+    const body = container.querySelector('.mds-side-panel-body') as HTMLElement;
+    expect(body).not.toBeNull();
+    expect(body.textContent).toContain('صف داخل القائمة');
+    const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+    expect(panel.querySelector('.mds-side-panel-head')?.nextElementSibling).toBe(body);
+  });
+
+  it('the ✕ in the head rides requestDismiss — the same exit motion then onDismiss (13 §2)', async () => {
+    const onDismiss = vi.fn();
+    const onClosed = vi.fn();
+    const { container } = host(
+      <SidePanel open title="حسابي" onDismiss={onDismiss} onClosed={onClosed}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const close = container.querySelector('.mds-side-panel-head .mds-icon-button') as HTMLElement;
+    expect(close).not.toBeNull();
+    // the ✕'s own word «أغلق» (closeLabel overrides for the host's flow)
+    expect(close.getAttribute('aria-label')).toBe(ar['sheet.close'].text);
+    fireEvent.pointerDown(close);
+    fireEvent.pointerUp(close);
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onClosed).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(container.querySelector('.mds-side-panel')).toBeNull());
+  });
+
+  it('closeLabel names the ✕ for the host; the hairline rides the BODY scroll (23.16)', async () => {
+    const { container } = host(
+      <SidePanel open title="حسابي" closeLabel="أنهِ الجلسة" onDismiss={() => {}}>
+        <div style={{ height: 400 }}>طويل</div>
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const close = container.querySelector('.mds-side-panel-head .mds-icon-button') as HTMLElement;
+    expect(close.getAttribute('aria-label')).toBe('أنهِ الجلسة');
+    // the hairline is OFF at rest, ON while the body is scrolled, off again
+    const head = container.querySelector('.mds-side-panel-head') as HTMLElement;
+    expect(head.className).not.toContain('mds-side-panel-head--scrolled');
+    const body = container.querySelector('.mds-side-panel-body') as HTMLElement;
+    Object.defineProperty(body, 'scrollTop', { value: 24, configurable: true });
+    fireEvent.scroll(body);
+    expect(head.className).toContain('mds-side-panel-head--scrolled');
+    Object.defineProperty(body, 'scrollTop', { value: 0, configurable: true });
+    fireEvent.scroll(body);
+    expect(head.className).not.toContain('mds-side-panel-head--scrolled');
+  });
+
+  it('without title the panel is a container exactly as before — the body still scrolls the content', async () => {
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
+        <TitleLine />
+        <button type="button">زر القديم</button>
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    expect(container.querySelector('.mds-side-panel-head')).toBeNull();
+    const root = container.querySelector('.mds-side-panel') as HTMLElement;
+    expect(root.getAttribute('aria-labelledby')).toBe(TITLE_ID);
+    // the content rides the body wrapper either way (the new anatomy)
+    const body = container.querySelector('.mds-side-panel-body') as HTMLElement;
+    expect(body?.textContent).toContain('زر القديم');
   });
 });
 
