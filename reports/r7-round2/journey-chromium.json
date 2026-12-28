@@ -1,0 +1,547 @@
+[
+ {
+  "name": "360×740: أدوار: زر «جرّب الدخول من أول مرة»",
+  "ok": true,
+  "detail": "الزر موجود"
+ },
+ {
+  "name": "360×740: J01 العنوان الجديد سطراً واحداً",
+  "ok": true,
+  "detail": "مشروعك أوضح من أول يوم"
+ },
+ {
+  "name": "360×740: J01 الرسم يأخذ ما بقي من الشاشة (flex 1 0 200 بلا سقف)",
+  "ok": true,
+  "detail": "{'title': 'مشروعك أوضح من أول يوم', 'h1H': 38, 'artH': 436, 'artFlex': '1 0 200px', 'artMax': 'none', 'skip': True, 'skipW': 44, 'skipTop': 8, 'docW': 360, 'gslot': True, 'links': ['تصفّح بلا حساب', 'ليس عندي حساب Google"
+ },
+ {
+  "name": "360×740: J01 «تجاوز» صغير في زاوية الشاشة الأولى وحدها",
+  "ok": true,
+  "detail": "{'title': 'مشروعك أوضح من أول يوم', 'h1H': 38, 'artH': 436, 'artFlex': '1 0 200px', 'artMax': 'none', 'skip': True, 'skipW': 44, 'skipTop': 8, 'docW': 360, 'gslot': True, 'links': ['تصفّح بلا حساب', 'ليس عندي حساب Google"
+ },
+ {
+  "name": "360×740: J01 بلا فيض أفقي",
+  "ok": true,
+  "detail": "360"
+ },
+ {
+  "name": "360×740: J01 زر Google والرابطان",
+  "ok": true,
+  "detail": "['تصفّح بلا حساب', 'ليس عندي حساب Google']"
+ },
+ {
+  "name": "360×740: S01 اللوح قصير بعنوان واحد",
+  "ok": true,
+  "detail": "{'present': True, 'title': ['ليس عندك حساب Google؟'], 'rows': 3, 'neutral': 3, 'caps': [{'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}], 'behindTitle': 'مشروعك أوضح من أول يوم', 'docW'"
+ },
+ {
+  "name": "360×740: S01 ثلاثة صفوف بدوائر neutral",
+  "ok": true,
+  "detail": "{'present': True, 'title': ['ليس عندك حساب Google؟'], 'rows': 3, 'neutral': 3, 'caps': [{'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}], 'behindTitle': 'مشروعك أوضح من أول يوم', 'docW'"
+ },
+ {
+  "name": "360×740: S01 الشروح كاملة بلا قصّ",
+  "ok": true,
+  "detail": "[{'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}]"
+ },
+ {
+  "name": "360×740: S01 الشاشة الأولى خلفه",
+  "ok": true,
+  "detail": "مشروعك أوضح من أول يوم"
+ },
+ {
+  "name": "360×740: S01 بلا فيض أفقي",
+  "ok": true,
+  "detail": "360"
+ },
+ {
+  "name": "360×740: S02 «جرّب حساب هاتفك» يغلق اللوح ويضيء الخانة",
+  "ok": true,
+  "detail": "{'sheetGone': True, 'here': True, 'ring': True}"
+ },
+ {
+  "name": "360×740: S02 الإطار يختفي بأول لمسة",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "360×740: «نسيت كلمة السر» فعل حقيقي (نافذة/بلا عطل)",
+  "ok": true,
+  "detail": "popup=1"
+ },
+ {
+  "name": "360×740: رجوع الهاتف يغلق اللوح",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×740: J02 ننتظر Google",
+  "ok": true,
+  "detail": "{'wait': True, 'screen': 'waiting'}"
+ },
+ {
+  "name": "360×740: رجوع الهاتف من J02 يعود إلى J01",
+  "ok": true,
+  "detail": "welcome"
+ },
+ {
+  "name": "360×740: J14 لم يكتمل الدخول",
+  "ok": true,
+  "detail": "{'screen': 'cancelled', 'banner': True}"
+ },
+ {
+  "name": "360×740: رجوع الهاتف من J14 يعود إلى J02",
+  "ok": true,
+  "detail": "waiting"
+ },
+ {
+  "name": "360×740: الرجوع الثاني يعود إلى J01",
+  "ok": true,
+  "detail": "welcome"
+ },
+ {
+  "name": "360×740: «تجاوز» يخرج إلى شاشة الأدوار",
+  "ok": true,
+  "detail": "{'roles': True, 'start': True}"
+ },
+ {
+  "name": "360×740: J05 شاشة الأدوار بعد اكتمال الدخول الشكلي",
+  "ok": true,
+  "detail": "roles"
+ },
+ {
+  "name": "360×740: J06 اسم المشروع",
+  "ok": true,
+  "detail": "projectName"
+ },
+ {
+  "name": "360×740: J07 أول شاشة بعد الإنشاء",
+  "ok": true,
+  "detail": "{'screen': 'firstOpen', 'name': True}"
+ },
+ {
+  "name": "360×740: الدخول إلى التطبيق من البطاقة",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×740: القائمة تفتح من زر الشاشة (عرض 304)",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 0}"
+ },
+ {
+  "name": "360×740: رجوع الهاتف يغلق اللوحة",
+  "ok": true,
+  "detail": "{'present': False}"
+ },
+ {
+  "name": "360×740: صف معلوماتي يفتح صفحته",
+  "ok": true,
+  "detail": "معلوماتي"
+ },
+ {
+  "name": "360×740: الرجوع من معلوماتي يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 0}"
+ },
+ {
+  "name": "360×740: صف مشاريعي وأعمالي يفتح صفحته",
+  "ok": true,
+  "detail": "مشاريعي وأعمالي"
+ },
+ {
+  "name": "360×740: الرجوع من مشاريعي وأعمالي يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 47}"
+ },
+ {
+  "name": "360×740: صف الدخول والأمان يفتح صفحته",
+  "ok": true,
+  "detail": "الدخول والأمان"
+ },
+ {
+  "name": "360×740: الرجوع من الدخول والأمان يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 117}"
+ },
+ {
+  "name": "360×740: صف الإشعارات يفتح صفحته",
+  "ok": true,
+  "detail": "الإشعارات"
+ },
+ {
+  "name": "360×740: الرجوع من الإشعارات يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 305}"
+ },
+ {
+  "name": "360×740: صف عن مايكرو يفتح صفحته",
+  "ok": true,
+  "detail": "عن مايكرو"
+ },
+ {
+  "name": "360×740: الرجوع من عن مايكرو يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 388}"
+ },
+ {
+  "name": "360×740: صف المساعدة يفتح صفحته",
+  "ok": true,
+  "detail": "المساعدة"
+ },
+ {
+  "name": "360×740: الرجوع من المساعدة يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 388}"
+ },
+ {
+  "name": "360×740: تأكيد بدّل الحساب؟ بعنوان واحد وزرَّين",
+  "ok": true,
+  "detail": "{'titles': ['بدّل الحساب؟'], 'once': True, 'backBtn': True}"
+ },
+ {
+  "name": "360×740: تأكيد سجّل الخروج؟ بعنوان واحد وزرَّين",
+  "ok": true,
+  "detail": "{'titles': ['سجّل الخروج؟'], 'once': True, 'backBtn': True}"
+ },
+ {
+  "name": "360×740: تأكيد احذف الحساب؟ بعنوان واحد وزرَّين",
+  "ok": true,
+  "detail": "{'titles': ['احذف الحساب؟'], 'once': True, 'backBtn': True}"
+ },
+ {
+  "name": "360×740: اللوحة تعمل بعد التأكيدات الثلاثة",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 117}"
+ },
+ {
+  "name": "360×740: K08 إعدادات المشروع",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×740: K08 حقل الاسم يفتح للتحرير فوق اللوح (740)",
+  "ok": true,
+  "detail": "{'present': True, 'inputTop': 436, 'vh': 740, 'focused': True}"
+ },
+ {
+  "name": "360×740: M04 الاسم الطويل على SlideName بسطر واحد",
+  "ok": true,
+  "detail": "{'name': 'مصنع الأصيل للأقمشة والتغليف والتوزيع', 'slide': True, 'masked': False, 'overflow': False}"
+ },
+ {
+  "name": "360×740: ورقة صورة المشروع تفتح",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×740: الستارة تغلق الورقة واللوحة تعمل بعدها",
+  "ok": true,
+  "detail": "{'gone': True, 'panel': True}"
+ },
+ {
+  "name": "360×740: M06 المفتاح من اللوحة والخلفية مقنّعة",
+  "ok": true,
+  "detail": "{'line': 'المبالغ مخفية الآن', 'behind': True}"
+ },
+ {
+  "name": "360×740: أدواتي: اللوحة تغلق وشاشة أدواتي تُدخل",
+  "ok": true,
+  "detail": "{'screen': 'tools', 'panel': False}"
+ },
+ {
+  "name": "360×740: الرجوع من أدواتي إلى الشاشة التي تحت اللوحة (replacedPanel)",
+  "ok": true,
+  "detail": "{'screen': 'today', 'panel': False}"
+ },
+ {
+  "name": "360×740: اللوحة تعود من زر القائمة",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 0}"
+ },
+ {
+  "name": "360×740: سجّل الخروج يعود إلى شاشة الأدوار (الحية)",
+  "ok": true,
+  "detail": "{'roles': True, 'panel': False}"
+ },
+ {
+  "name": "360×640: أدوار: زر «جرّب الدخول من أول مرة»",
+  "ok": true,
+  "detail": "الزر موجود"
+ },
+ {
+  "name": "360×640: J01 العنوان الجديد سطراً واحداً",
+  "ok": true,
+  "detail": "مشروعك أوضح من أول يوم"
+ },
+ {
+  "name": "360×640: J01 الرسم يأخذ ما بقي من الشاشة (flex 1 0 200 بلا سقف)",
+  "ok": true,
+  "detail": "{'title': 'مشروعك أوضح من أول يوم', 'h1H': 38, 'artH': 336, 'artFlex': '1 0 200px', 'artMax': 'none', 'skip': True, 'skipW': 44, 'skipTop': 8, 'docW': 360, 'gslot': True, 'links': ['تصفّح بلا حساب', 'ليس عندي حساب Google"
+ },
+ {
+  "name": "360×640: J01 «تجاوز» صغير في زاوية الشاشة الأولى وحدها",
+  "ok": true,
+  "detail": "{'title': 'مشروعك أوضح من أول يوم', 'h1H': 38, 'artH': 336, 'artFlex': '1 0 200px', 'artMax': 'none', 'skip': True, 'skipW': 44, 'skipTop': 8, 'docW': 360, 'gslot': True, 'links': ['تصفّح بلا حساب', 'ليس عندي حساب Google"
+ },
+ {
+  "name": "360×640: J01 بلا فيض أفقي",
+  "ok": true,
+  "detail": "360"
+ },
+ {
+  "name": "360×640: J01 زر Google والرابطان",
+  "ok": true,
+  "detail": "['تصفّح بلا حساب', 'ليس عندي حساب Google']"
+ },
+ {
+  "name": "360×640: S01 اللوح قصير بعنوان واحد",
+  "ok": true,
+  "detail": "{'present': True, 'title': ['ليس عندك حساب Google؟'], 'rows': 3, 'neutral': 3, 'caps': [{'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}], 'behindTitle': 'مشروعك أوضح من أول يوم', 'docW'"
+ },
+ {
+  "name": "360×640: S01 ثلاثة صفوف بدوائر neutral",
+  "ok": true,
+  "detail": "{'present': True, 'title': ['ليس عندك حساب Google؟'], 'rows': 3, 'neutral': 3, 'caps': [{'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}], 'behindTitle': 'مشروعك أوضح من أول يوم', 'docW'"
+ },
+ {
+  "name": "360×640: S01 الشروح كاملة بلا قصّ",
+  "ok": true,
+  "detail": "[{'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}, {'fits': True, 'lines': 1}]"
+ },
+ {
+  "name": "360×640: S01 الشاشة الأولى خلفه",
+  "ok": true,
+  "detail": "مشروعك أوضح من أول يوم"
+ },
+ {
+  "name": "360×640: S01 بلا فيض أفقي",
+  "ok": true,
+  "detail": "360"
+ },
+ {
+  "name": "360×640: S02 «جرّب حساب هاتفك» يغلق اللوح ويضيء الخانة",
+  "ok": true,
+  "detail": "{'sheetGone': True, 'here': True, 'ring': True}"
+ },
+ {
+  "name": "360×640: S02 الإطار يختفي بأول لمسة",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "360×640: «نسيت كلمة السر» فعل حقيقي (نافذة/بلا عطل)",
+  "ok": true,
+  "detail": "popup=1"
+ },
+ {
+  "name": "360×640: رجوع الهاتف يغلق اللوح",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×640: J02 ننتظر Google",
+  "ok": true,
+  "detail": "{'wait': True, 'screen': 'waiting'}"
+ },
+ {
+  "name": "360×640: رجوع الهاتف من J02 يعود إلى J01",
+  "ok": true,
+  "detail": "welcome"
+ },
+ {
+  "name": "360×640: J14 لم يكتمل الدخول",
+  "ok": true,
+  "detail": "{'screen': 'cancelled', 'banner': True}"
+ },
+ {
+  "name": "360×640: رجوع الهاتف من J14 يعود إلى J02",
+  "ok": true,
+  "detail": "waiting"
+ },
+ {
+  "name": "360×640: الرجوع الثاني يعود إلى J01",
+  "ok": true,
+  "detail": "welcome"
+ },
+ {
+  "name": "360×640: «تجاوز» يخرج إلى شاشة الأدوار",
+  "ok": true,
+  "detail": "{'roles': True, 'start': True}"
+ },
+ {
+  "name": "360×640: J05 شاشة الأدوار بعد اكتمال الدخول الشكلي",
+  "ok": true,
+  "detail": "roles"
+ },
+ {
+  "name": "360×640: J06 اسم المشروع",
+  "ok": true,
+  "detail": "projectName"
+ },
+ {
+  "name": "360×640: J07 أول شاشة بعد الإنشاء",
+  "ok": true,
+  "detail": "{'screen': 'firstOpen', 'name': True}"
+ },
+ {
+  "name": "360×640: الدخول إلى التطبيق من البطاقة",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×640: القائمة تفتح من زر الشاشة (عرض 304)",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 0}"
+ },
+ {
+  "name": "360×640: رجوع الهاتف يغلق اللوحة",
+  "ok": true,
+  "detail": "{'present': False}"
+ },
+ {
+  "name": "360×640: صف معلوماتي يفتح صفحته",
+  "ok": true,
+  "detail": "معلوماتي"
+ },
+ {
+  "name": "360×640: الرجوع من معلوماتي يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 27}"
+ },
+ {
+  "name": "360×640: صف مشاريعي وأعمالي يفتح صفحته",
+  "ok": true,
+  "detail": "مشاريعي وأعمالي"
+ },
+ {
+  "name": "360×640: الرجوع من مشاريعي وأعمالي يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 97}"
+ },
+ {
+  "name": "360×640: صف الدخول والأمان يفتح صفحته",
+  "ok": true,
+  "detail": "الدخول والأمان"
+ },
+ {
+  "name": "360×640: الرجوع من الدخول والأمان يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 167}"
+ },
+ {
+  "name": "360×640: صف الإشعارات يفتح صفحته",
+  "ok": true,
+  "detail": "الإشعارات"
+ },
+ {
+  "name": "360×640: الرجوع من الإشعارات يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 355}"
+ },
+ {
+  "name": "360×640: صف عن مايكرو يفتح صفحته",
+  "ok": true,
+  "detail": "عن مايكرو"
+ },
+ {
+  "name": "360×640: الرجوع من عن مايكرو يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 488}"
+ },
+ {
+  "name": "360×640: صف المساعدة يفتح صفحته",
+  "ok": true,
+  "detail": "المساعدة"
+ },
+ {
+  "name": "360×640: الرجوع من المساعدة يعيد اللوحة في موضعها",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 488}"
+ },
+ {
+  "name": "360×640: تأكيد بدّل الحساب؟ بعنوان واحد وزرَّين",
+  "ok": true,
+  "detail": "{'titles': ['بدّل الحساب؟'], 'once': True, 'backBtn': True}"
+ },
+ {
+  "name": "360×640: تأكيد سجّل الخروج؟ بعنوان واحد وزرَّين",
+  "ok": true,
+  "detail": "{'titles': ['سجّل الخروج؟'], 'once': True, 'backBtn': True}"
+ },
+ {
+  "name": "360×640: تأكيد احذف الحساب؟ بعنوان واحد وزرَّين",
+  "ok": true,
+  "detail": "{'titles': ['احذف الحساب؟'], 'once': True, 'backBtn': True}"
+ },
+ {
+  "name": "360×640: اللوحة تعمل بعد التأكيدات الثلاثة",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 167}"
+ },
+ {
+  "name": "360×640: K08 إعدادات المشروع",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×640: K08 حقل الاسم يفتح للتحرير فوق اللوح (640)",
+  "ok": true,
+  "detail": "{'present': True, 'inputTop': 364, 'vh': 640, 'focused': True}"
+ },
+ {
+  "name": "360×640: M04 الاسم الطويل على SlideName بسطر واحد",
+  "ok": true,
+  "detail": "{'name': 'مصنع الأصيل للأقمشة والتغليف والتوزيع', 'slide': True, 'masked': False, 'overflow': False}"
+ },
+ {
+  "name": "360×640: ورقة صورة المشروع تفتح",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "360×640: الستارة تغلق الورقة واللوحة تعمل بعدها",
+  "ok": true,
+  "detail": "{'gone': True, 'panel': True}"
+ },
+ {
+  "name": "360×640: M06 المفتاح من اللوحة والخلفية مقنّعة",
+  "ok": true,
+  "detail": "{'line': 'المبالغ مخفية الآن', 'behind': True}"
+ },
+ {
+  "name": "360×640: أدواتي: اللوحة تغلق وشاشة أدواتي تُدخل",
+  "ok": true,
+  "detail": "{'screen': 'tools', 'panel': False}"
+ },
+ {
+  "name": "360×640: الرجوع من أدواتي إلى الشاشة التي تحت اللوحة (replacedPanel)",
+  "ok": true,
+  "detail": "{'screen': 'today', 'panel': False}"
+ },
+ {
+  "name": "360×640: اللوحة تعود من زر القائمة",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'w': 304, 'scrollTop': 0}"
+ },
+ {
+  "name": "360×640: سجّل الخروج يعود إلى شاشة الأدوار (الحية)",
+  "ok": true,
+  "detail": "{'roles': True, 'panel': False}"
+ },
+ {
+  "name": "إضافات: W07 عرض 320: الشاشة الأولى بلا فيض",
+  "ok": true,
+  "detail": "{'docW': 320, 'art': 342}"
+ },
+ {
+  "name": "إضافات: S03 اللوح على 320 بلا فيض وشروح كاملة",
+  "ok": true,
+  "detail": "{'docW': 320, 'rows': 3, 'capsFit': True}"
+ },
+ {
+  "name": "إضافات: S04 اللوح على خط 200%: لا فيض وشروح تلتف كاملة",
+  "ok": true,
+  "detail": "{'docW': 360, 'capsFit': True, 'title': True}"
+ }
+]

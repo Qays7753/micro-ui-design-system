@@ -66,37 +66,43 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     await press(screen.getByRole('button', { name: 'التغليف' }));
 
     /* القسم: اسمه المختصر عنوانه «التغليف» (أمر المطابقة 26/12 — 1-words)
-     * وصف الخلايا الأربع (§2.1). */
+     * وشريط «حدّد بحثك» (MICRO-R7 3/10: صف الخلايا صار FilterBar — الزر
+     * الغامق وعليه عدد الاختيارات، وتحته صف الاختيارات السريعة). */
     expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
     expect(screen.queryByText('التغليف والتعبئة')).toBeNull();
     expect(document.querySelector('.sim-next-topbar__title')?.textContent).toBe('التغليف');
-    const cells = document.querySelector('[data-market-next-filters]');
-    expect(cells).not.toBeNull();
-    expect(screen.getByRole('button', { name: /الفرع/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /المدينة/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /يوصّل إلى/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /الفلاتر/ })).toBeTruthy();
+    const bar = document.querySelector('[data-market-next-filters] .mds-filter-bar');
+    expect(bar).not.toBeNull();
+    expect(screen.getByRole('button', { name: /حدّد بحثك/ })).toBeTruthy();
+    /* الصف السريع (L07): مدينتي وأقل من 10 د وآخر أسبوع وموثّق وصنع في
+     * الأردن — والاختيار السريع يغيّر النتائج فوراً (§4.1). */
+    expect(screen.getByRole('button', { name: 'في عمان' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'أقل من 10 د' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'آخر أسبوع' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'موثّق' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'صنع في الأردن' })).toBeTruthy();
+    /* الخلايا القديمة رحلت (3/10 §3). */
+    expect(screen.queryByRole('button', { name: /الفرع/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /يوصّل إلى/ })).toBeNull();
 
     /* سطر النتيجة قبل الفلتر (§2.4): العدد بصيغته الملفوظة. */
     const countLine = () => document.querySelector('.sim-result-line__count')?.textContent ?? '';
     const before = countLine();
     expect(before).toMatch(/إعلان/);
 
-    /* الفلتر يغيّر النتائج: قائمة «المدينة» (اختيار واحد — §2.3) ثم
-     * «عمان»؛ الإعلانات المتبقية داخل عمان وحدها فالعدد يتغير. */
-    await press(screen.getByRole('button', { name: /المدينة/ }));
-    /* خيارات القائمة عناصر role=option بusePress (عقد المكوّن نفسه). */
-    const option = screen.getByRole('option', { name: 'عمان' });
-    await press(option);
+    /* الاختيار السريع يغيّر النتائج فوراً (§4.1): «في عمان» تختار
+     * المدينة فالإعلانات المتبقية داخل عمان وحدها والعدد يتغير، وعدد
+     * الاختيارات على الزر يصير واحداً. */
+    await press(screen.getByRole('button', { name: 'في عمان' }));
     const after = countLine();
     expect(after).toMatch(/إعلان/);
     expect(after).not.toBe(before);
+    expect(document.querySelector('.mds-filter-bar-count')?.textContent).toBe('1');
 
-    /* «امسح الكل» (§2.4): يظهر مع الفلتر ويُعيدها. */
-    const clearAll = screen.getByRole('button', { name: 'امسح الكل' });
-    expect(clearAll).toBeTruthy();
-    await press(clearAll);
+    /* ضغطه مرة ثانية يزيله (§4.1) فتعود النتائج. */
+    await press(screen.getByRole('button', { name: 'في عمان' }));
     expect(countLine()).toBe(before);
+    expect(document.querySelector('.mds-filter-bar-count')).toBeNull();
 
     /* الرجوع: الرئيسية إلى موضعها نفسه (ت9 — شرط الرحلة). */
     await press(screen.getByRole('button', { name: 'رجوع' }));
@@ -120,18 +126,43 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     tracks.forEach((t) => expect((t as HTMLElement).style.gridTemplateColumns).toContain('repeat(3'));
   });
 
-  test('«الفلاتر» تفتح شاشة كل الفلاتر (§2.3) والمفاتيح الأربعة أسطر تفتيش', async () => {
+  test('«حدّد بحثك» يفتح الصفحة الكاملة (3/10 §2/§4) وكل الفلاتر فيها', async () => {
     renderApp();
     await openMarketTab();
     await press(screen.getByRole('button', { name: 'التغليف' }));
-    await press(screen.getByRole('button', { name: /الفلاتر/ }));
-    expect(document.querySelector('[data-sim-screen-body="marketNext-filters"]')).not.toBeNull();
-    expect(screen.getByText('يوصّل لمنطقتي')).toBeTruthy();
-    expect(screen.getByText('موثّق فقط')).toBeTruthy();
-    expect(screen.getByText('دفع آجل')).toBeTruthy();
-    expect(screen.getByText('صنع في الأردن')).toBeTruthy();
+    await press(screen.getByRole('button', { name: /حدّد بحثك/ }));
+    /* الصفحة الكاملة: Sheet size="full" (12) عنوانها «حدّد بحثك» و✕
+     * يخرج بلا تغيير (§4.3). */
+    const page = document.querySelector('.mds-sheet--size-full');
+    expect(page).not.toBeNull();
+    expect(page!.getAttribute('aria-label')).toBe('حدّد بحثك');
+    /* المجموعات (P05): النوع فروع القسم، والمكان صفّا المدينة ويوصّل
+     *  إلى، والسعر زوج «من/إلى»، وطرق الدفع، ووقت النشر، والتسعير،
+     *  والحالة والتوفر، والمفتاحان — النص داخل الصفحة (كلمة «صنع في
+     *  الأردن» في الشريط خلفها كذلك فتُقاس داخلها وحدها). */
+    const pageText = () => page!.textContent ?? '';
+    expect(pageText()).toContain('النوع');
+    expect(pageText()).toContain('المكان');
+    expect(pageText()).toContain('المدينة');
+    expect(pageText()).toContain('يوصّل إلى');
+    expect(pageText()).toContain('السعر بالدينار');
+    expect(pageText()).toContain('طرق الدفع');
+    expect(pageText()).toContain('وقت النشر');
+    expect(pageText()).toContain('التسعير');
+    expect(pageText()).toContain('الحالة والتوفر');
+    expect(pageText()).toContain('موثّق فقط');
+    expect(pageText()).toContain('صنع في الأردن');
+    expect(pageText()).toContain('آجل');
     /* زر «اعرض N إعلانات» (S06) — العد بصيغة حية. */
     expect(screen.getByRole('button', { name: /اعرض \d+ إعلان/ })).toBeTruthy();
+    /* ✕ يخرج بلا تغيير (§4.3): الفلاتر خلفه كما كانت. */
+    const before = document.querySelector('.sim-result-line__count')?.textContent ?? '';
+    await press(document.querySelector('.mds-sheet--size-full button[aria-label="أغلق"]')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    expect(document.querySelector('.mds-sheet--size-full')).toBeNull();
+    expect(document.querySelector('.sim-result-line__count')?.textContent ?? '').toBe(before);
   });
 });
 

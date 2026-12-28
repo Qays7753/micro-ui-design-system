@@ -37,7 +37,7 @@ import {
   NavFinanceIcon,
   ArrowBackIcon,
   ArrowSquareOutIcon,
-  MicroLogo,
+  MicroLogoFirst,
   NavMarketIcon,
   NavOrdersIcon,
   NavTodayIcon,
@@ -354,7 +354,9 @@ export function StartFlow({
           الكاملة — الشاشة الأولى خلفه كما هي) ─────────────── */}
       {(screen === 'welcome' || screen === 'noAccount') && (
         <StartShell onExit={onExit} screen={screen} art={(
-            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+            /* 4/02 §6: في أول فتح تسبقه حركة 01 — الرسم متوقف حتى
+               تنتهي (paused يجمّد كل جزء في مكانه). */
+            <StartArt scene="welcome" paused={logoFlight} label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup ref={j01LogoRef} hidden={logoFlight} />
           <WelcomeTitle text={START_TEXTS.welcome.title} />
@@ -368,22 +370,16 @@ export function StartFlow({
           />
           <p className="sim-start-terms">{START_TEXTS.welcome.terms}</p>
           {logoFlight ? (
-            <div className="sim-start-flight" aria-hidden="true">
-              <MicroLogo
-                shape="lockup"
-                motion="open-first"
-                size={210}
-                to={j01LogoRef}
-                splash={
-                  typeof navigator !== 'undefined' &&
-                  (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-                    (navigator.platform === 'MacIntel' &&
-                      navigator.maxTouchPoints > 1))
-                }
-                label="مايكرو"
-                onEnd={() => setLogoFlight(false)}
-              />
-            </div>
+            <MicroLogoFirst
+              to={j01LogoRef}
+              splash={
+                typeof navigator !== 'undefined' &&
+                (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                  (navigator.platform === 'MacIntel' &&
+                    navigator.maxTouchPoints > 1))
+              }
+              onEnd={() => setLogoFlight(false)}
+            />
           ) : null}
         </StartShell>
       )}
