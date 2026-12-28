@@ -44,7 +44,7 @@ import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, moneyD, dayDisplay } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
-import { balanceRowCaption, codNetOf, driverPhoto, driversBalances, driversCountWord, liveDriver } from '../../delivery/parts';
+import { balanceRowCaption, codNetOf, driverPhoto, driversBalances, driversCountAfterAt, liveDriver } from '../../delivery/parts';
 import { moneyText } from '../parts';
 import { SimActionBar } from '../../shell/SimActionBar';
 
@@ -178,7 +178,7 @@ export function BalancesScreen() {
           </span>
           <div className="mds-balance-facts">
             <span>
-              عند <b>{driversCountWord(positive.length)}</b>
+              عند <b>{driversCountAfterAt(positive.length)}</b>
             </span>
             {lateTotal > 0 ? (
               <span className="mds-tile-action-line--late">
