@@ -1,0 +1,64 @@
+### refs/tags/archive/design-system-2026-12-11
+object e9cd281051582c9039c194833fbfdb582497255b
+type commit
+tag archive/design-system-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع design-system قبل التوحيد على main (2026-12-11)
+
+### refs/tags/archive/design-system-b-2026-12-11
+object 03cb8f5027bd87a0fd089adadb4266c50d46caf3
+type commit
+tag archive/design-system-b-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع design-system-b قبل التوحيد على main (2026-12-11)
+
+### refs/tags/archive/design-system-c-wip-2026-12-11
+object 1622c275cc9007b54a695a2a7face3a757faf599
+type commit
+tag archive/design-system-c-wip-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع design-system-c-wip قبل التوحيد على main (2026-12-11)
+
+### refs/tags/archive/design-system-sim-2026-12-11
+object 794090d66e1d9645cd21234fbf1e73ffef205c5e
+type commit
+tag archive/design-system-sim-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع design-system-sim قبل التوحيد على main (2026-12-11)
+
+### refs/tags/archive/feature-google-only-access-gateway-2026-11-18-2026-12-11
+object 246230714b37ed718076189372191a8f4cafd8fc
+type commit
+tag archive/feature-google-only-access-gateway-2026-11-18-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع feature/google-only-access-gateway-2026-11-18 قبل التوحيد على main (2026-12-11)
+
+### refs/tags/archive/feature-integration-readiness-2026-11-21-2026-12-11
+object d1b0de936e64cbd2b135fca49027fc842b32652c
+type commit
+tag archive/feature-integration-readiness-2026-11-21-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع feature/integration-readiness-2026-11-21 قبل التوحيد على main (2026-12-11)
+
+### refs/tags/archive/main-2026-12-11
+object 91744a5904eaf8bbd18d6239fcd288aa3eb0c26f
+type commit
+tag archive/main-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع main قبل التوحيد على main (2026-12-11)
+
+### refs/tags/archive/review-component-readiness-20261117-2026-12-11
+object 6881f0e0384422324f613b719a4e06a905f31ab8
+type commit
+tag archive/review-component-readiness-20261117-2026-12-11
+tagger Z User <z@container> 1797020917 +0000
+
+أرشيف الفرع review/component-readiness-20261117 قبل التوحيد على main (2026-12-11)
+
