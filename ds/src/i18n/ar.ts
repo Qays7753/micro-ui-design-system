@@ -673,7 +673,7 @@ export const arBase = {
   'lab.tileActionNothing': { kind: 'caption', text: 'لا شيء الآن' },
   'lab.tileActionLate': { kind: 'caption', text: 'متأخر' },
   'lab.tileActionLateHidden': { kind: 'caption', text: 'فيها متأخر' },
-  'lab.h.tileAction': { kind: 'title', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
+  'lab.h.tileAction': { kind: 'help', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
   // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
   // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
