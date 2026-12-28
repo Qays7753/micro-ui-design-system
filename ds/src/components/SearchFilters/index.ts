@@ -1,2 +1,2 @@
-export { FilterBar, FilterGroup, FilterRow } from './SearchFilters';
+export { FilterBar, FilterGroup, FilterRow, SearchFilters } from './SearchFilters';
 export type { FilterBarProps, FilterGroupProps, FilterRowProps, QuickFilter } from './SearchFilters.types';

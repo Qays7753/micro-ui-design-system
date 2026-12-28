@@ -63,3 +63,10 @@ export function FilterRow({ label, value, chosen, onPress }: FilterRowProps) {
     </button>
   );
 }
+
+/**
+ * مقبض العائلة — قطع «حدّد بحثك» الثلاث في اسم واحد (عقد البنية:
+ * ملف المجلد الرئيسي يصدّر اسم المجلد). القطع تُستورد بأسمائها؛
+ * المقبض مرجع واحد للعائلة لا مكوّن يُرسم.
+ */
+export const SearchFilters = { FilterBar, FilterGroup, FilterRow };
