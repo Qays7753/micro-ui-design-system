@@ -999,36 +999,63 @@ function K08({
   const [nameDraft, setNameDraft] = useState(savedName);
   const [nameError, setNameError] = useState<string | null>(null);
   /* المنع 2 (27/12، بند المالك): على 360×640 كان أسفل الحقل عند 492
-     أي تحت لوحة مفاتيح افتراضية 280 — يغطيه. عند فتح التحرير:
-     الحقل يُمرّ إلى وسط الشاشة الظاهرة، وحين تتقلص الرؤية
-     (visualViewport) يحتوي الصفحة فجوة قاعٍ بارتفاع اللوحة نفسها
-     فلا يغطي الكلام ولا أفعاله (عقد شاشة البحث نفسه). */
+     أي تحت لوحة مفاتيح افتراضية 280 — يغطيه. عند فتح التحرير: الحقل
+     يُمرّ إلى أعلى الصفحة فلا يغطيه أي لوح سفلي، وحين تتقلص الرؤية
+     (visualViewport — لوح حقيقي) تحفظ الصفحة scroll-padding بقاعٍ
+     بارتفاع اللوحة فيُوسّط الحقل داخل الجزء الظاهر وحده، وفجوة
+     قاعٍ تُلحق آخر المحتوى (عقد شاشة البحث نفسه). */
   const nameEditRef = useRef<HTMLDivElement>(null);
-  const [keyboardPad, setKeyboardPad] = useState(0);
   useEffect(() => {
-    if (!nameEditing) {
-      setKeyboardPad(0);
-      return undefined;
-    }
-    const bringIntoView = () => {
-      nameEditRef.current?.scrollIntoView({ block: 'center' });
-      const input = nameEditRef.current?.querySelector('input');
+    if (!nameEditing) return undefined;
+    const bring = (center: boolean) => {
+      const el = nameEditRef.current;
+      if (!el) return;
+      if (center) {
+        /* لوح حقيقي: scroll-padding على الصفحة يحمي اللوحة،
+           والمركز داخل الجزء المرئي وحده. */
+        el.scrollIntoView({ block: 'center' });
+      } else {
+        /* الفتح: الحقل إلى أعلى الصفحة بتمرير يدوي — scrollIntoView
+           لا يحرك ما هو مرئياً أصلاً (الحقل داخل الصفحة كلها)،
+           ولوح سفلي افتراضي 280 يغطي ما دون 360 على 360×640. */
+        const pg = el.closest('.sim-ppage') as HTMLElement | null;
+        if (pg) {
+          const top = el.getBoundingClientRect().top - pg.getBoundingClientRect().top + pg.scrollTop;
+          pg.scrollTo({ top: Math.max(0, top - 8) });
+        }
+      }
+      const input = el.querySelector('input');
       if (input && document.activeElement !== input) input.focus();
     };
-    bringIntoView();
+    /* الفتح: إلى أعلى الصفحة — موضع يفوق أي لوح سفلي افتراضي. */
+    const raf = requestAnimationFrame(() => bring(false));
     const vv = typeof window !== 'undefined' ? window.visualViewport : null;
-    if (!vv) return undefined;
+    if (!vv) return () => cancelAnimationFrame(raf);
+    /* فجوة القاع تكتب مباشرة على حاوي الصفحة (بلا state في الأثر):
+       حشوة قاعٍ بارتفاع اللوحة تطول المحتوى فيصبح ما تحت الحقل
+       قابلًا للمرور فوقه (عقد شاشة البحث نفسه). */
+    let pgRef: HTMLElement | null = null;
     const update = () => {
+      pgRef = (nameEditRef.current?.closest('.sim-ppage') as HTMLElement | null) ?? pgRef;
       const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-      setKeyboardPad(kb);
-      requestAnimationFrame(bringIntoView);
+      if (pgRef) {
+        pgRef.style.scrollPaddingBlockEnd = kb + 'px';
+        pgRef.style.paddingBlockEnd = kb + 'px';
+      }
+      requestAnimationFrame(() => bring(true));
     };
-    update();
+    /* لا مركز عند الفتح — اللوح الحقيقي يتكشف من تقلص الرؤية
+       (resize) لا من لحظة الفتح، والتمرير اليدوي أعلاه كافٍ له. */
     vv.addEventListener('resize', update);
     vv.addEventListener('scroll', update);
     return () => {
+      cancelAnimationFrame(raf);
       vv.removeEventListener('resize', update);
       vv.removeEventListener('scroll', update);
+      if (pgRef) {
+        pgRef.style.scrollPaddingBlockEnd = '';
+        pgRef.style.paddingBlockEnd = '';
+      }
     };
   }, [nameEditing]);
   const saveName = () => {
@@ -1113,9 +1140,6 @@ function K08({
           </span>
         </div>
       </SubCard>
-      {/* فجوة قاع لوحة المفاتيح (المنع 2): ترتفع حين تتقلص الرؤية
-          فيبقى الحقل وأفعاله داخل الشاشة الظاهرة على 360×640. */}
-      {keyboardPad > 0 ? <div style={{ blockSize: keyboardPad }} aria-hidden="true" /> : null}
     </SubPage>
   );
 }
