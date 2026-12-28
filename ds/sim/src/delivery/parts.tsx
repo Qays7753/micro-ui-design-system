@@ -784,6 +784,15 @@ export function driversCountWord(n: number): string {
   return `${n} سائقاً`;
 }
 
+/** العدد بعد «عند» — مربع التوصيل الثاني وبطاقة المجموع (3/TEXTS
+ *  الدفعة 3): المثنى مجرور بعد الجار («عند سائقين» لا «عند سائقان»)؛
+ *  المفرد وبقية الأعداد كما هي في driversCountWord. سطر النتيجة وزر
+ *  العرض يبقيان على الكلمة المرفوعة (فاعل الجملة). */
+export function driversCountAfterAt(n: number): string {
+  if (n === 2) return 'سائقين';
+  return driversCountWord(n);
+}
+
 /** سطر النتيجة في دليل المالك — العدد الموحد + الفعل (البند 5). */
 export function driversMatchesWord(n: number): string {
   if (n === 0) return 'لا';

@@ -131,18 +131,19 @@ export function PageSearch({
      (~200ms) يموت معها كستارة ورقة تغلق — عقد #120 نفسه (النقرة
      اللاحقة لا تصل إلى ما خلف الطبقة المغادرة). */
   const [exiting, setExiting] = useState(false);
-  const exitWasOpen = useRef(open);
+  /* الحالة تُشتق عند الرسم حين تتغير الخاصية (نمط «اضبط حالة عند تغيّر
+     خاصية» في توثيق React، بلا أثر) — والمؤقت وحده يرفع النافذة بعد
+     مهلتها، فهو استدعاء غير متزامن لا متزامن في جسم أثر (البند 237). */
+  const [exitWasOpen, setExitWasOpen] = useState(open);
+  if (exitWasOpen !== open) {
+    setExitWasOpen(open);
+    setExiting(!open);
+  }
   useEffect(() => {
-    if (exitWasOpen.current === open) return undefined;
-    exitWasOpen.current = open;
-    if (!open) {
-      setExiting(true);
-      const t = setTimeout(() => setExiting(false), 200);
-      return () => clearTimeout(t);
-    }
-    setExiting(false);
-    return undefined;
-  }, [open]);
+    if (!exiting) return undefined;
+    const t = setTimeout(() => setExiting(false), 200);
+    return () => clearTimeout(t);
+  }, [exiting]);
   const eatClick = (e: React.SyntheticEvent) => {
     e.preventDefault();
     e.stopPropagation();

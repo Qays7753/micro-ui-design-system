@@ -667,7 +667,9 @@ TOURS = {
         # التوصيل: دليل السائقين ثم ملف السائق
         ("التوصيل ← دليل السائقين ← ملف السائق", [
             (None, "tab", "التوصيل", lambda st: (f"screen={st['screen']}", True)),
-            ('.mds-quick-actions-tile:has-text("دليل السائقين")', None, None, exp_body("driverDirectory")),
+            # MICRO-R7 (14-delivery §3): مربع «احجز توصيلاً» الغامق يفتح
+            # الدليل مباشرة — بلاطة «دليل السائقين» القديمة حُذفت.
+            ('.sim-delivery-tiles .mds-tile:has-text("احجز توصيلاً")', None, None, exp_body("driverDirectory")),
             ('.mds-driver-card >> nth=0', None, None, exp_body("driverFile")),
         ], [exp_body("driverDirectory"), exp_screen("delivery")], root_screen_state("delivery")),
         # التوصيل: تفاصيل الحجز (O-10) من «يحتاج قرارك»
