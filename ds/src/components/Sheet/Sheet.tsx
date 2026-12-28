@@ -693,6 +693,13 @@ export function Sheet({
             >
               {label}
             </h2>
+            {/* MICRO-R7 (3/10 §2 — P02): «امسح الكل» في headerActions على
+                شاشة الكتابة الكاملة كذلك — بعد العنوان في طرفه (كان
+                الفرع الكامل يتجاهل headerActions فورثته الأوراق القائمة
+                بلا شيء، فلا تغيير عليها). */}
+            {headerActions ? (
+              <div className="mds-sheet-actions mds-sheet-actions--bar">{headerActions}</div>
+            ) : null}
           </header>
         ) : (
           <>

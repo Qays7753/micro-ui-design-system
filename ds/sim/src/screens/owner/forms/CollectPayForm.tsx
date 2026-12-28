@@ -29,6 +29,8 @@ export function CollectPayForm({
   recon,
   initialDirection,
   scheduleOcc,
+  initialParty,
+  initialAmountFils,
 }: {
   onDismiss: () => void;
   recon: ReconMode | null;
@@ -37,6 +39,11 @@ export function CollectPayForm({
    *  والحفظ يمر بـform/collectPay بoccurrence: السداد وإغلاق
    *  الدفعة في معاملة reducer واحدة. */
   scheduleOcc?: ScheduleOcc | null;
+  /** MICRO-R7 (05 §4): زر «سجّل التحصيل» من «يحتاجك» يفتح الشاشة
+   *  والاسم والمبلغ مكتوبان — تعبئة أولية فوق الاتجاه المقفول. */
+  initialParty?: string;
+  /** المبلغ المعبأ فلساً (مع initialParty — 05 §4). */
+  initialAmountFils?: number;
 }) {
   const dispatch = useSimDispatch();
   const state = useSim();
@@ -46,9 +53,11 @@ export function CollectPayForm({
   // والاتجاه قفل الخيار المستلم.
   const lockedDirection = recon ? (recon.lock === 'pay' ? 'pay' : 'collect') : initialDirection ?? null;
   const [direction, setDirection] = useState<'collect' | 'pay'>(lockedDirection ?? 'collect');
-  const [party, setParty] = useState(scheduleOcc?.name ?? '');
+  const [party, setParty] = useState(scheduleOcc?.name ?? initialParty ?? '');
   const [prior, setPrior] = useState(false);
-  const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : scheduleOcc ? filsToField(scheduleOcc.amount) : '');
+  const [amount, setAmount] = useState(
+    recon ? filsToField(recon.amount) : scheduleOcc ? filsToField(scheduleOcc.amount) : initialAmountFils !== undefined ? filsToField(initialAmountFils) : '',
+  );
   /** فحص المنسق البند 1 — الافتراضي «آخر صندوق استُخدم» (الكونسبت §6)،
    *  وبالمطابقة صندوق الفرق مقفولًا. */
   const [fund, setFund] = useState<FundId | undefined>(recon ? recon.fund : lastUsedFund(state.movements));

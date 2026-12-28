@@ -178,11 +178,13 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
           {/* 13.2: شاهدتها مؤخراً — بطاقات مصغرة بلا غير المتاح. */}
           {seen.length > 0 ? (
             <Section label={MK.recentSection}>
-              <div className="sim-market-strip" role="list">
+              {/* MICRO-R7 (3/11 §3): صف المكوّن mds-card-strip — المصغرة
+                  بسعرها ووحدتها وزر حفظها كما الرئيسية القادمة. */}
+              <div className="mds-card-strip" role="list">
                 {seen.map((l) => (
                   <ListingCard
                     key={l.id}
-                    {...marketCardProps(l, { saved: state.market.savedIds.includes(l.id), onOpen: () => openListing(l.id), mini: true })}
+                    {...marketCardProps(l, { saved: state.market.savedIds.includes(l.id), onSave: () => saveOrLogin(l.id), onOpen: () => openListing(l.id), mini: true })}
                   />
                 ))}
               </div>

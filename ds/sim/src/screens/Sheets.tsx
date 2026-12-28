@@ -17,7 +17,7 @@ import type { SegmentOption } from '@micro/ds';
 import { useEffect, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
-import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance } from '../data';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
 import { bookingNumber } from '../data/bookings';
 import { SIM_DRIVER_ID } from '../delivery/reducer';
 import { WEEK_DAYS } from '../delivery/types';
@@ -25,7 +25,7 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, DeliveryInput, SimState } from '../state/types';
-import { dinarText, LaterMark, moneyText, quoteSentence, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { dinarText, LaterMark, moneyText, needsTitle, quoteSentence, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { MONEY_NEXT_READY } from '../state/featureFlags';
@@ -272,13 +272,14 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
     );
   }
   if (item.kind === 'draft') {
-    return <ObjectRow label={item.line} onPress={open} />;
+    /* MICRO-R7 (05 §3): الجملة بلا مبلغه — needsTitle. */
+    return <ObjectRow label={needsTitle(item)} onPress={open} />;
   }
   // needsReview / incomplete / deliveredUnpaid — OrderCard بشارة حالتها.
   const o = state.orders.find((x) => x.id === item.ref);
   return (
     <OrderCard
-      label={o?.customer ?? item.line}
+      label={o?.customer ?? needsTitle(item)}
       caption={`${o?.content ?? ''} · طلب ${item.ref}`}
       value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
       badge={
@@ -1469,6 +1470,33 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     if (quick === 'owner') return <OwnerMoneyForm onDismiss={close} recon={null} />;
     const action = QUICK_ACTIONS.find((a) => a.value === quick);
     if (action) return <MovementSheet onDismiss={close} preset={{ op: action.op, type: action.type }} />;
+  }
+  // MICRO-R7 (05 §4): زر «سجّل التحصيل» من بطاقة «يحتاجك» — شاشة
+  // «تحصيل» والاسم والمبلغ مكتوبان (الدين بمتبقيه، والطلب المسلّم غير
+  // المدفوع بدينه المفتوح أو سعره الكامل — القاعدة نفسها في parts.tsx).
+  if (sheet.startsWith('collect:')) {
+    const ref = sheet.slice('collect:'.length);
+    const debt = state.debts.find((d) => d.id === ref && d.side === 'forYou' && !d.settled);
+    const order = state.orders.find((o) => o.id === ref && orderStatusOf(o) === 'deliveredUnpaid');
+    const openDebt =
+      debt ??
+      (order
+        ? state.debts.find((d) => (d.linkedOrderId === order.id || order.linkedDebtId === d.id) && d.side === 'forYou' && !d.settled)
+        : undefined);
+    const party = debt?.party ?? order?.customer;
+    const amount = debt ? debt.remaining : openDebt ? openDebt.remaining : order?.price ?? undefined;
+    if (party && amount !== undefined) {
+      return (
+        <CollectPayForm
+          onDismiss={close}
+          recon={null}
+          initialDirection="collect"
+          initialParty={party}
+          initialAmountFils={amount}
+        />
+      );
+    }
+    return <CollectPayForm onDismiss={close} recon={null} initialDirection="collect" />;
   }
   // P-21: نوافذ صفحة الطلب — إلغاء P-73 ومرتجع P-74 (جاهزتان)
   // وتعديل P-60 بوضع التعديل.
