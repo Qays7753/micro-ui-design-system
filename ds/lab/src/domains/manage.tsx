@@ -44,9 +44,9 @@ function OrderRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['manage.stScheduled'].text}</span>
         <Surface>
           <OrderRow
-            label="سلمى الحوراني"
-            caption={['فستان سهرة · ', { label: 'المدفوع', money: 10 }]}
-            status={{ label: 'قادم', tone: 'neutral' }}
+            label="جلسة اختيار، عينات الأعراس"
+            caption={['سلمى الحوراني', 'طلب 1210']}
+            value="11:00 ص"
             action={{ label: 'تم التسليم', onPress: () => setDone((d) => [...d, 'سلمى']) }}
           />
         </Surface>
@@ -55,15 +55,32 @@ function OrderRowGarden() {
         <Surface>
           <OrderRow
             label="أبو محمد"
-            caption={['منذ يومين · طقم صلاة']}
-            status={{ label: 'متأخر', tone: 'waiting' }}
+            caption={['منذ يومين', 'طقم صلاة']}
+            value="4:00 م"
+            status={{ label: 'متأخر', tone: 'problem' }}
             action={{ label: 'تم التسليم', onPress: () => setDone((d) => [...d, 'أبو محمد']) }}
           />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['manage.stCancelled'].text}</span>
         <Surface>
-          <OrderRow label="سلمى" caption={['ملغى · طقم']} status={{ label: 'ملغى', tone: 'neutral' }} />
+          <OrderRow label="سلمى" caption={['طقم']} status={{ label: 'ملغى', tone: 'neutral' }} />
+        </Surface>
+      </div>
+      {/* 06-rows TEXTS: الكمية أول السطر الثاني («150 حبة، رنا العبادي»)،
+          وبلا وقت القيمة المفقودة «بلا وقت»، والاسم الطويل يمشي وحده. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">الكمية أول السطر الثاني — وبلا وقت</span>
+        <Surface>
+          <OrderRow
+            label="شمعة معطرة، قارورة كونكريت"
+            caption={['150 حبة', 'رنا العبادي']}
+            value="بلا وقت"
+          />
+          <OrderRow
+            label="صبار صغير مع عبوة كونكريت ملونة وبطاقة إهداء مطبوعة"
+            caption={['18 حبة', 'أبو محمد']}
+            value="10:00 ص"
+          />
         </Surface>
       </div>
       {/* أ6 (DELIVERY 3.1 §2.3.6 / 2.2.12): the booking-row states. */}
@@ -93,6 +110,7 @@ function OrderRowGarden() {
             caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
             route={{ from: 'ماركا', to: 'الرصيفة' }}
             attention
+            value="11:30 ص"
             status={{ label: 'مؤكد', tone: 'waiting' }}
             action={{ label: 'استلمت', onPress: () => setDone((d) => [...d, 'أ6']) }}
           />
