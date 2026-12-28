@@ -111,6 +111,40 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(container.querySelector('.mds-sheet--form')).not.toBeNull();
   });
 
+  it('MICRO-R7 12 §2: the choice variant — white panel, rows directly on it, the content height capped at 62%', () => {
+    const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
+    // the SHORT sheet: content height, capped at --mds-size-sheet-short-max
+    // (62%) — the old 50% floor and 92% ceiling fall away for it
+    expect(css).toContain(
+      '.mds-sheet:not(.mds-sheet--form, .mds-sheet--full, .mds-sheet--size-full) .mds-sheet-panel',
+    );
+    expect(css).toContain('max-block-size: var(--mds-size-sheet-short-max)');
+    expect(css).toContain('min-block-size: 0');
+    // the top corner pair rides radius-xl on every non-fullscreen sheet
+    expect(css).toContain(
+      '.mds-sheet:not(.mds-sheet--size-full) .mds-sheet-panel {\n  border-start-start-radius: var(--mds-radius-xl);\n  border-start-end-radius: var(--mds-radius-xl);\n}',
+    );
+    // choice: white surface, the rows sit directly on it (no inner card)
+    expect(css).toContain('.mds-sheet--choice .mds-sheet-panel {\n  background-color: var(--mds-color-surface);\n}');
+    expect(css).toContain('.mds-sheet--choice .mds-sheet-body {\n  gap: 0;');
+    // the title never slides under the ✕ whatever the font grows to
+    expect(css).toContain(
+      '.mds-sheet:not(.mds-sheet--size-full) .mds-sheet-header {\n  padding-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-icon-button));\n}',
+    );
+    // the chosen row's check + the unselected row's reserved place
+    expect(css).toContain('.mds-sheet-check {');
+    expect(css).toContain('.mds-sheet-check[hidden] {\n  display: block;\n  visibility: hidden;\n}');
+    // the confirm's sentence and its stacked safe-first pair
+    expect(css).toContain('.mds-sheet-message {');
+    expect(css).toContain('.mds-sheet-buttons {\n  display: flex;\n  flex-direction: column;');
+    const { container } = render(
+      <Sheet variant="choice" label="من أي صندوق؟" onDismiss={() => {}}>
+        <button type="button">الكاش</button>
+      </Sheet>,
+    );
+    expect(container.querySelector('.mds-sheet--choice')).not.toBeNull();
+  });
+
   it('takes the second level when another sheet is live (23.15)', async () => {
     render(<Sheet label={TITLE} onDismiss={() => {}} />);
     const { container } = render(<Sheet label={TITLE} onDismiss={() => {}} />);
@@ -469,8 +503,7 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
   });
 });
 
-describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () => {
-  const BACK = ar['a.back'].text;
+describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5, MICRO-R7 12 §2)', () => {
 
   it('ق1: no handle, no drag zone, and the panel never moves (no drag possible)', async () => {
     const { container } = render(
@@ -527,7 +560,7 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     ).toBe(false);
   });
 
-  it('ق3: the header FIRST button is «رجوع», the title follows, and the corner close is gone', () => {
+  it('ق3 + MICRO-R7 12 §2: the header FIRST button is the ✕ IconButton «أغلق», the 18px title follows, and the corner close is gone', () => {
     const { container } = render(
       <Sheet size="full" label="مصروف أو شراء" onDismiss={() => {}}>
         <p>body</p>
@@ -536,15 +569,18 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     const bar = container.querySelector('.mds-sheet-contextbar') as HTMLElement;
     expect(bar).not.toBeNull();
     const first = bar.querySelector('button') as HTMLButtonElement;
-    expect(first.textContent?.trim()).toBe(BACK);
-    expect(first.closest('.mds-button--text')).not.toBeNull();
+    // 12 §2: زر أول شاشة الكتابة ✕ واسمه للقارئ «أغلق» — لا «رجوع» بسهم
+    expect(first.getAttribute('aria-label')).toBe(ar['sheet.close'].text);
+    expect(first.closest('.mds-icon-button')).not.toBeNull();
     const title = bar.querySelector('.mds-sheet-title-full') as HTMLElement;
     expect(title.textContent).toBe('مصروف أو شراء');
+    // العنوان 18 (type-title-card) — لا label-strong
+    expect(title.className).toContain('mds-type-title-card');
     expect(container.querySelector('.mds-sheet-close')).toBeNull();
     expect(container.querySelector('.mds-sheet-actions')).toBeNull();
   });
 
-  it('full anatomy CSS: 100% window, the safe area above, flat top pair, surface with fields directly (ت7)', () => {
+  it('full anatomy CSS: 100% window, the safe area above, flat top pair, canvas with fields directly (MICRO-R7 12 §2)', () => {
     const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
     expect(css).toContain('.mds-sheet--size-full .mds-sheet-panel');
     expect(css).toContain('height: 100%');
@@ -555,16 +591,22 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     expect(css).toContain('border-start-start-radius: 0');
     expect(css).toContain('border-start-end-radius: 0');
     expect(css).not.toMatch(/border-(top|bottom)-(left|right)[^:]*:/);
-    expect(css).toContain('background-color: var(--mds-color-surface)');
+    // MICRO-R7 12 §2: أرضية شاشة الكتابة canvas — والحقول بيضاء فوقها
+    expect(css).toContain(
+      '.mds-sheet--size-full .mds-sheet-panel,\n.mds-sheet--size-full .mds-sheet-contextbar {\n  background-color: var(--mds-color-canvas);\n}',
+    );
     // the context-bar header at the token height, title truncated
-    expect(css).toContain('height: var(--mds-size-context-bar)');
+    expect(css).toContain('min-block-size: var(--mds-size-context-bar)');
     expect(css).toContain('.mds-sheet-title-full');
     expect(css).toContain('text-overflow: ellipsis');
     // 23.16: the hairline rides the scroll state, never permanent
     expect(css).toContain('.mds-sheet-contextbar--scrolled');
+    // 12 §2: the 18px title and the field-to-field body rhythm
+    expect(css).toContain('.mds-sheet--size-full .mds-sheet-title-full');
+    expect(css).toContain('gap: var(--mds-layout-field-to-field)');
   });
 
-  it('«رجوع» closes (the user own back), focus lands on the sheet CONTAINER (R2-A2 — never the titled heading), focus returns to the opener', async () => {
+  it('«أغلق» closes (MICRO-R7 12 §2: the writing screen closes by ✕), focus lands on the sheet CONTAINER (R2-A2 — never the titled heading), focus returns to the opener', async () => {
     const onDismiss = vi.fn();
     const opener = document.createElement('button');
     opener.textContent = 'مصروف أو شراء';

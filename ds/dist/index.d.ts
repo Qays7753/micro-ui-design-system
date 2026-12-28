@@ -63,6 +63,7 @@ export * from './components/StartCard';
 export * from './components/StartArt';
 export * from './components/PhotoCrop';
 export * from './components/FilterChips';
+export * from './components/SearchFilters';
 export * from './components/Surface';
 export * from './components/Well';
 export * from './components/Section';

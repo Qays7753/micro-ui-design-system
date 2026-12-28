@@ -792,8 +792,7 @@ def run(gate: Gate, target, args):
 
 
 if __name__ == "__main__":
-    def _extra_args(parser):
-        parser.add_argument("--slice", metavar="START:END",
-                            help="probe only elements [START:END) of the collected list — a diagnosis "
-                                 "window for bisecting large pages; the verdict line carries the slice")
-    raise SystemExit(gate_main("ds-states", run, _extra_args))
+    # --slice rides the SHARED parser now (common.gate_main defines it for
+    # the long per-element gates — ds-states and ds-lab-live both consume
+    # it via args.slice; البند 230 جولة الثانية).
+    raise SystemExit(gate_main("ds-states", run))

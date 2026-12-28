@@ -165,10 +165,12 @@ describe('SlideToConfirm (BATCH2-SPECS §1.13)', () => {
     const track = container.querySelector('.mds-slide-confirm') as HTMLButtonElement;
     fireEvent.click(track);
     // ConfirmSheet (the a11y path) with the label as its title.
-    expect(container.querySelector('.mds-confirm-sheet-title')?.textContent).toBe(LABEL);
-    expect(container.querySelector('.mds-confirm-sheet-sentence')?.textContent)
+    // MICRO-R7 12 §2: the question rides the sheet's header title, the
+    // caption .mds-sheet-message, the pair .mds-sheet-buttons (safe first).
+    expect(container.querySelector('.mds-sheet-title')?.textContent).toBe(LABEL);
+    expect(container.querySelector('.mds-sheet-message')?.textContent)
       .toBe(ar['slide.confirmCaption'].text);
-    const buttons = container.querySelectorAll('.mds-confirm-sheet-actions .mds-button');
+    const buttons = container.querySelectorAll('.mds-sheet-buttons .mds-button');
     expect(buttons.length).toBe(2);
     expect(buttons[0].textContent).toBe(BACK);
     expect(buttons[1].textContent).toBe(CONFIRM);
@@ -248,7 +250,9 @@ describe('SlideToConfirm (BATCH2-SPECS §1.13)', () => {
     const { container } = render(<SlideToConfirm label={LABEL} onChange={onChange} />);
     mockGeometry(container);
     fireEvent.click(container.querySelector('.mds-slide-confirm') as HTMLElement);
-    const sheetConfirm = container.querySelectorAll('.mds-confirm-sheet-actions .mds-button')[1];
+    // MICRO-R7 12 §2: the pair rides .mds-sheet-buttons — the consequential
+    // action stays the SECOND (الآمن أولاً).
+    const sheetConfirm = container.querySelectorAll('.mds-sheet-buttons .mds-button')[1];
     fireEvent.pointerDown(sheetConfirm);
     fireEvent.pointerUp(sheetConfirm);
     expect(onChange).toHaveBeenCalledTimes(1);
