@@ -1,0 +1,75 @@
+/* NeedsYou.css — MICRO-R7، النقطة 5. الصفوف الصغيرة والدوائر من ObjectRow.css (06). */
+
+.mds-surface.mds-needs-you {
+  padding: 0;
+  overflow: hidden;
+}
+
+.mds-needs-you-first {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--mds-space-16) var(--mds-layout-row-gap);
+  padding: var(--mds-space-16);
+}
+
+.mds-needs-you-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+}
+
+/* الأول لا يتحرك ولا يُقص: ينكسر إلى أسطر لأن له مكاناً. */
+.mds-needs-you-sentence {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.mds-needs-you-sentence .mds-money.mds-money { font: inherit; }
+
+.mds-needs-you-reason {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.mds-needs-you-reason--urgent {
+  color: var(--mds-color-status-waiting-fg);
+  font-weight: var(--mds-type-label-weight);
+}
+
+.mds-needs-you-action.mds-button {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+/* الخط فوق كل صف: تحت الأول بعرض البطاقة، ثم من بداية النص. */
+.mds-needs-you .mds-object-row {
+  position: relative;
+}
+
+.mds-needs-you .mds-object-row::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: calc(var(--mds-layout-row-padding-inline) + var(--mds-row-divider-lead, 0px)) var(--mds-layout-row-padding-inline);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-needs-you-first + .mds-object-row::before {
+  inset-inline: 0;
+}
+
+/* التحميل: مكان الزر. */
+.mds-needs-you-wait {
+  grid-column: 1 / -1;
+  block-size: var(--mds-size-button);
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-needs-you-arrow {
+  align-self: center;
+  color: var(--mds-color-text-secondary);
+}
