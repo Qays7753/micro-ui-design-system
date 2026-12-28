@@ -184,3 +184,42 @@
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
 }
+
+/* ── عقود المستودع (23.2) — ليست في نسخة النموذج: بوابتا ds-states
+   وds-small-screen تطلبانها. الحبة 40 في لمس 48 (FilterChips نفسه)،
+   والضغط يغيّر الخلفية، والتعطيل يغيّر الأسلوب المحسوب. ── */
+
+/* الضغط (23.2): زر الإشارة وصف القيمة — surface-pressed. */
+.mds-filter-bar-saved:active,
+.mds-filter-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* التعطيل (23.2، 23.24(15)): disabled-fg، والمملوء يأخذ disabled-bg. */
+.mds-filter-bar-open:disabled,
+.mds-filter-bar-saved:disabled,
+.mds-filter-bar-chip:disabled,
+.mds-filter-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-filter-bar-open:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-bar-saved:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-bar-chip:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-bar-chip[aria-pressed='true']:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}

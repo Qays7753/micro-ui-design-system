@@ -24,7 +24,18 @@ export function FilterBar({ label, count, onOpen, saved, quick, quickLabel }: Fi
       </div>
       <div className="mds-filter-bar-quick" role="group" aria-label={quickLabel}>
         {quick.map((q) => (
-          <button key={q.id} type="button" className="mds-filter-bar-chip" aria-pressed={q.selected} onClick={q.onPress}>
+          /* الحبة 40 في لمس 48 (::before النطاق) — عقد FilterChips نفسه
+             (23.16): الصندوق أصغر من touch-min بتصميم، فتُعفى من فحص
+             الـ48 للصندوق (ds-small-screen)؛ الضغط يبقى مفحوصاً
+             (ds-states) — العفاء المجرد لا يخرجه من فحص الضغط. */
+          <button
+            key={q.id}
+            type="button"
+            className="mds-filter-bar-chip"
+            aria-pressed={q.selected}
+            data-ds-exempt=""
+            onClick={q.onPress}
+          >
             {q.label}
             {q.selected ? <CloseIcon size={14} /> : null}
           </button>
