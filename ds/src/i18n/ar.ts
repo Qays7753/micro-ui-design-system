@@ -380,6 +380,12 @@ export const arBase = {
   'period.srMonthNext': { kind: 'screen-reader', text: 'الشهر التالي' },
   'period.srCustomPrev': { kind: 'screen-reader', text: 'الفترة السابقة' },
   'period.srCustomNext': { kind: 'screen-reader', text: 'الفترة التالية' },
+  // MICRO-R7 (2/09-week-and-month §ب): وسط شريط الشهر يرجع لليوم —
+  // التلميح «اليوم 27» في الشهر الحالي و«ارجع لليوم» في غيره، والقارئ
+  // يسمع الشهر ثم الفعل.
+  'period.backToToday': { kind: 'button', text: 'ارجع لليوم' },
+  'period.todayHint': { kind: 'button', text: 'اليوم {day}' },
+  'period.srNow': { kind: 'screen-reader', text: '{label}، ارجع لليوم' },
   'title.periodSwitcher': { kind: 'title', text: 'مبدّل الفترة' },
   'lab.h.periodSwitcher': { kind: 'title', text: 'تنقّل الفترات' },
   'lab.periodSwitcherHint': { kind: 'help', text: 'السابق والتالي يتنقّلان، والتسمية تفتح ورقة الحجم.' },

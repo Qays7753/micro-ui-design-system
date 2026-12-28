@@ -1,30 +1,45 @@
 /**
- * PeriodSwitcher.tsx — the period switcher (BATCH2-SPECS §1.27).
+ * PeriodSwitcher.tsx — the period switcher (BATCH2-SPECS §1.27;
+ * MICRO-R7 2/09-week-and-month §ب — «اليمين هو التالي، واليسار هو
+ * السابق، في كل مكان»، والأسهم لا تُعكس مع RTL: التالي سهم arrow-next
+ * خام يشير يميناً والسابق سهم arrow-prev خام يشير يساراً، في الأوضاع
+ * الثلاثة).
  *
- * - ONE control row at size.touch-min, no background (criterion 1: no
- *   other control in the line): «السابق» (back — pointing at the start,
- *   the older side, as the charts word it 9.12), the period label
- *   `label-strong` centered with `expand` 16 at its end, «التالي»
- *   (forward), and — only while the user is OUTSIDE the current period —
- *   the compact secondary jump button «اليوم»/«هذا الأسبوع»/«هذا الشهر»
- *   (criterion 2), which fades in and out (motion.fade). The row has no
- *   background — the button rides the canvas floor, so it takes Button's
- *   canvas mode (ت3: surface fill + hairline edge).
- * - The label is a BUTTON that opens the size sheet — unless `items`
- *   allows exactly ONE size: that is the month-only anatomy the DatePicker
- *   composition rides (ADDENDUM §3.4-2: the label is not a button, no
- *   size sheet).
- * - The size sheet (Sheet 50%): a SegmentedControl (يوم/أسبوع/شهر) whose
- *   press re-anchors the period on the SAME start and closes, and — only
- *   when `items` allows it — the «فترة مخصصة» row that arms the range
- *   mode with its ActionBar «اعرض الفترة» (§1.27-2: it shows in range
- *   mode only). The range grid itself (MonthGrid, range mode) lands in
- *   its own unit and wires in at the DatePicker composition (4.15) — the
- *   same documented interim as DateQuickChips' sheet (kh16).
+ * - ONE-SIZE items (the month bar, mds-period-bar — MICRO-R7 §ب): a
+ *   single white card of THREE buttons between hairlines — «التالي»
+ *   FIRST (the right in RTL), the middle that returns to today, and
+ *   «السابق» LAST (the left). The middle is a BUTTON only when `onToday`
+ *   is passed (in «الطلبات»: the existing backToToday); without it the
+ *   middle is a static label (the DatePicker sheet's month — no dead
+ *   buttons). `todayHint` rides under the month («اليوم 27» inside the
+ *   current period, «ارجع لليوم» outside — the computed default when
+ *   omitted); away from the current period the card carries --away (the
+ *   middle tells what it does). The old «الحالية» jump button is GONE in
+ *   one-size mode: the middle IS the return. At 320 the grid shrinks the
+ *   step columns (minmax(0,48) → ≈40); at 200% the card takes its own
+ *   line (min-inline-size 8em). weekArrows: the same card, the arrows
+ *   step a week, the right is next.
+ * - MULTI-SIZE items: the row exactly as it was (BATCH2 §1.27) — only the
+ *   two arrows' direction changed (MICRO-R7): «التالي» first on the right
+ *   with arrow-next, «السابق» last on the left with arrow-prev. ONE
+ *   control row at size.touch-min, no background (criterion 1): the
+ *   period label `label-strong` centered with `expand` 16 at its end,
+ *   and — only while the user is OUTSIDE the current period — the compact
+ *   secondary jump button «اليوم»/«هذا الأسبوع»/«هذا الشهر» (criterion
+ *   2), which fades in and out (motion.fade).
+ * - The label is a BUTTON that opens the size sheet (multi-size only):
+ *   a SegmentedControl (يوم/أسبوع/شهر) whose press re-anchors the period
+ *   on the SAME start and closes, and — only when `items` allows it —
+ *   the «فترة مخصصة» row that arms the range mode with its ActionBar
+ *   «اعرض الفترة» (§1.27-2: it shows in range mode only). The range grid
+ *   itself (MonthGrid, range mode) lands in its own unit and wires in at
+ *   the DatePicker composition (4.15) — the same documented interim as
+ *   DateQuickChips' sheet (kh16).
  * - Screen reader (§1.27-7): the arrows are named «الشهر السابق» /
  *   «الشهر التالي» (the size's word), the label «الفترة: تشرين الثاني
- *   2026، غيّر الفترة», and every change announces the new period's
- *   SPOKEN form («تشرين الأول 2026») through a polite region.
+ *   2026، غيّر الفترة», the bar's middle «11/2026، ارجع لليوم», and every
+ *   change announces the new period's SPOKEN form («تشرين الأول 2026»)
+ *   through a polite region.
  * - The month shows MM/YYYY and SPEAKS the Levantine name (criterion 3);
  *   the week starts at `weekStart` (criterion 4, م-خ1).
  * - «التالي» disables at `max` (§1.27-4).
@@ -32,7 +47,7 @@
 import { useMemo, useState } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
-import { BackIcon, ExpandIcon, ForwardIcon } from '../../icons';
+import { ArrowNextIcon, ArrowPrevIcon, ExpandIcon } from '../../icons';
 import {
   currentPeriod,
   epochDays,
@@ -66,6 +81,8 @@ export function PeriodSwitcher({
   today: todayKey,
   hideJump = false,
   weekArrows,
+  onToday,
+  todayHint,
   trailing,
   placement = 'inline',
   cardTitle,
@@ -143,15 +160,9 @@ export function PeriodSwitcher({
             </span>
           ) : null}
         </div>
-        <IconButton
-          label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
-          onPress={() => {
-            if (weekArrows) weekArrows.onStep(-1);
-            else onChange?.(stepPeriod(normalized, weekStart, -1));
-          }}
-        >
-          <BackIcon />
-        </IconButton>
+        {/* MICRO-R7 (2/09-week-and-month): «اليمين هو التالي، واليسار هو
+            السابق، في كل مكان» — التالي أولاً (يمين RTL) بسهم arrow-next
+            خام لا يُعكس، والسابع آخر الرأس بسهم arrow-prev. */}
         <IconButton
           label={t(weekArrows ? 'period.srWeekNext' : stepWord(normalized.size, 1))}
           onPress={() => {
@@ -160,8 +171,103 @@ export function PeriodSwitcher({
           }}
           disabled={nextDisabled}
         >
-          <ForwardIcon size={24} />
+          <ArrowNextIcon size={24} />
         </IconButton>
+        <IconButton
+          label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
+          onPress={() => {
+            if (weekArrows) weekArrows.onStep(-1);
+            else onChange?.(stepPeriod(normalized, weekStart, -1));
+          }}
+        >
+          <ArrowPrevIcon size={24} />
+        </IconButton>
+        {/* §1.27-7: كل تغيير يُعلن الشكل المنطوق بأدب — كما في السطر. */}
+        <span className="mds-visually-hidden" aria-live="polite">
+          {formatted.spoken}
+        </span>
+      </div>
+    );
+  }
+
+  /* MICRO-R7 (2/09-week-and-month §ب — قرار المالك): شريط الحجم الواحد
+   *  (mds-period-bar) — بطاقة بيضاء واحدة فيها ثلاثة أزرار بينها خطوط:
+   *  «التالي» أول البطاقة على اليمين بسهم arrow-next خام، والوسط يرجع
+   *  لليوم (زر حين يُمرَّر onToday، وإلا تسمية ساكنة كما في شهر
+   *  DatePicker — لا زر ميت)، و«السابق» آخرها على اليسار بسهم
+   *  arrow-prev. بعيد عن الفترة الحالية (--away): الوسط يقول ماذا يفعل.
+   *  الأسبوع المطوي (weekArrows): البطاقة نفسها والسهمان ينقلان أسبوعاً
+   *  واليمين هو التالي. زر «الحالية» القديم لا مكان له هنا: الوسط هو
+   *  الرجوع. الشبكة تنكمش على 320 (minmax(0,48) — السهم نحو 40) وتأخذ
+   *  البطاقة سطرها وحدها في خط 200% (min-inline-size 8em من الجذر). */
+  if (items.length === 1) {
+    const away =
+      onToday !== undefined && jumpTarget !== undefined && !isSamePeriod(normalized, jumpTarget);
+    const hint =
+      onToday === undefined
+        ? null
+        : todayHint !== undefined
+          ? todayHint
+          : away
+            ? t('period.backToToday')
+            : t('period.todayHint', { day: String(today.day) });
+    return (
+      <div
+        ref={ref}
+        id={id}
+        style={style}
+        className={`${classes} mds-period-switcher--bar`}
+        data-size={normalized.size}
+        data-ds-check="period-switcher"
+        {...rest}
+      >
+        <div
+          className={['mds-period-bar', away ? 'mds-period-bar--away' : ''].filter(Boolean).join(' ')}
+          role="group"
+          aria-label={t(sizeWord(normalized.size))}
+        >
+          <button
+            type="button"
+            className="mds-period-bar-step"
+            aria-label={t(weekArrows ? 'period.srWeekNext' : stepWord(normalized.size, 1))}
+            disabled={nextDisabled}
+            onClick={() => {
+              if (weekArrows) weekArrows.onStep(1);
+              else onChange?.(nextPeriod);
+            }}
+          >
+            <ArrowNextIcon />
+          </button>
+          {onToday !== undefined ? (
+            <button
+              type="button"
+              className="mds-period-bar-now"
+              aria-label={t('period.srNow', { label: formatted.text })}
+              onClick={onToday}
+            >
+              <span className="mds-type-tool-row-month">{IsolatedText({ text: formatted.text })}</span>
+              {hint !== null ? <span className="mds-period-bar-hint">{hint}</span> : null}
+            </button>
+          ) : (
+            <span className="mds-period-bar-now">
+              <span className="mds-type-tool-row-month">{IsolatedText({ text: formatted.text })}</span>
+            </span>
+          )}
+          <button
+            type="button"
+            className="mds-period-bar-step"
+            aria-label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
+            onClick={() => {
+              if (weekArrows) weekArrows.onStep(-1);
+              else onChange?.(stepPeriod(normalized, weekStart, -1));
+            }}
+          >
+            <ArrowPrevIcon />
+          </button>
+        </div>
+        {/* ج6 (MAIN-SCREENS-1.1 §4.1): البلاطة في نهاية الصف كما هي —
+            لاصقة بالبطاقة (بلا فجوة الجذر — نموذج x-tools). */}
+        {trailing}
         {/* §1.27-7: كل تغيير يُعلن الشكل المنطوق بأدب — كما في السطر. */}
         <span className="mds-visually-hidden" aria-live="polite">
           {formatted.spoken}
@@ -173,24 +279,6 @@ export function PeriodSwitcher({
   return (
     <div ref={ref} id={id} style={style} className={classes} data-size={normalized.size} data-ds-check="period-switcher" {...rest}>
       <IconButton
-        label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
-        onPress={() => {
-          if (weekArrows) weekArrows.onStep(-1);
-          else onChange?.(stepPeriod(normalized, weekStart, -1));
-        }}
-      >
-        <BackIcon />
-      </IconButton>
-      {items.length === 1 ? (
-        <PeriodLabelStatic text={formatted.text} />
-      ) : (
-        <PeriodLabelButton
-          name={t('period.srName', { spoken: formatted.spoken })}
-          text={formatted.text}
-          onOpen={() => setSheetOpen(true)}
-        />
-      )}
-      <IconButton
         label={t(weekArrows ? 'period.srWeekNext' : stepWord(normalized.size, 1))}
         onPress={() => {
           if (weekArrows) weekArrows.onStep(1);
@@ -198,7 +286,21 @@ export function PeriodSwitcher({
         }}
         disabled={nextDisabled}
       >
-        <ForwardIcon size={24} />
+        <ArrowNextIcon size={24} />
+      </IconButton>
+      <PeriodLabelButton
+        name={t('period.srName', { spoken: formatted.spoken })}
+        text={formatted.text}
+        onOpen={() => setSheetOpen(true)}
+      />
+      <IconButton
+        label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
+        onPress={() => {
+          if (weekArrows) weekArrows.onStep(-1);
+          else onChange?.(stepPeriod(normalized, weekStart, -1));
+        }}
+      >
+        <ArrowPrevIcon size={24} />
       </IconButton>
       {showJump && jumpTarget ? (
         <Button
@@ -269,17 +371,6 @@ function PeriodLabelButton({
       </span>
       <ExpandIcon size={16} className="mds-period-label-icon" />
     </button>
-  );
-}
-
-/** The label in single-size mode: plain text, no button (ADDENDUM §3.4-2). */
-function PeriodLabelStatic({ text }: { text: string }) {
-  return (
-    <span className="mds-period-label">
-      <span key={text} className="mds-period-label-text mds-type-label-strong">
-        {IsolatedText({ text })}
-      </span>
-    </span>
   );
 }
 
