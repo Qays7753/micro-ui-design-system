@@ -4698,6 +4698,7 @@ const NOTIF_DEMO_IDS = {
                 weekStart={0}
                 today="2026-11-27"
                 onChange={(v) => setOrdersPeriod(v)}
+                onToday={() => setOrdersPeriod({ size: 'month', start: formatDateParts(ordersToday) })}
                 trailing={
                   <IconButton
                     variant="secondary"
@@ -4748,11 +4749,12 @@ const NOTIF_DEMO_IDS = {
               )}
             </div>
           </div>
-          {/* The repair round, item 7: the SAME orders strip OUTSIDE the
-              month — «هذا الشهر» rides beside the trailing tile, the exact
-              crowding where the 200% label starved to «.1» before the
-              wrap. Flip the catalog's 200% key: the jump button and the
-              tile yield a second line and the label stays whole. */}
+          {/* MICRO-R7 (2/09 §ب) — the SAME orders strip OUTSIDE the month,
+              on the bar now: the middle tells what it does («ارجع لليوم»
+              + --away) and pressing it returns to the pinned month — the
+              crowded-strip context the 200% starvation defect lived on;
+              on the bar the card takes its own line at 200% (M05) and the
+              tile stays flush beside it at 100%. */}
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.squareOrdersAway')}</span>
             <div className="lab-month-orders">
@@ -4762,6 +4764,7 @@ const NOTIF_DEMO_IDS = {
                 weekStart={0}
                 today="2026-11-27"
                 onChange={(v) => setOrdersAwayPeriod(v)}
+                onToday={() => setOrdersAwayPeriod({ size: 'month', start: formatDateParts(ordersToday) })}
                 trailing={
                   <IconButton
                     variant="secondary"
