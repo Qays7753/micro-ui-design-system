@@ -22,7 +22,7 @@ import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTION
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, areas, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -737,6 +737,32 @@ const NOTIF_DEMO_IDS = {
   const [cardFarWeek, setCardFarWeek] = useState<PeriodValue>({ size: 'week', start: '08/11/2026' });
   const [dayPeriod, setDayPeriod] = useState<PeriodValue>({ size: 'day', start: formatDateParts(todayParts) });
   const [monthOnlyPeriod, setMonthOnlyPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
+  // MICRO-R7 (2/09-week-and-month §ب): شريط الحجم الواحد mds-period-bar —
+  // الشهر الحالي بوسطه الحي («اليوم 27»)، والشهر البعيد الذي يرجعه الوسط
+  // («ارجع لليوم» + --away)، والأسبوع المطوي على البطاقة نفسها. التقويم
+  // المثبت 27/11/2026 كما بقية حدائق المختبر.
+  const [barMonth, setBarMonth] = useState<PeriodValue>({ size: 'month', start: '01/11/2026' });
+  const [barAwayMonth, setBarAwayMonth] = useState<PeriodValue>({ size: 'month', start: '01/12/2026' });
+  const [barFoldFrom, setBarFoldFrom] = useState('2026-11-22');
+  const stepIsoWeek = (iso: string, delta: 1 | -1): string => {
+    const d = new Date(`${iso}T00:00:00`);
+    d.setDate(d.getDate() + 7 * delta);
+    return d.toISOString().slice(0, 10);
+  };
+  /* القرار 89 (رأس البطاقة الحي): العنوان والسطر التحتاني يُشتقان من
+     قيمة الأسبوع نفسها كما يفعل WeekBalanceCard — «هذا الأسبوع» والتاريخ
+     في أسبوع المثبت، والتاريخ عنواناً وكلمة البعد (قبل أسبوع/أسبوعين/
+     N أسابيع) تحته في الأبعد، فسهمَي الرأس حيّان في المختبر. */
+  const cardHead = (v: PeriodValue) => {
+    const start = parseDateParts(v.start) ?? { year: 2026, month: 11, day: 22 };
+    const startParts = { year: start.year, month: start.month, day: start.day };
+    const endParts = fromEpochDays(epochDays(startParts) + 6);
+    const range = `${start.day} إلى ${endParts.day}/${endParts.month}`;
+    const weeks = Math.round((epochDays(startParts) - epochDays({ year: 2026, month: 11, day: 22 })) / 7);
+    if (weeks === 0) return { title: t('period.thisWeek'), sub: range };
+    const away = weeks === 1 ? 'قبل أسبوع' : weeks === 2 ? 'قبل أسبوعين' : `قبل ${Math.abs(weeks)} أسابيع`;
+    return { title: range, sub: away };
+  };
   // 4.14 — MonthGrid: §3.5-10's data (11/2026, today 27, selected 30) with
   // items dots; the range garden starts from a
   // COMPLETE draft (pressing a day restarts it — the live gate's own
@@ -4548,26 +4574,69 @@ const NOTIF_DEMO_IDS = {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('lab.periodMonthOnlyRow')}</span>
-            {/* single-size items: the month-only anatomy the DatePicker
-                composition rides (ADDENDUM §3.4-2) — the label is NOT a
-                button and no size sheet; the arrows switch months. */}
+            {/* single-size items: the BAR's static middle (the DatePicker
+                sheet's month — ADDENDUM §3.4-2's month-only anatomy, now
+                the MICRO-R7 §ب card): the middle is NOT a button and no
+                size sheet; the arrows switch months. */}
             <PeriodSwitcher value={monthOnlyPeriod} onChange={setMonthOnlyPeriod} items={['month']} />
+          </div>
+          {/* MICRO-R7 (2/09-week-and-month §ب): الشريط الحي — M01 الشهر
+              الحالي (الوسط زر «اليوم 27» والضغط يرجع إليه، والسهمان
+              ينقلان الشهر فتصير M02 حية)، وM02 الشهر البعيد (--away
+              و«ارجع لليوم»)، والأسبوع المطوي ج5: البطاقة نفسها والسهمان
+              ينقلان أسبوعاً واليمين هو التالي. التقويم المثبت 27/11/2026. */}
+          <div className="lab-row lab-row--full" data-ds-check="period-bar-current">
+            <span className="lab-label">الشريط: الشهر الحالي (M01)</span>
+            <PeriodSwitcher
+              value={barMonth}
+              onChange={setBarMonth}
+              items={['month']}
+              today="2026-11-27"
+              max="31/12/2027"
+              onToday={() => setBarMonth({ size: 'month', start: '01/11/2026' })}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="period-bar-away">
+            <span className="lab-label">الشريط: شهر بعيد — الوسط يرجعك (M02)</span>
+            <PeriodSwitcher
+              value={barAwayMonth}
+              onChange={setBarAwayMonth}
+              items={['month']}
+              today="2026-11-27"
+              max="31/12/2027"
+              onToday={() => setBarAwayMonth({ size: 'month', start: '01/11/2026' })}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="period-bar-week-fold">
+            <span className="lab-label">الشريط: الأسبوع المطوي (ج5)</span>
+            <PeriodSwitcher
+              value={{ size: 'month', start: '01/11/2026' }}
+              items={['month']}
+              today="2026-11-27"
+              max="31/12/2027"
+              weekArrows={{ from: barFoldFrom, onStep: (delta) => setBarFoldFrom(stepIsoWeek(barFoldFrom, delta)) }}
+              onToday={() => setBarFoldFrom('2026-11-22')}
+            />
+            {/* قانون المختبر: الأسبوع المطوي مرئي — سطر يتبع حالة الطي
+                فكل ضغطة سهم أو وسط تغيّره (الشهر قد لا يتغير داخل الشهر). */}
+            <span className="lab-tech">{`الأسبوع المطوي: ${barFoldFrom}`}</span>
           </div>
           {/* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): placement="card" —
               رأس بطاقة سطران (العنوان والسطر التحتاني) والسهمان في
-              النهاية وحدهما؛ الأسبوع الحالي («هذا الأسبوع» + التاريخ،
-              والتالي معطّل بmax) والأسبوع الأبعد (التاريخ عنواناً
-              و«قبل أسبوعين» تحته) — الكلمتان من التطبيق. */}
+              النهاية وحدهما. قانون المختبر: السهمان حيّان — العنوان
+              والسطر التحتاني يُشتقان من قيمة الأسبوع نفسها (منطق
+              WeekBalanceCard الحي: «هذا الأسبوع» والتاريخ في الحالي،
+              والتاريخ عنواناً وكلمة البعد تحته في الأبعد)، فكل ضغطة
+              تغيّر الرأس. العينة مثبتة على أسبوع نوفمبر 27/11 (تقويم
+              المختبر المثبت نفسه) فالـmax نهايته — والتالي معطل فيه. */}
           <div className="lab-row lab-row--full" data-ds-check="period-card-current">
             <span className="lab-label">{t('lab.periodCardRow')}</span>
             <PeriodSwitcher
               placement="card"
-              cardTitle={t('period.thisWeek')}
-              cardSubtitle="22 إلى 28/11"
+              cardTitle={cardHead(cardWeek).title}
+              cardSubtitle={cardHead(cardWeek).sub}
               value={cardWeek}
               onChange={setCardWeek}
-              /* العينة مثبتة على أسبوع نوفمبر 27/11 (تقويم المختبر
-                 المثبت نفسه) فالـmax نهايته — والتالي معطل فيه. */
               max="28/11/2026"
             />
           </div>
@@ -4575,8 +4644,8 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('lab.periodCardFarRow')}</span>
             <PeriodSwitcher
               placement="card"
-              cardTitle="8 إلى 14/11"
-              cardSubtitle={t('lab.periodCardFarRowSub')}
+              cardTitle={cardHead(cardFarWeek).title}
+              cardSubtitle={cardHead(cardFarWeek).sub}
               value={cardFarWeek}
               onChange={setCardFarWeek}
               max="28/11/2026"
@@ -4653,6 +4722,7 @@ const NOTIF_DEMO_IDS = {
                 weekStart={0}
                 today="2026-11-27"
                 onChange={(v) => setOrdersPeriod(v)}
+                onToday={() => setOrdersPeriod({ size: 'month', start: formatDateParts(ordersToday) })}
                 trailing={
                   <IconButton
                     variant="secondary"
@@ -4703,11 +4773,12 @@ const NOTIF_DEMO_IDS = {
               )}
             </div>
           </div>
-          {/* The repair round, item 7: the SAME orders strip OUTSIDE the
-              month — «هذا الشهر» rides beside the trailing tile, the exact
-              crowding where the 200% label starved to «.1» before the
-              wrap. Flip the catalog's 200% key: the jump button and the
-              tile yield a second line and the label stays whole. */}
+          {/* MICRO-R7 (2/09 §ب) — the SAME orders strip OUTSIDE the month,
+              on the bar now: the middle tells what it does («ارجع لليوم»
+              + --away) and pressing it returns to the pinned month — the
+              crowded-strip context the 200% starvation defect lived on;
+              on the bar the card takes its own line at 200% (M05) and the
+              tile stays flush beside it at 100%. */}
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.squareOrdersAway')}</span>
             <div className="lab-month-orders">
@@ -4717,6 +4788,7 @@ const NOTIF_DEMO_IDS = {
                 weekStart={0}
                 today="2026-11-27"
                 onChange={(v) => setOrdersAwayPeriod(v)}
+                onToday={() => setOrdersAwayPeriod({ size: 'month', start: formatDateParts(ordersToday) })}
                 trailing={
                   <IconButton
                     variant="secondary"

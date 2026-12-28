@@ -18,6 +18,7 @@ function press(button: HTMLElement): void {
   fireEvent.pointerUp(button);
 }
 
+
 /** The spec's fixed clock: الجمعة 27/11/2026 (§1.27-10's data sits in it). */
 function pinToday(): void {
   vi.useFakeTimers();
@@ -78,12 +79,12 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('اليوم');
   });
 
-  it('the custom range label «01/11/2026 – 15/11/2026»', () => {
+  it('the custom range label «01/11/2026 – 15/11/2026» (single-size items ride the bar)', () => {
     pinToday();
     const { container } = render(
       <PeriodSwitcher value={{ size: 'custom', start: '01/11/2026', end: '15/11/2026' }} items={['custom']} />,
     );
-    expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('01/11/2026 – 15/11/2026');
+    expect((container.querySelector('.mds-period-bar-now') as HTMLElement).textContent).toBe('01/11/2026 – 15/11/2026');
   });
 
   it('criterion 1: ONE row — the root carries only the row\'s own controls', () => {
@@ -120,17 +121,18 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     expect(screen.getByRole('button', { name: ar['period.thisWeek'].text })).not.toBeNull();
   });
 
-  it('«التالي» disables at max (§1.27-4)', () => {
+  it('«التالي» disables at max (§1.27-4) — next is FIRST now (the right, MICRO-R7)', () => {
     pinToday();
     const { container } = render(
       <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} max="30/11/2026" />,
     );
-    const next = container.querySelectorAll('.mds-icon-button')[1] as HTMLButtonElement;
+    const next = container.querySelectorAll('.mds-icon-button')[0] as HTMLButtonElement;
+    expect(next.getAttribute('aria-label')).toBe(ar['period.srMonthNext'].text);
     expect(next.disabled).toBe(true);
     const { container: c2 } = render(
       <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} />,
     );
-    expect((c2.querySelectorAll('.mds-icon-button')[1] as HTMLButtonElement).disabled).toBe(false);
+    expect((c2.querySelectorAll('.mds-icon-button')[0] as HTMLButtonElement).disabled).toBe(false);
   });
 
   it('the label button opens the size sheet; a segment resizes on the same start and closes (§1.27-2)', () => {
@@ -148,14 +150,27 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     expect(screen.queryByRole('group', { name: ar['period.sizeGroup'].text })).toBeNull();
   });
 
-  it('single-size items: the label is NOT a button and no size sheet (the DatePicker month-only anatomy)', () => {
+  it('single-size items: the BAR (mds-period-bar) — the middle is a static label when onToday is absent (the DatePicker month anatomy), and the arrows still step months', () => {
     pinToday();
     const { container } = render(
       <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} />,
     );
-    const label = container.querySelector('.mds-period-label') as HTMLElement;
-    expect(label.tagName).toBe('SPAN');
+    // the bar card with its three columns
+    const bar = container.querySelector('.mds-period-bar') as HTMLElement;
+    expect(bar).not.toBeNull();
+    expect(bar.getAttribute('role')).toBe('group');
+    // النموذج: الصيغة المعرفة «الشهر» — مشتقة من كلمة الخطوة نفسها
+    expect(bar.getAttribute('aria-label')).toBe('الشهر');
+    // the middle is NOT a button (no dead buttons) and carries no hint
+    const middle = container.querySelector('.mds-period-bar-now') as HTMLElement;
+    expect(middle.tagName).toBe('SPAN');
+    expect(middle.textContent).toBe('11/2026');
+    expect(container.querySelector('.mds-period-bar-hint')).toBeNull();
     expect(container.querySelector('.mds-period-label--button')).toBeNull();
+    // «التالي» first (the right in RTL), «السابق» last — MICRO-R7
+    const steps = Array.from(bar.querySelectorAll('.mds-period-bar-step'));
+    expect(steps[0]!.getAttribute('aria-label')).toBe(ar['period.srMonthNext'].text);
+    expect(steps[1]!.getAttribute('aria-label')).toBe(ar['period.srMonthPrev'].text);
     // the arrows still work (the DatePicker sheet's month navigation)
     cleanup();
     const onChange = vi.fn();
@@ -235,7 +250,7 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
 
 
 describe('PeriodSwitcher trailing (MAIN-SCREENS-1.1 §4.1, unit ج6)', () => {
-  it("renders the trailing node at the row's END, after the jump button", () => {
+  it("renders the trailing node at the row's END, right after the bar (MICRO-R7: no jump node in one-size — the middle IS the return)", () => {
     const { container } = render(
       <PeriodSwitcher
         value={{ size: 'month', start: '01/10/2026' }}
@@ -246,10 +261,11 @@ describe('PeriodSwitcher trailing (MAIN-SCREENS-1.1 §4.1, unit ج6)', () => {
     );
     const row = container.querySelector('.mds-period-switcher') as HTMLElement;
     // the live region is the row's own last node — the trailing rides
-    // right before it, after the jump button
+    // right before it, flush after the bar (no jump button in one-size)
     const kids = Array.from(row.children).filter((k) => !k.classList.contains('mds-visually-hidden'));
     expect(kids[kids.length - 1].className).toContain('lab-toggle');
-    expect(kids[kids.length - 2].className).toContain('mds-period-jump');
+    expect(kids[kids.length - 2].className).toContain('mds-period-bar');
+    expect(container.querySelector('.mds-period-jump')).toBeNull();
     expect(PeriodSwitcherStates).toContain('trailing-tile');
   });
 
@@ -340,19 +356,24 @@ describe('PeriodSwitcher 200% starvation guard (the repair round, item 7)', () =
 });
 
 describe('PeriodSwitcher MICRO-ORDERS-CALENDAR options (أ4/ج5)', () => {
-  it('hideJump stops the jump-to-current-period button — «ارجع لليوم» lives elsewhere (decision 3)', () => {
+  it('hideJump stops the jump-to-current-period button in MULTI-size — in one-size the jump is gone entirely: the middle IS the return (MICRO-R7 §ب)', () => {
     pinToday();
+    // multi-size: the jump shows away from the current period, hideJump stops it
     const away: PeriodValue = { size: 'month', start: '01/12/2026' };
     const { container, rerender } = render(
-      <PeriodSwitcher value={away} items={['month']} today="2026-11-27" />,
+      <PeriodSwitcher value={away} today="2026-11-27" />,
     );
-    // away from today's month the jump normally shows
     expect(container.querySelector('.mds-period-jump')).not.toBeNull();
+    rerender(<PeriodSwitcher value={away} today="2026-11-27" hideJump />);
+    expect(container.querySelector('.mds-period-jump')).toBeNull();
+    // one-size (the bar): no jump node at all — with or without hideJump
+    rerender(<PeriodSwitcher value={away} items={['month']} today="2026-11-27" />);
+    expect(container.querySelector('.mds-period-jump')).toBeNull();
     rerender(<PeriodSwitcher value={away} items={['month']} today="2026-11-27" hideJump />);
     expect(container.querySelector('.mds-period-jump')).toBeNull();
   });
 
-  it('weekArrows: the arrows carry the WEEK words and report ±1 steps — the label keeps the month form (ج5)', () => {
+  it('weekArrows on the BAR: the arrows carry the WEEK words and report ±1 steps — the label keeps the month form (ج5)', () => {
     pinToday();
     const onStep = vi.fn();
     const { container } = render(
@@ -364,14 +385,15 @@ describe('PeriodSwitcher MICRO-ORDERS-CALENDAR options (أ4/ج5)', () => {
         weekArrows={{ from: '2026-12-29', onStep }}
       />,
     );
-    const buttons = container.querySelectorAll<HTMLButtonElement>('.mds-icon-button');
-    expect(buttons[0]!.getAttribute('aria-label')).toBe('الأسبوع السابق');
-    expect(buttons[1]!.getAttribute('aria-label')).toBe('الأسبوع التالي');
-    // the label keeps the month's own form
-    expect(container.querySelector('.mds-period-label-text')?.textContent).toContain('12/2026');
-    press(buttons[1]!);
-    expect(onStep).toHaveBeenCalledWith(1);
+    const buttons = container.querySelectorAll<HTMLButtonElement>('.mds-period-bar-step');
+    // «التالي» first (the right), «السابق» last — MICRO-R7
+    expect(buttons[0]!.getAttribute('aria-label')).toBe('الأسبوع التالي');
+    expect(buttons[1]!.getAttribute('aria-label')).toBe('الأسبوع السابق');
+    // the middle keeps the month's own form
+    expect(container.querySelector('.mds-period-bar-now')?.textContent).toContain('12/2026');
     press(buttons[0]!);
+    expect(onStep).toHaveBeenCalledWith(1);
+    press(buttons[1]!);
     expect(onStep).toHaveBeenCalledWith(-1);
   });
 
@@ -387,7 +409,88 @@ describe('PeriodSwitcher MICRO-ORDERS-CALENDAR options (أ4/ج5)', () => {
         weekArrows={{ from: '2027-12-29', onStep }}
       />,
     );
-    const buttons = container.querySelectorAll('.mds-icon-button');
-    expect(buttons[1]!.hasAttribute('disabled')).toBe(true);
+    const next = container.querySelector<HTMLButtonElement>('.mds-period-bar-step');
+    expect(next!.getAttribute('aria-label')).toBe('الأسبوع التالي');
+    expect(next!.hasAttribute('disabled')).toBe(true);
+  });
+});
+
+describe('PeriodSwitcher MICRO-R7 one-size bar (2/09-week-and-month §ب)', () => {
+  it('onToday: the middle is a BUTTON — «11/2026، ارجع لليوم» — with the «اليوم 27» hint inside the current month (M01)', () => {
+    pinToday();
+    const onToday = vi.fn();
+    const { container } = render(
+      <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} today="2026-11-27" onToday={onToday} />,
+    );
+    const middle = container.querySelector('.mds-period-bar-now') as HTMLButtonElement;
+    expect(middle.tagName).toBe('BUTTON');
+    expect(middle.getAttribute('aria-label')).toBe(
+      ar['period.srNow'].text.replace('{label}', '11/2026'),
+    );
+    expect(middle.textContent).toContain('11/2026');
+    expect(middle.textContent).toContain('اليوم 27');
+    // no --away inside the current month
+    expect(container.querySelector('.mds-period-bar')!.className).not.toContain('--away');
+    press(middle);
+    expect(onToday).toHaveBeenCalledTimes(1);
+  });
+
+  it('away from the current month: the middle says what it does — «ارجع لليوم» and the --away treatment (M02)', () => {
+    pinToday();
+    const onToday = vi.fn();
+    const { container } = render(
+      <PeriodSwitcher value={{ size: 'month', start: '01/12/2026' }} items={['month']} today="2026-11-27" onToday={onToday} />,
+    );
+    const bar = container.querySelector('.mds-period-bar') as HTMLElement;
+    expect(bar.className).toContain('mds-period-bar--away');
+    const middle = container.querySelector('.mds-period-bar-now') as HTMLButtonElement;
+    expect(middle.textContent).toContain('12/2026');
+    expect(middle.textContent).toContain(ar['period.backToToday'].text);
+    expect(middle.getAttribute('aria-label')).toBe(
+      ar['period.srNow'].text.replace('{label}', '12/2026'),
+    );
+  });
+
+  it('todayHint overrides the computed hint word (the host\'s own line)', () => {
+    pinToday();
+    const { container } = render(
+      <PeriodSwitcher
+        value={{ size: 'month', start: '01/11/2026' }}
+        items={['month']}
+        today="2026-11-27"
+        onToday={() => undefined}
+        todayHint="ارجع لليوم"
+      />,
+    );
+    expect(container.querySelector('.mds-period-bar-hint')!.textContent).toBe('ارجع لليوم');
+  });
+
+  it('the arrows never flip with RTL: arrow-next (right) and arrow-prev (left) carry no mds-icon-flip (قرار المالك)', () => {
+    pinToday();
+    const { container } = render(
+      <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} today="2026-11-27" />,
+    );
+    const svgs = Array.from(container.querySelectorAll('.mds-period-bar-step svg'));
+    expect(svgs).toHaveLength(2);
+    for (const svg of svgs) {
+      expect(svg.classList.contains('mds-icon-flip')).toBe(false);
+    }
+  });
+
+  it('«التالي» disables on the bar at max and keeps its place (M03: the last month — the next fades, never hides)', () => {
+    pinToday();
+    const { container } = render(
+      <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} today="2026-11-27" max="30/11/2026" />,
+    );
+    const steps = Array.from(container.querySelectorAll<HTMLButtonElement>('.mds-period-bar-step'));
+    expect(steps[0]!.getAttribute('aria-label')).toBe(ar['period.srMonthNext'].text);
+    expect(steps[0]!.hasAttribute('disabled')).toBe(true);
+    expect(steps[1]!.hasAttribute('disabled')).toBe(false);
+  });
+
+  it('the bar states are registered (the lab garden rides them)', () => {
+    for (const state of ['bar-current', 'bar-away', 'bar-static', 'bar-week-fold'] as const) {
+      expect(PeriodSwitcherStates).toContain(state);
+    }
   });
 });
