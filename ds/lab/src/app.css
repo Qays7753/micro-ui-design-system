@@ -2043,3 +2043,49 @@ button.lab-pending:disabled {
 .lab-market-kit-qt {
   margin-top: 8px;
 }
+
+/* ── MICRO-R7 (micro-r7/4/01-logo-first): مسرح حركة أول دخول ──
+   المتحوّل على المسرح يجعله الحاوية الحاصرة للطبقة الثابتة: الطبقة
+   position: fixed داخل المسرح فتصبح نسبياً له (أي سلف بمتحوّل يصير
+   الحاوية وفق CSS containing block) فتبقى الحركة داخل إطارها ولا تغطي
+   صفحة المختبر ولا تُعكّر بواباتها. الشاشة الأولى المصغّرة تحته: شعارها
+   الهدف نافذة 120×28 كما في المحاكاة (لوحة 144 مزاحة 12 و9)، وسطرا
+   العنوان والوصف. */
+.first-stage {
+  position: relative;
+  transform: translateZ(0);
+  /* المسرح إطار تجربة لا مكوّن: على 320 يسع ما لديه من عرض بدل أن
+     يخرج 16 يساراً — الحركة تقرأ مستطيله الحي فتعمل بأي عرض. */
+  inline-size: min(320px, 100%);
+  block-size: 420px;
+  overflow: hidden;
+  background-color: var(--mds-color-canvas);
+  border-radius: var(--mds-radius-lg);
+  direction: rtl;
+}
+
+.first-screen {
+  position: absolute;
+  inset: 0;
+  padding: var(--mds-space-24) var(--mds-space-16);
+}
+
+.first-logo {
+  position: relative;
+  inline-size: 120px;
+  block-size: 28px;
+  overflow: hidden;
+  margin-block-end: var(--mds-space-16);
+}
+
+.first-logo-art {
+  position: absolute;
+  inset-inline-start: -12px;
+  inset-block-start: -9px;
+  inline-size: 144px;
+}
+
+.first-line {
+  margin-block-end: var(--mds-space-8);
+  color: var(--mds-color-text-primary);
+}

@@ -105,6 +105,11 @@ export * from './components/Skeleton';
  * docs/design-system/micro-r6؛ الثلاثة (MicroLogo وTip وWrite) ومعها
  * captureMicroLogo وأنواعها، والحساب كله في src/lib/micro-logo. */
 export * from './components/MicroLogo';
+/* MICRO-R7 (micro-r7/4/01-logo-first §2، موافقة 27/12): حركة الشعار في
+ * أول دخول بعد التثبيت — نسخ حرفي من مرجع المنسق؛ المكوّن والجدول في
+ * first.ts والاسم الإنجليزي حرفاً بحرف في english.ts، والحساب كله في
+ * lib/micro-logo الموجودة. */
+export * from './components/MicroLogoFirst';
 /* Domains (plan B, stage 5) — agent-2 components, one linking line (PLAN-B). */
 export * from './domains';
 
