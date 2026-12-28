@@ -9,8 +9,12 @@ export default {
     // explicitly allowed: MANAGE §6.1 exception + owner decision د7). inset()
     // is FULL support on the floor (iOS 16.4+ / Chrome 116+ / Samsung 23+);
     // caniuse marks both features "partial" only for SVG url() references and
-    // the mask shorthand, which the library never uses. Real mask-* usage
-    // stays watched by review: nothing in ds/src declares a mask today.
+    // the mask shorthand, which the library never uses. The ONE real mask-*
+    // usage is SlideName's mask-image transparency mask (تدرجات قناع المشي),
+    // every declaration paired with its -webkit-mask-image twin the floor
+    // reads — registered in ds-gates config.json css_unsupported_allowlist
+    // with its reason (DIAGNOSIS 236, owner order 29/12); anything else new
+    // stays watched by review.
     'plugin/no-unsupported-browser-features': [true, {
       severity: 'error',
       ignore: ['css-clip-path', 'css-masks'],
