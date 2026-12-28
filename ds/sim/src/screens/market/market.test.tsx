@@ -12,6 +12,8 @@ import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
 import { AllFiltersSheet } from './MarketSheets';
+import { MARKET_LISTINGS } from '../../data/marketData';
+import { marketCardProps } from './marketParts';
 
 afterEach(cleanup);
 
@@ -69,6 +71,30 @@ describe('ملاحظتا المالك على شريط السوق الأفقي ب
     expect(css).toMatch(/\.sim-market-strip::-webkit-scrollbar\s*\{[^}]*display:\s*none/s);
     // والتمرير نفسه باقٍ (الحاوية تتمرر أفقياً).
     expect(stripBlock).toMatch(/overflow-x:\s*auto/);
+  });
+});
+
+describe('MICRO-R7 3/11 — «شاهدتها مؤخراً» صف المكوّن mds-card-strip', () => {
+  test('المصغرة بطاقة الإعلان نفسها أصغر: سعرها بوحدتها وزر حفظها يظهر إذا مُرر onSave، وصفّها mds-card-strip في الشاشتين', () => {
+    /* marketCardProps (mini): السعر بوحدته (لا يسقط كما كان) والحفظ
+     *  يمرر — عقد 3/11 §1/§3. */
+    const listing = MARKET_LISTINGS.find((l) => l.pricing === 'fixed' && l.status === 'published' && l.unit)!;
+    const onSave = () => {};
+    const props = marketCardProps(listing, { saved: true, onSave, onOpen: () => {}, mini: true });
+    expect(props.size).toBe('mini');
+    expect(props.price).toMatchObject({ unit: expect.any(String) });
+    expect(props.onSave).toBe(onSave);
+    expect(props.saved).toBe(true);
+    /* بلا onSave لا زر حفظ في المصغرة (عقد المكوّن نفسه). */
+    const noSave = marketCardProps(listing, { saved: false, onOpen: () => {}, mini: true });
+    expect(noSave.onSave).toBeUndefined();
+    /* صف الشاشتين صف المكوّن mds-card-strip (لا صف الشاشة القديم). */
+    const home = readFileSync(join(__dirname, 'MarketNextHome.tsx'), 'utf8');
+    const screen_ = readFileSync(join(__dirname, 'MarketScreen.tsx'), 'utf8');
+    expect(home).toContain('<div className="mds-card-strip"');
+    expect(screen_).toContain('<div className="mds-card-strip"');
+    expect(home).not.toContain('sim-next-recent');
+    expect(screen_).not.toContain('sim-market-strip');
   });
 });
 
