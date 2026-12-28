@@ -43,8 +43,26 @@ export interface SidePanelProps extends HTMLAttributes<HTMLDivElement> {
    *  name): aria-labelledby points at it, focus lands on it after the
    *  entrance (ب3: بعد الفتح (transitionend) ينتقل إلى عنوان اللوحة),
    *  and the screen reader reads it first. Missing → the panel root
-   *  itself takes the focus. */
+   *  itself takes the focus. With `title` the panel draws its OWN fixed
+   *  head and labels itself by it — this prop is then only an explicit
+   *  override. */
   labelledBy?: string;
+  /** MICRO-R7 13-side-menu §2: the panel's fixed head — when passed, the
+   *  component renders `mds-side-panel-head` itself (the h2
+   *  `mds-side-panel-title mds-type-title-section` carrying this word —
+   *  «حسابي» — plus the ✕ IconButton), the content scrolls INSIDE
+   *  `mds-side-panel-body` UNDER the head, and a hairline appears under
+   *  the head the moment the content scrolls (`head--scrolled`,
+   *  23.16's own rule for top bars). The head used to come inside
+   *  `children` and scrolled away with them — the owner's model M01/M02
+   *  fixes it at the top. The h2 is the panel's accessible name
+   *  (aria-labelledby) unless `labelledBy` overrides it. Without
+   *  `title` the panel stays a container exactly as before. */
+  title?: string;
+  /** The ✕ button's screen-reader name inside the fixed head (MICRO-R7
+   *  13 §2); defaults to «أغلق». The button rides the panel's own close
+   *  path (requestDismiss). */
+  closeLabel?: string;
   /** The whole content: the app's header, sections and rows (ب4–ب7) —
    *  the panel is a container only. */
   children?: ReactNode;
