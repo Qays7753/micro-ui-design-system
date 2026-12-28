@@ -535,3 +535,121 @@ describe('Tile — القرار 88 (بطاقات المال، MICRO-MONEY-TILES-
     expect(word).toContain('var(--mds-color-brand-text)');
   });
 });
+
+describe('Tile layout="action" (MICRO-R7 14-delivery §2 — مربّعا التوصيل)', () => {
+  it('V01 anchor: bare icon + title-card word, the anchor tone rides, no header/number anatomy', () => {
+    const { container } = render(
+      <Tile layout="action" tone="anchor" label="احجز توصيلاً" leading={<NavTodayIcon size={28} />} onPress={() => {}} />,
+    );
+    const tile = container.querySelector('.mds-tile');
+    expect(tile?.className).toContain('mds-tile--action');
+    expect(tile?.className).toContain('mds-tile--anchor');
+    // الشكل الثاني لا يحمل زوايا الموضع (زواياه money-tile الأربع)
+    expect(tile?.className).not.toMatch(/mds-tile--start\b/);
+    expect(container.querySelector('.mds-tile-action-label')?.textContent).toBe('احجز توصيلاً');
+    expect(container.querySelector('.mds-tile-header')).toBeNull();
+    expect(container.querySelector('.mds-tile-value')).toBeNull();
+    // الأيقونة عارية بلا إطار رأس (V01: svg مباشرة)
+    expect(tile?.querySelector(':scope > svg')).not.toBeNull();
+  });
+
+  it('V01 money: the Money node + the count line inside the group, the late line after it, and the word becomes aria-label', () => {
+    const { container } = render(
+      <Tile
+        layout="action"
+        label="مبالغ عند السائقين"
+        value={<Money value="18" size="inherit" fils="small" direction="in" />}
+        trailing="عند 3 سائقين"
+        status="متأخر 6 د"
+        onPress={() => {}}
+      />,
+    );
+    const tile = container.querySelector('.mds-tile');
+    // الكلمة لا تُرى — اسم الزر accessibility منها (V01: aria-label)
+    expect(tile?.getAttribute('aria-label')).toBe('مبالغ عند السائقين');
+    expect(container.querySelector('.mds-tile-action-label')).toBeNull();
+    const money = container.querySelector('.mds-tile-action-money');
+    expect(money).not.toBeNull();
+    expect(money?.querySelector('.mds-money')).not.toBeNull();
+    expect(money?.querySelector('.mds-tile-action-line')?.textContent).toBe('عند 3 سائقين');
+    // سطر المتأخر بعد المجموعة بلونه (waiting) ووزنه القوي
+    const late = container.querySelector('.mds-tile-action-line--late');
+    expect(late?.textContent).toBe('متأخر 6 د');
+    expect(money?.contains(late as Node)).toBe(false);
+  });
+
+  it('V02 no money: the word stays visible with the line under it (لا شيء الآن)', () => {
+    const { container } = render(
+      <Tile layout="action" label="مبالغ عند السائقين" trailing="لا شيء الآن" onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-tile-action-label')?.textContent).toBe('مبالغ عند السائقين');
+    expect(container.querySelector('.mds-tile-action-line')?.textContent).toBe('لا شيء الآن');
+    expect(container.querySelector('.mds-tile-action-line--late')).toBeNull();
+    expect(container.querySelector('.mds-tile-action-money')).toBeNull();
+  });
+
+  it('V04 seven integer digits: the --long class rides (the grid collapses to one column), the fils never counts', () => {
+    const { container } = render(
+      <Tile
+        layout="action"
+        label="مبالغ عند السائقين"
+        value={<Money value="1,892,750.250" size="inherit" fils="small" direction="in" />}
+        trailing="عند 14 سائقاً"
+        onPress={() => {}}
+      />,
+    );
+    expect(container.querySelector('.mds-tile-action-money')?.className).toContain('mds-tile-action-money--long');
+    // ست خانات لا تكفي (V01: 18 → ليس long)
+    const six = render(
+      <Tile
+        layout="action"
+        label="مبالغ عند السائقين"
+        value={<Money value="18" size="inherit" fils="small" direction="in" />}
+        onPress={() => {}}
+      />,
+    );
+    expect(six.container.querySelector('.mds-tile-action-money')?.className).not.toContain('--long');
+  });
+
+  it('V05 hidden amounts: •••• never rides --long however many digits the value carries', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Tile
+          layout="action"
+          label="مبالغ عند السائقين"
+          value={<Money value="1,892,750" size="inherit" fils="small" direction="in" />}
+          trailing="عند 3 سائقين"
+          status="فيها متأخر"
+          onPress={() => {}}
+        />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-tile-action-money')?.className).not.toContain('--long');
+    expect(container.querySelector('.mds-tile-action-money')?.textContent).toContain('••••');
+    expect(container.querySelector('.mds-tile-action-line--late')?.textContent).toBe('فيها متأخر');
+  });
+
+  it('V07 stopped booking: disabled on the anchor tile — the dimmed styles from the reference CSS', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const rule = css.match(/\.mds-tile--anchor:disabled \{[^}]*\}/s)?.[0] ?? '';
+    expect(rule).toContain('var(--mds-color-disabled-bg)');
+    expect(rule).toContain('var(--mds-color-disabled-fg)');
+    const { container } = render(
+      <Tile layout="action" tone="anchor" label="احجز توصيلاً" leading={<NavTodayIcon size={28} />} disabled onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-tile')?.hasAttribute('disabled')).toBe(true);
+  });
+
+  it('the action shape rides the reference tokens — tile-action floor, money-tile radius, title-card word (قواعد المرجع حرفياً)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const root = css.match(/\.mds-tile\.mds-tile--action \{[^}]*\}/s)?.[0] ?? '';
+    expect(root).toContain('min-block-size: var(--mds-size-tile-action)');
+    expect(root).toContain('border-radius: var(--mds-radius-money-tile)');
+    const label = css.match(/\.mds-tile--action \.mds-tile-action-label \{[^}]*\}/s)?.[0] ?? '';
+    expect(label).toContain('var(--mds-type-title-card-size)');
+    const money = css.match(/\.mds-tile-action-money \.mds-money\.mds-money \{[^}]*\}/s)?.[0] ?? '';
+    expect(money).toContain('var(--mds-type-title-section-size)');
+    // الشبكة تنكسر عموداً واحداً مع --long (V04)
+    expect(css).toContain('.mds-tile-grid:has(.mds-tile-action-money--long)');
+  });
+});

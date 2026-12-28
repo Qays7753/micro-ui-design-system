@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -6586,6 +6586,71 @@ const NOTIF_DEMO_IDS = {
                 trailing={t('lab.tileAtSuppliers')}
                 onPress={() => setToastText(getMoneyTexts().againstYou)}
               />
+            </div>
+          </div>
+          {/* MICRO-R7 (14-delivery §2): مربّعا التوصيل — الشكل الثاني
+              layout="action" (V01): الغامق «احجز توصيلاً» بعلامة
+              anchor، والمبالغ أبيض بمبلغ title-section وسطر العدد داخل
+              المجموعة وسطر المتأخر بعده، والكلمة aria-label للزر.
+              المبلغ في سطر المتأخر يمر عبر Money (لا نص مبلغ خام). */}
+          <div className="lab-row lab-row--full" data-ds-check="tile-action">
+            <span className="lab-label">{t('lab.h.tileAction')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                layout="action"
+                tone="anchor"
+                label={t('tile.actionBook')}
+                leading={<PickerSteeringIcon size={28} />}
+                onPress={() => setToastText(t('tile.actionBook'))}
+              />
+              <Tile
+                layout="action"
+                label={t('tile.actionBalances')}
+                value={<Money value="18" size="inherit" fils="small" direction="in" />}
+                trailing={t('lab.tileActionAt3')}
+                status={<>{t('lab.tileActionLate')} <Money value="6" /></>}
+                onPress={() => setToastText(t('tile.actionBalances'))}
+              />
+            </div>
+          </div>
+          {/* V02: بلا مبالغ — الكلمة ظاهرة والسطر تحتها «لا شيء الآن»،
+              وV04: سبع خانات فأكثر — --long يحفره المكوّن من خانات
+              الصحيح فتنكسر الشبكة عموداً واحداً والرقم بحجمه. */}
+          <div className="lab-row lab-row--full" data-ds-check="tile-action-empty">
+            <span className="lab-label">{t('state.default')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                layout="action"
+                label={t('tile.actionBalances')}
+                trailing={t('lab.tileActionNothing')}
+                onPress={() => setToastText(t('tile.actionBalances'))}
+              />
+            </div>
+            <div className="mds-tile-grid">
+              <Tile
+                layout="action"
+                label={t('tile.actionBalances')}
+                value={<Money value="1,892,750.250" size="inherit" fils="small" direction="in" />}
+                trailing={t('lab.tileActionAt14')}
+                onPress={() => setToastText(t('tile.actionBalances'))}
+              />
+            </div>
+          </div>
+          {/* V05: المبالغ مخفية — «•••• د» بعلامة ثابتة العرض فلا long
+              مهما كثرت الخانات، والسطر «فيها متأخر» بلا رقم. */}
+          <div className="lab-row lab-row--full" data-ds-check="tile-action-hidden">
+            <span className="lab-label">{t('lab.moneyTilesHidden')}</span>
+            <div className="mds-tile-grid">
+              <AmountVisibilityProvider hidden>
+                <Tile
+                  layout="action"
+                  label={t('tile.actionBalances')}
+                  value={<Money value="1,892,750" size="inherit" fils="small" direction="in" />}
+                  trailing={t('lab.tileActionAt3')}
+                  status={t('lab.tileActionLateHidden')}
+                  onPress={() => setToastText(t('tile.actionBalances'))}
+                />
+              </AmountVisibilityProvider>
             </div>
           </div>
         </section>
