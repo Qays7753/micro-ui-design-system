@@ -165,10 +165,13 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(needsSection.querySelector('.mds-needs-you')).toBeTruthy();
     expect(needsSection.querySelector('.mds-needs-you-first')).toBeTruthy();
     // الأكبر مبلغاً دائماً في المعروض أياً كان موضع العرض (العرض ينتهي
-    // اليوم فيتقدمه أو لا): طلب سلمى (187.500) ثم دين أبي محمد (45.000).
-    expect(needsSection.textContent).toContain('حصّل من سلمى الحوراني');
+    // اليوم فيتقدمه أو لا — وبين 22:00 و24:00 UTC يعبر انتهاؤه منتصف
+    // الليل فيصير «غداً» فيتأخر آخر القائمة): طلب سلمى (187.500) ثم دين
+    // أبي محمد (45.000) — والجملة بلا المبلغ أو به بحسب الموضع، فالذيل
+    // المشترك هو المقياس.
+    expect(needsSection.textContent).toContain('من سلمى الحوراني');
     expect(needsSection.textContent).toContain('187.500');
-    expect(needsSection.textContent).toContain('حصّل من أبو محمد (محل النور للهدايا)');
+    expect(needsSection.textContent).toContain('من أبو محمد (محل النور للهدايا)');
     // الرابع فما تحت لا يُعرض (الأول + صفّان فقط): المسودة والناقص
     // في «الكل»، وطلب 1203 خرج بإلغاء needsReview (القرار 80).
     expect(needsSection.textContent).not.toContain('رول طباعة UV DTF');

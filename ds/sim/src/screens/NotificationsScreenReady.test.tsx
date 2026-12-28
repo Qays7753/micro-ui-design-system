@@ -8,6 +8,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { App } from '../App';
+import { SIM_OPENED_AT } from '../clock';
 import { SimProvider } from '../state/store';
 import { DELIVERIES, LISTINGS, ORDERS, SIM_TODAY } from '../data';
 import { moneyText } from './parts';
@@ -110,6 +111,12 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
   });
 
   test('ما يُحسم هنا يختفي من «يحتاجك» أيضاً — بلا تحديث للصفحة', async () => {
+    /* تثبيت الساعة عند ثلاث ساعات بعد فتح المحاكاة: انتهاء العرض
+     * (ساعتان بعد الفتح) يقع يومها دائماً فيكون العرض أول «يحتاجك»
+     * أياً كانت ساعة تشغيل الاختبار — وبين 22:00 و24:00 UTC يعبر
+     * الانتهاء منتصف الليل فيسقط من المعروض بلا هذا التثبيت. Date
+     * وحدها مزيفة فالمؤقتات الحية كما هي. */
+    vi.useFakeTimers({ toFake: ['Date'], now: SIM_OPENED_AT + 3 * 60 * 60 * 1000 });
     render(
       <SimProvider>
         <App />
@@ -117,8 +124,8 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     );
     await press(screen.getByText('Zman Greens'));
     // «يحتاجك» على الشاشة الرئيسية (MICRO-R7 05): بطاقة «ردّ على عرض
-    // عمر الزعبي» — جملتها كاملة في القسم (الكبيرة تحمل مبلغها أو الصف
-    // بلا مبلغه، أياً كان موضعها بحسب الترتيب).
+    // عمر الزعبي» — أول القائمة (ينتهي اليوم) فجملتها الكاملة في
+    // الكبيرة ومعها مبلغها.
     const needsText = () => document.querySelector('[data-section-kind="needs-you"]')?.textContent ?? '';
     expect(needsText()).toContain('ردّ على عرض عمر الزعبي');
     await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
@@ -131,6 +138,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       await new Promise((r) => setTimeout(r, 120));
     });
     expect(needsText()).not.toContain('ردّ على عرض عمر الزعبي');
+    vi.useRealTimers();
   });
 
   test('فتح إشعار من آخر القائمة ثم الرجوع: الشاشة نفسها والصف يضيء (N06)', async () => {
