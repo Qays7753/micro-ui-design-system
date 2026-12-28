@@ -6571,7 +6571,7 @@ const NOTIF_DEMO_IDS = {
                 amountBand="a"
                 label={t('fund.cashDrawer')}
                 leading={<FundCashIcon />}
-                value={<Money size="inherit" value={null} unknown />}
+                value={<Money size="inherit" value={null} unknown="short" />}
                 trailing={t('lab.moneyTilesWriteBalance')}
                 onPress={() => setToastText(t('fund.cashDrawer'))}
               />
