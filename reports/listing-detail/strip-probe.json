@@ -1,0 +1,66 @@
+{
+  "pass": true,
+  "violations": [],
+  "detail": {
+    "chromium/360/100%": {
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "w": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      },
+      "cards": [
+        {
+          "w": 142,
+          "left": 202,
+          "right": 344
+        },
+        {
+          "w": 142,
+          "left": 48,
+          "right": 190
+        },
+        {
+          "w": 142,
+          "left": -106,
+          "right": 36
+        }
+      ],
+      "pageSW": 360,
+      "pageCW": 360,
+      "section": "إعلانات مشابهة"
+    },
+    "chromium/360/200%": {
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "w": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      },
+      "cards": [
+        {
+          "w": 142,
+          "left": 202,
+          "right": 344
+        },
+        {
+          "w": 142,
+          "left": 48,
+          "right": 190
+        },
+        {
+          "w": 142,
+          "left": -106,
+          "right": 36
+        }
+      ],
+      "pageSW": 360,
+      "pageCW": 360,
+      "section": "إعلانات مشابهة"
+    }
+  }
+}

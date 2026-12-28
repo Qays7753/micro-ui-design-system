@@ -353,6 +353,12 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
     // a value with unknown renders the sentence, not the number.
     const { container: cValue } = render(<Money value="45" unknown />);
     expect(cValue.querySelector('.mds-money-unknown-text')).not.toBeNull();
+    // 'short' (القرار 88 M05): the tile band's own word alone — the
+    // MANAGE sentence never rides the reserved band line.
+    const { container: cShort } = render(<Money value={null} unknown="short" />);
+    expect(cShort.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف');
+    expect(cShort.querySelector('.mds-money-unknown-text')?.textContent).not.toContain('راجع');
+    expect(cShort.querySelector('.mds-visually-hidden')?.textContent).toBe('غير معروف');
     expect(cValue.querySelector('.mds-money-value')).toBeNull();
     // hidden beats unknown: under the hidden context the bullets own the slot.
     const { container: cHidden } = render(

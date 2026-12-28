@@ -42,7 +42,12 @@ MEASURE_JS = """
 () => {
   const strip = document.querySelector('.lab-month-orders .mds-period-switcher');
   if (!strip) return null;
+  // MICRO-R7 (2/09 §ب): الحجم الواحد صار شريط mds-period-bar — لا تسمية
+  // سطر ولا زر قفز بعد اليوم (الوسط هو الرجوع). عقد الالتفاف عند 200%
+  // يثبته مسبار الشريط probe-3-period-bar.py؛ هذا المسبار ينسحب بهدوء.
+  if (strip.querySelector('.mds-period-bar')) return { superseded: true };
   const label = strip.querySelector('.mds-period-label');
+  if (!label) return null;
   const text = strip.querySelector('.mds-period-label-text');
   const row = strip.getBoundingClientRect();
   const lr = label.getBoundingClientRect();
@@ -101,6 +106,25 @@ def main():
     url = server.start() + '/standalone.html?view=catalog&tools=1'
     results = {}
     problems = []
+    # MICRO-R7 (2/09 §ب): الحجم الواحد صار شريط mds-period-bar — لا تسمية
+    # سطر تُجاع ولا زر قفز (الوسط هو الرجوع). عقد 200% يثبته الآن
+    # probe-3-period-bar.py (البطاقة تأخذ سطرها وحدها)، فهذا
+    # المسبار القديم ينسحب بهدوء بدل أن يتعثر على تشريح رحل.
+    try:
+        with browser_session('chromium') as session:
+            page = session.page(viewport={'width': 360, 'height': 780})
+            page.goto(url, wait_until='domcontentloaded', timeout=30000)
+            page.wait_for_timeout(600)
+            if page.evaluate(
+                "() => !!document.querySelector('.lab-month-orders .mds-period-bar')"
+            ):
+                server.stop()
+                print('[probe-period-200] SUPERSEDED: the one-size strip is the '
+                      'mds-period-bar now (MICRO-R7 2/09 §ب) — the 200% contract '
+                      'lives in probe-3-period-bar.py (the card takes its own line).')
+                return
+    finally:
+        pass
     try:
         for engine in ('chromium', 'webkit'):
             with browser_session(engine) as session:

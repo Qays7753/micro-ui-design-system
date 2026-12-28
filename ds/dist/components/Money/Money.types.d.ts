@@ -78,8 +78,11 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
     /** MANAGE §3.1 ن-خ15 (ب2): renders «غير معروف حتى المطابقة»
      *  (l.unknown_balance) in place of the number and unit, in
      *  text-secondary and its context's own type. The priority: hidden
-     *  first, then unknown, then the missing «—», then the value. */
-    unknown?: boolean;
+     *  first, then unknown, then the missing «—», then the value.
+     *  'short' (القرار 88، بطاقات المال M05): the money TILE's band word
+     *  «غير معروف» ALONE (l.unknown_balance_short) — the reserved band
+     *  line never carries the MANAGE sentence. */
+    unknown?: boolean | 'short';
     /** md (default) = amount-row; lg = number-lg with digit tracking
      *  (BRIEF 5.3); hero = display-hero 40 («اسأل» card §5.1); inherit =
      *  the host slot's own trio (القرار 88 §6 — the money tiles' band).

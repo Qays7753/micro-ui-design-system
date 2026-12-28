@@ -205,3 +205,80 @@
      يرث اتجاه الصفحة فيحاذي عنوانه. الأرقام متساوية العرض (ج7). */
   font-variant-numeric: tabular-nums;
 }
+
+/* ── MICRO-R7 (2/09-week-and-month §ب): شريط الحجم الواحد — نسخ حرفي
+      من component.css بالنموذج (قسم ب وحده). الشريط وبلاطة النهاية
+      متلاصقان كما نموذج x-tools (بلا فجوة الجذر)، والالتفاف في خط
+      200% كذلك بلا فجوات. اليمين هو التالي والأسهم لا تُعكس. ── */
+.mds-period-switcher--bar {
+  gap: 0;
+}
+
+/* بطاقة بيضاء واحدة فيها ثلاثة أزرار بينها خطوط. */
+.mds-period-bar {
+  box-sizing: border-box;
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, var(--mds-size-period-step)) minmax(var(--mds-size-period-now-min), 1fr) minmax(0, var(--mds-size-period-step));
+
+  /* خط كبير: لا تتسع بجانب الأزرار، فتأخذ سطرها وتنزل الأزرار. */
+  min-inline-size: calc(var(--mds-type-body-size) * 8);
+  min-block-size: var(--mds-size-touch-min);
+  overflow: hidden;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-period-bar-step,
+.mds-period-bar-now {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--mds-color-brand-anchor);
+  font: inherit;
+  text-align: center;
+}
+
+.mds-period-bar-now {
+  border-inline: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-period-bar-hint {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-tab-label-size);
+  line-height: var(--mds-type-tab-label-line);
+  white-space: nowrap;
+}
+
+/* بعيد عن الشهر الحالي: الوسط يقول ماذا يفعل. */
+.mds-period-bar--away .mds-period-bar-now { background-color: var(--mds-color-brand-selected-bg); }
+
+.mds-period-bar--away .mds-period-bar-hint {
+  color: var(--mds-color-brand-text);
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+.mds-period-bar-step:active { background-color: var(--mds-color-surface-pressed); }
+.mds-period-bar-now:active { background-color: var(--mds-color-brand-selected-pressed); }
+.mds-period-bar-step:disabled { color: var(--mds-color-disabled-fg); }
+
+/* 23.2 (عقد المستودع فوق النموذج — درس 4.11): كل زر أصلي يحمل علاج
+   :disabled وإن لم يعطّله أحد؛ النموذج لم يرسمه لوسط الشريط (لا يعطّله
+   أحد فعلاً) فأمسكته ds-states — لون disabled-fg كما السهمين، وخلفية
+   --away تذهب عنه. */
+.mds-period-bar-now:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+}
+
+.mds-period-bar button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
