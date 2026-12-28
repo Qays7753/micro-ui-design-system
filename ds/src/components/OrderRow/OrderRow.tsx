@@ -398,7 +398,7 @@ export function OrderRow({
                   {/* MICRO-R7 TEXTS: فاصل السطر الثاني «،» — الفاصلة تلحق
                       بما قبلها (لا انفصال بينهما) فيمتد الكسر بعدها فقط،
                       فلا يبدأ سطر بالفاصل (فحص 9 بنمط C2.4). */}
-                  {i > 0 ? <span aria-hidden="true">{'، '}</span> : null}
+                  {i > 0 ? <span aria-hidden="true">{t('order.captionSep')}</span> : null}
                   {partToNode(part)}
                 </span>
               ))}
