@@ -1,31 +1,34 @@
 /**
- * TransferRow — a transfer between two funds in a list (BATCH2-SPECS §2.2).
+ * TransferRow — a transfer between two funds in a list (BATCH2-SPECS
+ * §2.2; MICRO-R7 06-rows §1/§3).
  *
- * - The ObjectRow anatomy (row-with-mark 72) with the transfer circle
- *   (القرار 85 §3): money-between — a COMPOSITE circle (Phosphor has no
- *   two-arrow circle): a filled circle in brand-signal carrying white
- *   Bold arrows-left-right on top, at 28 (size.icon-movement), never
- *   flipped, on a white surface alone (§7: the white-on-terracotta pair
- *   reads 3.12:1 only in Bold).
- * - The title: «درج الكاش ← الحساب البنكي» — the text arrow renders
- *   visually between the two fund names and is aria-hidden; the screen
- *   reader hears the amount's own «تحويل 20 ديناراً» then «من درج الكاش
- *   إلى الحساب البنكي» (§2.2 ق2 + §6/ف19: the word «تحويل» is read
- *   ONCE, by the amount).
+ * - The ObjectRow anatomy, all shape from ObjectRow.css (the shared
+ *   owner): the circle 40 filled brand-signal with the white
+ *   arrows-left-right 20 (06-rows §1). With the amounts hidden the
+ *   circle keeps its shape and rests gray (--muted).
+ * - The title: ONE line — «من الكاش إلى الحساب» inside SlideName (the
+ *   route's own words; the old visual text arrow is gone). What fits
+ *   stays, what is longer fades at its edge and walks (06-rows §1).
+ *   The screen reader hears the amount's own «تحويل 20 ديناراً» then
+ *   «من درج الكاش إلى الحساب البنكي» (§2.2 ق2 + §6/ف19: the word
+ *   «تحويل» is read ONCE, by the amount).
  * - The end column: Money md terracotta (role.money-transfer) UNSIGNED
- *   (§1 rule 5), then the time.
+ *   (§1 rule 5) with small fils (an amount below one dinar renders all
+ *   one size), then the date.
  * - Hidden amounts: «•••• د» (§2.2 item 6).
- * - Loading: the Skeleton row in the row's own shape (§0.2 item 1).
+ * - Loading: the row's own places with the shared row-skeleton classes
+ *   (06-rows R08); nothing of the real numbers in the DOM.
  */
-import { formatMoney } from '../../lib/format-money';
+import { formatMoney, type MoneyInput } from '../../lib/format-money';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
-import { MoneyBetweenIcon } from '../../icons';
+import { TransferIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
+import { SlideName } from '../SlideName/index';
 import {
   rowMotionAnimationEnd,
   rowMotionAttrs,
@@ -33,6 +36,16 @@ import {
 } from '../../motion/row-motion';
 import type { TransferRowProps } from './TransferRow.types';
 import './TransferRow.css';
+
+/** 06-rows §3: المبلغ الأقل من دينار بلا fils-small — يظهر 0.450 كله
+ *  بحجم واحد؛ دينار فأكثر يركّب الفلس الصغير (75% في الصف). */
+function filsOf(value: MoneyInput): 'default' | 'small' {
+  const n =
+    value === null || value === undefined
+      ? 0
+      : Math.abs(typeof value === 'number' ? value : Number.parseFloat(String(value)));
+  return Number.isFinite(n) && n >= 1 ? 'small' : 'default';
+}
 
 export function TransferRow({
   from,
@@ -63,20 +76,23 @@ export function TransferRow({
   useRowLandedEnd(landed, onLandedEnd);
 
   if (state === 'loading') {
+    // R08 (06-rows): the skeleton takes the row's own places — the
+    // circle's shape, a title and a caption line, and an end block.
     return (
-      <div className="mds-transfer-row mds-transfer-row--loading mds-object-row" aria-busy="true" id={id} style={style} ref={ref as React.Ref<HTMLDivElement>}>
-        {/* C5 (#62): the loading row skeletons the bare icon slot. */}
-        <span className="mds-transfer-row-icon mds-transfer-row-icon--loading" aria-hidden="true">
-          <Skeleton variant="mark" />
-        </span>
-        {/* Shared object-row text/end (VISUAL-REVIEW-B item 6): same
-            loading-row collapse as MovementRow — the shared classes carry
-            flex: 1 so the skeleton fills the row. */}
-        <span className="mds-object-row-text">
+      <div
+        className="mds-transfer-row mds-transfer-row--loading mds-object-row mds-object-row--circle mds-object-row--passive"
+        aria-busy="true"
+        id={id}
+        style={style}
+        ref={ref as React.Ref<HTMLDivElement>}
+      >
+        <span className="mds-row-circle mds-skeleton" aria-hidden="true" />
+        <span className="mds-object-row-text mds-row-skeleton" aria-hidden="true">
           <Skeleton variant="body" />
           <Skeleton variant="caption" />
         </span>
-        <span className="mds-object-row-end">
+        <span className="mds-object-row-end mds-row-skeleton mds-row-skeleton--end" aria-hidden="true">
+          <Skeleton variant="body" />
           <Skeleton variant="caption" />
         </span>
       </div>
@@ -86,19 +102,12 @@ export function TransferRow({
   const classes = [
     'mds-transfer-row',
     'mds-object-row',
+    /* The circle 40 lead (the divider starts after it — ObjectRow.css). */
+    mark === undefined ? 'mds-object-row--circle' : '',
     isPressed ? 'mds-object-row--pressed' : '',
     disabled ? 'mds-object-row--disabled' : '',
-    /* §8 fix 2: the money rows' text column shrinks and the title clamps
-       to two lines so the amount never drops below the route. */
-    'mds-transfer-row--money-text',
-    /* القرار 75(أ): the mark lead rides its own class so the list
-       divider's lead (44 + gap) can follow it in CSS; the circle 28
-       lead is the default (القرار 85 §3). */
-    mark !== undefined ? 'mds-transfer-row--with-mark' : '',
-    /* §6 (القرار 85 — البند 192): hidden amounts — the transfer circle
-       keeps its composite shape but rests gray like every meaning's
-       color. */
-    hiddenForReader ? 'mds-transfer-row--amounts-hidden' : '',
+    /* A7 (`mark`†): the mark lead rides the shared --mark class. */
+    mark !== undefined ? 'mds-object-row--mark' : '',
     className,
   ]
     .filter(Boolean)
@@ -106,6 +115,8 @@ export function TransferRow({
 
   // §6 (القرار 85): the amount reads «تحويل 20 ديناراً» from formatMoney
   // itself, then the route — «تحويل» is never read twice (ف19).
+  // §4 (06-rows «ما لا يُلمس»): the aria line keeps its order and the
+  // route's two names stay complete in it.
   const ariaLabel = [
     formatMoney(value, { direction: 'transfer', hidden: hiddenForReader, texts: getMoneyTexts() }).aria,
     t('sr.transferRoute', { from, to }),
@@ -136,37 +147,36 @@ export function TransferRow({
         /* A7 (`mark`†): the party's real entity mark when the host opts in. */
         <EntityMark value={mark} />
       ) : (
-        /* القرار 85 §3: the composite transfer circle at 28 — the filled
-           brand-signal circle with the white Bold arrows on top, never
-           flipped, on a white surface alone. */
-        <span className="mds-transfer-row-icon" aria-hidden="true">
-          <MoneyBetweenIcon />
+        /* 06-rows §1: the circle 40 filled brand-signal with the white
+           arrows-left-right 20, never flipped. With the amounts hidden
+           the shape stays and rests gray (--muted). */
+        <span
+          className={`mds-row-circle mds-row-circle--${hiddenForReader ? 'muted' : 'transfer'}`}
+          aria-hidden="true"
+        >
+          <TransferIcon size={20} />
         </span>
       )}
       <span className="mds-object-row-text">
+        {/* 06-rows §1/§3: العنوان واحد — «من الكاش إلى الحساب» على سطر
+            واحد داخل SlideName؛ إن طال خفّ طرفه ومشى. */}
         <span className="mds-object-row-title mds-type-body-strong">
-          {/* ع2 (فحص المكوّنات 25/12/2026): الاسمان كاملان دائماً — على 360
-              بسطر واحد، وإن ضاق السطر على 320 ينزل اسم الصندوق الثاني إلى
-              سطر تحته كاملاً (الالتفاف لا القص). «…» ملاذ أخير وحده: اسم
-              أطول من سطر كامل — كل اسم في صنفه الخاص كي يلتف كوحدة
-              (الاتجاه مدرك من النهاية: المحطة الأولى تبقى كاملة، §2.2
-              بند 6). */}
-          <span className="mds-transfer-row-route">
-            <span className="mds-transfer-row-from">{from}</span>
-            <span className="mds-transfer-row-arrow" aria-hidden="true">{t('transfer.arrow')}</span>
-            <span className="mds-transfer-row-to">{to}</span>
-          </span>
+          <SlideName>{t('transfer.routeTitle', { from, to })}</SlideName>
         </span>
-        {caption ? <span className="mds-object-row-caption mds-type-caption">{caption}</span> : null}
+        {caption ? (
+          <span className="mds-object-row-caption mds-type-caption">
+            {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}
+          </span>
+        ) : null}
       </span>
       <span className="mds-object-row-end">
         <span className="mds-object-row-value mds-type-amount-row">
           {/* Terracotta (role.money-transfer) through the unified
               direction — unsigned (§1 rule 5); the circle and the color
               carry the meaning. */}
-          <Money value={value} direction="transfer" />
+          <Money value={value} direction="transfer" fils={filsOf(value)} />
         </span>
-        {/* R3 (check 21): the row's time digits isolated LTR. */}
+        {/* R3 (check 21): the row's date digits isolated LTR. */}
         {time ? <span className="mds-object-row-time mds-type-caption">{IsolatedText({ text: time })}</span> : null}
       </span>
     </button>

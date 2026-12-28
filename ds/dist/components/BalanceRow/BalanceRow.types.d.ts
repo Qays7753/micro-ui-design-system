@@ -1,9 +1,18 @@
 /**
- * BalanceRow.types.ts — props of the manage balance row
- * (MANAGE-SPECS 2.8).
+ * BalanceRow.types.ts — props of the manage balance row (MANAGE-SPECS
+ * 2.8; MICRO-R7 06-rows §1/§3).
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
+/** The trailing slot's content — the age («منذ 7 أيام») or the overdue
+ *  word («متأخر 5 أيام» — computed from the due date by the host). A
+ *  plain string rides the time slot isolated (dates LTR, check 21); an
+ *  object paints the status word class with its tone; a node passes
+ *  through untouched. */
+export type BalanceRowTrailing = string | {
+    label: string;
+    tone?: 'waiting' | 'problem' | 'neutral';
+} | ReactNode;
 export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'label'> {
     /** The name («سلمى الحوراني»). */
     label: string;
@@ -17,17 +26,24 @@ export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'l
     caption?: string | ReactNode;
     /** The remaining amount — no sign (ق2); `direction` colors it. */
     amount: MoneyInput;
-    /** The unified money meaning (القرار 85 §2.3): in = «لك» — the FILLED
-     *  green circle (money-in) leads and the amount rides role.money-in;
-     *  out = «عليك» — the HOLLOW petrol circle (money-out) and
-     *  role.money-out. Row layout only: the sentence layout is a sentence
-     *  and its amount keeps the text color (§2.6). The reader hears the
-     *  debt word the visual omits — «لك 45 ديناراً» (§6, through Money's
-     *  srDebt). */
+    /** The unified money meaning (القرار 85 §2.3 + 06-rows §1): in = «لك» —
+     *  the FILLED green circle (money-in) leads and the amount rides
+     *  role.money-in; out = «عليك» — the FILLED petrol circle (money-out)
+     *  and role.money-out. Both circles are filled now — the difference
+     *  lives in the arrow and the color. Row layout only: the sentence
+     *  layout is a sentence and its amount keeps the text color (§2.6).
+     *  The reader hears the debt word the visual omits — «لك 45 ديناراً»
+     *  (§6, through Money's srDebt). */
     direction?: 'in' | 'out';
     /** The age in DAYS from the server — the row formats it through the
-     *  shared age words (ق1: the same table for the same inputs). */
+     *  shared age words (ق1: the same table for the same inputs) and
+     *  renders them UNDER THE AMOUNT (06-rows §3 — it was glued to the
+     *  caption). `trailing` wins when both are passed. */
     ageDays?: number;
+    /** MICRO-R7 (06-rows §3): the row's tail UNDER THE AMOUNT — the age or
+     *  the overdue word («متأخر 5 أيام», from the due date — the host
+     *  computes it; «تحت الصفر» rides problem). Wins over `ageDays`. */
+    trailing?: BalanceRowTrailing;
     /** The figure's size (3.1): compact = the row amount (md),
      *  detailed = the large figure (number-lg). Money's own shape
      *  is ONE since 79(ز) — this prop no longer touches it. */
