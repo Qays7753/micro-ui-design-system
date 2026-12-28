@@ -218,7 +218,9 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
         // باسم عميلته — البند في ورقته).
         const groups = document.querySelector('.sim-day-group--today')?.parentElement;
         const ghada = [...(groups?.querySelectorAll('.sim-day-group') ?? [])].find(
-          (g) => g.textContent === 'غداً',
+          /* جولة عيوب 28/12 (بند 3): عنوان «غداً» يحمل عدده الكلي —
+             العنوان يبدأ بالكلمة ويليه عددها (طلبان). */
+          (g) => (g.textContent ?? '').startsWith('غداً'),
         );
         expect(ghada?.parentElement?.textContent).toContain('ليلى نصر');
       }

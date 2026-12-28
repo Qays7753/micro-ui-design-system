@@ -25,7 +25,7 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, DeliveryInput, SimState } from '../state/types';
-import { dinarText, LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { dinarText, LaterMark, moneyText, quoteSentence, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { MONEY_NEXT_READY } from '../state/featureFlags';
@@ -220,7 +220,9 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       <NextActionCard
         status={{ label: 'عرض سعر ساري', tone: 'info' }}
         label="الخطوة التالية"
-        sentence={`${quoteDelivery?.driver ?? 'سائق'} ${item.ref}`}
+        /* جولة عيوب 28/12 بند 1: لا رمز داخلي (ت1) — الجملة تعرّف
+            صاحب العرض وطلبه كما في «مشروعي الآن» (quoteSentence). */
+        sentence={quoteSentence(quoteDelivery)}
         explanation={valid ? `عرضه ${dinarText(moneyText(valid.amount))}` : 'بلا عرض ساري بعد'}
         primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
       />
@@ -261,7 +263,9 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       <NextActionCard
         status={{ label: 'بانتظار قرارك', tone: 'waiting' }}
         label="الخطوة التالية"
-        sentence={`${item.ref} · مقترح تعذّر ينتظر موافقتك`}
+        /* جولة عيوب 28/12 بند 1: لا رمز داخلي (ت3) قبل الجملة — كما
+            في بطاقة «مشروعي الآن» نفسها. */
+        sentence="مقترح تعذّر ينتظر موافقتك"
         primary={{ label: 'وافق', variant: 'primary', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: true }) }}
         secondary={{ label: 'ارفض', variant: 'text', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: false }) }}
       />

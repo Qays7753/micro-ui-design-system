@@ -289,7 +289,18 @@ export function OrderRow({
               <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
             ) : null}
             {caption.map((part, i) => (
-              <span key={i} className="mds-order-row-caption-part">
+              <span
+                key={i}
+                className={[
+                  'mds-order-row-caption-part',
+                  /* جولة عيوب المالك 28/12 (بند 2): الجزء الأول (الاسم)
+                     هو الذي يُقص — «الرقم كامل دائماً»؛ الأجزاء بعده
+                     (رقم الطلب والوقت) لا تنكمش فلا يُقص رقم أبدًا. */
+                  i === 0 ? 'mds-order-row-caption-part--lead' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              >
                 {/* C2.4 (#67): the separator and its part are ONE unit —
                     a no-break space glues the dot to what follows it, so
                     no rendered line starts with «· » (check 9). R2 §5:

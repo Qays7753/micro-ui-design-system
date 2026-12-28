@@ -1,96 +1,215 @@
 /*
- * ObjectRow.css — BRIEF 23.4 + 23.2. Every value is a token reference; no
- * raw hex/px/ms in this file (ds-raw-values).
+ * ObjectRow.css — BRIEF 23.4 + 23.2، والمالك الشكل لترتيب الصفوف
+ * (MICRO-R7، 06-rows/component.css): كل قيمة رمز من tokens.json
+ * (ds-raw-values). الصفوف الأربعة الأخرى (Movement وTransfer وBalance
+ * وOrder) تركب هذه الأصناف نفسها — قواعدها الخاصة تبقى فوقها حتى
+ * يصلها دورها.
+ *
+ * ما حذفه الجزء الثالث من أمر MICRO-R7 (عمود «ما يُحذف» لـObjectRow):
+ * text-overflow: ellipsis في العنوان (الاسم الآن سطر واحد يمشي
+ * بطرفه الخفيف داخل SlideName)، وmax-inline-size: 50% في النهاية
+ * (المبلغ لا يُقص أبداً — عمود النهاية بلا سقف، وأرضيته سطر القيمة)،
+ * وflex-basis: max-content في النص (عمود النص flex: 1 1 0 وأرضيته
+ * خمسة أضعاف حجم الخط — عندها ينزل المبلغ سطراً تحت الاسم، R13).
  */
+
+/* ── 06-rows/component.css: الشكل النهائي للصف المشترك ── */
 
 .mds-object-row {
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  gap: var(--mds-layout-row-gap);
-  width: 100%;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--mds-layout-row-line-gap) var(--mds-layout-row-gap);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-row-with-mark);
   padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
-  /* Heights (و-1 هـ1): the height follows what starts the row — an entity
-     row renders the EntityMark 44, so it is 72, one line or two; the
-     one-line row centers its text vertically (align-items: center). The
-     icon row (ت4) rides the row-plain 56. */
-  min-height: var(--mds-size-row-with-mark);
-  background-color: transparent;
   border: none;
+  background-color: transparent;
   font: inherit;
   color: inherit;
   text-align: start;
-  /* C2.2 (البند 104): the text column's floor (min-inline-size below) and
-     the end's content width (flex-shrink: 0 below) share one line; when
-     they cannot («إن لم يتسعا»)، the END wraps below the text («تنزل
-     النهاية تحت النص») — the row grows a line, nothing is cut. Without
-     this, a squeezed caption column (77px on 320-f200) broke every
-     separator-bearing unit mid-unit (overflow-wrap: anywhere above) and
-     check 9's separators dangled at drawn line edges. */
-  flex-wrap: wrap;
 }
 
-/* The text column takes the remaining space and gives its overflow to
-   the title's ellipsis (23.4 item 3).
-   خ9 (لوحة المؤشرات §3.8 / C2): عمود النص يُعرَض بعرض محتواه كاملاً
-   (max-content) ولا ينكمش — فإذا لم يتّسع العنوان مع عمود النهاية
-   على السطر نفسه نزلت النهاية تحته (flex-wrap على الصف) وأخذ
-   العنوان سطره كاملاً بلا قص، كما في C2: «المبلغ ينزل تحت
-   التسمية». القص بـ«…» يبقى ملاذاً أخيراً وحده: عنوان أطول من
-   الصف كله (سقف 100%) فيُقص داخل عرضه الكامل. الأرضية (min-width)
-   تبقى للعناوين القصيرة. */
+/* صف بلا سطر ثانٍ: في الوسط (06-rows §1). */
+.mds-object-row--single {
+  align-items: center;
+}
+
+.mds-object-row:not(.mds-object-row--passive):active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ── البداية: دائرة 40 فيها سهم 20، أو صورة 40 (06-rows §1) ── */
+.mds-row-circle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-row-circle);
+  block-size: var(--mds-size-row-circle);
+  border-radius: var(--mds-radius-full);
+  color: var(--mds-color-surface);
+}
+
+.mds-row-circle--in { background-color: var(--mds-role-money-in); }
+.mds-row-circle--out { background-color: var(--mds-role-money-out); }
+.mds-row-circle--transfer { background-color: var(--mds-color-brand-signal); }
+
+.mds-row-circle--waiting {
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-row-circle--neutral {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* المبالغ مخفية، أو الحركة ملغاة: يبقى الشكل ويذهب لون المعنى. */
+.mds-row-circle--muted { background-color: var(--mds-color-text-secondary); }
+
+.mds-object-row--circle {
+  --mds-row-divider-lead: calc(var(--mds-layout-row-divider-inset-40) + var(--mds-layout-row-gap));
+}
+
+/* ── الوسط: الاسم على سطر واحد (SlideName)، والتفصيل تحته ── */
 .mds-object-row-text {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
-  flex-grow: 1;
-  flex-shrink: 0;
-  flex-basis: max-content;
-  max-inline-size: 100%;
-  /* ع1 (COMPONENTS-AUDIT-20261225): داخل منطقة الصف (الزر الشفاف
-     حين يوجد زر جانبي) لا يوجد wrap يمكن أن تلتف النهاية عنده —
-     فبلا انكماش هنا يفيض النص تحت الزر الجانبي ويغطيه. القاعدة
-     أدناه تحصر الانكماش بهذه الحالة وحدها؛ حالة أبناء الجذر
-     المباشرين (صفوف الحركات 22ba9737e) تبقى على wrap+C2.2. */
-  /* C2.2: the text column never shrinks under the row-text floor; the end
-     column wraps below instead (flex-wrap on the row). The title's
-     ellipsis keeps working above the floor. */
-  min-inline-size: var(--mds-size-row-text-min-width);
+
+  /* إن ضاق المكان عن هذا الحد، نزل المبلغ سطراً تحت الاسم. لا يُقص أبداً. */
+  min-inline-size: calc(var(--mds-type-body-size) * 5);
 }
 
-/* ع1: النص ابن منطقة الصف (الزر الشفاف) ينكمش ليتسع مع الأيقونة
-   والزر الجانبي؛ الأرضية تسقط هنا (لا wrap داخل المنطقة، والعنوان
-   يقصّه «…» دائمًا) فلا يغطي الزر حرفًا مهما ضاقت الشاشة. */
+/* ع1 (COMPONENTS-AUDIT-20261225): داخل منطقة الصف (الزر الشفاف حين
+   يوجد زر جانبي) ينكمش عمود النص كي يتسع مع الأيقونة والزر — الأرضية
+   تسقط هنا (لا wrap داخل المنطقة) فلا يغطي الزرُ النصَ مهما ضاقت
+   الشاشة. */
 .mds-object-row-area .mds-object-row-text {
   flex-shrink: 1;
   min-inline-size: 0;
 }
 
-/* ج1-1 (فحص المنسق عند 65ca6d3ce): الصف ذو الزر الجانبي — العنوان
-   يُعرض كاملًا: يلتف على أسطر عند المسافات وحدها (لا قص بلا «…»
-   ولا كسر داخل الكلمات، فلا ينفصل «6.000» عن «د» — فاصلهما
-   مسافة U+0020 فحدها نقطة الالتفاف). صفر التقاطع (م26) يبقى
-   بالانكماش أعلاه، والزر ثابت في طرف الصف. */
-.mds-object-row-area .mds-object-row-title {
-  white-space: normal;
-  overflow-wrap: normal;
-  text-overflow: clip;
-  /* ب1-4: ربط «د» برقمها صار بمسافة U+00A0 عند تركيب الجملة
-     (dinarText في المحاكاة) — لا حاجة إلى text-wrap: pretty
-     (غير مدعوم في Safari 16.4، الحد الأدنى عندنا) ولا إلى
-     أي حيلة التفاف هنا: النص نفسه لا ينكسر عند المسافة. */
+.mds-object-row-title {
+  /* type quartet shared via .mds-type-body-strong (base.css, ds-dup) */
+  color: var(--mds-color-text-primary);
+  /* MICRO-R7 (ما يُحذف): بلا «…» — الاسم سطر واحد دائماً: ما اتسع له
+     سكن وما طال خفّ طرفه ومشى (SlideName داخل التركيب، وقصّه هو).
+     الصفوف التي لم تهاجر بعد (الحركة والتحويل) تعتمد هذه القاعدة
+     سطراً واحداً حتى يصلها دورها فتحضّن SlideName هي أيضاً. */
+  white-space: nowrap;
+  overflow: hidden;
 }
 
-/* ع6 (COMPONENTS-AUDIT-20261225): صف التنقل بسهم — النهاية أيقونة
+/* البند 231: القاعدة العامة nowrap على العنوان تبطل مُقصّ السطرين
+   المشترك (.mds-clamp-2) حين يجتمعان على العنصر — الصنف المشترك
+   له الأولية في صفوف ObjectRow فالسطران يعملان كما في مواضعه. */
+.mds-object-row-title.mds-clamp-2 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mds-object-row-caption {
+  /* type trio shared via .mds-type-caption (base.css, ds-dup) */
+  color: var(--mds-color-text-secondary);
+  /* DIAGNOSIS-PHONE #13: التفاف الوصف بدل التشبث بسطر واحد — بكلمة
+     واحدة عريضة يلتف (overflow-wrap: anywhere) فلا يخرج عن الصف.
+     MICRO-R7: الكمية (labelEnd) أول هذا السطر — عقد البندين 215
+     و216 بعد الانتقال. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* الكمية أول السطر الثاني (MICRO-R7 §1/§6): لا تنكسر ولا تختفي قبل
+   أن يمشي الاسم. */
+.mds-object-row-quantity {
+  white-space: nowrap;
+}
+
+/* ── النهاية: المبلغ أو الوقت، وتحته التاريخ أو الحالة. لا يُقص ولا يتحرك ── */
+.mds-object-row-end {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--mds-layout-row-line-gap);
+  margin-inline-start: auto;
+  /* #144 (مراجعة الهاتف): الحد الأدنى الصريح — سطر القيمة هو الأرضية.
+     MICRO-R7 (ما يُحذف): سقف النصف (50%) حُذف — عمود النهاية بعرض
+     محتواه، والمبلغ لا يُقص أبداً: إن لم يتّسع مع الأرضية نزل تحت
+     الاسم (flex-wrap على الصف). */
+  min-inline-size: min-content;
+}
+
+.mds-object-row-value {
+  /* type quartet shared via .mds-type-amount-row (base.css, ds-dup) */
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: var(--mds-font-numeric);
+  white-space: nowrap;
+}
+
+/* الفلس أصغر وأخف في الصف (MICRO-R7): 75% من الرقم — والمبلغ الأقل
+   من دينار بلا fils-small فيظهر بحجم واحد. */
+.mds-object-row-value .mds-money--fils-small .mds-money-fraction {
+  font-size: var(--mds-size-row-fils);
+}
+
+/* «ص» و«م» بعد الوقت: أخف من الرقم (MICRO-R7). */
+.mds-object-row-value-word {
+  font-size: var(--mds-type-label-size);
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-object-row-time {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك — سطر الوقت
+     واحد: إن ضاق الصف نزل عموده كله تحت الاسم (flex-wrap) فلا قصّ
+     ولا لفّ عنده. */
+  white-space: nowrap;
+}
+
+/* الحالة كلمة ملوّنة مكان الشارة (MICRO-R7 §1). */
+.mds-object-row-time--waiting,
+.mds-object-row-time--problem,
+.mds-object-row-time--neutral {
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+.mds-object-row-time--waiting { color: var(--mds-color-status-waiting-fg); }
+.mds-object-row-time--problem { color: var(--mds-color-status-problem-fg); }
+
+/* حركة ملغاة: المبلغ مشطوب ورمادي (MICRO-R7). */
+.mds-object-row--cancelled .mds-money-value { text-decoration: line-through; }
+
+/* ── التحميل: مكان الصف نفسه، فلا يقفز شيء عند الوصول (MICRO-R7) ── */
+.mds-row-skeleton {
+  align-self: center;
+  gap: var(--mds-space-12);
+}
+
+.mds-row-skeleton--end {
+  inline-size: var(--mds-size-badge);
+  min-inline-size: 22%;
+}
+
+.mds-row-skeleton--end .mds-skeleton--body { inline-size: 100%; }
+
+/* ── خصائص ObjectRow نفسها (الضغط والهبوط والتعطيل والأيقونة والعلامة) ── */
+
+/* ع6/ج1-4 (COMPONENTS-AUDIT-20261225): صف التنقل بسهم — النهاية أيقونة
    وحدها (لا قيمة) فتبقى في طرف الصف على السطر نفسه مهما طال
    العنوان: عمود النص ينكمش والعنوان يلتف أسطرًا بدل دفع السهم
    لسطر وحده («كل الأقسام»). :has مدعوم في Chrome 116+ وSafari
    16.4+ (حدود المنصة). صفوف القيمة (الأموال) خارج القاعدة —
    سلوك C2.2 (التفاف النهاية تحت النص) يبقى لها كما هو. */
 .mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) {
-  /* ج1-4: max-content أساس النص مع flex-wrap: wrap على الجذر يجعل
-     الالتفاف يسبق الانكماش فينزل السهم سطرًا وحده («كل الأقسام»).
-     بلا التفاف هنا يبدأ الانكماش أولًا فتبقى النهاية في طرف الصف. */
   flex-wrap: nowrap;
 }
 
@@ -107,18 +226,14 @@
 
 /* ج1-3 (فحص المنسق): صف بعلامة نصية وصورة وشارة (بلا قيمة ولا
    زر) — صف التقييم «قيّم التوصيل». الصورة بجانب النص دائمًا:
-   منع الالتفاف على الجذر فينكمش النص ويلتف العنوان أسطرًا
-   (فوق)، ولا تنزل الصورة سطرًا وحدها. الشارة (mds-object-row-end)
-   بلا أساس قيود — flex-shrink:0 لها مع nowrap يجعلها وحدها
-   تلتف تحت النص إذا ضاق الصف كلية، كما طلب المالك. */
+   منع الالتفاف على الجذر فينكمش النص، ولا تنزل الصورة سطرًا
+   وحدها. الشارة (mds-object-row-end) بلا أساس قيود —
+   flex-shrink:0 لها مع nowrap يجعلها وحدها تلتف تحت النص إذا
+   ضاق الصف كلية، كما طلب المالك. */
 
 .mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
   flex-shrink: 1;
   flex-basis: 0;
-  /* الأرضية: تحت أرضية عمود النص المعروفة يلتف الجذر فتنزل
-     الشارة وحدها تحت النص بدل سحق النص في عمود خيطي.
-     (بند 212(ب): محدد النص المكرر دُمج هنا — flex-basis: 0
-     كانت في قاعدة ثانية للمحدد نفسه.) */
   min-inline-size: var(--mds-size-row-text-min-width);
 }
 
@@ -143,90 +258,21 @@
   color: var(--mds-color-status-problem-fg);
 }
 
-.mds-object-row-title {
-  /* type quartet shared via .mds-type-body-strong (base.css, ds-dup) */
-  color: var(--mds-color-text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* البند 231: القاعدة العامة nowrap على العنوان تبطل مُقصّ السطرين
-   المشترك (.mds-clamp-2) حين يجتمعان على العنصر — الصنف المشترك
-   له الأولوية في صفوف ObjectRow فالسطران يعملان كما في مواضعه. */
-.mds-object-row-title.mds-clamp-2 {
+/* ج1-1 (فحص المنسق عند 65ca6d3ce): الصف ذو الزر الجانبي — عنوان
+   منطقة الصف يلتف عند المسافات وحدها (لا قص ولا كسر داخل الكلمات).
+   MICRO-R7 §4: الاسم وحده صار SlideName (سطر واحد يمشي) — قواعد
+   الالتفاف هنا باقية لأن الصفوف غير المهاجرة (حتى دورها) تمر بها،
+   وSlideName نفسه لا يتأثر بها (قصّه داخلي). */
+.mds-object-row-area .mds-object-row-title {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  text-overflow: clip;
+  /* ب1-4: ربط «د» برقمها صار بمسافة U+00A0 عند تركيب الجملة
+     (dinarText في المحاكاة) — لا حاجة إلى text-wrap: pretty
+     (غير مدعوم في Safari 16.4، الحد الأدنى عندنا) ولا إلى
+     أي حيلة التفاف هنا: النص نفسه لا ينكسر عند المسافة. */
 }
 
-/* البندان 215 و216: صف يعرض منتجًا وكمية — الاسم وحده يُقص
-   بـ«…»، ونهاية العنوان («× 150») تبقى ظاهرة على السطر نفسه:
-   السطر واحد وارتفاع الصف كما هو. السابقة flex:0 لا تنكمش،
-   والجزء الرئيسي flex:1 min-inline-size:0 يأخذ القص. */
-.mds-object-row-title--with-end {
-  display: inline-flex;
-  align-items: baseline;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-}
-
-.mds-object-row-title-main {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mds-object-row-title-end {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-.mds-object-row-caption {
-  /* type trio shared via .mds-type-caption (base.css, ds-dup) */
-  color: var(--mds-color-text-secondary);
-  /* DIAGNOSIS-PHONE #13 (the 0.3.19 narrow-display round): the caption
-     WRAPS instead of clinging to one line. The old nowrap+ellipsis could
-     never engage inside real compositions — the row's intrinsic width
-     carried the full 200% caption line (387-402px on a 360/320 screen)
-     out past the viewport, and the caption was cut at the SCREEN edge
-     with no «…» at all. At 100% captions fit one line (23.4's anatomy
-     unchanged); at 200% the caption breaks to a second line and the row
-     grows in height — the same documented 200% story as Button's label
-     (23.20: «بخط 200% تنكسر لسطرين ويزيد الارتفاع») and the batch
-     text-scale rule (no clipping at 200%). The TITLE keeps its
-     documented one-line ellipsis (23.4: «يُقص بـ«…»»). overflow-wrap:
-     anywhere is the word-level half of the same promise: a squeezed text
-     column (the end column never shrinks, 23.4 item 5) breaks even a
-     single over-wide word instead of spilling it past the row — the same
-     safety LineItemRow's quantity text carries. */
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-/* The end column: width by content, NEVER truncated (23.4 item 5) —
-   the VALUE's own line is the floor. DIAGNOSIS-PHONE #2's decision: the
-   column's flex BASIS is capped at half the row (max-inline-size: 50%)
-   so a long secondary trailing line can never claim more than half the
-   row and starve the title's column to zero (the uncapped basis of a
-   650px one-line trailing collapsed the main column to 0px — the title
-   vanished and the caption stacked 36 lines); the pathological line
-   wraps inside the capped box exactly as before (the #13 caption
-   precedent, now for the end column). C2.2 (#104): the column no longer
-   SHRINKS below its content («بعرض محتواه» literally) — under width
-   pressure it keeps its width and the ROW wraps the end below the text
-   instead (the row's flex-wrap), so the value's nowrap line and the
-   time's one line are preserved exactly, never truncated. At normal
-   widths real end columns (value + time) sit far below half the row:
-   the cap binds only the pathological line the diagnosis warned
-   about.
-   #144 (مراجعة الهاتف): الحد الأدنى الصريح — السقف (50%) كان يقبض
-   «الحد الأدنى التلقائي» للخانة نفسه (اقتراح الحجم يُثبَّط بالسقف)،
-   ففي 320×200% قيمة «+145.750 د» (163px، nowrap) اقتُطعت داخل خانة
-   111px وخرجت عن حافة العرض بلا تمرير يسترجعها (RTL). الحد الصريح
-   min-content يرجع للقاعدة أصلها: سطر القيمة هو الأرضية، والسقف
-   يبقى للسطر الزائف الطويل وحده (حدّه الأدنى صغير). */
 /* conf95 ب1: منطقة الصف القابلة للضغط — زر حقيقي شفاف يغطي
    كل الصف عدا الزر الجانبي. بلا حدود ولا خلفية ولا خط
    سفلي، يرث الخط واللون، ويمتد (flex:1) على مساحة الصف كي
@@ -252,7 +298,7 @@
 }
 
 .mds-object-row-area:focus-visible {
-  /* الحلقة كالزر (23.2/23.3): 2px بلا расшир — الحلقة داخل
+  /* الحلقة كالزر (23.2/23.3): 2px بلا توسّع — الحلقة داخل
      منطقة الصف كي لا تزحزح الجيران في قائمة متراصة. */
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
@@ -277,41 +323,6 @@
 .mds-object-row-area:disabled:active,
 .mds-object-row-area:disabled[data-pressed] {
   background-color: transparent;
-}
-
-.mds-object-row-end {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--mds-layout-row-line-gap);
-  flex-shrink: 0;
-  min-inline-size: min-content;
-  max-inline-size: 50%;
-}
-
-.mds-object-row-value {
-  /* type quartet shared via .mds-type-amount-row (base.css, ds-dup) */
-  color: var(--mds-color-text-primary);
-  font-variant-numeric: var(--mds-font-numeric);
-  white-space: nowrap;
-}
-
-.mds-object-row-time {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-  /* DIAGNOSIS-PHONE #2's library decision (the #13 precedent extended
-     to the end column's secondary line): the trailing time/secondary text
-     WRAPS under width pressure (320 / 200% font) instead of pushing the
-     row past the viewport — the word-level min-content is the mechanism
-     that kills the push. 23.4 item 5's "never truncated" is PRESERVED:
-     nothing gains an ellipsis, the line simply breaks like the caption's
-     own 200% story; the VALUE above it keeps the money discipline
-     (nowrap — the number never breaks, the documented horizontal-scroll
-     contract carries a number wider than the screen). */
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 
 /* Press (23.2 + 1.7 ت13): the row inset — surface-pressed with the
@@ -444,21 +455,18 @@
 /* أ6 (MICRO-ORDERS-CALENDAR) — layout="share": the end column SHARES the
    first line instead of wrapping below the text (C2.2's default `wrap`
    keeps ruling every other row). The text column's basis drops to 0 —
-   it no longer demands its max-content (a long caption used to push the
-   end column under the text: order 1192's time fell a line below), so
-   the end's first line (the row's time) stays at the TITLE line's end
-   and the text yields instead: the title ellipsizes (its own contract)
-   and the caption wraps INSIDE the column (the #13 story). The floor
-   (row-text-min-width) stays: the column never collapses under it, and
-   the end column keeps its own cap (50%) and floor (min-content). */
+   so the end's first line (the row's time) stays at the TITLE line's end
+   and the text yields instead: the title walks (SlideName) and the
+   caption wraps INSIDE the column (the #13 story). The floor stays for
+   the rows that keep the drop-below contract. */
 .mds-object-row--share .mds-object-row-text {
   flex-basis: 0;
 }
 
-/* أ6 نفسه لصفوف الأجندة (layout="share"): عمود النهاية يلتصق بأعلى
+/* أ6 نفسه لصفوف الأجندا (layout="share"): عمود النهاية يلتصق بأعلى
    الصف فالوقت (أول سطر فيه) يجالس سطر العنوان كما في صفوف التقويم،
    والشارة تحته تجالس سطر الوصف — التوسيط كان ينزل الوقت بين
-   السطرين خلافاً للصورة. بقية الصفوف (المالية) كما هي موسّطة. */
+   السطرين خلافاً للصورة. */
 .mds-object-row--share .mds-object-row-end {
   align-self: flex-start;
 }

@@ -37,11 +37,13 @@ import {
   moneyText, dinarText,
   todayNeedsAfterManag,
   projectView,
+  quoteSentence,
 } from '../parts';
 import { SearchNextHost } from '../search/SearchNext';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
 import { dateDisplay, time12, moneyBandOf } from '../../format';
-import { NOW_SECTIONS } from '../../texts';
+import { NOW_SECTIONS, ORDERS_NOUN } from '../../texts';
+import { arabicCount } from '../../lib/arabicCount';
 import { orderSearchText } from '../barSearch';
 
 /** كلمات الحالات الخمس ونغماتها (ج6: كل حالة شارة بأيقونة نغمتها —
@@ -346,7 +348,9 @@ export function TodayScreen() {
                     <NextActionCard
                       status={{ label: 'عرض سعر ساري', tone: 'info' }}
                       label="الخطوة التالية"
-                      sentence={`${quoteDelivery?.driver ?? 'سائق'} ${item.ref}`}
+                      /* جولة عيوب 28/12 بند 1: لا رمز داخلي — الجملة
+                          تعرّف صاحب العرض وطلبه (quoteSentence). */
+                      sentence={quoteSentence(quoteDelivery)}
                       explanation={validQuote ? `عرضه ${dinarText(moneyText(validQuote.amount))}` : 'بلا عرض ساري بعد'}
                       primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
                     />
@@ -416,7 +420,7 @@ export function TodayScreen() {
                       key={o.id}
 
                       label={o.content}
-                      caption={[o.customer, `طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
+                      caption={[o.customer, `طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate)! : ''].filter(Boolean)}
                       status={{ label: 'متأخر', tone: 'waiting' }}
                       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                     />
@@ -428,7 +432,7 @@ export function TodayScreen() {
                 <Surface><OrderRow
 
                   label={overdueOrders[0]!.content}
-                  caption={[overdueOrders[0]!.customer, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : '—'].filter(Boolean)}
+                  caption={[overdueOrders[0]!.customer, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : ''].filter(Boolean)}
                   status={{ label: 'متأخر', tone: 'waiting' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueOrders[0]!.id}` })}
                 />
@@ -537,7 +541,14 @@ export function TodayScreen() {
           {todayAndTomorrow.length ? (
             <Surface density="list">
               {todayOrders.length ? (
-                <div className="mds-type-label sim-day-group sim-day-group--today" role="heading" aria-level={3}>اليوم</div>
+                /* جولة عيوب 28/12 بند 3: العدد الكلي بجانب العنوان كما
+                    في عنوان يوم «الطلبات» (O02) — المصدر واحد فلا
+                    يبدو اليوم أقصر مما هو، والمتبقي واضح من فرق
+                    المعروض عن العدد. */
+                <div className="mds-type-label sim-day-group sim-day-group--today" role="heading" aria-level={3}>
+                  اليوم
+                  <span className="sim-day-group-count mds-type-caption">{arabicCount(todayOrders.length, ORDERS_NOUN)}</span>
+                </div>
               ) : null}
               {/* القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي. */}
               {todayOrders.slice(0, 3).map((o) => (
@@ -545,13 +556,16 @@ export function TodayScreen() {
                   key={o.id}
 
                   label={o.content}
-                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
+                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : ''].filter(Boolean)}
                   status={{ label: 'قادم', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}
               {tomorrowOrders.length ? (
-                <div className="mds-type-label sim-day-group" role="heading" aria-level={3}>غداً</div>
+                <div className="mds-type-label sim-day-group" role="heading" aria-level={3}>
+                  غداً
+                  <span className="sim-day-group-count mds-type-caption">{arabicCount(tomorrowOrders.length, ORDERS_NOUN)}</span>
+                </div>
               ) : null}
               {/* القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي. */}
               {tomorrowOrders.slice(0, 3).map((o) => (
@@ -559,7 +573,7 @@ export function TodayScreen() {
                   key={o.id}
 
                   label={o.content}
-                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
+                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : ''].filter(Boolean)}
                   status={{ label: 'قادم', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />

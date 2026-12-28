@@ -1,0 +1,52 @@
+[
+ {
+  "title": "webkit: دخول رئيسية السوق",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "title": "webkit: الجذر بلا مدخل فوقه",
+  "ok": true,
+  "note": "state=None"
+ },
+ {
+  "title": "webkit: دخول المحفوظة من الرئيسية",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "title": "webkit: مدخل المحفظة مدفوع (simScreen=market)",
+  "ok": true,
+  "note": "state={'simScreen': 'market'}"
+ },
+ {
+  "title": "webkit: مغادرة بالتبويب نظيفة (بلا مدخل عالق)",
+  "ok": true,
+  "note": "state=None"
+ },
+ {
+  "title": "webkit: عودة التبويب إلى المحفظة (آخر شاشة سوق)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "title": "webkit: البند 233 — مدخل الشاشة مدفوع فوق الجذر (simScreen=market)",
+  "ok": true,
+  "note": "state={'simScreen': 'market'}"
+ },
+ {
+  "title": "webkit: الرجوع الأول يعيد إلى رئيسية السوق (لا المحفظة ولا خروج)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "title": "webkit: الجذر بلا مدخلات فانتوم فوقه",
+  "ok": true,
+  "note": "state=None"
+ },
+ {
+  "title": "webkit: الرجوع الثاني من الجذر يخرج من التطبيق (نقطة الخروج الصحيحة)",
+  "ok": true,
+  "note": "stillInApp=False"
+ }
+]
