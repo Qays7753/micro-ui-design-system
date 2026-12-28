@@ -363,6 +363,16 @@
   z-index: var(--mds-layer-sticky);
 }
 
+/* MICRO-R7 (3/10 §2 — P02): داخل شريط شاشة الكتابة الكاملة تسيل
+   headerActions مع العنوان لا تعوم فوقه — في الطرف بعد العنوان. */
+.mds-sheet-actions--bar {
+  position: static;
+  top: auto;
+  inset-inline-end: auto;
+  z-index: auto;
+  margin-inline-start: auto;
+}
+
 /* A9 (market §2.1.12): the inner navigation stack — all pages ride one
    grid cell (the sheet's HEIGHT stays put: the cell is the tallest page),
    the current page sits flat, the others slide off by their offset.
@@ -448,6 +458,13 @@
 
 .mds-sheet--choice .mds-sheet-header {
   padding-block-end: var(--mds-space-8);
+}
+
+/* الصف لا ينضغط داخل اللوح حين يطول الكلام: أرضية الصف من محتواه
+   لا من التمديد (MICRO-R7 4/03 §2 — تنفع كل لوح choice فيه شرح
+   طويل، لذلك مكانها هنا لا عند العينة). */
+.mds-sheet--choice .mds-object-row {
+  flex: none;
 }
 
 /* العنوان لا يدخل تحت زر ✕ مهما كبر الخط. */

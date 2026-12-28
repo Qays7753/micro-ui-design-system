@@ -113,8 +113,9 @@
 
 /* ── العنوان والسطر ──────────────────────────────────── */
 
-/* عنوان الترحيب 32/42 وزن 600 (J01/J02/J10/J13/J14/J15)،
-   سطران محفوظان بـ<br> في JSX. */
+/* عنوان الترحيب من type.welcome-title (27/38 وزن 600) — MICRO-R7
+   4/02: سطر واحد بلا <br> (J01/J02/J13/J14/J15)، وJ10/J11 بكلماتهما
+   على المقاس نفسه. */
 .sim-start-title-welcome {
   margin: 14px 0 0;
   font-family: var(--mds-type-display-font, 'Rubik');
@@ -870,19 +871,6 @@
   }
 }
 
-/* ── حركة الشعار «أول مرة» (القرار 93): طبقة بيضاء كاملة فوق
-   الشاشة تحمل MicroLogo، والرمز يطير إلى رمز الشعار في J01 ── */
-.sim-start-flight {
-  position: absolute;
-  inset: 0;
-  background: var(--mds-color-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* فوق «تجاوز» العائم — الحركة قبل الترحيب كلها. */
-  z-index: 6;
-}
-
 /* ── «تجاوز»: زر عائم أعلى الشاشة يمينًا (قرار المالك 27/12) ── */
 
 /* لا يأخذ أي مساحة من التصميم: position absolute فوق الطبقات.
@@ -913,11 +901,6 @@
   cursor: pointer;
   /* J07: فوق شريطها العلوي. J11/J12: فوق المعتم واللوحة والورقة. */
   z-index: 5;
-}
-
-.sim-start-skip--with-back {
-  inset-block-start: 54px;
-  inset-inline-start: 72px;
 }
 
 /* ── إزالة أزرار dev من الشاشة (الوصول من لوحة المحاكاة) ── */
@@ -1084,4 +1067,62 @@
 .sim-start[data-start-screen='cancelled'] .sim-start-body,
 .sim-start[data-start-screen='offline'] .sim-start-body {
   padding-block-end: 14px;
+}
+
+/* ── MICRO-R7 4/02 الشاشة الأولى (component.css كما هو — مكانها
+   هنا بعد القواعد الموجودة). حجم العنوان من type.welcome-title
+   نفسه (27/38)، والرسم يأخذ ما بقي من الشاشة والكلام كاملاً
+   تحته، وإذا ضاقت تتحرك الصفحة. لا يتغير StartArt.css. ── */
+
+/* الرسم يأخذ ما بقي من الشاشة، والكلام كاملاً تحته. وإذا ضاقت، تتحرك الصفحة. */
+.sim-start[data-start-screen='welcome'],
+.sim-start[data-start-screen='waiting'],
+.sim-start[data-start-screen='cancelled'],
+.sim-start[data-start-screen='offline'],
+.sim-start[data-start-screen='noAccount'] {
+  overflow-y: auto;
+}
+
+.sim-start:is([data-start-screen='welcome'], [data-start-screen='waiting'], [data-start-screen='cancelled'], [data-start-screen='offline'], [data-start-screen='noAccount']) .mds-start-art {
+  flex: 1 0 var(--mds-size-start-art-welcome-min);
+  block-size: auto;
+  min-block-size: var(--mds-size-start-art-welcome-min);
+  max-block-size: none;
+}
+
+.sim-start:is([data-start-screen='welcome'], [data-start-screen='waiting'], [data-start-screen='cancelled'], [data-start-screen='offline'], [data-start-screen='noAccount']) .sim-start-body {
+  flex: none;
+  padding-block: var(--mds-space-20) calc(var(--mds-space-16) + var(--mds-safe-bottom));
+}
+
+.sim-start-title-welcome { margin-block-start: var(--mds-space-12); }
+.sim-start-title-welcome + .sim-start-sub { margin-block-start: var(--mds-space-4); text-wrap: pretty; }
+
+/* كل رابط بسطر واحد. وإذا كبر الخط، صارا تحت بعضهما. */
+.sim-start .sim-start-links { flex-wrap: wrap; }
+
+.sim-start .sim-start-links .sim-start-linkrow {
+  flex: 1 1 auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  text-align: center;
+  color: var(--mds-color-brand-text);
+  font-size: var(--mds-type-body-strong-size);
+}
+
+/* ── MICRO-R7 4/03 لوح «ليس عندي حساب Google؟» (component.css
+   كما هو — الشرح يظهر كاملاً ولا يُقص، والإطار على الخانة لا على
+   زر Google). قاعدة اللوح المشتركة ‎.mds-sheet--choice
+   ‎.mds-object-row ‎{flex:none}‎ في Sheet.css بالمكتبة لأنها
+   تنفع كل لوح فيه شرح طويل (4/03 README §2). ── */
+.sim-no-google .mds-object-row-caption {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* «وصل هنا» على زر Google: إطار يبقى حتى أول لمسة. الإطار حول الخانة، لا على زر Google. */
+.sim-start-gslot:has(.sim-start-gbutton--here) {
+  border-radius: var(--mds-radius-full);
+  box-shadow: 0 0 0 var(--mds-border-focus-ring-width) var(--mds-color-brand-signal);
 }

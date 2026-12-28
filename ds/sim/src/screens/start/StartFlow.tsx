@@ -12,9 +12,9 @@
  * لا دخول حقيقي ولا شبكة ولا تخزين — أزرار Google شكلية
  * (GoogleSlotSim) والدخول الشكلي يكمل محليًا.
  *
- * شريط المحاكاة (data-sim-bar): زر «تجاوز» أسفل يسار من أول
- * شاشة إلى آخرها — يخرج فورًا إلى شاشة الأدوار (onExit)،
- * وفتح الرحلة من جديد يبدأ من أولها (state جديد).
+ * شريط المحاكاة (data-sim-bar): زر «تجاوز» عائم في زاوية الشاشة
+ * الأولى وحدها (MICRO-R7 APPROVAL البند 2) — يخرج فورًا إلى شاشة
+ * الأدوار (onExit)، وفتح الرحلة من جديد يبدأ من أولها (state جديد).
  * نهايات الرحلة تدخل المحاكاة الموجودة (onEnter):
  * بطاقات J07 إلى حساب المالك، والمورد إلى حسابه، والزائر
  * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى الزائر.
@@ -23,7 +23,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   AmountsHiddenIcon,
   AskSymbolIcon,
-  BackIcon,
   Button,
   CarIcon,
   CopyIcon,
@@ -38,7 +37,7 @@ import {
   NavFinanceIcon,
   ArrowBackIcon,
   ArrowSquareOutIcon,
-  MicroLogo,
+  MicroLogoFirst,
   NavMarketIcon,
   NavOrdersIcon,
   NavTodayIcon,
@@ -47,7 +46,9 @@ import {
   SettingsAppIcon,
   NotificationsIcon,
   SelectedIcon,
+  Sheet,
   SignOutIcon,
+  SlideName,
   UserPlusIcon,
   UserSwitchIcon,
   StartArt,
@@ -62,6 +63,11 @@ import {
 import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
+
+/** «نسيت كلمة السر» (MICRO-R7 4/03 §3): صفحة استرجاع حساب Google —
+ *  الرابط يفتحه التطبيق المضيف لا المكتبة، والمحاكاة بنمط
+ *  «تواصل معنا» في المساعدة. */
+const GOOGLE_RECOVERY_URL = 'https://accounts.google.com/signin/recovery';
 import { useStartFlowBack } from '../../motion/startFlowBack';
 import microLogo from './art/micro-logo.svg';
 import tileAsk from './art/tile-ask.svg?raw';
@@ -129,15 +135,10 @@ function BackButton({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** عنوان الترحيب: سطران 32/42 وزن 600 (J01/J02/J13/J14/J15). */
-function WelcomeTitle({ a, b }: { a: string; b: string }) {
-  return (
-    <h1 className="sim-start-title-welcome">
-      {a}
-      <br />
-      {b}
-    </h1>
-  );
+/** عنوان الترحيب: سطر واحد 27/38 وزن 600 (MICRO-R7 4/02 §1:
+ *  type.welcome-title الجديد — لا <br>). */
+function WelcomeTitle({ text }: { text: string }) {
+  return <h1 className="sim-start-title-welcome">{text}</h1>;
 }
 
 /** الروابط النصية أسفل الزر الأساسي: 48 لمسًا لكل رابط. */
@@ -259,20 +260,15 @@ function StartShell({
         <div className="sim-start-body">{children}</div>
       )}
       {fixed}
-      {/* قرار المالك 27/12: «تجاوز» زر عائم أعلى الشاشة يمينًا لا
-          يأخذ أي مساحة — لمس 44 وبعده عن اليمين 16 ويحترم
-          safe-area؛ ومع زر الرجوع على خط واحد إلى يساره بمسافة 8.
-          J07: فوق الشريط العلوي. J11/J12: فوق الطبقة المعتمة. */}
-      <button
-        type="button"
-        className={
-          'sim-start-skip' +
-          (back || inFlowBack ? ' sim-start-skip--with-back' : '')
-        }
-        onClick={onExit}
-      >
-        تجاوز
-      </button>
+      {/* MICRO-R7 APPROVAL البند 2 (27/12): «تجاوز» في المحاكاة وحدها
+          للتجربة، صغيراً في زاوية الشاشة الأولى وحدها — ولا يُنقل إلى
+          التطبيق (يتقدم على 4/02 §2 الذي حذفه). زر عائم أعلى الشاشة
+          لا يأخذ أي مساحة: لمس 44 وبعده عن اليمين 16 ويحترم safe-area. */}
+      {screen === 'welcome' ? (
+        <button type="button" className="sim-start-skip" onClick={onExit}>
+          تجاوز
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -336,17 +332,36 @@ export function StartFlow({
    *  Zman Greens (قرار المنسق conf98: بدل «ورشة الياسمين»). */
   const projectName = name.trim().length > 0 ? name : 'Zman Greens';
 
+  /* MICRO-R7 4/03: «جرّب حساب هاتفك» يضيء إطار الخانة (S02) حتى
+   * أول لمسة — واللمسة نفسها تمضي في عملها (الالتقاط يمسح الإطار
+   * فحسب). */
+  const [gHere, setGHere] = useState(false);
+  useEffect(() => {
+    if (!gHere) return undefined;
+    const clear = () => setGHere(false);
+    document.addEventListener('pointerdown', clear, { capture: true });
+    document.addEventListener('keydown', clear, { capture: true });
+    return () => {
+      document.removeEventListener('pointerdown', clear, { capture: true });
+      document.removeEventListener('keydown', clear, { capture: true });
+    };
+  }, [gHere]);
+
   return (
     <>
-      {/* ── J01: الترحيب — من أول فتح ───────────────── */}
-      {screen === 'welcome' && (
-        <StartShell onExit={onExit} screen="welcome" art={(
-            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+      {/* ── J01: الترحيب — من أول فتح، وJ03: لوح «ليس عندي حساب
+          Google؟» فوقها (MICRO-R7 4/03: لوح قصير بدل الشاشة
+          الكاملة — الشاشة الأولى خلفه كما هي) ─────────────── */}
+      {(screen === 'welcome' || screen === 'noAccount') && (
+        <StartShell onExit={onExit} screen={screen} art={(
+            /* 4/02 §6: في أول فتح تسبقه حركة 01 — الرسم متوقف حتى
+               تنتهي (paused يجمّد كل جزء في مكانه). */
+            <StartArt scene="welcome" paused={logoFlight} label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup ref={j01LogoRef} hidden={logoFlight} />
-          <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
+          <WelcomeTitle text={START_TEXTS.welcome.title} />
           <p className="sim-start-sub">{START_TEXTS.welcome.line}</p>
-          <GoogleSlotSim onPress={() => setScreen('waiting')} />
+          <GoogleSlotSim here={gHere} onPress={() => setScreen('waiting')} />
           <TextLinks
             items={[
               { label: START_TEXTS.welcome.browse, onPress: () => setScreen('browser') },
@@ -355,25 +370,97 @@ export function StartFlow({
           />
           <p className="sim-start-terms">{START_TEXTS.welcome.terms}</p>
           {logoFlight ? (
-            <div className="sim-start-flight" aria-hidden="true">
-              <MicroLogo
-                shape="lockup"
-                motion="open-first"
-                size={210}
-                to={j01LogoRef}
-                splash={
-                  typeof navigator !== 'undefined' &&
-                  (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-                    (navigator.platform === 'MacIntel' &&
-                      navigator.maxTouchPoints > 1))
-                }
-                label="مايكرو"
-                onEnd={() => setLogoFlight(false)}
-              />
-            </div>
+            <MicroLogoFirst
+              to={j01LogoRef}
+              splash={
+                typeof navigator !== 'undefined' &&
+                (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                  (navigator.platform === 'MacIntel' &&
+                    navigator.maxTouchPoints > 1))
+              }
+              onEnd={() => setLogoFlight(false)}
+            />
           ) : null}
         </StartShell>
       )}
+
+      {/* ── J03: لوح «ليس عندي حساب Google؟» فوق الشاشة الأولى
+          (MICRO-R7 4/03 §2: Sheet variant="choice" وثلاثة صفوف
+          بدائرة neutral — كلمات TEXTS الجديدة) ───────────── */}
+      {screen === 'noAccount' ? (
+        <div className="sim-no-google">
+          <Sheet
+            variant="choice"
+            label={START_TEXTS.noAccount.title}
+            onDismiss={() => setScreen('welcome')}
+          >
+            {/* النموذج S01: صفوف mds-object-row--circle بدائرة
+                neutral والأيقونة 20 — العنوان SlideName والشرح
+                كاملاً بلا قصّ (قاعدة component.css في StartFlow.css). */}
+            <button
+              type="button"
+              className="mds-object-row mds-object-row--circle"
+              data-ds-row=""
+              onClick={() => { setScreen('welcome'); setGHere(true); }}
+            >
+              <span className="mds-row-circle mds-row-circle--neutral" aria-hidden="true">
+                <InstallIcon size={20} />
+              </span>
+              <span className="mds-object-row-text">
+                <span className="mds-object-row-title mds-type-body-strong">
+                  <SlideName>{START_TEXTS.noAccount.rows[0].title}</SlideName>
+                </span>
+                <span className="mds-object-row-caption mds-type-caption">
+                  {START_TEXTS.noAccount.rows[0].line}
+                </span>
+              </span>
+            </button>
+            <button
+              type="button"
+              className="mds-object-row mds-object-row--circle"
+              data-ds-row=""
+              onClick={() => setScreen('createAccount')}
+            >
+              <span className="mds-row-circle mds-row-circle--neutral" aria-hidden="true">
+                <UserPlusIcon size={20} />
+              </span>
+              <span className="mds-object-row-text">
+                <span className="mds-object-row-title mds-type-body-strong">
+                  <SlideName>{START_TEXTS.noAccount.rows[1].title}</SlideName>
+                </span>
+                <span className="mds-object-row-caption mds-type-caption">
+                  {START_TEXTS.noAccount.rows[1].line}
+                </span>
+              </span>
+            </button>
+            <button
+              type="button"
+              className="mds-object-row mds-object-row--circle"
+              data-ds-row=""
+              onClick={() => {
+                /* «نسيت كلمة السر»: صفحة Google لاسترجاع الحساب في
+                   نافذة جديدة — الرابط يفتحه التطبيق لا المكتبة
+                   (4/03 §3)، والمحاكاة بنمط «تواصل معنا». */
+                if (typeof window !== 'undefined') {
+                  window.open(GOOGLE_RECOVERY_URL, '_blank', 'noopener');
+                }
+              }}
+            >
+              <span className="mds-row-circle mds-row-circle--neutral" aria-hidden="true">
+                <KeyIcon size={20} />
+              </span>
+              <span className="mds-object-row-text">
+                <span className="mds-object-row-title mds-type-body-strong">
+                  <SlideName>{START_TEXTS.noAccount.rows[2].title}</SlideName>
+                </span>
+                <span className="mds-object-row-caption mds-type-caption">
+                  {START_TEXTS.noAccount.rows[2].line}
+                </span>
+              </span>
+            </button>
+          </Sheet>
+        </div>
+      ) : null}
 
       {/* ── J02: ننتظر Google… ──────────────────────── */}
       {screen === 'waiting' && (
@@ -381,7 +468,7 @@ export function StartFlow({
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup />
-          <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
+          <WelcomeTitle text={START_TEXTS.welcome.title} />
           <p className="sim-start-sub">{START_TEXTS.welcome.line}</p>
           {/* النموذج J02: مؤشر الانتظار مكان زر Google — حاوية
               52 بحشو status-neutral-bg ونص 600 ومؤشر 20. */}
@@ -411,7 +498,7 @@ export function StartFlow({
           )}
         >
           <LogoLockup />
-          <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
+          <WelcomeTitle text={START_TEXTS.welcome.title} />
           {screen === 'cancelled' ? (
             <InlineBanner tone="neutral" label={START_TEXTS.cancelled.banner} />
           ) : (
@@ -630,90 +717,14 @@ export function StartFlow({
         </StartShell>
       )}
 
-      {/* ── J03: ليس عندك حساب Google؟ — ثلاث بطاقات ── */}
-      {screen === 'noAccount' && (
-        <StartShell
-          onExit={onExit}
-          screen="noAccount"
-          scroll
-          back={<BackButton onBack={() => setScreen('welcome')} />}
-          art={
-            <StartArt
-              scene="account"
-              space="three-cards"
-              label="هاتف عليه حساب، وبجانبه مفتاح"
-            />
-          }
-          fixed={
-          <FixedBottom
-            links={[
-              /* النموذج J03: «تصفّح بلا حساب» رابط نصي أسفل
-               * الشاشة — لا زر أساسي. */
-              { label: START_TEXTS.noAccount.browse, onPress: () => setScreen('browser') },
-            ]}
-          />
-          }
-        >
-          <h1 className="sim-start-title">{START_TEXTS.noAccount.title}</h1>
-          <p className="sim-start-sub">{START_TEXTS.noAccount.line}</p>
-          {/* النموذج: ثلاث بطاقات منفصلة نصف قطرها 16، أيقونة
-              44 يسارًا وسهم يمينًا، والأولى مميزة بخلفيتها. */}
-          <div className="sim-start-cards">
-            {START_TEXTS.noAccount.rows.map((r, i) => (
-              <button
-                key={r.title}
-                type="button"
-                className={i === 0 ? 'sim-start-card sim-start-card--selected' : 'sim-start-card'}
-                onClick={() => {
-                  if (i === 0) setScreen('welcome');
-                  /* «نسيت كلمة السر» تفتح خطوتها في النموذج (J04):
-                     الخطوات بخط ثانٍ — كانت صفًا يبدو زرًا ولا
-                     يعمل (عيب المالك 2). */
-                  if (i === 1 || i === 2) setScreen('createAccount');
-                }}
-              >
-                {/* أيقونات المكتبة كما في النموذج: هاتف
-                 * (InstallIcon) وجرس (UserPlusIcon) ومفتاح
-                 * (KeyIcon) — الأولى وحدها بمربع داكن. */}
-                <span
-                  className={
-                    i === 0
-                      ? 'sim-start-card-icon sim-start-card-icon--dark'
-                      : 'sim-start-card-icon'
-                  }
-                  aria-hidden="true"
-                >
-                  {i === 0 ? (
-                    <InstallIcon />
-                  ) : i === 1 ? (
-                    <UserPlusIcon />
-                  ) : (
-                    <KeyIcon />
-                  )}
-                </span>
-                <span className="sim-start-card-text">
-                  <span className="sim-start-card-title">{r.title}</span>
-                  <span className="sim-start-card-line">{r.line}</span>
-                </span>
-                {/* السهم من المكتبة (BackIcon — سهم الرجوع في RTL
-                 * يشير يمينًا كما في النموذج). */}
-                <span className="sim-start-card-arrow" aria-hidden="true">
-                  {/* النموذج J03: سهم 20 من مكتبة ds. */}
-                  <BackIcon size={20} />
-                </span>
-              </button>
-            ))}
-          </div>
-        </StartShell>
-      )}
-
       {/* ── J04: أنشئ حساب Google — خطوات بخط ثانٍ ──── */}
       {screen === 'createAccount' && (
         <StartShell
           onExit={onExit}
           screen="createAccount"
           scroll
-          back={<BackButton onBack={() => setScreen('noAccount')} />}
+          /* MICRO-R7 4/03 §3: ورجوعها إلى الشاشة الأولى. */
+          back={<BackButton onBack={() => setScreen('welcome')} />}
           art={<StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" />}
           fixed={
             <FixedBottom
@@ -1023,7 +1034,7 @@ export function StartFlow({
           )}
         >
           <LogoLockup />
-          <WelcomeTitle a={START_TEXTS.signedOut.title} b={START_TEXTS.signedOut.title2} />
+          <WelcomeTitle text={START_TEXTS.signedOut.title} />
           {/* النموذج J13: الشريط أخضر نغمة done. */}
           <InlineBanner tone="done" label={START_TEXTS.signedOut.banner} />
           <GoogleSlotSim onPress={() => setScreen('waiting')} />

@@ -226,7 +226,7 @@ export function ChartBars({
                     كما في §3.5: «اللمس يُظهر قيمة العمود» كاملة — وبلا
                     قصير تبقى الشارة المبلغ وحده كما كانت. */}
                 {d.shortLabel ? (
-                  <span className="mds-chart-bars-badge-label">{d.label}</span>
+                  <span className="mds-chart-bars-badge-label mds-type-caption">{d.label}</span>
                 ) : null}
                 {/* القرار 85 §2.7: the touched/beside value takes its color from
                     the §2.4 table with NO sign — a loss bar reads red

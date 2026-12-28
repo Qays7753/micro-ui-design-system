@@ -111,20 +111,19 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(laterParts()).toEqual([]);
   });
 
-  test('مشروعي الآن (MAIN-SCREENS-1.1 — النصف العلوي الموحد + و-1): بطل مبيعات اليوم وشبكة الأربع و«بيع» مميزة، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3)', async () => {
-    // الزرع قبل render (قرار المالك: بيانات اختبار بصندوق سالب لبطاقة
-    //  الموقف — المحفظة حُذفت وكانت هي السالب في البذرة).
+  test('مشروعي الآن (MAIN-SCREENS-1.1 + MICRO-R7 05/07): بطل مبيعات اليوم والدرج، و«يحتاجك» بطاقة NeedsYou الواحدة (كل شيء في مكان واحد)، ثم «رصيدك»، ثم «طلبات اليوم» و«طلبات غداً» قسماً لكل يوم', async () => {
+    // الزرع قبل render (قرار المالك: بيانات اختبار بصندوق سالب — الصندوق
+    // السالب صار صف «راجع الكاش…» داخل «يحتاجك» (MICRO-R7 05 §3) بعد أن
+    // كانت بطاقة موقف مستقلة).
     plantNegativeCash();
     await enterOwner();
     // MAIN-SCREENS 1.2/1.3: لا PageHeader — h1 مخفي باسم الشاشة، والشريط
     // الرئيسي مربع الحساب (الاسم والدور) ثم الجرس و«اسأل».
     expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(2); // h1 + center tab (ب)
     expect(screen.getByText('مبيعات اليوم')).toBeTruthy(); // 2.3 (P-10)
-    // MAIN-SCREENS 3.3/3.5 → القرار 81ب (MICRO-FINANCE-UI-1.1 §2.2): درج
-    // الأزرار الثمانية بالترتيب الثابت بدل شبكة الأربع.
+    // القرار 81ب (MICRO-FINANCE-UI-1.1 §2.2): درج الأزرار الثمانية
+    // بالترتيب الثابت — تسمية كل زر كلمة واحدة والاسم الكامل للقارئ.
     expect(screen.getByText('بيع')).toBeTruthy();
-    // R4-14 ثم 81ب: تسمية كل زر كلمة واحدة — والاسم الكامل يبقى
-    //  للقارئ (aria-label الزر) من عمود «للقارئ» في الجدول.
     expect(screen.getByText('تحصيل')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'تحصيل من زبون' })).toBeTruthy();
     expect(screen.getByText('مصروف')).toBeTruthy();
@@ -133,25 +132,15 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('سحب')).toBeTruthy();
     expect(screen.getByText('إيداع')).toBeTruthy();
     expect(screen.getByText('تحويل')).toBeTruthy();
-    expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
-    expect(screen.queryByText('إيداع وسحب')).toBeNull(); // زرا «إيداع» و«سحب» مكانه (81ب)
-    // القرار 88 (بطاقات المال §3/M02 — ضمن 0.20.0) مع قرار المالك
-    //  24/12 (صندوقان فقط — حُذفت المحفظة): «رصيدك» بطاقتان مكان
-    //  خليتي P3 — «معك الآن» (الإجمالي وسطر عدد الصناديق من البيانات
-    //  نفسها — «في صندوقين» لا ثابتة) و«لك» (المستحقات وشارة «متأخر
-    //  واحد» مكان الكلمة)، والمبلغان Money بفلس صغير ودائرة «لك» من
-    //  direction.
+    expect(screen.queryByText('بيع أو طلب')).toBeNull();
+    expect(screen.queryByText('إيداع وسحب')).toBeNull();
+    // القرار 88 (بطاقات المال §3/M02): «رصيدك» بطاقتان — «معك الآن»
+    // و«لك» وشارة «متأخر واحد».
     expect(screen.getAllByText(/^2,271$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\.750$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('معك الآن')).toBeTruthy();
     expect(screen.getByText('في صندوقين')).toBeTruthy();
     expect(screen.getByText('متأخر واحد')).toBeTruthy();
-    expect(screen.queryByText('في الصناديق')).toBeNull(); // الخليتان القديمتان رحلتا
-    expect(screen.queryByText('لك وعليك')).toBeNull();
-    // §7: البطاقة القديمة ذات الخليتين لا تظهر في أي مكان.
-    expect(document.querySelectorAll('.sim-p3-cells').length).toBe(0);
-    // البطاقتان الحقيقيتان: دائرة «لك» الخضراء والشارة داخل سطر الكلمة
-    // المحجوز، و«معك الآن» بأيقونتها بلا دائرة (لا دائرة حول أيقونة).
     const balanceTiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile--center')];
     expect(balanceTiles.length).toBe(2);
     const withYouNowTile = balanceTiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'معك الآن')!;
@@ -160,64 +149,78 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(withYouNowTile.querySelector('.mds-tile-header-icon svg')).toBeTruthy();
     expect(forYouTile88.querySelector('.mds-tile-money-circle--in')).toBeTruthy();
     expect(forYouTile88.querySelector('.mds-tile-line .mds-status-badge')?.textContent).toBe('متأخر واحد');
-    expect(screen.queryByText('المستحقات لك')).toBeNull();
-    expect(screen.queryByText('الالتزامات عليك')).toBeNull();
-    expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
-    // بطاقة الموقف (و-1): الكاش سالب ببيانات الاختبار المزروعة
-    //  (مانج: w.negative_box — قرار المالك: اختبارات تحت الصفر بصندوق سالب).
-    expect(screen.getByText('رصيدك تحت الصفر. ربما نسيت تسجيل شيء.')).toBeTruthy();
-    expect(screen.getByText('ابدأ المراجعة')).toBeTruthy();
-    // ق2: البلاطات محذوفة من هذه الشاشة — لا آثار لها.
-    expect(screen.queryByText('في الصناديق الآن')).toBeNull();
-    expect(screen.queryByText('عروض')).toBeNull();
-    // «يحتاجك» حتى 3 بالترتيب الثابت — بالبطاقات الحقيقية:
-    // بطاقة العرض caption «عرض سعر ساري» من عمر الزعبي (بزر القبول
-    // الثانوي §4.2-2)، وOrderCard لطلب 1190 (1203 خرج بإلغاء needsReview — القرار 80).
-    // عيب جولة التصليح 7هـ: لا رمز ت1 الداخلي في العنوان.
-    expect(screen.getAllByText('عرض سعر ساري').length).toBeGreaterThanOrEqual(1);
-    // 1203 خرج من «يحتاجك» بإلغاء needsReview (القرار 80) —
-    // يصير مجدولًا بتاريخه المستقبلي 30/11 فلا يظهر هنا.
+    // MICRO-R7 (05 §3): بطاقة الموقف حُذفت — الصندوق السالب صف داخل
+    // «يحتاجك»: «راجع الكاش، صار تحت الصفر» وسببه (جدول 05 §4).
+    expect(screen.queryByText('رصيدك تحت الصفر. ربما نسيت تسجيل شيء.')).toBeNull();
+    expect(screen.queryByText('ابدأ المراجعة')).toBeNull();
+    // (السالب المزروع −7.250 يصير رابعاً أو ثالثاً بحسب موضع العرض —
+    //  موضعه في قائمة الاختبار الآخر للسيلكتور.)
+    // MICRO-R7 (05 §2): بطاقة NeedsYou الواحدة — الأول كبيراً ثم صفّان
+    // من 06، والباقي في «الكل»؛ العدد في العنوان عدد القائمة كلها.
+    // بذرة الاختبار (كاش سالب مزروع): العرض الساري، والدين المتأخر د2،
+    // والكاش تحت الصفر، و1172 مسلّم غير مدفوع (دينه د1 غير متأخر فيظهر
+    // بدينه المفتوح 187.500)، والمسودة، و1190 ناقص — قائمة ستة.
+    const needsSection = document.querySelector('[data-section-kind="needs-you"]')!;
+    expect(needsSection).toBeTruthy();
+    expect(needsSection.querySelector('.mds-needs-you')).toBeTruthy();
+    expect(needsSection.querySelector('.mds-needs-you-first')).toBeTruthy();
+    // الأكبر مبلغاً دائماً في المعروض أياً كان موضع العرض (العرض ينتهي
+    // اليوم فيتقدمه أو لا — وبين 22:00 و24:00 UTC يعبر انتهاؤه منتصف
+    // الليل فيصير «غداً» فيتأخر آخر القائمة): طلب سلمى (187.500) ثم دين
+    // أبي محمد (45.000) — والجملة بلا المبلغ أو به بحسب الموضع، فالذيل
+    // المشترك هو المقياس.
+    expect(needsSection.textContent).toContain('من سلمى الحوراني');
+    expect(needsSection.textContent).toContain('187.500');
+    expect(needsSection.textContent).toContain('من أبو محمد (محل النور للهدايا)');
+    // الرابع فما تحت لا يُعرض (الأول + صفّان فقط): المسودة والناقص
+    // في «الكل»، وطلب 1203 خرج بإلغاء needsReview (القرار 80).
+    expect(needsSection.textContent).not.toContain('رول طباعة UV DTF');
+    expect(screen.queryByText(/طلب 1190/)).toBeNull();
     expect(screen.queryByText(/طلب 1203/)).toBeNull();
-    expect(screen.getAllByText(/طلب 1190/).length).toBeGreaterThanOrEqual(1);
-    // ق3 + ف-ت4: المتأخرة قبل «طلبات اليوم والغد»، والطلب المتأخر معلَّم.
+    // العدد الكلي في العنوان (N01)، و«الكل» فوق الثلاثة.
+    expect(needsSection.querySelector('.mds-section-header')?.textContent).toContain('6');
+    // ف-ت4: الترتيب — «يحتاجك» ثم «رصيدك» ثم «طلبات اليوم» ثم «طلبات
+    // غداً» (07 §4: مكانهما بعد «رصيدك»).
     const body = document.querySelector('[data-sim-screen-body="today"]')!;
     const kinds = [...body.querySelectorAll('[data-section-kind]')].map((el) => el.getAttribute('data-section-kind') ?? '');
     const rank = { now: 0, 'needs-you': 1, data: 2, history: 3 } as Record<string, number>;
     const seq = kinds.filter((k) => k in rank).map((k) => rank[k]!);
     expect(seq).toEqual([...seq].sort((a, b) => a - b)); // ف-ت4
-    expect(screen.getByText('فلوس لك تأخرت')).toBeTruthy();
-    expect(screen.getAllByText(/أبو محمد \(محل النور للهدايا\)/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/دين قديم لك · منذ يومين/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
-    // القرار 75 (ج.2): سطح واحد بعنوانين فرعيين — «اليوم» بالتراكوتا
-    //  (القرار 21) و«غداً» بلون النص الثانوي، حتى 3 صفوف لكل يوم
-    //  (كثافة اليوم: 13 طلباً اليوم تظهر 3 منها، وغداً 1192 و1198).
-    const todayGroup = body.querySelector('.sim-day-group--today');
-    /* جولة عيوب 28/12 (بند 3): العنوان يحمل العدد الكلي كما في «الطلبات» —
-       المصدر واحد فلا يبدو اليوم أقصر مما هو (13 طلباً تظهر 3 منها). */
-    expect(todayGroup?.textContent).toContain('اليوم');
-    expect(todayGroup?.textContent).toContain('13 طلب');
-    expect(todayGroup?.querySelector('.sim-day-group-count')?.textContent).toBe('13 طلبًا');
-    const groupsSurface = todayGroup?.closest('.mds-surface--list');
-    expect(groupsSurface).toBeTruthy();
-    expect(groupsSurface?.querySelectorAll('.sim-day-group').length).toBe(2);
-    expect(groupsSurface?.textContent).toContain('غداً');
-    const dayRows = [...(groupsSurface?.querySelectorAll(':scope > .mds-order-row') ?? [])];
-    // 3 لليوم (سقف القرار 75 ج.2) + 2 للغد = 5
-    expect(dayRows.length).toBe(5);
-    // الترتيب (المرجع اقتراح #1): ما ينتظر قراراً قبل ما يُقرأ —
-    //  «يحتاجك» و«المتأخرة» قبل «رصيدك» قبل «طلبات اليوم والغد».
-    const labels = [...body.querySelectorAll('.mds-section-header')].map((h) => h.textContent ?? '');
-    const needsIdx = labels.findIndex((l) => l.includes('يحتاجك'));
-    const balanceIdx = labels.findIndex((l) => l.includes('رصيدك'));
-    const todayOrdersIdx = labels.findIndex((l) => l.includes('طلبات اليوم والغد'));
+    // أقسام مانج الثلاثة القديمة حُذفت (05 §3): لا «المتأخرة» ولا
+    // «فلوس لك تأخرت» — كلها داخل البطاقة الواحدة.
+    expect(screen.queryByText('طلبات متأخرة')).toBeNull();
+    expect(screen.queryByText('فلوس لك تأخرت')).toBeNull();
+    // MICRO-R7 (07): قسمان بعنوانيهما وعددهما — العدد عدد اليوم كله
+    // (13 طلبًا اليوم تظهر 3 منها، وطلبان غداً).
+    expect(screen.getByText('طلبات اليوم')).toBeTruthy();
+    expect(screen.getByText('طلبات غداً')).toBeTruthy();
+    const sections = [...body.querySelectorAll('.mds-section-header')].map((h) => h.textContent ?? '');
+    const needsIdx = sections.findIndex((l) => l.includes('يحتاجك'));
+    const balanceIdx = sections.findIndex((l) => l.includes('رصيدك'));
+    const todayIdx = sections.findIndex((l) => l.includes('طلبات اليوم'));
+    const tomorrowIdx = sections.findIndex((l) => l.includes('طلبات غداً'));
     expect(needsIdx).toBeGreaterThanOrEqual(0);
     expect(balanceIdx).toBeGreaterThan(needsIdx);
-    expect(todayOrdersIdx).toBeGreaterThan(balanceIdx);
-    // «الطلبات المتأخرة» (الطلبات لا المستحقات) — بها طلب متأخر إن وجد.
+    expect(todayIdx).toBeGreaterThan(balanceIdx);
+    expect(tomorrowIdx).toBeGreaterThan(todayIdx);
+    expect(sections[todayIdx]).toContain('13 طلب');
+    expect(sections[tomorrowIdx]).toContain('طلبان');
+    // حتى 3 صفوف لكل يوم (07 §2: صفوف 06 والوقت في عمود النهاية).
+    const dataSections = [...body.querySelectorAll('[data-section-kind="data"]')];
+    const sectionByTitle = (title: string) =>
+      dataSections.find((el) => (el.querySelector('.mds-section-header')?.textContent ?? '').includes(title)) ?? null;
+    const todaySectionEl = sectionByTitle('طلبات اليوم');
+    const tomorrowSectionEl = sectionByTitle('طلبات غداً');
+    expect(todaySectionEl).toBeTruthy();
+    expect(tomorrowSectionEl).toBeTruthy();
+    expect(todaySectionEl!.querySelectorAll('.mds-order-row').length).toBe(3);
+    expect(tomorrowSectionEl!.querySelectorAll('.mds-order-row').length).toBe(2);
+    // «الكل» في اليوم فوق الثلاثة (13 > 3) وفي غداً لا (طلبان).
+    expect(todaySectionEl!.querySelector('.mds-section-header')?.textContent).toContain('الكل');
+    expect(tomorrowSectionEl!.querySelector('.mds-section-header')?.textContent).not.toContain('الكل');
+    // «الكل» الأول (ترتيب الشاشة) هو «الكل» يحتاجك — ورقة «كل ما يحتاجك»
+    // ببطاقاتها الحقيقية: 1172 بOrderCard وشارة «مُسلّم – بانتظار الدفع».
     await press(screen.getAllByText('الكل')[0]!);
-    // ورقة «كل ما يحتاجك» ببطاقاتها الحقيقية: 1172 (بانتظار التحصيل)
-    // بOrderCard وشارة «مُسلّم – بانتظار الدفع».
     expect(screen.getAllByText(/طلب 1172/).length).toBeGreaterThanOrEqual(1);
     expect(document.querySelector('.mds-order-card')).toBeTruthy();
     expect(screen.getAllByText('مُسلّم – بانتظار الدفع').length).toBeGreaterThanOrEqual(1);
@@ -495,30 +498,29 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
-    // O-09 (ب2، ود.1 القرار 75): الشاشة الأولى — سطر الملخص (لا بطل)
-    // وصفوف القرار والأجندة، بلا مبدّل. سطر الملخص يحمل العددين معًا.
+    // MICRO-R7 (14-delivery §3): الشاشة الأولى — مربّعا التوصيل (لا
+    // سطر ملخص ولا QuickActions) وصفوف القرار بأعدادها في العنوان.
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
-    expect(document.querySelector('[data-ds-signal-line="l6-delivery"]')).toBeTruthy();
+    expect(document.querySelector('.sim-delivery-tiles')).toBeTruthy();
+    expect(document.querySelector('[data-ds-signal-line="l6-delivery"]')).toBeNull();
     expect(screen.getByRole('button', { name: 'احجز توصيلاً' })).toBeTruthy();
-    // أفعالها QuickActions grid من 3: القرار 37 (featured) يسقط بزوال
-    // البطل (د.1) — البلاطات الثلاث متساوية، بلا تمييز.
-    expect(screen.getByRole('button', { name: 'احجز توصيلاً' }).className).not.toContain('--featured');
-    expect(screen.getByRole('button', { name: 'دليل السائقين' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
+    // المربع الغامق معطل عند الإيقاف فقط — هنا يعمل ويفتح «السائقون».
+    expect((screen.getByRole('button', { name: 'احجز توصيلاً' }) as HTMLButtonElement).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: 'مبالغ عند السائقين' })).toBeTruthy();
     expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     expect(screen.getByText('القادمة')).toBeTruthy();
     expect(screen.getByText('المنتهية')).toBeTruthy();
-    // O-01 (ب2): الدليل شاشة فرعية — الخلايا وسطر النتيجة وشبكة DriverCard
-    // الحقيقية. القرار 73د (R2-A11): بطاقة «قدّم كسائق» حُذفت من الدليل
-    //  وتبقى في لوحة الحساب وحدها.
-    // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
-    fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
+    // MICRO-R7 (10-search): الدليل شاشة فرعية — شريط «حدّد بحثك» وسطر
+    // النتيجة وشبكة DriverCard الحقيقية. القرار 73د (R2-A11): بطاقة
+    // «قدّم كسائق» حُذفت من الدليل وتبقى في لوحة الحساب وحدها.
+    // مربع «احجز توصيلاً» يعمل بالنقر (14 §1: المربعان).
+    fireEvent.click(screen.getByRole('button', { name: 'احجز توصيلاً' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });
-    expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /حدّد بحثك/ })).toBeTruthy();
     expect(screen.getByText('8 سائقين')).toBeTruthy();
     // القرار 76: ثماني بطاقات مستقبِلين (الموقوف والجديد خارجا الدليل).
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(8);
@@ -673,9 +675,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {
-    // The static trial data order: ت1 (quote), د2 (overdue receivable),
-    // حساب سالب (synthetic), 1190 (incomplete), 1172 (deliveredUnpaid),
-    // ت3 (proposal), draft. (needsReview أُلغي — القرار 80.)
+    // The static trial data: ت1 (quote بلا مهلة فتنتهي غداً فصاعداً)، د2
+    // (overdue receivable)، حساب سالب (synthetic)، 1190 (incomplete)،
+    // 1172 (deliveredUnpaid بلا سعر)، ت3 (proposal)، draft.
+    // (needsReview أُلغي — القرار 80.)
     const state = {
       deliveries: [
         { id: 'ت1', status: 'quoteArrived', quotes: [{ amount: 3000, state: 'valid', time: '10:40' }] },
@@ -693,17 +696,47 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       movements: [
         { id: 'ح1', saved: true, type: 'in', amount: 450000, fund: 'account', party: 'رنا', note: 'طقم' },
         { id: 'ح9', saved: true, type: 'out', amount: 460000, fund: 'account', party: null, note: 'توصيل' },
-        { id: 'draft-1', saved: false, type: 'out', amount: 7000, fund: 'cash', party: null, note: 'طباعة' },
+        { id: 'draft-1', op: 'expense', saved: false, type: 'out', amount: 7000, fund: 'cash', party: null, note: 'طباعة' },
       ],
       listings: [],
     } as unknown as Parameters<typeof todayNeedsYouList>[0];
     const needs = todayNeedsYouList(state).map((n) => n.kind);
-    expect(needs).toEqual(['quote', 'overdueReceivable', 'negativeFund', 'incomplete', 'deliveredUnpaid', 'proposal', 'draft']);
-    // مانج P-10's س.overdue_receivable: «{name}: {amount} منذ {age}».
-    const line = todayNeedsYouList(state).find((n) => n.kind === 'overdueReceivable')!.line;
-    expect(line).toContain('أبو محمد (محل النور للهدايا): 12.500 د · منذ يومين');
+    /* MICRO-R7 (05 §4): لا شيء ينتهي اليوم (العرض بلا مهلة) — فالترتيب:
+     * الأكبر مبلغاً بقيمته بلا إشارة (12.500 الدين ثم 10.000 السالب ثم
+     * 7.000 المسودة ثم 3.000 العرض)، ثم ما بلا مبلغ معروف والأقدم
+     * أولاً (1172 المسلّم ثم 1190 الناقص ثم ت3 المقترح — بمعرفاتها حين
+     * يغيب التاريخ). */
+    expect(needs).toEqual([
+      'overdueReceivable',
+      'negativeFund',
+      'draft',
+      'quote',
+      'deliveredUnpaid',
+      'incomplete',
+      'proposal',
+    ]);
+    // MICRO-R7 (05/TEXTS): الجملة والسبب والمبلغ والموعد — «حصّل من …»
+    // و«تأخرت يومين» (بلا «منذ» وبلا رمز داخلي).
+    const overdue = todayNeedsYouList(state).find((n) => n.kind === 'overdueReceivable')!;
+    expect(overdue.lead).toBe('حصّل');
+    expect(overdue.tail).toBe('من أبو محمد (محل النور للهدايا)');
+    expect(overdue.amount).toBe(12500);
+    expect(overdue.reason).toBe('تأخرت يومين');
+    expect(overdue.urgent).toBe(true);
+    // طلب سُلّم وسعره ناقص: «حصّل من سلمى الحوراني» و«سُلّم طلب 1172،
+    // وينقصه السعر» (N06).
+    const unpaid = todayNeedsYouList(state).find((n) => n.kind === 'deliveredUnpaid')!;
+    expect(unpaid.amount).toBeNull();
+    expect(unpaid.reason).toBe('سُلّم طلب 1172، وينقصه السعر');
+    // المسودة: «أعد حفظ: …» و«مصروف من الكاش» و«لم يُحفظ».
+    const draft = todayNeedsYouList(state).find((n) => n.kind === 'draft')!;
+    expect(draft.lead).toBe('أعد حفظ: طباعة');
+    expect(draft.reason).toBe('مصروف من الكاش');
+    expect(draft.status).toBe('لم يُحفظ');
+    // المالية (05 §4 «نعم»): أشياء المال وحدها بترتيب القائمة نفسه —
+    // بلا قطع (القسم يعرض ثلاثة و«الكل»).
     const finance = financeNeedsYou(state).map((n) => n.kind);
-    expect(finance).toEqual(['draft', 'overdueReceivable']);
+    expect(finance).toEqual(['overdueReceivable', 'negativeFund', 'draft', 'deliveredUnpaid']);
   });
 
   test('moneyText: the fils → Money-input string (the §5.2.3 reference values + R2-A8 comma grouping)', () => {

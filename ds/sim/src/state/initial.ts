@@ -77,7 +77,7 @@ export function initialDriverPrices(): DriverPriceBook {
 /** المجموعة 4 — شريحة واجهة التوصيل الابتدائية (O-01 يفتح على «السائقون»). */
 export function initialDeliveryUi(): DeliveryUiState {
   return {
-    filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false },
+    filters: { from: '', to: '', day: '', vehicle: [], favoritesOnly: false, rating: null, fixedRoute: false, sort: 'rating' },
     openDriverId: null,
     openBookingId: null,
     driverSegment: 'requests',
@@ -131,6 +131,8 @@ export function initialMarketFilters(): MarketState['filters'] {
     postedWithin: null,
     verifiedOnly: false,
     madeInJordan: false,
+    priceMin: null,
+    priceMax: null,
     sort: 'newest',
   };
 }

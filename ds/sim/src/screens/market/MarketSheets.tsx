@@ -14,7 +14,6 @@ import {
   ActionBar,
   Button,
   Checkbox,
-  Disclosure,
   FilterChips,
   ObjectRow,
   GoogleSignInSlot,
@@ -30,11 +29,11 @@ import {
   TextField,
   AmountField,
   PhotoUploader,
-  Toggle,
 } from '@micro/ds';
 import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, LISTING_STATUS_META, applyMarketFilters, categoryIcon, locationSearchText, normalizeMarketText, unitOfForm } from './marketParts';
+import { NextAllFilters } from './MarketNextSection';
 import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
@@ -192,161 +191,14 @@ function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => voi
   );
 }
 
-/* ── M-06: كل الفلاتر ── */
-/* تصدير للاختبار وحده: مدخل M-06 الوحيد (خلية «كل الفلاتر») لا يظهر
- * في الواجهة الآن (صف فلاتر البند 112 ثلاث خلايا والخلية تطلب أكثر
- * من أربعة) — فتُركّب الورقة مباشرة في market.test ليبقى صفها
- * مفحوصاً حتى يعود مدخلها. */
+/* ── M-06 → MICRO-R7 (3/10): «كل الفلاتر» صارت الصفحة الكاملة —
+ * NextAllFilters (Sheet size="full" من 12): لا يتغير شيء خلفها حتى زرها
+ * الثابت «اعرض N إعلانات»، و«امسح الكل» تمسح داخل الصفحة وحدها، وسطر
+ * «لا نتيجة» يسمّي السبب وزره يصلحه. المدينة ويوصّل إلى ورقتاهما
+ * القائمتان فوقها كما دائماً. التصدير تغليف للاختبار القائم (market.test
+ * يركّب الورقة مباشرة). ── */
 export function AllFiltersSheet({ onDismiss }: { onDismiss: () => void }) {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  const f = state.market.filters;
-  // «الإغلاق بلا ضغط الزر لا يطبّق شيئاً» (M-06): كل شيء مسودة محلية
-  // حتى «عرض {N} إعلاناً» — عدا الموقع (ورقة M-08 فوقها تملك تطبيقها).
-  const [sort, setSort] = useState(f.sort);
-  const [verifiedOnly, setVerifiedOnly] = useState(f.verifiedOnly);
-  const [madeInJordan, setMadeInJordan] = useState(f.madeInJordan);
-  const [draft, setDraft] = useState({
-    delivers: f.delivers,
-    payments: f.payments,
-    pricing: f.pricing,
-    condition: f.condition,
-    availability: f.availability,
-    postedWithin: f.postedWithin,
-  });
-
-  // «صنع في الأردن» في أقسام المنتجات وحدها (3.9 بند 12): في M-03
-  // لقسم خدمة تختفي، وفي M-04 (بلا قسم محدد) يظهر — الفلاتر الخاصة
-  // بنوع واحد تختفي حين لا تنطبق.
-  const cat = f.category ? marketCategoryById(f.category) : undefined;
-  const showJordan = cat == null || cat.kind === 'product';
-
-  const merged = useMemo(
-    () => ({ ...f, ...draft, sort, verifiedOnly, madeInJordan }),
-    [f, draft, sort, verifiedOnly, madeInJordan],
-  );
-  const count = useMemo(
-    () => applyMarketFilters(state.market.listings, merged, state.market.myArea).length,
-    [state.market.listings, state.market.myArea, merged],
-  );
-
-  const valueLabels: Record<keyof typeof draft, (v: string) => string> = {
-    delivers: (v) => (v === 'myArea' && state.market.myArea.city ? MK.location.myArea(state.market.myArea.city) : v),
-    payments: (v) => MK.payments[v as keyof typeof MK.payments] ?? v,
-    pricing: (v) => MK.pricing[v as keyof typeof MK.pricing] ?? v,
-    condition: (v) => MK.condition[v as keyof typeof MK.condition] ?? v,
-    availability: (v) => MK.availability[v as keyof typeof MK.availability] ?? v,
-    postedWithin: (v) => MK.postedWithin[v as keyof typeof MK.postedWithin] ?? v,
-  };
-  const groupValues: Record<keyof typeof draft, { value: string; label: string }[]> = {
-    delivers: [
-      ...(state.market.myArea.city ? [{ value: 'myArea', label: MK.location.myArea(state.market.myArea.city) }] : []),
-      ...MARKET_CITY_NAMES.map((c: string) => ({ value: c, label: c })),
-    ],
-    payments: (['cash', 'cliq', 'credit', 'cheque'] as const).map((p) => ({ value: p, label: MK.payments[p] })),
-    pricing: (['fixed', 'tiered', 'startsAt', 'byRequest'] as const).map((p) => ({ value: p, label: MK.pricing[p] })),
-    condition: [
-      { value: 'new', label: MK.condition.new },
-      { value: 'used', label: MK.condition.used },
-    ],
-    availability: (['available', 'onDemand', 'temporarilyUnavailable', 'busy'] as const).map((a) => ({ value: a, label: MK.availability[a] })),
-    postedWithin: [
-      { value: 'day', label: MK.postedWithin.day },
-      { value: 'week', label: MK.postedWithin.week },
-      { value: 'month', label: MK.postedWithin.month },
-    ],
-  };
-
-  /** مجمع Disclosure (M-06/3): عنوان الفلتر وتحته ملخص المختار، وداخله
-   * صفوف M-05 نفسها (مربعات بعدادات والصفرية معطلة آخراً). */
-  const group = (key: keyof typeof draft, label: string, isRadio = false) => {
-    const current = isRadio ? (draft.postedWithin ? [draft.postedWithin] : []) : (draft[key] as string[]);
-    const summary = current.length ? current.map(valueLabels[key]).join('، ') : MK.sub.all;
-    return (
-      <Disclosure label={label} caption={summary}>
-        <div className="sim-sheet-rows">
-          <FilterValueRows
-            rows={countedFilterValues(state, key, groupValues[key], isRadio)}
-            draft={current}
-            isRadio={isRadio}
-            onToggle={(value, on) =>
-              setDraft((d) => {
-                if (isRadio) return { ...d, postedWithin: (value as typeof d.postedWithin) ?? null };
-                const list = d[key] as string[];
-                return { ...d, [key]: on ? [...list, value] : list.filter((x) => x !== value) };
-              })
-            }
-          />
-        </div>
-      </Disclosure>
-    );
-  };
-
-  return (
-    <Sheet label={MK.filtersAll} onDismiss={onDismiss} variant="full">
-      <div className="sim-allfilters">
-        <p className="sim-allfilters__group-label">{MK.filter.sort}</p>
-        <Radio
-          label={MK.filter.sort}
-          items={[
-            { value: 'newest', label: MK.sort.newest },
-            { value: 'nearest', label: MK.sort.nearest },
-            { value: 'mostContacted', label: MK.sort.mostContacted },
-          ]}
-          value={sort}
-          onChange={(v) => setSort(v as typeof sort)}
-        />
-        {/* الموقع: صف بلا Disclosure يفتح M-08 ورقة ثانية فوق هذه (M-06).
-            الجرد (الوكيل الخامس): الزر الخام صفُّ ورقةٍ صار ObjectRow —
-            نمط 2.2.5 نفسه المعتمد في SortSheet وCategoryPickerSheet.
-            تراجع الصفوف (قبل 0.19.0): leading={false} فصف بلا علامة
-            ارتفاعه row-plain 56، والملخص والسهم على سطر واحد في trailing
-            (القيمة الثانوية بcaption ولون ثانوي كما كانت)، والحاوية سالبة
-            الحاشية فنص الصف على حافة عنوان الورقة (القواعد 1-4). */}
-        <div className="sim-sheet-object-rows">
-          <ObjectRow
-            leading={false}
-            label={MK.filter.location}
-            trailing={
-              <span className="sim-sheet-row-end">
-                {f.locations.length ? f.locations.map((l) => l.replace(':', '، ')).join('، ') : MK.sub.all}
-                <ForwardIcon size={20} />
-              </span>
-            }
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-location:filter' })}
-          />
-        </div>
-        {/* المجمعات بترتيب الصف (3.9): يوصّل إلى ثم طرق الدفع ثم وقت
-            النشر ثم البقية بترتيب الجدول. */}
-        {group('delivers', MK.filter.delivers)}
-        {group('payments', MK.filter.payments)}
-        {group('postedWithin', MK.filter.posted, true)}
-        {group('pricing', MK.filter.pricing)}
-        {group('condition', MK.filter.condition)}
-        {group('availability', MK.filter.availability)}
-        {/* المفتاحان داخل «كل الفلاتر» (ب3/قرار المالك) — «موثّق فقط»
-            بنص المواصفة، و«صنع في الأردن» في أقسام المنتجات وحدها. */}
-        <Toggle label={MK.filter.verifiedOnly} selected={verifiedOnly} onChange={setVerifiedOnly} />
-        {showJordan ? <Toggle label={MK.filter.jordan} selected={madeInJordan} onChange={setMadeInJordan} /> : null}
-      </div>
-      <ActionBar
-        label={count === 0 ? MK.results.noResultsBtn : MK.results.viewN(count)}
-        disabled={count === 0}
-        caption={MK.filterSheet.clearAll}
-        onRetry={() => {
-          dispatch({ type: 'market/clearFilters' });
-          setDraft({ delivers: [], payments: [], pricing: [], condition: [], availability: [], postedWithin: null });
-          setSort('newest');
-          setVerifiedOnly(false);
-          setMadeInJordan(false);
-        }}
-        onPress={() => {
-          dispatch({ type: 'market/setFilters', patch: { ...draft, sort, verifiedOnly, madeInJordan } });
-          onDismiss();
-        }}
-      />
-    </Sheet>
-  );
+  return <NextAllFilters onDismiss={onDismiss} />;
 }
 
 /* ── M-07: الترتيب (ورقة اختيار واحد 2.2.5: صفوف ObjectRow والمختار
@@ -357,11 +209,11 @@ function SortSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label={MK.sort.sheetTitle} onDismiss={onDismiss}>
       <div className="sim-rows">
-        {(['newest', 'nearest', 'mostContacted'] as const).map((s) => (
+        {(['newest', 'nearest', 'cheapest', 'mostContacted'] as const).map((s) => (
           <ObjectRow
             key={s}
             label={MK.sort[s]}
-            caption={s === 'nearest' ? (state.market.myArea.city ? MK.sort.nearestCity(state.market.myArea.city) : MK.sort.setAreaFirst) : s === 'mostContacted' ? MK.sort.last30d : undefined}
+            caption={s === 'nearest' ? (state.market.myArea.city ? MK.sort.nearestCity(state.market.myArea.city) : MK.sort.setAreaFirst) : s === 'mostContacted' ? MK.sort.last30d : s === 'cheapest' ? 'وبلا سعر آخر القائمة' : undefined}
             selected={state.market.filters.sort === s}
             trailing={state.market.filters.sort === s ? <SelectedIcon size={16} /> : undefined}
             onPress={() => {
