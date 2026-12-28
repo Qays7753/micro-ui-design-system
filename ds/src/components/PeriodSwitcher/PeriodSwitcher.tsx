@@ -211,6 +211,12 @@ export function PeriodSwitcher({
           : away
             ? t('period.backToToday')
             : t('period.todayHint', { day: String(today.day) });
+    /* النموذج: role="group" aria-label="الشهر" — الصيغة المعرفة من كلمة
+     *  الخطوة نفسها («الشهر التالي» ← «الشهر»، و«اليوم التالي» ←
+     *  «اليوم»، و«الفترة التالية» ← «الفترة») — بلا كلمة جديدة. */
+    const groupLabel = t(stepWord(normalized.size, 1))
+      .replace(' التالي', '')
+      .replace(' التالية', '');
     return (
       <div
         ref={ref}
@@ -224,7 +230,7 @@ export function PeriodSwitcher({
         <div
           className={['mds-period-bar', away ? 'mds-period-bar--away' : ''].filter(Boolean).join(' ')}
           role="group"
-          aria-label={t(sizeWord(normalized.size))}
+          aria-label={groupLabel}
         >
           <button
             type="button"
