@@ -786,7 +786,7 @@ export function todayNeedsYouList(s: SimState, now: number = Date.now()): NeedsI
       valueSlot: true,
       amountTone: 'flat',
       endsTodayMinutes: valid ? due.endsTodayMinutes : null,
-      since: quote.date,
+      since: quote.date ?? quote.id,
     });
   }
   for (const d of view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled)) {
@@ -893,7 +893,7 @@ export function todayNeedsYouList(s: SimState, now: number = Date.now()): NeedsI
       valueSlot: false,
       amountTone: 'flat',
       endsTodayMinutes: null,
-      since: proposal.date,
+      since: proposal.date ?? proposal.id,
     });
   }
   /* V06 (MICRO-EDIT-MOVEMENT خلف MONEY_NEXT_READY، سطر واحد عند
@@ -1067,11 +1067,15 @@ export function financeNeedsYou(s: SimState, now: number = Date.now()): NeedsIte
  *  مبلغه والمبلغ في عمود النهاية (N02) — فالجملة تُركّب بحسب الموضع.
  *  الإخفاء (N09): «المبلغ» مكان المبلغ في الكبيرة، وMoney في العمود
  *  يخفي نفسه من السياق. الأزرار والصفوف تفتح ما في جدول 05 §4. */
-export function useNeedsYouItems(opts: { finance?: boolean } = {}): NeedsYouItem[] {
+export function useNeedsYouItems(opts: { finance?: boolean; query?: string } = {}): NeedsYouItem[] {
   const state = useSim();
   const dispatch = useSimDispatch();
   const { hidden } = useAmountVisibility();
-  const raw = opts.finance ? financeNeedsYou(state) : todayNeedsYouList(state);
+  const q = opts.query?.trim() ?? '';
+  let raw = opts.finance ? financeNeedsYou(state) : todayNeedsYouList(state);
+  // S3: يُفلتر بالبحث المعتمد — نص العنصر عنوانه وسببه (كما في سجلّ
+  // البحث)، والفارغ يخفي القسم كله (N07).
+  if (q) raw = raw.filter((n) => `${needsTitle(n)} ${n.reason}`.includes(q));
   return raw.map((item, index): NeedsYouItem => {
     const icon: ReactNode =
       item.kind === 'overdueReceivable' || item.kind === 'deliveredUnpaid' ? (
