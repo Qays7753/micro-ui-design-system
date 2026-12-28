@@ -185,7 +185,7 @@ function BalanceRowGarden() {
       {/* الاسم الطويل يمشي (R01) — والوفاء الجزئي في الوصف. */}
       <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل ووفاء جزئي (R01)</span>
         <Surface>
-          <BalanceRow label="أبو محمد (محل النور للهدايا والتغليف والمناسبات)" caption="دُفع 150 من 337.500 د" amount="187.500" direction="in" trailing="منذ 7 أيام" />
+          <BalanceRow label="أبو محمد (محل النور للهدايا والتغليف والمناسبات)" caption={<>دُفع <Money value={150} unit="none" size="inherit" /> من <Money value="337.500" size="inherit" /></>} amount="187.500" direction="in" trailing="منذ 7 أيام" />
         </Surface>
       </div>
       {/* المبالغ الكبيرة: سبع خانات والفلس صغير (R06/R13). */}
