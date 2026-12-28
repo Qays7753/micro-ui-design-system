@@ -167,7 +167,7 @@ describe('SearchFilters (MICRO-R7)', () => {
     await waitFor(() => expect(screen.getByRole('dialog')).not.toBeNull());
     // ق4: «امسح الكل» تمسح داخل الصفحة فقط — المطبَّق لا يُمسّ.
     fireEvent.click(screen.getByRole('button', { name: 'امسح الكل' }));
-    expect(screen.queryByRole('button', { name: 'غداً' }).getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('button', { name: 'غداً' }).getAttribute('aria-pressed')).toBe('false');
     expect(screen.getByTestId('applied').textContent).toBe('');
     // نعيد اختياراً في المسودة ثم ق3: الزر الثابت يطبّق ويغلق.
     const today = screen.getByRole('button', { name: 'اليوم' });

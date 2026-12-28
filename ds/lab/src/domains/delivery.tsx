@@ -22,6 +22,8 @@ import {
   NotificationsButton,
   ProjectSwitcher, Section, StatusTrack,
   HeroSurface, QuickActions,
+  FilterBar, FilterGroup, FilterRow, Sheet,
+  Toggle, TextField, ActionBar,
   DriverIcon, NavDeliveryIcon, DebtIcon, FavoriteIcon,
   ar, t,
 } from '@micro/ds';
@@ -697,10 +699,231 @@ function DeliveryCompose() {
   );
 }
 
+/* MICRO-R7/3-10-search — «حدّد بحثك» (النقطة 10): الشريط فوق النتائج
+   وصفحة الخيارات. قطع المكتبة الثلاث (FilterBar وFilterGroup وFilterRow)
+   تركّبها الشاشة مع الباقي الموجود: الرقائق FilterChips تلفّ أسطراً داخل
+   البطاقة (لا تتمرر)، والمفاتيح Toggle بلا عنوان، وحقول السعر زوجاً
+   (mds-filter-pair)، والزر الثابت ActionBar. قواعد القسم 4 كلها مثبتة
+   باختبار في SearchFilters.test.tsx؛ هذا المسرح يعرضها حية: السريع يعمل
+   فوراً والعدد معه، والصفحة لا تُطبق إلا بزره الثابت (الرجوع بلا تغيير)،
+   وسطر «لا نتيجة» وسببُه في الشريط وزر إزالته. */
+function SearchFiltersGarden() {
+  const [fired, setFired] = useState<string[]>([]);
+  const fire = (n: string) => setFired((f) => [...f, n]);
+  /* ق1/ق6: الاختيار السريع ينعكس فوراً، والمضيف يعيد ترتيب الصف —
+     المختار أولاً. ق5: كل قسم فيه اختيار يُحسب واحداً. */
+  const QUICK = [
+    { id: 'amman', label: 'من عمّان', section: 0 },
+    { id: 'zarqa', label: 'إلى الزرقاء', section: 0 },
+    { id: 'works', label: 'يعمل اليوم', section: 1 },
+    { id: 'pickup', label: 'بكب', section: 2 },
+    { id: 'r45', label: '4.5 وأعلى', section: 3 },
+  ];
+  const [filters, setFilters] = useState<string[]>([]);
+  const toggleFilter = (id: string) =>
+    setFilters((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+  const count = new Set(QUICK.filter((q) => filters.includes(q.id)).map((q) => q.section)).size;
+  const quickRow = QUICK.map((q) => ({
+    id: q.id,
+    label: q.label,
+    selected: filters.includes(q.id),
+    onPress: () => toggleFilter(q.id),
+  })).sort((a, b) => Number(b.selected) - Number(a.selected));
+  /* ق2/ق3: الصفحة الكاملة — المسودة داخلها وحدها؛ الرجوع يخرج بلا
+     تغيير، والزر الثابت يطبق ويغلق. */
+  const [pageOpen, setPageOpen] = useState(false);
+  const [draft, setDraft] = useState<string[]>([]);
+  const openPage = () => {
+    setDraft(filters);
+    setPageOpen(true);
+  };
+  /* ق8: «لا نتيجة» — إزالة السبب وحده تعيد أكثر النتائج. */
+  const [cause, setCause] = useState(true);
+  /* عناصر الصفحة: المفتاحان وحقلتا السعر ومسودة الرقائق. */
+  const [fixedRoute, setFixedRoute] = useState(false);
+  const [savedOnlyPage, setSavedOnlyPage] = useState(false);
+  const [priceFrom, setPriceFrom] = useState('');
+  const [priceTo, setPriceTo] = useState('10');
+  const [rowWhere, setRowWhere] = useState(false);
+  const [dayChips, setDayChips] = useState<string[]>([]);
+  const [carChips, setCarChips] = useState<string[]>([]);
+  return (
+    <div>
+      <div className="lab-note">{t('lab.searchFiltersHint')}</div>
+      {/* L01: بلا اختيار — الزر الغامق وبجانبه الإشارة، والسريع يعمل فوراً. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stNone')}</span>
+        <FilterBar
+          label={t('searchFilters.open')}
+          count={count}
+          onOpen={openPage}
+          quick={quickRow}
+          quickLabel={t('searchFilters.quick')}
+          saved={{ label: t('searchFilters.savedOnly'), selected: false, onPress: () => fire(t('searchFilters.savedOnly')) }}
+        />
+      </div>
+      {/* L02: ثلاثة اختيارات — العدد على الزر، والمختار أولاً في الصف. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stThree')}</span>
+        <FilterBar
+          label={t('searchFilters.open')}
+          count={3}
+          onOpen={() => fire(t('searchFilters.open'))}
+          quick={[
+            { id: 'amman', label: 'من عمّان', selected: true, onPress: () => {} },
+            { id: 'saturday', label: 'يوم السبت', selected: true, onPress: () => {} },
+            { id: 'r45', label: '4.5 وأعلى', selected: true, onPress: () => {} },
+            { id: 'zarqa', label: 'إلى الزرقاء', selected: false, onPress: () => {} },
+            { id: 'works', label: 'يعمل اليوم', selected: false, onPress: () => {} },
+            { id: 'pickup', label: 'بكب', selected: false, onPress: () => {} },
+          ]}
+          quickLabel={t('searchFilters.quick')}
+        />
+      </div>
+      {/* L06: الزائر — بلا زر الإشارة. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stGuest')}</span>
+        <FilterBar
+          label={t('searchFilters.open')}
+          count={0}
+          onOpen={() => fire(t('searchFilters.open'))}
+          quick={[
+            { id: 'inamman', label: 'في عمّان', selected: false, onPress: () => {} },
+            { id: 'cheap', label: 'أقل من 10 د', selected: false, onPress: () => {} },
+            { id: 'week', label: 'آخر أسبوع', selected: false, onPress: () => {} },
+          ]}
+          quickLabel={t('searchFilters.quick')}
+        />
+      </div>
+      {/* داخل الصفحة (P01/P02): البطاقات — صفوف القيم والرقائق اللافّة. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stChosen')}</span>
+        <FilterGroup title={t('searchFilters.route')}>
+          <FilterRow
+            label={t('searchFilters.fromWhere')}
+            value={rowWhere ? 'عمّان' : t('searchFilters.anywhere')}
+            chosen={rowWhere}
+            onPress={() => setRowWhere((v) => !v)}
+          />
+          <FilterRow
+            label={t('searchFilters.toWhere')}
+            value={t('searchFilters.anywhere')}
+            chosen={false}
+            onPress={() => fire(t('searchFilters.toWhere'))}
+          />
+        </FilterGroup>
+        <FilterGroup title={t('filter.todayWord')}>
+          <FilterChips
+            label={t('filter.day')}
+            leading={DAYS.map((d) => ({ value: d.value, label: d.label }))}
+            value={dayChips}
+            onChange={setDayChips}
+          />
+        </FilterGroup>
+        <FilterGroup title={t('filter.car')}>
+          <FilterChips
+            label={t('filter.car')}
+            leading={CARS.map((c) => ({ value: c.value, label: c.label }))}
+            value={carChips}
+            onChange={setCarChips}
+          />
+        </FilterGroup>
+      </div>
+      {/* مجموعة المفاتيح بلا عنوان (P01)، وزوج السعر (P05). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.default')}</span>
+        <FilterGroup>
+          <Toggle label="له خط ثابت على الطريق" selected={fixedRoute} onChange={setFixedRoute} />
+          <Toggle label="المحفوظون فقط" selected={savedOnlyPage} onChange={setSavedOnlyPage} />
+        </FilterGroup>
+        <FilterGroup title="السعر بالدينار">
+          <div className="mds-filter-pair">
+            <TextField label={t('filter.from')} value={priceFrom} onChange={setPriceFrom} />
+            <TextField label={t('filter.to')} value={priceTo} onChange={setPriceTo} />
+          </div>
+        </FilterGroup>
+      </div>
+      {/* P03: «لا نتيجة» داخل الصفحة — السبب في الشريط وزره يزيله. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stNoResult')}</span>
+        {cause ? (
+          <ActionBar
+            label={t('searchFilters.removeCause')}
+            emphasis="secondary"
+            leadingContent={<p className="mds-filter-none">{t('searchFilters.noResult')}</p>}
+            onPress={() => setCause(false)}
+          />
+        ) : (
+          <ActionBar label={t('searchFilters.showDrivers')} onPress={() => setCause(true)} />
+        )}
+      </div>
+      {/* ق2/ق3: الصفحة الكاملة نفسها — الرجوع يخرج بلا تغيير، والزر
+          الثابت يطبق ويغلق (P01/P02). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.pageDemo')}</span>
+        <span className="lab-caption mds-type-caption">
+          {pageOpen ? 'مفتوحة' : 'مغلقة'} — المطبَّق: {filters.length ? QUICK.filter((q) => filters.includes(q.id)).map((q) => q.label).join('، ') : 'لا شيء'}
+        </span>
+      </div>
+      {pageOpen ? (
+        <Sheet size="full" label={t('searchFilters.open')} onDismiss={() => setPageOpen(false)}>
+          <FilterGroup title={t('searchFilters.route')}>
+            <FilterRow
+              label={t('searchFilters.fromWhere')}
+              value={draft.includes('amman') ? 'عمّان' : t('searchFilters.anywhere')}
+              chosen={draft.includes('amman')}
+              onPress={() => setDraft((d) => (d.includes('amman') ? d.filter((x) => x !== 'amman') : [...d, 'amman']))}
+            />
+            <FilterRow
+              label={t('searchFilters.toWhere')}
+              value={t('searchFilters.anywhere')}
+              chosen={false}
+              onPress={() => fire(t('searchFilters.toWhere'))}
+            />
+          </FilterGroup>
+          <FilterGroup title={t('filter.todayWord')}>
+            <FilterChips
+              label={t('filter.day')}
+              leading={DAYS.map((d) => ({ value: d.value, label: d.label }))}
+              value={draft}
+              onChange={setDraft}
+            />
+          </FilterGroup>
+          <FilterGroup title={t('filter.car')}>
+            <FilterChips
+              label={t('filter.car')}
+              leading={CARS.map((c) => ({ value: c.value, label: c.label }))}
+              value={draft}
+              onChange={setDraft}
+            />
+          </FilterGroup>
+          <FilterGroup title="التقييم">
+            <FilterChips
+              label="التقييم"
+              leading={[
+                { value: 'r45', label: '4.5 وأعلى' },
+                { value: 'r40', label: '4 وأعلى' },
+              ]}
+              value={draft}
+              onChange={setDraft}
+            />
+          </FilterGroup>
+          {/* ق4: «امسح الكل» تمسح داخل الصفحة فقط (موضعها عند المضيف —
+              رأس الصفحة الكاملة ينتظر خيار headerActions في نمط 12). */}
+          <Button variant="text" onPress={() => setDraft([])}>{t('searchFilters.clearAll')}</Button>
+          {/* ق3: الزر الثابت يطبق ويغلق. */}
+          <ActionBar
+            label={t('searchFilters.showDrivers')}
+            onPress={() => {
+              setFilters(draft);
+              setPageOpen(false);
+            }}
+          />
+        </Sheet>
+      ) : null}
+      {fired.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fired.join(' ، ')}</span></div> : null}
+    </div>
+  );
+}
+
 export const deliverySections: DomainSection[] = [
   { id: 'status-track', name: t('lab.h.statusTrack'), content: <StatusTrackGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
   { id: 'next-action-card', name: ar['nextAction.a10Title'].text, content: <NextActionCardGarden /> },
+  { id: 'search-filters', name: t('title.searchFilters'), content: <SearchFiltersGarden /> },
   { id: 'driver-card', name: ar['driver.a9Title'].text, content: <DriverCardGarden /> },
   { id: 'route-line', name: ar['route.a8Title'].text, content: <RouteLineGarden /> },
   { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },
