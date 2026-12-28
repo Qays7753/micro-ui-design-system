@@ -267,8 +267,8 @@
   --mds-type-money-fils-small-weight: 500;
   --mds-type-money-fils-small-opacity: 0.9;
   --mds-type-welcome-title-font: var(--mds-font-display);
-  --mds-type-welcome-title-size: 2rem;
-  --mds-type-welcome-title-line: 2.625rem;
+  --mds-type-welcome-title-size: 1.6875rem;
+  --mds-type-welcome-title-line: 2.375rem;
   --mds-type-welcome-title-weight: 600;
   --mds-type-notification-line-font: var(--mds-font-text);
   --mds-type-notification-line-size: 0.9375rem;
@@ -440,6 +440,7 @@
   --mds-radius-notification-card: 20px;
   --mds-radius-chart-detail: 9px;
   --mds-radius-chart-swatch: 3px;
+  --mds-radius-money-quad-inner: 8px;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -518,6 +519,7 @@
   --mds-size-icon-20: 20px;
   --mds-size-icon-22: 22px;
   --mds-size-icon-24: 24px;
+  --mds-size-icon-28: 28px;
   --mds-size-entity-32: 32px;
   --mds-size-entity-44: 44px;
   --mds-size-entity-64: 64px;
@@ -609,7 +611,7 @@
   --mds-size-category-tile: 96px;
   --mds-size-category-icon: 32px;
   --mds-size-listing-card-text-min: 6em;
-  --mds-size-listing-mini-width: 120px;
+  --mds-size-listing-mini-width: 142px;
   --mds-size-listing-recent-image: 104px;
   --mds-size-empty-state-content-max: 280px;
   --mds-size-splash-lockup: 240px;
@@ -689,6 +691,22 @@
   --mds-size-size-photo-crop-icon-small: 18px;
   --mds-size-size-start-art-project-h: 262px;
   --mds-size-movement-detail-row: 44px;
+  --mds-size-money-quad-cell: 104px;
+  --mds-size-money-quad-cell-gap: 6px;
+  --mds-size-money-quad-center: max(82px, 25cqi);
+  --mds-size-money-quad-number: 7.2cqi;
+  --mds-size-money-quad-number-6: 6cqi;
+  --mds-size-money-quad-number-9: 4.2cqi;
+  --mds-size-money-quad-center-number: 6.9cqi;
+  --mds-size-money-quad-center-number-6: 5.8cqi;
+  --mds-size-money-quad-center-number-9: 4.5cqi;
+  --mds-size-money-quad-fils: max(10px, 52%);
+  --mds-size-period-step: 48px;
+  --mds-size-period-now-min: 64px;
+  --mds-size-tile-action: 112px;
+  --mds-size-start-art-welcome-min: 200px;
+  --mds-size-start-logo-board: 144px;
+  --mds-size-start-logo-splash: 210px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -959,6 +977,37 @@
   --mds-motion-brand-logo-tip-stay-ms: 6000ms;
   --mds-motion-brand-logo-tip-shift-px: 6px;
   --mds-motion-brand-logo-tip-ease: cubic-bezier(.3333, 1, .6667, 1);
+  --mds-motion-brand-logo-first-symbol-max: 116;
+  --mds-motion-brand-logo-first-symbol-ratio: 0.3;
+  --mds-motion-brand-logo-first-symbol-small: 46;
+  --mds-motion-brand-logo-first-gap: 16;
+  --mds-motion-brand-logo-first-fit-ratio: 4.2;
+  --mds-motion-brand-logo-first-center: 0.46;
+  --mds-motion-brand-logo-first-seed-rate: 1.62;
+  --mds-motion-brand-logo-first-resize-lead-ms: 60ms;
+  --mds-motion-brand-logo-first-resize-ms: 300ms;
+  --mds-motion-brand-logo-first-english-at-ms: 820ms;
+  --mds-motion-brand-logo-first-arabic-at-ms: 1580ms;
+  --mds-motion-brand-logo-first-name-in-ms: 300ms;
+  --mds-motion-brand-logo-first-name-hold-ms: 460ms;
+  --mds-motion-brand-logo-first-name-out-ms: 240ms;
+  --mds-motion-brand-logo-first-name-slide: 0.75;
+  --mds-motion-brand-logo-first-open: 32;
+  --mds-motion-brand-logo-first-open-more: 13;
+  --mds-motion-brand-logo-first-open-less: 9;
+  --mds-motion-brand-logo-first-pulse-at-ms: 2340ms;
+  --mds-motion-brand-logo-first-pulse-lead-ms: 200ms;
+  --mds-motion-brand-logo-first-pulse-step-ms: 230ms;
+  --mds-motion-brand-logo-first-pulse-ms: 230ms;
+  --mds-motion-brand-logo-first-pulse-scale: 0.13;
+  --mds-motion-brand-logo-first-pulse-spread: 10;
+  --mds-motion-brand-logo-first-pulse-out: 9;
+  --mds-motion-brand-logo-first-fly-at-ms: 2960ms;
+  --mds-motion-brand-logo-first-fly-ms: 400ms;
+  --mds-motion-brand-logo-first-fly-lift: 0.86;
+  --mds-motion-brand-logo-first-page-lead-ms: 60ms;
+  --mds-motion-brand-logo-first-word-ms: 340ms;
+  --mds-motion-brand-logo-first-reduced-ms: 160ms;
   --mds-motion-tier-slow-frame: 34ms;
   --mds-motion-tier-slow-max: 3;
   --mds-motion-tier-min-frames: 15;
