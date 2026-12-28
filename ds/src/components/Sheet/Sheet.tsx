@@ -586,6 +586,7 @@ export function Sheet({
   const classes = [
     'mds-sheet',
     variant === 'form' ? 'mds-sheet--form' : '',
+    variant === 'choice' ? 'mds-sheet--choice' : '',
     variant === 'full' ? 'mds-sheet--full' : '',
     full ? 'mds-sheet--size-full' : '',
     level === 2 ? 'mds-sheet--stacked' : '',
@@ -678,18 +679,17 @@ export function Sheet({
         style={dragY ? { transform: `translateY(${dragY}px)` } : undefined}
       >
         {full ? (
-          /* §3.5: the context-bar header — «رجوع» FIRST (a text button
-             with the back icon; «رجوع» = close), then the truncated
-             label-strong title. No handle, no drag zone, no corner
-             close (ق3: the header's first button is «رجوع»). */
+          /* §3.5 + MICRO-R7 12 §2: the writing screen's context-bar header —
+             ✕ FIRST (the close IconButton named «أغلق» — the writing
+             screen closes by ✕ only), then the 18px title. No handle, no
+             drag zone, no corner close. */
           <header className={barScrolled ? 'mds-sheet-contextbar mds-sheet-contextbar--scrolled' : 'mds-sheet-contextbar'}>
-            <Button variant="text" className="mds-sheet-back" onPress={requestDismiss}>
-              <BackIcon />
-              {t('a.back')}
-            </Button>
+            <IconButton label={t('sheet.close')} onPress={requestDismiss}>
+              <CloseIcon />
+            </IconButton>
             <h2
               ref={titleRef}
-              className="mds-sheet-title-full mds-type-label-strong"
+              className="mds-sheet-title-full mds-type-title-card"
             >
               {label}
             </h2>
