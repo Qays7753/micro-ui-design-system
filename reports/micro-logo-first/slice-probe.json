@@ -1,0 +1,110 @@
+{
+  "pass": true,
+  "violations": [],
+  "detail": {
+    "chromium/360/100%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "chromium/360/200%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 977,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "chromium/320/100%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    },
+    "chromium/320/200%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 974,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    },
+    "webkit/360/100%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "webkit/360/200%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 818,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "webkit/320/100%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    },
+    "webkit/320/200%": {
+      "elements": 36,
+      "pressed": 36,
+      "changed": 36,
+      "pageSW": 818,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    }
+  }
+}
