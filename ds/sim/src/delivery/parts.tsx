@@ -9,8 +9,9 @@
  * (PLAN-DELIVERY §4 البند 4)، والمبالغ كلها عبر Money، والأرقام غربية
  * 0–9 حصرًا (الموجز §8، ر-24).
  */
-import { ActivityLog, Button, ContactBar, FavoriteIcon, FilterChips, IsolatedText, KeyValueList, Money, NextActionCard, OrderRow, RatingStars, RouteLine, StatusBadge, Well,  } from '@micro/ds';
+import { ActivityLog, Button, ContactBar, ChevronDownIcon, FavoriteIcon, FilterBar, FilterChips, FilterGroup, FilterRow, IsolatedText, KeyValueList, Money, NextActionCard, ObjectRow, OrderRow, RatingStars, RouteLine, SelectedIcon, Sheet, StatusBadge, Toggle, Well } from '@micro/ds';
 import type { ActivityItem } from '@micro/ds';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ARRIVAL_SLOTS, bookingNumber, bookingStateLabel, clockOf, dateTimeDisplay, dayDisplay, driverNumber, moneyD, nextActionCard, resolveTimes, SIM_NOW, isPast,  } from '../data/bookings';
 import { PROJECTS, SIM_TODAY } from '../data';
@@ -19,7 +20,8 @@ import type { RouteStop } from '@micro/ds';
 import type { DeliveryFilters, NeedsDecision } from './types';
 import { FINISHED_STATES, GOVERNORATES, UPCOMING_STATES, VEHICLE_TYPES, WEEK_DAYS } from './types';
 import { dateDisplay, time12, weekdayAr } from '../format';
-import { dinarText, moneyText } from '../screens/parts';
+import { arabicCount } from '../lib/arabicCount';
+import { dinarText, dinarWholeText, moneyText } from '../screens/parts';
 import { SuggestionSection } from '../screens/owner/SuggestSheet';
 import { useSim } from '../state/store';
 
@@ -193,8 +195,12 @@ export function needsDecisionKind(b: Booking): NeedsDecision['action'] | 'rating
   return null;
 }
 
-/** صفوف «بانتظار قرارك» (O-09 القسم 4) — الأقدم أولًا. */
-export function needsDecisionRows(bookings: readonly Booking[], drivers: readonly BookingDriver[]): NeedsDecision[] {
+/** صفوف «بانتظار قرارك» (O-09 القسم 4) — الأقدم أولًا. كلمات MICRO-R7
+ *  (14-delivery TEXTS): «استلمت 6 د من عمر الزعبي؟» سؤالاً والمبلغ
+ *  بالشكل الصحيح (الفلس إن لم يكن صفراً)، و«سلّم …» زرها «تمام»، و«قيّم
+ *  …» سطرها «حتى 28/11». hidden يبدّل جملة الاستلام إلى «استلمت
+ *  المبلغ من …؟» بلا رقم. */
+export function needsDecisionRows(bookings: readonly Booking[], drivers: readonly BookingDriver[], hidden = false): NeedsDecision[] {
   const out: NeedsDecision[] = [];
   const sorted = [...bookings].sort((a, b) => a.events.requestedAt.localeCompare(b.events.requestedAt));
   for (const b of sorted) {
@@ -209,39 +215,37 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
         push(
           'ص2',
           `يطلب ${name} ${dinarText(moneyD(b.offeredPrice ?? 0))}`,
-          b.expectedPrice != null ? `بدل ${dinarText(moneyD(b.expectedPrice))}` : null,
+          b.expectedPrice != null ? `بدل ${dinarText(moneyD(b.expectedPrice ?? 0))}` : null,
           'approve',
         );
         break;
       case 'allFine': {
         const to = b.to?.contact?.name;
-        push('ص11', to ? `سلّم ${name} الغرض إلى ${to}` : `سلّم ${name} الغرض`, null, 'allFine');
+        // V01: «سلّم يوسف الخطيب الغرض إلى رنا» والسطر «اليوم 2:10 م»
+        // (وقت التسليم المسجل — سطر يوم_الوقت المشترك).
+        const when = b.events.deliveredAt ? `${agendaDayLabel(b.events.deliveredAt.split('T')[0]!)} ${clockOf(b.events.deliveredAt)}` : null;
+        push('ص11', to ? `سلّم ${name} الغرض إلى ${to}` : `سلّم ${name} الغرض`, when, 'allFine');
         break;
       }
       case 'received':
-        // ج3/قرار 25: moneyD رقَمٌ بلا وحدة (compact بلا حذف أصفار) —
-        // الوحدة «د» عند من يستدعيها، فلا تتكرر.
-        push('استلام', `سجّل ${name} أنه سلّمك ${dinarText(moneyD(b.cod?.amount ?? 0))}`, null, 'received');
+        // ج3 + TEXTS: «استلمت 6 د من عمر الزعبي؟» — سؤال، والمبلغ
+        // بالشكل الصحيح (whole: «6 د»، و«6.500 د» إن كانت له فلوس).
+        push(
+          'استلام',
+          hidden ? `استلمت المبلغ من ${name}؟` : `استلمت ${dinarWholeText(b.cod?.amount ?? 0)} من ${name}؟`,
+          hidden ? 'سجّل أنه سلّمك إياه' : 'سجّل أنه سلّمك إياها',
+          'received',
+        );
         break;
       case 'rating': {
         const closeAt = shiftIsoLike(b.events.ratingOpenedAt!, 48);
-        // عيب جولة التصليح 8: سطران «قيّم {السائق}» لسائق واحد تُميَّزان
-        // برقم الحجز و«قبل {الوقت}» (نافذة التقييم) — لا صورتان متطابقتان.
-        // البند 104/الفحص 9 (سابقة O-10 في 26da2cbb): الوحدة الملحومة
-        // «20770⍽·⍽قبل» 116px على f200 لا تتسع عمود caption المقيس 108px
-        // فيكسرها overflow-wrap:anywhere عند الnbsp — فالكلمة «قبل» تحمل
-        // العلاقة وحدها بلا فاصل، وأقصى وحدة تبقى «الحجز» (~90px).
-        push(
-          'ص13',
-          `قيّم ${name}`,
-          `الحجز ${bookingNumber(b.id)} قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`,
-          null,
-        );
+        // TEXTS: السطر «حتى 28/11» — نافذة التقييم رقماً بلا سنة.
+        push('ص13', `قيّم ${name}`, `حتى ${dayDisplay(closeAt).split('/').slice(0, 2).join('/')}`, null);
         break;
       }
       case 'show':
         if (b.state === 'confirmed' && t.pickup && isPast(shiftIsoLike(t.pickup, 1)) && !isPast(t.arrivalStart)) {
-          push('ص5', `مضى وقت الجلب، ولم يسجّل ${name} الاستلام`, null, 'show');
+          push('ص5', `لم يستلم ${name} الغرض`, 'مضى وقته بساعة', 'show');
         } else {
           push('ص9', 'انتهى وقت الوصول، ولم يسجّل السائق التسليم', null, 'show');
         }
@@ -687,6 +691,9 @@ export function DirectoryFilters({
     label: v.kind,
     caption: v.carries,
   }));
+  /* vehicle صارت قائمة (10-search §5) — الخلية الواحدة تعرض أولها
+     وتعيّنها وحدها (الزائر لم يهاجر بعد للقائمة المتعددة). */
+  const vehicleCell = filters.vehicle[0];
   const cells = [
     {
       value: filters.from ? `from:${filters.from}` : 'from',
@@ -707,12 +714,12 @@ export function DirectoryFilters({
       menu: { clearLabel: 'أي يوم', options: dayMenuOptions, size: 'standard' as const },
     },
     {
-      value: filters.vehicle ? `car:${filters.vehicle}` : 'car',
+      value: vehicleCell ? `car:${vehicleCell}` : 'car',
       label: 'السيارة',
-      selectedLabel: filters.vehicle || undefined,
+      selectedLabel: vehicleCell || undefined,
       /* MICRO-CARS-1.0: الاسم القصير في الخلية (76 على 360) — قارئ
          الشاشة يسمع الكامل (selectedLabel فوق). */
-      shortLabel: VEHICLE_TYPES.find((v) => v.kind === filters.vehicle)?.short,
+      shortLabel: VEHICLE_TYPES.find((v) => v.kind === vehicleCell)?.short,
       menu: { clearLabel: 'أي سيارة', options: carMenuOptions, size: 'wide' as const },
     },
   ];
@@ -720,19 +727,19 @@ export function DirectoryFilters({
     filters.from ? `from:${filters.from}` : null,
     filters.to ? `to:${filters.to}` : null,
     filters.day ? `day:${filters.day}` : null,
-    filters.vehicle ? `car:${filters.vehicle}` : null,
+    vehicleCell ? `car:${vehicleCell}` : null,
   ].filter((x): x is string => x !== null);
   const onCellsChange = (next: string[]) => {
-    const patch: Partial<DeliveryFilters> = { from: '', to: '', day: '', vehicle: '' };
+    const patch: Partial<DeliveryFilters> = { from: '', to: '', day: '', vehicle: [] };
     for (const item of next) {
       if (item.startsWith('from:')) patch.from = item.slice('from:'.length);
       else if (item.startsWith('to:')) patch.to = item.slice('to:'.length);
       else if (item.startsWith('day:')) patch.day = item.slice('day:'.length);
-      else if (item.startsWith('car:')) patch.vehicle = item.slice('car:'.length);
+      else if (item.startsWith('car:')) patch.vehicle = [item.slice('car:'.length)];
     }
     onPatch(patch);
   };
-  const hasFilter = Boolean(filters.from || filters.to || filters.day || filters.vehicle || filters.favoritesOnly);
+  const hasFilter = Boolean(filters.from || filters.to || filters.day || filters.vehicle.length || filters.favoritesOnly);
   return (
     <>
       <div className="sim-delivery-cells">
@@ -796,6 +803,104 @@ export function codNetOf(b: Booking): number | null {
   return net;
 }
 
+/* ── MICRO-R7 (14-delivery §5): مبالغك عند السائقين ────────────────────
+ * المجموع = ما تحسبه BalancesScreen للسائقين الذين لك عندهم (لا يُطرح
+ * منه ما عليك لسائق آخر)، وعددهم عدد السائقين لا الحجوزات، و«متأخر»
+ * مجموع الحجوزات التي مر على تسليم الغرض فيها أكثر من 24 ساعة ولم
+ * تستلم فلوسها (قرار المالك 27/12: من سجّل أنه سلّمك — مثل عمر 9 — لا
+ * يُحسب متأخراً). الترتيب: المتأخر أولاً والأقدم قبله، ثم من سجّل أنه
+ * سلّمك، ثم الباقي. وهذه الفلوس لا تدخل في أي رقم في المالية — الدخل
+ * والمصروف من حركات التطبيق وحدها. */
+
+export interface DriverBalance {
+  driverId: string;
+  /** حجوزاته التي فيها مبلغ عند السائق. */
+  list: readonly Booking[];
+  /** مجموع الصوافي (سالب = عليك له). */
+  net: number;
+  /** مجموع المتأخر منها (فقط ما لم يُسجل تسليمه إليك). */
+  lateNet: number;
+  /** أقدم تسليم متأخر — لترتيب «الأقدم قبله» وعمر «متأخر 3 أيام». */
+  oldestLateAt: string | null;
+  /** سجّل السائق أنه سلّمك (لا يُحسب متأخراً). */
+  handed: boolean;
+  /** أحدث تسليم غرض عنده — سطر «منذ اليوم 2:10 م». */
+  newestDeliveredAt: string | null;
+}
+
+/** متأخر: مر على التسليم أكثر من 24 ساعة ولم تستلم فلوسه ولم يسجل
+ *  السائق تسليمه إليك. */
+export function isLateAtDriver(b: Booking, now: string = SIM_NOW): boolean {
+  if (!b.events.deliveredAt || !b.cod) return false;
+  if (b.cod.driverHandedToOwner || b.cod.ownerConfirmedHandover) return false;
+  return isPast(shiftIsoLike(b.events.deliveredAt, 24), now);
+}
+
+/** أيام التأخير منذ تسليم الغرض (الرقم في «متأخر 3 أيام»). */
+export function lateDaysSince(deliveredAt: string, now: string = SIM_NOW): number {
+  const a = new Date(`${deliveredAt}:00`).getTime();
+  const b = new Date(`${now}:00`).getTime();
+  return Math.max(1, Math.floor((b - a) / (24 * 60 * 60 * 1000)));
+}
+
+/** رصيد كل سائق فيه مبلغ لك عنده — بترتيب القسم 5 (المتأخر أولاً
+ *  والأقدم قبله، ثم من سجّل أنه سلّمك، ثم الباقي بالأكبر مبلغاً). */
+export function driversBalances(bookings: readonly Booking[]): DriverBalance[] {
+  const byDriver = new Map<string, Booking[]>();
+  for (const b of bookings) {
+    if (codNetOf(b) === null) continue;
+    const list = byDriver.get(b.driverId) ?? [];
+    list.push(b);
+    byDriver.set(b.driverId, list);
+  }
+  const rows: DriverBalance[] = [...byDriver.entries()].map(([driverId, list]) => {
+    let lateNet = 0;
+    let oldestLateAt: string | null = null;
+    let newestDeliveredAt: string | null = null;
+    for (const b of list) {
+      const at = b.events.deliveredAt;
+      if (at && (!newestDeliveredAt || at > newestDeliveredAt)) newestDeliveredAt = at;
+      if (isLateAtDriver(b)) {
+        lateNet += codNetOf(b) ?? 0;
+        if (!oldestLateAt || at! < oldestLateAt) oldestLateAt = at!;
+      }
+    }
+    return {
+      driverId,
+      list,
+      net: list.reduce((s, b) => s + (codNetOf(b) ?? 0), 0),
+      lateNet,
+      oldestLateAt,
+      handed: list.some((b) => b.cod?.driverHandedToOwner && !b.cod.ownerConfirmedHandover),
+      newestDeliveredAt,
+    };
+  });
+  return rows.sort((a, b) => {
+    /* المتأخر أولاً، والأقدم قبله. */
+    const aLate = a.lateNet > 0;
+    const bLate = b.lateNet > 0;
+    if (aLate !== bLate) return aLate ? -1 : 1;
+    if (aLate && bLate) return (a.oldestLateAt ?? '').localeCompare(b.oldestLateAt ?? '');
+    /* ثم من سجّل أنه سلّمك. */
+    if (a.handed !== b.handed) return a.handed ? -1 : 1;
+    /* ثم الباقي. */
+    return b.net - a.net;
+  });
+}
+
+/** سطر السبب في صف السائق (TEXTS): «متأخر 3 أيام»، «قال إنه سلّمك»،
+ *  «منذ اليوم 2:10 م» — صيغ العمر من جدول العمر المشترك. */
+export function balanceRowCaption(r: DriverBalance): string | null {
+  if (r.lateNet > 0 && r.oldestLateAt) {
+    return `متأخر ${arabicCount(lateDaysSince(r.oldestLateAt), { one: 'يوم', two: 'يومان', few: 'أيام', many: 'يوم' })}`;
+  }
+  if (r.handed) return 'قال إنه سلّمك';
+  if (r.newestDeliveredAt) {
+    return `منذ ${agendaDayLabel(r.newestDeliveredAt.split('T')[0]!)} ${clockOf(r.newestDeliveredAt)}`;
+  }
+  return null;
+}
+
 /** هل ينتظر تحديثًا من السائق (شارة «عملي» — D-08/D-09)? */
 export function needsDriverUpdate(b: Booking, now: string = SIM_NOW): boolean {
   const t = resolveTimes(b);
@@ -838,4 +943,266 @@ export function ContactBarOf({
 /** RatingStars عرضًا (سمعة السائق في الصفوف وD-11). */
 export function RatingDisplay({ value }: { value: number }) {
   return <RatingStars mode="display" value={value} />;
+}
+
+/* ── MICRO-R7 (10-search): «حدّد بحثك» — الشريط وصفحة الخيارات ──────── */
+
+/** عدّاد زر «حدّد بحثك» (§4-5): كل قسم فيه اختيار يُحسب واحداً ولو
+ *  فيه اختياران (الطريق: من أو إلى قسم واحد)، وكل مفتاح واحد —
+ *  والبحث المكتوب لا يُحسب (ليس هنا بحث مكتوب أصلاً). */
+export function deliveryFilterCount(f: DeliveryFilters): number {
+  let n = 0;
+  if (f.from || f.to) n += 1;
+  if (f.day) n += 1;
+  if (f.vehicle.length) n += 1;
+  if (f.rating !== null) n += 1;
+  if (f.fixedRoute) n += 1;
+  if (f.favoritesOnly) n += 1;
+  return n;
+}
+
+/** الاختيارات السريعة الخمسة (L01) — من عمّان وإلى الزرقاء ويعمل
+ *  اليوم وبكب و4.5 وأعلى: الضغط يختار فوراً وثاني ضغطة يزيل (§4-1)،
+ *  وما لا يعطي أي نتيجة وحده لا يُعرض (§4-9). */
+export interface QuickChip {
+  id: string;
+  label: string;
+  selected: boolean;
+  patch: Partial<DeliveryFilters>;
+}
+
+const BASE_FILTERS: DeliveryFilters = {
+  from: '', to: '', day: '', vehicle: [], favoritesOnly: false,
+  rating: null, fixedRoute: false, sort: 'rating',
+};
+
+function quickChipList(f: DeliveryFilters, matchedOf: (x: DeliveryFilters) => number): QuickChip[] {
+  const today = weekdayAr(SIM_TODAY);
+  const all: QuickChip[] = [
+    { id: 'from', label: 'من عمّان', selected: f.from === 'عمّان', patch: f.from === 'عمّان' ? { from: '' } : { from: 'عمّان' } },
+    { id: 'to', label: 'إلى الزرقاء', selected: f.to === 'الزرقاء', patch: f.to === 'الزرقاء' ? { to: '' } : { to: 'الزرقاء' } },
+    { id: 'day', label: 'يعمل اليوم', selected: f.day === today, patch: f.day === today ? { day: '' } : { day: today } },
+    { id: 'car', label: 'بكب', selected: f.vehicle.includes('بكب'), patch: f.vehicle.includes('بكب') ? { vehicle: [] } : { vehicle: ['بكب'] } },
+    { id: 'rating', label: '4.5 وأعلى', selected: f.rating === 4.5, patch: f.rating === 4.5 ? { rating: null } : { rating: 4.5 } },
+  ];
+  /* §4-9: السريع الذي لا يعطي أي نتيجة وحده لا يُعرض. */
+  return all.filter((q) => q.selected || matchedOf({ ...BASE_FILTERS, ...q.patch }) > 0);
+}
+
+/** الصف السريع (§4-6): المختار أولاً بترتيب الصفحة، وما اختاره في
+ *  الصفحة وليس من السريعة (مثل «يوم السبت») في أوله أيضاً، ثم
+ *  السريعة غير المختارة. */
+function quickRowOf(f: DeliveryFilters, matchedOf: (x: DeliveryFilters) => number): QuickChip[] {
+  const quicks = quickChipList(f, matchedOf);
+  const today = weekdayAr(SIM_TODAY);
+  const extra: QuickChip[] = [];
+  if (f.from && f.from !== 'عمّان') extra.push({ id: 'x-from', label: `من ${f.from}`, selected: true, patch: { from: '' } });
+  if (f.to && f.to !== 'الزرقاء') extra.push({ id: 'x-to', label: `إلى ${f.to}`, selected: true, patch: { to: '' } });
+  if (f.day && f.day !== today) extra.push({ id: 'x-day', label: `يوم ${f.day}`, selected: true, patch: { day: '' } });
+  for (const v of f.vehicle) {
+    if (v !== 'بكب') extra.push({ id: `x-car-${v}`, label: v, selected: true, patch: { vehicle: f.vehicle.filter((x) => x !== v) } });
+  }
+  if (f.rating === 4) extra.push({ id: 'x-rating', label: '4 وأعلى', selected: true, patch: { rating: null } });
+  if (f.fixedRoute) extra.push({ id: 'x-fixed', label: 'له خط ثابت على الطريق', selected: true, patch: { fixedRoute: false } });
+  return [...extra, ...quicks];
+}
+
+/** شريط «حدّد بحثك» وسطر النتيجة (10-search §3 — يَحل محل صف الخلايا
+ *  في دليل المالك): الزر الغامق وعليه العدد، وبجانبه زر الإشارة
+ *  (المحفوظون)، وتحتهما صف الاختيارات السريعة، ثم سطر النتيجة
+ *  بالعدد وزر الترتيب. */
+export function DeliveryFilterBar({
+  filters,
+  onPatch,
+  count,
+  onOpenPage,
+  onSort,
+  matchedOf,
+}: {
+  filters: DeliveryFilters;
+  onPatch: (patch: Partial<DeliveryFilters>) => void;
+  count: number;
+  onOpenPage: () => void;
+  onSort: () => void;
+  matchedOf: (x: DeliveryFilters) => number;
+}) {
+  const quick = quickRowOf(filters, matchedOf);
+  return (
+    <>
+      <FilterBar
+        label="حدّد بحثك"
+        count={deliveryFilterCount(filters)}
+        onOpen={onOpenPage}
+        saved={{ label: 'المحفوظون', selected: filters.favoritesOnly, onPress: () => onPatch({ favoritesOnly: !filters.favoritesOnly }) }}
+        quick={quick.map((q) => ({ id: q.id, label: q.label, selected: q.selected, onPress: () => onPatch(q.patch) }))}
+        quickLabel="بحث سريع"
+      />
+      <div className="mds-result-line" role="status" aria-live="polite">
+        <b className="mds-type-body">{count === 0 ? 'لا نتائج' : driversCountWord(count)}</b>
+        <button type="button" className="mds-result-sort" onClick={onSort}>
+          {filters.sort === 'rating' ? 'الأعلى تقييماً' : 'الأكثر توصيلات'}
+          <ChevronDownIcon size={16} />
+        </button>
+      </div>
+    </>
+  );
+}
+
+/** صفحة الخيارات الكاملة (10-search §2/§3 — Sheet size="full"): الطريق
+ *  (لوحا «من أين؟» و«إلى أين؟» القصيران)، واليوم والسيارة والتقييم
+ *  رقائق، والمفتاحان، والزر الثابت «اعرض N سائقين». لا يتغير شيء خلفها
+ *  حتى الزر (§4-2/§4-3)، و«امسح الكل» تمسح داخل الصفحة وحدها (§4-4). */
+export function DeliveryFiltersPage({
+  base,
+  matchedOf,
+  onApply,
+  onDismiss,
+}: {
+  base: DeliveryFilters;
+  matchedOf: (x: DeliveryFilters) => number;
+  onApply: (next: DeliveryFilters) => void;
+  onDismiss: () => void;
+}) {
+  const [draft, setDraft] = useState<DeliveryFilters>(base);
+  const [choice, setChoice] = useState<null | 'from' | 'to'>(null);
+  const patch = (p: Partial<DeliveryFilters>) => setDraft((d) => ({ ...d, ...p }));
+  const count = matchedOf(draft);
+  const today = weekdayAr(SIM_TODAY);
+
+  /* الأيام: من اليوم نفسه سبعة (P01). */
+  const todayIndex = WEEK_DAYS.indexOf(today);
+  const days = WEEK_DAYS.slice(todayIndex).concat(WEEK_DAYS.slice(0, todayIndex)).slice(0, 7);
+
+  /* سبب اللا نتيجة (§4-8): جرب إزالة كل اختيار وحده — الذي يعيد أكثر
+     نتائج هو السبب؛ وإن لم ينفع أي واحد وحده فالزر «امسح الكل». */
+  const activeCauses: Array<{ label: string; next: DeliveryFilters }> = [];
+  if (draft.from) activeCauses.push({ label: `من ${draft.from}`, next: { ...draft, from: '' } });
+  if (draft.to) activeCauses.push({ label: `إلى ${draft.to}`, next: { ...draft, to: '' } });
+  if (draft.day) activeCauses.push({ label: `يوم ${draft.day}`, next: { ...draft, day: '' } });
+  for (const v of draft.vehicle) activeCauses.push({ label: v, next: { ...draft, vehicle: draft.vehicle.filter((x) => x !== v) } });
+  if (draft.rating !== null) activeCauses.push({ label: draft.rating === 4.5 ? '4.5 وأعلى' : '4 وأعلى', next: { ...draft, rating: null } });
+  if (draft.fixedRoute) activeCauses.push({ label: 'له خط ثابت على الطريق', next: { ...draft, fixedRoute: false } });
+  if (draft.favoritesOnly) activeCauses.push({ label: 'المحفوظون فقط', next: { ...draft, favoritesOnly: false } });
+  const cause = count === 0
+    ? activeCauses.map((c) => ({ c, n: matchedOf(c.next) })).sort((a, b) => b.n - a.n)[0] ?? null
+    : null;
+  const clearAll = { ...BASE_FILTERS, sort: draft.sort };
+
+  return (
+    <Sheet
+      label="حدّد بحثك"
+      size="full"
+      onDismiss={onDismiss}
+    >
+      <div className="sim-sheet__body sim-delivery-filters">
+        {/* §4-4: «امسح الكل» حين يوجد اختيار، وتمسح داخل الصفحة
+            وحدها — لا يُطبق المسح إلا بالزر الثابت. النموذج P02 يضعها
+            في headerActions للرأس الكامل، ومكوّن Sheet لا يعرض
+            headerActions في size=full بعد (فجوة مسجلة في DIAGNOSIS
+            عند الثاني) — فمكانها المؤقت أول الجسم. */}
+        {deliveryFilterCount(draft) > 0 ? (
+          <div className="sim-delivery-filters__clear">
+            <Button variant="text" size="sm" onPress={() => setDraft(clearAll)}>
+              امسح الكل
+            </Button>
+          </div>
+        ) : null}
+        <FilterGroup title="الطريق">
+          <FilterRow
+            label="من أين؟"
+            value={draft.from || 'أي مكان'}
+            chosen={Boolean(draft.from)}
+            onPress={() => setChoice('from')}
+          />
+          <FilterRow
+            label="إلى أين؟"
+            value={draft.to || 'أي مكان'}
+            chosen={Boolean(draft.to)}
+            onPress={() => setChoice('to')}
+          />
+        </FilterGroup>
+        <FilterGroup title="اليوم">
+          <FilterChips
+            leading={days.map((d) => ({ value: `day:${d}`, label: d === today ? 'اليوم' : d === WEEK_DAYS[(todayIndex + 1) % 7] ? 'غداً' : d }))}
+            value={draft.day ? [`day:${draft.day}`] : []}
+            onChange={(values) => patch({ day: values[0]?.slice('day:'.length) ?? '' })}
+            label="اختيارات اليوم"
+          />
+        </FilterGroup>
+        <FilterGroup title="السيارة">
+          <FilterChips
+            leading={VEHICLE_TYPES.map((v) => ({ value: `car:${v.kind}`, label: v.kind }))}
+            value={draft.vehicle.map((v) => `car:${v}`)}
+            onChange={(values) => patch({ vehicle: values.map((x) => x.slice('car:'.length)) })}
+            label="اختيارات السيارة"
+          />
+        </FilterGroup>
+        <FilterGroup title="التقييم">
+          <FilterChips
+            leading={[
+              { value: 'rating:4.5', label: '4.5 وأعلى' },
+              { value: 'rating:4', label: '4 وأعلى' },
+            ]}
+            value={draft.rating !== null ? [`rating:${draft.rating}`] : []}
+            onChange={(values) => patch({ rating: values[0] === 'rating:4.5' ? 4.5 : values[0] === 'rating:4' ? 4 : null })}
+            label="اختيارات التقييم"
+          />
+        </FilterGroup>
+        <FilterGroup>
+          <Toggle label="له خط ثابت على الطريق" selected={draft.fixedRoute} onChange={(on) => patch({ fixedRoute: on })} />
+          <Toggle label="المحفوظون فقط" selected={draft.favoritesOnly} onChange={(on) => patch({ favoritesOnly: on })} />
+        </FilterGroup>
+        {count > 0 ? (
+          <div className="sim-delivery-filters__bar">
+            <Button variant="primary" onPress={() => onApply(draft)}>
+              اعرض {driversCountWord(count)}
+            </Button>
+          </div>
+        ) : (
+          <div className="sim-delivery-filters__none">
+            <p className="mds-filter-none">
+              لا سائق بهذا التحديد{cause ? `. السبب: ${cause.c.label}` : ''}
+            </p>
+            <Button
+              variant="secondary"
+              onPress={() => (cause && matchedOf(cause.c.next) > 0 ? setDraft(cause.c.next) : setDraft(clearAll))}
+            >
+              {cause && matchedOf(cause.c.next) > 0 ? `أزل «${cause.c.label}»` : 'امسح الكل'}
+            </Button>
+          </div>
+        )}
+      </div>
+      {choice ? (
+        <Sheet
+          label={choice === 'from' ? 'من أين؟' : 'إلى أين؟'}
+          variant="choice"
+          onDismiss={() => setChoice(null)}
+        >
+          <div className="sim-rows">
+            <ObjectRow
+              label="أي مكان"
+              selected={!draft[choice]}
+              trailing={!draft[choice] ? <SelectedIcon size={16} /> : undefined}
+              onPress={() => {
+                patch(choice === 'from' ? { from: '' } : { to: '' });
+                setChoice(null);
+              }}
+            />
+            {GOVERNORATES.map((g) => (
+              <ObjectRow
+                key={g}
+                label={g}
+                selected={draft[choice] === g}
+                trailing={draft[choice] === g ? <SelectedIcon size={16} /> : undefined}
+                onPress={() => {
+                  patch(choice === 'from' ? { from: g } : { to: g });
+                  setChoice(null);
+                }}
+              />
+            ))}
+          </div>
+        </Sheet>
+      ) : null}
+    </Sheet>
+  );
 }

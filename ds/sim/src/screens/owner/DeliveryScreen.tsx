@@ -23,19 +23,20 @@
  * الأفعال كلها عبر المخفّض (انتقالات 4.5) — لا منطق محلي للحالة.
  */
 import {
-  AgendaList,
   Button,
   Disclosure,
   DriverCard,
-  DriverIcon,
   EntityMark,
+  EmptyState,
   InlineBanner,
+  Money,
+  NavDeliveryIcon,
   ObjectRow,
-  PlusIcon,
-  QuickActions,
+  PickerSteeringIcon,
   Section,
-  StatusBadge,
   Surface,
+  Tile,
+  useAmountVisibility,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -43,31 +44,41 @@ import { ContextBarShell } from '../parts';
 import { SearchNextHost } from '../search/SearchNext';
 import { bookingSearchText } from '../barSearch';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
-import { arabicCount } from '../../lib/arabicCount';
+import { SIM_TODAY } from '../../data';
 import { time12 } from '../../format';
-import type { BookingDriver } from '../../data/bookings';
+import type { Booking, BookingDriver } from '../../data/bookings';
 import {
-  DirectoryFilters,
+  DeliveryFilterBar,
+  DeliveryFiltersPage,
   driverPhoto,
+  driversBalances,
+  driversCountWord,
   liveDriver,
   needsDecisionRows,
   finishedBookings,
+  nextDayIso,
   pastOpenBookings,
   upcomingDays,
   agendaDayLabel,
   BookingRowView,
 } from '../../delivery/parts';
+import { moneyText } from '../parts';
 import { useDecisionToast } from '../../delivery/decisionToast';
 import { draftFromBooking, draftFromOrder } from '../../delivery/drafts';
 import type { DeliveryFilters, DeliveryUiState } from '../../delivery/types';
 
-/** هل يطابق السائق فلتر المحافظة (القواعد — 3.1): محافظته أو خطوطه —
- *  يشاركه O-02 في عدّ النتيجة الحية داخل الورقة. */
+/** هل يطابق السائق فلاتر الدليل (القواعد — 3.1 + MICRO-R7 10-search
+ *  §4-7): محافظته أو خطوطه، وأكثر من سيارة أي واحدة منها، والتقييم
+ *  واحد فقط (والسائق الجديد بلا تقييم لا يظهر معه)، و«له خط ثابت
+ *  على الطريق» من خطوطه الموجودة — يشاركه O-02 في عدّ النتيجة الحية
+ *  داخل الورقة. */
 export function driverMatchesFilters(d: BookingDriver, f: DeliveryFilters): boolean {
   if (f.from && d.home.governorate !== f.from && !d.routes.some((r) => r.fromGovernorate === f.from)) return false;
   if (f.to && d.home.governorate !== f.to && !d.routes.some((r) => r.toGovernorates.includes(f.to))) return false;
   if (f.day && !d.routes.some((r) => r.days.includes(f.day))) return false;
-  if (f.vehicle && d.vehicle.kind !== f.vehicle) return false;
+  if (f.vehicle.length && !f.vehicle.includes(d.vehicle.kind)) return false;
+  if (f.rating !== null && (!('value' in d.rating) || d.rating.value < f.rating)) return false;
+  if (f.fixedRoute && !d.routes.length) return false;
   if (f.favoritesOnly && !d.favorite) return false;
   return true;
 }
@@ -96,13 +107,12 @@ function routeLevel(d: BookingDriver, f: DeliveryFilters): 1 | 2 | 3 {
 
 export function DeliveryScreen() {
   const state = useSim();
+  const { hidden } = useAmountVisibility();
   const needs = needsDecisionRows(
     state.bookings.filter((b) => b.project === state.project),
     state.bookingDrivers,
+    hidden,
   );
-  const upcomingCount = state.bookings.filter(
-    (b) => b.project === state.project && ['awaitingDriver', 'awaitingPriceApproval', 'confirmed', 'withDriver', 'failed', 'delivered', 'withAdmin'].includes(b.state) && b.deliveryDate.split('T')[0]! >= '2026-11-27',
-  ).length;
 
   /* ب2 (الملحق ب): «حجوزاتي» الشاشة الأولى لتبويب «التوصيل» — المبدّل
      «السائقون / حجوزاتي» حُذف، والدليل شاشة فرعية تفتح من البلاطة. */
@@ -112,7 +122,7 @@ export function DeliveryScreen() {
        الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */
     <SearchNextHost screen="delivery">
       <div className="sim-screen__body">
-        <MyBookings needs={needs} upcomingCount={upcomingCount} />
+        <MyBookings needs={needs} />
       </div>
     </SearchNextHost>
   );
@@ -141,8 +151,22 @@ function DriversDirectory() {
   const suspended = state.toggles.deliverySuspended || state.admin.suspendedProjects.includes(state.project);
 
   const directory = directoryDrivers([...state.bookingDrivers]);
-  const matched = directory.filter((d) => driverMatchesFilters(d, filters));
+  /* MICRO-R7 (10-search §5): الترتيب — الأعلى تقييماً (الافتراضي) أو
+     الأكثر توصيلات؛ والسائق الجديد بلا تقييم آخر الترتيب. */
+  const matched = directory
+    .filter((d) => driverMatchesFilters(d, filters))
+    .sort((a, b) => {
+      const av = 'value' in a.rating ? a.rating.value : -1;
+      const bv = 'value' in b.rating ? b.rating.value : -1;
+      const ad = 'value' in a.rating ? a.rating.deliveries : -1;
+      const bd = 'value' in b.rating ? b.rating.deliveries : -1;
+      return filters.sort === 'rating' ? bv - av : bd - ad;
+    });
   const hasRouteOrDay = Boolean(filters.from || filters.to || filters.day);
+  /* عدّاد النتيجة الحية بأي فلاتر (الشريط والصفحة يستهلكانه). */
+  const matchedOf = (f: DeliveryFilters): number =>
+    directory.filter((d) => driverMatchesFilters(d, f)).length;
+  const [pageOpen, setPageOpen] = useState(false);
 
   // التجميع بعناوين الخطوط مع فلتر طريق أو يوم (البند 6).
   const groups: Array<{ title: string | null; drivers: BookingDriver[] }> = (() => {
@@ -172,17 +196,33 @@ function DriversDirectory() {
       {suspended ? (
         <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
-      {/* ب1 (1أ): صف الخلايا وسطر النتيجة — المكوّن المشترك للدليلين
-          (delivery/parts.tsx) حرفياً كما نموذج 13-market ‏S07–S11. */}
-      <DirectoryFilters
+      {/* MICRO-R7 (10-search §3): «حدّد بحثك» — الشريط وسطر النتيجة
+          (صف الخلايا وأوراقه حُذفت من دليل المالك)، وصفحة الخيارات
+          الكاملة فوق الدليل لا تغير خلفها شيئاً حتى زرها الثابت. */}
+      <DeliveryFilterBar
         filters={filters}
         onPatch={(patch) => dispatch({ type: 'delivery/filters', patch })}
-        onClear={() => dispatch({ type: 'delivery/filtersClear' })}
         count={matched.length}
+        onOpenPage={() => setPageOpen(true)}
+        onSort={() =>
+          dispatch({ type: 'delivery/filters', patch: { sort: filters.sort === 'rating' ? 'deliveries' : 'rating' } })
+        }
+        matchedOf={matchedOf}
       />
+      {pageOpen ? (
+        <DeliveryFiltersPage
+          base={filters}
+          matchedOf={matchedOf}
+          onApply={(next) => {
+            dispatch({ type: 'delivery/filters', patch: next });
+            setPageOpen(false);
+          }}
+          onDismiss={() => setPageOpen(false)}
+        />
+      ) : null}
 
       {matched.length === 0 ? (
-        <EmptyFilters />
+        <NoResultCard filters={filters} matchedOf={matchedOf} onPatch={(patch) => dispatch({ type: 'delivery/filters', patch })} onClear={() => dispatch({ type: 'delivery/filtersClear' })} />
       ) : (
         groups.map((g) =>
           // بلا فلاتر: بلا عناوين (البند 6) — الشبكة مباشرة.
@@ -307,11 +347,22 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
   );
 }
 
-/** حالات الفراغ الأربع (O-01 الحالات). */
-function EmptyFilters() {
+/** بطاقة اللا نتيجة (10-search L03 — TEXTS): «لا سائق بهذا التحديد»
+ *  وجملة السبب، وزر إزالة السبب — والذي يعيد أكثر نتائج عند إزالته
+ *  وحده هو السبب (§4-8)، وإن لم ينفع واحد وحده فالزر «امسح الكل». */
+function NoResultCard({
+  filters,
+  matchedOf,
+  onPatch,
+  onClear,
+}: {
+  filters: DeliveryFilters;
+  matchedOf: (x: DeliveryFilters) => number;
+  onPatch: (patch: Partial<DeliveryFilters>) => void;
+  onClear: () => void;
+}) {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const f = state.delivery.filters;
   const directoryEmpty = directoryDrivers([...state.bookingDrivers]).length === 0;
   if (directoryEmpty) {
     return (
@@ -323,58 +374,67 @@ function EmptyFilters() {
       </div>
     );
   }
-  if (f.favoritesOnly && !f.from && !f.to && !f.day && !f.vehicle) {
+  if (filters.favoritesOnly && !filters.from && !filters.to && !filters.day && !filters.vehicle.length) {
     return (
       <div className="sim-delivery-empty">
-        <p>لا يوجد سائقون في المفضلين. اضغط القلب على أي سائق لحفظه.</p>
-        <Button variant="secondary" onPress={() => dispatch({ type: 'delivery/filters', patch: { favoritesOnly: false } })}>
+        <p>لم تحفظ أي سائق بعد. اضغط علامة الحفظ على صورته.</p>
+        <Button variant="secondary" onPress={() => onPatch({ favoritesOnly: false })}>
           اعرض كل السائقين
         </Button>
       </div>
     );
   }
+  /* سبب اللاء: إزالة كل اختيار وحده — الأعاد أكثر نتائج هو السبب. */
+  const causes: Array<{ label: string; patch: Partial<DeliveryFilters>; next: DeliveryFilters; word: string | null }> = [];
+  const base = { ...filters };
+  if (filters.from) causes.push({ label: `من ${filters.from}`, patch: { from: '' }, next: { ...base, from: '' }, word: null });
+  if (filters.to) causes.push({ label: `إلى ${filters.to}`, patch: { to: '' }, next: { ...base, to: '' }, word: null });
+  if (filters.day) causes.push({ label: `يوم ${filters.day}`, patch: { day: '' }, next: { ...base, day: '' }, word: null });
+  for (const v of filters.vehicle) {
+    causes.push({ label: v, patch: { vehicle: filters.vehicle.filter((x) => x !== v) }, next: { ...base, vehicle: filters.vehicle.filter((x) => x !== v) }, word: v });
+  }
+  if (filters.rating !== null) causes.push({ label: filters.rating === 4.5 ? '4.5 وأعلى' : '4 وأعلى', patch: { rating: null }, next: { ...base, rating: null }, word: null });
+  if (filters.fixedRoute) causes.push({ label: 'له خط ثابت على الطريق', patch: { fixedRoute: false }, next: { ...base, fixedRoute: false }, word: null });
+  const best = causes.map((c) => ({ c, n: matchedOf(c.next) })).sort((a, b) => b.n - a.n)[0] ?? null;
+  const sentence = best && best.c.word && filters.from
+    ? `لا ${best.c.word} تعمل من ${filters.from} الآن.`
+    : best
+      ? `السبب: ${best.c.label}.`
+      : 'لا سائق بهذا التحديد.';
   return (
-    <div className="sim-delivery-empty">
-      <p>لا يوجد سائقون بهذه الفلاتر.</p>
-      <div className="sim-delivery-empty__actions">
-        <Button
-          variant="secondary"
-          onPress={() => {
-            // أضيق فلتر: اليوم ثم السيارة ثم المفضلون ثم «إلى» ثم «من».
-            if (f.day) dispatch({ type: 'delivery/filters', patch: { day: '' } });
-            else if (f.vehicle) dispatch({ type: 'delivery/filters', patch: { vehicle: '' } });
-            else if (f.favoritesOnly) dispatch({ type: 'delivery/filters', patch: { favoritesOnly: false } });
-            else if (f.to) dispatch({ type: 'delivery/filters', patch: { to: '' } });
-            else if (f.from) dispatch({ type: 'delivery/filters', patch: { from: '' } });
-          }}
-        >
-          أزل فلتر {f.day ? 'اليوم' : f.vehicle ? 'السيارة' : f.favoritesOnly ? 'المفضلون' : f.to ? 'إلى' : 'من'}
+    <div className="mds-result-none">
+      <h2 className="mds-type-title-card">لا سائق بهذا التحديد</h2>
+      <p>{sentence}</p>
+      {best && best.n > 0 ? (
+        <Button variant="primary" onPress={() => onPatch(best.c.patch)}>
+          أزل «{best.c.label}»
         </Button>
-        {f.from || f.to ? (
-          <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'deliveryRoadRequest' })}>
-            أريد سائقاً لهذا الطريق
-          </Button>
-        ) : null}
-      </div>
+      ) : (
+        <Button variant="primary" onPress={onClear}>
+          امسح الكل
+        </Button>
+      )}
     </div>
   );
 }
 
 /* ── O-09: حجوزاتي ───────────────────────────────────────────────────── */
 
-function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDecisionRows>; upcomingCount: number }) {
+function MyBookings({ needs }: { needs: ReturnType<typeof needsDecisionRows> }) {
   const state = useSim();
   const dispatch = useSimDispatch();
+  const { hidden } = useAmountVisibility();
   const suspended = state.toggles.deliverySuspended || state.admin.suspendedProjects.includes(state.project);
   // S3 (K1.3، 21.1 «حجوزاتي»): البحث المعتمد من مربع الشريط يفلتر
-  //  الحجوزات (رقم الحجز والسائق والوجهة — النص المشترك نفسه)؛ والبطل
-  //  وأفعاله فوق الفلترة كالعادة.
+  //  الحجوزات (رقم الحجز والسائق والوجهة — النص المشترك نفسه)؛
+  //  والمربعان وأقسام الشاشة فوق الفلترة كالعادة.
   const searchQuery = state.ui.search.trim();
   const mine = state.bookings
     .filter((b) => b.project === state.project)
     .filter((b) => !searchQuery || bookingSearchText(b, state).includes(searchQuery));
   const [finishedOpen, setFinishedOpen] = useState(false);
-  // قرار 34: «كل شيء سليم» و«استلمت» فوريتان، وبعدهما Toast «تراجع».
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
+  // قرار 34: «تمام» و«استلمت» فوريتان، وبعدهما Toast «تراجع».
   const decision = useDecisionToast();
 
   const past = pastOpenBookings(mine);
@@ -382,89 +442,60 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
   const finished = finishedBookings(mine);
   const needsIds = new Set(needs.map((n) => n.bookingId));
 
-  /* R2-A5 (قرار المنسّق): صياغة العدد بالدالة المشتركة — «حجز قادم
-     واحد»، و«حجزان قادمان»، و«3 حجوزات قادمة»، و«11 حجزاً قادماً»
-     (كانت 11+ تُجمع خطأً «11 حجوزات قادمة»). */
-  const upcomingWord =
-    upcomingCount === 0
-      ? 'لا حجوزات قادمة'
-      : arabicCount(
-          upcomingCount,
-          { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' },
-          { one: 'قادم', two: 'قادمان', few: 'قادمة', many: 'قادماً' },
-        );
+  /* MICRO-R7 (14-delivery §3/§5): مربعا التوصيل — «احجز توصيلاً» الغامق،
+     و«مبالغ عند السائقين» بحساب القسم 5 (المجموع والعدد والمتأخر بعد
+     24 ساعة). هذه الفلوس لا تدخل أي رقم في المالية. */
+  const balances = driversBalances(mine);
+  const withYou = balances.filter((r) => r.net > 0);
+  const total = withYou.reduce((s, r) => s + r.net, 0);
+  const lateTotal = withYou.reduce((s, r) => s + r.lateNet, 0);
+
+  /* «القادمة» أول ثلاثة ثم «الكل» (14 §3): صف واحد مسطح بوقت الأهم
+     تحت المبلغ — إلى أين، ثم السائق ورقم الحجز. */
+  const upcomingFlat = days.flatMap((d) => d.rows);
+  const shownUpcoming = showAllUpcoming ? upcomingFlat : upcomingFlat.slice(0, 3);
 
   if (mine.length === 0) {
+    /* V03: أول مرة — بلا مبالغ ولا قرارات: المربعان ثم الفراغ. */
     return (
-      <div className="sim-delivery-empty">
-        <p>لا توجد حجوزات. اختر سائقاً واحجز أول توصيلة.</p>
-        <Button
-          variant="secondary"
-          onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' })}
-        >
-          اعرض السائقين
-        </Button>
-      </div>
+      <>
+        {suspended ? (
+          <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
+        ) : null}
+        <DeliveryTiles
+          suspended={suspended}
+          hasBalances={false}
+          total={0}
+          count={0}
+          lateTotal={0}
+          hidden={hidden}
+        />
+        <Section label="القادمة" data-section-kind="upcoming">
+          <EmptyState icon={<NavDeliveryIcon />} label="لا حجوزات بعد. اختر سائقاً واحجز أول توصيلة." />
+        </Section>
+      </>
     );
   }
 
   return (
     <>
       {/* O-16 (3.3 §7.3): إيقاف حجز التوصيل للمشروع — شريط في أول
-          المحتوى، وزر الحجز معطل معه (نغمة problem تنتظر المكتبة —
-          DIAGNOSIS #54 — فwaiting أقربها اليوم). */}
+          المحتوى، ومربع الحجز معطل معه (V07: يبهت ولا يُضغط، ومربع
+          المبالغ يعمل دائماً). */}
       {suspended ? (
         <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
-      {/* ملاحظة المالك على 0.17.5 + د.1 (75هـ): سطر الملخص (L6) سطر
-          واحد مرتب بدرجة الملخص المعتمدة type.label (14/20 — لا درجة
-          بطل ولا body 16 الذي لفّه سطرين): النقطة، ثم العدد، ثم
-          الكلمة، ثم «·» ثم القادمة. بلا Surface ولا شارة — سطر نصي
-          خفيف على الأرضية، والقرارات تحته مباشرة (القرار 37 يسقط
-          بزوال البطل). الاسم الكامل للقارئ عبر الروبان اللفظي p. */}
-      <p
-        className="sim-delivery-summary"
-        data-section-kind="now"
-        data-ds-signal-line="l6-delivery"
-        data-primary=""
-        aria-label={`ملخص التوصيل: ${arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}${upcomingWord}`}
-      >
-        <span className="sim-today-dot" aria-hidden="true" />
-        {arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}
-        {' · '}
-        <span className="sim-delivery-summary__next">{upcomingWord}</span>
-      </p>
-      {/* ب2 (الملحق ب): أفعال التوصيل QuickActions grid من 3 — «احجز
-          توصيلاً» أولًا (يفتح الدليل لاختيار سائق)، و«دليل السائقين»
-          بأيقونة driver† بلا شارة (العدد في سطر الملخص)، و«مبالغ
-          لدى السائقين» بلاطة دائمة. القرار 37 (featured/anchor) يسقط
-          بزوال البطل (د.1) — البلاطات الثلاث متساوية. الحجز معطّل حين
-          الإيقاف، وبلاطة المبالغ تعمل دائماً. */}
-      <QuickActions
-        layout="grid"
-        label="إجراءات التوصيل"
-        items={[
-          { value: 'book', label: 'احجز توصيلاً', icon: <PlusIcon />, disabled: suspended },
-          { value: 'directory', label: 'دليل السائقين', icon: <DriverIcon /> },
-          { value: 'balances', label: 'مبالغ لدى السائقين' },
-        ]}
-        onPress={(value) => {
-          if (value === 'balances') {
-            dispatch({ type: 'ui/navigate', screen: 'balances', kind: 'forward' });
-          } else {
-            // الحجز والدليل وجهة واحدة: الدليل — اختيار السائق يفتح النموذج.
-            dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' });
-          }
-        }}
+      <DeliveryTiles
+        suspended={suspended}
+        hasBalances={withYou.length > 0}
+        total={total}
+        count={withYou.length}
+        lateTotal={lateTotal}
+        hidden={hidden}
       />
 
-      {/* رأس القسم (R2-A4 = R4-10، ود.1): التسمية وحدها — العدد في سطر
-          الملخص فوقه، فلا يتكرر الرقم نفسه مرتين في أول الشاشة. */}
       {needs.length ? (
-        <Section
-          label="بانتظار قرارك"
-          data-section-kind="needs-you"
-        >
+        <Section label="بانتظار قرارك" caption={needs.length} data-section-kind="needs-you">
           {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح
               مباشرة بلا غلاف sim-rows — فجوة الغلاف الـ12 تفصل الصفوف
               فيفقد الفاصل عقد «الخط الشعري بين كل صفين» (القرار 78ج)،
@@ -506,31 +537,20 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
         </Section>
       ) : null}
 
-      <Section label="القادمة" data-section-kind="upcoming">
-        {days.length === 0 ? (
+      <Section
+        label="القادمة"
+        caption={upcomingFlat.length}
+        data-section-kind="upcoming"
+        {...(upcomingFlat.length > 3 && !showAllUpcoming ? { onPress: () => setShowAllUpcoming(true) } : {})}
+      >
+        {upcomingFlat.length === 0 ? (
           <p className="sim-delivery-empty__line">لا توجد حجوزات قادمة.</p>
         ) : (
-          <AgendaList
-          mark={false}
-            items={days.map((d) => ({
-              label: agendaDayLabel(d.day),
-              rows: d.rows.map((b) => ({
-                label: liveDriver(state.bookingDrivers, b.driverId)?.name ?? driverNumber(b.driverId),
-                caption: bookingNumber(b.id),
-                // عيب جولة التصليح 7ج: وقت الأجندة 12 ساعة بـ ص/م — لا 07:30 خام.
-                time: time12(
-                  (b.pickup ? resolveTimes(b).pickup! : resolveTimes(b).arrivalStart).split('T')[1]!,
-                )!,
-                onPress: () => {
-                  dispatch({ type: 'delivery/openBooking', id: b.id });
-                  dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-                },
-                ...(needsIds.has(b.id) ? { tone: 'waiting' as const } : {}),
-              })),
-            }))}
-            initialDate="2026-11-27"
-            highlight="اليوم"
-          />
+          <Surface density="list">
+            {shownUpcoming.map((b) => (
+              <UpcomingRow key={b.id} b={b} />
+            ))}
+          </Surface>
         )}
       </Section>
 
@@ -557,6 +577,91 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
   );
 }
 
+/** مربّعا التوصيل (14 §2/§5 — Tile بشكله الثاني): الغامق «احجز
+ *  توصيلاً» (معطل عند الإيقاف — V07)، والأبيض بمبلغ المجموع الصحيح
+ *  (الفلس إن لم يكن صفراً — whole) وسطر العدد وسطر المتأخر بلون
+ *  الانتظار؛ وبلا مبالغ تبقى الكلمة وسطر «لا شيء الآن» (V02)، ومع
+ *  الإخفاء «••••» و«فيها متأخر» (V05). */
+function DeliveryTiles({
+  suspended,
+  hasBalances,
+  total,
+  count,
+  lateTotal,
+  hidden,
+}: {
+  suspended: boolean;
+  hasBalances: boolean;
+  total: number;
+  count: number;
+  lateTotal: number;
+  hidden: boolean;
+}) {
+  const dispatch = useSimDispatch();
+  return (
+    <div className="mds-tile-grid sim-delivery-tiles">
+      <Tile
+        layout="action"
+        tone="anchor"
+        label="احجز توصيلاً"
+        leading={<PickerSteeringIcon size={28} />}
+        disabled={suspended}
+        onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' })}
+      />
+      <Tile
+        layout="action"
+        label="مبالغ عند السائقين"
+        value={
+          hasBalances ? (
+            <Money size="inherit" whole fils="small" value={moneyText(total)} direction="in" srDebt="forYou" />
+          ) : undefined
+        }
+        trailing={hasBalances ? `عند ${driversCountWord(count)}` : 'لا شيء الآن'}
+        status={
+          lateTotal > 0 ? (
+            hidden ? (
+              'فيها متأخر'
+            ) : (
+              <>
+                متأخر <Money size="inherit" whole value={moneyText(lateTotal)} />
+              </>
+            )
+          ) : undefined
+        }
+        onPress={() => dispatch({ type: 'ui/navigate', screen: 'balances', kind: 'forward' })}
+      />
+    </div>
+  );
+}
+
+/** صف «القادمة» (14 §3 — صفوف 06): «إلى أين» عنواناً، والسائق ورقم
+ *  الحجز سطراً ثانياً، والمبلغ والوقت في عمود النهاية. */
+function UpcomingRow({ b }: { b: Booking }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const driver = liveDriver(state.bookingDrivers, b.driverId);
+  const name = driver?.name ?? driverNumber(b.driverId);
+  const t = resolveTimes(b);
+  const day = b.deliveryDate.split('T')[0]!;
+  const clock = time12((b.pickup ?? t.arrivalStart).split('T')[1]!)!;
+  /* V01: «غداً 9:00 ص» لغد، و«29/11» للأبعد — واليوم وقته وحده. */
+  const when =
+    day === SIM_TODAY ? clock : day === nextDayIso(SIM_TODAY) ? `غداً ${clock}` : agendaDayLabel(day);
+  return (
+    <ObjectRow
+      leading={<EntityMark src={driver ? driverPhoto(driver) ?? undefined : undefined} value={name} />}
+      label={`إلى ${b.to?.governorate ?? '—'}`}
+      caption={`${name}، حجز ${bookingNumber(b.id)}`}
+      value={<Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} fils="small" direction="in" />}
+      trailing={when}
+      onPress={() => {
+        dispatch({ type: 'delivery/openBooking', id: b.id });
+        dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+      }}
+    />
+  );
+}
+
 /** صف قرار واحد (O-09 القسم 4): صورة السائق + الجملة + الزر. قرار 34:
  *  «وافق» يفتح ورقة تأكيد تسمي المبلغ (يُلزم طرفاً آخر — U3)، و«كل
  *  شيء سليم» و«استلمت» فوريان بـToast «تراجع» (يؤكدان ما حدث فعلاً). */
@@ -573,7 +678,8 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
         // تنفيذ مباشر ولا Toast تراجع مع تأكيد.
         return { label: 'وافق', run: () => dispatch({ type: 'ui/openSheet', id: `approvePrice:${b.id}` }) };
       case 'allFine':
-        return { label: 'كل شيء سليم', run: () => decision.fireAllFine(b) };
+        /* TEXTS (14-delivery): زر «سلّم … الغرض إلى …» صار «تمام». */
+        return { label: 'تمام', run: () => decision.fireAllFine(b) };
       case 'received':
         return { label: 'استلمت', run: () => decision.fireReceived(b.id) };
       default:
@@ -582,10 +688,8 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
   })();
 
   // صف التقييم (ص13): النجوم داخل صف قابل للضغط — زر داخل زر ممنوع في
-  // HTML، فالصف ObjectRow نفسه يفتح ورقة التقييم (لا حاجة لزر مستقل).
-  // عيب جولة التصليح 8: النجوم 14 في نهاية الصف (trailing كما في تقييمات
-  // السائق) والسطر يحمل رقم الحجز و«قبل {الوقت}» — لا نجوم مكان السطر
-  // فتتطابق الصفوف المتكررة للسائق نفسه.
+  // HTML، فالصف ObjectRow نفسه يفتح ورقة التقييم، وزر «قيّم» في طرفه
+  // (TEXTS: الزر «قيّم» والسطر «حتى 28/11»).
   const isRatingRow = row.action === null && row.card === 'ص13';
   /* فاصل قوائم التوصيل (الجزء 1 بند 2): الصف هو ObjectRow نفسه بلا غلاف
    * sim-needs-row — الغلاف كان يحجب علامة data-ds-row عن تجاور الصفوف
@@ -594,7 +698,17 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
    * منطقة الصف زر داخلي شفاف والزر الجانبي شقيق له، لا زر داخل زر)،
    * كما في زر «دفعت» في مواعيد الدفع. */
   const trailing = isRatingRow
-    ? <StatusBadge tone="info" label="قيّم التوصيل" />
+    ? (
+      <Button
+        variant="secondary"
+        size="sm"
+        onPress={() => {
+          dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
+        }}
+      >
+        قيّم
+      </Button>
+    )
     : direct
       ? <Button variant="secondary" size="sm" onPress={direct.run}>{direct.label}</Button>
       : row.action === 'show'

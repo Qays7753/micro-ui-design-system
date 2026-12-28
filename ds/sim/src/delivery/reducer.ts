@@ -118,7 +118,8 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
     case 'delivery/filters':
       return ui(state, { filters: { ...state.delivery.filters, ...action.patch } });
     case 'delivery/filtersClear':
-      return ui(state, { filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false } });
+      /* MICRO-R7 (10-search): امسح الكل يعيد الفلاتر كلها إلى الأصل. */
+      return ui(state, { filters: { from: '', to: '', day: '', vehicle: [], favoritesOnly: false, rating: null, fixedRoute: false, sort: 'rating' } });
     case 'delivery/openDriver':
       return ui(state, { openDriverId: action.id });
     case 'delivery/openBooking':
