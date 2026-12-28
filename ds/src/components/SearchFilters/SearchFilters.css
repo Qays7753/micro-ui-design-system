@@ -1,0 +1,233 @@
+/* SearchFilters.css — MICRO-R7، النقطة 10. كل قيمة رمز من tokens.json. */
+
+/* ── فوق النتائج ── */
+.mds-filter-bar-main {
+  display: flex;
+  gap: var(--mds-space-8);
+}
+
+.mds-filter-bar-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-button);
+  padding: 0 var(--mds-space-16);
+  border: none;
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  font-weight: var(--mds-type-button-weight);
+  line-height: var(--mds-type-button-line);
+}
+
+.mds-filter-bar-open:active { background-color: var(--mds-color-brand-anchor-pressed); }
+
+/* كم اختياراً شغالاً. */
+.mds-filter-bar-count {
+  min-inline-size: var(--mds-type-caption-strong-line);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
+  color: var(--mds-color-text-primary);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  text-align: center;
+}
+
+.mds-filter-bar-saved {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--mds-size-button);
+  min-block-size: var(--mds-size-button);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-filter-bar-saved[aria-pressed='true'] {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* صف واحد يتحرك بالإصبع حتى حافة الشاشة. */
+.mds-filter-bar-quick {
+  position: relative;
+  display: flex;
+  gap: var(--mds-layout-chip-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) var(--mds-space-4);
+
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-filter-bar-quick::-webkit-scrollbar { display: none; }
+
+.mds-filter-bar-chip {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--mds-layout-badge-icon-gap);
+  min-block-size: var(--mds-size-chip);
+  padding: 0 var(--mds-layout-chip-padding);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  font-weight: var(--mds-type-label-weight);
+  line-height: var(--mds-type-label-line);
+  white-space: nowrap;
+}
+
+/* منطقة اللمس 48 حول الحبة 40. */
+.mds-filter-bar-chip::before {
+  content: '';
+  position: absolute;
+  inset-block: calc((var(--mds-size-chip) - var(--mds-size-touch-min)) / 2);
+  inset-inline: 0;
+}
+
+.mds-filter-bar-chip:active { background-color: var(--mds-color-surface-pressed); }
+
+.mds-filter-bar-chip[aria-pressed='true'] {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+/* ── داخل صفحة «حدّد بحثك» ── */
+.mds-filter-group {
+  padding: var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-filter-group-title { margin: 0 0 var(--mds-space-8); }
+
+/* الحبوب داخل البطاقة تنكسر أسطراً ولا تتحرك أفقياً، حتى تُرى كلها. */
+.mds-filter-group .mds-filter-chips {
+  flex-wrap: wrap;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  row-gap: 0;
+}
+
+.mds-filter-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-row-plain);
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  font-weight: var(--mds-type-body-strong-weight);
+  line-height: var(--mds-type-body-strong-line);
+  text-align: start;
+}
+
+.mds-filter-row + .mds-filter-row,
+.mds-filter-group .mds-toggle + .mds-toggle {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-filter-row-value {
+  margin-inline-start: auto;
+  color: var(--mds-color-text-secondary);
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-filter-row-value--chosen {
+  color: var(--mds-color-brand-anchor);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+/* السعر: من وإلى بجانب بعضهما. */
+.mds-filter-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--mds-size-listing-card-text-min), 1fr));
+  gap: var(--mds-space-12);
+}
+
+/* الحقل لا يخرج عن عموده. */
+.mds-filter-pair > * { min-inline-size: 0; }
+.mds-filter-pair .mds-text-field-input { inline-size: 100%; }
+
+/* لا نتيجة: السبب فوق زر يصلحه. */
+.mds-filter-none {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  text-align: center;
+}
+
+.mds-filter-bar button:focus-visible,
+.mds-filter-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
+
+/* ── عقود المستودع (23.2) — ليست في نسخة النموذج: بوابتا ds-states
+   وds-small-screen تطلبانها. الحبة 40 في لمس 48 (FilterChips نفسه)،
+   والضغط يغيّر الخلفية، والتعطيل يغيّر الأسلوب المحسوب. ── */
+
+/* الضغط (23.2): زر الإشارة وصف القيمة — surface-pressed. */
+.mds-filter-bar-saved:active,
+.mds-filter-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* الضغط على الحبة المختارة (23.2): النموذج لم يذكرها — قاعدة
+   aria-pressed بخصوصية مساوية تسبق :active فتبقى الحبة ساكنة تحت
+   الإصبع (مخالفة صمت اللمس). نمط FilterChips نفسه (40-في-48):
+   المرسوم يغمق بلون anchor المضغوط. */
+.mds-filter-bar-chip[aria-pressed='true']:active {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* التعطيل (23.2، 23.24(15)): disabled-fg، والمملوء يأخذ disabled-bg. */
+.mds-filter-bar-open:disabled,
+.mds-filter-bar-saved:disabled,
+.mds-filter-bar-chip:disabled,
+.mds-filter-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-filter-bar-open:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-bar-saved:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-bar-chip:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-bar-chip[aria-pressed='true']:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+}
