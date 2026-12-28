@@ -14,6 +14,15 @@
   z-index: calc(var(--mds-layer-sheet, 40) + 1);
 }
 
+/* ── لوحة المكتبة (SidePanel، MICRO-R7 1/13 §2): الرأس من المكوّن
+   نفسه («حسابي» و✕ ثابتان وخط عند أول تمرير)، والتمرير في
+   mds-side-panel-body وحده. تركيب القائمة يحمل بطاقاته بنفسه
+   عند 16 من حافة اللوحة (النموذج K01) — فحشو الجسم المدمج
+   يُصفَّر هنا وحده، وقيم المحتوى كما قِيست بلا تغيير. */
+.sim-kpanel .mds-side-panel-body {
+  padding: 0;
+}
+
 /* ── المحتوى: بلا حشوة جانبية — البطاقات تنزاح 16 والبطاقة
    302 عند 72، وعناوين الأقسام من حافة اللوحة عند 72 (النموذج
    K01: h2 عند x=72 بعرض 302) ──────────────────────────────── */
@@ -25,25 +34,6 @@
 
 .sim-apanel-card {
   margin-inline: var(--mds-space-16);
-}
-
-/* ── الرأس: 56 عند 44 من أعلى الشاشة — «حسابي» 22/600 بداية
-   الاتجاه (يمين) وزر الإغلاق نهايته ───────────────────────── */
-.sim-apanel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  block-size: 56px;
-  margin-block-start: 44px;
-  padding-inline: var(--mds-space-16);
-}
-
-.sim-apanel-title {
-  margin: 0;
-  font-family: var(--mds-type-display-font, 'Rubik');
-  font-weight: 600;
-  font-size: 22px;
-  line-height: 30px;
 }
 
 /* ── البطاقات: بيضاء 24 بلا حد ──────────────────────────── */
@@ -395,16 +385,6 @@
   color: var(--mds-color-text-primary);
 }
 
-/* اللوحة تبقى محملة مخفية تحت الصفحة الفرعية — فالرجوع يعيد
-   إلى المكان نفسه من التمرير. */
-.sim-apanel-hidden {
-  /* visibility لا display: DOM يبقى وموضع التمرير يُحفظ —
-     رجوع الهاتف يعيد القائمة في المكان نفسه. */
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .sim-ppage-note--flush {
   margin-inline: 0;
 }
@@ -723,34 +703,13 @@
   font-weight: 600;
 }
 
-/* أزرار ورقة الصورة وتأكيدات الحساب. */
-.sim-apanel-photo-actions,
-.sim-apanel-confirm-actions {
+/* زر ورقة الصورة (K04) — أزرار تأكيدات الحساب صارت ConfirmSheet
+   من المكتبة (12 §2) فلا قواعد أزرار نصية هنا بعدُ. */
+.sim-apanel-photo-actions {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-12);
   padding: var(--mds-space-12) var(--mds-space-16);
-}
-
-.sim-apanel-confirm {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
-  padding: var(--mds-space-8) 0;
-}
-
-.sim-apanel-confirm-title {
-  font-size: var(--mds-type-title-size, 1rem);
-  font-weight: 600;
-  color: var(--mds-color-text-primary);
-  margin: 0 var(--mds-space-16);
-}
-
-.sim-apanel-confirm-note {
-  font-size: var(--mds-type-caption-size, 0.8125rem);
-  line-height: var(--mds-type-caption-line, 1.25rem);
-  color: var(--mds-color-text-secondary);
-  margin: 0 var(--mds-space-16);
 }
 
 /* أوراق الجسم (ورقة صورة المشروع K04 وتأكيدات الحساب) فوق الطبقات
