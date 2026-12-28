@@ -66,14 +66,22 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
     expect(screen.getByText(START_TEXTS.return.line)).toBeTruthy();
   });
 
-  it('J03: «ليس عندك حساب Google؟» وبطاقاته الثلاث وزر التصفّح', () => {
+  it('J03: لوح «ليس عندك حساب Google؟» فوق الشاشة الأولى بصفوفه الثلاثة (MICRO-R7 4/03)', () => {
     render(<StartFlow startScreen="noAccount" />);
+    /* اللوح قصير: الورقة choice بعنوان واحد، والشاشة الأولى خلفه
+     * بعنوانها وزر Google (بدل الشاشة الكاملة القديمة). */
     expect(screen.getByText(START_TEXTS.noAccount.title)).toBeTruthy();
     START_TEXTS.noAccount.rows.forEach((r) => {
       expect(screen.getByText(r.title)).toBeTruthy();
       expect(screen.getByText(r.line)).toBeTruthy();
     });
-    expect(screen.getByText(START_TEXTS.noAccount.browse)).toBeTruthy();
+    expect(screen.getByText(START_TEXTS.welcome.title)).toBeTruthy();
+    expect(document.querySelector('.sim-start-gslot')).toBeTruthy();
+    expect(document.querySelector('.mds-sheet--choice')).toBeTruthy();
+    /* الصفوف الثلاثة بدوائر neutral والأيقونات كما في النموذج. */
+    expect(document.querySelectorAll('.mds-row-circle--neutral').length).toBe(3);
+    /* بلا «تصفّح بلا حساب» داخل اللوح — الرابطان على الشاشة خلفه. */
+    expect(screen.getAllByText(START_TEXTS.welcome.browse).length).toBe(1);
   });
 
   it('J04: «أنشئ حساب Google» — خطواته الثلاث بخطوطها الثانوية', () => {
