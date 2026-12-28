@@ -241,6 +241,13 @@ LAYOUT_JS = """
       // children stack vertically — not one row
       continue;
     }
+    // البند 230 (ds-layout): هندسة الرسم بيانات لا صفوف تخطيط — أشقاء
+    // rect/path/g/circle داخل <svg> واحد هم أشكال الرسم نفسها (رسوم الرحلة
+    // ولوحات البدء منفّذة حرفياً من النماذج)، فاختلاف ارتفاعاتها هو
+    // الرسم، كقرار البوابة نفسها مع أعمدة ChartCompare التي تحمل بياناتها
+    // على scaleY. صفوف التخطيط الحقيقية (HTML) تُقاس كما هي.
+    const inSvg = band.some((k) => k.closest('svg') !== null);
+    if (inSvg) continue;
     const groups = new Map();
     for (const k of band) {
       const cls = typeof k.className === 'string' ? k.className.split(/\\s+/).filter(Boolean) : [];

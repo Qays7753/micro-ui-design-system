@@ -61,7 +61,12 @@ def known_classes(target):
     classes = set()
     if comp_dir.is_dir():
         src_dir = base / "ds" / "src"
-        css_files = [q for q in src_dir.rglob("*") if q.suffix in (".css", ".tsx", ".ts")]
+        # البند 230 (ds-registry): أصول رسم المكتبة نفسها SVG تحت
+        # components/*/art — أسماء أجزائها (خلفية، عمود، قفزة، عملة، ثقب
+        # المفتاح...) تُحمل حرفياً من النماذج فتظهر على الصفحة. الملف مِلك
+        # المكتبة، فأصنافه معرفة بها تماماً كأنماط CSS فيها — تُقرأ مع
+        # المصدر ولا تُحسب رسماً يدوياً في شاشة.
+        css_files = [q for q in src_dir.rglob("*") if q.suffix in (".css", ".tsx", ".ts", ".svg")]
     else:
         fixture_list = base / "known-classes.txt"
         css_files = []
