@@ -376,11 +376,11 @@ function MoneyQuadGarden() {
       {quadOf('يبقى لك — الأربع معروفة (Q01)', [cash, account, forYou, against], { label: 'يبقى لك', value: '1,057.250' })}
       {quadOf('ينقصك — تحت الصفر (Q02)', [cash, account, forYou, against], { label: 'ينقصك', value: '414.500', below: true })}
       {quadOf('سبع خانات — المربع يبقى مربعاً (Q03)', [
-        { ...cash, value: '1,892.750' },
-        { ...account, value: '1,379.000' },
-        { ...forYou, value: '257.500' },
-        { ...against, value: '1,472.000' },
-      ], { label: 'يبقى لك', value: '1,057.250' })}
+        { ...cash, value: '1,892,750.250' },
+        { ...account, value: '2,379,000.000' },
+        { ...forYou, value: '1,257,500.500' },
+        { ...against, value: '4,472,000.000' },
+      ], { label: 'يبقى لك', value: '1,057,250' })}
       {quadOf('الحساب غير معروف — «—» لا صفر (Q07)', [
         cash,
         { ...account, value: null },
@@ -401,7 +401,7 @@ function MoneyQuadGarden() {
       ], { label: 'يبقى لك', value: '892.750' })}
       {/* Q06: الإخفاء من Money نفسه — عينة تحت مزوّد حقيقي فتُرى «••••». */}
       <AmountVisibilityProvider hidden>
-        {quadOf('المبالغ مخفية — «••••» في القطع (Q06)', [cash, account, forYou, against], { label: 'يبقى أو ينقص', value: null })}
+        {quadOf('المبالغ مخفية — القناع في القطع (Q06)', [cash, account, forYou, against], { label: 'يبقى أو ينقص', value: null })}
       </AmountVisibilityProvider>
       {quadOf('تحميل — الأماكن بلا ألوان معنى (Q11)', [
         { ...cash, value: null },

@@ -76,7 +76,7 @@
 
 .mds-money-quad .mds-money .mds-money-fraction { font-size: var(--mds-size-money-quad-fils); }
 .mds-money-quad .mds-money .mds-money-unit { color: inherit; font-size: var(--mds-size-money-quad-fils); }
-.mds-money-quad .mds-money-visual { gap: var(--mds-space-2); }
+.mds-money-quad .mds-money-visual { gap: var(--mds-layout-amount-unit-gap); }
 
 .mds-money-quad-grid--step-1 .mds-money-quad-cell .mds-money { font-size: var(--mds-size-money-quad-number); }
 .mds-money-quad-grid--step-2 .mds-money-quad-cell .mds-money { font-size: var(--mds-size-money-quad-number-6); }
@@ -123,6 +123,39 @@
 }
 
 .mds-money-quad-center .mds-money-unit { display: none; }
+
+/* ── عقد المستودع فوق النموذج (23.2 — درس 4.11، أمسكتها ds-states):
+      كل زر أصلي يحمل علاج ضغط وتعطيل. انضغاط المكتبة الموحد
+      (press-scale-button كما بطاقات QuickActions) على القطع والوسط،
+      وعلى القطعة البيضاء سطح الضغط؛ والوسط يحفظ انزياح تمركزه مع
+      الانضغاط. المعطل بلونيه لا بشفافية. ── */
+.mds-money-quad-cell:active {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-money-quad-cell--plain:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-money-quad-cell:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-surface);
+  cursor: default;
+}
+
+.mds-money-quad-center:active {
+  transform: translate(50%, -50%) scale(var(--mds-motion-press-scale-button));
+}
+
+[dir='ltr'] .mds-money-quad-center:active {
+  transform: translate(-50%, -50%) scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-money-quad-center:disabled {
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
 
 .mds-money-quad-center--step-1 .mds-money { font-size: var(--mds-size-money-quad-center-number); }
 .mds-money-quad-center--step-2 .mds-money { font-size: var(--mds-size-money-quad-center-number-6); }
