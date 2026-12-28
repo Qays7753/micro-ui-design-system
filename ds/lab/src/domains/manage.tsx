@@ -19,6 +19,8 @@ import { PageHeader } from '@micro/ds';
    and المالية, the category in the expense form, the name and the date in
    the forms, the lines in the sale form, the review on the return). */
 import { ChoiceGrid, DateLine, LineItemRow, NameField, QuickActions, ReviewCard, Section } from '@micro/ds';
+import { NeedsYou } from '@micro/ds';
+import { DeliveryIcon, EditIcon, FundBankIcon, HandArrowDownIcon, OrderIcon, RetryIcon } from '@micro/ds';
 import {
   NavOrdersIcon, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
 } from '@micro/ds';
@@ -722,7 +724,114 @@ function PressableSurfaceGarden() {
 }
 
 export const manageSections: DomainSection[] = [
+/* MICRO-R7 (05-needs-you): حديقة «يحتاجك» — كل حالاتها من 05: أكثر من
+   ثلاثة، وواحد، واسم طويل وسبع خانات وسالب، وقيمة مفقودة (سهم)، وسبب
+   مستعجل، ونغمات الدوائر. الأزرار تفتح شيئاً حقيقياً (عدّاد الحديقة). */
+function NeedsYouGarden() {
+  const [done, setDone] = useState<string[]>([]);
+  const fire = (label: string) => setDone((d) => [...d, label]);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أكثر من ثلاثة — الأول كبيراً ثم صفّان (N01)</span>
+        <NeedsYou
+          items={[
+            {
+              id: 'n1',
+              icon: <HandArrowDownIcon size={20} />,
+              tone: 'in',
+              sentence: 'حصّل 45.000 د من سلمى الحوراني',
+              reason: 'تأخرت 5 أيام، طلب 1172',
+              urgent: true,
+              action: { label: 'حصّل', onPress: () => fire('حصّل 45') },
+              onPress: () => fire('فتح دين سلمى'),
+            },
+            {
+              id: 'n2',
+              icon: <RetryIcon size={20} />,
+              tone: 'waiting',
+              sentence: 'أعد حفظ حركة 45.000 د',
+              reason: 'لم تُحفظ بعد',
+              value: <Money value={45} />,
+              status: 'لم يُحفظ',
+              action: { label: 'أعد الحفظ', onPress: () => fire('أعد الحفظ') },
+              onPress: () => fire('تفاصيل الحركة'),
+            },
+            {
+              id: 'n3',
+              icon: <FundBankIcon size={20} />,
+              sentence: 'راجع فلوسك',
+              reason: 'رصيدك تحت الصفر في الحساب',
+              value: <Money value={-12.5} direction="out" />,
+              action: { label: 'راجع فلوسك', onPress: () => fire('راجع فلوسك') },
+              onPress: () => fire('صفحة الصندوق'),
+            },
+            {
+              id: 'n4',
+              icon: <EditIcon size={20} />,
+              sentence: 'أكمل طلب 1190',
+              reason: 'يسجل ناقص',
+              action: { label: 'أكمل الطلب', onPress: () => fire('أكمل 1190') },
+              onPress: () => fire('صفحة الطلب'),
+            },
+          ]}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">شيء واحد (N04)</span>
+        <NeedsYou
+          items={[
+            {
+              id: 'one',
+              icon: <HandArrowDownIcon size={20} />,
+              tone: 'in',
+              sentence: 'حصّل 3.000 د من رنا العبادي',
+              reason: 'ينتهي اليوم 6:00 م',
+              urgent: true,
+              action: { label: 'حصّل', onPress: () => fire('حصّل 3') },
+              onPress: () => fire('دين رنا'),
+            },
+          ]}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل وسبع خانات وسالب وقيمة مفقودة (N05 وN06)</span>
+        <NeedsYou
+          items={[
+            {
+              id: 'l1',
+              icon: <HandArrowDownIcon size={20} />,
+              tone: 'in',
+              sentence: 'حصّل 1,274,250.000 د من مؤسسة الورشة الياسمين للخياطة والمطرزات الفنية',
+              reason: 'تأخرت 3 أسابيع',
+              urgent: true,
+              action: { label: 'حصّل', onPress: () => fire('حصّل مليون') },
+              onPress: () => fire('دين الورشة'),
+            },
+            {
+              id: 'l2',
+              icon: <OrderIcon size={20} />,
+              sentence: 'طلب متأخر — توزيعة شموع معطرة لعرس أهل الزعبطططططط في عمّان الغربية',
+              reason: 'متأخر',
+              value: <Money value={-1375.5} direction="out" />,
+              action: { label: 'افتح', onPress: () => fire('طلب متأخر') },
+              onPress: () => fire('صفحة الطلب المتأخر'),
+            },
+            {
+              id: 'l3',
+              icon: <DeliveryIcon size={20} />,
+              sentence: 'مقترح توصيلة بلا سعر',
+              reason: 'ينتظر قرارك',
+              action: { label: 'افتح المقترح', onPress: () => fire('مقترح') },
+              onPress: () => fire('صفحة التوصيلة'),
+            },
+          ]}
+        />
+      </div>
+      {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join(' ، ')}</span></div> : null}
+    </div>
+  );
+}
+
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
+  { id: 'needs-you', name: 'يحتاجك (MICRO-R7)', content: <NeedsYouGarden /> },
   { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
   { id: 'balance-row', name: 'صف المستحق (مانج)', content: <BalanceRowGarden /> },
   { id: 'decision-75-divider', name: 'القرار 75 — الخط الداخلي بين الصفوف', content: <Decision75DividerGarden /> },
