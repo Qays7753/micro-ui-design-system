@@ -664,6 +664,16 @@ export const arBase = {
   'lab.chipsApplied': { kind: 'title', text: 'المطبقة، تُزال بضغطها' },
   'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 زبائن' },
   'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
+  /* MICRO-R7 (14-delivery §2): مربّعا التوصيل — شكل Tile الثاني
+     layout="action" مع tone="anchor" للغامق (V01/V02/V04/V05). */
+  'tile.actionBook': { kind: 'button', text: 'احجز توصيلاً' },
+  'tile.actionBalances': { kind: 'button', text: 'مبالغ عند السائقين' },
+  'lab.tileActionAt3': { kind: 'caption', text: 'عند 3 سائقين' },
+  'lab.tileActionAt14': { kind: 'caption', text: 'عند 14 سائقاً' },
+  'lab.tileActionNothing': { kind: 'caption', text: 'لا شيء الآن' },
+  'lab.tileActionLate': { kind: 'caption', text: 'متأخر' },
+  'lab.tileActionLateHidden': { kind: 'caption', text: 'فيها متأخر' },
+  'lab.h.tileAction': { kind: 'title', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
   // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
   // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
@@ -1375,6 +1385,9 @@ export const arBase = {
   'month.12': { kind: 'screen-reader', text: 'كانون الأول' },
   // The TEN order states + their «next step» texts (ADDENDUM 2.2.1 — the
   // badge text and the next-step label ride the SAME table).
+  /* MICRO-R7 (06-rows TEXTS): فاصل السطر الثاني المشترك — «سلمى
+   * الحوراني، طلب 1210». قطعة ترى لا تُقرأ (aria-hidden عند التركيب). */
+  'order.captionSep': { kind: 'badge', text: '، ' },
   'order.draft': { kind: 'badge', text: 'مسودة' },
   'order.tentative': { kind: 'badge', text: 'اتفاق مبدئي' },
   'order.confirmed': { kind: 'badge', text: 'مؤكد' },

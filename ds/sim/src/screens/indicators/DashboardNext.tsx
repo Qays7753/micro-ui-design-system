@@ -688,8 +688,8 @@ export function DashboardNextScreen() {
                 title="مالك"
                 center={{ label: 'معك الآن', value: cash, text: moneyText(cash), unit: 'د' }}
                 items={[
-                  { id: 'for-you', name: 'لك', color: 'var(--mds-color-brand-logo)', value: h.receivables, text: moneyText(h.receivables), unit: 'د' },
-                  { id: 'against-you', name: 'عليك', color: 'var(--mds-color-brand-signal)', value: h.owed.total, text: moneyText(h.owed.total), unit: 'د' },
+                  { id: 'for-you', name: 'لك', color: 'var(--mds-role-money-in)', value: h.receivables, text: moneyText(h.receivables), unit: 'د' },
+                  { id: 'against-you', name: 'عليك', color: 'var(--mds-role-money-out)', value: h.owed.total, text: moneyText(h.owed.total), unit: 'د' },
                   { id: 'daily', name: 'مصروف يومي', color: 'var(--mds-color-on-anchor-secondary)', value: dailyAvg, text: String(dailyAvg), unit: 'د' },
                   { id: 'per-order', name: 'الطلب الواحد', color: 'var(--mds-color-brand-data)', value: perOrder, text: perOrder === null ? '' : String(perOrder), unit: 'د' },
                 ]}
@@ -851,8 +851,8 @@ export function DashboardNextScreen() {
                 hidden={hidden}
                 center={{ label: 'معك الآن', value: cash, text: moneyText(cash), unit: 'د' }}
                 items={[
-                  { id: 'for-you', name: 'لك', color: 'var(--mds-color-brand-logo)', value: h.receivables, text: moneyText(h.receivables), unit: 'د' },
-                  { id: 'against-you', name: 'عليك', color: 'var(--mds-color-brand-signal)', value: h.owed.total, text: moneyText(h.owed.total), unit: 'د' },
+                  { id: 'for-you', name: 'لك', color: 'var(--mds-role-money-in)', value: h.receivables, text: moneyText(h.receivables), unit: 'د' },
+                  { id: 'against-you', name: 'عليك', color: 'var(--mds-role-money-out)', value: h.owed.total, text: moneyText(h.owed.total), unit: 'د' },
                   { id: 'daily', name: 'مصروف يومي', color: 'var(--mds-color-on-anchor-secondary)', value: dailyAvg, text: String(dailyAvg), unit: 'د' },
                   { id: 'per-order', name: 'الطلب الواحد', color: 'var(--mds-color-brand-data)', value: perOrder, text: perOrder === null ? '' : String(perOrder), unit: 'د' },
                 ]}
