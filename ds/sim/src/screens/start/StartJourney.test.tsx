@@ -26,7 +26,7 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
   it('J01: الشعار والعنوان والزر والرابطان والشروط', () => {
     const { container } = render(<StartFlow />);
     const h1 = container.querySelector('h1');
-    expect(h1?.textContent).toContain('شغلك كله،');
+    expect(h1?.textContent).toBe(START_TEXTS.welcome.title);
     expect(screen.getByText(START_TEXTS.welcome.line)).toBeTruthy();
     expect(screen.getByText('المتابعة باستخدام Google')).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.browse)).toBeTruthy();
@@ -174,27 +174,38 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
   });
 });
 
-describe('شريط المحاكاة: زر «تجاوز»', () => {
+describe('شريط المحاكاة: زر «تجاوز» — الشاشة الأولى وحدها (MICRO-R7 APPROVAL البند 2)', () => {
   const SCREENS = [
     'welcome', 'waiting', 'cancelled', 'offline', 'return', 'expired',
     'browser', 'roles', 'projectName', 'noAccount', 'createAccount',
     'firstOpen', 'driverStart', 'driverWait', 'sharedPhone', 'signedOut',
   ] as const;
 
-  it.each(SCREENS)('%s: «تجاوز» عائم أعلى اليمين ويخرج (قرار المالك 27/12)', (sc) => {
+  it('welcome: «تجاوز» عائم أعلى اليمين ويخرج', () => {
     const onExit = vi.fn();
-    const { container } = render(<StartFlow startScreen={sc} onExit={onExit} />);
-    /* الشريط السفلي أُلغي — «تجاوز» زر عائم أعلى الشاشة يمينًا:
-       لمس 44 وبعده عن اليمين 16 (ومعه الرجوع 72)، وفوق الطبقات. */
+    const { container } = render(<StartFlow startScreen="welcome" onExit={onExit} />);
     const skip = container.querySelector('.sim-start-skip');
-    expect(skip, `«تجاوز» مفقود في ${sc}`).toBeTruthy();
+    expect(skip, '«تجاوز» مفقود في welcome').toBeTruthy();
     expect(container.querySelector('[data-sim-bar]')).toBeNull();
-    /* الهندسة (44 لمسًا و16 من اليمين و54 مع الرجوع) من فحص
-       المتصفح start_check 48/48 — jsdom بلا تخطيط. */
+    /* الهندسة (44 لمسًا و16 من اليمين) من فحص المتصفح
+       start_check — jsdom بلا تخطيط. */
     expect(skip!.className).toContain('sim-start-skip');
     fireEvent.click(skip!);
     expect(onExit).toHaveBeenCalledTimes(1);
   });
+
+  it.each(SCREENS.filter((s) => s !== 'welcome'))(
+    '%s: بلا «تجاوز» — الشاشة الأولى وحدها (يتقدم على 4/02 §2)',
+    (sc) => {
+      const onExit = vi.fn();
+      const { container } = render(<StartFlow startScreen={sc} onExit={onExit} />);
+      expect(
+        container.querySelector('.sim-start-skip'),
+        `«تجاوز» لا يزال في ${sc}`,
+      ).toBeNull();
+      expect(container.querySelector('[data-sim-bar]')).toBeNull();
+    },
+  );
 });
 
 describe('الرحلة متصلة: كل طريق إلى نهايته', () => {

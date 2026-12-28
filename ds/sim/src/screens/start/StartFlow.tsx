@@ -12,9 +12,9 @@
  * لا دخول حقيقي ولا شبكة ولا تخزين — أزرار Google شكلية
  * (GoogleSlotSim) والدخول الشكلي يكمل محليًا.
  *
- * شريط المحاكاة (data-sim-bar): زر «تجاوز» أسفل يسار من أول
- * شاشة إلى آخرها — يخرج فورًا إلى شاشة الأدوار (onExit)،
- * وفتح الرحلة من جديد يبدأ من أولها (state جديد).
+ * شريط المحاكاة (data-sim-bar): زر «تجاوز» عائم في زاوية الشاشة
+ * الأولى وحدها (MICRO-R7 APPROVAL البند 2) — يخرج فورًا إلى شاشة
+ * الأدوار (onExit)، وفتح الرحلة من جديد يبدأ من أولها (state جديد).
  * نهايات الرحلة تدخل المحاكاة الموجودة (onEnter):
  * بطاقات J07 إلى حساب المالك، والمورد إلى حسابه، والزائر
  * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى الزائر.
@@ -129,15 +129,10 @@ function BackButton({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** عنوان الترحيب: سطران 32/42 وزن 600 (J01/J02/J13/J14/J15). */
-function WelcomeTitle({ a, b }: { a: string; b: string }) {
-  return (
-    <h1 className="sim-start-title-welcome">
-      {a}
-      <br />
-      {b}
-    </h1>
-  );
+/** عنوان الترحيب: سطر واحد 27/38 وزن 600 (MICRO-R7 4/02 §1:
+ *  type.welcome-title الجديد — لا <br>). */
+function WelcomeTitle({ text }: { text: string }) {
+  return <h1 className="sim-start-title-welcome">{text}</h1>;
 }
 
 /** الروابط النصية أسفل الزر الأساسي: 48 لمسًا لكل رابط. */
@@ -259,20 +254,15 @@ function StartShell({
         <div className="sim-start-body">{children}</div>
       )}
       {fixed}
-      {/* قرار المالك 27/12: «تجاوز» زر عائم أعلى الشاشة يمينًا لا
-          يأخذ أي مساحة — لمس 44 وبعده عن اليمين 16 ويحترم
-          safe-area؛ ومع زر الرجوع على خط واحد إلى يساره بمسافة 8.
-          J07: فوق الشريط العلوي. J11/J12: فوق الطبقة المعتمة. */}
-      <button
-        type="button"
-        className={
-          'sim-start-skip' +
-          (back || inFlowBack ? ' sim-start-skip--with-back' : '')
-        }
-        onClick={onExit}
-      >
-        تجاوز
-      </button>
+      {/* MICRO-R7 APPROVAL البند 2 (27/12): «تجاوز» في المحاكاة وحدها
+          للتجربة، صغيراً في زاوية الشاشة الأولى وحدها — ولا يُنقل إلى
+          التطبيق (يتقدم على 4/02 §2 الذي حذفه). زر عائم أعلى الشاشة
+          لا يأخذ أي مساحة: لمس 44 وبعده عن اليمين 16 ويحترم safe-area. */}
+      {screen === 'welcome' ? (
+        <button type="button" className="sim-start-skip" onClick={onExit}>
+          تجاوز
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -344,7 +334,7 @@ export function StartFlow({
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup ref={j01LogoRef} hidden={logoFlight} />
-          <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
+          <WelcomeTitle text={START_TEXTS.welcome.title} />
           <p className="sim-start-sub">{START_TEXTS.welcome.line}</p>
           <GoogleSlotSim onPress={() => setScreen('waiting')} />
           <TextLinks
@@ -381,7 +371,7 @@ export function StartFlow({
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup />
-          <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
+          <WelcomeTitle text={START_TEXTS.welcome.title} />
           <p className="sim-start-sub">{START_TEXTS.welcome.line}</p>
           {/* النموذج J02: مؤشر الانتظار مكان زر Google — حاوية
               52 بحشو status-neutral-bg ونص 600 ومؤشر 20. */}
@@ -411,7 +401,7 @@ export function StartFlow({
           )}
         >
           <LogoLockup />
-          <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
+          <WelcomeTitle text={START_TEXTS.welcome.title} />
           {screen === 'cancelled' ? (
             <InlineBanner tone="neutral" label={START_TEXTS.cancelled.banner} />
           ) : (
@@ -1023,7 +1013,7 @@ export function StartFlow({
           )}
         >
           <LogoLockup />
-          <WelcomeTitle a={START_TEXTS.signedOut.title} b={START_TEXTS.signedOut.title2} />
+          <WelcomeTitle text={START_TEXTS.signedOut.title} />
           {/* النموذج J13: الشريط أخضر نغمة done. */}
           <InlineBanner tone="done" label={START_TEXTS.signedOut.banner} />
           <GoogleSlotSim onPress={() => setScreen('waiting')} />

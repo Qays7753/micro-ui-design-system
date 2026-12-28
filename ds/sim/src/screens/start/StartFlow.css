@@ -113,8 +113,9 @@
 
 /* ── العنوان والسطر ──────────────────────────────────── */
 
-/* عنوان الترحيب 32/42 وزن 600 (J01/J02/J10/J13/J14/J15)،
-   سطران محفوظان بـ<br> في JSX. */
+/* عنوان الترحيب من type.welcome-title (27/38 وزن 600) — MICRO-R7
+   4/02: سطر واحد بلا <br> (J01/J02/J13/J14/J15)، وJ10/J11 بكلماتهما
+   على المقاس نفسه. */
 .sim-start-title-welcome {
   margin: 14px 0 0;
   font-family: var(--mds-type-display-font, 'Rubik');
@@ -915,11 +916,6 @@
   z-index: 5;
 }
 
-.sim-start-skip--with-back {
-  inset-block-start: 54px;
-  inset-inline-start: 72px;
-}
-
 /* ── إزالة أزرار dev من الشاشة (الوصول من لوحة المحاكاة) ── */
 
 .sim-start-dev {
@@ -1084,4 +1080,44 @@
 .sim-start[data-start-screen='cancelled'] .sim-start-body,
 .sim-start[data-start-screen='offline'] .sim-start-body {
   padding-block-end: 14px;
+}
+
+/* ── MICRO-R7 4/02 الشاشة الأولى (component.css كما هو — مكانها
+   هنا بعد القواعد الموجودة). حجم العنوان من type.welcome-title
+   نفسه (27/38)، والرسم يأخذ ما بقي من الشاشة والكلام كاملاً
+   تحته، وإذا ضاقت تتحرك الصفحة. لا يتغير StartArt.css. ── */
+
+/* الرسم يأخذ ما بقي من الشاشة، والكلام كاملاً تحته. وإذا ضاقت، تتحرك الصفحة. */
+.sim-start[data-start-screen='welcome'],
+.sim-start[data-start-screen='waiting'],
+.sim-start[data-start-screen='cancelled'],
+.sim-start[data-start-screen='offline'] {
+  overflow-y: auto;
+}
+
+.sim-start:is([data-start-screen='welcome'], [data-start-screen='waiting'], [data-start-screen='cancelled'], [data-start-screen='offline']) .mds-start-art {
+  flex: 1 0 var(--mds-size-start-art-welcome-min);
+  block-size: auto;
+  min-block-size: var(--mds-size-start-art-welcome-min);
+  max-block-size: none;
+}
+
+.sim-start:is([data-start-screen='welcome'], [data-start-screen='waiting'], [data-start-screen='cancelled'], [data-start-screen='offline']) .sim-start-body {
+  flex: none;
+  padding-block: var(--mds-space-20) calc(var(--mds-space-16) + var(--mds-safe-bottom));
+}
+
+.sim-start-title-welcome { margin-block-start: var(--mds-space-12); }
+.sim-start-title-welcome + .sim-start-sub { margin-block-start: var(--mds-space-4); text-wrap: pretty; }
+
+/* كل رابط بسطر واحد. وإذا كبر الخط، صارا تحت بعضهما. */
+.sim-start .sim-start-links { flex-wrap: wrap; }
+
+.sim-start .sim-start-links .sim-start-linkrow {
+  flex: 1 1 auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  text-align: center;
+  color: var(--mds-color-brand-text);
+  font-size: var(--mds-type-body-strong-size);
 }
