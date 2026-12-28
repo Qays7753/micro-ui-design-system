@@ -40,6 +40,7 @@ import {
   ProjectsBadgeIcon,
   SafetyShieldIcon,
   SidePanel,
+  SlideName,
   Sheet,
   TrashIcon,
   RowCaretIcon,
@@ -154,6 +155,8 @@ function PanelRow({
   danger = false,
   end,
   small = false,
+  /** بلا دائرة (K01: بدّل الحساب وسجّل الخروج) — الأيقونة 24 عارية بلون الصف. */
+  bare = false,
   onPress,
 }: {
   title: string;
@@ -164,6 +167,7 @@ function PanelRow({
   danger?: boolean;
   end?: React.ReactNode;
   small?: boolean;
+  bare?: boolean;
   onPress?: () => void;
 }) {
   /* صف المفاتيح بلا onPress = div حتى لا يتداخل زر داخل زر —
@@ -181,10 +185,17 @@ function PanelRow({
       }
     >
       {/* النموذج K01: الأيقونة 20 أبيض داخل دائرة 36 بلون المجموعة
-          (مرجاني للمشروع، داكن للحساب، أزرق رمادي للتطبيق). */}
-      <span className="sim-apanel-row-circle" style={{ background: circleBg }} aria-hidden="true">
-        {icon}
-      </span>
+          (مرجاني للمشروع، داكن للحساب، أزرق رمادي للتطبيق) — وبطاقة
+          «بدّل الحساب» الأيقونتان عاريتان 24 بلا دائرة (K01 وM03). */}
+      {bare ? (
+        <span className="sim-apanel-row-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : (
+        <span className="sim-apanel-row-circle" style={{ background: circleBg }} aria-hidden="true">
+          {icon}
+        </span>
+      )}
       <span className="sim-apanel-row-text">
         <span className="sim-apanel-row-title">{title}</span>
         {line ? <span className="sim-apanel-row-line">{line}</span> : null}
@@ -306,8 +317,10 @@ function K01Body({
               </span>
               <span className="sim-apanel-account-text">
                 {/* الأسماء من بيانات المحاكاة: المشروع الحالي ومالكه
-                    حسب الدور — لا أسماء نموذج ثابتة. */}
-                <span className="sim-apanel-account-name">{current.name}</span>
+                    حسب الدور — لا أسماء نموذج ثابتة. اسم المشروع الطويل
+                    SlideName (MICRO-R7 1/13 §3 وM04): سطر واحد يخفّ
+                    طرفه ويمشي، والطرف من `sim-apanel-account-name`. */}
+                <SlideName className="sim-apanel-account-name">{current.name}</SlideName>
                 <span className="sim-apanel-account-sub">{person}، {caption}</span>
               </span>
               <span className="sim-apanel-account-arrow" aria-hidden="true">
@@ -486,8 +499,10 @@ function K01Body({
           </div>
 
           <div className="sim-apanel-card sim-apanel-card--last">
-            <PanelRow title="بدّل الحساب" circleBg={CIRCLE.account} icon={<UserSwitchIcon size={20} />} small onPress={() => setConfirm('switch')} />
-            <PanelRow title="سجّل الخروج" circleBg={CIRCLE.account} icon={<SignOutIcon size={20} />} small danger onPress={() => setConfirm('signout')} />
+            {/* بطاقة الخروج (K01 وM03): أيقونتان عاريتان 24 بلا دائرة،
+                وسجّل الخروج بلون الخطر — ولا دائرة داكنة تظلّلها. */}
+            <PanelRow title="بدّل الحساب" circleBg={CIRCLE.account} icon={<UserSwitchIcon size={24} />} small bare onPress={() => setConfirm('switch')} />
+            <PanelRow title="سجّل الخروج" circleBg={CIRCLE.account} icon={<SignOutIcon size={24} />} small bare danger onPress={() => setConfirm('signout')} />
           </div>
 
           <p className="sim-apanel-version">مايكرو، الإصدار 1.0</p>
