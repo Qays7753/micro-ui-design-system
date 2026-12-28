@@ -32,3 +32,17 @@ bun.lock
 logs/host-check/
 logs/host-check-proof/
 logs/host-check-prefix/
+
+# تنظيف 28/12/2026: مخلفات الجلسات لا تُرفع. القديم منها محفوظ في وسم
+# archive/all-2026-12-28. ما بقي متتبعاً هنا تذكره وثيقة أو اختبار.
+/backups/
+/logs/
+/tool-results/
+/scripts-local/
+/scripts_local/
+/reports/**/*.png
+/reports/**/*.jpg
+/reports/**/*.webp
+/reports/**/*.webm
+/reports/**/*.zip
+/reports/**/*.log

@@ -1,2 +1,0 @@
-PASS ds-dup/css | 128 component css files, no block >3 declarations shared between two components
-total: 1 ok, 0 failed

@@ -1,0 +1,280 @@
+/* من الدفعة الأولى (06 و12) كما سُلّمت. للعرض هنا وحده، لا تُنسخ مرة ثانية. */
+/* SlideName.css — MICRO-R7، النقطة 6. كل قيمة رمز من tokens.json. */
+
+.mds-slide-name {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+
+  /* طرف الاسم: ظاهر من أوله، ويخف عند آخر السطر. الاتجاه من dir. */
+  --mds-slide-name-to: left;
+}
+
+.mds-slide-name[dir='ltr'] {
+  --mds-slide-name-to: right;
+}
+
+.mds-slide-name-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mds-slide-name[data-at='start'] {
+  -webkit-mask-image: linear-gradient(to var(--mds-slide-name-to), #000 calc(100% - var(--mds-space-24)), transparent);
+  mask-image: linear-gradient(to var(--mds-slide-name-to), #000 calc(100% - var(--mds-space-24)), transparent);
+}
+
+.mds-slide-name[data-at='mid'] {
+  -webkit-mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24), #000 calc(100% - var(--mds-space-24)), transparent);
+  mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24), #000 calc(100% - var(--mds-space-24)), transparent);
+}
+
+.mds-slide-name[data-at='end'] {
+  -webkit-mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24));
+  mask-image: linear-gradient(to var(--mds-slide-name-to), transparent, #000 var(--mds-space-24));
+}
+/*
+ * 06 — ترتيب الصفوف (MICRO-R7). كل قيمة رمز من tokens.json.
+ *
+ * هذا هو الشكل النهائي للصف المشترك. مالكه ObjectRow.css، ويستعمله
+ * MovementRow وTransferRow وBalanceRow وOrderRow بالأصناف نفسها.
+ * ما يُحذف من كل ملف مكتوب في README.md، القسم 3.
+ */
+
+.mds-object-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--mds-layout-row-line-gap) var(--mds-layout-row-gap);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-row-with-mark);
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+
+/* صف بلا سطر ثانٍ: في الوسط. */
+.mds-object-row--single {
+  align-items: center;
+}
+
+.mds-object-row:not(.mds-object-row--passive):active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ── البداية: دائرة 40 فيها سهم 20، أو صورة 40 ── */
+.mds-row-circle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-row-circle);
+  block-size: var(--mds-size-row-circle);
+  border-radius: var(--mds-radius-full);
+  color: var(--mds-color-surface);
+}
+
+.mds-row-circle--in { background-color: var(--mds-role-money-in); }
+.mds-row-circle--out { background-color: var(--mds-role-money-out); }
+.mds-row-circle--transfer { background-color: var(--mds-color-brand-signal); }
+
+.mds-row-circle--waiting {
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-row-circle--neutral {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* المبالغ مخفية، أو الحركة ملغاة: يبقى الشكل ويذهب لون المعنى. */
+.mds-row-circle--muted { background-color: var(--mds-color-text-secondary); }
+
+.mds-object-row--circle {
+  --mds-row-divider-lead: calc(var(--mds-layout-row-divider-inset-40) + var(--mds-layout-row-gap));
+}
+
+/* ── الوسط: الاسم على سطر واحد (SlideName)، والتفصيل تحته ── */
+.mds-object-row-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+
+  /* إن ضاق المكان عن هذا الحد، نزل المبلغ سطراً تحت الاسم. لا يُقص أبداً. */
+  min-inline-size: calc(var(--mds-type-body-size) * 5);
+}
+
+.mds-object-row-title {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-object-row-caption {
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* ── النهاية: المبلغ أو الوقت، وتحته التاريخ أو الحالة. لا يُقص ولا يتحرك ── */
+.mds-object-row-end {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--mds-layout-row-line-gap);
+  margin-inline-start: auto;
+}
+
+.mds-object-row-value {
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: var(--mds-font-numeric);
+  white-space: nowrap;
+}
+
+/* الفلس أصغر وأخف. والمبلغ الأقل من دينار: فلسه بالحجم الكامل. */
+.mds-object-row-value .mds-money--fils-small .mds-money-fraction {
+  font-size: var(--mds-size-row-fils);
+}
+
+/* «ص» و«م» بعد الوقت: أخف من الرقم. */
+.mds-object-row-value-word {
+  font-size: var(--mds-type-label-size);
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-object-row-time {
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}
+
+/* الحالة كلمة ملوّنة مكان الشارة. */
+.mds-object-row-time--waiting,
+.mds-object-row-time--problem,
+.mds-object-row-time--neutral {
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+.mds-object-row-time--waiting { color: var(--mds-color-status-waiting-fg); }
+.mds-object-row-time--problem { color: var(--mds-color-status-problem-fg); }
+
+/* حركة ملغاة: المبلغ مشطوب ورمادي. */
+.mds-object-row--cancelled .mds-money-value { text-decoration: line-through; }
+
+/* ── التحميل: مكان الصف نفسه، فلا يقفز شيء عند الوصول ── */
+.mds-row-skeleton {
+  align-self: center;
+  gap: var(--mds-space-12);
+}
+
+.mds-row-skeleton--end {
+  inline-size: var(--mds-size-badge);
+  min-inline-size: 22%;
+}
+
+.mds-row-skeleton--end .mds-skeleton--body { inline-size: 100%; }
+/*
+ * 12 — لوح أم صفحة (MICRO-R7). مالكه Sheet.css. كل قيمة رمز من tokens.json.
+ * هذه القواعد وحدها تتغير. باقي Sheet.css يبقى كما هو: السحب، والستارة، والطبقات، والحركة.
+ */
+
+/* ── 1. اللوح القصير: اختيار أو تأكيد أو نظرة ──
+   بطول محتواه، ولا يزيد عن 62% من الشاشة. ما زاد يُمرَّر داخله.
+   يحل محل min-height: 50% وmax-height: 92% وradius-lg في .mds-sheet-panel. */
+.mds-sheet:not(.mds-sheet--form, .mds-sheet--full, .mds-sheet--size-full) .mds-sheet-panel {
+  min-block-size: 0;
+  max-block-size: var(--mds-size-sheet-short-max);
+}
+
+.mds-sheet:not(.mds-sheet--size-full) .mds-sheet-panel {
+  border-start-start-radius: var(--mds-radius-xl);
+  border-start-end-radius: var(--mds-radius-xl);
+}
+
+/* قائمة اختيارات (variant="choice"): أبيض، والصفوف مباشرة عليه بلا بطاقة داخلية. */
+.mds-sheet--choice .mds-sheet-panel {
+  background-color: var(--mds-color-surface);
+}
+
+.mds-sheet--choice .mds-sheet-body {
+  gap: 0;
+  padding-inline: 0;
+  padding-block-end: calc(var(--mds-space-12) + env(safe-area-inset-bottom));
+}
+
+.mds-sheet--choice .mds-sheet-header {
+  padding-block-end: var(--mds-space-8);
+}
+
+/* العنوان لا يدخل تحت زر ✕ مهما كبر الخط. */
+.mds-sheet:not(.mds-sheet--size-full) .mds-sheet-header {
+  padding-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-icon-button));
+}
+
+/* الصف المختار: علامة صح في آخره. */
+.mds-sheet-check {
+  flex: none;
+  align-self: center;
+  color: var(--mds-color-brand-anchor);
+}
+
+/* الصف غير المختار يحجز مكان العلامة، فتبقى المبالغ على خط واحد. */
+.mds-sheet-check[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* نص التأكيد، وزرّاه تحت بعضهما: الآمن أولاً. */
+.mds-sheet-message {
+  margin: 0;
+  padding-inline: var(--mds-layout-sheet-padding);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-sheet-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-16) var(--mds-layout-sheet-padding) var(--mds-space-4);
+}
+
+.mds-sheet-buttons .mds-button {
+  inline-size: 100%;
+}
+
+/* ── 2. شاشة الكتابة (size="full"): بيع، تحصيل، مصروف، وكل ما فيه حقل ──
+   أرضية canvas والحقول بيضاء. الرأس: ✕ ثم العنوان. الحفظ في الأسفل دائماً. */
+.mds-sheet--size-full .mds-sheet-panel,
+.mds-sheet--size-full .mds-sheet-contextbar {
+  background-color: var(--mds-color-canvas);
+}
+
+.mds-sheet--size-full .mds-sheet-contextbar {
+  block-size: auto;
+  min-block-size: var(--mds-size-context-bar);
+  gap: var(--mds-space-4);
+  padding-inline-start: var(--mds-space-8);
+}
+
+.mds-sheet--size-full .mds-sheet-title-full {
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
+.mds-sheet--size-full .mds-sheet-body {
+  gap: var(--mds-layout-field-to-field);
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) var(--mds-layout-screen-margin-phone);
+}
+
+.mds-sheet--size-full .mds-action-bar .mds-button {
+  flex: 1;
+}
+
+/* ── 3. تقليل الحركة ── موجود في Sheet.css: يظهر في مكانه بلا انزلاق. */

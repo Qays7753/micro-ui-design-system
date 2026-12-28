@@ -1,0 +1,101 @@
+diff --git a/ds/src/components/GuestShell/GuestShell.css b/ds/src/components/GuestShell/GuestShell.css
+index d4ef6f34a..8f03ee3ce 100644
+--- a/ds/src/components/GuestShell/GuestShell.css
++++ b/ds/src/components/GuestShell/GuestShell.css
+@@ -60,6 +60,39 @@
+   inline-size: fit-content;
+ }
+ 
++/* MICRO-R7: «ابحث في السوق» يأخذ ما بقي من الشريط. */
++.mds-guest-search {
++  display: flex;
++  flex: 1;
++  align-items: center;
++  gap: var(--mds-space-8);
++  min-inline-size: 0;
++  min-block-size: var(--mds-size-touch-min);
++  padding-inline: var(--mds-space-16);
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-color-surface);
++  color: var(--mds-color-text-secondary);
++  font-family: var(--mds-type-body-font);
++  font-size: var(--mds-type-body-size);
++  line-height: var(--mds-type-body-line);
++  text-align: start;
++}
++
++.mds-guest-search span {
++  overflow: hidden;
++  text-overflow: ellipsis;
++  white-space: nowrap;
++}
++
++.mds-guest-search svg { flex: none; }
++.mds-guest-search:active { background-color: var(--mds-color-surface-pressed); }
++
++.mds-guest-search:focus-visible {
++  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
++  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
++}
++
+ /* The content: everything the app composed (10.2(8)'s pattern)
+    scrolls INSIDE the shell under the bar — overscroll contained so
+    the drag never pulls the page under the shell. */
+diff --git a/ds/src/components/GuestShell/GuestShell.tsx b/ds/src/components/GuestShell/GuestShell.tsx
+index 6043f7b61..ad2f27eb4 100644
+--- a/ds/src/components/GuestShell/GuestShell.tsx
++++ b/ds/src/components/GuestShell/GuestShell.tsx
+@@ -35,6 +35,8 @@
+  */
+ import { useEffect, useRef, useState } from 'react';
+ import { GoogleSignInSlot } from '../GoogleSignInSlot/index';
++import { SearchIcon } from '../../icons';
++import { Button } from '../Button/index';
+ import { MicroLogo } from '../MicroLogo/index';
+ import type { Ref } from 'react';
+ import { getToken } from '../../tokens/tokens';
+@@ -61,6 +63,8 @@ function MicroMark({ markRef }: { markRef?: Ref<HTMLSpanElement> }) {
+ export function GuestShell({
+   children,
+   markRef,
++  search,
++  signIn,
+   className,
+   id,
+   style,
+@@ -100,7 +104,17 @@ export function GuestShell({
+         <MicroMark markRef={markRef} />
+         {/* §1.24-2: the BAR form of Google's own slot at the end — the
+             container only; Google draws the button itself (4.30). */}
+-        <GoogleSignInSlot size="sm" />
++        {search ? (
++          <button type="button" className="mds-guest-search" onClick={search.onPress}>
++            <SearchIcon size={20} />
++            <span>{search.label}</span>
++          </button>
++        ) : null}
++        {signIn ? (
++          <Button variant="primary" size="sm" onPress={signIn.onPress}>{signIn.label}</Button>
++        ) : (
++          <GoogleSignInSlot size="sm" />
++        )}
+       </header>
+       <div className="mds-guest-content" ref={contentRef}>
+         {children}
+diff --git a/ds/src/components/GuestShell/GuestShell.types.ts b/ds/src/components/GuestShell/GuestShell.types.ts
+index 02889ad89..ff9a540df 100644
+--- a/ds/src/components/GuestShell/GuestShell.types.ts
++++ b/ds/src/components/GuestShell/GuestShell.types.ts
+@@ -21,6 +21,11 @@ export interface GuestShellProps extends HTMLAttributes<HTMLDivElement> {
+    *  app's aim for the visitor's opening target (the bar carries no
+    *  Ask button — decision 35). */
+   markRef?: Ref<HTMLSpanElement>;
++  /** MICRO-R7: «ابحث في السوق» في الشريط. يفتح بحث السوق. */
++  search?: { label: string; onPress: () => void };
++  /** MICRO-R7: «ادخل» آخر الشريط. حين يُمرر يأخذ مكان خانة Google فيه:
++   *  زر Google نفسه صار في بطاقة الدعوة تحت الشريط. */
++  signIn?: { label: string; onPress: () => void };
+   /** React 19 ref-as-prop on the shell root. */
+   ref?: Ref<HTMLDivElement>;
+   /** Standard pass-throughs. */

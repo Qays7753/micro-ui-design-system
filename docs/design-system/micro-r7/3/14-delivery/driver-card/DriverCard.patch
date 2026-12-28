@@ -1,0 +1,22 @@
+diff --git a/ds/src/components/DriverCard/DriverCard.tsx b/ds/src/components/DriverCard/DriverCard.tsx
+index 9c0911df0..095d93fff 100644
+--- a/ds/src/components/DriverCard/DriverCard.tsx
++++ b/ds/src/components/DriverCard/DriverCard.tsx
+@@ -29,7 +29,7 @@
+  */
+ import { useState } from 'react';
+ import { t } from '../../i18n/ar';
+-import { FavoriteIcon, RatingIcon, RouteIcon } from '../../icons';
++import { SaveIcon, RatingIcon, RouteIcon } from '../../icons';
+ import { IsolatedText } from '../../lib/isolate';
+ import { usePress } from '../../lib/use-press';
+ import { StatusBadge } from '../StatusBadge/index';
+@@ -74,7 +74,7 @@ export function DriverCard({
+         onPointerUp: (e) => e.stopPropagation(),
+       } : {})}
+     >
+-      <FavoriteIcon size={20} weight={favorite ? 'fill' : 'regular'} aria-hidden="true" />
++      <SaveIcon size={20} weight={favorite ? 'fill' : 'regular'} aria-hidden="true" />
+     </button>
+   );
+ 

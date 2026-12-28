@@ -1,0 +1,127 @@
+/*
+ * 09 — أزرار التاريخ (MICRO-R7). كل قيمة رمز من tokens.json.
+ * اليمين هو التالي، واليسار هو السابق، في المكانين.
+ */
+
+/* ── أ. رأس بطاقة «هذا الأسبوع» (ChartBalance) ──
+   يحل محل قواعد header وtitle وcaption وsteps وstep في ChartBalance.css.
+   القوس وما تحته لا يتغير فيه شيء. */
+.mds-chart-balance-header {
+  display: grid;
+  grid-template-columns: var(--mds-size-period-step) minmax(0, 1fr) var(--mds-size-period-step);
+  align-items: center;
+}
+
+.mds-chart-kit-card .mds-chart-balance-step {
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-period-step);
+  block-size: var(--mds-size-period-step);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+.mds-chart-kit-card .mds-chart-balance-step:active {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
+/* لا أسبوع بعده: يبهت ولا يختفي، حتى يبقى الرأس متوازناً. */
+.mds-chart-kit-card .mds-chart-balance-step:disabled {
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-disabled-fg);
+  opacity: 1;
+}
+
+.mds-chart-kit-card .mds-chart-balance-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  min-block-size: var(--mds-size-touch-min);
+  text-align: center;
+}
+
+.mds-chart-balance-title {
+  margin: 0;
+  font-size: var(--mds-type-title-card-size);
+  font-weight: var(--mds-type-title-card-weight);
+  line-height: var(--mds-type-title-card-line);
+}
+
+.mds-chart-balance-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  font-weight: var(--mds-type-caption-weight);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* «ارجع»: يظهر حين تبتعد عن هذا الأسبوع. الوسط كله يُضغط. */
+.mds-chart-balance-return {
+  color: var(--mds-color-brand-text);
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+/* ── ب. شهر «الطلبات» (PeriodSwitcher حين items فيها حجم واحد) ──
+   بطاقة بيضاء واحدة فيها ثلاثة أزرار بينها خطوط. */
+.mds-period-bar {
+  box-sizing: border-box;
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, var(--mds-size-period-step)) minmax(var(--mds-size-period-now-min), 1fr) minmax(0, var(--mds-size-period-step));
+
+  /* خط كبير: لا تتسع بجانب الأزرار، فتأخذ سطرها وتنزل الأزرار. */
+  min-inline-size: calc(var(--mds-type-body-size) * 8);
+  min-block-size: var(--mds-size-touch-min);
+  overflow: hidden;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-period-bar-step,
+.mds-period-bar-now {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--mds-color-brand-anchor);
+  font: inherit;
+  text-align: center;
+}
+
+.mds-period-bar-now {
+  border-inline: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-period-bar-hint {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-tab-label-size);
+  line-height: var(--mds-type-tab-label-line);
+  white-space: nowrap;
+}
+
+/* بعيد عن الشهر الحالي: الوسط يقول ماذا يفعل. */
+.mds-period-bar--away .mds-period-bar-now { background-color: var(--mds-color-brand-selected-bg); }
+
+.mds-period-bar--away .mds-period-bar-hint {
+  color: var(--mds-color-brand-text);
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+.mds-period-bar-step:active { background-color: var(--mds-color-surface-pressed); }
+.mds-period-bar-now:active { background-color: var(--mds-color-brand-selected-pressed); }
+.mds-period-bar-step:disabled { color: var(--mds-color-disabled-fg); }
+
+.mds-period-bar button:focus-visible,
+.mds-chart-kit-card .mds-chart-balance-heading:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
