@@ -195,6 +195,14 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* الضغط على الحبة المختارة (23.2): النموذج لم يذكرها — قاعدة
+   aria-pressed بخصوصية مساوية تسبق :active فتبقى الحبة ساكنة تحت
+   الإصبع (مخالفة صمت اللمس). نمط FilterChips نفسه (40-في-48):
+   المرسوم يغمق بلون anchor المضغوط. */
+.mds-filter-bar-chip[aria-pressed='true']:active {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
 /* التعطيل (23.2، 23.24(15)): disabled-fg، والمملوء يأخذ disabled-bg. */
 .mds-filter-bar-open:disabled,
 .mds-filter-bar-saved:disabled,
