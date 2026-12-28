@@ -316,6 +316,9 @@ export function FinanceScreen() {
             weekStart={0}
             max="31/12/2027"
             onChange={(v) => setWeekStartIso(dmyToIso(v.start))}
+            /* MICRO-R7 (2/09 §ب): وسط الشريط يرجع لأسبوع اليوم —
+               بذرة المحاكاة أسبوع SIM_TODAY نفسه (WEEK_START). */
+            onToday={() => setWeekStartIso(WEEK_START)}
           />
           <WeekBars
             values={daily}

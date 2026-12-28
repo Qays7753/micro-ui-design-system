@@ -736,6 +736,18 @@ const NOTIF_DEMO_IDS = {
   const [cardFarWeek, setCardFarWeek] = useState<PeriodValue>({ size: 'week', start: '08/11/2026' });
   const [dayPeriod, setDayPeriod] = useState<PeriodValue>({ size: 'day', start: formatDateParts(todayParts) });
   const [monthOnlyPeriod, setMonthOnlyPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
+  // MICRO-R7 (2/09-week-and-month §ب): شريط الحجم الواحد mds-period-bar —
+  // الشهر الحالي بوسطه الحي («اليوم 27»)، والشهر البعيد الذي يرجعه الوسط
+  // («ارجع لليوم» + --away)، والأسبوع المطوي على البطاقة نفسها. التقويم
+  // المثبت 27/11/2026 كما بقية حدائق المختبر.
+  const [barMonth, setBarMonth] = useState<PeriodValue>({ size: 'month', start: '01/11/2026' });
+  const [barAwayMonth, setBarAwayMonth] = useState<PeriodValue>({ size: 'month', start: '01/12/2026' });
+  const [barFoldFrom, setBarFoldFrom] = useState('2026-11-22');
+  const stepIsoWeek = (iso: string, delta: 1 | -1): string => {
+    const d = new Date(`${iso}T00:00:00`);
+    d.setDate(d.getDate() + 7 * delta);
+    return d.toISOString().slice(0, 10);
+  };
   // 4.14 — MonthGrid: §3.5-10's data (11/2026, today 27, selected 30) with
   // items dots; the range garden starts from a
   // COMPLETE draft (pressing a day restarts it — the live gate's own
@@ -4542,10 +4554,49 @@ const NOTIF_DEMO_IDS = {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('lab.periodMonthOnlyRow')}</span>
-            {/* single-size items: the month-only anatomy the DatePicker
-                composition rides (ADDENDUM §3.4-2) — the label is NOT a
-                button and no size sheet; the arrows switch months. */}
+            {/* single-size items: the BAR's static middle (the DatePicker
+                sheet's month — ADDENDUM §3.4-2's month-only anatomy, now
+                the MICRO-R7 §ب card): the middle is NOT a button and no
+                size sheet; the arrows switch months. */}
             <PeriodSwitcher value={monthOnlyPeriod} onChange={setMonthOnlyPeriod} items={['month']} />
+          </div>
+          {/* MICRO-R7 (2/09-week-and-month §ب): الشريط الحي — M01 الشهر
+              الحالي (الوسط زر «اليوم 27» والضغط يرجع إليه، والسهمان
+              ينقلان الشهر فتصير M02 حية)، وM02 الشهر البعيد (--away
+              و«ارجع لليوم»)، والأسبوع المطوي ج5: البطاقة نفسها والسهمان
+              ينقلان أسبوعاً واليمين هو التالي. التقويم المثبت 27/11/2026. */}
+          <div className="lab-row lab-row--full" data-ds-check="period-bar-current">
+            <span className="lab-label">الشريط: الشهر الحالي (M01)</span>
+            <PeriodSwitcher
+              value={barMonth}
+              onChange={setBarMonth}
+              items={['month']}
+              today="2026-11-27"
+              max="31/12/2027"
+              onToday={() => setBarMonth({ size: 'month', start: '01/11/2026' })}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="period-bar-away">
+            <span className="lab-label">الشريط: شهر بعيد — الوسط يرجعك (M02)</span>
+            <PeriodSwitcher
+              value={barAwayMonth}
+              onChange={setBarAwayMonth}
+              items={['month']}
+              today="2026-11-27"
+              max="31/12/2027"
+              onToday={() => setBarAwayMonth({ size: 'month', start: '01/11/2026' })}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="period-bar-week-fold">
+            <span className="lab-label">الشريط: الأسبوع المطوي (ج5)</span>
+            <PeriodSwitcher
+              value={{ size: 'month', start: '01/11/2026' }}
+              items={['month']}
+              today="2026-11-27"
+              max="31/12/2027"
+              weekArrows={{ from: barFoldFrom, onStep: (delta) => setBarFoldFrom(stepIsoWeek(barFoldFrom, delta)) }}
+              onToday={() => setBarFoldFrom('2026-11-22')}
+            />
           </div>
           {/* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): placement="card" —
               رأس بطاقة سطران (العنوان والسطر التحتاني) والسهمان في
