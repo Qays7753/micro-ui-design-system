@@ -871,19 +871,6 @@
   }
 }
 
-/* ── حركة الشعار «أول مرة» (القرار 93): طبقة بيضاء كاملة فوق
-   الشاشة تحمل MicroLogo، والرمز يطير إلى رمز الشعار في J01 ── */
-.sim-start-flight {
-  position: absolute;
-  inset: 0;
-  background: var(--mds-color-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* فوق «تجاوز» العائم — الحركة قبل الترحيب كلها. */
-  z-index: 6;
-}
-
 /* ── «تجاوز»: زر عائم أعلى الشاشة يمينًا (قرار المالك 27/12) ── */
 
 /* لا يأخذ أي مساحة من التصميم: position absolute فوق الطبقات.
