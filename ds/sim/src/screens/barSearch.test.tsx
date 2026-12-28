@@ -179,13 +179,14 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     expect(screen.queryByText('بحث: ساتان')).toBeNull();
   });
 
-  it('الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر', async () => {
+  it('الصفحة التي لا بحث فيها: لا بحث في شريطها — السائقون (O-01) مربعه عنوان عارٍ لا زر', async () => {
     await enterOwner();
-    // دليل السائقين (21.1 عمود المالك): «السائقون بلا بحث — الفلاتر هي
-    // الأداة» — مربعه عنوان عارٍ لا زر بحث.
+    // السائقون (21.1 عمود المالك): «السائقون بلا بحث — الفلاتر هي
+    // الأداة» — مربعه عنوان عارٍ لا زر بحث. مدخله مربع «احجز توصيلاً»
+    // (14 §1: الشيء نفسه).
     const deliveryTab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(deliveryTab);
-    await press(screen.getByRole('button', { name: 'دليل السائقين' }));
+    await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
     await waitFor(() => {
       expect(document.querySelector('[data-sim-screen-body="driverDirectory"]')).toBeTruthy();
     });

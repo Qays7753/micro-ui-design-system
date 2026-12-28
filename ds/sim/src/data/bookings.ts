@@ -1034,6 +1034,50 @@ export const BOOKINGS: readonly Booking[] = [
   },
   // لم يكتمل: أرجع السائق الغرض — ص15/س10.
   {
+    // MICRO-R7 (14-delivery §5 — قرار المالك 27/12): مبلغ متأخر عند رامي
+    // الدلابيح — مر على تسليم الغرض أكثر من 24 ساعة ولم تسلّمه ولا
+    // سجّل هو تسليمه («متأخر 3 أيام» كما نموذج B01). مكتمل بتقييم معطى
+    // فلا يضيف قراراً في «بانتظار قرارك».
+    id: 'B-20785',
+    project: 'yasmine',
+    driverId: 'D-1053',
+    kind: 'toCustomer',
+    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مشتل الزهور', contact: { label: 'askFor', name: 'أم حسين', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 12، الطابق الثاني', contact: { label: 'recipient', name: 'سلمى الحوراني', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    readyFrom: '2026-11-24T08:00',
+    deliveryDate: '2026-11-24T00:00',
+    arrival: { kind: 'slot', slot: 'morning' },
+    pickup: '2026-11-24T09:00',
+    expectedPrice: 3000,
+    offeredPrice: null,
+    cod: { amount: 6000, feePayer: 'ownerPays', collectedByDriver: true },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 9 كغ', pieces: 2 },
+    state: 'done',
+    events: { requestedAt: '2026-11-23T10:00', driverRespondedAt: '2026-11-23T12:00', pickupAt: '2026-11-24T09:00', deliveredAt: '2026-11-24T10:00', closedAt: '2026-11-24T20:00', ratingOpenedAt: '2026-11-24T20:00', rating: { stars: 4 } },
+  },
+  {
+    // MICRO-R7 (B03 — «عليك لسائق»): أجرة الخصم أكبر من المبلغ فالرصيد
+    // سالب — قسم «عليك لسائقين» في صفحة المبالغ (سجّل خالد استلامه
+    // وسلّم المبلغ، والأجرة 5.000 د خصمها من 2.500 د — عليك 2.500 د
+    // كما نموذج B03).
+    id: 'B-20788',
+    project: 'yasmine',
+    driverId: 'D-1047',
+    kind: 'toCustomer',
+    from: { governorate: 'عمّان', area: 'طبربور', address: 'شارع المدارس، مقابل مشتل الزهور', contact: { label: 'askFor', name: 'أم حسين', phone: OWNER_CONTACT_PHONE }, mapQuery: 'شارع المدارس، طبربور، عمّان، الأردن' },
+    to: { governorate: 'الزرقاء', area: 'حي معصوم', address: 'بناية 7، الطابق الأول', contact: { label: 'recipient', name: 'فاطمة الزعبي', phone: OWNER_CONTACT_PHONE }, mapQuery: 'حي معصوم، الزرقاء، الأردن' },
+    readyFrom: '2026-11-26T08:00',
+    deliveryDate: '2026-11-26T00:00',
+    arrival: { kind: 'slot', slot: 'morning' },
+    pickup: '2026-11-26T09:00',
+    expectedPrice: 5000,
+    offeredPrice: null,
+    cod: { amount: 2500, feePayer: 'driverDeducts', collectedByDriver: true },
+    load: { category: 'تغليف وهدايا', weight: 'نحو 4 كغ', pieces: 1 },
+    state: 'done',
+    events: { requestedAt: '2026-11-25T09:00', driverRespondedAt: '2026-11-25T10:00', pickupAt: '2026-11-26T09:00', deliveredAt: '2026-11-26T10:30', closedAt: '2026-11-26T20:00', ratingOpenedAt: '2026-11-26T20:00', rating: { stars: 5 } },
+  },
+  {
     id: 'B-20778',
     project: 'yasmine',
     driverId: 'D-1055',
