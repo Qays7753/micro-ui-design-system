@@ -885,7 +885,9 @@ export type SimAction =
 /* ── S-سوق (مواصفة السوق): شريحة الحالة ── */
 
 /** ترتيب النتائج (3.10). */
-export type MarketSort = 'newest' | 'nearest' | 'mostContacted';
+/** MICRO-R7 (10-search §5): «الأرخص» رابع الترتيبات — الإعلان بلا سعر
+ *  آخر القائمة. */
+export type MarketSort = 'newest' | 'nearest' | 'mostContacted' | 'cheapest';
 
 /** فلاتر السوق (3.9) — داخل الفلتر «أو» وبين الفلاتر «و». */
 export interface MarketFilters {
@@ -906,6 +908,11 @@ export interface MarketFilters {
   /** المفتاحان (قرار 8): تبديل مباشر بلا ورقة. */
   verifiedOnly: boolean;
   madeInJordan: boolean;
+  /** MICRO-R7 (10-search §5): حدود السعر بالفلس — null لا حد. سعر
+   *  الإعلان للثابت و«يبدأ من» برقمه، وللشرائح أقل شريحة، وبلا سعر
+   *  لا يدخل. */
+  priceMin: number | null;
+  priceMax: number | null;
   sort: MarketSort;
 }
 

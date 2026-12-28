@@ -145,6 +145,8 @@ function clearedFilters(filters: MarketState['filters']): MarketState['filters']
     postedWithin: null,
     verifiedOnly: false,
     madeInJordan: false,
+    priceMin: null,
+    priceMax: null,
   };
 }
 
@@ -279,6 +281,8 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
           postedWithin: null,
           verifiedOnly: false,
           madeInJordan: false,
+          priceMin: null,
+          priceMax: null,
         },
       });
     case 'market/setSort':

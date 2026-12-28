@@ -23441,7 +23441,7 @@ function ub({
                   ) })
                 ),
                 p === S && !r ? /* @__PURE__ */ d("span", { className: "mds-chart-bars-badge", children: [
-                  A.shortLabel ? /* @__PURE__ */ t("span", { className: "mds-chart-bars-badge-label", children: A.label }) : null,
+                  A.shortLabel ? /* @__PURE__ */ t("span", { className: "mds-chart-bars-badge-label mds-type-caption", children: A.label }) : null,
                   /* @__PURE__ */ t(Me, { value: Math.abs(A.value), direction: A.value < 0 ? "loss" : "in", size: "md" })
                 ] }) : null,
                 A.value < 0 && !r && e.length <= 6 ? /* @__PURE__ */ t(

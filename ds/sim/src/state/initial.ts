@@ -131,6 +131,8 @@ export function initialMarketFilters(): MarketState['filters'] {
     postedWithin: null,
     verifiedOnly: false,
     madeInJordan: false,
+    priceMin: null,
+    priceMax: null,
     sort: 'newest',
   };
 }

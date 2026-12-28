@@ -122,11 +122,14 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     );
   });
 
-  it('وضع المطابقة: ورقة المطابقة تفتح من زرها في شاشة اليوم وتعرض المسجّل وخياراته', async () => {
+  it('وضع المطابقة: ورقة المطابقة تفتح من رحلتها الحقيقية في شاشة اليوم وتعرض المسجّل وخياراته', async () => {
     // قرار المالك 24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في
-    //  البذرة) — بطاقة الموقف «تحت الصفر» تُحرَس ببيانات اختبار: تحويل
-    //  مزروع 950 د من الكاش يجعله سالباً والإجمالي كما هو (النمط القائم —
-    //  القرار 92: رصيد الكاش 892.750 فالزرع 950 د يبقيه تحت الصفر).
+    //  البذرة) — الصندوق السالب يُحرَس ببيانات اختبار: تحويل مزروع 950 د
+    //  من الكاش يجعله سالباً والإجمالي كما هو (النمط القائم — القرار 92:
+    //  رصيد الكاش 892.750 فالزرع 950 د يبقيه تحت الصفر).
+    // MICRO-R7 (05 §3): بطاقة الموقف حُذفت — الصندوق السالب صف «راجع
+    //  الكاش، صار تحت الصفر» داخل «يحتاجك» وزره «راجع الكاش» يفتح شاشة
+    //  «راجع فلوسك»، و«ابدأ» في «عدّ فلوسك» فيها يفتح ورقة المطابقة.
     const base = (await import('../../../state/initial')).initialState();
     const { DATA_VERSION } = await import('../../../state/storage');
     window.localStorage.setItem(
@@ -139,7 +142,23 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
       }),
     );
     await enterOwner();
-    await press(screen.getByText('ابدأ المراجعة'));
+    // الصف السالب في المعروض دائماً (بين أكبر مبلغين أياً كان موضع العرض
+    // الذي تنتهي ساعته) — وزر «راجع الكاش» في الكبيرة وحدها (جدول 05 §4)،
+    // فمدخل «راجع فلوسك» من زر المالية (رحلة حقيقية مستقرة عن الساعة).
+    const needs = document.querySelector('[data-section-kind="needs-you"]')!;
+    expect(needs.textContent).toContain('راجع الكاش، صار تحت الصفر');
+    await press(screen.getAllByText('المالية')[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+    });
+    await press(screen.getByRole('button', { name: 'راجع فلوسك' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+    });
+    // شاشة «راجع فلوسك»: «ابدأ» في «عدّ فلوسك» آخرها يفتح ورقة المطابقة.
+    const countStart = document.querySelector('[data-review-step="count"] button');
+    expect(countStart).toBeTruthy();
+    await press(countStart as HTMLElement);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });

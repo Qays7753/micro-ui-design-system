@@ -116,8 +116,11 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    // «يحتاجك» على الشاشة الرئيسية: بطاقة «عرض سعر ساري» لعمر الزعبي
-    expect(screen.getByText('عرض سعر ساري')).toBeTruthy();
+    // «يحتاجك» على الشاشة الرئيسية (MICRO-R7 05): بطاقة «ردّ على عرض
+    // عمر الزعبي» — جملتها كاملة في القسم (الكبيرة تحمل مبلغها أو الصف
+    // بلا مبلغه، أياً كان موضعها بحسب الترتيب).
+    const needsText = () => document.querySelector('[data-section-kind="needs-you"]')?.textContent ?? '';
+    expect(needsText()).toContain('ردّ على عرض عمر الزعبي');
     await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
     await press(approveButton());
     expect(screen.getByText('وافقت على السعر.')).toBeTruthy();
@@ -127,7 +130,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    expect(screen.queryByText('عرض سعر ساري')).toBeNull();
+    expect(needsText()).not.toContain('ردّ على عرض عمر الزعبي');
   });
 
   test('فتح إشعار من آخر القائمة ثم الرجوع: الشاشة نفسها والصف يضيء (N06)', async () => {

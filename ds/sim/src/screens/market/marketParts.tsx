@@ -84,6 +84,8 @@ export const MK = {
   /* M-07: ورقة الترتيب — عنوانها وتعليقا صفّيها. */
   sort: {
     newest: 'الأحدث', nearest: 'الأقرب', mostContacted: 'الأكثر تواصلاً',
+    /* MICRO-R7 (10-search §5): رابع الترتيبات. */
+    cheapest: 'الأرخص',
     sheetTitle: 'ترتيب النتائج',
     nearestCity: (city: string) => `إلى ${city}`,
     setAreaFirst: 'حدّد منطقتك أولاً',
@@ -582,6 +584,19 @@ function postedBucket(postedAt: string): 'day' | 'week' | 'month' {
   return 'month';
 }
 
+/** MICRO-R7 (10-search §5): سعر الإعلان للمقارنة فلساً — الثابت
+ *  و«يبدأ من» برقمه، والشرائح بأقل شريحتها، و«عند التواصل» بلا سعر
+ *  (null) فلا تدخل حدود السعر وترتب آخر قائمة «الأرخص». */
+export function listingPriceFils(l: MarketListing): number | null {
+  if (l.pricing === 'fixed' || l.pricing === 'startsAt') {
+    return l.price != null ? Math.round(l.price * 1000) : null;
+  }
+  if (l.pricing === 'tiered' && l.tiers && l.tiers.length > 0) {
+    return Math.round(Math.min(...l.tiers.map((t) => t.price)) * 1000);
+  }
+  return null;
+}
+
 /* ── محرك الفلاتر (3.9) ── */
 export function applyMarketFilters(listings: readonly MarketListing[], filters: MarketFilters, myArea: MarketState['myArea']): MarketListing[] {
   let out = listings.filter((l) => l.status === 'published');
@@ -609,9 +624,17 @@ export function applyMarketFilters(listings: readonly MarketListing[], filters: 
   if (filters.postedWithin) out = out.filter((l) => postedBucket(l.postedAt) === filters.postedWithin);
   if (filters.verifiedOnly) out = out.filter((l) => marketSupplierById(l.supplierId)?.verified ?? false);
   if (filters.madeInJordan) out = out.filter((l) => l.madeInJordan === true);
+  /* MICRO-R7 (10-search §5): حدود السعر بالفلس — بلا سعر لا يدخل. */
+  if (filters.priceMin != null) out = out.filter((l) => (listingPriceFils(l) ?? -1) >= filters.priceMin!);
+  if (filters.priceMax != null) out = out.filter((l) => (listingPriceFils(l) ?? Number.MAX_SAFE_INTEGER) <= filters.priceMax!);
   // الترتيب (3.10): الأحدث، أو الأقرب (منطقتي ثم مدينتها ثم من يوصّل إليها ثم البقية)، أو الأكثر تواصلاً.
   const rank = (l: MarketListing): number[] => {
     if (filters.sort === 'mostContacted') return [-l.contacts30d, postedRank(l.postedAt)];
+    if (filters.sort === 'cheapest') {
+      /* الأرخص (10-search §5): السعر صاعداً وبلا سعر آخر القائمة. */
+      const fils = listingPriceFils(l);
+      return [fils == null ? 1 : 0, fils ?? 0, postedRank(l.postedAt)];
+    }
     if (filters.sort === 'nearest') {
       const cities = Array.isArray(l.delivers) ? l.delivers : l.delivers === 'all' ? MARKET_CITY_NAMES : [];
       const inMyArea = myArea.city != null && l.city === myArea.city && (myArea.area == null || l.area === myArea.area);
