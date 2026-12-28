@@ -618,24 +618,34 @@ export function OrdersScreen() {
                             والاسم المقروء بالترتيب المرسوم نفسه (label
                             ثم caption — بناء sr في OrderRow). */}
                         <OrderRow
-                          /* MICRO-R7 (06-rows §3): البندان 215 و216 حُلا —
-                             الكمية («× 150») أول السطر الثاني لا نهاية
-                             العنوان، والوقت في عمود النهاية (value) مع
-                             الحالة كلمة ملوّنة تحته. قارئ الشاشة يسمع
-                             الكل مرة واحدة (sr في OrderRow). */
+                          /* البندان 215 و216: الاسم وحده يُقص
+                             بـ«…»، والكمية («× 150») في نهاية
+                             العنوان تبقى ظاهرة أبدًا على السطر
+                             نفسه؛ وقارئ الشاشة يسمع الكامل مرة
+                             واحدة (sr في OrderRow يحملهما معًا). */
                           label={orderTitleBase(o)}
-                          caption={[
-                            orderTitleEnd(o),
-                            o.customer,
-                            `طلب ${o.id}`,
-                          ].filter((p): p is string => Boolean(p))}
-                          value={o.time ? time12(o.time)! : 'بلا وقت'}
-                          status={(() => {
-                            const s = STATUS[orderStatusOf(o)];
-                            return s ? { label: s.label, tone: s.tone } : undefined;
-                          })()}
+                          labelEnd={orderTitleEnd(o)}
+                          caption={o.customer ? [o.customer, `طلب ${o.id}`] : [`طلب ${o.id}`]}
                           swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) }}
                           onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                          trailing={
+                            <>
+                              {/* فحص 21 (R3) والمطابقة مع الصورة معاً: أرقام
+                                  الوقت داخل عزل bdi dir=ltr والصاد/الميم
+                                  خارجهما (نمط IsolatedText نفسه) — عزل
+                                  السطر كله بdir=ltr كان يجتاز الفاحص
+                                  لكنه يقلب الصيغة بصرياً «ص 11:00»
+                                  خلافاً للصورة (القياس: الأرقام أقصى
+                                  اليمين والصاد أقصى اليسار). */}
+                              {o.time ? (
+                                <span className="sim-orow-time">{IsolatedText({ text: time12(o.time) ?? '' })}</span>
+                              ) : null}
+                              {(() => {
+                                const s = STATUS[orderStatusOf(o)];
+                                return s ? <StatusBadge tone={s.tone} label={s.label} /> : null;
+                              })()}
+                            </>
+                          }
                         />
                       </div>
                     ))}

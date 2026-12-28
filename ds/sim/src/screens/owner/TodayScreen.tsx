@@ -385,14 +385,11 @@ export function TodayScreen() {
                     return <ObjectRow key={item.ref} label={item.line} onPress={open} />;
                   }
                   const o = viewOrders.find((x) => x.id === item.ref);
-                  /* MICRO-R7 (TEXTS): الحالة العادية («قادم») لا تُكتب —
-                     بلا كلمة للطلب المجدول؛ البقية كلمات ملوّنة
-                     (06-rows §1). */
                   const badge = item.kind === 'incomplete'
                       ? { label: 'تسجيلك ناقص', tone: 'waiting' as const }
                       : item.kind === 'deliveredUnpaid'
                         ? { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' as const }
-                        : o && orderStatusOf(o) !== 'scheduled' ? STATUS_WORDS[orderStatusOf(o)] : undefined;
+                        : (o ? STATUS_WORDS[orderStatusOf(o)] ?? STATUS_WORDS.scheduled! : STATUS_WORDS.scheduled!);
                   return (
                     <OrderRow
                       key={item.ref}
@@ -553,16 +550,14 @@ export function TodayScreen() {
                   <span className="sim-day-group-count mds-type-caption">{arabicCount(todayOrders.length, ORDERS_NOUN)}</span>
                 </div>
               ) : null}
-              {/* MICRO-R7 (06-rows §3): الوقت في عمود النهاية (value) لا
-                  في السطر الثاني، والحالة العادية («قادم») لا تُكتب —
-                  الحالة كلمة ملوّنة تحت الوقت وحدها. */}
+              {/* القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي. */}
               {todayOrders.slice(0, 3).map((o) => (
                 <OrderRow
                   key={o.id}
 
                   label={o.content}
-                  caption={[o.customer, `طلب ${o.id}`].filter(Boolean)}
-                  value={o.time ? time12(o.time)! : 'بلا وقت'}
+                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : ''].filter(Boolean)}
+                  status={{ label: 'قادم', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}
@@ -572,15 +567,14 @@ export function TodayScreen() {
                   <span className="sim-day-group-count mds-type-caption">{arabicCount(tomorrowOrders.length, ORDERS_NOUN)}</span>
                 </div>
               ) : null}
-              {/* MICRO-R7 (06-rows §3): الوقت في عمود النهاية (value) لا
-                  في السطر الثاني، والحالة العادية («قادم») لا تُكتب. */}
+              {/* القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي. */}
               {tomorrowOrders.slice(0, 3).map((o) => (
                 <OrderRow
                   key={o.id}
 
                   label={o.content}
-                  caption={[o.customer, `طلب ${o.id}`].filter(Boolean)}
-                  value={o.time ? time12(o.time)! : 'بلا وقت'}
+                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : ''].filter(Boolean)}
+                  status={{ label: 'قادم', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}
