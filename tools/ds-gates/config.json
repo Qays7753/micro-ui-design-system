@@ -551,7 +551,10 @@
     "zoom",
     "zoomLabel",
     "projectName",
-    "marks"
+    "marks",
+    "quick",
+    "quickLabel",
+    "chosen"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1076,7 +1079,10 @@
     "above": "NotificationsPage's host card above the list (micro-r4/1-notifications §9: one node renders before the first group — «رسالة الصباح» opens «مشروعي الآن», not part of the list nor the bell count; absent → nothing drawn, the current shape unchanged)",
     "all": "FilterChips' manual «كل الفلاتر» cell flag (السوق 2.0 §2.1/S05 — البند 221): a cell that opens the host's all-filters destination on onCellOpen instead of the collapsed AllFiltersCell; marks the cell with mds-filter-cell--all (the same contract, one flag — tool 46 skips it)",
     "projectName": "StartArt: اسم المشروع يُرسم داخل رسم scene=\"project\" نفسه (J06: نص 15.5 وسط بطاقة الصندوق 114×32 في band-project.svg) — بيانات من التطبيق تركب الرسم الحرفي من المرجع (القرار 91: النسخ أولاً)، لا قيمة تصميم.",
-    "marks": "StepList: علامات الخطوات بدل الأرقام (J09: ✓ للمنجزة، والنقطة للحالية، والدائرة الفارغة للقادمة) — علم حالة العرض من التطبيق بنمط أعلام المكتبة (muted/hidden/danger)، لا قيمة تصميم حرة."
+    "marks": "StepList: علامات الخطوات بدل الأرقام (J09: ✓ للمنجزة، والنقطة للحالية، والدائرة الفارغة للقادمة) — علم حالة العرض من التطبيق بنمط أعلام المكتبة (muted/hidden/danger)، لا قيمة تصميم حرة.",
+    "quick": "FilterBar's quick-filter chip row (MICRO-R7 3/10-search §2/§4): the host supplies the array {id,label,selected,onPress} — the instant quick picks above the results, each press toggles and re-sorts (ق1/ق6)",
+    "quickLabel": "FilterBar's quick row group name for the reader (MICRO-R7 3/10-search §2: «بحث سريع» — aria-label of role=group)",
+    "chosen": "FilterRow's chosen-value paint (MICRO-R7 3/10-search §2): the row's value is the host's current pick — chosen paints it while the rest stay plain"
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [

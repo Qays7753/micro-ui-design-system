@@ -64,6 +64,9 @@ export * from './components/StartCard';
 export * from './components/StartArt';
 export * from './components/PhotoCrop';
 export * from './components/FilterChips';
+/* micro-r7/3-10-search (MICRO-R7 — النسخ أولاً): «حدّد بحثك» —
+ * FilterBar فوق النتائج، وFilterGroup وFilterRow داخل صفحة الخيارات. */
+export * from './components/SearchFilters';
 export * from './components/Surface';
 export * from './components/Well';
 export * from './components/Section';
