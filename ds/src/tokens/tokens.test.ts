@@ -34,7 +34,10 @@ describe('tokens', () => {
     // size.icon.22 joined the ladder with the money tiles (#88,
     // micro-r3-1/2-money-tiles: the money-color circle / icon is 22 —
     // tokens.size['money-tile-icon']).
-    expect(getToken('size.icon')).toEqual([14, 16, 20, 22, 24]);
+    // size.icon.28 joined the ladder with MICRO-R7 batch 3
+    // (docs/design-system/micro-r7/3/tokens-add.json: «أضف 28 إلى القائمة
+    // الموجودة» — أيقونة الإعلان المصغّر في ListingCard).
+    expect(getToken('size.icon')).toEqual([14, 16, 20, 22, 24, 28]);
     expect(getToken('size.entity')).toEqual([32, 44, 64]);
   });
 });
