@@ -46,6 +46,7 @@ import {
   getToken,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
+import type { SimAction } from '../../state/types';
 import { SEARCH_NEXT_READY, NOTIFY_ORDERS_NEXT_READY } from '../../state/featureFlags';
 import { ContextBarShell, simBarSearchItems } from '../parts';
 import {
@@ -155,6 +156,24 @@ function groupOf(screen: Screen, it: BarSearchItem): string {
     default:
       return 'نتائج';
   }
+}
+
+/** §6 (عيب المنسق 28/12 — «نتيجة ← شاشتها ← رجوع»): فتح النتيجة
+ *  انتقال أمامي دائماً. عناصر السجل القديمة تفتح `ui/navigate` بلا
+ *  kind فيصير تبويباً: الانتقال إلى الشاشة نفسها (المالية والطلبات
+ *  والتوصيل تبحث في صفحتها) لا يفتح شيئاً ويهدم الجلسة (التبويب يمسح
+ *  searchReturn ويصفّر السلسلة) ويصدر الجسر رجعة تاريخ تلتهم ما فُتح
+ *  فوقه، والنقرة المصنّعة بعد اللمسة تصل إلى ما خلف البحث (في التوصيل
+ *  فتحت «دليل السائقين»). الأمامي يدفع مدخل الشاشة فوق مدخل البحث
+ *  فيبقى تحته: رجوع الهاتف يهبط عليه فيعيد البحث بجلسته (ui/back)،
+ *  والشاشة الداخلة (أو نافذة خروج PageSearch عند الشاشة نفسها) تبتلع
+ *  النقرة المصنّعة. السوق والورقات سليمان أصلاً (openListing وui/openSheet
+ *  لا يمران من هنا). */
+function asForwardOpen(a: SimAction): SimAction {
+  if (a.type === 'ui/navigate' && a.kind === undefined) {
+    return { ...a, kind: 'forward' };
+  }
+  return a;
 }
 
 /** الأقسام والموردون في سوق البحث (§0: قسم · إعلانات · مورّدون) —
@@ -519,9 +538,9 @@ function SearchNextPage({
                * يفتح البحث بجلسته والمضيف يبني مسودته منها). */
               dispatch({ type: 'ui/searchSession', screen, query });
               if (Array.isArray(it.open)) {
-                for (const a of it.open) dispatch(a as never);
+                for (const a of it.open) dispatch(asForwardOpen(a) as never);
               } else {
-                dispatch(it.open as never);
+                dispatch(asForwardOpen(it.open) as never);
               }
             }}
             onRecentPress={(text) => {
@@ -651,7 +670,11 @@ export function SearchNextGuest({ children, screen = 'market' as Screen }: { chi
               /* §6: الجلسة للزائر أيضاً — رجوع شاشة النتيجة يعيد شاشة
                * البحث بكلمتها ونتائجها. */
               dispatch({ type: 'ui/searchSession', screen, query });
-              dispatch(it.open as never);
+              if (Array.isArray(it.open)) {
+                for (const a of it.open) dispatch(asForwardOpen(a) as never);
+              } else {
+                dispatch(asForwardOpen(it.open) as never);
+              }
             }}
             onRecentPress={(text) => {
               setDraft(text);
