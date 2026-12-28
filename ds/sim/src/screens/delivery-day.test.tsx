@@ -508,7 +508,9 @@ describe('S-توصيل — TEXTS: حالتا الإخفاء (V05 وسؤال ال
     expect(tiles.length).toBe(2);
     const moneyTile = tiles[1]!;
     expect(moneyTile.querySelector('.mds-money--hidden')).toBeTruthy();
-    expect(moneyTile.textContent).toContain('عند سائقان');
+    /* MICRO-R7 (3/TEXTS الدفعة 3): بعد «عند» المثنى مجرور — «عند
+       سائقين» لا «عند سائقان» (سطر النتيجة يبقى مرفوعاً). */
+    expect(moneyTile.textContent).toContain('عند سائقين');
     expect(moneyTile.textContent).toContain('فيها متأخر');
     expect(moneyTile.textContent).not.toContain('متأخر 6');
   });

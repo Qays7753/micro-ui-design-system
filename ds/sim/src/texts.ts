@@ -29,7 +29,9 @@ export const SCREEN_NAMES = {
   driverPrices: 'أسعاري',
   driverEdit: 'عدّل معلوماتي',
   driverFile: 'ملف السائق',
-  driverDirectory: 'دليل السائقين',
+  /* MICRO-R7 (3/TEXTS الدفعة 3): عنوان صفحة السائقين «السائقون» بدل
+     «دليل السائقين» — الاسم في مربع الشريط (h1) وما يُشتق منه. */
+  driverDirectory: 'السائقون',
   savedListings: 'المحفوظة',
   products: 'منتجاتي',
   moneyReview: 'راجع فلوسك',
