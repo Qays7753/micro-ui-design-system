@@ -37,7 +37,7 @@ import {
   Surface,
   Well,
   BackIcon,
-  NavDeliveryIcon,
+  DebtIcon,
   useAmountVisibility,
 } from '@micro/ds';
 import { useState } from 'react';
@@ -151,7 +151,7 @@ export function BalancesScreen() {
           }
         />
         <div className="sim-screen__body">
-          <EmptyState icon={<NavDeliveryIcon />} label="لا فلوس لك عند أي سائق الآن." />
+          <EmptyState icon={<DebtIcon />} label="لا فلوس لك عند أي سائق الآن." />
         </div>
       </div>
     );

@@ -276,6 +276,10 @@ export declare const arBase: {
         readonly kind: "sentence";
         readonly text: "وافقت. تأكد الحجز.";
     };
+    readonly 'notify.pageOpened': {
+        readonly kind: "sentence";
+        readonly text: "فتحت الإشعار.";
+    };
     readonly 'notify.pageAllFine': {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
@@ -1428,6 +1432,14 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "شعار مايكرو المتحرك";
     };
+    readonly 'title.logoFirst': {
+        readonly kind: "title";
+        readonly text: "حركة أول دخول";
+    };
+    readonly 'lab.h.logoFirst': {
+        readonly kind: "title";
+        readonly text: "شعار أول دخول";
+    };
     readonly 'microLogo.askButton': {
         readonly kind: "button";
         readonly text: "اسأل مايكرو";
@@ -2061,7 +2073,7 @@ export declare const arBase: {
         readonly text: "فيها متأخر";
     };
     readonly 'lab.h.tileAction': {
-        readonly kind: "title";
+        readonly kind: "help";
         readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
     };
     readonly 'lab.moneyTilesGrid': {
@@ -2723,6 +2735,10 @@ export declare const arBase: {
     readonly 'l.unknown_balance': {
         readonly kind: "help";
         readonly text: "غير معروف. راجع فلوسك";
+    };
+    readonly 'l.unknown_balance_short': {
+        readonly kind: "help";
+        readonly text: "غير معروف";
     };
     readonly materials_packaging: {
         readonly kind: "badge";
@@ -5058,6 +5074,10 @@ export declare const ar: {
     };
     'sr.transferRoute': {
         readonly kind: "screen-reader";
+        readonly text: "من {from} إلى {to}";
+    };
+    'transfer.routeTitle': {
+        readonly kind: "title";
         readonly text: "من {from} إلى {to}";
     };
     'sr.fundHasDraft': {
@@ -7648,6 +7668,10 @@ export declare const ar: {
         readonly kind: "sentence";
         readonly text: "وافقت. تأكد الحجز.";
     };
+    'notify.pageOpened': {
+        readonly kind: "sentence";
+        readonly text: "فتحت الإشعار.";
+    };
     'notify.pageAllFine': {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
@@ -8796,6 +8820,14 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "شعار مايكرو المتحرك";
     };
+    'title.logoFirst': {
+        readonly kind: "title";
+        readonly text: "حركة أول دخول";
+    };
+    'lab.h.logoFirst': {
+        readonly kind: "title";
+        readonly text: "شعار أول دخول";
+    };
     'microLogo.askButton': {
         readonly kind: "button";
         readonly text: "اسأل مايكرو";
@@ -9421,7 +9453,7 @@ export declare const ar: {
         readonly text: "فيها متأخر";
     };
     'lab.h.tileAction': {
-        readonly kind: "title";
+        readonly kind: "help";
         readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
     };
     'lab.moneyTilesGrid': {
@@ -10083,6 +10115,10 @@ export declare const ar: {
     'l.unknown_balance': {
         readonly kind: "help";
         readonly text: "غير معروف. راجع فلوسك";
+    };
+    'l.unknown_balance_short': {
+        readonly kind: "help";
+        readonly text: "غير معروف";
     };
     materials_packaging: {
         readonly kind: "badge";

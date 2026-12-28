@@ -127,19 +127,21 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     const day28 = heads.find((h) => h.textContent?.includes('28/11/2026'))!;
     expect(day28).toBeTruthy();
     const day28Group = day28.closest('.sim-mov-group')!;
-    const crossed = [...day28Group.querySelectorAll('.mds-status-badge')].filter(
+    // MICRO-R7 (06-rows §1): الحالة كلمة تحت المبلغ — كلمة المشكلة
+    // بلونها في خانة الذيل، لا شارة في السطر الثاني.
+    const crossed = [...day28Group.querySelectorAll('.mds-object-row-time--problem')].filter(
       (b) => b.textContent === 'صارت تحت الصفر',
     );
     expect(crossed.length).toBe(1);
     const rowCrossed = crossed[0]!.closest('.mds-movement-row')!;
     expect(rowCrossed.textContent).toContain('اختبار: عبور الصفر');
     // الصف نفسه بترولي كغيره (§2.1: المصروف الذي أنزل الصندوق تحت الصفر
-    // بترولي كغيره — المشكلة في الشارة لا في اللون)
+    // بترولي كغيره — المشكلة في الكلمة لا في اللون)
     expect(rowCrossed.className).toContain('mds-movement-row--out');
-    // وحده في الجسم كله: يوم 22 (ح9 التوصيل على الحساب) لا شارة فيه —
+    // وحده في الجسم كله: يوم 22 (ح9 التوصيل على الحساب) لا كلمة فيه —
     // الحساب لا يعبر الصفر (قرار المالك: ح8/ح9 صارتا فيه).
     const day22 = head22.closest('.sim-mov-group')!;
-    expect([...day22.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
+    expect([...day22.querySelectorAll('.mds-object-row-time--problem')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
   });
 
   test('§6/ف17: مع إخفاء المبالغ يختفي مجموعا رأس اليوم كلياً ويبقى التاريخ، وتختفي شارة «صارت تحت الصفر»', async () => {
@@ -184,11 +186,11 @@ describe('القرار 85 — الحركات (§2.1)', () => {
       expect(h.textContent).not.toContain('خرج');
       expect(h.querySelector('.sim-mov-head__date')).toBeTruthy();
     }
-    // والشارة التي كانت على حركة العبور تختفي (لا يُعرف صندوق تحت
-    // الصفر — ف17). قبل فحص اختفائها نثبت وجودها في الحالة نفسها:
-    // الشارة أصلًا ظاهرة قبل الإخفاء (الزرع أنزل الكاش −78.750).
-    expect([...body!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
-    // والدليل العكسي: نفس الحالة بلا إخفاء تحمل الشارة (الرسم المضاد —
+    // وكلمة العبور التي كانت على حركة العبور تختفي (لا يُعرف صندوق
+    // تحت الصفر — ف17). قبل فحص اختفائها نثبت وجودها في الحالة نفسها:
+    // الكلمة أصلًا ظاهرة قبل الإخفاء (الزرع أنزل الكاش −78.750).
+    expect([...body!.querySelectorAll('.mds-object-row-time--problem')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
+    // والدليل العكسي: نفس الحالة بلا إخفاء تحمل الكلمة (الرسم المضاد —
     // يثبت أن الاختبار فحص اختفاءها لا غيابها من الأصل)
     window.localStorage.clear();
     window.history.replaceState({}, '');
@@ -206,7 +208,7 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     await press(screen.getAllByText('الكل')[0]!);
     await settleTransition();
     const body2 = document.querySelector('[data-sim-screen-body="movements"]');
-    expect([...body2!.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'صارت تحت الصفر')).toBe(true);
+    expect([...body2!.querySelectorAll('.mds-object-row-time--problem')].some((b) => b.textContent === 'صارت تحت الصفر')).toBe(true);
   });
 });
 
@@ -405,8 +407,10 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     // §2.1: حركات الصندوق صفوف MovementRow — وحركة العبور بشارتها وحدها
     const movRows = [...sheet.querySelectorAll('.mds-movement-row')];
     expect(movRows.length).toBeGreaterThanOrEqual(2);
+    // MICRO-R7 (06-rows §1): الحالة كلمة تحت المبلغ — كلمة المشكلة في
+    // خانة الذيل، لا شارة.
     const crossed = movRows.filter((r) =>
-      [...r.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'صارت تحت الصفر'),
+      [...r.querySelectorAll('.mds-object-row-time--problem')].some((b) => b.textContent === 'صارت تحت الصفر'),
     );
     expect(crossed.length).toBe(1);
     expect(crossed[0]!.textContent).toContain('اختبار: عبور الصفر');

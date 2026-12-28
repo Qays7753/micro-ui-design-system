@@ -13,17 +13,22 @@ import googleMark from './art/google-mark.png';
 export function GoogleSlotSim({
   label = 'المتابعة باستخدام Google',
   state = 'idle',
+  /** MICRO-R7 4/03 S02: إطار «وصل هنا» حول الخانة — العلامة على
+   *  الزر والصنف المضيء على الحاوية (:has في CSS)، ويختفي بأول
+   *  لمسة (يُمسح في StartFlow). */
+  here = false,
   onPress,
 }: {
   label?: string;
   state?: 'idle' | 'waiting' | 'disabled';
+  here?: boolean;
   onPress?: () => void;
 }) {
   return (
     <div className="sim-start-gslot">
       <button
         type="button"
-        className="sim-start-gbutton"
+        className={'sim-start-gbutton' + (here ? ' sim-start-gbutton--here' : '')}
         disabled={state === 'disabled'}
         aria-busy={state === 'waiting' || undefined}
         onClick={state === 'idle' ? onPress : undefined}

@@ -26,54 +26,74 @@ function MovementRowGarden() {
   const press = () => setPressed(pressed + 1);
   return (
     <div>
+      {/* MICRO-R7 (06-rows §1): الدائرة 40 ممتلئة بلون الاتجاه وسهم
+          أبيض 20، والاسم سطر واحد داخل SlideName، والتاريخ تحت
+          المبلغ. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('movement.in')}</span>
         <Surface>
-          <MovementRow label="سلمى الحوراني" caption={`${CASH} · فستان خطوبة`} value="145.750" direction="in" time="12:30 م" onPress={press} />
+          <MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" onPress={press} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('movement.out')}</span>
         <Surface>
-          <MovementRow label="أبو محمد (بقالة النور)" caption={CASH} value={35} direction="out" time="10:42 صباحاً" onPress={press} />
+          <MovementRow label="مواصلات، توصيل طلبات للزرقاء والرصيفة" caption="الكاش" value={3} direction="out" time="27/11" onPress={press} />
         </Surface>
       </div>
+      {/* الاسم الطويل يمشي: ما اتسع سكن وما طال خفّ طرفه ومشى (06-rows
+          §1/§7 — R02). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل يمشي (06-rows R02)</span>
+        <Surface>
+          <MovementRow label="مؤسسة الخطيب للشمع والفتائل والعطور والرصيف الأول بجوار الجامع الكبير" caption="مورّد" value="310.000" direction="out" onPress={press} />
+        </Surface>
+      </div>
+      {/* المسودة: كلمة «لم يُحفظ» تحت المبلغ، والتاريخ انتقل إلى السطر
+          الثاني «الكاش، 27/11» (06-rows §1 — R04). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeUnsaved'].text}</span>
         <Surface>
-          <MovementRow label="طباعة" caption={CASH} value={7} direction="out" draft onPress={press} />
+          <MovementRow label="رول طباعة UV DTF" caption="الكاش" value={7} direction="out" draft time="27/11" onPress={press} />
         </Surface>
       </div>
-      {/* القرار 85 §2.1: الحركة الملغاة — الدائرة رمادية والمبلغ مشطوب
-          بtext-secondary وشارة «ملغاة» آخر السطر الثاني، والقارئ يسمع
-          «ملغاة، كان المبلغ 7 دنانير». */}
+      {/* الملغاة: دائرة رمادية ومبلغ مشطوب وكلمة «ملغاة» تحت المبلغ
+          (06-rows §1 — R04). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeCancelled'].text}</span>
         <Surface>
-          <MovementRow label="طباعة ملصقات" caption={CASH} value={7} direction="out" cancelled time="الأربعاء 23/12" onPress={press} />
+          <MovementRow label="خيوط وأزرار" caption="الكاش" value={7} direction="out" cancelled time="25/11" onPress={press} />
         </Surface>
       </div>
-      {/* §2.1: الحركة التي عبّرت الصندوق — شارة المشكلة «صارت تحت الصفر»
-          آخر السطر الثاني، والواحدة في الصف: المشكلة تتقدم الانتظار. */}
+      {/* شارة المشكلة صارت كلمة تحت المبلغ (06-rows §1): «صارت تحت
+          الصفر» بلون التنبيه، والتاريخ في السطر الثاني. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeBelowZero'].text}</span>
         <Surface>
-          <MovementRow label="إيجار المحل" caption={WALLET} value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="الخميس 24/12" onPress={press} />
+          <MovementRow label="إيجار المحل" caption="المحفظة" value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="24/12" onPress={press} />
         </Surface>
       </div>
-      {/* §8 fix 2: الاسم الطويل ينكسر إلى سطرين والمبلغ يبقى في عموده. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل — المبلغ في عموده (§8)</span>
+      {/* المبالغ الكبيرة: سبع خانات لا تُقص والفلس صغير 75% (R06/R13). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ من سبع خانات (R06)</span>
         <Surface>
-          <MovementRow label="توريد مواد ومعدات للمطبخ الرئيسي لفرع عبدون" caption={`${CASH} · فاتورة شهرية`} value="1,472.000" direction="out" onPress={press} />
+          <MovementRow label="مؤسسة الخطيب للشمع والفتائل والعطور" caption="مورّد" value="1,892,750.250" direction="out" onPress={press} />
+        </Surface>
+      </div>
+      {/* المبلغ الأقل من دينار بحجم واحد (06-rows §3). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ أقل من دينار بحجم واحد</span>
+        <Surface>
+          <MovementRow label="مواصلات" caption="الكاش" value="0.450" direction="out" onPress={press} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
         <Surface><MovementRow label="…" value={0} direction="in" state="loading" /></Surface>
       </div>
-      {/* A7 (`mark`†): the opted-in party letter replacing the movement
-          icon — the host opts in where the screen needs the party's face
-          (C5: the default stays the icon exactly, the gardens above). */}
+      {/* المبالغ مخفية: الدائرة تبقى شكلاً وترتاح رمادياً (06-rows R09). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.hidden')}</span>
+        <AmountVisibilityProvider hidden>
+          <Surface>
+            <MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" onPress={press} />
+          </Surface>
+        </AmountVisibilityProvider>
+      </div>
+      {/* A7 (`mark`†): علامة الطرف تستبدل الدائرة — يستدعيها المضيف. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <MovementRow label="أبو محمد (بقالة النور)" caption={CASH} value={35} direction="out" time="10:42 صباحاً" onPress={press} />
-        </Surface>
-        <Surface>
-          <MovementRow label="سلمى الحوراني" caption={`${CASH} · فستان خطوبة`} value="145.750" direction="in" time="12:30 م" onPress={press} />
+          <MovementRow label="أبو محمد (بقالة النور)" caption={CASH} value={35} direction="out" mark="سلمى الحوراني" time="10:42 صباحاً" onPress={press} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.pressed')} <bdi dir="ltr">{pressed}</bdi></span></div>
@@ -85,21 +105,49 @@ function TransferRowGarden() {
   const [pressed, setPressed] = useState(0);
   return (
     <div>
+      {/* MICRO-R7 (06-rows §3): العنوان واحد — «من الكاش إلى الحساب»
+          سطر واحد داخل SlideName، والدائرة 40 برتقالية بسهمين أبيضين. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Surface>
-          <TransferRow from={CASH} to={BANK} value={45} time="أمس 9:15 مساءً" onPress={() => setPressed(pressed + 1)} />
+          <TransferRow from={CASH} to={BANK} caption="تحويل نهاية الأسبوع" value={45} time="26/11" onPress={() => setPressed(pressed + 1)} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.transfer'].text}</span>
         <Surface>
-          <TransferRow from={BANK} to={WALLET} caption="تسوية أسبوعية" value="120" onPress={() => setPressed(pressed + 1)} />
+          <TransferRow from={BANK} to={WALLET} value="120" onPress={() => setPressed(pressed + 1)} />
         </Surface>
       </div>
-      {/* A7 (`mark`†): the party letter replacing the transfer icon —
-          the host opts in (the default stays the icon exactly). */}
+      {/* المسار الطويل يمشي: الاسمان كاملان في العنوان والسطر يمشي
+          (06-rows §1). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مسار طويل يمشي (06-rows)</span>
+        <Surface>
+          <TransferRow from="درج الكاش الرئيسي في الفرع الأول بوسط البلد" to="الحساب البنكي" value="45.750" time="26/11" onPress={() => setPressed(pressed + 1)} />
+        </Surface>
+      </div>
+      {/* المبالغ الكبيرة: سبع خانات بفلس صغير (R06/R13). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ من سبع خانات (R06)</span>
+        <Surface>
+          <TransferRow from={CASH} to={BANK} value="1,892,750.250" time="26/11" onPress={() => setPressed(pressed + 1)} />
+        </Surface>
+      </div>
+      {/* المبلغ الأقل من دينار بحجم واحد (06-rows §3). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ أقل من دينار بحجم واحد</span>
+        <Surface>
+          <TransferRow from={CASH} to={BANK} value="0.450" onPress={() => setPressed(pressed + 1)} />
+        </Surface>
+      </div>
+      {/* المبالغ مخفية: الدائرة تبقى شكلاً وترتاح رمادياً (06-rows R09). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.hidden')}</span>
+        <AmountVisibilityProvider hidden>
+          <Surface>
+            <TransferRow from={CASH} to={BANK} value={45} time="26/11" onPress={() => setPressed(pressed + 1)} />
+          </Surface>
+        </AmountVisibilityProvider>
+      </div>
+      {/* A7 (`mark`†): علامة الطرف تستبدل الدائرة. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <TransferRow from={CASH} to={BANK} value={45} time="أمس 9:15 مساءً" onPress={() => setPressed(pressed + 1)} />
+          <TransferRow from={CASH} to={BANK} value={45} mark="سلمى الحوراني" time="26/11" onPress={() => setPressed(pressed + 1)} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
@@ -261,7 +309,7 @@ function FinanceCompose() {
       <Section label={t('title.movements')} caption={5}>
         <Surface>
           <MovementRow label="خالد الزعبي" caption={`${CASH} · تفصيل قميص`} value={40} direction="in" time="11:05 ص" />
-          <TransferRow from={CASH} to={BANK} value={45} time="أمس 9:15 مساءً" />
+          <TransferRow from={CASH} to={BANK} value={45} time="26/11" />
           <MovementRow label="مؤسسة الخطيب للأقمشة" caption={`${BANK} · خيوط وإبر`} value="18.500" direction="out" time="12:10 م" />
           <MovementRow label="خالد الزعبي" caption={`${CASH} · تعديل بنطال`} value="12.500" direction="in" time="9:40 ص" />
           <MovementRow label="عمر الزعبي" caption={`${CASH} · توصيل`} value={3} direction="out" time="5:30 م" />

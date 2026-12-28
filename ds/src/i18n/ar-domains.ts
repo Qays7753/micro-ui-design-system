@@ -41,6 +41,9 @@ export const arDomains = {
   // القرار 85 §6/ف19: المبلغ نفسه يقرأ «تحويل 20 ديناراً» (من Money)،
   // فالصف يقرأ الطريق بلا تكرار الكلمة: «من درج الكاش إلى الحساب».
   'sr.transferRoute': { kind: 'screen-reader', text: 'من {from} إلى {to}' },
+  // MICRO-R7 (06-rows §3): عنوان صف التحويل — سطر واحد داخل SlideName
+  // («من الكاش إلى الحساب» — كان «درج الكاش ← الحساب» بسهم نصي).
+  'transfer.routeTitle': { kind: 'title', text: 'من {from} إلى {to}' },
   'sr.fundHasDraft': { kind: 'screen-reader', text: 'فيه مسودة' },
   'sr.debtProgress': { kind: 'screen-reader', text: 'دُفع {paid} من {total}' },
   'title.funds': { kind: 'title', text: 'الصناديق' },

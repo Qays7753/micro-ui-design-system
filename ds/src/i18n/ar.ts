@@ -126,6 +126,7 @@ export const arBase = {
   'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
   'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
   'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
+  'notify.pageOpened': { kind: 'sentence', text: 'فتحت الإشعار.' },
   'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
   'notify.reject': { kind: 'button', text: 'ارفض' },
   'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
@@ -486,6 +487,9 @@ export const arBase = {
   // من هنا. «اللحظة بالميلي ثانية» صيغة صفحة التجربة نفسها.
   'title.microLogo': { kind: 'title', text: 'حركة الشعار' },
   'lab.h.microLogo': { kind: 'title', text: 'شعار مايكرو المتحرك' },
+  // MICRO-R7 (micro-r7/4/01-logo-first): صفحة حركة أول دخول في المختبر.
+  'title.logoFirst': { kind: 'title', text: 'حركة أول دخول' },
+  'lab.h.logoFirst': { kind: 'title', text: 'شعار أول دخول' },
   'microLogo.askButton': { kind: 'button', text: 'اسأل مايكرو' },
   'microLogo.atLabel': { kind: 'help', text: 'اللحظة بالميلي ثانية' },
   'microLogo.pinned': { kind: 'button', text: 'مثبّت' },
@@ -673,7 +677,7 @@ export const arBase = {
   'lab.tileActionNothing': { kind: 'caption', text: 'لا شيء الآن' },
   'lab.tileActionLate': { kind: 'caption', text: 'متأخر' },
   'lab.tileActionLateHidden': { kind: 'caption', text: 'فيها متأخر' },
-  'lab.h.tileAction': { kind: 'title', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
+  'lab.h.tileAction': { kind: 'help', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
   // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
   // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة

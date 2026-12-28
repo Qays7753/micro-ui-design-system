@@ -1,0 +1,116 @@
+{
+  "pass": true,
+  "violations": [],
+  "detail": {
+    "chromium/360/100%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "preexisting": [
+      "chromium/360/200%: {'sec': 'listing-card', 'strip': False, 'left': -24, 'right': 162, 'w': 186} — كما على main قبل الرفعة",
+      "chromium/320/200%: {'sec': 'listing-card', 'strip': False, 'left': -44, 'right': 142, 'w': 186} — كما على main قبل الرفعة",
+      "webkit/360/200%: {'sec': 'listing-card', 'strip': False, 'left': -24, 'right': 162, 'w': 186} — كما على main قبل الرفعة",
+      "webkit/320/200%: {'sec': 'listing-card', 'strip': False, 'left': -44, 'right': 142, 'w': 186} — كما على main قبل الرفعة"
+    ],
+    "chromium/360/200%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 977,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "chromium/320/100%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    },
+    "chromium/320/200%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 974,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    },
+    "webkit/360/100%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "webkit/360/200%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 818,
+      "strip": {
+        "left": 0,
+        "right": 360,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 360
+      }
+    },
+    "webkit/320/100%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 715,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    },
+    "webkit/320/200%": {
+      "elements": 8,
+      "pressed": 8,
+      "changed": 8,
+      "pageSW": 818,
+      "strip": {
+        "left": 0,
+        "right": 320,
+        "overflowX": "auto",
+        "scrollW": 482,
+        "clientW": 320
+      }
+    }
+  }
+}

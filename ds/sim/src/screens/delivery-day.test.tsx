@@ -9,6 +9,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
+import { needsDecisionRows } from '../delivery/parts';
+import { BOOKINGS, BOOKING_DRIVERS } from '../data/bookings';
 
 afterEach(cleanup);
 beforeEach(() => window.localStorage.clear());
@@ -470,5 +472,44 @@ describe('S-توصيل — O-06 وO-16', () => {
     await press(screen.getByText('إلغاء الاختيار'));
     await press(screen.getByText('عمر الزعبي'));
     expect(screen.getByText('الحجز موقوف')).toBeTruthy();
+  });
+});
+
+describe('S-توصيل — TEXTS: حالتا الإخفاء (V05 وسؤال الاستلام)', () => {
+  test('جملة الاستلام المخفية «استلمت المبلغ من عمر الزعبي؟» و«سجّل أنه سلّمك إياه» — والمبلغ الصحيح ظاهراً', () => {
+    const rows = needsDecisionRows(BOOKINGS, BOOKING_DRIVERS);
+    const shown = rows.find((r) => r.action === 'received')!;
+    expect(shown.sentence.replace(/\u00A0/g, ' ')).toBe('استلمت 6 د من عمر الزعبي؟');
+    expect(shown.under).toBe('سجّل أنه سلّمك إياها');
+    const hiddenRows = needsDecisionRows(BOOKINGS, BOOKING_DRIVERS, true);
+    const hidden = hiddenRows.find((r) => r.action === 'received')!;
+    expect(hidden.sentence).toBe('استلمت المبلغ من عمر الزعبي؟');
+    expect(hidden.under).toBe('سجّل أنه سلّمك إياه');
+  });
+
+  test('مربع المبالغ تحت الإخفاء: «••••» وسطر «فيها متأخر» (V05)', async () => {
+    // الإخفاء حالة تطبيق (23.22) — تُزرع في التخزين كما تزرعها بقية
+    // الاختبارات، فالمزود الخارجي يتغلب عليه مزود التطبيق الداخلي.
+    const { initialState } = await import('../state/initial');
+    const { DATA_VERSION } = await import('../state/storage');
+    window.localStorage.setItem(
+      `micro-sim:v${DATA_VERSION}`,
+      JSON.stringify({ version: DATA_VERSION, state: { ...initialState(), amountsHidden: true } }),
+    );
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('Zman Greens'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    await press(tab);
+    const tiles = [...document.querySelectorAll('.sim-delivery-tiles .mds-tile')];
+    expect(tiles.length).toBe(2);
+    const moneyTile = tiles[1]!;
+    expect(moneyTile.querySelector('.mds-money--hidden')).toBeTruthy();
+    expect(moneyTile.textContent).toContain('عند سائقان');
+    expect(moneyTile.textContent).toContain('فيها متأخر');
+    expect(moneyTile.textContent).not.toContain('متأخر 6');
   });
 });
