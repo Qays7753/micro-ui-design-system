@@ -549,7 +549,9 @@
     "y",
     "year",
     "zoom",
-    "zoomLabel"
+    "zoomLabel",
+    "projectName",
+    "marks"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1072,7 +1074,9 @@
     "voiceLevel": "AskPanel's listen level 0..1 (micro-r6 §3 «يستمع»): a number or a per-frame function (no React re-render); under motion.brand.logo.listen.floor (0.06) reads as silence.",
     "working": "AskAnswer's working state (micro-r6 §4, القرار 93): the answer's ONE mark rides the same node — working shows AskThinking inside it and the mark plays 'think'; the text lands in the same node when the stream completes.",
     "above": "NotificationsPage's host card above the list (micro-r4/1-notifications §9: one node renders before the first group — «رسالة الصباح» opens «مشروعي الآن», not part of the list nor the bell count; absent → nothing drawn, the current shape unchanged)",
-    "all": "FilterChips' manual «كل الفلاتر» cell flag (السوق 2.0 §2.1/S05 — البند 221): a cell that opens the host's all-filters destination on onCellOpen instead of the collapsed AllFiltersCell; marks the cell with mds-filter-cell--all (the same contract, one flag — tool 46 skips it)"
+    "all": "FilterChips' manual «كل الفلاتر» cell flag (السوق 2.0 §2.1/S05 — البند 221): a cell that opens the host's all-filters destination on onCellOpen instead of the collapsed AllFiltersCell; marks the cell with mds-filter-cell--all (the same contract, one flag — tool 46 skips it)",
+    "projectName": "StartArt: اسم المشروع يُرسم داخل رسم scene=\"project\" نفسه (J06: نص 15.5 وسط بطاقة الصندوق 114×32 في band-project.svg) — بيانات من التطبيق تركب الرسم الحرفي من المرجع (القرار 91: النسخ أولاً)، لا قيمة تصميم.",
+    "marks": "StepList: علامات الخطوات بدل الأرقام (J09: ✓ للمنجزة، والنقطة للحالية، والدائرة الفارغة للقادمة) — علم حالة العرض من التطبيق بنمط أعلام المكتبة (muted/hidden/danger)، لا قيمة تصميم حرة."
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
