@@ -95,6 +95,7 @@ export * from './components/InlineBanner';
 export * from './components/EmptyState';
 export * from './components/Skeleton';
 export * from './components/MicroLogo';
+export * from './components/MicroLogoFirst';
 export * from './domains';
 export * from './components/QuickActions';
 export * from './components/ChoiceGrid';

@@ -12,6 +12,15 @@
    Safari 15.4 and is NOT on the list. The authoritative per-declaration check
    is stylelint-no-unsupported-browser-features, which runs inside
    `ds/npm run lint` — this list is the belt for at-rule/function syntax.
+
+Allowlist (config.json "css_unsupported_allowlist", the raw_values_allowlist
+pattern — a reason and a decision on every entry): a construct a MEASURED
+browser fact forces into the source, pinned by (file, feature) with reason +
+refs. Everything else still fails. Precedent (DIAGNOSIS 236, owner order
+29/12): SlideName's mask-image is a TRANSPARENCY mask — every unprefixed
+declaration rides beside its -webkit-mask-image twin, which is what the floor
+(iOS 16.4 / Chrome 116) actually reads, so the unprefixed line is future
+enhancement and the paint never changes.
 """
 import json
 import re
@@ -59,7 +68,8 @@ def run(gate: Gate, target, args):
     if not files:
         gate.na("ds-browsers/css-syntax", "no ds/src CSS under target")
     else:
-        found = []
+        allow = CONFIG.get("css_unsupported_allowlist", {})
+        found, waived = [], []
         for path in files:
             rel = rel_of(path, target)
             for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -67,14 +77,24 @@ def run(gate: Gate, target, args):
                     continue
                 for feature in unsupported:
                     if feature in line:
+                        entry = next((e for e in allow.get(rel, [])
+                                      if e.get("feature") == feature
+                                      and e.get("reason") and e.get("refs")), None)
+                        if entry is not None:
+                            waived.append(f"{rel}:{lineno} '{feature}' — {entry['refs']}")
+                            continue
                         found.append(f"{rel}:{lineno} uses '{feature}' — unsupported on iOS 16.4 / Chrome 116 / Samsung 23")
+        for w in waived:
+            gate.ok("ds-browsers/allowlisted", w)
         if found:
             gate.fail("ds-browsers/css-syntax", f"{len(found)} unsupported CSS constructs")
             for f in found:
                 gate.fail("ds-browsers/unsupported-css", f)
         else:
-            gate.ok("ds-browsers/css-syntax",
-                    f"{len(files)} css files scanned; {unsupported} absent (per-decision support: ds lint stylelint)")
+            detail = f"{len(files)} css files scanned; {unsupported} absent (per-decision support: ds lint stylelint)"
+            if waived:
+                detail += f", {len(waived)} allowlisted (reason + refs in config.json)"
+            gate.ok("ds-browsers/css-syntax", detail)
 
 
 if __name__ == "__main__":

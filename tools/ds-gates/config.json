@@ -749,6 +749,15 @@
     "light-dark(",
     "mask-image"
   ],
+  "css_unsupported_allowlist": {
+    "ds/src/components/SlideName/SlideName.css": [
+      {
+        "feature": "mask-image",
+        "reason": "قناع شفافية لا لون (بند DIAGNOSIS 236 وأمر المنسق 29/12 — «عالج ds-browsers مثله بلا تغيير في الشكل»): كل إعلان mask-image في SlideName مقترن بتوأمه -webkit-mask-image الذي تقرأه الأرضية (iOS 16.4/Chrome 116)، وغير المسبوق تحسين للمستقبل — القناع نفسه ألفا تدرجات المشي لا لوناً يرسم",
+        "refs": "DIAGNOSIS-PHONE.md البند 236 (ds-browsers: ست mask-image) وأمر المنسق 29/12؛ SlideName.css الأسطر 24-35 ثلاثة أزواج (-webkit-mask-image ثم mask-image) وحزام css-masks الموثق في ds/stylelint.config.mjs"
+      }
+    ]
+  },
   "_css_note": "Manually listed CSS syntax that the target floor (iOS 16.4 / Chrome 116 / Samsung 23) cannot parse. :has() is NOT here — it is supported since Chrome 105 / Safari 15.4. mask-image is the belt for the stylelint ignore below. The authoritative per-declaration check stays stylelint-no-unsupported-browser-features (runs in ds lint) — EXCEPT css-clip-path/css-masks, ignored there (documented in ds/stylelint.config.mjs): the library only ever uses clip-path with the inset() basic shape, full support on the floor, explicitly allowed for ح39/ح40 (MANAGE §6.1, decision د7); caniuse marks the features partial only for SVG url() refs and the mask shorthand.",
   "lowend": {
     "woff2_kb": 65,
@@ -1793,6 +1802,20 @@
         "value": "6px",
         "reason": "نقاط معرض تفاصيل الإعلان فوق الصورة (وضع dots=overlay حرفياً من نموذج 13-market ‏S12/S13 ‏.dt): فجوة النقاط 6 وحشوة الجُرم 6 — النموذج نصاً gap:6px وpadding:6px 8px، وسلّم المسافات لا يملك 6 (4 ثم 8)، والقرار 91: النسخ حرفياً",
         "refs": "docs/design-system/design-kit/13-market/styles.css سطر .dt (gap:6px;padding:6px 8px) — القرار 91 (النسخ حرفياً)؛ سلم المسافات 2/4/8/12 لا يملك 6"
+      }
+    ],
+    "ds/src/components/MicroLogoFirst/MicroLogoFirst.css": [
+      {
+        "value": "2px",
+        "reason": "مضاعف رياضي في calc لارتفاع نافذة الاسم (الارتفاع ضعف رمز الحركة الصغير — رمز الحركة unitless فلا بد من وحدة حرفية للضرب)، نسخ حرفي من مرجع المنسق micro-r7/4/01-logo-first لا قيمة تصميم",
+        "refs": "micro-r7/4/01-logo-first/logo-first/MicroLogoFirst.css سطر 25 حرفياً (القرار 91: النسخ أولاً بلا إعادة رسم — calc(var(--mds-motion-brand-logo-first-symbol-small) * 2px))"
+      }
+    ],
+    "ds/src/components/SlideName/SlideName.css": [
+      {
+        "value": "#000",
+        "reason": "قناع شفافية لا لون (بند DIAGNOSIS 236 وأمر المنسق 29/12): تدرجات mask-image في SlideName تستخدم #000 كتوقف ألفا كاملة — القناع يقرأ الشفافية وحدها فالقيمة لا تُرسم لوناً في الصفحة، ورمز لون مكافئ يبقى بلا معنى وظيفياً",
+        "refs": "DIAGNOSIS-PHONE.md البند 236 (رصد الرابع) وأمر المنسق 29/12 «#000 في mask-image قناع شفافية لا لون» — micro-r7/1/06-rows مرجع SlideName: الأسطر 24 و25 و29 و30 و34 و35 أزواج مسبقة وغير مسبقة لتدرجات قناع المشي"
       }
     ]
   }

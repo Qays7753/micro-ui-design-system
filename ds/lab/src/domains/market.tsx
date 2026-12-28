@@ -136,6 +136,7 @@ function MarketCardGarden() {
   const [saved, setSaved] = useState(true);
   const [savePresses, setSavePresses] = useState(0);
   const [removed, setRemoved] = useState(0);
+  const [miniSaved, setMiniSaved] = useState(false);
   const BOX = 'https://picsum.photos/seed/box/288/288';
   return (
     <div>
@@ -183,10 +184,23 @@ function MarketCardGarden() {
           <ListingCard label="…" aspect="square" price={{ amount: 12.5 }} state="loading" />
         </div>
       </div>
+      {/* MICRO-R7 (3/11-ads §1–2): «شاهدتها مؤخراً» هي البطاقة نفسها أصغر —
+          الشريط صنف المكوّن mds-card-strip (يصل حافة المحتوى ويمر بالإصبع)،
+          وزر الحفظ يظهر في المصغرة إذا مُرر onSave، والسعر الأقل من دينار
+          كله بلون واحد (0.450)، والوحدة تظهر مع المبلغ، وبلا سطر الميتا. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('market.miniRail')} ({savePresses + removed})</span>
-        <div className="lab-rail">
-          <ListingCard label="كراتين شحن مضلعة" image={BOX} size="mini" price={{ prefix: 'من', amount: 12.5 }} onPress={() => setSavePresses((n) => n + 1)} />
-          <ListingCard label="خيط بوليستر 5000 م" image={BOX} size="mini" price={{ amount: 2.75 }} onPress={() => setSavePresses((n) => n + 1)} />
+        <div className="mds-card-strip">
+          <ListingCard
+            label="كراتين شحن مضلعة"
+            image={BOX}
+            size="mini"
+            price={{ prefix: 'من', amount: 12.5, unit: 'الكرتونة' }}
+            lines={['خلدا، عمان']}
+            saved={miniSaved}
+            onSave={() => { setMiniSaved((s) => !s); setSavePresses((n) => n + 1); }}
+            onPress={() => setSavePresses((n) => n + 1)}
+          />
+          <ListingCard label="خيط بوليستر 5000 م" image={BOX} size="mini" price={{ amount: 0.450 }} onPress={() => setSavePresses((n) => n + 1)} />
           <ListingCard label="أكياس تغليف شفافة" image={BOX} size="mini" price={{ prefix: 'من', amount: 4 }} onPress={() => setSavePresses((n) => n + 1)} />
         </div>
       </div>

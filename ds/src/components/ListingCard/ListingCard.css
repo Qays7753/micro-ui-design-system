@@ -105,8 +105,13 @@
 /* R2 §2 (بطاقة إعلان السوق — يحل محل 75هـ.2): الجذر بلا حشوة حول
    الصورة (يُلغى layout.card-media-padding في هذا الاستعمال) — الصورة
    1:1 حتى الحواف وزاويتاها العلويتان من البطاقة نفسها (overflow:
-   hidden)، والبطاقة الصغيرة (شاهدتها مؤخراً) تحتفظ بغلافها كما هو. */
-.mds-listing-card--market:not(.mds-listing-card--mini) {
+   hidden)، والبطاقة الصغيرة (شاهدتها مؤخراً) مثلها. */
+/* The market root establishes the container the horizontal decision
+   reads: the CARD's width, never the font ratio (2.1.1). A container
+   query can never style the container ITSELF — the flip's axis switch
+   rides the inner stack below. */
+.mds-listing-card--market {
+  container-type: inline-size;
   padding: 0;
   border-radius: var(--mds-radius-lg);
   overflow: hidden;
@@ -114,7 +119,7 @@
 
 /* R2 §2: الصورة مربعة دائماً في نمط السوق (كانت 4:3)، بلا إطار داخلي
    ولا حشوة entity-image-edge — تملأ عرض البطاقة من الحافة للحافة. */
-.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-figure {
+.mds-listing-card--market .mds-listing-card-figure {
   aspect-ratio: 1 / 1;
   border-radius: 0;
   padding: 0;
@@ -125,7 +130,7 @@
    وspace.12 تحت — وبلا card-media-padding (الصورة تلاصق الجذر)،
    وارتفاعها الأدنى size.listing-card-text-min (6em) حتى تتساوى
    البطاقات في الصف حين يكون العنوان سطراً واحداً. */
-.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-body {
+.mds-listing-card--market .mds-listing-card-body {
   padding: var(--mds-space-8) var(--mds-space-12) var(--mds-space-12);
   margin-block-start: 0;
   min-block-size: var(--mds-size-listing-card-text-min);
@@ -134,7 +139,7 @@
 /* R2 §2 (العنوان): type.label (14/500) بلون text-primary، سطران حداً
    ثم «…»، مع حجز السطرين دائماً — والسطر الثالث يُرخى عند ضيق
    البطاقة نسبة لخطها (خط 200%) في استعلام الحاوية أدناه. */
-.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-title {
+.mds-listing-card--market .mds-listing-card-title {
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
@@ -213,14 +218,6 @@
  * caption rows, the mini card, the horizontal flip, and the
  * unavailable/preview states.
  * ========================================================== */
-
-/* The market root establishes the container the horizontal decision
-   reads: the CARD's width, never the font ratio (2.1.1). A container
-   query can never style the container ITSELF — the flip's axis switch
-   rides the inner stack below. */
-.mds-listing-card--market {
-  container-type: inline-size;
-}
 
 /* The stack: the card's single inner box — column by default (figure
    above body), and the flip turns IT into the row. It fills the card
@@ -425,32 +422,7 @@
 
 .mds-listing-card-price-prefix,
 .mds-listing-card-price-unit,
-.mds-listing-card-price-amount,
 .mds-listing-card-price--market .mds-money {
-  white-space: nowrap;
-}
-
-/* R2-D3 (العين الجديدة): the mini card's amount — the digits ride ALONE
-   in their LTR island and the unit «د» flows AFTER them as plain text
-   with Money's own unit gap (--mds-layout-amount-unit-gap by name), so
-   RTL reads «من 35,000 د» exactly like the full card (measured live:
-   the old whole-display island glued «د» inside and RTL read
-   «من د 35,000»). */
-.mds-listing-card-price-amount {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--mds-layout-amount-unit-gap);
-}
-
-.mds-listing-card-price-digits {
-  /* the isolation rides the BDI ELEMENT itself (dir="ltr") — the CSS
-     property unicode-bidi is only partially supported on the iOS
-     Safari 16.4 browserslist target (the AmountField isolation's own
-     precedent: the element, not the property). */
-  white-space: nowrap;
-}
-
-.mds-listing-card-price-unit-mini {
   white-space: nowrap;
 }
 
@@ -542,34 +514,31 @@
   margin-inline-start: calc(-1 * var(--mds-space-8));
 }
 
-/* --- The mini card: 120 wide, photo 104, one-line title, the prefix
-   + amount alone in label-strong; no overlays, no rows.
-   ملاحظة المالك بعد 0.17.5 (شريط «شاهدتها مؤخراً»): البطاقات في
-   الصف الواحد ارتفاع واحد (ق2 — الجذر align-self: stretch)، فالنسخة
-   الصغيرة لم تعد تلغيه بflex-start: بطاقة «السعر عند التواصل» بلا
-   سطر سعر كانت أقصر 20px بخط 100% و40px بخط 200% — الآن الصف كله
-   يتمدد لطول أطول بطاقة فيه. */
+/* «شاهدتها مؤخراً» (MICRO-R7، النقطة 11): البطاقة نفسها أصغر، بلا سطر المكان. */
 .mds-listing-card--mini {
+  flex: none;
   inline-size: var(--mds-size-listing-mini-width);
 }
 
-.mds-listing-card--mini .mds-listing-card-title {
-  display: block;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  min-block-size: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* أقل من دينار: المبلغ كله بلون واحد. */
+.mds-listing-card-price--under-one .mds-money .mds-money-fraction { color: inherit; }
+
+/* الصف يصل إلى حافة الشاشة، ويمر بالإصبع. position: حتى لا يوسّع النص
+   المخفي للقارئ عرض الصفحة. */
+.mds-card-strip {
+  position: relative;
+  display: flex;
+  gap: var(--mds-layout-tile-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
-.mds-listing-card-price--mini {
-  color: var(--mds-color-text-primary);
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
-  line-height: var(--mds-type-label-strong-line);
-  font-weight: var(--mds-type-label-strong-weight);
-}
+.mds-card-strip::-webkit-scrollbar { display: none; }
 
 /* Market loading (R2 §2 التحميل): المربع 1:1 ينبض بلون الهيكل ثم
    ثلاثة مستطيلات بعرض 50% و90% و60%. */
@@ -623,25 +592,25 @@
   /* R2 §2 (خط 200%): البطاقة تبقى عمودية في عمودين (القرار 72) —
      والعنوان يُرخى إلى 3 أسطر حين يضيق نصيب السطر من العرض نسبة إلى
      الخط (عملياً خط 200% على 360/320) قبل «…». */
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-title {
+  .mds-listing-card--market .mds-listing-card-title {
     -webkit-line-clamp: 3;
     line-clamp: 3;
   }
 
-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-stack {
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-stack {
     flex-direction: row;
     align-items: flex-start;
   }
 
   /* The photo: square at size.photo-tile (96), radius.inset. */
-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-figure--square {
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-figure--square {
     flex: 0 0 auto;
     inline-size: var(--mds-size-photo-tile);
     aspect-ratio: 1 / 1;
     border-radius: var(--mds-radius-md); /* radius.inset — same 12 — retired by A11/sh8 */
   }
 
-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-body {
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-body {
     margin-block-start: 0;
     margin-inline-start: var(--mds-space-12);
     min-width: 0;
@@ -650,11 +619,11 @@
 
   /* 96 does not fit the tag over the photo — the twin in the text
      column becomes its FIRST row. */
-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag {
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-tag {
     display: none;
   }
 
-  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag-inline {
+  .mds-listing-card--market.mds-listing-card--flip .mds-listing-card-tag-inline {
     display: inline-flex;
     max-inline-size: 100%;
   }
