@@ -41,21 +41,20 @@ async function ownerDelivery() {
 describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', () => {
   test('ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)', async () => {
     await ownerDelivery();
-    // ب2 (الملحق ب): التبويب يفتح على «حجوزاتي» أولًا — بلا مبدّل، والدليل
-    // شاشة فرعية تفتح من بلاطتها في صف الأفعال.
+    // MICRO-R7 (14-delivery §1): «احجز توصيلاً» و«دليل السائقين» شيء
+    // واحد — المربع الغامق يفتح صفحة «السائقون».
     expect(screen.queryByRole('button', { name: 'أجزاء التوصيل' })).toBeNull();
-    await press(screen.getByRole('button', { name: 'دليل السائقين' }));
-    // الخلايا الأربع (ب1) وسطر النتيجة — بلا تمرير أفقي ولا رقاقة قديمة.
-    expect(screen.getByRole('group', { name: 'فلاتر الدليل' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'إلى، الكل' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'اليوم، الكل' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'السيارة، الكل' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'دليل السائقين' })).toBeNull();
+    await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
+    // MICRO-R7 (10-search): «حدّد بحثك» — الزر وعليه العدد، وزر
+    // الإشارة (المحفوظون للقارئ)، والاختيارات السريعة، وسطر النتيجة
+    // وزر الترتيب.
+    expect(screen.getByRole('button', { name: /حدّد بحثك/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'المحفوظون' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'بحث سريع' })).toBeTruthy();
     // القرار 76: ثمانية مستقبِلين (الموقوف أحمد والجديد مهند خارج الدليل).
     expect(screen.getByText('8 سائقين')).toBeTruthy();
-    // §2.4 + نموذج .tg: حبة «المفضلون» — قلب المكتبة 16 مع الكلمة
-    // (لا حرف مكان الأيقونة) — زر تبديل aria-pressed.
-    expect(screen.getByRole('button', { name: 'المفضلون' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /الأعلى تقييماً/ })).toBeTruthy();
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('سائد الحوراني')).toBeTruthy();
     expect(screen.getByText('خالد الشوابكة')).toBeTruthy();
@@ -88,7 +87,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
 
   test('ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب', async () => {
     await ownerDelivery();
-    await press(screen.getByRole('button', { name: 'دليل السائقين' }));
+    await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
     await press(screen.getByText('عمر الزعبي'));
     await press(screen.getByText('احجز'));
     // الخطوة 1: رأس الخطوة وشريط تقدمه، وPageHeader اسم الخطوة وحده،
@@ -162,15 +161,21 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     });
     // الصف خرج من القرار — لم يعد 3.5 ينتظر.
     expect(screen.queryByText('يطلب عمر الزعبي 3.500 د')).toBeNull();
-    // B-20925 صار مؤكدًا — يظهر في القادمة.
-    expect(screen.getAllByText('20925').length).toBeGreaterThanOrEqual(1);
+    // B-20925 صار مؤكدًا — يظهر في القادمة، وهو رابع فأبعد فخلف
+    // «الكل» (14 §3: أول ثلاثة ثم «الكل» — الصف: «إلى أين» ثم السائق
+    // ورقم الحجز في السطر الثاني، والرقم معزول فالتطبيع موحّد).
+    await press(screen.getByText('الكل'));
+    const inUpcoming = [...document.querySelectorAll('.mds-object-row-caption')]
+      .map((c) => (c.textContent || '').replace(/\u00A0/g, ' '))
+      .filter((t) => t.includes('عمر الزعبي، حجز 20925'));
+    expect(inUpcoming.length).toBeGreaterThanOrEqual(1);
   });
 
-  test('ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى', async () => {
+  test('ر-ص3 (قرار 34): «تمام» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى', async () => {
     await ownerDelivery();
     // B-20822 وصل (ص11) — «سلّم عمر الغرض إلى سلمى الحوراني» وزرّه.
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
-    await press(screen.getByText('كل شيء سليم'));
+    await press(screen.getByText('تمام'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -184,7 +189,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     });
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     // وبالتنفيذ من جديد (بلا تراجع) يبقى ص13 موجودًا بجملته.
-    await press(screen.getByText('كل شيء سليم'));
+    await press(screen.getByText('تمام'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -196,7 +201,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     // B-20790 مكتمل: سجّل عمر أنه سلّم المبلغ (6 د) ولم يؤكده المالك بعد.
     const sallem = [...document.querySelectorAll('.mds-object-row-title')]
       .map((t) => (t.textContent || '').replace(/\u00A0/g, ' '))
-      .find((t) => t.includes('سجّل عمر الزعبي أنه سلّمك 6.000 د'));
+      .find((t) => t.includes('استلمت 6 د من عمر الزعبي؟'));
     expect(sallem).toBeTruthy();
     await press(screen.getAllByText('استلمت').find((b) => b.closest('button'))!);
     await act(async () => {
@@ -210,7 +215,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     });
     const sallem2 = [...document.querySelectorAll('.mds-object-row-title')]
       .map((t) => (t.textContent || '').replace(/\u00A0/g, ' '))
-      .find((t) => t.includes('سجّل عمر الزعبي أنه سلّمك 6.000 د'));
+      .find((t) => t.includes('استلمت 6 د من عمر الزعبي؟'));
     expect(sallem2).toBeTruthy();
   });
 
@@ -278,10 +283,10 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     await press(screen.getByText('احجز توصيلاً'));
     await press(screen.getByRole('button', { name: 'كل السائقين' }));
     // الدليل بوضع الاختيار: لافتة تسمي الطلب، وفلترا «من/إلى» من الطلب
-    // (ب2) — خليتا الطريق مختارتان بقيمتيهما.
+    // (ب2) — طريق الطلب مختار: «من عمّان» و«إلى عمّان» في الصف السريع.
     expect(await screen.findByText('تختار سائقاً لتوصيل الطلب 1192 إلى رنا العبادي، تلاع العلي.')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'من، عمّان' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'إلى، عمّان' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /من عمّان/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /إلى عمّان/ }).getAttribute('aria-pressed')).toBe('true');
     // الضغط على البطاقة يختار السائق لا أن يفتح ملفه (O-04).
     await press(screen.getByText('عمر الزعبي'));
     expect(screen.getByText('من الطلب 1192. معلومات الزبون معبّأة.')).toBeTruthy();
@@ -290,66 +295,84 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
   });
 });
 
-describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة)', () => {
-  test('كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 8 (MICRO-CARS-1.0)، والاختيار يغلق ويحدّث فوراً، وامسح الكل إن وُجد فلتر', async () => {
+describe('S-توصيل — «حدّد بحثك» (MICRO-R7 10-search)', () => {
+  test('الشريط وسطر النتيجة: السريع يختار فوراً وثاني ضغطة يزيل، وزر الإشارة يقصّ إلى المحفوظين، والترتيب يتبدل', async () => {
     await ownerDelivery();
-    await press(screen.getByRole('button', { name: 'دليل السائقين' }));
-    // خلية «من»: قائمة منسدلة من 13 خياراً (أي محافظة + 12)، ومحافظة
-    // المشروع ثانية بشرح «محافظة مشروعك» (ب5).
-    await press(screen.getByRole('button', { name: 'من، الكل' }));
-    expect(screen.getByRole('listbox')).toBeTruthy();
-    expect(screen.getAllByRole('option').length).toBe(13);
-    expect(screen.getByRole('option', { name: /عمّان/ })).toBeTruthy();
-    // اختيار عمّان: يغلق القائمة فوراً ويحدّث النتيجة (بلا زر تطبيق).
-    await press(screen.getByRole('option', { name: /عمّان/ }));
-    expect(screen.queryByRole('listbox')).toBeNull();
-    expect(screen.getByRole('button', { name: 'من، عمّان' })).toBeTruthy();
-    // خلية «اليوم»: 8 خيارات (ب6 — مفرد)، والجمعة «اليوم» والسبت «غداً»
-    // (قرار 36: اليوم المثبت جمعة).
-    await press(screen.getByRole('button', { name: 'اليوم، الكل' }));
-    expect(screen.getAllByRole('option').length).toBe(8);
-    expect(screen.getByRole('option', { name: /الجمعة/ })).toBeTruthy();
-    expect(screen.getByRole('option', { name: /السبت/ })).toBeTruthy();
-    await press(screen.getByRole('option', { name: /السبت/ }));
-    expect(screen.getByRole('button', { name: 'اليوم، السبت' })).toBeTruthy();
-    // §2.4: «امسح الكل» إن وُجد فلتر — وقد وُجد (عمّان وحدها تكفي).
-    expect(screen.getByRole('button', { name: 'امسح الكل' })).toBeTruthy();
-    // خلية «السيارة»: 8 خيارات (أي سيارة + سبعة أصناف MICRO-CARS-1.0
-    // بأسمائها وشرحها حرفياً)، والخلية تعرض الاسم القصير («صالون») —
-    // مع عمّان+السبت لا يطابق سيارةَ الصالونَ أحد (سامي الوحيد بها من
-    // مادبا يوم الأحد) — العدد صادق.
-    await press(screen.getByRole('button', { name: 'السيارة، الكل' }));
-    expect(screen.getAllByRole('option').length).toBe(8);
-    expect(screen.getByRole('option', { name: /كراتين قليلة في صندوق السيارة/ })).toBeTruthy();
-    await press(screen.getByRole('option', { name: /سيارة صالون/ }));
-    expect(screen.getByRole('button', { name: 'السيارة، سيارة صالون' }).textContent).toContain('صالون');
-    expect(screen.getByText('لا يوجد سائقون بهذه الفلاتر.')).toBeTruthy();
-    // «امسح الكل» يعيد الدليل كاملاً (ثمانية مستقبِلين).
-    await press(screen.getByRole('button', { name: 'امسح الكل' }));
-    expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
+    await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
+    // §4-1: «من عمّان» — الضغط يحدّث النتيجة فوراً وثاني ضغطة يزيل.
+    const amman = screen.getByRole('button', { name: /من عمّان/ });
+    expect(amman.getAttribute('aria-pressed')).toBe('false');
+    await press(amman);
+    expect(amman.getAttribute('aria-pressed')).toBe('true');
+    // سطر النتيجة تحدّث (من عمّان: محافظة المشروع وخطوطها).
+    expect(document.querySelector('.mds-result-line b')?.textContent).not.toBe('8 سائقين');
+    await press(amman);
     expect(screen.getByText('8 سائقين')).toBeTruthy();
-    // والمسح من أول خيار في القائمة («أي…») بلا ✕ في الخلية (1أ):
-    // أعد اختيار السبت ثم امسحه من أول خيار في قائمته.
-    await press(screen.getByRole('button', { name: 'اليوم، الكل' }));
-    await press(screen.getByRole('option', { name: /السبت/ }));
-    expect(screen.getByRole('button', { name: 'اليوم، السبت' })).toBeTruthy();
-    await press(screen.getByRole('button', { name: 'اليوم، السبت' }));
-    await press(screen.getByRole('option', { name: 'أي يوم' }));
-    expect(screen.getByRole('button', { name: 'اليوم، الكل' })).toBeTruthy();
-  });
-
-  test('«المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين', async () => {
-    await ownerDelivery();
-    await press(screen.getByRole('button', { name: 'دليل السائقين' }));
-    const fav = screen.getByRole('button', { name: 'المفضلون' });
-    expect(fav.getAttribute('aria-pressed')).toBe('false');
-    await press(fav);
-    expect(fav.getAttribute('aria-pressed')).toBe('true');
-    // عمر مفضل افتراضياً (البذرة) — الدليل يقصّ إليه.
+    // زر الإشارة (للقارئ «المحفوظون»): عمر محفوظ افتراضياً (البذرة).
+    const saved = screen.getByRole('button', { name: 'المحفوظون' });
+    expect(saved.getAttribute('aria-pressed')).toBe('false');
+    await press(saved);
+    expect(saved.getAttribute('aria-pressed')).toBe('true');
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(1);
     expect(screen.getByText('سائق واحد')).toBeTruthy();
-    await press(fav);
+    await press(saved);
     expect(screen.getByText('8 سائقين')).toBeTruthy();
+    // الترتيب (§5): الأعلى تقييماً افتراضياً — الضغط يقلبها.
+    const sort = screen.getByRole('button', { name: /الأعلى تقييماً|الأكثر توصيلات/ });
+    expect(sort.textContent).toContain('الأعلى تقييماً');
+    await press(sort);
+    expect(screen.getByRole('button', { name: /الأكثر توصيلات/ }).textContent).toContain('الأكثر توصيلات');
+  });
+
+  test('صفحة الخيارات: الطريق لوحان قصيران واليوم والسيارة والتقييم رقائق والمفتاحان، ولا يتغير شيء خلفها حتى الزر الثابت', async () => {
+    await ownerDelivery();
+    await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
+    await press(screen.getByRole('button', { name: /حدّد بحثك/ }));
+    // الصفحة الكاملة (Sheet size=full) بعنوان «حدّد بحثك».
+    const page = document.querySelector('.mds-sheet--size-full');
+    expect(page).toBeTruthy();
+    // العنوان في رأس الصفحة — والزر في الشريط خلفها يحمل الكلمة نفسها.
+    expect(screen.getAllByText('حدّد بحثك').length).toBeGreaterThanOrEqual(2);
+    // المجموعات: الطريق (لوحا من أين؟ وإلى أين؟) واليوم والسيارة
+    // والتقييم والمفتاحان.
+    expect(screen.getByRole('button', { name: /من أين؟/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /إلى أين؟/ })).toBeTruthy();
+    /* رؤوس المجموعات: «اليوم» رأس المجموعة وختماً رقاقة —
+       getAll يكفي. */
+    expect(screen.getAllByText('اليوم').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('السيارة').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('التقييم').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('switch', { name: 'له خط ثابت على الطريق' })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'المحفوظون فقط' })).toBeTruthy();
+    // الزر الثابت يقول كم نتيجة (§4-2: بلا تغيير خلفها).
+    expect(screen.getByRole('button', { name: 'اعرض 8 سائقين' })).toBeTruthy();
+    // لوح «من أين؟» القصير (P04): أي مكان أولاً ثم 12 محافظة،
+    // والاختيار يعود إلى الصفحة بقيمته الغامقة.
+    await press(screen.getByRole('button', { name: /من أين؟/ }));
+    const choice = document.querySelector('.mds-sheet--choice');
+    expect(choice).toBeTruthy();
+    expect(screen.getAllByText('أي مكان').length).toBeGreaterThanOrEqual(1);
+    await press(screen.getAllByText('عمّان')[0]!);
+    expect((screen.getByRole('button', { name: /من أين؟/ }).textContent || '')).toContain('عمّان');
+    // «امسح الكل» تظهر حين يوجد اختيار وتمسح داخل الصفحة وحدها (§4-4).
+    expect(screen.getByRole('button', { name: 'امسح الكل' })).toBeTruthy();
+    await press(screen.getByRole('button', { name: 'امسح الكل' }));
+    expect((screen.getByRole('button', { name: /من أين؟/ }).textContent || '')).toContain('أي مكان');
+    // ✕ يخرج بلا تغيير (§4-3): الدليل خلفها كما كان.
+    await press(screen.getByRole('button', { name: 'أغلق' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    expect(document.querySelector('.mds-sheet--size-full')).toBeNull();
+    expect(screen.getByText('8 سائقين')).toBeTruthy();
+    // والزر الثابت يطبّق ما اختير: من عمّان ثم اعرض.
+    await press(screen.getByRole('button', { name: /حدّد بحثك/ }));
+    await press(screen.getByRole('button', { name: /من أين؟/ }));
+    await press(screen.getByText('عمّان'));
+    await press(screen.getByRole('button', { name: /اعرض \d+ سائقين/ }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    expect(document.querySelector('.mds-sheet--size-full')).toBeNull();
+    // طُبّق من عمّان: النتيجة انقصت عن الثمانية والسريع صار مضغوطاً.
+    expect(document.querySelector('.mds-result-line b')?.textContent).not.toBe('8 سائقين');
+    expect(screen.getByRole('button', { name: /من عمّان/ }).getAttribute('aria-pressed')).toBe('true');
   });
 });
 
@@ -363,7 +386,7 @@ describe('S-توصيل — O-06 وO-16', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
     // بطاقة عمر تفتح ملفه، وزره يفتح النموذج (موقع الريف ناقص) — من الدليل.
-    await press(screen.getByRole('button', { name: 'دليل السائقين' }));
+    await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
     await press(screen.getByText('عمر الزعبي'));
     await press(screen.getByText('احجز'));
     // الخطوة 1: الموقع ناقص يقولها بصدق.
@@ -423,17 +446,28 @@ describe('S-توصيل — O-06 وO-16', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
     expect(screen.getByText('أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع.')).toBeTruthy();
-    // بلاطة الحجز في صف الأفعال معطلة، وعند الإيقاف تفقد تمييزها
-    // (بلاطة مميزة لا تُعطَّل — MAIN-SCREENS 3.3).
-    const bookBtn = screen.getAllByText('احجز توصيلاً')
-      .find((b) => b.closest('button'))!
-      .closest('button')! as HTMLButtonElement;
+    // V07: المربع الغامق معطل عند الإيقاف (يبهت ولا يُضغط)، ومربع
+    // المبالغ يعمل دائماً — وبلا بطل ولا featured (د.1).
+    const bookBtn = screen.getByRole('button', { name: 'احجز توصيلاً' }) as HTMLButtonElement;
     expect(bookBtn.disabled).toBe(true);
     expect(bookBtn.className).not.toContain('--featured');
-    // والدليل شاشة فرعية: شريط الإيقاف فيه كذلك، وملف السائق (O-04) زره
-    // «الحجز موقوف» معطل.
-    await press(screen.getByRole('button', { name: 'دليل السائقين' }));
+    expect((screen.getByRole('button', { name: 'مبالغ عند السائقين' }) as HTMLButtonElement).disabled).toBe(false);
+    // والدليل شاشة فرعية يُبلغ فيها الإيقاف كذلك: مدخله الوحيد من
+    // الطلب (المربع معطل) — من «الطلبات» ← صف ← «احجز توصيلاً» ←
+    // «كل السائقين»، وملف السائق (O-04) زره «الحجز موقوف» معطل.
+    const ordersTab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
+    await press(ordersTab);
+    await act(async () => { await new Promise((r) => setTimeout(r, 250)); });
+    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
+    await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
+    const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت/))
+      .find((el) => (el.closest('button')?.textContent ?? '').includes('طلب 1192'))!;
+    await press(row);
+    await press(screen.getByText('احجز توصيلاً'));
+    await press(screen.getByRole('button', { name: 'كل السائقين' }));
     expect(screen.getByText('أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع.')).toBeTruthy();
+    // إلغاء وضع الاختيار ثم فتح الملف.
+    await press(screen.getByText('إلغاء الاختيار'));
     await press(screen.getByText('عمر الزعبي'));
     expect(screen.getByText('الحجز موقوف')).toBeTruthy();
   });

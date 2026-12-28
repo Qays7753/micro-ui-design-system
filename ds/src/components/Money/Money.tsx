@@ -197,7 +197,7 @@ export function Money({
  * البند 191: unitShown=false drops the «د» span in every state (the
  * day-header form — the reader keeps the full words).
  */
-function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean | 'short'; unknownKey?: string; unitShown?: boolean }): ReactNode {
+function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean | 'short'; unknownKey?: 'l.unknown_balance' | 'l.unknown_balance_short'; unitShown?: boolean }): ReactNode {
   const unitShown = o.unitShown !== false;
   return (
     <>

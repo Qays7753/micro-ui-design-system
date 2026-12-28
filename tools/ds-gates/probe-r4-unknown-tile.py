@@ -51,10 +51,11 @@ JS = r"""
 """
 
 out = {'cases': []}
+ENGINE = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
 srv = LocalServer(ROOT)
 srv.start()
 try:
-    with browser_session(engine='chromium') as session:
+    with browser_session(engine=ENGINE) as session:
         page = session.page(viewport={'width': 360, 'height': 780})
         page.goto(srv.url('previews/ds-lab/standalone.html?view=catalog'), wait_until='domcontentloaded', timeout=30000)
         page.wait_for_selector('[data-ds-check="money-tiles-unknown"]', state='attached', timeout=60000)

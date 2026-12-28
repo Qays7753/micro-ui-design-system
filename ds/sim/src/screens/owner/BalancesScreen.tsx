@@ -1,38 +1,51 @@
 /**
- * BalancesScreen — O-15 مبالغ لدى السائقين (المجموعة 4، مواصفة 3.3 الجزء
- * 8): المجموع وتحته عدد السائقين، وصفوف BalanceRow الأكبر أولًا (2.2.10:
- * «من 3 حجوزات» بلا عمر)، والضغط يفتح صفحة السائق: حجوزاتها التي فيها
- * مبلغ لم يُستكمل (الرقم والتاريخ والمستلم والأجرة المخصومة والصافي
- * وحالة التسليم) وتواصلها بالرسالة 13.4.3 وزر «استلمت المبلغ» يفتح
- * O-11.6 متعدد الحجوزات بمربعات الاختيار والمجموع الحي. الرصيد السالب
- * (الأجرة أكبر من المستلم — قرار 13) قسم منفصل «مبالغ عليك للسائقين»،
- * و«ما استلمته» إفصاحًا.
+ * BalancesScreen — MICRO-R7 (14-delivery §3/§5): مبالغ عند السائقين.
+ *
+ * - **البطاقة (B01):** بطاقة المجموع — «المجموع» وتحته المبلغ
+ *   (title-screen، ثلاث خانات دائماً) وتحت خط شعري الحقائق: «عند
+ *   N سائقين» و«متأخر N د» بلون الانتظار. المجموع = ما للسائقين
+ *   الذين لك عندهم (لا يُطرح منه ما عليك لسائق آخر — §5)، وعددهم
+ *   عدد السائقين لا الحجوزات، و«متأخر» ما مر على تسليمه أكثر من
+ *   24 ساعة ولم تُستلم (قرار المالك 27/12: من سجّل أنه سلّمك — مثل
+ *   عمر — لا يُحسب متأخراً).
+ * - **الصفوف (B01/B03):** صفوف 06 بصورة السائق: المتأخر أولاً
+ *   والأقدم قبله، ثم من سجّل أنه سلّمك (وزره «استلمت» يفتح O-11.6
+ *   متعدد الحجوزات)، ثم الباقي؛ وسطر السبب «متأخر 3 أيام» بلون
+ *   الانتظار أو «قال إنه سلّمك» أو «منذ اليوم 2:10 م». وعليك لسائق
+ *   قسمه «عليك لسائقين» (B03) بسطر «أجرة حجز {N}».
+ * - **هذه الفلوس لا تدخل في أي رقم في المالية** حتى تضغط «استلمت»
+ *   (§5) — الدخل والمصروف من حركات التطبيق وحدها.
+ * - **الحالات:** B04 لا مبالغ — EmptyState؛ وB05 الإخفاء — المبالغ
+ *   «••••» وسطر «فيها متأخر»؛ وصف السائق يفتح صفحة مبالغه الموجودة.
  */
 import {
   ActionBar,
-  BalanceRow,
-  ContextBar,
+  Button,
   Checkbox,
+  ContactBar,
+  ContextBar,
   Disclosure,
+  EmptyState,
+  EntityMark,
   IconButton,
   KeyValueList,
   Metric,
-  Surface,
+  Money,
+  ObjectRow,
   Section,
+  Sheet,
+  Surface,
   Well,
   BackIcon,
-  Button,
-  Sheet,
-  ContactBar,
-  Money,
+  NavDeliveryIcon,
+  useAmountVisibility,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, moneyD, dayDisplay } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
-import { codNetOf, liveDriver } from '../../delivery/parts';
+import { balanceRowCaption, codNetOf, driverPhoto, driversBalances, driversCountWord, liveDriver } from '../../delivery/parts';
 import { moneyText } from '../parts';
-import { arabicCount } from '../../lib/arabicCount';
 import { SimActionBar } from '../../shell/SimActionBar';
 
 /** صافي مبلغ حجز عند السائق (لم يسلّمه أو سلّمه ولم يؤكده المالك). */
@@ -43,33 +56,25 @@ function pendingCod(b: Booking): number | null {
 export function BalancesScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
+  const { hidden } = useAmountVisibility();
   const [openDriver, setOpenDriver] = useState<string | null>(null);
   const [receivedOpen, setReceivedOpen] = useState(false);
   const mine = state.bookings.filter((b) => b.project === state.project);
 
-  const withCod = mine.filter((b) => b.cod);
-  // الرصيد لكل سائق: مجموع الصوافي الموجبة، والسالب قسمه.
-  const byDriver = new Map<string, Booking[]>();
-  for (const b of withCod) {
-    if (pendingCod(b) === null) continue;
-    const list = byDriver.get(b.driverId) ?? [];
-    list.push(b);
-    byDriver.set(b.driverId, list);
-  }
-  const rows = [...byDriver.entries()]
-    .map(([driverId, list]) => ({
-      driverId,
-      list,
-      net: list.reduce((s, b) => s + (pendingCod(b) ?? 0), 0),
-    }))
-    .filter((r) => r.net !== 0);
-  const positive = rows.filter((r) => r.net > 0).sort((a, b) => b.net - a.net);
-  const negative = rows.filter((r) => r.net < 0);
+  /* §5: الحساب المشترك مع مربع التوصيل — الترتيب والحقائق والسطور
+     من driversBalances (المتأخر أولاً والأقدم قبله، ثم من سجّل أنه
+     سلّمك، ثم الباقي). */
+  const balances = driversBalances(mine);
+  const positive = balances.filter((r) => r.net > 0);
+  const negative = balances.filter((r) => r.net < 0);
   const total = positive.reduce((s, r) => s + r.net, 0);
+  const lateTotal = positive.reduce((s, r) => s + r.lateNet, 0);
   const settled = mine.filter((b) => b.cod?.ownerConfirmedHandover);
 
   const driver = openDriver ? liveDriver(state.bookingDrivers, openDriver) : null;
-  const driverList = openDriver ? (byDriver.get(openDriver) ?? []) : [];
+  const driverList = openDriver
+    ? mine.filter((b) => b.driverId === openDriver && pendingCod(b) !== null)
+    : [];
 
   if (driver) {
     const driverName = driver.name;
@@ -133,11 +138,12 @@ export function BalancesScreen() {
     );
   }
 
-  if (mine.length === 0 || rows.length === 0) {
+  if (mine.length === 0 || balances.length === 0) {
+    /* B04: لا مبالغ — EmptyState بجملة TEXTS. */
     return (
       <div className="sim-screen" data-sim-screen-body="balances">
         <ContextBar
-          label="مبالغ لدى السائقين"
+          label="مبالغ عند السائقين"
           leading={
             <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
               <BackIcon size={20} />
@@ -145,7 +151,7 @@ export function BalancesScreen() {
           }
         />
         <div className="sim-screen__body">
-          <p className="sim-delivery-empty__line">لا توجد مبالغ لك لدى أحد.</p>
+          <EmptyState icon={<NavDeliveryIcon />} label="لا فلوس لك عند أي سائق الآن." />
         </div>
       </div>
     );
@@ -154,7 +160,7 @@ export function BalancesScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="balances">
       <ContextBar
-        label="مبالغ لدى السائقين"
+        label="مبالغ عند السائقين"
         leading={
           <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -162,88 +168,112 @@ export function BalancesScreen() {
         }
       />
       <div className="sim-screen__body">
-        {/* ب3/ب1 (خطة 1.1 O-15): الرأس داخل سطح واحد، والصفوف داخل سطح
-            القائمة — عدد السائقين في caption القسم (ب1: العدد في
-            caption الخاص بـSection) لا فقرة عائمة ولا مكرر، والمال
-            compact (قرار 25). */}
-        <Surface>
-          {/* البند 191 (7856fac06): قيمة Metric عقدة Money — مجموع
-              «السائقون» (لك معهم) أخضر (§2.3). */}
-          <Metric
-            label="المجموع"
-            value={<Money size="lg" value={moneyText(total)} direction="in" srDebt="forYou" />}
-          />
+        {/* B01: بطاقة المجموع — المبلغ ثلاث خانات دائماً (§5)، والحقائق
+            تحت خط شعري: العدد ثم المتأخر (المربع فيه الفلس فقط إن لم
+            يكن صفراً؛ الصفحة ثلاث خانات). */}
+        <Surface className="mds-balance-head">
+          <p className="mds-type-label">المجموع</p>
+          <span className="mds-balance-total">
+            <Money size="lg" value={moneyText(total)} direction="in" srDebt="forYou" />
+          </span>
+          <div className="mds-balance-facts">
+            <span>
+              عند <b>{driversCountWord(positive.length)}</b>
+            </span>
+            {lateTotal > 0 ? (
+              <span className="mds-tile-action-line--late">
+                {hidden ? 'فيها متأخر' : <>متأخر <Money size="inherit" whole value={moneyText(lateTotal)} /></>}
+              </span>
+            ) : null}
+          </div>
         </Surface>
         <Section label="السائقون" caption={positive.length}>
-          <Surface>
-            <div className="sim-rows">
-              {positive.map((r) => {
+          <Surface density="list">
+            {positive.map((r) => {
+              const d = liveDriver(state.bookingDrivers, r.driverId);
+              const name = d?.name ?? r.driverId;
+              const caption = balanceRowCaption(r);
+              return (
+                <ObjectRow
+                  key={r.driverId}
+                  leading={<EntityMark src={d ? driverPhoto(d) ?? undefined : undefined} value={name} />}
+                  label={name}
+                  caption={
+                    caption && r.lateNet > 0 ? (
+                      <span className="mds-tile-action-line--late">{caption}</span>
+                    ) : (
+                      caption ?? undefined
+                    )
+                  }
+                  value={<Money value={moneyText(r.net)} fils="small" direction="in" srDebt="forYou" />}
+                  trailing={
+                    r.handed ? (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onPress={() => dispatch({ type: 'ui/openSheet', id: `receivedMulti:${r.driverId}` })}
+                      >
+                        استلمت
+                      </Button>
+                    ) : undefined
+                  }
+                  onPress={() => setOpenDriver(r.driverId)}
+                />
+              );
+            })}
+          </Surface>
+        </Section>
+        {negative.length ? (
+          <Section label="عليك لسائقين" caption={negative.length}>
+            <Surface density="list">
+              {negative.map((r) => {
                 const d = liveDriver(state.bookingDrivers, r.driverId);
+                const name = d?.name ?? r.driverId;
+                /* B03: سطر السبب «أجرة حجز {N}» — الأجرة المخصومة أكبر
+                   من المبلغ. */
+                const fee = r.list.find((b) => b.cod?.feePayer === 'driverDeducts');
                 return (
-                  <BalanceRow
+                  <ObjectRow
                     key={r.driverId}
-                    label={d?.name ?? r.driverId}
-                    caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
-                    amount={moneyText(r.net)}
-                    /* القرار 85 §2.3: مبالغ لك مع السائقين — دائرة خضراء
-                       ومبلغ أخضر (المعنى من direction لا لون من الشاشة). */
-                    direction="in"
-                    mode="compact"
+                    leading={<EntityMark src={d ? driverPhoto(d) ?? undefined : undefined} value={name} />}
+                    label={name}
+                    caption={fee ? `أجرة حجز ${bookingNumber(fee.id)}` : undefined}
+                    value={<Money value={moneyText(Math.abs(r.net))} fils="small" direction="out" srDebt="againstYou" />}
                     onPress={() => setOpenDriver(r.driverId)}
                   />
                 );
               })}
-            </div>
-          </Surface>
-        </Section>
-        {negative.length ? (
-          <Section label="مبالغ عليك للسائقين" caption={negative.length}>
-            <Surface>
-              <div className="sim-rows">
-                {negative.map((r) => {
-                  const d = liveDriver(state.bookingDrivers, r.driverId);
-                  return (
-                    <BalanceRow
-                      key={r.driverId}
-                      label={`عليك لـ${d?.name ?? r.driverId}`}
-                      caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
-                      amount={moneyText(Math.abs(r.net))}
-                      /* §2.3: عليك للسائقين — دائرة بترولية ومبلغ بترولي. */
-                      direction="out"
-                      mode="compact"
-                      onPress={() => setOpenDriver(r.driverId)}
-                    />
-                  );
-                })}
-              </div>
             </Surface>
           </Section>
         ) : null}
         {settled.length ? (
           <Disclosure label="ما استلمته" caption={String(settled.length)} selected={receivedOpen} onChange={setReceivedOpen}>
             {receivedOpen ? (
-              <Surface>
-                <div className="sim-rows">
-                  {settled.map((b) => (
-                    <BalanceRow
-                      key={b.id}
-                      label={liveDriver(state.bookingDrivers, b.driverId)?.name ?? b.driverId}
-                      caption={`الحجز ${bookingNumber(b.id)}`}
-                      amount={moneyText(b.cod?.amount ?? 0)}
-                      /* §2.3: ما استلمته منهم — دائرة خضراء ومبلغ أخضر. */
-                      direction="in"
-                      mode="compact"
-                    />
-                  ))}
-                </div>
+              <Surface density="list">
+                {settled.map((b) => (
+                  <ObjectRow
+                    key={b.id}
+                    leading={
+                      <EntityMark
+                        src={(() => {
+                          const dd = liveDriver(state.bookingDrivers, b.driverId);
+                          return dd ? driverPhoto(dd) ?? undefined : undefined;
+                        })()}
+                        value={liveDriver(state.bookingDrivers, b.driverId)?.name ?? b.driverId}
+                      />
+                    }
+                    label={liveDriver(state.bookingDrivers, b.driverId)?.name ?? b.driverId}
+                    caption={`الحجز ${bookingNumber(b.id)}`}
+                    value={<Money value={moneyText(b.cod?.amount ?? 0)} fils="small" direction="in" srDebt="forYou" />}
+                  />
+                ))}
               </Surface>
             ) : null}
           </Disclosure>
         ) : null}
-        {/* R4-7: نصف الشاشة السفلي كان فراغاً صامتاً — سطر يشرح ما هذه
-            المبالغ ومصيرها، بلا فراغ ميت أسفل آخر قسم. */}
+        {/* R4-7: سطر يشرح ما هذه المبالغ ومصيرها، بلا فراغ ميت أسفلها. */}
         <p className="sim-form-help">
-          هذه المبالغ لدى السائقين لحجوزاتك — تُسوّى عند التسليم، وما استلمته يظهر في «ما استلمته» أسفلها.
+          هذه المبالغ لدى السائقين لحجوزاتك — لا تدخل أرقام المالية حتى تستلمها، وما استلمته يظهر في «ما استلمته» أسفلها.
         </p>
       </div>
     </div>

@@ -495,30 +495,29 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
-    // O-09 (ب2، ود.1 القرار 75): الشاشة الأولى — سطر الملخص (لا بطل)
-    // وصفوف القرار والأجندة، بلا مبدّل. سطر الملخص يحمل العددين معًا.
+    // MICRO-R7 (14-delivery §3): الشاشة الأولى — مربّعا التوصيل (لا
+    // سطر ملخص ولا QuickActions) وصفوف القرار بأعدادها في العنوان.
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
-    expect(document.querySelector('[data-ds-signal-line="l6-delivery"]')).toBeTruthy();
+    expect(document.querySelector('.sim-delivery-tiles')).toBeTruthy();
+    expect(document.querySelector('[data-ds-signal-line="l6-delivery"]')).toBeNull();
     expect(screen.getByRole('button', { name: 'احجز توصيلاً' })).toBeTruthy();
-    // أفعالها QuickActions grid من 3: القرار 37 (featured) يسقط بزوال
-    // البطل (د.1) — البلاطات الثلاث متساوية، بلا تمييز.
-    expect(screen.getByRole('button', { name: 'احجز توصيلاً' }).className).not.toContain('--featured');
-    expect(screen.getByRole('button', { name: 'دليل السائقين' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
+    // المربع الغامق معطل عند الإيقاف فقط — هنا يعمل ويفتح «السائقون».
+    expect((screen.getByRole('button', { name: 'احجز توصيلاً' }) as HTMLButtonElement).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: 'مبالغ عند السائقين' })).toBeTruthy();
     expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     expect(screen.getByText('القادمة')).toBeTruthy();
     expect(screen.getByText('المنتهية')).toBeTruthy();
-    // O-01 (ب2): الدليل شاشة فرعية — الخلايا وسطر النتيجة وشبكة DriverCard
-    // الحقيقية. القرار 73د (R2-A11): بطاقة «قدّم كسائق» حُذفت من الدليل
-    //  وتبقى في لوحة الحساب وحدها.
-    // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
-    fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
+    // MICRO-R7 (10-search): الدليل شاشة فرعية — شريط «حدّد بحثك» وسطر
+    // النتيجة وشبكة DriverCard الحقيقية. القرار 73د (R2-A11): بطاقة
+    // «قدّم كسائق» حُذفت من الدليل وتبقى في لوحة الحساب وحدها.
+    // مربع «احجز توصيلاً» يعمل بالنقر (14 §1: المربعان).
+    fireEvent.click(screen.getByRole('button', { name: 'احجز توصيلاً' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });
-    expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /حدّد بحثك/ })).toBeTruthy();
     expect(screen.getByText('8 سائقين')).toBeTruthy();
     // القرار 76: ثماني بطاقات مستقبِلين (الموقوف والجديد خارجا الدليل).
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(8);
