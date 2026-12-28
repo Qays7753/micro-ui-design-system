@@ -7,7 +7,6 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { AmountVisibilityProvider } from '@micro/ds';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
 import { needsDecisionRows } from '../delivery/parts';
