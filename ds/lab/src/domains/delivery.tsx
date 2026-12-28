@@ -725,13 +725,28 @@ function SearchFiltersGarden() {
   const [filters, setFilters] = useState<string[]>([]);
   const toggleFilter = (id: string) =>
     setFilters((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
-  const count = new Set(QUICK.filter((q) => filters.includes(q.id)).map((q) => q.section)).size;
-  const quickRow = QUICK.map((q) => ({
+  /* ق5: كل قسم فيه اختيار يُحسب واحداً — أقسام الشريط السريع، ويوم
+     السيارة من الصفحة (كل رقائقها قسم واحد)، والمفتاحان قسمان.
+     ق6: المختار أولاً بترتيب الصفحة، ثم ما اختير في الصفحة وليس من
+     السريعة في أوله (مثل «يوم السبت»)، ثم السريعة غير المختارة. */
+  const PAGE_PICKS = [
+    ...DAYS.map((d) => ({ id: d.value, label: d.label, section: 10 })),
+    ...CARS.map((c) => ({ id: c.value, label: c.label, section: 11 })),
+  ];
+  const count = new Set(
+    [...QUICK, ...PAGE_PICKS].filter((q) => filters.includes(q.id)).map((q) => q.section),
+  ).size;
+  const toChip = (q: { id: string; label: string }) => ({
     id: q.id,
     label: q.label,
     selected: filters.includes(q.id),
     onPress: () => toggleFilter(q.id),
-  })).sort((a, b) => Number(b.selected) - Number(a.selected));
+  });
+  const quickRow = [
+    ...QUICK.filter((q) => filters.includes(q.id)).map(toChip),
+    ...PAGE_PICKS.filter((p) => filters.includes(p.id)).map(toChip),
+    ...QUICK.filter((q) => !filters.includes(q.id)).map(toChip),
+  ];
   /* L02 عينة ساكنة للعدد الثلاثة لكن كل حبة فيها حية (قانون المختبر:
      لا onPress فارغ أبداً) — الضغط يقلب الحبة ويعيد ترتيب الصف. */
   const [threeSel, setThreeSel] = useState<string[]>(['amman', 'saturday', 'r45']);
@@ -879,7 +894,7 @@ function SearchFiltersGarden() {
           الثابت يطبق ويغلق (P01/P02). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.pageDemo')}</span>
         <span className="lab-caption mds-type-caption">
-          {pageOpen ? 'مفتوحة' : 'مغلقة'} — المطبَّق: {filters.length ? QUICK.filter((q) => filters.includes(q.id)).map((q) => q.label).join('، ') : 'لا شيء'}
+          {pageOpen ? 'مفتوحة' : 'مغلقة'} — المطبَّق: {filters.length ? [...QUICK, ...PAGE_PICKS].filter((q) => filters.includes(q.id)).map((q) => q.label).join('، ') : 'لا شيء'}
         </span>
       </div>
       {pageOpen ? (
