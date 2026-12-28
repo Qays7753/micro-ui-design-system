@@ -10,6 +10,7 @@
  */
 import { useState } from 'react';
 import {
+  AmountVisibilityProvider,
   BalanceRow, Button, ChartBars, ChartCard, ContextBar, InsightCard, LedgerRow,
   Money, MovementRow, NotificationsButton, ObjectRow, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
   TabBar, TabBarTab, Tile, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
@@ -165,41 +166,77 @@ function BalanceRowGarden() {
   const [landedOn, setLandedOn] = useState(false);
   return (
     <div>
+      {/* MICRO-R7 (06-rows §3): الصف لبس أصناف mds-object-row — الدائرة
+          40 بلون الاتجاه، والاسم سطر واحد داخل SlideName، والعمر تحت
+          المبلغ في خانة trailing الجديدة. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.row')}</span>
         <Surface>
-          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
+          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} direction="in" ageDays={5} />
         </Surface>
       </div>
-      {/* القرار 85 §2.3: صفوف الديون بالمعنى — دائرة ممتلئة خضراء «لك»
-          ومفرّغة بترولية «عليك»، والمبلغ بلون دائرته، والقارئ يسمع
-          كلمة الدين («لك 15 ديناراً»). */}
-      <div className="lab-row lab-row--full"><span className="lab-label">لك / عليك بالدائرتين (القرار 85)</span>
+      {/* لك / عليك بالدائرتين الممتلئتين (06-rows §1): الفرق في السهم
+          واللون فقط. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">لك / عليك بالدائرتين (06-rows)</span>
         <Surface>
-          <BalanceRow label="فستان سهرة" caption="متبقٍ على طلب" amount="45.000" direction="in" ageDays={7} />
-          <BalanceRow label="مورد الأقمشة" caption="يستحق 30/11/2026" amount="1,472.000" direction="out" ageDays={2} />
+          <BalanceRow label="سلمى الحوراني" caption="طلب 1172" amount="45.000" direction="in" trailing={{ label: 'متأخر 5 أيام', tone: 'waiting' }} />
+          <BalanceRow label="مؤسسة الخطيب للشمع والفتائل والعطور" caption="مورّد" amount="1,280.000" direction="out" trailing="منذ 12 يوماً" />
         </Surface>
+      </div>
+      {/* الاسم الطويل يمشي (R01) — والوفاء الجزئي في الوصف. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل ووفاء جزئي (R01)</span>
+        <Surface>
+          <BalanceRow label="أبو محمد (محل النور للهدايا والتغليف والمناسبات)" caption={<>دُفع <Money value={150} unit="none" size="inherit" /> من <Money value="337.500" size="inherit" /></>} amount="187.500" direction="in" trailing="منذ 7 أيام" />
+        </Surface>
+      </div>
+      {/* المبالغ الكبيرة: سبع خانات والفلس صغير (R06/R13). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ من سبع خانات (R06)</span>
+        <Surface>
+          <BalanceRow label="مؤسسة الخطيب للشمع والفتائل والعطور" caption="مورّد" amount="1,892,750.250" direction="out" trailing="منذ 12 يوماً" />
+        </Surface>
+      </div>
+      {/* المبلغ الأقل من دينار بحجم واحد (06-rows §3). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ أقل من دينار بحجم واحد</span>
+        <Surface>
+          <BalanceRow label="مواصلات" caption="صندوق" amount="0.450" direction="out" />
+        </Surface>
+      </div>
+      {/* تحت الصفر: المبلغ أحمر بعلامة «−» وكلمة التنبيه تحت المبلغ
+          (R06). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
+        <Surface>
+          <BalanceRow label="درج الكاش" caption="صندوق" amount="-120.500" direction="out" trailing={{ label: 'تحت الصفر', tone: 'problem' }} />
+        </Surface>
+      </div>
+      {/* صف بلا سطر ثانٍ: في الوسط (R06 — الأم جهاد). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">صف بسطر واحد (R06)</span>
+        <Surface>
+          <BalanceRow label="أم جهاد" amount="30.000" direction="out" />
+        </Surface>
+      </div>
+      {/* المبالغ مخفية: الدائرة تبقى شكلاً وترتاح رمادياً (06-rows R09). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.hidden')}</span>
+        <AmountVisibilityProvider hidden>
+          <Surface>
+            <BalanceRow label="سلمى الحوراني" caption="دُفع جزء من المبلغ" amount="187.500" direction="in" trailing="منذ 7 أيام" />
+          </Surface>
+        </AmountVisibilityProvider>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.sentence')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" amount={15} ageDays={5} layout="sentence" />
         </Surface>
       </div>
-      {/* A7 (`mark`†): the party's EntityMark opted in on the ROW layout —
-          the 72 row-with-mark anatomy; the sentence ignores it; the
-          default keeps NO mark exactly (C5). */}
+      {/* A7 (`mark`†): علامة الطرف على تخطيط الصف؛ والجملة تتجاهلها. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
+          <BalanceRow label="مؤسسة الخطيب" caption="يستحق 30/11 · طلب 1175" amount={45} direction="out" mark="خ" />
         </Surface>
       </div>
-      {/* البند 153 — عقود «لك وعليك»: التاريخ يدخل الوصف معزولاً بعقد
-          IsolatedText المشترك (الفحص 21 أخضر — «يستحق 30/11» كانت تُحجز
-          من الوصف)، وضوء «وصل هنا» (ح26) بعقد DebtCard السابق: اضغط
+      {/* البند 153 — وصف بتاريخ معزول وضوء «وصل هنا» (ح26): اضغط
           لتعيد الضوء. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">البند 153 — وصف بتاريخ معزول وضوء «وصل هنا»</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">البند 153 — تاريخ معزول وضوء «وصل هنا»</span>
         <Surface>
-          <BalanceRow label="مؤسسة الخطيب" caption="يستحق 30/11 · طلب 1175" amount={45} mark="خ" />
-          <BalanceRow label="سلمى الحوراني" caption="يستحق 14/07/2026" amount={80} mark="س"
+          <BalanceRow label="سلمى الحوراني" caption="يستحق 14/07/2026" amount={80} direction="in" mark="س"
             landed={landedOn ? 'frequent' : false}
             onLandedEnd={() => setLandedOn(false)}
             onPress={() => {
