@@ -878,9 +878,15 @@ export function marketCardProps(
     state: opts.preview ? 'preview' : unavailable ? 'unavailable' : 'idle',
   };
   if (opts.mini) {
+    /* MICRO-R7 (3/11 §3): المصغرة صارت شكل البطاقة نفسها — سعرها
+     *  بوحدته، وزر الحفظ يظهر فيها إذا مُرر onSave. */
     props.size = 'mini';
     if (price.byRequest) props.price = { byRequest: true };
-    else props.price = { prefix: price.prefix, amount: price.amount };
+    else props.price = { prefix: price.prefix, amount: price.amount, unit: unit || undefined };
+    if (opts.onSave) {
+      props.saved = opts.saved;
+      props.onSave = opts.onSave;
+    }
     return props;
   }
   if (price.byRequest) props.price = { byRequest: true };
