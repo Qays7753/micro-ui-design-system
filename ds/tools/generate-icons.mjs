@@ -56,6 +56,12 @@ const ICONS = [
      الدخول سهم كامل «→» كالنموذج (2-start J04/J05: arrow-right
      خام بلا انعكاس — في RTL يشير يمينًا)، لا caret. */
   { semantic: 'arrow-back', phosphor: 'arrow-right', weights: ['regular'], size: 24, flip: false },
+  /* MICRO-R7 (2/09-week-and-month، قرار المالك): «اليمين هو التالي،
+     واليسار هو السابق، في كل مكان» والأسهم لا تُعكس مع RTL —
+     سهمان كاملان خامان: التالي arrow-right (يمينًا دائمًا) في
+     شريط الشهر ورأس بطاقة الأسبوع معاً. */
+  { semantic: 'arrow-next', phosphor: 'arrow-right', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'arrow-prev', phosphor: 'arrow-left', weights: ['regular'], size: 20, flip: false },
   /* أيقونة زر «افتح صفحة Google» (J04): مربع يخرج منه سهم. */
   { semantic: 'arrow-square-out', phosphor: 'arrow-square-out', weights: ['regular'], size: 24, flip: false },
   /* أيقونات القائمة الجانبية (3-panel K01..K10) من النموذج. */
