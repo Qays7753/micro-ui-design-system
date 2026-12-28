@@ -368,6 +368,17 @@ export type NotificationKey =
   | 'driver_review_decision'
   | 'moderation_decision'
   | 'listing_freshness_reminder'
+  /* ── إشعارات السوق (أمر الجولة 3 — الإعلانات والتوثيق للمورد،
+   *  ونتيجة البلاغ لمن أرسله) ── */
+  | 'listing_published' // نُشر إعلانك في السوق
+  | 'listing_needs_edits' // إعلانك يحتاج تعديلاً قبل النشر
+  | 'listing_suspended_by_admin' // أوقفت الإدارة إعلانك
+  | 'listing_hidden_no_availability' // أُخفي لعدم تأكيد التوفر
+  | 'supplier_verified' // وُثّق نشاطك
+  | 'supplier_verification_rejected' // لم يُقبل التوثيق
+  | 'supplier_auto_publish' // إعلاناتك الجديدة ستُنشر فوراً
+  | 'report_action_taken' // راجعنا بلاغك عن الإعلان واتخذنا إجراءً
+  | 'report_no_violation' // راجعنا بلاغك عن الإعلان ولم نجد مخالفة
   /* ── S-مراجع (خطة 1.5): إشعارات الإدارة ── */
   | 'admin_report' // بلاغ وصل الإدارة (G-06) — يراه المراجع
   | 'admin_alert' // تنبيه من الإدارة (A-16) — يراه الطرف المُنبَّه

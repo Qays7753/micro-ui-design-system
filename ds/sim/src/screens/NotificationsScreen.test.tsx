@@ -36,7 +36,7 @@ describe('NotificationsScreen خلف NOTIFY_ORDERS_NEXT_READY = false (main)', (
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     // الورقة القائمة كما كانت (جولة المستخدم §5.2.9) — لا صفحة كاملة.
     expect(document.querySelector('.mds-notifications-page')).toBeNull();
     expect(screen.getByText('وصل عرض سعر من عمر الزعبي')).toBeTruthy();

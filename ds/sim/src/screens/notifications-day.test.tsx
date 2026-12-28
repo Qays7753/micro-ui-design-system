@@ -21,14 +21,14 @@ async function press(el: Element) {
 }
 
 describe('جولة المستخدم — الجرس يقرأ', () => {
-  test('جرس المالك: 5 إشعارات بنصوصها، وغير المقروء بنقطة، والضغط يفتح الكائن', async () => {
+  test('جرس المالك: 6 إشعارات بنصوصها، وغير المقروء بنقطة، والضغط يفتح الكائن', async () => {
     render(
       <SimProvider>
         <App />
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     // §5.2.9 + عيب جولة التصليح 7هـ: عناوين إنسانية بلا رموز داخلية —
     // مثال BRIEF §12: «وصل عرض سعر من عمر الزعبي» حرفًا (إصلاح سجل #6:
     // بلا مبلغ يركَّب من الحالة الحية فعرض «0 د» بعد قبول العرض).
@@ -37,7 +37,7 @@ describe('جولة المستخدم — الجرس يقرأ', () => {
     expect(screen.getByText('نتيجة حجز التوصيل')).toBeTruthy();
     // النقاط للغير مقروءة (3)
     // نقطة غير المقروء من NotificationCenter الحقيقية
-    expect(document.querySelectorAll('.mds-notification-dot').length).toBe(3);
+    expect(document.querySelectorAll('.mds-notification-dot').length).toBe(4); // أمر الجولة 3: بلاغ السوق الجديد غير مقروء
     // الضغط على إشعار ت1 يفتح ورقة ت1 ويقرأه
     await press(screen.getByText('وصل عرض سعر من عمر الزعبي'));
     // فلاش-أودِت 1 (سلسلة الأوراق): ورقة الإشعارات تبقى مركّبة تحت ورقة
