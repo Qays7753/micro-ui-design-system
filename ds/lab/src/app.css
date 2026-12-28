@@ -962,6 +962,12 @@ button.lab-pending:disabled {
   overflow: hidden;
 }
 
+/* MICRO-R7 13 (أمر الجولة): إطار الشاشة القصيرة 360×640 — مفتاح حديقة
+   اللوحة يقيد الطول فتُرى القائمة الجانبية كاملة في أصغر شاشة. */
+.lab-account-screen--short {
+  height: 640px;
+}
+
 .lab-account-behind {
   padding: var(--mds-space-12);
 }
