@@ -120,6 +120,34 @@ export function PageSearch({
     }
   }, [open]);
 
+  /* نافذة الخروج (عيب المنسق 28/12 — البحث الجديد، §6 «نتيجة ← شاشتها
+     ← رجوع»): لمسة صف النتيجة تنفّذ فتحها على pointerup فيغلق البحث
+     ويتفكك الصف قبل نقرته المصنّعة (كروميوم يولّدها بعد touchend)،
+     فتمر النقرة عبر المنطقة المطوية (pointer-events: none لحظة
+     الإغلاق) إلى الصفحة تحتها — في التوصيل فتحت «دليل السائقين».
+     نافذة الخروج تبقي منطقة النتائج قابلة للإصابة (بلا inert وبتغطية
+     pointer-events) وتأكل كل نقرة عليها في طور الالتقاط قبل معالجات
+     الصفوف: المصنّعة تموت على الغطاء، والمس الحقيقي في أثناء الخروج
+     (~200ms) يموت معها كستارة ورقة تغلق — عقد #120 نفسه (النقرة
+     اللاحقة لا تصل إلى ما خلف الطبقة المغادرة). */
+  const [exiting, setExiting] = useState(false);
+  const exitWasOpen = useRef(open);
+  useEffect(() => {
+    if (exitWasOpen.current === open) return undefined;
+    exitWasOpen.current = open;
+    if (!open) {
+      setExiting(true);
+      const t = setTimeout(() => setExiting(false), 200);
+      return () => clearTimeout(t);
+    }
+    setExiting(false);
+    return undefined;
+  }, [open]);
+  const eatClick = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   // ارتفاع لوحة المفاتيح: حشوة أسفل النتائج، بعد أن تستقر.
   useEffect(() => {
     const viewport = window.visualViewport;
@@ -162,6 +190,9 @@ export function PageSearch({
       className={[
         'mds-page-search',
         open && 'mds-page-search--open',
+        /* نافذة الخروج (أعلاه): منطقة النتائج تغطي وتأكل النقرات
+           المصنّعة بعد اللمسة التي أغلقت البحث. */
+        exiting && 'mds-page-search--exiting',
         value && 'mds-page-search--typed',
         applied && !open && 'mds-page-search--applied',
         below && 'mds-page-search--below',
@@ -282,7 +313,16 @@ export function PageSearch({
           {navigation}
         </div>
       ) : null}
-      <section className="mds-page-search-results" aria-live="polite" aria-label={inputLabel} inert={!open}>
+      <section
+        className="mds-page-search-results"
+        aria-live="polite"
+        aria-label={inputLabel}
+        /* نافذة الخروج: بلا inert حتى تبقى المنطقة قابلة للإصابة
+           فتلتقط النقرة المصنّعة وتموت على الغطاء (أعلاه). */
+        inert={!open && !exiting}
+        onPointerDownCapture={exiting ? eatClick : undefined}
+        onClickCapture={exiting ? eatClick : undefined}
+      >
         {results}
       </section>
     </div>
