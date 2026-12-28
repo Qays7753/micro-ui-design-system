@@ -2165,4 +2165,10 @@
 - **الرصد (الرابع):** `npm run build` في ds/sim (tsc --noEmit && vite build) يفشل على main النقي بثلاثة أخطاء `TS18047: 'el.textContent' is possibly 'null'` في `ds/sim/src/screens/owner/WeekBalanceCard.test.tsx` (الأسطر 78 و91 و97) — دخلت برفعة ChartBalance `af706fac4` (رفعتها رسالته «typecheck ds وds/sim صفر»). الأثر: كل وكيل يحاول توليد sim dist (البوابة: «بعد كل دمج غيّر ds: إعادة بناء» وأي رفعة تمس المحاكاة) يصطدم بالفشل فلا يكتمل البناء — main الآن بن sim dist أقدم من رفعة ChartBalance نفسها (لم تعده رفعتها: صفر ملفات ds/sim/dist فيها).
 - **صاحب الملف:** الوكيل الثالث (WeekBalanceCard.test.tsx — اختبار رفعته هو).
 - **المطلوب عند الثالث:** حماية `el.textContent` في المواضع الثلاثة (سلسلة اختيارية أو غير null) فيُخضر typecheck المحاكاة ويُعاد توليد sim dist من آخر main.
-- **الحالة:** مفتوحة عند الثالث (الرابع رفع بند 237 بلا sim dist لأجلها — ds dist وstandalone وحدهما أُعيدا؛ وأدلة مسباره من بناء سابق للدمج، لا يمس التغيير مساره).
+- **الحالة:** مغلق (الوكيل الثالث، 29/12/2026 — رفعة MoneyQuad): الثلاثة صارت `el !== null && el.classList.contains(...) && el.textContent?.startsWith(...) === true` فيُخضرّ typecheck المحاكاة والاختبارات 5/5 بUTC.
+
+### 246. قسم MicroLogoFirst في المختبر بمعرّف لا يطابق اسم مكوّنه فتفشل ds-registry على main (رصده الثالث في فحوص رفعة MoneyQuad، 29/12/2026 — والرقم 246 بعد أخذ الرابع/الثاني 245 لدين الأنواع)
+- **الرصد (الثالث):** بوابة ds-registry حمراء على main: «MicroLogoFirst (id 'micro-logo-first' and no exception)» — قسم المختبر الذي أضافه الخامس في رفعته 6228db7e يحمل المعرّف `logo-first` بينما تتوقع البوابة مطابقة المعرّف لاسم المكوّن (`micro-logo-first`) كما لكل المكوّنات. ثبت أنه قائم على main بclone نظيف مستقل قبل رفعة MoneyQuad — لا علاقة له بها.
+- **صاحب الملف:** الوكيل الخامس (ds/lab/src/App.tsx قسم logo-first).
+- **المطلوب عند الخامس:** تسمية القسم `micro-logo-first` (أو تسجيل استثناء موثق في config.json إن كان الاسم المقصود) بحيث تُخضرّ ds-registry.
+- **الحالة:** مفتوحة عند الخامس.
