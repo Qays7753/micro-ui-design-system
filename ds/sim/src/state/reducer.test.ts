@@ -125,6 +125,29 @@ describe('SA3 · طلب جديد بحالتها (ر3.1 — أ2: بداية ال�
     expect(o.id).toBe('1237');
     expect(o.missing).toBeUndefined();
   });
+  it('أول طلب في مشروع فارغ 1001، يزيد واحداً، ولا يتكرر بعد الإلغاء (أمر الجولة 3: أرضية 1000)', () => {
+    // مشروع بلا طلبات (الرصيد يُبنى من مشروع آخر فارغ كذلك)
+    const empty = { ...S(), orders: [], project: 'reef' as const };
+    const first = run(empty, {
+      type: 'order/save',
+      input: { customer: 'زبون أول', content: 'أول طلب', price: 1000, dueDate: '2026-11-28', time: null, durationMinutes: null },
+    });
+    expect(first.orders[first.orders.length - 1]!.id).toBe('1001');
+    const second = run(first, {
+      type: 'order/save',
+      input: { customer: 'زبون ثانٍ', content: 'طلب ثانٍ', price: 2000, dueDate: '2026-11-28', time: null, durationMinutes: null },
+    });
+    expect(second.orders[second.orders.length - 1]!.id).toBe('1002');
+    // إلغاء الأول: الطلب يبقى برقمه (لا يُحذف) فالذي بعده لا يكرر 1002
+    const cancelled = run(second, { type: 'order/cancelSale', id: '1002', kept: 0, refund: { mode: 'later' } });
+    expect(cancelled.orders.find((o) => o.id === '1002')!.status).toBe('cancelled');
+    const third = run(cancelled, {
+      type: 'order/save',
+      input: { customer: 'زبون ثالث', content: 'طلب ثالث', price: 3000, dueDate: '2026-11-28', time: null, durationMinutes: null },
+    });
+    expect(third.orders[third.orders.length - 1]!.id).toBe('1003');
+    expect(new Set(third.orders.map((o) => o.id)).size).toBe(third.orders.length);
+  });
   it('without a price it saves ببيانات غير مكتملة carrying the missing piece', () => {
     const s = run(S(), {
       type: 'order/save',
