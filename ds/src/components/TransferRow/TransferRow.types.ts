@@ -1,12 +1,14 @@
 /**
  * TransferRow.types.ts — props of the transfer row (BATCH2-SPECS §2.2;
- * BRIEF 23.18 unified vocabulary).
+ * MICRO-R7 06-rows §1/§3; BRIEF 23.18 unified vocabulary).
  *
  * A transfer between two funds in a list: the ObjectRow anatomy with the
- * transfer mark, the title «درج الكاش ← الحساب البنكي» (the arrow is a
- * text arrow, aria-hidden — the screen reader hears «من … إلى …»), and at
- * the end Money with NO sign, then the time. The money-in/out movement
- * with an external party is NOT this row (MovementRow).
+ * circle 40 filled brand-signal (the white arrows-left-right 20), the
+ * title ONE line — «من الكاش إلى الحساب» inside SlideName (the old text
+ * arrow is gone; the screen reader hears «من … إلى …»), and at the end
+ * Money with NO sign and small fils (below one dinar: all one size),
+ * then the date. The money-in/out movement with an external party is
+ * NOT this row (MovementRow).
  */
 import type { ButtonHTMLAttributes, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
@@ -31,7 +33,8 @@ export interface TransferRowProps
    *  transfer icon. The default stays the icon exactly (C5: the
    *  operational money rows carry no entity mark; the host opts in). */
   mark?: string;
-  /** The time text under the amount. */
+  /** The date text under the amount (القرار 78(د) — the time lives in
+   *  the transfer's details; the digits ride LTR isolation, R3). */
   time?: string;
   /** Fires when the row is pressed (opens the transfer's sheet). */
   onPress?: () => void;

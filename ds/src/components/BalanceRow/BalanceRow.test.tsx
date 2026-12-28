@@ -12,14 +12,19 @@ const press = (el: Element) => {
   fireEvent.click(el, { button: 0 });
 };
 
-describe('BalanceRow (MANAGE-SPECS 2.8)', () => {
-  it('renders the row: name, kind · age caption, the amount', () => {
-    render(
+/** The trailing slot under the amount (06-rows §3). */
+const tailSlot = (container: HTMLElement) => container.querySelector('.mds-object-row-end .mds-object-row-time');
+
+describe('BalanceRow (MANAGE-SPECS 2.8 + MICRO-R7 06-rows)', () => {
+  it('renders the row: the name, the caption, and the AGE under the amount (06-rows §3)', () => {
+    const { container } = render(
       <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />,
     );
     expect(screen.getByText('سلمى الحوراني')).not.toBeNull();
-    expect(screen.getByText('متبقٍ على طلب · منذ 5 أيام')).not.toBeNull();
-    expect(document.querySelector('.mds-money')).not.toBeNull();
+    // the caption is the kind's words alone now — the age moved under the amount
+    expect(container.querySelector('.mds-object-row-caption')?.textContent).toBe('متبقٍ على طلب');
+    expect(tailSlot(container)?.textContent).toContain('منذ 5 أيام');
+    expect(container.querySelector('.mds-money')).not.toBeNull();
   });
 
   it('ق1: the age words match the shared table for the same inputs', () => {
@@ -66,7 +71,7 @@ describe('BalanceRow mark† (A7 — C5)', () => {
       <BalanceRow label="أبو محمد (بقالة النور)" caption="بيع" amount={45} ageDays={3} />,
     );
     expect(container.querySelector('.mds-entity-mark')).toBeNull();
-    expect(container.querySelector('.mds-balance-row--with-mark')).toBeNull();
+    expect(container.querySelector('.mds-object-row--mark')).toBeNull();
   });
 
   it('mark: the party\'s EntityMark rides — the 72 row-with-mark anatomy', () => {
@@ -75,37 +80,48 @@ describe('BalanceRow mark† (A7 — C5)', () => {
     );
     const initial = container.querySelector('.mds-entity-mark-initial');
     expect(initial?.textContent).toBe('س');
-    expect(container.querySelector('.mds-balance-row--with-mark')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row--mark')).not.toBeNull();
   });
 
   it('the sentence layout ignores mark (row-plain)', () => {
-    const { container } = render(
-      <BalanceRow label="أبو محمد" amount={45} ageDays={3} layout="sentence" mark="سلمى الحوراني" />,
-    );
+    const { container } = render(<BalanceRow label="أبو محمد" amount={45} ageDays={3} layout="sentence" mark="سلمى الحوراني" />);
     expect(container.querySelector('.mds-entity-mark')).toBeNull();
   });
 });
 
-describe('139 → القرار 85 §8 fix 2: the row name breaks to TWO lines — the shared clamp septet', () => {
-  it('the name carries the shared mds-clamp-2 class (the two-line clamp\'s one owner lives in base.css)', () => {
+describe('06-rows §3: the grid is gone — the ObjectRow anatomy', () => {
+  it('the row wears the shared object-row classes, no grid template anywhere', () => {
+    const { container } = render(<BalanceRow label="أ" caption="متبقٍ على طلب" amount={15} direction="in" />);
+    expect(container.querySelector('.mds-balance-row.mds-object-row')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row-text')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row-end')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'BalanceRow.css'), 'utf8');
+    expect(css).not.toMatch(/grid-template-columns/);
+    expect(css).not.toMatch(/mds-truncate/);
+  });
+
+  it('the name is ONE line inside SlideName — no clamp (06-rows §1)', () => {
     const { container } = render(
       <BalanceRow label="خالد الزعبي — مستحق طويل جداً للاختبار" amount={12.5} onPress={() => {}} />,
     );
-    const name = container.querySelector('.mds-balance-row-name') as HTMLElement;
-    // القرار 85 §8 fix 2 supersedes #139's one-line ellipsis for the money
-    // rows: the long name breaks to two lines and the amount keeps its
-    // column — the clamp pair both engines honor, one owner (ds-dup).
-    expect(name.classList.contains('mds-clamp-2')).toBe(true);
-    const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
-    expect(baseCss).toMatch(/\.mds-clamp-2\s*\{[^}]*line-clamp:\s*2/s);
+    const title = container.querySelector('.mds-object-row-title') as HTMLElement;
+    expect(title.querySelector('.mds-slide-name-text')?.textContent).toBe('خالد الزعبي — مستحق طويل جداً للاختبار');
+    expect(title.classList.contains('mds-clamp-2')).toBe(false);
+    expect(title.textContent).not.toContain('…');
   });
 
-  it('the local rule keeps ONLY place and ink — the crop trio moved to the shared owner', () => {
-    const css = readFileSync(join(__dirname, 'BalanceRow.css'), 'utf8');
-    const rule = css.match(/\.mds-balance-row-name\s*\{[^}]*\}/)?.[0] ?? '';
-    expect(rule).not.toContain('white-space');
-    expect(rule).not.toContain('overflow:');
-    expect(rule).not.toContain('text-overflow');
+  it('الاسم الطويل: the long debt name rides complete — the walk is visual, never a cut (R01)', () => {
+    const longName = 'أبو محمد (محل النور للهدايا والتغليف والمناسبات)';
+    const { container } = render(<BalanceRow label={longName} caption="متبقٍ على طلب 1198" amount="25.000" direction="in" trailing="منذ 3 أيام" />);
+    expect(container.querySelector('.mds-slide-name-text')?.textContent).toBe(longName);
+    expect(container.querySelector('[data-ds-check="slide-name"]')).not.toBeNull();
+  });
+
+  it('a row with NO second line rides --single (R06)', () => {
+    const { container } = render(<BalanceRow label="أم جهاد" amount="30.000" direction="out" />);
+    expect(container.querySelector('.mds-object-row--single')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row-caption')).toBeNull();
+    expect(container.querySelector('.mds-object-row-time')).toBeNull();
   });
 });
 
@@ -114,7 +130,7 @@ describe('BalanceRow boxes-grid contracts (البند 153 — 75أ.2/أ.3)', () 
     const { container } = render(
       <BalanceRow label="مؤسسة الخطيب" caption="يستحق 30/11 · طلب 1175" amount={45} />,
     );
-    const bdis = [...container.querySelectorAll('.mds-balance-row-caption bdi')];
+    const bdis = [...container.querySelectorAll('.mds-object-row-caption bdi')];
     // the DATE run isolates (check 21's own shapes); the bare order number
     // «1175» is not a date/time/phone — it stays plain like ObjectRow's
     // own captions (the check's regexes never flag it).
@@ -124,8 +140,7 @@ describe('BalanceRow boxes-grid contracts (البند 153 — 75أ.2/أ.3)', () 
       expect(b.classList.contains('mds-isolated-value')).toBe(true);
     }
     // the Arabic words stay OUTSIDE the isolation (the Money anatomy)
-    expect(container.querySelector('.mds-balance-row-caption')?.textContent)
-      .toContain('يستحق');
+    expect(container.querySelector('.mds-object-row-caption')?.textContent).toContain('يستحق');
     // a node caption passes through untouched (the host's own markup)
     const node = render(
       <BalanceRow
@@ -139,9 +154,8 @@ describe('BalanceRow boxes-grid contracts (البند 153 — 75أ.2/أ.3)', () 
 
   it('a caption with no digit run renders plain (no wrapper, no cost)', () => {
     const { container } = render(<BalanceRow label="أ" caption="التزام مورد" amount={40} />);
-    expect(container.querySelector('.mds-balance-row-caption bdi')).toBeNull();
-    expect(container.querySelector('.mds-balance-row-caption')?.textContent)
-      .toContain('التزام مورد');
+    expect(container.querySelector('.mds-object-row-caption bdi')).toBeNull();
+    expect(container.querySelector('.mds-object-row-caption')?.textContent).toContain('التزام مورد');
   });
 
   it('landed rides data-ds-landed and the ladder timer owns onLandedEnd (ح26 — the rows\' contract)', () => {
@@ -165,22 +179,21 @@ describe('BalanceRow boxes-grid contracts (البند 153 — 75أ.2/أ.3)', () 
   });
 });
 
-
-describe('BalanceRow القرار 85 (MICRO-MONEY-3.0 §2.3)', () => {
-  it('direction in: the FILLED green circle leads and the amount rides role.money-in', () => {
+describe('BalanceRow القرار 85 §2.3 + MICRO-R7 06-rows §1', () => {
+  it('direction in: the FILLED green circle 40 leads and the amount rides role.money-in', () => {
     const { container } = render(<BalanceRow label="فستان سهرة" caption="متبقٍ على طلب" amount="45.000" direction="in" />);
-    expect(container.querySelector('.mds-balance-row--with-circle')).not.toBeNull();
-    expect(container.querySelector('.mds-balance-row--in')).not.toBeNull();
-    expect(container.querySelector('.mds-balance-row-circle svg')?.getAttribute('width')).toBe('28');
+    expect(container.querySelector('.mds-row-circle--in')).not.toBeNull();
+    expect(container.querySelector('.mds-row-circle svg')?.getAttribute('width')).toBe('20');
     expect(container.querySelector('.mds-money--in')).not.toBeNull();
-    const css = readFileSync(join(__dirname, 'BalanceRow.css'), 'utf8');
-    expect(css).toMatch(/--in \.mds-balance-row-circle\s*\{[^}]*--mds-role-money-in/s);
-    expect(css).toMatch(/--with-circle\s*\{[^}]*--mds-layout-row-divider-inset-28/s);
+    // the circle's paint lives in ObjectRow.css (the shape owner)
+    const css = readFileSync(join(__dirname, '../ObjectRow/ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-row-circle--in\s*\{[^}]*--mds-role-money-in/s);
+    expect(css).toMatch(/\.mds-object-row--circle\s*\{[^}]*--mds-layout-row-divider-inset-40/s);
   });
 
-  it('direction out: the HOLLOW petrol circle with a petrol amount', () => {
+  it('direction out: the FILLED petrol circle with a petrol amount', () => {
     const { container } = render(<BalanceRow label="مورد الأقمشة" caption="يستحق 30/11" amount="1,472.000" direction="out" />);
-    expect(container.querySelector('.mds-balance-row--out')).not.toBeNull();
+    expect(container.querySelector('.mds-row-circle--out')).not.toBeNull();
     expect(container.querySelector('.mds-money--out')).not.toBeNull();
   });
 
@@ -191,7 +204,7 @@ describe('BalanceRow القرار 85 (MICRO-MONEY-3.0 §2.3)', () => {
 
   it('the sentence layout ignores the direction — a sentence keeps the text color (§2.6)', () => {
     const { container } = render(<BalanceRow label="سلمى" amount={45} direction="in" layout="sentence" />);
-    expect(container.querySelector('.mds-balance-row--with-circle')).toBeNull();
+    expect(container.querySelector('.mds-row-circle')).toBeNull();
     expect(container.querySelector('.mds-money--in')).toBeNull();
   });
 
@@ -201,14 +214,61 @@ describe('BalanceRow القرار 85 (MICRO-MONEY-3.0 §2.3)', () => {
         <BalanceRow label="سلمى الحوراني" amount={45} direction="in" caption="مصنعية" />
       </AmountVisibilityProvider>,
     );
-    expect(container.querySelector('.mds-balance-row--amounts-hidden')).not.toBeNull();
-    // the direction class stays — the filled/hollow shape still reads
-    expect(container.querySelector('.mds-balance-row--in')).not.toBeNull();
-    const css = readFileSync(join(__dirname, 'BalanceRow.css'), 'utf8');
-    const inIdx = css.indexOf('.mds-balance-row--in .mds-balance-row-circle');
-    const hiddenIdx = css.indexOf('.mds-balance-row--amounts-hidden .mds-balance-row-circle');
-    expect(inIdx).toBeGreaterThan(-1);
-    expect(hiddenIdx).toBeGreaterThan(inIdx);
-    expect(css).toMatch(/\.mds-balance-row--amounts-hidden \.mds-balance-row-circle\s*\{[^}]*--mds-color-text-secondary/s);
+    // the circle's SHAPE reads on (the svg arrow) but rests gray
+    expect(container.querySelector('.mds-row-circle--muted')).not.toBeNull();
+    expect(container.querySelector('.mds-row-circle svg')).not.toBeNull();
+  });
+});
+
+describe('BalanceRow MICRO-R7 06-rows §3 — the trailing slot', () => {
+  it('trailing (string) wins over ageDays — the host\'s overdue words ride under the amount', () => {
+    const { container } = render(
+      <BalanceRow label="سلمى الحوراني" caption="طلب 1172" amount="45.000" direction="in" ageDays={7} trailing="متأخر 5 أيام" />,
+    );
+    expect(tailSlot(container)?.textContent).toContain('متأخر 5 أيام');
+    expect(container.textContent).not.toContain('منذ 7 أيام');
+  });
+
+  it('trailing ({ label, tone }) paints the waiting status word (R01)', () => {
+    const { container } = render(
+      <BalanceRow label="سلمى الحوراني" caption="طلب 1172" amount="45.000" direction="in" trailing={{ label: 'متأخر 5 أيام', tone: 'waiting' }} />,
+    );
+    const tail = tailSlot(container);
+    expect(tail?.textContent).toContain('متأخر 5 أيام');
+    expect(tail?.classList.contains('mds-object-row-time--waiting')).toBe(true);
+  });
+
+  it('trailing (node) passes through untouched', () => {
+    const { container } = render(
+      <BalanceRow label="أ" amount={1} direction="in" trailing={<span data-mine="host">منذ 3 أيام</span>} />,
+    );
+    expect(container.querySelector('.mds-object-row-end [data-mine="host"]')).not.toBeNull();
+  });
+
+  it('a row with no trailing and no ageDays renders no empty span', () => {
+    const { container } = render(<BalanceRow label="أم جهاد" caption="دين قديم" amount="30.000" direction="out" />);
+    expect(container.querySelector('.mds-object-row-time')).toBeNull();
+    expect(container.querySelector('.mds-object-row-end')?.children.length).toBe(1);
+  });
+
+  it('المبالغ الكبيرة: a seven-khanat amount renders whole with small fils (R06/R13)', () => {
+    const { container } = render(
+      <BalanceRow label="مؤسسة الخطيب للشمع والفتائل والعطور" caption="مورّد" amount="1,892,750.250" direction="out" trailing="منذ 12 يوماً" />,
+    );
+    expect(container.querySelector('.mds-money-visual')?.textContent).toContain('1,892,750');
+    expect(container.querySelector('.mds-money--fils-small')).not.toBeNull();
+  });
+
+  it('المبلغ الأقل من دينار: 0.450 renders all ONE size — no fils-small (06-rows §3)', () => {
+    const { container } = render(<BalanceRow label="أ" caption="صندوق" amount="0.450" direction="out" />);
+    expect(container.querySelector('.mds-money-visual')?.textContent).toContain('0.450');
+    expect(container.querySelector('.mds-money--fils-small')).toBeNull();
+  });
+
+  it('تحت الصفر: a negative amount renders red with «−» (the one sign — §1 rule 5)', () => {
+    const { container } = render(<BalanceRow label="درج الكاش" caption="صندوق" amount="-120.500" direction="out" trailing={{ label: 'تحت الصفر', tone: 'problem' }} />);
+    expect(container.querySelector('.mds-money--below')).not.toBeNull();
+    expect(container.querySelector('.mds-money-visual')?.textContent).toContain('−120.500');
+    expect(tailSlot(container)?.classList.contains('mds-object-row-time--problem')).toBe(true);
   });
 });
