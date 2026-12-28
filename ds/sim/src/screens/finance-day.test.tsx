@@ -234,9 +234,17 @@ describe('جولة المستخدم — المالية تعمل من أولها 
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    // S-نقل: بطاقة العرض NextActionCard — الفعل الأساسي «افتح التوصيلة»
-    // هو الذي يفتح ورقة الكائن (الشارة نصها «عرض سعر ساري» لا زر).
-    await press(screen.getByRole('button', { name: 'افتح التوصيلة' }));
+    /* MICRO-R7 (05 §4): بطاقة «يحتاجك» الواحدة NeedsYou — أول القائمة
+     * غالباً العرض (ينتهي اليوم) فيكون الكبيرة وزره «اعرض السعر» يفتح
+     * صفحة التوصيلة، وإن نزل صفاً فضغط الصف يفتح الشيء نفسه — أياً كان
+     * موقعه بحسب الساعة، الاثنان يفتحان ورقة ت1. */
+    const needs = document.querySelector('[data-section-kind="needs-you"]')!;
+    const quoteRow = [...needs.querySelectorAll('.mds-object-row')].find((r) =>
+      (r.textContent ?? '').includes('ردّ على عرض عمر الزعبي'),
+    ) as HTMLElement | undefined;
+    const quoteBtn = [...needs.querySelectorAll('button')].find((b) => b.textContent === 'اعرض السعر') as HTMLElement | undefined;
+    expect(quoteRow || quoteBtn).toBeTruthy();
+    await press(quoteRow ?? quoteBtn!);
     // ورقة الكائن تُفتح على ت1 (محتوى التوصيل الكامل يأتي في وحدة التوصيل SU3)
     // — القرار 83 (فحص المكوّنات 25/12/2026): عنوان الورقة وجهة التوصيل
     // بلا رقم داخلي.
