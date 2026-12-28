@@ -39,7 +39,7 @@ const RAMI_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/sv
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
 /* R6 (micro-r6، القرار 93): صفحة حركة الشعار ومسرح مقارنتها. */
-import { MicroLogoBareStage, MicroLogoSection, microLogoBareParams } from './micro-logo';
+import { MicroLogoBareStage, MicroLogoSection, LogoFirstSection, microLogoBareParams } from './micro-logo';
 /* جولة الخامس (عيب الجزء 1): مشهد معزول لدليل بكسل محرف الإرسال/الإيقاف. */
 import { AskGlyphStage, askGlyphParams } from './ask-glyph-stage';
 import { MicroLogoTip } from '@micro/ds';
@@ -133,6 +133,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'page-search', name: t('title.pageSearch') },
   { id: 'ask-button', name: t('title.askButton') },
   { id: 'micro-logo', name: t('title.microLogo') },
+  { id: 'logo-first', name: t('title.logoFirst') },
   { id: 'confirm-sheet', name: t('title.confirmSheet') },
   { id: 'checkbox', name: t('lab.h.checkbox') },
   { id: 'radio', name: t('lab.h.radio') },
@@ -4012,6 +4013,11 @@ const NOTIF_DEMO_IDS = {
         {/* ---- MicroLogo (micro-r6، القرار 93): حركة الشعار — كل حركة
             وكل حالة مع at والتقليل وunread، والساكن كما في الملف ---- */}
         <MicroLogoSection />
+
+        {/* ---- MicroLogoFirst (MICRO-R7، 4/01-logo-first): حركة الشعار
+            في أول دخول بعد التثبيت — كل حالات §8 بالتثبيت، والحركة الحية،
+            وتقليل الحركة، داخل مسرح محصور ---- */}
+        <LogoFirstSection />
 
         {/* ---- ConfirmSheet (BRIEF 9.3 + 23.24): destructive confirm ---- */}
         <section className="lab-section" id="confirm-sheet">
