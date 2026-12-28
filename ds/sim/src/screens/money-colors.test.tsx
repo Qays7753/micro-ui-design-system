@@ -459,40 +459,35 @@ describe('القرار 85 — مبالغ السائقين وراجع فلوسك 
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
     await settleTransition();
-    // بلاطات التوصيل QuickActions grid — أزرار onClick أصيلة (لا pointer).
-    fireEvent.click(screen.getByText('مبالغ لدى السائقين'));
+    // MICRO-R7 (14-delivery §3): مربع المبالغ — Tile layout=action
+    // (aria-label «مبالغ عند السائقين») — أزرار onClick أصيلة (لا pointer).
+    fireEvent.click(screen.getByRole('button', { name: 'مبالغ عند السائقين' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
     await settleTransition();
     const body = document.querySelector('[data-sim-screen-body="balances"]');
     expect(body).toBeTruthy();
-    // «السائقون» (لك معهم): كل صف بدائرته الخضراء ومبلغه الأخضر
-    const posRows = [...body!.querySelectorAll('.mds-balance-row')];
+    /* B01: بطاقة المجموع ثم «السائقون» صفوف 06 — المبالغ كلها عبر
+       Money بمعناها (§2.3: لك أخضر وعليك بترولية). */
+    const sections = [...body!.querySelectorAll('section')];
+    const posSection = sections.find((s) => s.textContent?.includes('السائقون'));
+    expect(posSection).toBeTruthy();
+    const posRows = [...posSection!.querySelectorAll('.mds-object-row')];
     expect(posRows.length).toBeGreaterThanOrEqual(1);
     for (const row of posRows) {
-      if (row.closest('[data-review-step]') || row.closest('.mds-disclosure')) continue;
-      if (!row.textContent?.includes('دينار')) {
-        expect(row.className).toContain('mds-balance-row--in');
-      }
+      expect(row.querySelector('.mds-money--in')).toBeTruthy();
     }
-    // «مبالغ عليك للسائقين» إن وُجدت: بترولية
-    const negSection = [...body!.querySelectorAll('section')].find((s) =>
-      s.textContent?.includes('مبالغ عليك للسائقين'),
-    );
+    // بطاقة المجموع: المبلغ والعدد والمتأخر — المجموع أخضر «لك».
+    const headCard = body!.querySelector('.mds-balance-head');
+    expect(headCard).toBeTruthy();
+    expect(headCard!.querySelector('.mds-balance-total .mds-money--in')).toBeTruthy();
+    // «عليك لسائقين» إن وُجدت (B03): بترولية.
+    const negSection = sections.find((s) => s.textContent?.includes('عليك لسائقين'));
     if (negSection) {
-      for (const row of [...negSection.querySelectorAll('.mds-balance-row')]) {
-        expect(row.className).toContain('mds-balance-row--out');
+      for (const row of [...negSection.querySelectorAll('.mds-object-row')]) {
+        expect(row.querySelector('.mds-money--out')).toBeTruthy();
       }
-    }
-    // البند 191 (7856fac06): مجموعا «السائقون» و«المجموع لديه» — قيمة
-    // Metric عقدة Money فتحمل أخضر «لك» (§2.3)، والإخفاء يقرأه Money.
-    const sumMetrics = [...body!.querySelectorAll('.mds-metric')].filter(
-      (m) => m.textContent?.includes('المجموع'),
-    );
-    expect(sumMetrics.length).toBeGreaterThanOrEqual(1);
-    for (const m of sumMetrics) {
-      expect(m.querySelector('.mds-money--in')).toBeTruthy();
     }
     // ملف السائق: بئر الحجز — الأجرة المخصومة بترولية والصافي أخضر (§2.3)
     const driverRow = posRows[0]!;

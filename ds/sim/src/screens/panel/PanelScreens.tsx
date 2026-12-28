@@ -3,8 +3,11 @@
  * نماذج design-kit/3-panel) خلف PANEL_NEXT_READY = false.
  *
  * K01 «اللسان مفتوح»: شاشة اليوم (بنية J07 نفسها) خلفها، وفوقها
- * المعتم والقشرة الموحدة AccountPanel بمحتواها من النموذج:
- * رأس «حسابي» 22 والإغلاق عند 44، بطاقة الحساب (أفاتار 64 ورسم
+ * لوحة المكتبة SidePanel (MICRO-R7 1/13 القسم 2: الرأس الثابت
+ * «حسابي» و✕ من المكوّن بـtitle، والتمرير في mds-side-panel-body
+ * وحده، وخط الرأس عند أول تمرير — لا قشرة .sim-apanel ولا رأس
+ * يدوي: لا نسختان) بمحتواها من النموذج:
+ * بطاقة الحساب (أفاتار 64 ورسم
  * المشروع وشارّة كاميرا 14 واسم 18/600 وسطر 13/400)، ثم بطاقات
  * بيضاء 24 بينها عناوين أقسام 14/600 رمادية، وصفوف 64 (أيقونة
  * 20 يمينًا ووصف 13 ونهاية الصف مفتاحًا أو «تعمل»)، وصفوف 56
@@ -12,18 +15,21 @@
  * آخر المحتوى. المفتاح في نهاية الصف بديل محاكاة بصري (لا مكوّن
  * مكتبة — Switch في القائمة المغلقة عند الوكيل الأول، كالباب:
  * GoogleSlotSim).
+ * تأكيدات الحساب بورقة ConfirmSheet من المكتبة (MICRO-R7 12 §2):
+ * السؤال عنوان الورقة وحده، والجملة في .mds-sheet-message،
+ * والزران زران حقيقيان آمنان أولاً.
  * الإدخال للقياس: ‎?panel=k01 (لا مدخل مستخدم).
  */
 import {
   AboutFillIcon,
   CheckSelectIcon,
+  ConfirmSheet,
   ImagePickerIcon,
   AccountUserIcon,
   AmountsFillIcon,
   ArrowBackIcon,
   CameraIcon,
   ChevronDownIcon,
-  CloseIcon,
   HelpFillIcon,
   IconButton,
   InstallFillIcon,
@@ -33,6 +39,9 @@ import {
   PlusIcon,
   ProjectsBadgeIcon,
   SafetyShieldIcon,
+  SidePanel,
+  SlideName,
+  Sheet,
   TrashIcon,
   RowCaretIcon,
   SignOutIcon,
@@ -48,10 +57,8 @@ import { StartFlow } from '../start/StartFlow';
 import { HelpScreen } from '../help/HelpScreen';
 import { InstallSheet } from '../help/InstallSheet';
 import { useEffect, useRef, useState } from 'react';
-import { Sheet } from '@micro/ds';
 import { NameField } from '@micro/ds';
-import { simPhotoDataUrl } from '../parts';
-import { AccountPanel } from './AccountPanel';
+import { LaterMark, simPhotoDataUrl } from '../parts';
 import optionProject from '../start/art/option-project.svg?raw';
 import googleLogo from './assets/google-logo.png';
 /* رسمتا StartArt الأصليتان (tile-market وtile-delivery) كاملتان
@@ -148,6 +155,8 @@ function PanelRow({
   danger = false,
   end,
   small = false,
+  /** بلا دائرة (K01: بدّل الحساب وسجّل الخروج) — الأيقونة 24 عارية بلون الصف. */
+  bare = false,
   onPress,
 }: {
   title: string;
@@ -158,6 +167,7 @@ function PanelRow({
   danger?: boolean;
   end?: React.ReactNode;
   small?: boolean;
+  bare?: boolean;
   onPress?: () => void;
 }) {
   /* صف المفاتيح بلا onPress = div حتى لا يتداخل زر داخل زر —
@@ -175,10 +185,17 @@ function PanelRow({
       }
     >
       {/* النموذج K01: الأيقونة 20 أبيض داخل دائرة 36 بلون المجموعة
-          (مرجاني للمشروع، داكن للحساب، أزرق رمادي للتطبيق). */}
-      <span className="sim-apanel-row-circle" style={{ background: circleBg }} aria-hidden="true">
-        {icon}
-      </span>
+          (مرجاني للمشروع، داكن للحساب، أزرق رمادي للتطبيق) — وبطاقة
+          «بدّل الحساب» الأيقونتان عاريتان 24 بلا دائرة (K01 وM03). */}
+      {bare ? (
+        <span className="sim-apanel-row-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : (
+        <span className="sim-apanel-row-circle" style={{ background: circleBg }} aria-hidden="true">
+          {icon}
+        </span>
+      )}
       <span className="sim-apanel-row-text">
         <span className="sim-apanel-row-title">{title}</span>
         {line ? <span className="sim-apanel-row-line">{line}</span> : null}
@@ -195,19 +212,28 @@ function PanelSection({ title }: { title: string }) {
 
 /** جسم القائمة الحي والقياسي واحد: الأسماء من بيانات المحاكاة
  *  (workspace.PROJECTS وأشخاص الدور من القائمة الحية) — عند تبديل
- *  الدور أو المشروع تتغير القائمة معه. الإغلاق يعيد الأصل عبر
- *  ui/accountPanel (نفس إجراء زر القائمة فجسر رجوع الهاتف يبقى). */
+ *  الدور أو المشروع تتغير القائمة معه. اللوحة SidePanel من المكتبة
+ *  (MICRO-R7 1/13 §2): الرأس الثابت من المكوّن بـtitle وحده،
+ *  والإغلاق من مسارها الموحّد (requestDismiss). open من الحالة في
+ *  الحي، وثابت في القياس. الإغلاق يعيد الأصل عبر ui/accountPanel
+ *  (نفس إجراء زر القائمة فجسر رجوع الهاتف يبقى). */
 function K01Body({
   onClose,
   initial,
+  open,
 }: {
   onClose?: () => void;
   /** الحالة الابتدائية للقياس (‎?panel=k03/k04). */
   initial?: 'k03' | 'k04';
+  /** حالة اللوحة في الحي (ui.accountPanel) — القياس يفتحها دائمًا. */
+  open?: boolean;
 }) {
   const dispatch = useSimDispatch();
   const { amountsHidden, project, role, photos, ui } = useSim();
   const current = PROJECTS.find((pr) => pr.id === project) ?? PROJECTS[0]!;
+  /* الاسم المعتمد (تحرير K08 المحفوظ) يظهر في كل مكان — بطاقة
+     الحساب وصف المختار في K03 مثل K08، لا الاسم الأساس وحده. */
+  const savedName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
   const person = PERSON_OF_ROLE[role ?? 'owner']?.name ?? 'مها الفايز';
   const caption = ROLE_CAPTIONS[role ?? 'owner'] ?? 'مالك';
   /** K03: قسم «مشاريعي وأعمالي» مفتوح — قائمة تبديل المشروع في مكانه.
@@ -216,9 +242,15 @@ function K01Body({
    *  يغلق الطبقة بالرجوع قبل اللوحة، والعودة تعيد القائمة في موضعها. */
   const projectsOpen = initial === 'k03';
   const [photoOpen, setPhotoOpen] = useState(initial === 'k04');
+  /* علامة «أدواتي» للواجهات التي ليست أدواتها (المورد والمراجع):
+     الوجهة الصادقة لا بديل مبتدع — أدواتي شاشة المالك وحده
+     (MICRO-TOOLS-1.0 §2.2). */
+  const [toolsMark, setToolsMark] = useState(false);
   /* تأكيدات الحساب (الجزء 2 بند 4): لا خروج ولا تبديل ولا حذف بلا
-     ورقة تأكيد — الدخول شكلي فلا ربط حقيقي. */
+     ورقة تأكيد — ConfirmSheet من المكتبة (12 §2). الدخول شكلي فلا
+     ربط حقيقي. */
   const [confirm, setConfirm] = useState<null | 'signout' | 'switch' | 'delete'>(null);
+  const closePanel = onClose ?? (() => dispatch({ type: 'ui/accountPanel', open: false }));
   const exitToRoles = () => {
     setConfirm(null);
     dispatch({ type: 'ui/accountPanel', open: false });
@@ -238,7 +270,7 @@ function K01Body({
   const shellRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (ui.accountPanel && !page) {
-      const el = shellRef.current?.querySelector('.sim-apanel');
+      const el = shellRef.current?.querySelector('.mds-side-panel-body');
       if (el) el.scrollTop = scrollRef.current;
     }
   }, [ui.accountPanel, page]);
@@ -249,29 +281,17 @@ function K01Body({
     account: 'var(--mds-color-brand-anchor)',
     app: 'var(--mds-color-brand-data)',
   };
-  const hideShell = page !== null;
   return (
     <>
       <div
         ref={shellRef}
-        className={hideShell ? 'sim-apanel-hidden' : undefined}
         onScrollCapture={(e) => {
           const t = e.target as HTMLElement;
-          if (t.classList.contains('sim-apanel')) scrollRef.current = t.scrollTop;
+          if (t.classList.contains('mds-side-panel-body')) scrollRef.current = t.scrollTop;
         }}
       >
-      <AccountPanel label="حسابي">
+      <SidePanel open={open ?? true} title="حسابي" onDismiss={closePanel} className="sim-kpanel">
         <div className="sim-apanel-pad">
-          {/* الرأس: «حسابي» 22 بداية الاتجاه والإغلاق نهايته. */}
-          <div className="sim-apanel-head">
-            <h1 className="sim-apanel-title">حسابي</h1>
-            <IconButton
-              label={ar['button.back'].text}
-              onPress={onClose ?? (() => dispatch({ type: 'ui/accountPanel', open: false }))}
-            >
-              <CloseIcon size={24} />
-            </IconButton>
-          </div>
 
           {/* بطاقة الحساب — ثم K03: قائمة التبديل بدل إعدادات المشروع. */}
           <div className="sim-apanel-card sim-apanel-card--first">
@@ -300,8 +320,10 @@ function K01Body({
               </span>
               <span className="sim-apanel-account-text">
                 {/* الأسماء من بيانات المحاكاة: المشروع الحالي ومالكه
-                    حسب الدور — لا أسماء نموذج ثابتة. */}
-                <span className="sim-apanel-account-name">{current.name}</span>
+                    حسب الدور — لا أسماء نموذج ثابتة. اسم المشروع الطويل
+                    SlideName (MICRO-R7 1/13 §3 وM04): سطر واحد يخفّ
+                    طرفه ويمشي، والطرف من `sim-apanel-account-name`. */}
+                <SlideName className="sim-apanel-account-name">{savedName}</SlideName>
                 <span className="sim-apanel-account-sub">{person}، {caption}</span>
               </span>
               <span className="sim-apanel-account-arrow" aria-hidden="true">
@@ -325,7 +347,7 @@ function K01Body({
                     <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
                   </span>
                   <span className="sim-apanel-row-text">
-                    <span className="sim-apanel-row-title">{current.name}</span>
+                    <span className="sim-apanel-row-title">{savedName}</span>
                     <span className="sim-apanel-row-line">{caption}</span>
                   </span>
                   <span className="sim-apanel-row-end" aria-hidden="true">
@@ -380,6 +402,18 @@ function K01Body({
                   title="أدواتي"
                   circleBg={CIRCLE.project}
                   icon={<ToolsCalcIcon size={20} />}
+                  /* المنع 1 (27/12): لمسة بلا أثر — أدواتي شاشة المالك
+                     وحده (MICRO-TOOLS-1.0 §2.2): المالك يغلق اللوحة
+                     ويدخل الشاشة معاً (عقد القائمة الحية نفسه)،
+                     والمورد والمراجع علامة صادقة لا زر ميت. */
+                  onPress={() => {
+                    if (role === 'owner') {
+                      closePanel();
+                      dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' });
+                    } else {
+                      setToolsMark(true);
+                    }
+                  }}
                 />
               </>
             )}
@@ -468,53 +502,50 @@ function K01Body({
           </div>
 
           <div className="sim-apanel-card sim-apanel-card--last">
-            <PanelRow title="بدّل الحساب" circleBg={CIRCLE.account} icon={<UserSwitchIcon size={20} />} small onPress={() => setConfirm('switch')} />
-            <PanelRow title="سجّل الخروج" circleBg={CIRCLE.account} icon={<SignOutIcon size={20} />} small danger onPress={() => setConfirm('signout')} />
+            {/* بطاقة الخروج (K01 وM03): أيقونتان عاريتان 24 بلا دائرة،
+                وسجّل الخروج بلون الخطر — ولا دائرة داكنة تظلّلها. */}
+            <PanelRow title="بدّل الحساب" circleBg={CIRCLE.account} icon={<UserSwitchIcon size={24} />} small bare onPress={() => setConfirm('switch')} />
+            <PanelRow title="سجّل الخروج" circleBg={CIRCLE.account} icon={<SignOutIcon size={24} />} small bare danger onPress={() => setConfirm('signout')} />
           </div>
 
           <p className="sim-apanel-version">مايكرو، الإصدار 1.0</p>
         </div>
-      </AccountPanel>
-      {/* تأكيدات الحساب (الجزء 2 بند 4): ورقة واحدة بنصّها وفعلها —
-          لا تنفيذ بلا تأكيد. */}
+      </SidePanel>
+      {/* تأكيدات الحساب (الجزء 2 بند 4): ConfirmSheet من المكتبة —
+          السؤال عنوان الورقة وحده (#41 مرة واحدة: لا عنوان مكرر
+          داخل الجسم)، والجملة .mds-sheet-message، والزران زران
+          حقيقيان آمنان أولاً (12 §2) — لا نصّان بلا شكل زر. */}
       {confirm ? (
-        <Sheet
+        <ConfirmSheet
           label={confirm === 'delete' ? 'احذف الحساب؟' : confirm === 'switch' ? 'بدّل الحساب؟' : 'سجّل الخروج؟'}
+          caption={
+            confirm === 'delete'
+              ? 'يُحذف حسابك ومشاريعك نهائياً ولا رجوع. تحريرات القائمة تُصفَّر.'
+              : confirm === 'switch'
+                ? 'سيعيدك إلى شاشة الأدوار لتدخل بحساب آخر.'
+                : 'سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي.'
+          }
+          dismissLabel="إبقاء"
+          value={confirm === 'delete' ? 'احذف نهائياً' : confirm === 'switch' ? 'بدّل الآن' : 'سجّل الخروج'}
+          destructive
+          onPress={confirm === 'delete' ? resetAndExit : exitToRoles}
           onDismiss={() => setConfirm(null)}
-        >
-          <div className="sim-apanel-confirm">
-            <h2 className="sim-apanel-confirm-title">
-              {confirm === 'delete' ? 'احذف الحساب؟' : confirm === 'switch' ? 'بدّل الحساب؟' : 'سجّل الخروج؟'}
-            </h2>
-            <p className="sim-apanel-confirm-note">
-              {confirm === 'delete'
-                ? 'يُحذف حسابك ومشاريعك نهائياً ولا رجوع. تحريرات القائمة تُصفَّر.'
-                : confirm === 'switch'
-                  ? 'سيعيدك إلى شاشة الأدوار لتدخل بحساب آخر.'
-                  : 'سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي.'}
-            </p>
-            <div className="sim-apanel-confirm-actions">
-              <button type="button" className="sim-ppage-textbtn sim-ppage-textbtn--primary" onClick={() => setConfirm(null)}>
-                إبقاء
-              </button>
-              {confirm === 'delete' ? (
-                <button type="button" className="sim-ppage-textbtn sim-apanel-row-danger" onClick={resetAndExit}>
-                  احذف نهائياً
-                </button>
-              ) : (
-                <button type="button" className="sim-ppage-textbtn sim-apanel-row-danger" onClick={exitToRoles}>
-                  {confirm === 'switch' ? 'بدّل الآن' : 'سجّل الخروج'}
-                </button>
-              )}
-            </div>
-          </div>
+        />
+      ) : null}
+      {/* علامة «أدواتي» للمورد والمراجع — الوجهة الصادقة لا زر ميت
+          (أدواتي شاشة المالك وحده: MICRO-TOOLS-1.0 §2.2). */}
+      {toolsMark ? (
+        <Sheet label="أدواتي" onDismiss={() => setToolsMark(false)}>
+          <LaterMark
+            name="أدواتي"
+            note="أدوات المشروع لواجهة المالك — تُركَّب لواجهتك لاحقاً."
+          />
         </Sheet>
       ) : null}
-      
-      </div>
-      {/* الطبقات داخل الجسم دائمًا (قياسًا وحيًا) — الرجوع زر
-          الشاشة يعيد إلى المكان نفسه، ورجوع الهاتف يغلق الطبقة ثم
-          اللوحة (سطر الجسر المتفق معه). */}
+      {/* الطبقات داخل الغلاف مع اللوحة (أشقاؤها لا أولادها) — الممشى
+          القاهري للوحة يُعطّل ما عداه فتظل الطبقات تُلمس؛ اللوحة تبقى
+          محملة تحتها فموضع التمرير باقٍ، والرجوع زر الشاشة يعيد إلى
+          المكان نفسه، ورجوع الهاتف يغلق الطبقة ثم اللوحة (سطر الجسر). */}
       {page ? (
         <>
           {page === 'k05' ? <K05 onBack={closePage} /> : null}
@@ -542,7 +573,12 @@ function K01Body({
             <div className="sim-apanel-layer" role="region" aria-label="نزّل مايكرو على هاتفك">
               <InstallSheet onDismiss={closePage} />
             </div>
-          ) : null}{/* K04: ورقة «صورة المشروع» فوق القائمة — من المكتبة (Sheet). */}
+          ) : null}
+        </>
+      ) : null}
+      {/* K04: ورقة «صورة المشروع» فوق القائمة — من المكتبة (Sheet).
+          خارج الصفحات الفرعية: تفتح وحدها في القياس (‎?panel=k04)
+          وفوق K08 في الحي، وتُغلق بلمس الستارة فتعمل القائمة بعدها. */}
       {photoOpen ? (
       <Sheet label="صورة المشروع" onDismiss={() => setPhotoOpen(false)}>
         <div className="sim-apanel-photo-head">
@@ -612,23 +648,17 @@ function K01Body({
 </div>
       </Sheet>
       ) : null}
-
-        </>
-      ) : null}
+      </div>
     </>
   );
 }
 
-/** K01 الحي: اللوحة نفسها فوق الشاشة الحية — بلا خلفية قياس. */
+/** K01 الحي: اللوحة نفسها فوق الشاشة الحية — بلا خلفية قياس.
+    الحضور من خاصية open في SidePanel نفسها (الخروج بحركته ثم
+    تُحذف من الشجرة) — لا غلاف يُخفي بالـdisplay فيمسك الخروج. */
 export function SidePanelLive() {
   const { ui } = useSim();
-  /* مركّب دائمًا (مخفي عند الإغلاق): موضع التمرير يبقى في DOM —
-     رجوع الهاتف يعيد القائمة في الموضع نفسه. */
-  return (
-    <div style={ui.accountPanel ? undefined : { display: 'none' }} aria-hidden={!ui.accountPanel}>
-      <K01Body />
-    </div>
-  );
+  return <K01Body open={ui.accountPanel} />;
 }
 
 /** K01/K02 للقياس: اللسان مفتوح على شاشة اليوم، وK02 حالته
@@ -986,6 +1016,66 @@ function K08({
   const [nameEditing, setNameEditing] = useState(false);
   const [nameDraft, setNameDraft] = useState(savedName);
   const [nameError, setNameError] = useState<string | null>(null);
+  /* المنع 2 (27/12، بند المالك): على 360×640 كان أسفل الحقل عند 492
+     أي تحت لوحة مفاتيح افتراضية 280 — يغطيه. عند فتح التحرير: الحقل
+     يُمرّ إلى أعلى الصفحة فلا يغطيه أي لوح سفلي، وحين تتقلص الرؤية
+     (visualViewport — لوح حقيقي) تحفظ الصفحة scroll-padding بقاعٍ
+     بارتفاع اللوحة فيُوسّط الحقل داخل الجزء الظاهر وحده، وفجوة
+     قاعٍ تُلحق آخر المحتوى (عقد شاشة البحث نفسه). */
+  const nameEditRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!nameEditing) return undefined;
+    const bring = (center: boolean) => {
+      const el = nameEditRef.current;
+      if (!el) return;
+      if (center) {
+        /* لوح حقيقي: scroll-padding على الصفحة يحمي اللوحة،
+           والمركز داخل الجزء المرئي وحده. */
+        el.scrollIntoView({ block: 'center' });
+      } else {
+        /* الفتح: الحقل إلى أعلى الصفحة بتمرير يدوي — scrollIntoView
+           لا يحرك ما هو مرئياً أصلاً (الحقل داخل الصفحة كلها)،
+           ولوح سفلي افتراضي 280 يغطي ما دون 360 على 360×640. */
+        const pg = el.closest('.sim-ppage') as HTMLElement | null;
+        if (pg) {
+          const top = el.getBoundingClientRect().top - pg.getBoundingClientRect().top + pg.scrollTop;
+          pg.scrollTo({ top: Math.max(0, top - 8) });
+        }
+      }
+      const input = el.querySelector('input');
+      if (input && document.activeElement !== input) input.focus();
+    };
+    /* الفتح: إلى أعلى الصفحة — موضع يفوق أي لوح سفلي افتراضي. */
+    const raf = requestAnimationFrame(() => bring(false));
+    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+    if (!vv) return () => cancelAnimationFrame(raf);
+    /* فجوة القاع تكتب مباشرة على حاوي الصفحة (بلا state في الأثر):
+       حشوة قاعٍ بارتفاع اللوحة تطول المحتوى فيصبح ما تحت الحقل
+       قابلًا للمرور فوقه (عقد شاشة البحث نفسه). */
+    let pgRef: HTMLElement | null = null;
+    const update = () => {
+      pgRef = (nameEditRef.current?.closest('.sim-ppage') as HTMLElement | null) ?? pgRef;
+      const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      if (pgRef) {
+        pgRef.style.scrollPaddingBlockEnd = kb + 'px';
+        pgRef.style.paddingBlockEnd = kb + 'px';
+      }
+      requestAnimationFrame(() => bring(true));
+    };
+    /* لا مركز عند الفتح — اللوح الحقيقي يتكشف من تقلص الرؤية
+       (resize) لا من لحظة الفتح، والتمرير اليدوي أعلاه كافٍ له. */
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      cancelAnimationFrame(raf);
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+      if (pgRef) {
+        pgRef.style.scrollPaddingBlockEnd = '';
+        pgRef.style.paddingBlockEnd = '';
+      }
+    };
+  }, [nameEditing]);
   const saveName = () => {
     const v = nameDraft.trim();
     if (v === '') {
@@ -1026,7 +1116,7 @@ function K08({
       </SubCard>
       <SubCard>
         {nameEditing ? (
-          <div className="sim-ppage-name-edit">
+          <div ref={nameEditRef} className="sim-ppage-name-edit">
             <NameField
               label="اسم المشروع"
               value={nameDraft}

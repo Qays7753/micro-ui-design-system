@@ -5840,7 +5840,10 @@ const NOTIF_DEMO_IDS = {
               footer={t('notify.footerLine')}
               returnedId={pageReturned ?? undefined}
               onBack={() => setToastText(t('button.back'))}
-              onOpen={(id) => { setPageRead((r) => ({ ...r, [id]: true })); setPageReturned(id); }}
+              /* قانون المختبر: كل ضغطة تُغيّر ما يُرى — الصفوف المقروءة
+                 لا تبدّل شيئاً بعد رجوعها فوراء، فالتوست الحي شاهد
+                 الضغطة (المقروء وغير المقروء معاً). */
+              onOpen={(id) => { setPageRead((r) => ({ ...r, [id]: true })); setPageReturned(id); setToastText(t('notify.pageOpened')); }}
               onAction={(id, actionId) => {
                 setPageRead((r) => ({ ...r, [id]: true }));
                 setToastText(actionId === NOTIF_DEMO_IDS.approve ? t('notify.pageApproved') : t('notify.reject'));
@@ -6649,7 +6652,7 @@ const NOTIF_DEMO_IDS = {
                 amountBand="a"
                 label={t('fund.cashDrawer')}
                 leading={<FundCashIcon />}
-                value={<Money size="inherit" value={null} unknown />}
+                value={<Money size="inherit" value={null} unknown="short" />}
                 trailing={t('lab.moneyTilesWriteBalance')}
                 onPress={() => setToastText(t('fund.cashDrawer'))}
               />

@@ -2065,6 +2065,7 @@ const fo = {
   "notifications.arrive": { kind: "button", text: "وصل إشعار" },
   "notify.pageReset": { kind: "button", text: "أعد العينة" },
   "notify.pageApproved": { kind: "sentence", text: "وافقت. تأكد الحجز." },
+  "notify.pageOpened": { kind: "sentence", text: "فتحت الإشعار." },
   "notify.pageAllFine": { kind: "sentence", text: "كل شيء سليم." },
   "notify.reject": { kind: "button", text: "ارفض" },
   "notify.allFine": { kind: "button", text: "كل شيء سليم" },
@@ -2613,7 +2614,7 @@ const fo = {
   "lab.tileActionNothing": { kind: "caption", text: "لا شيء الآن" },
   "lab.tileActionLate": { kind: "caption", text: "متأخر" },
   "lab.tileActionLateHidden": { kind: "caption", text: "فيها متأخر" },
-  "lab.h.tileAction": { kind: "title", text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
+  "lab.h.tileAction": { kind: "help", text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
   // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
   // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
@@ -2789,6 +2790,7 @@ const fo = {
   "l.reversal_of": { kind: "title", text: "تلغي حركة {date}" },
   "l.unit_cost_unknown": { kind: "badge", text: "غير معروفة" },
   "l.unknown_balance": { kind: "help", text: "غير معروف. راجع فلوسك" },
+  "l.unknown_balance_short": { kind: "help", text: "غير معروف" },
   materials_packaging: { kind: "badge", text: "مواد وتغليف" },
   "op.cancel_sale": { kind: "badge", text: "إلغاء طلب" },
   "op.collect": { kind: "badge", text: "تحصيل" },
@@ -8495,9 +8497,9 @@ function Me({
     N.current?.closest(".mds-hero-surface") && process.env.NODE_ENV !== "production" && console.warn("Money: a direction color never reads on HeroSurface - the number is always white there (decision 85, section 2.6).");
   }, [A, N]), p === "loading")
     return /* @__PURE__ */ t("span", { ref: N, id: v, style: b, className: D, "aria-busy": "true", "data-ds-check": "money", ...w, children: /* @__PURE__ */ t("span", { className: "mds-money-skeleton", "aria-hidden": "true" }) });
-  const T = ($) => {
-    const P = $ === e ? C : _e($, { direction: H, debt: r, hidden: x, whole: m, texts: Ce() });
-    return l1(P, { hidden: x, unknown: i, unitShown: c !== "none" });
+  const T = i === "short" ? "l.unknown_balance_short" : "l.unknown_balance", $ = (P) => {
+    const j = P === e ? C : _e(P, { direction: H, debt: r, hidden: x, whole: m, texts: Ce() });
+    return l1(j, { hidden: x, unknown: i, unknownKey: T, unitShown: c !== "none" });
   };
   return /* @__PURE__ */ d("span", { ref: N, id: v, style: b, className: D, "data-ds-check": "money", ...w, children: [
     /* @__PURE__ */ d(
@@ -8507,21 +8509,21 @@ function Me({
         "aria-hidden": "true",
         ...F.attrs,
         children: [
-          F.n !== null ? /* @__PURE__ */ t("span", { className: "mds-money-visual mds-value-swap-old", children: T(F.from ?? null) }, `o${F.n}`) : null,
-          /* @__PURE__ */ t("span", { className: "mds-money-visual mds-value-swap-new", children: T(e) }, `n${F.n ?? 0}`),
+          F.n !== null ? /* @__PURE__ */ t("span", { className: "mds-money-visual mds-value-swap-old", children: $(F.from ?? null) }, `o${F.n}`) : null,
+          /* @__PURE__ */ t("span", { className: "mds-money-visual mds-value-swap-new", children: $(e) }, `n${F.n ?? 0}`),
           F.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-flash" }, `f${F.n}`) : null
         ]
       },
       x ? "hidden" : "shown"
     ),
-    /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: x || !i ? M : u("l.unknown_balance") })
+    /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: x || !i ? M : u(T) })
   ] });
 }
 function l1(e, n) {
   const r = n.unitShown !== !1;
   return /* @__PURE__ */ d(re, { children: [
     e.debtWord ? /* @__PURE__ */ t("span", { className: "mds-money-debt", children: e.debtWord }) : null,
-    !n.hidden && n.unknown ? /* @__PURE__ */ t("span", { className: "mds-money-unknown-text", children: u("l.unknown_balance") }) : e.missing ? /* @__PURE__ */ t("span", { className: "mds-money-missing", children: Ce().missingGlyph }) : /* @__PURE__ */ d(re, { children: [
+    !n.hidden && n.unknown ? /* @__PURE__ */ t("span", { className: "mds-money-unknown-text", children: u(n.unknownKey ?? "l.unknown_balance") }) : e.missing ? /* @__PURE__ */ t("span", { className: "mds-money-missing", children: Ce().missingGlyph }) : /* @__PURE__ */ d(re, { children: [
       /* @__PURE__ */ t("bdi", { className: "mds-money-value", dir: "ltr", children: e.hidden ? Ce().hiddenGlyph : /* @__PURE__ */ d(re, { children: [
         /* @__PURE__ */ d("span", { className: "mds-money-integer", children: [
           e.sign,
@@ -18486,7 +18488,7 @@ function M2({ amount: e, hidden: n }) {
   return /* @__PURE__ */ t("span", { className: n || r ? "mds-notification-kit-hidden" : "mds-notification-kit-amount", children: /* @__PURE__ */ t(An, { hidden: r || n, children: /* @__PURE__ */ t(Me, { value: e, size: "inherit" }) }) });
 }
 function ha({ parts: e, hidden: n }) {
-  return e.map((r, a) => typeof r == "string" ? /* @__PURE__ */ t("span", { children: r }, a) : "name" in r ? /* @__PURE__ */ t("b", { children: r.name }, a) : /* @__PURE__ */ t(M2, { amount: r.amount, hidden: n }, a));
+  return e.map((r, a) => typeof r == "string" ? r : "name" in r ? /* @__PURE__ */ t("b", { children: r.name }, a) : /* @__PURE__ */ t(M2, { amount: r.amount, hidden: n }, a));
 }
 function to({ media: e, stamp: n }) {
   return /* @__PURE__ */ d(

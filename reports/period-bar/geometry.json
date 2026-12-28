@@ -88,7 +88,7 @@
    "engine": "chromium",
    "check": "lab/strip-wrap-200/360/200%",
    "ok": true,
-   "detail": "barY=29678, tileY=29695"
+   "detail": "barY=40720, tileY=40737"
   },
   {
    "engine": "webkit",
@@ -178,7 +178,7 @@
    "engine": "webkit",
    "check": "lab/strip-wrap-200/360/200%",
    "ok": true,
-   "detail": "barY=29733.5, tileY=29750.5"
+   "detail": "barY=32133.5, tileY=32150.5"
   },
   {
    "engine": "chromium",
