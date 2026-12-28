@@ -6,10 +6,11 @@
  * sheet. All through the REAL UI (render + press), the established pattern.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { App } from '../App';
+import { SIM_OPENED_AT } from '../clock';
 import { SimProvider } from '../state/store';
 
 afterEach(cleanup);
@@ -228,6 +229,11 @@ describe('جولة المستخدم — المالية تعمل من أولها 
   });
 
   test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {
+    /* تثبيت الساعة عند ثلاث ساعات بعد الفتح: انتهاء العرض يومها دائماً
+     * فيكون أول «يحتاجك» (وزره «اعرض السعر») أياً كانت ساعة التشغيل —
+     * وبين 22:00 و24:00 UTC يعبر الانتهاء منتصف الليل فيغيب عن المعروض.
+     * Date وحدها مزيفة فالمؤقتات الحية كما هي. */
+    vi.useFakeTimers({ toFake: ['Date'], now: SIM_OPENED_AT + 3 * 60 * 60 * 1000 });
     render(
       <SimProvider>
         <App />
@@ -251,5 +257,6 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     const sheet = document.querySelector('.mds-sheet');
     expect(sheet).toBeTruthy();
     expect(sheet!.getAttribute('aria-label')).toBe('إلى مرج الحمام');
+    vi.useRealTimers();
   });
 });
