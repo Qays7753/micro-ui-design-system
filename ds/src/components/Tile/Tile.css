@@ -607,6 +607,15 @@
   color: var(--mds-color-disabled-fg);
 }
 
+/* عقد المستودع (23.2، 23.24(15)) ليس في نسخة النموذج: النموذج حدد
+   تعطيل الغامقة وحدها (V07) وبلاط المبالغ البيضاء تُعطَّل أيضاً في
+   المختبر فتحتاج disabled-fg/disabled-bg — بوابة ds-states تطلبها. */
+.mds-tile--action:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
 .mds-tile-action-money { display: grid; }
 
 .mds-tile-action-money .mds-money.mds-money {
