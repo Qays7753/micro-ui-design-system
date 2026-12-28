@@ -126,6 +126,7 @@ export const arBase = {
   'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
   'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
   'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
+  'notify.pageOpened': { kind: 'sentence', text: 'فتحت الإشعار.' },
   'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
   'notify.reject': { kind: 'button', text: 'ارفض' },
   'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
@@ -676,7 +677,7 @@ export const arBase = {
   'lab.tileActionNothing': { kind: 'caption', text: 'لا شيء الآن' },
   'lab.tileActionLate': { kind: 'caption', text: 'متأخر' },
   'lab.tileActionLateHidden': { kind: 'caption', text: 'فيها متأخر' },
-  'lab.h.tileAction': { kind: 'title', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
+  'lab.h.tileAction': { kind: 'help', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
   // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
   // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
@@ -852,6 +853,7 @@ export const arBase = {
   'l.reversal_of': { kind: 'title', text: 'تلغي حركة {date}' },
   'l.unit_cost_unknown': { kind: 'badge', text: 'غير معروفة' },
   'l.unknown_balance': { kind: 'help', text: 'غير معروف. راجع فلوسك' },
+  'l.unknown_balance_short': { kind: 'help', text: 'غير معروف' },
   'materials_packaging': { kind: 'badge', text: 'مواد وتغليف' },
   'op.cancel_sale': { kind: 'badge', text: 'إلغاء طلب' },
   'op.collect': { kind: 'badge', text: 'تحصيل' },

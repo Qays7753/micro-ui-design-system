@@ -38,7 +38,7 @@ async function openYusufFile() {
   );
   await press(screen.getByText('Zman Greens'));
   await press(screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!);
-  await press(await screen.findByRole('button', { name: 'دليل السائقين' }));
+  await press(await screen.findByRole('button', { name: 'احجز توصيلاً' }));
   const yusuf = await screen.findByText('يوسف الخطيب');
   await press(yusuf);
   /* 5ب (بند 165 تاريخيًا): طبقة الخروج (screenPresence) تبقى مركّبة

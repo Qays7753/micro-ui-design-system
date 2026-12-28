@@ -80,7 +80,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('التوصيل'))!;
     await press(tab);
     // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
-    fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
+    fireEvent.click(screen.getByRole('button', { name: 'احجز توصيلاً' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });

@@ -67,7 +67,11 @@ function SentenceAmount({ amount, hidden }: { amount: MoneyInput; hidden: boolea
 
 export function Sentence({ parts, hidden }: { parts: NotificationSentence; hidden: boolean }) {
   return parts.map((part, index) => {
-    if (typeof part === 'string') return <span key={index}>{part}</span>;
+    /* الجزء النصي عقدة خام كما النموذج (micro-r4/1: «سلّم <b>خالد</b>
+       الغرض…» — نص وباءض بلا أغلفة span): الجملة سطر نص واحد يلتف
+       بسطوره كما صُمم (قيس: النموذج نفسه يلفها سطرين h44)، فلا
+       تُقرأ أشقاؤه في m24 صفاً هندسياً غير متساوٍ. */
+    if (typeof part === 'string') return part;
     if ('name' in part) return <b key={index}>{part.name}</b>;
     /* المبلغ عقدة Money في الحالتين (الفرق الموثق الخامس أعلاه): ظاهراً
        «4.000 د» بشكل المال الواحد، ومخفياً قناع Money «•••• د» — قناع
