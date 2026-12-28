@@ -403,11 +403,13 @@ function ChartTanksGarden() {
    العينة تنسّق والرسم لا ينسّق (عقد §2.7: «المكوّن لا ينسّق»). */
 type BalanceWeek = { title: string; caption: string; income: number | null; expense: number | null };
 
+/* MICRO-R7 (2/09 §أ): من أسبوعين فأبعد كلمة البعد عنواناً والتاريخ
+   تحته — الأسبوعان الأولان كما كانا. */
 const BALANCE_WEEKS: BalanceWeek[] = [
   { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: 136.75 },
   { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 },
-  { title: '8 إلى 14/11', caption: 'قبل أسبوعين', income: 150, expense: 150 },
-  { title: '1 إلى 7/11', caption: 'قبل 3 أسابيع', income: 0, expense: 0 },
+  { title: 'قبل أسبوعين', caption: '8 إلى 14/11', income: 150, expense: 150 },
+  { title: 'قبل 3 أسابيع', caption: '1 إلى 7/11', income: 0, expense: 0 },
 ];
 
 const balanceText = (v: number | null): string =>
@@ -456,15 +458,37 @@ function BalanceLiveCard() {
       {...balanceProps(BALANCE_WEEKS[w], false, true, (dir) => {
         setW((cur) => Math.min(3, Math.max(0, cur + (dir === 'previous' ? 1 : -1))));
       }, { previous: w === 3, next: w === 0 })}
+      /* MICRO-R7 (2/09 §أ): الوسط كله زر يرجع — حين يبتعد الأسبوع
+         فقط (قانون المختبر: الضغطة حية وتغيّر). */
+      onReturn={w > 0 ? { label: 'ارجع', srLabel: 'ارجع لهذا الأسبوع', onPress: () => setW(0) } : undefined}
+    />
+  );
+}
+
+/** بطاقة الحالة: إن كانت لأسبوع ماضٍ فوسطها زر رجوع حي يبدّلها إلى
+ *  الأسبوع الحالي (MICRO-R7 §أ — قانون المختبر: لا زر ميت). بطاقات
+ *  الأسبوع الحالي (الإخفاء والنقص والقصّة) بلا رجوع: onReturn حين
+ *  back > 0 وحده. */
+function BalanceStateCard({ week, hidden, past }: { week: BalanceWeek; hidden: boolean; past: boolean }) {
+  const [returned, setReturned] = useState(false);
+  const current = returned ? BALANCE_WEEKS[0] : week;
+  return (
+    <ChartBalance
+      {...balanceProps(current, hidden, false)}
+      onReturn={
+        past && !returned
+          ? { label: 'ارجع', srLabel: 'ارجع لهذا الأسبوع', onPress: () => setReturned(true) }
+          : undefined
+      }
     />
   );
 }
 
 function ChartBalanceGarden() {
-  const STATES: Array<[string, BalanceWeek, boolean?]> = [
-    ['نقص معك', { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 }],
-    ['تساويا', { title: '8 إلى 14/11', caption: 'قبل أسبوعين', income: 150, expense: 150 }],
-    ['صفر وصفر', { title: '1 إلى 7/11', caption: 'قبل 3 أسابيع', income: 0, expense: 0 }],
+  const STATES: Array<[string, BalanceWeek, boolean?, boolean?]> = [
+    ['نقص معك', { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 }, false, true],
+    ['تساويا', { title: 'قبل أسبوعين', caption: '8 إلى 14/11', income: 150, expense: 150 }, false, true],
+    ['صفر وصفر', { title: 'قبل 3 أسابيع', caption: '1 إلى 7/11', income: 0, expense: 0 }, false, true],
     ['مبالغ مخفية: رمادي كله', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: 136.75 }, true],
     ['رقم ناقص', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: null }],
     ['خرج قليل جداً: نقطة', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 900, expense: 0.25 }],
@@ -476,9 +500,9 @@ function ChartBalanceGarden() {
       <div className="lab-row lab-row--full" data-ds-check="chart-balance-live"><span className="lab-label">زاد معك. اضغط السهمين: الميزان يميل</span>
         <BalanceLiveCard />
       </div>
-      {STATES.map(([label, w, hidden]) => (
+      {STATES.map(([label, w, hidden, past]) => (
         <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
-          <ChartBalance {...balanceProps(w, hidden === true, false)} />
+          <BalanceStateCard week={w} hidden={hidden === true} past={past === true} />
         </div>
       ))}
     </div>

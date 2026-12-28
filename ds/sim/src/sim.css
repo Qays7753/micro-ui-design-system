@@ -780,30 +780,12 @@ body {
   max-width: 100%;
 }
 
-/* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
-   type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
-   بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر
-   ليس صفاً (بلا data-ds-row) فلا فاصل يرسم حوله (75أ: «لا خطوط حول
-   عنوان فرعي بين مجموعتين»). */
-.sim-day-group {
-  color: var(--mds-color-text-secondary);
-  padding: var(--mds-space-8) var(--mds-layout-row-padding-inline) var(--mds-space-4);
-}
+/* MICRO-R7 (07 §2): حُذفت عناصر «اليوم» و«غداً» الفرعية داخل السطح
+   (sim-day-group وألوانها وعدّها) — صار كل يوم قسماً بعنوانه وعدده،
+   وكلمة «اليوم» البرتقالية وشارة «قادم» معها. */
 
-.sim-day-group--today {
-  color: var(--mds-color-brand-signal-text);
-}
-
-/* جولة عيوب 28/12 بند 3: العدد الكلي بجانب عنوان اليوم/غداً — نفس
-   معاملة عنوان اليوم في «الطلبات» (mds-agenda-list-count): نص ثانوي
-   بحجم caption وفجوة 8، فيبقى لون عنوان «اليوم» على كلمته وحده. */
-.sim-day-group-count {
-  color: var(--mds-color-text-secondary);
-  margin-inline-start: var(--mds-space-8);
-}
-
-/* القرار 75 (ج.2 — اقتراح المرجع #2): سطر «طلبات اليوم والغد» الفارغ
-   الواحد — سطر هادئ بلون النص الثانوي، لا EmptyState كبير. */
+/* القرار 75 (ج.2 — اقتراح المرجع #2): السطر الفارغ الهادئ بلون النص
+   الثانوي، لا EmptyState كبير. */
 .sim-quiet-line {
   color: var(--mds-color-text-secondary);
   padding: var(--mds-space-4) var(--mds-layout-row-padding-inline);
