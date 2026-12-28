@@ -1,0 +1,257 @@
+{
+ "results": [
+  {
+   "engine": "chromium",
+   "check": "lab/bar-anatomy/360/100%",
+   "ok": true,
+   "detail": "group=الشهر, steps=2"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-order/360/100%",
+   "ok": true,
+   "detail": "first=الشهر التالي, last=الشهر السابق"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-no-flip/360/100%",
+   "ok": true,
+   "detail": "flip=False,False"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-step-48/360/100%",
+   "ok": true,
+   "detail": "stepW=48, barH=48, grid=48px 230px 48px"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-middle-live/360/100%",
+   "ok": true,
+   "detail": "now=11/2026اليوم 27, aria=11/2026، ارجع لليوم"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-fonts/360/100%",
+   "ok": true,
+   "detail": "month=16px, hint=12px"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-current-not-away/360/100%",
+   "ok": true,
+   "detail": "cur=False, awayRow=True"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-away-hint/360/100%",
+   "ok": true,
+   "detail": "hint=ارجع لليوم, w=600"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-static-middle/360/100%",
+   "ok": true,
+   "detail": "tag=SPAN, hint=None"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/bar-fold-words/360/100%",
+   "ok": true,
+   "detail": "الأسبوع التالي / الأسبوع السابق"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/strip-flush/360/100%",
+   "ok": true,
+   "detail": "flush=True, sameLine=True"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/strip-step/360/100%",
+   "ok": true,
+   "detail": "stepW=48 at 360/100%"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/strip-flush/320/100%",
+   "ok": true,
+   "detail": "flush=True, sameLine=True"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/strip-step/320/100%",
+   "ok": true,
+   "detail": "stepW=48 at 320/100%"
+  },
+  {
+   "engine": "chromium",
+   "check": "lab/strip-wrap-200/360/200%",
+   "ok": true,
+   "detail": "barY=40720, tileY=40737"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-anatomy/360/100%",
+   "ok": true,
+   "detail": "group=الشهر, steps=2"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-order/360/100%",
+   "ok": true,
+   "detail": "first=الشهر التالي, last=الشهر السابق"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-no-flip/360/100%",
+   "ok": true,
+   "detail": "flip=False,False"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-step-48/360/100%",
+   "ok": true,
+   "detail": "stepW=48, barH=48, grid=48px 230px 48px"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-middle-live/360/100%",
+   "ok": true,
+   "detail": "now=11/2026اليوم 27, aria=11/2026، ارجع لليوم"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-fonts/360/100%",
+   "ok": true,
+   "detail": "month=16px, hint=12px"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-current-not-away/360/100%",
+   "ok": true,
+   "detail": "cur=False, awayRow=True"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-away-hint/360/100%",
+   "ok": true,
+   "detail": "hint=ارجع لليوم, w=600"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-static-middle/360/100%",
+   "ok": true,
+   "detail": "tag=SPAN, hint=None"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/bar-fold-words/360/100%",
+   "ok": true,
+   "detail": "الأسبوع التالي / الأسبوع السابق"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/strip-flush/360/100%",
+   "ok": true,
+   "detail": "flush=True, sameLine=True"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/strip-step/360/100%",
+   "ok": true,
+   "detail": "stepW=48 at 360/100%"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/strip-flush/320/100%",
+   "ok": true,
+   "detail": "flush=True, sameLine=True"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/strip-step/320/100%",
+   "ok": true,
+   "detail": "stepW=48 at 320/100%"
+  },
+  {
+   "engine": "webkit",
+   "check": "lab/strip-wrap-200/360/200%",
+   "ok": true,
+   "detail": "barY=32133.5, tileY=32150.5"
+  },
+  {
+   "engine": "chromium",
+   "check": "sim/step-48/360",
+   "ok": true,
+   "detail": "steps=[48, 48], h=48, grid=48px 102px 48px"
+  },
+  {
+   "engine": "chromium",
+   "check": "sim/middle-static/360",
+   "ok": true,
+   "detail": "now=11/2026"
+  },
+  {
+   "engine": "chromium",
+   "check": "sim/three-tiles/360",
+   "ok": true,
+   "detail": "tiles=[48, 48, 48]"
+  },
+  {
+   "engine": "chromium",
+   "check": "sim/step-shrinks-320/320",
+   "ok": true,
+   "detail": "steps=[47, 47], h=48, grid=47px 64px 47px"
+  },
+  {
+   "engine": "chromium",
+   "check": "sim/middle-static/320",
+   "ok": true,
+   "detail": "now=11/2026"
+  },
+  {
+   "engine": "chromium",
+   "check": "sim/three-tiles/320",
+   "ok": true,
+   "detail": "tiles=[48, 48, 48]"
+  },
+  {
+   "engine": "webkit",
+   "check": "sim/step-48/360",
+   "ok": true,
+   "detail": "steps=[48, 48], h=48, grid=48px 102px 48px"
+  },
+  {
+   "engine": "webkit",
+   "check": "sim/middle-static/360",
+   "ok": true,
+   "detail": "now=11/2026"
+  },
+  {
+   "engine": "webkit",
+   "check": "sim/three-tiles/360",
+   "ok": true,
+   "detail": "tiles=[48, 48, 48]"
+  },
+  {
+   "engine": "webkit",
+   "check": "sim/step-shrinks-320/320",
+   "ok": true,
+   "detail": "steps=[47, 47], h=48, grid=47px 64px 47px"
+  },
+  {
+   "engine": "webkit",
+   "check": "sim/middle-static/320",
+   "ok": true,
+   "detail": "now=11/2026"
+  },
+  {
+   "engine": "webkit",
+   "check": "sim/three-tiles/320",
+   "ok": true,
+   "detail": "tiles=[48, 48, 48]"
+  }
+ ],
+ "failed": 0
+}

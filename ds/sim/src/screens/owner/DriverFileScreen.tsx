@@ -31,7 +31,7 @@ import {
   Section,
   Surface,
   BackIcon,
-  FavoriteIcon,
+  SaveIcon,
   AskButton,
   Sheet,
 } from '@micro/ds';
@@ -82,7 +82,7 @@ export function DriverFileScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="driverFile">
-      {/* K1.1 الفرعي + القرار 35: رجوع، والمربع، والقلب (O-04 في النهاية
+      {/* K1.1 الفرعي + القرار 35: رجوع، والمربع، وعلامة الحفظ (O-04 في النهاية
           ما عدا الزاوية)، و«اسأل»، وmore† في الزاوية من المكتبة — يفتح
           ورقة أفعال الملف الثانوية (مشاركة الملف بنمط D-13). */}
       <ContextBar
@@ -95,10 +95,10 @@ export function DriverFileScreen() {
         trailing={
           <>
             <IconButton
-              label={driver.favorite ? `أزل ${driver.name} من المفضلين` : `أضف ${driver.name} إلى المفضلين`}
+              label={driver.favorite ? `أزل ${driver.name} من المحفوظين` : `احفظ ${driver.name}`}
               onPress={() => dispatch({ type: 'driver/favorite', driverId: driver.id })}
             >
-              <FavoriteIcon size={24} weight={driver.favorite ? 'fill' : 'regular'} />
+              <SaveIcon size={24} weight={driver.favorite ? 'fill' : 'regular'} />
             </IconButton>
             <AskButton
               selected={state.ui.askUnread}

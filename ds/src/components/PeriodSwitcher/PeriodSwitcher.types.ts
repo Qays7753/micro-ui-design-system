@@ -65,6 +65,18 @@ export interface PeriodSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>
     from: string;
     onStep: (delta: 1 | -1) => void;
   };
+  /** MICRO-R7 (2/09-week-and-month §ب — قرار المالك «اليمين هو التالي»):
+   *  وسط شريط الحجم الواحد (mds-period-bar) يرجع لليوم: حين يُمرَّر يصير
+   *  الوسط زراً يضغطه (في «الطلبات»: backToToday الموجودة). بدله يبقى
+   *  الوسط تسمية ساكنة (شهر DatePicker بلا رجوع) — لا زر ميت. زر
+   *  «الحالية» القديم خرج من وضع الحجم الواحد: الوسط هو الرجوع. */
+  onToday?: () => void;
+  /** MICRO-R7 (2/09-week-and-month §ب): سطر التلميح تحت الشهر في وسط
+   *  الشريط — «اليوم 27» في الشهر الحالي و«ارجع لليوم» في غيره (كلمة
+   *  المضيف). حين يُهمل مع onToday موجود يُحسب الافتراض من قيمة
+   *  الفترة واليوم: «اليوم {يوم}» داخل الفترة الحالية و«ارجع لليوم»
+   *  خارجها. بلا onToday لا تلميح إطلاقاً. */
+  todayHint?: string;
   /** ج6 (MAIN-SCREENS-1.1 §4.1/§7.1): ONE tile at the row's END — the
    *  orders strip's view toggle (the IconButton variant="secondary" the
    *  app composes: ListBullets «اعرض كقائمة» in the calendar,
