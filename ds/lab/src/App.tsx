@@ -980,6 +980,9 @@ const NOTIF_DEMO_IDS = {
   // (here, the lab) removes the sheet — remounted fresh at once so the
   // sample stays for review and the press scan (23.2) keeps hitting it.
   const [sheetSampleKey, setSheetSampleKey] = useState(0);
+  /* MICRO-R7 12 (S01): the choice sheet's own picked fund — the press moves
+     the ✓ and the aria-current both ways. */
+  const [choiceFund, setChoiceFund] = useState(0);
   // The wrapped-bar sheet specimen (DIAGNOSIS-PHONE #1's evidence): the
   // sim's composition — content AND bar inside one wrapper. Remounts on
   // its own dismiss like the default specimen above it.
@@ -3079,6 +3082,45 @@ const NOTIF_DEMO_IDS = {
                     onPress={() => setObjectOpen(true)}
                   />
                 </Surface>
+              </Sheet>
+            </div>
+          </div>
+          {/* MICRO-R7 12-sheet-or-page §2 (S01): variant="choice" — the
+              white short sheet whose rows sit DIRECTLY on it (no inner
+              card), the chosen row carries the ✓ at its end and the
+              unselected one reserves its place, the height is the
+              content's capped at 62% (a long list scrolls inside). A real
+              pick: the press moves the ✓ and the state both ways. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">لوح قصير: اختيار — variant="choice" (MICRO-R7 S01)</span>
+            <div className="lab-sheet-stage" data-ds-check="sheet-choice">
+              <Sheet variant="choice" label="من أي صندوق؟" onDismiss={() => setSheetSampleKey(k => k + 1)}>
+                <ObjectRow
+                  label="الكاش"
+                  caption="صندوق"
+                  value="892.750"
+                  leading={<FundCashIcon size={20} />}
+                  selected={choiceFund === 0}
+                  trailing={
+                    <span className="mds-sheet-check" hidden={choiceFund !== 0} aria-hidden="true">
+                      <SelectedIcon size={20} />
+                    </span>
+                  }
+                  onPress={() => setChoiceFund(0)}
+                />
+                <ObjectRow
+                  label="الحساب"
+                  caption="صندوق"
+                  value="1,379.000"
+                  leading={<FundWalletIcon size={20} />}
+                  selected={choiceFund === 1}
+                  trailing={
+                    <span className="mds-sheet-check" hidden={choiceFund !== 1} aria-hidden="true">
+                      <SelectedIcon size={20} />
+                    </span>
+                  }
+                  onPress={() => setChoiceFund(1)}
+                />
               </Sheet>
             </div>
           </div>

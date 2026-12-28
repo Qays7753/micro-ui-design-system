@@ -225,7 +225,10 @@ describe('PriceTierBuilder (BATCH2-SPECS §1.14)', () => {
     fireEvent.pointerDown(trash);
     fireEvent.pointerUp(trash);
     // The ConfirmSheet (BRIEF 12.x: no destructive press without it).
-    expect(container.querySelector('.mds-confirm-sheet-title')?.textContent)
+    // MICRO-R7 12 §2: the confirm's question rides the sheet's header title —
+    // read through the alertdialog's own accessible name (the edit sheet's
+    // title shares .mds-sheet-title, so the dialog is the honest target).
+    expect(container.querySelector('[role="alertdialog"]')?.getAttribute('aria-label'))
       .toBe(ar['tier.confirmTitle'].text);
     const confirm = container.querySelector('.mds-confirm-sheet-confirm') as HTMLElement;
     fireEvent.pointerDown(confirm);

@@ -125,13 +125,11 @@
   flex: 0 0 auto;
 }
 
-/* §3.5: the full sheet's body — the same scroll containment and the
-   direct-child ActionBar reservation (the ت6/ت7 contract). The body
-   itself keeps the sheet padding; the ActionBar rides the panel's
-   bottom edge. */
-.mds-sheet--size-full .mds-sheet-body {
-  padding-block-start: var(--mds-layout-sheet-padding);
-}
+/* §3.5: the full sheet's ActionBar reservation — the ت6/ت7 contract. The
+   body's own anatomy (gap + padding) moved to the MICRO-R7 rule below
+   (12-sheet-or-page): its padding shorthand replaces the old
+   padding-block-start here, so the two rules merged into one and the
+   no-duplicate-selectors gate stays green with the same computed values. */
 
 /* ── Entry (ح05) — the opening motion LIVES HERE, in the package (the
    host-check proof: the sheet the owner sees in the simulation is the
