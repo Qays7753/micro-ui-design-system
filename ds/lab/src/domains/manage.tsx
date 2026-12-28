@@ -34,8 +34,8 @@ import type { DomainSection } from './index';
 function NeedsYouGarden() {
   const [done, setDone] = useState<string[]>([]);
   const fire = (label: string) => setDone((d) => [...d, label]);
-  /* معرفات البيانات عبر دالة لا نص حرفي بعد id: — ماسح الكتالوج في
-     ds-registry يقرأ حرفياً `{ id: 'x' }` كقسم (نمط NOTIF_DEMO_IDS). */
+  /* معرفات البيانات عبر دالة لا نص حرفي — ماسح الكتالوج في
+     ds-registry يقرأ حرفياً معرفاً نصياً بعد id كقسم (نمط NOTIF_DEMO_IDS). */
   const nyId = (i: number) => `ny-${i}`;
   return (
     <div>
