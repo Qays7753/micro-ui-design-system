@@ -26,6 +26,16 @@ export interface ChartBalanceStep {
     onPress: () => void;
     disabled?: boolean;
 }
+/** MICRO-R7 (2/09-week-and-month §أ): رجوع الأسبوع الحي — حين تُمرَّر
+ *  يصير وسط الرأس كله زراً (العنوان والتاريخ) وتظهر كلمة الرجوع بعد
+ *  التاريخ. مرّرها فقط حين back > 0. */
+export interface ChartBalanceReturn {
+    /** الكلمة الظاهرة بعد التاريخ: «ارجع». */
+    label: string;
+    /** ما يسمعه القارئ مع العنوان: «ارجع لهذا الأسبوع». */
+    srLabel: string;
+    onPress: () => void;
+}
 export interface ChartBalanceProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'children'>, ChartReaderWords {
     /** عنوان البطاقة: «هذا الأسبوع». */
     title: string;
@@ -45,6 +55,8 @@ export interface ChartBalanceProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
     hidden?: boolean;
     previous?: ChartBalanceStep;
     next?: ChartBalanceStep;
+    /** MICRO-R7 (2/09 §أ): الوسط يرجع — انظر ChartBalanceReturn. */
+    onReturn?: ChartBalanceReturn;
     /** React 19: المرجع خاصية، على الجذر. */
     ref?: Ref<HTMLElement>;
 }
