@@ -414,6 +414,9 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [searchApplied, setSearchApplied] = useState(false);
+  /* قانون المختبر (لا onChange فارغ): رقائق صفحة البحث وأزرار
+     تنقّلها حالتان حيتان — الرقائق تُقلب، والتنقل يطلق توستاً. */
+  const [pageSearchChips, setPageSearchChips] = useState<string[]>(['all']);
 /* معرفات بيانات عرض الإشعارات — ليست معرفات أقسام المختبر: بوابة
    ds-registry تقرأ من هذا الملف معرفات الأقسام حرفياً (id: '..')، فلا
    يجوز أن تحمل بيانات العرض (مجموعات الصفحة وصفوفها وأزرارها) معرفات
@@ -5809,11 +5812,11 @@ const NOTIF_DEMO_IDS = {
                 }
                 navigation={(
                   <nav className="lab-search-nav" aria-label={t('lab.variant.navigate')}>
-                    <button type="button">{t('nav.market')}</button>
-                    <button type="button">{t('nav.finance')}</button>
-                    <button type="button">{t('nav.orders')}</button>
-                    <button type="button">{t('nav.delivery')}</button>
-                    <button type="button">{t('nav.todayLong')}</button>
+                    <button type="button" onClick={() => setToastText(t('nav.market'))}>{t('nav.market')}</button>
+                    <button type="button" onClick={() => setToastText(t('nav.finance'))}>{t('nav.finance')}</button>
+                    <button type="button" onClick={() => setToastText(t('nav.orders'))}>{t('nav.orders')}</button>
+                    <button type="button" onClick={() => setToastText(t('nav.delivery'))}>{t('nav.delivery')}</button>
+                    <button type="button" onClick={() => setToastText(t('nav.todayLong'))}>{t('nav.todayLong')}</button>
                   </nav>
                 )}
                 onOpen={() => setSearchOpen(true)}
@@ -5829,8 +5832,8 @@ const NOTIF_DEMO_IDS = {
                       { value: 'dresses', label: 'فساتين' },
                       { value: 'flour', label: 'طحين' },
                     ]}
-                    value={['all']}
-                    onChange={() => {}}
+                    value={pageSearchChips}
+                    onChange={setPageSearchChips}
                   />
                   <Surface>
                     {['فستان سهرة سلمى الحوراني', 'دقيق قمح فاخر 50 كغ', 'خيمة أعراس شمال عمّان'].map((listing) => (
