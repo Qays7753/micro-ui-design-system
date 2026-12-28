@@ -849,6 +849,7 @@ export const arBase = {
   'l.reversal_of': { kind: 'title', text: 'تلغي حركة {date}' },
   'l.unit_cost_unknown': { kind: 'badge', text: 'غير معروفة' },
   'l.unknown_balance': { kind: 'help', text: 'غير معروف. راجع فلوسك' },
+  'l.unknown_balance_short': { kind: 'help', text: 'غير معروف' },
   'materials_packaging': { kind: 'badge', text: 'مواد وتغليف' },
   'op.cancel_sale': { kind: 'badge', text: 'إلغاء طلب' },
   'op.collect': { kind: 'badge', text: 'تحصيل' },

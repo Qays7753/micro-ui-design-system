@@ -151,13 +151,17 @@ export function Money({
     );
   }
 
+  // القرار 88 (M05): the tile band's own word — «غير معروف» alone; the
+  // MANAGE sentence (ن-خ15) stays with the rows and labels.
+  const unknownKey = unknown === 'short' ? 'l.unknown_balance_short' : 'l.unknown_balance';
+
   // ح17 (A10): the visual layers — idle is one plain layer; a swap paints
   // the old value (absolute, aria-hidden through the container) under the
   // flash and slides the new one in. The old layer renders the SAME visual
   // markup with the previous value (formatMoney owns the shape).
   const renderVisual = (v: MoneyInput): ReactNode => {
     const r = v === value ? result : formatMoney(v, { direction: dirForFormat, debt, hidden, whole, texts: getMoneyTexts() });
-    return renderMoneyVisual(r, { hidden, unknown, unitShown: unit !== 'none' });
+    return renderMoneyVisual(r, { hidden, unknown, unknownKey, unitShown: unit !== 'none' });
   };
 
   return (
@@ -181,7 +185,7 @@ export function Money({
         </span>
         {swap.n !== null ? <span className="mds-value-swap-flash" key={`f${swap.n}`} /> : null}
       </span>
-      <span className="mds-visually-hidden">{hidden || !unknown ? srAria : t('l.unknown_balance')}</span>
+      <span className="mds-visually-hidden">{hidden || !unknown ? srAria : t(unknownKey)}</span>
     </span>
   );
 }
@@ -193,15 +197,16 @@ export function Money({
  * البند 191: unitShown=false drops the «د» span in every state (the
  * day-header form — the reader keeps the full words).
  */
-function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean; unitShown?: boolean }): ReactNode {
+function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean | 'short'; unknownKey?: string; unitShown?: boolean }): ReactNode {
   const unitShown = o.unitShown !== false;
   return (
     <>
       {r.debtWord ? <span className="mds-money-debt">{r.debtWord}</span> : null}
       {/* §3.1 ن-خ15: unknown beats the missing «—» (priority 2 > 3),
-          hidden still beats everything (priority 1). */}
+          hidden still beats everything (priority 1). The tile band's own
+          'short' word rides the same slot (القرار 88 M05). */}
       {!o.hidden && o.unknown ? (
-        <span className="mds-money-unknown-text">{t('l.unknown_balance')}</span>
+        <span className="mds-money-unknown-text">{t(o.unknownKey ?? 'l.unknown_balance')}</span>
       ) : r.missing ? (
         <span className="mds-money-missing">{getMoneyTexts().missingGlyph}</span>
       ) : (
