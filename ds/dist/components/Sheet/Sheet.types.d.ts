@@ -31,11 +31,14 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
     /** `form` (ADDENDUM 1.7 ت7): the creation/edit sheet — surface
      *  background, fields sit DIRECTLY on it (no inner Surface), always 92%
      *  tall (ت6). `detail` (default): canvas background with white surfaces,
-     *  content height between 50% and 92%. `full` (batch-2 §1.23): ت6's
+     *  content height between 50% and 92%. `choice` (MICRO-R7 12-sheet-or-page
+     *  §2): the SHORT sheet — white surface, the choice rows sit DIRECTLY on
+     *  it (no inner card), height = its content capped at 62% (long lists
+     *  scroll inside). `full` (batch-2 §1.23): ت6's
      *  always-92% list beyond creation — the DETAIL anatomy (canvas with
      *  white surfaces) at a FIXED 92% height; NotificationCenter rides it
      *  (AskPanel rides `form`). Purely additive: the default is untouched. */
-    variant?: 'form' | 'detail' | 'full';
+    variant?: 'form' | 'detail' | 'choice' | 'full';
     /** MANAGE §3.5 (ن-خ20, PLAN-MANAGE MA3.5): the fullscreen form sheet —
      *  `auto` (default) is the current behavior exactly; `full` makes the
      *  sheet own the whole window: 100% height with `env(safe-area-inset-top)`
