@@ -12,9 +12,11 @@
 import { useState } from 'react';
 import {
   AmountVisibilityProvider, AskButton, Button, ContextBar, DebtCard,
-  DebtSummary, FundCard, HeroSurface, Money, MovementRow, NotificationsButton, PageHeader,
+  DebtSummary, FundCard, HeroSurface, Money, MoneyQuad, MovementRow, NotificationsButton, PageHeader,
   PaymentProgress, ProjectSwitcher, Section, Surface, TabBar, TabBarTab, TransferRow,
-  ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
+  ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon,
+  ArrowDownLeftIcon, ArrowUpRightIcon, FundBankIcon, FundCashIcon } from '@micro/ds';
+import type { MoneyQuadCell } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const CASH = ar['fund.cashDrawer'].text;
@@ -341,7 +343,81 @@ function FinanceCompose() {
   );
 }
 
+
+/* ── MoneyQuad (MICRO-R7 2/08-your-money): «فلوسك» — أربع قطع حول مربع
+   النتيجة. عينات الحالات Q01–Q18 من المرجع ببياناته نفسها، وكل ضغطة
+   حية تُسجَّل في سطر الحديقة (قانون المختبر: لا زر ميت). الإخفاء تحت
+   مزوّد حقيقي (Q06). ── */
+function MoneyQuadGarden() {
+  const [done, setDone] = useState<string[]>([]);
+  const fire = (label: string) => setDone((d) => [...d, label]);
+  const quadOf = (
+    label: string,
+    cells: [MoneyQuadCell, MoneyQuadCell, MoneyQuadCell, MoneyQuadCell],
+    center: { label: string; value: string | number | null; below?: boolean },
+    opts: { loading?: boolean } = {},
+  ) => (
+    <div className="lab-row lab-row--full" data-ds-check="money-quad">
+      <span className="lab-label">{label}</span>
+      <MoneyQuad
+        loading={opts.loading}
+        items={cells}
+        center={{ label: center.label, value: center.value, onPress: () => fire(`وسط: ${center.label}`) }}
+        below={center.below}
+      />
+    </div>
+  );
+  const cash: MoneyQuadCell = { label: 'الكاش', icon: <FundCashIcon size={20} />, value: '892.750', tone: 'plain', onPress: () => fire('الكاش') };
+  const account: MoneyQuadCell = { label: 'الحساب', icon: <FundBankIcon size={20} />, value: '1,379.000', tone: 'plain', onPress: () => fire('الحساب') };
+  const forYou: MoneyQuadCell = { label: 'لك', icon: <ArrowDownLeftIcon size={20} />, value: '257.500', tone: 'in', onPress: () => fire('لك') };
+  const against: MoneyQuadCell = { label: 'عليك', icon: <ArrowUpRightIcon size={20} />, value: '1,472.000', tone: 'out', onPress: () => fire('عليك') };
+  return (
+    <div>
+      {quadOf('يبقى لك — الأربع معروفة (Q01)', [cash, account, forYou, against], { label: 'يبقى لك', value: '1,057.250' })}
+      {quadOf('ينقصك — تحت الصفر (Q02)', [cash, account, forYou, against], { label: 'ينقصك', value: '414.500', below: true })}
+      {quadOf('سبع خانات — المربع يبقى مربعاً (Q03)', [
+        { ...cash, value: '1,892.750' },
+        { ...account, value: '1,379.000' },
+        { ...forYou, value: '257.500' },
+        { ...against, value: '1,472.000' },
+      ], { label: 'يبقى لك', value: '1,057.250' })}
+      {quadOf('الحساب غير معروف — «—» لا صفر (Q07)', [
+        cash,
+        { ...account, value: null },
+        forYou,
+        against,
+      ], { label: 'يبقى لك', value: null })}
+      {quadOf('مشروع جديد — كلها صفر (Q09)', [
+        { ...cash, value: '0.000' },
+        { ...account, value: '0.000' },
+        { ...forYou, value: '0.000' },
+        { ...against, value: '0.000' },
+      ], { label: 'يبقى لك', value: '0.000' })}
+      {quadOf('الحساب لم يُضف — الخانة المتقطعة (Q10)', [
+        cash,
+        { label: 'أضف الحساب', icon: <FundBankIcon size={20} />, value: null, tone: 'add' as const, onPress: () => fire('أضف الحساب') },
+        { ...forYou, value: '0.000' },
+        { ...against, value: '0.000' },
+      ], { label: 'يبقى لك', value: '892.750' })}
+      {/* Q06: الإخفاء من Money نفسه — عينة تحت مزوّد حقيقي فتُرى «••••». */}
+      <AmountVisibilityProvider hidden>
+        {quadOf('المبالغ مخفية — «••••» في القطع (Q06)', [cash, account, forYou, against], { label: 'يبقى أو ينقص', value: null })}
+      </AmountVisibilityProvider>
+      {quadOf('تحميل — الأماكن بلا ألوان معنى (Q11)', [
+        { ...cash, value: null },
+        { ...account, value: null },
+        { ...forYou, value: null },
+        { ...against, value: null },
+      ], { label: 'يبقى لك', value: null }, { loading: true })}
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">المضغوط: {done.length ? done.join(' ، ') : '—'}</span>
+      </div>
+    </div>
+  );
+}
+
 export const financeSections: DomainSection[] = [
+  { id: 'money-quad', name: 'فلوسك (MICRO-R7)', content: <MoneyQuadGarden /> },
   { id: 'movement-row', name: t('lab.h.movementRow'), content: <MovementRowGarden /> },
   { id: 'transfer-row', name: t('lab.h.transferRow'), content: <TransferRowGarden /> },
   { id: 'fund-card', name: t('lab.h.fundCard'), content: <FundCardGarden /> },

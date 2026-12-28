@@ -1,0 +1,183 @@
+/* MoneyQuad.css — MICRO-R7، النقطة 8. كل قيمة رمز من tokens.json. */
+
+.mds-money-quad {
+  container-type: inline-size;
+}
+
+.mds-money-quad-grid {
+  /* نصف المربع الذي يدخل في القطعة، مع الفراغ الذي حوله. */
+  --mds-money-quad-inset: calc(var(--mds-size-money-quad-center) / 2 + var(--mds-size-money-quad-cell-gap) / 2);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-size-money-quad-cell-gap);
+}
+
+.mds-money-quad-cell {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-2);
+  min-inline-size: 0;
+  block-size: var(--mds-size-money-quad-cell);
+  border: none;
+  border-radius: var(--mds-radius-money-quad-inner);
+  font: inherit;
+  color: var(--mds-color-surface);
+}
+
+/* الكلام في المساحة التي بجانب المربع. الفردي يميناً والزوجي يساراً. */
+.mds-money-quad-cell:nth-child(odd) {
+  padding-inline: var(--mds-space-4) calc(var(--mds-money-quad-inset) + var(--mds-space-4));
+}
+
+.mds-money-quad-cell:nth-child(even) {
+  padding-inline: calc(var(--mds-money-quad-inset) + var(--mds-space-4)) var(--mds-space-4);
+}
+
+.mds-money-quad-cell:nth-child(1) { border-start-start-radius: var(--mds-radius-money-tile); }
+.mds-money-quad-cell:nth-child(2) { border-start-end-radius: var(--mds-radius-money-tile); }
+.mds-money-quad-cell:nth-child(3) { border-end-start-radius: var(--mds-radius-money-tile); }
+.mds-money-quad-cell:nth-child(4) { border-end-end-radius: var(--mds-radius-money-tile); }
+
+.mds-money-quad-cell--plain {
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-money-quad-cell--in { background-color: var(--mds-role-money-in); }
+.mds-money-quad-cell--out { background-color: var(--mds-role-money-out); }
+
+.mds-money-quad-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-amount-unit-gap);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+}
+
+.mds-money-quad-cell .mds-money,
+.mds-money-quad-center .mds-money {
+  font-family: var(--mds-font-display);
+  font-weight: var(--mds-type-button-weight);
+  line-height: 1.25;
+}
+
+/* لون الرقم من قطعته. الاستثناء: صندوق تحت الصفر يبقى أحمر على الأبيض. */
+.mds-money-quad-cell .mds-money:not(.mds-money--below),
+.mds-money-quad-center .mds-money.mds-money {
+  color: inherit;
+}
+
+.mds-money-quad .mds-money .mds-money-fraction { font-size: var(--mds-size-money-quad-fils); }
+.mds-money-quad .mds-money .mds-money-unit { color: inherit; font-size: var(--mds-size-money-quad-fils); }
+.mds-money-quad .mds-money-visual { gap: var(--mds-space-2); }
+
+.mds-money-quad-grid--step-1 .mds-money-quad-cell .mds-money { font-size: var(--mds-size-money-quad-number); }
+.mds-money-quad-grid--step-2 .mds-money-quad-cell .mds-money { font-size: var(--mds-size-money-quad-number-6); }
+.mds-money-quad-grid--step-3 .mds-money-quad-cell .mds-money { font-size: var(--mds-size-money-quad-number-9); }
+
+/* ── الوسط: مربع دائماً. الكلمة، ثم الدينار، ثم الفلس تحته ── */
+.mds-money-quad-center {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-money-quad-center);
+  block-size: var(--mds-size-money-quad-center);
+  padding: 0;
+  border: none;
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-brand-anchor);
+  box-shadow: 0 0 0 var(--mds-size-money-quad-cell-gap) var(--mds-color-canvas);
+  color: var(--mds-color-on-anchor);
+  font: inherit;
+  transform: translate(50%, -50%);
+}
+
+[dir='ltr'] .mds-money-quad-center {
+  transform: translate(-50%, -50%);
+}
+
+.mds-money-quad-word {
+  color: var(--mds-color-on-anchor-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+/* «ينقصك»: الكلمة تتغير ولونها معها. الرقم يبقى أبيض. */
+.mds-money-quad-center--below .mds-money-quad-word { color: var(--mds-color-status-waiting-bg); }
+
+.mds-money-quad-center .mds-money-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mds-money-quad-center .mds-money-unit { display: none; }
+
+.mds-money-quad-center--step-1 .mds-money { font-size: var(--mds-size-money-quad-center-number); }
+.mds-money-quad-center--step-2 .mds-money { font-size: var(--mds-size-money-quad-center-number-6); }
+.mds-money-quad-center--step-3 .mds-money { font-size: var(--mds-size-money-quad-center-number-9); }
+
+/* ── الضغط ── */
+.mds-money-quad-cell--plain:active { background-color: var(--mds-color-surface-pressed); }
+
+.mds-money-quad-cell--in:active,
+.mds-money-quad-cell--out:active { filter: brightness(.9); }
+
+.mds-money-quad-center:active { background-color: var(--mds-color-brand-anchor-pressed); }
+
+.mds-money-quad button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* ── خط كبير: القطع تحت بعضها، والنتيجة آخرها. لا شيء يُقص ── */
+@container (inline-size < 17rem) {
+  .mds-money-quad-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .mds-money-quad-grid .mds-money-quad-cell,
+  .mds-money-quad-grid .mds-money-quad-center {
+    position: static;
+    inline-size: 100%;
+    block-size: auto;
+    padding: var(--mds-space-12) var(--mds-space-16);
+    border-radius: var(--mds-radius-lg);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .mds-money-quad-grid .mds-money-quad-cell .mds-money,
+  .mds-money-quad-grid .mds-money-quad-center .mds-money { font-size: var(--mds-type-title-card-size); }
+
+  .mds-money-quad-center .mds-money-value { flex-direction: row; align-items: baseline; }
+  .mds-money-quad-center .mds-money-unit { display: inline; }
+}
+/*
+ * 08 — حالتان حول MoneyQuad. تُضافان إلى آخر MoneyQuad.css.
+ */
+
+/* الحساب لم يُضف بعد: مكانه إطار متقطع، كما في صفحة «الصناديق» (F02). */
+.mds-money-quad-cell--add {
+  border: var(--mds-border-hairline) dashed var(--mds-color-brand-data);
+  background-color: transparent;
+  color: var(--mds-color-brand-text);
+}
+
+/* التحميل: الأماكن نفسها، والأسطر بلون الهيكل. بلا أخضر ولا بترولي قبل وصول الأرقام. */
+.mds-money-quad--loading .mds-money-quad-cell {
+  gap: var(--mds-space-12);
+}
+
+.mds-money-quad--loading .mds-money-quad-center {
+  background-color: var(--mds-color-track);
+}
