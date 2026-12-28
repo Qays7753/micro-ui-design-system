@@ -276,6 +276,10 @@ export declare const arBase: {
         readonly kind: "sentence";
         readonly text: "وافقت. تأكد الحجز.";
     };
+    readonly 'notify.pageOpened': {
+        readonly kind: "sentence";
+        readonly text: "فتحت الإشعار.";
+    };
     readonly 'notify.pageAllFine': {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
@@ -2061,7 +2065,7 @@ export declare const arBase: {
         readonly text: "فيها متأخر";
     };
     readonly 'lab.h.tileAction': {
-        readonly kind: "title";
+        readonly kind: "help";
         readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
     };
     readonly 'lab.moneyTilesGrid': {
@@ -2723,6 +2727,10 @@ export declare const arBase: {
     readonly 'l.unknown_balance': {
         readonly kind: "help";
         readonly text: "غير معروف. راجع فلوسك";
+    };
+    readonly 'l.unknown_balance_short': {
+        readonly kind: "help";
+        readonly text: "غير معروف";
     };
     readonly materials_packaging: {
         readonly kind: "badge";
@@ -7652,6 +7660,10 @@ export declare const ar: {
         readonly kind: "sentence";
         readonly text: "وافقت. تأكد الحجز.";
     };
+    'notify.pageOpened': {
+        readonly kind: "sentence";
+        readonly text: "فتحت الإشعار.";
+    };
     'notify.pageAllFine': {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
@@ -9425,7 +9437,7 @@ export declare const ar: {
         readonly text: "فيها متأخر";
     };
     'lab.h.tileAction': {
-        readonly kind: "title";
+        readonly kind: "help";
         readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
     };
     'lab.moneyTilesGrid': {
@@ -10087,6 +10099,10 @@ export declare const ar: {
     'l.unknown_balance': {
         readonly kind: "help";
         readonly text: "غير معروف. راجع فلوسك";
+    };
+    'l.unknown_balance_short': {
+        readonly kind: "help";
+        readonly text: "غير معروف";
     };
     materials_packaging: {
         readonly kind: "badge";
