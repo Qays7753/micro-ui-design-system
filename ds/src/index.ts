@@ -114,6 +114,9 @@ export * from './components/ReviewCard';
 /* MICRO-R7 (الأساس، 06-rows §2): الاسم الذي يبقى على سطر واحد ويمشي إن
  * طال — طابور واحد لكل الشاشة، في lib/slide-name. */
 export * from './components/SlideName';
+/* MICRO-R7 (النقطة 5، 05-needs-you): بطاقة «يحتاجك» — الأهم أولاً كبيراً
+ * ومعه زر الفعل نفسه، ثم صفّان من ترتيب الصفوف (06). */
+export * from './components/NeedsYou';
 /* A10 (Decision 43, F5.6.1) — the motion addendum's app-facing tools: the
  * §2.2 «(الاثنان)» contract gives the app the presence state machine (the
  * entering/leaving hold with the undo paint) to compose with the presence
