@@ -1,20 +1,30 @@
 /**
- * OrderRow — the manage order row (MANAGE-SPECS 2.6, C-09).
+ * OrderRow — the manage order row (MANAGE-SPECS 2.6, MICRO-R7 06-rows).
  *
- * - The row at row-with-mark WITHOUT an EntityMark (ق2: the names are
- *   free text): the first line the name body-strong (one line,
- *   ellipsized) then 8 then the StatusBadge (never clipped — the name
- *   yields first); the second line the caption parts « · »-separated
- *   with Money in the text's own color; the END carries the optional
- *   secondary action (max 120, one line).
+ * - 06-rows §1 (القرار المعتمد): the row rides the SHARED shape — the
+ *   same mds-object-row classes ObjectRow owns (its CSS is the shape's
+ *   single owner): the name on ONE line always (SlideName — what fits
+ *   stays, what is longer walks), one detail line under it, and the END
+ *   column: the TIME in the value line («10:00 ص») with the status as a
+ *   COLORED WORD under it («متأخر»، «لم يُدفع») — never truncated, never
+ *   moved; when they cannot share the line the end column drops under
+ *   the name (flex-wrap, R13) and nothing is cut. The caption parts are
+ *   «،»-separated («سلمى الحوراني، طلب 1210»); the quantity rides the
+ *   caption FIRST («150 حبة، رنا العبادي») — labelEnd is gone.
+ * - The normal status («قادم») is not written — the app omits it.
  * - ق1: pressing the ACTION never fires the row's onPress.
- * - ح38: the swipe (tracker only — the app passes swipeAction) drags
- *   the content 1:1 toward the START revealing the 96-wide track
- *   button at the row's END; releasing ≥ 48 (or the velocity) opens
- *   it, otherwise it closes. One row open at a time per page.
- * - Screen reader: the row reads «<الاسم>، <الحالة>، <السطر
- *   الثاني>»; the action reads «<تسميته>، <الاسم>»; the swipe is not
- *   reachable (the long-press alternative is the app's).
+ * - ح38: the swipe (tracker only — the app passes swipeAction) drags the
+ *   content 1:1 toward the START revealing the 96-wide track button at
+ *   the row's END; releasing ≥ 48 (or the velocity) opens it, otherwise
+ *   it closes. One row open at a time per page.
+ * - Screen reader: the row reads «<الاسم>، <الحالة>، <المسار>، <السطر
+ *   الثاني>، <الوقت>»; the action reads «<تسميته>، <الاسم>»; the swipe
+ *   is not reachable (the long-press alternative is the app's). The name
+ *   rides the reader WHOLE — the walking is shape, never text (06 §4).
+ * - statusInline (MARKET R2 §5, «إعلاناتي» المجمّعة): the WHOLE pre-06
+ *   look stays until batch 3 (06-rows §4) — the badge INLINE at the
+ *   price line's start, the 56 thumbnail, the clamped reason, the
+ *   action line INSIDE the text column, the root's old geometry.
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
@@ -23,9 +33,10 @@ import { usePress } from '../../lib/use-press';
 import { MoreIcon } from '../../icons';
 import { Money } from '../Money/index';
 import { RouteLine } from '../RouteLine/index';
+import { SlideName } from '../SlideName/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { Button } from '../Button/index';
-import type { OrderCaptionPart, OrderRowProps } from './OrderRow.types';
+import type { OrderCaptionPart, OrderRowProps, OrderRowStatus } from './OrderRow.types';
 import './OrderRow.css';
 
 /** The swipe's token constants (ح38): the 96 reveal and the 0.5 ratio. */
@@ -38,21 +49,30 @@ const SWIPE_OPEN_RATIO = 0.5;
  * coordination holds wherever rows render, including tests and gardens. */
 const rowClosers = new Set<() => void>();
 
+/** 06-rows §1 (VALUES §3): the status word's own color — waiting and
+ *  problem carry their fg token; the rest carry the caption-strong
+ *  weight alone (the --neutral class). */
+const STATUS_TONE_CLASS: Record<OrderRowStatus['tone'], string> = {
+  waiting: 'mds-object-row-time--waiting',
+  problem: 'mds-object-row-time--problem',
+  neutral: 'mds-object-row-time--neutral',
+  done: 'mds-object-row-time--neutral',
+  info: 'mds-object-row-time--neutral',
+};
+
 export function OrderRow({
   label,
-  labelEnd,
   caption,
+  value,
   route,
   attention = false,
   status,
-  statusAtEnd = false,
   statusInline = false,
   labelLines = 1,
   leading,
   meta,
   more,
   extraStatus,
-  trailing,
   action,
   swipeAction,
   onPress,
@@ -123,12 +143,12 @@ export function OrderRow({
 
   const sr = [
     attention ? t('order.attentionSr') : '',
-    /* البندان 215 و216: قارئ الشاشة يسمع العنوان كاملًا مرة
-       واحدة — النهاية تلحق بالاسم في النص المسموع نفسه. */
-    labelEnd !== undefined ? `${label} ${labelEnd}` : label,
+    /* 06 §4: القارئ يسمع الاسم كاملاً مرة واحدة — الحركة شكل لا نص. */
+    label,
     status?.label,
     route ? `${route.from} ${t('order.routeArrow')} ${route.to}` : '',
-    caption.map(partToString).filter(Boolean).join(' · '),
+    caption.map(partToString).filter(Boolean).join(t('manage.arrowSr')),
+    value ?? '',
   ]
     .filter(Boolean)
     .join(t('manage.arrowSr'));
@@ -166,7 +186,7 @@ export function OrderRow({
       {more ? (
         /* MARKET 2.1.9: the «⋯» options at the action line's END —
             the row is its 48 zone as the sm button's own note
-            above (the same documented exemption). */
+            (the same documented exemption). */
         <Button
           variant="text"
           data-ds-exempt=""
@@ -181,6 +201,143 @@ export function OrderRow({
     </span>
   ) : null;
 
+  const onContentPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    onDown(e);
+    pressProps.onPointerDown(e);
+  };
+  const onContentPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    onMove(e);
+    pressProps.onPointerMove(e);
+  };
+  const onContentPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    onUp(e);
+    pressProps.onPointerUp(e);
+  };
+  const onContentPointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    onUp(e);
+    pressProps.onPointerCancel(e);
+  };
+
+  const swipePanel =
+    /* ف-خ2 #31: the swipe panel mounts only once a real drag arms the row
+       (dragging.current flips true) or the row is open — it was
+       permanently in the DOM behind every closed row, so its «✕»
+       (16,400) and caption-strong label (13,600) counted as resident
+       text pairs on every tracker list with zero swipes. */
+    swipeAction && (open || swipe > 0) ? (
+      <button
+        type="button"
+        className="mds-order-row-swipe"
+        style={{ inlineSize: `${SWIPE_W}px` }}
+        aria-label={t('manage.actionPair', { action: swipeAction.label, name: label })}
+        tabIndex={-1}
+        onClick={() => swipeAction.onPress()}
+      >
+        <span className="mds-order-row-swipe-icon" aria-hidden="true">✕</span>
+        <span className="mds-order-row-swipe-label mds-type-caption-strong">{swipeAction.label}</span>
+      </button>
+    ) : null;
+
+  const srText = (
+    /* R3 (check 21): the reader text carries the caption's times too —
+       the same shared isolation keeps its digits whole. */
+    <span className="mds-visually-hidden">{IsolatedText({ text: sr })}</span>
+  );
+
+  /* ── MARKET R2 §5 — «إعلاناتي» المجمّعة: the WHOLE pre-06 look rides
+     until batch 3 (06-rows §4) — its own root geometry (no
+     mds-object-row classes), its badge inline at the price line's
+     start, the 56 thumbnail, the clamped reason, the action line inside
+     the text column. Untouched by the 06 migration. ── */
+  if (statusInline) {
+    return (
+      <div
+        ref={ref}
+        id={id}
+        style={style}
+        className={[
+          'mds-order-row',
+          leading ? 'mds-order-row--cover' : '',
+          'mds-order-row--status-inline',
+          labelLines === 2 ? 'mds-order-row--label-2' : '',
+          isPressed ? 'mds-order-row--pressed' : '',
+          className,
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        data-ds-check="order-row"
+        data-ds-row=""
+        {...rest}
+      >
+        <div
+          className="mds-order-row-content"
+          style={{ transform: `translateX(${shift}px)` }}
+          onPointerDown={onContentPointerDown}
+          onPointerMove={onContentPointerMove}
+          onPointerUp={onContentPointerUp}
+          onPointerCancel={onContentPointerCancel}
+        >
+          {leading ? <span className="mds-order-row-leading">{leading}</span> : null}
+          <span className="mds-order-row-text">
+            <span className="mds-order-row-first">
+              {/* R2 §5: الشارة داخل سطر السعر لا بجوار الاسم — بلا
+                  شارة إطلاقاً في سطر العنوان في هذا الوضع. */}
+              <span className="mds-order-row-name mds-type-body-strong">{label}</span>
+            </span>
+            <span className="mds-order-row-caption mds-type-label">
+              {/* R2 §5: الشارة (والثانية) أول سطر السعر — «StatusBadge
+                  ثم «·» ثم السعر». */}
+              {status ? (
+                <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
+              ) : null}
+              {extraStatus ? (
+                <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
+              ) : null}
+              {caption.map((part, i) => (
+                <span
+                  key={i}
+                  className={[
+                    'mds-order-row-caption-part',
+                    /* جولة عيوب المالك 28/12 (بند 2): الجزء الأول (الاسم)
+                       هو الذي يُقص — «الرقم كامل دائماً». */
+                    i === 0 ? 'mds-order-row-caption-part--lead' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                >
+                  {/* C2.4 (#67): the separator and its part are ONE unit —
+                    a no-break space glues the dot to what follows it, so
+                    no rendered line starts with «· » (check 9). R2 §5:
+                    the badge(s) open the line so the first part carries
+                    the separator after them the same way. */}
+                  {i > 0 || status || extraStatus ? <span aria-hidden="true">{'\u00A0· '}</span> : null}
+                  {partToNode(part)}
+                </span>
+              ))}
+            </span>
+            {meta && meta.length > 0 ? (
+              <span className="mds-order-row-meta">
+                {meta.map((line, i) => (
+                  <span key={i} className="mds-order-row-meta-line mds-type-caption">{line}</span>
+                ))}
+              </span>
+            ) : null}
+            {/* R2 §5: سطر الفعل داخل عمود النص — الزر أولاً و«⋯» في نهاية
+                السطر نفسه (لا شارداً بعد العمود) فتتمحور الأسطر تحت
+                العنوان. */}
+            {rowActionWrap}
+          </span>
+        </div>
+        {swipePanel}
+        {srText}
+      </div>
+    );
+  }
+
+  /* ── 06-rows (MICRO-R7 §1): the shared shape — ObjectRow's classes own
+     the geometry (its CSS is the shape's single owner; OrderRow.css adds
+     only what is OrderRow's own below). Root: both classes, the divider
+     marker, and the cover lead's own divider follow. ── */
   return (
     <div
       ref={ref}
@@ -188,22 +345,20 @@ export function OrderRow({
       style={style}
       className={[
         'mds-order-row',
+        'mds-object-row',
         /* القرار 75(أ): the cover lead (64 EntityMark, MARKET 2.1.9 B3)
            rides its own class so the list divider's lead can follow it
            in CSS; the bare text-start row stays the default. */
         leading ? 'mds-order-row--cover' : '',
-        /* هـ.4: الشارة في نهاية الصف، والعنوان بسطرين — خيارا سوق
-           «إعلاناتي» (الافتراض كما كان بلا الصنفين). */
-        statusAtEnd ? 'mds-order-row--status-end' : '',
-        /* R2 §5: الشارة داخل سطر السعر — صفوف «إعلاناتي» المجمّعة. */
-        statusInline ? 'mds-order-row--status-inline' : '',
-        /* أ6 (MICRO-ORDERS-CALENDAR): مع عمود النهاية الحر (وقت الطلب
-           في سطر العنوان والشارة تحته) يقتسم النصُّ السطرَ الأول
-           معه بدل إسقاطه تحت النص: الطلب 1192 كان وقته ينزل سطراً
-           تحت النص (سلوك C2.2 للزر — والعمود الحر ليس زراً). */
-        trailing ? 'mds-order-row--trailing' : '',
-        labelLines === 2 ? 'mds-order-row--label-2' : '',
-        isPressed ? 'mds-order-row--pressed' : '',
+        /* 06-rows §1: صف بلا سطر ثانٍ — في الوسط. */
+        caption.length === 0 ? 'mds-object-row--single' : '',
+        /* R2-C5: a row that opens nothing never promises opening — the
+           shared shape's passive face (no press highlight without an
+           onPress). */
+        onPress === undefined ? 'mds-object-row--passive' : '',
+        /* The shared press face rides the shared pressed class; the
+           statusInline mode keeps its own above. */
+        isPressed ? 'mds-object-row--pressed' : '',
         className,
       ]
         .filter(Boolean)
@@ -219,157 +374,85 @@ export function OrderRow({
       <div
         className="mds-order-row-content"
         style={{ transform: `translateX(${shift}px)` }}
-        onPointerDown={(e) => {
-          onDown(e);
-          pressProps.onPointerDown(e);
-        }}
-        onPointerMove={(e) => {
-          onMove(e);
-          pressProps.onPointerMove(e);
-        }}
-        onPointerUp={(e) => {
-          onUp(e);
-          pressProps.onPointerUp(e);
-        }}
-        onPointerCancel={(e) => {
-          onUp(e);
-          pressProps.onPointerCancel(e);
-        }}
+        onPointerDown={onContentPointerDown}
+        onPointerMove={onContentPointerMove}
+        onPointerUp={onContentPointerUp}
+        onPointerCancel={onContentPointerCancel}
       >
         {/* MARKET 2.1.9 (B3): the cover EntityMark leads the row (lg 64,
-            radius.entity-64, the listing's cover photo in src); ق2's
-            «no EntityMark» applies only without it. R2 §5: in the
-            statusInline mode the leading mark rides at 56 with
-            radius.entity-44 (§5's «الصورة المصغرة 56») — the CSS below. */}
+            radius.entity-64, the listing's cover photo in src). */}
         {leading ? <span className="mds-order-row-leading">{leading}</span> : null}
-        <span className="mds-order-row-text">
-          <span className="mds-order-row-first">
-            {labelEnd === undefined ? (
-              <span className="mds-order-row-name mds-type-body-strong">{label}</span>
-            ) : (
-              /* البندان 215 و216: الاسم يُقص بـ«…» ونهايته
-                 (الكمية «× 150») تبقى ظاهرة على السطر نفسه؛
-                 النهاية مرئية بصريًا فقط (aria-hidden) والنص
-                 المسموع يحملها مع الاسم مرة واحدة (sr أعلاه). */
-              <span className="mds-order-row-name mds-order-row-name--with-end mds-type-body-strong">
-                <span className="mds-order-row-name-main">{label}</span>
-                <span className="mds-order-row-name-end" aria-hidden="true">
-                  {'\u00A0'}
-                  {labelEnd}
-                </span>
-              </span>
-            )}
-            {statusAtEnd || statusInline ? null : status ? (
-              <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
-            ) : null}
-            {statusAtEnd || statusInline ? null : extraStatus ? (
-              /* 2.1.9: the second badge beside the first, chip-gap apart */
-              <span className="mds-order-row-extra-status">
-                <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
-              </span>
-            ) : null}
+        <span className="mds-object-row-text">
+          {/* 06-rows §1/§2: الاسم على سطر واحد دائماً — SlideName داخل
+              عنوان الصف المشترك؛ القارئ يسمعه كاملاً (الحركة شكل لا نص). */}
+          <span className="mds-object-row-title mds-type-body-strong">
+            <SlideName>{label}</SlideName>
           </span>
           {route ? (
             <RouteLine variant="compact" from={route.from} to={route.to} />
           ) : null}
-          <span
-            className={[
-              'mds-order-row-caption',
-              /* R2 §5: سطر السعر بخط label في وضع الشارة الداخلية
-                 («StatusBadge · price») لا caption. */
-              statusInline ? 'mds-type-label' : 'mds-type-caption',
-            ].join(' ')}
-          >
-            {/* R2 §5: الشارة (والثانية) أول سطر السعر — «StatusBadge
-                ثم «·» ثم السعر». */}
-            {statusInline && status ? (
-              <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
-            ) : null}
-            {statusInline && extraStatus ? (
-              <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
-            ) : null}
-            {caption.map((part, i) => (
-              <span
-                key={i}
-                className={[
-                  'mds-order-row-caption-part',
-                  /* جولة عيوب المالك 28/12 (بند 2): الجزء الأول (الاسم)
-                     هو الذي يُقص — «الرقم كامل دائماً»؛ الأجزاء بعده
-                     (رقم الطلب والوقت) لا تنكمش فلا يُقص رقم أبدًا. */
-                  i === 0 ? 'mds-order-row-caption-part--lead' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {/* C2.4 (#67): the separator and its part are ONE unit —
-                    a no-break space glues the dot to what follows it, so
-                    no rendered line starts with «· » (check 9). R2 §5:
-                    the badge(s) open the line so the first part carries
-                    the separator after them the same way. */}
-                {i > 0 || (statusInline && (status || extraStatus)) ? <span aria-hidden="true">{'\u00A0· '}</span> : null}
-                {partToNode(part)}
-              </span>
-            ))}
-          </span>
+          {caption.length > 0 ? (
+            <span className="mds-object-row-caption mds-type-caption">
+              {caption.map((part, i) => (
+                <span key={i} className="mds-order-row-caption-part">
+                  {/* MICRO-R7 TEXTS: فاصل السطر الثاني «،» — الفاصلة تلحق
+                      بما قبلها (لا انفصال بينهما) فيمتد الكسر بعدها فقط،
+                      فلا يبدأ سطر بالفاصل (فحص 9 بنمط C2.4). */}
+                  {i > 0 ? <span aria-hidden="true">{t('order.captionSep')}</span> : null}
+                  {partToNode(part)}
+                </span>
+              ))}
+            </span>
+          ) : null}
           {meta && meta.length > 0 ? (
             /* 2.1.9: extra caption lines after the badge line — each
-                caption text-secondary; the reason line carries no
-                clamp by default (2.1.9: «سطر السبب بلا حد للأسطر») —
-                except the §5 statusInline rows where it clamps at two
-                («حتى سطرين» — the CSS below). */
+               caption text-secondary; the reason line carries no clamp. */
             <span className="mds-order-row-meta">
               {meta.map((line, i) => (
                 <span key={i} className="mds-order-row-meta-line mds-type-caption">{line}</span>
               ))}
             </span>
           ) : null}
-          {/* R2 §5: سطر الفعل داخل عمود النص — الزر أولاً و«⋯» في نهاية
-              السطر نفسه (لا شارداً بعد العمود) فتتمحور الأسطر تحت
-              العنوان. */}
-          {statusInline ? rowActionWrap : null}
         </span>
-        {trailing ? (
-          /* MICRO-ORDERS-CALENDAR أ6: the row's own end column — the
-           * host's stack (the tracker's day row: the time on the title's
-           * line, the status badge on the caption's line). The text
-           * column owns the row's line grid; this rides its end. */
-          <span className="mds-order-row-trailing">{trailing}</span>
-        ) : null}
-        {statusAtEnd && (status || extraStatus) ? (
-          /* هـ.4: شارة الحالة (ومعها الثانية) في نهاية الصف — بعد عمود
-             النص — فالعنوان يملك سطره والشارة تقرأ حكم الصف في آخره. */
-          <span className="mds-order-row-end">
+        {value !== undefined || status || extraStatus ? (
+          /* 06-rows §1: النهاية لا تُقص ولا تتحرك — الوقت في سطر القيمة
+             (نهاية سطر العنوان)، والحالة كلمة ملوّنة تحته. */
+          <span className="mds-object-row-end">
+            {value !== undefined ? (
+              <span className="mds-object-row-value mds-type-amount-row">
+                {/* ع4/R3 (check 21): أرقام الوقت وحدها في العزل المشترك
+                    والصاد/الميم خارجهما — عزل السطر كله يقلب «ص 11:00». */}
+                {IsolatedText({ text: value })}
+              </span>
+            ) : null}
             {status ? (
-              <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
+              <span
+                className={[
+                  'mds-object-row-time',
+                  STATUS_TONE_CLASS[status.tone],
+                  'mds-type-caption',
+                ].join(' ')}
+              >
+                {status.label}
+              </span>
             ) : null}
             {extraStatus ? (
-              <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
+              <span
+                className={[
+                  'mds-object-row-time',
+                  STATUS_TONE_CLASS[extraStatus.tone],
+                  'mds-type-caption',
+                ].join(' ')}
+              >
+                {extraStatus.label}
+              </span>
             ) : null}
           </span>
         ) : null}
-        {!statusInline ? rowActionWrap : null}
+        {rowActionWrap}
       </div>
-      {/* ف-خ2 #31: the swipe panel mounts only once a real drag arms the
-          row (dragging.current flips true) or the row is open — it was
-          permanently in the DOM behind every closed row, so its «✕»
-          (16,400) and caption-strong label (13,600) counted as resident
-          text pairs on every tracker list with zero swipes. */}
-      {swipeAction && (open || swipe > 0) ? (
-        <button
-          type="button"
-          className="mds-order-row-swipe"
-          style={{ inlineSize: `${SWIPE_W}px` }}
-          aria-label={t('manage.actionPair', { action: swipeAction.label, name: label })}
-          tabIndex={-1}
-          onClick={() => swipeAction.onPress()}
-        >
-          <span className="mds-order-row-swipe-icon" aria-hidden="true">✕</span>
-          <span className="mds-order-row-swipe-label mds-type-caption-strong">{swipeAction.label}</span>
-        </button>
-      ) : null}
-      {/* R3 (check 21): the reader text carries the caption's times too —
-          the same shared isolation keeps its digits whole. */}
-      <span className="mds-visually-hidden">{IsolatedText({ text: sr })}</span>
+      {swipePanel}
+      {srText}
     </div>
   );
 }

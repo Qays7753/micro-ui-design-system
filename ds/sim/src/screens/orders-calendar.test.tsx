@@ -120,9 +120,11 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect(rows[0]!.textContent).toContain('رنا العبادي');
     expect(rows[0]!.textContent).toContain('10:00 ص');
     expect(rows[1]!.textContent).toContain('أبو محمد (محل النور للهدايا)');
-    // 1198 مجدول بلا وقت: النهاية فارغة إلا الوقت — لا شارة
-    const trail1 = rows[1]!.querySelector('.mds-order-row-trailing') as HTMLElement;
-    expect(trail1.textContent).toBe('');
+    // 1198 مجدول بلا وقت (MICRO-R7 06-rows): القيمة المفقودة «بلا وقت»
+    // في عمود النهاية — ولا كلمة حالة للمجدول (الحالة العادية لا تُكتب)
+    const end1 = rows[1]!.querySelector('.mds-object-row-end') as HTMLElement;
+    expect(end1.textContent).toContain('بلا وقت');
+    expect(end1.querySelector('.mds-object-row-time')).toBeNull();
     // «+» يفتح النموذج بتاريخ اليوم المختار (ج3)
     const plus = screen.getByRole('button', { name: 'أضف طلباً ليوم 28/11/2026' });
     expect(plus).toBeTruthy();

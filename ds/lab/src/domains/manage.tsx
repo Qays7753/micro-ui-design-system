@@ -19,12 +19,123 @@ import { PageHeader } from '@micro/ds';
    and المالية, the category in the expense form, the name and the date in
    the forms, the lines in the sale form, the review on the return). */
 import { ChoiceGrid, DateLine, LineItemRow, NameField, QuickActions, ReviewCard, Section } from '@micro/ds';
+import { NeedsYou } from '@micro/ds';
+import { DeliveryIcon, EditIcon, FundBankIcon, HandArrowDownIcon, OrderIcon, RetryIcon } from '@micro/ds';
 import {
   NavOrdersIcon, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
 } from '@micro/ds';
 import { TransferIcon, MetricSmall } from '@micro/ds';
 import type { DomainSection } from './index';
 
+
+/* MICRO-R7 (05-needs-you): حديقة «يحتاجك» — كل حالاتها من 05: أكثر من
+   ثلاثة، وواحد، واسم طويل وسبع خانات وسالب، وقيمة مفقودة (سهم)، وسبب
+   مستعجل، ونغمات الدوائر. الأزرار تفتح شيئاً حقيقياً (عدّاد الحديقة). */
+function NeedsYouGarden() {
+  const [done, setDone] = useState<string[]>([]);
+  const fire = (label: string) => setDone((d) => [...d, label]);
+  /* معرفات البيانات عبر دالة لا نص حرفي — ماسح الكتالوج في
+     ds-registry يقرأ حرفياً معرفاً نصياً بعد id كقسم (نمط NOTIF_DEMO_IDS). */
+  const nyId = (i: number) => `ny-${i}`;
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أكثر من ثلاثة — الأول كبيراً ثم صفّان (N01)</span>
+        <NeedsYou
+          items={[
+            {
+              id: nyId(1),
+              icon: <HandArrowDownIcon size={20} />,
+              tone: 'in',
+              sentence: <>حصّل <Money value={45} /> من سلمى الحوراني</>,
+              reason: 'تأخرت 5 أيام، طلب 1172',
+              urgent: true,
+              action: { label: 'حصّل', onPress: () => fire('حصّل 45') },
+              onPress: () => fire('فتح دين سلمى'),
+            },
+            {
+              id: nyId(2),
+              icon: <RetryIcon size={20} />,
+              tone: 'waiting',
+              sentence: <>أعد حفظ حركة <Money value={45} /></>,
+              reason: 'لم تُحفظ بعد',
+              value: <Money value={45} />,
+              status: 'لم يُحفظ',
+              action: { label: 'أعد الحفظ', onPress: () => fire('أعد الحفظ') },
+              onPress: () => fire('تفاصيل الحركة'),
+            },
+            {
+              id: nyId(3),
+              icon: <FundBankIcon size={20} />,
+              sentence: 'راجع فلوسك',
+              reason: 'رصيدك تحت الصفر في الحساب',
+              value: <Money value={-12.5} direction="out" />,
+              action: { label: 'راجع فلوسك', onPress: () => fire('راجع فلوسك') },
+              onPress: () => fire('صفحة الصندوق'),
+            },
+            {
+              id: nyId(4),
+              icon: <EditIcon size={20} />,
+              sentence: 'أكمل طلب 1190',
+              reason: 'يسجل ناقص',
+              action: { label: 'أكمل الطلب', onPress: () => fire('أكمل 1190') },
+              onPress: () => fire('صفحة الطلب'),
+            },
+          ]}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">شيء واحد (N04)</span>
+        <NeedsYou
+          items={[
+            {
+              id: nyId(5),
+              icon: <HandArrowDownIcon size={20} />,
+              tone: 'in',
+              sentence: <>حصّل <Money value={3} /> من رنا العبادي</>,
+              reason: 'ينتهي اليوم 6:00 م',
+              urgent: true,
+              action: { label: 'حصّل', onPress: () => fire('حصّل 3') },
+              onPress: () => fire('دين رنا'),
+            },
+          ]}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل وسبع خانات وسالب وقيمة مفقودة (N05 وN06)</span>
+        <NeedsYou
+          items={[
+            {
+              id: nyId(6),
+              icon: <HandArrowDownIcon size={20} />,
+              tone: 'in',
+              sentence: <>حصّل <Money value={1274250} /> من مؤسسة الورشة الياسمين للخياطة والمطرزات الفنية</>,
+              reason: 'تأخرت 3 أسابيع',
+              urgent: true,
+              action: { label: 'حصّل', onPress: () => fire('حصّل مليون') },
+              onPress: () => fire('دين الورشة'),
+            },
+            {
+              id: nyId(7),
+              icon: <OrderIcon size={20} />,
+              sentence: 'طلب متأخر — توزيعة شموع معطرة لعرس أهل الزعبطططططط في عمّان الغربية',
+              reason: 'متأخر',
+              value: <Money value={-1375.5} direction="out" />,
+              action: { label: 'افتح', onPress: () => fire('طلب متأخر') },
+              onPress: () => fire('صفحة الطلب المتأخر'),
+            },
+            {
+              id: nyId(8),
+              icon: <DeliveryIcon size={20} />,
+              sentence: 'مقترح توصيلة بلا سعر',
+              reason: 'ينتظر قرارك',
+              action: { label: 'افتح المقترح', onPress: () => fire('مقترح') },
+              onPress: () => fire('صفحة التوصيلة'),
+            },
+          ]}
+        />
+      </div>
+      {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join(' ، ')}</span></div> : null}
+    </div>
+  );
+}
 const DAYS = [
   { date: '2026-11-23', items: 2 },
   { date: '2026-11-24', items: 1 },
@@ -44,9 +155,9 @@ function OrderRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['manage.stScheduled'].text}</span>
         <Surface>
           <OrderRow
-            label="سلمى الحوراني"
-            caption={['فستان سهرة · ', { label: 'المدفوع', money: 10 }]}
-            status={{ label: 'قادم', tone: 'neutral' }}
+            label="جلسة اختيار، عينات الأعراس"
+            caption={['سلمى الحوراني', 'طلب 1210']}
+            value="11:00 ص"
             action={{ label: 'تم التسليم', onPress: () => setDone((d) => [...d, 'سلمى']) }}
           />
         </Surface>
@@ -55,15 +166,32 @@ function OrderRowGarden() {
         <Surface>
           <OrderRow
             label="أبو محمد"
-            caption={['منذ يومين · طقم صلاة']}
-            status={{ label: 'متأخر', tone: 'waiting' }}
+            caption={['منذ يومين', 'طقم صلاة']}
+            value="4:00 م"
+            status={{ label: 'متأخر', tone: 'problem' }}
             action={{ label: 'تم التسليم', onPress: () => setDone((d) => [...d, 'أبو محمد']) }}
           />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['manage.stCancelled'].text}</span>
         <Surface>
-          <OrderRow label="سلمى" caption={['ملغى · طقم']} status={{ label: 'ملغى', tone: 'neutral' }} />
+          <OrderRow label="سلمى" caption={['طقم']} status={{ label: 'ملغى', tone: 'neutral' }} />
+        </Surface>
+      </div>
+      {/* 06-rows TEXTS: الكمية أول السطر الثاني («150 حبة، رنا العبادي»)،
+          وبلا وقت القيمة المفقودة «بلا وقت»، والاسم الطويل يمشي وحده. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">الكمية أول السطر الثاني — وبلا وقت</span>
+        <Surface>
+          <OrderRow
+            label="شمعة معطرة، قارورة كونكريت"
+            caption={['150 حبة', 'رنا العبادي']}
+            value="بلا وقت"
+          />
+          <OrderRow
+            label="صبار صغير مع عبوة كونكريت ملونة وبطاقة إهداء مطبوعة"
+            caption={['18 حبة', 'أبو محمد']}
+            value="10:00 ص"
+          />
         </Surface>
       </div>
       {/* أ6 (DELIVERY 3.1 §2.3.6 / 2.2.12): the booking-row states. */}
@@ -93,6 +221,7 @@ function OrderRowGarden() {
             caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
             route={{ from: 'ماركا', to: 'الرصيفة' }}
             attention
+            value="11:30 ص"
             status={{ label: 'مؤكد', tone: 'waiting' }}
             action={{ label: 'استلمت', onPress: () => setDone((d) => [...d, 'أ6']) }}
           />
@@ -705,6 +834,7 @@ function PressableSurfaceGarden() {
 
 export const manageSections: DomainSection[] = [
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
+  { id: 'needs-you', name: 'يحتاجك (MICRO-R7)', content: <NeedsYouGarden /> },
   { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
   { id: 'balance-row', name: 'صف المستحق (مانج)', content: <BalanceRowGarden /> },
   { id: 'decision-75-divider', name: 'القرار 75 — الخط الداخلي بين الصفوف', content: <Decision75DividerGarden /> },
