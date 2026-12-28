@@ -63,13 +63,16 @@
  *   at the panel's center: the sheet's scrim covers it), and the lab's
  *   inline SPECIMEN sheets (re-hosted static presentations) never do.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   sidePanelClosed,
   sidePanelOpened,
 } from '../../lib/side-panel-live';
 import { useDensity } from '../../lib/density';
 import { getToken } from '../../tokens/tokens';
+import { CloseIcon } from '../../icons';
+import { IconButton } from '../IconButton/index';
+import { t } from '../../i18n/ar';
 import type { SidePanelHandle, SidePanelProps } from './SidePanel.types';
 import './SidePanel.css';
 
@@ -107,6 +110,8 @@ export function SidePanel({
   onDismiss,
   onClosed,
   labelledBy,
+  title,
+  closeLabel,
   children,
   className,
   id,
@@ -117,6 +122,13 @@ export function SidePanel({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const scrimRef = useRef<HTMLDivElement | null>(null);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  /* MICRO-R7 13 §2: the fixed head's hairline — `head--scrolled` rides
+     the BODY's scrollTop (the scroll moved from the panel to the body).
+     23.16's own rule for top bars, like barScrolled in Sheet.tsx. */
+  const [headScrolled, setHeadScrolled] = useState(false);
+  /* The component's own head title id (the panel's accessible name). */
+  const titleId = useId();
 
   /** Presence (the overlay's own lifetime, driven by `open` and by every
    *  close path): `hidden` = nothing in the DOM; `shown` = open; `closing`
@@ -574,6 +586,18 @@ export function SidePanel({
     return () => window.removeEventListener('keydown', onKey);
   }, [onScreen, presence, token, requestDismiss]);
 
+  // ---- MICRO-R7 13 §2: the head's hairline rides the BODY's scroll — a
+  // passive listener on the panel's own scrollable body (23.16, the
+  // GuestShell/NotificationCenter/Sheet precedent).
+  useEffect(() => {
+    if (!onScreen || !title) return;
+    const body = bodyRef.current;
+    if (!body) return;
+    const onScroll = () => setHeadScrolled(body.scrollTop > 0);
+    body.addEventListener('scroll', onScroll, { passive: true });
+    return () => body.removeEventListener('scroll', onScroll);
+  }, [onScreen, title]);
+
   // ---- The horizontal drag (h07 on the panel's axis): tracked with
   //  WINDOW listeners — the interactive children keep their own pointer
   //  capture (use-press), so panel-level React handlers would never see a
@@ -791,6 +815,32 @@ export function SidePanel({
 
   if (!onScreen) return null;
 
+  /* MICRO-R7 13 §2: the fixed head — the h2 carries the word («حسابي»)
+     and the ✕ rides requestDismiss (the panel's own close path: the same
+     exit motion every other path plays). The h2 is never a Tab target
+     and never takes the landing focus (R2-A2's container rule stays). */
+  const head = title ? (
+    <header
+      className={
+        headScrolled
+          ? 'mds-side-panel-head mds-side-panel-head--scrolled'
+          : 'mds-side-panel-head'
+      }
+    >
+      <h2 id={titleId} className="mds-side-panel-title mds-type-title-section" tabIndex={-1}>
+        {title}
+      </h2>
+      <IconButton label={closeLabel ?? t('sheet.close')} onPress={requestDismiss}>
+        <CloseIcon />
+      </IconButton>
+    </header>
+  ) : null;
+
+  /* The scroll lives in the BODY alone (13 §2: «التمرير انتقل من
+     mds-side-panel-panel إلى mds-side-panel-body») — every host's content
+     rides it, with or without the head. */
+  const body = <div ref={bodyRef} className="mds-side-panel-body">{children}</div>;
+
   return (
     <div
       ref={(node) => {
@@ -804,7 +854,7 @@ export function SidePanel({
       className={classes}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={labelledBy}
+      aria-labelledby={labelledBy ?? (title ? titleId : undefined)}
       data-ds-check="side-panel"
       {...rest}
     >
@@ -844,7 +894,8 @@ export function SidePanel({
         onPointerDown={onPanelPointerDown}
         onClickCapture={onClickCapture}
       >
-        {children}
+        {head}
+        {body}
       </div>
     </div>
   );

@@ -1,0 +1,74 @@
+{
+  "chromium": {
+    "engine": "chromium",
+    "afterOpen": {
+      "onScreen": true,
+      "openClass": true,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "headHeight": 56,
+      "headScrolled": false,
+      "bodyScrollTop": 0,
+      "bodyScrollable": true,
+      "headTop": 0,
+      "firstRowTop": 64
+    },
+    "afterScroll": {
+      "onScreen": true,
+      "openClass": true,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "headHeight": 56,
+      "headScrolled": true,
+      "bodyScrollTop": 300,
+      "bodyScrollable": true,
+      "headTop": 0,
+      "firstRowTop": -236
+    },
+    "afterClose": {
+      "onScreen": false,
+      "openClass": false,
+      "transform": null,
+      "headHeight": null,
+      "headScrolled": false,
+      "bodyScrollTop": null,
+      "bodyScrollable": null,
+      "headTop": null,
+      "firstRowTop": null
+    }
+  },
+  "webkit": {
+    "engine": "webkit",
+    "afterOpen": {
+      "onScreen": true,
+      "openClass": true,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "headHeight": 56,
+      "headScrolled": false,
+      "bodyScrollTop": 0,
+      "bodyScrollable": true,
+      "headTop": 0,
+      "firstRowTop": 64
+    },
+    "afterScroll": {
+      "onScreen": true,
+      "openClass": true,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "headHeight": 56,
+      "headScrolled": true,
+      "bodyScrollTop": 300,
+      "bodyScrollable": true,
+      "headTop": 0,
+      "firstRowTop": -236
+    },
+    "afterClose": {
+      "onScreen": false,
+      "openClass": false,
+      "transform": null,
+      "headHeight": null,
+      "headScrolled": false,
+      "bodyScrollTop": null,
+      "bodyScrollable": null,
+      "headTop": null,
+      "firstRowTop": null
+    }
+  }
+}

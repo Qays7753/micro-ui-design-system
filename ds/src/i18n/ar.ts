@@ -156,6 +156,26 @@ export const arBase = {
   'lab.notificationRowHint': { kind: 'help', text: 'الاسم عريض والمبلغ يخفى مع الصفحة.' },
   'lab.notificationsPageHint': { kind: 'help', text: 'مجموعات زمنية وبطاقة شبكة وفارغة برسم الجرس.' },
   'lab.pageSearchHint': { kind: 'help', text: 'الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.' },
+  'title.searchFilters': { kind: 'title', text: 'حدّد بحثك' },
+  'lab.h.searchFilters': { kind: 'title', text: 'شريط البحث والصفحة' },
+  'lab.searchFiltersHint': { kind: 'help', text: 'الصفحة لا تُطبق إلا بالزر الثابت، والسريع فوري.' },
+  'searchFilters.open': { kind: 'button', text: 'حدّد بحثك' },
+  'searchFilters.quick': { kind: 'screen-reader', text: 'بحث سريع' },
+  'searchFilters.savedOnly': { kind: 'screen-reader', text: 'المحفوظون' },
+  'searchFilters.clearAll': { kind: 'button', text: 'امسح الكل' },
+  'searchFilters.route': { kind: 'title', text: 'الطريق' },
+  'searchFilters.fromWhere': { kind: 'caption', text: 'من أين؟' },
+  'searchFilters.toWhere': { kind: 'caption', text: 'إلى أين؟' },
+  'searchFilters.anywhere': { kind: 'caption', text: 'أي مكان' },
+  'searchFilters.showDrivers': { kind: 'button', text: 'اعرض 8 سائقين' },
+  'searchFilters.noResult': { kind: 'help', text: 'لا سائق بهذا التحديد. السبب: شاحنة صغيرة' },
+  'searchFilters.removeCause': { kind: 'button', text: 'أزل «شاحنة صغيرة»' },
+  'searchFilters.stNone': { kind: 'badge', text: 'بلا اختيار' },
+  'searchFilters.stThree': { kind: 'badge', text: 'ثلاثة اختيارات' },
+  'searchFilters.stGuest': { kind: 'help', text: 'الزائر: بلا زر الإشارة' },
+  'searchFilters.stChosen': { kind: 'badge', text: 'القيمة مختارة' },
+  'searchFilters.pageDemo': { kind: 'badge', text: 'الصفحة الكاملة' },
+  'searchFilters.stNoResult': { kind: 'badge', text: 'لا نتيجة' },
   'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
   'button.askSend': { kind: 'button', text: 'أرسل' },
@@ -647,6 +667,16 @@ export const arBase = {
   'lab.chipsApplied': { kind: 'title', text: 'المطبقة، تُزال بضغطها' },
   'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 زبائن' },
   'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
+  /* MICRO-R7 (14-delivery §2): مربّعا التوصيل — شكل Tile الثاني
+     layout="action" مع tone="anchor" للغامق (V01/V02/V04/V05). */
+  'tile.actionBook': { kind: 'button', text: 'احجز توصيلاً' },
+  'tile.actionBalances': { kind: 'button', text: 'مبالغ عند السائقين' },
+  'lab.tileActionAt3': { kind: 'caption', text: 'عند 3 سائقين' },
+  'lab.tileActionAt14': { kind: 'caption', text: 'عند 14 سائقاً' },
+  'lab.tileActionNothing': { kind: 'caption', text: 'لا شيء الآن' },
+  'lab.tileActionLate': { kind: 'caption', text: 'متأخر' },
+  'lab.tileActionLateHidden': { kind: 'caption', text: 'فيها متأخر' },
+  'lab.h.tileAction': { kind: 'title', text: 'مربّعا التوصيل — layout="action" وtone="anchor"' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
   // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
   // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
@@ -1358,6 +1388,9 @@ export const arBase = {
   'month.12': { kind: 'screen-reader', text: 'كانون الأول' },
   // The TEN order states + their «next step» texts (ADDENDUM 2.2.1 — the
   // badge text and the next-step label ride the SAME table).
+  /* MICRO-R7 (06-rows TEXTS): فاصل السطر الثاني المشترك — «سلمى
+   * الحوراني، طلب 1210». قطعة ترى لا تُقرأ (aria-hidden عند التركيب). */
+  'order.captionSep': { kind: 'badge', text: '، ' },
   'order.draft': { kind: 'badge', text: 'مسودة' },
   'order.tentative': { kind: 'badge', text: 'اتفاق مبدئي' },
   'order.confirmed': { kind: 'badge', text: 'مؤكد' },

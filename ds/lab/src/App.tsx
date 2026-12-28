@@ -21,11 +21,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
-import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
+import { amounts, areas, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 /* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
    photo specimens (offline-loadable on both engines; see the driverPhotos
    note below). */
@@ -981,6 +981,9 @@ const NOTIF_DEMO_IDS = {
   // (here, the lab) removes the sheet — remounted fresh at once so the
   // sample stays for review and the press scan (23.2) keeps hitting it.
   const [sheetSampleKey, setSheetSampleKey] = useState(0);
+  /* MICRO-R7 12 (S01): the choice sheet's own picked fund — the press moves
+     the ✓ and the aria-current both ways. */
+  const [choiceFund, setChoiceFund] = useState(0);
   // The wrapped-bar sheet specimen (DIAGNOSIS-PHONE #1's evidence): the
   // sim's composition — content AND bar inside one wrapper. Remounts on
   // its own dismiss like the default specimen above it.
@@ -1021,6 +1024,10 @@ const NOTIF_DEMO_IDS = {
      rides ×0.75 (the mds-side-panel--driver modifier), both ways by the
      toggle. */
   const [accountDriverDensity, setAccountDriverDensity] = useState(false);
+  /* MICRO-R7 13 (أمر الجولة): قائمة طويلة (دليل التمرير تحت الرأس الثابت)
+     وإطار الشاشة القصيرة 360×640 — مفتاحا عرض في حديقة اللوحة. */
+  const [accountLongList, setAccountLongList] = useState(false);
+  const [accountShortFrame, setAccountShortFrame] = useState(false);
   /* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip's own states — the
      month-mode period, the selected day, and the calendar/list view the
      trailing tile flips (a real state change both ways). */
@@ -1063,7 +1070,9 @@ const NOTIF_DEMO_IDS = {
   const [accountOpen, setAccountOpen] = useState(false);
   /* K4 (A4): حالة قائمة مشاريع رأس اللوحة في حديقة ProjectSwitcher. */
   const [panelListOpen, setPanelListOpen] = useState(false);
-  const [accountRole, setAccountRole] = useState<'owner' | 'driver' | 'reviewer'>('owner');
+  /* MICRO-R7 13 §4: كل الأدوار تستعمل القائمة نفسها — المالك، والسائق،
+     والمورّد، والمراجع. */
+  const [accountRole, setAccountRole] = useState<'owner' | 'driver' | 'supplier' | 'reviewer'>('owner');
   const [accountPhoto, setAccountPhoto] = useState(true);
   const [accountProject, setAccountProject] = useState(0);
   /* ج4 (MAIN-SCREENS-1.1 §1.2): the main bar garden's own axes — the
@@ -1087,7 +1096,13 @@ const NOTIF_DEMO_IDS = {
   const accountName =
     accountRole === 'owner' ? projects[accountProject] : accountRole === 'driver' ? drivers[0] : parties[0];
   const accountCaption =
-    accountRole === 'owner' ? t('role.owner') : accountRole === 'driver' ? t('role.driver') : t('role.reviewer');
+    accountRole === 'owner'
+      ? t('role.owner')
+      : accountRole === 'driver'
+        ? t('role.driver')
+        : accountRole === 'supplier'
+          ? t('role.supplier')
+          : t('role.reviewer');
   const accountPhotoSrc = accountRole === 'driver' ? DRIVER_PHOTO : ENTITY_PHOTO_LG;
   const accountTitleId = 'account-panel-title-live';
   const notificationsClosed = accountRole === 'driver';
@@ -1142,7 +1157,12 @@ const NOTIF_DEMO_IDS = {
                     row would sit at 44 with no container to grow it. */}
                 <Button variant="text" onClick={() => setAccountRole('owner')}>{t('role.owner')}</Button>
                 <Button variant="text" onClick={() => setAccountRole('driver')}>{t('role.driver')}</Button>
+                <Button variant="text" onClick={() => setAccountRole('supplier')}>{t('role.supplier')}</Button>
                 <Button variant="text" onClick={() => setAccountRole('reviewer')}>{t('role.reviewer')}</Button>
+                {/* MICRO-R7 13 (أمر الجولة): قائمة طويلة تُمرَّر تحت الرأس
+                    الثابت — وعروض 360×640 (الشاشة القصيرة). */}
+                <Button variant="text" className={accountLongList ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountLongList(v => !v)}>قائمة طويلة</Button>
+                <Button variant="text" className={accountShortFrame ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountShortFrame(v => !v)}>360×640</Button>
                 <Button variant="text" onClick={() => setAccountPhoto((v) => !v)}>{t('account.state.noPhoto')}</Button>
                 {/* ج3: the other-interface dot's own toggle (§1.2). */}
                 <Button variant="text" onClick={() => setAccountUnread((v) => !v)}>{t('account.otherInterface')}</Button>
@@ -1179,14 +1199,6 @@ const NOTIF_DEMO_IDS = {
               <CameraIcon />
             </span>
           </button>
-          <IconButton
-            label={t('sr.close')}
-            onPress={() => {
-              accountRef.current?.close();
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
         </div>
         <h2 id={accountTitleId} className="mds-type-title-card lab-account-name" tabIndex={-1}>
           {accountName}
@@ -1275,16 +1287,39 @@ const NOTIF_DEMO_IDS = {
   /* ج7: the live panel itself — hoisted so the driver-density provider
      can wrap it (the toggle wraps the screen above and this panel
      together — the panel's every motion ×0.75 under it). */
+  /* MICRO-R7 13 §2: the live panel rides the component's OWN fixed head
+     («حسابي») — the inner close and the inner name-as-label retired; the
+     long list rides the body's scroll under the head. */
   const accountLivePanel = (
     <SidePanel
       ref={(n: SidePanelHandle | null) => {
         accountRef.current = n;
       }}
       open={accountOpen}
-      labelledBy={accountTitleId}
+      title="حسابي"
       onDismiss={() => setAccountOpen(false)}
     >
       {accountPanelChildren}
+      {accountLongList ? (
+        <Surface>
+          {[
+            parties[1]!,
+            parties[2]!,
+            parties[3]!,
+            drivers[1]!,
+            suppliers[0]!,
+            suppliers[1]!,
+            projects[1]!,
+            projects[2]!,
+            projects[3]!,
+            areas[0]!,
+            areas[1]!,
+            areas[2]!,
+          ].map((name) => (
+            <ObjectRow key={name} label={name} caption="قائمة طويلة تُمرَّر تحت الرأس الثابت" />
+          ))}
+        </Surface>
+      ) : null}
     </SidePanel>
   );
 
@@ -3083,6 +3118,45 @@ const NOTIF_DEMO_IDS = {
               </Sheet>
             </div>
           </div>
+          {/* MICRO-R7 12-sheet-or-page §2 (S01): variant="choice" — the
+              white short sheet whose rows sit DIRECTLY on it (no inner
+              card), the chosen row carries the ✓ at its end and the
+              unselected one reserves its place, the height is the
+              content's capped at 62% (a long list scrolls inside). A real
+              pick: the press moves the ✓ and the state both ways. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">لوح قصير: اختيار — variant="choice" (MICRO-R7 S01)</span>
+            <div className="lab-sheet-stage" data-ds-check="sheet-choice">
+              <Sheet variant="choice" label="من أي صندوق؟" onDismiss={() => setSheetSampleKey(k => k + 1)}>
+                <ObjectRow
+                  label="الكاش"
+                  caption="صندوق"
+                  value="892.750"
+                  leading={<FundCashIcon size={20} />}
+                  selected={choiceFund === 0}
+                  trailing={
+                    <span className="mds-sheet-check" hidden={choiceFund !== 0} aria-hidden="true">
+                      <SelectedIcon size={20} />
+                    </span>
+                  }
+                  onPress={() => setChoiceFund(0)}
+                />
+                <ObjectRow
+                  label="الحساب"
+                  caption="صندوق"
+                  value="1,379.000"
+                  leading={<FundWalletIcon size={20} />}
+                  selected={choiceFund === 1}
+                  trailing={
+                    <span className="mds-sheet-check" hidden={choiceFund !== 1} aria-hidden="true">
+                      <SelectedIcon size={20} />
+                    </span>
+                  }
+                  onPress={() => setChoiceFund(1)}
+                />
+              </Sheet>
+            </div>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('lab.sheetNarrow')}</span>
             {/* The overflow proof (VISUAL-REVIEW-B items 1-2): a 240px
@@ -3701,10 +3775,12 @@ const NOTIF_DEMO_IDS = {
                 scrim, the header's close button, the drag, Escape, and
                 Android back (the history pattern documented in the
                 README, live below). */}
-            <div className="lab-account-screen">
+            <div className={accountShortFrame ? 'lab-account-screen lab-account-screen--short' : 'lab-account-screen'}>
               {/* ج7 (§5.3): the driver density wraps the WHOLE screen (the
                   bar, the content, and the panel) — the panel's motions
-                  ride ×0.75 under it, both ways by the toggle. */}
+                  ride ×0.75 under it, both ways by the toggle.
+                  MICRO-R7 13 (أمر الجولة): المفتاح يقيد الإطار على 360×640
+                  (الشاشة القصيرة) فتُرى القائمة كاملة طولها الصغير. */}
               {accountDriverDensity ? (
                 <DensityProvider density="large">
                   {accountScreen}
@@ -3723,7 +3799,9 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.default')}</span>
             <div className="lab-sheet-stage lab-side-panel-stage" data-ds-check="side-panel-specimen">
               <div className="lab-side-panel-strip" aria-hidden="true" data-ds-check="side-panel-gap" />
-              <SidePanel open presentation labelledBy="account-panel-title-sp" onDismiss={() => undefined}>
+              {/* MICRO-R7 13 §2: the specimen rides the component's own
+                  fixed head («حسابي») like the live panel — بلا نسختين. */}
+              <SidePanel open presentation title="حسابي" onDismiss={() => undefined}>
                 <div className="lab-account-head">
                   <div className="lab-account-head-row">
                     <span className="lab-account-mark lab-account-mark--static">
@@ -3732,13 +3810,8 @@ const NOTIF_DEMO_IDS = {
                         <CameraIcon />
                       </span>
                     </span>
-                    <span className="lab-account-close-static">
-                      <IconButton label={t('sr.close')} onPress={() => undefined}>
-                        <CloseIcon />
-                      </IconButton>
-                    </span>
                   </div>
-                  <h2 id="account-panel-title-sp" className="mds-type-title-card lab-account-name" tabIndex={-1}>
+                  <h2 className="mds-type-title-card lab-account-name" tabIndex={-1}>
                     {parties[0]}
                   </h2>
                   <div className="mds-type-body lab-account-line">{projects[0]}</div>
@@ -6592,6 +6665,71 @@ const NOTIF_DEMO_IDS = {
                 trailing={t('lab.tileAtSuppliers')}
                 onPress={() => setToastText(getMoneyTexts().againstYou)}
               />
+            </div>
+          </div>
+          {/* MICRO-R7 (14-delivery §2): مربّعا التوصيل — الشكل الثاني
+              layout="action" (V01): الغامق «احجز توصيلاً» بعلامة
+              anchor، والمبالغ أبيض بمبلغ title-section وسطر العدد داخل
+              المجموعة وسطر المتأخر بعده، والكلمة aria-label للزر.
+              المبلغ في سطر المتأخر يمر عبر Money (لا نص مبلغ خام). */}
+          <div className="lab-row lab-row--full" data-ds-check="tile-action">
+            <span className="lab-label">{t('lab.h.tileAction')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                layout="action"
+                tone="anchor"
+                label={t('tile.actionBook')}
+                leading={<PickerSteeringIcon size={28} />}
+                onPress={() => setToastText(t('tile.actionBook'))}
+              />
+              <Tile
+                layout="action"
+                label={t('tile.actionBalances')}
+                value={<Money value="18" size="inherit" fils="small" direction="in" />}
+                trailing={t('lab.tileActionAt3')}
+                status={<>{t('lab.tileActionLate')} <Money value="6" /></>}
+                onPress={() => setToastText(t('tile.actionBalances'))}
+              />
+            </div>
+          </div>
+          {/* V02: بلا مبالغ — الكلمة ظاهرة والسطر تحتها «لا شيء الآن»،
+              وV04: سبع خانات فأكثر — --long يحفره المكوّن من خانات
+              الصحيح فتنكسر الشبكة عموداً واحداً والرقم بحجمه. */}
+          <div className="lab-row lab-row--full" data-ds-check="tile-action-empty">
+            <span className="lab-label">{t('state.default')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                layout="action"
+                label={t('tile.actionBalances')}
+                trailing={t('lab.tileActionNothing')}
+                onPress={() => setToastText(t('tile.actionBalances'))}
+              />
+            </div>
+            <div className="mds-tile-grid">
+              <Tile
+                layout="action"
+                label={t('tile.actionBalances')}
+                value={<Money value="1,892,750.250" size="inherit" fils="small" direction="in" />}
+                trailing={t('lab.tileActionAt14')}
+                onPress={() => setToastText(t('tile.actionBalances'))}
+              />
+            </div>
+          </div>
+          {/* V05: المبالغ مخفية — «•••• د» بعلامة ثابتة العرض فلا long
+              مهما كثرت الخانات، والسطر «فيها متأخر» بلا رقم. */}
+          <div className="lab-row lab-row--full" data-ds-check="tile-action-hidden">
+            <span className="lab-label">{t('lab.moneyTilesHidden')}</span>
+            <div className="mds-tile-grid">
+              <AmountVisibilityProvider hidden>
+                <Tile
+                  layout="action"
+                  label={t('tile.actionBalances')}
+                  value={<Money value="1,892,750" size="inherit" fils="small" direction="in" />}
+                  trailing={t('lab.tileActionAt3')}
+                  status={t('lab.tileActionLateHidden')}
+                  onPress={() => setToastText(t('tile.actionBalances'))}
+                />
+              </AmountVisibilityProvider>
             </div>
           </div>
         </section>
