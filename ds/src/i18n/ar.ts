@@ -126,6 +126,7 @@ export const arBase = {
   'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
   'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
   'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
+  'notify.pageOpened': { kind: 'sentence', text: 'فتحت الإشعار.' },
   'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
   'notify.reject': { kind: 'button', text: 'ارفض' },
   'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },

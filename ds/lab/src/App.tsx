@@ -5762,7 +5762,10 @@ const NOTIF_DEMO_IDS = {
               footer={t('notify.footerLine')}
               returnedId={pageReturned ?? undefined}
               onBack={() => setToastText(t('button.back'))}
-              onOpen={(id) => { setPageRead((r) => ({ ...r, [id]: true })); setPageReturned(id); }}
+              /* قانون المختبر: كل ضغطة تُغيّر ما يُرى — الصفوف المقروءة
+                 لا تبدّل شيئاً بعد رجوعها فوراء، فالتوست الحي شاهد
+                 الضغطة (المقروء وغير المقروء معاً). */
+              onOpen={(id) => { setPageRead((r) => ({ ...r, [id]: true })); setPageReturned(id); setToastText(t('notify.pageOpened')); }}
               onAction={(id, actionId) => {
                 setPageRead((r) => ({ ...r, [id]: true }));
                 setToastText(actionId === NOTIF_DEMO_IDS.approve ? t('notify.pageApproved') : t('notify.reject'));
