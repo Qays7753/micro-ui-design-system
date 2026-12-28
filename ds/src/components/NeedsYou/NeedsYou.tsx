@@ -1,0 +1,65 @@
+/**
+ * NeedsYou — بطاقة «يحتاجك» الواحدة في كل الشاشات (MICRO-R7، النقطة 5).
+ * الأهم أولاً ومعه زره، ثم صفّان من النقطة 06. الترتيب والجمل من المضيف.
+ */
+import { Button } from '../Button/index';
+import { ForwardIcon } from '../../icons';
+import { SlideName } from '../SlideName/index';
+import type { NeedsYouProps } from './NeedsYou.types';
+import './NeedsYou.css';
+
+/** الأول، ثم اثنان. */
+const SHOWN = 3;
+
+export function NeedsYou({ items, className, ref, ...rest }: NeedsYouProps) {
+  const [first, ...others] = items.slice(0, SHOWN);
+  if (first === undefined) return null;
+  return (
+    <div
+      ref={ref}
+      className={['mds-surface', 'mds-needs-you', className].filter(Boolean).join(' ')}
+      data-ds-check="needs-you"
+      {...rest}
+    >
+      <div className="mds-needs-you-first">
+        <span className={`mds-row-circle mds-row-circle--${first.tone ?? 'neutral'}`} aria-hidden="true">
+          {first.icon}
+        </span>
+        <div className="mds-needs-you-text">
+          <h3 className="mds-needs-you-sentence mds-type-title-card">{first.sentence}</h3>
+          {first.reason ? (
+            <p className={`mds-needs-you-reason${first.urgent ? ' mds-needs-you-reason--urgent' : ''}`}>{first.reason}</p>
+          ) : null}
+        </div>
+        <Button variant="primary" className="mds-needs-you-action" onPress={first.action.onPress}>
+          {first.action.label}
+        </Button>
+      </div>
+      {others.map((item) => (
+        <button key={item.id} type="button" className="mds-object-row mds-object-row--circle" data-ds-row="" onClick={item.onPress}>
+          <span className={`mds-row-circle mds-row-circle--${item.tone ?? 'neutral'}`} aria-hidden="true">
+            {item.icon}
+          </span>
+          <span className="mds-object-row-text">
+            <span className="mds-object-row-title mds-type-body-strong">
+              <SlideName>{item.sentence}</SlideName>
+            </span>
+            {item.reason ? <span className="mds-object-row-caption mds-type-caption">{item.reason}</span> : null}
+          </span>
+          {item.value !== undefined ? (
+            <span className="mds-object-row-end">
+              <span className="mds-object-row-value mds-type-amount-row">{item.value}</span>
+              {item.status ? (
+                <span className="mds-object-row-time mds-object-row-time--waiting mds-type-caption">{item.status}</span>
+              ) : null}
+            </span>
+          ) : (
+            <span className="mds-needs-you-arrow" aria-hidden="true">
+              <ForwardIcon size={16} />
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}
