@@ -35,7 +35,7 @@
  *   disappear, and «أزل» (a text sm button, only with `onRemove` — never
  *   a dead button) takes their place; the card never opens (concept
  *   §13.1). `state="preview"`: no press, no save, no focus.
- * - `size="mini"`: the 120-wide card — photo 104, one-line title, the
+ * - `size="mini"`: «شاهدتها مؤخراً» — 142 wide, the same card without the meta line, the
  *   prefix + amount alone in label-strong; nothing else rides it.
  * - Large font: a container query on the CARD's width (never the font
  *   ratio) turns it horizontal when the text column would drop under
@@ -117,17 +117,8 @@ export function ListingCard({
     || marketUnavailable
     || preview,
   );
-  /* R2-D3 (العين الجديدة): the mini card's money — the digits ride ALONE
-   * in their LTR island and «د» flows after them as plain text, exactly
-   * the full card's Money anatomy (measured live: the whole-display
-   * island glued «د» INSIDE, so RTL read «من د 35,000» with the unit
-   * stuck between the prefix and the number). The VALUE is the host's
-   * own — passed to formatMoney as-is (the fils→dinars conversion is
-   * the data layer's contract, R4-49 — never the card's). */
-  const miniMoney =
-    mini && price && price.amount !== undefined
-      ? formatMoney(price.amount, { texts: getMoneyTexts() })
-      : null;
+  /* أقل من دينار: المبلغ كله بلون واحد (MICRO-R7). */
+  const underOne = price?.amount !== undefined && Math.abs(Number(price.amount)) < 1;
   const { isPressed, pressProps } = usePress({
     onPress: () => onPress?.(),
     /* R2 §2 («وتبقى البطاقة قابلة للفتح»): البطاقة غير المتاحة تُفتح
@@ -195,7 +186,7 @@ export function ListingCard({
        in preview or mini (mini has none by spec) — and not in the
        unavailable card (its one action is «أزل»). ق2: its press never
        fires the card's onPress. */
-    const saveButton = !preview && !mini && !marketUnavailable && (onSave || isSaved) ? (
+    const saveButton = !preview && !marketUnavailable && (onSave || isSaved) ? (
       <button
         type="button"
         className={['mds-listing-card-save', isSaved ? 'mds-listing-card-save--saved' : ''].filter(Boolean).join(' ')}
@@ -276,27 +267,7 @@ export function ListingCard({
               <StatusBadge tone="neutral" label={tag.label} icon={tag.icon} />
             </span>
           ) : null}
-          {mini ? (
-            /* Mini: keeps its own anatomy — the one-line title FIRST,
-               then the prefix + digits island (R2 §2 is the GRID card;
-               the strip's mini rides the 75هـ.2+R2-D3 contract). */
-            <>
-              <span className="mds-listing-card-title">{label}</span>
-              <span className="mds-listing-card-price mds-listing-card-price--mini">
-                {price?.prefix ? <span className="mds-listing-card-price-prefix mds-type-label-strong">{price.prefix}</span> : null}
-                {miniMoney ? (
-                  <span className="mds-listing-card-price-amount mds-type-label-strong">
-                    <bdi className="mds-listing-card-price-digits" dir="ltr">
-                      {miniMoney.sign}
-                      {miniMoney.int}
-                      {miniMoney.frac ? <span className="mds-listing-card-price-frac">{miniMoney.frac}</span> : null}
-                    </bdi>
-                    {miniMoney.unit ? <span className="mds-listing-card-price-unit-mini">{miniMoney.unit}</span> : null}
-                  </span>
-                ) : null}
-              </span>
-            </>
-          ) : (
+          {
             /* R2 §2: السعر أول شيء تحت الصورة (قرار السوق)، ثم العنوان
                سطرين، ثم سطر الميتا الواحد «{المدينة} · {منذ}». */
             <>
@@ -305,7 +276,7 @@ export function ListingCard({
                    عند التواصل» لا «—» (R2 §2 «غير متاح»). */
                 <span className="mds-listing-card-price mds-listing-card-price--unavailable mds-type-label">{t('listing.unavailablePrice')}</span>
               ) : price ? (
-                <span className="mds-listing-card-price mds-listing-card-price--market">
+                <span className={`mds-listing-card-price mds-listing-card-price--market${underOne ? ' mds-listing-card-price--under-one' : ''}`}>
                   {price.byRequest || price.amount === undefined ? (
                     /* «السعر عند التواصل» replaces the whole line. */
                     <span className="mds-listing-card-price-onrequest mds-type-label-strong">{t('listing.priceOnRequest')}</span>
@@ -327,7 +298,7 @@ export function ListingCard({
               {/* R2 §2 — سطر الميتا الواحد: «{المدينة} · {منذ}» وحده،
                   واسم المورد في M-09. الفاصل «·» ملتصق بفراغين غير
                   قابلين للكسر (C2.4) فلا يبدأ سطراً عند الخط الكبير. */}
-              {lines?.length ? (
+              {!mini && lines?.length ? (
                 <span className="mds-listing-card-meta mds-type-caption">
                   {lines.map((line, i) => (
                     <span className="mds-listing-card-meta-part" key={i}>
@@ -350,7 +321,7 @@ export function ListingCard({
                 </Button>
               ) : null}
             </>
-          )}
+          }
           {!mini && !marketUnavailable && stale ? (
             <span className="mds-listing-card-stale mds-type-caption">
               <ToneWaitingIcon size={14} className="mds-listing-card-stale-icon" aria-hidden="true" />

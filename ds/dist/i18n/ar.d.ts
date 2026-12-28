@@ -5060,6 +5060,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "من {from} إلى {to}";
     };
+    'transfer.routeTitle': {
+        readonly kind: "title";
+        readonly text: "من {from} إلى {to}";
+    };
     'sr.fundHasDraft': {
         readonly kind: "screen-reader";
         readonly text: "فيه مسودة";

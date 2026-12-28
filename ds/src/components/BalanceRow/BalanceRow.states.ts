@@ -1,7 +1,9 @@
 /**
- * BalanceRow.states.ts — the manage axis (MANAGE-SPECS 2.8): the row
- * layout, the sentence layout, and the hidden-amounts state.
+ * BalanceRow.states.ts — the manage axis (MANAGE-SPECS 2.8 + MICRO-R7
+ * 06-rows §3): the row layout (with the trailing age under the amount),
+ * the overdue trailing word, the sentence layout, and the
+ * hidden-amounts state.
  */
-export const BalanceRowStates = ['row', 'sentence', 'hidden'] as const;
+export const BalanceRowStates = ['row', 'overdue', 'sentence', 'hidden'] as const;
 
 export type BalanceRowStateId = (typeof BalanceRowStates)[number];

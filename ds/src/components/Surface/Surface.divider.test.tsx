@@ -89,22 +89,17 @@ describe('Surface list divider (القرار 75أ)', () => {
     expect(objectCss).toContain(
       '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)\n  );',
     );
-    // MovementRow / TransferRow (القرار 85 §8: the divider start follows
-    // the circle 28): the circle lead is the default, the mark lead
-    // rides the with-mark variant.
-    for (const rel of ['../MovementRow/MovementRow.css', '../TransferRow/TransferRow.css']) {
-      const rowCss = css(rel);
-      expect(rowCss).toContain(
-        '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)\n  );',
-      );
-      expect(rowCss).toContain(
-        '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)\n  );',
-      );
-    }
-    // BalanceRow / LedgerRow: the with-mark variants carry the 44 lead.
-    expect(css('../BalanceRow/BalanceRow.css')).toContain(
-      '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)\n  );',
+    // MovementRow / TransferRow / BalanceRow (MICRO-R7 06-rows §1/§3): the
+    // circle 40 lead rides the shared --circle class and the A7 mark the
+    // shared --mark class in ObjectRow.css — the ONE owner; the money
+    // rows' own CSS carries no lead twin.
+    expect(objectCss).toContain(
+      '.mds-object-row--circle {\n  --mds-row-divider-lead: calc(var(--mds-layout-row-divider-inset-40) + var(--mds-layout-row-gap));\n}',
     );
+    for (const rel of ['../MovementRow/MovementRow.css', '../TransferRow/TransferRow.css', '../BalanceRow/BalanceRow.css']) {
+      expect(css(rel)).not.toContain('mds-row-divider-lead');
+    }
+    // LedgerRow: the with-mark variant carries the 44 lead.
     expect(css('../LedgerRow/LedgerRow.css')).toContain(
       '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)\n  );',
     );
@@ -123,13 +118,18 @@ describe('Surface list divider (القرار 75أ)', () => {
     const icon = render(<ObjectRow leading={<span />} label="الإشعارات" />).container.querySelector('[data-ds-check="object-row"]');
     expect(icon?.className).toContain('mds-object-row--icon');
     expect(icon?.className).not.toContain('mds-object-row--mark');
-    // The mark-lead MovementRow / TransferRow.
+    // The mark-lead / circle-lead money rows (MICRO-R7 06-rows): the
+    // shared classes carry each lead — the circle 40 by default, the A7
+    // mark in its place.
     const movement = render(<MovementRow label="بيع" direction="in" value="25.000" mark="س" />).container.querySelector('[data-ds-check="movement-row"]');
-    expect(movement?.className).toContain('mds-movement-row--with-mark');
+    expect(movement?.className).toContain('mds-object-row--mark');
     const movementBare = render(<MovementRow label="بيع" direction="in" value="25.000" />).container.querySelector('[data-ds-check="movement-row"]');
-    expect(movementBare?.className).not.toContain('mds-movement-row--with-mark');
+    expect(movementBare?.className).toContain('mds-object-row--circle');
+    expect(movementBare?.className).not.toContain('mds-object-row--mark');
     const transfer = render(<TransferRow from="درج الكاش" to="الحساب البنكي" value={12} time="أمس 9:15" mark="س" />).container.querySelector('[data-ds-check="transfer-row"]');
-    expect(transfer?.className).toContain('mds-transfer-row--with-mark');
+    expect(transfer?.className).toContain('mds-object-row--mark');
+    const balance = render(<BalanceRow label="سلمى" amount={15} direction="in" />).container.querySelector('[data-ds-check="balance-row"]');
+    expect(balance?.className).toContain('mds-object-row--circle');
     // The cover-lead OrderRow.
     const cover = render(<OrderRow label="طلب 20931" caption={[]} leading={<span />} />).container.querySelector('[data-ds-check="order-row"]');
     expect(cover?.className).toContain('mds-order-row--cover');
