@@ -41,7 +41,7 @@ export declare function sentenceText(sentence: NotificationSentence, hidden: boo
 export declare function Sentence({ parts, hidden }: {
     parts: NotificationSentence;
     hidden: boolean;
-}): (string | import("react").JSX.Element)[];
+}): import("react").JSX.Element[];
 interface NotificationMediaProps {
     media: NotificationMediaData;
     stamp?: NotificationStamp;
