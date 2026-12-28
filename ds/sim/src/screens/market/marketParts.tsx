@@ -621,7 +621,13 @@ export function applyMarketFilters(listings: readonly MarketListing[], filters: 
   if (filters.pricing.length) out = out.filter((l) => filters.pricing.includes(l.pricing));
   if (filters.condition.length) out = out.filter((l) => l.condition != null && filters.condition.includes(l.condition));
   if (filters.availability.length) out = out.filter((l) => filters.availability.includes(l.availability));
-  if (filters.postedWithin) out = out.filter((l) => postedBucket(l.postedAt) === filters.postedWithin);
+  /* MICRO-R7 (3/10 §4.9): نافذة النشر تراكمية — «آخر أسبوع» تشمل ما
+   *  نشر في آخر 24 ساعة كذلك (كانت مساواة الحاوية تستثنيه فأعطى
+   *  «آخر أسبوع» صفراً في أقسام كل حديثها في يومها). */
+  if (filters.postedWithin) {
+    const WINDOW_RANK: Record<'day' | 'week' | 'month', number> = { day: 1, week: 2, month: 3 };
+    out = out.filter((l) => WINDOW_RANK[postedBucket(l.postedAt)] <= WINDOW_RANK[filters.postedWithin!]);
+  }
   if (filters.verifiedOnly) out = out.filter((l) => marketSupplierById(l.supplierId)?.verified ?? false);
   if (filters.madeInJordan) out = out.filter((l) => l.madeInJordan === true);
   /* MICRO-R7 (10-search §5): حدود السعر بالفلس — بلا سعر لا يدخل. */

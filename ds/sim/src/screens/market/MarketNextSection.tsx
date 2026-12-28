@@ -106,46 +106,59 @@ function NextFilterBar({ onOpenFilters }: { onOpenFilters: () => void }) {
   const showJordan = cat == null || cat.kind === 'product';
 
   /* الاختيارات السريعة (L07): مدينتي، وأقل من 10 د، وآخر أسبوع، وموثّق،
-   * وصنع في الأردن — الضغط يختار أو يزيل فوراً (§4.1). */
+   * وصنع في الأردن — الضغط يختار أو يزيل فوراً (§4.1). واختيار سريع
+   * لا يعطي أي نتيجة وحده لا يُعرض (§4.9) — المختار يبقى ظاهراً أياً
+   * كان عدده (هو المطبق فعلاً). */
+  const countWith = (patch: Partial<MarketFilters>) =>
+    applyMarketFilters(state.market.listings, { ...filters, ...patch }, myArea).length;
   const quick: { id: string; label: string; selected: boolean; onPress: () => void }[] = [];
   if (myArea.city) {
     const city = myArea.city;
+    const selected = filters.locations.includes(city);
+    if (selected || countWith({ locations: [city] }) > 0) {
+      quick.push({
+        id: 'city',
+        label: NEXT_FILTER_WORDS.inCity(city),
+        selected,
+        onPress: () =>
+          setFilter({
+            locations: selected ? filters.locations.filter((l) => l !== city) : [city],
+          }),
+      });
+    }
+  }
+  const priceSelected = filters.priceMin == null && filters.priceMax === QUICK_PRICE_MAX_FILS;
+  if (priceSelected || countWith({ priceMin: null, priceMax: QUICK_PRICE_MAX_FILS }) > 0) {
     quick.push({
-      id: 'city',
-      label: NEXT_FILTER_WORDS.inCity(city),
-      selected: filters.locations.includes(city),
+      id: 'price',
+      label: NEXT_FILTER_WORDS.underPrice,
+      selected: priceSelected,
       onPress: () =>
-        setFilter({
-          locations: filters.locations.includes(city)
-            ? filters.locations.filter((l) => l !== city)
-            : [city],
-        }),
+        setFilter(
+          priceSelected
+            ? { priceMin: null, priceMax: null }
+            : { priceMin: null, priceMax: QUICK_PRICE_MAX_FILS },
+        ),
     });
   }
-  quick.push({
-    id: 'price',
-    label: NEXT_FILTER_WORDS.underPrice,
-    selected: filters.priceMin == null && filters.priceMax === QUICK_PRICE_MAX_FILS,
-    onPress: () =>
-      setFilter(
-        filters.priceMin == null && filters.priceMax === QUICK_PRICE_MAX_FILS
-          ? { priceMin: null, priceMax: null }
-          : { priceMin: null, priceMax: QUICK_PRICE_MAX_FILS },
-      ),
-  });
-  quick.push({
-    id: 'week',
-    label: MK.postedWithin.week,
-    selected: filters.postedWithin === 'week',
-    onPress: () => setFilter({ postedWithin: filters.postedWithin === 'week' ? null : 'week' }),
-  });
-  quick.push({
-    id: 'verified',
-    label: MK.filter.verified,
-    selected: filters.verifiedOnly,
-    onPress: () => setFilter({ verifiedOnly: !filters.verifiedOnly }),
-  });
-  if (showJordan) {
+  const weekSelected = filters.postedWithin === 'week';
+  if (weekSelected || countWith({ postedWithin: 'week' }) > 0) {
+    quick.push({
+      id: 'week',
+      label: MK.postedWithin.week,
+      selected: weekSelected,
+      onPress: () => setFilter({ postedWithin: weekSelected ? null : 'week' }),
+    });
+  }
+  if (filters.verifiedOnly || countWith({ verifiedOnly: true }) > 0) {
+    quick.push({
+      id: 'verified',
+      label: MK.filter.verified,
+      selected: filters.verifiedOnly,
+      onPress: () => setFilter({ verifiedOnly: !filters.verifiedOnly }),
+    });
+  }
+  if (showJordan && (filters.madeInJordan || countWith({ madeInJordan: true }) > 0)) {
     quick.push({
       id: 'jordan',
       label: MK.filter.jordan,

@@ -9707,7 +9707,8 @@ function Ve({
                       className: "mds-sheet-title-full mds-type-title-card",
                       children: e
                     }
-                  )
+                  ),
+                  c ? /* @__PURE__ */ t("div", { className: "mds-sheet-actions mds-sheet-actions--bar", children: c }) : null
                 ] })
               ) : /* @__PURE__ */ d(re, { children: [
                 /* @__PURE__ */ d(
