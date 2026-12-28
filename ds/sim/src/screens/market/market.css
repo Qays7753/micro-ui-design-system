@@ -758,29 +758,10 @@
   font-weight: 600;
 }
 
-/* §1.5 (أمر المطابقة 26/12): «شاهدتها مؤخراً» بلا بطاقة بيضاء —
-   الصورة 104 والاسم والسعر تحتها على القماش نفسه. بطاقة mini
-   المكتبة تفقد سطحها وحاشيتها وحدّها في هذا الشريط وحده؛ شريط
-   الرئيسية القديمة (بمظهر البطاقة المعتاد) لا يُمسّ. */
-/* فجوة الشريط: surface-to-surface (12) — المعيار 4.0 (سطر 372) يسمّي
-   ListingCard صراحة في «لا سطحين متجاورين تحت layout.surface-to-
-   surface» والفحص 4 يمسكها، والمعيار يقدم على النموذج فيما تعارضا
-   فيه (سابقة شريط الرئيسية القديمة أعلاه حرفياً: كانت 8 كالمواصفة
-   فصارت 12 بالمعيار). */
-.sim-next-recent {
-  gap: var(--mds-layout-surface-to-surface);
-}
-
-.sim-next-recent .mds-listing-card--mini {
-  background: none;
-  padding: 0;
-  border-radius: 0;
-  inline-size: var(--mds-size-listing-recent-image);
-}
-
-.sim-next-recent .mds-listing-card--mini .mds-listing-card-figure {
-  border-radius: var(--mds-radius-sm);
-}
+/* MICRO-R7 (3/11): حُذفت قواعد sim-next-recent التي كانت تجرد بطاقة
+   mini من سطحها (الصورة 104 بلا بطاقة بيضاء) — المصغرة صارت شكل
+   البطاقة نفسها (142 بسعره ووحدته وزر حفظه) وصفها صف المكوّن
+   mds-card-strip. */
 
 /* S15: عناوا مجموعتي «كل الأقسام» — .h النموذج (18/28/600) بهامش
    النموذج (12/10) على الرمز الأقرب. */
@@ -791,10 +772,22 @@
   margin-block: var(--mds-space-12) var(--mds-space-8);
 }
 
-/* §2.3/S06: شاشة كل الفلاتر — أسطر التفاتات والزر بعرض المسار. */
+/* §2.3/S06: شاشة كل الفلاتر — أسطر التفاتات والزر بعرض المسار.
+   MICRO-R7 (3/10): صارت الصفحة الكاملة (Sheet size="full") — البطاقات
+   (FilterGroup) بعضها فوق بعض بفاصل جسم الشاشة. */
 .sim-next-allfilters {
   display: flex;
   flex-direction: column;
   gap: var(--mds-layout-surface-to-surface);
   padding-block-end: var(--mds-space-16);
+}
+
+/* MICRO-R7 (3/10 §4.8 وسطر «لا نتيجة» في SearchFilters.css): سطر السبب
+   فوق زر الإصلاح في شريط ActionBar — ثانوي متمركز بحجم label. */
+.sim-next-allfilters .mds-action-bar-caption {
+  flex-basis: 100%;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  text-align: center;
 }

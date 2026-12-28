@@ -6,10 +6,11 @@
  * sheet. All through the REAL UI (render + press), the established pattern.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { App } from '../App';
+import { SIM_OPENED_AT } from '../clock';
 import { SimProvider } from '../state/store';
 
 afterEach(cleanup);
@@ -228,20 +229,34 @@ describe('جولة المستخدم — المالية تعمل من أولها 
   });
 
   test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {
+    /* تثبيت الساعة عند ثلاث ساعات بعد الفتح: انتهاء العرض يومها دائماً
+     * فيكون أول «يحتاجك» (وزره «اعرض السعر») أياً كانت ساعة التشغيل —
+     * وبين 22:00 و24:00 UTC يعبر الانتهاء منتصف الليل فيغيب عن المعروض.
+     * Date وحدها مزيفة فالمؤقتات الحية كما هي. */
+    vi.useFakeTimers({ toFake: ['Date'], now: SIM_OPENED_AT + 3 * 60 * 60 * 1000 });
     render(
       <SimProvider>
         <App />
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    // S-نقل: بطاقة العرض NextActionCard — الفعل الأساسي «افتح التوصيلة»
-    // هو الذي يفتح ورقة الكائن (الشارة نصها «عرض سعر ساري» لا زر).
-    await press(screen.getByRole('button', { name: 'افتح التوصيلة' }));
+    /* MICRO-R7 (05 §4): بطاقة «يحتاجك» الواحدة NeedsYou — أول القائمة
+     * غالباً العرض (ينتهي اليوم) فيكون الكبيرة وزره «اعرض السعر» يفتح
+     * صفحة التوصيلة، وإن نزل صفاً فضغط الصف يفتح الشيء نفسه — أياً كان
+     * موقعه بحسب الساعة، الاثنان يفتحان ورقة ت1. */
+    const needs = document.querySelector('[data-section-kind="needs-you"]')!;
+    const quoteRow = [...needs.querySelectorAll('.mds-object-row')].find((r) =>
+      (r.textContent ?? '').includes('ردّ على عرض عمر الزعبي'),
+    ) as HTMLElement | undefined;
+    const quoteBtn = [...needs.querySelectorAll('button')].find((b) => b.textContent === 'اعرض السعر') as HTMLElement | undefined;
+    expect(quoteRow || quoteBtn).toBeTruthy();
+    await press(quoteRow ?? quoteBtn!);
     // ورقة الكائن تُفتح على ت1 (محتوى التوصيل الكامل يأتي في وحدة التوصيل SU3)
     // — القرار 83 (فحص المكوّنات 25/12/2026): عنوان الورقة وجهة التوصيل
     // بلا رقم داخلي.
     const sheet = document.querySelector('.mds-sheet');
     expect(sheet).toBeTruthy();
     expect(sheet!.getAttribute('aria-label')).toBe('إلى مرج الحمام');
+    vi.useRealTimers();
   });
 });

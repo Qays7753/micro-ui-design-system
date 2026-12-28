@@ -9767,7 +9767,8 @@ function Ve({
                       className: "mds-sheet-title-full mds-type-title-card",
                       children: e
                     }
-                  )
+                  ),
+                  c ? /* @__PURE__ */ t("div", { className: "mds-sheet-actions mds-sheet-actions--bar", children: c }) : null
                 ] })
               ) : /* @__PURE__ */ d(re, { children: [
                 /* @__PURE__ */ d(
@@ -23690,7 +23691,7 @@ function Q5({
                   ) })
                 ),
                 h === S && !r ? /* @__PURE__ */ d("span", { className: "mds-chart-bars-badge", children: [
-                  M.shortLabel ? /* @__PURE__ */ t("span", { className: "mds-chart-bars-badge-label", children: M.label }) : null,
+                  M.shortLabel ? /* @__PURE__ */ t("span", { className: "mds-chart-bars-badge-label mds-type-caption", children: M.label }) : null,
                   /* @__PURE__ */ t(Me, { value: Math.abs(M.value), direction: M.value < 0 ? "loss" : "in", size: "md" })
                 ] }) : null,
                 M.value < 0 && !r && e.length <= 6 ? /* @__PURE__ */ t(
