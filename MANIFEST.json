@@ -2678,7 +2678,7 @@
   "tools/ds-gates/probe-tabbar-200.py": "45ee5b47ff89d4b4bbc79474f30969b4f47fe321a364159e8f43ddea250ed514",
   "tools/ds-gates/probe-tools-shots.py": "2315709a13097fc2bbf5df482cc3002833d516b82836dc40ccd3aa9a8cfad8df",
   "tools/ds-gates/probe-week-fold.py": "9dd0ecbeee7aba93b095aacdfe15e16442520be157a0a892f447a8d266266741",
-  "tools/ds-gates/run-ds-gates.py": "f863c6bc0461f3cd0e5a43f48f710168455abaf356cc5e300e8988ff3df24b03",
+  "tools/ds-gates/run-ds-gates.py": "dede8ad19e9842e88f01a33a897f9c3d0ad0919843c9bdf67023e2c6e7c8bd00",
   "tools/extract-identity-baselines.py": "57254646e9e7fe7ae13a8dd3931b6145b9daf123bc0cc57c0b3aa072e4c6171d",
   "tools/hardcoded-text-check.py": "297040bdb379442dc478cce805b471f20aec66066e70793a11bf3313087e6860",
   "tools/host-check.py": "a933074122495fe693e4cb4b23f09f2ff07910f43b07c40c2e8d77ca0ac79a1f",
