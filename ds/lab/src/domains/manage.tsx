@@ -34,13 +34,16 @@ import type { DomainSection } from './index';
 function NeedsYouGarden() {
   const [done, setDone] = useState<string[]>([]);
   const fire = (label: string) => setDone((d) => [...d, label]);
+  /* معرفات البيانات عبر دالة لا نص حرفي بعد id: — ماسح الكتالوج في
+     ds-registry يقرأ حرفياً `{ id: 'x' }` كقسم (نمط NOTIF_DEMO_IDS). */
+  const nyId = (i: number) => `ny-${i}`;
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">أكثر من ثلاثة — الأول كبيراً ثم صفّان (N01)</span>
         <NeedsYou
           items={[
             {
-              id: 'n1',
+              id: nyId(1),
               icon: <HandArrowDownIcon size={20} />,
               tone: 'in',
               sentence: <>حصّل <Money value={45} /> من سلمى الحوراني</>,
@@ -50,7 +53,7 @@ function NeedsYouGarden() {
               onPress: () => fire('فتح دين سلمى'),
             },
             {
-              id: 'n2',
+              id: nyId(2),
               icon: <RetryIcon size={20} />,
               tone: 'waiting',
               sentence: <>أعد حفظ حركة <Money value={45} /></>,
@@ -61,7 +64,7 @@ function NeedsYouGarden() {
               onPress: () => fire('تفاصيل الحركة'),
             },
             {
-              id: 'n3',
+              id: nyId(3),
               icon: <FundBankIcon size={20} />,
               sentence: 'راجع فلوسك',
               reason: 'رصيدك تحت الصفر في الحساب',
@@ -70,7 +73,7 @@ function NeedsYouGarden() {
               onPress: () => fire('صفحة الصندوق'),
             },
             {
-              id: 'n4',
+              id: nyId(4),
               icon: <EditIcon size={20} />,
               sentence: 'أكمل طلب 1190',
               reason: 'يسجل ناقص',
@@ -84,7 +87,7 @@ function NeedsYouGarden() {
         <NeedsYou
           items={[
             {
-              id: 'one',
+              id: nyId(5),
               icon: <HandArrowDownIcon size={20} />,
               tone: 'in',
               sentence: <>حصّل <Money value={3} /> من رنا العبادي</>,
@@ -100,7 +103,7 @@ function NeedsYouGarden() {
         <NeedsYou
           items={[
             {
-              id: 'l1',
+              id: nyId(6),
               icon: <HandArrowDownIcon size={20} />,
               tone: 'in',
               sentence: <>حصّل <Money value={1274250} /> من مؤسسة الورشة الياسمين للخياطة والمطرزات الفنية</>,
@@ -110,7 +113,7 @@ function NeedsYouGarden() {
               onPress: () => fire('دين الورشة'),
             },
             {
-              id: 'l2',
+              id: nyId(7),
               icon: <OrderIcon size={20} />,
               sentence: 'طلب متأخر — توزيعة شموع معطرة لعرس أهل الزعبطططططط في عمّان الغربية',
               reason: 'متأخر',
@@ -119,7 +122,7 @@ function NeedsYouGarden() {
               onPress: () => fire('صفحة الطلب المتأخر'),
             },
             {
-              id: 'l3',
+              id: nyId(8),
               icon: <DeliveryIcon size={20} />,
               sentence: 'مقترح توصيلة بلا سعر',
               reason: 'ينتظر قرارك',
