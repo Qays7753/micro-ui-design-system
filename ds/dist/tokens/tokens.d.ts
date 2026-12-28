@@ -313,8 +313,8 @@ export declare const tokens: {
         readonly "money-fils-small-opacity": "0.9";
         readonly "welcome-title": {
             readonly font: "display";
-            readonly size: 32;
-            readonly line: 42;
+            readonly size: 27;
+            readonly line: 38;
             readonly weight: 600;
         };
         readonly "notification-line": {
@@ -492,6 +492,7 @@ export declare const tokens: {
         readonly "notification-card": 20;
         readonly "chart-detail": 9;
         readonly "chart-swatch": 3;
+        readonly "money-quad-inner": 8;
     };
     readonly border: {
         readonly hairline: 1;
@@ -565,7 +566,7 @@ export declare const tokens: {
         readonly badge: 24;
         readonly "badge-max-width": 160;
         readonly "icon-movement": 28;
-        readonly icon: readonly [14, 16, 20, 22, 24];
+        readonly icon: readonly [14, 16, 20, 22, 24, 28];
         readonly entity: readonly [32, 44, 64];
         readonly "ask-symbol": 28;
         readonly "ask-symbol-inline": 16;
@@ -650,7 +651,7 @@ export declare const tokens: {
         readonly "category-tile": 96;
         readonly "category-icon": 32;
         readonly "listing-card-text-min": "6em";
-        readonly "listing-mini-width": 120;
+        readonly "listing-mini-width": 142;
         readonly "listing-recent-image": 104;
         readonly "empty-state-content-max": 280;
         readonly "splash-lockup": 240;
@@ -732,6 +733,24 @@ export declare const tokens: {
         readonly "size-photo-crop-icon-small": 18;
         readonly "size-start-art-project-h": 262;
         readonly "movement-detail-row": 44;
+        readonly "money-quad": {
+            readonly cell: 104;
+            readonly "cell-gap": 6;
+            readonly center: "max(82px, 25cqi)";
+            readonly number: "7.2cqi";
+            readonly "number-6": "6cqi";
+            readonly "number-9": "4.2cqi";
+            readonly "center-number": "6.9cqi";
+            readonly "center-number-6": "5.8cqi";
+            readonly "center-number-9": "4.5cqi";
+            readonly fils: "max(10px, 52%)";
+        };
+        readonly "period-step": 48;
+        readonly "period-now-min": 64;
+        readonly "tile-action": 112;
+        readonly "start-art-welcome-min": 200;
+        readonly "start-logo-board": 144;
+        readonly "start-logo-splash": 210;
     };
     readonly motion: {
         readonly duration: {
@@ -1083,6 +1102,39 @@ export declare const tokens: {
                     readonly "stay-ms": 6000;
                     readonly "shift-px": 6;
                     readonly ease: "cubic-bezier(.3333, 1, .6667, 1)";
+                };
+                readonly first: {
+                    readonly "symbol-max": 116;
+                    readonly "symbol-ratio": 0.3;
+                    readonly "symbol-small": 46;
+                    readonly gap: 16;
+                    readonly "fit-ratio": 4.2;
+                    readonly center: 0.46;
+                    readonly "seed-rate": 1.62;
+                    readonly "resize-lead-ms": 60;
+                    readonly "resize-ms": 300;
+                    readonly "english-at-ms": 820;
+                    readonly "arabic-at-ms": 1580;
+                    readonly "name-in-ms": 300;
+                    readonly "name-hold-ms": 460;
+                    readonly "name-out-ms": 240;
+                    readonly "name-slide": 0.75;
+                    readonly open: 32;
+                    readonly "open-more": 13;
+                    readonly "open-less": 9;
+                    readonly "pulse-at-ms": 2340;
+                    readonly "pulse-lead-ms": 200;
+                    readonly "pulse-step-ms": 230;
+                    readonly "pulse-ms": 230;
+                    readonly "pulse-scale": 0.13;
+                    readonly "pulse-spread": 10;
+                    readonly "pulse-out": 9;
+                    readonly "fly-at-ms": 2960;
+                    readonly "fly-ms": 400;
+                    readonly "fly-lift": 0.86;
+                    readonly "page-lead-ms": 60;
+                    readonly "word-ms": 340;
+                    readonly "reduced-ms": 160;
                 };
             };
         };
