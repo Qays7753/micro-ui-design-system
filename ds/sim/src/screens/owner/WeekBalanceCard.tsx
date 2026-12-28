@@ -6,8 +6,9 @@
  *
  * - الأرقام من الحركات المحفوظة وحدها (ف13: لا تحويل — لا يغيّر صافي
  *   مالك الصناديق — ولا مسودة).
- * - العناوين كما في النموذج W01-W04: «هذا الأسبوع» ثم «الأسبوع الماضي»
- *   ثم التاريخ هو العنوان وتحته «قبل أسبوعين» و«قبل N أسابيع».
+ * - العناوين كما في النموذج W01-W04 (وMICRO-R7 2/09 §أ): «هذا الأسبوع»
+ *   ثم «الأسبوع الماضي»، ومن أسبوعين فأبعد كلمة البعد عنواناً («قبل
+ *   أسبوعين») والتاريخ تحته.
  * - «التالي» معطّل في الأسبوع الحالي، و«السابق» يقف عند أسبوع أقدم
  *   حركة (ما قبله فارغ دائماً فلا معنى للنزول تحته).
  * - الإخفاء العام يسري: الميزان رمادي كله والكلمة «زاد أو نقص» (W06).
@@ -84,12 +85,14 @@ export function WeekBalanceCard() {
 
   const diff = incomeMinusExpense(sums);
   const range = weekRangeText(from, to);
-  const title = back === 0 ? 'هذا الأسبوع' : back === 1 ? 'الأسبوع الماضي' : range;
+  /* MICRO-R7 (2/09 §أ): من أسبوعين فأبعد العنوان كلمة البعد («قبل
+     أسبوعين») والتاريخ تحته — الأسبوعان الأولان كما كانا. */
+  const title = back === 0 ? 'هذا الأسبوع' : back === 1 ? 'الأسبوع الماضي' : weekCaption(back, range);
 
   return (
     <ChartBalance
       title={title}
-      caption={back <= 1 ? range : weekCaption(back, range)}
+      caption={range}
       hidden={amountsHidden}
       income={{ name: 'دخل', value: sums.income, text: balanceText(sums.income), unit: 'د' }}
       expense={{ name: 'خرج', value: sums.expense, text: balanceText(sums.expense), unit: 'د' }}
@@ -118,6 +121,13 @@ export function WeekBalanceCard() {
         onPress: () => setBack((b) => Math.max(0, b - 1)),
         disabled: back <= 0,
       }}
+      /* MICRO-R7 (2/09 §أ): الوسط كله زر يرجع لهذا الأسبوع — يُمرَّر
+         حين back > 0 وحده (في الأسبوع الحالي لا رجوع). */
+      onReturn={
+        back > 0
+          ? { label: 'ارجع', srLabel: 'ارجع لهذا الأسبوع', onPress: () => setBack(0) }
+          : undefined
+      }
     />
   );
 }

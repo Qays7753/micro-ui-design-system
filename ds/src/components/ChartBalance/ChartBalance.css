@@ -7,59 +7,73 @@
   border: 1px solid var(--mds-color-surface-edge);
 }
 
+/* ── MICRO-R7 (2/09-week-and-month §أ): رأس الميزان — نسخ حرفي من
+      component.css بالنموذج (قسم أ وحده). العنوان والتاريخ في الوسط بلا
+      إطار، وعلى كل جهة سهم له ذيل على دائرة فاتحة؛ اليمين هو التالي
+      والأسهم لا تُعكس. القوس وشحطته و«زاد معك» و«دخل» و«خرج» لم تتغير
+      (قواعدها كما كانت أدناه). يحل هذا محل قواعد header وtitle وcaption
+      وsteps وstep القديمة. ── */
 .mds-chart-balance-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--mds-size-period-step) minmax(0, 1fr) var(--mds-size-period-step);
   align-items: center;
-  justify-content: space-between;
+}
+
+.mds-chart-kit-card .mds-chart-balance-step {
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-period-step);
+  block-size: var(--mds-size-period-step);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+.mds-chart-kit-card .mds-chart-balance-step:active {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
+/* لا أسبوع بعده: يبهت ولا يختفي، حتى يبقى الرأس متوازناً. */
+.mds-chart-kit-card .mds-chart-balance-step:disabled {
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-disabled-fg);
+  opacity: 1;
+}
+
+.mds-chart-kit-card .mds-chart-balance-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
   min-block-size: var(--mds-size-touch-min);
+  text-align: center;
 }
 
 .mds-chart-balance-title {
   margin: 0;
   font-size: var(--mds-type-title-card-size);
-  font-weight: 600;
-  line-height: var(--mds-type-chart-balance-line);
+  font-weight: var(--mds-type-title-card-weight);
+  line-height: var(--mds-type-title-card-line);
 }
 
 .mds-chart-balance-caption {
   margin: 0;
   color: var(--mds-color-text-secondary);
   font-size: var(--mds-type-caption-size);
+  font-weight: var(--mds-type-caption-weight);
   line-height: var(--mds-type-caption-line);
 }
 
-.mds-chart-balance-steps {
-  display: flex;
-  flex: none;
-  margin-inline-end: calc(-1 * var(--mds-space-12));
+/* «ارجع»: يظهر حين تبتعد عن هذا الأسبوع. الوسط كله يُضغط. */
+.mds-chart-balance-return {
+  color: var(--mds-color-brand-text);
+  font-weight: var(--mds-type-caption-strong-weight);
 }
 
-.mds-chart-kit-card .mds-chart-balance-step {
-  display: grid;
-  place-items: center;
-  inline-size: var(--mds-size-touch-min);
-  block-size: var(--mds-size-touch-min);
-  border-radius: var(--mds-radius-md);
-}
-
-.mds-chart-kit-card .mds-chart-balance-step:disabled {
-  cursor: default;
-  opacity: .35;
-}
-
-/* عيب مثبت بالقياس يُصلح ويُكتب (القرار 91): زر الخطوة في النموذج ساكن
-   اللمس — 23.2 لا يجيز عنصراً تفاعلياً صامت اللمس، وقياس ds-states على
-   البناء قبله صفر تغيير بين الضغط والسكون. المعيار الموحد في المكتبة
-   كله (WeekStrip وعناصر اليوم وشريحة 23.2 المقيسة 25/12): سطح الضغط
-   surface-pressed عند :active وحده — لا تغيير في السكون ولا في المقاس. */
-.mds-chart-kit-card .mds-chart-balance-step:active {
-  background-color: var(--mds-color-surface-pressed);
-}
-
-.mds-chart-balance-arrow {
-  display: block;
-  inline-size: var(--mds-size-icon-20);
-  block-size: var(--mds-size-icon-20);
+.mds-chart-kit-card .mds-chart-balance-heading:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
 }
 
 /* ── الميزان ── */
