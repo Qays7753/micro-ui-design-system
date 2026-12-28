@@ -33,6 +33,7 @@
 import { type ReactNode } from 'react';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
+import { SlideName } from '../SlideName/index';
 import {
   rowMotionAnimationEnd,
   rowMotionAttrs,
@@ -120,6 +121,9 @@ export function ObjectRow({
     disabled ? 'mds-object-row--disabled' : '',
     interactive ? '' : 'mds-object-row--passive',
     layout === 'share' ? 'mds-object-row--share' : '',
+    /* MICRO-R7 (06-rows §1): صف بلا سطر ثانٍ (لا وصف ولا كمية) — في
+       الوسط؛ الصف ذو السطر الثاني يبدأ سطوره من أعلى (الشكل المعتمد). */
+    caption === undefined && labelEnd === undefined ? 'mds-object-row--single' : '',
     /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
        بلون problem-fg (نُقل من قواعد المحاكاة الجانبية). */
     danger ? 'mds-object-row--danger' : '',
@@ -154,11 +158,13 @@ export function ObjectRow({
         />
       )}
       <span className="mds-object-row-text">
-        {/* القرار 21 (#51): the accent word paints brand-signal-text —
-            only a plain-string label is word-painted; a node label owns
-            its own spans. */}
-        {labelEnd === undefined ? (
-          <span className="mds-object-row-title mds-type-body-strong">
+        {/* MICRO-R7 (06-rows §1): الاسم على سطر واحد دائماً — ما اتسع له
+            سطره سكن، وما طال خفّ طرفه ومشى وحده (طابور SlideName واحد
+            لكل الشاشة)، وبلا «…» (المحذوف). القرار 21 (#51) باقٍ: كلمة
+            التمييز بلونها — النص المسموع كامل والحركة شكل لا نص
+            (القسم 4: لا تُضاف الحركة إلى القارئ). */}
+        <span className="mds-object-row-title mds-type-body-strong">
+          <SlideName>
             {typeof label === 'string' && highlight && label.includes(highlight)
               ? label.split(highlight).flatMap((part, i, arr) => [
                   part,
@@ -167,31 +173,18 @@ export function ObjectRow({
                     : null,
                 ])
               : label}
-          </span>
-        ) : (
-          /* البندان 215 و216: الاسم يُقص بـ«…» ونهايته (الكمية
-             «× 150») تبقى ظاهرة على السطر نفسه. النهاية داخل
-             نص العنوان نفسه (بفاصل مسافة مرئي) فيسمعها قارئ
-             الشاشة معه مرة واحدة. */
-          <span className="mds-object-row-title mds-object-row-title--with-end mds-type-body-strong">
-            <span className="mds-object-row-title-main">
-              {typeof label === 'string' && highlight && label.includes(highlight)
-                ? label.split(highlight).flatMap((part, i, arr) => [
-                    part,
-                    i < arr.length - 1
-                      ? <span key={i} className="mds-object-row-hl">{highlight}</span>
-                      : null,
-                  ])
-                : label}
-            </span>
-            <span className="mds-object-row-title-end" aria-hidden="true">
-              {'\u00A0'}
-              {labelEnd}
-            </span>
-          </span>
-        )}
-        {caption ? (
+          </SlideName>
+        </span>
+        {/* MICRO-R7 (القسم 5 — البندان 215 و216 يحل محلهما): الكمية
+            (labelEnd) انتقلت من الاسم إلى أول السطر الثاني فلا تختفي
+            قبل أن يمشي الاسم. نص حقيقي في سطر الوصف — قارئ الشاشة
+            يسمعه مرة واحدة مع الكل. */}
+        {labelEnd !== undefined || caption ? (
           <span className="mds-object-row-caption mds-type-caption">
+            {labelEnd !== undefined ? (
+              <span className="mds-object-row-quantity">{labelEnd}</span>
+            ) : null}
+            {labelEnd !== undefined && caption ? ' ' : null}
             {/* R3 (check 21): a string caption's date/time digits ride the
                 shared LTR isolation; a node caption owns its own spans. */}
             {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}

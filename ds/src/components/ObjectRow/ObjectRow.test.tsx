@@ -94,7 +94,10 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(captionBlock).not.toContain('white-space: nowrap');
     const titleBlock = css.split('\n.mds-object-row-title {')[1]?.split('}')[0] ?? '';
     expect(titleBlock).toContain('white-space: nowrap');
-    expect(titleBlock).toContain('text-overflow: ellipsis');
+    /* MICRO-R7 (ما يُحذف لـObjectRow): text-overflow: ellipsis حُذف من
+       العنوان — الاسم سطر واحد بلا «…»: طرفه يخف (SlideName) وما طال
+       يمشي. عقد #13 للوصف باقٍ كما هو. */
+    expect(titleBlock).not.toContain('text-overflow: ellipsis');
   });
 
   it('DIAGNOSIS-PHONE #2 + C2.2 (البند 104): the end keeps its content width and DROPS BELOW the text when the row cannot hold both — nothing truncates, the money value keeps nowrap', () => {
@@ -112,25 +115,29 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     // check 9\'s separator units could never fit.
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
     const timeBlock = css.split('.mds-object-row-time {')[1]?.split('}')[0] ?? '';
-    expect(timeBlock).toContain('white-space: normal');
-    expect(timeBlock).toContain('overflow-wrap: anywhere');
-    expect(timeBlock).not.toContain('white-space: nowrap');
+    /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك — سطر الوقت
+       واحد (nowrap)، وإن ضاق الصف نزل عموده كله تحت الاسم
+       (flex-wrap على الصف) فلا قصّ ولا لفّ عنده. */
+    expect(timeBlock).toContain('white-space: nowrap');
+    expect(timeBlock).not.toContain('overflow-wrap: anywhere');
     const valueBlock = css.split('.mds-object-row-value {')[1]?.split('}')[0] ?? '';
     expect(valueBlock).toContain('white-space: nowrap');
     const endBlock = css.split('.mds-object-row-end {')[1]?.split('}')[0] ?? '';
-    // the mechanism now: the column's basis is capped at half the row (a
-    // long secondary line's uncapped basis starved the title's column to
-    // 0px — the title vanished, the caption stacked 36 lines), it never
-    // shrinks below its content (the value's nowrap line IS its floor —
-    // 23.4 item 5's "never truncated" holds exactly), and the ROW wraps
-    // it below the text when the text's own C2.2 floor cannot hold the
-    // same line.
-    expect(endBlock).toContain('flex-shrink: 0');
-    expect(endBlock).toContain('max-inline-size: 50%');
+    /* MICRO-R7 (ما يُحذف): سقف النصف (max-inline-size: 50%) حُذف —
+       عمود النهاية بعرض محتواه (flex: none) وأرضيته سطر القيمة
+       (min-content)، والصف يلفّه تحت النص حين لا يتّسعان — لا قص
+       أبداً. */
+    expect(endBlock).toContain('flex: none');
+    expect(endBlock).not.toContain('max-inline-size: 50%');
     const rowBlock = css.split('.mds-object-row {')[1]?.split('}')[0] ?? '';
     expect(rowBlock).toContain('flex-wrap: wrap');
     const textBlock = css.split('.mds-object-row-text {')[1]?.split('}')[0] ?? '';
-    expect(textBlock).toContain('min-inline-size: var(--mds-size-row-text-min-width)');
+    /* MICRO-R7 (ما يُحذف): أساس النص صار flex: 1 1 0 (لا max-content)
+       وأرضيته خمسة أضعاف حجم الخط — عندها ينزل عمود النهاية تحت
+       الاسم (R13) فلا قصّ أبداً. */
+    expect(textBlock).toContain('flex: 1 1 0');
+    expect(textBlock).toContain('min-inline-size: calc(var(--mds-type-body-size) * 5)');
+    expect(textBlock).not.toContain('flex-basis: max-content');
   });
 
   it('renders a passive div when no onPress is given (no fake buttons)', () => {
@@ -396,7 +403,10 @@ describe('144 (مراجعة الهاتف): the end column\'s explicit floor — 
     // VALUE's own line is the floor»); the cap stays for the pathological
     // long trailing line (its min-content stays small).
     expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*min-inline-size:\s*min-content/s);
-    expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*max-inline-size:\s*50%/s);
+    /* MICRO-R7 (ما يُحذف): سقف النصف (50%) حُذف من عمود النهاية —
+       المبلغ لا يُقص أبداً: الأرضية الصريحة (min-content) هي العقد
+       كله، والصف يلفّ العمود تحت الاسم حين لا يتّسعان. */
+    expect(css).not.toMatch(/\.mds-object-row-end\s*\{[^}]*max-inline-size:\s*50%/s);
   });
 });
 
@@ -426,53 +436,62 @@ describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القاب�
     expect(liveRow.tagName).toBe('BUTTON');
   });
 
-  it('خ9 (لوحة §3.8 / C2): عمود النص بعرض محتواه ولا ينكمش — فالنهاية تنزل تحت العنوان حين لا يتّسعان، ولا يُقص العنوان بجانب المبلغ', () => {
+  it('خ9 (لوحة §3.8 / C2): عمود النص وأرضية خمسة أضعاف الخط — فالنهاية تنزل تحت العنوان حين لا يتّسعان، ولا يُقص العنوان بجانب المبلغ', () => {
     // القياس بالمسبار probe-k89 على المحركين أثبت الكسر قبل الإصلاح
     // (عنوان 175px في خانة 120px والمبلغ بجانبه على 200%) — العقد هنا
-    // في CSS: أساس عمود النص محتواه كاملاً، لا انكماش، وسقف الصف.
+    // في CSS. MICRO-R7 (ما يُحذف): أساس النص لم يعد max-content —
+    // أساسه صفر (flex: 1 1 0) وأرضيته خمسة أضعاف حجم الخط (R13:
+    // «يحدث فقط إذا بقي للاسم أقل من خمسة أضعاف حجم الخط»)، والصف
+    // يلف فتنزل النهاية تحت النص: نفس عقد خ9 (لا قصّ بجانب المبلغ)
+    // بآلية الشكل المعتمد.
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
     const textBlock = css.split('.mds-object-row-text {')[1]?.split('\n}')[0] ?? '';
-    expect(textBlock).toContain('flex-basis: max-content');
-    expect(textBlock).toContain('flex-shrink: 0');
-    expect(textBlock).toContain('max-inline-size: 100%');
+    expect(textBlock).toContain('flex: 1 1 0');
+    expect(textBlock).toContain('min-inline-size: calc(var(--mds-type-body-size) * 5)');
+    expect(textBlock).not.toContain('flex-basis: max-content');
     // والصف يلف فتنزل النهاية تحت النص (C2.2 البند 104 باقية)
     const rowBlock = css.split('.mds-object-row {')[1]?.split('\n}')[0] ?? '';
     expect(rowBlock).toContain('flex-wrap: wrap');
   });
 });
 
-  it('البندان 215 و216: labelEnd — الاسم يُقص وحده والكمية تبقى ظاهرة، وسطر واحد وقارئ الشاشة يسمع الكل مرة واحدة', () => {
+  it('MICRO-R7 (القسم 5 — البندان 215 و216، يحل محلهما): labelEnd — الكمية أول السطر الثاني والاسم سطر واحد يمشي، وقارئ الشاشة يسمع الكل مرة واحدة', () => {
     const { container } = render(
       <ObjectRow
         label="مرايل عمل — شعار المحل يُطرّز بالخيط الأحمر الذهبي"
         labelEnd="× 150"
+        caption="فستان سهرة · الكاش"
         leading={false}
       />,
     );
-    // بنية العنوان المفصولة موجودة
-    const title = container.querySelector('.mds-object-row-title--with-end');
+    // بنية العنوان القديمة (--with-end/title-main/title-end) زالت:
+    // الاسم وحده في العنوان، داخل SlideName (سطر واحد يخفّ طرفه).
+    const title = container.querySelector('.mds-object-row-title');
     expect(title).not.toBeNull();
-    const main = title!.querySelector('.mds-object-row-title-main');
-    const end = title!.querySelector('.mds-object-row-title-end');
-    expect(main).not.toBeNull();
-    expect(end).not.toBeNull();
-    // الكمية داخل النهاية ومرئية (لا aria-hidden على النص نفسه)
-    expect(end!.textContent).toContain('× 150');
-    // قارئ الشاشة: نص الزر كامل مرة واحدة — الاسم والكمية في النص المسموع
+    expect(title!.classList).not.toContain('mds-object-row-title--with-end');
+    expect(title!.querySelector('.mds-slide-name')).not.toBeNull();
+    expect(title!.querySelector('.mds-object-row-title-main')).toBeNull();
+    // الكمية أول السطر الثاني (سطر الوصف) — لا تختفي قبل أن يمشي الاسم
+    const caption = container.querySelector('.mds-object-row-caption');
+    expect(caption).not.toBeNull();
+    const quantity = caption!.querySelector('.mds-object-row-quantity');
+    expect(quantity).not.toBeNull();
+    expect(quantity!.textContent).toContain('× 150');
+    // أول السطر: الكمية قبل نص الوصف
+    expect(caption!.firstElementChild).toBe(quantity);
+    // قارئ الشاشة: نص الصف كامل مرة واحدة — الاسم في سطره والكمية
+    // نص حقيقي في سطر الوصف (لا aria-hidden يخفيها)
     const row = container.querySelector('.mds-object-row');
     const heard = (row!.getAttribute('aria-label') ?? row!.textContent ?? '');
     expect(heard).toContain('شعار المحل');
     expect(heard).toContain('× 150');
-    // CSS: السابقة لا تنكمش والجزء الرئيسي يأخذ القص وحده
+    // CSS (ما يُحذف): بلا «…» على العنوان — قصّ سطر الاسم داخل SlideName
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
-    const mainBlock = css.split('.mds-object-row-title-main {')[1] ?? '';
-    expect(mainBlock).toMatch(/text-overflow:\s*ellipsis/);
-    expect(mainBlock).toMatch(/min-inline-size:\s*0/);
-    const endBlock = css.split('.mds-object-row-title-end {')[1] ?? '';
-    expect(endBlock).toMatch(/flex:\s*0 0 auto/);
-    // بلا labelEnd: لا بنية مفصولة (كل الصفوف كما كانت)
-    const plain = render(<ObjectRow label="صف عادي" leading={false} />);
-    expect(plain.container.querySelector('.mds-object-row-title--with-end')).toBeNull();
+    const titleBlock = css.split('\n.mds-object-row-title {')[1]?.split('}')[0] ?? '';
+    expect(titleBlock).not.toContain('text-overflow: ellipsis');
+    // بلا labelEnd: لا سطر كمية — الوصف وحده
+    const plain = render(<ObjectRow label="صف عادي" caption="وصف" leading={false} />);
+    expect(plain.container.querySelector('.mds-object-row-quantity')).toBeNull();
   });
 
 describe('البند 231 — مُقصّ السطرين المشترك لا تبطل قاعدة nowrap', () => {

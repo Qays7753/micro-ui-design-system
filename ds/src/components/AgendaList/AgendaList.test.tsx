@@ -165,20 +165,24 @@ describe('AgendaList نمط 6-orders (O02 — قائمة الطلبات)', () =>
     expect(labels.map((h) => h.textContent)).toContain('اليوم · خميس 27/11، 2');
   });
 
-  it('labelEnd يمر إلى الصف: الاسم وحده يُقص والكمية «× 600» تبقى في نهايته', () => {
+  it('labelEnd يمر إلى الصف: الاسم سطره وحده والكمية «× 600» أول السطر الثاني (البندان 215 و216 بعد MICRO-R7 القسم 5)', () => {
     const { container } = render(<AgendaList items={ORDER_DAYS} />);
-    const end = container.querySelector('.mds-object-row-title-end');
-    expect(end?.textContent?.trim()).toBe('× 600');
+    // الكمية أول سطر الوصف — لا في نهاية العنوان كما كان قبل MICRO-R7
+    const quantity = container.querySelector('.mds-object-row-quantity');
+    expect(quantity?.textContent?.trim()).toBe('× 600');
     const title = container.querySelector('.mds-object-row-title');
-    expect(title?.className).toContain('mds-object-row-title--with-end');
-    expect(title?.textContent).toContain('× 600');
+    expect(title?.className).not.toContain('mds-object-row-title--with-end');
+    expect(title?.textContent).not.toContain('600');
+    // الاسم داخل SlideName — سطر واحد يمشي إن طال (MICRO-R7 §1)
+    expect(title?.querySelector('.mds-slide-name')).not.toBeNull();
   });
 
   it('date يصبح مفتاح مجموعة التمرير (initialDate يصيب «اليوم» بتسمية لا ISO فيها)', () => {
     const { container } = render(<AgendaList items={ORDER_DAYS} initialDate="2026-11-27" />);
     const group = container.querySelector('[data-agenda-date="2026-11-27"]');
     expect(group).not.toBeNull();
-    expect(group?.querySelector('.mds-object-row-title')?.textContent).toContain('600');
+    // الكمية في سطر الوصف داخل المجموعة (نُقلت من العنوان — MICRO-R7)
+    expect(group?.querySelector('.mds-object-row-quantity')?.textContent).toContain('600');
   });
 });
 

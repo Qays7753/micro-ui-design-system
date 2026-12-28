@@ -1,0 +1,114 @@
+{
+ "chromium/360/اليوم": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "chromium/360/الإشعارات": {
+  "count": {
+   "objectRow": 5,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "chromium/360/المالية": {
+  "count": {
+   "objectRow": 6,
+   "movementRow": 6
+  },
+  "bad": []
+ },
+ "chromium/360/الطلبات": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "chromium/320/اليوم": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "chromium/320/الإشعارات": {
+  "count": {
+   "objectRow": 5,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "chromium/320/المالية": {
+  "count": {
+   "objectRow": 6,
+   "movementRow": 6
+  },
+  "bad": []
+ },
+ "chromium/320/الطلبات": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "webkit/360/اليوم": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "webkit/360/الإشعارات": {
+  "count": {
+   "objectRow": 5,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "webkit/360/المالية": {
+  "count": {
+   "objectRow": 6,
+   "movementRow": 6
+  },
+  "bad": []
+ },
+ "webkit/360/الطلبات": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "webkit/320/اليوم": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "webkit/320/الإشعارات": {
+  "count": {
+   "objectRow": 5,
+   "movementRow": 0
+  },
+  "bad": []
+ },
+ "webkit/320/المالية": {
+  "count": {
+   "objectRow": 6,
+   "movementRow": 6
+  },
+  "bad": []
+ },
+ "webkit/320/الطلبات": {
+  "count": {
+   "objectRow": 0,
+   "movementRow": 0
+  },
+  "bad": []
+ }
+}

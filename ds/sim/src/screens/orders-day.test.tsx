@@ -403,11 +403,12 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     expect(texts).toContain('غداًطلبان');
     // الأيام البعيدة باسم اليوم والتاريخ بلا سنة
     expect(texts.some((t) => t.startsWith('الأحد 29/11'))).toBe(true);
-    // الكمية × 600 في نهاية عنوان طلبها في القائمة (البندان 215 و216)
+    // الكمية × 600 أول سطر الوصف في طلبها في القائمة (البندان 215
+    // و216 بعد MICRO-R7 القسم 5 — الكمية في السطر الثاني)
     const row600 = [...document.querySelectorAll('.mds-object-row')]
       .find((r) => (r.textContent ?? '').includes('600'));
     expect(row600).toBeTruthy();
-    expect(row600!.querySelector('.mds-object-row-title-end')?.textContent).toContain('× 600');
+    expect(row600!.querySelector('.mds-object-row-quantity')?.textContent).toContain('× 600');
   });
 
   /* أمر المالك 27/12 الجزء 2 (القائمة مع البحث) والجزء 3 (شريط 320) —
