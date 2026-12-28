@@ -466,6 +466,9 @@ export const arBase = {
   // من هنا. «اللحظة بالميلي ثانية» صيغة صفحة التجربة نفسها.
   'title.microLogo': { kind: 'title', text: 'حركة الشعار' },
   'lab.h.microLogo': { kind: 'title', text: 'شعار مايكرو المتحرك' },
+  // MICRO-R7 (micro-r7/4/01-logo-first): صفحة حركة أول دخول في المختبر.
+  'title.logoFirst': { kind: 'title', text: 'حركة أول دخول' },
+  'lab.h.logoFirst': { kind: 'title', text: 'شعار أول دخول' },
   'microLogo.askButton': { kind: 'button', text: 'اسأل مايكرو' },
   'microLogo.atLabel': { kind: 'help', text: 'اللحظة بالميلي ثانية' },
   'microLogo.pinned': { kind: 'button', text: 'مثبّت' },
