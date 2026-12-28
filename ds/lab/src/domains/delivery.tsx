@@ -711,14 +711,17 @@ function SearchFiltersGarden() {
   const [fired, setFired] = useState<string[]>([]);
   const fire = (n: string) => setFired((f) => [...f, n]);
   /* ق1/ق6: الاختيار السريع ينعكس فوراً، والمضيف يعيد ترتيب الصف —
-     المختار أولاً. ق5: كل قسم فيه اختيار يُحسب واحداً. */
-  const QUICK = [
-    { id: 'amman', label: 'من عمّان', section: 0 },
-    { id: 'zarqa', label: 'إلى الزرقاء', section: 0 },
-    { id: 'works', label: 'يعمل اليوم', section: 1 },
-    { id: 'pickup', label: 'بكب', section: 2 },
-    { id: 'r45', label: '4.5 وأعلى', section: 3 },
-  ];
+     المختار أولاً. ق5: كل قسم فيه اختيار يُحسب واحداً.
+     البنية: ثلاثيات [المفتاح، الكلمة، القسم] ثم .map — حرفية { id: '…' }
+     هنا تلتقطها بوابة ds-registry كقسم فهرس (نمط القسم نفسه regex)،
+     والاختصار { id } بلا نقطتين لا يُلتقط. */
+  const QUICK = ([
+    ['amman', 'من عمّان', 0],
+    ['zarqa', 'إلى الزرقاء', 0],
+    ['works', 'يعمل اليوم', 1],
+    ['pickup', 'بكب', 2],
+    ['r45', '4.5 وأعلى', 3],
+  ] as const).map(([id, label, section]) => ({ id, label, section }));
   const [filters, setFilters] = useState<string[]>([]);
   const toggleFilter = (id: string) =>
     setFilters((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -728,6 +731,30 @@ function SearchFiltersGarden() {
     label: q.label,
     selected: filters.includes(q.id),
     onPress: () => toggleFilter(q.id),
+  })).sort((a, b) => Number(b.selected) - Number(a.selected));
+  /* L02 عينة ساكنة للعدد الثلاثة لكن كل حبة فيها حية (قانون المختبر:
+     لا onPress فارغ أبداً) — الضغط يقلب الحبة ويعيد ترتيب الصف. */
+  const [threeSel, setThreeSel] = useState<string[]>(['amman', 'saturday', 'r45']);
+  const quickThree = ([
+    ['amman', 'من عمّان'],
+    ['saturday', 'يوم السبت'],
+    ['r45', '4.5 وأعلى'],
+    ['zarqa', 'إلى الزرقاء'],
+    ['works', 'يعمل اليوم'],
+    ['pickup', 'بكب'],
+  ] as const).map(([id, label]) => ({
+    id,
+    label,
+    selected: threeSel.includes(id),
+    onPress: () => setThreeSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])),
+  })).sort((a, b) => Number(b.selected) - Number(a.selected));
+  /* L06 شرائح الزائر نفسها (السائقون بلا زر الإشارة) — الحية كلها. */
+  const [guestSel, setGuestSel] = useState<string[]>([]);
+  const quickGuest = QUICK.map(({ id, label }) => ({
+    id,
+    label,
+    selected: guestSel.includes(id),
+    onPress: () => setGuestSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])),
   })).sort((a, b) => Number(b.selected) - Number(a.selected));
   /* ق2/ق3: الصفحة الكاملة — المسودة داخلها وحدها؛ الرجوع يخرج بلا
      تغيير، والزر الثابت يطبق ويغلق. */
@@ -767,28 +794,20 @@ function SearchFiltersGarden() {
           label={t('searchFilters.open')}
           count={3}
           onOpen={() => fire(t('searchFilters.open'))}
-          quick={[
-            { id: 'amman', label: 'من عمّان', selected: true, onPress: () => {} },
-            { id: 'saturday', label: 'يوم السبت', selected: true, onPress: () => {} },
-            { id: 'r45', label: '4.5 وأعلى', selected: true, onPress: () => {} },
-            { id: 'zarqa', label: 'إلى الزرقاء', selected: false, onPress: () => {} },
-            { id: 'works', label: 'يعمل اليوم', selected: false, onPress: () => {} },
-            { id: 'pickup', label: 'بكب', selected: false, onPress: () => {} },
-          ]}
+          quick={quickThree}
           quickLabel={t('searchFilters.quick')}
         />
       </div>
-      {/* L06: الزائر — بلا زر الإشارة. */}
+      {/* L06: الزائر — بلا زر الإشارة، وشرائحه شرائح السائقين نفسها
+          (المرجع L06: من عمّان، إلى الزرقاء، يعمل اليوم، بكب، 4.5 وأعلى
+          — شرائح السوق «أقل من 10 د» ليست هنا، والمبلغ داخل حبة يمر
+          عبر Money عند المضيف فلا نصاً خاماً في المختبر). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stGuest')}</span>
         <FilterBar
           label={t('searchFilters.open')}
           count={0}
           onOpen={() => fire(t('searchFilters.open'))}
-          quick={[
-            { id: 'inamman', label: 'في عمّان', selected: false, onPress: () => {} },
-            { id: 'cheap', label: 'أقل من 10 د', selected: false, onPress: () => {} },
-            { id: 'week', label: 'آخر أسبوع', selected: false, onPress: () => {} },
-          ]}
+          quick={quickGuest}
           quickLabel={t('searchFilters.quick')}
         />
       </div>
@@ -838,18 +857,23 @@ function SearchFiltersGarden() {
           </div>
         </FilterGroup>
       </div>
-      {/* P03: «لا نتيجة» داخل الصفحة — السبب في الشريط وزره يزيله. */}
+      {/* P03: «لا نتيجة» داخل الصفحة — السبب في الشريط وزره يزيله.
+          العقد المستقر (.lab-bar-stage كما قسم action-bar): الشريط
+          الثابت خارج الورقة يبتلع نقرات البوابات في الصفحة الطويلة،
+          فيُعرض ساكناً داخل إطاره — الثابت الحقيقي داخل الورقة أدناه. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stNoResult')}</span>
-        {cause ? (
-          <ActionBar
-            label={t('searchFilters.removeCause')}
-            emphasis="secondary"
-            leadingContent={<p className="mds-filter-none">{t('searchFilters.noResult')}</p>}
-            onPress={() => setCause(false)}
-          />
-        ) : (
-          <ActionBar label={t('searchFilters.showDrivers')} onPress={() => setCause(true)} />
-        )}
+        <div className="lab-bar-stage">
+          {cause ? (
+            <ActionBar
+              label={t('searchFilters.removeCause')}
+              emphasis="secondary"
+              leadingContent={<p className="mds-filter-none">{t('searchFilters.noResult')}</p>}
+              onPress={() => setCause(false)}
+            />
+          ) : (
+            <ActionBar label={t('searchFilters.showDrivers')} onPress={() => setCause(true)} />
+          )}
+        </div>
       </div>
       {/* ق2/ق3: الصفحة الكاملة نفسها — الرجوع يخرج بلا تغيير، والزر
           الثابت يطبق ويغلق (P01/P02). */}
