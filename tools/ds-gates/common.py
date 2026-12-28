@@ -537,6 +537,11 @@ def gate_main(name, run_fn, extra_args=None):
                         help="run on the gate fixtures: the bad one must FAIL, the clean one must PASS")
     parser.add_argument("--out", help="write a JSON report to this path")
     parser.add_argument("--engine", default="both", choices=["both", "chromium", "webkit"])
+    # --slice START:END (ds-states precedent, البند 230 جولة الثانية): a
+    # diagnosis window over the collected element list for the long
+    # per-element gates (ds-states, ds-lab-live). The verdict line says
+    # "slice" so a partial run is never mistaken for the full gate.
+    parser.add_argument("--slice", metavar="START:END", default=None)
     if extra_args:
         extra_args(parser)
     args = parser.parse_args()

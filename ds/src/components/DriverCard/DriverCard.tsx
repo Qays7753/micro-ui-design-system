@@ -29,7 +29,7 @@
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
-import { FavoriteIcon, RatingIcon, RouteIcon } from '../../icons';
+import { SaveIcon, RatingIcon, RouteIcon } from '../../icons';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { StatusBadge } from '../StatusBadge/index';
@@ -74,7 +74,7 @@ export function DriverCard({
         onPointerUp: (e) => e.stopPropagation(),
       } : {})}
     >
-      <FavoriteIcon size={20} weight={favorite ? 'fill' : 'regular'} aria-hidden="true" />
+      <SaveIcon size={20} weight={favorite ? 'fill' : 'regular'} aria-hidden="true" />
     </button>
   );
 

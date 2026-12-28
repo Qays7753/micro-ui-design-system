@@ -809,6 +809,15 @@ body {
   padding: var(--mds-space-4) var(--mds-layout-row-padding-inline);
 }
 
+/* MICRO-R7 (07-today-tomorrow component.css): سطر اليوم الفارغ في
+   «طلبات اليوم» و«طلبات غداً» — القاعدة الوحيدة الجديدة في 07؛
+   مكانه هنا بجانب شاشة TodayScreen (لا شيء جديد في المكتبة:
+   Section وSurface وOrderRow من الدفعة الأولى كما هي). */
+.mds-day-quiet {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
 /* و-2 (جولة ف-خ2): المجموعات الزمنية في «الحركات» — العنوان المثبت
    (label-strong + المجموع amount-row) على خلفية canvas بطبقة
    layer.sticky؛ رأس المجموعة→صفوفها بمسافة section-title-to-surface،

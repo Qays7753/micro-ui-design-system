@@ -1,31 +1,16 @@
 /*
- * SidePanel.css — ACCOUNT-PANEL-1.0 §ج + ب2. Every value is a token
- * reference; no raw hex/px/ms in this file (ds-raw-values).
+ * 13 — القائمة الجانبية (MICRO-R7). الملف النهائي كاملاً، يحل محل SidePanel.css.
+ * المتغير: حافة مستقيمة بلا زوايا، ورأس ثابت (mds-side-panel-head)، والتمرير
+ * صار في mds-side-panel-body وحده. من قسم «The entrance» إلى الآخر: كما كان حرفياً،
+ * إلا آخر قاعدة (شريط التمرير انتقل مع التمرير).
  */
 
-/* The root overlay: fixed, full inset. #37 (the repair round): the root
-   now carries an EXPLICIT layer — the old «NO z-index of its own — the
-   scrim and the panel carry their layer tokens directly (ب2)» plan
-   relied on the children's z-index (30/40) escaping to the page's own
-   stacking order, but a fixed element gets an IMPLICIT stacking context
-   in both engines (the composited-layer promotion), so the children's
-   tokens were trapped at the root's auto level — under every positive
-   z-index on the page (the context bar's layer.bars 20 swallowed the
-   panel's head: the close button sat under the «اسأل» tile and the
-   whole header clipped behind the bar). The Sheet's own precedent is
-   the fix: the ROOT owns layer.sheet 40; the children keep their
-   relative order (scrim 30 under panel 40) inside it, and a sheet-2
-   (60) opened from the panel still out-stacks it as a page sibling. */
 .mds-side-panel {
   position: fixed;
   inset: 0;
   z-index: var(--mds-layer-sheet);
 }
 
-
-/* The scrim: the same `scrim` color the sheet rides, dimming WITH the
-   panel's entrance and exit (ب2 + the motion table: معاً). The newborn
-   settle window and the ghost guard live in the component. */
 .mds-side-panel-scrim {
   position: absolute;
   inset: 0;
@@ -35,56 +20,66 @@
   visibility: hidden;
 }
 
-/* The panel: from the inline-START edge (the entry's own side — the
-   right in RTL). The width formula keeps a visible scrim strip wider
-   than size.touch-min on every phone (the gap token's own reason), and
-   the max-width token caps the panel before it becomes a page on big
-   phones and tablets. The content-facing (inline-END) corner pair takes
-   radius.xl; the edge pair stays flat. Canvas floor, white surfaces
-   inside — the Sheet anatomy (ب2). The panel itself is the ONE scroll
-   area: the header rides WITH the content, and the scroll is contained
-   (overscroll-behavior). The safe areas ride INSIDE the sheet padding
-   on every side (ب2's safe-edge contract). */
+/* اللوحة: بكامل الارتفاع، وحافتها خط مستقيم من فوق إلى تحت. */
 .mds-side-panel-panel {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
   z-index: var(--mds-layer-sheet);
-  /* The width formula and the paddings share ONE box (the safe areas +
-     the sheet padding ride INSIDE the formula's width — ب2), so the box
-     is border-box explicitly: the library has no global reset and
-     engines without an inherited border-box (WebKit) would otherwise
-     grow the panel past the formula by its own paddings. */
   box-sizing: border-box;
-  width: calc(100% - var(--mds-size-side-panel-gap));
-  max-width: var(--mds-size-side-panel-max-width);
+  display: flex;
+  flex-direction: column;
+  inline-size: calc(100% - var(--mds-size-side-panel-gap));
+  max-inline-size: var(--mds-size-side-panel-max-width);
+  overflow: hidden;
   background-color: var(--mds-color-canvas);
-  border-start-end-radius: var(--mds-radius-xl);
-  border-end-end-radius: var(--mds-radius-xl);
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
+  border-radius: 0;
   box-shadow: var(--mds-elevation-float);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-block-start: calc(env(safe-area-inset-top) + var(--mds-layout-sheet-padding));
-  padding-block-end: calc(env(safe-area-inset-bottom) + var(--mds-layout-sheet-padding));
-  padding-inline: var(--mds-layout-sheet-padding);
-  /* The vertical pan stays native (the whole panel is the scroller);
-     the horizontal gesture belongs to the drag-to-close (h07). */
   touch-action: pan-y;
-  /* The resting hide: fully past the start edge. Physical +X in RTL; the
-     logical mirror below flips it for an LTR page. */
   transform: translateX(100%);
-  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
-     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
-     rule below hides the bar there too; documented deviation like
-     FilterChips and TextField's ::selection (REPORT S4-3). */
-  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
-  scrollbar-width: none;
 }
 
 [dir='ltr'] .mds-side-panel-panel {
   transform: translateX(-100%);
+}
+
+/* الرأس: العنوان على اليمين و✕ على اليسار. لا يتحرك مع التمرير. */
+.mds-side-panel-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  box-sizing: border-box;
+  min-block-size: calc(var(--mds-size-context-bar) + env(safe-area-inset-top));
+  padding-block-start: env(safe-area-inset-top);
+  padding-inline: var(--mds-layout-screen-margin-phone) var(--mds-space-8);
+  border-block-end: var(--mds-border-hairline) solid transparent;
+  background-color: var(--mds-color-canvas);
+  transition: border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* المحتوى يمر تحته: يظهر خط رفيع. */
+.mds-side-panel-head--scrolled {
+  border-block-end-color: var(--mds-color-surface-edge);
+}
+
+.mds-side-panel-title {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* المحتوى: هو وحده الذي يُمرَّر. */
+.mds-side-panel-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) calc(var(--mds-space-24) + env(safe-area-inset-bottom));
+
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
 /* The entrance (h05 on the horizontal axis): the panel slides home and
@@ -211,6 +206,6 @@
 }
 
 
-.mds-side-panel-panel::-webkit-scrollbar {
+.mds-side-panel-body::-webkit-scrollbar {
   display: none;
 }

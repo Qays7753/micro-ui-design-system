@@ -571,3 +571,70 @@
 .mds-tile--empty .mds-tile-ghost-sub {
   color: var(--mds-color-text-secondary);
 }
+
+/* ── MICRO-R7 (14-delivery §2): الشكل الثاني layout="action" —
+   مربّعا التوصيل العريضان. منسوخ من component.css في المرجع (قسم
+   Tile وحده — mds-balance-* مكانها sim.css عند تركيب الشاشات).
+   الشكل الحالي فوقه لا يتغير: هذه قواعد شكل جديدة وحدها. ── */
+.mds-tile.mds-tile--action {
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-tile-action);
+  border-radius: var(--mds-radius-money-tile);
+  color: var(--mds-color-text-primary);
+  font: inherit;
+}
+
+.mds-tile--action .mds-tile-action-label {
+  font-size: var(--mds-type-title-card-size);
+  font-weight: var(--mds-type-title-card-weight);
+  line-height: var(--mds-type-title-card-line);
+}
+
+/* الفعل الأول في الشاشة: غامق. */
+.mds-tile.mds-tile--anchor {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-tile--action:active { background-color: var(--mds-color-surface-pressed); }
+.mds-tile--anchor:active { background-color: var(--mds-color-brand-anchor-pressed); }
+
+.mds-tile--anchor:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+/* عقد المستودع (23.2، 23.24(15)) ليس في نسخة النموذج: النموذج حدد
+   تعطيل الغامقة وحدها (V07) وبلاط المبالغ البيضاء تُعطَّل أيضاً في
+   المختبر فتحتاج disabled-fg/disabled-bg — بوابة ds-states تطلبها. */
+.mds-tile--action:disabled {
+  border-color: transparent;
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-tile-action-money { display: grid; }
+
+.mds-tile-action-money .mds-money.mds-money {
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-type-title-section-size);
+  font-weight: var(--mds-type-title-section-weight);
+  line-height: var(--mds-type-title-section-line);
+}
+
+/* سبع خانات فأكثر: المربعان تحت بعضهما، والرقم بحجمه. */
+.mds-tile-grid:has(.mds-tile-action-money--long) { grid-template-columns: minmax(0, 1fr); }
+
+.mds-tile-action-line {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.mds-tile-action-line--late {
+  color: var(--mds-color-status-waiting-fg);
+  font-weight: var(--mds-type-label-strong-weight);
+}

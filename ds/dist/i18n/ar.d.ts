@@ -396,6 +396,86 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.";
     };
+    readonly 'title.searchFilters': {
+        readonly kind: "title";
+        readonly text: "حدّد بحثك";
+    };
+    readonly 'lab.h.searchFilters': {
+        readonly kind: "title";
+        readonly text: "شريط البحث والصفحة";
+    };
+    readonly 'lab.searchFiltersHint': {
+        readonly kind: "help";
+        readonly text: "الصفحة لا تُطبق إلا بالزر الثابت، والسريع فوري.";
+    };
+    readonly 'searchFilters.open': {
+        readonly kind: "button";
+        readonly text: "حدّد بحثك";
+    };
+    readonly 'searchFilters.quick': {
+        readonly kind: "screen-reader";
+        readonly text: "بحث سريع";
+    };
+    readonly 'searchFilters.savedOnly': {
+        readonly kind: "screen-reader";
+        readonly text: "المحفوظون";
+    };
+    readonly 'searchFilters.clearAll': {
+        readonly kind: "button";
+        readonly text: "امسح الكل";
+    };
+    readonly 'searchFilters.route': {
+        readonly kind: "title";
+        readonly text: "الطريق";
+    };
+    readonly 'searchFilters.fromWhere': {
+        readonly kind: "caption";
+        readonly text: "من أين؟";
+    };
+    readonly 'searchFilters.toWhere': {
+        readonly kind: "caption";
+        readonly text: "إلى أين؟";
+    };
+    readonly 'searchFilters.anywhere': {
+        readonly kind: "caption";
+        readonly text: "أي مكان";
+    };
+    readonly 'searchFilters.showDrivers': {
+        readonly kind: "button";
+        readonly text: "اعرض 8 سائقين";
+    };
+    readonly 'searchFilters.noResult': {
+        readonly kind: "help";
+        readonly text: "لا سائق بهذا التحديد. السبب: شاحنة صغيرة";
+    };
+    readonly 'searchFilters.removeCause': {
+        readonly kind: "button";
+        readonly text: "أزل «شاحنة صغيرة»";
+    };
+    readonly 'searchFilters.stNone': {
+        readonly kind: "badge";
+        readonly text: "بلا اختيار";
+    };
+    readonly 'searchFilters.stThree': {
+        readonly kind: "badge";
+        readonly text: "ثلاثة اختيارات";
+    };
+    readonly 'searchFilters.stGuest': {
+        readonly kind: "help";
+        readonly text: "الزائر: بلا زر الإشارة";
+    };
+    readonly 'searchFilters.stChosen': {
+        readonly kind: "badge";
+        readonly text: "القيمة مختارة";
+    };
+    readonly 'searchFilters.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة الكاملة";
+    };
+    readonly 'searchFilters.stNoResult': {
+        readonly kind: "badge";
+        readonly text: "لا نتيجة";
+    };
     readonly 'ask.placeholder': {
         readonly kind: "placeholder";
         readonly text: "اسأل مايكرو";
@@ -1951,6 +2031,38 @@ export declare const arBase: {
     readonly 'lab.tileAtSuppliers': {
         readonly kind: "caption";
         readonly text: "عند 4 موردين";
+    };
+    readonly 'tile.actionBook': {
+        readonly kind: "button";
+        readonly text: "احجز توصيلاً";
+    };
+    readonly 'tile.actionBalances': {
+        readonly kind: "button";
+        readonly text: "مبالغ عند السائقين";
+    };
+    readonly 'lab.tileActionAt3': {
+        readonly kind: "caption";
+        readonly text: "عند 3 سائقين";
+    };
+    readonly 'lab.tileActionAt14': {
+        readonly kind: "caption";
+        readonly text: "عند 14 سائقاً";
+    };
+    readonly 'lab.tileActionNothing': {
+        readonly kind: "caption";
+        readonly text: "لا شيء الآن";
+    };
+    readonly 'lab.tileActionLate': {
+        readonly kind: "caption";
+        readonly text: "متأخر";
+    };
+    readonly 'lab.tileActionLateHidden': {
+        readonly kind: "caption";
+        readonly text: "فيها متأخر";
+    };
+    readonly 'lab.h.tileAction': {
+        readonly kind: "title";
+        readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
     };
     readonly 'lab.moneyTilesGrid': {
         readonly kind: "help";
@@ -4555,6 +4667,10 @@ export declare const arBase: {
     readonly 'month.12': {
         readonly kind: "screen-reader";
         readonly text: "كانون الأول";
+    };
+    readonly 'order.captionSep': {
+        readonly kind: "badge";
+        readonly text: "، ";
     };
     readonly 'order.draft': {
         readonly kind: "badge";
@@ -7648,6 +7764,86 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.";
     };
+    'title.searchFilters': {
+        readonly kind: "title";
+        readonly text: "حدّد بحثك";
+    };
+    'lab.h.searchFilters': {
+        readonly kind: "title";
+        readonly text: "شريط البحث والصفحة";
+    };
+    'lab.searchFiltersHint': {
+        readonly kind: "help";
+        readonly text: "الصفحة لا تُطبق إلا بالزر الثابت، والسريع فوري.";
+    };
+    'searchFilters.open': {
+        readonly kind: "button";
+        readonly text: "حدّد بحثك";
+    };
+    'searchFilters.quick': {
+        readonly kind: "screen-reader";
+        readonly text: "بحث سريع";
+    };
+    'searchFilters.savedOnly': {
+        readonly kind: "screen-reader";
+        readonly text: "المحفوظون";
+    };
+    'searchFilters.clearAll': {
+        readonly kind: "button";
+        readonly text: "امسح الكل";
+    };
+    'searchFilters.route': {
+        readonly kind: "title";
+        readonly text: "الطريق";
+    };
+    'searchFilters.fromWhere': {
+        readonly kind: "caption";
+        readonly text: "من أين؟";
+    };
+    'searchFilters.toWhere': {
+        readonly kind: "caption";
+        readonly text: "إلى أين؟";
+    };
+    'searchFilters.anywhere': {
+        readonly kind: "caption";
+        readonly text: "أي مكان";
+    };
+    'searchFilters.showDrivers': {
+        readonly kind: "button";
+        readonly text: "اعرض 8 سائقين";
+    };
+    'searchFilters.noResult': {
+        readonly kind: "help";
+        readonly text: "لا سائق بهذا التحديد. السبب: شاحنة صغيرة";
+    };
+    'searchFilters.removeCause': {
+        readonly kind: "button";
+        readonly text: "أزل «شاحنة صغيرة»";
+    };
+    'searchFilters.stNone': {
+        readonly kind: "badge";
+        readonly text: "بلا اختيار";
+    };
+    'searchFilters.stThree': {
+        readonly kind: "badge";
+        readonly text: "ثلاثة اختيارات";
+    };
+    'searchFilters.stGuest': {
+        readonly kind: "help";
+        readonly text: "الزائر: بلا زر الإشارة";
+    };
+    'searchFilters.stChosen': {
+        readonly kind: "badge";
+        readonly text: "القيمة مختارة";
+    };
+    'searchFilters.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة الكاملة";
+    };
+    'searchFilters.stNoResult': {
+        readonly kind: "badge";
+        readonly text: "لا نتيجة";
+    };
     'ask.placeholder': {
         readonly kind: "placeholder";
         readonly text: "اسأل مايكرو";
@@ -9195,6 +9391,38 @@ export declare const ar: {
     'lab.tileAtSuppliers': {
         readonly kind: "caption";
         readonly text: "عند 4 موردين";
+    };
+    'tile.actionBook': {
+        readonly kind: "button";
+        readonly text: "احجز توصيلاً";
+    };
+    'tile.actionBalances': {
+        readonly kind: "button";
+        readonly text: "مبالغ عند السائقين";
+    };
+    'lab.tileActionAt3': {
+        readonly kind: "caption";
+        readonly text: "عند 3 سائقين";
+    };
+    'lab.tileActionAt14': {
+        readonly kind: "caption";
+        readonly text: "عند 14 سائقاً";
+    };
+    'lab.tileActionNothing': {
+        readonly kind: "caption";
+        readonly text: "لا شيء الآن";
+    };
+    'lab.tileActionLate': {
+        readonly kind: "caption";
+        readonly text: "متأخر";
+    };
+    'lab.tileActionLateHidden': {
+        readonly kind: "caption";
+        readonly text: "فيها متأخر";
+    };
+    'lab.h.tileAction': {
+        readonly kind: "title";
+        readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
     };
     'lab.moneyTilesGrid': {
         readonly kind: "help";
@@ -11707,6 +11935,10 @@ export declare const ar: {
     'month.12': {
         readonly kind: "screen-reader";
         readonly text: "كانون الأول";
+    };
+    'order.captionSep': {
+        readonly kind: "badge";
+        readonly text: "، ";
     };
     'order.draft': {
         readonly kind: "badge";
