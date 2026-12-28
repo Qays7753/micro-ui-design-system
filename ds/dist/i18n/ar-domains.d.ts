@@ -92,6 +92,10 @@ export declare const arDomains: {
         readonly kind: "screen-reader";
         readonly text: "من {from} إلى {to}";
     };
+    readonly 'transfer.routeTitle': {
+        readonly kind: "title";
+        readonly text: "من {from} إلى {to}";
+    };
     readonly 'sr.fundHasDraft': {
         readonly kind: "screen-reader";
         readonly text: "فيه مسودة";
