@@ -13,7 +13,20 @@
  */
 import type { ReactNode, Ref } from 'react';
 export interface TileProps {
-    /** The header icon (20, text-secondary, no container) — BRIEF 23.9. */
+    /** MICRO-R7 (14-delivery §2) — الشكل الثاني: مربّعا التوصيل العريضان.
+     *  `layout="action"`: بلاطة فعل عريضة (icon 28 + كلمة title-card)،
+     *  لا رأس ولا رقم — قاعها من size.tile-action وزواياها
+     *  radius.money-tile. مع `value` عقدة Money تصير بلاطة المبالغ:
+     *  المبلغ (title-section) وسطر «عند N سائقين» (trailing) وسطر المتأخر
+     *  (status) وتصير الكلمة aria-label للزر (المرجع V01)، وبلا قيمة تبقى
+     *  الكلمة ظاهرة والسطر تحتها (V02 «لا شيء الآن»). سبع خانات فأكثر
+     *  (V04): صنف --long يحفره المكوّن من عدد خانات الصحيح فتنكسر الشبكة
+     *  عمودين تحت بعضهما (قاعدة :has في CSS). بلا layout تبقى بلاطة 23.9
+     *  كما هي تماماً. */
+    layout?: 'action';
+    /** The header icon (20, text-secondary, no container) — BRIEF 23.9.
+     *  في layout="action" الأيقونة عارية بحجمها الذي يمررها المضيف (28
+     *  في المرجع) — لا إطار رأس. */
     leading?: ReactNode;
     /** The header label (14/20/500, text-secondary). */
     label: string;
@@ -37,7 +50,10 @@ export interface TileProps {
      *  hidden-amounts context applies (the 5.1 finance tile: «Money الإجمالي»);
      *  a plain string stays a non-financial counter. */
     value?: ReactNode;
-    /** The single 13/20 text-secondary line under the number. */
+    /** The single 13/20 text-secondary line under the number.
+     *  MICRO-R7 (14-delivery §2) layout="action": في الشكل الثاني السطر
+     *  هو سطر المبالغ («عند 3 سائقين») داخل مجموعة المبلغ، والسطر المتأخر
+     *  يركب `status`. */
     trailing?: string;
     /** The 24-high sparkline above the number — one tile max (finance), the
      *  recent series (23.25 «آخر قيمة», addendum 1.6 أ-ج): a brand-data line
@@ -49,8 +65,12 @@ export interface TileProps {
      *  block has FOUR outer corners (البند 152): start = top-start (the
      *  first tile), start-end = top-end (the second), end-start =
      *  bottom-start (the third), end = bottom-end (the fourth). The
-     *  two-tile row keeps start/end on its two ends as before. */
-    tone?: 'start' | 'start-end' | 'end-start' | 'end';
+     *  two-tile row keeps start/end on its two ends as before.
+     *  MICRO-R7 (14-delivery §2): `'anchor'` — شكل مربّعي التوصيل: غامق
+     *  brand-anchor بنص on-anchor للفعل الأول («احجز توصيلاً»)، والعادي
+     *  أبيض للمبالغ. مع layout="action" وحدها (زوايا الشكل الثاني من
+     *  radius.money-tile لا من موضع الشبكة). */
+    tone?: 'start' | 'start-end' | 'end-start' | 'end' | 'anchor';
     /** القرار 78(ب) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
      *  the distinctive corner by POSITION — the whole grid reads as ONE
      *  big square with four OUTER rounded corners like the logo, and the

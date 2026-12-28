@@ -19,6 +19,7 @@
  *   max. The 24-high sparkline (draft) sits above the number.
  * - Press: scale(.98) (23.9). Tapping opens the filtered domain (onPress).
  */
+import { isValidElement } from 'react';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
@@ -30,7 +31,17 @@ import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { TileProps } from './Tile.types';
 import './Tile.css';
 
+/* MICRO-R7 (14-delivery V04): خانات صحيح المبلغ من عقدة Money نفسها —
+   «1,892,750.250» → 7 (الفلس لا يوسّع المربع) — لقاعدة سبع خانات
+   فأكثر في --long. ليس عنصراً فالعدد صفر. */
+function integerDigits(value: unknown): number {
+  if (!isValidElement(value)) return 0;
+  const v = (value.props as { value?: string | number } | null | undefined)?.value;
+  return (String(v ?? '').split('.')[0] ?? '').replace(/[^0-9]/g, '').length;
+}
+
 export function Tile({
+  layout,
   leading,
   label,
   state = false,
@@ -105,11 +116,19 @@ export function Tile({
         : v;
   const classes = [
     'mds-tile',
+    /* MICRO-R7 (14-delivery §2): الشكل الثاني — مربّعا التوصيل. لا
+     * رأس ولا رقم ولا زوايا موضع: قاع tile-action وزوايا money-tile،
+     * والأيقونة عارية والكلمة title-card (V01). */
+    layout === 'action' ? 'mds-tile--action' : '',
     /* القرار 78(ب): `corner` OVERRIDES `tone` — with a corner passed
      * the manual tone class never rides (the position rules of the
      * grid, or the explicit corner below, own the radius alone); with
-     * no corner the manual `tone` keeps today's behavior untouched. */
-    corner === undefined ? `mds-tile--${tone}` : '',
+     * no corner the manual `tone` keeps today's behavior untouched.
+     * MICRO-R7: في الشكل الثاني زوايا الموضع لا معنى لها (زواياه
+     * money-tile الأربع) — فلا يركب منها شيء، وanchor وحدها تركب. */
+    corner === undefined && (layout !== 'action' || tone === 'anchor')
+      ? `mds-tile--${tone}`
+      : '',
     /* القرار 79(أ) / ف8: contentHeight drops the fixed 152 floor —
      * the height follows the content and the row squares stretch to
      * the tallest (the grid's written align-items: stretch). */
@@ -160,12 +179,64 @@ export function Tile({
       disabled={disabled}
       data-ds-exempt={disabled ? undefined : ''}
       {...(corner !== undefined ? { 'data-ds-corner': corner } : {})}
+      {...(layout === 'action' && isNodeValue && label ? { 'aria-label': label } : {})}
       {...pressProps}
       data-ds-check="tile"
       {...rowMotionAttrs({ landed })}
       {...rest}
     >
-      {empty ? (
+      {layout === 'action' ? (
+        /* MICRO-R7 (14-delivery §2 — V01): مربّعا التوصيل. الأيقونة
+         * عارية (28 من المضيف) ثم الكلمة title-card؛ ومع value عقدة
+         * Money تصير بلاطة المبالغ: المبلغ (title-section عبر
+         * .mds-tile-action-money) وسطر trailing داخل مجموعته وسطر
+         * المتأخر (status) بعده، والكلمة aria-label وحدها لا تُرى.
+         * سبع خانات فأكثر (V04): --long من عدد خانات صحيح المبلغ فتنكسر
+         * شبكة المربعين عموداً واحداً (قاعدة :has في CSS)؛ والإخفاء
+         * (V05) يلغيها — علامة •••• ثابتة العرض. */
+        <>
+          {mark}
+          {isNodeValue ? (
+            <>
+              <span
+                className={[
+                  'mds-tile-action-money',
+                  /* V04: سبع خانات فأكثر — خانات الصحيح وحدها (الفلس
+                   * لا يوسّع)، من value عقدة Money نفسها. */
+                  !hidden &&
+                    integerDigits(value) >= 7
+                    ? 'mds-tile-action-money--long'
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              >
+                {value}
+                {trailing ? (
+                  <span className="mds-tile-action-line">{IsolatedText({ text: trailing })}</span>
+                ) : null}
+              </span>
+              {status ? (
+                <span className="mds-tile-action-line mds-tile-action-line--late">
+                  {typeof status === 'string' ? IsolatedText({ text: status }) : status}
+                </span>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <span className="mds-tile-action-label">{label}</span>
+              {trailing ? (
+                <span className="mds-tile-action-line">{IsolatedText({ text: trailing })}</span>
+              ) : null}
+              {status ? (
+                <span className="mds-tile-action-line mds-tile-action-line--late">
+                  {typeof status === 'string' ? IsolatedText({ text: status }) : status}
+                </span>
+              ) : null}
+            </>
+          )}
+        </>
+      ) : empty ? (
         /* القرار 89 (micro-r3-2/5-funds §2 — MICRO-FUNDS-1.0): the ghost
          * card — the icon and the word (label) on one centered row, the
          * sub-line (trailing) under it, all inside the dashed frame; NO
