@@ -3,7 +3,7 @@
  * ورقة 1402 ور-ص10): حجز توصيل لطلب عميل بأسرع طريق.
  *
  * - العنوان «من يوصّل الطلب؟»، وتحته caption «إلى {العميل}، {المنطقة}».
- * - قسم «المفضلون» وقسم «استعملتهم مؤخراً» (آخر 5، غير المفضلين) — صفوف
+ * - قسم «المحفوظون» وقسم «استعملتهم مؤخراً» (آخر 5، غير المحفوظين) — صفوف
  *   بصورة واسم وتقييم، و«{السعر} لهذا الطريق» إن كان معروفاً من خطوط
  *   السائق. لا يظهر غير المتاحين (قرار 14).
  * - «كل السائقين» يفتح O-01 بوضع الاختيار وبفلتري «من» و«إلى» من الطلب.
@@ -37,7 +37,7 @@ function routePriceFor(d: BookingDriver, from: string, to: string): number | nul
   return r?.price ?? null;
 }
 
-/** قسما O-14: المفضلون، والمستعملون مؤخراً (غير المفضلين) — للفاتح
+/** قسما O-14: المحفوظون، والمستعملون مؤخراً (غير المحفوظين) — للفاتح
  *  والورقة معاً (القسمان فارغان = لا ورقة أصلاً). */
 export function pickSectionsFor(
   state: { bookings: readonly Booking[]; bookingDrivers: readonly BookingDriver[] },
@@ -139,7 +139,7 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
       <div className="sim-sheet__body">
         <p className="sim-driverpick-caption">إلى {order.customer}، {order.location.area}</p>
         {favorites.length ? (
-          <Section label="المفضلون">
+          <Section label="المحفوظون">
             <div className="sim-rows">
               {favorites.map((d) => (
                 <PickRow key={d.id} d={d} order={order} fromGovernorate={fromGovernorate} location={location} />
