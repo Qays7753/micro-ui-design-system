@@ -25,6 +25,8 @@ import { AskButton, Button, NotificationsPage, Surface, Toast } from '@micro/ds'
 import { useSim, useSimDispatch } from '../state/store';
 import { useScrollRestore } from '../motion/scrollRestore';
 import { moneyText, projectView, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { marketSupplierById } from '../data/marketData';
+import { mySupplierId } from './market/marketParts';
 import { askVoiceLongPress } from '../ask/voice';
 import { arabicCount } from '../lib/arabicCount';
 import { ORDERS_NOUN } from '../texts';
@@ -135,6 +137,77 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         /* السياق عنوان الإعلان المُبلّغ عنه من بياناته لا نص ثابت — عيب
            بقايا المشروع القديم: كان قماش المورّد وسط عالم المالك. */
         context: state.listings.find((l) => l.id === n.object)?.title ?? 'الإعلان الذي بلّغت عنه',
+        time: n.time,
+        unread: !n.read,
+      };
+    /* ── إشعارات السوق (أمر الجولة 3): نتيجة البلاغ لمن أرسله — النصان
+       المعتمدان يحلان محل «ردّت الإدارة على بلاغك» لبلاغات الإعلانات،
+       والوجهة الإعلان نفسه (يفتح تفاصيله). صف بلاغ الحجز في التوصيل
+       (report_replied أعلاه) خارج السوق بقي كما هو. ── */
+    case 'report_action_taken':
+    case 'report_no_violation': {
+      const listing = state.market.listings.find((l) => l.id === n.object);
+      return {
+        id: `${n.key}:${n.object}`,
+        media: { kind: 'icon', icon: 'flag' },
+        text: n.key === 'report_action_taken'
+          ? ['راجعنا بلاغك عن الإعلان ', { name: n.object }, '، واتخذنا إجراءً.']
+          : ['راجعنا بلاغك عن الإعلان ', { name: n.object }, '، ولم نجد مخالفة.'],
+        context: listing?.title,
+        time: n.time,
+        unread: !n.read,
+      };
+    }
+    /* ── إشعارات السوق للمورد: الإعلانات الأربعة والتوثيق الثلاثة —
+       الوجهات في onOpen أسفل (الإعلان المنشور يفتح تفاصيله، وكل ما
+       يحتاج صاحبه يفتح «إعلاناتي» حيث مجموعه). ── */
+    case 'listing_published':
+    case 'listing_needs_edits':
+    case 'listing_suspended_by_admin':
+    case 'listing_hidden_no_availability': {
+      const listing = state.market.listings.find((l) => l.id === n.object);
+      if (!listing) return null;
+      return {
+        id: `${n.key}:${n.object}`,
+        media: { kind: 'photo', src: simPhotoDataUrl(Number(listing.id.slice(-2))) },
+        stamp: n.key === 'listing_published' ? 'check' : n.key === 'listing_hidden_no_availability' ? 'clock' : 'x',
+        text:
+          n.key === 'listing_published'
+            ? ['نُشر إعلانك ', { name: listing.title }, ' في السوق.']
+            : n.key === 'listing_needs_edits'
+              ? ['إعلانك ', { name: listing.title }, ' يحتاج تعديلاً قبل النشر.']
+              : n.key === 'listing_suspended_by_admin'
+                ? ['أوقفت الإدارة إعلانك ', { name: listing.title }, '. اطّلع على السبب.']
+                : ['أُخفي ', { name: listing.title }, ' لعدم تأكيد التوفر. أعد نشره بضغطة.'],
+        /* السبب أو التنبيه من بيانات الإعلان نفسها حين يوجد (adminNote
+           في الموقوف والمحتاج تعديلاً). */
+        context: listing.adminNote,
+        time: n.time,
+        unread: !n.read,
+      };
+    }
+    case 'supplier_verified':
+      return {
+        id: `${n.key}:${n.object}`,
+        media: { kind: 'icon', icon: 'user' },
+        text: ['وُثّق نشاطك. تظهر شارة "موثّق" على إعلاناتك.'],
+        context: marketSupplierById(n.object)?.name,
+        time: n.time,
+        unread: !n.read,
+      };
+    case 'supplier_verification_rejected':
+      return {
+        id: `${n.key}:${n.object}`,
+        media: { kind: 'icon', icon: 'prohibit' },
+        text: ['لم يُقبل التوثيق. اطّلع على السبب.'],
+        time: n.time,
+        unread: !n.read,
+      };
+    case 'supplier_auto_publish':
+      return {
+        id: `${n.key}:${n.object}`,
+        media: { kind: 'icon', icon: 'bell' },
+        text: ['إعلاناتك الجديدة ستُنشر فوراً.'],
         time: n.time,
         unread: !n.read,
       };
@@ -314,6 +387,39 @@ export function NotificationsScreen() {
           dispatch({ type: 'notification/read', key: notif.n.key, object: notif.n.object });
           setLastOpened(id);
           const object = notif.n.object;
+          /* إشعارات السوق (أمر الجولة 3): الوجهة بنوع الإشعار — نتيجة
+             البلاغ والإعلان المنشور يفتحان الإعلان نفسه (تفاصيله)، وما
+             يحتاج صاحبه يفتح «إعلاناتي» حيث مجموعه (يحتاج إجراء أو
+             المنشورة أو الموقوفة — الشاشة الواحدة بمجموعاتها)، والتوثيق
+             المقبول يفتح صفحة المورد، والمرفوض يفتح شاشة التوثيق. */
+          switch (notif.n.key) {
+            case 'listing_published':
+            case 'report_action_taken':
+            case 'report_no_violation':
+              dispatch({ type: 'market/openListing', id: object });
+              return;
+            case 'listing_needs_edits':
+            case 'listing_suspended_by_admin':
+            case 'listing_hidden_no_availability':
+            case 'supplier_auto_publish':
+              dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
+              return;
+            case 'supplier_verified': {
+              const supplier = marketSupplierById(object) ?? marketSupplierById(mySupplierId());
+              dispatch({
+                type: 'market/openResults',
+                scope: 'supplier',
+                supplierId: supplier?.id ?? mySupplierId(),
+                title: supplier ? `إعلانات ${supplier.name}` : undefined,
+              });
+              return;
+            }
+            case 'supplier_verification_rejected':
+              dispatch({ type: 'ui/openSheet', id: 'market-verify' });
+              return;
+            default:
+              break;
+          }
           if (object.startsWith('ت')) {
             dispatch({ type: 'ui/openSheet', id: `object:${object}` });
           } else if (object.startsWith('ع')) {
