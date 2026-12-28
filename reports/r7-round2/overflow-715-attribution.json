@@ -1,0 +1,38 @@
+{
+ "viewport": "360x780 chromium",
+ "url": "?view=catalog",
+ "base": {
+  "step": "base catalog",
+  "html": 715,
+  "body": 567
+ },
+ "withoutLinkedObjects": {
+  "step": "after removing LinkedObjects sample (n=2)",
+  "html": 567,
+  "body": 567
+ },
+ "linkedAttributionDrop": 148,
+ "steps": [
+  {
+   "step": "base catalog",
+   "html": 715,
+   "body": 567
+  },
+  {
+   "step": "after removing LinkedObjects sample (n=2)",
+   "html": 567,
+   "body": 567
+  },
+  {
+   "step": "reload (back to base)",
+   "html": 715,
+   "body": 567
+  },
+  {
+   "step": "after removing quantity steppers only (n=9)",
+   "html": 715,
+   "body": 360
+  }
+ ],
+ "verdict": "الفيض الأفقي 715 على 360 في المختبر من عيّنة LinkedObjects وحدها (حذفها يهبط html.scrollWidth من 715 إلى 567) لا من عيّنة StartArt كما كُتب في البندَين 230 و204."
+}

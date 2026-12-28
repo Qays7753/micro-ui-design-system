@@ -399,7 +399,11 @@ export function ListingDetailScreen() {
         {/* إعلانات مشابهة (mini). */}
         {similar.length > 0 && !isMine ? (
           <Section label={MK.details.similar}>
-            <div className="sim-market-strip">
+            {/* MICRO-R7 (11-ads §1): صف الإعلانات المشابهة صنف المكوّن
+                نفسه mds-card-strip — يبلغ حافة الشاشة بعقد margin السالب
+                (هامش الشاشة نفسه) ويمر بالإصبع بلا مقبض؛ بطاقاته المصغرة
+                بسعرها ووحدتها وعنوانها سطرين بلا سطر الميتا (11-ads §2). */}
+            <div className="mds-card-strip">
               {similar.map((l) => (
                 <ListingCard
                   key={l.id}

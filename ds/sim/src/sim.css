@@ -2371,52 +2371,99 @@ button.sim-later--tap {
   margin-block-start: var(--mds-space-8);
 }
 
-/* ── ملاحظة المالك 0.17.5: سطر ملخص التوصيل (L6) وإيقاع حجوزاتي ──
-   سطر واحد بدرجة الملخص المعتمدة type.label (14/20) — لا درجة بطل
-   ولا body 16 الذي لفّه سطرين: النقطة (نمط «طلبات اليوم» نفسه) ثم
-   العدد ثم الكلمة ثم «·» ثم القادمة، على الأرضية مباشرة بلا Surface.
-   الكثافة تتبع «الطلبات» (75د و77): الجمع بين الأبناء المباشرين
-   الملتصقين منطقيًا (السطر←الأفعال←القسم الأول) 12 (surface-to-
-   surface) بهامش سالب محسوب من الرمزين لا رقم خام، وبين الأقسام
-   البعيدة تبقى 32 (section-to-section). */
-.sim-delivery-summary {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
+/* ── MICRO-R7 (14-delivery §3): مربّعا التوصيل ومسافة أول الشاشة ──
+   المربعان (Tile بشكله الثاني) أول محتوى الشاشة: شبكة المكتبة
+   نفسها (mds-tile-grid داخل الفئة) بهامش 4 فوقها كما نموذج V01
+   (style="margin-top:4px")، والأقسام بعدها على إيقاع الجسم — سطر
+   الملخص وأفعال QuickActions حُذفا فلا حاجة ل هوامش الالتصاق. */
+.sim-delivery-tiles {
+  margin-block-start: var(--mds-space-4);
+}
+
+/* ── MICRO-R7 (14-delivery §2): رأس «مبالغ عند السائقين» — mds-balance-*
+   من component.css حرفياً ومكانها sim.css (البطاقة من عناصر المكتبة
+   القائمة: Surface وMoney والعلامة الشعرية). ── */
+.mds-balance-head {
+  display: grid;
+  gap: var(--mds-space-12);
+}
+
+.mds-balance-head > p {
   margin: 0;
-  font-family: var(--mds-type-label-font);
-  font-size: var(--mds-type-label-size);
-  line-height: var(--mds-type-label-line);
-  font-weight: var(--mds-type-label-weight);
-  color: var(--mds-color-text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.sim-delivery-summary__next {
   color: var(--mds-color-text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* 75د نمط «الطلبات»: القريب من محتواه 12 لا 32 — الأفعال تلتصق بسطر
-   الملخص (المستخدم يقرأ العدد ثم يضغط)، والقسم الأول (بانتظار قرارك)
-   يلتصق بالأفعال. هوامش سالبة من الرمزين لا قيم خام. */
-/* السطر يبقى على إيقاع الجسم (32 من gap بعد padding 8) — لا هامش
-   سالب عليه: أوله محتوى الشاشة ولا شيء فوقه يلتصق به، وفجوته
-   الطبيعية مع زوال 75px من ارتفاعه صارت معقولة. الأفعال هي التي
-   تلتصق به (العدد يُقرأ ثم يُضغط)، والقسم الأول يلتصق بالأفعال. */
-
-.sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .mds-quick-actions-grid {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
+.mds-balance-head .mds-balance-total .mds-money.mds-money {
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-type-title-screen-size);
+  font-weight: var(--mds-type-title-screen-weight);
+  line-height: var(--mds-type-title-screen-line);
 }
 
-.sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .mds-section:first-of-type {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
+/* ── MICRO-R7 (10-search §2): سطر النتائج والشبكة وبطاقة «لا نتيجة» —
+   من component.css حرفياً ومكانها sim.css (يستعملها السائقون والسوق). ── */
+.mds-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-touch-min);
+}
+
+.mds-result-line b {
+  font-weight: var(--mds-type-button-weight);
+}
+
+.mds-result-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-badge-icon-gap);
+  min-block-size: var(--mds-size-touch-min);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-brand-text);
+  font: inherit;
+  font-weight: var(--mds-type-button-weight);
+}
+
+.mds-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-tile-gap);
+}
+
+/* لا نتيجة: بطاقة تقول ماذا تفعل. */
+.mds-result-none {
+  display: grid;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-20) var(--mds-space-16) var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  text-align: center;
+}
+
+.mds-result-none p {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-result-none h2 {
+  margin: 0;
+}
+
+/* مع «امسح الكل» والخط الكبير: العنوان ينكسر ولا يُقص. */
+.mds-sheet--size-full .mds-sheet-title-full {
+  white-space: normal;
+}
+
+.mds-balance-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8) var(--mds-space-24);
+  padding-block-start: var(--mds-space-12);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
 }
 
 /* ── S-توصيل: رأس الكيان في O-04 (C5، وخطة 1.2) ─────────────────────── */
