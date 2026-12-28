@@ -137,7 +137,11 @@ describe('SearchNext والمفتاح مفتوح', () => {
       await new Promise((r) => setTimeout(r, 400));
     });
     expect(screen.getByText('توصيلات', { selector: '.sim-searchnext-group__title' })).toBeTruthy();
-    expect(screen.getAllByText('عمر الزعبي').length).toBeGreaterThanOrEqual(1);
+    /* سطر النتيجة الثاني «السائق · حجز N · حالته» (القرار 83 — 728c34cb):
+       الاسم داخل جملة السطر لا وحده — المطابقة جزئية على سطر النتيجة،
+       لا تطابق حرفياً لاسم وحيد (كان ينجو قديماً بصفوف الشاشة خلف
+       البحث قبل رفعة مربعي 14-delivery — B21). */
+    expect(screen.getAllByText(/عمر الزعبي/).length).toBeGreaterThanOrEqual(1);
   });
 
   test('المالية ومشروعي الآن: المربع اسم الصفحة في كل منهما، والنتائج في نطاقها', async () => {
