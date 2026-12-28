@@ -52,6 +52,7 @@ import {
   UserSwitchIcon,
   StartArt,
   StepList,
+  SidePanel,
   TabBar,
   TabBarTab,
   TextField,
@@ -62,7 +63,6 @@ import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
 import { useStartFlowBack } from '../../motion/startFlowBack';
-import { AccountPanel } from '../panel/AccountPanel';
 import microLogo from './art/micro-logo.svg';
 import tileAsk from './art/tile-ask.svg?raw';
 import tileDelivery from './art/tile-delivery.svg?raw';
@@ -939,14 +939,15 @@ export function StartFlow({
       {/* ── J12: هاتف مشترك — لوحة جانبية بمجموعات ── */}
       {screen === 'sharedPhone' && (
         /* النموذج J12: SidePanel يمين الشاشة (RTL) فوق خلفية
-         * معتمة rgba(16,23,25,.4) — اللوحة 334px بحد 24
-         * على جانبها الأيسر. */
+         * معتمة rgba(16,23,25,.4) — اللوحة بكامل الارتفاع. اللوحة
+         * من المكتبة وحدها (لا قشرة .sim-apanel: لا نسختان) على
+         * وضع العرض presentation — نموذج ساكن في رحلة الدخول بلا
+         * ستارة تُغلق ولا سحب ولا Escape ولا حبس تركيز ولا معطّل
+         * للخلفية، والمحتوى نصه وأيقوناته كما هي. */
         <StartShell onExit={onExit} screen="sharedPhone">
-          {/* القشرة الموحدة (مكوّن واحد لا نسختان) — والمحتوى من
-           * نموذج J12: بطاقة الحساب والمجموعتان بخلفية معتمة. */}
           <div className="sim-start-j12-shell">
-          <AccountPanel label="لوحة الحساب">
-          <div className="sim-start-j12">
+          <SidePanel open presentation labelledBy="sim-j12-title">
+          <div className="sim-start-j12" id="sim-j12-title">
             {/* بطاقة الحساب أولًا */}
             <div className="sim-start-account-card">
               <span className="sim-start-account-avatar" aria-hidden="true">س</span>
@@ -1002,7 +1003,7 @@ export function StartFlow({
             </div>
             <p className="sim-start-terms">هاتف مشترك؟ سجّل الخروج حين تنتهي.</p>
           </div>
-          </AccountPanel>
+          </SidePanel>
           </div>
         </StartShell>
       )}
