@@ -2032,6 +2032,38 @@ export declare const arBase: {
         readonly kind: "caption";
         readonly text: "عند 4 موردين";
     };
+    readonly 'tile.actionBook': {
+        readonly kind: "button";
+        readonly text: "احجز توصيلاً";
+    };
+    readonly 'tile.actionBalances': {
+        readonly kind: "button";
+        readonly text: "مبالغ عند السائقين";
+    };
+    readonly 'lab.tileActionAt3': {
+        readonly kind: "caption";
+        readonly text: "عند 3 سائقين";
+    };
+    readonly 'lab.tileActionAt14': {
+        readonly kind: "caption";
+        readonly text: "عند 14 سائقاً";
+    };
+    readonly 'lab.tileActionNothing': {
+        readonly kind: "caption";
+        readonly text: "لا شيء الآن";
+    };
+    readonly 'lab.tileActionLate': {
+        readonly kind: "caption";
+        readonly text: "متأخر";
+    };
+    readonly 'lab.tileActionLateHidden': {
+        readonly kind: "caption";
+        readonly text: "فيها متأخر";
+    };
+    readonly 'lab.h.tileAction': {
+        readonly kind: "title";
+        readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
+    };
     readonly 'lab.moneyTilesGrid': {
         readonly kind: "help";
         readonly text: "بطاقات المال 88 — «فلوسك» الأربع";
@@ -9359,6 +9391,38 @@ export declare const ar: {
     'lab.tileAtSuppliers': {
         readonly kind: "caption";
         readonly text: "عند 4 موردين";
+    };
+    'tile.actionBook': {
+        readonly kind: "button";
+        readonly text: "احجز توصيلاً";
+    };
+    'tile.actionBalances': {
+        readonly kind: "button";
+        readonly text: "مبالغ عند السائقين";
+    };
+    'lab.tileActionAt3': {
+        readonly kind: "caption";
+        readonly text: "عند 3 سائقين";
+    };
+    'lab.tileActionAt14': {
+        readonly kind: "caption";
+        readonly text: "عند 14 سائقاً";
+    };
+    'lab.tileActionNothing': {
+        readonly kind: "caption";
+        readonly text: "لا شيء الآن";
+    };
+    'lab.tileActionLate': {
+        readonly kind: "caption";
+        readonly text: "متأخر";
+    };
+    'lab.tileActionLateHidden': {
+        readonly kind: "caption";
+        readonly text: "فيها متأخر";
+    };
+    'lab.h.tileAction': {
+        readonly kind: "title";
+        readonly text: "مربّعا التوصيل — layout=\"action\" وtone=\"anchor\"";
     };
     'lab.moneyTilesGrid': {
         readonly kind: "help";

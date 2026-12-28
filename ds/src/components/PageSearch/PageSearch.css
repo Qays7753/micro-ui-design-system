@@ -504,3 +504,14 @@
   background-color: transparent;
   cursor: default;
 }
+
+/* نافذة الخروج (عيب المنسق 28/12 — البحث الجديد): المنطقة المطوية
+   تبقى قابلة للإصابة ~200ms بعد الإغلاق (بلا inert وبpointer-events
+   auto فوق قاعدة «none» المغلقة، وvisibility مرئية فوق قفزتها
+   المؤجلة) فتلتقط نقرة اللمسة المصنّعة وتموت عليها في طور الالتقاط —
+   لا تمر إلى الصفحة خلف البحث (عقد #120: النقرة اللاحقة لا تصل إلى
+   ما خلف الطبقة المغادرة). العتامة تتلاشى كما هي فلا شكل يُرى. */
+.mds-page-search--exiting .mds-page-search-results {
+  visibility: visible;
+  pointer-events: auto;
+}
