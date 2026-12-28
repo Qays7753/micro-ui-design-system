@@ -1,26 +1,36 @@
 /**
- * BalanceRow — the manage receivable/payable row (MANAGE-SPECS 2.8).
+ * BalanceRow — the manage receivable/payable row (MANAGE-SPECS 2.8;
+ * MICRO-R7 06-rows §1/§3).
  *
- * - `layout="row"`: the 72 row with NO mark — the first line the name
- *   body-strong (ellipsized) with the remaining Money amount-row at
- *   the END (no sign, no color, ق2); the second line the caption
- *   «<النوع> · <العمر>».
- * - `layout="sentence"`: the row-plain body line from the manage
- *   template «{name}: {amount} {age}» — the age word WITHOUT the
- *   duplicated «منذ» (the spec's §5.3 proposal, pending the manage
- *   key: the component composes the parts itself, one «منذ» total).
+ * - `layout="row"`: the ObjectRow anatomy, all shape from ObjectRow.css
+ *   (the shared owner) — the circle 40 filled in the direction's color
+ *   (in green / out petrol — both FILLED, the difference lives in the
+ *   arrow and the color) with the white arrow 20; the name ONE line
+ *   inside SlideName (what fits stays, what is longer fades at its edge
+ *   and walks); the caption under it; and at the end the remaining
+ *   Money amount-row with small fils (below one dinar: all one size)
+ *   and under it the `trailing` slot — the age («منذ 7 أيام») or the
+ *   overdue word («متأخر 5 أيام» riding waiting, computed from the due
+ *   date by the host).
+ * - `layout="sentence"`: unchanged — the row-plain body line from the
+ *   manage template «{name}: {amount} {age}».
  * - ق1: the age words match the shared table for the same inputs
  *  (formatAge's own Arabic forms — «اليوم»، «أمس»، «منذ 5 أيام»).
+ * - §6 (القرار 85 — البند 192): with the amounts hidden the circle
+ *   keeps its shape and rests gray (--muted).
  */
+import type { ReactNode } from 'react';
 import { t } from '../../i18n/ar';
-import { MoneyInIcon, MoneyOutIcon } from '../../icons';
+import { ArrowDownLeftIcon, ArrowUpRightIcon } from '../../icons';
 import { IsolatedText } from '../../lib/isolate';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
 import { rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
-import type { BalanceRowProps } from './BalanceRow.types';
+import { SlideName } from '../SlideName/index';
+import type { MoneyInput } from '../../lib/format-money';
+import type { BalanceRowProps, BalanceRowTrailing } from './BalanceRow.types';
 import './BalanceRow.css';
 
 /** The age words for whole days (ق1 — the shared table, through the
@@ -42,6 +52,27 @@ function ageBare(days: number): string {
   return t('manage.ageBeforeDaysAcc', { days: String(days) });
 }
 
+/** 06-rows §3: المبلغ الأقل من دينار بلا fils-small — يظهر 0.450 كله
+ *  بحجم واحد؛ دينار فأكثر يركّب الفلس الصغير (75% في الصف). */
+function filsOf(value: MoneyInput): 'default' | 'small' {
+  const n =
+    value === null || value === undefined
+      ? 0
+      : Math.abs(typeof value === 'number' ? value : Number.parseFloat(String(value)));
+  return Number.isFinite(n) && n >= 1 ? 'small' : 'default';
+}
+
+/** The trailing slot's status class — the words ObjectRow.css paints
+ *  (waiting/problem/neutral); everything else rides neutral's strong
+ *  weight with no color change. */
+function trailingClass(trailing: BalanceRowTrailing): string {
+  if (typeof trailing !== 'object' || trailing === null || !('tone' in trailing)) return '';
+  const tone = trailing.tone;
+  return tone === 'waiting' || tone === 'problem'
+    ? `mds-object-row-time--${tone}`
+    : 'mds-object-row-time--neutral';
+}
+
 export function BalanceRow({
   label,
   caption,
@@ -51,6 +82,7 @@ export function BalanceRow({
   mode = 'compact',
   layout = 'row',
   mark,
+  trailing,
   landed,
   onLandedEnd,
   onPress,
@@ -62,7 +94,7 @@ export function BalanceRow({
 }: BalanceRowProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: false });
   // §6 (القرار 85 — البند 192): with the amounts hidden the debt circle
-  // keeps its shape (filled/hollow) but rests gray.
+  // keeps its shape (filled in / out) but rests gray.
   const { hidden: amountsHidden } = useAmountVisibility();
   // ح26 (البند 153 — the light DebtCard carried): the shared ladder and
   // timer; the light itself lives in motion.css keyed by data-ds-landed.
@@ -91,6 +123,19 @@ export function BalanceRow({
     );
   }
 
+  /* 06-rows §3: the trailing slot under the amount — `trailing` wins
+     over `ageDays`; a plain string rides the slot isolated (the dates
+     LTR, R3/check 21), an object paints its tone word, a node passes
+     through untouched. */
+  const tail: BalanceRowTrailing | null =
+    trailing !== undefined && trailing !== null && trailing !== ''
+      ? trailing
+      : ageDays !== undefined
+        ? ageWords(ageDays)
+        : null;
+  const hasTail = tail !== null && tail !== undefined && tail !== '';
+  const hasCaption = caption !== undefined && caption !== null && caption !== '';
+
   return (
     <div
       ref={ref}
@@ -98,17 +143,17 @@ export function BalanceRow({
       style={style}
       className={[
         'mds-balance-row',
-        layout === 'row' && mark !== undefined ? 'mds-balance-row--with-mark' : '',
-        /* القرار 85 §2.3: the meaning's circle leads the row when the
-           host passes no A7 mark — the debt rows previously carried no
-           mark at all (القرار 75: «صارت معلومة لا زينة»). */
-        layout === 'row' && mark === undefined && direction !== undefined ? 'mds-balance-row--with-circle' : '',
+        'mds-object-row',
+        /* The circle 40 lead (the divider starts after it — ObjectRow.css);
+           the A7 mark leads with the shared --mark class instead. */
+        layout === 'row' && mark === undefined && direction !== undefined ? 'mds-object-row--circle' : '',
+        mark !== undefined ? 'mds-object-row--mark' : '',
+        /* 06-rows §1: a row with no second line centers (R06 — the row
+           with neither caption nor trailing rides --single). */
+        !hasCaption && !hasTail ? 'mds-object-row--single' : '',
         direction === 'in' ? 'mds-balance-row--in' : '',
         direction === 'out' ? 'mds-balance-row--out' : '',
-        isPressed ? 'mds-balance-row--pressed' : '',
-        /* §6 (القرار 85 — البند 192): hidden amounts — the circle grays
-           with them, its shape intact. */
-        amountsHidden ? 'mds-balance-row--amounts-hidden' : '',
+        isPressed ? 'mds-object-row--pressed' : '',
         className,
       ]
         .filter(Boolean)
@@ -124,42 +169,57 @@ export function BalanceRow({
           72 row-with-mark anatomy; NO mark stays the default (C5). */}
       {layout === 'row' && mark !== undefined ? <EntityMark value={mark} /> : null}
       {layout === 'row' && mark === undefined && direction !== undefined ? (
-        /* القرار 85 §3: the debt circle at 28 — FILLED green for «لك»,
-           HOLLOW petrol for «عليك», never flipped, no EntityMark around
-           it. */
-        <span className="mds-balance-row-circle" aria-hidden="true">
-          {direction === 'in' ? <MoneyInIcon /> : <MoneyOutIcon />}
+        /* 06-rows §1: the circle 40 filled in the direction's color with
+           the white arrow 20 — in ↙ green, out ↗ petrol, both FILLED now,
+           never flipped. With the amounts hidden the shape stays and
+           rests gray (--muted). */
+        <span
+          className={`mds-row-circle mds-row-circle--${amountsHidden ? 'muted' : direction}`}
+          aria-hidden="true"
+        >
+          {direction === 'in' ? <ArrowDownLeftIcon size={20} /> : <ArrowUpRightIcon size={20} />}
         </span>
       ) : null}
-      <span className="mds-balance-row-text">
-        {/* #139 (مراجعة الهاتف): الرباعية المشتركة mds-truncate (مالكها
-            واحد في base.css — انضباط ds-dup) تحمل «…» مع القص، كما في
-            توأم LedgerRow — قبلها كان القص صلباً بلا نقاط (43 خلية
-            مقيسة). */}
-        <span className="mds-balance-row-name mds-type-body-strong mds-clamp-2">{label}</span>
-        <span className="mds-balance-row-caption mds-type-caption">
-          {/* البند 153: a STRING caption isolates its date/time/phone
-              runs with the shared IsolatedText (the ObjectRow contract —
-              «يستحق 30/11 · طلب 1175» passes check 21 now); a NODE
-              caption passes through untouched (the host's own markup). */}
-          {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}
-          {/* C2.4 (#104/5، الفحص 9): الفاصل ملحم بما قبله وبما بعده —
-              «طلب · 5» وحدة واحدة تلتف معاً فلا يبدأ «·» سطراً مرسوماً
-              ولا ينهيه في أي عرض مضيف. */}
-          {caption && ageDays !== undefined ? '\u00A0·\u00A0' : ''}
-          {ageDays !== undefined ? ageWords(ageDays) : ''}
+      <span className="mds-object-row-text">
+        {/* 06-rows §1: the name is ONE line always — inside SlideName it
+            stays when it fits, and walks when it is longer. */}
+        <span className="mds-object-row-title mds-type-body-strong">
+          <SlideName>{label}</SlideName>
         </span>
+        {hasCaption ? (
+          <span className="mds-object-row-caption mds-type-caption">
+            {/* البند 153: a STRING caption isolates its date/time/phone
+                runs with the shared IsolatedText (the ObjectRow
+                contract — «يستحق 30/11 · طلب 1175» passes check 21); a
+                NODE caption passes through untouched (the host's own
+                markup). */}
+            {typeof caption === 'string' ? IsolatedText({ text: caption }) : (caption as ReactNode)}
+          </span>
+        ) : null}
       </span>
-      <span className="mds-balance-row-amount mds-type-amount-row">
-        {/* §2.3: the amount takes the circle's color; the sentence
-            layout keeps the text color (§2.6). The reader hears the debt
-            word the visual omits (§6). */}
-        <Money
-          value={amount}
-          size={mode === 'detailed' ? 'lg' : 'md'}
-          direction={layout === 'row' ? direction : undefined}
-          srDebt={layout === 'row' && direction !== undefined ? (direction === 'in' ? 'forYou' : 'againstYou') : undefined}
-        />
+      <span className="mds-object-row-end">
+        <span className="mds-object-row-value mds-type-amount-row">
+          {/* §2.3: the amount takes the circle's color. The reader hears
+              the debt word the visual omits (§6). */}
+          <Money
+            value={amount}
+            size={mode === 'detailed' ? 'lg' : 'md'}
+            direction={direction}
+            fils={filsOf(amount)}
+            srDebt={direction !== undefined ? (direction === 'in' ? 'forYou' : 'againstYou') : undefined}
+          />
+        </span>
+        {/* 06-rows §3: the trailing slot under the amount — the age or the
+            overdue word; nothing renders when neither exists. */}
+        {hasTail ? (
+          typeof tail === 'string' ? (
+            <span className="mds-object-row-time mds-type-caption">{IsolatedText({ text: tail })}</span>
+          ) : (
+            <span className={['mds-object-row-time mds-type-caption', trailingClass(tail)].filter(Boolean).join(' ')}>
+              {typeof tail === 'object' && 'label' in tail ? tail.label : (tail as ReactNode)}
+            </span>
+          )
+        ) : null}
       </span>
     </div>
   );

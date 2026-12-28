@@ -1428,6 +1428,14 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "شعار مايكرو المتحرك";
     };
+    readonly 'title.logoFirst': {
+        readonly kind: "title";
+        readonly text: "حركة أول دخول";
+    };
+    readonly 'lab.h.logoFirst': {
+        readonly kind: "title";
+        readonly text: "شعار أول دخول";
+    };
     readonly 'microLogo.askButton': {
         readonly kind: "button";
         readonly text: "اسأل مايكرو";
@@ -5058,6 +5066,10 @@ export declare const ar: {
     };
     'sr.transferRoute': {
         readonly kind: "screen-reader";
+        readonly text: "من {from} إلى {to}";
+    };
+    'transfer.routeTitle': {
+        readonly kind: "title";
         readonly text: "من {from} إلى {to}";
     };
     'sr.fundHasDraft': {
@@ -8795,6 +8807,14 @@ export declare const ar: {
     'lab.h.microLogo': {
         readonly kind: "title";
         readonly text: "شعار مايكرو المتحرك";
+    };
+    'title.logoFirst': {
+        readonly kind: "title";
+        readonly text: "حركة أول دخول";
+    };
+    'lab.h.logoFirst': {
+        readonly kind: "title";
+        readonly text: "شعار أول دخول";
     };
     'microLogo.askButton': {
         readonly kind: "button";

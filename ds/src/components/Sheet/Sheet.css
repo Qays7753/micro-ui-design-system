@@ -450,13 +450,6 @@
   padding-block-end: var(--mds-space-8);
 }
 
-/* الصف لا ينضغط داخل اللوح حين يطول الكلام: أرضية الصف من محتواه
-   لا من التمديد (MICRO-R7 4/03 §2 — تنفع كل لوح choice فيه شرح
-   طويل، لذلك مكانها هنا لا عند العينة). */
-.mds-sheet--choice .mds-object-row {
-  flex: none;
-}
-
 /* العنوان لا يدخل تحت زر ✕ مهما كبر الخط. */
 .mds-sheet:not(.mds-sheet--size-full) .mds-sheet-header {
   padding-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-icon-button));

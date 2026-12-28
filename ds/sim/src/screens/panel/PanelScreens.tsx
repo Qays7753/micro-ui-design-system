@@ -231,6 +231,9 @@ function K01Body({
   const dispatch = useSimDispatch();
   const { amountsHidden, project, role, photos, ui } = useSim();
   const current = PROJECTS.find((pr) => pr.id === project) ?? PROJECTS[0]!;
+  /* الاسم المعتمد (تحرير K08 المحفوظ) يظهر في كل مكان — بطاقة
+     الحساب وصف المختار في K03 مثل K08، لا الاسم الأساس وحده. */
+  const savedName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
   const person = PERSON_OF_ROLE[role ?? 'owner']?.name ?? 'مها الفايز';
   const caption = ROLE_CAPTIONS[role ?? 'owner'] ?? 'مالك';
   /** K03: قسم «مشاريعي وأعمالي» مفتوح — قائمة تبديل المشروع في مكانه.
@@ -320,7 +323,7 @@ function K01Body({
                     حسب الدور — لا أسماء نموذج ثابتة. اسم المشروع الطويل
                     SlideName (MICRO-R7 1/13 §3 وM04): سطر واحد يخفّ
                     طرفه ويمشي، والطرف من `sim-apanel-account-name`. */}
-                <SlideName className="sim-apanel-account-name">{current.name}</SlideName>
+                <SlideName className="sim-apanel-account-name">{savedName}</SlideName>
                 <span className="sim-apanel-account-sub">{person}، {caption}</span>
               </span>
               <span className="sim-apanel-account-arrow" aria-hidden="true">
@@ -344,7 +347,7 @@ function K01Body({
                     <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
                   </span>
                   <span className="sim-apanel-row-text">
-                    <span className="sim-apanel-row-title">{current.name}</span>
+                    <span className="sim-apanel-row-title">{savedName}</span>
                     <span className="sim-apanel-row-line">{caption}</span>
                   </span>
                   <span className="sim-apanel-row-end" aria-hidden="true">

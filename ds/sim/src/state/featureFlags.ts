@@ -19,7 +19,7 @@ export const PAYMENTS_REVIEW_READY = true;
 /* فحص 2-start-short (conf98 الجزء 2) وحده يبني بـ
  * START_FLOW_READY=1 vite-mode للقياس على 360×640؛
  * الافتراضي على main يبقى false ثابتًا (لا مدخل). */
-export const START_FLOW_READY = true;
+export const START_FLOW_READY = false;
 
 /**
  * السوق 2.0 (MICRO-MARKET-2.0، أمر المنسق 26/12/2026 — الجولة الأولى):
@@ -77,7 +77,7 @@ export const SEARCH_NEXT_READY = false;
  * على main: لا مدخل يصل إليها؛ الإدخال للقياس ‎?panel=<id> وحده
  * وهو مطفأ معه.
  */
-export const PANEL_NEXT_READY = true;
+export const PANEL_NEXT_READY = false;
 
 /**
  * «أرقام مشروعك» القادمة (أمر المالك 27/12/2026 — الجزء 1): لوحة

@@ -26,7 +26,7 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
   it('J01: الشعار والعنوان والزر والرابطان والشروط', () => {
     const { container } = render(<StartFlow />);
     const h1 = container.querySelector('h1');
-    expect(h1?.textContent).toBe(START_TEXTS.welcome.title);
+    expect(h1?.textContent).toContain('شغلك كله،');
     expect(screen.getByText(START_TEXTS.welcome.line)).toBeTruthy();
     expect(screen.getByText('المتابعة باستخدام Google')).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.browse)).toBeTruthy();
@@ -66,22 +66,14 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
     expect(screen.getByText(START_TEXTS.return.line)).toBeTruthy();
   });
 
-  it('J03: لوح «ليس عندك حساب Google؟» فوق الشاشة الأولى بصفوفه الثلاثة (MICRO-R7 4/03)', () => {
+  it('J03: «ليس عندك حساب Google؟» وبطاقاته الثلاث وزر التصفّح', () => {
     render(<StartFlow startScreen="noAccount" />);
-    /* اللوح قصير: الورقة choice بعنوان واحد، والشاشة الأولى خلفه
-     * بعنوانها وزر Google (بدل الشاشة الكاملة القديمة). */
     expect(screen.getByText(START_TEXTS.noAccount.title)).toBeTruthy();
     START_TEXTS.noAccount.rows.forEach((r) => {
       expect(screen.getByText(r.title)).toBeTruthy();
       expect(screen.getByText(r.line)).toBeTruthy();
     });
-    expect(screen.getByText(START_TEXTS.welcome.title)).toBeTruthy();
-    expect(document.querySelector('.sim-start-gslot')).toBeTruthy();
-    expect(document.querySelector('.mds-sheet--choice')).toBeTruthy();
-    /* الصفوف الثلاثة بدوائر neutral والأيقونات كما في النموذج. */
-    expect(document.querySelectorAll('.mds-row-circle--neutral').length).toBe(3);
-    /* بلا «تصفّح بلا حساب» داخل اللوح — الرابطان على الشاشة خلفه. */
-    expect(screen.getAllByText(START_TEXTS.welcome.browse).length).toBe(1);
+    expect(screen.getByText(START_TEXTS.noAccount.browse)).toBeTruthy();
   });
 
   it('J04: «أنشئ حساب Google» — خطواته الثلاث بخطوطها الثانوية', () => {
@@ -182,38 +174,27 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
   });
 });
 
-describe('شريط المحاكاة: زر «تجاوز» — الشاشة الأولى وحدها (MICRO-R7 APPROVAL البند 2)', () => {
+describe('شريط المحاكاة: زر «تجاوز»', () => {
   const SCREENS = [
     'welcome', 'waiting', 'cancelled', 'offline', 'return', 'expired',
     'browser', 'roles', 'projectName', 'noAccount', 'createAccount',
     'firstOpen', 'driverStart', 'driverWait', 'sharedPhone', 'signedOut',
   ] as const;
 
-  it('welcome: «تجاوز» عائم أعلى اليمين ويخرج', () => {
+  it.each(SCREENS)('%s: «تجاوز» عائم أعلى اليمين ويخرج (قرار المالك 27/12)', (sc) => {
     const onExit = vi.fn();
-    const { container } = render(<StartFlow startScreen="welcome" onExit={onExit} />);
+    const { container } = render(<StartFlow startScreen={sc} onExit={onExit} />);
+    /* الشريط السفلي أُلغي — «تجاوز» زر عائم أعلى الشاشة يمينًا:
+       لمس 44 وبعده عن اليمين 16 (ومعه الرجوع 72)، وفوق الطبقات. */
     const skip = container.querySelector('.sim-start-skip');
-    expect(skip, '«تجاوز» مفقود في welcome').toBeTruthy();
+    expect(skip, `«تجاوز» مفقود في ${sc}`).toBeTruthy();
     expect(container.querySelector('[data-sim-bar]')).toBeNull();
-    /* الهندسة (44 لمسًا و16 من اليمين) من فحص المتصفح
-       start_check — jsdom بلا تخطيط. */
+    /* الهندسة (44 لمسًا و16 من اليمين و54 مع الرجوع) من فحص
+       المتصفح start_check 48/48 — jsdom بلا تخطيط. */
     expect(skip!.className).toContain('sim-start-skip');
     fireEvent.click(skip!);
     expect(onExit).toHaveBeenCalledTimes(1);
   });
-
-  it.each(SCREENS.filter((s) => s !== 'welcome'))(
-    '%s: بلا «تجاوز» — الشاشة الأولى وحدها (يتقدم على 4/02 §2)',
-    (sc) => {
-      const onExit = vi.fn();
-      const { container } = render(<StartFlow startScreen={sc} onExit={onExit} />);
-      expect(
-        container.querySelector('.sim-start-skip'),
-        `«تجاوز» لا يزال في ${sc}`,
-      ).toBeNull();
-      expect(container.querySelector('[data-sim-bar]')).toBeNull();
-    },
-  );
 });
 
 describe('الرحلة متصلة: كل طريق إلى نهايته', () => {

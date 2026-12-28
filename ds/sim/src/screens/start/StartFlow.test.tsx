@@ -15,10 +15,11 @@ import { START_TEXTS } from './startTexts';
 describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
   it('J01: الترحيب يعرض العنوان والسطر والرابطين والشروط', () => {
     render(<StartFlow />);
-    /* MICRO-R7 4/02: العنوان الجديد سطر واحد بلا <br>
-     * (type.welcome-title 27/38). */
+    /* العنوان سطران داخل h1 واحد (<br> بينهما): تحقق من
+     * الحاوية بالسطرين معًا كما يعرضها المتصفح. */
     const h1 = document.querySelector('h1');
-    expect(h1?.textContent).toBe(START_TEXTS.welcome.title);
+    expect(h1?.textContent).toContain(START_TEXTS.welcome.titleA);
+    expect(h1?.textContent).toContain(START_TEXTS.welcome.titleB);
     expect(screen.getByText(START_TEXTS.welcome.line)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.browse)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.noAccount)).toBeTruthy();

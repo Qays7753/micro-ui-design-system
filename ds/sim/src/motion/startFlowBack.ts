@@ -17,15 +17,13 @@
 import { useEffect, useRef } from 'react';
 
 /** أهداف أزرار الرجوع في شاشات الرحلة (من StartFlow.tsx حرفياً):
- *  رجوع النظام يساوي زر رجوع الشاشة نفسها حيث وُجد الزر. J03 صار
- *  لوحاً فوق الشاشة الأولى (MICRO-R7 4/03) فرجوعه يغلق اللوح إلى
- *  welcome، وJ04 رجوعها إلى الشاشة الأولى (4/03 §3). */
+ *  رجوع النظام يساوي زر رجوع الشاشة نفسها حيث وُجد الزر. */
 const START_BACK: Partial<Record<string, string>> = {
   browser: 'welcome',
   roles: 'welcome',
   projectName: 'roles',
   noAccount: 'welcome',
-  createAccount: 'welcome',
+  createAccount: 'noAccount',
   driverStart: 'roles',
 };
 
