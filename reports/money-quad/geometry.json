@@ -1,0 +1,185 @@
+{
+ "results": [
+  {
+   "check": "chromium/360/tones",
+   "ok": true,
+   "detail": "tones=['plain', 'plain', 'in', 'out']"
+  },
+  {
+   "check": "chromium/360/cell-size",
+   "ok": true,
+   "detail": "lab=[161, 161, 161, 161] model=[161, 161, 161, 161]"
+  },
+  {
+   "check": "chromium/360/cell-bg",
+   "ok": true,
+   "detail": "lab=['rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(14, 117, 80)', 'rgb(26, 90, 102)']"
+  },
+  {
+   "check": "chromium/360/center-square",
+   "ok": true,
+   "detail": "lab={'w': 82, 'h': 82, 'x': 139, 'y': 52039} model={'w': 82, 'h': 82, 'x': 139, 'y': 196}"
+  },
+  {
+   "check": "chromium/360/center-bg",
+   "ok": true,
+   "detail": "lab=rgb(14, 62, 70) model=rgb(14, 62, 70)"
+  },
+  {
+   "check": "chromium/360/center-unit-hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "chromium/360/money-size",
+   "ok": true,
+   "detail": "cell=23.616px/23.616px center=22.632px/22.632px"
+  },
+  {
+   "check": "chromium/360/below-word",
+   "ok": true,
+   "detail": "word=ينقصك color=rgb(255, 243, 214) model=rgb(255, 243, 214)"
+  },
+  {
+   "check": "chromium/360/step3",
+   "ok": true,
+   "detail": "lab=3 model=3"
+  },
+  {
+   "check": "chromium/360/step3-square",
+   "ok": true,
+   "detail": "{'w': 82, 'h': 82, 'x': 139, 'y': 52531}"
+  },
+  {
+   "check": "chromium/360/unknown-dash",
+   "ok": true,
+   "detail": "الحساب يظهر —"
+  },
+  {
+   "check": "chromium/360/add-cell",
+   "ok": true,
+   "detail": "lab money=None"
+  },
+  {
+   "check": "chromium/360/add-is-button",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "chromium/360/loading-skeletons",
+   "ok": true,
+   "detail": "skeletons=[2, 2, 2, 2] centerBtn=False"
+  },
+  {
+   "check": "chromium/360/loading-no-digits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "chromium/320-100%/cells",
+   "ok": true,
+   "detail": "cells=[141, 141, 141, 141] center=82×82"
+  },
+  {
+   "check": "chromium/360-200%/stacked",
+   "ok": true,
+   "detail": "cols=[16] w=[328, 328, 328, 328]"
+  },
+  {
+   "check": "chromium/live",
+   "ok": true,
+   "detail": "pressed=35 dead=[]"
+  },
+  {
+   "check": "webkit/360/tones",
+   "ok": true,
+   "detail": "tones=['plain', 'plain', 'in', 'out']"
+  },
+  {
+   "check": "webkit/360/cell-size",
+   "ok": true,
+   "detail": "lab=[161, 161, 161, 161] model=[161, 161, 161, 161]"
+  },
+  {
+   "check": "webkit/360/cell-bg",
+   "ok": true,
+   "detail": "lab=['rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(14, 117, 80)', 'rgb(26, 90, 102)']"
+  },
+  {
+   "check": "webkit/360/center-square",
+   "ok": true,
+   "detail": "lab={'w': 82, 'h': 82, 'x': 139, 'y': 52063} model={'w': 82, 'h': 82, 'x': 139, 'y': 196}"
+  },
+  {
+   "check": "webkit/360/center-bg",
+   "ok": true,
+   "detail": "lab=rgb(14, 62, 70) model=rgb(14, 62, 70)"
+  },
+  {
+   "check": "webkit/360/center-unit-hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "webkit/360/money-size",
+   "ok": true,
+   "detail": "cell=23.615999px/23.615999px center=22.632px/22.632px"
+  },
+  {
+   "check": "webkit/360/below-word",
+   "ok": true,
+   "detail": "word=ينقصك color=rgb(255, 243, 214) model=rgb(255, 243, 214)"
+  },
+  {
+   "check": "webkit/360/step3",
+   "ok": true,
+   "detail": "lab=3 model=3"
+  },
+  {
+   "check": "webkit/360/step3-square",
+   "ok": true,
+   "detail": "{'w': 82, 'h': 82, 'x': 139, 'y': 52555}"
+  },
+  {
+   "check": "webkit/360/unknown-dash",
+   "ok": true,
+   "detail": "الحساب يظهر —"
+  },
+  {
+   "check": "webkit/360/add-cell",
+   "ok": true,
+   "detail": "lab money=None"
+  },
+  {
+   "check": "webkit/360/add-is-button",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "webkit/360/loading-skeletons",
+   "ok": true,
+   "detail": "skeletons=[2, 2, 2, 2] centerBtn=False"
+  },
+  {
+   "check": "webkit/360/loading-no-digits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "webkit/320-100%/cells",
+   "ok": true,
+   "detail": "cells=[141, 141, 141, 141] center=82×82"
+  },
+  {
+   "check": "webkit/360-200%/stacked",
+   "ok": true,
+   "detail": "cols=[16] w=[328, 328, 328, 328]"
+  },
+  {
+   "check": "webkit/live",
+   "ok": true,
+   "detail": "pressed=35 dead=[]"
+  }
+ ],
+ "failed": 0
+}
