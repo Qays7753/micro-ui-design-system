@@ -322,8 +322,8 @@ const Le = {
     "money-fils-small-opacity": "0.9",
     "welcome-title": {
       font: "display",
-      size: 32,
-      line: 42,
+      size: 27,
+      line: 38,
       weight: 600
     },
     "notification-line": {
@@ -517,7 +517,8 @@ const Le = {
     "photo-crop-square": "22%",
     "notification-card": 20,
     "chart-detail": 9,
-    "chart-swatch": 3
+    "chart-swatch": 3,
+    "money-quad-inner": 8
   },
   border: {
     hairline: 1,
@@ -596,7 +597,8 @@ const Le = {
       16,
       20,
       22,
-      24
+      24,
+      28
     ],
     entity: [
       32,
@@ -707,7 +709,7 @@ const Le = {
     "category-tile": 96,
     "category-icon": 32,
     "listing-card-text-min": "6em",
-    "listing-mini-width": 120,
+    "listing-mini-width": 142,
     "listing-recent-image": 104,
     "empty-state-content-max": 280,
     "splash-lockup": 240,
@@ -788,7 +790,25 @@ const Le = {
     "sheet-short-max": "62%",
     "size-photo-crop-icon-small": 18,
     "size-start-art-project-h": 262,
-    "movement-detail-row": 44
+    "movement-detail-row": 44,
+    "money-quad": {
+      cell: 104,
+      "cell-gap": 6,
+      center: "max(82px, 25cqi)",
+      number: "7.2cqi",
+      "number-6": "6cqi",
+      "number-9": "4.2cqi",
+      "center-number": "6.9cqi",
+      "center-number-6": "5.8cqi",
+      "center-number-9": "4.5cqi",
+      fils: "max(10px, 52%)"
+    },
+    "period-step": 48,
+    "period-now-min": 64,
+    "tile-action": 112,
+    "start-art-welcome-min": 200,
+    "start-logo-board": 144,
+    "start-logo-splash": 210
   },
   motion: {
     duration: {
@@ -1140,6 +1160,39 @@ const Le = {
           "stay-ms": 6e3,
           "shift-px": 6,
           ease: "cubic-bezier(.3333, 1, .6667, 1)"
+        },
+        first: {
+          "symbol-max": 116,
+          "symbol-ratio": 0.3,
+          "symbol-small": 46,
+          gap: 16,
+          "fit-ratio": 4.2,
+          center: 0.46,
+          "seed-rate": 1.62,
+          "resize-lead-ms": 60,
+          "resize-ms": 300,
+          "english-at-ms": 820,
+          "arabic-at-ms": 1580,
+          "name-in-ms": 300,
+          "name-hold-ms": 460,
+          "name-out-ms": 240,
+          "name-slide": 0.75,
+          open: 32,
+          "open-more": 13,
+          "open-less": 9,
+          "pulse-at-ms": 2340,
+          "pulse-lead-ms": 200,
+          "pulse-step-ms": 230,
+          "pulse-ms": 230,
+          "pulse-scale": 0.13,
+          "pulse-spread": 10,
+          "pulse-out": 9,
+          "fly-at-ms": 2960,
+          "fly-ms": 400,
+          "fly-lift": 0.86,
+          "page-lead-ms": 60,
+          "word-ms": 340,
+          "reduced-ms": 160
         }
       }
     },
