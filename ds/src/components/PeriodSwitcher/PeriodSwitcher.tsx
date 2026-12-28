@@ -44,7 +44,7 @@
  *   the week starts at `weekStart` (criterion 4, م-خ1).
  * - «التالي» disables at `max` (§1.27-4).
  */
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import { ArrowNextIcon, ArrowPrevIcon, ExpandIcon } from '../../icons';
@@ -232,44 +232,37 @@ export function PeriodSwitcher({
           role="group"
           aria-label={groupLabel}
         >
-          <button
-            type="button"
-            className="mds-period-bar-step"
-            aria-label={t(weekArrows ? 'period.srWeekNext' : stepWord(normalized.size, 1))}
+          <PeriodBarStep
+            label={t(weekArrows ? 'period.srWeekNext' : stepWord(normalized.size, 1))}
             disabled={nextDisabled}
-            onClick={() => {
+            onPress={() => {
               if (weekArrows) weekArrows.onStep(1);
               else onChange?.(nextPeriod);
             }}
           >
             <ArrowNextIcon />
-          </button>
+          </PeriodBarStep>
           {onToday !== undefined ? (
-            <button
-              type="button"
-              className="mds-period-bar-now"
-              aria-label={t('period.srNow', { label: formatted.text })}
-              onClick={onToday}
-            >
-              <span className="mds-type-tool-row-month">{IsolatedText({ text: formatted.text })}</span>
-              {hint !== null ? <span className="mds-period-bar-hint">{hint}</span> : null}
-            </button>
+            <PeriodBarNow
+              aria={t('period.srNow', { label: formatted.text })}
+              monthText={formatted.text}
+              hint={hint}
+              onPress={onToday}
+            />
           ) : (
             <span className="mds-period-bar-now">
               <span className="mds-type-tool-row-month">{IsolatedText({ text: formatted.text })}</span>
             </span>
           )}
-          <button
-            type="button"
-            className="mds-period-bar-step"
-            aria-label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
-            onClick={() => {
+          <PeriodBarStep
+            label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
+            onPress={() => {
               if (weekArrows) weekArrows.onStep(-1);
               else onChange?.(stepPeriod(normalized, weekStart, -1));
             }}
           >
             <ArrowPrevIcon />
-          </button>
+          </PeriodBarStep>
         </div>
         {/* ج6 (MAIN-SCREENS-1.1 §4.1): البلاطة في نهاية الصف كما هي —
             لاصقة بالبطاقة (بلا فجوة الجذر — نموذج x-tools). */}
@@ -346,6 +339,50 @@ export function PeriodSwitcher({
         />
       ) : null}
     </div>
+  );
+}
+
+/** MICRO-R7 (2/09 §ب): زرا الشريط — أزرار مسطحة بعقد الضغط الموحد
+ *  (usePress: لمس بالإحداثيات ولوحة مفاتيح)، والشكل من :active في
+ *  CSS النموذج المنسوخ حرفياً. */
+function PeriodBarStep({
+  label,
+  disabled,
+  onPress,
+  children,
+}: {
+  label: string;
+  disabled?: boolean;
+  onPress: () => void;
+  children: ReactNode;
+}) {
+  const { pressProps } = usePress({ onPress, disabled });
+  return (
+    <button type="button" className="mds-period-bar-step" aria-label={label} disabled={disabled} {...pressProps}>
+      {children}
+    </button>
+  );
+}
+
+/** MICRO-R7 (2/09 §ب): وسط الشريط — الشهر وتحته التلميح، والضغط يرجع
+ *  لليوم (زر حي فقط حين يمرر المضيف onToday). */
+function PeriodBarNow({
+  aria,
+  monthText,
+  hint,
+  onPress,
+}: {
+  aria: string;
+  monthText: string;
+  hint: string | null;
+  onPress: () => void;
+}) {
+  const { pressProps } = usePress({ onPress });
+  return (
+    <button type="button" className="mds-period-bar-now" aria-label={aria} {...pressProps}>
+      <span className="mds-type-tool-row-month">{IsolatedText({ text: monthText })}</span>
+      {hint !== null ? <span className="mds-period-bar-hint">{hint}</span> : null}
+    </button>
   );
 }
 

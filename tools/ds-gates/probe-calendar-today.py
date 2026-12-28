@@ -56,7 +56,9 @@ ORDERS_JS = """
   const strip = document.querySelector('.lab-month-orders');
   if (!strip) return null;
   const grid = strip.querySelector('.mds-month-grid');
-  const label = strip.querySelector('.mds-period-value, .mds-period-label');
+  // MICRO-R7 (2/09 §ب): الحجم الواحد صار شريط mds-period-bar — نص الشهر
+  // من وسط الشريط (.mds-period-bar-now) بعد أن كانت تسمية السطر.
+  const label = strip.querySelector('.mds-period-value, .mds-period-label, .mds-period-bar-now');
   const ringCells = grid
     ? Array.from(grid.querySelectorAll('.mds-month-cell-button--today'))
     : [];

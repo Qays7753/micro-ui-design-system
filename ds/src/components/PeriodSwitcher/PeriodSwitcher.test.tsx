@@ -18,11 +18,6 @@ function press(button: HTMLElement): void {
   fireEvent.pointerUp(button);
 }
 
-/** The bar's flat steps/middle are plain buttons (onClick, the model's
- *  own anatomy) — not usePress controls: a real click presses them. */
-function click(button: HTMLElement): void {
-  fireEvent.click(button);
-}
 
 /** The spec's fixed clock: الجمعة 27/11/2026 (§1.27-10's data sits in it). */
 function pinToday(): void {
@@ -164,7 +159,8 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     const bar = container.querySelector('.mds-period-bar') as HTMLElement;
     expect(bar).not.toBeNull();
     expect(bar.getAttribute('role')).toBe('group');
-    expect(bar.getAttribute('aria-label')).toBe(ar['period.month'].text);
+    // النموذج: الصيغة المعرفة «الشهر» — مشتقة من كلمة الخطوة نفسها
+    expect(bar.getAttribute('aria-label')).toBe('الشهر');
     // the middle is NOT a button (no dead buttons) and carries no hint
     const middle = container.querySelector('.mds-period-bar-now') as HTMLElement;
     expect(middle.tagName).toBe('SPAN');
@@ -181,7 +177,7 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     render(
       <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} onChange={onChange} />,
     );
-    click(screen.getByRole('button', { name: ar['period.srMonthPrev'].text }));
+    press(screen.getByRole('button', { name: ar['period.srMonthPrev'].text }));
     expect(onChange).toHaveBeenCalledWith({ size: 'month', start: '01/10/2026' });
   });
 
@@ -395,9 +391,9 @@ describe('PeriodSwitcher MICRO-ORDERS-CALENDAR options (أ4/ج5)', () => {
     expect(buttons[1]!.getAttribute('aria-label')).toBe('الأسبوع السابق');
     // the middle keeps the month's own form
     expect(container.querySelector('.mds-period-bar-now')?.textContent).toContain('12/2026');
-    click(buttons[0]!);
+    press(buttons[0]!);
     expect(onStep).toHaveBeenCalledWith(1);
-    click(buttons[1]!);
+    press(buttons[1]!);
     expect(onStep).toHaveBeenCalledWith(-1);
   });
 
@@ -435,7 +431,7 @@ describe('PeriodSwitcher MICRO-R7 one-size bar (2/09-week-and-month §ب)', () =
     expect(middle.textContent).toContain('اليوم 27');
     // no --away inside the current month
     expect(container.querySelector('.mds-period-bar')!.className).not.toContain('--away');
-    click(middle);
+    press(middle);
     expect(onToday).toHaveBeenCalledTimes(1);
   });
 
