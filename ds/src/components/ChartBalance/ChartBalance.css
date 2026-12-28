@@ -76,6 +76,18 @@
   outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
 }
 
+/* 23.2 (عقد المستودع فوق النموذج — درس 4.11): زر الرجوع (الوسط كله
+   حين onReturn) زر أصلي يحمل علاج ضغط وتعطيل كما كل زر في المكتبة —
+   النموذج رسم حالته ساكنة فقط فلم يرسمهما. */
+.mds-chart-kit-card .mds-chart-balance-heading:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-chart-kit-card .mds-chart-balance-heading:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
 /* ── الميزان ── */
 .mds-chart-balance-scale {
   position: relative;

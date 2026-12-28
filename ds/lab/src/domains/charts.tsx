@@ -466,16 +466,17 @@ function BalanceLiveCard() {
 }
 
 /** بطاقة الحالة: إن كانت لأسبوع ماضٍ فوسطها زر رجوع حي يبدّلها إلى
- *  الأسبوع الحالي (MICRO-R7 §أ — قانون المختبر: لا زر ميت). */
-function BalanceStateCard({ week, hidden }: { week: BalanceWeek; hidden: boolean }) {
+ *  الأسبوع الحالي (MICRO-R7 §أ — قانون المختبر: لا زر ميت). بطاقات
+ *  الأسبوع الحالي (الإخفاء والنقص والقصّة) بلا رجوع: onReturn حين
+ *  back > 0 وحده. */
+function BalanceStateCard({ week, hidden, past }: { week: BalanceWeek; hidden: boolean; past: boolean }) {
   const [returned, setReturned] = useState(false);
   const current = returned ? BALANCE_WEEKS[0] : week;
-  const isPast = week !== BALANCE_WEEKS[0];
   return (
     <ChartBalance
       {...balanceProps(current, hidden, false)}
       onReturn={
-        isPast && !returned
+        past && !returned
           ? { label: 'ارجع', srLabel: 'ارجع لهذا الأسبوع', onPress: () => setReturned(true) }
           : undefined
       }
@@ -484,10 +485,10 @@ function BalanceStateCard({ week, hidden }: { week: BalanceWeek; hidden: boolean
 }
 
 function ChartBalanceGarden() {
-  const STATES: Array<[string, BalanceWeek, boolean?]> = [
-    ['نقص معك', { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 }],
-    ['تساويا', { title: 'قبل أسبوعين', caption: '8 إلى 14/11', income: 150, expense: 150 }],
-    ['صفر وصفر', { title: 'قبل 3 أسابيع', caption: '1 إلى 7/11', income: 0, expense: 0 }],
+  const STATES: Array<[string, BalanceWeek, boolean?, boolean?]> = [
+    ['نقص معك', { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 }, false, true],
+    ['تساويا', { title: 'قبل أسبوعين', caption: '8 إلى 14/11', income: 150, expense: 150 }, false, true],
+    ['صفر وصفر', { title: 'قبل 3 أسابيع', caption: '1 إلى 7/11', income: 0, expense: 0 }, false, true],
     ['مبالغ مخفية: رمادي كله', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: 136.75 }, true],
     ['رقم ناقص', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: null }],
     ['خرج قليل جداً: نقطة', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 900, expense: 0.25 }],
@@ -499,9 +500,9 @@ function ChartBalanceGarden() {
       <div className="lab-row lab-row--full" data-ds-check="chart-balance-live"><span className="lab-label">زاد معك. اضغط السهمين: الميزان يميل</span>
         <BalanceLiveCard />
       </div>
-      {STATES.map(([label, w, hidden]) => (
+      {STATES.map(([label, w, hidden, past]) => (
         <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
-          <BalanceStateCard week={w} hidden={hidden === true} />
+          <BalanceStateCard week={w} hidden={hidden === true} past={past === true} />
         </div>
       ))}
     </div>
