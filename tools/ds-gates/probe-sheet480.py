@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""مسبار «رجوع» — قاعدة 480 (حديقة الوكيل الثاني) مقابل قاعدة --full (قاعدتي).
+"""مسبار زر أول الرأس — قاعدة 480 (حديقة الوكيل الثاني) مقابل قاعدة --full (قاعدتي).
 
 The big-merge proof the owner asked for: after the union of app.css, my rule
 `.lab-sheet-stage--full .mds-sheet-panel { block-size: 100%; ... }` must come
 AFTER agent-2's m23 rule `.lab-sheet-stage .mds-sheet-panel { block-size: 480px; ... }`
 in source order (equal specificity), so the --full stage (420px frame) keeps
-the panel INSIDE the frame and the header's «رجوع» button stays hit-testable.
+the panel INSIDE the frame and the header's FIRST button stays hit-testable.
+
+MICRO-R7 (12-sheet-or-page §2): the writing screen's first header button is
+the ✕ IconButton «أغلق» (CloseIcon) — the old «رجوع» text button retired —
+so the probe rides the ✕ (.mds-icon-button inside the contextbar).
 
 What it measures on the MERGED tree, both engines:
   1. the panel's block size vs the stage's 420 (panel must be ~<= 420, not 480);
-  2. elementFromPoint at the «رجوع» button's center — must return the button
+  2. elementFromPoint at the ✕ button's center — must return the button
      itself (hit-testable), like the pre-merge ds-states run;
   3. the button's press actually changes something (the stage remounts the
      sheet — press accepted, not swallowed by the label above it).
@@ -51,9 +55,10 @@ PROBE_JS = """
   const stage = document.querySelector('[data-ds-check="full-sheet-stage"]');
   if (!stage) return { error: 'full-sheet-stage not found' };
   const panel = stage.querySelector('.mds-sheet-panel');
-  const back = stage.querySelector('.mds-sheet-back');
+  // MICRO-R7: زر أول رأس شاشة الكتابة ✕ باسم «أغلق» (لا «رجوع»).
+  const back = stage.querySelector('.mds-sheet-contextbar .mds-icon-button');
   if (!panel) return { error: 'panel not found in stage' };
-  if (!back) return { error: '«رجوع» back button not found in stage' };
+  if (!back) return { error: '✕ close button not found in stage' };
   const s = stage.getBoundingClientRect();
   const p = panel.getBoundingClientRect();
   const b = back.getBoundingClientRect();
@@ -63,7 +68,7 @@ PROBE_JS = """
     stage: { top: s.top, height: s.height, bottom: s.bottom },
     panel: { top: p.top, height: p.height, bottom: p.bottom },
     panelInsideStage: p.top >= s.top - 0.5 && p.bottom <= s.bottom + 0.5,
-    back: { top: b.top, height: b.height, text: (back.textContent || '').trim() },
+    back: { top: b.top, height: b.height, text: back.getAttribute('aria-label') || '' },
     backCenterInsideStage: cy >= s.top && cy <= s.bottom,
     hitIsBack: hit === back || (hit && back.contains(hit)),
     hitTag: hit ? (hit.tagName + '.' + (hit.className || '')).slice(0, 80) : 'null',
@@ -100,7 +105,8 @@ try:
                   return (s && s.querySelector('.mds-sheet-panel')) ? s.querySelector('.mds-sheet-panel').getBoundingClientRect().height : null;
                 }""")
                 try:
-                    pg.click('.mds-sheet-back', timeout=4000)
+                    # MICRO-R7: the first header button is the ✕ IconButton.
+                    pg.click('.mds-sheet-contextbar .mds-icon-button', timeout=4000)
                     pg.wait_for_timeout(900)
                     after = pg.evaluate("""() => {
                   const s = document.querySelector('[data-ds-check="full-sheet-stage"]');

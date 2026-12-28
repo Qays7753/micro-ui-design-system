@@ -2,7 +2,6 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ClockIcon } from '../../icons';
 import { OrderRow } from './OrderRow';
 
 /** A press = pointerdown+up (use-press) and click (onClick buttons). */
@@ -14,20 +13,33 @@ const press = (el: Element) => {
 
 const CAPTION = ['فستان سهرة', { label: 'المدفوع', money: 10 }] as const;
 
-describe('OrderRow (MANAGE-SPECS 2.6)', () => {
-  it('renders the name, the badge, the caption parts, the action', () => {
-    render(
+describe('OrderRow (MANAGE-SPECS 2.6 + MICRO-R7 06-rows)', () => {
+  it('renders the name (one walking line), the caption parts, the time value, the status word, the action', () => {
+    const { container } = render(
       <OrderRow
         label="سلمى الحوراني"
         caption={CAPTION}
-        status={{ label: 'مجدول', tone: 'neutral', icon: <ClockIcon size={14} /> }}
+        value="10:00 ص"
+        status={{ label: 'متأخر', tone: 'waiting' }}
         action={{ label: 'تم التسليم', onPress: () => {} }}
       />,
     );
     expect(screen.getByText('سلمى الحوراني')).not.toBeNull();
-    expect(screen.getByText('مجدول')).not.toBeNull();
     expect(screen.getByText('فستان سهرة')).not.toBeNull();
+    expect(screen.getByText('متأخر')).not.toBeNull();
     expect(screen.getByText('تم التسليم')).not.toBeNull();
+    // 06-rows §1: the name rides SlideName — one line always.
+    expect(screen.getByText('سلمى الحوراني').closest('.mds-slide-name')).not.toBeNull();
+    // ...and the time rides the end column's value line.
+    const value = container.querySelector('.mds-object-row-value');
+    expect(value?.textContent).toContain('10:00');
+  });
+
+  it('06-rows §1: the row rides the shared object-row shape — both root classes and the list marker', () => {
+    const { container } = render(<OrderRow label="أ" caption={['ب']} />);
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).toContain('mds-object-row');
+    expect(row.hasAttribute('data-ds-row')).toBe(true);
   });
 
   it('q2: no EntityMark in the row DOM', () => {
@@ -80,7 +92,7 @@ describe('OrderRow (MANAGE-SPECS 2.6)', () => {
   });
 
   it('ح38 ق2: releasing at 50 opens, at 40 closes', () => {
-    const { container, rerender } = render(
+    const { container } = render(
       <OrderRow label="أ" caption={['ب']} swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => {} }} />,
     );
     const content = container.querySelector('.mds-order-row-content') as HTMLElement;
@@ -90,7 +102,6 @@ describe('OrderRow (MANAGE-SPECS 2.6)', () => {
     fireEvent.pointerUp(content, { pointerId: 1 });
     const opened = container.querySelector('.mds-order-row-content') as HTMLElement;
     expect(opened.style.transform).toContain('96');
-    void rerender;
   });
 
   it('ح38: opening one row closes the other open row (one open per page, library-side)', () => {
@@ -120,14 +131,101 @@ describe('OrderRow (MANAGE-SPECS 2.6)', () => {
     expect(container.querySelector('.mds-order-row-action')).toBeNull();
   });
 
-  it('the row reads name, status, second line', () => {
+  it('the row reads name, status, second line, and the time', () => {
     const { container } = render(
-      <OrderRow label="سلمى الحوراني" caption={['فستان سهرة']} status={{ label: 'مجدول', tone: 'neutral' }} />,
+      <OrderRow
+        label="سلمى الحوراني"
+        caption={['فستان سهرة']}
+        value="10:00 ص"
+        status={{ label: 'متأخر', tone: 'problem' }}
+      />,
     );
     const sr = container.querySelector('.mds-visually-hidden') as HTMLElement;
     expect(sr.textContent).toContain('سلمى الحوراني');
-    expect(sr.textContent).toContain('مجدول');
+    expect(sr.textContent).toContain('متأخر');
     expect(sr.textContent).toContain('فستان سهرة');
+    expect(sr.textContent).toContain('10:00');
+  });
+});
+
+describe('OrderRow — MICRO-R7 06-rows: عمود النهاية والسطر الثاني', () => {
+  it('§1: الوقت في سطر القيمة بعمود النهاية — الأرقام معزولة والصاد/الميم خارجها (R3 فحص 21)', () => {
+    const { container } = render(<OrderRow label="شمعة معطرة" caption={['رنا العبادي']} value="11:00 ص" />);
+    const end = container.querySelector('.mds-object-row-end') as HTMLElement;
+    expect(end).not.toBeNull();
+    const value = end.querySelector('.mds-object-row-value') as HTMLElement;
+    expect(value).not.toBeNull();
+    expect(value.className).toContain('mds-type-amount-row');
+    const bdi = value.querySelector('bdi') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.getAttribute('dir')).toBe('ltr');
+    expect(bdi.textContent).toBe('11:00');
+    expect(value.textContent).toContain('ص');
+  });
+
+  it('§1: الحالة كلمة ملوّنة تحت الوقت — لون كل نغمة (VALUES §3)', () => {
+    const { container } = render(
+      <>
+        <OrderRow label="أ" caption={['ب']} value="10:00 ص" status={{ label: 'متأخر', tone: 'waiting' }} />
+        <OrderRow label="ج" caption={['د']} value="10:00 ص" status={{ label: 'ملغى', tone: 'problem' }} />
+        <OrderRow label="هـ" caption={['و']} status={{ label: 'مجدول', tone: 'neutral' }} />
+        <OrderRow label="ز" caption={['ح']} status={{ label: 'مكتمل', tone: 'done' }} />
+      </>,
+    );
+    const words = [...container.querySelectorAll('.mds-object-row-time')];
+    expect(words).toHaveLength(4);
+    expect(words[0]!.className).toContain('mds-object-row-time--waiting');
+    expect(words[1]!.className).toContain('mds-object-row-time--problem');
+    expect(words[2]!.className).toContain('mds-object-row-time--neutral');
+    expect(words[3]!.className).toContain('mds-object-row-time--neutral');
+    // الكلمة تحت سطر القيمة داخل عمود النهاية نفسه
+    const end = words[0]!.closest('.mds-object-row-end')!;
+    expect(end.querySelector('.mds-object-row-value')).not.toBeNull();
+  });
+
+  it('TEXTS: فاصل السطر الثاني «،» — والكمية أول السطر الثاني (حل البندين 215 و216)', () => {
+    const { container } = render(
+      <OrderRow label="شمعة معطرة، قارورة كونكريت" caption={['150 حبة', 'رنا العبادي']} />,
+    );
+    const caption = container.querySelector('.mds-object-row-caption') as HTMLElement;
+    expect(caption.className).toContain('mds-type-caption');
+    expect(caption.textContent).toContain('150 حبة');
+    expect(caption.textContent).toContain('رنا العبادي');
+    // الفاصلة تلحق بما قبلها فلا يبدأ سطر بها (فحص 9 بنمط C2.4):
+    // لا مسافة بين الجزء والفاصلة في DOM — الفاصل عقدة وحدها «، ».
+    const separators = [...caption.querySelectorAll('span[aria-hidden="true"]')];
+    expect(separators.length).toBe(1);
+    expect(separators[0]!.textContent).toBe('، ');
+    // ولا بنية نهاية عنوان إطلاقاً (حُذف labelEnd)
+    expect(container.querySelector('.mds-order-row-name--with-end')).toBeNull();
+    expect(container.querySelector('.mds-order-row-name-end')).toBeNull();
+  });
+
+  it('بلا وقت ولا حالة: لا عمود نهاية — والصف بلا سطر ثانٍ يتوسط', () => {
+    const { container } = render(<OrderRow label="أ" caption={[]} />);
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.querySelector('.mds-object-row-end')).toBeNull();
+    expect(row.className).toContain('mds-object-row--single');
+  });
+
+  it('الكمية والرقم معاً: الرقم كامل دائماً — السطر الثاني يلتف التفافاً عادياً (ObjectRow.css المشترك)', () => {
+    const { container } = render(
+      <OrderRow
+        label="شمعة معطرة — قارورة كونكريت"
+        caption={['150 حبة', 'سلمى الحوراني — حي معصوم بناية 12 الطابق الثاني', 'طلب 1175']}
+      />,
+    );
+    const parts = [...container.querySelectorAll('.mds-object-row-caption .mds-order-row-caption-part')];
+    expect(parts).toHaveLength(3);
+    expect(parts[2]!.textContent).toContain('طلب 1175');
+    // السطر الثاني من أصناف ObjectRow المشتركة: يلتف (white-space عادي
+    // بلا flex ولا nowrap) — لا قصّ للرقم.
+    const css = readFileSync(join(__dirname, '../ObjectRow/ObjectRow.css'), 'utf8');
+    const capBlock = css.match(/\.mds-object-row-caption\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(capBlock).toMatch(/white-space:\s*normal/);
+    expect(capBlock).not.toContain('nowrap');
+    // ولا علامة «الجزء المنكمش» في الوضع الافتراضي (حُذف قصّ السطر الواحد)
+    expect(parts[0]!.className).not.toContain('mds-order-row-caption-part--lead');
   });
 });
 
@@ -191,7 +289,7 @@ describe('OrderRow — MARKET 2.1.9 options (B3, S-01)', () => {
     const lines = metaBlock.querySelectorAll('.mds-order-row-meta-line');
     expect(lines.length).toBe(2);
     // the meta block comes AFTER the caption line in the column
-    const caption = container.querySelector('.mds-order-row-caption')!;
+    const caption = container.querySelector('.mds-object-row-caption')!;
     expect(caption.compareDocumentPosition(metaBlock) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // the CSS contract: the reason line carries no clamp (2.1.9's own words)
     const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
@@ -217,23 +315,22 @@ describe('OrderRow — MARKET 2.1.9 options (B3, S-01)', () => {
     expect(onRow).not.toHaveBeenCalled();
   });
 
-  it('extraStatus renders the second badge beside the first, chip-gap apart', () => {
+  it('extraStatus renders the second word under the first in the end column', () => {
     const { container } = render(
       <OrderRow
         label="طحين 50 كغ"
         caption={['ا']}
+        value="10:00 ص"
         status={{ label: 'منشور', tone: 'done' }}
         extraStatus={{ label: 'بانتظار المراجعة', tone: 'waiting' }}
       />
     );
-    const badges = container.querySelectorAll('.mds-order-row-first .mds-status-badge');
-    expect(badges.length).toBe(2);
-    expect(badges[0].textContent).toContain('منشور');
-    expect(badges[1].textContent).toContain('بانتظار المراجعة');
-    // the second badge rides inside the extra wrapper with the chip-gap
-    expect(container.querySelector('.mds-order-row-extra-status')).not.toBeNull();
-    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
-    expect(css).toMatch(/\.mds-order-row-extra-status\s*\{[^}]*--mds-layout-chip-gap/);
+    const end = container.querySelector('.mds-object-row-end')!;
+    const words = [...end.querySelectorAll('.mds-object-row-time')];
+    expect(words).toHaveLength(2);
+    expect(words[0].textContent).toContain('منشور');
+    expect(words[1].textContent).toContain('بانتظار المراجعة');
+    expect(words[1].className).toContain('mds-object-row-time--waiting');
   });
 
   it('action and more share the action line: action first, more at the END', () => {
@@ -260,25 +357,20 @@ describe('OrderRow — MARKET 2.1.9 options (B3, S-01)', () => {
   });
 });
 
-describe('R2-B1 (العين الجديدة): انضباط التفاف السطر الأول — الاسم بكامل عرضه والشارة تلتف دونه قصّ', () => {
+describe('R2-B1 (العين الجديدة): انضباط التفاف سطر العنوان في وضع statusInline — الاسم بكامل عرضه والشارة تلتف دونه قصّ', () => {
   it('the first line WRAPS (the badge yields by wrapping), and the name ellipsizes only as the LAST resort', () => {
     const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
-    // the reviewer measured it live (driver orders 390): «ورشة الياسمين
-    // للخياطة» was cut 141→130px so the 154px badge «بانتظار موافقته على
-    // السعر» kept its line — a dead truncation while the badge never
-    // yielded; at 200% the name was cut to 124 of its 286px. The wrap
-    // discipline: the name keeps its full content width first, the badge
-    // wraps below when they cannot share the line, and the name truncates
-    // only when it ALONE overflows the line.
     expect(css).toMatch(/\.mds-order-row-first\s*\{[^}]*flex-wrap:\s*wrap/s);
     expect(css).toMatch(/\.mds-order-row-name\s*\{[^}]*flex:\s*1 1 auto/s);
     expect(css).not.toMatch(/\.mds-order-row-name\s*\{[^}]*flex:\s*0 1 auto/s);
   });
 });
 
-describe('OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية', () => {
-  it('labelLines={2}: العنوان ينكسر سطرين مقصوصاً — لا سطر واحد أفقياً', () => {
-    const { container } = render(<OrderRow label="عنوان طويل جداً" caption={['ب']} labelLines={2} />);
+describe('OrderRow market هـ.4 — عنوان بسطرين في وضع statusInline وحده', () => {
+  it('labelLines={2} مع statusInline: العنوان ينكسر سطرين مقصوصاً — لا سطر واحد أفقياً', () => {
+    const { container } = render(
+      <OrderRow label="عنوان طويل جداً" caption={['ب']} labelLines={2} statusInline />,
+    );
     const row = container.querySelector('.mds-order-row') as HTMLElement;
     expect(row.className).toContain('mds-order-row--label-2');
     const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
@@ -286,42 +378,12 @@ describe('OrderRow market هـ.4 options — عنوان بسطرين وشارة 
     expect(css).toMatch(/\.mds-order-row--label-2 \.mds-order-row-name\s*\{[^}]*-webkit-line-clamp:\s*2/s);
   });
 
-  it('الافتراضي يبقى سطراً واحداً كما كان — لا صنف السطرين', () => {
+  it('الافتراضي (06-rows): الاسم سطر واحد يمشي دائماً — SlideName ولا صنف السطرين', () => {
     const { container } = render(<OrderRow label="أ" caption={['ب']} />);
-    expect(container.querySelector('.mds-order-row')?.className).not.toContain('mds-order-row--label-2');
-  });
-
-  it('statusAtEnd: الشارة (والثانية) في نهاية الصف لا بجوار الاسم', () => {
-    const { container } = render(
-      <OrderRow
-        label="كراتين شحن"
-        caption={['منذ 3 ساعات', 'شوهد 320 مرة']}
-        statusAtEnd
-        status={{ label: 'منشور', tone: 'done' }}
-        extraStatus={{ label: 'تعديل قيد المراجعة', tone: 'info' }}
-      />,
-    );
     const row = container.querySelector('.mds-order-row') as HTMLElement;
-    expect(row.className).toContain('mds-order-row--status-end');
-    const end = row.querySelector('.mds-order-row-end');
-    expect(end).toBeTruthy();
-    expect(end!.querySelectorAll('.mds-status-badge').length).toBe(2);
-    // وبجوار الاسم لا شارة إطلاقاً.
-    expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeNull();
-    // والشارة بعد عمود النص في ترتيب القراءة (في النهاية).
-    const text = row.querySelector('.mds-order-row-text')!;
-    const follows = (text.compareDocumentPosition(end!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
-    expect(follows).toBe(true);
-  });
-
-  it('بلا statusAtEnd: الشارة بجوار الاسم كما كانت — لا حاوية نهاية', () => {
-    const { container } = render(
-      <OrderRow label="أ" caption={['ب']} status={{ label: 'مجدول', tone: 'neutral' }} />,
-    );
-    const row = container.querySelector('.mds-order-row') as HTMLElement;
-    expect(row.className).not.toContain('mds-order-row--status-end');
-    expect(row.querySelector('.mds-order-row-end')).toBeNull();
-    expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeTruthy();
+    expect(row.className).not.toContain('mds-order-row--label-2');
+    expect(container.querySelector('.mds-slide-name')).not.toBeNull();
+    expect(container.querySelector('.mds-order-row-name')).toBeNull();
   });
 });
 
@@ -339,6 +401,8 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     );
     const row = container.querySelector('.mds-order-row') as HTMLElement;
     expect(row.className).toContain('mds-order-row--status-inline');
+    // الوضع القديم كله: بلا أصناف الشكل المشترك (يبقى حتى الدفعة 3).
+    expect(row.className).not.toContain('mds-object-row');
     // الشارة داخل سطر السعر (caption) — لا بجوار الاسم ولا في نهاية الصف.
     const caption = row.querySelector('.mds-order-row-caption') as HTMLElement;
     expect(caption.querySelectorAll('.mds-status-badge').length).toBe(2);
@@ -426,58 +490,39 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     );
   });
 
-  it('بلا statusInline: لا صنف الوضع ولا شارة في سطر السعر — الشكل كما كان', () => {
+  it('statusInline: الرقم كامل دائماً — الجزء الأول من سطر السعر (الاسم) هو الذي يُقص وحده (جولة 28/12 بند 2)', () => {
+    const { container } = render(
+      <OrderRow
+        label="أكواب ورقية"
+        statusInline
+        caption={['سلمى الحوراني — حي معصوم بناية 12 الطابق الثاني', 'طلب 1175', '4:30 م']}
+      />,
+    );
+    const parts = [...container.querySelectorAll('.mds-order-row-caption-part')];
+    expect(parts).toHaveLength(3);
+    expect(parts[0]!.className).toContain('mds-order-row-caption-part--lead');
+    expect(parts[1]!.className).not.toContain('mds-order-row-caption-part--lead');
+    expect(parts[1]!.textContent).toContain('طلب 1175');
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    const leadBlock = css.split('.mds-order-row-caption-part--lead {')[1] ?? '';
+    expect(leadBlock).toMatch(/text-overflow:\s*ellipsis/);
+    const partBlock = css.split('.mds-order-row-caption-part {')[1] ?? '';
+    expect(partBlock).toMatch(/flex:\s*none/);
+  });
+
+  it('بلا statusInline: السطر الثاني من الشكل المشترك بلا شارة — والفعل خارج عمود النص كما كان', () => {
     const { container } = render(
       <OrderRow label="أ" caption={['ب']} status={{ label: 'مجدول', tone: 'neutral' }} action={{ label: 'فعل', onPress: () => {} }} />,
     );
     const row = container.querySelector('.mds-order-row') as HTMLElement;
     expect(row.className).not.toContain('mds-order-row--status-inline');
-    const caption = row.querySelector('.mds-order-row-caption') as HTMLElement;
+    const caption = row.querySelector('.mds-object-row-caption') as HTMLElement;
     expect(caption.className).toContain('mds-type-caption');
     expect(caption.querySelector('.mds-status-badge')).toBeNull();
     // الفعل خارج عمود النص كما كان (شارداً بعد العمود).
-    const text = row.querySelector('.mds-order-row-text') as HTMLElement;
+    const text = row.querySelector('.mds-object-row-text') as HTMLElement;
     const wrap = row.querySelector('.mds-order-row-action-wrap') as HTMLElement;
     expect(text.contains(wrap)).toBe(false);
-  });
-
-  it('MICRO-ORDERS-CALENDAR أ6: عمود النهاية الحر — عقدة المضيف بعد عمود النص، وبلا خاصية لا شيء يتغير', () => {
-    const { container } = render(
-      <OrderRow
-        label="سلمى الحوراني"
-        caption={['جلسة قياس · طلب 1210']}
-        trailing={
-          <>
-            <span>11:00 ص</span>
-            <span className="mds-status-badge">بانتظار الدفع</span>
-          </>
-        }
-      />,
-    );
-    const row = container.querySelector('.mds-order-row') as HTMLElement;
-    const trailing = row.querySelector('.mds-order-row-trailing') as HTMLElement;
-    expect(trailing).not.toBeNull();
-    // العمود بعد عمود النص (نهاية الصف) ويحمل عقدة المضيف كما هي
-    const text = row.querySelector('.mds-order-row-text') as HTMLElement;
-    expect(text.contains(trailing)).toBe(false);
-    expect(trailing.textContent).toContain('11:00 ص');
-    expect(trailing.textContent).toContain('بانتظار الدفع');
-    // والعقد: عمود مستقل لا ينكمش بمحاذاة النهاية وفواصل الأسطر
-    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
-    expect(css).toMatch(
-      /\.mds-order-row-trailing \{[^}]*flex: none[^}]*flex-direction: column[^}]*align-items: flex-end/s,
-    );
-    expect(css).toMatch(/\.mds-order-row-trailing \{[^}]*gap: var\(--mds-layout-row-line-gap\)/s);
-    // المطابقة مع الصورة (أ6): العمود يلتصق بأعلى الصف فأوله (الوقت)
-    // يجالس سطر العنوان — لا توسيط العمود الذي كان ينزل الوقت بين
-    // السطرين — ومع عمود النهاية لا يلتف النص تحته بل يقصر (الطلب 1192)
-    expect(css).toMatch(/\.mds-order-row-trailing \{[^}]*align-self: flex-start/s);
-    expect(css).toMatch(/\.mds-order-row-trailing \{[^}]*justify-content: flex-start/s);
-    expect(row.className).toContain('mds-order-row--trailing');
-    expect(css).toMatch(/--trailing \.mds-order-row-text \{[^}]*flex-basis: 0/s);
-    // بلا الخاصية: لا عمود أصلاً — لا يتغير مضيف آخر
-    const plain = render(<OrderRow label="أ" caption={['ب']} />);
-    expect(plain.container.querySelector('.mds-order-row-trailing')).toBeNull();
   });
 
   it('200% text scale stacks the thumbnail over the text and widens the action (§5 MICRO-POLISH-R2 — نقل الجزء 2ج3)', () => {
@@ -497,58 +542,3 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     );
   });
 });
-
-  it('البندان 215 و216: labelEnd — الاسم يُقص وحده والكمية تبقى، وقارئ الشاشة يسمع «الاسم × 150» مرة واحدة', () => {
-    const { container } = render(
-      <OrderRow label="مرايل عمل — شعار المحل يُطرّز بالخيط الأحمر" labelEnd="× 150" caption={[]} />,
-    );
-    const name = container.querySelector('.mds-order-row-name--with-end');
-    expect(name).not.toBeNull();
-    const main = name!.querySelector('.mds-order-row-name-main');
-    const end = name!.querySelector('.mds-order-row-name-end');
-    expect(main!.textContent).toContain('شعار المحل');
-    expect(end!.textContent).toContain('× 150');
-    // قارئ الشاشة: النص المسموع (sr — نص مخفي) يحمل الاسم
-    // والكمية معًا مرة واحدة.
-    const hidden = container.querySelector('.mds-visually-hidden');
-    const heard = (hidden?.textContent ?? '').replace(/[\u200f\u200e]/g, '');
-    expect(heard).toContain('مرايل عمل');
-    expect(heard).toContain('150');
-    // CSS: الرئيسي يأخذ القص وحده والنهاية بلا انكماش
-    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
-    const mainBlock = css.split('.mds-order-row-name-main {')[1] ?? '';
-    expect(mainBlock).toMatch(/text-overflow:\s*ellipsis/);
-    const endBlock = css.split('.mds-order-row-name-end {')[1] ?? '';
-    expect(endBlock).toMatch(/flex:\s*0 0 auto/);
-    // بلا labelEnd: لا بنية مفصولة
-    const plain = render(<OrderRow label="طلب عادي" caption={[]} />);
-    expect(plain.container.querySelector('.mds-order-row-name--with-end')).toBeNull();
-  });
-
-  it('جولة عيوب المالك 28/12 (بند 2): الرقم كامل دائماً — الجزء الأول من السطر الثاني (الاسم) هو الذي يُقص، وطلبه ووقته بعده لا ينكمشان', () => {
-    const { container } = render(
-      <OrderRow
-        label="شمعة معطرة — قارورة كونكريت"
-        caption={['سلمى الحوراني — حي معصوم بناية 12 الطابق الثاني', 'طلب 1175', '4:30 م']}
-      />,
-    );
-    const parts = [...container.querySelectorAll('.mds-order-row-caption-part')];
-    expect(parts).toHaveLength(3);
-    // الأول (الاسم) يحمل علامة الجزء المنكمش وحده
-    expect(parts[0]!.className).toContain('mds-order-row-caption-part--lead');
-    expect(parts[1]!.className).not.toContain('mds-order-row-caption-part--lead');
-    expect(parts[2]!.className).not.toContain('mds-order-row-caption-part--lead');
-    // الرقم كامل في مكانه بفواصله الثلاث
-    expect(parts[1]!.textContent).toContain('طلب 1175');
-    // CSS: السطر flex، والأول ينكمش بالقص وحده والباقي flex:none
-    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
-    const capBlock = css.split('.mds-order-row-caption {')[1] ?? '';
-    expect(capBlock).toMatch(/display:\s*flex/);
-    const leadBlock = css.split('.mds-order-row-caption-part--lead {')[1] ?? '';
-    expect(leadBlock).toMatch(/text-overflow:\s*ellipsis/);
-    const partBlock = css.split('.mds-order-row-caption-part {')[1] ?? '';
-    expect(partBlock).toMatch(/flex:\s*none/);
-    // سطر واحد: الشارة داخل السطر (statusInline) لا تمنح علامة الانكماش
-    // لغير الأول — الأول يبقى المنكمش، والشارة محفوظة الشكل بـflex:none
-    // (قاعدتها القائمة أعلاه).
-  });

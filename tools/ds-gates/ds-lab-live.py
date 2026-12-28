@@ -35,6 +35,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CONFIG, Gate, gate_main, browser_session, DEFAULT_CONTEXT, resolve_page_target, wait_lab_ready
+from common import CONFIG as _CONFIG  # noqa: F401  (already imported above)
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('_ds_states_slice', str(__import__('pathlib').Path(__file__).resolve().parent / 'ds-states.py'))
+_mod = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+_parse_slice = _mod._parse_slice
 
 INTERACTIVE_SELECTOR = "button, [role='button'], a[href], input, textarea, select"
 
@@ -236,6 +242,22 @@ def run(gate: Gate, target, args):
 
                     inventory = page.evaluate(COLLECT_JS, INTERACTIVE_SELECTOR)
                     handles = page.query_selector_all(INTERACTIVE_SELECTOR)
+                    # --slice (البند 230، جولة الثانية): a diagnosis window
+                    # over the collected list — mirrors ds-states's own
+                    # --slice; the verdict line says "slice" so a partial
+                    # run is never mistaken for the full gate. The index
+                    # rides the entry's own "i" (the COLLECT_JS order), so
+                    # the same numbers ds-states's slices use apply here.
+                    slice_spec = getattr(args, "slice", None)
+                    if slice_spec:
+                        s_idx, e_idx = _parse_slice(slice_spec)
+                        inventory = [e for e in inventory if
+                                     (s_idx is None or e["i"] >= s_idx) and
+                                     (e_idx is None or e["i"] < e_idx)]
+                        gate.ok(f"{check_id}/slice",
+                                f"--slice {slice_spec}: pressing {len(inventory)} of "
+                                f"{len(handles)} collected elements "
+                                "(a partial diagnosis window, NOT the full gate verdict)")
                     # Two sweeps: the page content first (stable DOM), the
                     # state-flipping lab keys last.
                     ordered = [e for e in inventory if not e.get("inStrip")] \

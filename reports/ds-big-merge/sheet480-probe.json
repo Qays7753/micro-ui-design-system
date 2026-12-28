@@ -12,13 +12,13 @@
     },
     "panelInsideStage": true,
     "back": {
-      "top": 242,
-      "height": 52,
-      "text": "رجوع"
+      "top": 244,
+      "height": 48,
+      "text": "أغلق"
     },
     "backCenterInsideStage": true,
     "hitIsBack": true,
-    "hitTag": "SPAN.mds-button-label",
+    "hitTag": "path.[object SVGAnimatedString]",
     "pressRemount": {
       "before": 420,
       "after": 420,
@@ -38,13 +38,13 @@
     },
     "panelInsideStage": true,
     "back": {
-      "top": 242,
-      "height": 52,
-      "text": "رجوع"
+      "top": 244,
+      "height": 48,
+      "text": "أغلق"
     },
     "backCenterInsideStage": true,
     "hitIsBack": true,
-    "hitTag": "SPAN.mds-button-label",
+    "hitTag": "path.[object SVGAnimatedString]",
     "pressRemount": {
       "before": 419.984375,
       "after": 419.984375,
