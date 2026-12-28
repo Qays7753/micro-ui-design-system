@@ -37,6 +37,7 @@
 | `direction` | `in` · `out` · `transfer` · `loss` · `none` | المعنى الموحد (القرار 85): القيمة المطلقة بلا إشارة بلون الاتجاه؛ `loss` موجبة حمراء بلا إشارة |
 | `flow` | `in` · `out` · `transfer` | الاسم القديم — سلوك `direction` الجديد نفسه (بلا إشارات وباللون) |
 | `debt` | `forYou` · `againstYou` | «لك 45 د» / «عليك 20 د» بلا إشارة |
+| `unknown` | `true` · `'short'` | `true` = جملة مانج «غير معروف. راجع فلوسك» (ن-خ15)؛ `'short'` = كلمة بطاقات المال «غير معروف» وحدها (القرار 88 M05 — شريط البلاطة لا يحمل الجملة) |
 | `size` | `md` (افتراضي) · `lg` · `hero` | md = amount-row 16/24/600، lg = number-lg 28/36/500، hero = display-hero 40/48/500 (بطاقة «اسأل») |
 | `state` | `idle` · `loading` | loading = هيكل رمادي + `aria-busy` |
 | `disabled` | boolean | لون `disabled-fg` |

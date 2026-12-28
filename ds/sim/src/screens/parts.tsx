@@ -1192,6 +1192,14 @@ export function moneyText(fils: number): string {
   return `${r.sign}${r.int}${r.frac}`;
 }
 
+/** MICRO-R7 (14-delivery §5): «في المربع: الفلس يظهر فقط إن لم يكن
+ *  صفراً» — المربع وسطره «متأخر 6 د» وجملة «استلمت 6 د من عمر؟» كلها
+ *  بالشكل الصحيح whole (المسافة غير القابلة للكسر من display نفسه)،
+ *  وبخلافه تبقى الصفحة «ثلاث خانات دائماً» على moneyText العادي. */
+export function dinarWholeText(fils: number): string {
+  return formatMoney(filsToMoneyString(fils), { whole: true, texts: getMoneyTexts() }).display;
+}
+
 /** جولة عيوب 28/12 (أمر المالك، «مشروعي الآن» بند 1): جملة بطاقة العرض
  *  في «يحتاجك» تعرّف صاحب العرض وطلبه — لا رمز التوصيلة الداخلي (ت1):
  *  «عرض عمر الزعبي لتوصيل طلب 1175»، وبلا ربط بطلب: «عرض عمر الزعبي»،

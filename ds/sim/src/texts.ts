@@ -56,7 +56,7 @@ export const SCREEN_NAMES = {
   tools: 'أدواتي',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',
-  balances: 'مبالغ لدى السائقين',
+  balances: 'مبالغ عند السائقين',
   deliveryAdmin: 'التوصيل — المهام والبحث',
   market: 'السوق',
   // S-سوق (مواصفة السوق): أسماء الشاشات الجديدة — الثابتة منها؛ أما

@@ -1,0 +1,33 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/projects/draft-14dc43d9-3aca-495b-b586-3928ad8e9209/micro-3",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-states/slice/chromium",
+      "ok": true,
+      "detail": "--slice 276:300: probing 24 of 1568 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-states/interaction/chromium",
+      "ok": true,
+      "detail": "1568 interactive elements, every :active and :disabled differs from rest [slice 276:300: 24 probed]"
+    },
+    {
+      "id": "ds-states/slice/webkit",
+      "ok": true,
+      "detail": "--slice 276:300: probing 24 of 1568 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-states/interaction/webkit",
+      "ok": true,
+      "detail": "1568 interactive elements, every :active and :disabled differs from rest [slice 276:300: 24 probed]"
+    },
+    {
+      "id": "ds-states/exempt-scope-fixture",
+      "ok": true,
+      "detail": "bare data-ds-exempt stays scanned; view-toggle excluded"
+    }
+  ],
+  "failed": 0
+}

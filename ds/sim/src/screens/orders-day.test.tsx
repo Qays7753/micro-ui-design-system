@@ -327,10 +327,12 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // فزر العرض) — مبدّل واحد لا زرين نصيين.
     expect(document.querySelector('.sim-view-toggle-row')).toBeNull();
     const toolsRow = () => document.querySelector('.sim-ordcal-tools');
-    // مواضع الأزرار الثلاثة قبل التبديل
+    // مواضع الأزرار الثلاثة قبل التبديل — MICRO-R7 (2/09 §ب، قرار المالك
+    // «اليمين هو التالي»): «التالي» أولاً على اليمين و«السابق» آخره،
+    // ووسط الشريط تسمية ساكنة حتى يربط الرابع onToday.
     const posBefore = [...document.querySelectorAll('.sim-ordcal-tools button')]
       .map((b) => b.getAttribute('aria-label'));
-    expect(posBefore).toEqual(['الشهر السابق', 'الشهر التالي', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
+    expect(posBefore).toEqual(['الشهر التالي', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
     await switchView('list');
     // نفس الصف ما زال في مكانه (لا صف يتيم ولا أزرار نصية)
     expect(document.querySelector('.sim-ordcal-tools')).toBe(toolsRow());
@@ -339,7 +341,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // والزر الأخير وحده بدل أيقونته وعنوانه
     const posAfter = [...document.querySelectorAll('.sim-ordcal-tools button')]
       .map((b) => b.getAttribute('aria-label'));
-    expect(posAfter).toEqual(['الشهر السابق', 'الشهر التالي', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كتقويم']);
+    expect(posAfter).toEqual(['الشهر التالي', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كتقويم']);
     const toggle = screen.getByRole('button', { name: 'اعرض كتقويم' });
     expect(toggle.closest('.mds-period-switcher')).toBeTruthy();
   });
