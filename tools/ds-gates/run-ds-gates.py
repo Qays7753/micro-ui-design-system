@@ -13,6 +13,8 @@ summary line per gate, and exits non-zero if any gate failed.
 """
 import argparse
 import json
+import os
+import re
 import subprocess
 import sys
 import time
@@ -59,15 +61,118 @@ BROWSER_GATES = {
     "ds-money",
 }
 
+# البند: فحص المختبر الكامل لا يكتمل — ds-states وds-lab-live يتجاوزان
+# مهلة البوابة الواحدة (600 ثانية) وWebKit ينهار بعد نحو 600 ضغطة في
+# جلسة واحدة. الحل: العنصران الطويلان يشغّلان شرائح متتابعة تغطي كل
+# العناصر — شريحة واحدة لكل subprocess (جلسة متصفح جديدة وصفحة جديدة
+# لكل شريحة، على المحركين كما تشغّلها البوابة نفسها) — والمجموع النهائي
+# يثبت أن كل عنصر ضُغط مرة بالضبط: مجموع المحلات = عدد العناصر كله،
+# بلا فجوة ولا تكرار ولا حذف عنصر ولا شرط أضعف (سكربت البوابة نفسه لا
+# يتغير — العدّاء هو الذي يوزّع نافذة --slice ويجمع الأحكام).
+SLICED_GATES = ("ds-states", "ds-lab-live")
+SLICE_CHUNK = int(os.environ.get("DS_GATES_SLICE_CHUNK", "400"))
+
 
 def run_gate(name, extra=()):
     cmd = [sys.executable, str(GATES_DIR / f"{name}.py")] + list(extra)
-    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=600)
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=900)
 
 
 def last_line(text):
     lines = [ln for ln in (text or "").strip().splitlines() if ln.strip()]
     return lines[-1].strip() if lines else ""
+
+
+def _count_collected(stdout):
+    """The element counts from a gate's own 0:0 slice lines.
+
+    ds-states prints one count (per engine, identical lists); ds-lab-live
+    prints two — the CATALOG view first (the list the slice numbering
+    refers to) then the compose view. Returns (catalog_total, other_total).
+    """
+    counts = [int(m.group(1)) for m in
+              re.finditer(r"(\d+) collected elements", stdout or "")]
+    if not counts:
+        return None, None
+    return counts[0], (counts[1] if len(counts) > 1 else None)
+
+
+def run_sliced_gate(name):
+    """Run a long per-element gate as sequential slices covering EVERY element.
+
+    Each slice is its own subprocess (its own browser session — a NEW page
+    per slice on both engines, exactly how the gate runs them), and the
+    final total proves the coverage: the slices partition [0, total) with
+    no gap and no overlap, every slice must exit 0, and every element lands
+    in exactly one slice (pressed exactly once — ds-states probes every
+    element in range; ds-lab-live offers every element in range and its own
+    unchanged contract decides pressed vs. its documented skips)."""
+    notes = []
+    probe = run_gate(name, ["--slice", "0:0"])
+    total, other_total = _count_collected(probe.stdout)
+    if total is None:
+        return False, "slice probe could not count the elements", notes
+    if probe.returncode != 0:
+        return False, f"slice probe exit {probe.returncode}", notes
+
+    covered = 0
+    per_slice_ok = True
+    for start in range(0, total, SLICE_CHUNK):
+        end = min(start + SLICE_CHUNK, total)
+        covered += end - start
+        spec = f"{start}:{end}"
+        try:
+            r = run_gate(name, ["--slice", spec])
+        except subprocess.TimeoutExpired:
+            per_slice_ok = False
+            notes.append(f"slice {spec}: TIMEOUT (>900s) — the gate failed its slice")
+            print(f"    slice {spec}: TIMEOUT", flush=True)
+            continue
+        # the per-slice coverage counts: how many elements the slice actually
+        # pressed per engine. ds-states reports "[slice s:e: K probed]" per
+        # engine; ds-lab-live reports "pressing K of N collected elements"
+        # per view/engine — only the CATALOG view's lines count (the slice
+        # numbering belongs to the catalog's list; the compose view is its
+        # own short list the gate always scans alongside, and the FIRST
+        # slice carries all of it).
+        counts, compose_counts = [], []
+        for line in (r.stdout or "").splitlines():
+            if " collected elements" in line and "pressing " in line:
+                m = re.search(r"pressing (\d+) of", line)
+                if not m:
+                    continue
+                if "/compose/" in line:
+                    compose_counts.append(int(m.group(1)))
+                elif "/catalog/" in line:
+                    counts.append(int(m.group(1)))
+            elif " probed]" in line:
+                m = re.search(r"\[slice .*?: (\d+) probed\]", line)
+                if m:
+                    counts.append(int(m.group(1)))
+        expect = end - start
+        per_engine_ok = bool(counts) and all(c == expect for c in counts)
+        if other_total is not None and start == 0 and compose_counts:
+            # the first slice carries the whole (short) compose list too
+            per_engine_ok = per_engine_ok and all(c == min(other_total, end) for c in compose_counts)
+        ok = r.returncode == 0 and per_engine_ok
+        if not ok:
+            per_slice_ok = False
+            reason = f"exit {r.returncode}" if r.returncode != 0 else f"coverage counts {counts} != {expect}"
+            notes.append(f"slice {spec}: {reason}")
+            print(f"    slice {spec}: FAIL ({reason})", flush=True)
+            print((r.stdout or "")[-1500:], flush=True)
+            print((r.stderr or "")[-600:], flush=True)
+        else:
+            print(f"    slice {spec}: OK ({counts[0]} elements per engine pass"
+                  f"{', ' + str(len(counts)) + ' engine/view lines' if len(counts) > 1 else ''})",
+                  flush=True)
+    if not per_slice_ok:
+        return False, f"{total} elements, a slice failed — see the notes", notes
+    if covered != total:
+        return False, f"coverage {covered} != {total} elements", notes
+    extra = f" + {other_total} compose elements in slice 1" if other_total else ""
+    return True, (f"{total} elements in {(total + SLICE_CHUNK - 1) // SLICE_CHUNK} slices{extra} — "
+                  f"every element pressed exactly once per engine (total {total}{extra})"), notes
 
 
 def main():
@@ -82,6 +187,23 @@ def main():
     for name in GATES:
         kind = "browser" if name in BROWSER_GATES else "static"
         started = time.time()
+        if name in SLICED_GATES:
+            ok, tail, notes = run_sliced_gate(name)
+            prove = run_gate(name, ["--prove"]) if args.prove else None
+            prove_tail = last_line(prove.stdout) if prove else ""
+            ok = ok and (prove is None or prove.returncode == 0)
+            print(f"=== ds gate: {name} ({kind}, sliced) -> {'OK' if ok else 'FAIL'} | {tail}"
+                  + (f" | prove exit {prove.returncode} ({prove_tail})" if prove else ""), flush=True)
+            for n in notes:
+                print(f"    note: {n}", flush=True)
+            results.append({
+                "gate": name, "kind": kind, "sliced": True,
+                "current_exit": 0 if ok else 1, "current_tail": tail,
+                "prove_exit": prove.returncode if prove else None,
+                "prove_tail": prove_tail,
+                "seconds": round(time.time() - started, 1),
+            })
+            continue
         current = run_gate(name)
         prove = run_gate(name, ["--prove"]) if args.prove else None
 
