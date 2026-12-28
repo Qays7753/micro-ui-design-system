@@ -36,7 +36,7 @@ export interface MovementRowProps
   value: MoneyInput;
   /** The unified meaning (القرار 85 توضيح 2): in → the FILLED green
    *  circle (money-in, role.money-in) with a green unsigned amount; out →
-   *  the HOLLOW petrol circle (money-out, role.money-out) with a petrol
+   *  the FILLED petrol circle (money-out, role.money-out) with a petrol
    *  unsigned amount. «−» belongs to below zero alone — never a row's
    *  direction (§1 rule 5). */
   direction: MovementDirection;
