@@ -14,6 +14,7 @@ export * from './i18n/time';
 export * from './lib';
 export * from './icons';
 export * from './components/Money';
+export * from './components/MoneyQuad';
 export * from './components/AmountVisibilityToggle';
 export * from './components/Checkbox';
 export * from './components/Radio';
