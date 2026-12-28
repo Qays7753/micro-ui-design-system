@@ -1112,6 +1112,18 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "الفترة التالية";
     };
+    readonly 'period.backToToday': {
+        readonly kind: "button";
+        readonly text: "ارجع لليوم";
+    };
+    readonly 'period.todayHint': {
+        readonly kind: "button";
+        readonly text: "اليوم {day}";
+    };
+    readonly 'period.srNow': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، ارجع لليوم";
+    };
     readonly 'title.periodSwitcher': {
         readonly kind: "title";
         readonly text: "مبدّل الفترة";
@@ -8499,6 +8511,18 @@ export declare const ar: {
     'period.srCustomNext': {
         readonly kind: "screen-reader";
         readonly text: "الفترة التالية";
+    };
+    'period.backToToday': {
+        readonly kind: "button";
+        readonly text: "ارجع لليوم";
+    };
+    'period.todayHint': {
+        readonly kind: "button";
+        readonly text: "اليوم {day}";
+    };
+    'period.srNow': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، ارجع لليوم";
     };
     'title.periodSwitcher': {
         readonly kind: "title";
