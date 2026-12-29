@@ -62,7 +62,7 @@ describe('بطاقة «هذا الأسبوع» — الميزان بأسبوع �
     // 22-28/11: دخل 409.750 وخرج 92.500 — زاد معك 317.250 (من المحفوظات
     // وحدها: لا تحويل ح17 ولا مسودة draft-1).
     expect(screen.getByText('هذا الأسبوع')).toBeTruthy();
-    expect(screen.getByText((_, el) => el?.classList.contains('mds-chart-balance-caption') === true && el.textContent === '22 إلى 28/11')).toBeTruthy();
+    expect(screen.getByText((_, el) => el !== null && el.classList.contains('mds-chart-balance-caption') && el.textContent === '22 إلى 28/11')).toBeTruthy();
     expect(screen.getByText('زاد معك')).toBeTruthy();
     expect(cardText()).toContain('317.250');
     expect(cardText()).toContain('409.750');
@@ -75,7 +75,7 @@ describe('بطاقة «هذا الأسبوع» — الميزان بأسبوع �
     mount();
     await prev();
     expect(screen.getByText('الأسبوع الماضي')).toBeTruthy();
-    expect(screen.getByText((_, el) => el?.classList.contains('mds-chart-balance-caption') === true && el.textContent.startsWith('15 إلى 21/11'))).toBeTruthy();
+    expect(screen.getByText((_, el) => el !== null && el.classList.contains('mds-chart-balance-caption') && el.textContent?.startsWith('15 إلى 21/11') === true)).toBeTruthy();
     expect(screen.getByText('نقص معك')).toBeTruthy();
     expect(cardText()).toContain('56.750');
     expect(screen.getByRole('button', { name: 'الأسبوع التالي' }).hasAttribute('disabled')).toBe(false);
@@ -88,13 +88,13 @@ describe('بطاقة «هذا الأسبوع» — الميزان بأسبوع �
     await prev();
     await prev();
     // 8-14/11: ح1 وحدها (تسليم 450.000) — دخل فقط والفرق كله زاد
-    expect(screen.getByText((_, el) => el?.classList.contains('mds-chart-balance-caption') === true && el.textContent.startsWith('8 إلى 14/11'))).toBeTruthy();
+    expect(screen.getByText((_, el) => el !== null && el.classList.contains('mds-chart-balance-caption') && el.textContent?.startsWith('8 إلى 14/11') === true)).toBeTruthy();
     expect(screen.getByText('قبل أسبوعين')).toBeTruthy();
     expect(screen.getByText('زاد معك')).toBeTruthy();
     expect(cardText()).toContain('450.000');
     await prev();
     // 1-7/11: لا شيء مسجّل (W05)
-    expect(screen.getByText((_, el) => el?.classList.contains('mds-chart-balance-caption') === true && el.textContent.startsWith('1 إلى 7/11'))).toBeTruthy();
+    expect(screen.getByText((_, el) => el !== null && el.classList.contains('mds-chart-balance-caption') && el.textContent?.startsWith('1 إلى 7/11') === true)).toBeTruthy();
     expect(screen.getByText('قبل 3 أسابيع')).toBeTruthy();
     expect(screen.getByText('لا شيء مسجّل في هذا الأسبوع')).toBeTruthy();
   });
