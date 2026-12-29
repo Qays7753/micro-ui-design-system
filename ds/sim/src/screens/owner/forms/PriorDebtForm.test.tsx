@@ -76,9 +76,15 @@ describe('البند 9 — شاشة «دين قديم لك»', () => {
   });
 
   it('✕ فوق كتابة غير محفوظة يسأل أولاً (W07) — والقسم الفارغ في المالية يعرض المدخل', async () => {
-    /* قسم «لك» فارغ: البذرة بخطوط forYou مفتوحة كلها تُسقَط. */
+    /* قسم «لك» فارغ: البذرة بخطوط forYou مفتوحة كلها تُسقَط. الجولة
+     * الرابعة: خط «متبقٍ على طلب» لطلب مسلَّم غير مسدَّد يُشتق من العمليات
+     * ولو حُذف سطره (1172) — فالقسم الفارغ يحتاج طلباته المسلَّمة غير
+     * المسدَّدة خارج الحالة أيضاً. */
     const base = initialState();
-    seed({ debts: base.debts.filter((d) => d.side !== 'forYou') });
+    seed({
+      debts: base.debts.filter((d) => d.side !== 'forYou'),
+      orders: base.orders.filter((o) => o.status !== 'deliveredUnpaid'),
+    });
     render(
       <SimProvider>
         <App />

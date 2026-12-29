@@ -26,19 +26,18 @@
  *   قاعدة react-hooks/set-state-in-effect نفسها في QuickActions).
  */
 import { useCallback } from 'react';
-import { ArrowBackIcon, AskButton, GuestShell, SegmentedControl } from '@micro/ds';
-import type { SegmentOption } from '@micro/ds';
+import { ArrowBackIcon, AskButton } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import { SearchNextGuest, SearchNextHost } from '../search/SearchNext';
 import { SEARCH_NEXT_READY } from '../../state/featureFlags';
-import { guestMarkRef } from '../../motion/logoRefs';
 import { useScrollRestore } from '../../motion/scrollRestore';
 import { useScreenPinned } from '../../motion/screenPresence';
-import { MarketNextHomeBody } from './MarketNextHome';
+import { GuestHomeBody, MarketNextHomeBody } from './MarketNextHome';
 import { MarketNextAllSections } from './MarketNextAllSections';
 import { MarketNextSectionBody } from './MarketNextSection';
 import type { NextFlowView } from '../../state/types';
+import { GuestDelivery } from './GuestDelivery';
 import { MK } from './marketParts';
 
 /** مفتاح قسم بيانات السوق (id في marketCategories). */
@@ -46,13 +45,6 @@ export type NextCategoryId = string;
 
 /** شاشات الجولة — عقد types.ts نفسه (يصدّر للتوافق). */
 export type MarketNextView = NextFlowView;
-
-/** أجزاء مبدّل الزائر (الاستثناء المكتوب: دليل السائقين القديم يبقى
- *  كما هو حتى جولته — نفس أجزاء GuestMarket.tsx). */
-const GUEST_SEGMENTS: readonly SegmentOption[] = [
-  { value: 'market', label: MK.market },
-  { value: 'directory', label: MK.guestDirectory },
-];
 
 /** رأس الشاشة الفرعية (S05/S15): رجوع + العنوان + اسأل مايكرو —
  *  نموذج 13-market نفسه؛ الرجوع سلسلة الجولة المحلية لا شريط المحاكاة.
@@ -129,45 +121,54 @@ export function MarketNextFlow({ guest = false }: { guest?: boolean }) {
       );
     default:
       if (guest) {
-        /* رئيسية الزائر (عيب المالك): هيكل الزائر نفسه — h1 باسم الجزء
-         * (L7/Y3)، ومبدّل «السوق / دليل السائقين» (استثناء مكتوب يبقى)،
-         * وبحث المحتوى أول الجسم (القرار 40 — في MarketNextHomeBody)،
-         * ومرساة الشعار الساكن للبوابة (R6 §4). */
-        const guestHome = (
+        /* الجولة 4 (4/04-guest): صفحة الزائر الجديدة — الشريط فيه
+         * الشعار والبحث و«ادخل»، وبطاقة الدعوة الغامقة، والمربعان
+         * المتساويان، ثم أقسام السوق وأحدث الإعلانات (GuestHomeBody).
+         * العنوان الظاهر والمبدّل حُذفا والعنوان «السوق» باقٍ مخفياً
+         * لقارئ الشاشة. المربعان يفتحان: «السوق» صفحة السوق كاملة،
+         * و«دليل السائقين» صفحة الدليل برأسها ورجوعها (البند 2). */
+        const guestRoot = (
           <>
-            <h1 className="sim-entity-title sim-guest-h1">{MK.market}</h1>
-            <div className="sim-guest-seg" data-market-switch-exception="دليل السائقين — خارج مواصفة السوق، يبقى حتى جولته">
-              <SegmentedControl
-                leading={GUEST_SEGMENTS}
-                value="market"
-                onChange={(v) => dispatch({ type: 'delivery/guestSegment', segment: v as 'market' | 'directory' })}
-                label={MK.guestSegmentsLabel}
-              />
-            </div>
+            <h1 className="sim-sr-only">{MK.market}</h1>
             <div className="sim-screen__body" data-sim-screen-body="marketNext-home">
-              {/* ت9: استعادة موضع الرئيسية — مسار النافذة كما
-                  بقية الشاشات؛ يُحفظ عند مغادرتها ويُعاد قبل أول رسم عند
-                  الرجوع إليها (شرط الرحلة)، والدخول إليها تبويب دائماً. */}
               <HomeRestore resetOnEnter={stack.forward} enabled={!pinned} />
-              <MarketNextHomeBody onNavigate={onNavigate} />
+              <GuestHomeBody
+                onNavigate={onNavigate}
+                onEnter={() => dispatch({ type: 'ui/startFlow', open: true })}
+              />
             </div>
           </>
         );
-        /* الجزء 2 (البحث الجديد — أمر المالك 27/12): بحث الزائر حقه تحت
-         * الشريط يصعد 60 إلى مكانه (§8) خلف SEARCH_NEXT_READY وحده. */
-        if (SEARCH_NEXT_READY) {
-          return <SearchNextGuest screen="market">{guestHome}</SearchNextGuest>;
+        if (view.name === 'market') {
+          /* «السوق»: صفحة السوق كاملة — جسم الرئيسية (صف السوق
+              والأقسام وشاهدتها وأحدث الإعلانات) وحقل البحث فيها
+              (بحث السوق الموجود — القرار 40). الهيكل من المضيف. */
+          return (
+            <div className="sim-screen__body" data-sim-screen-body="marketNext-home">
+              <HomeRestore resetOnEnter={stack.forward} enabled={!pinned} />
+              <MarketNextHomeBody onNavigate={onNavigate} />
+            </div>
+          );
         }
-        return (
-          <GuestShell
-            className="sim-screen sim-screen--guest"
-            data-sim-screen-body="market"
-            /* MICRO-R6 §4: مرساة فتح الزائر — شعار الشريط الساكن. */
-            markRef={guestMarkRef}
-          >
-            {guestHome}
-          </GuestShell>
-        );
+        if (view.name === 'directory') {
+          /* «دليل السائقين» (البند 2): صفحة برأس ورجوع — شريط «حدّد
+              بحثك» نفسه الموجود عند المالك (DirectoryFilters)، بلا زر
+              المحفوظين (favorites={false} قائمة). الهيكل من المضيف. */
+          return (
+            <>
+              <MarketNextTopBar title={MK.guestDirectory} onBack={onBack} />
+              <div className="sim-screen__body" data-sim-screen-body="directory">
+                <GuestDelivery />
+              </div>
+            </>
+          );
+        }
+        /* الجذر: صفحة الزائر الجديدة. البحث في الشريط يفتح «بحث
+            السوق الموجود» — صفحة السوق كاملة وحقلها معتمداً. */
+        if (SEARCH_NEXT_READY) {
+          return <SearchNextGuest screen="market">{guestRoot}</SearchNextGuest>;
+        }
+        return guestRoot;
       }
       /* الرئيسية: شريط السوق الرئيسي نفسه (مربع البحث تحت الشريط كما
        * اليوم) ثم جسم 1.2 — والبحث الجديد خلف مفتاحه في المضيف (أمر
