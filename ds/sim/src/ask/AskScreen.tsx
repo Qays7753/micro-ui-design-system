@@ -803,7 +803,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       return;
     }
     appendUserTurn(answer);
-    journeyAnswer({ party: answer });
+    // بند 2: الجواب من أصحاب الديون يُحل إلى اسم الدين الكامل؛ واسم
+    // بلا دين مفتوح — يقولها ويعرض النموذج الكامل، لا ينشئ ديناً.
+    if (openDebtsOf({ kind: draft.kind, party: answer }).length === 0) {
+      dispatch({ type: 'ui/openSheet', id: draft.kind === 'collect' ? 'movement:collect' : 'movement:pay' });
+      const open = currentSession().open;
+      patchTurn(open.length - 1, (t) => ({
+        ...t,
+        journey: {
+          kind: 'question',
+          step: 'party',
+          text: `لا دين مفتوح عند ${bareHead(answer)} — فتحت لك ${draft.kind === 'collect' ? 'نموذج التحصيل' : 'نموذج السداد'} الكامل بما كتبت.`,
+        },
+      }));
+      journeyAbort();
+      return;
+    }
+    journeyAnswer({ party: resolveDebtParty({ ...draft, party: answer }).party });
     afterStepAnswer();
   };
 
@@ -970,7 +986,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         // الجلسة الحية (لا لقطة الرسم) كي لا يُكتب فوق حالة «saved»
         // التي وُضعت للتو في دورة الأولى.
         dispatchAction(action, movementId);
-        const second = journeyDraftFromReg(next);
+        const second = resolveDebtParty(journeyDraftFromReg(next));
         journeyStart(second);
         setAmountKeyboard(false);
         const base = currentSession();

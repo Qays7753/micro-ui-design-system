@@ -402,6 +402,41 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     expect(savedCount()).toBe(before + 1);
   });
 
+  test('السداد بلا اسم: «لمين؟» من أصحاب الديون ثم الصندوق (بند 2)', async () => {
+    renderAskScreen();
+    typeAndSend('سدّدت 30');
+    await settle();
+    expect(screen.getByText('لمين؟')).toBeTruthy();
+    // الخيارات من «عليك» المفتوحة: أم جهاد بينها
+    const replies = document.querySelector('[data-ds-check="ask-replies"]');
+    expect(replies!.textContent).toContain('أم جهاد');
+    fireEvent.click(screen.getByRole('button', { name: 'أم جهاد' }));
+    await settle();
+    expect(screen.getByText(/من أين دفعتها/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('سداد');
+    expect(card.textContent).toContain('أم جهاد');
+    expect(card.textContent).toContain('30.000');
+    expect(card.textContent).toContain('الباقي 0.000');
+  });
+
+  test('جواب الطرف بلا دين مفتوح: يقولها ويعرض النموذج الكامل', async () => {
+    renderAskScreen();
+    typeAndSend('حصّلت 20');
+    await settle();
+    expect(screen.getByText('ممن؟')).toBeTruthy();
+    // جواب حر باسم لا دين مفتوح له: النموذج الكامل لا دين جديد
+    typeAndSend('رنا');
+    await settle();
+    expect(screen.getByText(/لا دين مفتوح عند رنا/)).toBeTruthy();
+    expect(lastState!.ui.sheet).toBe('movement:collect');
+    expect(lastState!.debts.some((d) => d.party.includes('رنا') && !d.settled)).toBe(false);
+  });
+
   test('حالات البطاقة على التحصيل: التعديل بالإدخال ثم الإلغاء (بند 2)', async () => {
     renderAskScreen();
     typeAndSend('سجّل تحصيل 20 من أبو محمد');
