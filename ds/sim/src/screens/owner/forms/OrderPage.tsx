@@ -16,12 +16,13 @@
  * (8) اختبار المتصفح يقيس كل ذلك على 360 و320 وبخط 200%
  * للحالات الخمس.
  */
-import { ActionBar, AmountField, Button, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface, TextField,  } from '@micro/ds';
+import { ActionBar, AmountField, Button, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface, TextField, formatDuration,
+} from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid, orderSaleFigures } from '../../../data';
 import { dinarText, moneyText as fmt } from '../../parts';
-import { dateDisplay } from '../../../format';
+import { dateDisplay, time12 } from '../../../format';
 import type { FundId, Movement, Order } from '../../../data/types';
 
 /** كلمات الحالة ونبرتها لشارة StatusBadge (ن-خ23). */
@@ -265,6 +266,22 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
               value={<span>{order.dueDate ? (dateDisplay(order.dueDate) ?? '—') : '—'}</span>}
               leading={false}
             />
+            {/* البند 3 (الجولة 4): وقت الطلب ومدته — يظهران مع التاريخ
+                (بلا وقت لا سطر أصلاً: «بلا وقت» في القوائم وحده). */}
+            {order.time ? (
+              <ObjectRow
+                label="وقت التسليم المخطط"
+                value={<span>{time12(order.time) ?? '—'}</span>}
+                leading={false}
+              />
+            ) : null}
+            {order.time && order.durationMinutes ? (
+              <ObjectRow
+                label="المدة"
+                value={<span>{formatDuration(order.durationMinutes)}</span>}
+                leading={false}
+              />
+            ) : null}
             {actualDate ? (
               <ObjectRow
                 label="تاريخ التسليم الفعلي"

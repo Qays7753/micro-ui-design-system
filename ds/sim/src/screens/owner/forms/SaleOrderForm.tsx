@@ -12,14 +12,14 @@
  * النموذج: «إظهار المزيد» يحته الحقول الاختيارية، وزر أساسي واحد
  * بحسب التاريخ). يحل محل NewOrderSheet.
  */
-import { ActionBar, AmountField, Button, Checkbox, DateLine, DateQuickChips, FundPicker, Money, ObjectRow, QuantityStepper, SaveState, SegmentedControl, Sheet, TextField,  } from '@micro/ds';
+import { ActionBar, AmountField, Button, Checkbox, DateLine, DateQuickChips, DurationPicker, formatDuration, FundPicker, Money, ObjectRow, QuantityStepper, SaveState, SegmentedControl, Sheet, TextField, TimePicker, } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { nextOrderId } from '../../../state/reducer';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../../data';
 import type { FundId } from '../../../data/types';
 import { dinarText, moneyText as fmt } from '../../parts';
-import { displayToIso, isoToDisplay } from '../../../format';
+import { displayToIso, isoToDisplay, time12 } from '../../../format';
 
 /** بند الطلب: وصف، وكمية كسرية، ووحدة، وسعر وحدة. تكلفة الوحدة
  * اختيارية (لا ربح متوقع إلا بها — concept §5.1). */
@@ -100,6 +100,14 @@ export function SaleOrderForm({
   const [pickQuery, setPickQuery] = useState('');
   const [editingLine, setEditingLine] = useState<SaleLine | null>(null);
   const [dateIso, setDateIso] = useState<string>(editOrder?.dueDate ?? initialDate ?? SIM_TODAY);
+  /* أمر المالك (الجولة 4، البند 3): وقت الطلب ومدته — حقلا اختيار (كان
+   *  يحفظان null دائماً). المدة تظهر بعد اختيار وقت، ومسح الوقت
+   *  يمسحها؛ القيمة دقائق منذ منتصف الليل (TimePicker) ودقائق مدة
+   *  (DurationPicker) — والطلب يخزن 'HH:MM' وdurationMinutes. */
+  const [timeMinutes, setTimeMinutes] = useState<number | undefined>(
+    editOrder?.time ? clockToMinutes(editOrder.time) : undefined,
+  );
+  const [durationMinutes, setDurationMinutes] = useState<number | undefined>(editOrder?.durationMinutes ?? undefined);
   const [customer, setCustomer] = useState(editOrder?.customer ?? '');
   const [manualTotal, setManualTotal] = useState<string | null>(null);
   const [moneyAnswer, setMoneyAnswer] = useState<'none' | 'full' | 'part'>(
@@ -336,6 +344,8 @@ function linesTitle(lines: readonly SaleLine[]): string {
         note?: string;
         price?: number | null;
         dueDate?: string | null;
+        time?: string | null;
+        durationMinutes?: number | null;
         lines?: SaleLine[] extends never ? never : { product: string; qty: number; unit: string; price: number }[];
       } = {};
       patch.customer = customer.trim() || null;
@@ -343,7 +353,12 @@ function linesTitle(lines: readonly SaleLine[]): string {
       patch.note = note.trim() || undefined;
       if (!editingCancelled) {
         if (totalValid) patch.price = total;
-        if (dateEditable) patch.dueDate = dateIso;
+        if (dateEditable) {
+          patch.dueDate = dateIso;
+          // البند 3: الوقت والمدة يُعدَّلان قبل التسليم كما التاريخ (R-17).
+          patch.time = timeMinutes !== undefined ? minutesToClock(timeMinutes) : null;
+          patch.durationMinutes = timeMinutes !== undefined ? (durationMinutes ?? null) : null;
+        }
         patch.lines = lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) }));
       }
       dispatch({ type: 'order/edit', id: orderId, patch });
@@ -360,8 +375,9 @@ function linesTitle(lines: readonly SaleLine[]): string {
       note: note.trim() || undefined,
       price: total,
       dueDate: dateIso,
-      time: null,
-      durationMinutes: null,
+      // البند 3: الوقت والمدة المختاران (كانا null دائماً).
+      time: timeMinutes !== undefined ? minutesToClock(timeMinutes) : null,
+      durationMinutes: timeMinutes !== undefined ? (durationMinutes ?? null) : null,
       lines: lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) })),
     };
     // الجولة 3 البند 2: «حفظ وتم التسليم» فعل واحد — ينجح كله أو
@@ -485,6 +501,32 @@ function linesTitle(lines: readonly SaleLine[]): string {
           <p className="sim-form-help">{`تاريخ التسليم المخطط: ${isoToDisplay(dateIso)}`}</p>
         )}
 
+        {/* أمر المالك (الجولة 4، البند 3): وقت الطلب ومدته — حقلا
+            اختيار مع التاريخ (بلا وقت يبقى «بلا وقت» في القوائم). المدة
+            تظهر بعد اختيار وقت، ومسح الوقت يمسحها. بعد التسليم أو في
+            الملغى والمطابقة: مقفولان كسطر قراءة إن وُجد وقت. */}
+        {dateEditable ? (
+          <>
+            <TimePicker
+              label="وقت التسليم"
+              value={timeMinutes}
+              onChange={(v) => {
+                setTimeMinutes(v);
+                if (v === undefined) setDurationMinutes(undefined);
+              }}
+            />
+            {timeMinutes !== undefined ? (
+              <DurationPicker
+                label="المدة"
+                value={durationMinutes}
+                onChange={setDurationMinutes}
+              />
+            ) : null}
+          </>
+        ) : editOrder?.time ? (
+          <p className="sim-form-help">{`وقت التسليم: ${time12(editOrder.time) ?? ''}${editOrder.durationMinutes ? ` · ${formatDuration(editOrder.durationMinutes)}` : ''}`}</p>
+        ) : null}
+
         {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). الطلب:
             ظاهر اختياريًا. بيع مباشر بقي منه مبلغ: إجباري —
             «أدخل الاسم» عند الحقل نفسه، وكل ما كُتب يبقى. */}
@@ -597,4 +639,15 @@ function linesTitle(lines: readonly SaleLine[]): string {
         )}
       </Sheet>
     );
+}
+
+/** 'HH:MM' 24h → دقائق منذ منتصف الليل (قيمة TimePicker). */
+function clockToMinutes(clock: string): number | undefined {
+  const m = /(\d{1,2}):(\d{2})/.exec(clock);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : undefined;
+}
+
+/** دقائق منذ منتصف الليل → 'HH:MM' 24h (صيغة تخزين الطلب). */
+function minutesToClock(minutes: number): string {
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
 }
