@@ -163,12 +163,12 @@
    fills brand-anchor-pressed and scales by the button press scale; the
    focus ring tracks the tile exactly as the secondary's. */
 .mds-icon-button--primary {
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-primary-ink);
 }
 
 .mds-icon-button--primary .mds-icon-button-tile {
-  background-color: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-role-primary-bg);
+  border-color: var(--mds-role-primary-bg);
 }
 
 .mds-icon-button--primary:active,
@@ -180,12 +180,12 @@
 .mds-icon-button--primary:active .mds-icon-button-tile,
 .mds-icon-button--primary[data-pressed] .mds-icon-button-tile,
 .mds-icon-button--primary.mds-icon-button--pressed .mds-icon-button-tile {
-  background-color: var(--mds-role-pressed-on-anchor);
+  background-color: var(--mds-role-primary-pressed);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mds-icon-button--primary:hover .mds-icon-button-tile {
-    background-color: var(--mds-role-pressed-on-anchor);
+    background-color: var(--mds-role-primary-pressed);
   }
 }
 
@@ -201,7 +201,7 @@
 
 .mds-icon-button--primary:disabled:active .mds-icon-button-tile,
 .mds-icon-button--primary:disabled[data-pressed] .mds-icon-button-tile {
-  background-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-role-primary-bg);
   transform: none;
 }
 

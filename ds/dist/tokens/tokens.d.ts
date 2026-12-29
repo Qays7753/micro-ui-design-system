@@ -125,6 +125,15 @@ export declare const tokens: {
         readonly error: "status-problem-fg";
         readonly "hero-action-bg": "value-flash-on-anchor";
         readonly "hero-divider": "value-flash-on-anchor";
+        readonly "primary-bg": "brand-anchor";
+        readonly "primary-pressed": "brand-anchor-pressed";
+        readonly "primary-ink": "on-anchor";
+        readonly "hero-bg": "brand-anchor";
+        readonly "hero-pressed": "brand-anchor-pressed";
+        readonly "hero-ink": "on-anchor";
+        readonly "chosen-bg": "brand-anchor";
+        readonly "chosen-pressed": "brand-anchor-pressed";
+        readonly "chosen-ink": "on-anchor";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";

@@ -516,7 +516,7 @@ describe('HeroSurface layout="headline" + actions (لوحة المؤشرات §2
     expect(css).toContain('min-height: var(--mds-size-hero-headline-min-height)');
     expect(css).toContain('var(--mds-role-hero-divider)');
     expect(css).toContain('background-color: var(--mds-role-hero-action-bg)');
-    expect(css).toContain('background-color: var(--mds-role-pressed-on-anchor)');
+    expect(css).toContain('background-color: var(--mds-role-hero-pressed)');
     expect(css).toContain('min-height: var(--mds-size-control-xs)');
     // 48 = 40 مرئي + 4 فوق و4 تحت بامتداد غير مرئي
     expect(css).toMatch(/\.mds-hero-action::before[\s\S]*?inset-block: calc\(-1 \* var\(--mds-space-4\)\)/);

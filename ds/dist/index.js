@@ -123,7 +123,16 @@ const De = {
     "selected-ink": "brand-anchor",
     error: "status-problem-fg",
     "hero-action-bg": "value-flash-on-anchor",
-    "hero-divider": "value-flash-on-anchor"
+    "hero-divider": "value-flash-on-anchor",
+    "primary-bg": "brand-anchor",
+    "primary-pressed": "brand-anchor-pressed",
+    "primary-ink": "on-anchor",
+    "hero-bg": "brand-anchor",
+    "hero-pressed": "brand-anchor-pressed",
+    "hero-ink": "on-anchor",
+    "chosen-bg": "brand-anchor",
+    "chosen-pressed": "brand-anchor-pressed",
+    "chosen-ink": "on-anchor"
   },
   font: {
     display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif",
