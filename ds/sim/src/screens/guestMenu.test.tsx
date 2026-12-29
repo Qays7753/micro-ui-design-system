@@ -46,7 +46,7 @@ async function openFirstListing() {
   const marketTile = screen.queryByText('مواد وخدمات')?.closest('button') ?? null;
   if (marketTile) {
     await press(marketTile);
-    await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
+    await act();
   }
   const cards = [...document.querySelectorAll('.sim-market-grid2 .mds-listing-card')].filter(
     (c) => !c.classList.contains('mds-listing-card--unavailable'),
