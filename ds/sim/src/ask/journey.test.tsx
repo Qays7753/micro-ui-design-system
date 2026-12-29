@@ -56,6 +56,7 @@ function renderAskScreen() {
       dismissScreen = () => setOpen(false);
       reopenScreen = () => setOpen(true);
       simDispatch = dispatch as never;
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
     }, []);
     return (
       <>

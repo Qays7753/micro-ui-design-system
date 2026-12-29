@@ -37,6 +37,7 @@ function renderAskScreen(role: 'owner' | 'driver' | null = 'owner') {
     const dispatch = useSimDispatch();
     useEffect(() => {
       if (role) dispatch({ type: 'role/change', role });
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
     }, []);
     return (
       <>

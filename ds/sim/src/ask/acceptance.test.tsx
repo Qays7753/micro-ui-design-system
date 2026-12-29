@@ -39,6 +39,7 @@ function Harness() {
   const [open, setOpen] = useState(true);
   useEffect(() => {
     dispatch({ type: 'role/change', role: 'owner' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
   }, []);
   return (
     <>
