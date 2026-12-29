@@ -65,7 +65,7 @@ describe('شاشة «مواعيد الدفع» — 3.1 التركيب', () => {
     // 25/11 داخل الشهر = «لاحقاً هذا الشهر»).
     expect(has('فات موعدها')).toBe(true);
     expect(has('إيجار المحل')).toBe(true);
-    expect(has('كهرباء وماء')).toBe(true);
+    expect(has('كهرباء ومياه')).toBe(true);
     // conf91 ج3 (2.2): ديون «عليك» لم تعد source:'debt' في الجدول —
     // تُقرأ من state.debts بdueDate، ود3 (مورّد الأقمشة) بلا تاريخ
     // فلا يظهر هنا (L8) — يبقى في «لمين عليك».
@@ -103,11 +103,11 @@ describe('«أضف موعداً» — 3.2', () => {
 describe('تفاصيل الدفعة و«دفعت» — 3.3 وPS-3/ق5 وPS-4 وPS-11', () => {
   test('الصف يفتح التفاصيل، و«دفعت» يفتح النموذج معبّأً بلا تسجيل، وخيار PS-11 غير محدد', async () => {
     await openScreen();
-    // اضغط صف «كهرباء وماء»
+    // اضغط صف «كهرباء ومياه»
     /* conf94 ب1-1: الصف الذي يحمل زر «دفعت» جذره role=button
        لا <button> — نضغط جذر الصف نفسه. */
     const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
-      (r) => (r.textContent ?? '').includes('كهرباء وماء'),
+      (r) => (r.textContent ?? '').includes('كهرباء ومياه'),
     ) as HTMLElement;
     expect(Boolean(row)).toBe(true);
     fireEvent.pointerDown(row, { pointerId: 1, pointerType: 'touch' });

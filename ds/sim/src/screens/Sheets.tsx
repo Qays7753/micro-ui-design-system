@@ -25,7 +25,7 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, DeliveryInput, SimState } from '../state/types';
-import { dinarText, LaterMark, moneyText, needsTitle, quoteSentence, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { dinarText, LaterMark, moneyText, needsTitle, quoteSentence, simPhotoDataUrl, todayNeedsYouList, financeNeedsYou } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { MONEY_NEXT_READY } from '../state/featureFlags';
@@ -51,6 +51,7 @@ import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
 import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
+import { PriorDebtForm, PriorDebtFixSheet } from './owner/forms/PriorDebtForm';
 import { fieldToFils } from './owner/forms/shared';
 import { crossedZeroIds } from './owner/MovementsScreen';
 import { ReconSheet } from './owner/ReconSheet';
@@ -189,11 +190,14 @@ export function SourceSheet({ onDismiss }: { onDismiss: () => void }) {
  *  NextActionCard (S-نقل: QuoteCard وIssueProposalCard هُجرا — القرار
  *  42)، والدين المتأخر DebtCard، والصندوق السالب FundCard، والطلبات
  *  OrderCard بشاراتها، والمسودة ObjectRow. */
-export function NeedsYouAllSheet({ onDismiss }: { onDismiss: () => void }) {
+export function NeedsYouAllSheet({ onDismiss, finance }: { onDismiss: () => void; finance?: boolean }) {
   const state = useSim();
-  const needs = todayNeedsYouList(state);
+  /* أمر المالك 29/12/2026 (البند 6): «الكل» في المالية يعرض أشياء
+   *  المال وحدها (financeNeedsYou)؛ و«الكل» في «مشروعي الآن» كل ما
+   *  يحتاجك كما كان. */
+  const needs = finance ? financeNeedsYou(state) : todayNeedsYouList(state);
   return (
-    <Sheet label="كل ما يحتاجك" onDismiss={onDismiss}>
+    <Sheet label={finance ? 'كل ما يحتاجك من المال' : 'كل ما يحتاجك'} onDismiss={onDismiss}>
       <SheetBody>
         <div className="sim-cards">
           {needs.map((item: ReturnType<typeof todayNeedsYouList>[number]) => (
@@ -233,7 +237,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
     if (!d) return null;
     return (
       <DebtCard
-        label={d.party}
+        label={d.party || DEBT_KIND_WORDS[d.kind]} /* البند 4: بلا اسم يظهر بسببه */
         value={moneyText(d.remaining)}
         debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
         caption={d.dueDate ? `يستحق ${dateDisplay(d.dueDate)}` : undefined}
@@ -305,7 +309,7 @@ export function objectTitle(ref: string, state: SimState): string {
   const order = state.orders.find((o) => o.id === ref);
   if (order) return `طلب ${order.id}`;
   const debt = state.debts.find((d) => d.id === ref);
-  if (debt) return debt.party;
+  if (debt) return debt.party || DEBT_KIND_WORDS[debt.kind]; // البند 4: بلا اسم يظهر بسببه
   const delivery = state.deliveries.find((d) => d.id === ref);
   if (delivery) return `إلى ${delivery.to}`;
   const fund = FUNDS.find((f) => f.id === ref);
@@ -563,10 +567,12 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
        direction، والقارئ يسمع كلمة الدين («لك 45 ديناراً») من srDebt
        لأن المرئي رقم مجرد. */
     const debtDirection = debt.side === 'forYou' ? 'in' : 'out';
+    /* البند 4 (القرار 83): دين بلا اسم يظهر بسببه — وعنوانه سببه. */
+    const debtLabel = debt.party || DEBT_KIND_WORDS[debt.kind];
     return (
       <ObjectSheet
         label={title}
-        leading={<EntityMark size="lg" value={debt.party} />}
+        leading={<EntityMark size="lg" value={debtLabel} />}
         value={<Money size="lg" value={moneyText(debt.remaining)} direction={debtDirection} srDebt={debt.side} />}
         /* §5: «متأخر» شارة انتظار كهرمانية (كانت problem — الكهرماني
            للشارات وحدها ولا رقم كهرماني). */
@@ -575,7 +581,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} />
+            <ObjectRow label={debtLabel} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} />
             <ObjectRow label={DEBT_KIND_WORDS[debt.kind]} caption="النوع" />
             {/* §2.3: الإجمالي عادي، والمدفوع والمتبقي بلون الجهة (لك
                 أخضر / عليك بترولي) — في الورقة كما في البطاقة والصف. */}
@@ -590,6 +596,16 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             {debt.linkedOrderId ? <ObjectRow label={`طلب ${debt.linkedOrderId}`} caption="مرتبط بـ" /> : null}
             {debt.note ? <ObjectRow label={debt.note} caption="القصة" /> : null}
           </Surface>
+          {/* البند 4: دين قديم بلا اسم — يمكن إضافة اسمه من صفحته. */}
+          {!debt.party.trim() ? <DebtNameAdd debtId={debt.id} /> : null}
+          {/* البند 9: دين سابق — تصحيحه من صفحته (يُرفض مع عرض
+              العمليات المانعة إن سُجّل عليه تحصيل أو سداد). */}
+          {debt.kind === 'priorReceivable' || debt.kind === 'priorPayable' ? (
+            <ActionBar
+              label="صحّح"
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `priorDebtFix:${debt.id}` })}
+            />
+          ) : null}
           {settled ? (
             <p className="sim-form-help">سُدّد بالكامل — لا تحصيل عليه.</p>
           ) : debt.side === 'forYou' ? (
@@ -784,20 +800,61 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   );
 }
 
+/** البند 4 (أمر المالك 29/12/2026 — الدين لازم له اسم): إضافة اسم
+ *  لدين قديم بلا اسم من صفحة الدين — «أدخل الاسم» عند الحقل بعد
+ *  المحاولة، وبلا اسم لا يتغير شيء. الاسم وحده يتغير (بلا فرق
+ *  فلس في أي رقم). */
+function DebtNameAdd({ debtId }: { debtId: string }) {
+  const dispatch = useSimDispatch();
+  const [name, setName] = useState('');
+  const [attempted, setAttempted] = useState(false);
+  return (
+    <>
+      <p className="sim-form-help">دين بلا اسم — أضف اسم صاحبه.</p>
+      <TextField
+        label="الاسم"
+        value={name}
+        onChange={setName}
+        {...(attempted && name.trim().length === 0 ? { error: true } : {})}
+      />
+      {attempted && name.trim().length === 0 ? (
+        <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+      ) : null}
+      <ActionBar
+        label="احفظ الاسم"
+        onPress={() => {
+          if (!name.trim()) {
+            setAttempted(true);
+            return;
+          }
+          dispatch({ type: 'debt/rename', debtId, party: name.trim() });
+          /* الاسم حفظ فور ضغطه — صفحة الدين تُحدَّث بالاسم الجديد
+           *  (الورقة ترسم داخلها فتُغلق بالفعل المباشر). */
+        }}
+      />
+    </>
+  );
+}
+
 export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const debt = state.debts.find((d) => d.id === debtId);
   const [form, setForm] = useState<{ amount: string; fund: FundId | undefined }>({ amount: '', fund: undefined });
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً. */
+  const [exitAsk, setExitAsk] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const askClose = () => (!saved && (form.amount.trim() !== '' || form.fund !== undefined) ? setExitAsk(true) : onDismiss());
   const amount = Math.round(Number.parseFloat(form.amount) * 1000);
   const tooMuch = debt !== undefined && Number.isFinite(amount) && amount > debt.remaining;
   const complete = debt !== undefined && amount > 0 && !tooMuch && form.fund !== undefined;
   if (!debt) return null;
   return (
     <Sheet
-      label={`تحصيل · ${debt.party}`}
-      variant="form"
-      onDismiss={onDismiss}
+      label={`تحصيل · ${debt.party || DEBT_KIND_WORDS[debt.kind]}`}
+      size="full"
+      onDismiss={askClose}
       // ح26 — مثل ورقة الحركة: onClosed من المكوّن يفعّل الوصل المعلّق.
       onClosed={() => dispatch({ type: 'ui/land/activate' })}
     >
@@ -841,11 +898,23 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
           disabled={!complete}
           save={() => {
             if (!complete || !form.fund) return;
+            setSaved(true);
             dispatch({ type: 'debt/pay', debtId: debt.id, amount, fund: form.fund });
           }}
           closeSheetOnShown
         />
       </SheetBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -1015,6 +1084,14 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
     /** التاريخ ISO (DateLine تعيده). */
     day: string;
   }>({ type: preset?.type, category: null, fund: undefined, from: undefined, to: undefined, amount: '', party: '', note: '', day: SIM_TODAY });
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً
+   *  (W07). */
+  const [initialForm] = useState(form);
+  const [exitAsk, setExitAsk] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const askClose = () =>
+    !saved && JSON.stringify(form) !== JSON.stringify(initialForm) ? setExitAsk(true) : onDismiss();
   // خطأ «اختر النوع» عند المحاولة والحفظ بلا نوع (§1.5-4).
   const [touchedType, setTouchedType] = useState(false);
   const amountOk = Number.parseFloat(form.amount) > 0;
@@ -1036,8 +1113,8 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
   return (
     <Sheet
       label="سجّل حركة"
-      variant="form"
-      onDismiss={onDismiss}
+      size="full"
+      onDismiss={askClose}
       // ح26 — إشارة اكتمال الخروج من المكوّن نفسه (bfb3b71a): ورقة الحفظ
       // تفعّل الوصل المعلّق لحظة خروجها (ت11) — الموزّع يتجاهله بلا معلّق.
       onClosed={() => dispatch({ type: 'ui/land/activate' })}
@@ -1168,11 +1245,23 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
               note: form.note,
               date: form.day !== SIM_TODAY ? form.day : undefined,
             };
+            setSaved(true);
             dispatch({ type: 'movement/save', input });
           }}
           closeSheetOnShown
         />
       </SheetBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -1196,6 +1285,14 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
     description: string;
     driver: string | null;
   }>({ from: '', to: '', day: isoToDisplay(SIM_TODAY), minutes: undefined, description: '', driver: null });
+  /* 12-sheet-or-page (البند 10): من يكتب — شاشة كتابة كاملة و✕ فوق
+   *  كتابة غير محفوظة يسأل أولاً. */
+  const [initialForm] = useState(form);
+  const [exitAsk, setExitAsk] = useState(false);
+  /* الإرسال يغلق بui/openSheet مباشرة (لا عبر onDismiss) فلا يحتاج
+   *  علم حفظ — السؤال لـ✕ وحده. */
+  const askClose = () =>
+    JSON.stringify(form) !== JSON.stringify(initialForm) ? setExitAsk(true) : onDismiss();
   const approvedDrivers = state.drivers.filter((d) => d.status === 'approved');
   const driverOptions = approvedDrivers.map((d) => ({ value: d.id, label: d.name, caption: d.phone }));
   // غد اليوم المثبت — رقاقة «غدًا» (DD/MM/YYYY).
@@ -1207,7 +1304,7 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
   const complete =
     form.from.trim() !== '' && form.to.trim() !== '' && form.driver !== null;
   return (
-    <Sheet label="اطلب توصيلاً" variant="form" onDismiss={onDismiss}>
+    <Sheet label="اطلب توصيلاً" size="full" onDismiss={askClose}>
       <SheetBody>
         <TextField label="من" placeholder="مثال: طبربور" value={form.from} onChange={(from) => setForm((f) => ({ ...f, from }))} />
         <TextField label="إلى" placeholder="مثال: الزرقاء، حي معصوم" value={form.to} onChange={(to) => setForm((f) => ({ ...f, to }))} />
@@ -1262,6 +1359,17 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
           }}
         />
       </SheetBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -1334,13 +1442,19 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
   const dispatch = useSimDispatch();
   const [reason, setReason] = useState('');
   const [action, setAction] = useState<string | null>(null);
+  /* 12-sheet-or-page (البند 10): من يكتب — شاشة كتابة كاملة و✕ فوق
+   *  كتابة غير محفوظة يسأل أولاً. */
+  const [exitAsk, setExitAsk] = useState(false);
+  /* الإرسال يغلق بui/openSheet مباشرة (لا عبر onDismiss) فلا يحتاج
+   *  علم حفظ — السؤال لـ✕ وحده. */
+  const askClose = () => (reason.trim() !== '' || action !== null ? setExitAsk(true) : onDismiss());
   const ACTIONS: readonly SegmentOption[] = [
     { value: 'أعد المحاولة لاحقًا', label: 'أعد المحاولة لاحقًا' },
     { value: 'أرجع الطلب للورشة', label: 'أرجع الطلب للورشة' },
   ];
   const ok = reason.trim() !== '' && action !== null;
   return (
-    <Sheet label="لم أستطع التسليم" variant="form" onDismiss={onDismiss}>
+    <Sheet label="لم أستطع التسليم" size="full" onDismiss={askClose}>
       <SheetBody>
         <TextArea label="السبب" value={reason} onChange={setReason} placeholder="مثال: المستلم لا يرد" />
         <p className="sim-form-help">الإجراء المقترح (صفوف اختيار):</p>
@@ -1355,6 +1469,17 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
           }}
         />
       </SheetBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -1420,6 +1545,7 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   }
   if (sheet === 'source') return <SourceSheet onDismiss={close} />;
   if (sheet === 'needsYouAll') return <NeedsYouAllSheet onDismiss={close} />;
+  if (sheet === 'needsYouAll:finance') return <NeedsYouAllSheet finance onDismiss={close} />;
   if (sheet === 'newOperation') return <NewOperationSheet onDismiss={close} />;
   // ── المطابقة P-50–P-53 (0.18.0): التدفق كله في ReconSheet، ومداخله
   //    كلها (تذكير المطابقة، وتنبيه الرصيد السالب، والصناديق) تفتحه. ──
@@ -1446,6 +1572,13 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     if (form?.name === 'expense') return <ExpenseForm onDismiss={close} recon={form.recon} />;
     if (form?.name === 'owner') return <OwnerMoneyForm onDismiss={close} recon={form.recon} />;
     if (form?.name === 'transfer') return <TransferForm onDismiss={close} />;
+  }
+  /* أمر المالك 29/12/2026 (البند 9 — دين سابق مفتوح): مدخل قسمَي
+   *  «مين عليه لك» و«لمين عليك» في المالية حين يكون القسم فارغاً. */
+  if (sheet === 'priorDebt:collect') return <PriorDebtForm direction="collect" onDismiss={close} />;
+  if (sheet === 'priorDebt:pay') return <PriorDebtForm direction="pay" onDismiss={close} />;
+  if (sheet.startsWith('priorDebtFix:')) {
+    return <PriorDebtFixSheet debtId={sheet.slice('priorDebtFix:'.length)} onDismiss={close} />;
   }
   if (sheet === 'movement') return <MovementSheet onDismiss={close} />;
   if (sheet === 'movement:transfer') {

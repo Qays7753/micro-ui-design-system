@@ -109,7 +109,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // البلاطة تُفعّل بـonClick الأصلي فالنقرة صريحة.
     await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
+    expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحويل');
     // الافتراضي من النقد (الكاش) إلى الحساب — اكتب المبلغ واحفظ.
     type(/المبلغ/, '45');
     const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة

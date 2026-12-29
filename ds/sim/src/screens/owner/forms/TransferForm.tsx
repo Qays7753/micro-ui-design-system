@@ -10,6 +10,7 @@
 import { useMemo, useState } from 'react';
 import {
   AmountField,
+  ConfirmSheet,
   DateLine,
   FundPicker,
   IconButton,
@@ -48,8 +49,17 @@ export function TransferForm({ onDismiss }: { onDismiss: () => void }) {
   const complete = amountFils > 0 && from !== to && preview.ok;
   const logicError = preview.ok ? null : FORM_ERRORS[preview.error ?? 'E-AMOUNT'];
 
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً
+   *  (W07). التحويل بلا اسم — ترتيب حقوله كما هو (P-66). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [initial] = useState({ from, to, amount, day });
+  const dirty = from !== initial.from || to !== initial.to || amount !== initial.amount || day !== initial.day;
+  const askClose = () => (!saved && dirty ? setExitAsk(true) : onDismiss());
+
   return (
-    <Sheet label="تحويل" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
+    <Sheet label="تحويل" size="full" onDismiss={askClose} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
       <FormBody>
         {/* 2. الاتجاه: المختاران + زر التبديل بينهما يقلب فورًا (P-66).
             القرار 85 §4: زر التبديل arrows-down-up (swap-funds) — يبدّل
@@ -93,11 +103,23 @@ export function TransferForm({ onDismiss }: { onDismiss: () => void }) {
           disabled={!complete}
           save={() => {
             if (!complete) return;
+            setSaved(true);
             dispatch({ type: 'form/transfer', input });
           }}
           closeSheetOnShown
         />
       </FormBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }

@@ -131,17 +131,30 @@ export const SHEETS = {
  * القصيرة في الصف وكلماتها الكاملة في ورقة «عملية جديدة» (أ7/د1).
  */
 /** تصنيفات المصروف (§10.2) بكلماتها — صندوق مغلق بلا «توصيل طلب». */
+/** أمر المالك 29/12/2026 (البند 8): قائمة واحدة للنماذج ومواعيد
+ *  الدفع والتقارير والفلاتر بهذا الترتيب — «رواتب وأجور» و«اشتراكات»
+ *  دخلا بعد الإيجار، وSCHEDULE_CATEGORIES (قائمة مواعيد الدفع
+ *  المنفصلة) حُذفت: مواعيد الدفع تختار من هذه نفسها. */
 export const EXPENSE_CATEGORIES = [
   { value: 'materials_packaging', label: 'مواد وتغليف' },
   { value: 'utilities', label: 'كهرباء ومياه' },
   { value: 'gas', label: 'غاز' },
   { value: 'rent', label: 'إيجار' },
+  { value: 'salaries', label: 'رواتب وأجور' },
+  { value: 'subscriptions', label: 'اشتراكات' },
   { value: 'transport', label: 'تنقّل' },
   { value: 'ads', label: 'إعلانات' },
   { value: 'tools', label: 'أدوات' },
   { value: 'equipment', label: 'معدات' },
   { value: 'other', label: 'أخرى' },
 ];
+
+/** تصنيف الموعد يُخزَّن بتسميته (كما كانت SCHEDULE_CATEGORIES تخزنه)
+ *  — وهذه مقابلاته في مفاتيح المصروف، واحد لواحد بلا تخمين (البند 8):
+ *  «دفعت» من موعدٍ يستهل نموذج المصروف بتصنيف موعده. */
+export const SCHEDULE_TO_EXPENSE: Readonly<Record<string, string>> = Object.fromEntries(
+  EXPENSE_CATEGORIES.map((c) => [c.label, c.value]),
+);
 
 export const QUICK_ACTIONS = [
   { value: 'sale', label: 'بيع أو طلب', fullLabel: 'بيع أو طلب', op: 'sale', type: 'in' },
