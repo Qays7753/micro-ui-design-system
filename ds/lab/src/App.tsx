@@ -133,7 +133,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'page-search', name: t('title.pageSearch') },
   { id: 'ask-button', name: t('title.askButton') },
   { id: 'micro-logo', name: t('title.microLogo') },
-  { id: 'logo-first', name: t('title.logoFirst') },
+  { id: 'micro-logo-first', name: t('title.logoFirst') },
   { id: 'confirm-sheet', name: t('title.confirmSheet') },
   { id: 'checkbox', name: t('lab.h.checkbox') },
   { id: 'radio', name: t('lab.h.radio') },

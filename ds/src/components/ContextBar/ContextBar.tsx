@@ -212,6 +212,49 @@ export function ContextBar({
     search?.onSubmit?.(draft);
   };
 
+  /* §6 (the search's return session): the host's resume request — the
+   * same K1.4 measurement openSearch takes (the box's own insets BEFORE
+   * any state change), the draft seeded from the session's word, and NO
+   * focus: a remount re-opening its field, never a fresh gesture (no
+   * keyboard). onQueryChange fires with the results' return (no debounce)
+   * so they come back with their word. A token already seen — or a field
+   * that is already open (a sheet rode over the open search) — is a
+   * no-op. The sets ride one rAF (the measurement keeps the collapsed
+   * DOM of this commit) — never a synchronous setState inside the
+   * effect (the lint's cascading-render rule, the same discipline of
+   * بند 237). */
+  const resumeToken = search?.resume?.token ?? 0;
+  const resumeSeenRef = useRef(0);
+  useEffect(() => {
+    const r = search?.resume;
+    if (!r || r.token === resumeSeenRef.current) return;
+    resumeSeenRef.current = r.token;
+    if (expanded) return;
+    let L = 0;
+    let R = 0;
+    const boxRect = boxRef.current?.getBoundingClientRect();
+    const barEl = rootRef.current;
+    if (boxRect && barEl) {
+      const barStyle = window.getComputedStyle(barEl);
+      const barRect = barEl.getBoundingClientRect();
+      const padL = parseFloat(barStyle.paddingLeft) || 0;
+      const padR = parseFloat(barStyle.paddingRight) || 0;
+      L = Math.max(0, boxRect.left - (barRect.left + padL));
+      R = Math.max(0, barRect.right - padR - boxRect.right);
+    }
+    requestAnimationFrame(() => {
+      lastInsetsRef.current = { L, R };
+      setDraft(r.query);
+      setExpanded(true);
+      setClip({ mode: 'from', L, R });
+      search?.onQueryChange?.(r.query);
+      requestAnimationFrame(() => {
+        setClip((c) => (c && c.mode === 'from' ? { ...c, mode: 'open' } : c));
+      });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeToken]);
+
   const openSearch = () => {
     if (expanded) return;
     /* K1.4 — the clip's origin: the box's own rect, measured BEFORE any

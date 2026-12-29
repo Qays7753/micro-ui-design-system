@@ -181,6 +181,53 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     expect(search.onOpen).toHaveBeenCalledTimes(1);
   });
 
+  it('§6 resume: a host request re-opens the field with the session word — no focus, no onOpen, results ride at once', async () => {
+    const resumeSearch = {
+      onOpen: vi.fn(),
+      onQueryChange: vi.fn(),
+      onSubmit: vi.fn(),
+      onCancel: vi.fn(),
+      resume: null as { query: string; token: number } | null,
+    };
+    const { container, rerender } = render(<ContextBar label="التوصيل" search={resumeSearch} />);
+    // The system back landed on the search's screen: the host asks the
+    // bar to re-open with the session's word.
+    resumeSearch.resume = { query: 'فستان', token: 1 };
+    await act(async () => {
+      rerender(<ContextBar label="التوصيل" search={resumeSearch} />);
+    });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
+    const input = container.querySelector('.mds-context-bar-input') as HTMLInputElement;
+    expect(input).not.toBeNull();
+    // the draft starts from the session word and the results ride the
+    // same frame — onQueryChange fires AT ONCE (no debounce wait)
+    expect(input.value).toBe('فستان');
+    expect(resumeSearch.onQueryChange).toHaveBeenCalledWith('فستان');
+    // a remount re-opening its field, never a fresh gesture: no onOpen
+    // (the host's history entry already exists) and no focus steal.
+    expect(resumeSearch.onOpen).not.toHaveBeenCalled();
+    expect(document.activeElement).not.toBe(input);
+    // a token already seen (a re-render with the same session) is a
+    // no-op; an already-open field ignores the request entirely.
+    resumeSearch.resume = null;
+    await act(async () => {
+      rerender(<ContextBar label="التوصيل" search={resumeSearch} />);
+    });
+    expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull();
+    // a SECOND session (a new result press after the first restore)
+    // re-opens the field after it was collapsed.
+    const cancel = container.querySelector('.mds-context-bar-cancel') as HTMLButtonElement;
+    fireEvent.pointerDown(cancel, { pointerId: 21 });
+    fireEvent.pointerUp(cancel, { pointerId: 21 });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).toBeNull());
+    resumeSearch.resume = { query: 'غداً', token: 2 };
+    await act(async () => {
+      rerender(<ContextBar label="التوصيل" search={resumeSearch} />);
+    });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
+    expect((container.querySelector('.mds-context-bar-input') as HTMLInputElement).value).toBe('غداً');
+  });
+
   it('K1.3: typing debounces onQueryChange by quality.search-debounce-ms (250) and Enter submits the draft', async () => {
     vi.useFakeTimers();
     try {

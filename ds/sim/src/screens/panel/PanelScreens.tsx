@@ -51,6 +51,7 @@ import {
   ar,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
+import { PROJECT_SWITCH_READY } from '../../state/featureFlags';
 import { PROJECTS } from '../../data/workspace';
 import { PERSON_OF_ROLE, ROLE_CAPTIONS } from '../AccountPanel';
 import { StartFlow } from '../start/StartFlow';
@@ -295,6 +296,7 @@ function K01Body({
 
           {/* بطاقة الحساب — ثم K03: قائمة التبديل بدل إعدادات المشروع. */}
           <div className="sim-apanel-card sim-apanel-card--first">
+            {PROJECT_SWITCH_READY ? (
             <button type="button" className="sim-apanel-account">
               {/* المالك وحده بصورة المشروع (رسم + كاميرا) — السائق
                   والمورد والمراجع أفاتار حرف أول من اسمه (K11/K12:
@@ -330,6 +332,33 @@ function K01Body({
                 <ChevronDownIcon size={16} />
               </span>
             </button>
+            ) : (
+            <div className="sim-apanel-account" aria-label={`${current.name} — حسابك`}>
+              <span className="sim-apanel-avatar" aria-hidden="true">
+                {role === 'owner' ? (
+                  <>
+                    {ui.settingsEdits.projectLogo ?? photos?.project ? (
+                      <img src={ui.settingsEdits.projectLogo ?? photos.project ?? undefined} alt="" />
+                    ) : (
+                      <span
+                        className="sim-apanel-avatar-art"
+                        dangerouslySetInnerHTML={{ __html: optionProject }}
+                      />
+                    )}
+                    <span className="sim-apanel-avatar-badge">
+                      <CameraIcon size={14} />
+                    </span>
+                  </>
+                ) : (
+                  <span className="sim-apanel-avatar-letter">{person.slice(0, 1)}</span>
+                )}
+              </span>
+              <span className="sim-apanel-account-text">
+                <SlideName className="sim-apanel-account-name">{savedName}</SlideName>
+                <span className="sim-apanel-account-sub">{person}، {caption}</span>
+              </span>
+            </div>
+            )}
             {role === 'driver' ? (
               <PanelRow
                 title="ملفي كسائق"
@@ -380,6 +409,7 @@ function K01Body({
                     <span className="sim-apanel-row-line">نراجع طلبك</span>
                   </span>
                 </div>
+                {PROJECT_SWITCH_READY ? (
                 <div className="sim-apanel-row sim-apanel-row--f56">
                   <span className="sim-apanel-row-end" aria-hidden="true">
                     <PlusIcon size={24} />
@@ -388,6 +418,7 @@ function K01Body({
                     <span className="sim-apanel-row-title">أنشئ مشروعاً جديداً</span>
                   </span>
                 </div>
+                ) : null}
               </div>
             ) : (
               <>
@@ -846,6 +877,7 @@ function K07({ onBack }: { onBack: () => void }) {
             onPress={pr.id === project ? undefined : () => dispatch({ type: 'project/switch', project: pr.id })}
           />
         ))}
+        {PROJECT_SWITCH_READY ? (
         <SubRow
           title="أنشئ مشروعاً جديداً"
           end={
@@ -854,6 +886,7 @@ function K07({ onBack }: { onBack: () => void }) {
             </span>
           }
         />
+        ) : null}
       </SubCard>
       <PageSection title="أعمال أخرى" />
       <SubCard>
