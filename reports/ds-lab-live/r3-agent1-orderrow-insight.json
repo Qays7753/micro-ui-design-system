@@ -1,0 +1,48 @@
+{
+  "gate": "ds-lab-live",
+  "target": "/home/z/projects/draft-c8b039a4-0ef7-41c8-9ece-d15e42c32361/micro-base-1",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-lab-live/catalog/chromium/slice",
+      "ok": true,
+      "detail": "--slice 1459:1485: pressing 26 of 1915 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-lab-live/catalog/chromium",
+      "ok": true,
+      "detail": "17 presses, every one changed its element or the page, view toggle flips"
+    },
+    {
+      "id": "ds-lab-live/compose/chromium/slice",
+      "ok": true,
+      "detail": "--slice 1459:1485: pressing 0 of 26 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-lab-live/compose/chromium",
+      "ok": true,
+      "detail": "0 presses, every one changed its element or the page, view toggle flips"
+    },
+    {
+      "id": "ds-lab-live/catalog/webkit/slice",
+      "ok": true,
+      "detail": "--slice 1459:1485: pressing 26 of 1915 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-lab-live/catalog/webkit",
+      "ok": true,
+      "detail": "17 presses, every one changed its element or the page, view toggle flips"
+    },
+    {
+      "id": "ds-lab-live/compose/webkit/slice",
+      "ok": true,
+      "detail": "--slice 1459:1485: pressing 0 of 26 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-lab-live/compose/webkit",
+      "ok": true,
+      "detail": "0 presses, every one changed its element or the page, view toggle flips"
+    }
+  ],
+  "failed": 0
+}
