@@ -2609,6 +2609,7 @@
   "tools/ds-gates/probe-3-money-quad.py": "474ee608bf0961b3e07dacf86b31efd75e2536dc828ff78706e067b3c353bd71",
   "tools/ds-gates/probe-3-period-bar.py": "062179c3c6888744d089727f14be7e581389547f054df01f3769fcf864fa2efc",
   "tools/ds-gates/probe-3-period-live.py": "c62620b9a60f9af9f14b94a41e5f6a1cd1d4e874a14e37ecc71243429061b36f",
+  "tools/ds-gates/probe-3-saved-notice.py": "a1031601a163b339a7aeb611fe2c337f9cc2338869312f01e4b73112b9646d3c",
   "tools/ds-gates/probe-81-account-200.py": "109826a053ada08dafdd1917cc092a4a86f54ee8973cd0f2d9666f8966cfa555",
   "tools/ds-gates/probe-a1-market-next-model.py": "4bbdaab2c44a331f41310ca64f764d1a5f5bea6a3f497e2c022c7bda51e285ca",
   "tools/ds-gates/probe-a1-slice-live.py": "87e74801f12ba29904262ed49b1e5d1ca826f0ff065eb41973b5053d2f5dde23",
