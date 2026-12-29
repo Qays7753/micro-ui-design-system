@@ -365,6 +365,10 @@ function baseReducer(state: SimState, action: SimAction): SimState {
     // ── Amount visibility (ر2.4) ─────────────────────────────────────────
     case 'amountsHidden/set':
       return { ...state, amountsHidden: action.hidden };
+    // الجولة 4 البند 3: «ادخل» في شريط الزائر يفتح الشاشة الأولى بلا
+    // حركة الشعار — والمخزن يحمل العلم فتقرأه App مع بذرة القياس.
+    case 'ui/startFlow':
+      return { ...state, ui: { ...state.ui, startFlowOpen: action.open } };
     // §3.1 (معيار 8): فترة اللوحة محفوظة في الحالة — تخزين الجهاز يبقيها
     // بعد إغلاق التطبيق وفتحه.
     case 'dashboard/period':

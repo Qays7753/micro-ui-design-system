@@ -356,7 +356,13 @@ describe('بقية حالات الإعلان (الجزء 2: بند 1 الحال�
     await act(async () => {
       await new Promise((r) => setTimeout(r, 150));
     });
-    // الزائر يرى شبكة الإعلانات ويفتح التفاصيل منها (الكونسبت §3.4)
+    /* الجولة 4: من جذر الزائر بلاطة «السوق» إلى الصفحة الكاملة،
+     * ثم شبكة الإعلانات وفتح التفاصيل منها (الكونسبت §3.4). */
+    const marketTile = screen.getByText('مواد وخدمات').closest('button')!;
+    await press(marketTile);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 150));
+    });
     const card = document.querySelector('.sim-market-grid2 .mds-listing-card')!;
     expect(card).toBeTruthy();
     const cardTitle = (card.querySelector('.mds-listing-card-title')?.textContent ?? '').slice(0, 24);
@@ -373,7 +379,7 @@ describe('بقية حالات الإعلان (الجزء 2: بند 1 الحال�
     // البوابة تسبق أي تبديل في الحالتين.
     await press(screen.getByRole('button', { name: /إزالة الحفظ|احفظ الإعلان/ }));
     await waitFor(() => {
-      expect(screen.getAllByText('سجّل دخولك لحفظ الإعلان').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('ادخل لتحفظه').length).toBeGreaterThan(0);
     });
     // إغلاق الورقة ثم الاتصال كذلك: ورقة الدخول للتواصل
     const sheetClose = document.querySelector('.mds-sheet [aria-label="إغلاق"]')

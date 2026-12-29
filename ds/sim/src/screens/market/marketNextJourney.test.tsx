@@ -204,30 +204,36 @@ describe('عيبان للمالك في SIM-PENDING: التبويب يعيد ال
     expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).toBeNull();
   });
 
-  test('الزائر: يرى رئيسية السوق الجديدة (هيكله وبحث القرار 40) ويدخل قسماً برأس بلا «اسأل» ثم يرجع', async () => {
+  test('الزائر: يرى صفحة الزائر الجديدة (البطاقة والمربعان) ويدخل قسماً برأس بلا «اسأل» ثم يرجع', async () => {
     renderApp();
     await press(screen.getByText('بلا حساب'));
-    /* هيكل الزائر بلا شريط تبويبات (القرار 40) — والجولة الجديدة داخله. */
+    /* هيكل الزائر بلا شريط تبويبات (القرار 40) — والجولة الجديدة داخله
+     * بجذرها الجديد (4/04-guest): بطاقة الدعوة والمربعان. */
     expect(document.querySelector('.mds-guest-shell')).toBeTruthy();
     expect(screen.queryByRole('tablist')).toBeNull();
     expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
-    expect(document.querySelector('.sim-next-toolrow')).not.toBeNull();
-    /* بحث المحتوى أول الجسم (القرار 40 كما الرئيسية القائمة). */
-    expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
-    /* يدخل قسماً: شاشة فرعية برأسها — وبلا «اسأل» (البند 127: شريط
-     * الزائر الفرعي بلا اسأل ولا إشعارات). */
+    expect(document.querySelector('.sim-guest-hero')).toBeTruthy();
+    expect(document.querySelector('.sim-guest-tiles')).toBeTruthy();
+    /* بلا صف السوق ولا حقل بحث في الجذر — البحث في الشريط (البند 3). */
+    expect(document.querySelector('.sim-next-toolrow')).toBeNull();
+    expect(screen.queryByPlaceholderText('ابحث في السوق')).toBeNull();
+    /* يدخل قسماً من جذر الزائر: شاشة فرعية برأسها — وبلا «اسأل»
+     * (البند 127). */
     await press(screen.getByRole('button', { name: 'التغليف' }));
     expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
     expect(screen.queryByRole('button', { name: 'اسأل مايكرو' })).toBeNull();
-    /* الرجوع يعيد رئيسية الزائر. */
+    /* الرجوع يعيد جذر الزائر. */
     await press(screen.getByRole('button', { name: 'رجوع' }));
     expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
     expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).toBeNull();
   });
 
-  test('الزائر بلا حساب: صف السوق بلا «إعلاناتي» وبلا عدده، و«+» و«المحفوظة» يقودانه إلى ورقة الدخول (بلاغ المالك 26/12)', async () => {
+  test('الزائر بلا حساب: صف السوق (بلاطة «السوق») بلا «إعلاناتي» وبلا عدده، و«+» و«المحفوظة» يقودانه إلى ورقة الدخول (بلاغ المالك 26/12)', async () => {
     renderApp();
     await press(screen.getByText('بلا حساب'));
+    /* من جذر الزائر بلاطة «السوق» تفتح الصفحة الكاملة (الجولة 4). */
+    const marketTile = screen.getByText('مواد وخدمات').closest('button')!;
+    await press(marketTile);
     expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
     expect(document.querySelector('.sim-next-toolrow')).not.toBeNull();
     /* زر «إعلاناتي» وشارة عدده محذوفان للزائر — ليست له إعلانات،
