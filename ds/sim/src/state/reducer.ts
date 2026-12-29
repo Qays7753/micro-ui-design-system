@@ -1230,6 +1230,38 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
     }
     // ── القرار 80ب — القيود الثلاثة (Q15/Q16/Q17) ────────────
+    case 'order/saveDelivered': {
+      // الجولة 3 البند 2: «حفظ وتم التسليم» فعل واحد — ينجح كله أو
+      // لا يُحفظ شيء (لا فعلان متتاليان): الحفظ ثم التحصيل ثم
+      // التسليم تُركَّب هنا داخل reduce واحد، وأي خطوة ترفض
+      // (بلا اسم وبقية — قرار الديون، أو بلا سعر) تُرجع الحالة
+      // كما هي فلا يبقى أي جزء من الأجزاء الثلاثة.
+      const input = action.input;
+      // رقم الطلب يُحسب قبل الحفظ — نفس الرقم الذي سيؤخذ
+      // (بعد الحفظ يتقدم nextOrderId فلا يطابق الطلب المحفوظ).
+      const id = nextOrderId(state.orders, state.project);
+      let next = reducer(state, { type: 'order/save', input });
+      if (next === state) return state;
+      if (action.collect && action.collect.amount > 0) {
+        next = reducer(next, {
+          type: 'movement/save',
+          input: {
+            type: 'in',
+            op: 'prepayment',
+            fund: action.collect.fund,
+            amount: action.collect.amount,
+            party: input.customer.trim() || null,
+            note: input.dueDate > SIM_TODAY ? 'دفعة مقدمة' : 'تحصيل فوري',
+            linkedOrderId: id,
+          },
+        });
+        if (next === state) return state;
+      }
+      const afterCollect = next;
+      next = reducer(next, { type: 'order/deliver', id, customer: input.customer });
+      if (next === afterCollect) return state; // التسليم رُفض: لا شيء يُحفظ
+      return next;
+    }
     case 'order/cancelSale': {
       // OP-CANCEL-SALE: قبل التسليم فقط (E-CANCEL-DELIVERED)، والإلغاء
       // نهائي (spec-final). بلا دفعات: لا قيد وال حالة «ملغى» (13.5).

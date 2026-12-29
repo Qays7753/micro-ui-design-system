@@ -350,29 +350,39 @@ function linesTitle(lines: readonly SaleLine[]): string {
       onDone();
       return;
     }
-    if (!orderId) {
+    const orderInput = {
+      customer: customer.trim(),
+      // القرار 83: عنوان لم يكتبه المالك يُعرض من بنوده —
+      // «2 كغ منسف»، ومع أكثر من بند «2 كغ منسف وN غيره».
+      /* conf92 ج2-6: عنوان كتبه المالك يبقى كما هو؛ عنوان
+       *  مشتق (لم يُلمس) والبنود تغيرت ⇒ يُشتق من البنود الجديدة. */
+      content: titleTouched && title.trim() ? title.trim() : linesTitle(lines),
+      note: note.trim() || undefined,
+      price: total,
+      dueDate: dateIso,
+      time: null,
+      durationMinutes: null,
+      lines: lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) })),
+    };
+    // الجولة 3 البند 2: «حفظ وتم التسليم» فعل واحد — ينجح كله أو
+    // لا يُحفظ شيء: حفظ + تحصيل + تسليم في dispatch واحد، ولا
+    // فعلان متتاليان من الشاشة.
+    if (deliverNow && !editOrderId) {
       dispatch({
-        type: 'order/save',
-        input: {
-          customer: customer.trim(),
-          // القرار 83: عنوان لم يكتبه المالك يُعرض من بنوده —
-          // «2 كغ منسف»، ومع أكثر من بند «2 كغ منسف وN غيره».
-          /* conf92 ج2-6: عنوان كتبه المالك يبقى كما هو؛ عنوان
-           *  مشتق (لم يُلمس) والبنود تغيرت ⇒ يُشتق من البنود الجديدة. */
-          content: titleTouched && title.trim() ? title.trim() : linesTitle(lines),
-          note: note.trim() || undefined,
-          price: total,
-          dueDate: dateIso,
-          time: null,
-          durationMinutes: null,
-          lines: lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) })),
-        },
+        type: 'order/saveDelivered',
+        input: orderInput,
+        ...(collected > 0 ? { collect: { fund, amount: collected } } : {}),
       });
+      onDone();
+      return;
+    }
+    if (!orderId) {
+      dispatch({ type: 'order/save', input: orderInput });
     }
     // nextOrderId من الـreducer نفسه — نفس الرقم الذي سيعيّنه الحفظ.
     const id = orderId ?? nextOrderId(state.orders, state.project);
     // الدفعة/التحصيل: حركة منفصلة (spec-final: التسليم والتحصيل الفوري
-    // عمليتان منفصلتان تُنشآن معًا).
+    // عمليتان منفصلتان تُنشآن معًا) — في مسار الحفظ فقط (بلا تسليم).
     if (collected > 0) {
       dispatch({
         type: 'movement/save',

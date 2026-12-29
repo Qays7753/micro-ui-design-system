@@ -778,6 +778,16 @@ export type SimAction =
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string; customer?: string }
+  | { type: 'order/saveDelivered'; input: {
+      customer: string;
+      content: string;
+      note?: string;
+      price: number;
+      dueDate: string;
+      time: string | null;
+      durationMinutes: number | null;
+      lines?: { product: string; qty: number; unit: string; price: number }[];
+    }; collect?: { fund: FundId; amount: number } }
   | { type: 'order/priceFix'; id: string; price: number; customer?: string } // P-76 — تصحيح السعر بعد التسليم
   // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
   | {
