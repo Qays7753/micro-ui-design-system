@@ -197,9 +197,9 @@ describe('IconButton variant="primary" (MICRO-ORDERS-CALENDAR أ4 — decision 5
     expect(tile).not.toBeNull();
     // the CSS contract: the filled tile family
     const css = readFileSync(join(__dirname, 'IconButton.css'), 'utf8');
-    expect(css).toMatch(/\.mds-icon-button--primary \.mds-icon-button-tile \{[^}]*background-color: var\(--mds-color-brand-anchor\)/s);
-    expect(css).toMatch(/\.mds-icon-button--primary \{[^}]*color: var\(--mds-color-on-anchor\)/s);
-    expect(css).toMatch(/--primary\.mds-icon-button--pressed \.mds-icon-button-tile \{[^}]*var\(--mds-role-pressed-on-anchor\)/s);
+    expect(css).toMatch(/\.mds-icon-button--primary \.mds-icon-button-tile \{[^}]*background-color: var\(--mds-role-primary-bg\)/s);
+    expect(css).toMatch(/\.mds-icon-button--primary \{[^}]*color: var\(--mds-role-primary-ink\)/s);
+    expect(css).toMatch(/--primary\.mds-icon-button--pressed \.mds-icon-button-tile \{[^}]*var\(--mds-role-primary-pressed\)/s);
     // presses through the same hook
     fireEvent.pointerDown(button!);
     fireEvent.pointerUp(button!);
