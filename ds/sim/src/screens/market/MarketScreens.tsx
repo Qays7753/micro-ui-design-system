@@ -269,7 +269,7 @@ export function MarketCategoryScreen() {
                       saved: state.market.savedIds.includes(l.id),
                       onSave: () =>
                         isGuest
-                          ? dispatch({ type: 'ui/openSheet', id: 'market-login:save' })
+                          ? dispatch({ type: 'ui/openSheet', id: `market-login:save:${l.id}` })
                           : dispatch({ type: 'market/toggleSave', id: l.id }),
                       onOpen: () => openListing(l.id),
                       mine: l.supplierId === 'aseel' && state.role === 'supplier',
