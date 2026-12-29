@@ -18,6 +18,8 @@
  * وشارة «صارت تحت الصفر» على حركة عبور الصفر (§2.1).
  */
 import {
+  ArrowDownLeftIcon,
+  ArrowUpRightIcon,
   BalanceRow,
   DeltaDownIcon,
   DeltaUpIcon,
@@ -27,35 +29,36 @@ import {
   MoneyReviewIcon,
   PaymentDatesIcon,
   Money,
+  MoneyQuad,
   MovementRow,
+  NeedsYou,
   PeriodSwitcher,
+  Button,
   Section,
-  StatusBadge,
+  Sheet,
   Surface,
-  Tile,
   TransferRow,
-  pluralAr,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { PAYMENTS_REVIEW_READY, MONEY_NEXT_READY } from '../../state/featureFlags';
 import { WeekBalanceCard } from './WeekBalanceCard';
+import { AddAccountSheet } from './FundsScreen';
+import { financeNeedsYou, needsTitle, useNeedsYouItems } from '../parts';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   QuickActionsDrawer,
   WeekBars,
   moneyText, dinarText,
-  whenLine,
   projectView,
 } from '../parts';
 import { SearchNextHost } from '../search/SearchNext';
 import { FINANCE_HERO } from '../../texts';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, WEEK_START, debtAgeWord, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
-import type { DebtKind } from '../../data';
 import type { Debt } from '../../data/types';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 import { movementSearchText } from '../barSearch';
-import { dateDisplay, filsToMoneyString, moneyBandOf } from '../../format';
+import { dateDisplay, filsToMoneyString } from '../../format';
 import { crossedZeroIds } from './MovementsScreen';
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
@@ -70,22 +73,6 @@ function dmyToIso(dmy: string): string {
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
-/** أيقونة الصندوق في رأس البطاقة (Tile المال — القرار 88 §1: العلامة
- *  22 من متغير size.money-tile-icon في صنف البطاقة نفسه، والحجم هنا
- *  قيمة السمة الافتراضية لا غير). قرار المالك 24/12/2026: صندوقان فقط
- *  — الكاش والحساب. */
-function fundIcon(kind: string) {
-  const Icon = kind === 'fund-cash' ? FundCashIcon : FundBankIcon;
-  return <Icon size={20} />;
-}
-
-/** أسماء بطاقتي الصندوقين في «فلوسك» (القرار 88 §3/M01): «الكاش»
- *  و«الحساب» — الاسم الرسمي الكامل «الكاش» يبقى للوصف في صفوف
- *  الحركات وورقة الصندوق ونموذج التحويل (من البيانات نفسها). */
-const MONEY_CARD_NAME: Record<string, string> = {
-  'fund-cash': 'الكاش',
-  'fund-account': 'الحساب',
-};
 
 /** وصف صف الطرف في «لك»/«عليك» (أ.2/أ.3): ورد النوع ثم عمر الرصيد،
  *  وخط الدفع الجزئي وحده بنصه «دُفع X من Y د» (الصفر يقول شيئاً فارغاً
@@ -160,15 +147,53 @@ export function FinanceScreen() {
   const searchQuery = state.ui.search.trim();
   const movementMatches = (m: { id: string; party: string | null; note: string }) =>
     !searchQuery || movementSearchText(m).includes(searchQuery);
-  const drafts = view.movements.filter((m) => !m.saved).filter(movementMatches);
-  // القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي عبرت الصفر
-  // وحدها — المحدّد المشترك نفسه الذي ترسم به «الحركات» (ح9 — كانت المحفظة قبل حذفها، واليوم أي صندوق).
-  const crossed = crossedZeroIds(view.movements);
-  const overdue = view.debts.filter(
-    (d) => d.side === 'forYou' && d.overdue && !d.settled && (!searchQuery || d.party.includes(searchQuery)),
+  /* MICRO-R7 (2/05): قائمة «يحتاجك» المالية — الأنواع المالية وحدها من
+   *  القائمة الخام نفسها، والعناصر الجاهزة من الخُطّاف المشترك. */
+  const financeNeeds = financeNeedsYou(state).filter(
+    (n) => !searchQuery || `${needsTitle(n)} ${n.reason}`.includes(searchQuery),
   );
+  const financeNeedsItems = useNeedsYouItems({ finance: true, query: searchQuery });
+  /* القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي عبرت الصفر
+     وحدها (ح9 — محدد «الحركات» المشترك). */
+  const crossed = crossedZeroIds(view.movements);
   // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
   const summary = debtsSummary(view.debts);
+
+  /* MICRO-R7 (2/08-your-money §3): وسط «فلوسك» — بالفلس بلا كسور ولا
+   *  تقريب: الكاش + الحساب + لك − عليك. غير المعروف ليس صفراً:
+   *  fundsAccountUnknown (قال «لا أعرف الآن») يمرر null فتظهر «—» ولا
+   *  تُجمع صفراً؛ والحساب لم يُضف أو دُمج يُحسب بلا الحساب والنتيجة
+   *  صحيحة (Q10) ومكانه خانة متقطعة. المخفي من Money نفسه: «••••»
+   *  والكلمة «يبقى أو ينقص». */
+  const merged = state.fundsMerged === true;
+  const accountMissing = state.fundsAccountMissing === true;
+  const accountUnknown = state.fundsAccountUnknown === true && !merged && !accountMissing;
+  const cashFils = fundBalance(view.movements, 'cash');
+  const accountFils = merged || accountMissing ? 0 : fundBalance(view.movements, 'account');
+  const resultFils = cashFils + accountFils + summary.forYou - summary.againstYou;
+  const centerUnknown = accountUnknown;
+  const centerWord = amountsHidden
+    ? 'يبقى أو ينقص'
+    : centerUnknown
+      ? 'يبقى لك'
+      : resultFils < 0
+        ? 'ينقصك'
+        : 'يبقى لك';
+  const [explainOpen, setExplainOpen] = useState(false);
+  const [addAsk, setAddAsk] = useState(false);
+  /* لوح الوسط (§4 Q12–Q15): صفوف للقراءة بعملياتها المعزولة عن القارئ. */
+  const explainRow = (op: '' | '+' | '−' | '=', label: string, value: React.ReactNode, sum = false) => (
+    <div className={sum ? 'sim-money-explain-row sim-money-explain-row--sum' : 'sim-money-explain-row'} key={label}>
+      <span>
+        <span className="sim-money-explain-op" aria-hidden="true">{op}</span>
+        {label}
+      </span>
+      <b>{value}</b>
+    </div>
+  );
+  const explainMoney = (fils: number | null, tone?: 'in' | 'out') => (
+    <Money size="inherit" fils="small" value={fils === null ? null : filsToMoneyString(fils)} direction={tone} />
+  );
 
   // The period's movements (this week), up to 5 rows — خلف المفتاح القديم
   // فقط: مع بطاقة الميزان (MONEY_NEXT_READY) تعرض الشاشة آخر خمس
@@ -201,34 +226,6 @@ export function FinanceScreen() {
   // القرار 75 (أ.2): مجموعتان — «لك» ثم «عليك»، كلٌّ بسطحه وصفوفه.
   const forYouDebts = openDebts.filter((d) => d.side === 'forYou');
   const againstYouDebts = openDebts.filter((d) => d.side === 'againstYou');
-  // سطر العدّ في بطاقتي «لك» و«عليك» (القرار 88 §3/M01): الكلمة تتبع
-  // البيانات (أمر المالك 28/12 — العيب 1: الأربعة تحت «عليك» مورد ودين
-  // قديم ومبلغ مستدان من شخص ورد لزبون، فلا تكذب عليها «مورّدين») —
-  // كل ديون الصف زبائن → «زبائن»، وكلها موردين → «مورّدين»، وما خلط
-  // أصنافاً → «أشخاص». والعدد معزول بسطر الكلمة في المكتبة
-  // (IsolatedText). القرار 79أ (الحالات): المشروع الجديد بلا ديون —
-  // الرقم 0.000 د وسطر الوصف «لا أحد» في البطاقتين معاً.
-  const CUSTOMER_DEBT_KINDS = new Set<DebtKind>(['saleRemainder', 'priorReceivable', 'customerRefund']);
-  const SUPPLIER_DEBT_KINDS = new Set<DebtKind>(['supplier']);
-  const countedNoun = (debts: readonly { kind: DebtKind }[]) =>
-    debts.every((d) => CUSTOMER_DEBT_KINDS.has(d.kind))
-      ? { zero: 'زبائن', one: 'زبون واحد', two: 'زبونين', few: 'زبائن', many: 'زبوناً' }
-      : debts.every((d) => SUPPLIER_DEBT_KINDS.has(d.kind))
-        ? { zero: 'مورّدين', one: 'مورّد واحد', two: 'مورّدين', few: 'مورّدين', many: 'مورّداً' }
-        : { zero: 'أشخاص', one: 'شخص واحد', two: 'شخصين', few: 'أشخاص', many: 'شخصاً' };
-  const forYouCounted = summary.forYouParties === 0
-    ? 'لا أحد'
-    : `عند ${pluralAr(summary.forYouParties, countedNoun(forYouDebts))}`;
-  const againstYouCounted = summary.againstYouParties === 0
-    ? 'لا أحد'
-    : `لـ${pluralAr(summary.againstYouParties, countedNoun(againstYouDebts))}`;
-  // القرار 88 §2: شريط حجم المبلغ للصف كله — الأربعة بحجم واحد يحدده
-  // أطولها (رصيدا الصندوقين ومجموعا «لك» و«عليك»). 
-  const band = moneyBandOf([
-    ...gridFunds.map((f) => fundBalance(view.movements, f.id)),
-    summary.forYou,
-    summary.againstYou,
-  ]);
 
   return (
     /* الجزء 2 (البحث الجديد — أمر المالك 27/12): المضيف يرسم الشكل
@@ -302,6 +299,94 @@ export function FinanceScreen() {
           81ب-4: فعل واحد في مكان
           واحد). */}
       <QuickActionsDrawer />
+      {fundsSectionMatches ? (
+        /* MICRO-R7 (2/08-your-money): «فلوسك» صار MoneyQuad — أربع قطع
+           حول مربع النتيجة (القرار المعتمد): الكاش والحساب أبيض، «لك»
+           أخضر و«عليك» بترولي، والوسط مربع دائماً بحجم الرقم الأطول.
+           الشبكة القديمة (Tile القرار 88) حُذفت من هنا وبقيت في «رصيدك»
+           وصفحة «الصناديق» كما أمر المرجع. */
+        <Section
+          label="فلوسك"
+          id="finance-funds"
+          data-section-kind="data"
+        >
+          <MoneyQuad
+            items={[
+              {
+                label: 'الكاش',
+                icon: <FundCashIcon size={20} />,
+                value: filsToMoneyString(cashFils),
+                tone: 'plain',
+                /* §4: صفحة صندوق الكاش — رصيده وحركاته (ورقة الصندوق). */
+                onPress: () => dispatch({ type: 'ui/openSheet', id: 'object:cash' }),
+              },
+              accountMissing
+                ? {
+                    /* §4/Q10: لم يُضف — الخانة المتقطعة تفتح «أضف الحساب». */
+                    label: 'أضف الحساب',
+                    icon: <FundBankIcon size={20} />,
+                    value: null,
+                    tone: 'add' as const,
+                    onPress: () => setAddAsk(true),
+                  }
+                : merged
+                  ? {
+                      /* §4: دُمج — صفحة «الصناديق» (الافتراق منها). */
+                      label: 'افصل الحساب',
+                      icon: <FundBankIcon size={20} />,
+                      value: null,
+                      tone: 'add' as const,
+                      onPress: () => {
+                        if (MONEY_NEXT_READY) dispatch({ type: 'ui/navigate', screen: 'funds', kind: 'forward' });
+                        else document.getElementById('finance-funds')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      },
+                    }
+                  : {
+                      label: 'الحساب',
+                      icon: <FundBankIcon size={20} />,
+                      value: accountUnknown ? null : filsToMoneyString(accountFils),
+                      tone: 'plain' as const,
+                      /* §4: وهو «—» تفتح «اكتب رصيد الحساب» مباشرة (Q07). */
+                      onPress: () => {
+                        if (accountUnknown) setAddAsk(true);
+                        else dispatch({ type: 'ui/openSheet', id: 'object:account' });
+                      },
+                    },
+              {
+                label: 'لك',
+                icon: <ArrowDownLeftIcon size={20} />,
+                value: filsToMoneyString(summary.forYou),
+                tone: 'in',
+                /* §4: تنزل الصفحة إلى «مين عليه لك»؛ وصفراً ليست زراً —
+                   قائمتها غير موجودة. */
+                onPress:
+                  summary.forYou > 0
+                    ? () => document.getElementById('finance-for-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    : undefined,
+              },
+              {
+                label: 'عليك',
+                icon: <ArrowUpRightIcon size={20} />,
+                value: filsToMoneyString(summary.againstYou),
+                tone: 'out',
+                onPress:
+                  summary.againstYou > 0
+                    ? () => document.getElementById('finance-against-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    : undefined,
+              },
+            ]}
+            /* §3: الكلمة والرقم من الحساب أعلاه؛ تحت الصفر «ينقصك» بلا
+               إشارة — ولا below مع الإخفاء. */
+            center={{
+              label: centerWord,
+              value: centerUnknown ? null : filsToMoneyString(resultFils),
+              /* §4: الوسط يفتح لوحاً قصيراً يشرح الحساب (Q12–Q15). */
+              onPress: () => setExplainOpen(true),
+            }}
+            below={resultFils < 0 && !amountsHidden && !centerUnknown}
+          />
+        </Section>
+      ) : null}
       {MONEY_NEXT_READY ? (
         /* بطاقة «هذا الأسبوع» (MICRO-FINANCE-WEEK-1.0 — القرار 89/91):
            تحل محل بطاقة «دخل هذا الأسبوع» ورسمها وجدولها وصف الفترة
@@ -340,117 +425,22 @@ export function FinanceScreen() {
           وسُجّل في MICRO-DASHBOARD-DECISIONS.md) — مدخلها الباقي زر
           «المؤشرات» في بطاقة «مبيعات اليوم» على «مشروعي الآن»؛ «المالية»
           نفسها تفتح اللوحة بلا مدخل بعد اليوم. */}
-      {drafts.length || overdue.length ? (
-        <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined} data-section-kind="needs-you">
-          {/* أ14/ق1: سطح التركيز الواحد للشاشة — قسم needs-you بعد البطل
-              (البطل سطح brand-anchor وحده، ف-ل1). ر-02: ديون المتأخرة
-              تُرى في مكان واحد — سطر ملخص هنا يفتح أولها، وصفوفها في
-              «المستحقات والالتزامات» أدناه (نمط سطر الرصيد في و-1). */}
+      {financeNeeds.length ? (
+        /* MICRO-R7 (2/05 §4 «في المالية؟ نعم»): بطاقة «يحتاجك» الواحدة
+           NeedsYou بأشياء المال وحدها — الدين المتأخر والطلب غير المدفوع
+           والصندوق السالب والمسودة (financeNeedsYou في parts.tsx)،
+           والترتيب بقائمة المرجع نفسها. الصفوف القديمة (مسودة + سطر
+           المتأخرة) حُذفت — المكوّن يعرض الأول كبيراً وصفّين و«الكل». */
+        <Section
+          label="يحتاجك"
+          caption={financeNeeds.length || undefined}
+          data-section-kind="needs-you"
+          onPress={financeNeeds.length > 3 ? () => dispatch({ type: 'ui/openSheet', id: 'needsYouAll' }) : undefined}
+        >
           <Surface focus>
-            {/* الفحص 37 (خلط أيقونة/بلا أيقونة في سطح واحد): أيقونة المسودة
-                حُذفت — التسمية تحمل «مسودة» أصلاً (C1/C5: لا معلومة مرتين
-                وما لا يحمل معلومة لا يأخذ مساحة)، وصف المتأخرة بلا علامة
-                فتوحّد الصفان. القرار 85 §2.1: المسودة MovementRow — دائرة
-                اتجاهها ولون اتجاهها وشارة «لم يُحفظ» (الكلمة من الشارة
-                الآن فصار label الوصف نفسه بلا لحام «مسودة ·»). */}
-            {drafts.map((m) => (
-              <MovementRow
-                key={m.id}
-                label={m.note || MOVEMENT_OP_WORDS[m.op]}
-                caption={`${m.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name} ${whenLine(m.date, m.time)}`}
-                value={filsToMoneyString(m.amount)}
-                direction={m.type === 'in' ? 'in' : 'out'}
-                draft
-                {...openedMark(`object:${m.id}`)}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
-              />
-            ))}
-            {overdue.length ? (
-              <BalanceRow
-                label="فلوس لك تأخرت"
-                caption={pluralAr(overdue.length, { zero: 'لا زبائن', one: 'من زبون واحد', two: 'من زبونين', few: `من ${overdue.length} زبائن`, many: `من ${overdue.length} زبون` })}
-                amount={filsToMoneyString(overdue.reduce((sum, d) => sum + d.remaining, 0))}
-                direction="in"
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}
-              />
-            ) : null}
+            <NeedsYou items={financeNeedsItems} />
           </Surface>
         </Section>
-      ) : null}
-      {fundsSectionMatches ? (
-        <Section
-          label="فلوسك"
-          id="finance-funds"
-          data-section-kind="data"
-          /* القرار 81ب-4 (22/12/2026): «حوّل» حُذف من
-             عنوان «فلوسك» مع ظهور الدرج — «تحويل»
-             زرًا في الدرج أصبح، وفعل واحد في
-             مكان واحد (79أ يُحال إلى 81ب). */
-        >
-        {/* القرار 88 (بطاقات المال §3/M01 — MICRO-MONEY-TILES-1.0، ضمن
-            0.20.0): أربع بطاقات مال — «الكاش» و«الحساب» فوق و«لك» و«عليك»
-            تحت. الرقم هو البطاقة (align="center"): المبلغ Money بمقاس
-            inherit وفلس صغير وسطها، والشريط واحد للأربعة من أطول مبلغ
-            (§2)، والاستدارة 20 للكل (§6 — corner="none": زوايا الشبكة
-            القديمة تُلغى)، ودائرة المعنى من direction لـ«لك» (ممتلئة
-            أخضر) و«عليك» (مفرّغة بترولية) وبلا أيقونة سهم بعدها اليوم،
-            وأيقونة الصندوق بلا دائرة. «حركة لم تُحفظ» مكان نقطة المسودة
-            (§1)، وشارة «تحت الصفر» تحت الرقم الأحمر وتختفي مع الإخفاء
-            (§5). صندوق واحد (M06): الكاش بعرض الصف فوق «لك» و«عليك».
-            المضيف يفتح ما يفتحه اليوم: البطاقة ورقتها، و«لك» تنزل إلى
-            «مين عليه لك» و«عليك» إلى «لمين عليك». */}
-        <div className="mds-tile-grid">
-          {gridFunds.map((fund) => {
-            const balance = fundBalance(view.movements, fund.id);
-            const hasDraft = view.movements.some(
-              (m) => !m.saved && (m.fund === fund.id || m.from === fund.id),
-            );
-            const belowZero = balance < 0 && !amountsHidden;
-            return (
-              <Tile
-                key={fund.id}
-                align="center"
-                corner="none"
-                amountBand={band}
-                className={gridFunds.length === 1 ? 'sim-money-tile-span-row' : undefined}
-                label={MONEY_CARD_NAME[fund.kind] ?? fund.name}
-                leading={fundIcon(fund.kind)}
-                value={<Money size="inherit" fils="small" value={filsToMoneyString(balance)} />}
-                /* §1: «نقطة المسودة تُحذف. مكانها «حركة لم تُحفظ»» — والشارة
-                   (تحت الصفر) تغلب الكلمة إن اجتمعتا (status يغلب trailing
-                   في المكتبة). */
-                trailing={hasDraft ? 'حركة لم تُحفظ' : undefined}
-                status={belowZero ? <StatusBadge tone="problem" label="تحت الصفر" /> : undefined}
-                {...openedMark(`object:${fund.id}`)}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
-              />
-            );
-          })}
-          <Tile
-            align="center"
-            corner="none"
-            amountBand={band}
-            direction="in"
-            label="لك"
-            /* القرار 85 §2.3 + القرار 88 §6: المعنى من direction — الدائرة
-               الممتلئة الخضراء علامة الاسم، والمبلغ أخضر، والقارئ يسمع
-               «لك 82 ديناراً…» من srDebt لا كلمة الدخل. */
-            value={<Money size="inherit" fils="small" value={filsToMoneyString(summary.forYou)} direction="in" srDebt="forYou" />}
-            trailing={forYouCounted}
-            onPress={() => document.getElementById('finance-for-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          />
-          <Tile
-            align="center"
-            corner="none"
-            amountBand={band}
-            direction="out"
-            label="عليك"
-            value={<Money size="inherit" fils="small" value={filsToMoneyString(summary.againstYou)} direction="out" srDebt="againstYou" />}
-            trailing={againstYouCounted}
-            onPress={() => document.getElementById('finance-against-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          />
-        </div>
-      </Section>
       ) : null}
       {/* S3: القائمتان تختفيان مع البحث المعتمد إن لم يطابق شيء.
           القرار 79أ: قسم «لك وعليك» المستقل حُذف — المجموعتان تفتحان
@@ -562,6 +552,39 @@ export function FinanceScreen() {
         </Surface>
       </Section>
 
+      {/* MICRO-R7 (2/08 §4 Q12–Q15): لوح الوسط — يشرح الحساب. الصفوف
+          للقراءة لا تُضغط، والعمليات (+ − =) معزولة عن القارئ، والمبالغ
+          المخفية «••••» من Money نفسه، ومع الحساب غير المعروف يقول ما
+          الناقص ومعه زر «اكتب رصيد الحساب». */}
+      {explainOpen ? (
+        <Sheet variant="choice" label={centerWord} onDismiss={() => setExplainOpen(false)}>
+          <p className="mds-sheet-message">
+            {centerUnknown
+              ? 'لا نعرف كم في الحساب، فلا يمكن حسابها.'
+              : 'لو قبضت كل ما لك، ودفعت كل ما عليك. هذا ليس ربحك.'}
+          </p>
+          {/* §4: «الصفوف داخله للقراءة لا تُضغط» — صف بسيط لكل سطر
+              الحساب بعمليته المعزولة عن القارئ (Q12). */}
+          <div className="sim-money-explain">
+            {explainRow('', 'الكاش', explainMoney(cashFils))}
+            {merged || accountMissing
+              ? explainRow('+', 'الحساب', explainMoney(null))
+              : explainRow('+', 'الحساب', explainMoney(accountUnknown ? null : accountFils))}
+            {explainRow('+', 'لك', explainMoney(summary.forYou, 'in'))}
+            {explainRow('−', 'عليك', explainMoney(summary.againstYou, 'out'))}
+            {explainRow('=', centerWord, explainMoney(centerUnknown ? null : resultFils), true)}
+          </div>
+          {centerUnknown ? (
+            <div className="sim-install-act--white">
+              <Button variant="primary" onPress={() => { setExplainOpen(false); setAddAsk(true); }}>
+                اكتب رصيد الحساب
+              </Button>
+            </div>
+          ) : null}
+        </Sheet>
+      ) : null}
+      {/* F02/F07: ورقة إضافة الحساب / كتابة رصيده — نفس ورقة الصناديق. */}
+      {addAsk ? <AddAccountSheet writeOnly={accountUnknown} onDismiss={() => setAddAsk(false)} /> : null}
       </div>
     </SearchNextHost>
   );

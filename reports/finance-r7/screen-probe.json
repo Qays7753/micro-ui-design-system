@@ -1,0 +1,115 @@
+{
+ "results": [
+  {
+   "check": "quad-rendered",
+   "ok": true,
+   "detail": "center=يبقى لك 1057.25"
+  },
+  {
+   "check": "center-equals-sum",
+   "ok": true,
+   "detail": "892.75 + 1379 + 257.5 − 1472 = 1057250 vs الوسط 1057250"
+  },
+  {
+   "check": "center-word",
+   "ok": true,
+   "detail": "يبقى لك"
+  },
+  {
+   "check": "for-you-list-equals-cell",
+   "ok": true,
+   "detail": "القائمة 257500 vs القطعة 257500 (3 صفوف)"
+  },
+  {
+   "check": "against-list-equals-cell",
+   "ok": true,
+   "detail": "القائمة 1472000 vs القطعة 1472000 (4 صفوف)"
+  },
+  {
+   "check": "needs-you-card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "week-balance-card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "needs-all-link",
+   "ok": true,
+   "detail": "الكل=بذرة بثلاثة عناصر"
+  },
+  {
+   "check": "cash-opens-fund-sheet",
+   "ok": true,
+   "detail": "ك\nالكاش\n892.750\nد\n892 دينار و750 فلس\nمسودة\nالرصيد الآن\n892.7"
+  },
+  {
+   "check": "cash-sheet-has-movements",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "account-opens-fund-sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "for-you-scrolls",
+   "ok": true,
+   "detail": "قبل: 1412، بعد: {'y': 0, 'vh': 740}"
+  },
+  {
+   "check": "against-scrolls",
+   "ok": true,
+   "detail": "y=0"
+  },
+  {
+   "check": "center-opens-explain-sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "explain-sentence",
+   "ok": true,
+   "detail": "يبقى لك\n\nلو قبضت كل ما لك، ودفعت كل ما عليك. هذا ليس ربحك.\n\nالكاش\n892."
+  },
+  {
+   "check": "explain-row-الكاش",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "explain-row-الحساب",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "explain-row-لك",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "explain-row-عليك",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "explain-sum-word",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "explain-rows-not-buttons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "needs-all-opens-sheet",
+   "ok": true,
+   "detail": "بذرة المالك ثلاثة عناصر مالية — لا «الكل» فوق الثلاثة (عقد 05 §2)"
+  }
+ ],
+ "failed": 0
+}

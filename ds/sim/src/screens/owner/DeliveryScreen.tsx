@@ -52,7 +52,7 @@ import {
   DeliveryFiltersPage,
   driverPhoto,
   driversBalances,
-  driversCountWord,
+  driversCountAfterAt,
   liveDriver,
   needsDecisionRows,
   finishedBookings,
@@ -616,7 +616,7 @@ function DeliveryTiles({
             <Money size="inherit" whole fils="small" value={moneyText(total)} direction="in" srDebt="forYou" />
           ) : undefined
         }
-        trailing={hasBalances ? `عند ${driversCountWord(count)}` : 'لا شيء الآن'}
+        trailing={hasBalances ? `عند ${driversCountAfterAt(count)}` : 'لا شيء الآن'}
         status={
           lateTotal > 0 ? (
             hidden ? (

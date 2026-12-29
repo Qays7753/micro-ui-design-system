@@ -199,14 +199,19 @@ function applyOwnerResult(
   return { ...next, ui: { ...next.ui, landPending: { ids: landIds, kind: 'frequent' } } };
 }
 
-/** Next order id for the active project (1210 → 1211). */
+/** Next order id for the active project. أول طلب في مشروع جديد 1001
+ *  (أمر الجولة 3): العدّ يبدأ من أرضية 1000 فأول رقم في مشروع فارغ
+ *  1001، ثم يزيد واحداً. الرقم يُشتق من أعلى رقم قائم — الطلب الملغى
+ *  يبقى في القائمة برقمه (لا يُحذف من الحالة) فلا يتكرر رقمه أبداً،
+ *  والرقم لا يُعدَّل: لا مسار تعديل يمسّ id الطلب (order/edit يحرّر
+ *  حقوله وحده). */
 export function nextOrderId(orders: readonly Order[], project: SimState['project']): string {
   const max = orders.reduce((m, o) => {
     if (o.project !== project) return m;
     const n = Number.parseInt(o.id, 10);
     return Number.isFinite(n) && n > m ? n : m;
   }, 0);
-  return String(max + 1);
+  return String(Math.max(max, 1000) + 1);
 }
 
 /** Next delivery id: تN above the highest existing تN. */

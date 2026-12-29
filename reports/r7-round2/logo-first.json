@@ -1,0 +1,47 @@
+[
+ {
+  "name": "الطبقة تعمل على J01 والرسم متوقف (4/02 §6)",
+  "ok": true,
+  "detail": "{'layer': True, 'paused': True, 'windows': [{'text': '', 'opacity': '1'}, {'text': '', 'opacity': '1'}], 'logoHidden': True}"
+ },
+ {
+  "name": "الطبقة زينة للقارئ (aria-hidden)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "الإنجليزي يخرج أولاً ثم العربي (الترتيب مقيس)",
+  "ok": true,
+  "detail": "{'englishAt': 300.7999999988824, 'arabicAt': 1052.5999999996275}"
+ },
+ {
+  "name": "الطبقة تزول بعد 3.36+0.34 والرسم يعمل والشعار يظهر",
+  "ok": true,
+  "detail": "{'layer': False, 'paused': False, 'windows': [], 'logoHidden': False}"
+ },
+ {
+  "name": "لمسة تُنهي الطبقة فورًا",
+  "ok": true,
+  "detail": "{'layer': False, 'paused': False, 'windows': [], 'logoHidden': False}"
+ },
+ {
+  "name": "اللمسة المستهلكة لا تضغط زراً تحتها (لا تنتقل للانتظار)",
+  "ok": true,
+  "detail": "welcome"
+ },
+ {
+  "name": "مفتاح المحاكاة يبدّل تقليل الحركة",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "التقليلة باقية بعد إغلاق اللوحة",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "تقليل الحركة: بلا طبقة ولا رسم متوقف (F16)",
+  "ok": true,
+  "detail": "{'layer': False, 'paused': False, 'windows': [], 'logoHidden': False}"
+ }
+]

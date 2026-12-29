@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
 import { NOTIFY_ORDERS_NEXT_READY, MARKET_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
+import { BarLogo } from '../shell/BarLogo';
 import type { ComponentType, ReactNode } from 'react';
 import {
   AskAboutThis,
@@ -416,7 +417,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة).
                 البند 127 (القرار 35): لا «اسأل» للزائر — المرساة كلها
                 تسقط في فرعه (طبقة الوصول تعالج غيابها). */}
-            {isGuest ? null : (
+            {/* أمر الجولة 3 البند 6: الشعار في شريط السائق والمورد
+                والمراجع ساكن (BarLogo) — بلا ضغط ولا ضغطة طويلة ولا
+                دعوة ولا فقاعة وليس زراً لقارئ الشاشة؛ المالك زره
+                التفاعلي كما هو والزائر بلا شيء. */}
+            {isGuest ? null : role && role !== 'owner' ? (
+              <BarLogo />
+            ) : (
               <span className="sim-ask-anchor" data-sim-ask-target="" data-sim-ask-loading={ui.askPending ? '' : undefined}>
                 <AskButton
                   selected={ui.askUnread}

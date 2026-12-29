@@ -1,0 +1,9 @@
+{
+ "pass": true,
+ "checks": [
+  {"الخطوة": "شريط السائق الرئيسي (من parts.tsx): الشعار الساكن — بلا زر ولا aria ولا نقطة، 40 في 48، ولا زر اسأل في الشريط", "ماذا حدث": "found=True inButton=False svg=[40,40] askBtn=False", "النتيجة": true},
+  {"الخطوة": "شريط المورد الرئيسي (من parts.tsx): الشيء نفسه", "ماذا حدث": "found=True inButton=False svg=[40,40] askBtn=False", "النتيجة": true},
+  {"الخطوة": "شريط المراجع الرئيسي (من parts.tsx): الشيء نفسه", "ماذا حدث": "found=True inButton=False svg=[40,40] askBtn=False", "النتيجة": true}
+ ],
+ "note": "بلمس حقيقية chromium 360x780 من بناء قياس — مع probe_r3_bar_logo (شاشات السائق والمراجع الفرعية والمالك كما هو 8/8) ورفعة BarLogo"
+}

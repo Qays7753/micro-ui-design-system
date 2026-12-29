@@ -140,7 +140,10 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   renderApp();
   await press(screen.getByText('Zman Greens'));
   await press(screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!);
-  await press(screen.getByRole('button', { name: 'دليل السائقين' }));
+  /* MICRO-R7 (14-delivery §3): مربع «احجز توصيلاً» الغامق يفتح دليل
+     السائقين مباشرة — بلاطة «دليل السائقين» القديمة حُذفت من
+     المربعين. */
+  await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
   await press(screen.getByText('عمر الزعبي'));
   await press(screen.getByText('احجز'));
   const type = (label: RegExp, value: string) => {
