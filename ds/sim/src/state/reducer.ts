@@ -279,6 +279,17 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // بلا سعر لا تسليم مباشراً (يُطلب السعر أولاً — الواجهة ترسل إلى
       // صفحة الطلب ليكمل هناك، فلا يسجَّل جواب بلا عملية).
       if (action.value === 'delivered' && order.price === null) return state;
+      // قرار المالك (الدين لازم له اسم — الجولة 3): تسليم بقي منه
+      // مبلغ على طلب بلا اسم يُطلب في شاشة التسليم نفسها — لا جواب
+      // بلا عملية (ق5): الواجهة تفتح خطوة الاسم ثم تمرر customer.
+      if (
+        action.value === 'delivered' &&
+        !order.customer?.trim() &&
+        !action.customer?.trim() &&
+        orderPaid(order, state.movements) < (order.price ?? 0)
+      ) {
+        return state;
+      }
       // وإلغاء طلب عليه دفعة يحتاج قرار الرد (P-73) — لا يُكتب جواب
       // 'cancelled' قبل أن تتم العملية (ق5): الواجهة ترسل إلى صفحة
       // الطلب والمالك يكمل الإلغاء هناك.
@@ -743,6 +754,16 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // والتاريخ؛ ملغى: العميل والملاحظة) — القرار عند النموذج.
       const o = state.orders.find((x) => x.id === action.id);
       if (!o) return state;
+      // قرار المالك (الدين لازم له اسم — الجولة 3): اسم زبون عليه
+      // دين مفتوح لا يُمسح — ويُقبل تغييره بغيره.
+      if (
+        'customer' in action.patch &&
+        !String(action.patch.customer ?? '').trim() &&
+        o.customer?.trim() &&
+        state.debts.some((d) => d.linkedOrderId === o.id && d.kind === 'saleRemainder' && !d.settled)
+      ) {
+        return state;
+      }
       return {
         ...state,
         orders: state.orders.map((x) =>
@@ -972,6 +993,19 @@ export function reducer(state: SimState, action: SimAction): SimState {
         .find((m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver' && m.type === 'in');
       if (!deliverMove) return state;
       const paid = orderPaid(order, state.movements);
+      // قرار المالك (الدين لازم له اسم — الجولة 3): تصحيح السعر
+      // إلى أعلى على بيع بلا اسم وبقي مبلغ يُطلب في شاشة التصحيح
+      // نفسها — يُرفض هنا بلا اسم، ويُعتمد الاسم مع الفعل.
+      if (
+        action.price > order.price &&
+        paid < action.price &&
+        !order.customer?.trim() &&
+        !action.customer?.trim()
+      ) {
+        return state;
+      }
+      const fixedCustomer =
+        order.customer?.trim() || (action.customer?.trim() ? action.customer.trim() : null);
       const reverse = {
         ...deliverMove,
         id: nextMovementId(state.movements),
@@ -1006,7 +1040,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
         movements: [...state.movements, reverse, correct],
         debts,
         orders: state.orders.map((o) =>
-          o.id === order.id ? { ...o, price: action.price, status: newStatus } : o,
+          o.id === order.id
+            ? { ...o, price: action.price, status: newStatus, customer: fixedCustomer ?? o.customer }
+            : o,
         ),
       };
     }
@@ -1017,16 +1053,26 @@ export function reducer(state: SimState, action: SimAction): SimState {
       const order = state.orders.find((o) => o.id === action.id);
       if (!order || order.status !== 'scheduled' || order.price === null) return state;
       const paid = orderPaid(order, state.movements);
+      // قرار المالك (الدين لازم له اسم — الجولة 3): تسليم بقي منه
+      // مبلغ وطلب بلا اسم يُرفض هنا لا في الشاشة وحدها — الاسم
+      // يُطلب في شاشة التسليم نفسها ثم يمرر مع الفعل.
+      if (!order.customer?.trim() && !action.customer?.trim() && paid < order.price) {
+        return state;
+      }
+      // الاسم المُدخل في شاشة التسليم يُعتمد على الطلب (ويمكن
+      // تغيير اسم زبون عليه دين مفتوح — لا يُمسح فقط).
+      const deliveredCustomer =
+        order.customer?.trim() || (action.customer?.trim() ? action.customer.trim() : null);
       const status: OrderStatus = paid >= order.price ? 'completed' : 'deliveredUnpaid';
       // القرار 80ب — Q5: التسليم قيد: إيراد P بتاريخ اليوم (حركة
       // deliver)، واستهلاك الدفعات المقدمة، وخط «متبقٍ على طلب»
       // للفارق (concept §13.4). لا رقم مالي بلا حركة تفسره.
       // القرار 83: الديون بسببها (عنوان الطلب) حين لا اسم —
       // «تفصيل فستان، باقٍ 20.000».
-      const debtParty = order.customer?.trim() ? order.customer : order.content;
+      const debtParty = deliveredCustomer ? deliveredCustomer : order.content;
       const fx = deliverEffect({
         orderId: order.id,
-        customer: order.customer?.trim() || null,
+        customer: deliveredCustomer,
         price: order.price,
         prepaid: paid,
         date: SIM_TODAY,
@@ -1044,7 +1090,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
       }
       return {
         ...next,
-        orders: next.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
+        orders: next.orders.map((o) =>
+          o.id === action.id ? { ...o, status, customer: deliveredCustomer ?? o.customer } : o,
+        ),
       };
     }
     // ── القرار 80ب — القيود الثلاثة (Q15/Q16/Q17) ────────────
