@@ -13,7 +13,8 @@
  * - **«تراجع»** فعل منفصل عن «إلغاء العملية»: يعكس الحفظ كاملاً
  *   (savedNotice/undo بصورة ما قبله المسجلة في الحالة) ولا يطلب
  *   اسماً. تظهر فقط حين يمرّر الحفظ undo.
- * - **«عرض»** تفتح وجهة (شاشة) وتُخفي القطعة.
+ * - **«عرض»** تفتح وجهة (شاشة أو ورقة — صفحة الطلب المحفوظ للتو
+ *   الجولة 4 البند 4) وتُخفي القطعة.
  * - **الشكل من عائلة التوست نفسها** (toast-bg وon-dark وradius-md
  *   وحشو التوست) — بلا نموذج مرجعي للمالك؛ أقرب لغة موجودة، ومقعد
  *   الفعل يملك on-dark كما يمتلكه مقعد التوست (Toast.css).
@@ -117,10 +118,20 @@ export function SavedNotice() {
             variant="text"
             size="sm"
             onPress={() => {
-              /* «عرض» بوجهة: تفتح الشاشة وتُخفي القطعة — فعل واحد. */
-              const dest = notice.view!.screen;
+              /* «عرض» بوجهة: تفتحها وتُخفي القطعة — فعل واحد. الوجهة
+               * شاشة تُنتقل إليها، أو ورقة تُفتح فوق الشاشة (صفحة
+               * الطلب المحفوظ للتو — الجولة 4 البند 4). */
+              const dest = notice.view!;
               dispatch({ type: 'savedNotice/dismiss' });
-              dispatch({ type: 'ui/navigate', screen: dest, kind: 'forward' });
+              if ('sheet' in dest) {
+                /* الورقة مفتوحة أصلاً (تعديل فوق صفحة الطلب نفسها)؟ لا
+                 * دفع نسخة فوقها — القطعة وحدها تُخفى. */
+                if (state.ui.sheet !== dest.sheet) {
+                  dispatch({ type: 'ui/openSheet', id: dest.sheet });
+                }
+              } else {
+                dispatch({ type: 'ui/navigate', screen: dest.screen, kind: 'forward' });
+              }
             }}
           >
             عرض

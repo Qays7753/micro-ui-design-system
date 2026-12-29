@@ -231,9 +231,15 @@ export interface SavedNoticeState {
   label: string;
   /** «تراجع» — يظهر فقط حين يمكن عكس الحفظ. */
   undo?: SavedNoticeUndo;
-  /** «عرض» — وجهة تفتح بلمسة الزر. */
-  view?: { screen: Screen };
+  /** «عرض» — وجهة تفتح بلمسة الزر: شاشة تُنتقل إليها، أو ورقة
+   *  (مثل صفحة الطلب المحفوظ للتو — الجولة 4 البند 4). */
+  view?: SavedNoticeView;
 }
+
+/** وجهة «عرض» في قطعة «تم الحفظ»: شاشة أو ورقة — واحدة لا غير. */
+export type SavedNoticeView =
+  | { screen: Screen }
+  | { sheet: string };
 
 /** The transient UI slice — never persisted (the app opens at the role screen every time). */
 export interface UiState {
@@ -763,7 +769,7 @@ export type SimAction =
   /* ── قطعة «تم الحفظ» المشتركة فوق Toast (أمر المالك 29/12/2026):
    *  إظهارها من أي حفظ نموذج، والجديد يحل محل القديم، و«تراجع»
    *  يعكس الحفظ كاملاً بصورة ما قبله المسجلة في القطعة. ── */
-  | { type: 'savedNotice/show'; label: string; undo?: SavedNoticeUndo; view?: { screen: Screen } }
+  | { type: 'savedNotice/show'; label: string; undo?: SavedNoticeUndo; view?: SavedNoticeView }
   | { type: 'savedNotice/dismiss' }
   | { type: 'savedNotice/undo' }
   /* ── الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): الدمج تحويل

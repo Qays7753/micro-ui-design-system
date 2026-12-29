@@ -335,6 +335,17 @@ function linesTitle(lines: readonly SaleLine[]): string {
       setNameMissing(true);
       return;
     }
+    /* الجولة 4 البند 4: بعد الحفظ قطعة «تم الحفظ» فوق Toast 5 ثوانٍ.
+     * «عرض» فيها تفتح صفحة الطلب المحفوظ نفسه (SavedNotice — ورقة
+     * object:‎<رقم الطلب>)؛ وفي التعديل لا «عرض»: صفحة الطلب نفسها
+     * تحت النموذج المفتوح أصلاً (يُفتح التعديل منها وحده). */
+    const notifySaved = (id: string | null) => {
+      dispatch({
+        type: 'savedNotice/show',
+        label: 'تم الحفظ',
+        ...(id ? { view: { sheet: `object:${id}` } } : {}),
+      });
+    };
     const orderId = editOrderId ?? null;
     // رقم الطلب الجديد بنمط الـreducer (تN فوق أعلى رقم للمشروع)
     // — الـreducer يعيّن الرقم نفسه؛ نوقّع رقم الطلب في الخطوة
@@ -366,6 +377,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
         patch.lines = lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) }));
       }
       dispatch({ type: 'order/edit', id: orderId, patch });
+      notifySaved(null);
       onDone();
       return;
     }
@@ -388,11 +400,15 @@ function linesTitle(lines: readonly SaleLine[]): string {
     // لا يُحفظ شيء: حفظ + تحصيل + تسليم في dispatch واحد، ولا
     // فعلان متتاليان من الشاشة.
     if (deliverNow && !editOrderId) {
+      // رقم الطلب الذي سيعيّنه الـreducer في saveDelivered نفسه —
+      // «عرض» في قطعة الحفظ تفتح صفحة هذا الطلب.
+      const newId = nextOrderId(state.orders, state.project);
       dispatch({
         type: 'order/saveDelivered',
         input: orderInput,
         ...(collected > 0 ? { collect: { fund, amount: collected } } : {}),
       });
+      notifySaved(newId);
       onDone();
       return;
     }
@@ -420,6 +436,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
     if (deliverNow) {
       dispatch({ type: 'order/deliver', id });
     }
+    notifySaved(id);
     onDone();
   };
 

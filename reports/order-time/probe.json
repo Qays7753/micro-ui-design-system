@@ -56,9 +56,44 @@
       "detail": "عرض المحتوى 360px"
     },
     {
+      "check": "saved-notice-shown",
+      "ok": true,
+      "detail": "تم الحفظعرض · 328×72"
+    },
+    {
+      "check": "saved-notice-has-view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "saved-notice-fits",
+      "ok": true,
+      "detail": "عرض القطعة 328px"
+    },
+    {
+      "check": "view-opens-order-page",
+      "ok": true,
+      "detail": "صفحة الطلب رقم 1237"
+    },
+    {
+      "check": "view-opens-same-content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "view-hides-notice",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "check": "list-row-saved",
       "ok": true,
       "detail": "['1 قطعة تقصير عباءةطلب 12374:30\\xa0م · 45 دقيقة']"
+    },
+    {
+      "check": "list-row-same-order",
+      "ok": true,
+      "detail": "الصفحة 1237 في الصف"
     },
     {
       "check": "list-row-has-time",
