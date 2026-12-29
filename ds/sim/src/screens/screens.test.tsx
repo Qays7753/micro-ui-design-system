@@ -312,7 +312,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       await new Promise((r) => setTimeout(r, 400));
     });
     expect(document.querySelector('.mds-sheet')).toBeTruthy();
-    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
+    expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحويل');
     expect(screen.getAllByText('من').length).toBeGreaterThan(0);
     expect(screen.getAllByText('إلى').length).toBeGreaterThan(0);
     // أغلق الورقة (زر الإغلاق في رأسها) ثم «الكل» (the movements

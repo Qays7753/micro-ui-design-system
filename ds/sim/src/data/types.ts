@@ -68,6 +68,8 @@ export type ExpenseCategory =
   | 'utilities' // كهرباء ومياه
   | 'gas' // غاز
   | 'rent' // إيجار
+  | 'salaries' // رواتب وأجور (أمر المالك 29/12/2026 البند 8)
+  | 'subscriptions' // اشتراكات (البند 8)
   | 'transport' // تنقّل
   | 'ads' // إعلانات
   | 'tools' // أدوات

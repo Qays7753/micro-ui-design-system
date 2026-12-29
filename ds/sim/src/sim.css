@@ -3150,24 +3150,9 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-.sim-edit-line {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--mds-space-12);
-  min-block-size: var(--mds-size-row-min);
-  padding: var(--mds-space-4) var(--mds-space-16);
-}
-
-.sim-edit-line small {
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-}
-
-.sim-edit-line b {
-  font-weight: 500;
-}
+/* أمر المالك 29/12/2026 (البند 7): قاعدة .sim-edit-line ميتة (لا
+   تستعملها شاشة — DetailLine ترسم .sim-edit-ln أدناه) وكانت تحمل
+   اسماً غير معرّف (--mds-size-row-min) فحُذفت كلها. */
 
 /* V08 (.tl في النموذج): سكة النقاط — نقطة 12 ببداية كل نسخة (نقطة
    «الآن» بلون الإرساء)، والوقت بولد 18 فوق سطح الأسطر. */
@@ -3225,7 +3210,10 @@ button.sim-later--tap {
 }
 
 .sim-edit-seg__btn {
-  min-block-size: var(--mds-size-control-sm-touch, 44px);
+  /* أمر المالك 29/12/2026 (البند 7): الاسم كان غير معرّف بقيمة
+     بديلة (44) — صار رمز المكتبة نفسه لارتفاع الجزء (segmented)48
+     كما SegmentedControl في بقية الشاشة. */
+  min-block-size: var(--mds-size-segmented);
   border-radius: 9px; /* .sg button في النموذج */
   font: inherit;
   font-weight: 500;

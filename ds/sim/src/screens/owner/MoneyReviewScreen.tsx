@@ -42,7 +42,7 @@
  *   «لك» أو «عليك»، ودين بلا اسم سببه هو العنوان (لا «بدون اسم»).
  */
 import { useState } from 'react';
-import { ActionBar, Button, FundPicker, Money, ObjectRow, ReviewCard, Sheet, StatusBadge, TextField, Toast } from '@micro/ds';
+import { ActionBar, Button, ConfirmSheet, FundPicker, Money, ObjectRow, ReviewCard, Sheet, StatusBadge, TextField, Toast } from '@micro/ds';
 import { ContextBarShell } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../data';
@@ -119,7 +119,10 @@ function SettleFundSheet({
   const state = useSim();
   const funds = state.project === 'reef' ? FUNDS.filter((f) => f.id === 'cash') : FUNDS;
   return (
-    <Sheet label="حُصِّل أو سُدِّد" variant="form" onDismiss={onDismiss}>
+    /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): يختار الصندوق
+       ويؤكد — لوح اختيار قصير variant="choice" (المبلغ مقفول بكامل
+       المتبقي فلا كتابة هنا). */
+    <Sheet label="حُصِّل أو سُدِّد" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <ObjectRow
           leading={false}
@@ -247,6 +250,8 @@ export function MoneyReviewScreen() {
    * وبقي مبلغ يُطلب في شاشة التسليم نفسها — خطوة الاسم هنا قبل
    * الجواب، وكل ما كُتب يبقى ولا يُسجَّل أي جزء بلا اسم. */
   const [deliverName, setDeliverName] = useState<{ orderId: string; value: string; name: string } | null>(null);
+  /* 12-sheet-or-page (البند 10): ✕ فوق اسم غير مكتوب يسأل أولاً. */
+  const [deliverNameAsk, setDeliverNameAsk] = useState(false);
 
   /* أمر 24/12 (ج1 البند 3): «دفعت» الفردي يفتح النموذج القائم معبّأً
    *  فوق المراجعة نفسها (لا مغادرة) — الفعل الواحد نفسه من نموذج
@@ -354,11 +359,13 @@ export function MoneyReviewScreen() {
 
   /* خطوة الاسم في التسليم: «أدخل الاسم» عند الحقل، وكل ما كُتب
    * يبقى، ولا يُسجَّل أي جزء بلا اسم. */
+  /* 12-sheet-or-page (البند 10): من يكتب — شاشة كتابة كاملة size="full"
+   *  و✕ فوق كتابة غير محفوظة يسأل أولاً (W07). */
   const deliverNameSheet = deliverName ? (
     <Sheet
       label="تم التسليم"
-      variant="form"
-      onDismiss={() => setDeliverName(null)}
+      size="full"
+      onDismiss={() => (deliverName.name.trim() !== '' ? setDeliverNameAsk(true) : setDeliverName(null))}
     >
       <p className="sim-form-help">بقي على الطلب مبلغ — الاسم مطلوب للدين.</p>
       <TextField
@@ -392,6 +399,17 @@ export function MoneyReviewScreen() {
           setDeliverName(null);
         }}
       />
+      {deliverNameAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={() => setDeliverName(null)}
+          onDismiss={() => setDeliverNameAsk(false)}
+        />
+      ) : null}
     </Sheet>
   ) : null;
 

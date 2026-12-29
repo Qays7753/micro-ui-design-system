@@ -7,14 +7,14 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '../../App';
-import { SimProvider, useSimDispatch } from '../../state/store';
+import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { initialState } from '../../state/initial';
 import { reducer } from '../../state/reducer';
 import type { SimState } from '../../state/types';
 import { DATA_VERSION } from '../../state/storage';
 import { FUNDS, fundBalance } from '../../data';
 import { MONEY_NEXT_READY } from '../../state/featureFlags';
-import { EditMovementSheet, editEffectRows, editBlockerOf, isEditableMovement } from './EditMovementSheets';
+import { CancelMovementSheet, EditMovementSheet, editEffectRows, editBlockerOf, isEditableMovement } from './EditMovementSheets';
 import { MovementsScreen } from './MovementsScreen';
 import type { Movement } from '../../data/types';
 
@@ -280,5 +280,86 @@ describe('لا مدخل على main (المفتاح مطفأ)', () => {
     // الصفوف القديمة كما هي: التاريخ والوقت صفين
     expect(screen.getByText('التاريخ')).toBeTruthy();
     expect(screen.getByText('الوقت')).toBeTruthy();
+  });
+});
+
+describe('البند 4 (أمر المالك 29/12/2026) — الدَّين لازم له اسم', () => {
+  /** بذرة فيها د1 (متبقٍ على طلب، عليه قبض ح13) بلا اسم — كدين قديم. */
+  function seedNameless() {
+    const base = initialState();
+    seed({ debts: base.debts.map((d) => (d.id === 'د1' ? { ...d, party: '' } : d)) });
+  }
+
+  it('إلغاء قبض على بيع بلا اسم: «أدخل الاسم» عند الحقل، وبلا اسم لا يتغير شيء، وبالاسم يُلغى ويُسمّى الخط', async () => {
+    seedNameless();
+    let probe: SimState | null = null;
+    function StateProbe() {
+      probe = useSim();
+      return null;
+    }
+    render(
+      <SimProvider>
+        <StateProbe />
+        <CancelMovementSheet id="ح13" onDismiss={() => {}} />
+      </SimProvider>,
+    );
+    /* حقل الاسم ظاهر مع سببه — قبل أي محاولة. */
+    expect(screen.getByText(/يعود ديناً على بيع بلا اسم/)).toBeTruthy();
+    const nameInput = screen.getByLabelText('الاسم') as HTMLInputElement;
+    /* الإلغاء بلا اسم: «أدخل الاسم» عند الحقل ولا يُلغى شيء. */
+    await press(screen.getByRole('button', { name: 'ألغِ الحركة' }));
+    expect(screen.getByText('أدخل الاسم')).toBeTruthy();
+    expect(probe!.movements.find((m) => m.id === 'ح13')!.cancelled).not.toBe(true);
+    expect(probe!.debts.find((d) => d.id === 'د1')!.party).toBe('');
+    /* بالاسم: الإلغاء يسري والخط يحمل الاسم. */
+    fireEvent.change(nameInput, { target: { value: 'سلمى الحوراني' } });
+    await press(screen.getByRole('button', { name: 'ألغِ الحركة' }));
+    expect(probe!.movements.find((m) => m.id === 'ح13')!.cancelled).toBe(true);
+    expect(probe!.debts.find((d) => d.id === 'د1')!.party).toBe('سلمى الحوراني');
+  });
+
+  it('تعديل القبض إلى أقل على بيع بلا اسم: حقل الاسم مع المبلغ الأقل وحده، وبالاسم يُعدَّل ويُسمّى', async () => {
+    seedNameless();
+    let probe: SimState | null = null;
+    function StateProbe() {
+      probe = useSim();
+      return null;
+    }
+    render(
+      <SimProvider>
+        <StateProbe />
+        <EditMovementSheet id="ح13" onDismiss={() => {}} />
+      </SimProvider>,
+    );
+    const sheet = screen.getByRole('dialog', { name: 'عدّل التحصيل' });
+    const input = sheet.querySelector('input[aria-label="المبلغ"]') as HTMLInputElement;
+    /* المبلغ كما هو: لا حقل اسم (الزيادة وحدها لا تسأل). */
+    expect(screen.queryByLabelText('الاسم')).toBeNull();
+    fireEvent.change(input, { target: { value: '200.000' } });
+    expect(screen.queryByLabelText('الاسم')).toBeNull();
+    /* إلى أقل: الحقل يظهر، والحفظ بلا اسم «أدخل الاسم» ولا يُعدَّل شيء. */
+    fireEvent.change(input, { target: { value: '100.000' } });
+    const nameInput = screen.getByLabelText('الاسم') as HTMLInputElement;
+    await press(screen.getByRole('button', { name: 'احفظ التعديل' }));
+    expect(screen.getByText('أدخل الاسم')).toBeTruthy();
+    expect(probe!.movements.find((m) => m.id === 'ح13')!.amount).toBe(150_000);
+    /* بالاسم: التعديل يسري والخط يحمل الاسم. */
+    fireEvent.change(nameInput, { target: { value: 'زبون التوزيعات' } });
+    await press(screen.getByRole('button', { name: 'احفظ التعديل' }));
+    expect(probe!.movements.find((m) => m.id === 'ح13')!.amount).toBe(100_000);
+    expect(probe!.debts.find((d) => d.id === 'د1')!.party).toBe('زبون التوزيعات');
+  });
+
+  it('إلغاء قبض على خط مسمّى: لا حقل اسم إطلاقاً (كما كان)', async () => {
+    seed({});
+    render(
+      <SimProvider>
+        <CancelMovementSheet id="ح13" onDismiss={() => {}} />
+      </SimProvider>,
+    );
+    expect(screen.queryByLabelText('الاسم')).toBeNull();
+    expect(screen.queryByText('أدخل الاسم')).toBeNull();
+    await press(screen.getByRole('button', { name: 'ألغِ الحركة' }));
+    expect(screen.queryByText('أدخل الاسم')).toBeNull();
   });
 });

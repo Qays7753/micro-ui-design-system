@@ -753,8 +753,8 @@ export type SimAction =
    *  MONEY_NEXT_READY): التعديل تحديث مباشر بسجل نسخه، والإلغاء
    *  يسقطها من كل رصيد (saved: false) وتبقى ظاهرة، و«تراجع» يعيد
    *  كل شيء. ── */
-  | { type: 'movement/edit'; id: string; values: { amount?: number; fund?: FundId; note?: string } }
-  | { type: 'movement/cancel'; id: string }
+  | { type: 'movement/edit'; id: string; values: { amount?: number; fund?: FundId; note?: string }; customerName?: string }
+  | { type: 'movement/cancel'; id: string; customerName?: string }
   | { type: 'movement/undoCancel'; id: string }
   | { type: 'movement/cancelToastDismiss' }
   /* ── قطعة «تم الحفظ» المشتركة فوق Toast (أمر المالك 29/12/2026):
@@ -804,6 +804,17 @@ export type SimAction =
     }
   | { type: 'debt/writeoff'; debtId: string; amount: number } // Q17 «لن يُحصَّل».
   | { type: 'debt/pay'; debtId: string; amount: number; fund: FundId }
+  /* أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): إضافة اسم
+   *  لدين قديم بلا اسم من صفحة الدين (بلا اسم لا يتغير شيء). */
+  | { type: 'debt/rename'; debtId: string; party: string }
+  /* أمر المالك 29/12/2026 (البند 9 — دين سابق مفتوح): دين نشأ قبل
+   *  استعمال مايكرو ولم يُدفع — الاسم إجباري، لا يحرّك صندوقاً ولا
+   *  يؤثر على ربح الفترة. direction: collect = «دين قديم لك» وpay =
+   *  «دين قديم عليك». */
+  | { type: 'form/priorDebt'; input: { direction: 'collect' | 'pay'; party: string; amount: number; since: string } }
+  /* البند 9: تصحيح دين سابق من صفحة الدين — يُرفض إن سُجّل عليه تحصيل
+   *  أو سداد (العمليات المانعة تُعرض). */
+  | { type: 'debt/fixPrior'; debtId: string; patch: { party?: string; amount?: number; since?: string } }
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }
   | { type: 'quote/accept'; deliveryId: string }

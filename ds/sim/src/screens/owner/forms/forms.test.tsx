@@ -75,7 +75,11 @@ async function openByNewOperation(label: string) {
 /** عنوان الورقة العليا — فلاش-أودِت 1: الورقات تتكدس في DOM
  *  (التحتية تبقى مرکبة تحت العليا) فالعنوان المطلوب آخرها. */
 function topSheetTitle(): string | null {
-  return [...document.querySelectorAll('.mds-sheet-title')].pop()?.textContent ?? null;
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): نماذج الكتابة
+   *  صارت شاشات كاملة (size="full") فعنوانها .mds-sheet-title-full —
+   *  والورقات العادية والألواح القصيرة بعنوانها .mds-sheet-title كما
+   *  كانت. */
+  return [...document.querySelectorAll('.mds-sheet-title, .mds-sheet-title-full')].pop()?.textContent ?? null;
 }
 
 /** جلسة نظيفة لكل اختبار: الحالة المحفوظة على الجهاز (وزرع بيانات
@@ -87,14 +91,14 @@ beforeEach(() => {
 describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من الأزرار السريعة', () => {
   it('«تحصيل أو سداد» يفتح نموذج P-63 باسمه الكامل لا ورقة الحركة', async () => {
     await openByQuickAction('تحصيل'); // البلاطة: تحصيل (السطر الواحد R4-14)
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحصيل أو سداد'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحصيل أو سداد'));
     expect(screen.getByText('الاسم')).toBeTruthy();
     expect(screen.getByText('دين قديم لك')).toBeTruthy();
   });
 
   it('«مصروف أو شراء» يفتح نموذج P-64 بتصنيفه وتوصيله وخيارات دفعه', async () => {
     await openByQuickAction('مصروف'); // البلاطة: مصروف
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('مصروف أو شراء'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('مصروف أو شراء'));
     expect(screen.getByText('التصنيف')).toBeTruthy();
     expect(screen.getByText('تكلفة التوصيل')).toBeTruthy();
     expect(screen.getByText('مدفوع بالكامل')).toBeTruthy();
@@ -162,7 +166,7 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('راجع فلوسك'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('راجع فلوسك'));
     // «المسجَّل» سطر لكل صندوق فعّال (صندوقان — قرار المالك: لا محفظة).
     expect(screen.getAllByText('المسجَّل').length).toBe(2);
     expect(screen.getAllByText('مطابق').length).toBe(2); // راديو لكل صندوق معروف
@@ -194,7 +198,7 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
 
   it('البند 1: «تحصيل أو سداد» يفتح و«الحساب» مختار — آخر صندوق استُخدم (ح20 من الحساب)', async () => {
     await openByQuickAction('تحصيل');
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحصيل أو سداد'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحصيل أو سداد'));
     expect(pressedFundIn('الصندوق')).toBe('الحساب');
   });
 
@@ -206,7 +210,7 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
 
   it('جدول حقول P-63: اسم له خطوط مفتوحة ← المبلغ يُعبّى بكامل المتبقي (سلمى الحوراني 187.500 د)', async () => {
     await openByQuickAction('تحصيل');
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحصيل أو سداد'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحصيل أو سداد'));
     const input = document.querySelector<HTMLInputElement>('.mds-name-field input');
     expect(input).not.toBeNull();
     fireEvent.change(input!, { target: { value: 'سلمى الحوراني' } });
@@ -228,7 +232,7 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
 
   it('البند 2: «مصروف أو شراء» زره «حفظ» داخل شريط إجراءات الورقة ومصدر الدفع «الحساب» افتراضيًا', async () => {
     await openByQuickAction('مصروف');
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('مصروف أو شراء'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('مصروف أو شراء'));
     const bar = document.querySelector('.mds-sheet .mds-action-bar');
     expect(bar).not.toBeNull();
     expect(bar?.querySelector('button')?.textContent).toBe('حفظ');
@@ -248,7 +252,7 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحويل'));
     // مختاران (من/إلى): كل صندوق رقاقة برصيده تحتها («تحت كل صندوق رصيده
     // الحالي») — لا سطر اتجاه مكرر ولا Well أرصدة منفصل بعد المبلغ.
     const pickers = document.querySelectorAll('.mds-fund-picker');

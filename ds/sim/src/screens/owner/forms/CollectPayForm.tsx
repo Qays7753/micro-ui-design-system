@@ -10,7 +10,7 @@
  * سابق») وفي السداد («سداد التزام سابق»: Q3 ثم Q7).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AmountField, Button, Checkbox, DateLine, InlineBanner, NameField, SaveState, SegmentedControl, Sheet, TextArea,  } from '@micro/ds';
+import { AmountField, Button, Checkbox, ConfirmSheet, DateLine, InlineBanner, NameField, SaveState, SegmentedControl, Sheet, TextArea,  } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
 import type { FundId } from '../../../data/types';
 /* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
@@ -130,11 +130,19 @@ export function CollectPayForm({
   const complete = party.trim() !== '' && amountFils > 0 && fund !== undefined && preview.ok;
   const logicError = preview.ok ? null : FORM_ERRORS[preview.error ?? 'E-AMOUNT'];
 
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕، والمبلغ أولاً ثم الاسم، و✕ فوق كتابة
+   *  غير محفوظة يسأل أولاً (W07). الحالتان فوق كل return مبكر (قاعدة
+   *  الـhooks). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [initial] = useState({ party, amount, prior, day, note, fund });
+
   // P-71 — سؤال التحصيل الناقص (مكوّن الوكيل الثاني ShortfallChoice):
   // بعد الحفظ على خط واحد وبقي فيه متبقٍ.
   if (shortfall !== null) {
     return (
-      <Sheet label="تحصيل أو سداد" variant="form" onDismiss={onDismiss}>
+      <Sheet label="تحصيل أو سداد" variant="choice" onDismiss={onDismiss}>
         <FormBody>
           <ShortfallChoice
             remaining={shortfall.remaining}
@@ -153,7 +161,7 @@ export function CollectPayForm({
   // P-72 — الزيادة المحصَّلة على طلب: «تم احتساب الزيادة {amount} لصالحك».
   if (overpay !== null) {
     return (
-      <Sheet label="تحصيل أو سداد" variant="form" onDismiss={onDismiss}>
+      <Sheet label="تحصيل أو سداد" variant="choice" onDismiss={onDismiss}>
         <FormBody>
           <InlineBanner tone="info" label={`تم احتساب الزيادة ${moneyText(overpay)} لصالحك`} />
           <Button variant="primary" onPress={onDismiss}>
@@ -164,8 +172,14 @@ export function CollectPayForm({
     );
   }
 
+  /* 12-sheet-or-page (البند 10): ✕ فوق كتابة غير محفوظة يسأل أولاً. */
+  const dirty =
+    party !== initial.party || amount !== initial.amount || prior !== initial.prior ||
+    day !== initial.day || note !== initial.note || fund !== initial.fund;
+  const askClose = () => (!saved && dirty ? setExitAsk(true) : onDismiss());
+
   return (
-    <Sheet label="تحصيل أو سداد" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
+    <Sheet label="تحصيل أو سداد" size="full" onDismiss={askClose} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
       <FormBody>
         {/* مفتاح الاتجاه — مخفي إذا النموذج مقفول (وضع المطابقة G-21). */}
         {!lockedDirection ? (
@@ -179,6 +193,14 @@ export function CollectPayForm({
             onChange={(v) => setDirection(v as 'collect' | 'pay')}
           />
         ) : null}
+        {/* البند 10: المبلغ أولاً ثم الاسم. */}
+        <AmountField
+          label="المبلغ"
+          value={amount}
+          onChange={onAmountChange}
+          caption={partyRemaining > 0 && !prior ? `المتبقي ${dinarText(moneyText(partyRemaining))}` : undefined}
+          state={amountFils <= 0 && amount.trim() !== '' ? 'error' : 'idle'}
+        />
         <NameField
           label="الاسم"
           value={party}
@@ -192,13 +214,6 @@ export function CollectPayForm({
           caption="لا يؤثر على ربح الفترة"
           selected={prior}
           onChange={setPrior}
-        />
-        <AmountField
-          label="المبلغ"
-          value={amount}
-          onChange={onAmountChange}
-          caption={partyRemaining > 0 && !prior ? `المتبقي ${dinarText(moneyText(partyRemaining))}` : undefined}
-          state={amountFils <= 0 && amount.trim() !== '' ? 'error' : 'idle'}
         />
         {/* C-02 الصندوق — مقفول على صندوق الفرق ومخفي بالمطابقة. */}
         {!recon ? <FundChoice value={fund} onChange={setFund} /> : null}
@@ -224,6 +239,7 @@ export function CollectPayForm({
             /* conf93 ج1 — فعل واحد: occurrence مع الفعل نفسه،
              *  والمبلغ والصندوق والاسم والتاريخ من النموذج كما
              *  حفظه المستخدم. لا فعل ثانٍ من الواجهة. */
+            setSaved(true);
             dispatch({
               type: 'form/collectPay',
               input: { ...input, fund },
@@ -253,6 +269,17 @@ export function CollectPayForm({
           }}
         />
       </FormBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }

@@ -5,7 +5,7 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { SIM_TODAY, orderPaid, fundBalance, computedDebts } from '../data';
+import { SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers } from '../data';
 import type { Delivery, Debt, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
@@ -312,6 +312,28 @@ function nextListingId(listings: readonly Listing[]): string {
     return Number.isFinite(n) && n > m ? n : m;
   }, 0);
   return `ع${max + 1}`;
+}
+
+/** أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): حرز المنع في
+ *  الreducer — إلغاء القبض/الشطب/المرتجع أو تعديلها إلى أقل يعيد
+ *  المبلغ ديناً على خطوط بلا اسم. يعيد الحالة وقد أُعيدت تسمية تلك
+ *  الخطوط باسم الفعل قبل التنفيذ، أو null إن رُفض (بلا اسم لا يتغير
+ *  شيء — ولا فرق بين سؤال الواجهة وهذا الحساب: كلاهما
+ *  namelessReopenedBy). */
+function applyDebtNameRequirement(
+  state: SimState,
+  customerName: string | undefined,
+  movementId: string,
+  newAmount?: number,
+): SimState | null {
+  const nameless = namelessReopenedBy(state.debts, state.movements, movementId, newAmount);
+  if (nameless.length === 0) return state;
+  const name = customerName?.trim();
+  if (!name) return null;
+  return {
+    ...state,
+    debts: state.debts.map((d) => (nameless.some((n) => n.id === d.id) ? { ...d, party: name } : d)),
+  };
 }
 
 function baseReducer(state: SimState, action: SimAction): SimState {
@@ -667,6 +689,18 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       if (v.fund !== undefined && v.fund !== m.fund) before.fund = m.fund;
       if (v.note !== undefined && v.note !== m.note) before.note = m.note;
       if (Object.keys(before).length === 0) return state;
+      /* أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): تعديل
+       *  القبض إلى أقل يعيد الفرق ديناً على خطه — فإن كان الخط بلا
+       *  اسم يُطلب الاسم قبل التنفيذ (بلا اسم لا يتغير شيء). بلا
+       *  مبلغ جديد (ملاحظة أو صندوق وحده) لا يُسأل الاسم. */
+      const namedEdit = applyDebtNameRequirement(
+        state,
+        action.customerName,
+        action.id,
+        v.amount !== undefined ? v.amount : m.amount,
+      );
+      if (namedEdit === null) return state;
+      state = namedEdit;
       const now = new Date();
       const edit: MovementEdit = {
         date: SIM_TODAY,
@@ -680,20 +714,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
        *  واحد بلا خريطة تتبع مبلغها طبيعياً بلا إعادة. */
       let values: typeof v & { debtCredits?: Movement['debtCredits'] } = v;
       if (v.amount !== undefined && v.amount !== m.amount && m.debtCredits) {
-        let left = v.amount;
-        const credits: Record<string, number> = {};
-        for (const [lineId, oldTake] of Object.entries(m.debtCredits)) {
-          if (left <= 0) break;
-          const line = state.debts.find((d) => d.id === lineId);
-          if (!line) continue;
-          const capacity = Math.max(0, line.total - (line.paid - oldTake));
-          const take = Math.min(left, capacity);
-          if (take > 0) {
-            credits[lineId] = take;
-            left -= take;
-          }
-        }
-        values = { ...v, debtCredits: credits };
+        values = { ...v, debtCredits: redistributeDebtCredits(m, v.amount, state.debts) };
       }
       /* أمر المالك 29/12/2026 (البند 3): تعديل حركة تصحيح السعر هو سعر
        *  جديد — خط «متبقٍ على طلب» يعاد فتحه بالفرق الجديد (كما
@@ -752,6 +773,13 @@ function baseReducer(state: SimState, action: SimAction): SimState {
        *  مشطوبة بشارة «ملغاة» في مكانها. */
       const m = state.movements.find((x) => x.id === action.id);
       if (!m || !m.saved || m.cancelled) return state;
+      /* أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): إلغاء
+       *  القبض أو الشطب أو المرتجع يعيد مبلغه ديناً على خطه — فإن كان
+       *  الخط بلا اسم يُطلب الاسم قبل التنفيذ: بلا اسم لا يتغير شيء،
+       *  ومع الاسم يُعتمد على الخط قبل عكس الحركة. */
+      const namedCancel = applyDebtNameRequirement(state, action.customerName, action.id);
+      if (namedCancel === null) return state;
+      state = namedCancel;
       /* V06: وقت الإلغاء يُسجَّل في سجل الحركة (سطر «أُلغيت» بوقته) —
        *  edit بلا before (لا شيء تغيّر: سُحبت من الرصيد). */
       const now = new Date();
@@ -1511,6 +1539,68 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         };
       }
       return next;
+    }
+    case 'debt/rename': {
+      /* أمر المالك 29/12/2026 (البند 4): إضافة اسم لدين قديم بلا اسم
+       *  من صفحة الدين — الاسم وحده يتغير (بلا فرق فلس في رقم)،
+       *  والاسم الفارغ مرفوض. */
+      const name = action.party.trim();
+      if (!name) return state;
+      const debt = state.debts.find((d) => d.id === action.debtId);
+      if (!debt || debt.party === name) return state;
+      return { ...state, debts: state.debts.map((d) => (d.id === debt.id ? { ...d, party: name } : d)) };
+    }
+    case 'form/priorDebt': {
+      /* أمر المالك 29/12/2026 (البند 9 — دين سابق مفتوح): دين نشأ قبل
+       *  استعمال مايكرو ولم يُدفع — الاسم إجباري، وتاريخ النشوء اليوم
+       *  افتراضياً ولا مستقبل. لا يحرّك أي صندوق (بلا حركة أصلاً) ولا
+       *  يؤثر على ربح الفترة (الثابت I5 — نشوء دين ليس ربحاً ولا
+       *  مصروفاً): خط مفتوح وحده يدخل قائمته. */
+      const input = action.input;
+      const party = input.party.trim();
+      if (!(input.amount > 0) || !party || input.since > SIM_TODAY) return state;
+      const debt: Debt = {
+        id: nextDebtId(state.debts),
+        party,
+        kind: input.direction === 'collect' ? 'priorReceivable' : 'priorPayable',
+        since: input.since,
+        side: input.direction === 'collect' ? 'forYou' : 'againstYou',
+        total: input.amount,
+        paid: 0,
+        remaining: input.amount,
+        dueDate: null,
+        overdue: false,
+        settled: false,
+      };
+      const next: SimState = {
+        ...state,
+        debts: [...state.debts, debt],
+        ui: { ...state.ui, landPending: { ids: [debt.id], kind: 'frequent' } },
+      };
+      /* قطعة «تم الحفظ» (البند 1): التراجع يرفع الخط كأنه لم يكن. */
+      return withSavedNotice(state, next, 'تم الحفظ');
+    }
+    case 'debt/fixPrior': {
+      /* البند 9: تصحيح دين سابق من صفحة الدين — يُرفض إن سُجّل عليه
+       *  تحصيل أو سداد (عملياته المانعة تُعرض في صفحته)؛ والتصحيح
+       *  الناجح يعيد فتحه بأرقامه الجديدة (المدفوع صفر — بلا عمليات
+       *  عليه أصلاً) بلا أي حركة صندوق ولا أثر على الربح. */
+      const debt = state.debts.find((d) => d.id === action.debtId);
+      if (!debt || (debt.kind !== 'priorReceivable' && debt.kind !== 'priorPayable')) return state;
+      if (priorDebtBlockers(state.movements, debt.id).length > 0) return state;
+      const party = action.patch.party !== undefined ? action.patch.party.trim() : debt.party;
+      const total = action.patch.amount !== undefined ? action.patch.amount : debt.total;
+      const since = action.patch.since !== undefined ? action.patch.since : debt.since;
+      if (!party || !(total > 0) || since > SIM_TODAY) return state;
+      const paid = 0; // بلا عمليات مانعة فلا مدفوع
+      return {
+        ...state,
+        debts: state.debts.map((d) =>
+          d.id === debt.id
+            ? { ...d, party, since, total, paid, remaining: total, settled: false }
+            : d,
+        ),
+      };
     }
     case 'debt/writeoff': {
       // OP-WRITE-OFF (Q17): على أي خط «لك» مفتوح، a ≤ المتبقي.

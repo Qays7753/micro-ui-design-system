@@ -388,6 +388,25 @@ describe('الدَّين يُحسب — ترحيل البيانات المحفو
     saveState(s);
     const loaded = loadState()!;
     expect(loaded.debts.find((d) => d.id === 'د1')!.paid).toBe(160_000);
-    expect(DATA_VERSION).toBe(6);
+  });
+
+  it('v6→v7 (البند 8): تصنيف الموعد المحفوظ بالتسمية القديمة يُحوَّل ولا يضيع', () => {
+    const sched = (id: string, category: string) => ({
+      id, name: `موعد ${id}`, amount: 10_000, firstDueOn: '2026-12-01', repeat: 'none', category, stoppedOn: null, source: 'user',
+    });
+    window.localStorage.setItem(
+      'micro-sim:v6',
+      JSON.stringify({
+        version: 6,
+        state: { paymentSchedules: [sched('PS9', 'كهرباء وماء'), sched('PS10', 'رواتب'), sched('PS11', 'مشتريات'), sched('PS12', 'إيجار')] },
+      }),
+    );
+    const loaded = loadState()!;
+    const cat = (id: string) => loaded.paymentSchedules.find((p) => p.id === id)!.category;
+    expect(cat('PS9')).toBe('كهرباء ومياه');
+    expect(cat('PS10')).toBe('رواتب وأجور');
+    expect(cat('PS11')).toBe('مواد وتغليف'); // «مشتريات» تأخذ النوع الأقرب
+    expect(cat('PS12')).toBe('إيجار'); // الموجود كما هو
+    expect(DATA_VERSION).toBe(7);
   });
 });
