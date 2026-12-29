@@ -35,11 +35,13 @@ import {
   InstallFillIcon,
   NavMarketIcon,
   NotifyFillIcon,
+  PhoneIcon,
   PickerSteeringIcon,
   PlusIcon,
   ProjectsBadgeIcon,
   SafetyShieldIcon,
   SidePanel,
+  Skeleton,
   SlideName,
   Sheet,
   TrashIcon,
@@ -62,6 +64,9 @@ import { NameField } from '@micro/ds';
 import { LaterMark, simPhotoDataUrl } from '../parts';
 import optionProject from '../start/art/option-project.svg?raw';
 import googleLogo from './assets/google-logo.png';
+/* الجولة 4 (الأول): بيانات المشروع المفتوح — تنزيل نسخته و«ابدأ من
+   جديد» (البندان 2 و3) في ملف جديد. */
+import { DownloadDataRow, StartFreshSheet } from './ProjectDataSheets';
 /* رسمتا StartArt الأصليتان (tile-market وtile-delivery) كاملتان
    داخل المربع — النسختان في assets هنا كانتا ملوّثتين بقتصة HTML
    ألصقت بالملف فأظهرت أجزاء حروف داخل المربع (عيب المنسق 1-1). */
@@ -243,6 +248,9 @@ function K01Body({
    *  يغلق الطبقة بالرجوع قبل اللوحة، والعودة تعيد القائمة في موضعها. */
   const projectsOpen = initial === 'k03';
   const [photoOpen, setPhotoOpen] = useState(initial === 'k04');
+  /* البند 3 (أمر الجولة 4): ورقة «ابدأ من جديد» — تفتح من K08 وتحملها
+     K01Body فوق الطبقات (نمط ورقة الصورة). */
+  const [freshOpen, setFreshOpen] = useState(false);
   /* علامة «أدواتي» للواجهات التي ليست أدواتها (المورد والمراجع):
      الوجهة الصادقة لا بديل مبتدع — أدواتي شاشة المالك وحده
      (MICRO-TOOLS-1.0 §2.2). */
@@ -585,11 +593,18 @@ function K01Body({
               onBack={closePage}
               onSwitch={() => { closePage(); setConfirm('switch'); }}
               onSignout={() => { closePage(); setConfirm('signout'); }}
+              onSignoutAll={() => { closePage(); exitToRoles(); }}
               onDelete={() => { closePage(); setConfirm('delete'); }}
             />
           ) : null}
           {page === 'k07' ? <K07 onBack={closePage} /> : null}
-          {page === 'k08' ? <K08 onBack={closePage} onOpenPhoto={() => setPhotoOpen(true)} /> : null}
+          {page === 'k08' ? (
+            <K08
+              onBack={closePage}
+              onOpenPhoto={() => setPhotoOpen(true)}
+              onOpenFresh={() => setFreshOpen(true)}
+            />
+          ) : null}
           {page === 'k09' ? <K09 onBack={closePage} /> : null}
           {page === 'k10' ? <K10 onBack={closePage} /> : null}
           {/* الثالث: المساعدة ونزّل مايكرو كطبقتين داخل القائمة —
@@ -679,6 +694,10 @@ function K01Body({
 </div>
       </Sheet>
       ) : null}
+      {/* البند 3 (أمر الجولة 4): ورقة «ابدأ من جديد» — شاشة كتابة
+          size=full فوق القائمة كأشقائها (ورقة الصورة): فشل أي خطوة
+          فيها يوقف المسح ولا يمسح شيئاً. */}
+      {freshOpen ? <StartFreshSheet onDismiss={() => setFreshOpen(false)} /> : null}
       </div>
     </>
   );
@@ -786,11 +805,15 @@ function K06({
   onBack,
   onSwitch,
   onSignout,
+  onSignoutAll,
   onDelete,
 }: {
   onBack: () => void;
   onSwitch: () => void;
   onSignout: () => void;
+  /** البند 4 (أمر الجولة 4): خروج كل الأجهزة — يغلق الصفحة ويعيد إلى
+   *  شاشة الأدوار (تأكيده داخل قسم الأجهزة نفسه). */
+  onSignoutAll: () => void;
   onDelete: () => void;
 }) {
   return (
@@ -825,6 +848,11 @@ function K06({
           onPress={onSignout}
         />
       </SubCard>
+      {/* البند 4 (أمر الجولة 4): قسم الأجهزة — بيانات تجريبية: الاسم
+          وآخر استعمال، و«هذا الجهاز» على الحالي، و«أخرجه» لكل جهاز
+          آخر، و«سجّل الخروج من كل الأجهزة» بتأكيد variant=choice،
+          وحالاته تحميل وخطأ مع «حاول مرة ثانية» وجهاز واحد. */}
+      <DevicesSection onSignoutAll={onSignoutAll} />
       <SubCard>
         <SubRow
           title="احذف الحساب"
@@ -835,6 +863,135 @@ function K06({
       </SubCard>
       <p className="sim-ppage-note">يُحذف حسابك ومشاريعك نهائياً.</p>
     </SubPage>
+  );
+}
+
+/* ── البند 4 (أمر الجولة 4): قسم الأجهزة في «الدخول والأمان» ─────── */
+
+/** جهاز دخول — بيانات تجريبية (لا جلسات حقيقية في المحاكاة). */
+interface DeviceRow {
+  id: string;
+  name: string;
+  last: string;
+  current?: boolean;
+}
+const MOCK_DEVICES: DeviceRow[] = [
+  { id: 'this', name: 'هاتفك الحالي', last: 'الآن', current: true },
+  { id: 'maha', name: 'آيفون مها', last: 'أمس' },
+  { id: 'store', name: 'هاتف المتجر القديم', last: 'قبل أسبوعين' },
+];
+
+/** الأجهزة التي دخلت بحسابك — تحميل فوري ثم القائمة، وفشل الجلب
+ *  بمفتاح «بلا اتصال» مع «حاول مرة ثانية»، و«أخرجه» لكل جهاز غير
+ *  الحالي (بيانات تجريبية محلية)، و«سجّل الخروج من كل الأجهزة» بتأكيد
+ *  ConfirmSheet من المكتبة (variant=choice). */
+function DevicesSection({ onSignoutAll }: { onSignoutAll: () => void }) {
+  const state = useSim();
+  /* الفتح يبدأ هيكلاً (الحالة الابتدائية نفسها) والمحاولة تعيد الهيكل
+     من معالج الحدث — والمؤقت وحده يقرر النتيجة عند إطلاقه. */
+  const [phase, setPhase] = useState<'loading' | 'loaded' | 'failed'>('loading');
+  const [removed, setRemoved] = useState<string[]>([]);
+  const [askAll, setAskAll] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const offline = state.toggles.offline;
+  const slow = state.toggles.slow;
+  useEffect(() => {
+    const t = window.setTimeout(
+      () => setPhase(offline ? 'failed' : 'loaded'),
+      slow ? 2500 : 600,
+    );
+    return () => window.clearTimeout(t);
+  }, [attempt, offline, slow]);
+  const retry = () => {
+    setPhase('loading');
+    setAttempt((a) => a + 1);
+  };
+  const devices = MOCK_DEVICES.filter((d) => !removed.includes(d.id));
+  return (
+    <>
+      <PageSection title="الأجهزة" />
+      <div
+        className="sim-apanel-card sim-ppage-card sim-ppage-dev"
+        aria-busy={phase === 'loading'}
+      >
+        {phase === 'loading' ? (
+          /* التحميل هيكل لا صفر (الثابت 6) — Skeleton من المكتبة. */
+          MOCK_DEVICES.map((d) => (
+            <div
+              key={d.id}
+              className="sim-apanel-row sim-ppage-row sim-ppage-dev-skel"
+              aria-hidden="true"
+            >
+              <span className="sim-apanel-row-text">
+                <Skeleton variant="body" />
+                <Skeleton variant="caption" />
+              </span>
+            </div>
+          ))
+        ) : phase === 'failed' ? (
+          <div className="sim-apanel-row sim-ppage-row">
+            <span className="sim-apanel-row-icon sim-ppage-row-ic-wrap" aria-hidden="true">
+              <PhoneIcon size={24} className="sim-ppage-row-ic" />
+            </span>
+            <span className="sim-apanel-row-text">
+              <span className="sim-apanel-row-title">تعذّر جلب الأجهزة.</span>
+              <span className="sim-apanel-row-line">لا يوجد اتصال الآن.</span>
+            </span>
+            <button
+              type="button"
+              className="sim-ppage-textbtn sim-ppage-retry"
+              onClick={retry}
+            >
+              حاول مرة ثانية
+            </button>
+          </div>
+        ) : (
+          devices.map((d) => (
+            <div key={d.id} className="sim-apanel-row sim-ppage-row sim-ppage-dev-row">
+              <span className="sim-apanel-row-icon sim-ppage-row-ic-wrap" aria-hidden="true">
+                <PhoneIcon size={24} className="sim-ppage-row-ic" />
+              </span>
+              <span className="sim-apanel-row-text">
+                <span className="sim-apanel-row-title">{d.name}</span>
+                <span className="sim-apanel-row-line">آخر استعمال: {d.last}</span>
+              </span>
+              {d.current ? (
+                <span className="sim-apanel-row-end">
+                  <span className="sim-ppage-dev-current">هذا الجهاز</span>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  className="sim-ppage-textbtn sim-ppage-dev-remove"
+                  onClick={() => setRemoved((r) => [...r, d.id])}
+                >
+                  أخرجه
+                </button>
+              )}
+            </div>
+          ))
+        )}
+      </div>
+      <SubCard>
+        <SubRow
+          title="سجّل الخروج من كل الأجهزة"
+          className="sim-apanel-row-danger"
+          icon={<SignOutIcon size={24} />}
+          onPress={() => setAskAll(true)}
+        />
+      </SubCard>
+      {askAll ? (
+        <ConfirmSheet
+          label="سجّل الخروج من كل الأجهزة؟"
+          caption="حسابك يُخرج من كل جهاز — وهذا الجهاز معها، فتعود إلى شاشة الدخول."
+          value="سجّل الخروج"
+          dismissLabel="إبقاء"
+          destructive
+          onPress={onSignoutAll}
+          onDismiss={() => setAskAll(false)}
+        />
+      ) : null}
+    </>
   );
 }
 
@@ -1032,10 +1189,13 @@ function K10({ onBack }: { onBack: () => void }) {
 function K08({
   onBack,
   onOpenPhoto,
+  onOpenFresh,
 }: {
   onBack: () => void;
   /** ورقة «صورة المشروع» في الجسم (النموذج K04) — زر K08 يفتحها. */
   onOpenPhoto: () => void;
+  /** البند 3 (أمر الجولة 4): ورقة «ابدأ من جديد» — القسم الأحمر يفتحها. */
+  onOpenFresh: () => void;
 }) {
   const dispatch = useSimDispatch();
   const { project, photos, ui } = useSim();
@@ -1191,6 +1351,23 @@ function K08({
           </span>
         </div>
       </SubCard>
+      {/* البند 2 (أمر الجولة 4): تنزيل نسخة بيانات المشروع — آخر بنود
+          «إعدادات المشروع»، وتحتها «للاحتفاظ فقط. لا يمكن استعادتها
+          داخل مايكرو حالياً.» — ولا زر استيراد البتة. */}
+      <SubCard>
+        <DownloadDataRow />
+      </SubCard>
+      {/* البند 3: «ابدأ من جديد» قسماً منفصلاً بعده — بالأحمر، يفتح
+          ورقة المسح الكاملة (size=full). */}
+      <SubCard>
+        <SubRow
+          title="ابدأ من جديد"
+          className="sim-apanel-row-danger"
+          icon={<TrashIcon size={24} />}
+          onPress={onOpenFresh}
+        />
+      </SubCard>
+      <p className="sim-ppage-note">يمسح بيانات هذا المشروع وحده — مشاريعك الأخرى وحسابك يبقيان.</p>
     </SubPage>
   );
 }
@@ -1203,9 +1380,9 @@ const SCREENS: Record<string, () => React.ReactElement> = {
   k03: () => <K01Measure variant="k03" />,
   k04: () => <K01Measure variant="k04" />,
   k05: () => <K05 onBack={() => undefined} />,
-  k06: () => <K06 onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onDelete={() => undefined} />,
+  k06: () => <K06 onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onSignoutAll={() => undefined} onDelete={() => undefined} />,
   k07: () => <K07 onBack={() => undefined} />,
-  k08: () => <K08 onBack={() => undefined} onOpenPhoto={() => undefined} />,
+  k08: () => <K08 onBack={() => undefined} onOpenPhoto={() => undefined} onOpenFresh={() => undefined} />,
   k09: () => <K09 onBack={() => undefined} />,
   k10: () => <K10 onBack={() => undefined} />,
 };

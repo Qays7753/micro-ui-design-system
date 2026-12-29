@@ -155,8 +155,11 @@ export function driverDirectorySearchText(d: { id: string; name: string; phone: 
  * projectView هناك). */
 function projectViewOf(state: SimState): { movements: readonly SimState['movements'][number][]; orders: SimState['orders']; debts: SimState['debts'] } {
   if (state.project === 'reef') {
+    /* «ابدأ من جديد» (أمر الجولة 4 البند 3): حركات الريف عرض ثابت —
+       مشروع مُسح يُعرض فارغاً (نفس منطق projectView في parts). */
+    const wiped = (state.wipedProjects ?? []).includes('reef');
     return {
-      movements: REEF.movements,
+      movements: wiped ? [] : REEF.movements,
       orders: state.orders.filter((o) => o.project === 'reef'),
       debts: [],
     };
