@@ -7,15 +7,17 @@
  * وبلا زر «ابدأ الاستماع» في المحتوى (K2.5: الصوت في مربع الكتابة
  * وحده).
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
 import { __resetAskSession } from '../ask/AskScreen';
+import { __resetAskJourney } from '../ask/journey';
 
 afterEach(cleanup);
 beforeEach(() => {
   __resetAskSession();
+  __resetAskJourney();
   window.localStorage.clear();
   vi.useFakeTimers({ shouldAdvanceTime: true });
 });
@@ -127,15 +129,27 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   test('س6: «سجّل مصروف 7 دنانير طباعة من الدرج» → رحلة كاملة: بطاقة ثم تأكيد واحد', async () => {
     await openAsk('Zman Greens');
     await askQuestion('سجّل مصروف 7 دنانير طباعة من الدرج');
-    /* الرحلة (§5): النية كاملة من الرسالة نفسها (المبلغ والصندوق
-       والبند من كلام المستخدم) — بطاقة AskDraftCard مباشرة بلا أسئلة،
-       ولا مسودة خام في المحاكي (ك15: sim-ask-draft حُذف). */
+    /* جولة «اسأل مايكرو» (أمر المالك 30/12/2026) البند 1ح: النوع
+       إلزامي في المصروف — المبلغ (7 دنانير) والصندوق (الدرج = كاش)
+       والبند (طباعة) من كلامه، والنوع لا يدل عليه الوصف فسؤاله
+       الوحيد «أي نوع؟» (سؤال واحد كل مرة) ثم البطاقة. */
     expect(screen.queryByText(/هذه مسودة/)).toBeNull();
+    expect(screen.getByText('أي نوع؟')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'نوع آخر' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+    const sheet = document.querySelector('[data-ds-check="ask-category-sheet"]') as HTMLElement;
+    fireEvent.click(within(sheet).getByText('أخرى'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1300);
+    });
     expect(screen.getByText('راجعها قبل أن أحفظها:')).toBeTruthy();
     const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
     expect(card.textContent).toContain('تسجيل مصروف');
     expect(card.textContent).toContain('7.000');
     expect(card.textContent).toContain('طباعة'); // البند من كلام المستخدم لا نصاً ثابتاً
+    expect(card.textContent).toContain('أخرى'); // النوع من سؤاله (1ح)
     expect(card.textContent).toContain('الكاش');
     /* ك7: لا «احفظ» بعرض شاشة قديم — الزر الوحيد «تأكيد» وهو وحده
        يحفظ (لا شيء قبله). */
