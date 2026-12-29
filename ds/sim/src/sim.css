@@ -3788,6 +3788,83 @@ button.sim-later--tap {
   pointer-events: auto;
 }
 
+/* ── قطعة «تم الحفظ» المشتركة فوق Toast (أمر المالك 29/12/2026) ──────
+   بعد الحفظ من النموذج: قطعة واحدة فوق Toast الموجود 5 ثوانٍ، تقبل
+   «تراجع» وتقبل «عرض» بوجهة. الشكل من عائلة التوست نفسها (toast-bg
+   وon-dark وradius-md وحشو التوست وعرض الشاشة نفسه)، ومكانها فوقه:
+   ارتفاع التوست مع فعل (زر sm ‏48 + حشوته 12+12) + space-12 فوق
+   toast-offset — فلا تطأ التوست حين يجتمعان (قيست على 360: التوست
+   بفعله 72 والتقاء القاعدين 12). حركة الدخول والخروج من رموز التوست
+   نفسها (ح27) — والتقليل بلا صعود. */
+.sim-saved-notice {
+  position: fixed;
+  bottom: calc(
+    var(--mds-layout-toast-offset) + var(--mds-size-control-sm) +
+      2 * var(--mds-layout-toast-padding-block) + var(--mds-space-12)
+  );
+  inset-inline: var(--mds-layout-screen-margin-phone);
+  max-width: var(--mds-size-toast-tablet-max-width);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  background-color: var(--mds-color-toast-bg);
+  color: var(--mds-color-on-dark);
+  border-radius: var(--mds-radius-md);
+  padding-block: var(--mds-layout-toast-padding-block);
+  padding-inline: var(--mds-layout-toast-padding-inline);
+  z-index: var(--mds-layer-toast);
+  animation: sim-saved-notice-in var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
+}
+
+.sim-saved-notice__text {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-on-dark);
+}
+
+/* مقعد الأفعال يملك on-dark كما يمتلكه مقعد التوست (Toast.css:
+   .mds-toast-action button بلون on-dark-action). */
+.sim-saved-notice__actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: var(--mds-space-4);
+}
+
+.sim-saved-notice__actions .mds-button {
+  color: var(--mds-color-on-dark-action);
+}
+
+.sim-saved-notice--closing {
+  animation: none;
+  opacity: 0;
+  transition: opacity var(--mds-motion-toast-out) var(--mds-motion-ease-exit);
+}
+
+@keyframes sim-saved-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--mds-motion-toast-shift) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-ds-motion-reduced='true'] .sim-saved-notice {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-saved-notice {
+    animation: none;
+  }
+}
+
 /* F07: «غير معروف» — سطر المجموع وبطاقة الحساب (بلا أرقام) */
 .sim-funds-unknown {
   color: var(--mds-color-text-secondary);
