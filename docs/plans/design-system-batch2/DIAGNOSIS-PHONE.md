@@ -2193,3 +2193,4 @@
 - **المطلوب:** النصوص الثلاثة إلى `ds/src/i18n/ar.ts` بالدرجات الصادقة، والمدد/الأحجام إلى أسمائها المعرفة (motion-duration-xs/sm وsegmented/touch-min) — بلا تغيير مرئي غير موثق.
 - **إغلاق نصيب الثاني (الجولة 4 البند 6):** قسما المساعدة وقصّ الصورة في sim.css إلى أسمائها المعرفة — ‏`.sim-help-faq__q` ‏`control-sm-touch,56` صار `control-lg` (56px نفسها)، و`.sim-photocrop__pick-cancel` ‏`control-sm-touch,48` صار `control-sm` (48px نفسها)، و`.sim-help-faq__chev` ‏`motion-duration-quick` بلا قيمة أصلًا (حركة ميّتة) صار `motion-duration-xs` ‏120 بنعمة تدوير السهم — بلا تغيير مرئي في الأولين، والثالث إحياء نعمة كانت مقصودة. نصيب أصحاب النصوص الثلاثة (ChartBalance وPeriodSwitcher — الأول) باقٍ.
 - **الحالة:** نصيب الثاني مغلق (الجولة 4)، والنصوص الثلاثة مفتوحة عند الأول (بوابة ds-copy حمراء بها على main؛ وأغلق الثالث دينيّه: MovementRow.tsx:152 صار `movement.captionSep` من القاموس وrouteTitle صارت درجتها caption بسقفها).
+
