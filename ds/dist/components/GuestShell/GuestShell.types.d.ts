@@ -20,6 +20,17 @@ export interface GuestShellProps extends HTMLAttributes<HTMLDivElement> {
      *  app's aim for the visitor's opening target (the bar carries no
      *  Ask button — decision 35). */
     markRef?: Ref<HTMLSpanElement>;
+    /** MICRO-R7: «ابحث في السوق» في الشريط. يفتح بحث السوق. */
+    search?: {
+        label: string;
+        onPress: () => void;
+    };
+    /** MICRO-R7: «ادخل» آخر الشريط. حين يُمرر يأخذ مكان خانة Google فيه:
+     *  زر Google نفسه صار في بطاقة الدعوة تحت الشريط. */
+    signIn?: {
+        label: string;
+        onPress: () => void;
+    };
     /** React 19 ref-as-prop on the shell root. */
     ref?: Ref<HTMLDivElement>;
     /** Standard pass-throughs. */
