@@ -12,17 +12,6 @@ export declare const MOTION: {
         readonly sm: 200;
         readonly md: 280;
         readonly lg: 360;
-        readonly "start-art-arrow": 2400;
-        readonly "start-art-box-delay": 1500;
-        readonly "start-art-bump": 500;
-        readonly "start-art-clock": 8000;
-        readonly "start-art-items": 7000;
-        readonly "start-art-key": 4000;
-        readonly "start-art-star": 5000;
-        readonly "start-art-star-offset": 2000;
-        readonly "start-art-voice": 1500;
-        readonly "start-art-voice-step": 300;
-        readonly "start-art-wheel": 900;
     };
     readonly exit: {
         readonly xs: 80;
@@ -428,6 +417,19 @@ export declare const MOTION: {
         readonly "forward-min-ms": 900;
         readonly "back-rate": 14;
         readonly "back-min-ms": 700;
+    };
+    readonly "start-art": {
+        readonly arrow: 2400;
+        readonly "box-delay": 1500;
+        readonly bump: 500;
+        readonly clock: 8000;
+        readonly items: 7000;
+        readonly key: 4000;
+        readonly star: 5000;
+        readonly "star-offset": 2000;
+        readonly voice: 1500;
+        readonly "voice-step": 300;
+        readonly wheel: 900;
     };
 };
 /**

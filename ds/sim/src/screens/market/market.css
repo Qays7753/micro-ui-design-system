@@ -654,11 +654,7 @@
   padding-inline: var(--mds-space-4);
   border-radius: var(--mds-radius-full);
   background: var(--mds-color-brand-signal);
-  /* أمر الجولة 3 (البند 4): «--mds-color-on-signal» ليس في الرموز —
-     شارة العدد فوق إشارة brand-signal تأخذ نصّها من الرمز نفسه الذي
-     تأخذه شارة العدد في مكتبة الفلاتر (SearchFilters: نص primary فوق
-     brand-signal)، لا رمزاً مختلقاً ولا قيمة بديلة. */
-  color: var(--mds-color-text-primary);
+  color: var(--mds-color-on-signal);
   font-size: var(--mds-type-micro-size);
   line-height: var(--mds-type-micro-line);
   font-style: normal;

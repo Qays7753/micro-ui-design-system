@@ -147,12 +147,12 @@
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-chosen-ink);
 }
 
 .mds-filter-chip--selected::after {
-  border-color: var(--mds-color-brand-anchor);
-  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-role-chosen-bg);
+  background-color: var(--mds-role-chosen-bg);
 }
 
 .mds-filter-chip-check {
@@ -238,7 +238,7 @@
 .mds-filter-chip--selected:active,
 .mds-filter-chip--selected[data-pressed],
 .mds-filter-chip--pressed.mds-filter-chip--selected {
-  background-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-role-chosen-pressed);
 }
 
 .mds-filter-chip:active::after,
@@ -250,8 +250,8 @@
 .mds-filter-chip--selected:active::after,
 .mds-filter-chip--selected[data-pressed]::after,
 .mds-filter-chip--pressed.mds-filter-chip--selected::after {
-  border-color: var(--mds-color-brand-anchor-pressed);
-  background-color: var(--mds-color-brand-anchor-pressed);
+  border-color: var(--mds-role-chosen-pressed);
+  background-color: var(--mds-role-chosen-pressed);
 }
 
 /* Hover only on fine pointers, same color as the press (23.2). */
@@ -418,9 +418,9 @@
    clearing rides the menu's first option «أي…» (1ج). The fill AND the
    value-line change are the two channels (Y7). */
 .mds-filter-cell--selected {
-  background-color: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-bg);
+  border-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 .mds-filter-cell--selected .mds-filter-cell-name-text {
@@ -473,7 +473,7 @@
 .mds-filter-cell--selected:active,
 .mds-filter-cell--selected[data-pressed],
 .mds-filter-cell--pressed.mds-filter-cell--selected {
-  background-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-role-chosen-pressed);
 }
 
 /* Focus ring: 2px brand-text, offset 2, keyboard only (23.2). */
@@ -502,7 +502,7 @@
   }
 
   .mds-filter-cell--selected:not(:disabled):hover {
-    background-color: var(--mds-color-brand-anchor-pressed);
+    background-color: var(--mds-role-chosen-pressed);
   }
 }
 
@@ -677,7 +677,7 @@
 
 .mds-filter-menu-option-check {
   flex: 0 0 auto;
-  color: var(--mds-color-brand-anchor);
+  color: var(--mds-role-chosen-ink);
 }
 
 .mds-filter-menu-option:active,

@@ -26,7 +26,7 @@
  *   price line's start, the 56 thumbnail, the clamped reason, the
  *   action line INSIDE the text column, the root's old geometry.
  */
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
@@ -393,21 +393,14 @@ export function OrderRow({
           ) : null}
           {caption.length > 0 ? (
             <span className="mds-object-row-caption mds-type-caption">
-              {/* MICRO-R7 TEXTS: فاصل السطر الثاني «،» — الفاصلة تلحق
-                  بما قبلها (لا انفصال بينهما) فيمتد الكسر بعدها فقط،
-                  فلا يبدأ سطر بالفاصل (فحص 9 بنمط C2.4).
-                  DIAGNOSIS 242 (أمر الجولة 3 البند 3): السطر الثاني
-                  نص خام يلتف التفافاً عادياً كما بنية النموذج (R05:
-                  «سلمى الحوراني، طلب 1210» نص واحد) — لا عُقد أجزاء
-                  لكل جزء، فما يلفّ منها سطرين لا يصير أشقاء مختلفي
-                  الارتفاع (m24). الفاصل يبقى مخفياً عن القارئ (نص
-                  القارئ يُركّب فوق في srText)، والأرقام تعزل bdi كما
-                  دائماً (R3/فحص 21). */}
               {caption.map((part, i) => (
-                <Fragment key={i}>
+                <span key={i} className="mds-order-row-caption-part">
+                  {/* MICRO-R7 TEXTS: فاصل السطر الثاني «،» — الفاصلة تلحق
+                      بما قبلها (لا انفصال بينهما) فيمتد الكسر بعدها فقط،
+                      فلا يبدأ سطر بالفاصل (فحص 9 بنمط C2.4). */}
                   {i > 0 ? <span aria-hidden="true">{t('order.captionSep')}</span> : null}
                   {partToNode(part)}
-                </Fragment>
+                </span>
               ))}
             </span>
           ) : null}

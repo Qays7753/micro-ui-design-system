@@ -268,8 +268,11 @@ describe('S3 — السائق والمراجع (21.1 عموداهما)', () => {
       expect(screen.getByText('بحث: سلمى')).toBeTruthy();
     });
     // الاعتماد يفلتر: طلبها يبقى، و«بانتظار موافقتهم على السعر» (B-20925 بلا سلمى) يسقط.
+    /* أمر الجولة 3 (البند 3 — DIAGNOSIS 242): السطر الثاني في OrderRow
+       نص خام بلا عقد أجزاء، فالرقم يُطابق احتواءً (exact: false) لا
+       تطابقاً حرفياً لعقدة وحده. */
     await waitFor(() => {
-      expect(screen.getAllByText('20931').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('20931', { exact: false }).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText('بانتظار موافقتهم على السعر')).toBeNull();
     });
     // المسح من السطر يعيد الشاشة كاملة.
@@ -285,19 +288,19 @@ describe('S3 — السائق والمراجع (21.1 عموداهما)', () => {
     await commitBarSearch('ابحث في التوصيل — عملي', '20912');
     // عملي: بقي حجز 20912 وحده (بقية حجوزات العمل تسقط).
     await waitFor(() => {
-      expect(screen.getAllByText('20912').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('20912', { exact: false }).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText('20897')).toBeNull();
       expect(screen.queryByText('20876')).toBeNull();
     });
     await press(document.querySelector('.mds-context-bar-applied-clear')!);
     await waitFor(() => {
-      expect(screen.getAllByText('20897').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('20897', { exact: false }).length).toBeGreaterThanOrEqual(1);
     });
     // سجلّي: الجزء الأول (توصيلاتي) يفلتر بالبحث المعتمد كذلك.
     await openTab('سجلّي');
     await commitBarSearch('ابحث في التوصيل — سجلّي', '20801');
     await waitFor(() => {
-      expect(screen.getAllByText('20801').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('20801', { exact: false }).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText('20790')).toBeNull();
     });
   });

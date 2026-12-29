@@ -14,7 +14,6 @@
  *   يصل الطرف إشعاراً (P9).
  */
 import {
-  ConfirmSheet,
   ActionBar,
   BackIcon,
   ContactBar,
@@ -269,13 +268,8 @@ export function AdminRoadScreen() {
 export function AdminAlertSheet({ to, name, onDismiss }: { to: 'driver' | 'owner'; name: string; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [text, setText] = useState('');
-  /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة — ✕ فوق
-     كتابة غير محفوظة يسأل أولاً (W07). */
-  const [exitAsk, setExitAsk] = useState(false);
-  const dirty = text !== '';
-  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   return (
-    <Sheet label={`تنبيه إلى ${name}`} onDismiss={askClose} size="full">
+    <Sheet label={`تنبيه إلى ${name}`} onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <TextArea label="نص التنبيه" value={text} onChange={setText} caption="إلزامي حتى 300 حرف." />
         {text.trim() ? (
@@ -291,17 +285,6 @@ export function AdminAlertSheet({ to, name, onDismiss }: { to: 'driver' | 'owner
             onDismiss();
           }}
         />
-        {exitAsk ? (
-          <ConfirmSheet
-            label="تترك ما كتبته؟"
-            caption="لم يُحفظ بعد."
-            value="اتركه"
-            dismissLabel="أكمل الكتابة"
-            destructive={false}
-            onPress={onDismiss}
-            onDismiss={() => setExitAsk(false)}
-          />
-        ) : null}
       </div>
     </Sheet>
   );

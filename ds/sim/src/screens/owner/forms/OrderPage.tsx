@@ -16,7 +16,7 @@
  * (8) اختبار المتصفح يقيس كل ذلك على 360 و320 وبخط 200%
  * للحالات الخمس.
  */
-import { ActionBar, AmountField, Button, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface,  } from '@micro/ds';
+import { ActionBar, AmountField, Button, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface, TextField,  } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
@@ -414,6 +414,10 @@ function OrderActionSheet({
   const state = useSim();
   const dispatch = useSimDispatch();
   const [amountText, setAmountText] = useState('');
+  /* قرار المالك (الدين لازم له اسم — الجولة 3): اسم التسليم
+     والتصحيح المطلوبان في الشاشة نفسها حين يبقي مبلغ بلا اسم. */
+  const [deliverName, setDeliverName] = useState('');
+  const [fixName, setFixName] = useState('');
   const [fund, setFund] = useState<FundId>('cash');
   const boxes = FUNDS.length;
 
@@ -514,14 +518,40 @@ function OrderActionSheet({
   }
 
   if (action.kind === 'priceFix') {
+    // قرار المالك (الدين لازم له اسم — الجولة 3): تصحيح السعر إلى
+    // أعلى على بيع بلا اسم وبقي مبلغ — الاسم يُطلب في شاشة التصحيح
+    // نفسها، وكل ما كُتب يبقى ولا يُحفظ أي جزء بلا اسم.
+    const paidNow = orderPaid(order, state.movements);
+    const newPrice = filsOf(amountText);
+    const upward = Number.isFinite(newPrice) && newPrice > (order.price ?? 0);
+    const nameRequired = upward && paidNow < newPrice && !order.customer?.trim();
     return (
       <Sheet label="تصحيح السعر" variant="form" onDismiss={onDismiss}>
         <AmountField label="السعر النهائي" value={amountText} onChange={setAmountText} />
+        {nameRequired ? (
+          <>
+            <TextField
+              label="اسم الزبون"
+              value={fixName}
+              onChange={(v) => setFixName(v)}
+              {...(fixName.trim().length === 0 ? { error: true } : {})}
+            />
+            {fixName.trim().length === 0 ? (
+              <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+            ) : null}
+          </>
+        ) : null}
         <ActionBar
           label="حفظ"
-          disabled={!Number.isFinite(filsOf(amountText)) || filsOf(amountText) <= 0}
+          disabled={!Number.isFinite(newPrice) || newPrice <= 0 || (nameRequired && fixName.trim().length === 0)}
           onPress={() => {
-            dispatch({ type: 'order/priceFix', id: order.id, price: filsOf(amountText) });
+            if (nameRequired && fixName.trim().length === 0) return;
+            dispatch({
+              type: 'order/priceFix',
+              id: order.id,
+              price: newPrice,
+              ...(nameRequired ? { customer: fixName.trim() } : {}),
+            });
             onDismiss();
           }}
         />
@@ -566,6 +596,35 @@ function OrderActionSheet({
     return null;
   }
   if (action.kind === 'deliver') {
+    // قرار المالك (الدين لازم له اسم — الجولة 3): تسليم بلا اسم
+    // وبقي مبلغ يُطلب في شاشة التسليم نفسها — خطوة الاسم هنا.
+    const paidNow = orderPaid(order, state.movements);
+    if (!order.customer?.trim() && paidNow < (order.price ?? 0)) {
+      return (
+        <Sheet label="تم التسليم" variant="form" onDismiss={onDismiss}>
+          <p className="sim-form-help">بقي على الطلب مبلغ — الاسم مطلوب للدين.</p>
+          <TextField
+            label="اسم الزبون"
+            value={deliverName}
+            onChange={(v) => setDeliverName(v)}
+            {...(deliverName.trim().length === 0 ? { error: true } : {})}
+          />
+          {deliverName.trim().length === 0 ? (
+            <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+          ) : null}
+          <ActionBar
+            label="تم التسليم"
+            disabled={deliverName.trim().length === 0}
+            onPress={() => {
+              const name = deliverName.trim();
+              if (!name) return;
+              dispatch({ type: 'order/deliver', id: order.id, customer: name });
+              onDismiss();
+            }}
+          />
+        </Sheet>
+      );
+    }
     dispatch({ type: 'order/deliver', id: order.id });
     onDismiss();
     return null;

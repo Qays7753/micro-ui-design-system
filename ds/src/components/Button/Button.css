@@ -68,8 +68,11 @@
 
 /* ---- Variants (9.3): filled primary/secondary, text and danger on transparent ---- */
 .mds-button--primary {
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  /* جولة الأساس (البند 2): الزر الأساسي له اسمه المستقل في role —
+     primary-bg/pressed/ink — قيمها اليوم brand-anchor نفسه، فيُستقل
+     لونه غداً دون بطاقة الرصيد والعنصر المختار. */
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-role-primary-ink);
 }
 
 .mds-button--secondary {
@@ -153,7 +156,7 @@
 
 .mds-button--primary:active,
 .mds-button--primary[data-pressed] {
-  background-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-role-primary-pressed);
 }
 
 .mds-button--secondary:active,
@@ -171,7 +174,7 @@
 /* Hover only on fine pointers, same colors as the press, no scale (23.2). */
 @media (hover: hover) and (pointer: fine) {
   .mds-button--primary:hover {
-    background-color: var(--mds-color-brand-anchor-pressed);
+    background-color: var(--mds-role-primary-pressed);
   }
 
   .mds-button--secondary:hover {

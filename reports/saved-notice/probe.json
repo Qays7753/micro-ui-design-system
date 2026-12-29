@@ -1,0 +1,75 @@
+{
+ "results": [
+  {
+   "check": "quad-read",
+   "ok": true,
+   "detail": "cash=892.75 account=1379"
+  },
+  {
+   "check": "piece-visible",
+   "ok": true,
+   "detail": "{\"x\": 16, \"y\": 572, \"w\": 328, \"h\": 72, \"bottom\": 644, \"top\": 572, \"text\": \"تم الحفظ\", \"buttons\": [\"تراجع\"], \"zIndex\": \"70\", \"opacity\": \"1\"}"
+  },
+  {
+   "check": "piece-text",
+   "ok": true,
+   "detail": "تم الحفظ"
+  },
+  {
+   "check": "piece-undo-button",
+   "ok": true,
+   "detail": "['تراجع']"
+  },
+  {
+   "check": "piece-above-toast-slot",
+   "ok": true,
+   "detail": "bottom=644 (توست+offset = 12+72)"
+  },
+  {
+   "check": "piece-width",
+   "ok": true,
+   "detail": "w=328 x=16"
+  },
+  {
+   "check": "piece-layer",
+   "ok": true,
+   "detail": "70"
+  },
+  {
+   "check": "cash-decreased",
+   "ok": true,
+   "detail": "892.75 → 880.25"
+  },
+  {
+   "check": "account-increased",
+   "ok": true,
+   "detail": "1379 → 1391.5"
+  },
+  {
+   "check": "undo-restores-cash",
+   "ok": true,
+   "detail": "880.25 → 892.75 (قبل: 892.75)"
+  },
+  {
+   "check": "undo-restores-account",
+   "ok": true,
+   "detail": "1391.5 → 1379 (قبل: 1379)"
+  },
+  {
+   "check": "undo-hides-piece",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "piece-again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "five-seconds-dismiss",
+   "ok": true,
+   "detail": "بعد 5.4 ثانية: None"
+  }
+ ],
+ "failed": 0
+}

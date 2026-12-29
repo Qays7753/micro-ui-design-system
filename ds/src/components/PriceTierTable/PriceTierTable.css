@@ -140,7 +140,9 @@
 }
 
 .mds-price-tier-card--yours {
-  background-color: var(--mds-color-brand-anchor);
+  /* العنصر المختار: بطاقة «سعرك» — خلفية الاسم المستقل (جولة الأساس،
+     البند 2)؛ حبرها الدرجة الثانوية كما هو. */
+  background-color: var(--mds-role-chosen-bg);
   color: var(--mds-color-on-anchor-secondary);
 }
 

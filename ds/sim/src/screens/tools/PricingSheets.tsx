@@ -13,7 +13,6 @@ import {
   AmountField,
   Button,
   ChoiceGrid,
-  ConfirmSheet,
   Money,
   QuantityStepper,
   ObjectRow,
@@ -54,7 +53,7 @@ export function CostMethodSheet({ open, method, onApply, onClose }: {
 }) {
   if (!open) return null;
   return (
-    <Sheet label="طريقة التكلفة" onDismiss={onClose} variant="choice">
+    <Sheet label="طريقة التكلفة" onDismiss={onClose}>
       <div className="sim-sheet__body">
         <Radio
           label="طريقة التكلفة"
@@ -127,16 +126,7 @@ export function ComponentSheet({ open, initial, onApply, onAddAnother, onClose }
   const [qty, setQty] = useState(initial?.qty != null ? String(initial.qty) : '');
   const [unit, setUnit] = useState(initial?.unit ?? '');
   const [cost, setCost] = useState(dinarsOf(initial?.unitCost ?? null));
-  /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة — ✕ فوق
-     كتابة غير محفوظة يسأل أولاً (W07: «تترك ما كتبته؟»). */
-  const [exitAsk, setExitAsk] = useState(false);
   if (!open) return null;
-  const dirty =
-    name !== (initial?.name ?? '') ||
-    qty !== (initial?.qty != null ? String(initial.qty) : '') ||
-    unit !== (initial?.unit ?? '') ||
-    cost !== dinarsOf(initial?.unitCost ?? null);
-  const askClose = () => (dirty ? setExitAsk(true) : onClose());
   // الكمية تطبّع «٧٫٥» إلى «7.5» كما يفعل AmountField (3.1).
   const setQtyNormalized = (raw: string) => setQty(normalizeAmount(raw));
   const sum = qty !== '' && cost !== '' ? Math.round(Number(qty) * Number(cost) * 1000) : null;
@@ -151,7 +141,7 @@ export function ComponentSheet({ open, initial, onApply, onAddAnother, onClose }
     onApply(build());
   };
   return (
-    <Sheet label={initial ? 'عدّل المكوّن' : 'أضف مكوّناً'} size="full" onDismiss={askClose}>
+    <Sheet label={initial ? 'عدّل المكوّن' : 'أضف مكوّناً'} variant="form" onDismiss={onClose}>
       <div className="sim-sheet__body">
         <TextField label="الاسم" value={name} onChange={setName} />
         <TextField label="الكمية للوحدة الواحدة" dir="ltr" inputMode="decimal" value={qty} onChange={setQtyNormalized} />
@@ -175,17 +165,6 @@ export function ComponentSheet({ open, initial, onApply, onAddAnother, onClose }
           </div>
         ) : undefined}
       />
-      {exitAsk ? (
-        <ConfirmSheet
-          label="تترك ما كتبته؟"
-          caption="لم يُحفظ بعد."
-          value="اتركه"
-          dismissLabel="أكمل الكتابة"
-          destructive={false}
-          onPress={onClose}
-          onDismiss={() => setExitAsk(false)}
-        />
-      ) : null}
     </Sheet>
   );
 }
@@ -248,25 +227,16 @@ export function ProductEditor({ mode, editId, draft, onApply, onCopy, onDelete, 
   // طريقة التكلفة والمكونات داخل الورقة (5.4) — ورقتان كحد أقصى (F12).
   const [methodOpen, setMethodOpen] = useState(false);
   const [componentEdit, setComponentEdit] = useState<string | null>(null);
-  /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة — ✕ فوق
-     كتابة غير محفوظة يسأل أولاً (W07). الوسخ يقارن المسودة بالمنتج
-     الذي فُتحت عليه (أو بالافتراضي عند الإضافة) — ما «أضف مكوّناً آخر»
-     جمّعه كذلك داخلها غير محفوظ حتى «احفظ». */
-  const [exitAsk, setExitAsk] = useState(false);
   // المعرف عند الإضافة يولد عند الضغط (بلا دالة غير نقية في الرسم).
   const persistId = () => (p.id === 'p-new' ? `p-${Date.now()}` : p.id);
   if (mode == null && editId == null) return null;
   if (closed) return null;
   const open = mode != null || base != null;
   if (!open) return null;
-  const pristine = source ?? { id: 'p-new', name: '', kind: 'product', qty: 1,
-    costMethod: 'direct', directCost: null, totalCost: null, components: [], price: null };
-  const dirty = JSON.stringify(p) !== JSON.stringify(pristine);
-  const askClose = () => (dirty ? setExitAsk(true) : onClose());
   const u = unitCostOf(p);
   const costLabel = p.costMethod === 'direct' ? 'تكلفة الوحدة' : 'تكلفة الكمية كاملة';
   return (
-    <Sheet label={base || mode === 'copy' ? 'عدّل المنتج' : p.kind === 'service' ? 'أضف خدمة' : 'أضف منتجاً'} size="full" onDismiss={askClose}>
+    <Sheet label={base || mode === 'copy' ? 'عدّل المنتج' : p.kind === 'service' ? 'أضف خدمة' : 'أضف منتجاً'} variant="form" onDismiss={onClose}>
       <div className="sim-sheet__body">
         {p.costMethod === 'components' ? (
           <ComponentList
@@ -332,17 +302,6 @@ export function ProductEditor({ mode, editId, draft, onApply, onCopy, onDelete, 
           onClose={() => setComponentEdit(null)}
         />
       ) : null}
-      {exitAsk ? (
-        <ConfirmSheet
-          label="تترك ما كتبته؟"
-          caption="لم يُحفظ بعد."
-          value="اتركه"
-          dismissLabel="أكمل الكتابة"
-          destructive={false}
-          onPress={onClose}
-          onDismiss={() => setExitAsk(false)}
-        />
-      ) : null}
     </Sheet>
   );
 }
@@ -376,10 +335,7 @@ export function DemandSheet({ kind, draft, onWork, onExtras, onApply, onClose }:
     title: 'عنوان الحساب',
   };
   return (
-    /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة. لا
-       «تترك ما كتبته؟» هنا: كل حقل يطبّق على المسودة لحظة كتابته
-       (onWork/onExtras) فلا كتابة غير محفوظة فوقها يسأل عنها ✕. */
-    <Sheet label={titles[kind]} size="full" onDismiss={onClose}>
+    <Sheet label={titles[kind]} variant="form" onDismiss={onClose}>
       <div className="sim-sheet__body">
         {kind === 'work' ? (
           <>
@@ -505,13 +461,8 @@ export function PriceHelpSheet({ open, unitCost, onClose, onUse }: {
   const [method, setMethod] = useState<null | 'amount' | 'margin' | 'markup'>(null);
   const [value, setValue] = useState('');
   const [error, setError] = useState<string | null>(null);
-  /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة — ✕ فوق
-     كتابة غير محفوظة يسأل أولاً (W07). */
-  const [exitAsk, setExitAsk] = useState(false);
   // بلا تكلفة مكتملة: لا تُفتح (5.6) — تُدار عند الفتح في الشاشة.
   if (!open || unitCost == null) return null;
-  const dirty = method != null || value !== '';
-  const askClose = () => (dirty ? setExitAsk(true) : onClose());
   // التطبيع «٧٫٥» → «7.5» في حقل الهامش والزيادة (3.1).
   const setValueNormalized = (raw: string) => setValue(normalizeAmount(raw));
   const suggested = method != null
@@ -529,7 +480,7 @@ export function PriceHelpSheet({ open, unitCost, onClose, onUse }: {
     onUse(suggested);
   };
   return (
-    <Sheet label="تحديد السعر" size="full" onDismiss={askClose}>
+    <Sheet label="تحديد السعر" variant="form" onDismiss={onClose}>
       <div className="sim-sheet__body">
         <p className="sim-pricing__old">التكلفة {m(unitCost)} د</p>
         <Radio
@@ -561,17 +512,6 @@ export function PriceHelpSheet({ open, unitCost, onClose, onUse }: {
           </div>
         )}
       />
-      {exitAsk ? (
-        <ConfirmSheet
-          label="تترك ما كتبته؟"
-          caption="لم يُحفظ بعد."
-          value="اتركه"
-          dismissLabel="أكمل الكتابة"
-          destructive={false}
-          onPress={onClose}
-          onDismiss={() => setExitAsk(false)}
-        />
-      ) : null}
     </Sheet>
   );
 }

@@ -115,7 +115,7 @@
   block-size: 26px;
   border-radius: var(--mds-radius-full);
   box-sizing: border-box;
-  border: 2px solid var(--mds-color-canvas, #E8ECEF);
+  border: 2px solid var(--mds-color-canvas);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -269,7 +269,7 @@
 .sim-ppage-title {
   /* النموذج: العنوان عند 104 — الرجوع فوقه absolute لا يحجز. */
   margin: 104px 0 20px;
-  font-family: var(--mds-type-display-font, 'Rubik');
+  font-family: var(--mds-font-display);
   font-weight: 600;
   font-size: var(--mds-type-title-screen-size, 28px);
   line-height: var(--mds-type-title-screen-line, 36px);
@@ -307,8 +307,8 @@
   block-size: 56px;
   flex: none;
   border-radius: var(--mds-radius-full);
-  background: var(--mds-color-entity-bg, #EAEEF1);
-  color: var(--mds-color-entity-fg, #3A464C);
+  background: var(--mds-color-entity-bg);
+  color: var(--mds-color-entity-fg);
   font-weight: 600;
   font-size: 24px;
   line-height: 56px;
@@ -417,7 +417,7 @@
   block-size: 44px;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--mds-color-entity-bg, #EAEEF0);
+  background: var(--mds-color-entity-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -443,8 +443,8 @@
 }
 
 .sim-apanel-row-square--icon {
-  background: var(--mds-color-brand-selected-bg, #E6EFF1);
-  color: var(--mds-color-brand-anchor, #0E3E46);
+  background: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
 }
 
 .sim-apanel-row--picked {
@@ -470,7 +470,7 @@
   block-size: 88px;
   border-radius: 20px;
   overflow: hidden;
-  background: var(--mds-color-brand-signal, #D97757);
+  background: var(--mds-color-brand-signal);
   display: block;
 }
 
@@ -505,22 +505,22 @@
   flex: none;
   display: flex;
   align-items: center;
-  color: var(--mds-color-brand-anchor, #0E3E46);
+  color: var(--mds-color-brand-anchor);
 }
 
 .sim-apanel-row-danger .sim-apanel-photo-ic {
-  color: var(--mds-color-status-problem-fg, #B3261E);
+  color: var(--mds-color-status-problem-fg);
 }
 
 /* ── K05/K06: القيم والشعار والصفوف ──────────────────────────── */
 /* القيمة القابلة للتعديل بلون brand-text (#0B6A75) — النموذج K05. */
 .sim-ppage-value-editable {
-  color: var(--mds-color-brand-text, #0B6A75);
+  color: var(--mds-color-brand-text);
 }
 
 /* القيمة الثابتة (البريد والسطر ضمن حساب Google) ثانوية. */
 .sim-ppage-value-fixed {
-  color: var(--mds-color-text-secondary, #5B666C);
+  color: var(--mds-color-text-secondary);
 }
 
 /* أفاتار K05: 56 برسم الشخص وشارّة الكاميرا (كأن الحساب في K01). */
@@ -529,7 +529,7 @@
   block-size: 56px;
   border-radius: 14px;
   overflow: hidden;
-  background: var(--mds-color-brand-signal, #D97757);
+  background: var(--mds-color-brand-signal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -541,7 +541,7 @@
   inline-size: 36px;
   block-size: 36px;
   border-radius: var(--mds-radius-full);
-  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+  border: 1px solid var(--mds-color-surface-edge);
   background: var(--mds-color-surface);
   display: flex;
   align-items: center;
@@ -559,28 +559,28 @@
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
   font-weight: 600;
-  color: var(--mds-color-status-done-fg, #0E7550);
+  color: var(--mds-color-status-done-fg);
 }
 
 /* أيقونات صفوف K06: 24 بلون secondary، والحذف بأحمر الخطأ عبر
    صفه (sim-apanel-row-danger يلوّن نصه والأيقونة ضمنه). */
 .sim-ppage-row-ic {
-  color: var(--mds-color-text-secondary, #5B666C);
+  color: var(--mds-color-text-secondary);
 }
 
 .sim-apanel-row-danger .sim-ppage-row-ic {
-  color: var(--mds-color-status-problem-fg, #B3261E);
+  color: var(--mds-color-status-problem-fg);
 }
 
 /* ── K07/K08 ─────────────────────────────────────────────────── */
 /* أنشئ مشروعاً جديداً: plus بلون brand-selected-fg (#0B6A75). */
 .sim-ppage-plus {
-  color: var(--mds-color-brand-text, #0B6A75);
+  color: var(--mds-color-brand-text);
 }
 
 /* أسهم صفوف الأعمال: caret-left 20 ثانوي (النموذج K07). */
 .sim-ppage-caret {
-  color: var(--mds-color-text-secondary, #5B666C);
+  color: var(--mds-color-text-secondary);
 }
 
 /* رسمتا الأعمال داخل مربع 44: تحتفظ بنسبها كما في النموذج. */
@@ -620,7 +620,7 @@
   block-size: 112px;
   border-radius: var(--mds-radius-xl, 24px);
   overflow: hidden;
-  background: var(--mds-color-brand-signal, #D97757);
+  background: var(--mds-color-brand-signal);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -168,9 +168,9 @@
 /* Selected: the circle fills brand-anchor, the number goes on-anchor —
    and the today ring stays when the selected day IS today (§3.5-2). */
 .mds-month-cell-button--selected .mds-month-mark {
-  background-color: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-bg);
+  border-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 /* Range mode: the brand-selected-bg band at the circle's height joins
@@ -290,13 +290,13 @@
 /* Selected (§4.2): the square fills brand-anchor, the number and
    the dot go on-anchor. */
 .mds-month-grid--square .mds-month-cell-button--selected .mds-month-square {
-  background-color: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-bg);
+  border-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 .mds-month-grid--square .mds-month-cell-button--selected .mds-month-dot {
-  background-color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-ink);
 }
 
 /* The square's number sits at its top with the dot 4 under (the
@@ -365,9 +365,9 @@
 /* Selected: the fill brand-anchor with the number on-anchor —
    as the circle's selected. */
 .mds-month-grid--plain .mds-month-cell-button--selected .mds-month-mark--plain {
-  background-color: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-bg);
+  border-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 /* ============================================================
@@ -482,12 +482,12 @@
 /* أ3 state 4 — selected: the tile fills brand-anchor, the number and
    the dot go on-anchor. */
 .mds-month-grid--tile .mds-month-cell-button--selected .mds-month-tile {
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 .mds-month-grid--tile .mds-month-cell-button--selected .mds-month-dot {
-  background-color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-ink);
 }
 
 /* أ3 state 5 — today: the terracotta ring OUTSIDE the tile, hugging
@@ -510,7 +510,7 @@
 
 .mds-month-grid--tile .mds-month-cell-button--selected.mds-month-cell-button--pressed .mds-month-tile,
 .mds-month-grid--tile .mds-month-cell-button--selected:active .mds-month-tile {
-  background-color: var(--mds-role-pressed-on-anchor);
+  background-color: var(--mds-role-chosen-pressed);
 }
 
 /* أ3 state 10 — keyboard focus: the ring INSIDE the tile, so it

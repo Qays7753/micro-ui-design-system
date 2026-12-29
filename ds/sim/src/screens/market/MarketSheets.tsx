@@ -161,7 +161,7 @@ function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => voi
   );
 
   return (
-    <Sheet label={labels[key] ?? ''} onDismiss={onDismiss} variant="choice">
+    <Sheet label={labels[key] ?? ''} onDismiss={onDismiss} variant="full">
       <div className="sim-sheet-rows">
         <FilterValueRows
           rows={rows}
@@ -207,7 +207,7 @@ function SortSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   return (
-    <Sheet label={MK.sort.sheetTitle} onDismiss={onDismiss} variant="choice">
+    <Sheet label={MK.sort.sheetTitle} onDismiss={onDismiss}>
       <div className="sim-rows">
         {(['newest', 'nearest', 'cheapest', 'mostContacted'] as const).map((s) => (
           <ObjectRow
@@ -643,7 +643,7 @@ function ReachedSheet({ onDismiss }: { onDismiss: () => void }) {
     : undefined;
   const targetId = target?.id ?? state.ui.openListing ?? '';
   return (
-    <Sheet label={MK.reached.title} onDismiss={onDismiss} variant="choice">
+    <Sheet label={MK.reached.title} onDismiss={onDismiss}>
       <div className="sim-login-sheet">
         <p className="sim-login-sheet__title">{MK.reached.title}</p>
         {target ? <p className="sim-market-count-line">{target.title}</p> : null}
@@ -707,7 +707,7 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
   const mine = listing?.supplierId === 'aseel' && !(state.role === 'guest' && !state.buyer);
   const mineMeta = listing ? LISTING_STATUS_META[listing.status] : undefined;
   return (
-    <Sheet label={MK.more.options} onDismiss={onDismiss} variant="choice">
+    <Sheet label={MK.more.options} onDismiss={onDismiss}>
       <div className="sim-sheet-rows">
         {/* الجرد: صفوف ورقة ⋮ صارت ObjectRow (صفوف قائمة الإجراءات —
             23.4/23.24(7)) — والتراجع: leading={false} (56 بلا علامة)
@@ -820,17 +820,8 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
         : minNum % mult !== 0
           ? MK.editor.multipleMustDivide(mult)
           : undefined;
-  /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة — ✕ فوق
-     كتابة غير محفوظة يسأل أولاً (W07: «تترك ما كتبته؟»). */
-  const [exitAsk, setExitAsk] = useState(false);
-  const dirty =
-    price !== (l.price != null ? String(l.price) : '') ||
-    minOrder !== (l.minOrderQty != null ? String(l.minOrderQty) : '') ||
-    multiple !== (l.multiple != null ? String(l.multiple) : '1') ||
-    availability !== (l.availability ?? 'available');
-  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   return (
-    <Sheet label={MK.quick.title} onDismiss={askClose} size="full">
+    <Sheet label={MK.quick.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
         <p className="sim-market-count-line">{MK.quick.sub(l.title, l.id)}</p>
         <p className="sim-market-detail__fixed">
@@ -887,17 +878,6 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
           onDismiss();
         }}
       />
-      {exitAsk ? (
-        <ConfirmSheet
-          label="تترك ما كتبته؟"
-          caption="لم يُحفظ بعد."
-          value="اتركه"
-          dismissLabel="أكمل الكتابة"
-          destructive={false}
-          onPress={onDismiss}
-          onDismiss={() => setExitAsk(false)}
-        />
-      ) : null}
     </Sheet>
   );
 }
@@ -911,13 +891,8 @@ function VendorSheet({ onDismiss }: { onDismiss: () => void }) {
   const [kind, setKind] = useState(v.kind);
   const [terms, setTerms] = useState(v.termsAccepted);
   const nameError = name.trim().length < 2 ? MK.vendor.nameError : undefined;
-  /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة — ✕ يسأل
-     أولاً فوق كتابة غير محفوظة (W07). */
-  const [exitAsk, setExitAsk] = useState(false);
-  const dirty = name !== v.name || kind !== v.kind || terms !== v.termsAccepted;
-  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   return (
-    <Sheet label={MK.vendor.title} onDismiss={askClose} size="full">
+    <Sheet label={MK.vendor.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
         {/* R4-39: أول مرة تحمل سياق «قبل أول إعلان» — لماذا تُطلب البيانات. */}
         <p className="sim-login-sheet__body">{v.termsAccepted ? MK.vendor.body : MK.vendor.bodyFirst}</p>
@@ -941,17 +916,6 @@ function VendorSheet({ onDismiss }: { onDismiss: () => void }) {
           onDismiss();
         }}
       />
-      {exitAsk ? (
-        <ConfirmSheet
-          label="تترك ما كتبته؟"
-          caption="لم يُحفظ بعد."
-          value="اتركه"
-          dismissLabel="أكمل الكتابة"
-          destructive={false}
-          onPress={onDismiss}
-          onDismiss={() => setExitAsk(false)}
-        />
-      ) : null}
     </Sheet>
   );
 }
@@ -963,13 +927,8 @@ function VerifySheet({ onDismiss }: { onDismiss: () => void }) {
   const v = state.market.vendor;
   const [docKind, setDocKind] = useState<'registry' | 'license'>('registry');
   const [photo, setPhoto] = useState(false);
-  /* 12-sheet-or-page (أمر الجولة 3 البند 5): شاشة كتابة كاملة — ✕ يسأل
-     أولاً فوق كتابة غير محفوظة (W07: وثيقة مختارة لم تُرسل). */
-  const [exitAsk, setExitAsk] = useState(false);
-  const dirty = photo || docKind !== 'registry';
-  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   return (
-    <Sheet label={MK.verifySheet.title} onDismiss={askClose} size="full">
+    <Sheet label={MK.verifySheet.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
         <p className="sim-login-sheet__body">{MK.verifySheet.body}</p>
         {v.verification === 'rejected' ? <InlineBanner tone="problem" label={MK.verifySheet.rejectedBanner(v.verifyReason ?? '')} /> : null}
@@ -1011,17 +970,6 @@ function VerifySheet({ onDismiss }: { onDismiss: () => void }) {
             dispatch({ type: 'market/vendorVerify', docKind });
             onDismiss();
           }}
-        />
-      ) : null}
-      {exitAsk ? (
-        <ConfirmSheet
-          label="تترك ما كتبته؟"
-          caption="لم يُحفظ بعد."
-          value="اتركه"
-          dismissLabel="أكمل الكتابة"
-          destructive={false}
-          onPress={onDismiss}
-          onDismiss={() => setExitAsk(false)}
         />
       ) : null}
     </Sheet>
@@ -1107,7 +1055,7 @@ function CategoryPickerSheet({ onDismiss }: { onDismiss: () => void }) {
 
   const current = parent ? marketCategoryById(parent) : null;
   return (
-    <Sheet label={MK.filter.category} onDismiss={onDismiss} variant="choice">
+    <Sheet label={MK.filter.category} onDismiss={onDismiss} variant="full">
       <div className="sim-location">
         {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12) —
             ObjectRow (الجرد: نمط صفوف الأوراق) — والتراجع: leading={false}
@@ -1157,7 +1105,7 @@ function UnitPickerSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [other, setOther] = useState('');
   return (
-    <Sheet label={MK.editor.unitField} onDismiss={onDismiss} variant="choice">
+    <Sheet label={MK.editor.unitField} onDismiss={onDismiss}>
       <div className="sim-sheet-object-rows">
         {/* الجرد: صفوف اختيار الوحدة صارت ObjectRow (2.2.5) — والتراجع:
             leading={false} (56 بلا علامة) وحافة عنوان الورقة. */}
