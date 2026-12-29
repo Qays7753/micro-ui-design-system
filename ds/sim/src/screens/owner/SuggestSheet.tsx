@@ -43,9 +43,14 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
     wantTime &&
     (deliveryDate !== b.deliveryDate.split('T')[0] || JSON.stringify(arrival) !== JSON.stringify(b.arrival));
   const ready = priceChanged || timeChanged;
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const dirty = wantPrice || wantTime || price !== '' || deliveryDate !== b.deliveryDate.split('T')[0];
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
 
   return (
-    <Sheet label="اقترح تغييرًا" onDismiss={onDismiss}>
+    <Sheet label="اقترح تغييرًا" size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         <Checkbox label="السعر" selected={wantPrice} onChange={setWantPrice} />
         {wantPrice ? (
@@ -120,6 +125,17 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
           }}
         />
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -130,10 +146,16 @@ export function ReturnFeeSheet({ bookingId, onDismiss }: { bookingId: string; on
   const dispatch = useSimDispatch();
   const b = state.bookings.find((x) => x.id === bookingId);
   const [fee, setFee] = useState(b ? moneyText(b.expectedPrice ?? b.offeredPrice ?? 0) : '');
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const initialFee = b ? moneyText(b.expectedPrice ?? b.offeredPrice ?? 0) : '';
+  const dirty = fee !== initialFee;
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   if (!b) return null;
   const feeNum = Math.round(Number.parseFloat(fee) * 1000);
   return (
-    <Sheet label="اقترح أجرة الإرجاع" onDismiss={onDismiss}>
+    <Sheet label="اقترح أجرة الإرجاع" size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         <AmountField label="الأجرة الكاملة مع الإرجاع" value={fee} onChange={setFee} />
         <p className="sim-form-section__caption">يوافق صاحب المشروع أو يرفض.</p>
@@ -151,6 +173,17 @@ export function ReturnFeeSheet({ bookingId, onDismiss }: { bookingId: string; on
           }}
         />
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -213,6 +246,7 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
               ? `هل توافق على ${moneyD(sug.price)} د؟`
               : 'هل توافق على الموعد الجديد؟'
           }
+          variant="choice"
           onDismiss={() => setApproving(false)}
         >
           <div className="sim-sheet__body">

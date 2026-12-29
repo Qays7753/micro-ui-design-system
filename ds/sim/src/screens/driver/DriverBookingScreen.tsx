@@ -11,7 +11,6 @@ import {
   ContextBar,
   ContactBar,
   IconButton,
-  AskButton,
   ObjectRow,
   Section,
   Sheet,
@@ -23,7 +22,7 @@ import {
 import { useState } from 'react';
 import { arabicCount } from '../../lib/arabicCount';
 import { useSim, useSimDispatch } from '../../state/store';
-import { askVoiceLongPress } from '../../ask/voice';
+import { BarLogo } from '../../shell/BarLogo';
 import { bookingNumber, driverNumber } from '../../data/bookings';
 import { OWNER_CONTACT_PHONE } from '../../data/contact';
 import {
@@ -100,11 +99,8 @@ export function DriverBookingScreen() {
           </IconButton>
         }
         trailing={
-          <AskButton
-            selected={state.ui.askUnread}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-            onLongPress={() => askVoiceLongPress(dispatch)}
-          />
+          /* أمر الجولة 3 البند 6: شاشات السائق — الشعار الساكن. */
+          <BarLogo />
         }
         onMore={() => setMenuOpen(true)}
       />
@@ -235,7 +231,7 @@ function DriverMenuSheet({
   onDismiss: () => void;
 }) {
   return (
-    <Sheet label="خيارات الحجز" onDismiss={onDismiss}>
+    <Sheet label="خيارات الحجز" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <div className="sim-rows">
           {items.map((item) => (

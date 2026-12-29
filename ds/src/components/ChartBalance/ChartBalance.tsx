@@ -8,7 +8,8 @@
  */
 import { useId } from 'react';
 import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names } from '../../lib/chart-kit/index';
-import { StepArrow } from './ChartBalance.icons';
+import { IsolatedText } from '../../lib/isolate';
+import { ArrowNextIcon, ArrowPrevIcon } from '../../icons';
 import type { ChartBalanceProps, ChartBalanceSide } from './ChartBalance.types';
 import './ChartBalance.css';
 
@@ -51,6 +52,7 @@ export function ChartBalance({
   missingLabel = MISSING_LABEL,
   previous,
   next,
+  onReturn,
   className,
   ref,
   ...rest
@@ -88,39 +90,66 @@ export function ChartBalance({
       className={names('mds-chart-kit-card', 'mds-chart-balance', hidden && 'mds-chart-balance--hidden', className)}
       aria-labelledby={titleId}
     >
+      {/* MICRO-R7 (2/09-week-and-month §أ): العنوان والتاريخ في الوسط بلا
+          إطار، وعلى كل جهة سهم على دائرة فاتحة — «التالي» أول الرأس على
+          اليمين بسهم arrow-next خام لا يُعكس، و«السابق» آخره على اليسار
+          بسهم arrow-prev. مع onReturn يصير الوسط كله زراً وتظهر «ارجع»
+          بعد التاريخ (W02). */}
       <header className="mds-chart-balance-header">
-        <div>
-          <h2 id={titleId} className="mds-chart-balance-title">
-            {title}
-          </h2>
-          {caption ? <p className="mds-chart-balance-caption">{caption}</p> : null}
-        </div>
-        {previous || next ? (
-          <div className="mds-chart-balance-steps">
-            {previous ? (
-              <button
-                type="button"
-                className="mds-chart-balance-step"
-                aria-label={previous.label}
-                disabled={previous.disabled}
-                onClick={previous.onPress}
-              >
-                <StepArrow side="right" />
-              </button>
+        {next ? (
+          <button
+            type="button"
+            className="mds-chart-balance-step"
+            aria-label={next.label}
+            disabled={next.disabled}
+            onClick={next.onPress}
+          >
+            <ArrowNextIcon size={22} />
+          </button>
+        ) : (
+          <span aria-hidden="true" />
+        )}
+        {onReturn ? (
+          <button
+            type="button"
+            className="mds-chart-balance-heading"
+            aria-label={`${title}، ${onReturn.srLabel}`}
+            onClick={onReturn.onPress}
+          >
+            {/* العنوان داخل الزر: heading بدوره — القارئ يسمع aria-label
+                الزر كاملاً («الأسبوع الماضي، ارجع لهذا الأسبوع»). */}
+            <span role="heading" aria-level={2} id={titleId} className="mds-chart-balance-title">
+              {title}
+            </span>
+            {caption !== undefined ? (
+              <span className="mds-chart-balance-caption">
+                {IsolatedText({ text: caption })}، <span className="mds-chart-balance-return">{onReturn.label}</span>
+              </span>
             ) : null}
-            {next ? (
-              <button
-                type="button"
-                className="mds-chart-balance-step"
-                aria-label={next.label}
-                disabled={next.disabled}
-                onClick={next.onPress}
-              >
-                <StepArrow side="left" />
-              </button>
+          </button>
+        ) : (
+          <div className="mds-chart-balance-heading">
+            <h2 id={titleId} className="mds-chart-balance-title">
+              {title}
+            </h2>
+            {caption !== undefined ? (
+              <span className="mds-chart-balance-caption">{IsolatedText({ text: caption })}</span>
             ) : null}
           </div>
-        ) : null}
+        )}
+        {previous ? (
+          <button
+            type="button"
+            className="mds-chart-balance-step"
+            aria-label={previous.label}
+            disabled={previous.disabled}
+            onClick={previous.onPress}
+          >
+            <ArrowPrevIcon size={22} />
+          </button>
+        ) : (
+          <span aria-hidden="true" />
+        )}
       </header>
       <div className="mds-chart-balance-scale">
         <svg className="mds-chart-balance-art" viewBox="0 0 220 126" aria-hidden="true" focusable="false">

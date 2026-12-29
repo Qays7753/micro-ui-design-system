@@ -37,6 +37,7 @@ import {
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
+import { BarLogo } from '../../shell/BarLogo';
 import { DRIVER_REVIEWS, driverNumber } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
@@ -100,17 +101,24 @@ export function DriverFileScreen() {
             >
               <SaveIcon size={24} weight={driver.favorite ? 'fill' : 'regular'} />
             </IconButton>
-            <AskButton
-              selected={state.ui.askUnread}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-              onLongPress={() => askVoiceLongPress(dispatch)}
-            />
+            /* أمر الجولة 3 البند 6: الشاشة مشتركة (المالك من الدليل
+               والسائق من «اعرض ملفي») — المالك في كل صفحاته كما هو
+               (زر اسأل التفاعلي)، والسائق والمراجع شعار ساكن. */
+            {state.role && state.role !== 'owner' ? (
+              <BarLogo />
+            ) : (
+              <AskButton
+                selected={state.ui.askUnread}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+                onLongPress={() => askVoiceLongPress(dispatch)}
+              />
+            )}
           </>
         }
         onMore={() => setMoreOpen(true)}
       />
       {moreOpen ? (
-        <Sheet label="أفعال الملف" onDismiss={() => setMoreOpen(false)}>
+        <Sheet label="أفعال الملف" variant="choice" onDismiss={() => setMoreOpen(false)}>
           <div className="sim-sheet__body">
             {/* ف6/79و: الرقم الداخلي إلى هنا — لا يقرر به أحد في
                 الرأس. و«انسخ الرقم» بديل عرضه خاماً في الصفحة. */}

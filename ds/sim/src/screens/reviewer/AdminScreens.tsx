@@ -29,7 +29,6 @@
  */
 import {
   ActionBar,
-  AskButton,
   BackIcon,
   Button,
   ConfirmSheet,
@@ -58,13 +57,13 @@ import { dinarText } from '../parts';
 import type { SegmentOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
+import { BarLogo } from '../../shell/BarLogo';
 import { SIM_NOW, bookingNumber, dayDisplay, driverNumber, moneyD } from '../../data/bookings';
 import type { Booking, BookingDriver } from '../../data/bookings';
 import { ADMIN_SIGNALS, docsOfDriver } from '../../data/admin';
 import { PROJECTS } from '../../data/workspace';
 import { driverPhoto, liveDriver, projectNameOf } from '../../delivery/parts';
 import { ActivityLogOf, MoneyBlock, RouteLineOf, RatingDisplay } from '../../delivery/parts';
-import { askVoiceLongPress } from '../../ask/voice';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { OWNER_CONTACT_PHONE } from '../../data/contact';
 // R4-25: أشرطة فعل الشاشات الكاملة تمر عبر SimActionBar (P6.2) ليُقاس
@@ -80,7 +79,6 @@ import { arabicCount } from '../../lib/arabicCount';
  *  بلا more†: قرارات الإدارة في الكائن نفسه (P11/21.2) فلا أفعال
  *  ثانوية في الزاوية. */
 function SubBar({ name }: { name: string }) {
-  const state = useSim();
   const dispatch = useSimDispatch();
   return (
     <ContextBar
@@ -91,11 +89,8 @@ function SubBar({ name }: { name: string }) {
         </IconButton>
       }
       trailing={
-        <AskButton
-          selected={state.ui.askUnread}
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-            onLongPress={() => askVoiceLongPress(dispatch)}
-        />
+        /* أمر الجولة 3 البند 6: شاشات المراجع — الشعار الساكن. */
+        <BarLogo />
       }
     />
   );

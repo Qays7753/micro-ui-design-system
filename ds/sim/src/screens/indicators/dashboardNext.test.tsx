@@ -202,8 +202,9 @@ describe('«أرقام مشروعك» القادمة خلف المفتاح', () 
     });
     const financeHero = document.querySelector('.mds-hero-surface')?.textContent ?? '';
     expect(financeHero).toContain(cashText);
-    const forYouTile = screen.getByText('لك').closest('.mds-tile')?.textContent ?? '';
-    const againstTile = screen.getByText('عليك').closest('.mds-tile')?.textContent ?? '';
+    // MICRO-R7 (2/08): «لك» و«عليك» قطعتا MoneyQuad في «فلوسك».
+    const forYouTile = screen.getByText('لك').closest('.mds-money-quad-cell')?.textContent ?? '';
+    const againstTile = screen.getByText('عليك').closest('.mds-money-quad-cell')?.textContent ?? '';
     expect(forYouTile).toContain(forYouText);
     expect(againstTile).toContain(againstYouText);
 
