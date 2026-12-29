@@ -72,7 +72,8 @@ describe('SA4 · the matching normalizes then contains', () => {
   });
   it('«الصناديق» contains «صناديق»; «ربحت» contains «ربح»', () => {
     expect(askOwner(S(), 'كم في الصناديق الآن؟').status).toBe('answer');
-    expect(askOwner(S(), 'كم ربحت هالشهر؟').status).toBe('limit');
+    // بند 3 (أمر المالك 30/12/2026): الربح يُجاب من حساب المؤشرات
+    expect(askOwner(S(), 'كم ربحت هالشهر؟').status).toBe('answer');
   });
   it('ة/ه and ى/ي unify: «مهامي» stays findable, «الصناديق» matches via الهاء', () => {
     expect(askDriver(S(), 'شو مهامي اليوم؟').status).toBe('answer');
@@ -253,9 +254,15 @@ describe('SA4 · س8: مين أكثر زبون دفع هالشهر؟', () => {
 });
 
 describe('SA4 · س9: كم ربحت هالشهر؟', () => {
-  it('answers the limit: لا أملك بيانات كافية', () => {
+  it('answers from the indicators profit (بند 3)', () => {
     const r = askOwner(S(), 'كم ربحت هالشهر؟');
-    expect(r).toMatchObject({ status: 'limit', text: 'لا أملك بيانات كافية لهذا السؤال.' });
+    expect(r.status).toBe('answer');
+    if (r.status === 'answer') {
+      expect(r.parts.length).toBeGreaterThanOrEqual(2);
+      expect(r.parts[0]!.kind).toBe('answer');
+      // الجملة تقول معنى الرقم: صافي المبيعات ناقص المصاريف
+      expect(JSON.stringify(r.parts)).toContain('صافي المبيعات');
+    }
   });
 });
 

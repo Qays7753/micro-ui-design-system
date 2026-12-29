@@ -1382,8 +1382,11 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         /* 79 (§6، ف8): الجدول بلا صندوق — سطر رأس type.caption بلون
             text-secondary، ثم صفوف بحشوة space.8 عمودياً، والقيمة
             type.amount-row في النهاية، وفاصل line-table بين الصفوف.
-            §2.6 (القرار 85): صفوف الجدول تأخذ ألوانها من معنى رأسها. */
+            §2.6 (القرار 85): صفوف الجدول تأخذ ألوانها من معنى رأسها.
+            بند 3 (أمر المالك 30/12/2026): عمود «منذ» (عمر الدين لا
+            تاريخ استحقاقه) يُعرض سطراً ثانوياً تحت المبلغ. */
         const tableDirection = tableDirectionOf(part.headers);
+        const ageUnder = part.headers[2] === 'منذ';
         return (
           <div key={j} className="sim-ask-table">
             <p className="sim-ask-table-head">{part.headers.join(' · ')}</p>
@@ -1393,6 +1396,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                   <span className="sim-ask-table-label">{'text' in row[0]! ? row[0].text : ''}</span>
                   <span className="sim-ask-table-value">
                     {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount, tableDirection) : row[1].text) : undefined}
+                    {ageUnder && row[2] && 'text' in row[2] ? (
+                      <span className="sim-ask-table-age">{row[2].text}</span>
+                    ) : null}
                   </span>
                 </div>
               ))}

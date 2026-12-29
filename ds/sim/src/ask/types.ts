@@ -75,8 +75,13 @@ export interface SimStateLike {
     to?: string;
   }>;
   orders: ReadonlyArray<{ id: string; project: string; customer: string; content: string; price: number | null; dueDate: string | null; time: string | null; status: string }>;
-  debts: ReadonlyArray<{ id: string; party: string; side: 'forYou' | 'againstYou'; remaining: number; dueDate: string | null; overdue: boolean; settled: boolean }>;
+  debts: ReadonlyArray<{ id: string; party: string; side: 'forYou' | 'againstYou'; remaining: number; dueDate: string | null; overdue: boolean; settled: boolean; since: string }>;
   deliveries: ReadonlyArray<{ id: string; driver: string | null; status: string; date: string }>;
+  /* بند 3 (أمر المالك 30/12/2026): «كم ربحت هالشهر؟» من حساب الربح
+   * المعروض في المؤشرات نفسه (periodFigures) — يحتاج مفتاح الافتتاحي
+   * غير المعروف وعقد المراجعة الحاسم للفجوات، إن وُجدا في الحالة. */
+  toggles?: { unknownOpening: boolean };
+  reviews?: { lastClean: unknown; lastDone: string | null };
 }
 
 export type AskResult =
