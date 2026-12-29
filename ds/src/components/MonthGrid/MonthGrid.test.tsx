@@ -323,7 +323,7 @@ describe('MonthGrid cellShape="square" + items[].attention (MAIN-SCREENS-1.1 §4
     expect(css).toContain('border-radius: var(--mds-radius-md)');
     expect(css).toContain('background-color: var(--mds-color-surface-well)');
     expect(css).toMatch(/--square \.mds-month-cell-button--today \.mds-month-square[^{]*\{[^}]*var\(--mds-role-today-ring\)/s);
-    expect(css).toMatch(/--square \.mds-month-cell-button--selected \.mds-month-square \{[^}]*var\(--mds-color-brand-anchor\)/s);
+    expect(css).toMatch(/--square \.mds-month-cell-button--selected \.mds-month-square \{[^}]*var\(--mds-role-chosen-bg\)/s);
     expect(css).toMatch(/--square \.mds-month-dots--attention \.mds-month-dot \{[^}]*var\(--mds-role-dot-attention\)/s);
   });
 
@@ -471,8 +471,8 @@ describe('MonthGrid cellShape="plain" (DESIGN-STANDARD-4.0 K3.1)', () => {
     const selectedMark = container.querySelector('.mds-month-cell-button--selected .mds-month-mark--plain') as HTMLElement;
     expect(selectedMark).not.toBeNull();
     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
-    expect(css).toMatch(/--plain \.mds-month-cell-button--selected \.mds-month-mark--plain \{[^}]*var\(--mds-color-brand-anchor\)/s);
-    expect(css).toMatch(/--plain \.mds-month-cell-button--selected \.mds-month-mark--plain \{[^}]*var\(--mds-color-on-anchor\)/s);
+    expect(css).toMatch(/--plain \.mds-month-cell-button--selected \.mds-month-mark--plain \{[^}]*var\(--mds-role-chosen-bg\)/s);
+    expect(css).toMatch(/--plain \.mds-month-cell-button--selected \.mds-month-mark--plain \{[^}]*var\(--mds-role-chosen-ink\)/s);
   });
 
   it('the dots ONLY on days with items — a day with no items carries no dot row at all', () => {
@@ -768,9 +768,9 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
 
   it('selected fills its tile brand-anchor, the number and dot on-anchor (أ3 state 4) — CSS contract', () => {
     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
-    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-tile \{[^}]*var\(--mds-color-brand-anchor\)/s);
-    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-tile \{[^}]*var\(--mds-color-on-anchor\)/s);
-    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-dot \{[^}]*var\(--mds-color-on-anchor\)/s);
+    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-tile \{[^}]*var\(--mds-role-chosen-bg\)/s);
+    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-tile \{[^}]*var\(--mds-role-chosen-ink\)/s);
+    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-dot \{[^}]*var\(--mds-role-chosen-ink\)/s);
   });
 
   it('today rides the terracotta ring OUTSIDE the tile (state 5), staying when today is selected (state 6)', () => {
@@ -792,7 +792,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
   it('the press states ride surface-pressed / brand-anchor-pressed (state 9) and the focus ring INSIDE the tile (state 10)', () => {
     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
     expect(css).toMatch(/--tile \.mds-month-cell-button--pressed \.mds-month-tile,[^{]*\{[^}]*var\(--mds-role-pressed-on-surface\)/s);
-    expect(css).toMatch(/--selected\.mds-month-cell-button--pressed \.mds-month-tile,[^{]*\{[^}]*var\(--mds-role-pressed-on-anchor\)/s);
+    expect(css).toMatch(/--selected\.mds-month-cell-button--pressed \.mds-month-tile,[^{]*\{[^}]*var\(--mds-role-chosen-pressed\)/s);
     expect(css).toMatch(
       /--tile \.mds-month-cell-button:focus-visible \.mds-month-tile \{[^}]*outline-offset: calc\(-1 \* var\(--mds-border-focus-ring-offset\)\)/s,
     );

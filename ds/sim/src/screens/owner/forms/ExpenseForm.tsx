@@ -252,6 +252,10 @@ export function ExpenseForm({
               type: 'form/expense',
               input: { ...input, category: category as ExpenseCategory },
               occurrence: occ,
+              /* أمر المالك 29/12/2026: «دفعت» من شاشة المواعيد تبقى
+               *  «سُجّل الدفع» وحدها؛ وخيار PS-11 من النموذج يظهر
+               *  قطعة «تم الحفظ» (occ بلا fromSchedule). */
+              ...(scheduleOcc ? { fromSchedule: true } : {}),
             });
           }}
           closeSheetOnShown

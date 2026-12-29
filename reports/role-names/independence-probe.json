@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "per_name_counts": {
+    "primary-bg": 53,
+    "primary-ink": 144,
+    "hero-bg": 15,
+    "hero-ink": 161,
+    "chosen-bg": 26,
+    "chosen-ink": 94
+  },
+  "pressed": {
+    "primary-pressed": {
+      "own": "rgb(127, 63, 178)",
+      "others": {
+        ".mds-hero-action": "rgb(10, 47, 53)",
+        ".mds-filter-chip--selected": "rgb(10, 47, 53)"
+      }
+    },
+    "hero-pressed": {
+      "own": "rgb(127, 63, 178)",
+      "others": {
+        ".mds-button--primary": "rgb(10, 47, 53)",
+        ".mds-filter-chip--selected": "rgb(10, 47, 53)"
+      }
+    },
+    "chosen-pressed": {
+      "own": "rgb(127, 63, 178)",
+      "others": {
+        ".mds-button--primary": "rgb(10, 47, 53)",
+        ".mds-hero-action": "rgb(10, 47, 53)"
+      }
+    }
+  },
+  "problems": []
+}

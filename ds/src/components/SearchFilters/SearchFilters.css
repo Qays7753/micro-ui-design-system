@@ -16,8 +16,8 @@
   padding: 0 var(--mds-space-16);
   border: none;
   border-radius: var(--mds-radius-lg);
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-role-primary-ink);
   font-family: var(--mds-type-button-font);
   font-size: var(--mds-type-button-size);
   font-weight: var(--mds-type-button-weight);
@@ -101,9 +101,9 @@
 .mds-filter-bar-chip:active { background-color: var(--mds-color-surface-pressed); }
 
 .mds-filter-bar-chip[aria-pressed='true'] {
-  border-color: var(--mds-color-brand-anchor);
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  border-color: var(--mds-role-chosen-bg);
+  background-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 /* ── داخل صفحة «حدّد بحثك» ── */

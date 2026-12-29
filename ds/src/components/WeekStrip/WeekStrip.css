@@ -103,8 +103,8 @@
 /* Selected: the circle fills brand-anchor, the number goes on-anchor;
    today's ring stays when the selected day IS today (§3.2 item 2). */
 .mds-week-strip-day--selected .mds-week-strip-mark {
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 /* The item dots: up to 3 of dot-event 6, 2 apart; 4+ renders the count. */

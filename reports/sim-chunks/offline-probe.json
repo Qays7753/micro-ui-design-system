@@ -1,0 +1,57 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "title": "بناء المحاكاة بالمفاتيح كلها مفتوحة",
+      "ok": true,
+      "note": "VITE_MARKET_NEXT=1 وVITE_MONEY_NEXT=1 مع START وNOTIFY وSEARCH وPANEL وDASH"
+    },
+    {
+      "title": "كل ملف js وcss تحت حد workbox ‏2 MiB (بلا رفع للحد)",
+      "ok": true,
+      "note": "5 ملفاً، أكبرها 1199.16 kB"
+    },
+    {
+      "title": "كل الأجزاء الثلاثة في precache",
+      "ok": true,
+      "note": "5 ملف js وcss، 6 مدخل precache"
+    },
+    {
+      "title": "أول زيارة: التطبيق يفتح وعامل الخدمة نشط",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "title": "بلا شبكة: التطبيق يُفتح من الكاش (شاشة الأدوار مرئية)",
+      "ok": true,
+      "note": "     ZZman Greensمالكععمر الزعبيسائقممخبز الأصيل للجملةموردم"
+    },
+    {
+      "title": "صفر أخطاء صفحة بلا شبكة",
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "chunks": [
+    {
+      "file": "index-C29Qd1Ml.js",
+      "kb": 1199.16
+    },
+    {
+      "file": "library-CP13xfC0.js",
+      "kb": 706.22
+    },
+    {
+      "file": "react-BuQOX7bh.js",
+      "kb": 187.85
+    },
+    {
+      "file": "index-nxNnnPqo.css",
+      "kb": 156.35
+    },
+    {
+      "file": "library-C77tTFIN.css",
+      "kb": 457.09
+    }
+  ]
+}
