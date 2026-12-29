@@ -30,7 +30,10 @@ describe('tokens', () => {
     // fe642d87) — the filter cell's two-line gap needed a real step.
     // space.10 joined the ladder with V01 movement-detail (8ef22fa2f،
     // فجوة الأيقونة والمبلغ) — التحديث هنا يواكب مصدر main.
-    expect(getToken('space')).toEqual([2, 4, 8, 10, 12, 16, 20, 24, 32, 40, 56]);
+    // space.14 وspace.28 انضما بالجولة 4 (أمر الثاني البند 4: رموز
+    // StartFlow.css الخمسة بقيمها — الاسم يطابق قيمته)، وspace.80
+    // قيمتها 100 (البديل القائم في StartFlow.css قبل رمزه).
+    expect(getToken('space')).toEqual([2, 4, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 56, 100]);
     // size.icon.22 joined the ladder with the money tiles (#88,
     // micro-r3-1/2-money-tiles: the money-color circle / icon is 22 —
     // tokens.size['money-tile-icon']).
