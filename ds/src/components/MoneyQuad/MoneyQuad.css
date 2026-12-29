@@ -133,22 +133,10 @@
   transform: scale(var(--mds-motion-press-scale-button));
 }
 
-.mds-money-quad-cell--plain:active {
-  background-color: var(--mds-color-surface-pressed);
-}
-
 .mds-money-quad-cell:disabled {
   color: var(--mds-color-disabled-fg);
   background-color: var(--mds-color-surface);
   cursor: default;
-}
-
-.mds-money-quad-center:active {
-  transform: translate(50%, -50%) scale(var(--mds-motion-press-scale-button));
-}
-
-[dir='ltr'] .mds-money-quad-center:active {
-  transform: translate(-50%, -50%) scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-money-quad-center:disabled {
@@ -167,7 +155,15 @@
 .mds-money-quad-cell--in:active,
 .mds-money-quad-cell--out:active { filter: brightness(.9); }
 
-.mds-money-quad-center:active { background-color: var(--mds-color-brand-anchor-pressed); }
+.mds-money-quad-center:active {
+  background-color: var(--mds-color-brand-anchor-pressed);
+  /* الوسط يحفظ انزياح تمركزه مع الانضغاط (23.2 — عقد المستودع). */
+  transform: translate(50%, -50%) scale(var(--mds-motion-press-scale-button));
+}
+
+[dir='ltr'] .mds-money-quad-center:active {
+  transform: translate(-50%, -50%) scale(var(--mds-motion-press-scale-button));
+}
 
 .mds-money-quad button:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);

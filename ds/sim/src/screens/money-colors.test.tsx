@@ -78,7 +78,12 @@ async function enterMovements() {
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
   await press(tab);
   await settleTransition();
-  await press(screen.getAllByText('الكل')[0]!);
+  // MICRO-R7 (2/05): «الكل» الأول صار «الكل» بطاقة «يحتاجك» (قسمها فوق
+  // الحركات) — رابط الحركات هو «الكل» قسم الحركات نفسه.
+  const movementsAll = [...document.querySelectorAll('[data-section-kind="history"]')]
+    .flatMap((sec) => Array.from(sec.querySelectorAll('button, [role="button"]')))
+    .find((b) => b.textContent?.trim() === 'الكل');
+  await press((movementsAll ?? screen.getAllByText('الكل')[0]!) as HTMLElement);
   await settleTransition();
   return document.querySelector('[data-sim-screen-body="movements"]');
 }
@@ -173,7 +178,12 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
-    await press(screen.getAllByText('الكل')[0]!);
+    // MICRO-R7 (2/05): «الكل» يحتاجك فوق «الكل» الحركات — رابط الحركات
+    // من قسم الحركات نفسه.
+    const movementsAll = [...document.querySelectorAll('[data-section-kind="history"]')]
+      .flatMap((sec) => Array.from(sec.querySelectorAll('button, [role="button"]')))
+      .find((b) => b.textContent?.trim() === 'الكل');
+    await press((movementsAll ?? screen.getAllByText('الكل')[0]!) as HTMLElement);
     await settleTransition();
     const body = document.querySelector('[data-sim-screen-body="movements"]');
     expect(body).toBeTruthy();
@@ -205,7 +215,10 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     const tab2 = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab2);
     await settleTransition();
-    await press(screen.getAllByText('الكل')[0]!);
+    const movementsAll2 = [...document.querySelectorAll('[data-section-kind="history"]')]
+      .flatMap((sec) => Array.from(sec.querySelectorAll('button, [role="button"]')))
+      .find((b) => b.textContent?.trim() === 'الكل');
+    await press((movementsAll2 ?? screen.getAllByText('الكل')[0]!) as HTMLElement);
     await settleTransition();
     const body2 = document.querySelector('[data-sim-screen-body="movements"]');
     expect([...body2!.querySelectorAll('.mds-object-row-time--problem')].some((b) => b.textContent === 'صارت تحت الصفر')).toBe(true);
@@ -227,12 +240,14 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     const body = document.querySelector('[data-sim-screen-body="finance"]');
     expect(body).toBeTruthy();
 
-    // §2.3: بلاطة «لك» أخضر و«عليك» بترولي — المعنى من Money/direction
-    // (دائرة البلاطتين تنتظر شكل البلاطات من Claude Design).
-    const forTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('لك'));
-    const againstTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('عليك'));
-    expect(forTile?.querySelector('.mds-money--in')).toBeTruthy();
-    expect(againstTile?.querySelector('.mds-money--out')).toBeTruthy();
+    // MICRO-R7 (2/08): «لك» و«عليك» قطعتا MoneyQuad — أخضر وبترولي
+    // من tone القطعة نفسها (§1: الكاش والحساب أبيض).
+    const quadCells = [...body!.querySelectorAll('[data-ds-check="money-quad"] .mds-money-quad-cell')];
+    const forTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'لك');
+    const againstTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'عليك');
+    expect(forTile?.className).toContain('mds-money-quad-cell--in');
+    expect(againstTile?.className).toContain('mds-money-quad-cell--out');
+    expect(quadCells[0]?.className).toContain('mds-money-quad-cell--plain');
     // ف5 (نصفها الظاهر هنا): الدين نفسه بلونه في البلاطة وفي صفه
     const forRow = [...body!.querySelectorAll('#finance-for-you .mds-balance-row')].find((r) =>
       r.textContent?.includes('سلمى الحوراني'),
@@ -248,25 +263,42 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     // قرار المالك 24/12/2026: صندوقان فقط — لا صف محفظة تحت الشبكة،
     // وبلاطتا الصندوقين الكاش والحساب (لا ثالثة لهما).
     expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
-    expect([...body!.querySelectorAll('.mds-tile')].filter((t) => t.textContent?.startsWith('المحفظة'))).toHaveLength(0);
-    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('الكاش'));
-    const accountTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('الحساب'));
+    const cashTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش');
+    const accountTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الحساب');
     expect(cashTile).toBeTruthy();
     expect(accountTile).toBeTruthy();
-    // §2.2: الصندوق تحت الصفر — بطاقة الكاش (بيانات الاختبار أنزلته
-    // −78.750) رصيده بإشارته الحقيقية «−» بلون المشكلة من Money نفسها،
-    // وشارة «تحت الصفر» مكان الكلمة تحت الرقم (القرار 88 §1/§5).
+    // §2.2 + MICRO-R7 ر6: الصندوق تحت الصفر — رصيد الكاش بإشارته
+    // الحقيقية «−» بلون المشكلة من Money نفسها؛ وشارة «تحت الصفر»
+    // حُذفت من القطعة (تظهر في «يحتاجك» — NeedsYou صف الصندوق السالب).
     expect(cashTile!.querySelector('.mds-money--below')).toBeTruthy();
     expect(cashTile!.textContent).toContain('−57.250');
-    expect(cashTile!.querySelector('.mds-tile-line .mds-status-badge')?.textContent).toBe('تحت الصفر');
+    // الشارة المرئية حُذفت من القطعة — وكلمة القارئ «تحت الصفر» في
+    // Money نفسه تبقى (قراءة صادقة لا شارة مرسومة).
+    expect(quadCells.every((t) => t.querySelector('.mds-status-badge') === null)).toBe(true);
 
-    // §2.1: مسودة «يحتاجك» MovementRow — دائرة اتجاهها وشارة «لم يُحفظ»
-    const draftRow = [...body!.querySelectorAll('.mds-movement-row')].find((r) =>
+    // §2.1 + MICRO-R7 (2/05): المسودة عنصر «يحتاجك» NeedsYou — جملتها
+    // «أعد حفظ: …» وحالتها «لم يُحفظ». قائمة المال أربعة عناصر فلا يظهر
+    // المسودة في الثلاثة الأولى — يظهر في ورقة «كل ما يحتاجك».
+    const needsAll = [...body!.querySelectorAll('[data-section-kind="needs-you"] button, [data-section-kind="needs-you"] [role="button"]')]
+      .find((b) => b.textContent?.trim() === 'الكل');
+    expect(needsAll).toBeTruthy();
+    await press(needsAll!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    const draftNeed = [...document.querySelectorAll('.mds-sheet')].find((r) =>
       r.textContent?.includes('رول طباعة UV DTF — تجربة'),
     );
-    expect(draftRow).toBeTruthy();
-    expect(draftRow!.className).toContain('mds-movement-row--out');
-    expect(draftRow!.textContent).toContain('لم يُحفظ');
+    expect(draftNeed).toBeTruthy();
+    // ورقة «الكل» ترسم المسودة ObjectRow بجملتها (05 §3) — وكلمة
+    // «لم يُحفظ» في صفوف البطاقة نفسها (حالة العنصر من الحالة الخام).
+    expect(draftNeed!.textContent).toContain('أعد حفظ');
+    const needsCloser = [...document.querySelectorAll<HTMLButtonElement>('.mds-sheet button')]
+      .find((btn) => (btn.getAttribute('aria-label') ?? '') === 'أغلق')!;
+    await press(needsCloser);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
   });
 
   test('§6/ف17: مع الإخفاء يخفى رصيد الصندوق تحت الصفر «•••• د» بلا إشارة ولا يُعرف سالبه (قرار المالك: لا محفظة)', async () => {
@@ -299,12 +331,14 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     const body = document.querySelector('[data-sim-screen-body="finance"]');
     // قرار المالك: لا صف محفظة — البطاقتان وحدهما (الكاش والحساب).
     expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
-    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('الكاش'));
-    expect(cashTile).toBeTruthy();
+    const cashCell = [...body!.querySelectorAll('[data-ds-check="money-quad"] .mds-money-quad-cell')]
+      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش');
+    expect(cashCell).toBeTruthy();
     // §6: كل مبلغ «•••• د» بلا إشارة — ولا يُعرف صندوق تحت الصفر (ف17):
-    // رصيد الكاش (−78.750 في بيانات الاختبار) مخفي بلا «−» ولا شارة.
-    expect(cashTile!.textContent).toContain('••••');
-    expect(cashTile!.textContent).not.toContain('−');
+    // رصيد الكاش (−78.750 في بيانات الاختبار) مخفي بلا «−» ولا شارة
+    // (MICRO-R7 ر6: الشارة حُذفت من القطعة أصلاً).
+    expect(cashCell!.textContent).toContain('••••');
+    expect(cashCell!.textContent).not.toContain('−');
     expect([...body!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
   });
 });
@@ -398,9 +432,10 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     await settleTransition();
     // الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−57.250» حمراء
     // وشارة «تحت الصفر» (الورقة من بطاقة «الكاش» — لا صف محفظة بعد اليوم)
-    const cashTile = [...document.querySelectorAll('#finance-funds .mds-tile')]
-      .find((t) => t.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
-    await press(cashTile);
+    // MICRO-R7 (2/08): الورقة من قطعة «الكاش» في MoneyQuad (كانت البلاطة).
+    const cashCell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
+      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش')!;
+    await press(cashCell);
     const sheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
     expect(sheet.querySelector('.mds-object-header-meta .mds-money--below')).toBeTruthy();
     expect([...sheet.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'تحت الصفر')).toBeTruthy();
@@ -433,12 +468,15 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     await act(async () => {
       await new Promise((r) => setTimeout(r, 900));
     });
-    const cashAfter = [...document.querySelectorAll('#finance-funds .mds-tile')]
-      .find((t) => t.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
+    const cashAfter = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
+      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش')!;
     expect(cashAfter.querySelector('.mds-money--below')).toBeNull();
     expect(cashAfter.textContent).toContain('42.750');
     // وفي «الحركات»: شارة العبور زالت (رجع الصندوق — §2.1)
-    await press(screen.getAllByText('الكل')[0]!);
+    const movementsAll3 = [...document.querySelectorAll('[data-section-kind="history"]')]
+      .flatMap((sec) => Array.from(sec.querySelectorAll('button, [role="button"]')))
+      .find((b) => b.textContent?.trim() === 'الكل');
+    await press((movementsAll3 ?? screen.getAllByText('الكل')[0]!) as HTMLElement);
     await settleTransition();
     const movBody = document.querySelector('[data-sim-screen-body="movements"]')!;
     expect([...movBody.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
