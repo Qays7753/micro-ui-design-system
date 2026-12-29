@@ -569,6 +569,9 @@ export function payLapsedOccurrence(
       note: `دفعت · ${name} (${o.dueOn})`,
     },
     occurrence: { scheduleId, dueOn: o.dueOn },
+    /* أمر المالك 29/12/2026: مواعيد الدفع تبقى «سُجّل الدفع» —
+     *  لا قطعة «تم الحفظ» فوق Toast من هذا الطريق. */
+    fromSchedule: true,
   });
 }
 

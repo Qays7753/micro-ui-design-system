@@ -5,7 +5,10 @@
     <!-- viewport-fit=cover for the safe areas; zooming stays allowed (§9.ب 7). -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#E8ECEF" />
+    <!-- جولة الأساس (البند 5): لون المتصفح من color.canvas في
+         docs/design-system/tokens.json — يستبدل الوسمَ وقت البناء
+         المحوِّل sim-theme-color-from-tokens في vite.config.ts. -->
+    <meta name="theme-color" content="%CANVAS_COLOR%" />
     <title>مايكرو</title>
 
     <!-- Icons: the owner's ready-made platform icons, used as-is (owner decision 5). -->
