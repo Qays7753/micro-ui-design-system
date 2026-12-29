@@ -32,8 +32,13 @@ import type { SimState } from './types';
  *  والمتبقي من كل دين صارا يُحسبان من العمليات الفعّالة المرتبطة به،
  *  فاللقطات القديمة تُحوَّل: كل دين مدفوعه المخزّن بلا عمليات تفسره
  *  تُضاف عمليات فرقه (بلا صندوق فلا يتغير رصيد ولا ربح)، والمغلق
- *  بإبطال قديم (إلغاء تسليم رجّع الطلب مجدولاً) يحمل علم voided. */
-export const DATA_VERSION = 6;
+ *  بإبطال قديم (إلغاء تسليم رجّع الطلب مجدولاً) يحمل علم voided.
+ *  v7 (أمر المالك 29/12/2026 البند 8 — قائمة التصنيف الواحدة):
+ *  SCHEDULE_CATEGORIES حُذفت ومواعيد الدفع تختار من EXPENSE_CATEGORIES
+ *  نفسها، فتصنيف الموعد المحفوظ بالتسمية القديمة يُحوَّل إلى تسميته
+ *  الجديدة ولا يضيع («كهرباء وماء» ← «كهرباء ومياه»، و«رواتب» ←
+ *  «رواتب وأجور»، و«مشتريات» ← أقرب أنواعها «مواد وتغليف»). */
+export const DATA_VERSION = 7;
 
 const PREFIX = 'micro-sim';
 
@@ -150,6 +155,25 @@ const MIGRATIONS: Record<number, Migration> = {
       }
     }
     s.movements = movements;
+    return s;
+  },
+  /* v6 → v7 (أمر المالك 29/12/2026 البند 8 — قائمة التصنيف الواحدة):
+   * تصنيف الموعد المحفوظ بالتسمية القديمة يُحوَّل إلى تسميته الجديدة
+   * ولا يضيع: «كهرباء وماء» ← «كهرباء ومياه»، و«رواتب» ← «رواتب
+   * وأجور»، و«مشتريات» ← أقرب أنواعها «مواد وتغليف» — وما تسميته
+   * موجودة في القائمة الواحدة تبقى كما هي. */
+  6: (snapshot) => {
+    const s = (snapshot ?? {}) as { paymentSchedules?: Array<Record<string, unknown>> };
+    const LABELS: Record<string, string> = {
+      'كهرباء وماء': 'كهرباء ومياه',
+      'رواتب': 'رواتب وأجور',
+      'مشتريات': 'مواد وتغليف',
+    };
+    if (Array.isArray(s.paymentSchedules)) {
+      s.paymentSchedules = s.paymentSchedules.map((p) =>
+        typeof p.category === 'string' && LABELS[p.category] ? { ...p, category: LABELS[p.category]! } : p,
+      );
+    }
     return s;
   },
 };

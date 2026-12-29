@@ -101,6 +101,80 @@ export function computedDebts(debts: readonly Debt[], movements: readonly Moveme
   return changed ? out : (debts as Debt[]);
 }
 
+/** إعادة توزيع تسديد حركة موزَّعة على خطوط (debtCredits) على مبلغها
+ *  الجديد — الأقدم أولاً (ترتيب الخريطة ترتيب التوزيع الأصلي) وبسعة
+ *  كل خط قبل هذه الحركة (الكلي − ما سدّده غيرها). التعديل في
+ *  reducer والسؤال عن الاسم في namelessReopenedBy يستعملانها. */
+export function redistributeDebtCredits(
+  m: Movement,
+  newAmount: number,
+  debts: readonly Debt[],
+): Record<string, number> {
+  let left = newAmount;
+  const credits: Record<string, number> = {};
+  for (const [lineId, oldTake] of Object.entries(m.debtCredits ?? {})) {
+    if (left <= 0) break;
+    const line = debts.find((d) => d.id === lineId);
+    if (!line) continue;
+    const capacity = Math.max(0, line.total - (line.paid - oldTake));
+    const take = Math.min(left, capacity);
+    if (take > 0) {
+      credits[lineId] = take;
+      left -= take;
+    }
+  }
+  return credits;
+}
+
+/** أمر المالك 29/12/2026 (البند 9): عمليات التحصيل والسداد الفعّالة
+ *  المسجَّلة على خط دين سابق — تصحيحه (debt/fixPrior) يُرفض بها
+ *  (تُعرض العمليات المانعة في صفحة الدين). */
+export function priorDebtBlockers(movements: readonly Movement[], debtId: string): Movement[] {
+  return movements.filter((m) => {
+    if (!m.saved || m.cancelled) return false;
+    if (m.op !== 'collect' && m.op !== 'pay') return false;
+    if (m.linkedDebtId === debtId) return true;
+    const credits = m.debtCredits as Record<string, number> | undefined;
+    return credits !== undefined && credits[debtId] !== undefined;
+  });
+}
+
+/** أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): الخطوط التي
+ *  يعيد فتحها عكس هذه الحركة وبلا اسم لها — إلغاؤها أو تعديلها إلى
+ *  أقل يسقط تسديداتها من خطوطها فيعود المبلغ ديناً، وكل دين يعود
+ *  بلا اسم مرفوض: يُطلب الاسم قبل التنفيذ (customerName مع الفعل)
+ *  وبلا اسم لا يتغير شيء. تُحسب بالمحاكاة نفسها (computedDebts على
+ *  الحركة معطَّلة أو بمبلغها الجديد) فلا فرق بين السؤال والتنفيذ. */
+export function namelessReopenedBy(
+  debts: readonly Debt[],
+  movements: readonly Movement[],
+  id: string,
+  newAmount?: number,
+): Debt[] {
+  const m = movements.find((x) => x.id === id);
+  if (!m || !m.saved || m.cancelled) return [];
+  const before = computedDebts(debts, movements);
+  const after = computedDebts(
+    before,
+    movements.map((x) => {
+      if (x.id !== id) return x;
+      if (newAmount === undefined) return { ...x, saved: false };
+      return {
+        ...x,
+        amount: newAmount,
+        ...(m.debtCredits ? { debtCredits: redistributeDebtCredits(m, newAmount, before) } : {}),
+      };
+    }),
+  );
+  const reopened: Debt[] = [];
+  for (const a of after) {
+    if (a.voided === true || a.party.trim()) continue;
+    const b = before.find((d) => d.id === a.id)!;
+    if (a.remaining > b.remaining) reopened.push(a);
+  }
+  return reopened;
+}
+
 /** The fund's balance = the exact sum of its movements (§5.2.2's rule). */
 export function fundBalance(movements: readonly Movement[], fund: FundId): number {
   return movements.reduce((sum, m) => sum + movementEffectOnFund(m, fund), 0);

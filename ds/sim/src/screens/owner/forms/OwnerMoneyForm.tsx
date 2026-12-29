@@ -8,6 +8,7 @@
 import { useMemo, useState } from 'react';
 import {
   AmountField,
+  ConfirmSheet,
   DateLine,
   InlineBanner,
   NameField,
@@ -109,8 +110,19 @@ export function OwnerMoneyForm({ onDismiss, recon, initialDirection }: { onDismi
   const complete = amountFils > 0 && fund !== undefined && (!needsName || name.trim() !== '') && preview.ok;
   const logicError = preview.ok ? null : FORM_ERRORS[preview.error ?? 'E-AMOUNT'];
 
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً
+   *  (W07) — والمبلغ أولاً ثم الاسم (كما كان ترتيبه). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [initial] = useState({ amount, name, day, note, kind });
+  const dirty =
+    amount !== initial.amount || name !== initial.name || day !== initial.day ||
+    note !== initial.note || kind !== initial.kind;
+  const askClose = () => (!saved && dirty ? setExitAsk(true) : onDismiss());
+
   return (
-    <Sheet label="إيداع أو سحب شخصي" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
+    <Sheet label="إيداع أو سحب شخصي" size="full" onDismiss={askClose} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
       <FormBody>
         {/* مفتاح الاتجاه — مقفول حسب السؤال بالمطابقة (G-21). */}
         {!lockedDirection ? (
@@ -164,11 +176,23 @@ export function OwnerMoneyForm({ onDismiss, recon, initialDirection }: { onDismi
           disabled={!complete}
           save={() => {
             if (!complete || !fund) return;
+            setSaved(true);
             dispatch({ type: 'form/ownerMoney', input: { ...input, fund } });
           }}
           closeSheetOnShown
         />
       </FormBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
