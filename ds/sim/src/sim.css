@@ -3503,7 +3503,7 @@ button.sim-later--tap {
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-12);
-  min-block-size: var(--mds-size-control-sm-touch, 56px);
+  min-block-size: var(--mds-size-control-lg);
   padding: var(--mds-space-8) var(--mds-space-16);
   width: 100%;
   font: inherit;
@@ -3521,7 +3521,7 @@ button.sim-later--tap {
 
 .sim-help-faq__chev {
   flex: none;
-  transition: transform var(--mds-motion-duration-quick) ease;
+  transition: transform var(--mds-motion-duration-xs) ease;
 }
 
 .sim-help-faq__chev--open {
@@ -3704,7 +3704,7 @@ button.sim-later--tap {
   border: 0;
   color: var(--mds-color-on-anchor-secondary);
   font: inherit;
-  min-block-size: var(--mds-size-control-sm-touch, 48px);
+  min-block-size: var(--mds-size-control-sm);
   padding-inline: var(--mds-space-16);
 }
 

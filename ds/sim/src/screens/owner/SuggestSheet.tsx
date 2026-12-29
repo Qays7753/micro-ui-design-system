@@ -28,6 +28,9 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
   const [price, setPrice] = useState('');
   const [deliveryDate, setDeliveryDate] = useState(b?.deliveryDate.split('T')[0] ?? '2026-11-27');
   const [arrival, setArrival] = useState<ArrivalChoice | null>(b?.arrival ?? null);
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
   if (!b) return null;
 
   const currentFee = b.offeredPrice ?? b.expectedPrice;
@@ -43,9 +46,6 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
     wantTime &&
     (deliveryDate !== b.deliveryDate.split('T')[0] || JSON.stringify(arrival) !== JSON.stringify(b.arrival));
   const ready = priceChanged || timeChanged;
-  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
-     كتابة غير محفوظة (W07). */
-  const [exitAsk, setExitAsk] = useState(false);
   const dirty = wantPrice || wantTime || price !== '' || deliveryDate !== b.deliveryDate.split('T')[0];
   const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
 
