@@ -60,6 +60,7 @@ function mv(
     ...('fund' in extra ? { fund: extra.fund } : {}),
     ...('linkedOrderId' in extra ? { linkedOrderId: extra.linkedOrderId } : {}),
     ...('linkedDebtId' in extra ? { linkedDebtId: extra.linkedDebtId } : {}),
+    ...('debtCredits' in extra ? { debtCredits: extra.debtCredits } : {}),
   } as Omit<Movement, 'id'>;
 }
 
@@ -131,6 +132,10 @@ export function returnEffect(input: {
   amount: number;
   refund: RefundChoice;
   date: string;
+  /** أمر المالك 29/12/2026 (الدَّين يُحسب): خط «متبقٍ على طلب» الذي
+   *  خفّضه المرتجع (x) — يحمله القيد على الحركة (debtCredits) فيقرأه
+   *  حساب الدين منها، وإلغاء المرتجع يعكسه. */
+  debtId?: string;
 }): OpEffect {
   const r = Math.min(Math.max(0, input.amount), Math.max(0, input.netRevenue));
   const x = Math.min(r, Math.max(0, input.outstanding));
@@ -147,6 +152,7 @@ export function returnEffect(input: {
   fx.movements.push(
     mv('return', 'out', r, input.date, input.customer, 'مرتجع', {
       linkedOrderId: input.orderId,
+      ...(input.debtId && x > 0 ? { debtCredits: { [input.debtId]: x } } : {}),
     }),
   );
   if (y > 0) {

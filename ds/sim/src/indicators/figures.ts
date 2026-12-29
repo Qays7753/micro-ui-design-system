@@ -45,6 +45,15 @@ type RevKind = 'delivery' | 'kept_prepayment' | 'direct' | 'return' | 'write_off
 function revKind(m: Movement, debts: readonly Debt[]): RevKind {
   switch (m.op) {
     case 'deliver':
+      /* P-75/P-76: الرجل العكسي (deliver/out — إلغاء التسليم أو عكس
+       * الإيراد القديم في تصحيح السعر) خصم إيراد لا بيع جديد — قبل
+       * هذا كان يُحسب بيعاً فيزيد الربح بسعر التسليم كله بدل أن
+       * يعكسه (عينه البند 3 الدائم: إبطال تسليم 100 يرفع الربح 200
+       * بدل إعادته). يُحسب مرتجعاً: سالب في صافي المبيعات. */
+      return m.type === 'out' ? 'return' : 'delivery';
+    case 'priceCorrection':
+      /* P-76 (Q20+Q5): قيد الإيراد الجديد بالسعر المصحَّح — بيع
+       * (deliver/in نفسه بمبلغ السعر الجديد). */
       return 'delivery';
     case 'cancelSale':
       return 'kept_prepayment';

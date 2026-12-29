@@ -41,6 +41,66 @@ export function movementsOfFund(movements: readonly Movement[], fund: FundId): M
   return movements.filter((m) => m.saved && movementEffectOnFund(m, fund) !== 0);
 }
 
+/* ── الدَّين يُحسب ولا يُحفظ (أمر المالك 29/12/2026) ────────────────────
+ * المدفوع والمتبقي من كل دين يُحسبان من العمليات الفعّالة المرتبطة به:
+ * الحركة الفعّالة (saved — الإلغاء يجعلها false فتسقط) تسدّد خطها
+ * المرتبط — بmap debtCredits إن وُجدت (قبض موزَّع على خطوط، أو مرتجع
+ * خفّض المتبقي بجزئه x)، وإلا بخريطة الربط: linkedDebtId، أو متبقٍّ على
+ * طلبها لقبض الطلب. الإلغاء يعكس العملية كلها، والتعديل يعكس القديم
+ * ويسجل الجديد، والرفع (undo) يسقطها — كلها تسقط من المجموع وحدها. */
+
+/** هل الحركة من عمليات التسديد (تسدّد خطاً ما). */
+function isDebtCreditOp(m: Movement): boolean {
+  return (
+    (m.op === 'collect' && m.type === 'in') ||
+    (m.op === 'pay' && m.type === 'out') ||
+    m.op === 'writeoff' ||
+    (m.op === 'return' && m.type === 'out') ||
+    (m.op === 'priorReceivable' && m.type === 'in') ||
+    (m.op === 'priorPayable' && m.type === 'out')
+  );
+}
+
+/** ما تسدّده الحركة الفعّالة من كل دين: [{id, amount}] — الحركة غير
+ *  الفعّالة (مسودة أو ملغاة) لا تسدّد شيئاً. */
+export function debtCreditsOf(m: Movement, debts: readonly Debt[]): ReadonlyArray<{ id: string; amount: number }> {
+  if (!m.saved || !isDebtCreditOp(m)) return [];
+  if (m.debtCredits) return Object.entries(m.debtCredits).map(([id, amount]) => ({ id, amount }));
+  if (m.linkedDebtId && debts.some((d) => d.id === m.linkedDebtId)) {
+    return [{ id: m.linkedDebtId, amount: m.amount }];
+  }
+  if (m.linkedOrderId && m.op === 'collect') {
+    // قبض الطلب يصل خط «متبقٍ على طلب» (Q6) — المفتوح أولاً.
+    const line =
+      debts.find((d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && !d.settled) ??
+      debts.find((d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder');
+    if (line) return [{ id: line.id, amount: m.amount }];
+  }
+  return [];
+}
+
+/** الدين بحسابه من العمليات: المدفوع مجموع تسديدات خطه الفعّالة،
+ *  والمبطَل (voided) مغلق بمجموع صفر. هذا هو المصدر — الحقول المخزنة
+ *  تُمسك محسوبة بهذه الدالة بعد كل فعل (reducer يلف بها). */
+export function computedDebts(debts: readonly Debt[], movements: readonly Movement[]): Debt[] {
+  const credits = new Map<string, number>();
+  for (const m of movements) {
+    for (const c of debtCreditsOf(m, debts)) credits.set(c.id, (credits.get(c.id) ?? 0) + c.amount);
+  }
+  let changed = false;
+  const out = debts.map((d) => {
+    const paid = Math.min(d.total, credits.get(d.id) ?? 0);
+    const remaining = d.voided === true ? 0 : Math.max(0, d.total - paid);
+    const settled = d.voided === true || remaining === 0;
+    if (d.paid === paid && d.remaining === remaining && d.settled === settled) return d;
+    changed = true;
+    return { ...d, paid, remaining, settled };
+  });
+  /* الهوية محفوظة حين لا يتغير شيء: الأفعال العابرة (ui/…) تعيد الحالة
+   * نفسها لا نسخة جديدة (لا-عملية = نفس الكائن). */
+  return changed ? out : (debts as Debt[]);
+}
+
 /** The fund's balance = the exact sum of its movements (§5.2.2's rule). */
 export function fundBalance(movements: readonly Movement[], fund: FundId): number {
   return movements.reduce((sum, m) => sum + movementEffectOnFund(m, fund), 0);

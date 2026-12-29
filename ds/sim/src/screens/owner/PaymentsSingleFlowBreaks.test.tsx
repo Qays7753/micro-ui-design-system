@@ -247,8 +247,11 @@ describe('conf93 ج1 — فعل واحد لكل حفظ عبر الشاشة', () 
       st1.paymentSchedules.find((p) => p.id === 'PS1')!, st1.paymentOccurrences, SIM_TODAY,
     ).find((o) => o.dueOn === '2026-10-01')!;
     expect(occ.state).toBe('open');
-    // خط المورد وُلد (آجل = دين عليك) ولا حركة خروج من الصندوق
-    expect(st1.movements.length).toBe(moves0);
+    // خط المورد وُلد (آجل = دين عليك) ولا حركة خروج من الصندوق —
+    // قيد الفاتورة وحده بلا صندوق (البند 3: الإجمالي في المصاريف
+    // بلا نقد يتحرك Q9)، فلا إغلاق للدفعة.
+    expect(st1.movements.length).toBe(moves0 + 1);
+    expect(st1.movements[st1.movements.length - 1]).toMatchObject({ op: 'expense', fund: undefined, amount: 45_000 });
     expect(st1.debts.length).toBeGreaterThan(st0.debts.length);
   });
 

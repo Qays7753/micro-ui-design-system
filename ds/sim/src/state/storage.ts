@@ -27,8 +27,13 @@ import type { SimState } from './types';
  *  الياسمين — لا ترحيل من v4 (نمط v2 نفسه): عالم البيانات تغيّر كله
  *  (مشروع ومنتجات وموردون وأرقام) فأي لقطة قديمة تبدأ من البذرة
  *  الجديدة، وتفتح النسخة المحفوظة القديمة على الهاتف بلا كسر وتُظهر
- *  البيانات الجديدة. */
-export const DATA_VERSION = 5;
+ *  البيانات الجديدة.
+ *  v6 (أمر المالك 29/12/2026 — الدَّين يُحسب ولا يُحفظ): المدفوع
+ *  والمتبقي من كل دين صارا يُحسبان من العمليات الفعّالة المرتبطة به،
+ *  فاللقطات القديمة تُحوَّل: كل دين مدفوعه المخزّن بلا عمليات تفسره
+ *  تُضاف عمليات فرقه (بلا صندوق فلا يتغير رصيد ولا ربح)، والمغلق
+ *  بإبطال قديم (إلغاء تسليم رجّع الطلب مجدولاً) يحمل علم voided. */
+export const DATA_VERSION = 6;
 
 const PREFIX = 'micro-sim';
 
@@ -61,6 +66,90 @@ const MIGRATIONS: Record<number, Migration> = {
         return row;
       });
     }
+    return s;
+  },
+  /* v5 → v6 (أمر المالك 29/12/2026 — الدَّين يُحسب ولا يُحفظ): لا رقم
+   * مالي بلا عملية تفسره. كل دين مدفوعه المخزّن أكبر من مجموع تسديدات
+   * عملياته الفعّالة: ما كان له paidByMovement قائم بلا ربط يُربط به
+   * أولاً (لا حركة جديدة)، وفرق ما بقي يُضاف عمليةً واحدة (قبض/سداد
+   * «قبل استخدام النظام» بلا صندوق — فلا يتغير أي رصيد ولا ربح — وبخريطة
+   * debtCredits وبمبلغ الفرق لا أكثر). والمغلق القديم بلا عمليات تكفيه
+   * (إبطال إلغاء التسليم كان يسوّيه مدفوعاً كاملاً) يحمل علم voided
+   * فيبقى مغلقاً كما رآه صاحبه. ولا يتغير أي رقم ظاهر: الديون بأرقامها
+   * نفسها والصناديق والربح كما كانا. */
+  5: (snapshot) => {
+    const s = (snapshot ?? {}) as { movements?: unknown[]; debts?: Array<Record<string, unknown>> };
+    if (!Array.isArray(s.debts) || !Array.isArray(s.movements)) return s;
+    type Mv = Record<string, unknown>;
+    const movements: Mv[] = s.movements.map((m) => ({ ...(m as Mv) }));
+    const isCredit = (m: Mv): boolean => {
+      const op = String(m.op ?? '');
+      const type = String(m.type ?? '');
+      return (
+        (op === 'collect' && type === 'in') ||
+        (op === 'pay' && type === 'out') ||
+        op === 'writeoff' ||
+        (op === 'priorReceivable' && type === 'in') ||
+        (op === 'priorPayable' && type === 'out')
+      );
+    };
+    let nextId = movements.reduce((m, x) => {
+      const id = String((x as Mv).id ?? '');
+      const n = id.startsWith('ح') ? Number.parseInt(id.slice(1), 10) : Number.NaN;
+      return Number.isFinite(n) && n > m ? n : m;
+    }, 0);
+    for (const d of s.debts) {
+      const total = Number(d.total ?? 0);
+      const storedPaid = Number(d.paid ?? 0);
+      if (!(total > 0)) continue;
+      const id = String(d.id ?? '');
+      let credited = 0;
+      for (const m of movements) {
+        if (m.saved === false) continue;
+        const credits = m.debtCredits as Record<string, unknown> | undefined;
+        if (credits && credits[id] !== undefined) {
+          if (isCredit(m)) credited += Number(credits[id] ?? 0);
+          continue;
+        }
+        if (m.linkedDebtId === id && isCredit(m)) credited += Number(m.amount ?? 0);
+      }
+      /* المغلق القديم بلا عمليات تكفيه: إبطال (لا دفع) — يبقى مغلقاً. */
+      if (d.settled === true && credited < total) {
+        d.voided = true;
+        continue;
+      }
+      if (storedPaid <= 0 || credited >= storedPaid) continue;
+      /* paidByMovement قائم بلا ربط: ربطه يفسر المدفوع بلا حركة جديدة. */
+      const paidBy = typeof d.paidByMovement === 'string' ? d.paidByMovement : null;
+      if (paidBy) {
+        const target = movements.find(
+          (m) => m.id === paidBy && m.saved !== false && !m.linkedDebtId && !m.debtCredits && isCredit(m),
+        );
+        if (target && credited + Number(target.amount ?? 0) <= storedPaid) {
+          target.linkedDebtId = id;
+          credited += Number(target.amount ?? 0);
+        }
+      }
+      const gap = storedPaid - credited;
+      if (gap > 0) {
+        nextId += 1;
+        const forYou = d.side !== 'againstYou';
+        movements.push({
+          id: `ح${nextId}`,
+          op: forYou ? 'priorReceivable' : 'priorPayable',
+          date: typeof d.since === 'string' ? d.since : '2026-01-01',
+          time: '12:00',
+          type: forYou ? 'in' : 'out',
+          party: (d.party as string | null) ?? null,
+          note: forYou ? 'تحصيل قبل استخدام النظام' : 'سداد قبل استخدام النظام',
+          amount: gap,
+          linkedDebtId: id,
+          debtCredits: { [id]: gap },
+          saved: true,
+        });
+      }
+    }
+    s.movements = movements;
     return s;
   },
 };

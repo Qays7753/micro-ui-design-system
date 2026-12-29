@@ -1,0 +1,70 @@
+{
+ "results": [
+  {
+   "check": "base-read",
+   "ok": true,
+   "detail": "cash=892.75 لك=257.5 (قائمة 257.5)"
+  },
+  {
+   "check": "tile-equals-list",
+   "ok": true,
+   "detail": "القطعة 257.5 vs القائمة 257.5"
+  },
+  {
+   "check": "collect-cash",
+   "ok": true,
+   "detail": "892.75 → 917.75"
+  },
+  {
+   "check": "collect-for-you",
+   "ok": true,
+   "detail": "257.5 → 232.5"
+  },
+  {
+   "check": "collect-list-matches",
+   "ok": true,
+   "detail": "القائمة 257.5 → 232.5"
+  },
+  {
+   "check": "cancel-cash-restored",
+   "ok": true,
+   "detail": "917.75 → 892.75 (قبل: 892.75)"
+  },
+  {
+   "check": "cancel-for-you-restored",
+   "ok": true,
+   "detail": "232.5 → 257.5 (قبل: 257.5)"
+  },
+  {
+   "check": "edit-more-cash",
+   "ok": true,
+   "detail": "892.75 → 932.75"
+  },
+  {
+   "check": "edit-more-for-you",
+   "ok": true,
+   "detail": "257.5 → 217.5"
+  },
+  {
+   "check": "edit-less-cash",
+   "ok": true,
+   "detail": "932.75 → 902.75"
+  },
+  {
+   "check": "edit-less-for-you",
+   "ok": true,
+   "detail": "217.5 → 247.5"
+  },
+  {
+   "check": "undo-cash",
+   "ok": true,
+   "detail": "902.75 → (+25 قبض) → 902.75"
+  },
+  {
+   "check": "undo-for-you",
+   "ok": true,
+   "detail": "247.5 → 247.5"
+  }
+ ],
+ "failed": 0
+}
