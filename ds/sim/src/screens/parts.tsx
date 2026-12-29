@@ -637,8 +637,12 @@ export interface ProjectView {
  *  the view decides what to show; reef carries only its cash fund). */
 export function projectView(s: SimState): ProjectView {
   if (s.project === 'reef') {
+    /* «ابدأ من جديد» (أمر الجولة 4 البند 3): حركات الريف عرض ثابت
+       (REEF) لا تعيش في الحالة — فمشروع مُسح يُعرض فارغاً من علم
+       wipedProjects. */
+    const wiped = (s.wipedProjects ?? []).includes('reef');
     return {
-      movements: REEF.movements,
+      movements: wiped ? [] : REEF.movements,
       orders: s.orders.filter((o) => o.project === 'reef'),
       debts: [],
       deliveries: [],
