@@ -192,7 +192,24 @@
   color: var(--mds-color-brand-anchor);
 }
 
+.mds-photo-crop .mds-photo-crop-button:active,
+.mds-photo-crop .mds-photo-crop-button[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
 .mds-photo-crop .mds-photo-crop-button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+/* 23.2: زر الإغلاق الضغطه يغيّر الشكل — سطح مضغوط تحت الأيقونة
+   بنفس استدارة الحاوية، والتعطيل يخفّته كأزرار المكون. */
+.mds-photo-crop .mds-photo-crop-close:active,
+.mds-photo-crop .mds-photo-crop-close[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-photo-crop .mds-photo-crop-close:disabled {
   cursor: default;
   opacity: .5;
 }
