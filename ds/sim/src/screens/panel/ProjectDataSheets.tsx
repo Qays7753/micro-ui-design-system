@@ -123,6 +123,8 @@ export function DownloadDataRow() {
         : phase === 'failed'
           ? 'لم يُنزَّل الملف.'
           : null;
+  const stateClass =
+    phase === 'done' ? ' sim-ppage-dl-state--done' : phase === 'failed' ? ' sim-ppage-dl-state--failed' : '';
   const body = (
     <>
       <span className="sim-apanel-row-icon sim-ppage-row-ic-wrap" aria-hidden="true">
@@ -130,7 +132,9 @@ export function DownloadDataRow() {
       </span>
       <span className="sim-apanel-row-text">
         <span className="sim-apanel-row-title">نزّل نسخة من بيانات مشروعك</span>
-        {stateLine ? <span className="sim-apanel-row-line sim-ppage-dl-state">{stateLine}</span> : null}
+        {stateLine ? (
+          <span className={'sim-apanel-row-line sim-ppage-dl-state' + stateClass}>{stateLine}</span>
+        ) : null}
         <span className="sim-apanel-row-line">{KEEP_NOTE}</span>
       </span>
       {phase === 'failed' ? (

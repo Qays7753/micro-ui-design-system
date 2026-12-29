@@ -236,6 +236,9 @@ export function initialState(): SimState {
     version: 1,
     role: null,
     project: menuSaved.project === 'reef' ? 'reef' : 'yasmine',
+    /* «ابدأ من جديد» (أمر الجولة 4 البند 3): لا مشروع مُسح في البذرة —
+       اللقطة المحفوظة تحمله (يُستعاد من التخزين كما هو). */
+    wipedProjects: [],
     buyer: false,
     amountsHidden: menuSaved.amountsHidden ?? false,
     photos: menuSaved.photos ?? { project: null, person: null },
