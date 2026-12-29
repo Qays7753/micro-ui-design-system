@@ -167,7 +167,7 @@ export function QuantityScreen() {
       </SimActionBar>
       {toast}
       {periodOpen ? (
-        <Sheet label="الفترة" onDismiss={() => setPeriodOpen(false)}>
+        <Sheet label="الفترة" onDismiss={() => setPeriodOpen(false)} variant="choice">
           <div className="sim-sheet__body">
             {/* الاختيار يغلق الورقة فوراً (4.2). */}
             <Radio
