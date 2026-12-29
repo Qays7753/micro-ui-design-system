@@ -95,7 +95,7 @@ describe('المنتج أولاً — القرار 83 (conf90 ج2)', () => {
     expect(saved.content).toBe('2 كغ منسف');
   });
 
-  test('4: دين بلا اسم يظهر بسببه — تسليم طلب بلا عميل يفتح خطًا حزبه عنوان الطلب', async () => {
+  test('4: الدين لازم له اسم (قرار المالك الجديد) — تسليم طلب بلا اسم وبقي مبلغ يُرفض، وبالاسم يُفتح خط حزبه الاسم', async () => {
     let dispatch: ReturnType<typeof useSimDispatch> | null = null;
     let state: ReturnType<typeof useSim> | null = null;
     await act(async () => {
@@ -123,12 +123,23 @@ describe('المنتج أولاً — القرار 83 (conf90 ج2)', () => {
     await settle();
     const orders = (state as never as ReturnType<typeof useSim>).orders;
     const id = orders[orders.length - 1]!.id;
-    await act(async () => { dispatch!({ type: 'order/deliver', id }); });
+    // تسليم بلا اسم وبقي مبلغ يُرفض في الـreducer — لا حالة جديدة
+    await act(async () => {
+      dispatch!({ type: 'order/deliver', id });
+    });
+    await settle(300);
+    const before = state as never as ReturnType<typeof useSim>;
+    const order = before.orders.find((o) => o.id === id)!;
+    expect(order.status).toBe('scheduled'); // لم يُسلَّم: الاسم مطلوب في شاشة التسليم
+    expect(before.debts.find((d) => (d as { linkedOrderId?: string }).linkedOrderId === id)).toBeUndefined();
+    // في شاشة التسليم يُطلب الاسم ويُمرر مع الفعل — وخط الدين
+    // يحزب الاسم لا عنوان الطلب (الديون القديمة بلا اسم تبقى كما هي)
+    await act(async () => { dispatch!({ type: 'order/deliver', id, customer: 'سلمى الحوراني' }); });
     await settle(300);
     const st = state as never as ReturnType<typeof useSim>;
     const debt = st.debts.find((d) => (d as { linkedOrderId?: string }).linkedOrderId === id && !d.settled);
     expect(debt).toBeTruthy();
-    // حزب الدين سببه (عنوان الطلب) لا «—» ولا اسم شخص
-    expect(debt!.party).toBe('تفصيل شمعة معطرة');
+    expect(debt!.party).toBe('سلمى الحوراني');
+    expect(st.orders.find((o) => o.id === id)!.customer).toBe('سلمى الحوراني');
   });
 });
