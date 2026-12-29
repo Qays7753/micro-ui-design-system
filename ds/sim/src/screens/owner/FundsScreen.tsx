@@ -322,7 +322,9 @@ function SplitBox({ label, amount, icon }: { label: string; amount: number | nul
 /** F03: «أضف الحساب» — كم فيه الآن؟ أو «لا أعرف الآن، أكتبه لاحقاً»،
  *  والزر يعمل بأيهما (§3). وفي وضع كتابة الرصيد (F07 «اكتب رصيدك») حقل
  *  المبلغ وحده بلا خيار «لا أعرف». */
-function AddAccountSheet({ writeOnly, onDismiss }: { writeOnly: boolean; onDismiss: () => void }) {
+/** ورقة إضافة الحساب/كتابة رصيده — يستعملها قسم «الصناديق» و«فلوسك»
+ *  في المالية (MICRO-R7 2/08 §4: خانة الحساب غير المعروف تفتحها). */
+export function AddAccountSheet({ writeOnly, onDismiss }: { writeOnly: boolean; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [amount, setAmount] = useState('');
   const [unknown, setUnknown] = useState(false);

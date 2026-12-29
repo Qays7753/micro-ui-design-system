@@ -108,12 +108,12 @@ function totalText(): string {
   return heroNew?.textContent ?? '';
 }
 
-/** بلغة صندوق من شبكة «فلوسك» في المالية. */
+/** بلغة صندوق من قطع «فلوسك» في المالية (MICRO-R7 2/08: MoneyQuad). */
 function fundTile(name: string): string {
-  const tile = [...document.querySelectorAll('.mds-tile-grid .mds-tile')].find((el) =>
-    el.textContent?.includes(name),
+  const cell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')].find((el) =>
+    el.querySelector('.mds-money-quad-name')?.textContent === name,
   );
-  return tile?.querySelector('.mds-tile-value')?.textContent ?? tile?.textContent ?? '';
+  return cell?.textContent ?? '';
 }
 
 /** زر «حفظ» شريط إجراءات الورقة العليا (§4.1-3). */
