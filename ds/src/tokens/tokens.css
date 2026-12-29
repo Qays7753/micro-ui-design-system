@@ -95,6 +95,8 @@
   --mds-color-art-signal-halo: #E38C6E;
   --mds-color-art-sky: #E6EEF0;
   --mds-color-photo-crop-scrim: rgb(14 62 70 / 78%);
+  --mds-color-google-border: #747775;
+  --mds-color-google-fg: #1F1F1F;
 
   /* Semantic roles (BRIEF appendix A) — references into the color namespace. */
   --mds-role-focus-ring: var(--mds-color-brand-text);
@@ -337,12 +339,15 @@
   --mds-space-8: 8px;
   --mds-space-10: 10px;
   --mds-space-12: 12px;
+  --mds-space-14: 14px;
   --mds-space-16: 16px;
   --mds-space-20: 20px;
   --mds-space-24: 24px;
+  --mds-space-28: 28px;
   --mds-space-32: 32px;
   --mds-space-40: 40px;
   --mds-space-56: 56px;
+  --mds-space-100: 100px;
 
   /* Layout distances (BRIEF 6 / 23). */
   --mds-layout-screen-margin-phone: 16px;
