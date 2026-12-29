@@ -138,7 +138,9 @@ export function SaleOrderForm({
   const totalValid = Number.isFinite(total) && total > 0;
   const knownCost = lines.every((l) => l.unitCost !== undefined);
   const expectedProfit = knownCost && totalValid ? total - lines.reduce((s, l) => s + Math.round(l.qty * (l.unitCost ?? 0)), 0) : null;
-  const needsCustomer = isFuture; // للطلب إجباري؛ وللبيع المباشر إن بقِي مبلغ (spec-final OP-SALE-CREATE)
+  // حقل الاسم ظاهر في وضع الطلب (اختياري الآن — قرار المالك
+  // الجولة 3)، والإجبار فيه بيع مباشر بقي منه مبلغ فقط.
+  const needsCustomer = isFuture;
   const remainder = totalValid ? Math.max(0, total - collectedNow()) : 0;
   function collectedNow(): number {
     if (moneyAnswer === 'none') return 0;
@@ -155,15 +157,19 @@ function linesTitle(lines: readonly SaleLine[]): string {
   return lines.length === 1 ? base : `${base} و${lines.length - 1} غيره`;
 }
 
-  const needsCustomerDirect = !isFuture && remainder > 0;
+  const needsCustomerDirect = !isFuture && remainder > 0; // بقي مبلغ على بيع مباشر: الاسم إجباري
+  /** حاول الحفظ والاسم ناقص؟ الخطأ «أدخل الاسم» عند الحقل نفسه،
+   *  وكل ما كُتب يبقى ولا يُحفظ أي جزء. */
+  const [nameMissing, setNameMissing] = useState(false);
   const collected = collectedNow();
   const boxes = FUNDS.length;
   const complete =
     lines.length > 0 &&
     totalValid &&
-    // القرار 83: اسم العميل اختياري دائمًا — حتى لطلب بموعد وبقي
-    // مبلغ (أُلغي E-NAME-REQUIRED-FOR-DEBT).
-    true &&
+    // قرار المالك (الدين لازم له اسم — الجولة 3): شرط الاسم ليس
+    // هنا — يُحسم في save() فتظهر محاولة الحفظ بلا اسم الخطأ
+    // «أدخل الاسم» عند الحقل نفسه، وكل ما كُتب يبقى ولا يُحفظ
+    // أي جزء. الباقي كما كان (الطلب غير المُسلَّم اسمه اختياري).
     (isFuture ? moneyAnswer === 'none' || collected === 0 || collected <= total : collected <= total) &&
     (moneyAnswer !== 'part' || collected > 0) &&
     (!editingDelivered || true);
@@ -310,6 +316,13 @@ function linesTitle(lines: readonly SaleLine[]): string {
 
   const save = (deliverNow: boolean) => {
     if (!complete) return;
+    // قرار المالك (الدين لازم له اسم): المحاولة بلا اسم والاسم
+    // إجبارياً — «أدخل الاسم» عند الحقل، وكل ما كُتب يبقى، ولا
+    // يُحفظ أي جزء (لا طلب ولا حركة ولا تسليم).
+    if (needsCustomerDirect && customer.trim().length === 0) {
+      setNameMissing(true);
+      return;
+    }
     const orderId = editOrderId ?? null;
     // رقم الطلب الجديد بنمط الـreducer (تN فوق أعلى رقم للمشروع)
     // — الـreducer يعيّن الرقم نفسه؛ نوقّع رقم الطلب في الخطوة
@@ -462,14 +475,21 @@ function linesTitle(lines: readonly SaleLine[]): string {
           <p className="sim-form-help">{`تاريخ التسليم المخطط: ${isoToDisplay(dateIso)}`}</p>
         )}
 
-        {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). */}
+        {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). الطلب:
+            ظاهر اختياريًا. بيع مباشر بقي منه مبلغ: إجباري —
+            «أدخل الاسم» عند الحقل نفسه، وكل ما كُتب يبقى. */}
         {editingCancelled || needsCustomer || needsCustomerDirect || showMore ? (
-          <TextField
-            label="اسم الزبون"
-            value={customer}
-            onChange={(v) => { setCustomer(v); setError(null); }}
-            {...(needsCustomer && customer.trim().length === 0 ? { error: true } : {})}
-          />
+          <>
+            <TextField
+              label="اسم الزبون"
+              value={customer}
+              onChange={(v) => { setCustomer(v); setError(null); setNameMissing(false); }}
+              {...(needsCustomerDirect && nameMissing && customer.trim().length === 0 ? { error: true } : {})}
+            />
+            {needsCustomerDirect && nameMissing && customer.trim().length === 0 ? (
+              <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+            ) : null}
+          </>
         ) : null}
 
         {/* 6. سؤال الفلوس حسب التاريخ — المطابقة: مقفل على

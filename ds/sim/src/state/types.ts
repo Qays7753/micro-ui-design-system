@@ -707,7 +707,7 @@ export type SimAction =
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
-  | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen' }
+  | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen'; customer?: string }
   | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen'; fund?: FundId }
   | { type: 'review/answerPayment'; groupId: string; value: 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped' }
   | { type: 'review/undo'; kind: 'order' | 'debt' | 'payment'; id: string; snapshot: ReviewSnapshot }
@@ -777,8 +777,8 @@ export type SimAction =
   | { type: 'funds/writeAccountBalance'; amount: number }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
-  | { type: 'order/deliver'; id: string }
-  | { type: 'order/priceFix'; id: string; price: number } // P-76 — تصحيح السعر بعد التسليم
+  | { type: 'order/deliver'; id: string; customer?: string }
+  | { type: 'order/priceFix'; id: string; price: number; customer?: string } // P-76 — تصحيح السعر بعد التسليم
   // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
   | {
       type: 'order/cancelSale';

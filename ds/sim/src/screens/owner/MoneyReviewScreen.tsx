@@ -42,7 +42,7 @@
  *   «لك» أو «عليك»، ودين بلا اسم سببه هو العنوان (لا «بدون اسم»).
  */
 import { useState } from 'react';
-import { Button, FundPicker, Money, ObjectRow, ReviewCard, Sheet, StatusBadge, Toast } from '@micro/ds';
+import { ActionBar, Button, FundPicker, Money, ObjectRow, ReviewCard, Sheet, StatusBadge, TextField, Toast } from '@micro/ds';
 import { ContextBarShell } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../data';
@@ -243,6 +243,10 @@ export function MoneyReviewScreen() {
   /* ق4 — ورقة P-14: الدين الجاري تسديده والصندوق المختار (افتراض أول
    * صندوق — النقد أولاً). */
   const [settleSheet, setSettleSheet] = useState<{ debt: Debt; fund: FundId } | null>(null);
+  /* قرار المالك (الدين لازم له اسم — الجولة 3): تسليم طلب بلا اسم
+   * وبقي مبلغ يُطلب في شاشة التسليم نفسها — خطوة الاسم هنا قبل
+   * الجواب، وكل ما كُتب يبقى ولا يُسجَّل أي جزء بلا اسم. */
+  const [deliverName, setDeliverName] = useState<{ orderId: string; value: string; name: string } | null>(null);
 
   /* أمر 24/12 (ج1 البند 3): «دفعت» الفردي يفتح النموذج القائم معبّأً
    *  فوق المراجعة نفسها (لا مغادرة) — الفعل الواحد نفسه من نموذج
@@ -316,6 +320,16 @@ export function MoneyReviewScreen() {
             dispatch({ type: 'ui/openSheet', id: `object:${o.id}` });
             return;
           }
+          // قرار المالك (الدين لازم له اسم — الجولة 3): بلا اسم
+          // وبقي مبلغ — الاسم يُطلب في شاشة التسليم نفسها.
+          if (
+            v === 'delivered' &&
+            !o.customer?.trim() &&
+            orderPaid(o, state.movements) < (o.price ?? 0)
+          ) {
+            setDeliverName({ orderId: o.id, value: 'delivered', name: '' });
+            return;
+          }
           if (v === 'cancelled' && orderPaid(o, state.movements) > 0) {
             // إلغاء طلب عليه دفعة يحتاج قرار الرد (P-73) — من صفحة
             // الطلب نفسها، والرجوع منها يعيد إلى المراجعة في مكانها.
@@ -337,6 +351,49 @@ export function MoneyReviewScreen() {
       />
     );
   };
+
+  /* خطوة الاسم في التسليم: «أدخل الاسم» عند الحقل، وكل ما كُتب
+   * يبقى، ولا يُسجَّل أي جزء بلا اسم. */
+  const deliverNameSheet = deliverName ? (
+    <Sheet
+      label="تم التسليم"
+      variant="form"
+      onDismiss={() => setDeliverName(null)}
+    >
+      <p className="sim-form-help">بقي على الطلب مبلغ — الاسم مطلوب للدين.</p>
+      <TextField
+        label="اسم الزبون"
+        value={deliverName.name}
+        onChange={(v) => setDeliverName({ ...deliverName, name: v })}
+        {...(deliverName.name.trim().length === 0 ? { error: true } : {})}
+      />
+      {deliverName.name.trim().length === 0 ? (
+        <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+      ) : null}
+      <ActionBar
+        label="تم التسليم"
+        disabled={deliverName.name.trim().length === 0}
+        onPress={() => {
+          const name = deliverName.name.trim();
+          if (!name) return;
+          const snapshot = snapshotOf();
+          dispatch({
+            type: 'review/answerOrder',
+            id: deliverName.orderId,
+            value: 'delivered',
+            customer: name,
+          });
+          setUndoToast({
+            label: 'سُجِّل التسليم.',
+            kind: 'order',
+            id: deliverName.orderId,
+            snapshot,
+          });
+          setDeliverName(null);
+        }}
+      />
+    </Sheet>
+  ) : null;
 
   const debtCard = (d: Debt) => {
     const answer = state.reviews.debts[d.id] ?? null;
@@ -574,6 +631,7 @@ export function MoneyReviewScreen() {
       </div>
 
       {/* ق4 — ورقة P-14 (صندوقان فأكثر): اختيار الصندوق ثم «تأكيد». */}
+      {deliverNameSheet}
       {settleSheet !== null ? (
         <SettleFundSheet
           debt={settleSheet.debt}
