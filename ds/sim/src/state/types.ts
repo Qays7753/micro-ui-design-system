@@ -240,6 +240,9 @@ export interface UiState {
   screen: Screen;
   /** M5 — how this screen arrived: تبويب (الافتراضي) أو forward (شاشة فرعية) أو back. */
   navKind: NavKind;
+  /** الجولة 4 البند 3: «ادخل» في شريط الزائر يفتح الشاشة الأولى بلا حركة
+   *  الشعار — علم طلب فتح الرحلة (تقرأه App مع بذرة ‎?start= المحلية). */
+  startFlowOpen: boolean;
   /** S-مراجع (خطة 1.4 — G-02): رأى صاحب المشروع نص المسؤولية عند أول
    *  «راجع الطلب» (O-07) — عابر في الجلسة كما بقية شريحة الواجهة. */
   responsibilitySeen: boolean;
@@ -863,6 +866,7 @@ export type SimAction =
   | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
   | { type: 'ui/openListing'; id: string | null }
   | { type: 'ui/openSheet'; id: string | null }
+  | { type: 'ui/startFlow'; open: boolean }
   | { type: 'ui/notifyPrefs'; patch: Partial<UiState['notifyPrefs']> } // K09: مفاتيح الإشعارات في الحالة
   | { type: 'settings/reset' } // حذف الحساب شكليًا: تصفير تحريرات القائمة
   | { type: 'ui/panelPage'; id: string | null } // القائمة الجديدة: طبقة داخلية فوقها
@@ -1106,4 +1110,8 @@ export type NextFlowView =
   | { name: 'allSections' }
   | { name: 'section'; categoryId: string }
   | { name: 'results'; scope: 'latest' | 'search' }
-  | { name: 'filters'; from: 'section' | 'results' };
+  | { name: 'filters'; from: 'section' | 'results' }
+  /* الجولة 4 (4/04-guest): زرا المربعان للزائر — «السوق» تفتح صفحة
+   * السوق كاملة، و«دليل السائقين» تفتح صفحة الدليل برأسها ورجوعها. */
+  | { name: 'market' }
+  | { name: 'directory' };

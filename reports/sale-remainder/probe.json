@@ -1,0 +1,100 @@
+{
+ "results": [
+  {
+   "check": "base-finance-read",
+   "ok": true,
+   "detail": "cash=892.75 لك=257.5 (قائمة 257.5)"
+  },
+  {
+   "check": "base-tile-equals-list",
+   "ok": true,
+   "detail": "القطعة 257.5 vs القائمة 257.5"
+  },
+  {
+   "check": "base-no-rana-debt",
+   "ok": true,
+   "detail": "سطر رنا: None"
+  },
+  {
+   "check": "order-before-status",
+   "ok": true,
+   "detail": "الحالة: مكتمل"
+  },
+  {
+   "check": "order-before-paid",
+   "ok": true,
+   "detail": "المدفوع: 450"
+  },
+  {
+   "check": "order-before-no-remainder",
+   "ok": true,
+   "detail": "الباقي: None"
+  },
+  {
+   "check": "movement-sheet-is-h1b",
+   "ok": true,
+   "detail": "ورقة الحركة تحمل «تحصيل كامل · طلب 1180»"
+  },
+  {
+   "check": "cancel-cash-drops",
+   "ok": true,
+   "detail": "892.75 → 442.75 (ناقص 450.000)"
+  },
+  {
+   "check": "cancel-for-you-rises",
+   "ok": true,
+   "detail": "257.5 → 707.5 (زائد 450.000)"
+  },
+  {
+   "check": "cancel-list-matches",
+   "ok": true,
+   "detail": "القائمة 257.5 → 707.5"
+  },
+  {
+   "check": "cancel-rana-row-appears",
+   "ok": true,
+   "detail": "سطر رنا: {'text': 'رنا العباديمتبقٍ على طلب\\xa0·\\xa0منذ 13 يوماً450.000دلك 450 دينار', 'amount': 450}"
+  },
+  {
+   "check": "order-after-status",
+   "ok": true,
+   "detail": "الحالة: مُسلّم – بانتظار الدفع"
+  },
+  {
+   "check": "order-after-remainder",
+   "ok": true,
+   "detail": "الباقي على الزبون: 450"
+  },
+  {
+   "check": "order-after-no-paid-row",
+   "ok": true,
+   "detail": "المدفوع: None"
+  },
+  {
+   "check": "undo-cash-restored",
+   "ok": true,
+   "detail": "442.75 → 892.75 (قبل: 892.75)"
+  },
+  {
+   "check": "undo-for-you-restored",
+   "ok": true,
+   "detail": "707.5 → 257.5 (قبل: 257.5)"
+  },
+  {
+   "check": "undo-rana-row-gone",
+   "ok": true,
+   "detail": "سطر رنا: None"
+  },
+  {
+   "check": "undo-order-status",
+   "ok": true,
+   "detail": "الحالة: مكتمل"
+  },
+  {
+   "check": "undo-order-no-remainder",
+   "ok": true,
+   "detail": "الباقي: None"
+  }
+ ],
+ "failed": 0
+}

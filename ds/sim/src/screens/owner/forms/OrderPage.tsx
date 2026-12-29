@@ -19,7 +19,7 @@
 import { ActionBar, AmountField, Button, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface, TextField,  } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
-import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
+import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid, orderSaleFigures } from '../../../data';
 import { dinarText, moneyText as fmt } from '../../parts';
 import { dateDisplay } from '../../../format';
 import type { FundId, Movement, Order } from '../../../data/types';
@@ -66,9 +66,11 @@ export function orderActions(
       visible: [],
     };
   }
-  // مُسلّم – بانتظار الدفع أو مكتمل — ج1-3: المتبقي من الحركات
-  // الحقيقية (كان [] فحسب 1180 المدفوع «متبقٍ» وظهر زر تحصيل).
-  const remaining = (order.price ?? 0) - orderPaid(order, movements);
+  // مُسلّم – بانتظار الدفع أو مكتمل — ج1-3: المتبقي من الحساب نفسه
+  // (orderSaleFigures — الجولة الرابعة: السعر − المرتجع − المشطوب −
+  // المقبوض الفعّال؛ كان orderPaid وحده فينسى المرتجع ويظهر زر تحصيل
+  // على مسدَّد).
+  const remaining = orderSaleFigures(order, movements)?.remaining ?? 0;
   const primary: OrderAction | null = remaining > 0 ? { kind: 'collect' } : null;
   const more: OrderAction[] = [{ kind: 'return' }];
   if (viewStatus === 'deliveredUnpaid') {
@@ -115,7 +117,6 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
         : 'scheduled'
       : order.status;
   const meta = STATUS_META[viewStatus] ?? STATUS_META.scheduled!;
-  const paid = orderPaid(order, state.movements);
   const price = order.price ?? 0;
   const movements = state.movements.filter((m) => m.saved && m.linkedOrderId === order.id);
   const { primary, more } = orderActions(order, viewStatus, state.movements);
@@ -124,6 +125,13 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
   const remainderLine = state.debts.find(
     (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
   );
+  /* الجولة الرابعة (المتبقي من العمليات): الصفحة كلها تقرأ من الحساب
+   * الواحد — orderSaleFigures — فلا فرق بينها وبين الخط المتزامن
+   * و«مين عليه لك» و«يحتاجك» (خط الطلب المفتوح يدخل الحساب حتى
+   * يُحصَّل بالاسم على خطوطه). */
+  const figures = orderSaleFigures(order, state.movements, remainderLine?.id);
+  const paid = figures?.collected ?? orderPaid(order, state.movements);
+  const remainingDue = figures?.remaining ?? Math.max(0, price - paid);
   // ج1-4/S-REFUND-DUE: «مستحق للعميل» خط ردّ مفتوح على العميل
   // (customerRefund) وحده — لا صف «متبقٍ» معكوس بإشارة +.
   const refundDue = state.debts.find(
@@ -207,10 +215,13 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
                   leading={false}
                 />
               ) : null}
-              {price > 0 && price - paid > 0 ? (
+              {price > 0 && remainingDue > 0 ? (
                 <ObjectRow
+                  /* الجولة الرابعة: الباقي من الحساب نفسه (السعر −
+                   * المرتجع − المشطوب − المقبوض) لا سعرًا ناقص مدفوع
+                   * فقط. */
                   label="الباقي على الزبون"
-                  value={<Money value={fmt(price - paid)} direction="in" />}
+                  value={<Money value={fmt(remainingDue)} direction="in" />}
                   leading={false}
                 />
               ) : null}
@@ -389,7 +400,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
         <OrderActionSheet
           order={order}
           action={open}
-          remainder={remainderLine?.remaining ?? Math.max(0, price - paid)}
+          remainder={remainingDue}
           onDismiss={() => setOpen(null)}
         />
       ) : null}
