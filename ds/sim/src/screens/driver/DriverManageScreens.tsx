@@ -14,7 +14,6 @@
 import {
   ActionBar,
   AmountField,
-  AskButton,
   BackIcon,
   Button,
   ContextBar,
@@ -34,8 +33,8 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../parts';
 import { filsToMoneyString } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
+import { BarLogo } from '../../shell/BarLogo';
 import { liveDriver } from '../../delivery/parts';
-import { askVoiceLongPress } from '../../ask/voice';
 import { useToastExit } from '../../motion/toastMotion';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { APPLY_VEHICLES } from './DriverApplyScreens';
@@ -77,11 +76,10 @@ export function DriverPricesScreen() {
           </IconButton>
         }
         trailing={
-          <AskButton
-            selected={state.ui.askUnread}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-            onLongPress={() => askVoiceLongPress(dispatch)}
-          />
+          /* أمر الجولة 3 البند 6: شاشات السائق — الشعار ظاهر بلا ضغط
+             ولا ضغطة طويلة ولا دعوة ولا فقاعة، وليس زراً لقارئ
+             الشاشة (الموضع والمقاس كما زر «اسأل»). */
+          <BarLogo />
         }
       />
       <div className="sim-screen__body">
@@ -258,11 +256,10 @@ export function DriverEditScreen() {
           </IconButton>
         }
         trailing={
-          <AskButton
-            selected={state.ui.askUnread}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-            onLongPress={() => askVoiceLongPress(dispatch)}
-          />
+          /* أمر الجولة 3 البند 6: شاشات السائق — الشعار ظاهر بلا ضغط
+             ولا ضغطة طويلة ولا دعوة ولا فقاعة، وليس زراً لقارئ
+             الشاشة (الموضع والمقاس كما زر «اسأل»). */
+          <BarLogo />
         }
       />
       <div className="sim-screen__body">
