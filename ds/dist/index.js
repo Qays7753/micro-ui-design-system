@@ -86,7 +86,9 @@ const Ee = {
     "art-signal-deep": "#BF5F40",
     "art-signal-halo": "#E38C6E",
     "art-sky": "#E6EEF0",
-    "photo-crop-scrim": "rgb(14 62 70 / 78%)"
+    "photo-crop-scrim": "rgb(14 62 70 / 78%)",
+    "google-border": "#747775",
+    "google-fg": "#1F1F1F"
   },
   role: {
     "focus-ring": "brand-text",
@@ -413,12 +415,15 @@ const Ee = {
     8,
     10,
     12,
+    14,
     16,
     20,
     24,
+    28,
     32,
     40,
-    56
+    56,
+    100
   ],
   layout: {
     "screen-margin-phone": 16,
