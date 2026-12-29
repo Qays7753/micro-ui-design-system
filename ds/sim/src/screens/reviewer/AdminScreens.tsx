@@ -1095,9 +1095,14 @@ function AdminCloseSheet({ bookingId, onDone, onDismiss }: { bookingId: string; 
   const [charge, setCharge] = useState<string | undefined>(undefined);
   const [note, setNote] = useState('');
   const ready = outcome !== undefined && charge !== undefined && note.trim().length >= 2;
+  /* 12-sheet-or-page (أمر الجولة 3 البند 5): ملاحظة إلزامية تكتب — شاشة
+     كتابة كاملة و✕ يسأل أولاً فوق ما لم يُرسل (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const dirty = outcome !== undefined || charge !== undefined || note !== '';
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
 
   return (
-    <Sheet label="أغلق الحجز" onDismiss={onDismiss}>
+    <Sheet label="أغلق الحجز" onDismiss={askClose} size="full">
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">اختر النتيجة ثم على من يُحتسب، وملاحظة تصل الطرفين.</p>
         <Radio
@@ -1137,6 +1142,17 @@ function AdminCloseSheet({ bookingId, onDone, onDismiss }: { bookingId: string; 
           }}
         />
       </div>
+        {exitAsk ? (
+          <ConfirmSheet
+            label="تترك ما كتبته؟"
+            caption="لم يُحفظ بعد."
+            value="اتركه"
+            dismissLabel="أكمل الكتابة"
+            destructive={false}
+            onPress={onDismiss}
+            onDismiss={() => setExitAsk(false)}
+          />
+        ) : null}
     </Sheet>
   );
 }
@@ -1149,13 +1165,18 @@ export function ObjectionDecisionSheet({ bookingId, onDismiss }: { bookingId: st
   const b = state.bookings.find((x) => x.id === bookingId);
   const [decision, setDecision] = useState<string | undefined>(undefined);
   const [note, setNote] = useState('');
+  /* 12-sheet-or-page (أمر الجولة 3 البند 5): ملاحظة إلزامية تكتب — شاشة
+     كتابة كاملة و✕ يسأل أولاً فوق ما لم يُرسل (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const dirty = decision !== undefined || note !== '';
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   if (!b) return null;
 
   // اعتراض على تقييم (ر-أ4): أزل من المعدل أو أبقِ — يبقى في السجل.
   if (b.events.rating?.objection === 'pending') {
     const driverName = liveDriver(state.bookingDrivers, b.driverId)?.name ?? 'السائق';
     return (
-      <Sheet label={`اعتراض ${driverName} على التقييم`} onDismiss={onDismiss}>
+      <Sheet label={`اعتراض ${driverName} على التقييم`} onDismiss={askClose} size="full">
         <div className="sim-sheet__body">
           <p className="sim-form-section__caption">{`قيّمه المشروع ${b.events.rating.stars} من 5. التقييم يبقى في السجل في كل حال.`}</p>
           <Radio
@@ -1184,13 +1205,24 @@ export function ObjectionDecisionSheet({ bookingId, onDismiss }: { bookingId: st
             }}
           />
         </div>
+        {exitAsk ? (
+          <ConfirmSheet
+            label="تترك ما كتبته؟"
+            caption="لم يُحفظ بعد."
+            value="اتركه"
+            dismissLabel="أكمل الكتابة"
+            destructive={false}
+            onPress={onDismiss}
+            onDismiss={() => setExitAsk(false)}
+          />
+        ) : null}
       </Sheet>
     );
   }
 
   // اعتراض على «لم يحضر» (ر-أ4): ثبّته أو ألغِه — بملاحظة.
   return (
-    <Sheet label="اعتراض على «لم يحضر»" onDismiss={onDismiss}>
+    <Sheet label="اعتراض على «لم يحضر»" onDismiss={askClose} size="full">
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">{`سجّل ${projectNameOf(b)} أن السائق لم يحضر، واعترض السائق. بالإلغاء لا يُحتسب عليه ويبقى الحجز «لم يكتمل» بلا إشارة.`}</p>
         <Radio
@@ -1215,6 +1247,17 @@ export function ObjectionDecisionSheet({ bookingId, onDismiss }: { bookingId: st
           }}
         />
       </div>
+        {exitAsk ? (
+          <ConfirmSheet
+            label="تترك ما كتبته؟"
+            caption="لم يُحفظ بعد."
+            value="اتركه"
+            dismissLabel="أكمل الكتابة"
+            destructive={false}
+            onPress={onDismiss}
+            onDismiss={() => setExitAsk(false)}
+          />
+        ) : null}
     </Sheet>
   );
 }

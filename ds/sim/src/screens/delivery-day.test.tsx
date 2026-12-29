@@ -225,7 +225,10 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     await enterRole('عمر الزعبي');
     // س1: B-20931 — الطلبات الجديدة.
     expect(screen.getByText('طلبات جديدة')).toBeTruthy();
-    await press(screen.getAllByText('20931')[0]!);
+    /* أمر الجولة 3 (البند 3 — DIAGNOSIS 242): السطر الثاني في OrderRow
+       نص خام بلا عقد أجزاء، فالرقم يُطابق احتواءً (exact: false) لا
+       تطابقاً حرفياً لعقدة وحده. */
+    await press(screen.getAllByText('20931', { exact: false })[0]!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -245,7 +248,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     await press(screen.getAllByLabelText(/رجوع/)[0]!);
     const workTab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('عملي'))!;
     await press(workTab);
-    expect(screen.getAllByText('20931').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('20931', { exact: false }).length).toBeGreaterThanOrEqual(1);
     // D-10.1: استلمت الغرض — بعد التسجيل لا إلغاء.
     await press(screen.getAllByText('استلمت').find((b) => b.closest('button'))!);
     expect(screen.getByText('هل استلمت الغرض؟')).toBeTruthy();

@@ -123,13 +123,13 @@ describe('الجزء 2 — مفتاح واحد مضاء لزرّي البطاق�
     await press(payDates);
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('paymentSchedules'));
     // البذرة الحية: «فات موعدها» (إيجار المحل — شهران) و«هذا الأسبوع»
-    // (كهرباء وماء) و«الشهر القادم» (اشتراك ديسمبر).
+    // (كهرباء ومياه) و«الشهر القادم» (اشتراك ديسمبر).
     expect(screen.getByText('فات موعدها')).toBeTruthy();
     expect(screen.getByText('الشهر القادم')).toBeTruthy();
     // صف الكهرباء يفتح تفاصيل الدفعة و«دفعت» يفتح نموذج المصروف معبّأً
     // بلا تسجيل (PS-3) — نغلقه بلا حفظ.
     const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
-      (r) => (r.textContent ?? '').includes('كهرباء وماء'),
+      (r) => (r.textContent ?? '').includes('كهرباء ومياه'),
     ) as HTMLElement;
     await press(row.querySelector('.mds-object-row-area') ?? row);
     const paid = screen.getAllByRole('button', { name: 'دفعت' })[0]!;

@@ -14,6 +14,7 @@
  */
 import {
   Checkbox,
+  ConfirmSheet,
   FundBankIcon,
   FundCashIcon,
   FundsMergeIcon,
@@ -228,7 +229,9 @@ function MergeConfirmSheet({ cash, account, onDismiss }: { cash: number; account
   const dispatch = useSimDispatch();
   const total = cash + account;
   return (
-    <Sheet label="تدمج الصندوقين؟" onDismiss={onDismiss}>
+    /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): يؤكد —
+       variant="choice". */
+    <Sheet label="تدمج الصندوقين؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-funds-merge">
         <MergeBox label="الكاش" amount={cash} icon={<FundCashIcon />} />
         <b>+</b>
@@ -253,23 +256,25 @@ function MergeConfirmSheet({ cash, account, onDismiss }: { cash: number; account
     </Sheet>
   );
 }
-
-function MergeBox({ label, amount, icon }: { label: string; amount: number; icon: React.ReactNode }) {
-  return (
+    
+    function MergeBox({ label, amount, icon }: { label: string; amount: number; icon: React.ReactNode }) {
+    return (
     <div className="sim-funds-box">
-      {icon}
-      <small>{label}</small>
-      <Money value={filsToMoneyString(amount)} />
+    {icon}
+    <small>{label}</small>
+    <Money value={filsToMoneyString(amount)} />
     </div>
-  );
-}
-
-/** F06: «كم في الحساب الآن؟» — مربعان يتبدلان مع الكتابة، وصفر مقبول،
- *  وأكثر مما معك خطأ والزر معطل والمربعان على آخر رقم صحيح. */
+    );
+    }
+    
+    /** F06: «كم في الحساب الآن؟» — مربعان يتبدلان مع الكتابة، وصفر مقبول،
+    *  وأكثر مما معك خطأ والزر معطل والمربعان على آخر رقم صحيح. */
 function SplitSheet({ total, onDismiss }: { total: number; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [raw, setRaw] = useState('');
   const [lastGood, setLastGood] = useState<number | null>(null);
+  /* 12-sheet-or-page (البند 10): ✕ فوق كتابة غير محفوظة يسأل أولاً. */
+  const [exitAsk, setExitAsk] = useState(false);
   const fils = Math.round(Number.parseFloat(raw) * 1000);
   const valid = Number.isFinite(fils) && fils >= 0 && raw.trim() !== '';
   const tooMuch = valid && fils > total;
@@ -278,7 +283,9 @@ function SplitSheet({ total, onDismiss }: { total: number; onDismiss: () => void
   const shown = lastGood;
 
   return (
-    <Sheet label="كم في الحساب الآن؟" onDismiss={onDismiss}>
+    /* 12-sheet-or-page (البند 10): من يكتب — شاشة كتابة كاملة و✕ فوق
+       كتابة غير محفوظة يسأل أولاً. */
+    <Sheet label="كم في الحساب الآن؟" size="full" onDismiss={() => (raw.trim() !== '' ? setExitAsk(true) : onDismiss())}>
       <AmountField
         label="المبلغ في الحساب"
         value={raw}
@@ -305,6 +312,17 @@ function SplitSheet({ total, onDismiss }: { total: number; onDismiss: () => void
       >
         افصل الحساب
       </Button>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -322,15 +340,21 @@ function SplitBox({ label, amount, icon }: { label: string; amount: number | nul
 /** F03: «أضف الحساب» — كم فيه الآن؟ أو «لا أعرف الآن، أكتبه لاحقاً»،
  *  والزر يعمل بأيهما (§3). وفي وضع كتابة الرصيد (F07 «اكتب رصيدك») حقل
  *  المبلغ وحده بلا خيار «لا أعرف». */
-function AddAccountSheet({ writeOnly, onDismiss }: { writeOnly: boolean; onDismiss: () => void }) {
+/** ورقة إضافة الحساب/كتابة رصيده — يستعملها قسم «الصناديق» و«فلوسك»
+ *  في المالية (MICRO-R7 2/08 §4: خانة الحساب غير المعروف تفتحها). */
+export function AddAccountSheet({ writeOnly, onDismiss }: { writeOnly: boolean; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [amount, setAmount] = useState('');
   const [unknown, setUnknown] = useState(false);
+  /* 12-sheet-or-page (البند 10): ✕ فوق كتابة غير محفوظة يسأل أولاً. */
+  const [exitAsk, setExitAsk] = useState(false);
   const fils = Math.round(Number.parseFloat(amount) * 1000);
   const valid = Number.isFinite(fils) && fils > 0;
 
   return (
-    <Sheet label={writeOnly ? 'اكتب رصيد الحساب' : 'أضف الحساب'} onDismiss={onDismiss}>
+    /* 12-sheet-or-page (البند 10): من يكتب — شاشة كتابة كاملة و✕ فوق
+       كتابة غير محفوظة يسأل أولاً. */
+    <Sheet label={writeOnly ? 'اكتب رصيد الحساب' : 'أضف الحساب'} size="full" onDismiss={() => ((amount.trim() !== '' || unknown) ? setExitAsk(true) : onDismiss())}>
       {!writeOnly ? (
         <p className="sim-funds-add-hint">للفلوس التي في البنك أو في محفظة إلكترونية.</p>
       ) : null}
@@ -367,6 +391,17 @@ function AddAccountSheet({ writeOnly, onDismiss }: { writeOnly: boolean; onDismi
           {writeOnly ? 'احفظ الرصيد' : 'أضف الحساب'}
         </Button>
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }

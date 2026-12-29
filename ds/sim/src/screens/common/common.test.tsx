@@ -140,7 +140,10 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     // حجز السائق المؤكد (B-20912) في تبويب «عملي» — قائمته فيها «بلّغ الإدارة».
     const workTab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('عملي'))!;
     await press(workTab);
-    await press(screen.getAllByText('20912')[0]!);
+    /* أمر الجولة 3 (البند 3 — DIAGNOSIS 242): السطر الثاني في OrderRow
+       نص خام بلا عقد أجزاء، فالرقم يُطابق احتواءً (exact: false) لا
+       تطابقاً حرفياً لعقدة وحده. */
+    await press(screen.getAllByText('20912', { exact: false })[0]!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });

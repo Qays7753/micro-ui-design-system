@@ -207,6 +207,34 @@ export interface AdminState {
   quickProjectName: string | null;
 }
 
+/** ما يعكسه «تراجع» قطعة «تم الحفظ» — صورة ما أنشأه الحفظ وما مسّه،
+ *  فيعيد كل شيء كما كان بالضبط (أمر المالك 29/12/2026): الحركات
+ *  المنشأة تُرفع، والديون تعود لصورتها قبل الحفظ (null = أُنشئ
+ *  بالحفظ فيُرفع)، ودفعات مواعيد الدفع كذلك. */
+export interface SavedNoticeUndo {
+  /** الحركات التي أنشأها الحفظ — إزالتها تعيد كل الأرصدة. */
+  movementIds: readonly string[];
+  /** الديون التي مسّها الحفظ: قبل = صورتها قبل الحفظ، وnull = أُنشئ
+   *  بالحفظ فيُرفع برمّته. */
+  debts?: ReadonlyArray<{ id: string; before: Debt | null }>;
+  /** دفعات مواعيد الدفع التي أُغلقتت مع الحفظ: قبل = صورتها، وnull =
+   *  سجلّ الدفعة أُنشئ بالحفظ فيُرفع. */
+  occurrences?: ReadonlyArray<{ id: string; before: PaymentOccurrence | null }>;
+}
+
+/** قطعة «تم الحفظ» المشتركة فوق Toast (أمر المالك 29/12/2026) —
+ *  5 ثوانٍ، والجديد يحل محل القديم كما Toast. */
+export interface SavedNoticeState {
+  /** يتصاعد مع كل إظهار — مفتاح التركيب يعيد حركة الدخول. */
+  key: number;
+  /** النص («تم الحفظ»). */
+  label: string;
+  /** «تراجع» — يظهر فقط حين يمكن عكس الحفظ. */
+  undo?: SavedNoticeUndo;
+  /** «عرض» — وجهة تفتح بلمسة الزر. */
+  view?: { screen: Screen };
+}
+
 /** The transient UI slice — never persisted (the app opens at the role screen every time). */
 export interface UiState {
   screen: Screen;
@@ -255,6 +283,12 @@ export interface UiState {
    *  للتو — توست «تراجع» في الشاشة تحتها يعيدها كاملة (أمر المالك
    *  26/12/2026: الإلغاء ثم «تراجع» يعيد كل شيء). */
   cancelToast: string | null;
+  /** أمر المالك 29/12/2026 — قطعة «تم الحفظ» المشتركة فوق Toast:
+   *  بعد الحفظ من النموذج قطعة واحدة فوق Toast الموجود 5 ثوانٍ،
+   *  تقبل «تراجع» (فعل منفصل عن «إلغاء العملية» — يعيد كل شيء كما
+   *  كان ولا يطلب اسماً) وتقبل «عرض» بوجهة. ساكنة الشكل في
+   *  screens/SavedNotice.tsx والحفظ يسجّلها من reducer. */
+  savedNotice: SavedNoticeState | null;
   /** M7/ح26 — الإضاءة النشطة على الصفوف (فريكونت افتراضيًا) — تُطفأ عند
    *  onLandedEnd من LandedWatcher. */
   land: LandState | null;
@@ -673,7 +707,7 @@ export type SimAction =
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
-  | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen' }
+  | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen'; customer?: string }
   | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen'; fund?: FundId }
   | { type: 'review/answerPayment'; groupId: string; value: 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped' }
   | { type: 'review/undo'; kind: 'order' | 'debt' | 'payment'; id: string; snapshot: ReviewSnapshot }
@@ -684,6 +718,10 @@ export type SimAction =
       /** conf93 ج1: سداد دفعة دين «عليك» ذات dueDate — على
        *  خط الدين نفسه (lockedDebtId) وفي المعاملة نفسها. */
       occurrence?: { scheduleId: string; dueOn: string };
+      /** أمر المالك 29/12/2026: الحفظ من شاشة مواعيد الدفع (أو
+       *  «راجع فلوسك») — تبقى «سُجّل الدفع» وحدها ولا تظهر قطعة
+       *  «تم الحفظ» فوق Toast. */
+      fromSchedule?: boolean;
     }
   | {
       type: 'form/expense';
@@ -691,6 +729,10 @@ export type SimAction =
       /** conf93 ج1: «دفعت» من المواعيد — الدفعة تُغلق مع
        *  العملية في المعاملة نفسها (فعل واحد، لا ثانٍ من الواجهة). */
       occurrence?: { scheduleId: string; dueOn: string };
+      /** أمر المالك 29/12/2026: الحفظ من شاشة مواعيد الدفع (أو
+       *  «راجع فلوسك») — تبقى «سُجّل الدفع» وحدها ولا تظهر قطعة
+       *  «تم الحفظ» فوق Toast. */
+      fromSchedule?: boolean;
     }
   | { type: 'form/ownerMoney'; input: OwnerMoneyInput }
   | { type: 'form/transfer'; input: TransferInput }
@@ -711,10 +753,16 @@ export type SimAction =
    *  MONEY_NEXT_READY): التعديل تحديث مباشر بسجل نسخه، والإلغاء
    *  يسقطها من كل رصيد (saved: false) وتبقى ظاهرة، و«تراجع» يعيد
    *  كل شيء. ── */
-  | { type: 'movement/edit'; id: string; values: { amount?: number; fund?: FundId; note?: string } }
-  | { type: 'movement/cancel'; id: string }
+  | { type: 'movement/edit'; id: string; values: { amount?: number; fund?: FundId; note?: string }; customerName?: string }
+  | { type: 'movement/cancel'; id: string; customerName?: string }
   | { type: 'movement/undoCancel'; id: string }
   | { type: 'movement/cancelToastDismiss' }
+  /* ── قطعة «تم الحفظ» المشتركة فوق Toast (أمر المالك 29/12/2026):
+   *  إظهارها من أي حفظ نموذج، والجديد يحل محل القديم، و«تراجع»
+   *  يعكس الحفظ كاملاً بصورة ما قبله المسجلة في القطعة. ── */
+  | { type: 'savedNotice/show'; label: string; undo?: SavedNoticeUndo; view?: { screen: Screen } }
+  | { type: 'savedNotice/dismiss' }
+  | { type: 'savedNotice/undo' }
   /* ── الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): الدمج تحويل
    *  رصيد الحساب كله إلى الكاش، والفصل تحويل بالمبلغ الذي تكتبه. ── */
   | { type: 'funds/merge' }
@@ -729,8 +777,18 @@ export type SimAction =
   | { type: 'funds/writeAccountBalance'; amount: number }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
-  | { type: 'order/deliver'; id: string }
-  | { type: 'order/priceFix'; id: string; price: number } // P-76 — تصحيح السعر بعد التسليم
+  | { type: 'order/deliver'; id: string; customer?: string }
+  | { type: 'order/saveDelivered'; input: {
+      customer: string;
+      content: string;
+      note?: string;
+      price: number;
+      dueDate: string;
+      time: string | null;
+      durationMinutes: number | null;
+      lines?: { product: string; qty: number; unit: string; price: number }[];
+    }; collect?: { fund: FundId; amount: number } }
+  | { type: 'order/priceFix'; id: string; price: number; customer?: string } // P-76 — تصحيح السعر بعد التسليم
   // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
   | {
       type: 'order/cancelSale';
@@ -746,6 +804,17 @@ export type SimAction =
     }
   | { type: 'debt/writeoff'; debtId: string; amount: number } // Q17 «لن يُحصَّل».
   | { type: 'debt/pay'; debtId: string; amount: number; fund: FundId }
+  /* أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): إضافة اسم
+   *  لدين قديم بلا اسم من صفحة الدين (بلا اسم لا يتغير شيء). */
+  | { type: 'debt/rename'; debtId: string; party: string }
+  /* أمر المالك 29/12/2026 (البند 9 — دين سابق مفتوح): دين نشأ قبل
+   *  استعمال مايكرو ولم يُدفع — الاسم إجباري، لا يحرّك صندوقاً ولا
+   *  يؤثر على ربح الفترة. direction: collect = «دين قديم لك» وpay =
+   *  «دين قديم عليك». */
+  | { type: 'form/priorDebt'; input: { direction: 'collect' | 'pay'; party: string; amount: number; since: string } }
+  /* البند 9: تصحيح دين سابق من صفحة الدين — يُرفض إن سُجّل عليه تحصيل
+   *  أو سداد (العمليات المانعة تُعرض). */
+  | { type: 'debt/fixPrior'; debtId: string; patch: { party?: string; amount?: number; since?: string } }
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }
   | { type: 'quote/accept'; deliveryId: string }
@@ -860,6 +929,7 @@ export type SimAction =
   | { type: 'market/setMyArea'; city: string; area?: string | null }
   | { type: 'market/vendorSet'; patch: Partial<MarketVendorProfile> }
   | { type: 'market/vendorVerify'; docKind: 'registry' | 'license' }
+  | { type: 'market/vendorVerifyState'; state: 'none' | 'inReview' | 'verified' | 'rejected'; reason?: string } // أمر الجولة 3 (البند 7): لوحة المحاكاة تُلمس بها حالات التوثيق الأربع
   | { type: 'market/quickUpdate'; id: string; patch: { price?: number; minOrderQty?: number; multiple?: number; availability?: MarketAvailability; tierPrices?: Readonly<Record<number, number>> } }
   | { type: 'market/confirmAvailability'; id: string }
   | { type: 'market/listingAction'; id: string; action: 'pause' | 'resume' | 'delete' | 'toDrafts' | 'republish' | 'reedit' }

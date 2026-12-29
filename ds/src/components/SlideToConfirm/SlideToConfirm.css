@@ -76,8 +76,8 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-role-primary-ink);
   touch-action: none;
   will-change: transform;
   transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
@@ -89,7 +89,7 @@
 
 /* 23.2: pressing the handle darkens it (its own :active ride). */
 .mds-slide-confirm:active .mds-slide-confirm-handle {
-  background-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-role-primary-pressed);
 }
 
 .mds-slide-confirm-icon {
@@ -152,7 +152,7 @@
 /* Done: ✓ draws itself (check-draw — 677, like SaveState). */
 .mds-slide-confirm-check {
   display: inline-flex;
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-primary-ink);
 }
 
 .mds-slide-confirm-check path {

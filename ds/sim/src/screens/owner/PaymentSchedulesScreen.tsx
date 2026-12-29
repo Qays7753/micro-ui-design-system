@@ -18,6 +18,7 @@ import {
   AmountField,
   Button,
   Checkbox,
+  ConfirmSheet,
   DateQuickChips,
   KeyValueList,
   Money,
@@ -34,11 +35,11 @@ import {
   BackIcon,
 } from '@micro/ds';
 import { dinarText } from '../parts';
+import { EXPENSE_CATEGORIES } from '../../texts';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import type { SimState } from '../../state/types';
 import {
-  SCHEDULE_CATEGORIES,
   groupOccurrences,
   lapsedWindow,
   occurrencesOf,
@@ -384,12 +385,20 @@ function AddScheduleSheet({
   const [dateText, setDateText] = useState(isoToDisplay(edit?.firstDueOn ?? SIM_TODAY));
   const [repeat, setRepeat] = useState<'none' | 'monthly'>(edit?.repeat === 'monthly' ? 'monthly' : 'none');
   const [category, setCategory] = useState<string>(edit?.category ?? 'أخرى');
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً. */
+  const [exitAsk, setExitAsk] = useState(false);
+  const [initial] = useState({ name, amount, dateText, repeat, category });
+  const dirty =
+    name !== initial.name || amount !== initial.amount || dateText !== initial.dateText ||
+    repeat !== initial.repeat || category !== initial.category;
+  const askClose = () => (dirty ? setExitAsk(true) : onDone());
   const nameOk = name.trim().length > 0;
   const fils = Number.isFinite(Number.parseFloat(amount)) ? Math.round(Number.parseFloat(amount) * 1000) : NaN;
   const dateIso = displayToIso(dateText) ?? '';
   const complete = nameOk && Number.isFinite(fils) && fils > 0 && dateIso !== '';
   return (
-    <Sheet label={edit ? 'عدّل الموعد' : 'أضف موعداً'} variant="form" onDismiss={onDone}>
+    <Sheet label={edit ? 'عدّل الموعد' : 'أضف موعداً'} size="full" onDismiss={askClose}>
       <TextField label="الاسم" value={name} onChange={setName} placeholder="إيجار المحل" />
       <AmountField label="المبلغ" value={amount} onChange={setAmount} />
       <DateQuickChips
@@ -409,7 +418,9 @@ function AddScheduleSheet({
         label="التصنيف"
         value={category}
         onChange={setCategory}
-        leading={SCHEDULE_CATEGORIES.map((c) => ({ value: c, label: c }))}
+        /* البند 8: القائمة الواحدة — تصنيف الموعد من EXPENSE_CATEGORIES
+            نفسها (يُخزَّن بتسميته كما كان). */
+        leading={EXPENSE_CATEGORIES.map((c) => ({ value: c.label, label: c.label }))}
       />
       <ActionBar
         label="حفظ"
@@ -445,6 +456,17 @@ function AddScheduleSheet({
           onDone();
         }}
       />
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDone}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -476,7 +498,8 @@ function OccurrenceSheet({
   }
 
   return (
-    <Sheet label={schedule?.name ?? 'دفعة'} variant="form" onDismiss={onDone}>
+    /* 12-sheet-or-page (البند 10): يؤكد — variant="choice". */
+    <Sheet label={schedule?.name ?? 'دفعة'} variant="choice" onDismiss={onDone}>
       <ObjectRow
         label={`${dateDisplay(occ.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}`}
         /* القرار 85 §2.3: الدين نفسه بلون واحد في
@@ -569,6 +592,9 @@ export function payLapsedOccurrence(
       note: `دفعت · ${name} (${o.dueOn})`,
     },
     occurrence: { scheduleId, dueOn: o.dueOn },
+    /* أمر المالك 29/12/2026: مواعيد الدفع تبقى «سُجّل الدفع» —
+     *  لا قطعة «تم الحفظ» فوق Toast من هذا الطريق. */
+    fromSchedule: true,
   });
 }
 
@@ -587,7 +613,8 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
   );
   if (picking) {
     return (
-      <Sheet label="اختر ما دفعت" variant="form" onDismiss={() => setPicking(false)}>
+      /* 12-sheet-or-page (البند 10): يختار — variant="choice". */
+      <Sheet label="اختر ما دفعت" variant="choice" onDismiss={() => setPicking(false)}>
         {past.map((o) => (
           /* conf94 ب2-5: خيار الدفعة بمكوّن Checkbox الحقيقي —
              لا صنف .mds- على عنصر خام. */
@@ -620,7 +647,8 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
     );
   }
   return (
-    <Sheet label={schedule.name} variant="form" onDismiss={onDone}>
+    /* 12-sheet-or-page (البند 10): يختار — variant="choice". */
+    <Sheet label={schedule.name} variant="choice" onDismiss={onDone}>
       <p className="sim-form-help">{`فاتت منه ${w.count} دفعات (${dateDisplay(w.firstDueOn) ?? '—'} إلى ${dateDisplay(w.lastDueOn) ?? '—'}) بمجموع ${fmt(w.total)} د. أين وصلت؟`}</p>
       <Button
         variant="secondary"

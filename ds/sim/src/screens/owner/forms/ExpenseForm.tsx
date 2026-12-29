@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AmountField,
   ChoiceGrid,
+  ConfirmSheet,
   DateLine,
   InlineBanner,
   NameField,
@@ -21,7 +22,7 @@ import {
   Checkbox,
 } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
-import { EXPENSE_CATEGORIES } from '../../../texts';
+import { EXPENSE_CATEGORIES, SCHEDULE_TO_EXPENSE } from '../../../texts';
 import { lastUsedFund } from '../../../data';
 import { occurrencesOf } from '../../../state/paymentSchedule';
 import { dateDisplay } from '../../../format';
@@ -41,7 +42,7 @@ export interface ScheduleOcc {
   amount: number; // فلس
   name: string;
   /** conf94 ب1-2 (PS-3): تصنيف الموعد المحفوظ — النموذج يفتح به
-   *  إن كان له مقابل في تصنيفات المصروف (إيجار/كهرباء وماء)،
+   *  إن كان له مقابل في تصنيفات المصروف (إيجار/كهرباء ومياه)،
    *  وبلا مقابل يفتح فارغًا فيختار المستخدم — لا تخمين من الاسم. */
   scheduleCategory?: string;
 }
@@ -61,14 +62,11 @@ export function ExpenseForm({
   const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : scheduleOcc ? filsToField(scheduleOcc.amount) : '');
   /* conf94 ب1-2 (PS-3): النموذج المفتوح من «دفعت» يستهل
    *  بتصنيف الموعد المحفوظ إذا كان له مقابل في تصنيفات المصروف —
-   *  إيجار → rent، وكهرباء وماء → utilities. لا مقابل ⇒ فارغ
-   *  فيختاره المستخدم — لا تخمين من الاسم أبدًا. */
+   *  البند 8 (أمر المالك 29/12/2026): القائمة واحدة فكل تصنيف موعد
+   *  له مفتاحه واحد لواحد (SCHEDULE_TO_EXPENSE) بلا تخمين. لا
+   *  مقابل ⇒ فارغ فيختاره المستخدم — لا تخمين من الاسم أبدًا. */
   const [category, setCategory] = useState<string | null>(() =>
-    scheduleOcc?.scheduleCategory === 'إيجار'
-      ? 'rent'
-      : scheduleOcc?.scheduleCategory === 'كهرباء وماء'
-        ? 'utilities'
-        : null,
+    scheduleOcc?.scheduleCategory ? (SCHEDULE_TO_EXPENSE[scheduleOcc.scheduleCategory] ?? null) : null,
   );
   const [deliveryCost, setDeliveryCost] = useState('');
   const [payKind, setPayKind] = useState<PayKind>(recon ? 'full' : 'full');
@@ -155,8 +153,20 @@ export function ExpenseForm({
     amountRef.current?.focus();
   }, []);
 
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً
+   *  (W07) — والمبلغ أولاً (كما كان ترتيبه). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [initial] = useState({ amount, deliveryCost, category, payKind, paidAmount, source, supplier, day, note });
+  const dirty =
+    amount !== initial.amount || deliveryCost !== initial.deliveryCost || category !== initial.category ||
+    payKind !== initial.payKind || paidAmount !== initial.paidAmount || source !== initial.source ||
+    supplier !== initial.supplier || day !== initial.day || note !== initial.note;
+  const askClose = () => (!saved && dirty ? setExitAsk(true) : onDismiss());
+
   return (
-    <Sheet label="مصروف أو شراء" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
+    <Sheet label="مصروف أو شراء" size="full" onDismiss={askClose} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
       <FormBody>
         <AmountField
           ref={amountRef}
@@ -248,15 +258,31 @@ export function ExpenseForm({
                 : ps11Occ && ps11Checked
                   ? { scheduleId: ps11Occ.sched.id, dueOn: ps11Occ.occ.dueOn }
                   : undefined;
+            setSaved(true);
             dispatch({
               type: 'form/expense',
               input: { ...input, category: category as ExpenseCategory },
               occurrence: occ,
+              /* أمر المالك 29/12/2026: «دفعت» من شاشة المواعيد تبقى
+               *  «سُجّل الدفع» وحدها؛ وخيار PS-11 من النموذج يظهر
+               *  قطعة «تم الحفظ» (occ بلا fromSchedule). */
+              ...(scheduleOcc ? { fromSchedule: true } : {}),
             });
           }}
           closeSheetOnShown
         />
       </FormBody>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }

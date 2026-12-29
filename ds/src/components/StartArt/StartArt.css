@@ -69,37 +69,37 @@
 
 .mds-start-art-tile--ask {
   grid-area: 1 / 1 / span 1 / span 1;
-  background-color: var(--mds-color-brand-anchor, #0E3E46);
+  background-color: var(--mds-color-brand-anchor);
 }
 
 .mds-start-art-tile--products {
   grid-area: 1 / 2 / span 2 / span 2;
-  background-color: var(--mds-color-brand-signal, #D97757);
+  background-color: var(--mds-color-brand-signal);
 }
 
 .mds-start-art-tile--calendar {
   grid-area: 2 / 1 / span 1 / span 1;
-  background-color: var(--mds-color-brand-data, #507F8B);
+  background-color: var(--mds-color-brand-data);
 }
 
 .mds-start-art-tile--delivery {
   grid-area: 3 / 1 / span 1 / span 2;
-  background-color: var(--mds-color-art-sky, #E6EEF0);
+  background-color: var(--mds-color-art-sky);
 }
 
 .mds-start-art-tile--materials {
   grid-area: 3 / 3 / span 2 / span 1;
-  background-color: var(--mds-color-brand-data, #507F8B);
+  background-color: var(--mds-color-brand-data);
 }
 
 .mds-start-art-tile--embroidery {
   grid-area: 4 / 1 / span 1 / span 1;
-  background-color: var(--mds-color-art-cream, #F6E4D3);
+  background-color: var(--mds-color-art-cream);
 }
 
 .mds-start-art-tile--money {
   grid-area: 4 / 2 / span 1 / span 1;
-  background-color: var(--mds-color-brand-logo, #164D59);
+  background-color: var(--mds-color-brand-logo);
 }
 
 /* ── الرسوم الأخرى: إطار واحد بعرض الشاشة ── */
@@ -109,20 +109,20 @@
 }
 
 .mds-start-art--account {
-  background-color: var(--mds-color-brand-data, #507F8B);
+  background-color: var(--mds-color-brand-data);
 }
 
 .mds-start-art--browser,
 .mds-start-art--project {
-  background-color: var(--mds-color-brand-signal, #D97757);
+  background-color: var(--mds-color-brand-signal);
 }
 
 .mds-start-art--driver {
-  background-color: var(--mds-color-art-sky, #E6EEF0);
+  background-color: var(--mds-color-art-sky);
 }
 
 .mds-start-art--review {
-  background-color: var(--mds-color-brand-anchor, #0E3E46);
+  background-color: var(--mds-color-brand-anchor);
 }
 
 /* ── حركة الترحيب: دورة 10 ثوانٍ. المنتجات، ثم الموعد، ثم الطرد إلى الدبوس، ثم النقود ── */

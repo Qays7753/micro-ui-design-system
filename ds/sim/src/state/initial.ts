@@ -29,7 +29,7 @@ export function initialUi(): UiState {
   }
   return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
     accountPanel: false, panelPage: null, landPending: null,
-  cancelToast: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
+  cancelToast: null, savedNotice: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
     driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, askReturnShot: null, askReturnRun: 0, responsibilitySeen: false, search: '', searchOpen: false, searchReturn: null, lastMarketScreen: null,
     settingsEdits: menuSaved.settingsEdits ?? { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null },
     notifyPrefs: menuSaved.notify ?? { enabled: true, orders: true, finance: true, delivery: true, market: true }, recon: null };
@@ -244,7 +244,7 @@ export function initialState(): SimState {
     movements: MOVEMENTS.map((m) => ({ ...m })),
     debts: DEBTS.map((d) => ({ ...d })),
     /* «مواعيد الدفع» (0.20.0 — القرار 81ج): بذرة واقعية —
-       إيجار المحل (شهري، أول الشهر)، وكهرباء وماء (15 الشهر)،
+       إيجار المحل (شهري، أول الشهر)، وكهرباء ومياه (15 الشهر)،
        واشتراك منصة (مرة واحدة)، ودين مورّد بِتاريخ استحقاق
        (2.2 المصدر الثاني). الجدول الثاني يبدأ فارغًا — الدفعات
        تولد من الموعد (occurrencesOf) ولا تُخزن إلا المدفوعة
@@ -252,7 +252,7 @@ export function initialState(): SimState {
     paymentSchedules: ([
 
       { id: 'PS1', name: 'إيجار المحل', amount: 45_000, firstDueOn: '2026-10-01', repeat: 'monthly', category: 'إيجار', stoppedOn: null, source: 'user' },
-      { id: 'PS2', name: 'كهرباء وماء', amount: 205_000, firstDueOn: '2026-11-15', repeat: 'monthly', category: 'كهرباء وماء', stoppedOn: null, source: 'user' },
+      { id: 'PS2', name: 'كهرباء ومياه', amount: 205_000, firstDueOn: '2026-11-15', repeat: 'monthly', category: 'كهرباء ومياه', stoppedOn: null, source: 'user' },
       { id: 'PS3', name: 'اشتراك منصة المتجر', amount: 7_500, firstDueOn: '2026-12-20', repeat: 'none', category: 'اشتراكات', stoppedOn: null, source: 'user' },
       /* conf91 ج3 (2.2): ديون «عليك» لم تعد source:'debt' في الجدول —
          تُقرأ من state.debts بdueDate (overdueDebtPayments).

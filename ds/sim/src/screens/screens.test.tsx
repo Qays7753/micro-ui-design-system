@@ -239,13 +239,13 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('رصيدك')).toBeTruthy();
     expect(screen.getByText(/في صندوقين/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
-    // القرار 85 §2.1: صف المسودة صار MovementRow — دائرة اتجاهه ولونه
-    // وشارة «لم يُحفظ» (كان ObjectRow بتسمية «مسودة · …» ملحومة).
-    const draftRow = [...document.querySelectorAll('.mds-movement-row')].find((el) =>
+    // MICRO-R7 (2/05): المسودة صارت عنصر «يحتاجك» — NeedsYou بجملتها
+    // («أعد حفظ: …») وحالتها «لم يُحفظ» (كانت MovementRow مستقلة).
+    const draftNeed = [...document.querySelectorAll('.mds-needs-you')].find((el) =>
       el.textContent?.includes('رول طباعة UV DTF — تجربة'),
     );
-    expect(draftRow).toBeTruthy();
-    expect(draftRow!.textContent).toContain('لم يُحفظ');
+    expect(draftNeed).toBeTruthy();
+    expect(draftNeed!.textContent).toContain('لم يُحفظ');
     // القرار 79أ ثم 81ب-4 (22/12/2026): «حوّل» حُذف من عنوان «فلوسك» —
     // «تحويل» زر في الدرج وحده (فعل واحد في مكان واحد)، والشبكة 2×2:
     // الكاش والحساب فوق و«لك» و«عليك» تحت — بلا مربع «تحويل»
@@ -254,41 +254,37 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.queryByRole('button', { name: 'حوّل' })).toBeNull(); // 81ب-4
     const convertBtn = screen.getByRole('button', { name: 'تحويل بين الصناديق' });
     expect(convertBtn.querySelector('svg')).toBeTruthy(); // أيقونة الدرج §2.2
-    const tiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile')];
-    expect(tiles.length).toBe(4);
-    // القرار 88 (بطاقات المال §1/§6): البطاقات الأربع بطاقات مال —
-    // align="center" (الرقم هو البطاقة: المبلغ وسطها وسطر الكلمة
-    // المحجوز تحته) بلا ارتفاع 23.9 المفروض (أرضية 136 من متغير
-    // size.money-tile-height)، والاستدارة 20 للكل (corner="none":
-    // زوايا الشبكة القديمة 78ب تُلغى)، والشريط واحد للأربعة من أطول
-    // مبلغ (§2 — رصيدا الصندوقين ومجموعا «لك» و«عليك»، وأطولها هنا
-    // 1,472.000 د ≤ 9,999 فيكون a).
-    expect(tiles.filter((el) => el.classList.contains('mds-tile--center')).length).toBe(4);
-    expect(tiles.filter((el) => el.classList.contains('mds-tile--height-content')).length).toBe(0);
-    expect(tiles.filter((el) => el.getAttribute('data-ds-corner') === 'none').length).toBe(4);
-    expect(tiles.filter((el) => el.classList.contains('mds-tile--amount-a')).length).toBe(4);
-    // §3/M01: الأسماء — «الكاش» و«الحساب» (الاسم الكامل «الكاش»
-    // يبقى في وصف الحركات وورقة الصندوق)، والمبلغ Money بمقاس inherit
-    // وفلس صغير، والمسودة «حركة لم تُحفظ» مكان نقطة 79أ القديمة.
-    expect(tiles.filter((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش').length).toBe(1);
-    expect(tiles.filter((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الحساب').length).toBe(1);
-    expect(tiles.filter((el) => el.textContent?.includes('حركة لم تُحفظ')).length).toBe(1); // مسودة draft-1 على الكاش
-    expect(tiles.filter((el) => el.querySelector('.mds-tile-value .mds-money--fils-small')).length).toBe(4);
-    expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(0);
-    // بلا أحمر ولا أخضر: لا قيمة بلون المشكلة في الشبكة كلها (السالب
-    // بإشارته الحقيقية وباللون نفسه — 79أ «الحالات»).
-    expect(document.querySelectorAll('.mds-tile-grid .mds-tile-value--problem').length).toBe(0);
-    // المربعان يُضغطان كلاهما: «لك» و«عليك» — الوصف بلا خط تحته (ف21:
-    // trailing التريلة بلا تسطير — لا زر مصدر داخل المربع).
-    const forYouTile = tiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'لك')!;
-    const againstTile = tiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'عليك')!;
-    expect(forYouTile.querySelector('.mds-tile-line')).toBeTruthy();
-    expect(forYouTile.querySelector('button')).toBeNull(); // لا رابط داخل المربع
-    expect(againstTile.querySelector('.mds-tile-line')).toBeTruthy();
-    // قرار المالك 24/12/2026: لا صف محفظة تحت الشبكة — الشبكة 2×2 وحدها
-    //  (الكاش والحساب فوق، «لك» و«عليك» تحت) بلا صف رابع تحتها.
+    // MICRO-R7 (2/08-your-money): «فلوسك» صار MoneyQuad — أربع قطع حول
+    // مربع النتيجة (الكاش والحساب أبيض و«لك» أخضر و«عليك» بترولي)،
+    // وحجم الرقم واحد في الأربع يحدده أطولها، والوسط مربع دائماً.
+    // شبكة Tile القرار 88 حُذفت من هذه الشاشة وبقيت في «رصيدك»
+    // و«الصناديق».
+    const quad = document.querySelector('[data-ds-check="money-quad"]')!;
+    expect(quad).toBeTruthy();
+    const cells = [...quad.querySelectorAll('.mds-money-quad-cell')];
+    expect(cells.length).toBe(4);
+    expect(cells.map((el) => el.querySelector('.mds-money-quad-name')?.textContent))
+      .toEqual(['الكاش', 'الحساب', 'لك', 'عليك']);
+    expect(cells[0]!.className).toContain('mds-money-quad-cell--plain');
+    expect(cells[1]!.className).toContain('mds-money-quad-cell--plain');
+    expect(cells[2]!.className).toContain('mds-money-quad-cell--in');
+    expect(cells[3]!.className).toContain('mds-money-quad-cell--out');
+    // §3: الوسط = الكاش + الحساب + لك − عليك بالفلس — بذرة المالك:
+    // 892.750 + 1,379.000 + 257.500 − 1,472.000 = 1,057.250 (Q01).
+    const center = quad.querySelector('.mds-money-quad-center')!;
+    expect(center.textContent).toContain('يبقى لك');
+    expect(center.textContent).toContain('1,057');
+    // ر6 من «يختلف عن المعتمد»: كلمتا «حركة لم تُحفظ» و«تحت الصفر»
+    // حُذفتا من القطعة — المسودة والصندوق السالب في «يحتاجك» (NeedsYou).
+    expect(quad.textContent).not.toContain('حركة لم تُحفظ');
+    expect(quad.textContent).not.toContain('تحت الصفر');
+    expect(cells.filter((el) => el.querySelector('.mds-money--fils-small')).length).toBe(4);
+    expect(quad.textContent?.includes('تحويل')).toBe(false);
+    // §4: القطع الأربع تُضغط كلها (الكاش والحساب ورقتا الصندوق، و«لك»
+    // و«عليك» تنزلان إلى قائمتيهما) — لا محفظة (قرار المالك: صندوقان).
     expect(document.querySelector('.sim-funds-wallet')).toBeNull();
-    expect(document.querySelectorAll('.mds-tile-grid .mds-tile').length).toBe(4);
+    expect(cells[2]!.tagName).toBe('BUTTON');
+    expect(cells[3]!.tagName).toBe('BUTTON');
     // ف13: لا عنوان متكرر — قسم «لك وعليك» المستقل حُذف، والقائمتان
     // «مين عليه لك» و«لمين عليك» تفتحان من مربعيهما.
     expect(screen.queryByRole('heading', { level: 2, name: 'لك وعليك' })).toBeNull();
@@ -316,7 +312,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       await new Promise((r) => setTimeout(r, 400));
     });
     expect(document.querySelector('.mds-sheet')).toBeTruthy();
-    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
+    expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحويل');
     expect(screen.getAllByText('من').length).toBeGreaterThan(0);
     expect(screen.getAllByText('إلى').length).toBeGreaterThan(0);
     // أغلق الورقة (زر الإغلاق في رأسها) ثم «الكل» (the movements
@@ -350,9 +346,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await enterOwner();
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
-    const tiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile')];
-    const forYouTile = tiles.find((el) => el.textContent?.startsWith('لك'))!;
-    const againstTile = tiles.find((el) => el.textContent?.startsWith('عليك'))!;
+    // MICRO-R7 (2/08): القطع من MoneyQuad — الاسم ثم المبلغ بلا سطر عدّ
+    // (العدّ حُذف من «فلوسك» بالشكل الجديد).
+    const quadCells = [...document.querySelectorAll('[data-ds-check="money-quad"] .mds-money-quad-cell')];
+    const forYouTile = quadCells.find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'لك')!;
+    const againstTile = quadCells.find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'عليك')!;
     // القيم الحقيقية من البيانات: لك 82,500 فلساً (82.500 د) وعليك
     // 1,472,000 فلساً = 1,472.000 د لا 1.472 — والشكل الواحد (79ز/ف2):
     // كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً عبر منسّق المكتبة
@@ -369,12 +367,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(viaMoney(forYou)).toBe('257.500');
     expect(forYouTile.textContent).toContain(viaMoney(forYou));
     expect(againstTile.textContent).toContain(viaMoney(1_472_000));
-    // الوصف بصياغة القرار 88 §3/M01 في البطاقتين — والكلمة تتبع
-    // البيانات (أمر المالك 28/12): الأصناف خلطت زبائن وسلفة تحت «لك»
-    // ومورداً وديناً قديماً ومستداناً ورداً لزبون تحت «عليك» فالكلمة
-    // «أشخاص» في البطاقتين، والعدد معزول بسطر الكلمة (IsolatedText).
-    expect(forYouTile.textContent).toContain('عند 3 أشخاص');
-    expect(againstTile.textContent).toContain('لـ4 أشخاص');
+    // MICRO-R7 (2/08): القطعة الاسم والرقم وحدهما — بلا سطر العدّ
+    // (كان «عند 3 أشخاص»/«لـ4 أشخاص» في بطاقات القرار 88 القديمة).
+    expect(forYouTile.textContent).not.toContain('أشخاص');
+    expect(againstTile.textContent).not.toContain('أشخاص');
     // ف3: المجموعان مرة واحدة في الشاشة — لا خلايا P3 تحملهما ثانيةً
     // (قسم «لك وعليك» حُذف).
     expect(document.querySelectorAll('.sim-p3-cells').length).toBe(0);
@@ -388,17 +384,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await enterOwner();
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
-    // بطاقات المال الأربع بترتيبها: الكاش ثم الحساب ثم «لك» ثم «عليك» —
-    // corner="none" في الأربع كلها: زوايا الشبكة القديمة (78ب: الخارجية
-    // 28 والباقي 8) تُلغى بقرار المالك في القرار 88 §6 («الاستدارة 20
-    // للكل»)، ولا tone يدوي فيركب (صنف البطاقة نفسه يملك الحد).
-    const corners = [...document.querySelectorAll('.mds-tile-grid .mds-tile')].map(
-      (t) => t.getAttribute('data-ds-corner'),
-    );
-    expect(corners).toEqual(['none', 'none', 'none', 'none']);
-    // لا tone يدوي (corner يغلب tone — لا صنف mds-tile--start إطلاقاً).
-    expect(document.querySelectorAll('.mds-tile-grid .mds-tile--start').length).toBe(0);
-    // المحفظة ليست بطاقة أصلاً (قرار المالك: صندوقان فقط).
+    // MICRO-R7 (2/08): الشبكة صارت MoneyQuad — الزوايا الأربع للتركيب
+    // من radius.money-tile في CSS المكوّن نفسه (nth-child لكل زاوية)،
+    // وبلا بطاقات Tile في هذه الشاشة أصلاً (بقيت في «رصيدك»
+    // و«الصناديق»)، والمحفظة ليست قطعة (قرار المالك: صندوقان فقط).
+    const quad = document.querySelector('[data-ds-check="money-quad"]');
+    expect(quad).toBeTruthy();
+    expect(document.querySelectorAll('#finance-funds .mds-tile').length).toBe(0);
+    expect(quad!.querySelectorAll('.mds-money-quad-cell').length).toBe(4);
     expect(document.querySelector('.sim-funds-wallet .mds-tile')).toBeNull();
   });
 

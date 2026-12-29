@@ -72,6 +72,7 @@ import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
 import { AskJourneyToast } from './ask/AskScreen';
+import { SavedNotice } from './screens/SavedNotice';
 import { MarketReachedWatcher } from './screens/market/MarketSheets';
 import { InviteGate } from './motion/inviteGate';
 import { HistoryBridge } from './motion/historyBridge';
@@ -360,6 +361,10 @@ function Shell() {
       {/* §6 خطوة 9 (رحلة اسأل): Toast الهبوط فوق الشاشات — المحادثة نزلت
           فتركبه الشاشة الأم لا ورقة اسأل: «سُجّل المصروف» وفيه «تراجع». */}
       <AskJourneyToast />
+      {/* أمر المالك 29/12/2026 — قطعة «تم الحفظ» المشتركة فوق Toast:
+          بعد الحفظ من النموذج 5 ثوانٍ، «تراجع» و«عرض» بوجهة. تركب فوق
+          الشاشات كلها فأي نموذج يظهرها (savedNotice/show). */}
+      <SavedNotice />
       {/* M-15 — مراقب «هل وصلت للمورد؟»: عودة التطبيق للواجهة بعد
           تواصل بثلاثين ثانية، مرة لكل إعلان يومياً، فوق أي شاشة. */}
       <MarketReachedWatcher />

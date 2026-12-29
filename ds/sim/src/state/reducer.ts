@@ -5,7 +5,7 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { SIM_TODAY, orderPaid, fundBalance } from '../data';
+import { SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers } from '../data';
 import type { Delivery, Debt, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
@@ -168,11 +168,37 @@ function applyOwnerResult(
   for (const d of [...(res.newDebts ?? []), ...(res.newDebt ? [res.newDebt] : [])]) {
     bornDebts.push({ ...d, id: nextDebtId([...next.debts, ...bornDebts]) } as Debt);
   }
+  /* أمر المالك 29/12/2026 (البند 3): حركة فاتورة المورّد الآجلة
+   *  (مصروف بلا صندوق) ترتبط بخطها المولود كما ترتبط حركة السداد —
+   *  فإلغاء الفاتورة يُبطل خطها وتعديل إجماليها يعدّله. الربط علامة
+   *  مصدر فقط: حساب الدين (debtCreditsOf) لا يسدّد خطاً إلا بحركة
+   *  سداد/قبض فعلية، فالفاتورة لا تُحسب دفعاً. */
   const linked = withIds.map((m) =>
-    bornDebts.length > 0 && (m.op === 'pay' || m.op === 'collect') && !m.linkedDebtId
+    bornDebts.length > 0 &&
+      !m.linkedDebtId &&
+      ((m.op === 'pay' || m.op === 'collect') || (m.op === 'expense' && m.fund === undefined))
       ? { ...m, linkedDebtId: bornDebts[bornDebts.length - 1]!.id }
       : m,
   );
+  /* أمر المالك 29/12/2026 (الدَّين يُحسب): حركة القبض/السداد تحمل
+   *  توزيعها على الخطوط القائمة — التوزيع بالاسم من الأقدم أو الخط
+   *  المقفول — فيقرأه حساب الدين من الحركة نفسها، وإلغاؤها يعكسه على
+   *  كل خط سدّدته. القبض على خط واحد بكامل مبلغه يكتفي بربط الخط
+   *  (linkedDebtId) فتعديل مبلغه يتبعه طبيعياً؛ والتوزيع على أكثر من
+   *  خط (أو زيادة محتفَظ بها Q18) يحمل الخريطة debtCredits. */
+  if (payments.length > 0) {
+    const idx = linked.findLastIndex((m) => m.op === 'collect' || m.op === 'pay');
+    if (idx >= 0) {
+      const single = payments.length === 1 && payments[0]!.amount === linked[idx]!.amount;
+      if (single && !linked[idx]!.linkedDebtId) {
+        linked[idx] = { ...linked[idx]!, linkedDebtId: payments[0]!.debtId };
+      } else {
+        const credits: Record<string, number> = { ...(linked[idx]!.debtCredits ?? {}) };
+        for (const p of payments) credits[p.debtId] = (credits[p.debtId] ?? 0) + p.amount;
+        linked[idx] = { ...linked[idx]!, debtCredits: credits };
+      }
+    }
+  }
   next = { ...next, movements: [...next.movements, ...linked], debts: [...next.debts, ...bornDebts] };
   landIds.push(...linked.map((m) => m.id), ...bornDebts.map((d) => d.id));
   // 3) الدفعات على الخطوط القائمة (تحصيل/سداد بالاسم من الأقدم).
@@ -197,6 +223,62 @@ function applyOwnerResult(
   // 4) الصندوق الملموس (ح26: الصف والصندوق يضيئان بعد الإغلاق).
   for (const m of linked) if (m.type !== 'transfer' && m.fund) landIds.push(m.fund);
   return { ...next, ui: { ...next.ui, landPending: { ids: landIds, kind: 'frequent' } } };
+}
+
+/** أمر المالك 29/12/2026 — «تراجع» بعد الحفظ (مصروف وسحب وإيداع وتحويل
+ *  وتحصيل وسداد): قطعة «تم الحفظ» فوق Toast، وفعل «تراجع» منفصل عن
+ *  «إلغاء العملية» يعيد كل شيء كما كان ولا يطلب اسماً. البناء من فرق
+ *  ما صنعته العملية بين قبل وبعد: الحركات الجديدة تُرفع، وكل دين عدّلته
+ *  يعود لصورته قبل الحفظ (والجديد يُرفع)، ودفعات المواعيد كذلك — لا
+ *  شيء غيرها يمسّه العكس. */
+function withSavedNotice(before: SimState, after: SimState, label: string): SimState {
+  if (after === before) return after;
+  const movementIds = after.movements
+    .filter((m) => !before.movements.some((b) => b.id === m.id))
+    .map((m) => m.id);
+  const debtSame = (a: Debt, b: Debt): boolean =>
+    a.party === b.party &&
+    a.kind === b.kind &&
+    a.since === b.since &&
+    a.note === b.note &&
+    a.side === b.side &&
+    a.total === b.total &&
+    a.paid === b.paid &&
+    a.remaining === b.remaining &&
+    a.dueDate === b.dueDate &&
+    a.overdue === b.overdue &&
+    a.settled === b.settled &&
+    a.linkedOrderId === b.linkedOrderId &&
+    a.paidByMovement === b.paidByMovement;
+  const debts: Array<{ id: string; before: Debt | null }> = [];
+  for (const d of after.debts) {
+    const b = before.debts.find((x) => x.id === d.id);
+    if (b === undefined) debts.push({ id: d.id, before: null });
+    else if (!debtSame(b, d)) debts.push({ id: d.id, before: b });
+  }
+  const occSame = (a: PaymentOccurrence, b: PaymentOccurrence): boolean =>
+    a.state === b.state && a.linkedMovementId === b.linkedMovementId && a.amount === b.amount;
+  const occurrences: Array<{ id: string; before: PaymentOccurrence | null }> = [];
+  for (const o of after.paymentOccurrences) {
+    const b = before.paymentOccurrences.find((x) => x.id === o.id);
+    if (b === undefined) occurrences.push({ id: o.id, before: null });
+    else if (!occSame(b, o)) occurrences.push({ id: o.id, before: b });
+  }
+  /* لا قطعة إن لم يصنع الحفظ شيئاً (فشل منطق النموذج أو حارس
+   *  التكرار أعاد الحالة كما هي) — الآجل بلا حركة يبقى صناعة: خط
+   *  المورد الجديد وحده يعكسه التراجع. */
+  if (movementIds.length === 0 && debts.length === 0 && occurrences.length === 0) return after;
+  return {
+    ...after,
+    ui: {
+      ...after.ui,
+      savedNotice: {
+        key: (before.ui.savedNotice?.key ?? 0) + 1,
+        label,
+        undo: { movementIds, debts, occurrences },
+      },
+    },
+  };
 }
 
 /** Next order id for the active project. أول طلب في مشروع جديد 1001
@@ -232,7 +314,29 @@ function nextListingId(listings: readonly Listing[]): string {
   return `ع${max + 1}`;
 }
 
-export function reducer(state: SimState, action: SimAction): SimState {
+/** أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): حرز المنع في
+ *  الreducer — إلغاء القبض/الشطب/المرتجع أو تعديلها إلى أقل يعيد
+ *  المبلغ ديناً على خطوط بلا اسم. يعيد الحالة وقد أُعيدت تسمية تلك
+ *  الخطوط باسم الفعل قبل التنفيذ، أو null إن رُفض (بلا اسم لا يتغير
+ *  شيء — ولا فرق بين سؤال الواجهة وهذا الحساب: كلاهما
+ *  namelessReopenedBy). */
+function applyDebtNameRequirement(
+  state: SimState,
+  customerName: string | undefined,
+  movementId: string,
+  newAmount?: number,
+): SimState | null {
+  const nameless = namelessReopenedBy(state.debts, state.movements, movementId, newAmount);
+  if (nameless.length === 0) return state;
+  const name = customerName?.trim();
+  if (!name) return null;
+  return {
+    ...state,
+    debts: state.debts.map((d) => (nameless.some((n) => n.id === d.id) ? { ...d, party: name } : d)),
+  };
+}
+
+function baseReducer(state: SimState, action: SimAction): SimState {
   switch (action.type) {
     // ── Roles and project ────────────────────────────────────────────────
     case 'role/enter':
@@ -279,6 +383,17 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // بلا سعر لا تسليم مباشراً (يُطلب السعر أولاً — الواجهة ترسل إلى
       // صفحة الطلب ليكمل هناك، فلا يسجَّل جواب بلا عملية).
       if (action.value === 'delivered' && order.price === null) return state;
+      // قرار المالك (الدين لازم له اسم — الجولة 3): تسليم بقي منه
+      // مبلغ على طلب بلا اسم يُطلب في شاشة التسليم نفسها — لا جواب
+      // بلا عملية (ق5): الواجهة تفتح خطوة الاسم ثم تمرر customer.
+      if (
+        action.value === 'delivered' &&
+        !order.customer?.trim() &&
+        !action.customer?.trim() &&
+        orderPaid(order, state.movements) < (order.price ?? 0)
+      ) {
+        return state;
+      }
       // وإلغاء طلب عليه دفعة يحتاج قرار الرد (P-73) — لا يُكتب جواب
       // 'cancelled' قبل أن تتم العملية (ق5): الواجهة ترسل إلى صفحة
       // الطلب والمالك يكمل الإلغاء هناك.
@@ -374,15 +489,20 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (action.occurrence && isOccurrencePaid(state, action.occurrence)) return state;
       const res = collectPay(action.input as CollectPayInput, state.debts, SIM_TODAY);
       const applied = applyOwnerResult(state, res, res.payments);
-      if (!action.occurrence) return applied;
-      // conf93 ج1-4: سداد دفعة دين — حركة السداد الجديدة
-      // الأخيرة هي دفع الدفعة (في المعاملة نفسها). الدفعة على
-      // خط الدين نفسه عبر lockedDebtId في collectPay؛ والجزئي
-      // يترك باقي الخط مفتوحًا بتاريخه.
-      const added = applied.movements.slice(state.movements.length);
-      const payMv = added[added.length - 1];
-      if (!payMv) return applied;
-      return withClosedOccurrence(applied, action.occurrence, [], payMv.id);
+      let next = applied;
+      if (action.occurrence) {
+        // conf93 ج1-4: سداد دفعة دين — حركة السداد الجديدة
+        // الأخيرة هي دفع الدفعة (في المعاملة نفسها). الدفعة على
+        // خط الدين نفسه عبر lockedDebtId في collectPay؛ والجزئي
+        // يترك باقي الخط مفتوحًا بتاريخه.
+        const added = applied.movements.slice(state.movements.length);
+        const payMv = added[added.length - 1];
+        if (payMv) next = withClosedOccurrence(applied, action.occurrence, [], payMv.id);
+      }
+      /* أمر المالك 29/12/2026: تحصيل وسداد — «تم الحفظ» مع «تراجع»
+       * فوق Toast. مواعيد الدفع (دفعة بدين «عليك» من شاشة المواعيد
+       * أو «راجع فلوسك») تبقى «سُجّل الدفع» وحده (fromSchedule). */
+      return action.fromSchedule ? next : withSavedNotice(state, next, 'تم الحفظ');
     }
     case 'form/expense': {
       /* conf93 ج1-2: منع التكرار من حالة الدفعة نفسها — دفعة
@@ -390,25 +510,43 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (action.occurrence && isOccurrencePaid(state, action.occurrence)) return state;
       const res = expense(action.input as ExpenseInput, SIM_TODAY);
       const applied = applyOwnerResult(state, res);
-      if (!action.occurrence) return applied;
-      // conf93 ج1-5: «آجل» ليس دفعًا — لا حركة خروج من صندوق
-      // (خط المورد فقط) فلا إغلاق. full: حركة expense تخصم
-      // الصندوق فتغلق الدفعة بمعرّفها. partial: كذلك — المدفوع
-      // الآن بمعرّف حركة pay. الحركة من الجديدة وحدها — أول
-      // حركة قديمة في الكاش لا تُعد دفع هذه الدفعة.
-      const payKind = (action.input as ExpenseInput).payKind;
-      if (payKind === 'credit') return applied;
-      const added = applied.movements.slice(state.movements.length);
-      const payMv =
-        payKind === 'partial'
-          ? added.find((m) => m.op === 'pay')
-          : added.find((m) => m.op === 'expense');
-      return withClosedOccurrence(applied, action.occurrence, [], payMv?.id);
+      let next = applied;
+      if (action.occurrence) {
+        // conf93 ج1-5: «آجل» ليس دفعًا — لا حركة خروج من صندوق
+        // (خط المورد فقط) فلا إغلاق. full: حركة expense تخصم
+        // الصندوق فتغلق الدفعة بمعرّفها. partial: كذلك — المدفوع
+        // الآن بمعرّف حركة pay. الحركة من الجديدة وحدها — أول
+        // حركة قديمة في الكاش لا تُعد دفع هذه الدفعة.
+        const payKind = (action.input as ExpenseInput).payKind;
+        if (payKind !== 'credit') {
+          const added = applied.movements.slice(state.movements.length);
+          const payMv =
+            payKind === 'partial'
+              ? added.find((m) => m.op === 'pay')
+              : added.find((m) => m.op === 'expense');
+          next = withClosedOccurrence(applied, action.occurrence, [], payMv?.id);
+        }
+      }
+      /* أمر المالك 29/12/2026: مصروف — «تم الحفظ» مع «تراجع» فوق
+       * Toast. «دفعت» من مواعيد الدفع تبقى «سُجّل الدفع» وحدها
+       * (fromSchedule)؛ وخيار PS-11 من النموذج نفسه يظهر القطعة
+       * وتراجعها يفتح الدفعة من جديد (صورتها قبل الحفظ معها). */
+      return action.fromSchedule ? next : withSavedNotice(state, next, 'تم الحفظ');
     }
     case 'form/ownerMoney':
-      return applyOwnerResult(state, ownerMoney(action.input as OwnerMoneyInput, SIM_TODAY));
+      /* أمر المالك 29/12/2026: سحب وإيداع — «تم الحفظ» مع «تراجع». */
+      return withSavedNotice(
+        state,
+        applyOwnerResult(state, ownerMoney(action.input as OwnerMoneyInput, SIM_TODAY)),
+        'تم الحفظ',
+      );
     case 'form/transfer':
-      return applyOwnerResult(state, transfer(action.input as TransferInput, SIM_TODAY));
+      /* أمر المالك 29/12/2026: تحويل — «تم الحفظ» مع «تراجع». */
+      return withSavedNotice(
+        state,
+        applyOwnerResult(state, transfer(action.input as TransferInput, SIM_TODAY)),
+        'تم الحفظ',
+      );
 
     // ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): لا حركة مالية البتة —
     //    حفظ منتج جديد أو تعديل قائم (R-17/INV-7: الطلبات السابقة تحفظ
@@ -551,16 +689,81 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (v.fund !== undefined && v.fund !== m.fund) before.fund = m.fund;
       if (v.note !== undefined && v.note !== m.note) before.note = m.note;
       if (Object.keys(before).length === 0) return state;
+      /* أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): تعديل
+       *  القبض إلى أقل يعيد الفرق ديناً على خطه — فإن كان الخط بلا
+       *  اسم يُطلب الاسم قبل التنفيذ (بلا اسم لا يتغير شيء). بلا
+       *  مبلغ جديد (ملاحظة أو صندوق وحده) لا يُسأل الاسم. */
+      const namedEdit = applyDebtNameRequirement(
+        state,
+        action.customerName,
+        action.id,
+        v.amount !== undefined ? v.amount : m.amount,
+      );
+      if (namedEdit === null) return state;
+      state = namedEdit;
       const now = new Date();
       const edit: MovementEdit = {
         date: SIM_TODAY,
         time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
         before,
       };
+      /* أمر المالك 29/12/2026 (الدَّين يُحسب): تعديل مبلغ حركة موزَّعة
+       *  على خطوط (debtCredits) يعكس القديم ويسجل الجديد — التوزيع
+       *  يُعاد على خطوطه نفسها بالأقدم أولاً (ترتيب الخريطة ترتيب
+       *  التوزيع الأصلي) وبسعة كل خط قبل هذه الحركة. حركة مرتبطة بخط
+       *  واحد بلا خريطة تتبع مبلغها طبيعياً بلا إعادة. */
+      let values: typeof v & { debtCredits?: Movement['debtCredits'] } = v;
+      if (v.amount !== undefined && v.amount !== m.amount && m.debtCredits) {
+        values = { ...v, debtCredits: redistributeDebtCredits(m, v.amount, state.debts) };
+      }
+      /* أمر المالك 29/12/2026 (البند 3): تعديل حركة تصحيح السعر هو سعر
+       *  جديد — خط «متبقٍ على طلب» يعاد فتحه بالفرق الجديد (كما
+       *  order/priceFix نفسه) وحالة الطلب تتبع. */
+      if (v.amount !== undefined && v.amount !== m.amount && m.op === 'priceCorrection' && m.linkedOrderId) {
+        const debt = state.debts.find(
+          (d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && d.voided !== true,
+        );
+        if (debt) {
+          const total = Math.max(0, v.amount - debt.paid);
+          return {
+            ...state,
+            movements: state.movements.map((x) =>
+              x.id === action.id ? { ...x, ...values, edits: [...(x.edits ?? []), edit] } : x,
+            ),
+            debts: state.debts.map((d) =>
+              d.id === debt.id
+                ? { ...d, total, remaining: Math.max(0, total - d.paid), settled: Math.max(0, total - d.paid) === 0 }
+                : d,
+            ),
+            orders: state.orders.map((o) =>
+              o.id === m.linkedOrderId && (o.status === 'deliveredUnpaid' || o.status === 'completed')
+                ? { ...o, status: debt.paid >= v.amount! ? 'completed' : 'deliveredUnpaid' }
+                : o,
+            ),
+          };
+        }
+      }
+      /* أمر المالك 29/12/2026 (البند 3): تعديل فاتورة المورّد الآجلة
+       *  (حركة المصروف بلا صندوق) تعديل لإجماليها — خط المورد يتبع
+       *  بالإجمالي الجديد، والمدفوع يبقى مجموع سداداته الفعّالة
+       *  (computedDebts يعيد المتبقي والمسدَّد من العمليات) فلا
+       *  يُخترَق الكلي ولا يتغير ما دُفع. */
+      if (v.amount !== undefined && v.amount !== m.amount && m.op === 'expense' && m.fund === undefined && m.linkedDebtId) {
+        const line = state.debts.find((d) => d.id === m.linkedDebtId && d.kind === 'supplier' && d.voided !== true);
+        if (line) {
+          return {
+            ...state,
+            movements: state.movements.map((x) =>
+              x.id === action.id ? { ...x, ...values, edits: [...(x.edits ?? []), edit] } : x,
+            ),
+            debts: state.debts.map((d) => (d.id === line.id ? { ...d, total: v.amount! } : d)),
+          };
+        }
+      }
       return {
         ...state,
         movements: state.movements.map((x) =>
-          x.id === action.id ? { ...x, ...v, edits: [...(x.edits ?? []), edit] } : x,
+          x.id === action.id ? { ...x, ...values, edits: [...(x.edits ?? []), edit] } : x,
         ),
       };
     }
@@ -570,6 +773,13 @@ export function reducer(state: SimState, action: SimAction): SimState {
        *  مشطوبة بشارة «ملغاة» في مكانها. */
       const m = state.movements.find((x) => x.id === action.id);
       if (!m || !m.saved || m.cancelled) return state;
+      /* أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): إلغاء
+       *  القبض أو الشطب أو المرتجع يعيد مبلغه ديناً على خطه — فإن كان
+       *  الخط بلا اسم يُطلب الاسم قبل التنفيذ: بلا اسم لا يتغير شيء،
+       *  ومع الاسم يُعتمد على الخط قبل عكس الحركة. */
+      const namedCancel = applyDebtNameRequirement(state, action.customerName, action.id);
+      if (namedCancel === null) return state;
+      state = namedCancel;
       /* V06: وقت الإلغاء يُسجَّل في سجل الحركة (سطر «أُلغيت» بوقته) —
        *  edit بلا before (لا شيء تغيّر: سُحبت من الرصيد). */
       const now = new Date();
@@ -578,6 +788,79 @@ export function reducer(state: SimState, action: SimAction): SimState {
         time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
         before: {},
       };
+      /* أمر المالك 29/12/2026 (البند 3): تصحيح السعر زوج حركات يُنشئهما
+       *  الفعل معاً (عكس الإيراد القديم ثم الإيراد الجديد) — إلغاء
+       *  الجديدة يلغي الزوج كله ويعيد خط «متبقٍ على طلب» لكليه القديم
+       *  وحالة طلبها، فلا يبقى نصف الزوج فيخون الدفاتر (قبل هذا كان
+       *  إلغاء الجديدة وحدها يبقي العكس قائماً فيصير إيراد الطلب صفراً
+       *  بدل سعره القديم). الزوجان متجاوران في السجل (reverse ثم
+       *  correct) وبنفس الطلب والوقت. */
+      if (m.op === 'priceCorrection') {
+        const idx = state.movements.findIndex((x) => x.id === action.id);
+        const pair = idx > 0 ? state.movements[idx - 1] : undefined;
+        const isPairReverse =
+          pair !== undefined &&
+          pair.saved &&
+          !pair.cancelled &&
+          pair.op === 'deliver' &&
+          pair.type === 'out' &&
+          pair.linkedOrderId === m.linkedOrderId &&
+          pair.date === m.date &&
+          pair.time === m.time;
+        const oldPrice = isPairReverse ? pair!.amount : m.amount;
+        let next: SimState = {
+          ...state,
+          movements: state.movements.map((x) =>
+            x.id === action.id || (isPairReverse && x.id === pair!.id)
+              ? { ...x, saved: false, cancelled: true, edits: [...(x.edits ?? []), cancelEdit] }
+              : x,
+          ),
+        };
+        if (m.linkedOrderId) {
+          const debt = next.debts.find(
+            (d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && d.voided !== true,
+          );
+          if (debt) {
+            const total = Math.max(0, oldPrice - debt.paid);
+            next = {
+              ...next,
+              debts: next.debts.map((d) =>
+                d.id === debt.id
+                  ? { ...d, total, remaining: Math.max(0, total - d.paid), settled: Math.max(0, total - d.paid) === 0 }
+                  : d,
+              ),
+            };
+          }
+          next = {
+            ...next,
+            orders: next.orders.map((o) =>
+              o.id === m.linkedOrderId && (o.status === 'deliveredUnpaid' || o.status === 'completed')
+                ? { ...o, status: debt && debt.paid >= oldPrice ? 'completed' : 'deliveredUnpaid' }
+                : o,
+            ),
+          };
+        }
+        return { ...next, ui: { ...next.ui, cancelToast: action.id } };
+      }
+      /* أمر المالك 29/12/2026 (البند 3): إلغاء فاتورة المورّد الآجلة
+       *  (حركة المصروف بلا صندوق المرتبطة بخط مورد) يُبطل خطه معه —
+       *  الفاتورة لم تحدث فلا مصروف في الربح ولا التزام على المورد،
+       *  وكل دين يعود إلى رقمه. وما دُفع منها نقداً يبقى (مال خرج
+       *  من الصندوق فعلاً — حركات السداد القائمة لا تُمس؛ إبطال خطه
+       *  يخفيه من القوائم كما إبطال التسليم يخفي خط «متبقٍ على طلب»). */
+      if (m.op === 'expense' && m.fund === undefined && m.linkedDebtId) {
+        const line = state.debts.find((d) => d.id === m.linkedDebtId && d.kind === 'supplier');
+        if (line && line.voided !== true) {
+          return {
+            ...state,
+            movements: state.movements.map((x) =>
+              x.id === action.id ? { ...x, saved: false, cancelled: true, edits: [...(x.edits ?? []), cancelEdit] } : x,
+            ),
+            debts: state.debts.map((d) => (d.id === line.id ? { ...d, voided: true as const } : d)),
+            ui: { ...state.ui, cancelToast: action.id },
+          };
+        }
+      }
       return {
         ...state,
         movements: state.movements.map((x) =>
@@ -714,6 +997,61 @@ export function reducer(state: SimState, action: SimAction): SimState {
         ui: { ...state.ui, cancelToast: null },
       };
     }
+    case 'savedNotice/show': {
+      /* قطعة «تم الحفظ» فوق Toast (أمر المالك 29/12/2026) — الجديد
+       *  يحل محل القديم كما Toast (23.12)، والمفتاح يتصاعد فيعيد
+       *  تركيبُه حركة الدخول. */
+      return {
+        ...state,
+        ui: {
+          ...state.ui,
+          savedNotice: {
+            key: (state.ui.savedNotice?.key ?? 0) + 1,
+            label: action.label,
+            ...(action.undo ? { undo: action.undo } : {}),
+            ...(action.view ? { view: action.view } : {}),
+          },
+        },
+      };
+    }
+    case 'savedNotice/dismiss': {
+      return state.ui.savedNotice === null ? state : { ...state, ui: { ...state.ui, savedNotice: null } };
+    }
+    case 'savedNotice/undo': {
+      /* «تراجع» فعل منفصل عن «إلغاء العملية» (أمر المالك 29/12/2026):
+       *  يعيد كل شيء كما كان بلا طلب اسم — الحركات التي أنشأها الحفظ
+       *  تُرفع، وكل دين ودفعة موعد تعود لصورتها قبل الحفظ بالضبط
+       *  (صورتها مسجلة في القطعة لحظة الإظهار). */
+      const notice = state.ui.savedNotice;
+      if (notice === null || notice.undo === undefined) return state;
+      const undo = notice.undo;
+      const removed = new Set(undo.movementIds);
+      let debts = state.debts;
+      for (const d of undo.debts ?? []) {
+        const exists = debts.some((x) => x.id === d.id);
+        if (d.before === null) {
+          if (exists) debts = debts.filter((x) => x.id !== d.id);
+        } else if (exists) {
+          debts = debts.map((x) => (x.id === d.id ? d.before! : x));
+        }
+      }
+      let occurrences = state.paymentOccurrences;
+      for (const o of undo.occurrences ?? []) {
+        const exists = occurrences.some((x) => x.id === o.id);
+        if (o.before === null) {
+          if (exists) occurrences = occurrences.filter((x) => x.id !== o.id);
+        } else if (exists) {
+          occurrences = occurrences.map((x) => (x.id === o.id ? o.before! : x));
+        }
+      }
+      return {
+        ...state,
+        movements: state.movements.filter((m) => !removed.has(m.id)),
+        debts,
+        paymentOccurrences: occurrences,
+        ui: { ...state.ui, savedNotice: null },
+      };
+    }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
       // movement joins the data and every balance changes).
@@ -743,6 +1081,16 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // والتاريخ؛ ملغى: العميل والملاحظة) — القرار عند النموذج.
       const o = state.orders.find((x) => x.id === action.id);
       if (!o) return state;
+      // قرار المالك (الدين لازم له اسم — الجولة 3): اسم زبون عليه
+      // دين مفتوح لا يُمسح — ويُقبل تغييره بغيره.
+      if (
+        'customer' in action.patch &&
+        !String(action.patch.customer ?? '').trim() &&
+        o.customer?.trim() &&
+        state.debts.some((d) => d.linkedOrderId === o.id && d.kind === 'saleRemainder' && !d.settled)
+      ) {
+        return state;
+      }
       return {
         ...state,
         orders: state.orders.map((x) =>
@@ -923,9 +1271,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // خط «متبقٍ على طلب» يُغلق معه (لا دين مفتوحًا على طلب رجع
       // مجدولًا)؛ الدفعات المقدمة تبقى في الصندوق كما هي (المال
       // يبقى دفعة مقدمة — spec-final OP-UNDO-DELIVERY).
+      // أمر المالك 29/12/2026 (الدَّين يُحسب): الإغلاق هنا إبطال لا
+      // دفع — علم voided (المدفوع يبقى مجموع قبضه الحقيقي من
+      // العمليات، والحساب يعرضه صفراً ومغلقاً).
       const debtsAfterUndo = state.debts.map((d) =>
         d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled
-          ? { ...d, settled: true, remaining: 0, paid: d.total }
+          ? { ...d, voided: true as const }
           : d,
       );
       return {
@@ -972,6 +1323,19 @@ export function reducer(state: SimState, action: SimAction): SimState {
         .find((m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver' && m.type === 'in');
       if (!deliverMove) return state;
       const paid = orderPaid(order, state.movements);
+      // قرار المالك (الدين لازم له اسم — الجولة 3): تصحيح السعر
+      // إلى أعلى على بيع بلا اسم وبقي مبلغ يُطلب في شاشة التصحيح
+      // نفسها — يُرفض هنا بلا اسم، ويُعتمد الاسم مع الفعل.
+      if (
+        action.price > order.price &&
+        paid < action.price &&
+        !order.customer?.trim() &&
+        !action.customer?.trim()
+      ) {
+        return state;
+      }
+      const fixedCustomer =
+        order.customer?.trim() || (action.customer?.trim() ? action.customer.trim() : null);
       const reverse = {
         ...deliverMove,
         id: nextMovementId(state.movements),
@@ -1006,7 +1370,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
         movements: [...state.movements, reverse, correct],
         debts,
         orders: state.orders.map((o) =>
-          o.id === order.id ? { ...o, price: action.price, status: newStatus } : o,
+          o.id === order.id
+            ? { ...o, price: action.price, status: newStatus, customer: fixedCustomer ?? o.customer }
+            : o,
         ),
       };
     }
@@ -1017,16 +1383,26 @@ export function reducer(state: SimState, action: SimAction): SimState {
       const order = state.orders.find((o) => o.id === action.id);
       if (!order || order.status !== 'scheduled' || order.price === null) return state;
       const paid = orderPaid(order, state.movements);
+      // قرار المالك (الدين لازم له اسم — الجولة 3): تسليم بقي منه
+      // مبلغ وطلب بلا اسم يُرفض هنا لا في الشاشة وحدها — الاسم
+      // يُطلب في شاشة التسليم نفسها ثم يمرر مع الفعل.
+      if (!order.customer?.trim() && !action.customer?.trim() && paid < order.price) {
+        return state;
+      }
+      // الاسم المُدخل في شاشة التسليم يُعتمد على الطلب (ويمكن
+      // تغيير اسم زبون عليه دين مفتوح — لا يُمسح فقط).
+      const deliveredCustomer =
+        order.customer?.trim() || (action.customer?.trim() ? action.customer.trim() : null);
       const status: OrderStatus = paid >= order.price ? 'completed' : 'deliveredUnpaid';
       // القرار 80ب — Q5: التسليم قيد: إيراد P بتاريخ اليوم (حركة
       // deliver)، واستهلاك الدفعات المقدمة، وخط «متبقٍ على طلب»
       // للفارق (concept §13.4). لا رقم مالي بلا حركة تفسره.
       // القرار 83: الديون بسببها (عنوان الطلب) حين لا اسم —
       // «تفصيل فستان، باقٍ 20.000».
-      const debtParty = order.customer?.trim() ? order.customer : order.content;
+      const debtParty = deliveredCustomer ? deliveredCustomer : order.content;
       const fx = deliverEffect({
         orderId: order.id,
-        customer: order.customer?.trim() || null,
+        customer: deliveredCustomer,
         price: order.price,
         prepaid: paid,
         date: SIM_TODAY,
@@ -1044,10 +1420,44 @@ export function reducer(state: SimState, action: SimAction): SimState {
       }
       return {
         ...next,
-        orders: next.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
+        orders: next.orders.map((o) =>
+          o.id === action.id ? { ...o, status, customer: deliveredCustomer ?? o.customer } : o,
+        ),
       };
     }
     // ── القرار 80ب — القيود الثلاثة (Q15/Q16/Q17) ────────────
+    case 'order/saveDelivered': {
+      // الجولة 3 البند 2: «حفظ وتم التسليم» فعل واحد — ينجح كله أو
+      // لا يُحفظ شيء (لا فعلان متتاليان): الحفظ ثم التحصيل ثم
+      // التسليم تُركَّب هنا داخل reduce واحد، وأي خطوة ترفض
+      // (بلا اسم وبقية — قرار الديون، أو بلا سعر) تُرجع الحالة
+      // كما هي فلا يبقى أي جزء من الأجزاء الثلاثة.
+      const input = action.input;
+      // رقم الطلب يُحسب قبل الحفظ — نفس الرقم الذي سيؤخذ
+      // (بعد الحفظ يتقدم nextOrderId فلا يطابق الطلب المحفوظ).
+      const id = nextOrderId(state.orders, state.project);
+      let next = reducer(state, { type: 'order/save', input });
+      if (next === state) return state;
+      if (action.collect && action.collect.amount > 0) {
+        next = reducer(next, {
+          type: 'movement/save',
+          input: {
+            type: 'in',
+            op: 'prepayment',
+            fund: action.collect.fund,
+            amount: action.collect.amount,
+            party: input.customer.trim() || null,
+            note: input.dueDate > SIM_TODAY ? 'دفعة مقدمة' : 'تحصيل فوري',
+            linkedOrderId: id,
+          },
+        });
+        if (next === state) return state;
+      }
+      const afterCollect = next;
+      next = reducer(next, { type: 'order/deliver', id, customer: input.customer });
+      if (next === afterCollect) return state; // التسليم رُفض: لا شيء يُحفظ
+      return next;
+    }
     case 'order/cancelSale': {
       // OP-CANCEL-SALE: قبل التسليم فقط (E-CANCEL-DELIVERED)، والإلغاء
       // نهائي (spec-final). بلا دفعات: لا قيد وال حالة «ملغى» (13.5).
@@ -1104,6 +1514,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
         amount: action.amount,
         refund,
         date: SIM_TODAY,
+        debtId: debt?.id,
       });
       let next = applyOpEffect(state, fx, order.customer);
       // خصم x من خط «متبقٍ على طلب» إن وُجد
@@ -1128,6 +1539,68 @@ export function reducer(state: SimState, action: SimAction): SimState {
         };
       }
       return next;
+    }
+    case 'debt/rename': {
+      /* أمر المالك 29/12/2026 (البند 4): إضافة اسم لدين قديم بلا اسم
+       *  من صفحة الدين — الاسم وحده يتغير (بلا فرق فلس في رقم)،
+       *  والاسم الفارغ مرفوض. */
+      const name = action.party.trim();
+      if (!name) return state;
+      const debt = state.debts.find((d) => d.id === action.debtId);
+      if (!debt || debt.party === name) return state;
+      return { ...state, debts: state.debts.map((d) => (d.id === debt.id ? { ...d, party: name } : d)) };
+    }
+    case 'form/priorDebt': {
+      /* أمر المالك 29/12/2026 (البند 9 — دين سابق مفتوح): دين نشأ قبل
+       *  استعمال مايكرو ولم يُدفع — الاسم إجباري، وتاريخ النشوء اليوم
+       *  افتراضياً ولا مستقبل. لا يحرّك أي صندوق (بلا حركة أصلاً) ولا
+       *  يؤثر على ربح الفترة (الثابت I5 — نشوء دين ليس ربحاً ولا
+       *  مصروفاً): خط مفتوح وحده يدخل قائمته. */
+      const input = action.input;
+      const party = input.party.trim();
+      if (!(input.amount > 0) || !party || input.since > SIM_TODAY) return state;
+      const debt: Debt = {
+        id: nextDebtId(state.debts),
+        party,
+        kind: input.direction === 'collect' ? 'priorReceivable' : 'priorPayable',
+        since: input.since,
+        side: input.direction === 'collect' ? 'forYou' : 'againstYou',
+        total: input.amount,
+        paid: 0,
+        remaining: input.amount,
+        dueDate: null,
+        overdue: false,
+        settled: false,
+      };
+      const next: SimState = {
+        ...state,
+        debts: [...state.debts, debt],
+        ui: { ...state.ui, landPending: { ids: [debt.id], kind: 'frequent' } },
+      };
+      /* قطعة «تم الحفظ» (البند 1): التراجع يرفع الخط كأنه لم يكن. */
+      return withSavedNotice(state, next, 'تم الحفظ');
+    }
+    case 'debt/fixPrior': {
+      /* البند 9: تصحيح دين سابق من صفحة الدين — يُرفض إن سُجّل عليه
+       *  تحصيل أو سداد (عملياته المانعة تُعرض في صفحته)؛ والتصحيح
+       *  الناجح يعيد فتحه بأرقامه الجديدة (المدفوع صفر — بلا عمليات
+       *  عليه أصلاً) بلا أي حركة صندوق ولا أثر على الربح. */
+      const debt = state.debts.find((d) => d.id === action.debtId);
+      if (!debt || (debt.kind !== 'priorReceivable' && debt.kind !== 'priorPayable')) return state;
+      if (priorDebtBlockers(state.movements, debt.id).length > 0) return state;
+      const party = action.patch.party !== undefined ? action.patch.party.trim() : debt.party;
+      const total = action.patch.amount !== undefined ? action.patch.amount : debt.total;
+      const since = action.patch.since !== undefined ? action.patch.since : debt.since;
+      if (!party || !(total > 0) || since > SIM_TODAY) return state;
+      const paid = 0; // بلا عمليات مانعة فلا مدفوع
+      return {
+        ...state,
+        debts: state.debts.map((d) =>
+          d.id === debt.id
+            ? { ...d, party, since, total, paid, remaining: total, settled: false }
+            : d,
+        ),
+      };
     }
     case 'debt/writeoff': {
       // OP-WRITE-OFF (Q17): على أي خط «لك» مفتوح، a ≤ المتبقي.
@@ -1949,6 +2422,18 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return action.type.startsWith('market/') ? marketReducer(state, action as Parameters<typeof marketReducer>[1]) : action.type.startsWith('pricing/') ? pricingReducer(state, action as Parameters<typeof pricingReducer>[1]) : state;
     }
   }
+}
+
+/** أمر المالك 29/12/2026 — الدَّين يُحسب ولا يُحفظ: المدفوع والمتبقي
+ *  والمسدَّد من كل دين يُحسبان من العمليات الفعّالة المرتبطة به بعد كل
+ *  فعل (computedDebts). العيب المثبت كان: movement/cancel وmovement/edit
+ *  وmovement/undo تغيّر الصندوق ولا تغيّر الدين — الآن الإلغاء يجعل
+ *  الحركة غير فعّالة فتسقط تسديداتها من مجموع الخط وحده، والتعديل
+ *  يعكس القديم ويسجل الجديد، والرفع يسقطها كذلك. */
+export function reducer(state: SimState, action: SimAction): SimState {
+  const next = baseReducer(state, action);
+  const debts = computedDebts(next.debts, next.movements);
+  return debts === next.debts ? next : { ...next, debts };
 }
 
 /** The first task after `from` with no status yet (the next «الحالية»). */

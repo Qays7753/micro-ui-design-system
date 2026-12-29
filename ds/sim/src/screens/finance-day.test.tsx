@@ -96,9 +96,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await press(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
     // رصيد الحساب 327.250 + 145.750 = 473.000 — بلطة Tile
-    const bankTile = [...document.querySelectorAll('.mds-tile')]
-      .find((el) => el.textContent?.includes('الحساب'));
-    expect(bankTile?.textContent).toContain('1,524.750'); // 1.379.000 + 145.750
+    const bankCell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الحساب');
+    expect(bankCell?.textContent).toContain('1,524.750'); // 1.379.000 + 145.750
   });
 
   test('ر2.2: تحويل 45 من الكاش إلى الحساب من زر «تحويل» في الدرج (81ب)', async () => {
@@ -109,15 +109,15 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // البلاطة تُفعّل بـonClick الأصلي فالنقرة صريحة.
     await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
+    expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحويل');
     // الافتراضي من النقد (الكاش) إلى الحساب — اكتب المبلغ واحفظ.
     type(/المبلغ/, '45');
     const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     await press(save);
     await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
-    const bankTile = [...document.querySelectorAll('.mds-tile')]
-      .find((el) => el.textContent?.includes('الحساب'));
-    expect(bankTile?.textContent).toContain('1,424.000'); // 1.379.000 + 45
+    const bankCell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الحساب');
+    expect(bankCell?.textContent).toContain('1,424.000'); // 1.379.000 + 45
   });
 
   test('الحفظ معطّل بلا مبلغ في نموذج التحويل P-66، والصندوقان نفسهما مرفوضان', async () => {
@@ -169,8 +169,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await ownerFinance();
     // بطاقة «الكاش» (القرار 88 §3/M01: الاسم على البطاقة، والاسم الكامل
     // «الكاش» يبقى للبيانات) — الضغط يفتح ورقة الصندوق.
-    const cashCard = [...document.querySelectorAll('#finance-funds .mds-tile')]
-      .find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
+    const cashCard = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الكاش')!;
     await press(cashCard);
     // ورقة الصندوق تحمل رصيده (القسم خلفها بلطات Tile الحقيقية بلا سطر رصيد)
     expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(1);
@@ -187,45 +187,39 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('حفظ المسودة من ورقتها يرفعها للحركات (س6)', async () => {
     await ownerFinance();
-    // القرار 85 (ج1-ب): مسودة «يحتاجك» صف MovementRow — نعيينه بوصفه
-    // (تسميته الوصف نفسه والكلمة في شارة «لم يُحفظ»).
-    const draftRow = [...document.querySelectorAll('.mds-movement-row')].find((el) =>
+    // MICRO-R7 (2/05): مسودة «يحتاجك» عنصر NeedsYou — صفّه (onClick من
+    // المكوّن) يفتح ورقتها؛ النقرة الصريحة كما بلاطة الدرج.
+    const draftRow = [...document.querySelectorAll('.mds-needs-you [data-ds-row], .mds-needs-you button')].find((el) =>
       el.textContent?.includes('رول طباعة UV DTF — تجربة'),
     )!;
-    await press(draftRow);
+    fireEvent.click(draftRow);
     await press(screen.getByText('احفظ المسودة'));
     // الالتزام في لحظة الظهور (onSaveShown بعد ثبات ✓ 500) — لا في الضغط:
     // إعادة رسم الورقة عند الضغط تفكّ SaveButton فيلغي مؤقّت الظهور فلا
     // إغلاق أصلًا (جولة التحقق 0.3.17). الجولة الحقيقية تنتظر الإغلاق.
     await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
-    // رصيد الكاش بعد الخصم: 271.250 - 7 = 264.250 في بطاقة Tile الحقيقية
-    const cashTile = [...document.querySelectorAll('#finance-funds .mds-tile')]
-      .find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش');
-    expect(cashTile?.textContent).toContain('885.750');
+    // رصيد الكاش بعد الخصم في قطعة MoneyQuad (MICRO-R7 2/08)
+    const cashCell2 = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الكاش');
+    expect(cashCell2?.textContent).toContain('885.750');
   });
 
-  test('فحص 13.1 (ق1): شبكة المكتبة نفسها بعد إصلاح 152 — الرصيد يتكدّد بلا فيض عند الخط الكبير', async () => {
+  test('فحص 13.1 (ق1): تركيب المكتبة نفسه (MoneyQuad) — القطع تتكدّد بلا فيض عند الخط الكبير', async () => {
     await ownerFinance();
-    // البند 160 (تنسيق الأول): عادت الشبكة إلى .mds-tile-grid نفسها —
-    // إصلاح 152 (minmax(0,1fr) واستعلام الحاوية 13rem الذي يقرأ rem
-    // فيتضايق مع كبر الخط) حمل تكديد 200% بلا فيض، فلم يبق للمضيف صنف
-    // خاص. أي عودة لصنف مضيف خاص هنا تعيد الازدواج فيكسر هذا الاختبار.
-    const grid = document.querySelector('#finance-funds .mds-tile-grid');
-    expect(grid).toBeTruthy();
+    // MICRO-R7 (2/08): «فلوسك» صار MoneyQuad المكتبة نفسها — شبكة
+    // repeat(2, minmax(0,1fr)) واستعلام الحاوية بالـcqi (لا rem) يحمل
+    // تكديد 200% (Q18: القطع تحت بعضها عموداً واحداً)، فلا صنف مضيف
+    // خاص هنا. بطاقات Tile حُذفت من هذه الشاشة وبقيت في «رصيدك»
+    // و«الصناديق».
+    const quad = document.querySelector('#finance-funds [data-ds-check="money-quad"]');
+    expect(quad).toBeTruthy();
     expect(document.querySelector('#finance-funds .sim-funds-grid')).toBeNull();
-    // البطاقات الأربع بطاقات مال المكتبة الحقيقية (القرار 88 §6:
-    // align="center" وcorner="none" وشريط المبلغ) — والصنف المضيف
-    // الوحيد قاعدة M06 لصندوق واحد (لا تركب في بذرة الصندوقين).
-    expect(grid!.querySelectorAll('.mds-tile').length).toBe(4);
-    expect(grid!.querySelectorAll('.mds-tile--center').length).toBe(4);
-    expect(grid!.querySelectorAll('.mds-tile[data-ds-corner="none"]').length).toBe(4);
-    expect(grid!.querySelectorAll('.mds-tile--amount-a').length).toBe(4);
-    expect(grid!.querySelectorAll('.sim-money-tile-span-row').length).toBe(0);
-    // قاعدة المكتبة نفسها تحمل التكديد (Tile.css): minmax(0,1fr)
-    // واستعلام الحاوية بتكديس العمود الواحد.
-    const tileCss = readFileSync(join(__dirname, '../../../../ds/src/components/Tile/Tile.css'), 'utf8');
-    expect(tileCss).toMatch(/grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
-    expect(tileCss).toMatch(/@container\s*\(max-width:\s*13rem\)/s);
+    expect(quad!.querySelectorAll('.mds-money-quad-cell').length).toBe(4);
+    expect(quad!.querySelectorAll('.mds-money-quad-center').length).toBe(1);
+    // قاعدة المكتبة نفسها تحمل التكديد (MoneyQuad.css).
+    const quadCss = readFileSync(join(__dirname, '../../../../ds/src/components/MoneyQuad/MoneyQuad.css'), 'utf8');
+    expect(quadCss).toMatch(/grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
+    expect(quadCss).toMatch(/container-type:\s*inline-size/s);
   });
 
   test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {

@@ -12,11 +12,11 @@
      (the tokens are -phone/-tablet) so the padding silently computed to 0 —
      caught in the unit-8 visual look; the real tokens ride now. */
   padding: var(--mds-layout-hero-padding-phone);
-  background-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-role-hero-bg);
   /* 23.8: استدارة متماثلة (radius.lg on all four corners; 1.7 §3.1 moved
      the token 24→16 so the signature corner reads). */
   border-radius: var(--mds-radius-lg);
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-hero-ink);
 }
 
 /* Tablet: padding 24 (23.8; breakpoint.tablet-min = 744 at the 16px root
@@ -97,7 +97,7 @@
 .mds-hero-value {
   display: inline-flex;
   align-items: baseline;
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-hero-ink);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--mds-font-digit-tracking);
 }
@@ -206,7 +206,7 @@
   font-size: var(--mds-type-caption-strong-size);
   line-height: var(--mds-type-caption-strong-line);
   font-weight: var(--mds-type-caption-strong-weight);
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-hero-ink);
   cursor: pointer;
 }
 
@@ -216,7 +216,7 @@
   inset-inline: 0;
   bottom: calc(-1 * var(--mds-border-underline-offset));
   height: var(--mds-border-underline);
-  background-color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-hero-ink);
 }
 
 /* أ17 (DIAGNOSIS-PHONE #26 — the owner's ruling: judge by the ACTUAL
@@ -260,7 +260,7 @@
 
 .mds-hero-source:disabled:active,
 .mds-hero-source:disabled[data-pressed] {
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-hero-ink);
 }
 
 .mds-hero-source:focus-visible {
@@ -357,7 +357,7 @@
   font-size: var(--mds-type-title-screen-size);
   line-height: var(--mds-type-title-screen-line);
   font-weight: var(--mds-type-title-screen-weight);
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-hero-ink);
   font-variant-numeric: normal;
 }
 
@@ -414,7 +414,7 @@
   font-size: var(--mds-type-title-section-size);
   line-height: var(--mds-type-title-section-line);
   font-weight: var(--mds-type-title-section-weight);
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-hero-ink);
 }
 
 .mds-hero-headline-diff {
@@ -503,7 +503,7 @@
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-role-hero-ink);
   cursor: pointer;
 }
 
@@ -518,8 +518,9 @@
 
 .mds-hero-action:active,
 .mds-hero-action[data-pressed] {
-  /* ح02: الخلفية role.pressed-on-anchor (§2.1 «الضغط»). */
-  background-color: var(--mds-role-pressed-on-anchor);
+  /* ح02 (§2.1 «الضغط») — جولة الأساس (البند 2): ضغطة البطاقة
+     اسمها المستقل hero-pressed (كانت role.pressed-on-anchor المشتركة). */
+  background-color: var(--mds-role-hero-pressed);
 }
 
 .mds-hero-action:focus-visible {

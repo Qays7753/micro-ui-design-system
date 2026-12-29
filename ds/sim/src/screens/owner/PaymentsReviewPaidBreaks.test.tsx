@@ -10,7 +10,7 @@
  *     وToast «تراجع» بعدها.
  *  R2 «تراجع» (البند 4): يعيد كل شيء — الرصيد والعمليات وسجلات الدفع
  *     مفتوحة والبطاقة بلا جواب.
- *  R3 «دفعت» الفردي (كهرباء وماء 205.000، البند 3): النموذج القائم
+ *  R3 «دفعت» الفردي (كهرباء ومياه 205.000، البند 3): النموذج القائم
  *     يفتح فوق المراجعة معبّأً، وبعد الحفظ يعود إلى المراجعة والدفعة
  *     تختفي منها، والرصيد −205.000 بعملية واحدة مربوطة بحركة موجودة،
  *     و«تراجع» يعيدها.
@@ -100,7 +100,7 @@ describe('أمر 24/12 ج1 — أجوبة الدفعات عبر الشاشة (ا
     const total0 = totalBalance(st0.movements);
     const cash0 = fundBalance(st0.movements, 'cash');
     const moves0 = st0.movements.length;
-    // الخطوة ظاهرة بمجموعتيها: إيجار المحل (دفعتان) وكهرباء وماء (واحدة).
+    // الخطوة ظاهرة بمجموعتيها: إيجار المحل (دفعتان) وكهرباء ومياه (واحدة).
     expect(document.querySelector('[data-review-step="payments"]')).toBeTruthy();
     expect(buttonBy('دفعتها كلها')).toBeTruthy();
     expect(buttonBy('دفعت')).toBeTruthy();
@@ -162,7 +162,7 @@ describe('أمر 24/12 ج1 — أجوبة الدفعات عبر الشاشة (ا
     const cash0 = fundBalance(st0.movements, 'cash');
     const moves0 = st0.movements.length;
 
-    // «دفعت» الفردي لكهرباء وماء (205.000 — المجموعة الوحيدة بسؤال فردي).
+    // «دفعت» الفردي لكهرباء ومياه (205.000 — المجموعة الوحيدة بسؤال فردي).
     press(buttonBy('دفعت'));
     await settle(300);
 
@@ -172,7 +172,11 @@ describe('أمر 24/12 ج1 — أجوبة الدفعات عبر الشاشة (ا
     expect(sheet!.getAttribute('aria-label')).toBe('مصروف أو شراء');
     expect(document.querySelector('[data-review-step="payments"]')).toBeTruthy();
     const amountInput = sheet!.querySelector('input[aria-label="المبلغ"]') as HTMLInputElement;
-    expect(amountInput.value).toBe('205');
+    /* 12-sheet-or-page (البند 10): النموذج شاشة كاملة — الحقل يعرض
+     *  الخام أثناء التركيز («205») والمجماع عند الغشاوة («205.000»
+     *  بقاعدة الثلاث كسور 79(ز)/ف2) — القيمة الفلسية واحدة، فنثبت
+     *  القيمة لا صيغة العرض. */
+    expect(Math.round(Number.parseFloat(amountInput.value) * 1000)).toBe(205_000);
 
     // التصنيف ومصدر الدفع ثم «حفظ» — فعل واحد بالنموذج القائم نفسه.
     press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'كهرباء ومياه')!);
@@ -194,8 +198,8 @@ describe('أمر 24/12 ج1 — أجوبة الدفعات عبر الشاشة (ا
     expect(occ1.state).toBe('paid');
     expect(st1.movements.some((m) => m.id === occ1.linkedMovementId)).toBe(true);
     expect(st1.reviews.payments['PS2']).toBe('paid');
-    expect(paymentCards().some((c) => (c.textContent ?? '').includes('كهرباء وماء'))).toBe(false);
-    expect(document.body.textContent).toContain('سُجّل الدفع · كهرباء وماء');
+    expect(paymentCards().some((c) => (c.textContent ?? '').includes('كهرباء ومياه'))).toBe(false);
+    expect(document.body.textContent).toContain('سُجّل الدفع · كهرباء ومياه');
 
     // «تراجع» يعيد كل شيء.
     press(buttonBy('تراجع'));

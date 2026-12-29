@@ -41,6 +41,140 @@ export function movementsOfFund(movements: readonly Movement[], fund: FundId): M
   return movements.filter((m) => m.saved && movementEffectOnFund(m, fund) !== 0);
 }
 
+/* ── الدَّين يُحسب ولا يُحفظ (أمر المالك 29/12/2026) ────────────────────
+ * المدفوع والمتبقي من كل دين يُحسبان من العمليات الفعّالة المرتبطة به:
+ * الحركة الفعّالة (saved — الإلغاء يجعلها false فتسقط) تسدّد خطها
+ * المرتبط — بmap debtCredits إن وُجدت (قبض موزَّع على خطوط، أو مرتجع
+ * خفّض المتبقي بجزئه x)، وإلا بخريطة الربط: linkedDebtId، أو متبقٍّ على
+ * طلبها لقبض الطلب. الإلغاء يعكس العملية كلها، والتعديل يعكس القديم
+ * ويسجل الجديد، والرفع (undo) يسقطها — كلها تسقط من المجموع وحدها. */
+
+/** هل الحركة من عمليات التسديد (تسدّد خطاً ما). */
+function isDebtCreditOp(m: Movement): boolean {
+  return (
+    (m.op === 'collect' && m.type === 'in') ||
+    (m.op === 'pay' && m.type === 'out') ||
+    m.op === 'writeoff' ||
+    (m.op === 'return' && m.type === 'out') ||
+    (m.op === 'priorReceivable' && m.type === 'in') ||
+    (m.op === 'priorPayable' && m.type === 'out')
+  );
+}
+
+/** ما تسدّده الحركة الفعّالة من كل دين: [{id, amount}] — الحركة غير
+ *  الفعّالة (مسودة أو ملغاة) لا تسدّد شيئاً. */
+export function debtCreditsOf(m: Movement, debts: readonly Debt[]): ReadonlyArray<{ id: string; amount: number }> {
+  if (!m.saved || !isDebtCreditOp(m)) return [];
+  if (m.debtCredits) return Object.entries(m.debtCredits).map(([id, amount]) => ({ id, amount }));
+  if (m.linkedDebtId && debts.some((d) => d.id === m.linkedDebtId)) {
+    return [{ id: m.linkedDebtId, amount: m.amount }];
+  }
+  if (m.linkedOrderId && m.op === 'collect') {
+    // قبض الطلب يصل خط «متبقٍ على طلب» (Q6) — المفتوح أولاً.
+    const line =
+      debts.find((d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && !d.settled) ??
+      debts.find((d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder');
+    if (line) return [{ id: line.id, amount: m.amount }];
+  }
+  return [];
+}
+
+/** الدين بحسابه من العمليات: المدفوع مجموع تسديدات خطه الفعّالة،
+ *  والمبطَل (voided) مغلق بمجموع صفر. هذا هو المصدر — الحقول المخزنة
+ *  تُمسك محسوبة بهذه الدالة بعد كل فعل (reducer يلف بها). */
+export function computedDebts(debts: readonly Debt[], movements: readonly Movement[]): Debt[] {
+  const credits = new Map<string, number>();
+  for (const m of movements) {
+    for (const c of debtCreditsOf(m, debts)) credits.set(c.id, (credits.get(c.id) ?? 0) + c.amount);
+  }
+  let changed = false;
+  const out = debts.map((d) => {
+    const paid = Math.min(d.total, credits.get(d.id) ?? 0);
+    const remaining = d.voided === true ? 0 : Math.max(0, d.total - paid);
+    const settled = d.voided === true || remaining === 0;
+    if (d.paid === paid && d.remaining === remaining && d.settled === settled) return d;
+    changed = true;
+    return { ...d, paid, remaining, settled };
+  });
+  /* الهوية محفوظة حين لا يتغير شيء: الأفعال العابرة (ui/…) تعيد الحالة
+   * نفسها لا نسخة جديدة (لا-عملية = نفس الكائن). */
+  return changed ? out : (debts as Debt[]);
+}
+
+/** إعادة توزيع تسديد حركة موزَّعة على خطوط (debtCredits) على مبلغها
+ *  الجديد — الأقدم أولاً (ترتيب الخريطة ترتيب التوزيع الأصلي) وبسعة
+ *  كل خط قبل هذه الحركة (الكلي − ما سدّده غيرها). التعديل في
+ *  reducer والسؤال عن الاسم في namelessReopenedBy يستعملانها. */
+export function redistributeDebtCredits(
+  m: Movement,
+  newAmount: number,
+  debts: readonly Debt[],
+): Record<string, number> {
+  let left = newAmount;
+  const credits: Record<string, number> = {};
+  for (const [lineId, oldTake] of Object.entries(m.debtCredits ?? {})) {
+    if (left <= 0) break;
+    const line = debts.find((d) => d.id === lineId);
+    if (!line) continue;
+    const capacity = Math.max(0, line.total - (line.paid - oldTake));
+    const take = Math.min(left, capacity);
+    if (take > 0) {
+      credits[lineId] = take;
+      left -= take;
+    }
+  }
+  return credits;
+}
+
+/** أمر المالك 29/12/2026 (البند 9): عمليات التحصيل والسداد الفعّالة
+ *  المسجَّلة على خط دين سابق — تصحيحه (debt/fixPrior) يُرفض بها
+ *  (تُعرض العمليات المانعة في صفحة الدين). */
+export function priorDebtBlockers(movements: readonly Movement[], debtId: string): Movement[] {
+  return movements.filter((m) => {
+    if (!m.saved || m.cancelled) return false;
+    if (m.op !== 'collect' && m.op !== 'pay') return false;
+    if (m.linkedDebtId === debtId) return true;
+    const credits = m.debtCredits as Record<string, number> | undefined;
+    return credits !== undefined && credits[debtId] !== undefined;
+  });
+}
+
+/** أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): الخطوط التي
+ *  يعيد فتحها عكس هذه الحركة وبلا اسم لها — إلغاؤها أو تعديلها إلى
+ *  أقل يسقط تسديداتها من خطوطها فيعود المبلغ ديناً، وكل دين يعود
+ *  بلا اسم مرفوض: يُطلب الاسم قبل التنفيذ (customerName مع الفعل)
+ *  وبلا اسم لا يتغير شيء. تُحسب بالمحاكاة نفسها (computedDebts على
+ *  الحركة معطَّلة أو بمبلغها الجديد) فلا فرق بين السؤال والتنفيذ. */
+export function namelessReopenedBy(
+  debts: readonly Debt[],
+  movements: readonly Movement[],
+  id: string,
+  newAmount?: number,
+): Debt[] {
+  const m = movements.find((x) => x.id === id);
+  if (!m || !m.saved || m.cancelled) return [];
+  const before = computedDebts(debts, movements);
+  const after = computedDebts(
+    before,
+    movements.map((x) => {
+      if (x.id !== id) return x;
+      if (newAmount === undefined) return { ...x, saved: false };
+      return {
+        ...x,
+        amount: newAmount,
+        ...(m.debtCredits ? { debtCredits: redistributeDebtCredits(m, newAmount, before) } : {}),
+      };
+    }),
+  );
+  const reopened: Debt[] = [];
+  for (const a of after) {
+    if (a.voided === true || a.party.trim()) continue;
+    const b = before.find((d) => d.id === a.id)!;
+    if (a.remaining > b.remaining) reopened.push(a);
+  }
+  return reopened;
+}
+
 /** The fund's balance = the exact sum of its movements (§5.2.2's rule). */
 export function fundBalance(movements: readonly Movement[], fund: FundId): number {
   return movements.reduce((sum, m) => sum + movementEffectOnFund(m, fund), 0);
