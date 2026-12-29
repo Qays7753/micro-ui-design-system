@@ -118,7 +118,7 @@ export function DriverFileScreen() {
         onMore={() => setMoreOpen(true)}
       />
       {moreOpen ? (
-        <Sheet label="أفعال الملف" onDismiss={() => setMoreOpen(false)}>
+        <Sheet label="أفعال الملف" variant="choice" onDismiss={() => setMoreOpen(false)}>
           <div className="sim-sheet__body">
             {/* ف6/79و: الرقم الداخلي إلى هنا — لا يقرر به أحد في
                 الرأس. و«انسخ الرقم» بديل عرضه خاماً في الصفحة. */}

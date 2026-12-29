@@ -218,7 +218,7 @@ export function DriverApplyStatusScreen() {
 /** «اعرض ما أرسلت» — ملخص D-02.8 للقراءة فقط (قيد المراجعة). */
 function ApplySummarySheet({ apply, onDismiss }: { apply: DriverApplyState; onDismiss: () => void }) {
   return (
-    <Sheet label="ما أرسلت" onDismiss={onDismiss}>
+    <Sheet label="ما أرسلت" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <Surface>
           <KeyValueList
@@ -447,7 +447,7 @@ export function DriverApplyFormScreen() {
         <ActionBar label={barLabel} onPress={onStepAction} />
       </SimActionBar>
       {confirmExit ? (
-        <Sheet label="تقديمك محفوظ، وتكمله متى شئت." onDismiss={() => setConfirmExit(false)}>
+        <Sheet label="تقديمك محفوظ، وتكمله متى شئت." variant="choice" onDismiss={() => setConfirmExit(false)}>
           <div className="sim-sheet__actions">
             <ActionBar
               label="اخرج"

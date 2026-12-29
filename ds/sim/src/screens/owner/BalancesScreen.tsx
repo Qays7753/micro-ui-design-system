@@ -293,7 +293,7 @@ export function ReceivedMultiSheet({ driverId, onDismiss }: { driverId: string; 
     .reduce((s, b) => s + (pendingCod(b) ?? 0), 0);
   const driver = liveDriver(state.bookingDrivers, driverId);
   return (
-    <Sheet label={`هل استلمت ${moneyD(total)} د من ${driver?.name ?? ''}؟`} onDismiss={onDismiss}>
+    <Sheet label={`هل استلمت ${moneyD(total)} د من ${driver?.name ?? ''}؟`} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         {bookings.map((b) => (
           <Checkbox
