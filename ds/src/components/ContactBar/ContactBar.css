@@ -252,12 +252,12 @@
 }
 
 .mds-contact-bar-channel-call {
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-surface);
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-role-primary-ink);
 }
 
 .mds-contact-bar-channel-call:active {
-  background-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-role-primary-pressed);
 }
 
 .mds-contact-bar-channel-whatsapp {

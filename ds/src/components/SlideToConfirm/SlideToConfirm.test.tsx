@@ -292,8 +292,8 @@ describe('SlideToConfirm (BATCH2-SPECS §1.13)', () => {
     const css = readFileSync(join(__dirname, 'SlideToConfirm.css'), 'utf8');
     expect(css).toContain('var(--mds-size-touch-driver)');
     expect(css).toContain('var(--mds-color-brand-selected-bg)');
-    expect(css).toContain('var(--mds-color-brand-anchor)');
-    expect(css).toContain('var(--mds-color-on-anchor)');
+    expect(css).toContain('var(--mds-role-primary-bg)');
+    expect(css).toContain('var(--mds-role-primary-ink)');
     expect(css).toContain('var(--mds-color-disabled-bg)');
     expect(css).toContain('var(--mds-color-disabled-fg)');
     expect(css).toContain('var(--mds-motion-duration-md)');

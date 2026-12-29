@@ -230,6 +230,10 @@ export function CollectPayForm({
               ...(scheduleOcc && direction === 'pay'
                 ? { occurrence: { scheduleId: scheduleOcc.scheduleId, dueOn: scheduleOcc.dueOn } }
                 : {}),
+              /* أمر المالك 29/12/2026: الحفظ من مواعيد الدفع يبقى
+               *  «سُجّل الدفع» وحده — قطعة «تم الحفظ» للأفعال الستة
+               *  من غير طريق المواعيد. */
+              ...(scheduleOcc && direction === 'pay' ? { fromSchedule: true } : {}),
             });
             // conf93 ج1: فعل واحد — occurrence مع الفعل نفسه
             // والحارس في reducer (دفعة مدفوعة لا تُدفع ثانية).

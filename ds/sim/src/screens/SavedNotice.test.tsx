@@ -1,0 +1,300 @@
+/**
+ * SavedNotice.test.tsx — قطعة «تم الحفظ» المشتركة فوق Toast (أمر
+ * المالك 29/12/2026): بعد الحفظ من النموذج قطعة واحدة فوق Toast
+ * الموجود 5 ثوانٍ، تقبل «تراجع» وتقبل «عرض» بوجهة.
+ *
+ * العقد المثبت هنا:
+ * - الإظهار: النص «تم الحفظ» يظهر، والقطعة role=status فوق الشاشات،
+ *   والجديد يحل محل القديم (23.12 كما Toast).
+ * - 5 ثوانٍ ثم تختفي وحدها (مؤقتات زائفة) — الخروج 120 ثم تنظيف الحالة.
+ * - «تراجع» فعل منفصل عن «إلغاء العملية»: يعكس الحفظ كاملاً بصورة ما
+ *   قبله (الحركات المنشأة تُرفع، والدين المحدث يعود لصورته والمنشأ
+ *   يُرفع، ودفعة الموعد تعود) — ولا يطلب اسماً ولا يفتح شيئاً.
+ * - «عرض» بوجهة: يفتح الشاشة ويخفي القطعة.
+ * - بلا undo: زر التراجع لا يظهر (حفظ لا يُعكس).
+ */
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SavedNotice } from './SavedNotice';
+import { SimProvider, useSim, useSimDispatch } from '../state/store';
+import { reducer } from '../state/reducer';
+import { initialState } from '../state/initial';
+import { fundBalance } from '../data';
+import type { SavedNoticeUndo } from '../state/types';
+import { SIM_TODAY } from '../data/types';
+
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+  vi.useRealTimers();
+});
+
+/** كبسة عبر أزرار المكتبة — النمط المعتمد (مع المؤقتات الزائفة:
+ *  دفع زمن الضغطة 40 بدل انتظار حقيقي). */
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1 });
+  fireEvent.pointerUp(target, { pointerId: 1 });
+  fireEvent.click(target);
+  await act(async () => {
+    vi.advanceTimersByTime(40);
+    await Promise.resolve();
+  });
+}
+
+/** مفتاح يدوي يظهر القطعة من الاختبار — كما يبنيها الحفظ في reducer. */
+function ShowButton({ label, undo, view }: { label: string; undo?: SavedNoticeUndo; view?: { screen: 'movements' } }) {
+  const dispatch = useSimDispatch();
+  return (
+    <button
+      type="button"
+      onClick={() => dispatch({ type: 'savedNotice/show', label, undo, view })}
+    >
+      أظهر
+    </button>
+  );
+}
+
+/** قارئ الحالة للاختبار (آخر صورة). */
+function StateProbe({ onState }: { onState: (s: SimState) => void }) {
+  const state = useSim();
+  onState(state);
+  return null;
+}
+
+/** إظهار القطعة عبر مخزن حقيقي — يبقى للسلوك فقط. */
+function mountNotice(opts: { undo?: SavedNoticeUndo; view?: { screen: 'movements' } } = {}) {
+  let captured: SimState | undefined;
+  render(
+    <SimProvider>
+      <SavedNotice />
+      <ShowButton label="تم الحفظ" undo={opts.undo} view={opts.view} />
+      <StateProbe onState={(s) => (captured = s)} />
+    </SimProvider>,
+  );
+  return () => captured!;
+}
+
+type SimState = ReturnType<typeof useSim>;
+
+describe('SavedNotice — قطعة «تم الحفظ» فوق Toast (أمر المالك 29/12/2026)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  it('تظهر بعد الحفظ بنصها فوق الشاشات (role=status)، والجديد يحل محل القديم', async () => {
+    const getState = mountNotice();
+    await press(screen.getByText('أظهر'));
+    const node = document.querySelector('[data-ds-check="saved-notice"]')!;
+    expect(node).not.toBeNull();
+    expect(node.getAttribute('role')).toBe('status');
+    expect(screen.getByText('تم الحفظ')).toBeTruthy();
+    // الجديد يحل محل القديم (23.12) — القطعة واحدة والمفتاح يتصاعد.
+    await press(screen.getByText('أظهر'));
+    expect(document.querySelectorAll('[data-ds-check="saved-notice"]').length).toBe(1);
+    expect(getState().ui.savedNotice?.key).toBe(2);
+  });
+
+  it('بلا undo: لا زر تراجع — وبها: «تراجع» و«عرض» معاً', async () => {
+    mountNotice({ undo: { movementIds: [] }, view: { screen: 'movements' } });
+    await press(screen.getByText('أظهر'));
+    expect(screen.getByText('تراجع')).toBeTruthy();
+    expect(screen.getByText('عرض')).toBeTruthy();
+
+    cleanup();
+    mountNotice();
+    await press(screen.getByText('أظهر'));
+    expect(screen.queryByText('تراجع')).toBeNull();
+    expect(screen.queryByText('عرض')).toBeNull();
+  });
+
+  it('5 ثوانٍ ثم تختفي وحدها (مؤقتات زائفة) — الخروج 120 ثم تنظيف الحالة', async () => {
+    const getState = mountNotice();
+    await press(screen.getByText('أظهر'));
+    expect(document.querySelector('[data-ds-check="saved-notice"]')).not.toBeNull();
+    // طور البقاء كامل (5000) ثم الخروج (120) ثم الإزالة وتنظيف الحالة.
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(document.querySelector('.sim-saved-notice--closing')).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(121);
+    });
+    expect(document.querySelector('[data-ds-check="saved-notice"]')).toBeNull();
+    expect(getState().ui.savedNotice).toBeNull();
+  });
+
+  it('«تراجع» يعكس الحفظ كاملاً بلا اسم: الحركة تُرفع والدين يعود لصورته والمنشأ يُرفع ودفعة الموعد تعود', async () => {
+    // صورة ما قبل الحفظ من البذرة نفسها — ثم «حفظ» اصطناعي عدّلها،
+    // والتراجع يعيد كل شيء بالضبط (العقد: صورة ما قبله في القطعة).
+    let state: SimState | undefined;
+    render(
+      <SimProvider>
+        <StateProbe onState={(s) => (state = s)} />
+      </SimProvider>,
+    );
+    const before = state!;
+    const debtId = before.debts[0]!.id;
+    const debtBefore = structuredClone(before.debts[0]!) as SimState['debts'][number];
+    const occId = before.paymentOccurrences[0]?.id ?? 'ps-1:2026-11-27';
+    const occBefore = before.paymentOccurrences[0]
+      ? (structuredClone(before.paymentOccurrences[0]) as SimState['paymentOccurrences'][number])
+      : null;
+    cleanup();
+
+    // «الحفظ» بمعرّفات اصطناعية (حركة جديدة رُفعت، ودين عدّله الحفظ
+    // ثم يعود، ودين أنشأه الحفظ فيُرفع، ودفعة موعد عادت كما كانت).
+    const undo: SavedNoticeUndo = {
+      movementIds: ['undo-mv-1'],
+      debts: [
+        { id: debtId, before: debtBefore },
+        { id: 'د-جديد-من-الحفظ', before: null },
+      ],
+      occurrences: [{ id: occId, before: occBefore }],
+    };
+    const getState = mountNotice({ undo });
+    await press(screen.getByText('أظهر'));
+    await press(screen.getByText('تراجع'));
+    const after = getState();
+    // لا قطعة بعد التراجع ولا طلب اسم ولا ورقة (فعل صامت معكوس).
+    expect(document.querySelector('[data-ds-check="saved-notice"]')).toBeNull();
+    expect(document.querySelector('.mds-sheet')).toBeNull();
+    expect(after.ui.savedNotice).toBeNull();
+    // الحركة المنشأة رُفعت، والدين المحدث عاد لصورته، والمنشأ رُفع،
+    // ودفعة الموعد عادت لصورتها (null = السجل رُفع).
+    expect(after.movements.some((m) => m.id === 'undo-mv-1')).toBe(false);
+    const debtAfter = after.debts.find((d) => d.id === debtId)!;
+    expect(debtAfter).toEqual(debtBefore);
+    expect(after.debts.some((d) => d.id === 'د-جديد-من-الحفظ')).toBe(false);
+    if (occBefore === null) {
+      expect(after.paymentOccurrences.some((o) => o.id === occId)).toBe(false);
+    } else {
+      expect(after.paymentOccurrences.find((o) => o.id === occId)).toEqual(occBefore);
+    }
+  });
+
+  it('«عرض» بوجهة: يفتح الشاشة ويخفي القطعة', async () => {
+    const getState = mountNotice({ view: { screen: 'movements' } });
+    await press(screen.getByText('أظهر'));
+    await press(screen.getByText('عرض'));
+    expect(getState().ui.screen).toBe('movements');
+    expect(document.querySelector('[data-ds-check="saved-notice"]')).toBeNull();
+  });
+});
+
+/** الفعل الستة من نماذج العمليات (مصروف وسحب وإيداع وتحويل وتحصيل
+ *  وسداد — أمر المالك 29/12/2026): الحفظ يبني القطعة بتراجعها،
+ *  والتراجع يعيد البيانات كلها بالفلس. مستوى الـreducer النقي. */
+describe('SavedNotice — ربط نماذج العمليات الأربعة (الأفعال الستة)', () => {
+  const S = () => initialState();
+
+  it('تحويل: «تم الحفظ» مع «تراجع»، والتراجع يعيد الكاش والحساب بالفلس', () => {
+    const before = S();
+    const cashBefore = fundBalance(before.movements, 'cash');
+    const accountBefore = fundBalance(before.movements, 'account');
+    const saved = reducer(before, {
+      type: 'form/transfer',
+      input: { from: 'cash', to: 'account', amount: 25_000, date: SIM_TODAY, note: 'تحويل تجريبي' },
+    });
+    expect(saved.ui.savedNotice?.label).toBe('تم الحفظ');
+    expect(fundBalance(saved.movements, 'cash')).toBe(cashBefore - 25_000);
+    expect(fundBalance(saved.movements, 'account')).toBe(accountBefore + 25_000);
+    const after = reducer(saved, { type: 'savedNotice/undo' });
+    expect(after.ui.savedNotice).toBeNull();
+    expect(after.movements).toEqual(before.movements);
+    expect(fundBalance(after.movements, 'cash')).toBe(cashBefore);
+    expect(fundBalance(after.movements, 'account')).toBe(accountBefore);
+  });
+
+  it('مصروف بالدين (آجل): التراجع يرفع خط المورد (لا حركة صندوق أصلاً)', () => {
+    const before = S();
+    const saved = reducer(before, {
+      type: 'form/expense',
+      input: {
+        amount: 12_000,
+        category: 'materials_packaging',
+        deliveryCost: 0,
+        payKind: 'credit',
+        paidAmount: 0,
+        source: 'cash',
+        supplier: 'مؤسسة الغلاف',
+        date: SIM_TODAY,
+        note: 'فاتورة آجلة',
+      },
+    });
+    expect(saved.ui.savedNotice?.label).toBe('تم الحفظ');
+    /* الآجل (Q9): لا حركة صندوق — خط المورد وحده، والتراجع يرفعه. */
+    expect(saved.movements.length).toBe(before.movements.length);
+    expect(saved.debts.length).toBe(before.debts.length + 1);
+    const after = reducer(saved, { type: 'savedNotice/undo' });
+    expect(after.movements).toEqual(before.movements);
+    expect(after.debts).toEqual(before.debts);
+  });
+
+  it('تحصيل من دين قائم: التراجع يعيد المدفوع والمتبقي كما كانا بالفلس', () => {
+    const before = S();
+    const debt = before.debts.find((d) => d.side === 'forYou' && !d.settled && d.remaining > 5_000)!;
+    const saved = reducer(before, {
+      type: 'form/collectPay',
+      input: {
+        direction: 'collect',
+        party: debt.party,
+        prior: false,
+        amount: 5_000,
+        fund: 'cash',
+        date: SIM_TODAY,
+        note: 'تحصيل تجريبي',
+        lockedDebtId: debt.id,
+      },
+    });
+    expect(saved.ui.savedNotice?.label).toBe('تم الحفظ');
+    const savedDebt = saved.debts.find((d) => d.id === debt.id)!;
+    expect(savedDebt.paid).toBe(debt.paid + 5_000);
+    expect(savedDebt.remaining).toBe(debt.remaining - 5_000);
+    const after = reducer(saved, { type: 'savedNotice/undo' });
+    expect(after.debts).toEqual(before.debts);
+    expect(after.movements).toEqual(before.movements);
+  });
+
+  it('مواعيد الدفع (fromSchedule): لا قطعة «تم الحفظ» — تبقى «سُجّل الدفع» وحدها', () => {
+    const saved = reducer(S(), {
+      type: 'form/expense',
+      input: {
+        amount: 3_000,
+        category: 'rent',
+        deliveryCost: 0,
+        payKind: 'full',
+        paidAmount: 3_000,
+        source: 'cash',
+        supplier: 'صاحب المخزن',
+        date: SIM_TODAY,
+        note: 'دفعت · إيجار',
+      },
+      occurrence: { scheduleId: 'PS-1', dueOn: SIM_TODAY },
+      fromSchedule: true,
+    });
+    expect(saved.ui.savedNotice).toBeNull();
+  });
+
+  it('سداد دين قائم عادي (سداد من النموذج لا من المواعيد): القطعة تظهر وتراجعها يعيد الخط', () => {
+    const before = S();
+    const debt = before.debts.find((d) => d.side === 'againstYou' && !d.settled && d.remaining > 4_000)!;
+    const saved = reducer(before, {
+      type: 'form/collectPay',
+      input: {
+        direction: 'pay',
+        party: debt.party,
+        prior: false,
+        amount: 4_000,
+        fund: 'account',
+        date: SIM_TODAY,
+        note: 'سداد تجريبي',
+        lockedDebtId: debt.id,
+      },
+    });
+    expect(saved.ui.savedNotice?.label).toBe('تم الحفظ');
+    const after = reducer(saved, { type: 'savedNotice/undo' });
+    expect(after.debts).toEqual(before.debts);
+    expect(after.movements).toEqual(before.movements);
+  });
+});
