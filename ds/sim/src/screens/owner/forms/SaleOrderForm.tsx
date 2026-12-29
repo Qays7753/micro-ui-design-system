@@ -38,8 +38,12 @@ function fils(text: string): number {
 }
 
 function nextDay(iso: string): string {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() + 1);
+  /* حساب UTC لا يتأثر بمنطقة الجهاز: التاريخ نص «YYYY-MM-DD» فالجمع
+     على منتصف الليل UTC يعطي الغد نفسه في كل منطقة (نمط tomorrowIso
+     في TodayScreen — ر4/بند 3: رقاقة «غداً» كانت تعطي اليوم نفسه على
+     منطقة أمام UTC مثل +08:00 لأن منتصف الليل المحلي يسقط قبلها). */
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);
 }
 
