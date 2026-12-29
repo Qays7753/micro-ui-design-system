@@ -786,7 +786,7 @@ export type SimAction =
   /* F07: كتابة رصيد الحساب بعد «غير معروف» — حركة افتتاح تحسمه. */
   | { type: 'funds/writeAccountBalance'; amount: number }
   | { type: 'order/save'; input: OrderInput }
-  | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
+  | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; time: string | null; durationMinutes: number | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string; customer?: string }
   | { type: 'order/saveDelivered'; input: {
       customer: string;

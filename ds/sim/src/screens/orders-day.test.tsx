@@ -188,15 +188,103 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     expect(screen.getAllByText(/سلمى الحوراني · طلب/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('نموذج P-60 بلا وقت تسليم (مانج: التاريخ يكفي — لا حقل وقت)', async () => {
+  test('نموذج P-60: وقت التسليم ومدته حقلان اختياريان (الجولة 4 البند 3 — كان التاريخ وحده)', async () => {
     await ownerOrders();
     await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    // P-60 لا يحمل وقتًا ولا «اعتمد الوقت» — التاريخ المخطط بخياراته
-    // وحده (اليوم/غداً/تقويم). الزر «حفظ وتم التسليم» جاهز عند الاكتمال.
-    expect(screen.queryByRole('button', { name: 'وقت التسليم' })).toBeNull();
-    expect(screen.queryByText('اعتمد الوقت')).toBeNull();
+    // التاريخ المخطط بخياراته كما كان (اليوم/غداً/تقويم)، والوقت حقل
+    // اختيار: لا يُفرض — بلا وقت يبقى «بلا وقت» في القوائم.
     expect(screen.getByRole('radio', { name: /اليوم/ })).toBeTruthy();
+    const timeField = screen.getByRole('button', { name: 'وقت التسليم' });
+    expect(timeField).toBeTruthy();
+    // المدة لا تظهر قبل اختيار وقت.
+    expect(screen.queryByRole('button', { name: 'المدة' })).toBeNull();
+    // اختيار وقت 4:30 م: ورقة الوقت (ساعة/دقيقة/ص م ثم اعتمد الوقت).
+    await press(timeField);
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    await press(screen.getByRole('radio', { name: '4' }));
+    await press(screen.getByRole('radio', { name: '30' }));
+    // الفترة (ص/م) أزرار مبدّل لا رقائق راديو (SegmentedControl).
+    await press(screen.getByRole('button', { name: 'م' }));
+    await press(screen.getByRole('button', { name: 'اعتمد الوقت' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    // بعد الوقت تظهر المدة (تُختار 45 دقيقة).
+    const durationField = screen.getByRole('button', { name: 'المدة' });
+    await press(durationField);
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    await press(screen.getByRole('radio', { name: '45 دقيقة' }));
+    await press(screen.getByRole('button', { name: 'اعتمد المدة' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    // مسح الوقت يمسح المدة معه: زر المسح داخل حقل الوقت نفسه (مسح
+    // المدة الآخر بجانبه — حقلا الوقت والمدة كلاهما بقيمة).
+    const timeClear = screen
+      .getByRole('button', { name: /وقت التسليم/ })
+      .closest('.mds-time-field')!
+      .querySelector('button[aria-label="مسح"]')!;
+    await press(timeClear);
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    expect(screen.queryByRole('button', { name: 'المدة' })).toBeNull();
+  });
+
+  test('بند 3 (الجولة 4): الحفظ بالوقت والمدة يظهر في القائمة وصفحة الطلب ومشروعي الآن', async () => {
+    await ownerOrders();
+    await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    // بند بسعر 30 — والطلب لغد (مجدول يظهر في قائمة الغد وقسم «طلبات
+    // غداً» في مشروعي الآن؛ المكتمل لا يظهر في القوائم أصلاً).
+    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+    const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'تقصير عباءة' } });
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    await press(screen.getByRole('button', { name: /^تقصير عباءة/ }));
+    const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
+    fireEvent.change(priceField, { target: { value: '30' } });
+    await press(screen.getByRole('button', { name: 'حفظ' }));
+    // غداً: رقاقة التاريخ.
+    await press(screen.getByRole('radio', { name: /غداً/ }));
+    // الوقت 4:30 م والمدة 45 دقيقة.
+    await press(screen.getByRole('button', { name: 'وقت التسليم' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    await press(screen.getByRole('radio', { name: '4' }));
+    await press(screen.getByRole('radio', { name: '30' }));
+    await press(screen.getByRole('button', { name: 'م' }));
+    await press(screen.getByRole('button', { name: 'اعتمد الوقت' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    await press(screen.getByRole('button', { name: 'المدة' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    await press(screen.getByRole('radio', { name: '45 دقيقة' }));
+    await press(screen.getByRole('button', { name: 'اعتمد المدة' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    await press(screen.getByRole('button', { name: 'حفظ' }).closest('button')!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    // القائمة: الصف الجديد يحمل الوقت والمدة معاً.
+    await switchView('list');
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    const row = [...document.querySelectorAll('[data-ds-row]')].find((r) =>
+      (r.textContent ?? '').includes('تقصير عباءة'),
+    )!;
+    expect(row.textContent).toContain('4:30\u00A0م');
+    expect(row.textContent).toContain('45 دقيقة');
+    // صفحة الطلب: سطرا الوقت والمدة في قسم التواريخ.
+    await press(row);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    const sheet = [...document.querySelectorAll('.mds-sheet')].pop()!;
+    const rows = [...sheet.querySelectorAll('.mds-object-row')];
+    expect(rows.some((r) => (r.textContent ?? '').includes('وقت التسليم المخطط'))).toBe(true);
+    expect(sheet.textContent).toContain('4:30\u00A0م');
+    expect(sheet.textContent).toContain('45 دقيقة');
+    // رجوع ثم «مشروعي الآن»: صف اليوم يحمل الوقت والمدة.
+    const close = sheet.querySelector('button[aria-label="أغلق"]')!;
+    await press(close);
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    const todayTab = screen.getAllByRole('tab').find((b) => b.textContent === 'مشروعي الآن')!;
+    await press(todayTab);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    const todayRow = [...document.querySelectorAll('.mds-order-row')].find((r) =>
+      (r.textContent ?? '').includes('تقصير عباءة'),
+    );
+    expect(todayRow?.textContent).toContain('4:30\u00A0م');
+    expect(todayRow?.textContent).toContain('45 دقيقة');
   });
 
   test('P-60: الحفظ معطّل بلا بنود، والسعر النهائي مجموعها', async () => {

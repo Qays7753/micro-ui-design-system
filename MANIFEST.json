@@ -2675,6 +2675,7 @@
   "tools/ds-gates/probe-period-200.py": "111c6368f0f0af2f159b402a5e823607eca47a0bf0e15923a4ead5686da46aea",
   "tools/ds-gates/probe-pswitch-main-200.py": "56df967def9e5660a2cf706b489eae3b22f4871578dc219fac322924aa8172e2",
   "tools/ds-gates/probe-r4-m24-context.py": "6c7316d78fa4d05a1252fc7d6c985dc150c30583ecec2485fc66dd39b0222baf",
+  "tools/ds-gates/probe-r4-order-time.py": "e5b160310630b4b86166ce73e041eea352d6336320d9b04f44a283f5ddd7a60f",
   "tools/ds-gates/probe-r4-sale-remainder.py": "dc3a497a25c6cf01270c733fa384ab06377799d65bb0d4d3c7afebd908a2112a",
   "tools/ds-gates/probe-r4-time-direction.py": "bcb94eae518cf2b2fe96c36943e1ed829167d0fb580560ab2afa448156d06079",
   "tools/ds-gates/probe-r4-unknown-tile.py": "cb915d007994b9d236f45fb2daa2f9a191fd723e5e4206676a6528d8c80970b4",
