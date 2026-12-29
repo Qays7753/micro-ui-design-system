@@ -591,11 +591,12 @@
   line-height: var(--mds-type-title-card-line);
 }
 
-/* الفعل الأول في الشاشة: غامق. */
+/* الفعل الأول في الشاشة: غامق — الزر الأساسي بأسمائه المستقلة (جولة
+   الأساس، البند 2: primary-bg/pressed/ink). */
 .mds-tile.mds-tile--anchor {
-  border-color: var(--mds-color-brand-anchor);
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  border-color: var(--mds-role-primary-bg);
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-role-primary-ink);
 }
 
 .mds-tile--action:active { background-color: var(--mds-color-surface-pressed); }

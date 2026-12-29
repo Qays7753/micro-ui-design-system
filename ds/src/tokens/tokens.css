@@ -132,6 +132,15 @@
   --mds-role-error: var(--mds-color-status-problem-fg);
   --mds-role-hero-action-bg: var(--mds-color-value-flash-on-anchor);
   --mds-role-hero-divider: var(--mds-color-value-flash-on-anchor);
+  --mds-role-primary-bg: var(--mds-color-brand-anchor);
+  --mds-role-primary-pressed: var(--mds-color-brand-anchor-pressed);
+  --mds-role-primary-ink: var(--mds-color-on-anchor);
+  --mds-role-hero-bg: var(--mds-color-brand-anchor);
+  --mds-role-hero-pressed: var(--mds-color-brand-anchor-pressed);
+  --mds-role-hero-ink: var(--mds-color-on-anchor);
+  --mds-role-chosen-bg: var(--mds-color-brand-anchor);
+  --mds-role-chosen-pressed: var(--mds-color-brand-anchor-pressed);
+  --mds-role-chosen-ink: var(--mds-color-on-anchor);
 
   /* Font stacks and font rules (BRIEF 5.3). */
   --mds-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
