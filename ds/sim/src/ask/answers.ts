@@ -37,6 +37,7 @@ import {
   WEEK_START,
   PREV_WEEK_END,
   PREV_WEEK_START,
+  debtAgeWord,
   debtsSummary,
   fundBalance,
   incomeBetween,
@@ -44,7 +45,11 @@ import {
   outBetween,
   totalBalance,
 } from '../data';
-import type { Movement, Order } from '../data';
+import type { Debt, Movement, Order } from '../data';
+import { moneyText } from '../screens/parts';
+import { periodFigures, type FiguresInput } from '../indicators/figures';
+import { periodRange } from '../indicators/periods';
+import { unresolvedAbsenceGap } from '../state/review';
 import type { AskCell, AskInlinePart, AskPart, AskQuestionRow, SimStateLike } from './types';
 
 const w = (text: string): AskInlinePart => ({ t: 'word', text });
@@ -184,12 +189,13 @@ function overdueReceivablesParts(n: number, total: number, firstParty: string | 
   return [w('متأخرة: '), a(total), w(' د عند '), ...partiesInline(n), w('.')];
 }
 
-/** صفوف جدول المستحقات — الاستحقاق المفقود «—» لا رقم مخترع. */
-function debtRowsOf(open: readonly { party: string; remaining: number; dueDate: string | null }[]) {
+/** صفوف جدول المستحقات — عمر الدين («منذ 20 يوماً») لا تاريخ الاستحقاق
+ *  (بند 3): الجدول يقول كم للدين من عمره، والاستحقاق المفقود لا يُخترع. */
+function debtRowsOf(open: readonly { party: string; remaining: number; dueDate: string | null; since: string }[]) {
   return open.map((d) => [
     cell(d.party),
     cellAmount(d.remaining),
-    cell(d.dueDate ? dateDisplay(d.dueDate)! : '—'),
+    cell(debtAgeWord(d.since)),
   ] as const);
 }
 
@@ -289,7 +295,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       const rows = debtRowsOf(open);
       const parts: AskPart[] = [
         { kind: 'answer', inline },
-        { kind: 'table', headers: ['الطرف', 'المتبقي', 'الاستحقاق'], rows },
+        { kind: 'table', headers: ['الطرف', 'المتبقي', 'منذ'], rows },
       ];
       if (open.length > 0) {
         const nav = overdue[0] ?? open[0]!;
@@ -501,7 +507,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
         { kind: 'answer', inline },
       ];
       if (open.length > 0) {
-        parts.push({ kind: 'table', headers: ['الطرف', 'المتبقي', 'الاستحقاق'], rows });
+        parts.push({ kind: 'table', headers: ['الطرف', 'المتبقي', 'منذ'], rows });
         parts.push({ kind: 'nav', label: `التزام ${open[0]!.party}`, target: open[0]!.id });
       }
       return parts;
@@ -537,12 +543,51 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       return parts;
     },
   },
-  // س9 — كم ربحت هالشهر؟ (AskLimit للجميع)
+  // س9 — كم ربحت هالشهر؟ (بند 3: من حساب الربح المعروض في المؤشرات)
   {
     role: 'owner',
     question: 'كم ربحت هالشهر؟',
     keys: ['ربح'],
-    build: () => [{ kind: 'limit', text: 'لا أملك بيانات كافية لهذا السؤال.' }],
+    build: (s) => {
+      const v = viewOf(s);
+      /* الجواب من حساب المؤشرات نفسه (periodFigures بفترة الشهر
+       * الحالي — نافذتها من أول الشهر إلى اليوم) لا حساب ثانٍ إلى
+       * جانبه. الجسر كأسلوب asMovements: الحالة الحقيقية تحمل الحقول
+       * كاملة والمحددات تقرأها. */
+      const input: FiguresInput = {
+        movements: asMovements(v.movements),
+        debts: v.debts as unknown as readonly Debt[],
+        orders: v.orders as unknown as readonly Order[],
+        funds: FUNDS,
+        today: SIM_TODAY,
+      };
+      const first = v.movements[0]?.date ?? SIM_TODAY;
+      const range = periodRange('month', SIM_TODAY, first);
+      const resolvedUntil = s.reviews?.lastClean ? s.reviews.lastDone : null;
+      const f = periodFigures(input, range, {
+        unknownOpening: s.toggles?.unknownOpening ?? false,
+        absenceGap: unresolvedAbsenceGap(input.movements, range, resolvedUntil),
+      });
+      /* الجملة تقول معنى الرقم لا تعيده: الربح = صافي المبيعات ناقص
+       * المصاريف (وبالمبلغ المخفي تفرغ القنوات وتبقى الكلمات). */
+      const inline: AskInlinePart[] = [
+        w('ربح هذا الشهر '),
+        a(f.netProfit),
+        w(' د — صافي المبيعات '),
+        a(f.netSales),
+        w(' ناقص مصاريف '),
+        a(f.expenses),
+        w('.'),
+      ];
+      return [
+        { kind: 'answer', inline },
+        {
+          kind: 'computed',
+          fils: f.netProfit,
+          source: `صافي المبيعات ${moneyText(f.netSales)} − مصاريف ${moneyText(f.expenses)} · المؤشرات نفسها (${dmy(range.start)} إلى ${dmy(range.end)})`,
+        },
+      ];
+    },
   },
   // س10 — شو مهامي اليوم؟ (السائق)
   {

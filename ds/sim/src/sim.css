@@ -2823,6 +2823,17 @@ button.sim-later--tap {
   white-space: nowrap;
 }
 
+/* بند 3 (أمر المالك 30/12/2026): عمر الدين «منذ …» سطر ثانوي تحت
+   مبلغ الجدول — بلا عمود ثالث (الجدول سطران: الطرف والمتبقي). */
+.sim-ask-table-age {
+  display: block;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: 400;
+  color: var(--mds-color-text-secondary);
+}
+
 /* ف4/ف15 (المسودة القديمة sim-ask-draft): حُذفت كاملة (ك15) — بطاقة
    التأكيد الآن مكوّن المكتبة نفسه AskDraftCard (رحلة اسأل §5) ولا
    نسخة يدوية في المحاكاة ولا قاعدة sim تغيّر شكل مكوّن (أولوية
