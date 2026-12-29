@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { MonthGrid } from './MonthGrid';
@@ -973,10 +973,48 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
       fireEvent.keyDown(root, { key: 'ArrowLeft' });
       expect(document.activeElement).toBe(dec31);
       // at the full fold the same key lands on it — «و1 و2 من يناير رماديان ويُضغطان» (م4)
-      foldRef.current!.setFold(176);
+      // (the fold flip mirrors into React state, so it is wrapped in act)
+      act(() => {
+        foldRef.current!.setFold(176);
+      });
       dec31.focus();
       fireEvent.keyDown(root, { key: 'ArrowLeft' });
       expect(document.activeElement).toBe(jan1);
+    } finally {
+      heightSpy.mockRestore();
+    }
+  });
+
+  it('the adjacent days are disabled off the full fold and enabled at it — the untouchable day is never an enabled button (DIAGNOSIS 204)', () => {
+    pinToday();
+    const heightSpy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(44);
+    try {
+      const foldRef: { current: MonthGridFoldHandle | null } = { current: null };
+      const { container } = render(
+        <MonthGrid month="12/2026" mode="single" cellShape="tile" value="31/12/2026" today="2026-12-22" foldRef={foldRef} />,
+      );
+      const jan1 = container.querySelector('[data-day="01/01/2027"]') as HTMLButtonElement;
+      const jan2 = container.querySelector('[data-day="02/01/2027"]') as HTMLButtonElement;
+      const dec31 = container.querySelector('[data-day="31/12/2026"]') as HTMLButtonElement;
+      // the open month: invisible and untouchable (pointer-events: none, opacity 0)
+      // — so disabled in the DOM too; the in-month day beside them is not
+      expect(jan1.disabled).toBe(true);
+      expect(jan2.disabled).toBe(true);
+      expect(dec31.disabled).toBe(false);
+      act(() => {
+        foldRef.current!.setFold(176);
+      });
+      // the full fold: «و1 و2 من يناير رماديان ويُضغطان» (م4) — enabled again
+      expect(jan1.disabled).toBe(false);
+      expect(jan2.disabled).toBe(false);
+      act(() => {
+        foldRef.current!.setFold(0);
+      });
+      expect(jan1.disabled).toBe(true);
+      // the disabled colour is the one disabled colour, not the state's own
+      // text-secondary (the rule outranks the cell's :disabled otherwise)
+      const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+      expect(css).toMatch(/--tile \.mds-month-cell-button--adjacent:disabled \{[^}]*var\(--mds-color-disabled-fg\)/s);
     } finally {
       heightSpy.mockRestore();
     }

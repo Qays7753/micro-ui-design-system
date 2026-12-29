@@ -182,7 +182,7 @@ export function MarketDetailKit() {
    * حفظ صامت لزائر. */
   const toggleSave = () => {
     if (isGuest) {
-      dispatch({ type: 'ui/openSheet', id: 'market-login:save' });
+      dispatch({ type: 'ui/openSheet', id: `market-login:save:${listing.id}` });
       return;
     }
     dispatch({ type: 'market/toggleSave', id: listing.id });

@@ -40,8 +40,14 @@ async function enterRole(rowText: string) {
   await press(screen.getByText(rowText));
 }
 
-/** أول بطاقة إعلان منشورة من شبكة السوق تفتح M-09 (market/openListing). */
+/** أول بطاقة إعلان منشورة من شبكة السوق تفتح M-09 (market/openListing).
+ * الجولة 4: من جذر الزائر بلاطة «السوق» إلى الصفحة الكاملة أولاً. */
 async function openFirstListing() {
+  const marketTile = screen.queryByText('مواد وخدمات')?.closest('button') ?? null;
+  if (marketTile) {
+    await press(marketTile);
+    await act();
+  }
   const cards = [...document.querySelectorAll('.sim-market-grid2 .mds-listing-card')].filter(
     (c) => !c.classList.contains('mds-listing-card--unavailable'),
   );

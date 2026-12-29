@@ -169,11 +169,15 @@ function Shell() {
   /* conf98 الجزء 2: فتح الرحلة من زر «جرّب الدخول من أول
      مرة» في شاشة الأدوار (المفتاح مفتوح فقط). فحص القياس
      * يفتح شاشة بعينها عبر ?start=<screen> (بلا مدخل مستخدم). */
+  /* الجولة 4 البند 3: «ادخل» من شريط الزائر يفتح الرحلة من المخزن
+   * (ui/startFlow) — بلا حركة الشعار (البذرة ‎?start= تبقى للقياس). */
+  const startFlowRequested = useSim().ui.startFlowOpen;
   const [startOpen, setStartOpen] = useState(() => {
     if (!START_FLOW_READY) return false;
     const q = new URLSearchParams(window.location.search).get('start');
     return q !== null;
   });
+  const startOpenEffective = START_FLOW_READY && (startOpen || startFlowRequested);
   const [startScreen] = useState<StartScreenId | undefined>(() => {
     if (!START_FLOW_READY) return undefined;
     const q = new URLSearchParams(window.location.search).get('start');
@@ -253,10 +257,11 @@ function Shell() {
     return <DashNextEntry />;
   }
 
-  if (START_FLOW_READY && state.role === null && startOpen) {
+  if (START_FLOW_READY && state.role === null && startOpenEffective) {
     return (
       <StartFlow
         startScreen={startScreen}
+        skipFlight={startFlowRequested}
         onExit={() => setStartOpen(false)}
         onEnter={enterFromStart}
       />
