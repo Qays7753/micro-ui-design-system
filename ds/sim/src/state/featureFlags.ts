@@ -90,3 +90,12 @@ export const PANEL_NEXT_READY = false;
  * مفتوح فقط (DashNextEntry في DashboardNext.tsx — نمط ‎?panel).
  */
 export const DASHBOARD_NEXT_READY = false;
+
+/**
+ * الجولة 3 البند 10 — تبديل المشاريع و«أنشئ مشروعاً جديداً» لمن عنده
+ * مشروع (أمر المالك): المفتاح مطفأ على main فيُخفي تبديل المشاريع
+ * وزرَّي «أنشئ مشروعاً جديداً» (K03 وK07) عن من عنده مشروع، ومن لا
+ * مشروع له يبقى يستطيع الإنشاء. الشاشات لا تُحذف — قياسها ‎?panel=k03
+ * و‎?panel=k07 خلف PANEL_NEXT وحده، والمفتاح يُقلب لاحقاً بأمر.
+ */
+export const PROJECT_SWITCH_READY = false;
