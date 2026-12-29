@@ -58,7 +58,9 @@ describe('SearchNext خلف SEARCH_NEXT_READY = false (main)', () => {
     );
     await press(screen.getByText('بلا حساب'));
     expect(document.querySelector('.mds-page-search')).toBeNull();
-    // بحث الزائر القائم (القرار 40): SearchField في المحتوى
-    expect(document.querySelector('.mds-search-field')).not.toBeNull();
+    /* الجولة 4 (4/04-guest): بحث الزائر انتقل إلى شريط الهيكل — الزر
+     * يفتح «بحث السوق الموجود» (صفحة السوق وحقلها)، فلا حقل في الجذر. */
+    expect(document.querySelector('.mds-guest-search')).not.toBeNull();
+    expect(document.querySelector('.mds-search-field')).toBeNull();
   });
 });

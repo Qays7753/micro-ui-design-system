@@ -45,6 +45,7 @@ import type { MarketFilters, MarketState } from '../../state/types';
 export const MK = {
   market: 'السوق',
   searchInMarket: 'ابحث في السوق',
+  signIn: 'ادخل',
   actions: { add: 'أضف إعلاناً', mine: 'إعلاناتي', saved: 'المحفوظة' },
   actionsLabel: 'أفعال السوق',
   filtersRowLabel: 'فلاتر السوق',
@@ -149,12 +150,12 @@ export const MK = {
   },
   login: {
     call: 'سجّل دخولك للتواصل مع المورد',
-    save: 'سجّل دخولك لحفظ الإعلان',
+    save: 'ادخل لتحفظه',
     report: 'سجّل دخولك للإبلاغ عن الإعلان',
     add: 'سجّل دخولك لتضيف إعلاناً',
     mine: 'سجّل دخولك لترى إعلاناتك',
     saved: 'سجّل دخولك لترى المحفوظة',
-    body: 'تدخل بحساب Google، ثم نكمل من حيث توقفت.',
+    body: 'نحفظه في حسابك، فتجده متى رجعت.',
     // R4-47: مسار إنشاء الحساب في وجه الدخول نفسه (نمط بوابة الدليل V-03).
     createAccount: 'ليس لديك حساب؟ أنشئ حسابًا',
   },
