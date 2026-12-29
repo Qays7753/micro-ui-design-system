@@ -275,7 +275,7 @@ function NextListings() {
   const openListing = (id: string) => dispatch({ type: 'market/openListing', id });
   const saveOrLogin = (id: string) => {
     if (isGuest) {
-      dispatch({ type: 'ui/openSheet', id: 'market-login:save' });
+      dispatch({ type: 'ui/openSheet', id: `market-login:save:${id}` });
       return;
     }
     dispatch({ type: 'market/toggleSave', id });
