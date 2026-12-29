@@ -138,10 +138,9 @@ export function SaleOrderForm({
   const totalValid = Number.isFinite(total) && total > 0;
   const knownCost = lines.every((l) => l.unitCost !== undefined);
   const expectedProfit = knownCost && totalValid ? total - lines.reduce((s, l) => s + Math.round(l.qty * (l.unitCost ?? 0)), 0) : null;
-  // قرار المالك (الدين لازم له اسم — الجولة 3): الطلب غير
-  // المُسلَّم اسمه اختياري، والبيع المباشر بقي منه مبلغ إجباري
-  // قبل الحفظ — ويُطلب عند الحقل نفسه.
-  const needsCustomer = false;
+  // حقل الاسم ظاهر في وضع الطلب (اختياري الآن — قرار المالك
+  // الجولة 3)، والإجبار فيه بيع مباشر بقي منه مبلغ فقط.
+  const needsCustomer = isFuture;
   const remainder = totalValid ? Math.max(0, total - collectedNow()) : 0;
   function collectedNow(): number {
     if (moneyAnswer === 'none') return 0;
@@ -476,17 +475,18 @@ function linesTitle(lines: readonly SaleLine[]): string {
           <p className="sim-form-help">{`تاريخ التسليم المخطط: ${isoToDisplay(dateIso)}`}</p>
         )}
 
-        {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). بيع مباشر
-            بقي منه مبلغ: إجباري — «أدخل الاسم» عند الحقل نفسه. */}
-        {editingCancelled || needsCustomerDirect || showMore ? (
+        {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). الطلب:
+            ظاهر اختياريًا. بيع مباشر بقي منه مبلغ: إجباري —
+            «أدخل الاسم» عند الحقل نفسه، وكل ما كُتب يبقى. */}
+        {editingCancelled || needsCustomer || needsCustomerDirect || showMore ? (
           <>
             <TextField
               label="اسم الزبون"
               value={customer}
               onChange={(v) => { setCustomer(v); setError(null); setNameMissing(false); }}
-              {...(nameMissing && customer.trim().length === 0 ? { error: true } : {})}
+              {...(needsCustomerDirect && nameMissing && customer.trim().length === 0 ? { error: true } : {})}
             />
-            {nameMissing && customer.trim().length === 0 ? (
+            {needsCustomerDirect && nameMissing && customer.trim().length === 0 ? (
               <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
             ) : null}
           </>
