@@ -717,3 +717,63 @@
 body .mds-sheet {
   z-index: var(--mds-layer-sheet-2, 60) !important;
 }
+
+/* ── الجولة 4 (الأول) البندان 2 و3: نسخة بيانات المشروع و«ابدأ من
+   جديد» في K08 ───────────────────────────────────────────────── */
+
+/* صف التنزيل: سطر الحالة فوق الملاحظة الدائمة — يجهّز ثانوي، والنجاح
+   بلون التمام، والفشل بلون الخطأ. */
+.sim-ppage-dl .sim-ppage-dl-state {
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ppage-dl .sim-ppage-dl-state--done {
+  color: var(--mds-color-status-done-fg);
+}
+
+.sim-ppage-dl .sim-ppage-dl-state--failed {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* ✓ التنزيل الناجح نهاية الصف. */
+.sim-ppage-dl-done {
+  display: flex;
+  color: var(--mds-color-status-done-fg);
+}
+
+/* «حاول مرة ثانية» النصي (منطقة لمس 48 من sim-ppage-textbtn) بلون
+   الإجراء. */
+.sim-ppage-retry {
+  color: var(--mds-color-brand-text);
+}
+
+/* زر خطوة تنزيل النسخة داخل ورقة «ابدأ من جديد». */
+.sim-ppage-dl-step {
+  display: flex;
+}
+
+/* ── البند 4: قسم الأجهزة في K06 (بيانات تجريبية) ───────────────── */
+
+/* شارة «هذا الجهاز» نهاية الصف الحالي. */
+.sim-ppage-dev-current {
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+}
+
+/* «أخرجه» نصي بلون الإجراء (منطقة لمس 48 من sim-ppage-textbtn). */
+.sim-ppage-dev-remove {
+  color: var(--mds-color-brand-text);
+}
+
+/* هيكل تحميل الأجهزة: صفوف بالشكل الحقيقي وSkeleton من المكتبة —
+   لا أصفار ولا نص وهمي (الثابت 6). */
+.sim-ppage-dev-skel {
+  cursor: default;
+}
+
+.sim-ppage-dev-skel .sim-apanel-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
