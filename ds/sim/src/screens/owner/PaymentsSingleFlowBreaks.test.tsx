@@ -247,8 +247,11 @@ describe('conf93 ج1 — فعل واحد لكل حفظ عبر الشاشة', () 
       st1.paymentSchedules.find((p) => p.id === 'PS1')!, st1.paymentOccurrences, SIM_TODAY,
     ).find((o) => o.dueOn === '2026-10-01')!;
     expect(occ.state).toBe('open');
-    // خط المورد وُلد (آجل = دين عليك) ولا حركة خروج من الصندوق
-    expect(st1.movements.length).toBe(moves0);
+    // خط المورد وُلد (آجل = دين عليك) ولا حركة خروج من الصندوق —
+    // قيد الفاتورة وحده بلا صندوق (البند 3: الإجمالي في المصاريف
+    // بلا نقد يتحرك Q9)، فلا إغلاق للدفعة.
+    expect(st1.movements.length).toBe(moves0 + 1);
+    expect(st1.movements[st1.movements.length - 1]).toMatchObject({ op: 'expense', fund: undefined, amount: 45_000 });
     expect(st1.debts.length).toBeGreaterThan(st0.debts.length);
   });
 
@@ -379,7 +382,7 @@ describe('conf94 ب1-2 — التصنيف من الموعد (PS-3)', () => {
     expect(rentChoice.getAttribute('aria-checked')).toBe('true');
   });
 
-  test('C2: موعد «اشتراكات» (بلا مقابل) يفتح بلا تصنيف و«حفظ» معطل حتى يختار المستخدم', async () => {
+  test('C2: موعد بتصنيف بلا مقابل يفتح بلا تصنيف و«حفظ» معطل — و«اشتراكات» (البند 8) تستهل بتصنيفها', async () => {
     let dispatch: ReturnType<typeof useSimDispatch> | null = null;
     await act(async () => {
       render(
@@ -390,42 +393,58 @@ describe('conf94 ب1-2 — التصنيف من الموعد (PS-3)', () => {
       );
     });
     await settle(300);
-    // موعد «اشتراكات» لا مقابل له في تصنيفات المصروف
-    const subRow = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
-      (r) => (r.textContent ?? '').includes('اشتراك'),
-    );
-    if (!subRow) {
-      // البذرة بلا موعد اشتراكات مفتوح — نضيفه ثم نفتح نموذجه
-      await act(async () => {
-        dispatch!({
-          type: 'paymentSchedule/add',
-          input: {
-            id: 'ps-sub', name: 'اشتراك الشهر', amount: 8_000,
-            firstDueOn: '2026-12-05', repeat: 'none', category: 'اشتراكات',
-            stoppedOn: null, source: 'user',
-          },
-        } as never);
-      });
-      await settle(250);
-    }
-    const payBtns = [...document.querySelectorAll('button')].filter(
-      (b) => (b.textContent ?? '').trim() === 'دفعت',
-    );
-    // آخر «دفعت» = صف الاشتراكات (ضمن هذا الشهر)
-    const subBtn = payBtns.find((b) =>
-      (b.closest('[data-ds-check="object-row"]')?.textContent ?? '').includes('اشتراك'),
-    );
-    expect(subBtn).toBeTruthy();
-    press(subBtn!);
+    /* موعدان: تصنيف خارج القائمة (بلا مقابل واحد لواحد — الاختيار على
+     *  المستخدم)، و«اشتراكات» التي صار لها مقابل ثابت بالبند 8 (قائمة
+     *  واحدة: subscription). */
+    await act(async () => {
+      dispatch!({
+        type: 'paymentSchedule/add',
+        input: {
+          id: 'ps-fee', name: 'رسوم البلدية', amount: 6_000,
+          firstDueOn: '2026-12-05', repeat: 'none', category: 'رسوم بلدية',
+          stoppedOn: null, source: 'user',
+        },
+      } as never);
+      dispatch!({
+        type: 'paymentSchedule/add',
+        input: {
+          id: 'ps-sub', name: 'اشتراك الشهر', amount: 8_000,
+          firstDueOn: '2026-12-05', repeat: 'none', category: 'اشتراكات',
+          stoppedOn: null, source: 'user',
+        },
+      } as never);
+    });
+    await settle(250);
+    const payBtn = (match: string) =>
+      [...document.querySelectorAll('button')]
+        .filter((b) => (b.textContent ?? '').trim() === 'دفعت')
+        .find((b) => (b.closest('[data-ds-check="object-row"]')?.textContent ?? '').includes(match));
+    /* (1) بلا مقابل: لا خيار محدد — التصنيف فارغ والاختيار على المستخدم. */
+    const feeBtn = payBtn('رسوم البلدية');
+    expect(feeBtn).toBeTruthy();
+    press(feeBtn!);
     await settle(350);
-    // لا خيار محدد — التصنيف فارغ والاختيار على المستخدم
-    const checked = [...document.querySelectorAll('[data-ds-check="choice-grid"]')]
+    const checkedNone = [...document.querySelectorAll('[data-ds-check="choice-grid"]')]
       .filter((c) => c.getAttribute('aria-checked') === 'true');
-    expect(checked.length).toBe(0);
-    // «حفظ» معطل ما لم يختر المستخدم تصنيفًا
+    expect(checkedNone.length).toBe(0);
+    /* «حفظ» معطل ما لم يختر المستخدم تصنيفًا */
     const save = [...document.querySelectorAll('button')].find(
       (b) => (b.textContent ?? '').trim() === 'حفظ',
     );
     expect((save as HTMLButtonElement | null)?.disabled).toBe(true);
+    /* (2) «اشتراكات» (البند 8): مقابلها الثابت محدد من الموعد نفسه. */
+    const close = [...document.querySelectorAll('button')].find(
+      (b) => b.getAttribute('aria-label') === 'أغلق' || b.getAttribute('aria-label') === 'إغلاق',
+    );
+    if (close) press(close);
+    await settle(300);
+    const subBtn = payBtn('اشتراك الشهر');
+    expect(subBtn).toBeTruthy();
+    press(subBtn!);
+    await settle(350);
+    const checkedSub = [...document.querySelectorAll('[data-ds-check="choice-grid"]')]
+      .filter((c) => c.getAttribute('aria-checked') === 'true');
+    expect(checkedSub.length).toBe(1);
+    expect(checkedSub[0]!.textContent).toContain('اشتراكات');
   });
 });

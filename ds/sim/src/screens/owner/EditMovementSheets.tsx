@@ -10,16 +10,18 @@ import {
   AmountField,
   BeforeAfter,
   Button,
+  ConfirmSheet,
   Money,
   MovementRow,
   Sheet,
   Surface,
+  TextField,
   type BeforeAfterRow,
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../../screens/parts';
-import { FUNDS, SIM_TODAY, MOVEMENT_OP_WORDS, fundBalance } from '../../data';
+import { FUNDS, SIM_TODAY, MOVEMENT_OP_WORDS, fundBalance, namelessReopenedBy } from '../../data';
 import { dateDisplay, time12 } from '../../format';
 import { periodFigures } from '../../indicators/figures';
 import { monthStartOf } from '../../indicators/periods';
@@ -143,12 +145,28 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
   const [amount, setAmount] = useState(() => moneyText(movement?.amount ?? 0));
   const [fund, setFund] = useState<FundId>(() => movement?.fund ?? 'cash');
   const [note] = useState(movement?.note ?? '');
+  /* أمر المالك 29/12/2026 (البند 4 — الدين لازم له اسم): تعديل القبض
+   *  إلى أقل يعيد الفرق ديناً — فإن عاد على خط بلا اسم ظهر حقل الاسم
+   *  هنا و«أدخل الاسم» عند الحقل، وبلا اسم لا يُحفظ شيء. */
+  const [customerName, setCustomerName] = useState('');
   const debts = state.debts;
   const orders = state.orders;
   const movements = state.movements;
 
   const amountFils = movement ? Math.round(Number.parseFloat(amount) * 1000) : 0;
   const amountValid = amountFils > 0;
+  /* البند 4: هل يعيد هذا المبلغ فتح خط بلا اسم؟ (المبلغ الأقل من
+   *  الحالي وحده يسأل — الزيادة تسدّد أكثر لا أقل.) */
+  const needsName =
+    movement !== undefined &&
+    amountFils > 0 &&
+    amountFils < movement.amount &&
+    namelessReopenedBy(state.debts, state.movements, id, amountFils).length > 0;
+  const [nameAttempted, setNameAttempted] = useState(false);
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
+   *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً (W07).
+   *  الحالتان فوق كل return مبكر (قاعدة الـhooks). */
+  const [exitAsk, setExitAsk] = useState(false);
   const edited: Movement | null = movement
     ? {
         ...movement,
@@ -164,6 +182,9 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
   );
 
   if (!movement || !edited) return null;
+  const wrote =
+    amount !== moneyText(movement.amount) || (movement.type !== 'transfer' && fund !== movement.fund);
+  const askClose = () => (wrote ? setExitAsk(true) : onDismiss());
   const unchanged =
     rows.length === 0 &&
     amountValid &&
@@ -171,7 +192,7 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
     (movement.type === 'transfer' || fund === movement.fund);
 
   return (
-    <Sheet label={`عدّل ${EDIT_WORD[movement.op] ?? 'الحركة'}`} onDismiss={onDismiss}>
+    <Sheet label={`عدّل ${EDIT_WORD[movement.op] ?? 'الحركة'}`} size="full" onDismiss={askClose}>
       {/* V02 (شكل النموذج data-ed): المبلغ، ثم «من أين؟» مفتاح المكتبة،
           ثم «متى؟» صندوق بحد — والحقول بإيقاع النموذج (فرق حقل 12). */}
       <div className="sim-edit-fields">
@@ -216,19 +237,56 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
           belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
         />
       </div>
+      {/* البند 4: حقل الاسم حين يعود الفرق ديناً على خط بلا اسم —
+          «أدخل الاسم» عند الحقل بعد محاولة الحفظ، وبلا اسم لا يُحفظ
+          شيء (كل ما كُتب باقٍ). */}
+      {needsName ? (
+        <div className="sim-edit-field">
+          <p className="sim-form-help">بقي على البيع مبلغ يعود ديناً — الاسم مطلوب.</p>
+          <TextField
+            label="الاسم"
+            value={customerName}
+            onChange={(v) => setCustomerName(v)}
+            {...(nameAttempted && customerName.trim().length === 0 ? { error: true } : {})}
+          />
+          {nameAttempted && customerName.trim().length === 0 ? (
+            <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+          ) : null}
+        </div>
+      ) : null}
       {/* V02 (.act): زر الحفظ في الشريط السفلي الأبيض */}
       <div className="sim-edit-act">
         <Button
           variant="primary"
           disabled={!amountValid || unchanged}
           onPress={() => {
-            dispatch({ type: 'movement/edit', id, values: { amount: amountFils, fund, note } });
+            if (needsName && customerName.trim().length === 0) {
+              setNameAttempted(true);
+              return;
+            }
+            dispatch({
+              type: 'movement/edit',
+              id,
+              values: { amount: amountFils, fund, note },
+              ...(needsName ? { customerName: customerName.trim() } : {}),
+            });
             onDismiss();
           }}
         >
           احفظ التعديل
         </Button>
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -238,6 +296,13 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
   const state = useSim();
   const dispatch = useSimDispatch();
   const movement = state.movements.find((m) => m.id === id);
+  /* البند 4 (الدَّين لازم له اسم): إلغاء القبض أو الشطب أو المرتجع
+   *  يعيد مبلغه ديناً — فإن عاد على خط بلا اسم ظهر حقل الاسم هنا
+   *  و«أدخل الاسم» عند الحقل بعد محاولة الإلغاء، وبلا اسم لا يتغير
+   *  شيء (والحرز نفسه في الreducer). */
+  const [customerName, setCustomerName] = useState('');
+  const [nameAttempted, setNameAttempted] = useState(false);
+  const needsName = movement !== undefined && namelessReopenedBy(state.debts, state.movements, id).length > 0;
   if (!movement) return null;
   const after = state.movements.map((m) => (m.id === id ? { ...m, saved: false } : m));
   const rows: BeforeAfterRow[] = [];
@@ -256,7 +321,8 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
     rows.push({ label: sameMonth ? 'ربح الشهر' : `ربح ${monthLabel(movement.date)}`, now: money(profitNow), after: money(profitAfter) });
   }
   return (
-    <Sheet label="تلغي هذه الحركة؟" onDismiss={onDismiss}>
+    /* 12-sheet-or-page (البند 10): يؤكد — variant="choice". */
+    <Sheet label="تلغي هذه الحركة؟" variant="choice" onDismiss={onDismiss}>
       {/* صفها كما في القائمة */}
       <Surface density="list">
         <MovementRow
@@ -273,11 +339,35 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
         <br />
         لا يمكن إرجاعها. إن احتجتها، سجّلها من جديد.
       </p>
+      {needsName ? (
+        <div className="sim-edit-field">
+          <p className="sim-form-help">مبلغها يعود ديناً على بيع بلا اسم — الاسم مطلوب.</p>
+          <TextField
+            label="الاسم"
+            value={customerName}
+            onChange={(v) => setCustomerName(v)}
+            {...(nameAttempted && customerName.trim().length === 0 ? { error: true } : {})}
+          />
+          {nameAttempted && customerName.trim().length === 0 ? (
+            <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+          ) : null}
+        </div>
+      ) : null}
       {/* V05 (.act): الزران بعرضين متساويين في الشريط السفلي الأبيض —
           «رجوع» الثانوي على الأرضية البيضاء يأخذ حده تلقائياً (ت3). */}
       <div className="sim-edit-act">
         <Button variant="secondary" mode="canvas" onPress={onDismiss}>رجوع</Button>
-        <Button variant="danger" onPress={() => { dispatch({ type: 'movement/cancel', id }); onDismiss(); }}>
+        <Button
+          variant="danger"
+          onPress={() => {
+            if (needsName && customerName.trim().length === 0) {
+              setNameAttempted(true);
+              return;
+            }
+            dispatch({ type: 'movement/cancel', id, ...(needsName ? { customerName: customerName.trim() } : {}) });
+            onDismiss();
+          }}
+        >
           ألغِ الحركة
         </Button>
       </div>

@@ -32,6 +32,7 @@ import {
   MoneyQuad,
   MovementRow,
   NeedsYou,
+  ObjectRow,
   PeriodSwitcher,
   Button,
   Section,
@@ -430,16 +431,17 @@ export function FinanceScreen() {
            NeedsYou بأشياء المال وحدها — الدين المتأخر والطلب غير المدفوع
            والصندوق السالب والمسودة (financeNeedsYou في parts.tsx)،
            والترتيب بقائمة المرجع نفسها. الصفوف القديمة (مسودة + سطر
-           المتأخرة) حُذفت — المكوّن يعرض الأول كبيراً وصفّين و«الكل». */
+           المتأخرة) حُذفت — المكوّن يعرض الأول كبيراً وصفّين و«الكل».
+           أمر المالك 29/12/2026 (البند 6): البطاقة البيضاء وحدها بلا
+           إطار Surface focus حولها، و«الكل» يفتح أشياء المال وحدها
+           (needsYouAll:finance) لا كل ما يحتاجك. */
         <Section
           label="يحتاجك"
           caption={financeNeeds.length || undefined}
           data-section-kind="needs-you"
-          onPress={financeNeeds.length > 3 ? () => dispatch({ type: 'ui/openSheet', id: 'needsYouAll' }) : undefined}
+          onPress={financeNeeds.length > 3 ? () => dispatch({ type: 'ui/openSheet', id: 'needsYouAll:finance' }) : undefined}
         >
-          <Surface focus>
-            <NeedsYou items={financeNeedsItems} />
-          </Surface>
+          <NeedsYou items={financeNeedsItems} />
         </Section>
       ) : null}
       {/* S3: القائمتان تختفيان مع البحث المعتمد إن لم يطابق شيء.
@@ -457,13 +459,14 @@ export function FinanceScreen() {
               القرار 85 §2.3: الصف نفسه بالمعنى — لك دائرة خضراء ومبلغ
               أخضر، وعليك دائرة بترولية ومبلغ بترولي (direction — الدين
               نفسه بلونه الواحد في البلاطة والصف والورقة، ف5). */}
-          {forYouDebts.length ? (
+          {forYouDebts.length || !searchQuery ? (
             <Section label="مين عليه لك" id="finance-for-you" data-section-kind="data">
               <Surface density="list">
                 {forYouDebts.map((d) => (
                   <BalanceRow
                     key={d.id}
-                    label={d.party}
+                    /* البند 4 (القرار 83): دين بلا اسم يظهر بسببه. */
+                    label={d.party || DEBT_KIND_WORDS[d.kind]}
                     caption={debtCaption(d, amountsHidden)}
                     amount={filsToMoneyString(d.remaining)}
                     direction="in"
@@ -471,16 +474,25 @@ export function FinanceScreen() {
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                   />
                 ))}
+                {/* البند 9 (دين سابق مفتوح): المدخل يظهر حين يكون
+                    القسم فارغاً — دين نشأ قبل استعمال مايكرو لم يُدفع. */}
+                {!forYouDebts.length ? (
+                  <ObjectRow
+                    label="دين قديم لك"
+                    caption="قبل استعمال مايكرو"
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: 'priorDebt:collect' })}
+                  />
+                ) : null}
               </Surface>
             </Section>
           ) : null}
-          {againstYouDebts.length ? (
+          {againstYouDebts.length || !searchQuery ? (
             <Section label="لمين عليك" id="finance-against-you" data-section-kind="data">
               <Surface density="list">
                 {againstYouDebts.map((d) => (
                   <BalanceRow
                     key={d.id}
-                    label={d.party}
+                    label={d.party || DEBT_KIND_WORDS[d.kind]}
                     caption={debtCaption(d, amountsHidden)}
                     amount={filsToMoneyString(d.remaining)}
                     direction="out"
@@ -488,6 +500,13 @@ export function FinanceScreen() {
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                   />
                 ))}
+                {!againstYouDebts.length ? (
+                  <ObjectRow
+                    label="دين قديم عليك"
+                    caption="قبل استعمال مايكرو"
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: 'priorDebt:pay' })}
+                  />
+                ) : null}
               </Surface>
             </Section>
           ) : null}
