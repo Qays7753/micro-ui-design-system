@@ -305,7 +305,7 @@ function BookingMenuSheet({
   onDismiss: () => void;
 }) {
   return (
-    <Sheet label="خيارات الحجز" onDismiss={onDismiss}>
+    <Sheet label="خيارات الحجز" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <div className="sim-rows">
           {items.map((item) => (
