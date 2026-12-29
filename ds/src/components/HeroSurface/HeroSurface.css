@@ -543,6 +543,24 @@
   color: var(--mds-color-on-anchor-secondary);
 }
 
+/* Disabled (23.24(15), DIAGNOSIS-PHONE 204 — 30/12/2026): dimmed to the
+   one disabled colour of the system, no disc and no press — the contract
+   every surface-agnostic button carries; the dark card had none of it. */
+.mds-hero-action:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+.mds-hero-action:disabled:active,
+.mds-hero-action:disabled[data-pressed] {
+  background-color: transparent;
+}
+
+.mds-hero-action:disabled .mds-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* §2.1 «حين يضيق المكان»: على 320 مع وجود فرقٍ (نسبة) ينزل الاسم
    درجة واحدة إلى title-card (18) — استعلام الحاوية على صندوق
    محتوى البطاقة (288 على 360 و248 على 320 — الحاوية تقيس المحتوى
