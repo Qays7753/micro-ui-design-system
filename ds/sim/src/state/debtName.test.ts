@@ -8,7 +8,7 @@
  * يتغير بلا فرق فلس).
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { DEBTS, MOVEMENTS, namelessReopenedBy } from '../data';
+import { DEBTS, MOVEMENTS, ORDERS, namelessReopenedBy } from '../data';
 import { SIM_TODAY } from '../data/types';
 import { initialState } from './initial';
 import { reducer } from './reducer';
@@ -38,15 +38,15 @@ describe('البند 4 — الدَّين لازم له اسم: سؤال الا�
   it('namelessReopenedBy: الإلغاء والتعديل إلى أقل يعيدان فتح الخط البلا اسم، والزيادة لا', () => {
     const base = namelessLine(S());
     /* البذرة كما هي تحسب: د1 مدفوعها 150.000 من ح13. */
-    expect(namelessReopenedBy(base.debts, base.movements, 'ح13')).toHaveLength(1);
-    expect(namelessReopenedBy(base.debts, base.movements, 'ح13')[0]!.id).toBe('د1');
+    expect(namelessReopenedBy(base.orders, base.debts, base.movements, 'ح13')).toHaveLength(1);
+    expect(namelessReopenedBy(base.orders, base.debts, base.movements, 'ح13')[0]!.id).toBe('د1');
     /* التعديل إلى أقل (100 < 150) يعيد 50 ديناً؛ إلى أكثر لا يسأل. */
-    expect(namelessReopenedBy(base.debts, base.movements, 'ح13', 100_000)).toHaveLength(1);
-    expect(namelessReopenedBy(base.debts, base.movements, 'ح13', 200_000)).toHaveLength(0);
+    expect(namelessReopenedBy(base.orders, base.debts, base.movements, 'ح13', 100_000)).toHaveLength(1);
+    expect(namelessReopenedBy(base.orders, base.debts, base.movements, 'ح13', 200_000)).toHaveLength(0);
     /* الخط المسمّى (البذرة كما هي) لا يسأل شيئاً. */
-    expect(namelessReopenedBy(S().debts, S().movements, 'ح13')).toHaveLength(0);
+    expect(namelessReopenedBy(S().orders, S().debts, S().movements, 'ح13')).toHaveLength(0);
     /* حركة لا تسدّد خطاً (مصروف) لا تسأل. */
-    expect(namelessReopenedBy(S().debts, S().movements, 'ح12')).toHaveLength(0);
+    expect(namelessReopenedBy(S().orders, S().debts, S().movements, 'ح12')).toHaveLength(0);
   });
 
   it('إلغاء قبض على بيع بلا اسم بلا اسم الفعل: لا يتغير شيء (المنع في الreducer)', () => {
@@ -117,7 +117,7 @@ describe('البند 4 — الدَّين لازم له اسم: سؤال الا�
     const withReturn: SimState = { ...base, movements: [...base.movements, retMove] };
     /* المرتجع يسدّد 50 من د1 حساباً من العمليات (computedDebts)، وإلغاؤه
      * يعيدها ديناً على خط بلا اسم — فالسؤال قائم. */
-    expect(namelessReopenedBy(withReturn.debts, withReturn.movements, 'ح98')).toHaveLength(1);
+    expect(namelessReopenedBy(withReturn.orders, withReturn.debts, withReturn.movements, 'ح98')).toHaveLength(1);
     /* بلا اسم: الحركة لم تُلغَ والخط بقي بلا اسم (الرفض لا يمس شيئاً
      *  من الحركات — الحساب وحده يُحدَّث لما قامت به حركاته القائمة). */
     const refused = run(withReturn, { type: 'movement/cancel', id: 'ح98' });
@@ -166,7 +166,7 @@ describe('البند 4 — الديون القديمة بلا اسم: تُحصَ
   it('البذرة بلا خطوط بلا اسم: الدالة النقية لا تفتح شيئاً عليها', () => {
     /* كل خطوط البذرة مسمّاة — لا سؤال اسم على أي حركة منها. */
     for (const m of MOVEMENTS.filter((x) => x.saved)) {
-      expect(namelessReopenedBy(DEBTS, MOVEMENTS, m.id)).toHaveLength(0);
+      expect(namelessReopenedBy(ORDERS, DEBTS, MOVEMENTS, m.id)).toHaveLength(0);
     }
     expect(SIM_TODAY).toBeTruthy();
   });
