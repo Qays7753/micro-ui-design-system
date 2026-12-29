@@ -2185,3 +2185,9 @@
 - **صاحب الملف:** الوكيل الثاني (ds/src/components/PhotoCrop/PhotoCrop.css — دفعة micro-r5، البند 2010 نفسه).
 - **المطلوب عند الثاني:** ضغطة معتمدة للأزرار الثلاثة وحالة معتمدة لزر الإغلاق (23.2) — ولا تصلحها الجولة الحالية (ألوان ds/src/components للخامس وحده، وهذه حالات لا ألوان، والملف للثاني).
 - **الحالة:** مفتوحة عند الثاني.
+
+### 249. ثلاثة نصوص عربية خام في ds-copy/hardcoded على main بعد إغلاق الثالث ديناه (ChartBalance وPeriodSwitcher) ومدد/أحجام غير معرّفة في قسمي المساعدة وقصّ الصورة من sim.css (رصده الثالث في جولة أساس المال البند 7، 29/12/2026)
+- **الرصد (الثالث):** عند إغلاق DIAGNOSIS 240 (دينا ds-copy عندي) شُغّلت بوابة `ds-copy` على الشجرة النقية بعد الإصلاح: `ds-copy/hardcoded` ما زالت حمراء بثلاثة نصوص غير الدينين المغلقين — `ds/src/components/ChartBalance/ChartBalance.tsx:116` نص «${title}، ${onReturn.srLabel}» خام، و`ds/src/components/PeriodSwitcher/PeriodSwitcher.tsx:218` و`:219` «التالي» و«التالية» خامتان. القاموس نفسه أخضر (1851 مدخلاً). ومعها في `ds/sim/src/sim.css` (خارج ملفات الثالث): `--mds-motion-duration-quick` في `.sim-help-faq__chev` (3536) و`--mds-size-control-sm-touch` بقيم بديلة ثلاث (56 و48) في `.sim-help-faq__q` (3518) و`.sim-photocrop__pick-cancel` (3719) — أسماء غير معرّفة في الرموز.
+- **صاحب الملفات:** ChartBalance للوكيل الأول (قرار 89)، وPeriodSwitcher للوكيل الأول (تقويم الطلبات)، وقسما المساعدة وقصّ الصورة في sim.css للوكيل الثاني (شاشات المساعدة والصور).
+- **المطلوب:** النصوص الثلاثة إلى `ds/src/i18n/ar.ts` بالدرجات الصادقة، والمدد/الأحجام إلى أسمائها المعرفة (motion-duration-xs/sm وsegmented/touch-min) — بلا تغيير مرئي غير موثق.
+- **الحالة:** مفتوحة عند أصحابها (بوابة ds-copy حمراء بها على main؛ وأغلق الثالث دينيّه: MovementRow.tsx:152 صار `movement.captionSep` من القاموس وrouteTitle صارت درجتها caption بسقفها).

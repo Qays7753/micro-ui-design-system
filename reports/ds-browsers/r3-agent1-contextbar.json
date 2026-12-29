@@ -1,0 +1,53 @@
+{
+  "gate": "ds-browsers",
+  "target": "/home/z/projects/draft-c8b039a4-0ef7-41c8-9ece-d15e42c32361/micro-base-1",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-browsers/browserslist",
+      "ok": true,
+      "detail": "browserslist matches the plan floor: ['iOS >= 16.4', 'Chrome >= 116', 'ChromeAndroid >= 116', 'Samsung >= 23']"
+    },
+    {
+      "id": "ds-browsers/vite-targets",
+      "ok": true,
+      "detail": "esbuild/css targets derive from the package browserslist query"
+    },
+    {
+      "id": "ds-browsers/allowlisted",
+      "ok": true,
+      "detail": "ds/src/components/SlideName/SlideName.css:24 'mask-image' — DIAGNOSIS-PHONE.md البند 236 (ds-browsers: ست mask-image) وأمر المنسق 29/12؛ SlideName.css الأسطر 24-35 ثلاثة أزواج (-webkit-mask-image ثم mask-image) وحزام css-masks الموثق في ds/stylelint.config.mjs"
+    },
+    {
+      "id": "ds-browsers/allowlisted",
+      "ok": true,
+      "detail": "ds/src/components/SlideName/SlideName.css:25 'mask-image' — DIAGNOSIS-PHONE.md البند 236 (ds-browsers: ست mask-image) وأمر المنسق 29/12؛ SlideName.css الأسطر 24-35 ثلاثة أزواج (-webkit-mask-image ثم mask-image) وحزام css-masks الموثق في ds/stylelint.config.mjs"
+    },
+    {
+      "id": "ds-browsers/allowlisted",
+      "ok": true,
+      "detail": "ds/src/components/SlideName/SlideName.css:29 'mask-image' — DIAGNOSIS-PHONE.md البند 236 (ds-browsers: ست mask-image) وأمر المنسق 29/12؛ SlideName.css الأسطر 24-35 ثلاثة أزواج (-webkit-mask-image ثم mask-image) وحزام css-masks الموثق في ds/stylelint.config.mjs"
+    },
+    {
+      "id": "ds-browsers/allowlisted",
+      "ok": true,
+      "detail": "ds/src/components/SlideName/SlideName.css:30 'mask-image' — DIAGNOSIS-PHONE.md البند 236 (ds-browsers: ست mask-image) وأمر المنسق 29/12؛ SlideName.css الأسطر 24-35 ثلاثة أزواج (-webkit-mask-image ثم mask-image) وحزام css-masks الموثق في ds/stylelint.config.mjs"
+    },
+    {
+      "id": "ds-browsers/allowlisted",
+      "ok": true,
+      "detail": "ds/src/components/SlideName/SlideName.css:34 'mask-image' — DIAGNOSIS-PHONE.md البند 236 (ds-browsers: ست mask-image) وأمر المنسق 29/12؛ SlideName.css الأسطر 24-35 ثلاثة أزواج (-webkit-mask-image ثم mask-image) وحزام css-masks الموثق في ds/stylelint.config.mjs"
+    },
+    {
+      "id": "ds-browsers/allowlisted",
+      "ok": true,
+      "detail": "ds/src/components/SlideName/SlideName.css:35 'mask-image' — DIAGNOSIS-PHONE.md البند 236 (ds-browsers: ست mask-image) وأمر المنسق 29/12؛ SlideName.css الأسطر 24-35 ثلاثة أزواج (-webkit-mask-image ثم mask-image) وحزام css-masks الموثق في ds/stylelint.config.mjs"
+    },
+    {
+      "id": "ds-browsers/css-syntax",
+      "ok": true,
+      "detail": "159 css files scanned; ['@scope', 'light-dark(', 'mask-image'] absent (per-decision support: ds lint stylelint), 6 allowlisted (reason + refs in config.json)"
+    }
+  ],
+  "failed": 0
+}

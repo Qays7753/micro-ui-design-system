@@ -198,7 +198,10 @@ describe('P-64 مصروف أو شراء', () => {
     expect(r.effect.fundDeltas).toEqual({});
     expect(r.effect.expenseDelta).toBe(120_000);
     expect(r.effect.payableDelta).toBe(120_000);
-    expect(r.movements).toHaveLength(0); // Q9: قيد دفاتر بلا نقود تتحرك
+    /* أمر المالك 29/12/2026 (البند 3): الإجمالي يدخل المصاريف مهما
+     * الدفع — قيد الفاتورة حركة مصروف بلا صندوق (لا نقد يتحرك Q9). */
+    expect(r.movements).toHaveLength(1);
+    expect(r.movements[0]).toMatchObject({ op: 'expense', type: 'out', amount: 120_000, fund: undefined });
     expect(r.newDebt).toMatchObject({ kind: 'supplier', remaining: 120_000 });
   });
 
@@ -210,7 +213,11 @@ describe('P-64 مصروف أو شراء', () => {
     expect(r.ok).toBe(true);
     expect(r.effect.fundDeltas).toEqual({});
     expect(r.effect.payableDelta).toBe(60_000);
-    expect(r.movements).toHaveLength(2); // إيداع 40 + سداد 40
+    /* فاتورة بلا صندوق (الإجمالي في المصاريف) + إيداع 40 + سداد 40. */
+    expect(r.movements).toHaveLength(3);
+    expect(r.movements[0]).toMatchObject({ op: 'expense', fund: undefined, amount: 100_000 });
+    expect(r.movements[1]).toMatchObject({ op: 'deposit', fund: 'cash', amount: 40_000 });
+    expect(r.movements[2]).toMatchObject({ op: 'pay', fund: 'cash', amount: 40_000 });
   });
 
   it('E-AMOUNT — المدفوع الجزئي ليس بين صفر والإجمالي (m = t)', () => {

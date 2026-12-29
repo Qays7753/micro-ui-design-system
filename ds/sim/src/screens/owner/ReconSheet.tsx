@@ -97,6 +97,14 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   // P-50 المحلية: اختيار كل صندوق (مطابق/غير مطابق) وقيمة الموجود.
   const [choice, setChoice] = useState<Record<string, 'match' | 'mismatch' | undefined>>({});
   const [counted, setCounted] = useState<Record<string, string>>({});
+  /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): P-50 يكتب
+   *  الموجود في الصناديق — شاشة كتابة كاملة و✕ فوق كتابة غير محفوظة
+   *  يسأل أولاً. */
+  const [exitAsk, setExitAsk] = useState(false);
+  const wroteAny =
+    Object.values(counted).some((v) => v.trim() !== '') ||
+    Object.values(choice).some((v) => v !== undefined);
+  const askLeave = () => (wroteAny ? setExitAsk(true) : leave());
 
   // الجزء 1 («راجع فلوسك»): نطاق المشروع الحالي وحده — «نفس النطاق
   // للديون والحركات والصناديق»: الريف مشروع تبديل بنقده وحده وبلا
@@ -177,7 +185,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   // ── P-51 — اقتراح التحويل (فرقان متعاكسان). ────────────────────────
   if (session && session.step === 51 && proposal) {
     return (
-      <Sheet label="راجع فلوسك" variant="form" onDismiss={leave}>
+      <Sheet label="راجع فلوسك" variant="choice" onDismiss={leave}>
         <div className="sim-sheet__body">
           <p>
             هل حوّلت {moneyNode(proposal.amount)} من {FUNDS.find((f) => f.id === proposal.from)!.name} إلى{' '}
@@ -226,7 +234,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     const questions = questionsFor(current.diff, hasOpenPayables);
     const absDiff = Math.abs(current.diff);
     return (
-      <Sheet label="راجع فلوسك" variant="form" onDismiss={leave}>
+      <Sheet label="راجع فلوسك" variant="choice" onDismiss={leave}>
         <div className="sim-sheet__body sim-recon-questions">
           {/* رأس الفرق اللاصق (§4.9-2): يتبدل المبلغ بعد كل سؤال (ح17). */}
           <Surface className="sim-recon-diff-head">
@@ -296,7 +304,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     return choice[fund] === 'match';
   });
   return (
-    <Sheet label="راجع فلوسك" variant="form" onDismiss={leave}>
+    <Sheet label="راجع فلوسك" size="full" onDismiss={askLeave}>
       <div className="sim-sheet__body">
         {/* لاحقًا (d.recon_later): خروج بلا حفظ — أعلى الصفحة دائمًا. */}
         <Button variant="text" onPress={leave}>
@@ -353,6 +361,17 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
         })}
         <ActionBar label="التالي" disabled={!allAnswered} onPress={startSession} />
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={leave}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }

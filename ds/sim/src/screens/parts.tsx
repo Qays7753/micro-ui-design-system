@@ -100,12 +100,13 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
       ...needs.map((n) => ({
         key: `need:${n.ref}`,
         // MICRO-R7 (05): الجملة بلا مبلغه عنوان النتيجة، والسبب يدخل
-        // نص البحث فيجدها البحث بكلمته أيضاً.
+        // نص البحث فيجدها البحث بكلمته أيضاً. والفتح صفّه في بطاقة
+        // «يحتاجك» بعينه: ورقة الكائن نفسه (أمر الجولة 3 البند 1).
         text: `${needsTitle(n)} ${n.reason}`,
         label: needsTitle(n),
         caption: 'يحتاجك',
         group: 'يحتاجك',
-        open: { type: 'ui/openSheet', id: 'needsYouAll' } as SimAction,
+        open: { type: 'ui/openSheet', id: `object:${n.ref}` } as SimAction,
       })),
       ...soon.map((o) => ({
         key: `order:${o.id}`,
@@ -115,9 +116,10 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
         group: 'طلبات اليوم والغد',
         label: o.content,
         // جولة عيوب البحث 27/12 (النموذج B18): السطر الثاني الاسم
-        // والموعد — «سلمى الحوراني · اليوم 4:00 م».
+        // والموعد — «سلمى الحوراني · اليوم 4:00 م». والفتح صفحة الطلب
+        // نفسه (فعل صفه في شاشة الطلبات — أمر الجولة 3 البند 1).
         caption: [o.customer, o.dueDate === '2026-11-27' ? 'اليوم' : 'غداً'].filter(Boolean).join(' · ') || undefined,
-        open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
+        open: { type: 'ui/openSheet', id: `object:${o.id}` } as SimAction,
       })),
     ];
     return todayItems;

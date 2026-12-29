@@ -320,6 +320,31 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
     }
     case 'market/vendorVerify':
       return withMarket(state, { vendor: { ...state.market.vendor, verification: 'inReview' } });
+    case 'market/vendorVerifyState': {
+      /* أمر الجولة 3 (البند 7 — S-04): لوحة المحاكاة تُلمس بها حالات
+       * التوثيق الأربع (غير موثّق، قيد المراجعة، موثّق، مرفوض بسبب) —
+       * لا مسار إليها في بيانات المحاكاة الباذرة (المورد يبدأ موثّقاً
+       * ولا قرار إدارة يصل). قرار الإدارة يصل إشعاره كما في التطبيق
+       * الحقيقي (supplier_verified / supplier_verification_rejected)،
+       * وما ليس قراراً (بداية بلا توثيق، أو ورقة تراجَع) بلا إشعار. */
+      const push =
+        action.state === 'verified'
+          ? { key: 'supplier_verified' as const, role: 'supplier' as const, object: 'aseel', time: '11:05 ص', read: false }
+          : action.state === 'rejected'
+            ? { key: 'supplier_verification_rejected' as const, role: 'supplier' as const, object: 'aseel', time: '11:05 ص', read: false }
+            : null;
+      return {
+        ...withMarket(state, {
+          vendor: {
+            ...state.market.vendor,
+            verification: action.state,
+            verifyReason:
+              action.state === 'rejected' ? (action.reason ?? state.market.vendor.verifyReason ?? 'الصورة غير واضحة') : undefined,
+          },
+        }),
+        ...(push ? { notifications: [...state.notifications, push] } : {}),
+      };
+    }
     case 'market/quickUpdate': {
       const listings = state.market.listings.map((l) => {
         if (l.id !== action.id) return l;

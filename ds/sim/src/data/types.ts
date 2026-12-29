@@ -68,6 +68,8 @@ export type ExpenseCategory =
   | 'utilities' // كهرباء ومياه
   | 'gas' // غاز
   | 'rent' // إيجار
+  | 'salaries' // رواتب وأجور (أمر المالك 29/12/2026 البند 8)
+  | 'subscriptions' // اشتراكات (البند 8)
   | 'transport' // تنقّل
   | 'ads' // إعلانات
   | 'tools' // أدوات
@@ -103,6 +105,12 @@ export interface Movement {
   op: MovementOp;
   /** For op 'expense': the §10.2 category. */
   category?: ExpenseCategory;
+  /** أمر المالك 29/12/2026 (الدَّين يُحسب ولا يُحفظ): ما يسدّده هذا القيد
+   *  من كل دين (فلس) — خريطة معرّف الدين → المسدَّد منه. حركة قبض موزَّعة
+   *  على خطَّين تحمل خريطتهما معاً؛ والمرتجع يحمل الجزء الذي خفّض المتبقي
+   *  (x قد يكون أصغر من مبلغ الحركة r). بلا خريطة: الحركة تسدّد خطها
+   *  المرتبط (linkedDebtId أو متبقٍّ على طلبها) بكامل مبلغها. */
+  debtCredits?: Readonly<Record<string, number>>;
   /** ISO date. */
   date: string;
   /** 24h clock time, e.g. '11:20'. */
@@ -179,6 +187,10 @@ export interface Debt {
   dueDate: string | null;
   overdue: boolean;
   settled: boolean;
+  /** أمر المالك 29/12/2026 (الدَّين يُحسب): الخط أُبطِل — تسليم طلب رُجع
+   *  مجدولاً فخط «متبقٍ على طلب» لا معنى له؛ مغلق بلا دفع كامل (paid
+   *  يبقى مجموع قبضه الحقيقي، والمجموعُ يعرضه صفراً ومغلقاً). */
+  voided?: true;
   linkedOrderId?: string;
 }
 

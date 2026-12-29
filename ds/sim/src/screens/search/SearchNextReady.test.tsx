@@ -346,13 +346,12 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(groupTitles).toContain('حركات');
   });
 
-  /* عيب المنسق 28/12 (§6 «نتيجة ← شاشتها ← رجوع»): الضغط على نتيجة في
-   * «المالية» و«الطلبات» و«التوصيل» كان يغلق البحث ولا يفتح شيئاً —
-   * عناصر السجل تفتح ui/navigate بلا kind فيصير تبويباً يمسح الجلسة
-   * ويصدر الجسر رجعة تاريخ تلتهم ما فتح، والنقرة المصنّعة تصل إلى ما
-   * خلف البحث. الإصلاح: الفتح أمامي دائماً — مدخل الشاشة فوق مدخل
-   * البحث فرجوع الهاتف يهبط على البحث بكلمته. */
-  test('المالية: ضغط نتيجة انتقال أمامي — البحث يغلق، ورجوع الهاتف (popstate) يعيده بكلمته ونتائجه', async () => {
+  /* أمر الجولة 3 (البند 1 — نتيجة البحث تفتح الشيء نفسه): نتيجة الحركة
+   * تفتح ورقة الحركة فوق البحث المفتوح (لا انتقالاً إلى الشاشة العامة)
+   * — والبحث يبقى مفتوحاً بكلمته تحتها، وإغلاق الورقة يعيده بكلمته
+   * ونتائجه. (كانت النتيجة قبل الأمر تفتح «المالية» أمامياً ويغلق
+   * البحث — سلوك الشاشة العامة الذي ألغاه الأمر.) */
+  test('المالية: ضغط نتيجة حركة يفتح ورقتها فوق البحث — والبحث باقٍ بكلمته ونتائجه', async () => {
     await ownerTab('المالية');
     await press(searchBox());
     const input = document.activeElement as HTMLInputElement;
@@ -369,15 +368,21 @@ describe('SearchNext والمفتاح مفتوح', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 150));
     });
-    // البحث أغلق — والمضيف باقٍ على شاشته (النتيجة فتحت شاشتها أمامياً)
-    expect(searchBox().getAttribute('aria-expanded')).toBe('false');
-    // رجوع الهاتف: popstate يرجع من شاشة النتيجة فيهبط على مدخل البحث
-    window.dispatchEvent(new window.PopStateEvent('popstate'));
-    await waitFor(
-      () => expect(searchBox().getAttribute('aria-expanded')).toBe('true'),
-      { timeout: 3000 },
-    );
-    // الجلسة: الكلمة في المسودة والنتائج بها — بلا تركيز فلا لوحة مفاتيح
+    // ورقة الحركة المضغوطة نفسها فوق البحث — والبحث باقٍ مفتوحاً بكلمته
+    const sheet = document.querySelector('.mds-sheet');
+    expect(sheet).toBeTruthy();
+    expect(sheet!.textContent).toContain('خالد');
+    expect(searchBox().getAttribute('aria-expanded')).toBe('true');
+    // إغلاق الورقة (✕) يعيد البحث كما كان: الكلمة ونتائجها.
+    const close = sheet!.querySelector('[aria-label="أغلق"]') as HTMLElement;
+    expect(close).toBeTruthy();
+    fireEvent.pointerDown(close, { pointerId: 1 });
+    fireEvent.pointerUp(close, { pointerId: 1 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(document.querySelector('.mds-sheet')).toBeNull();
+    expect(searchBox().getAttribute('aria-expanded')).toBe('true');
     const box = screen.getByRole('searchbox') as HTMLInputElement;
     expect(box.value).toContain('خالد');
     await act(async () => {
@@ -386,32 +391,59 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(document.querySelector('.mds-page-search-results')?.textContent ?? '').toContain('حركات');
   });
 
-  test('الطلبات والتوصيل كذلك: النتيجة أمامية ورجوع الهاتف يعيد البحث بكلمته', async () => {
-    for (const tab of ['الطلبات', 'التوصيل'] as const) {
-      cleanup();
-      window.localStorage.clear();
-      await ownerTab(tab);
-      await press(searchBox());
-      const input = document.activeElement as HTMLInputElement;
-      fireEvent.change(input, { target: { value: tab === 'الطلبات' ? 'عصارية' : 'عمر الزعبي' } });
-      await act(async () => {
-        await new Promise((r) => setTimeout(r, 400));
-      });
-      const row = document.querySelector('.mds-page-search-results .mds-object-row') as HTMLElement;
-      expect(row).toBeTruthy();
-      fireEvent.pointerDown(row, { pointerId: 1 });
-      fireEvent.pointerUp(row, { pointerId: 1 });
-      await act(async () => {
-        await new Promise((r) => setTimeout(r, 150));
-      });
-      expect(searchBox().getAttribute('aria-expanded')).toBe('false');
-      window.dispatchEvent(new window.PopStateEvent('popstate'));
-      await waitFor(
-        () => expect(searchBox().getAttribute('aria-expanded')).toBe('true'),
-        { timeout: 3000 },
-      );
-      const box = screen.getByRole('searchbox') as HTMLInputElement;
-      expect(box.value).toContain(tab === 'الطلبات' ? 'عصارية' : 'عمر الزعبي');
-    }
+  /* أمر الجولة 3 (البند 1): الطلب ورقته فوق البحث (كالحركة)، والحجز
+   * صفحته أماماً — فالبحث يغلق، ورجوع الهاتف (popstate) يهبط على مدخل
+   * البحث فيعيده بكلمته (§6 «نتيجة ← شاشتها ← رجوع»). */
+  test('الطلبات: نتيجة الطلب ورقته فوق البحث — والتوصيل: الحجز صفحته ورجوع الهاتف يعيد البحث بكلمته', async () => {
+    // الطلبات: الطلب 1172 (توزيعة عصارية) ورقته — والبحث باقٍ بكلمته.
+    cleanup();
+    window.localStorage.clear();
+    await ownerTab('الطلبات');
+    await press(searchBox());
+    const input = document.activeElement as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'عصارية' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    const row = document.querySelector('.mds-page-search-results .mds-object-row') as HTMLElement;
+    expect(row).toBeTruthy();
+    fireEvent.pointerDown(row, { pointerId: 1 });
+    fireEvent.pointerUp(row, { pointerId: 1 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 150));
+    });
+    const sheet = document.querySelector('.mds-sheet');
+    expect(sheet).toBeTruthy();
+    expect(sheet!.textContent).toContain('طلب 1172');
+    expect(searchBox().getAttribute('aria-expanded')).toBe('true');
+
+    // التوصيل: الحجز صفحته أماماً — البحث يغلق، ورجوع الهاتف يعيده بكلمته.
+    cleanup();
+    window.localStorage.clear();
+    await ownerTab('التوصيل');
+    await press(searchBox());
+    const input2 = document.activeElement as HTMLInputElement;
+    fireEvent.change(input2, { target: { value: 'عمر الزعبي' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    const row2 = document.querySelector('.mds-page-search-results .mds-object-row') as HTMLElement;
+    expect(row2).toBeTruthy();
+    fireEvent.pointerDown(row2, { pointerId: 1 });
+    fireEvent.pointerUp(row2, { pointerId: 1 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 150));
+    });
+    // الحجز صفحته نفسها أماماً (لا مربع بحث: شاشة الحجز حلّت محل التوصيل)
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="bookingDetail"]')).toBeTruthy();
+    });
+    window.dispatchEvent(new window.PopStateEvent('popstate'));
+    await waitFor(
+      () => expect(searchBox().getAttribute('aria-expanded')).toBe('true'),
+      { timeout: 3000 },
+    );
+    const box = screen.getByRole('searchbox') as HTMLInputElement;
+    expect(box.value).toContain('عمر الزعبي');
   });
 });

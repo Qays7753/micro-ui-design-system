@@ -6,8 +6,8 @@
  * التطبيق ويُتجاهل هنا.
  */
 import { describe, expect, test } from 'vitest';
+import { EXPENSE_CATEGORIES } from '../texts';
 import {
-  SCHEDULE_CATEGORIES,
   groupOccurrences,
   isNearing,
   lapsedWindow,
@@ -168,8 +168,15 @@ describe('L10 — 3.1-3: تجميع «فات موعدها» و«هذا الأس�
 
 describe('L11 — 2.3: الأصناف والافتراضي والتكرار', () => {
   test('الافتراضي «أخرى» ومن R-10، والتكرار none أو monthly', () => {
-    expect(SCHEDULE_CATEGORIES).toContain('إيجار');
-    expect(SCHEDULE_CATEGORIES[SCHEDULE_CATEGORIES.length - 1]).toBe('أخرى');
+    /* أمر المالك 29/12/2026 (البند 8): SCHEDULE_CATEGORIES حُذفت —
+     *  الأصناف من EXPENSE_CATEGORIES نفسها (قائمة واحدة للنماذج
+     *  ومواعيد الدفع والتقارير والفلاتر)، و«أخرى» آخرها. */
+    expect(EXPENSE_CATEGORIES.map((c) => c.label)).toContain('إيجار');
+    expect(EXPENSE_CATEGORIES[EXPENSE_CATEGORIES.length - 1]!.label).toBe('أخرى');
+    expect(EXPENSE_CATEGORIES.map((c) => c.label)).toEqual([
+      'مواد وتغليف', 'كهرباء ومياه', 'غاز', 'إيجار', 'رواتب وأجور', 'اشتراكات',
+      'تنقّل', 'إعلانات', 'أدوات', 'معدات', 'أخرى',
+    ]);
     const once: PaymentSchedule = { ...rent, repeat: 'none' };
     const list = occurrencesOf(once, [], TODAY);
     expect(list).toHaveLength(1);
