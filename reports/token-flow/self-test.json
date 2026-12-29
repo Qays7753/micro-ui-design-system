@@ -1,0 +1,33 @@
+{
+  "gate": "ds-token-flow",
+  "target": "/tmp/micro5-round2/micro-base-5",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "ds-token-flow/defined-names",
+      "ok": true,
+      "detail": "728 اسم مستعمل كلها معرفة — 18 منها زمن تشغيل موثق بالاسم والسبب في config.json (token_flow_runtime)"
+    },
+    {
+      "id": "ds-token-flow/old-color",
+      "ok": false,
+      "detail": "221 عنصر بقي على القيمة القديمة بلا استثناء (لون يدوي؟): <BUTTON> #E8ECEF #text-override > div:nth-of-type(1) > div > button; <BUTTON> #E8ECEF #text-override > div:nth-of-type(2) > button; <BUTTON> #E8ECEF #button > div:nth-of-type(1) > button; <BUTTON> #E8ECEF #button > div:nth-of-type(2) > button; <BUTTON> #E8ECEF #button > div:nth-of-type(3) > button; <BUTTON> #E8ECEF #button > div:nth-of-type(4) > button"
+    },
+    {
+      "id": "ds-token-flow/reach",
+      "ok": true,
+      "detail": "وصول المرقاب: {\"canvas\": 155, \"surface\": 1635, \"primary-bg\": 13, \"hero-bg\": 15, \"chosen-bg\": 45}"
+    },
+    {
+      "id": "ds-token-flow/restoration",
+      "ok": true,
+      "detail": "استعيد tokens.json والخمسة المولَّدة وstandalone (وزر self-test إن لزم) بايت-بالبايت — البوابة لا تترك شجرة متسخة"
+    },
+    {
+      "id": "ds-token-flow/self-test",
+      "ok": true,
+      "detail": "اللون اليدوي المزروع (#E8ECEF على .mds-button) عُثر عليه — البوابة تخفق عند اللون اليدوي كما يجب (ثم استُعيد كل شيء بالبايت)"
+    }
+  ],
+  "failed": 1
+}

@@ -1,0 +1,28 @@
+{
+  "gate": "ds-token-flow",
+  "target": "/tmp/micro5-round2/micro-base-5",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-token-flow/defined-names",
+      "ok": true,
+      "detail": "728 اسم مستعمل كلها معرفة — 18 منها زمن تشغيل موثق بالاسم والسبب في config.json (token_flow_runtime)"
+    },
+    {
+      "id": "ds-token-flow/old-color",
+      "ok": true,
+      "detail": "صفر عنصر بقي على القيمة القديمة (22810 عنصراً فُحص) — كل لون قديم كان رمزاً فتبع تحويره، والاستثناءات الموثقة (حقول أصلية، داخل svg، أقنعة) وحدها بلا مطابقة"
+    },
+    {
+      "id": "ds-token-flow/reach",
+      "ok": true,
+      "detail": "وصول المرقاب: {\"canvas\": 155, \"surface\": 1635, \"primary-bg\": 56, \"hero-bg\": 15, \"chosen-bg\": 45}"
+    },
+    {
+      "id": "ds-token-flow/restoration",
+      "ok": true,
+      "detail": "استعيد tokens.json والخمسة المولَّدة وstandalone (وزر self-test إن لزم) بايت-بالبايت — البوابة لا تترك شجرة متسخة"
+    }
+  ],
+  "failed": 0
+}

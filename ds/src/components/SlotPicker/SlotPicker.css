@@ -73,9 +73,9 @@
 }
 
 .mds-slot-picker-slot[aria-checked='true'] {
-  background-color: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-role-chosen-bg);
+  border-color: var(--mds-role-chosen-bg);
+  color: var(--mds-role-chosen-ink);
 }
 
 .mds-slot-picker-slot:active {

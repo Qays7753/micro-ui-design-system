@@ -216,10 +216,13 @@ export function ContextBar({
    * same K1.4 measurement openSearch takes (the box's own insets BEFORE
    * any state change), the draft seeded from the session's word, and NO
    * focus: a remount re-opening its field, never a fresh gesture (no
-   * keyboard). onQueryChange fires at once (no debounce) so the results
-   * return with their word in the same frame. A token already seen — or
-   * a field that is already open (a sheet rode over the open search) —
-   * is a no-op. */
+   * keyboard). onQueryChange fires with the results' return (no debounce)
+   * so they come back with their word. A token already seen — or a field
+   * that is already open (a sheet rode over the open search) — is a
+   * no-op. The sets ride one rAF (the measurement keeps the collapsed
+   * DOM of this commit) — never a synchronous setState inside the
+   * effect (the lint's cascading-render rule, the same discipline of
+   * بند 237). */
   const resumeToken = search?.resume?.token ?? 0;
   const resumeSeenRef = useRef(0);
   useEffect(() => {
@@ -239,16 +242,16 @@ export function ContextBar({
       L = Math.max(0, boxRect.left - (barRect.left + padL));
       R = Math.max(0, barRect.right - padR - boxRect.right);
     }
-    lastInsetsRef.current = { L, R };
-    setDraft(r.query);
-    setExpanded(true);
-    setClip({ mode: 'from', L, R });
     requestAnimationFrame(() => {
+      lastInsetsRef.current = { L, R };
+      setDraft(r.query);
+      setExpanded(true);
+      setClip({ mode: 'from', L, R });
+      search?.onQueryChange?.(r.query);
       requestAnimationFrame(() => {
         setClip((c) => (c && c.mode === 'from' ? { ...c, mode: 'open' } : c));
       });
     });
-    search?.onQueryChange?.(r.query);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeToken]);
 

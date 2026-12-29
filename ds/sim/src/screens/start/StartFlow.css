@@ -118,7 +118,7 @@
    على المقاس نفسه. */
 .sim-start-title-welcome {
   margin: 14px 0 0;
-  font-family: var(--mds-type-display-font, 'Rubik');
+  font-family: var(--mds-font-display);
   font-weight: 600;
   font-size: var(--mds-type-welcome-title-size, 32px);
   line-height: var(--mds-type-welcome-title-line, 42px);
@@ -129,7 +129,7 @@
 /* باقي العناوين 28/36 وزن 600. */
 .sim-start-title {
   margin: 0;
-  font-family: var(--mds-type-display-font, 'Rubik');
+  font-family: var(--mds-font-display);
   font-weight: 600;
   font-size: var(--mds-type-title-screen-size, 28px);
   line-height: var(--mds-type-title-screen-line, 36px);
@@ -330,7 +330,7 @@
   flex: none;
   border-radius: var(--mds-radius-md);
   color: var(--mds-color-brand-anchor);
-  background: var(--mds-color-entity-bg, #EAEEF1);
+  background: var(--mds-color-entity-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -727,7 +727,7 @@
 }
 
 .sim-start-j11-backtitle {
-  font-family: var(--mds-type-display-font, 'Rubik');
+  font-family: var(--mds-font-display);
   font-weight: 600;
   font-size: 24px;
   line-height: 34px;
@@ -766,7 +766,7 @@
   inline-size: 40px;
   block-size: 4px;
   border-radius: var(--mds-radius-full);
-  background: var(--mds-color-handle, #C9D0D4);
+  background: var(--mds-color-handle);
   margin-block-end: var(--mds-space-16);
 }
 
@@ -786,8 +786,8 @@
   inline-size: 44px;
   block-size: 44px;
   border-radius: var(--mds-radius-md, 10px);
-  background: var(--mds-color-entity-bg, #EAEEF1);
-  color: var(--mds-color-entity-fg, #3A464C);
+  background: var(--mds-color-entity-bg);
+  color: var(--mds-color-entity-fg);
   font-weight: 600;
   font-size: 18px;
   line-height: 44px;
