@@ -249,17 +249,6 @@ export function orderPaid(o: Pick<Order, 'id' | 'prepaid'>, movements: readonly 
  *  المقدمة ولا ينشأ دين. الحركات المحسوبة: المرتبطة بالطلب أو
  *  المسدَّدة لخطه (تحصيل بالاسم وزّعته الحركة على خطوط الاسم). */
 
-/** حركات الطلب المسلَّم التي تدخل حسابه: المرتبطة به، أو المسدَّدة
- *  لخطه (debtCredits أو linkedDebtId — تحصيل بالاسم وصل خط المتبق). */
-function saleMovementsOf(o: Pick<Order, 'id'>, movements: readonly Movement[], debtId?: string): Movement[] {
-  return movements.filter((m) => {
-    if (!m.saved) return false;
-    if (m.linkedOrderId === o.id) return true;
-    if (!debtId) return false;
-    return m.linkedDebtId === debtId || (m.debtCredits !== undefined && m.debtCredits[debtId] !== undefined);
-  });
-}
-
 /** أرقام الطلب المسلَّم من العمليات (بالفلس) — الحساب الواحد الذي
  *  تُقرأ منه كل الأماكن (صفحة الطلب و«مين عليه لك» ومربع «لك»
  *  و«يحتاجك» والتقارير عبر الخط المتزامن وحالة الطلب). */
@@ -286,11 +275,21 @@ export function orderSaleFigures(
   let collected = o.prepaid ?? 0;
   let returned = 0;
   let writtenOff = 0;
-  for (const m of saleMovementsOf(o, movements, debtId)) {
-    if (m.type === 'in' && (m.op === 'prepayment' || m.op === 'collect')) collected += m.amount;
-    else if (m.type === 'out' && m.op === 'return' && !m.fund) returned += m.amount;
-    else if (m.type === 'out' && (m.op === 'return' || m.op === 'cancelSale') && m.fund) collected -= m.amount;
-    else if (m.type === 'out' && m.op === 'writeoff') writtenOff += m.amount;
+  for (const m of movements) {
+    if (!m.saved) continue;
+    /* ما تحسبه الحركة على الطلب: كامل مبلغها إن كانت مرتبطة به (أو
+     * مقفولة على خطه)، ونصيب خطه وحده إن كانت تحصيلاً موزَّعاً بالاسم
+     * على خطوط متعددة (debtCredits) — فلا يدخل على الطلب ما سُدِّد
+     * لخط غيره. */
+    let amount: number;
+    if (m.linkedOrderId === o.id || (debtId !== undefined && m.linkedDebtId === debtId)) amount = m.amount;
+    else if (debtId !== undefined && m.debtCredits !== undefined && m.debtCredits[debtId] !== undefined)
+      amount = m.debtCredits[debtId];
+    else continue;
+    if (m.type === 'in' && (m.op === 'prepayment' || m.op === 'collect')) collected += amount;
+    else if (m.type === 'out' && m.op === 'return' && !m.fund) returned += amount;
+    else if (m.type === 'out' && (m.op === 'return' || m.op === 'cancelSale') && m.fund) collected -= amount;
+    else if (m.type === 'out' && m.op === 'writeoff') writtenOff += amount;
   }
   const remaining = Math.max(0, o.price - returned - writtenOff - collected);
   return { price: o.price, collected, returned, writtenOff, remaining };

@@ -740,28 +740,25 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       if (v.amount !== undefined && v.amount !== m.amount && m.debtCredits) {
         values = { ...v, debtCredits: redistributeDebtCredits(m, v.amount, state.debts) };
       }
-      /* أمر المالك 29/12/2026 (البند 3): تعديل حركة تصحيح السعر هو سعر
-       *  جديد — خط «متبقٍ على طلب» يعاد فتحه بالفرق الجديد (كما
-       *  order/priceFix نفسه) وحالة الطلب تتبع. */
+      /* أمر المالك 29/12/2026 (البند 3) + الجولة الرابعة (عيب كشفه
+       *  الاختبار الدائم): تعديل حركة تصحيح السعر هو سعر جديد — يسري
+       *  على الطلب نفسه (كان السعر القديم يبقى على الطلب بينما الخط
+       *  وحده يتبع الجديد فتناقض الاثنان). خط «متبقٍ على طلب» وحالة
+       *  الطلب يُشتقان من العمليات في المزامنة (السعر − المرتجع −
+       *  المشطوب − المقبوض الفعّال). */
       if (v.amount !== undefined && v.amount !== m.amount && m.op === 'priceCorrection' && m.linkedOrderId) {
         const debt = state.debts.find(
           (d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && d.voided !== true,
         );
         if (debt) {
-          const total = Math.max(0, v.amount - debt.paid);
           return {
             ...state,
             movements: state.movements.map((x) =>
               x.id === action.id ? { ...x, ...values, edits: [...(x.edits ?? []), edit] } : x,
             ),
-            debts: state.debts.map((d) =>
-              d.id === debt.id
-                ? { ...d, total, remaining: Math.max(0, total - d.paid), settled: Math.max(0, total - d.paid) === 0 }
-                : d,
-            ),
             orders: state.orders.map((o) =>
               o.id === m.linkedOrderId && (o.status === 'deliveredUnpaid' || o.status === 'completed')
-                ? { ...o, status: debt.paid >= v.amount! ? 'completed' : 'deliveredUnpaid' }
+                ? { ...o, price: v.amount! }
                 : o,
             ),
           };
@@ -812,13 +809,13 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
         before: {},
       };
-      /* أمر المالك 29/12/2026 (البند 3): تصحيح السعر زوج حركات يُنشئهما
-       *  الفعل معاً (عكس الإيراد القديم ثم الإيراد الجديد) — إلغاء
-       *  الجديدة يلغي الزوج كله ويعيد خط «متبقٍ على طلب» لكليه القديم
-       *  وحالة طلبها، فلا يبقى نصف الزوج فيخون الدفاتر (قبل هذا كان
-       *  إلغاء الجديدة وحدها يبقي العكس قائماً فيصير إيراد الطلب صفراً
-       *  بدل سعره القديم). الزوجان متجاوران في السجل (reverse ثم
-       *  correct) وبنفس الطلب والوقت. */
+      /* أمر المالك 29/12/2026 (البند 3) + الجولة الرابعة (عيب كشفه
+       *  الاختبار الدائم): تصحيح السعر زوج حركات يُنشئهما الفعل معاً
+       *  (عكس الإيراد القديم ثم الإيراد الجديد) — إلغاء الجديدة يلغي
+       *  الزوج كله ويعيد طلبَه لسعره القديم (كان السعر الجديد يبقى على
+       *  الطلب بينما الخط وحده يعود للقديم فتناقض الاثنان)، وخط «متبقٍ
+       *  على طلب» وحالة الطلب يُشتقان من العمليات في المزامنة. الزوجان
+       *  متجاوران في السجل (reverse ثم correct) وبنفس الطلب والوقت. */
       if (m.op === 'priceCorrection') {
         const idx = state.movements.findIndex((x) => x.id === action.id);
         const pair = idx > 0 ? state.movements[idx - 1] : undefined;
@@ -841,25 +838,11 @@ function baseReducer(state: SimState, action: SimAction): SimState {
           ),
         };
         if (m.linkedOrderId) {
-          const debt = next.debts.find(
-            (d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && d.voided !== true,
-          );
-          if (debt) {
-            const total = Math.max(0, oldPrice - debt.paid);
-            next = {
-              ...next,
-              debts: next.debts.map((d) =>
-                d.id === debt.id
-                  ? { ...d, total, remaining: Math.max(0, total - d.paid), settled: Math.max(0, total - d.paid) === 0 }
-                  : d,
-              ),
-            };
-          }
           next = {
             ...next,
             orders: next.orders.map((o) =>
               o.id === m.linkedOrderId && (o.status === 'deliveredUnpaid' || o.status === 'completed')
-                ? { ...o, status: debt && debt.paid >= oldPrice ? 'completed' : 'deliveredUnpaid' }
+                ? { ...o, price: oldPrice }
                 : o,
             ),
           };
