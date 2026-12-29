@@ -3,10 +3,30 @@
  * حجم الرقم واحد في القطع الأربع، ويحدده أطولها. والوسط له حجمه. المكوّن لا يحسب:
  * المبالغ والنتيجة وكلمتها من المضيف. الإخفاء من Money نفسه.
  */
+import type { ReactNode } from 'react';
 import { Money } from '../Money/index';
+import { usePress } from '../../lib/use-press';
 import type { MoneyInput } from '../../lib/format-money';
 import type { MoneyQuadCell, MoneyQuadProps } from './MoneyQuad.types';
 import './MoneyQuad.css';
+
+/** وسط التركيب — زر بعقد usePress الموحد للمكتبة. */
+function CenterButton({
+  className,
+  onPress,
+  children,
+}: {
+  className: string;
+  onPress: () => void;
+  children: ReactNode;
+}) {
+  const { pressProps } = usePress({ onPress });
+  return (
+    <button type="button" className={className} {...pressProps}>
+      {children}
+    </button>
+  );
+}
 
 /** Q11 (component.css بالنموذج): سطرا الهيكل في كل قطعة — التسمية
  *  والرقم — بلا ألوان معنى قبل وصول الأرقام. */
@@ -49,8 +69,11 @@ function Cell({ label, icon, value, tone = 'plain', onPress }: MoneyQuadCell) {
     </>
   );
   const classes = `mds-money-quad-cell mds-money-quad-cell--${tone}`;
+  /* عقد الضغط الموحد (usePress): لمس بالإحداثيات ولوحة مفاتيح —
+   * النموذج رسم onClick خام والشكل نفسه. */
+  const { pressProps } = usePress({ onPress });
   return onPress ? (
-    <button type="button" className={classes} onClick={onPress}>
+    <button type="button" className={classes} {...pressProps}>
       {body}
     </button>
   ) : (
@@ -74,14 +97,13 @@ export function MoneyQuad({ items, center, below = false, loading = false, class
           /* الوسط ساكن فارغ — أرضية track من CSS التحميل، لا زر بلا فعل. */
           <div className="mds-money-quad-center" />
         ) : (
-          <button
-            type="button"
+          <CenterButton
             className={`mds-money-quad-center mds-money-quad-center--step-${stepOf([center.value])}${below ? ' mds-money-quad-center--below' : ''}`}
-            onClick={center.onPress}
+            onPress={center.onPress}
           >
             <span className="mds-money-quad-word">{center.label}</span>
             <Money size="inherit" fils="small" value={center.value} />
-          </button>
+          </CenterButton>
         )}
       </div>
     </div>
