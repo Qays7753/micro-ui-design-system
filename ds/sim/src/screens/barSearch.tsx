@@ -241,6 +241,9 @@ function financeItems(state: SimState): BarSearchItem[] {
   // المالية (§0): الحركات والصناديق ولك وعليك — كل الحركات المحفوظة
   // لا المسودات وحدها («خالد» يجد حركاته أيضاً)، والسطر الثاني اسم
   // ومبلغ وموعد (النموذج B13: «سلمى الحوراني · 35.250 د · اليوم»).
+  // أمر الجولة 3 (البند 1): كل نتيجة تفتح الشيء نفسه — الحركة ورقتها
+  // والصندوق ورقته والدين ورقته (فعل صفها في شاشتها بعينه)، لا الشاشة
+  // العامة.
   const view = projectViewOf(state);
   const movements = view.movements
     .filter((m) => m.saved)
@@ -250,7 +253,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       label: opWordOf(m),
       caption: [m.party, moneyDisplay(m.amount), dayWord(m.date)].filter(Boolean).join(' · '),
       group: 'حركات',
-      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+      open: { type: 'ui/openSheet', id: `object:${m.id}` } as SimAction,
     }));
   const drafts = view.movements
     .filter((m) => !m.saved)
@@ -260,7 +263,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       label: opWordOf(m),
       caption: `مسودة${dayWord(m.date) ? ` · ${dayWord(m.date)}` : ''}`,
       group: 'حركات',
-      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+      open: { type: 'ui/openSheet', id: `object:${m.id}` } as SimAction,
     }));
   const openDebts = view.debts.filter((d) => !d.settled);
   return [
@@ -272,7 +275,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       label: f.name,
       caption: 'صندوق',
       group: 'صناديق',
-      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+      open: { type: 'ui/openSheet', id: `object:${f.id}` } as SimAction,
     })),
     ...openDebts.map((d) => ({
       key: `debt:${d.party}`,
@@ -280,7 +283,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       label: d.party,
       caption: `${d.side === 'forYou' ? 'لك' : 'عليك'} ${moneyDisplay(d.remaining)}`,
       group: 'لك وعليك',
-      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+      open: { type: 'ui/openSheet', id: `object:${d.id}` } as SimAction,
     })),
   ];
 }
@@ -321,7 +324,8 @@ function marketItems(state: SimState): BarSearchItem[] {
 }
 
 function movementsItems(state: SimState): BarSearchItem[] {
-  // الحركات: الطرف والملاحظة والرقم.
+  // الحركات: الطرف والملاحظة والرقم — والنتيجة تفتح ورقة الحركة نفسها
+  // (فعل صفها في شاشة الحركات — أمر الجولة 3 البند 1).
   return state.movements
     .filter((m) => m.saved)
     .map((m) => ({
@@ -329,7 +333,7 @@ function movementsItems(state: SimState): BarSearchItem[] {
       text: movementSearchText(m),
       label: m.party ?? m.note,
       caption: m.note,
-      open: { type: 'ui/navigate', screen: 'movements' } as SimAction,
+      open: { type: 'ui/openSheet', id: `object:${m.id}` } as SimAction,
     }));
 }
 
@@ -359,7 +363,8 @@ function balancesItems(state: SimState): BarSearchItem[] {
 
 function ordersItems(state: SimState): BarSearchItem[] {
   // الطلبات (طريقتا العرض تريان القائمة نفسها) — القرار 83 والنموذج B12:
-  // المنتج أولاً، والسطر الثاني الاسم ورقم الطلب والموعد.
+  // المنتج أولاً، والسطر الثاني الاسم ورقم الطلب والموعد. والنتيجة تفتح
+  // صفحة الطلب نفسه (فعل صفه في شاشة الطلبات — أمر الجولة 3 البند 1).
   return ordersOf(state).map((o) => ({
     key: `order:${o.id}`,
     text: orderSearchText(o),
@@ -368,7 +373,7 @@ function ordersItems(state: SimState): BarSearchItem[] {
     caption: [o.customer, `طلب ${o.id}`, dayWord(o.dueDate)]
       .filter((x) => x !== '' && x !== undefined && x !== null)
       .join(' · ') || undefined,
-    open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
+    open: { type: 'ui/openSheet', id: `object:${o.id}` } as SimAction,
   }));
 }
 
@@ -376,7 +381,8 @@ function deliveryItems(state: SimState): BarSearchItem[] {
   // حجوزاتي (O-09) — القرار 83 (عيب المنسق: «أرقام فقط»): اسم الغرض
   // أولاً ثم المكان، والسطر الثاني السائق ورقم الحجز وحاله (النموذج
   // B21: «فستان سهرة، إلى الزرقاء / عمر الزعبي · حجز 20931 · ينتظر
-  // موافقتك»).
+  // موافقتك»). والنتيجة تفتح صفحة الحجز نفسه (فعل صفه في شاشة التوصيل
+  // — أمر الجولة 3 البند 1).
   return state.bookings
     .filter((b) => b.project === state.project)
     .map((b) => {
@@ -395,7 +401,10 @@ function deliveryItems(state: SimState): BarSearchItem[] {
         ]
           .filter(Boolean)
           .join(' · '),
-        open: { type: 'ui/navigate', screen: 'delivery' } as SimAction,
+        open: [
+          { type: 'delivery/openBooking', id: b.id },
+          { type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' as const },
+        ] as SimAction[],
       };
     });
 }
@@ -679,7 +688,7 @@ function MatchedLabel({ label, query }: { label: string; query: string }): React
 }
 
 export interface BarSearchProps {
-  search: { onOpen: () => void; onQueryChange: (query: string) => void; onSubmit: (query: string) => void; onCancel: () => void };
+  search: { onOpen: () => void; onQueryChange: (query: string) => void; onSubmit: (query: string) => void; onCancel: () => void; resume: { query: string; token: number } | null };
   query: string;
   results: ReactNode;
   recent: string[];
@@ -728,6 +737,24 @@ export function useBarSearch(
     () => (items && q ? items.filter((it) => it.text.includes(q)) : []),
     [q, items],
   );
+
+  /* أمر الجولة 3 (البند 1 — §6): جلسة رجوع البحث. فتح نتيجة يذكرها
+   * (ui/searchSession)، فرجوع الهاتف من شاشة النتيجة (الحجز صفحته)
+   * يفتح المخزن البحث (backSearch في ui/back) والشريط يستأنف حقه من
+   * كلمة الجلسة — بلا تركيز فلا لوحة مفاتيح، وبنتائجها كما كانت.
+   * الطلب يُعاد عدّه لكل جلسة جديدة (كائن جديد) فيميّز الشريط طلباً
+   * ثانياً ولو كانت الكلمة نفسها. */
+  const session = state.ui.searchReturn;
+  const [resumeToken, setResumeToken] = useState(0);
+  const [seenSession, setSeenSession] = useState<typeof session>(null);
+  if (session !== null && seenSession !== session) {
+    setSeenSession(session);
+    setResumeToken((n) => n + 1);
+  }
+  const resume =
+    state.ui.searchOpen && session !== null && session.screen === screen && session.query
+      ? { query: session.query, token: resumeToken }
+      : null;
 
   if (items === null) return null;
 
@@ -781,8 +808,11 @@ export function useBarSearch(
               leading={false}
               onPress={() => {
                 // فتح نتيجة = بحث فعلي (K1.3: يُحفظ) ثم فتح الكائن
-                // (المركّب: فتح الكائن ثم الانتقال إلى شاشته).
+                // (المركّب: فتح الكائن ثم الانتقال إلى شاشته). §6: الجلسة
+                // تُذكر قبل الفتح — ورقة تفتح فوق البحث المفتوح فيبقى
+                // تحتها بكلمته، وشاشة (الحجز) يستعيدها رجوعها.
                 setRecents(pushRecentSearch(screen, q));
+                dispatch({ type: 'ui/searchSession', screen, query: q });
                 if (Array.isArray(it.open)) {
                   for (const a of it.open) dispatch(a);
                 } else {
@@ -832,6 +862,9 @@ export function useBarSearch(
         // طيّ المربع (إلغاء/Escape): الشريط يعود.
         dispatch({ type: 'ui/searchClose' });
       },
+      /* §6: طلب الاستئناف بعد رجوع النظام إلى شاشة البحث (الحقل يفتح
+       * بكلمة الجلسة بلا تركيز). */
+      resume,
     },
     query: state.ui.search,
     results,

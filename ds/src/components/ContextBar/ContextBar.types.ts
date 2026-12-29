@@ -35,6 +35,15 @@ export interface ContextBarSearchConfig {
   /** Fires when the expansion closes with unsubmitted text — the draft
    *  and the results clear (no silent filter, K1.3). */
   onCancel?: () => void;
+  /** §6 (the search's return session): the host asks the bar to RE-OPEN
+   *  its field after the system back landed on the search's own screen
+   *  (a result had opened a page over it). The draft starts from
+   *  `query`, the field takes NO focus (no keyboard — a remount, not a
+   *  fresh open), and `onQueryChange` fires at once so the results ride
+   *  the same frame. `token` changes per request — the same word twice
+   *  is still two requests; null = no request. The library stores
+   *  nothing (23.18): the session lives in the host. */
+  resume?: { query: string; token: number } | null;
 }
 
 export interface ContextBarProps {
