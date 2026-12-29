@@ -61,7 +61,7 @@ import {
 import type { AskDraftRow, MicroLogoSnapshot, MicroLogoSymbolMotion, SheetHandle } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { todayISO } from '../state/clock';
-import { PROJECTS, FUNDS, SIM_TODAY } from '../data';
+import { PROJECTS, FUNDS, SIM_TODAY, fundBalance } from '../data';
 import { SCREEN_NAMES, EXPENSE_CATEGORIES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
@@ -577,13 +577,27 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     return head === saidN || head.startsWith(`${saidN} `);
   };
 
-  /** حل اسم الطرف إلى اسم الدين المفتوح الكامل (بند 2: فعل reducer
-   *  يقارن بالاسم الحرفي — «أبو محمد» يصل «أبو محمد (محل النور…)»). */
-  const resolveDebtParty = (draft: AskJourneyDraft): AskJourneyDraft => {
-    if ((draft.kind !== 'collect' && draft.kind !== 'settle') || draft.party == null) return draft;
+  /** ديون الطرف المفتوحة المطابقة (بند 2) — بالاتجاه، الأقدم أولاً:
+   *  «أكثر من دين للاسم: الأقدم أولاً، ويقول ذلك». */
+  const openDebtsOf = (draft: Pick<AskJourneyDraft, 'kind' | 'party'>) => {
+    if ((draft.kind !== 'collect' && draft.kind !== 'settle') || draft.party == null) return [];
     const side = draft.kind === 'collect' ? 'forYou' : 'againstYou';
-    const match = regDebts()[side].find((d) => matchesDebtParty(draft.party!, d.party));
-    return match ? { ...draft, party: match.party } : draft;
+    return state.debts
+      .filter((d) => !d.settled && d.remaining > 0 && d.side === side && matchesDebtParty(draft.party!, d.party))
+      .slice()
+      .sort((a, b) => a.since.localeCompare(b.since) || a.id.localeCompare(b.id));
+  };
+
+  /** رأس الاسم بلا القوس («أبو محمد» من «أبو محمد (محل النور…)») —
+   *  لما يقوله مايكرو عن الطرف. */
+  const bareHead = (party: string): string => party.split('(')[0]!.trim();
+
+  /** حل اسم الطرف إلى اسم الدين المفتوح الكامل (بند 2: فعل reducer
+   *  يقارن بالاسم الحرفي — «أبو محمد» يصل «أبو محمد (محل النور…)»،
+   *  وأكثر من دين للاسم يُحل إلى أقدمها). */
+  const resolveDebtParty = (draft: AskJourneyDraft): AskJourneyDraft => {
+    const open = openDebtsOf(draft);
+    return open.length > 0 ? { ...draft, party: open[0]!.party } : draft;
   };
 
   /** ديون الحالة بصيغة المحلّل (بند 2): المفتوح «لك» والمفتوح «عليك». */
@@ -789,7 +803,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       return;
     }
     appendUserTurn(answer);
-    journeyAnswer({ party: answer });
+    // بند 2: الجواب من أصحاب الديون يُحل إلى اسم الدين الكامل؛ واسم
+    // بلا دين مفتوح — يقولها ويعرض النموذج الكامل، لا ينشئ ديناً.
+    if (openDebtsOf({ kind: draft.kind, party: answer }).length === 0) {
+      dispatch({ type: 'ui/openSheet', id: draft.kind === 'collect' ? 'movement:collect' : 'movement:pay' });
+      const open = currentSession().open;
+      patchTurn(open.length - 1, (t) => ({
+        ...t,
+        journey: {
+          kind: 'question',
+          step: 'party',
+          text: `لا دين مفتوح عند ${bareHead(answer)} — فتحت لك ${draft.kind === 'collect' ? 'نموذج التحصيل' : 'نموذج السداد'} الكامل بما كتبت.`,
+        },
+      }));
+      journeyAbort();
+      return;
+    }
+    journeyAnswer({ party: resolveDebtParty({ ...draft, party: answer }).party });
     afterStepAnswer();
   };
 
@@ -921,6 +951,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const confirmJourney = (turnIndex: number, draft: AskJourneyDraft) => {
     if (draft.amount === null || draft.fund === null) return;
     if (state.toggles.offline) return; // وضع offline يمنع الزر أصلاً (§5.3).
+    // بند 2: مبلغ أكبر من المتبقي — لا يُحفظ؛ يقول المتبقي ويسأل
+    // المبلغ ثانية (وضع المبلغ في المربع — §4.2).
+    const over = overRemainingOf(draft);
+    if (over !== null) {
+      const ask = draft.kind === 'collect' ? JOURNEY_TEXTS.askAmountCollect : JOURNEY_TEXTS.askAmountSettle;
+      patchTurn(turnIndex, (t) => ({
+        ...t,
+        journey: {
+          kind: 'question',
+          step: 'amount',
+          text: `المتبقي عند ${bareHead(draft.party ?? '')} ${moneyText(over.total)} د. ${ask}`,
+        },
+      }));
+      journeyAnswer({ amount: null });
+      journeyThinkingDone();
+      return;
+    }
     setCardStateAt(turnIndex, 'sending');
     window.setTimeout(() => {
       if (state.toggles.saveError) {
@@ -939,7 +986,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         // الجلسة الحية (لا لقطة الرسم) كي لا يُكتب فوق حالة «saved»
         // التي وُضعت للتو في دورة الأولى.
         dispatchAction(action, movementId);
-        const second = journeyDraftFromReg(next);
+        const second = resolveDebtParty(journeyDraftFromReg(next));
         journeyStart(second);
         setAmountKeyboard(false);
         const base = currentSession();
@@ -1163,6 +1210,22 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           patchTurn(open.length - 1, (t) => ({
             ...t,
             journey: { kind: 'question', step: 'fund', text: 'بالدين — هذه تحتاج النموذج الكامل، ففتحته لك بما كتبت.' },
+          }));
+          return;
+        }
+        if ((draft.kind === 'collect' || draft.kind === 'settle') && draft.party != null && openDebtsOf(draft).length === 0) {
+          // بند 2: اسم بلا دين مفتوح — يقولها ويعرض النموذج الكامل
+          // بما كتب، ولا ينشئ ديناً.
+          appendUserTurn(q);
+          dispatch({ type: 'ui/openSheet', id: draft.kind === 'collect' ? 'movement:collect' : 'movement:pay' });
+          const open = currentSession().open;
+          patchTurn(open.length - 1, (t) => ({
+            ...t,
+            journey: {
+              kind: 'question',
+              step: 'party',
+              text: `لا دين مفتوح عند ${bareHead(draft.party!)} — فتحت لك ${draft.kind === 'collect' ? 'نموذج التحصيل' : 'نموذج السداد'} الكامل بما كتبت.`,
+            },
           }));
           return;
         }
@@ -1394,28 +1457,39 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         : FUNDS.find((f) => f.id === draft.fund)?.name,
       ...(shown === 'editing' ? { onPress: () => setFundSheetIndex(turnIndex) } : {}),
     });
+    // بند 2: الصندوق تحت الصفر — تحذير في البطاقة، لا مانع.
+    if (draft.fund !== null && draft.fund !== 'personal' && fundBalance(state.movements, draft.fund) < 0) {
+      rows.push({
+        label: 'تنبيه',
+        value: `${FUNDS.find((f) => f.id === draft.fund)?.name ?? ''} صار تحت الصفر — راجعه. الحفظ يعمل.`,
+      });
+    }
     rows.push({ label: JOURNEY_TEXTS.rowDate, value: dateDisplay(draft.date ?? SIM_TODAY) ?? '' });
     return rows;
   };
 
-  /** صف الدين المقصود (بند 2): «الدين: 45.000 د — الباقي 25.000 د بعده». */
+  /** صف الدين المقصود (بند 2): «الدين: 45.000 د — الباقي 25.000 د بعده»،
+   *  وأكثر من دين للاسم يقوله: «90.000 د على دينين — الأقدم أولاً». */
   const debtRowOf = (draft: AskJourneyDraft): AskDraftRow | null => {
-    if (draft.party == null || (draft.kind !== 'collect' && draft.kind !== 'settle')) return null;
-    const side = draft.kind === 'collect' ? 'forYou' : 'againstYou';
-    const said = normalize(draft.party).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
-    const matches = (party: string) => {
-      const bare = normalize(party).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
-      const head = bare.split('(')[0]!.trim();
-      return bare === said || bare.startsWith(`${said} `) || head === said || head.startsWith(`${said} `);
-    };
-    const open = state.debts.filter((d) => !d.settled && d.remaining > 0 && d.side === side && matches(d.party));
-    const total = open.reduce((t, d) => t + d.remaining, 0);
+    const open = openDebtsOf(draft);
     if (open.length === 0) return null;
+    const total = open.reduce((t, d) => t + d.remaining, 0);
     const after = total - (draft.amount ?? 0);
+    const count =
+      open.length > 1 ? ` على ${open.length === 2 ? 'دينين' : open.length <= 10 ? `${open.length} ديون` : `${open.length} ديناً`} — الأقدم أولاً` : '';
     return {
       label: 'الدين',
-      value: `${moneyText(total)} د — الباقي ${after > 0 ? moneyText(after) : '0.000'} د بعده`,
+      value: `${moneyText(total)} د${count} — الباقي ${after > 0 ? moneyText(after) : '0.000'} د بعده`,
     };
+  };
+
+  /** بند 2: المبلغ أكبر من كل المتبقي المفتوح للطرف — لا يُحفظ. */
+  const overRemainingOf = (draft: AskJourneyDraft): { total: number } | null => {
+    if (draft.amount === null) return null;
+    const open = openDebtsOf(draft);
+    if (open.length === 0) return null;
+    const total = open.reduce((t, d) => t + d.remaining, 0);
+    return draft.amount > total ? { total } : null;
   };
 
   /** الحالة المعروضة: مفتاح offline في اللوحة يجمّد التأكيد (§5.3:
