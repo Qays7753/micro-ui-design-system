@@ -222,13 +222,20 @@ export function BookingFormScreen() {
       {/* الشريط الفرعي: رجوع واحد (خروجه بتأكيد حين ثمّة تغييرات — المسودة
           تبقى كما هي في المخفّض). */}
       <ContextBar
-        label="احجز توصيلاً"
+        /* 12-sheet-or-page (أمر الجولة 3): «راجع الطلب» صفحة لها رجوع —
+           السهم في المراجعة يعود إلى الخطوات، وفي الخطوط يسأل قبل
+           الخروج كما كان. */
+        label={review ? 'راجع الطلب' : 'احجز توصيلاً'}
         leading={
-          <IconButton label="رجوع" onPress={() => setConfirmExit(true)}>
+          <IconButton label="رجوع" onPress={() => (review ? setReview(false) : setConfirmExit(true))}>
             <BackIcon size={20} />
           </IconButton>
         }
       />
+      {review ? (
+        <ReviewPage draft={draft} editing={editing} expected={expected} />
+      ) : (
+      <>
       <div className="sim-screen__body">
         {stepHead}
         {/* PageHeader لاسم الخطوة وحده (القرار 28) — لا اسم الشاشة معه
@@ -553,6 +560,8 @@ export function BookingFormScreen() {
           onPress={onStepAction}
         />
       </SimActionBar>
+      </>
+      )}
       {missingInfo ? (
         <MissingInfoSheet
           onDismiss={() => setMissingInfo(false)}
@@ -560,14 +569,6 @@ export function BookingFormScreen() {
             setMissingInfo(false);
             setReview(true);
           }}
-        />
-      ) : null}
-      {review ? (
-        <ReviewSheet
-          draft={draft}
-          editing={editing}
-          expected={expected}
-          onDismiss={() => setReview(false)}
         />
       ) : null}
       {confirmExit ? (
@@ -622,11 +623,16 @@ function MissingInfoSheet({ onSaved, onDismiss }: { onSaved: () => void; onDismi
   const [address, setAddress] = useState('');
   const [picking, setPicking] = useState(false);
   const [bad, setBad] = useState(false);
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const dirty = gov !== '' || area !== '' || address !== '';
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
 
   // اختيار المحافظة: ورقة صغيرة بنمط O-02 (اختيار من 12).
   if (picking) {
     return (
-      <Sheet label="المحافظة" onDismiss={() => setPicking(false)}>
+      <Sheet label="المحافظة" variant="choice" onDismiss={() => setPicking(false)}>
         <div className="sim-sheet__body">
           <div className="sim-rows">
             {GOVERNORATES.map((g) => (
@@ -662,7 +668,7 @@ function MissingInfoSheet({ onSaved, onDismiss }: { onSaved: () => void; onDismi
   };
 
   return (
-    <Sheet label="نحتاج بعض المعلومات" onDismiss={onDismiss}>
+    <Sheet label="نحتاج بعض المعلومات" size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         <p className="sim-driverpick-caption">نحتاجها مرة واحدة، وتصل إلى السائق مع الطلب.</p>
         <div className="sim-form-section">
@@ -690,22 +696,34 @@ function MissingInfoSheet({ onSaved, onDismiss }: { onSaved: () => void; onDismi
         </div>
       </div>
       <ActionBar label="احفظ وتابع" onPress={save} />
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
 
 /* ── O-07 ───────────────────────────────────────────────────────────── */
 
-function ReviewSheet({
+/* 12-sheet-or-page (أمر الجولة 3): «راجع الطلب» صفحة لها رجوع — ترسم
+   مكان الخطوات داخل الشاشة نفسها (سهم الرجوع في شريطها يعود إلى
+   الخطوات)، لا ورقة فوقها. */
+function ReviewPage({
   draft,
   editing,
   expected,
-  onDismiss,
 }: {
   draft: BookingDraft;
   editing: Booking | null;
   expected: number | null;
-  onDismiss: () => void;
 }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -729,7 +747,6 @@ function ReviewSheet({
       });
     }
     dispatch({ type: 'booking/create', draft });
-    onDismiss();
     // الإرسال الناجح يفتح O-10 للحجز الجديد — من تبويب التوصيل: سلسلة
     // الرجوع أحادية المستوى (M5)، وعمقان متتاليان يصفّرانها، فالفتح من
     // التبويب يجعل «رجوع» O-10 يعود إلى حجوزاتي حيث الحجز الجديد ظاهر.
@@ -738,8 +755,10 @@ function ReviewSheet({
   };
 
   return (
-    <Sheet label="راجع الطلب" variant="detail" onDismiss={onDismiss}>
-      <div className="sim-sheet__body">
+    <>
+    {/* ل7: عنوان الصفحة في الشريط وحده («راجع الطلب») — لا PageHeader
+        يكرره تحت الشريط. */}
+    <div className="sim-screen__body">
         {/* S-مراجع (خطة 1.4 — G-02): نص مسؤولية Micro عند أول «راجع
             الطلب» (مواصفة G-02) — يُقرأ مرة في الجلسة ثم يختفي. */}
         {!state.ui.responsibilitySeen ? (
@@ -781,9 +800,9 @@ function ReviewSheet({
         <p className="sim-form-section__caption">
           أُرسل الطلب باسم {draft.kind === 'toCustomer' ? 'مشروعك' : 'مشروعك'} إلى {driverName}.
         </p>
-      </div>
-      <ActionBar label="أرسل الطلب" onPress={send} />
-    </Sheet>
+    </div>
+    <ActionBar label="أرسل الطلب" onPress={send} />
+    </>
   );
 }
 
@@ -799,7 +818,7 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
   const unavailable = !driver || driver.status !== 'receiving';
 
   return (
-    <Sheet label="احجز الطلب نفسه" onDismiss={onDismiss}>
+    <Sheet label="احجز الطلب نفسه" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <div className="sim-rows">
           <ObjectRow

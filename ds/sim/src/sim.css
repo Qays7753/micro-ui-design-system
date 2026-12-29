@@ -4152,4 +4152,26 @@ button.sim-later--tap {
 
 .sim-money-explain-row--sum b {
   font-weight: var(--mds-type-body-strong-weight);
+
+/* الشعار الساكن في الشريط العلوي (أمر الجولة 3 البند 6 — السائق
+   والمورد والمراجع): البلاطة 40 نفسها في منطقة لمس 48 كما زر
+   «اسأل» (الموضع والمقاس لا يتغيران) — بلا مؤشر اليد وبلا أي
+   تفاعل: الشعار وحده يرسم (القرار 78أ نفسه)، وقارئ الشاشة لا يسمعه
+   (aria-hidden). كل القيم رموز. */
+.sim-bar-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--mds-size-touch-min);
+  min-width: var(--mds-size-touch-min);
+  margin: 0;
+  padding: var(--mds-space-4);
+  cursor: default;
+}
+
+.sim-bar-logo svg {
+  width: var(--mds-size-bar-button);
+  height: var(--mds-size-bar-button);
+  flex: none;
 }

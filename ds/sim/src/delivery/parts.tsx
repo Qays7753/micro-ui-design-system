@@ -1102,20 +1102,19 @@ export function DeliveryFiltersPage({
       label="حدّد بحثك"
       size="full"
       onDismiss={onDismiss}
+      /* §4-4 (P02): «امسح الكل» في headerActions الرأس الكامل — عادت
+         إلى الرأس بعد وصول إصلاح 239 إلى main (الفرع الكامل صار يعرض
+         headerActions بعد العنوان في طرفه). تمسح داخل الصفحة وحدها،
+         ولا يُطبق المسح إلا بالزر الثابت. */
+      headerActions={
+        deliveryFilterCount(draft) > 0 ? (
+          <Button variant="text" size="sm" onPress={() => setDraft(clearAll)}>
+            امسح الكل
+          </Button>
+        ) : null
+      }
     >
       <div className="sim-sheet__body sim-delivery-filters">
-        {/* §4-4: «امسح الكل» حين يوجد اختيار، وتمسح داخل الصفحة
-            وحدها — لا يُطبق المسح إلا بالزر الثابت. النموذج P02 يضعها
-            في headerActions للرأس الكامل، ومكوّن Sheet لا يعرض
-            headerActions في size=full بعد (فجوة مسجلة في DIAGNOSIS
-            عند الثاني) — فمكانها المؤقت أول الجسم. */}
-        {deliveryFilterCount(draft) > 0 ? (
-          <div className="sim-delivery-filters__clear">
-            <Button variant="text" size="sm" onPress={() => setDraft(clearAll)}>
-              امسح الكل
-            </Button>
-          </div>
-        ) : null}
         <FilterGroup title="الطريق">
           <FilterRow
             label="من أين؟"
