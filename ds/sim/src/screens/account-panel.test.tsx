@@ -130,4 +130,5 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     expect(menu.getAttribute('aria-haspopup')).toBe('dialog');
     expect(menu.getAttribute('aria-expanded')).toBe('true');
   });
+
 });
