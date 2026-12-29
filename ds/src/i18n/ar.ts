@@ -204,10 +204,6 @@ export const arBase = {
   'title.metricSmall': { kind: 'title', text: 'المقياس الصغير' },
   'movement.out': { kind: 'badge', text: 'خارج' },
   'movement.transfer': { kind: 'badge', text: 'تحويل' },
-  /* DIAGNOSIS 240 (ds-copy/hardcoded): فاصل وصف صف الحركة — «الكاش،
-   * 27/11» — كان نصاً خاماً في MovementRow.tsx:152؛ الآن من القاموس
-   * (قطعة ترى لا تُقرأ كما order.captionSep). */
-  'movement.captionSep': { kind: 'badge', text: '، ' },
   // A7 (`mark`† على الصفوف التشغيلية) — تسميات حدائق المختبر.
   'state.markOn': { kind: 'badge', text: 'بعلامة الطرف' },
   'state.markOff': { kind: 'badge', text: 'بلا علامة' },

@@ -43,9 +43,7 @@ export const arDomains = {
   'sr.transferRoute': { kind: 'screen-reader', text: 'من {from} إلى {to}' },
   // MICRO-R7 (06-rows §3): عنوان صف التحويل — سطر واحد داخل SlideName
   // («من الكاش إلى الحساب» — كان «درج الكاش ← الحساب» بسهم نصي).
-  /* DIAGNOSIS 240 (ds-copy/dictionary): أربع كلمات — درجتها الصادقة
-   *  caption (سقفها 4) لا title (سقفها 3): «من {from} إلى {to}». */
-  'transfer.routeTitle': { kind: 'caption', text: 'من {from} إلى {to}' },
+  'transfer.routeTitle': { kind: 'title', text: 'من {from} إلى {to}' },
   'sr.fundHasDraft': { kind: 'screen-reader', text: 'فيه مسودة' },
   'sr.debtProgress': { kind: 'screen-reader', text: 'دُفع {paid} من {total}' },
   'title.funds': { kind: 'title', text: 'الصناديق' },

@@ -149,8 +149,7 @@ export function MovementRow({
   const tail: StatusWord | null =
     statusWord ?? (time !== undefined && time !== null && time !== '' ? { label: time, tone: 'neutral' } : null);
   const dateInCaption = statusWord && time ? time : null;
-  /* DIAGNOSIS 240: الفاصل من القاموس لا نصاً خاماً (ds-copy). */
-  const captionLine = [caption, dateInCaption].filter(Boolean).join(t('movement.captionSep')) || null;
+  const captionLine = [caption, dateInCaption].filter(Boolean).join('، ') || null;
 
   const classes = [
     'mds-movement-row',
