@@ -88,6 +88,8 @@ export declare const tokens: {
         readonly "art-signal-halo": "#E38C6E";
         readonly "art-sky": "#E6EEF0";
         readonly "photo-crop-scrim": "rgb(14 62 70 / 78%)";
+        readonly "google-border": "#747775";
+        readonly "google-fg": "#1F1F1F";
     };
     readonly role: {
         readonly "focus-ring": "brand-text";
@@ -398,7 +400,7 @@ export declare const tokens: {
             readonly weight: 500;
         };
     };
-    readonly space: readonly [2, 4, 8, 10, 12, 16, 20, 24, 32, 40, 56];
+    readonly space: readonly [2, 4, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 56, 100];
     readonly layout: {
         readonly "screen-margin-phone": 16;
         readonly "screen-margin-tablet": 24;

@@ -60,6 +60,39 @@
   inline-size: fit-content;
 }
 
+/* MICRO-R7: «ابحث في السوق» يأخذ ما بقي من الشريط. */
+.mds-guest-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  text-align: start;
+}
+
+.mds-guest-search span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mds-guest-search svg { flex: none; }
+.mds-guest-search:active { background-color: var(--mds-color-surface-pressed); }
+
+.mds-guest-search:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
+
 /* The content: everything the app composed (10.2(8)'s pattern)
    scrolls INSIDE the shell under the bar — overscroll contained so
    the drag never pulls the page under the shell. */

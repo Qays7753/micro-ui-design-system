@@ -35,6 +35,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { GoogleSignInSlot } from '../GoogleSignInSlot/index';
+import { SearchIcon } from '../../icons';
+import { Button } from '../Button/index';
 import { MicroLogo } from '../MicroLogo/index';
 import type { Ref } from 'react';
 import { getToken } from '../../tokens/tokens';
@@ -61,6 +63,8 @@ function MicroMark({ markRef }: { markRef?: Ref<HTMLSpanElement> }) {
 export function GuestShell({
   children,
   markRef,
+  search,
+  signIn,
   className,
   id,
   style,
@@ -100,7 +104,17 @@ export function GuestShell({
         <MicroMark markRef={markRef} />
         {/* §1.24-2: the BAR form of Google's own slot at the end — the
             container only; Google draws the button itself (4.30). */}
-        <GoogleSignInSlot size="sm" />
+        {search ? (
+          <button type="button" className="mds-guest-search" onClick={search.onPress}>
+            <SearchIcon size={20} />
+            <span>{search.label}</span>
+          </button>
+        ) : null}
+        {signIn ? (
+          <Button variant="primary" size="sm" onPress={signIn.onPress}>{signIn.label}</Button>
+        ) : (
+          <GoogleSignInSlot size="sm" />
+        )}
       </header>
       <div className="mds-guest-content" ref={contentRef}>
         {children}
