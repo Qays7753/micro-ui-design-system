@@ -223,8 +223,10 @@ describe('SavedNotice — ربط نماذج العمليات الأربعة (ا�
       },
     });
     expect(saved.ui.savedNotice?.label).toBe('تم الحفظ');
-    /* الآجل (Q9): لا حركة صندوق — خط المورد وحده، والتراجع يرفعه. */
-    expect(saved.movements.length).toBe(before.movements.length);
+    /* الآجل (Q9): لا حركة صندوق — قيد الفاتورة بلا صندوق (البند 3:
+     * الإجمالي في المصاريف) وخط المورد، والتراجع يرفعهما معاً. */
+    expect(saved.movements.length).toBe(before.movements.length + 1);
+    expect(saved.movements[saved.movements.length - 1]).toMatchObject({ op: 'expense', fund: undefined });
     expect(saved.debts.length).toBe(before.debts.length + 1);
     const after = reducer(saved, { type: 'savedNotice/undo' });
     expect(after.movements).toEqual(before.movements);

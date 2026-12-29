@@ -439,7 +439,7 @@ export function PricingScreen() {
       {/* «⋯» للحساب المحفوظ (5.7): صفان — «احفظ نسخة»، ثم «احذف
           الحساب» بلون المشكلة يؤكّد قبل الحذف. */}
       {sheets.productEdit === 'more' && savedOpen ? (
-        <Sheet label="خيارات الحساب" onDismiss={() => setSheets((s) => ({ ...s, productEdit: null }))}>
+        <Sheet label="خيارات الحساب" onDismiss={() => setSheets((s) => ({ ...s, productEdit: null }))} variant="choice">
           <div className="sim-sheet__body">
             <ObjectRow
               leading={false}

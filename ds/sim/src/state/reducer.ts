@@ -168,8 +168,15 @@ function applyOwnerResult(
   for (const d of [...(res.newDebts ?? []), ...(res.newDebt ? [res.newDebt] : [])]) {
     bornDebts.push({ ...d, id: nextDebtId([...next.debts, ...bornDebts]) } as Debt);
   }
+  /* أمر المالك 29/12/2026 (البند 3): حركة فاتورة المورّد الآجلة
+   *  (مصروف بلا صندوق) ترتبط بخطها المولود كما ترتبط حركة السداد —
+   *  فإلغاء الفاتورة يُبطل خطها وتعديل إجماليها يعدّله. الربط علامة
+   *  مصدر فقط: حساب الدين (debtCreditsOf) لا يسدّد خطاً إلا بحركة
+   *  سداد/قبض فعلية، فالفاتورة لا تُحسب دفعاً. */
   const linked = withIds.map((m) =>
-    bornDebts.length > 0 && (m.op === 'pay' || m.op === 'collect') && !m.linkedDebtId
+    bornDebts.length > 0 &&
+      !m.linkedDebtId &&
+      ((m.op === 'pay' || m.op === 'collect') || (m.op === 'expense' && m.fund === undefined))
       ? { ...m, linkedDebtId: bornDebts[bornDebts.length - 1]!.id }
       : m,
   );
@@ -688,6 +695,50 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         }
         values = { ...v, debtCredits: credits };
       }
+      /* أمر المالك 29/12/2026 (البند 3): تعديل حركة تصحيح السعر هو سعر
+       *  جديد — خط «متبقٍ على طلب» يعاد فتحه بالفرق الجديد (كما
+       *  order/priceFix نفسه) وحالة الطلب تتبع. */
+      if (v.amount !== undefined && v.amount !== m.amount && m.op === 'priceCorrection' && m.linkedOrderId) {
+        const debt = state.debts.find(
+          (d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && d.voided !== true,
+        );
+        if (debt) {
+          const total = Math.max(0, v.amount - debt.paid);
+          return {
+            ...state,
+            movements: state.movements.map((x) =>
+              x.id === action.id ? { ...x, ...values, edits: [...(x.edits ?? []), edit] } : x,
+            ),
+            debts: state.debts.map((d) =>
+              d.id === debt.id
+                ? { ...d, total, remaining: Math.max(0, total - d.paid), settled: Math.max(0, total - d.paid) === 0 }
+                : d,
+            ),
+            orders: state.orders.map((o) =>
+              o.id === m.linkedOrderId && (o.status === 'deliveredUnpaid' || o.status === 'completed')
+                ? { ...o, status: debt.paid >= v.amount! ? 'completed' : 'deliveredUnpaid' }
+                : o,
+            ),
+          };
+        }
+      }
+      /* أمر المالك 29/12/2026 (البند 3): تعديل فاتورة المورّد الآجلة
+       *  (حركة المصروف بلا صندوق) تعديل لإجماليها — خط المورد يتبع
+       *  بالإجمالي الجديد، والمدفوع يبقى مجموع سداداته الفعّالة
+       *  (computedDebts يعيد المتبقي والمسدَّد من العمليات) فلا
+       *  يُخترَق الكلي ولا يتغير ما دُفع. */
+      if (v.amount !== undefined && v.amount !== m.amount && m.op === 'expense' && m.fund === undefined && m.linkedDebtId) {
+        const line = state.debts.find((d) => d.id === m.linkedDebtId && d.kind === 'supplier' && d.voided !== true);
+        if (line) {
+          return {
+            ...state,
+            movements: state.movements.map((x) =>
+              x.id === action.id ? { ...x, ...values, edits: [...(x.edits ?? []), edit] } : x,
+            ),
+            debts: state.debts.map((d) => (d.id === line.id ? { ...d, total: v.amount! } : d)),
+          };
+        }
+      }
       return {
         ...state,
         movements: state.movements.map((x) =>
@@ -709,6 +760,79 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
         before: {},
       };
+      /* أمر المالك 29/12/2026 (البند 3): تصحيح السعر زوج حركات يُنشئهما
+       *  الفعل معاً (عكس الإيراد القديم ثم الإيراد الجديد) — إلغاء
+       *  الجديدة يلغي الزوج كله ويعيد خط «متبقٍ على طلب» لكليه القديم
+       *  وحالة طلبها، فلا يبقى نصف الزوج فيخون الدفاتر (قبل هذا كان
+       *  إلغاء الجديدة وحدها يبقي العكس قائماً فيصير إيراد الطلب صفراً
+       *  بدل سعره القديم). الزوجان متجاوران في السجل (reverse ثم
+       *  correct) وبنفس الطلب والوقت. */
+      if (m.op === 'priceCorrection') {
+        const idx = state.movements.findIndex((x) => x.id === action.id);
+        const pair = idx > 0 ? state.movements[idx - 1] : undefined;
+        const isPairReverse =
+          pair !== undefined &&
+          pair.saved &&
+          !pair.cancelled &&
+          pair.op === 'deliver' &&
+          pair.type === 'out' &&
+          pair.linkedOrderId === m.linkedOrderId &&
+          pair.date === m.date &&
+          pair.time === m.time;
+        const oldPrice = isPairReverse ? pair!.amount : m.amount;
+        let next: SimState = {
+          ...state,
+          movements: state.movements.map((x) =>
+            x.id === action.id || (isPairReverse && x.id === pair!.id)
+              ? { ...x, saved: false, cancelled: true, edits: [...(x.edits ?? []), cancelEdit] }
+              : x,
+          ),
+        };
+        if (m.linkedOrderId) {
+          const debt = next.debts.find(
+            (d) => d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && d.voided !== true,
+          );
+          if (debt) {
+            const total = Math.max(0, oldPrice - debt.paid);
+            next = {
+              ...next,
+              debts: next.debts.map((d) =>
+                d.id === debt.id
+                  ? { ...d, total, remaining: Math.max(0, total - d.paid), settled: Math.max(0, total - d.paid) === 0 }
+                  : d,
+              ),
+            };
+          }
+          next = {
+            ...next,
+            orders: next.orders.map((o) =>
+              o.id === m.linkedOrderId && (o.status === 'deliveredUnpaid' || o.status === 'completed')
+                ? { ...o, status: debt && debt.paid >= oldPrice ? 'completed' : 'deliveredUnpaid' }
+                : o,
+            ),
+          };
+        }
+        return { ...next, ui: { ...next.ui, cancelToast: action.id } };
+      }
+      /* أمر المالك 29/12/2026 (البند 3): إلغاء فاتورة المورّد الآجلة
+       *  (حركة المصروف بلا صندوق المرتبطة بخط مورد) يُبطل خطه معه —
+       *  الفاتورة لم تحدث فلا مصروف في الربح ولا التزام على المورد،
+       *  وكل دين يعود إلى رقمه. وما دُفع منها نقداً يبقى (مال خرج
+       *  من الصندوق فعلاً — حركات السداد القائمة لا تُمس؛ إبطال خطه
+       *  يخفيه من القوائم كما إبطال التسليم يخفي خط «متبقٍ على طلب»). */
+      if (m.op === 'expense' && m.fund === undefined && m.linkedDebtId) {
+        const line = state.debts.find((d) => d.id === m.linkedDebtId && d.kind === 'supplier');
+        if (line && line.voided !== true) {
+          return {
+            ...state,
+            movements: state.movements.map((x) =>
+              x.id === action.id ? { ...x, saved: false, cancelled: true, edits: [...(x.edits ?? []), cancelEdit] } : x,
+            ),
+            debts: state.debts.map((d) => (d.id === line.id ? { ...d, voided: true as const } : d)),
+            ui: { ...state.ui, cancelToast: action.id },
+          };
+        }
+      }
       return {
         ...state,
         movements: state.movements.map((x) =>

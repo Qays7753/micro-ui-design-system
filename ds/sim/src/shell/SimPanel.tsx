@@ -22,7 +22,7 @@ export function SimPanel({
   onOpenTasks: () => void;
   onOpenLab: () => void;
 }) {
-  const { toggles, amountsHidden, tabOrder, tasks, identity, reviews } = useSim();
+  const { toggles, amountsHidden, tabOrder, tasks, identity, reviews, market } = useSim();
   const { driverApply: apply, bookings } = useSim();
   /* S-سائق: أول اعتراض تقييم معلّق (إن وُجد) — عليه يعمل مفتاح قرار الإدارة. */
   const objectionBooking = bookings.find((b) => b.events.rating?.objection === 'pending')?.id ?? '';
@@ -109,6 +109,27 @@ export function SimPanel({
                 }
               />
             ) : null}
+            {/* S-سوق (S-04، أمر الجولة 3 البند 7): حالات التوثيق الأربع
+                تُلمس من اللوحة — لا مسار إليها في الباذرة (المورد يبدأ
+                موثّقاً) — والقرار (موثّق/لم يُقبل) يصل إشعاره كما في
+                التطبيق الحقيقي. */}
+            <Radio
+              label="حالة التوثيق (S-04)"
+              items={[
+                { value: 'none', label: 'غير موثّق' },
+                { value: 'inReview', label: 'قيد المراجعة' },
+                { value: 'verified', label: 'موثّق' },
+                { value: 'rejected', label: 'لم يُقبل' },
+              ]}
+              value={market.vendor.verification}
+              onChange={(v) =>
+                dispatch({
+                  type: 'market/vendorVerifyState',
+                  state: v as 'none' | 'inReview' | 'verified' | 'rejected',
+                  reason: v === 'rejected' ? 'الصورة غير واضحة — أعد رفعها.' : undefined,
+                })
+              }
+            />
             <Toggle
               label="خط 200%"
               selected={identity.fontScale === 200}
