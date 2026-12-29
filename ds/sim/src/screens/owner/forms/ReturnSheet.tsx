@@ -6,7 +6,7 @@
  * بتاريخ المرتجع ثم من المتبقي، والزائد يُرد). الشكل: MANAGE 4.3
  * — حقول المبلغ وخيارا الرد وتاريخ المرتجع، ثم «تأكيد» و«رجوع».
  */
-import { ActionBar, AmountField, DateLine, FundPicker, SaveState, SegmentedControl, Sheet } from '@micro/ds';
+import { ActionBar, AmountField, ConfirmSheet, DateLine, FundPicker, SaveState, SegmentedControl, Sheet } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../../data';
@@ -38,6 +38,14 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
   const [fund, setFund] = useState<FundId>('cash');
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  /* 12-sheet-or-page (الجولة 4 البند 5): من يكتب — شاشة كتابة كاملة
+   *  size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً (W07)؛ وبعد
+   *  التأكيد لا يسأل (done — الورقة تغلق نفسها). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const [initial] = useState({ amountText, refundMode, fund });
+  const dirty =
+    amountText !== initial.amountText || refundMode !== initial.refundMode || fund !== initial.fund;
+  const askClose = () => (!done && dirty ? setExitAsk(true) : onDone());
 
   const amount = fils(amountText);
   // الزائد عن المتبقي يُرد (Q16.3): y = r − x.
@@ -51,7 +59,7 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
   if (!order || done) return null;
 
   return (
-    <Sheet label="مرتجع" variant="form" onDismiss={onDone}>
+    <Sheet label="مرتجع" size="full" onDismiss={askClose}>
           <AmountField
             label="المبلغ"
             value={amountText}
@@ -116,6 +124,17 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
             onDone();
           }}
         />
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDone}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
       </Sheet>
     );
 }

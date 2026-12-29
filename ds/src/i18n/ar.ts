@@ -381,6 +381,14 @@ export const arBase = {
   'period.srMonthNext': { kind: 'screen-reader', text: 'الشهر التالي' },
   'period.srCustomPrev': { kind: 'screen-reader', text: 'الفترة السابقة' },
   'period.srCustomNext': { kind: 'screen-reader', text: 'الفترة التالية' },
+  /* DIAGNOSIS 249 (الجولة 4 البند 7): كلمتا نزع «التالي/التالية» من
+   *  عنوان المجموعة كانتا خامتين في PeriodSwitcher — الآن من القاموس.
+   *  الشكل نفسه: «الشهر التالي» ← «الشهر». */
+  'period.nextSuffixM': { kind: 'screen-reader', text: ' التالي' },
+  'period.nextSuffixF': { kind: 'screen-reader', text: ' التالية' },
+  /* DIAGNOSIS 249 (الجولة 4 البند 7): تركيب عنوان الميزان الراجع كان
+   *  خاماً في ChartBalance («{title}، {srLabel}») — الآن من القاموس. */
+  'chart.srTitleReturn': { kind: 'screen-reader', text: '{title}، {back}' },
   // MICRO-R7 (2/09-week-and-month §ب): وسط شريط الشهر يرجع لليوم —
   // التلميح «اليوم 27» في الشهر الحالي و«ارجع لليوم» في غيره، والقارئ
   // يسمع الشهر ثم الفعل.
@@ -1399,6 +1407,9 @@ export const arBase = {
   /* MICRO-R7 (06-rows TEXTS): فاصل السطر الثاني المشترك — «سلمى
    * الحوراني، طلب 1210». قطعة ترى لا تُقرأ (aria-hidden عند التركيب). */
   'order.captionSep': { kind: 'badge', text: '، ' },
+  /* DIAGNOSIS 240 (المتبقي — البند 7 من جولة 29/12 وصف الإصلاح ولم
+   *  يُرفع معها؛ يُغلق الآن): فاصل وصف صف الحركة. */
+  'movement.captionSep': { kind: 'badge', text: '، ' },
   'order.draft': { kind: 'badge', text: 'مسودة' },
   'order.tentative': { kind: 'badge', text: 'اتفاق مبدئي' },
   'order.confirmed': { kind: 'badge', text: 'مؤكد' },

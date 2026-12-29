@@ -8,6 +8,7 @@
  */
 import { afterEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { SimProvider, useSim, useSimDispatch } from '../../../state/store';
 import { SaleOrderForm } from './SaleOrderForm';
 
@@ -23,9 +24,27 @@ function StateCapture({ onState }: { onState: (s: ReturnType<typeof useSim>) => 
   return null;
 }
 
-function press(el: Element) {
+function pressSync(el: Element) {
   fireEvent.pointerDown(el);
   fireEvent.pointerUp(el);
+}
+
+/** كبسة أزرار المكتبة مع انتظار الحركة (نمط W07 في PriorDebtForm). */
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1 });
+  fireEvent.pointerUp(target, { pointerId: 1 });
+  fireEvent.click(target);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 40));
+  });
+}
+
+/** يستضيف النموذج ويغلقه فعلاً مع onDone (فك التركيب) — W07 يحتاج
+ *  معرفة هل بقيت الورقة بعد «اتركه». */
+function FormHost() {
+  const [closed, setClosed] = useState(false);
+  return closed ? null : <SaleOrderForm onDone={() => setClosed(true)} />;
 }
 
 async function open() {
@@ -35,7 +54,7 @@ async function open() {
       <SimProvider>
         <Harness onReady={() => {}} />
         <StateCapture onState={(s) => { state = s; }} />
-        <SaleOrderForm onDone={() => {}} />
+        <FormHost />
       </SimProvider>,
     );
   });
@@ -44,7 +63,7 @@ async function open() {
 
 /** إضافة بند نصي (P-61 يقبل وصفًا وسعرًا مكتوبين — منتجاتي مؤجلة). */
 async function addTextLine(desc: string, price: string) {
-  press(screen.getByRole('button', { name: 'إضافة منتج' }));
+  pressSync(screen.getByRole('button', { name: 'إضافة منتج' }));
   await act(async () => {
     await Promise.resolve();
   });
@@ -52,7 +71,7 @@ async function addTextLine(desc: string, price: string) {
   await act(async () => {
     fireEvent.change(search, { target: { value: desc } });
   });
-  press(screen.getByRole('button', { name: new RegExp(`${desc} — وصف نصي`) }));
+  pressSync(screen.getByRole('button', { name: new RegExp(`${desc} — وصف نصي`) }));
   await act(async () => {
     await Promise.resolve();
   });
@@ -60,7 +79,7 @@ async function addTextLine(desc: string, price: string) {
   await act(async () => {
     fireEvent.change(priceField, { target: { value: price } });
   });
-  press(screen.getByRole('button', { name: 'حفظ' }));
+  pressSync(screen.getByRole('button', { name: 'حفظ' }));
   await act(async () => {
     await Promise.resolve();
   });
@@ -81,7 +100,7 @@ describe('P-60 — بيع أو طلب (نموذج واحد)', () => {
 
   test('بعد اليوم: طلب — «هل استلمت دفعة؟» واسم العميل إجباري وزر «حفظ»', async () => {
     await open();
-    press(screen.getByRole('radio', { name: /غداً/ }));
+    pressSync(screen.getByRole('radio', { name: /غداً/ }));
     await act(async () => {
       await Promise.resolve();
     });
@@ -110,8 +129,8 @@ describe('P-60 — بيع أو طلب (نموذج واحد)', () => {
     const movesBefore = before.movements.length;
     await addTextLine('صينية مقلوبة', '18');
     // المبلغ كاملاً (الافتراضي)
-    press(screen.getByRole('button', { name: 'المبلغ كاملاً' }));
-    press(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
+    pressSync(screen.getByRole('button', { name: 'المبلغ كاملاً' }));
+    pressSync(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
     await act(async () => {
       await Promise.resolve();
     });
@@ -132,6 +151,42 @@ describe('P-60 — بيع أو طلب (نموذج واحد)', () => {
     await open();
     await addTextLine('وصف نصي بلا تكلفة', '10');
     expect(screen.queryByText(/ربح متوقع/)).toBeNull();
+  });
+});
+
+describe('12-sheet-or-page (الجولة 4 البند 5) — شاشات كتابة و✕ يسأل', () => {
+  test('النموذج شاشة كتابة كاملة (size=full) و✕ فوق كتابة غير محفوظة يسأل (W07)', async () => {
+    const { getState } = await open();
+    expect(document.querySelector('.mds-sheet--size-full')).not.toBeNull();
+    // كتابة غير محفوظة: بند + سعر — ثم ✕ (زر «أغلق» أول الرأس)
+    await addTextLine('شاشة كتابة', '15');
+    // لم يبق متغير form المهجور على الشاشة (12-sheet-or-page §2)
+    expect(document.querySelector('.mds-sheet--form')).toBeNull();
+    const close = document.querySelector('.mds-sheet-contextbar button[aria-label="أغلق"]')!;
+    expect(close).not.toBeNull();
+    // الكبسات هنا تُنتظر (40ms): الإغلاق يمضي حركته ثم onDismiss يسأل
+    await press(close);
+    expect(screen.getByText('تترك ما كتبته؟')).toBeTruthy();
+    // «أكمل الكتابة»: يبقى النموذج بكل ما كُتب
+    await press(screen.getByRole('button', { name: 'أكمل الكتابة' }));
+    expect(document.querySelector('[data-ds-check="confirm-sheet"]')).toBeNull();
+    expect(screen.getByText('شاشة كتابة')).toBeTruthy();
+    // «اتركه»: يغلق النموذج كله
+    await press(close);
+    await press(screen.getByRole('button', { name: 'اتركه' }));
+    expect(screen.queryByText('بيع أو طلب')).toBeNull();
+    expect(getState().orders.some((o) => (o.content ?? '').includes('شاشة كتابة'))).toBe(false);
+  });
+
+  test('بعد الحفظ لا سؤال (saved): ✕ بلا W07 والورقة تُغلق', async () => {
+    const { getState } = await open();
+    await addTextLine('حفظ بلا سؤال', '12');
+    pressSync(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    // لا W07 بعد الحفظ — والنموذج فُكّ تركيبه (onDone غلقه)
+    expect(screen.queryByText('تترك ما كتبته؟')).toBeNull();
+    expect(screen.queryByText('بيع أو طلب')).toBeNull();
+    expect(getState().ui.savedNotice?.label).toBe('تم الحفظ');
   });
 });
 

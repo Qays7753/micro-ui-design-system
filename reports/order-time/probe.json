@@ -56,6 +56,21 @@
       "detail": "عرض المحتوى 360px"
     },
     {
+      "check": "form-is-fullscreen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "w07-ask-shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "w07-stay-keeps-writing",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "check": "saved-notice-shown",
       "ok": true,
       "detail": "تم الحفظعرض · 328×72"
@@ -84,6 +99,11 @@
       "check": "view-hides-notice",
       "ok": true,
       "detail": ""
+    },
+    {
+      "check": "actions-sheet-is-choice",
+      "ok": true,
+      "detail": "mds-sheet mds-sheet--choice mds-sheet--stacked"
     },
     {
       "check": "list-row-saved",
