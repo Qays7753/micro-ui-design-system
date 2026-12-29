@@ -166,10 +166,10 @@ function linesTitle(lines: readonly SaleLine[]): string {
   const complete =
     lines.length > 0 &&
     totalValid &&
-    // قرار المالك (الدين لازم له اسم — الجولة 3): بيع مباشر بقي
-    // منه مبلغ بلا اسم لا يُحفظ (يلغي «اختياري دائمًا» حين يبقى
-    // مبلغ)، والطلب غير المُسلَّم اسمه اختياري.
-    (!needsCustomerDirect || customer.trim().length > 0) &&
+    // قرار المالك (الدين لازم له اسم — الجولة 3): شرط الاسم ليس
+    // هنا — يُحسم في save() فتظهر محاولة الحفظ بلا اسم الخطأ
+    // «أدخل الاسم» عند الحقل نفسه، وكل ما كُتب يبقى ولا يُحفظ
+    // أي جزء. الباقي كما كان (الطلب غير المُسلَّم اسمه اختياري).
     (isFuture ? moneyAnswer === 'none' || collected === 0 || collected <= total : collected <= total) &&
     (moneyAnswer !== 'part' || collected > 0) &&
     (!editingDelivered || true);
