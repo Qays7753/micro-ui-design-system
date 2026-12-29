@@ -860,6 +860,7 @@ export type SimAction =
   | { type: 'market/setMyArea'; city: string; area?: string | null }
   | { type: 'market/vendorSet'; patch: Partial<MarketVendorProfile> }
   | { type: 'market/vendorVerify'; docKind: 'registry' | 'license' }
+  | { type: 'market/vendorVerifyState'; state: 'none' | 'inReview' | 'verified' | 'rejected'; reason?: string } // أمر الجولة 3 (البند 7): لوحة المحاكاة تُلمس بها حالات التوثيق الأربع
   | { type: 'market/quickUpdate'; id: string; patch: { price?: number; minOrderQty?: number; multiple?: number; availability?: MarketAvailability; tierPrices?: Readonly<Record<number, number>> } }
   | { type: 'market/confirmAvailability'; id: string }
   | { type: 'market/listingAction'; id: string; action: 'pause' | 'resume' | 'delete' | 'toDrafts' | 'republish' | 'reedit' }

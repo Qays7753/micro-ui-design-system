@@ -37,18 +37,19 @@ import {
   ListingDraftIcon,
   ListingRejectedIcon,
   ListingsIcon,
-  ListingStatusBadge,
   MetricSmall,
   ObjectRow,
   OrderRow,
   PhoneIcon,
   PlusIcon,
   Section,
+  StatusBadge,
   Surface,
   Toast,
   ViewsIcon,
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import { MK, LISTING_STATUS_META, cardPriceLine, marketCoverUrl, normalizeMarketText, postedRank } from './marketParts';
@@ -56,6 +57,7 @@ import { ValueSwap } from '../../motion/valueSwap';
 import { MOTION } from '../../motion/tokens';
 import { useToastExit } from '../../motion/toastMotion';
 import type { MarketListing } from '../../data/marketTypes';
+import type { MarketVendorProfile } from '../../state/types';
 
 /** غلاف صف إعلاناتي: أول صورة الإعلان (الجزء 4)، أو البديل الرقمي
  * المرقّم لمن photos: 0. القرار 33: صورة غلاف الإعلان EntityMark
@@ -66,6 +68,19 @@ function coverUrl(l: MarketListing): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#eceff1"/><rect x="6" y="6" width="116" height="116" fill="none" stroke="#c8cdd0" stroke-width="2" rx="12"/><text x="64" y="82" font-size="44" text-anchor="middle" fill="#9aa3a7" font-family="sans-serif">${l.id}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
+
+/** شارة صف «التوثيق» (S-01 §5: في النهاية StatusBadge ثم forward) بحسب
+ *  حالة التوثيق الأربع (S-04). ليست ListingStatusBadge: ق1 تلزم سبب
+ *  الرفض تحت شارة الإعلان، وهنا سبب الرفض سطر الصف نفسه. */
+const VERIFY_BADGE: Record<
+  MarketVendorProfile['verification'],
+  { tone: 'neutral' | 'info' | 'done' | 'problem'; icon: ReactNode }
+> = {
+  none: { tone: 'neutral', icon: <ListingDraftIcon size={16} /> },
+  inReview: { tone: 'info', icon: <ListingInReviewIcon size={16} /> },
+  verified: { tone: 'done', icon: <ListingPublishedIcon size={16} /> },
+  rejected: { tone: 'problem', icon: <ListingRejectedIcon size={16} /> },
+};
 
 /** أيقونة الحالة التسع (2.1.10) لصفوف إعلاناتي. */
 function statusIcon(status: MarketListing['status']) {
@@ -354,12 +369,21 @@ export function SupplierListingsScreen() {
               />
               <ObjectRow
                 label={MK.vendor.verify}
-                caption={vendor.verification === 'verified' ? '' : (MK.mine.verifyRows[vendor.verification] ?? '')}
+                caption={
+                  vendor.verification === 'verified'
+                    ? ''
+                    : /* S-04: رفض التوثيق يُظهر سببه في سطر الصف (ق1:
+                       السبب تحت الصف، لا شارة بلا سبب). */
+                      vendor.verification === 'rejected'
+                        ? vendor.verifyReason || MK.mine.verifyRows.rejected
+                        : (MK.mine.verifyRows[vendor.verification] ?? '')
+                }
                 trailing={
                   <span className="sim-market-verify-badge">
-                    <ListingStatusBadge
-                      state={vendor.verification === 'verified' ? 'published' : vendor.verification === 'inReview' ? 'inReview' : vendor.verification === 'rejected' ? 'rejected' : 'draft'}
+                    <StatusBadge
+                      tone={VERIFY_BADGE[vendor.verification].tone}
                       label={MK.mine.verifyStates[vendor.verification]}
+                      icon={VERIFY_BADGE[vendor.verification].icon}
                     />
                     <ForwardIcon size={20} />
                   </span>

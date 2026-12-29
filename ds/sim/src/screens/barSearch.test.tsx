@@ -354,3 +354,132 @@ describe('S3 — السائق والمراجع (21.1 عموداهما)', () => {
     });
   });
 });
+
+/* ── أمر الجولة 3 (البند 1): نتيجة البحث تفتح الشيء نفسه — كل نتيجة
+   تنفذ فعل صفها في صفحتها (الطلب صفحته، والحركة ورقتها، والدين
+   ورقته، والصندوق ورقته، والحجز صفحته)، ورجوع الهاتف من صفحة الحجز
+   يعيد البحث بكلمته ونتائجه (§6). ── */
+describe('S3 — نتيجة البحث تفتح الشيء نفسه (أمر الجولة 3، البند 1)', () => {
+  /** يفتح مربع البحث ويكتب كلمة وينتظر صفوف النتائج. */
+  async function typeLive(placeholder: string, query: string) {
+    await press(boxButton());
+    const input = screen.getByPlaceholderText( placeholder) as HTMLInputElement;
+    fireEvent.change(input, { target: { value: query } });
+    await waitFor(() => {
+      expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
+    });
+    return input;
+  }
+
+  /** صف النتيجة الذي يحمل نصاً بعينه — ينتظره (مهلة ترديد الكتابة
+   *  تحدّث الصفوف بعد 250، وصفوف الكلمة السابقة لا تزال ظاهرة حتى
+   *  ذلك الحين فلا يكفي انتظار «صفوف أكثر من صفر»). */
+  async function resultRow(text: string): Promise<HTMLElement> {
+    let row: HTMLElement | undefined;
+    await waitFor(() => {
+      row = [...document.querySelectorAll('.mds-context-bar-panel .mds-object-row')].find((r) =>
+        r.textContent!.includes(text),
+      ) as HTMLElement | undefined;
+      expect(row).toBeTruthy();
+    });
+    return row!;
+  }
+
+  it('الطلب: النتيجة تفتح صفحة الطلب نفسه (طلب 1210) لا شاشة الطلبات فقط', async () => {
+    await enterOwner();
+    await openTab('الطلبات');
+    await typeLive('ابحث في الطلبات', '1210');
+    await press(await resultRow('1210'));
+    // ورقة الكائن نفسها فُتحت: عنوانها رقم الطلب المضغوط، لا الشاشة العامة
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')!.textContent).toContain('طلب 1210');
+      expect(document.querySelector('.mds-sheet')!.textContent).toContain('سلمى الحوراني');
+    });
+  });
+
+  it('الحركة والصندوق والدين في المالية: كل نتيجة تفتح ورقة الشيء نفسه', async () => {
+    await enterOwner();
+    await openTab('المالية');
+    // الحركة: كلمة من ملاحظة ح25 وحدها
+    await typeLive('ابحث في المالية', 'زريعة');
+    await press(await resultRow('مشتل الزيتونة للزرايع'));
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')!.textContent).toContain('مشتل الزيتونة للزرايع');
+    });
+    // إغلاق الورقة يعيد البحث بكلمته ونتائجه (لم يغلق قط)
+    await press(document.querySelector('.mds-sheet [aria-label="أغلق"]')!);
+    await waitFor(() => expect(document.querySelector('.mds-sheet')).toBeNull());
+    expect((screen.getByPlaceholderText('ابحث في المالية') as HTMLInputElement).value).toBe('زريعة');
+    expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
+    // الصندوق: ورقة الكاش (رصيده وحركاته)
+    fireEvent.change(screen.getByPlaceholderText('ابحث في المالية'), { target: { value: 'الكاش' } });
+    await waitFor(() => {
+      expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
+    });
+    await press(await resultRow('صندوق'));
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')!.getAttribute('aria-label')).toBe('الكاش');
+    });
+    await press(document.querySelector('.mds-sheet [aria-label="أغلق"]')!);
+    // الدين: د6 لأم جهاد وحدها
+    fireEvent.change(screen.getByPlaceholderText('ابحث في المالية'), { target: { value: 'أم جهاد' } });
+    await waitFor(() => {
+      expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
+    });
+    await press(await resultRow('أم جهاد'));
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')!.getAttribute('aria-label')).toBe('أم جهاد');
+    });
+  });
+
+  it('الحجز: النتيجة تفتح صفحة الحجز نفسه، ورجوع الهاتف يعيد البحث بكلمته ونتائجه (§6)', async () => {
+    await enterOwner();
+    await openTab('التوصيل');
+    await typeLive('ابحث في التوصيل', '20931');
+    await press(await resultRow('20931'));
+    // صفحة الحجز نفسها (لا الشاشة العامة): رقم الحجز المضغوط ظاهر
+    await waitFor(() => {
+      expect(screen.getByText('الحجز 20931')).toBeTruthy();
+    });
+    // رجوع الهاتف (زر الرجوع في الصفحة يمر من ui/back نفسه): يعيد
+    // البحث مفتوحاً بكلمته ونتائجه — لا بحثاً ميتاً ولا شاشة فارغة
+    await press(screen.getByRole('button', { name: 'رجوع إلى التوصيل' }));
+    await waitFor(() => {
+      expect(document.querySelector('.mds-context-bar--searching')).not.toBeNull();
+    });
+    const input = screen.getByPlaceholderText('ابحث في التوصيل') as HTMLInputElement;
+    expect(input.value).toBe('20931');
+    await waitFor(() => {
+      expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
+    });
+    // الرجوع الثاني يطوي البحث (إلغاء ما كُتب) لا يخرج من التطبيق
+    await press(document.querySelector('.mds-context-bar-cancel')!);
+    await waitFor(() => {
+      expect(document.querySelector('.mds-context-bar--searching')).toBeNull();
+    });
+  });
+
+  it('«مشروعي الآن»: نتيجة يحتاجك تفتح ورقة الكائن نفسه، ونتيجة طلب اليوم ورقة طلبه', async () => {
+    await enterOwner();
+    await typeLive('ابحث في مشروعي الآن', 'سلمى الحوراني');
+    // عنصر يحتاجك (الدين المتأخر للطلب 1172 المسلّم غير المدفوع) — فتحه
+    // ورقة الكائن (الدين د1: سلمى الحوراني) كما صفّه في البطاقة
+    await press(await resultRow('حصّل'));
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')).not.toBeNull();
+      expect(document.querySelector('.mds-sheet')!.textContent).toContain('سلمى الحوراني');
+    });
+    await press(document.querySelector('.mds-sheet [aria-label="أغلق"]')!);
+    await waitFor(() => expect(document.querySelector('.mds-sheet')).toBeNull());
+    // طلب اليوم وغداً (1210 اليوم): ورقة الطلب نفسها — الرقم يُحصد في
+    // نص البحث (يجه عليه) والصف المعروض بالمنتج والاسم والموعد (B18)
+    fireEvent.change(screen.getByPlaceholderText('ابحث في مشروعي الآن'), { target: { value: '1210' } });
+    await waitFor(() => {
+      expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
+    });
+    await press(await resultRow('جلسة اختيار'));
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')!.textContent).toContain('طلب 1210');
+    });
+  });
+});
