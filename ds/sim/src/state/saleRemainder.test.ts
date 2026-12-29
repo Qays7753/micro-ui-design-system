@@ -126,16 +126,24 @@ function expectInvariants(state: SimState, label: string): void {
   }
 }
 
-/** الصناديق بعد خطوة تحرك حركة: تساوي مجموع ما قبلها + أثر الحركة
- *  بمبلغها الجديد (لا تتحرك أكثر من الحركة نفسها). */
-function expectFundsMovedBy(label: string, before: SimState, after: SimState, movementId: string, newAmount?: number): void {
+/** الصناديق بعد خطوة تحرك حركة: تساوي مجموع ما قبلها بأثر الحركة
+ *  نفسها (الإلغاء يسقط أثرها، والتعديل يعكس القديم ويضيف الجديد) —
+ *  لا تتحرك أكثر من الحركة. */
+function expectFundsAfterStep(
+  label: string,
+  before: SimState,
+  after: SimState,
+  movementId: string,
+  newAmount?: number,
+): void {
   const m = before.movements.find((x) => x.id === movementId);
   if (!m) return;
-  const effective = newAmount === undefined ? m : { ...m, amount: newAmount };
   for (const f of FUNDS) {
-    expect(fundSum(after.movements, f.id), `${label}: رصيد ${f.id} يتحرك بأثر الحركة`).toBe(
-      fundSum(before.movements, f.id) + effectOf(effective, f.id),
-    );
+    const expected =
+      newAmount === undefined
+        ? fundSum(before.movements, f.id) - effectOf(m, f.id) // إلغاء: أثرها يسقط
+        : fundSum(before.movements, f.id) - effectOf(m, f.id) + effectOf({ ...m, amount: newAmount }, f.id); // تعديل
+    expect(fundSum(after.movements, f.id), `${label}: رصيد ${f.id} يتحرك بأثر الحركة وحدها`).toBe(expected);
   }
 }
 
@@ -164,7 +172,7 @@ function movementCycle(label: string, base: SimState, id: string, name?: string)
     const before = moneySnap(base);
     const cancelled = run(base, { type: 'movement/cancel', id, ...(name ? { customerName: name } : {}) });
     expectInvariants(cancelled, `${label}: بعد الإلغاء`);
-    expectFundsMovedBy(`${label}: الإلغاء`, base, cancelled, id);
+    expectFundsAfterStep(`${label}: الإلغاء`, base, cancelled, id);
     const undone = run(cancelled, { type: 'movement/undoCancel', id });
     expect(moneySnap(undone), `${label}: التراجع يعيد الحالة الأولى`).toEqual(before);
     const amount = base.movements.find((m) => m.id === id)!.amount;
@@ -172,7 +180,7 @@ function movementCycle(label: string, base: SimState, id: string, name?: string)
     const down = Math.max(1000, Math.floor(amount / 2));
     const editedUp = run(base, { type: 'movement/edit', id, values: { amount: up }, ...(name ? { customerName: name } : {}) });
     expectInvariants(editedUp, `${label}: بعد التعديل إلى ${up}`);
-    expectFundsMovedBy(`${label}: التعديل إلى أكثر`, base, editedUp, id, up);
+    expectFundsAfterStep(`${label}: التعديل إلى أكثر`, base, editedUp, id, up);
     const editedDown = run(editedUp, {
       type: 'movement/edit',
       id,
@@ -180,7 +188,7 @@ function movementCycle(label: string, base: SimState, id: string, name?: string)
       ...(name ? { customerName: name } : {}),
     });
     expectInvariants(editedDown, `${label}: بعد التعديل إلى ${down}`);
-    expectFundsMovedBy(`${label}: التعديل إلى أقل`, editedUp, editedDown, id, down);
+    expectFundsAfterStep(`${label}: التعديل إلى أقل`, editedUp, editedDown, id, down);
   });
 }
 
@@ -329,7 +337,11 @@ describe('الاختبار الدائم: المتبقي على كل طلب مس�
     expect(line?.remaining).toBe(80_000);
     expect(line?.party).toBe('ليلى الخطيب');
     expect(named.orders.find((o) => o.id === orderId)?.status).toBe('deliveredUnpaid');
-    expect(named.orders.find((o) => o.id === orderId)?.customer).toBe('ليلى الخطيب');
+    // التراجع يعيد الحالة الأولى كاملة: الخط يُحذف والمبلغ يعود مقبوضاً
+    const undoneState = run(named, { type: 'movement/undoCancel', id: collectId });
+    expect(moneySnap(undoneState)).toEqual(moneySnap(delivered));
+    expect(undoneState.debts.some((d) => d.linkedOrderId === orderId && d.kind === 'saleRemainder')).toBe(false);
+    expect(undoneState.orders.find((o) => o.id === orderId)?.status).toBe('completed');
   });
 
   it('طلب غير مسلَّم: إلغاء دفعته المقدمة ينقصها ولا ينشأ ديناً', () => {

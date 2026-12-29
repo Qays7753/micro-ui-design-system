@@ -5,7 +5,7 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers } from '../data';
+import { SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers, syncSaleDebts, nextDebtId } from '../data';
 import type { Delivery, Debt, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
@@ -35,15 +35,9 @@ function nextMovementId(movements: readonly Movement[]): string {
   return `ح${max + 1}`;
 }
 
-/** القرار 80ب — رقم المستحق/الالتزام التالي على نمط البذرة (د1، د2…). */
-function nextDebtId(debts: readonly Debt[]): string {
-  const max = debts.reduce((m, x) => {
-    if (!x.id.startsWith('د')) return m;
-    const n = Number.parseInt(x.id.slice(1), 10);
-    return Number.isFinite(n) && n > m ? n : m;
-  }, 0);
-  return `د${max + 1}`;
-}
+/** القرار 80ب — رقم المستحق/الالتزام التالي على نمط البذرة (د1، د2…):
+ *  الدالة نفسها صارت من طبقة البيانات (nextDebtId) — توليد الخطوط
+ *  المتزامنة للطلبات المسلَّمة على القاعدة الواحدة نفسها. */
 
 /** القرار 80ب — تطبيق أثر قيد مانج (manageOps) على الحالة: الحركات
  * بأرقامها، والصناديق بدلتاها، وخط «رد لعميل» جديد عند وجوده.
@@ -319,21 +313,51 @@ function nextListingId(listings: readonly Listing[]): string {
  *  المبلغ ديناً على خطوط بلا اسم. يعيد الحالة وقد أُعيدت تسمية تلك
  *  الخطوط باسم الفعل قبل التنفيذ، أو null إن رُفض (بلا اسم لا يتغير
  *  شيء — ولا فرق بين سؤال الواجهة وهذا الحساب: كلاهما
- *  namelessReopenedBy). */
+ *  namelessReopenedBy). الجولة الرابعة: الخط الذي ستفتحه المزامنة
+ *  (طلب مسلَّم بقي مبلغه بلا سطر قائم) يُنشأ هنا مقدَّماً بالاسم
+ *  المُدخل — كتسمية الخطوط القائمة نفسها — فتملؤه المزامنة بأرقامه،
+ *  ويحذفه التراجع حين يرجع المتبقي إلى صفر فتعود الحالة الأولى
+ *  كاملة. */
 function applyDebtNameRequirement(
   state: SimState,
   customerName: string | undefined,
   movementId: string,
   newAmount?: number,
 ): SimState | null {
-  const nameless = namelessReopenedBy(state.debts, state.movements, movementId, newAmount);
+  const nameless = namelessReopenedBy(state.orders, state.debts, state.movements, movementId, newAmount);
   if (nameless.length === 0) return state;
   const name = customerName?.trim();
   if (!name) return null;
-  return {
-    ...state,
-    debts: state.debts.map((d) => (nameless.some((n) => n.id === d.id) ? { ...d, party: name } : d)),
-  };
+  const byId = new Set(nameless.map((n) => n.id));
+  let debts = state.debts.map((d) => (byId.has(d.id) ? { ...d, party: name } : d));
+  // الخطوط الجديدة التي ستفتحها المزامنة (لا سطر قائم لها): تُنشأ
+  // هنا بالاسم المُدخل وبأرقام فارغة تملؤها المزامنة بعد عكس الحركة.
+  for (const n of nameless) {
+    if (state.debts.some((d) => d.id === n.id) || !n.linkedOrderId) continue;
+    const order = state.orders.find((o) => o.id === n.linkedOrderId);
+    if (!order) continue;
+    const since =
+      state.movements.find((m) => m.saved && m.linkedOrderId === order.id)?.date ?? order.dueDate ?? SIM_TODAY;
+    debts = [
+      ...debts,
+      {
+        id: nextDebtId(debts),
+        party: name,
+        kind: 'saleRemainder',
+        since,
+        side: 'forYou',
+        total: 0,
+        paid: 0,
+        remaining: 0,
+        dueDate: null,
+        overdue: false,
+        settled: false,
+        synced: true,
+        linkedOrderId: order.id,
+      },
+    ];
+  }
+  return { ...state, debts };
 }
 
 function baseReducer(state: SimState, action: SimAction): SimState {
@@ -2429,11 +2453,19 @@ function baseReducer(state: SimState, action: SimAction): SimState {
  *  فعل (computedDebts). العيب المثبت كان: movement/cancel وmovement/edit
  *  وmovement/undo تغيّر الصندوق ولا تغيّر الدين — الآن الإلغاء يجعل
  *  الحركة غير فعّالة فتسقط تسديداتها من مجموع الخط وحده، والتعديل
- *  يعكس القديم ويسجل الجديد، والرفع يسقطها كذلك. */
+ *  يعكس القديم ويسجل الجديد، والرفع يسقطها كذلك.
+ *  أمر المالك (الجولة الرابعة — عيب المال): بعده تُزامن خطوط «متبقٍ
+ *  على طلب» وحالة كل طلب مسلَّم مع حسابها من العمليات (syncSaleDebts)
+ *  فلا يُخفي إلغاء قبض طلب مدفوع كاملاً مبلغاً: يظهر الخط المفتوح
+ *  والحالة «مُسلّم — بانتظار الدفع»، ويرجع إلى صفر فيكتمل الطلب
+ *  ويختفي الدين، والتراجع يعيد الحالة الأولى كاملة. */
 export function reducer(state: SimState, action: SimAction): SimState {
   const next = baseReducer(state, action);
-  const debts = computedDebts(next.debts, next.movements);
-  return debts === next.debts ? next : { ...next, debts };
+  const computed = computedDebts(next.debts, next.movements);
+  const withComputed = computed === next.debts ? next : { ...next, debts: computed };
+  const sale = syncSaleDebts(withComputed.orders, withComputed.debts, withComputed.movements);
+  if (sale.debts === withComputed.debts && sale.orders === withComputed.orders) return withComputed;
+  return { ...withComputed, debts: sale.debts, orders: sale.orders };
 }
 
 /** The first task after `from` with no status yet (the next «الحالية»). */
