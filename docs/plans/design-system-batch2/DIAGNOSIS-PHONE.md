@@ -2171,7 +2171,7 @@
 - **الرصد (الثالث):** بوابة ds-registry حمراء على main: «MicroLogoFirst (id 'micro-logo-first' and no exception)» — قسم المختبر الذي أضافه الخامس في رفعته 6228db7e يحمل المعرّف `logo-first` بينما تتوقع البوابة مطابقة المعرّف لاسم المكوّن (`micro-logo-first`) كما لكل المكوّنات. ثبت أنه قائم على main بclone نظيف مستقل قبل رفعة MoneyQuad — لا علاقة له بها.
 - **صاحب الملف:** الوكيل الخامس (ds/lab/src/App.tsx قسم logo-first).
 - **المطلوب عند الخامس:** تسمية القسم `micro-logo-first` (أو تسجيل استثناء موثق في config.json إن كان الاسم المقصود) بحيث تُخضرّ ds-registry.
-- **الحالة:** مفتوحة عند الخامس.
+- **الحالة:** أُغلقت بالخامس (جولة الأساس البند 7، 29/12/2026): المعرّف صُحّح إلى `micro-logo-first` في موضعيه (مدخل SECTIONS في App.tsx ووسم `<section id>` في micro-logo.tsx) وبلا استثناء — وبعد إعادة توليد standalone: ds-registry خضراء كاملة (الكتالوج يغطي كل 144 مجلد مكوّن بـ171 قسما، وجذور الصفحة على المحركين كلها معرفة بالمكتبة 3372 صنفا).
 
 ### 247. خطأ eslint قائم على main في SuggestSheet.tsx من رفعة الرابع 2578c417b — useState بعد return مبكر (رصده الثالث في بطارية ما قبل رفعة قطعة «تم الحفظ»، 29/12/2026)
 - **الرصد (الثالث):** `npm run lint` في ds/sim يفشل بخطأ واحد على main النقي (قيس على origin/main نفسها بstash نظيف قبل أي تعديل): `SuggestSheet.tsx:48` — `react-hooks/rules-of-hooks`: «React Hook "useState" is called conditionally... after an early return». دخلت برفعة الرابع `2578c417b` (ألواح التوصيل من 12-sheet-or-page — أمر الجولة 3 البند 7): حالة `exitAsk` أضيفت بعد return مبكر في المكوّن، فترتيب الخطافات يختلف بين الرسمات وينكسر القاعدة. رسالة الرفعة تذكر الفحوص وtypecheck ولا تذكر lint. أثره: كل وكيل يشغّل بوابة lint قبل رفعه يصطدم بالخطأ في ملف غير ملفه.

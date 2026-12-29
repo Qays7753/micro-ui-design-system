@@ -410,7 +410,7 @@ export function LogoFirstSection() {
   };
 
   return (
-    <section className="lab-section" id="logo-first">
+    <section className="lab-section" id="micro-logo-first">
       <h2 className="lab-title">
         {t('lab.h.logoFirst')}
         <span className="lab-tech">{t('title.logoFirst')}</span>
