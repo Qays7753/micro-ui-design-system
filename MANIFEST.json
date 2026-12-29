@@ -2624,6 +2624,7 @@
   "tools/ds-gates/probe-a4-src-single.py": "530e8942dc6272326acb3bb7fb61e22cc05757a5450c4cdea2d030983067934c",
   "tools/ds-gates/probe-a4-webkit-states.py": "4e8a64dbe75b83e43bc89051b3845bee44ec2f01efc6234750384368d4908d84",
   "tools/ds-gates/probe-a5-agenda-scroll.py": "b74d81fc3a9d40daa2b97c23cd5f08bbbfced0fbae0825d32826f142aade6044",
+  "tools/ds-gates/probe-a5-role-independence.py": "20aef466d89441d79878d79c6de6eaa1941509e46cb52d79b4f6942058726afd",
   "tools/ds-gates/probe-a5-slice-live.py": "1faf75f4fe08304b17c5b9fd2349feb6001b70d019e55e2c42b12f8242179e1e",
   "tools/ds-gates/probe-a7-tabular-nums.py": "78b9e50ef6037fc051a73ce4135a7733e8cf0a6125220dfbffc00e901ea74d75",
   "tools/ds-gates/probe-a8-lab-60fps.py": "cff8d11f8a61ea0e9f51997f901151f4d9a2c26afff2a051bd5810eddf6d1d72",

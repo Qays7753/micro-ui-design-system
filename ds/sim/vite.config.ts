@@ -101,5 +101,22 @@ export default defineConfig({
     cssTarget: 'safari16',
     outDir: 'dist',
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        /* جولة الأساس (البند 1): بناء المحاكاة بالمفاتيح كلها مفتوحة
+         * يولّد ملف JS واحداً فوق حد workbox ‏2 MiB فتفشل توليدة
+         * generateSW ويُمنع النشر — الشرخة ثلاث فتقع كلها تحت الحد:
+         * «library» مصدر @micro/ds كله (المكتبة)، و«react» مضيف
+         * React/react-dom/scheduler، و«app» الباقي (المحاكاة). لا رفع
+         * للحد ولا سلوك يتغير: تقسيم طبقة البناء وحده، وكل الأجزاء
+         * الثلاثة في precache (globPatterns يلتقط كل js) فالتطبيق
+         * يفتح بلا إنترنت كما كان. */
+        manualChunks(id) {
+          if (id.startsWith(resolve(dsDir, 'src'))) return 'library';
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'react';
+          return 'app';
+        },
+      },
+    },
   },
 });
