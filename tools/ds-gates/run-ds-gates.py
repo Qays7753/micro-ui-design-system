@@ -52,13 +52,14 @@ GATES = [
     "ds-small-screen",
     "ds-signal",
     "ds-layout",
+    "ds-token-flow",
 ]
 
 BROWSER_GATES = {
     "ds-standalone-mode", "ds-measure", "ds-a11y", "ds-states", "ds-motion",
     "ds-hidden-amounts", "ds-lab-live", "ds-font-shift", "ds-tabular", "ds-bidi",
     "ds-small-screen", "ds-signal", "ds-layout", "ds-compose", "ds-registry",
-    "ds-money",
+    "ds-money", "ds-token-flow",
 }
 
 # البند: فحص المختبر الكامل لا يكتمل — ds-states وds-lab-live يتجاوزان

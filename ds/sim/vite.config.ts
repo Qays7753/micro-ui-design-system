@@ -10,6 +10,7 @@
  * base is the GitHub Pages subpath so the service worker scope, start_url and
  * every asset resolve under /micro-ui-design-system/.
  */
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
@@ -25,16 +26,34 @@ const dsDir = resolve(simDir, '..');
 /** The published GitHub Pages base (owner decision 1, PLAN-SIM). */
 const PAGES_BASE = '/micro-ui-design-system/';
 
+/* جولة الأساس (البند 5): لون المتصفح وشاشة البداية يُقرأ من الرموز وقت
+ * البناء — لا قيمة مرمّزة هنا بعد اليوم: theme-color في index.html
+ * (الوسم %CANVAS_COLOR% يستبدله المُحوِّل أدناه) وخلفية البداية ولون
+ * الواجهة في manifest كلاهما من color.canvas في
+ * docs/design-system/tokens.json — فتغيير الرمز وحده يغيّرها معه. */
+const TOKENS_JSON = JSON.parse(
+  readFileSync(resolve(simDir, '../../docs/design-system/tokens.json'), 'utf8'),
+) as { color: { canvas: string } };
+const CANVAS_COLOR = TOKENS_JSON.color.canvas;
+
 export default defineConfig({
   base: PAGES_BASE,
   plugins: [
     react(),
     tailwindcss(),
+    {
+      // البند 5: يستبدل وسم لون المتصفح في index.html بقيمة الرمز وقت البناء.
+      name: 'sim-theme-color-from-tokens',
+      transformIndexHtml(html: string) {
+        return html.replaceAll('%CANVAS_COLOR%', CANVAS_COLOR);
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
         // ملحق الحركة 1.1 §1.2 (أندرويد): name = «مايكرو» — عربي دائمًا
-        // لا حسب لغة الجهاز، والرمز وحده أيقونة بالقناع، والألوان canvas.
+        // لا حسب لغة الجهاز، والرمز وحده أيقونة بالقناع، والألوان canvas —
+        // والقيمة من الرموز وقت البناء (البند 5)، لا مرمّزة هنا.
         name: 'مايكرو',
         short_name: 'مايكرو',
         // 5.9: the sim version is non-standard, so it rides the description —
@@ -45,8 +64,8 @@ export default defineConfig({
         dir: 'rtl',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#E8ECEF',
-        theme_color: '#E8ECEF',
+        background_color: CANVAS_COLOR,
+        theme_color: CANVAS_COLOR,
         start_url: `${PAGES_BASE}?source=pwa`,
         scope: PAGES_BASE,
         icons: [
