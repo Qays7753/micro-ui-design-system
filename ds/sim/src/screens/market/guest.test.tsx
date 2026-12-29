@@ -1,10 +1,10 @@
 /**
  * SA7هـ — الزائر في سوق المواصفة الجديدة (مواصفة السوق 0.2 و0.3.4
- * والقرار 40): GuestShell بلا TabBar ولا AskButton قبل الدخول،
- * وSearchField أول عنصر تحت الهيكل يبحث في السوق كله، والأسعار ظاهرة
- * للزائر (0.3.4: إخفاء المبالغ لا يسري على السوق — LockedDetails
- * نُزع)، والحفظ يفتح ورقة الدخول (M-12)، و«دخول تجريبي» يجعله مشترياً
- * مسجلاً فتعمل أفعاله.
+ * والقرار 40) — محدث بالجولة 4 (4/04-guest): صفحة الزائر الجديدة
+ * (بطاقة الدعوة والمربعان والأقسام وأحدث الإعلانات في صف mini)،
+ * والشريط فيه الشعار والبحث و«ادخل»، و«السوق» تفتح الصفحة الكاملة
+ * (صف السوق وحقل البحث والشبكة)، والحفظ يفتح «ادخل لتحفظه» وبعد
+ * الدخول يُحفظ الإعلان نفسه.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
@@ -30,37 +30,49 @@ async function enterGuest() {
   await press(screen.getByText('بلا حساب'));
 }
 
-describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
-  test('الأسعار ظاهرة للزائر وبحثه تحت الهيكل وعدد إعلاناته صادق', async () => {
+/** من جذر الزائر إلى صفحة السوق كاملة (بلاطة «السوق»). */
+async function openFullMarket() {
+  const tileText = screen.getByText('مواد وخدمات');
+  await press(tileText.closest('button')!);
+  await waitFor(() => {
+    expect(document.querySelector('.sim-next-toolrow')).toBeTruthy();
+  });
+}
+
+describe('SA7هـ — the visitor market (مواصفة السوق، الجولة 4)', () => {
+  test('الأسعار ظاهرة للزائر في صف أحدث الإعلانات، والبحث في الشريط يفتح الصفحة الكاملة', async () => {
     await enterGuest();
-    // 0.3.4: أسعار الإعلانات ليست أرقام المشروع المالية — تظهر للزائر.
-    expect(document.querySelectorAll('.mds-listing-card').length).toBeGreaterThan(0);
-    const first = document.querySelector('.mds-listing-card');
-    // بطاقة المنشور تحمل سطر سعرها (بطاقات الأصيل المنشورة مع غيرها).
+    expect(document.querySelector('.sim-guest-hero')).toBeTruthy();
+    expect(document.querySelector('.sim-guest-tiles')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-card-strip .mds-listing-card').length).toBeGreaterThan(0);
+    const first = document.querySelector('.mds-card-strip .mds-listing-card');
     expect(first?.textContent).toBeTruthy();
-    // القرار 40: SearchField تحت GuestShell يبحث في السوق كله.
-    expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
-    // بلا أرقام هواتف في صفحة الزائر (2.1.7 ق1) — رقم المالك المشترك
-    // للتواصل نفسه (قرار المالك) هو المحسوب: '077 771 7753'.
+    // بلا أرقام هواتف في صفحة الزائر (2.1.7 ق1).
     expect(screen.queryByText(/077 771 7753/)).toBeNull();
+    // البحث في الشريط يفتح «بحث السوق الموجود»: صفحة السوق كاملة
+    // وحقل البحث فيها (القرار 40).
+    fireEvent.click(screen.getByRole('button', { name: /ابحث في السوق/ }));
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
+    });
   });
 
-  test('no TabBar, no ContextBar and no AskButton before the login', async () => {
+  test('no TabBar, no ContextBar and no AskButton before the login — و«ادخل» في الشريط', async () => {
     await enterGuest();
     expect(screen.queryByRole('tablist')).toBeNull();
     expect(document.querySelector('.mds-guest-shell')).toBeTruthy();
     expect(document.querySelector('.mds-guest-shell [role="banner"]')).toBeTruthy();
     expect(document.querySelector('.sim-ask-anchor')).toBeNull();
-    // القرار 73ز (R4-48): مدخل الدخول الوحيد في الرأس هو خانة Google
-    // في شريط الهيكل — وزر «دخول تجريبي» المكرر حُذف (الدخول من
-    // الأفعال المسوّرة — ورقة M-12 وزر «تابع» فيها).
-    expect(document.querySelector('.mds-guest-shell [role="banner"] [data-ds-check="google-slot"]')).toBeTruthy();
+    // الجولة 4: «ادخل» آخر الشريط بدل خانة Google الصغيرة — وزر
+    // «دخول تجريبي» المكرر باقٍ محذوفاً (الدخول من الأفعال المسوّرة).
+    expect(document.querySelector('.mds-guest-shell [role="banner"] [data-ds-check="google-slot"]')).toBeNull();
+    expect(screen.getByRole('button', { name: 'ادخل' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'دخول تجريبي' })).toBeNull();
   });
 
-  test('البحث تحت الهيكل يفلتر الشبكة حياً (القرار 3/بند 111)', async () => {
+  test('صف السوق الكاملة: البحث يفلتر الشبكة حياً (القرار 3/بند 111)', async () => {
     await enterGuest();
-    // شبكة «أحدث الإعلانات» وحدها (شريط «شاهدتها مؤخراً» بطاقات مصغرة فوقها).
+    await openFullMarket();
     const grid = '.sim-market-grid2 .mds-listing-card';
     const before = document.querySelectorAll(grid).length;
     expect(before).toBeGreaterThan(1);
@@ -71,75 +83,59 @@ describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
     });
   });
 
-  test('القرار 73ب: الزائر يرى التصفح أولاً وأفعال البائع بعد الإعلانات', async () => {
+  test('صف السوق الكاملة: البحث ثم صف السوق (أفعال البائع §1.3) ثم الأقسام ثم أحدث الإعلانات', async () => {
     await enterGuest();
+    await openFullMarket();
     const follows = (a: Element, b: Element) =>
       (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
-    // الأقسام قبل شبكة أفعال البائع، و«أحدث الإعلانات» قبلها كذلك.
-    // (شبكة QuickActions دورها "group" باسم ملصقها.)
     const cats = screen.getByRole('group', { name: 'الأقسام' });
     const latest = screen.getAllByText('أحدث الإعلانات')[0]!;
-    const addTile = screen.getAllByText('أضف إعلاناً')[0]!;
-    expect(follows(cats, addTile)).toBe(true);
-    expect(follows(latest, addTile)).toBe(true);
-    // والبحث أول الجسم كله (القرار 40 كما كان).
+    const addTile = screen.getByRole('button', { name: 'أضف إعلاناً' });
+    // زر «+» (أضف إعلاناً) للزائر مسوّر: يفتح ورقة الدخول لا المحرر.
+    await press(addTile);
+    await waitFor(() => {
+      expect(screen.getAllByText('سجّل دخولك لتضيف إعلاناً').length).toBeGreaterThan(0);
+    });
+    // والترتيب: البحث ثم الأقسام ثم أحدث الإعلانات.
     const search = screen.getByPlaceholderText('ابحث في السوق');
     expect(follows(search, cats)).toBe(true);
+    expect(follows(cats, latest)).toBe(true);
   });
 
-  test('R4-46: «أضف إعلاناً» في القسم الفارغ يفتح بوابة الدخول لا المحرر — وR4-47: مسار إنشاء الحساب في الورقة', async () => {
+  test('الإضافة للزائر مسوّرة من الصفحة الكاملة (لا محرراً) — و4/TEXTS: سطر إنشاء الحساب حُذف من الورقة', async () => {
     await enterGuest();
-    // قسم «العدد» لا إعلانات فيه من البذرة: بلاطته في شبكة الأقسام تفتح M-03 الفارغ.
-    fireEvent.click(screen.getByRole('button', { name: 'العدد' }));
-    await waitFor(() => {
-      expect(document.querySelector('[data-sim-screen-body="marketCategory"]')).toBeTruthy();
-      expect(screen.getByText(/لا إعلانات في العدد والأدوات بعد/)).toBeTruthy();
-    });
-    // زر الإضافة في الحالة الفارغة مسوّر: يفتح M-12 لا المحرر (R4-46).
-    // (زر المكتبة يعمل بأحداث المؤشر — لا click.)
+    await openFullMarket();
+    // زر «+» يقود ورقة الدخول بعنوان فعله (M-12) لا المحرر.
     await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
     await waitFor(() => {
       expect(screen.getAllByText('سجّل دخولك لتضيف إعلاناً').length).toBeGreaterThan(0);
     });
     expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeNull();
-    // R4-47: رابط إنشاء الحساب في وجه الورقة — يفتح G-01 «كيف تريد استعمال مايكرو؟».
-    await press(screen.getByText('ليس لديك حساب؟ أنشئ حسابًا'));
-    await waitFor(() => {
-      expect(document.querySelector('[data-sim-screen-body="usageChoice"]')).toBeTruthy();
-    });
-    // الورقة أُغلقت خلفه.
-    expect(screen.queryByText('سجّل دخولك لتضيف إعلاناً')).toBeNull();
-    // R2-D11: مخرج ظاهر أعلى الشاشة — زر إغلاق يعيد الزائر من حيث جاء:
-    // إلى القسم الفارغ نفسه (M-03) الذي فتح ورقة الدخول منه.
-    const exit = document.querySelector<HTMLButtonElement>('.sim-usage-exit');
-    expect(exit).toBeTruthy();
-    expect(exit!.getAttribute('aria-label')).toBe('إغلاق');
-    fireEvent.click(exit!);
-    await waitFor(() => {
-      expect(document.querySelector('[data-sim-screen-body="usageChoice"]')).toBeNull();
-      expect(document.querySelector('[data-sim-screen-body="marketCategory"]')).toBeTruthy();
-      expect(screen.getByText(/لا إعلانات في العدد والأدوات بعد/)).toBeTruthy();
-    });
+    // 4/TEXTS (الجولة 4): سطر «ليس لديك حساب؟ أنشئ حسابًا» أسفل
+    // ألواح الدخول حُذف.
+    expect(screen.queryByText('ليس لديك حساب؟ أنشئ حسابًا')).toBeNull();
   });
 
-  test('الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده — والقرار 73ز: الدخول من الورقة لا من الرأس', async () => {
+  test('الحفظ قبل الدخول يفتح «ادخل لتحفظه» — وبعد الدخول يُحفظ الإعلان نفسه (الجولة 4 البند 3)', async () => {
     await enterGuest();
-    const save = document.querySelector<HTMLButtonElement>('.sim-market-grid2 .mds-listing-card-save');
+    const save = [...document.querySelectorAll<HTMLButtonElement>('.mds-card-strip .mds-listing-card-save')]
+      .find((b) => b.getAttribute('aria-pressed') === 'false');
     expect(save).toBeTruthy();
-    // زر الحفظ onClick (ق2: لا يطلق ضغط البطاقة).
+    const cardTitle = save!.closest('.mds-listing-card')?.querySelector('.mds-listing-card-title')?.textContent ?? '';
     fireEvent.click(save!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });
     await waitFor(() => {
-      // العنوان في رأس الورقة وجسمها معاً.
-      expect(screen.getAllByText('سجّل دخولك لحفظ الإعلان').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('ادخل لتحفظه').length).toBeGreaterThan(0);
     });
     await press(screen.getByText('تابع'));
     await waitFor(() => {
-      expect(screen.queryByText('سجّل دخولك لحفظ الإعلان')).toBeNull();
+      expect(screen.queryByText('ادخل لتحفظه')).toBeNull();
     });
-    // بعد الدخول صار مشترياً مسجلاً فزره يعمل.
+    const savedCard = [...document.querySelectorAll('.mds-card-strip .mds-listing-card')]
+      .find((c) => c.querySelector('.mds-listing-card-title')?.textContent === cardTitle);
+    expect(savedCard?.querySelector('.mds-listing-card-save')?.getAttribute('aria-pressed')).toBe('true');
     expect(screen.queryByRole('button', { name: 'دخول تجريبي' })).toBeNull();
   });
 });

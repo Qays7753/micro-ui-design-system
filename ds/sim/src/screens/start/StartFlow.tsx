@@ -275,10 +275,14 @@ function StartShell({
 
 export function StartFlow({
   startScreen = 'welcome',
+  /** الجولة 4 البند 3: «ادخل» من شريط الزائر — الشاشة الأولى بلا
+   *  حركة الشعار (لا طبقة MicroLogoFirst ولا صوت البدء). */
+  skipFlight = false,
   onExit = () => undefined,
   onEnter = () => undefined,
 }: {
   startScreen?: StartScreenId;
+  skipFlight?: boolean;
   /** زر «تجاوز» يعود إلى شاشة الأدوار فورًا. */
   onExit?: () => void;
   /** نهايات الرحلة تدخل المحاكاة الموجودة (قرار المالك،
@@ -314,7 +318,8 @@ export function StartFlow({
      الحركة» يعني شعارًا ساكنًا من أول إطار. splash على iPhone
      وحده كما في القرار 93. */
   const [logoFlight, setLogoFlight] = useState(
-    startScreen === 'welcome' &&
+    !skipFlight &&
+      startScreen === 'welcome' &&
       !(typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches),
   );

@@ -95,18 +95,23 @@
   --color-art-signal-halo: var(--mds-color-art-signal-halo);
   --color-art-sky: var(--mds-color-art-sky);
   --color-photo-crop-scrim: var(--mds-color-photo-crop-scrim);
+  --color-google-border: var(--mds-color-google-border);
+  --color-google-fg: var(--mds-color-google-fg);
 
   --spacing-2: var(--mds-space-2);
   --spacing-4: var(--mds-space-4);
   --spacing-8: var(--mds-space-8);
   --spacing-10: var(--mds-space-10);
   --spacing-12: var(--mds-space-12);
+  --spacing-14: var(--mds-space-14);
   --spacing-16: var(--mds-space-16);
   --spacing-20: var(--mds-space-20);
   --spacing-24: var(--mds-space-24);
+  --spacing-28: var(--mds-space-28);
   --spacing-32: var(--mds-space-32);
   --spacing-40: var(--mds-space-40);
   --spacing-56: var(--mds-space-56);
+  --spacing-100: var(--mds-space-100);
 
   --radius-2xs: var(--mds-radius-2xs);
   --radius-xs: var(--mds-radius-xs);

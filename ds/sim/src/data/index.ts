@@ -143,9 +143,13 @@ export function priorDebtBlockers(movements: readonly Movement[], debtId: string
  *  يعيد فتحها عكس هذه الحركة وبلا اسم لها — إلغاؤها أو تعديلها إلى
  *  أقل يسقط تسديداتها من خطوطها فيعود المبلغ ديناً، وكل دين يعود
  *  بلا اسم مرفوض: يُطلب الاسم قبل التنفيذ (customerName مع الفعل)
- *  وبلا اسم لا يتغير شيء. تُحسب بالمحاكاة نفسها (computedDebts على
- *  الحركة معطَّلة أو بمبلغها الجديد) فلا فرق بين السؤال والتنفيذ. */
+ *  وبلا اسم لا يتغير شيء. تُحسب بالمحاكاة نفسها (computedDebts ثم
+ *  syncSaleDebts على الحركة معطَّلة أو بمبلغها الجديد — الجولة
+ *  الرابعة: المتبقي على الطلب المسلَّم محسوب من العمليات فإلغاء قبض
+ *  طلب مدفوع كاملاً يفتح خطاً جديداً بلا سطر قائم) فلا فرق بين
+ *  السؤال والتنفيذ. */
 export function namelessReopenedBy(
+  orders: readonly Order[],
   debts: readonly Debt[],
   movements: readonly Movement[],
   id: string,
@@ -153,24 +157,23 @@ export function namelessReopenedBy(
 ): Debt[] {
   const m = movements.find((x) => x.id === id);
   if (!m || !m.saved || m.cancelled) return [];
-  const before = computedDebts(debts, movements);
-  const after = computedDebts(
-    before,
-    movements.map((x) => {
-      if (x.id !== id) return x;
-      if (newAmount === undefined) return { ...x, saved: false };
-      return {
-        ...x,
-        amount: newAmount,
-        ...(m.debtCredits ? { debtCredits: redistributeDebtCredits(m, newAmount, before) } : {}),
-      };
-    }),
-  );
+  const before = syncSaleDebts(orders, computedDebts(debts, movements), movements).debts;
+  const modified = movements.map((x) => {
+    if (x.id !== id) return x;
+    if (newAmount === undefined) return { ...x, saved: false };
+    return {
+      ...x,
+      amount: newAmount,
+      ...(m.debtCredits ? { debtCredits: redistributeDebtCredits(m, newAmount, before) } : {}),
+    };
+  });
+  const after = syncSaleDebts(orders, computedDebts(before, modified), modified).debts;
   const reopened: Debt[] = [];
   for (const a of after) {
     if (a.voided === true || a.party.trim()) continue;
-    const b = before.find((d) => d.id === a.id)!;
-    if (a.remaining > b.remaining) reopened.push(a);
+    const b = before.find((d) => d.id === a.id);
+    // خط جديد ظهر (b === undefined) أو خط قائم زاد متبقيه: مبلغ عاد ديناً
+    if (b === undefined || a.remaining > b.remaining) reopened.push(a);
   }
   return reopened;
 }
@@ -213,8 +216,11 @@ export function orderStatusOf(o: Pick<Order, 'status' | 'dueDate'>, today: strin
 /** أ9 — المدفوع على الطلب = الدفعة المقدمة + مجموع حركاته المرتبطة المحفوظة. */
 export function orderPaid(o: Pick<Order, 'id' | 'prepaid'>, movements: readonly Movement[]): number {
   // conf90 ج1-2 — المدفوع هو القبض وحده (concept §13.4): الدفعات
-  // المقدمة والتحصيلات، ناقص ما رُدّ للعميل منها (مرتجع/إلغاء
-  // type out). حركة «تسليم» إيراد لا قبض (Q5) فلا تُعدّ مدفوعًا.
+  // المقدمة والتحصيلات، ناقص ما رُدّ للعميل منها نقداً (قيمة مرتجع
+  // رُدّت أو رد دفعة — حركة خروج من صندوق). حركة «تسليم» إيراد لا
+  // قبض (Q5) فلا تُعدّ مدفوعًا، والمرتجع بلا صندوق (البضاعة عادت)
+  // يخفّض ما على الزبون من السعر لا ما دفعه فعلاً (أمر المالك —
+  // الجولة الرابعة: هو حساب orderSaleFigures نفسه).
   const PAID_OPS = new Set(['prepayment', 'collect']);
   const linked = movements
     .filter((m) => m.saved && m.linkedOrderId === o.id)
@@ -223,12 +229,167 @@ export function orderPaid(o: Pick<Order, 'id' | 'prepaid'>, movements: readonly 
         sum +
         (m.type === 'in' && PAID_OPS.has(m.op)
           ? m.amount
-          : m.type === 'out' && (m.op === 'return' || m.op === 'cancelSale')
+          : m.type === 'out' && (m.op === 'return' || m.op === 'cancelSale') && m.fund
             ? -m.amount
             : 0),
       0,
     );
   return Math.max(0, (o.prepaid ?? 0) + linked);
+}
+
+/* ── أمر المالك (الجولة الرابعة — عيب المال): المتبقي على كل طلب
+ *  مسلَّم يُحسب من العمليات لا من سطر محفوظ ────────────────────────
+ *  إلغاء القبض على طلب مسلَّم مدفوع كاملاً بلا سطر دين (saleRemainder)
+ *  كان يُخفي المبلغ: الحركة تُلغى وحدها والطلب يبقى «مكتمل». الآن:
+ *  المتبقي = السعر − المرتجع − المشطوب − المقبوض الفعّال المرتبط به
+ *  (التحصيل والدفعات المقدمة، بعد رد أي مبلغ). إن صار أكبر من صفر:
+ *  يظهر دين على الزبون (خط مفتوح) وتصير حالة الطلب «مُسلّم — بانتظار
+ *  الدفع»، والاسم لازم (البند 4 — حرز المنع في الreducer). إن رجع إلى
+ *  صفر: يكتمل الطلب ويختفي الدين. والطلب غير المسلَّم تنقص دفعته
+ *  المقدمة ولا ينشأ دين. الحركات المحسوبة: المرتبطة بالطلب أو
+ *  المسدَّدة لخطه (تحصيل بالاسم وزّعته الحركة على خطوط الاسم). */
+
+/** أرقام الطلب المسلَّم من العمليات (بالفلس) — الحساب الواحد الذي
+ *  تُقرأ منه كل الأماكن (صفحة الطلب و«مين عليه لك» ومربع «لك»
+ *  و«يحتاجك» والتقارير عبر الخط المتزامن وحالة الطلب). */
+export interface SaleFigures {
+  /** السعر. */
+  price: number;
+  /** المقبوض الفعّال: الدفعة المقدمة + القبض والدفعات المرتبطة،
+   *  ناقص ما رُدّ للعميل نقداً. */
+  collected: number;
+  /** المرتجع: حركات المرتجع الخارجة بلا صندوق (البضاعة عادت). */
+  returned: number;
+  /** المشطوب: حركات «لن يُحصّل» الخارجة. */
+  writtenOff: number;
+  /** المتبقي = السعر − المرتجع − المشطوب − المقبوض (لا يقل عن صفر). */
+  remaining: number;
+}
+
+export function orderSaleFigures(
+  o: Pick<Order, 'id' | 'prepaid' | 'price'>,
+  movements: readonly Movement[],
+  debtId?: string,
+): SaleFigures | null {
+  if (o.price === null) return null; // بلا سعر لا متبقي محسوب
+  let collected = o.prepaid ?? 0;
+  let returned = 0;
+  let writtenOff = 0;
+  for (const m of movements) {
+    if (!m.saved) continue;
+    /* ما تحسبه الحركة على الطلب: كامل مبلغها إن كانت مرتبطة به (أو
+     * مقفولة على خطه)، ونصيب خطه وحده إن كانت تحصيلاً موزَّعاً بالاسم
+     * على خطوط متعددة (debtCredits) — فلا يدخل على الطلب ما سُدِّد
+     * لخط غيره. */
+    let amount: number;
+    if (m.linkedOrderId === o.id || (debtId !== undefined && m.linkedDebtId === debtId)) amount = m.amount;
+    else if (debtId !== undefined && m.debtCredits !== undefined && m.debtCredits[debtId] !== undefined)
+      amount = m.debtCredits[debtId];
+    else continue;
+    if (m.type === 'in' && (m.op === 'prepayment' || m.op === 'collect')) collected += amount;
+    else if (m.type === 'out' && m.op === 'return' && !m.fund) returned += amount;
+    else if (m.type === 'out' && (m.op === 'return' || m.op === 'cancelSale') && m.fund) collected -= amount;
+    else if (m.type === 'out' && m.op === 'writeoff') writtenOff += amount;
+  }
+  const remaining = Math.max(0, o.price - returned - writtenOff - collected);
+  return { price: o.price, collected, returned, writtenOff, remaining };
+}
+
+/** معرّف الخط التالي: دN فوق أعلى رقم قائم (توليد الخطوط المتزامنة
+ *  والخطوط الجديدة على القاعدة نفسها). */
+export function nextDebtId(debts: readonly Debt[]): string {
+  const max = debts.reduce((m, x) => {
+    if (!x.id.startsWith('د')) return m;
+    const n = Number.parseInt(x.id.slice(1), 10);
+    return Number.isFinite(n) && n > m ? n : m;
+  }, 0);
+  return `د${max + 1}`;
+}
+
+/** مزامنة خطوط «متبقٍ على طلب» وحالة كل طلب مسلَّم مع حسابه من
+ *  العمليات — تُلف بها reducer بعد كل فعل (بعد computedDebts). هوية
+ *  الحالة محفوظة حين لا يتغير شيء (الأفعال العابرة لا تنسخ). */
+export function syncSaleDebts(
+  orders: readonly Order[],
+  debts: readonly Debt[],
+  movements: readonly Movement[],
+): { debts: Debt[]; orders: Order[] } {
+  let nextDebts = debts as Debt[];
+  let debtsChanged = false;
+  let nextOrders = orders as Order[];
+  let ordersChanged = false;
+  for (const o of orders) {
+    if (o.status !== 'deliveredUnpaid' && o.status !== 'completed') continue; // غير المسلَّم بلا دين
+    if (o.price === null) continue; // بلا سعر لا متبقي محسوب
+    const line = nextDebts.find((d) => d.linkedOrderId === o.id && d.kind === 'saleRemainder' && d.voided !== true);
+    const fig = orderSaleFigures(o, movements, line?.id)!;
+    if (fig.remaining > 0) {
+      const total = Math.max(0, fig.price - fig.returned - fig.writtenOff);
+      const paid = Math.min(fig.collected, total);
+      if (line) {
+        if (line.total !== total || line.paid !== paid || line.remaining !== fig.remaining || line.settled) {
+          nextDebts = nextDebts.map((d) =>
+            d.id === line.id ? { ...d, total, paid, remaining: fig.remaining, settled: false } : d,
+          );
+          debtsChanged = true;
+        }
+      } else {
+        // الخط المتزامن: يظهر حين يبقى مبلغ بلا خط، ويُحذف حين يرجع
+        // المتبقي إلى صفر — فيعيد التراجع الحالة الأولى كاملة.
+        const since =
+          movements.find((m) => m.saved && m.linkedOrderId === o.id)?.date ?? o.dueDate ?? SIM_TODAY;
+        nextDebts = [
+          ...nextDebts,
+          {
+            id: nextDebtId(nextDebts),
+            party: o.customer?.trim() ?? '',
+            kind: 'saleRemainder',
+            since,
+            side: 'forYou',
+            total,
+            paid,
+            remaining: fig.remaining,
+            dueDate: null,
+            overdue: false,
+            settled: false,
+            synced: true,
+            linkedOrderId: o.id,
+          },
+        ];
+        debtsChanged = true;
+      }
+      if (o.status !== 'deliveredUnpaid') {
+        nextOrders = nextOrders.map((x) => (x.id === o.id ? { ...x, status: 'deliveredUnpaid' as const } : x));
+        ordersChanged = true;
+      }
+    } else {
+      // المتبقي صفر: الطلب يكتمل والدين يختفي — الخط المتزامن يُحذف،
+      // والخط القائم يبقى مسدَّداً بأرقامه المشتقة من العمليات.
+      if (line) {
+        if (line.synced === true) {
+          nextDebts = nextDebts.filter((d) => d.id !== line.id);
+          debtsChanged = true;
+        } else {
+          const total = Math.max(0, fig.price - fig.returned - fig.writtenOff);
+          const paid = Math.min(fig.collected, total);
+          if (line.total !== total || line.paid !== paid || line.remaining !== 0 || !line.settled) {
+            nextDebts = nextDebts.map((d) =>
+              d.id === line.id ? { ...d, total, paid, remaining: 0, settled: true } : d,
+            );
+            debtsChanged = true;
+          }
+        }
+      }
+      if (o.status !== 'completed') {
+        nextOrders = nextOrders.map((x) => (x.id === o.id ? { ...x, status: 'completed' as const } : x));
+        ordersChanged = true;
+      }
+    }
+  }
+  return {
+    debts: debtsChanged ? nextDebts : (debts as Debt[]),
+    orders: ordersChanged ? nextOrders : (orders as Order[]),
+  };
 }
 
 /** أ9 — الربح المتوقع حسب تكلفة منتجاتك (لا يدخل صافي الربح). */

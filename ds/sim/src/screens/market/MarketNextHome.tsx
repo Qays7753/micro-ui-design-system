@@ -29,11 +29,15 @@ import {
   ListingCard,
   ListingsIcon,
   MapPinIcon,
+  NavMarketIcon,
+  PickerSteeringIcon,
   QuickActions,
   SaveIcon,
   SearchField,
   Section,
+  Tile,
 } from '@micro/ds';
+import { GoogleSlotSim } from '../start/GoogleSlotSim';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MARKET_SEARCH } from '../../texts';
@@ -44,6 +48,23 @@ import type { MarketNextView, NextCategoryId } from './MarketNextFlow';
 
 /* كلمات الجزء 1 من المواصفة (1.2/1.6) و1-words — السطور الجديدة وحدها؛
  * البقية من MK والنصوص القائمة. */
+/* الجولة 4 (4/04-guest): كلمات صفحة الزائر الجديدة — البطاقة
+ * والمربعان ورأسا القسمين (4/TEXTS: «المربعان» و«عناوين الأقسام»
+ * وAPPROVAL إلغاء انتظار البنود 5-7). */
+export const GUEST_WORDS = {
+  inviteTitle1: 'عندك مشروع؟',
+  inviteTitle2: 'رتّب فلوسه وطلباته',
+  inviteBody: 'سجّل البيع والمصروف، واعرف كم معك، ومين عليه لك.',
+  googleLabel: 'المتابعة باستخدام Google',
+  marketTile: 'السوق',
+  marketTileLine: 'مواد وخدمات',
+  directoryTile: 'دليل السائقين',
+  directoryTileLine: 'من كل المحافظات',
+  sectionsTitle: 'أقسام السوق',
+  latestTitle: 'أحدث الإعلانات',
+  all: 'الكل',
+} as const;
+
 export const NEXT_WORDS = {
   city: 'كل الأردن',
   recentTitle: 'شاهدتها مؤخراً',
@@ -232,7 +253,9 @@ export function MarketNextHomeBody({ onNavigate }: { onNavigate: (view: MarketNe
   const openListing = (id: string) => dispatch({ type: 'market/openListing', id });
   const saveOrLogin = (id: string) => {
     if (isGuest) {
-      dispatch({ type: 'ui/openSheet', id: 'market-login:save' });
+      // الجولة 4 (البند 3): الورقة تحمل الإعلان نفسه — بعد الدخول
+      // يُحفظ ويرجع الزائر إلى مكانه.
+      dispatch({ type: 'ui/openSheet', id: `market-login:save:${id}` });
       return;
     }
     dispatch({ type: 'market/toggleSave', id });
@@ -309,6 +332,122 @@ export function MarketNextHomeBody({ onNavigate }: { onNavigate: (view: MarketNe
                 onSave: () => saveOrLogin(l.id),
                 onOpen: () => openListing(l.id),
                 mine: l.supplierId === 'aseel' && !isGuest,
+              })}
+            />
+          ))}
+        </div>
+      </Section>
+    </>
+  );
+}
+
+
+/* ── الجولة 4 (4/04-guest G01/G02): جسم صفحة الزائر الجديدة ──
+ * بطاقة الدعوة الغامقة، ثم المربعان المتساويان، ثم أقسام السوق،
+ * ثم أحدث الإعلانات في صف المكوّن mds-card-strip ببطاقات mini.
+ * بلا عنوان ظاهر ولا مبدّل ولا صف السوق ولا حقل بحث في الجسم —
+ * البحث في شريط الهيكل (بحث السوق الموجود) والعنوان «السوق»
+ * مخفي لقارئ الشاشة. */
+export function GuestHomeBody({
+  onNavigate,
+  onEnter,
+}: {
+  onNavigate: (view: MarketNextView) => void;
+  /** «المتابعة باستخدام Google» في البطاقة: دخول مباشر (المحاكاة). */
+  onEnter: () => void;
+}) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+
+  /* أحدث الإعلانات: المنشورة (الأسعار عامة فلا إخفاء ولا سالب). */
+  const published = useMemo(
+    () => state.market.listings.filter((l) => l.status === 'published'),
+    [state.market.listings],
+  );
+
+  /* الأقسام الثمانية نفسها من الرئيسية (الرسومات وترتيبها لا يُلمس). */
+  const tiles = useMemo(
+    () => [
+      ...HOME_CATEGORY_ORDER.map((id) => {
+        const artKey = NEXT_CATEGORY_ART_KEY[id];
+        return artKey ? { value: `cat:${id}`, label: NEXT_CATEGORY_SHORT[id], art: CATEGORY_ART[artKey] } : null;
+      }).filter((x): x is { value: string; label: string; art: string } => x != null),
+      { value: 'all', label: MK.allCategories, art: CATEGORY_ART['all'] },
+    ],
+    [],
+  );
+
+  const openListing = (id: string) => dispatch({ type: 'market/openListing', id });
+  /* علامة الحفظ للزائر: لوح «ادخل لتحفظه» — وبعد الدخول يُحفظ
+   * الإعلان نفسه ويرجع إلى مكانه (البند 3). */
+  const saveOrLogin = (id: string) => {
+    dispatch({ type: 'ui/openSheet', id: `market-login:save:${id}` });
+  };
+
+  return (
+    <>
+      {/* بطاقة الدعوة الغامقة (component.css: sim-guest-hero) — h2 سطران
+          وسطر الشرح وزر Google للدخول المباشر (المحاكاة: دخول فوري). */}
+      <section className="sim-guest-hero">
+        <h2>
+          {GUEST_WORDS.inviteTitle1}
+          <br />
+          {GUEST_WORDS.inviteTitle2}
+        </h2>
+        <p className="mds-type-body">{GUEST_WORDS.inviteBody}</p>
+        <GoogleSlotSim label={GUEST_WORDS.googleLabel} onPress={onEnter} />
+      </section>
+
+      {/* المربعان المتساويان — Tile layout="action" من الدفعة 3،
+          الأيقونتان من المكتبة (النموذج: واجهة السوق ومركز السائق). */}
+      <div className="mds-tile-grid sim-guest-tiles">
+        <Tile
+          layout="action"
+          label={GUEST_WORDS.marketTile}
+          trailing={GUEST_WORDS.marketTileLine}
+          leading={<NavMarketIcon size={28} />}
+          onPress={() => onNavigate({ name: 'market' })}
+        />
+        <Tile
+          layout="action"
+          label={GUEST_WORDS.directoryTile}
+          trailing={GUEST_WORDS.directoryTileLine}
+          leading={<PickerSteeringIcon size={28} />}
+          onPress={() => onNavigate({ name: 'directory' })}
+        />
+      </div>
+
+      {/* أقسام السوق — h2 العنوان بلا رابط، والشبكة نفسها. */}
+      <h2 className="sim-guest-h2">{GUEST_WORDS.sectionsTitle}</h2>
+      <div className="sim-next-categories">
+        <QuickActions
+          layout="grid"
+          art="home"
+          rows={2}
+          label={GUEST_WORDS.sectionsTitle}
+          items={tiles}
+          onPress={(v) => {
+            if (v === 'all') onNavigate({ name: 'allSections' });
+            else if (v.startsWith('cat:')) onNavigate({ name: 'section', categoryId: v.slice(4) as NextCategoryId });
+          }}
+        />
+      </div>
+
+      {/* أحدث الإعلانات — «الكل» يدخل نتائج الأحدث، والصف صف
+          mds-card-strip ببطاقات mini (لا شبكة عمودين هنا). */}
+      <Section
+        label={GUEST_WORDS.latestTitle}
+        onPress={() => onNavigate({ name: 'results', scope: 'latest' })}
+      >
+        <div className="mds-card-strip" role="list">
+          {published.slice(0, 8).map((l) => (
+            <ListingCard
+              key={l.id}
+              {...marketCardProps(l, {
+                saved: state.market.savedIds.includes(l.id),
+                onSave: () => saveOrLogin(l.id),
+                onOpen: () => openListing(l.id),
+                mini: true,
               })}
             />
           ))}

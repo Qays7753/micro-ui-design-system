@@ -28,7 +28,7 @@ import {
   Tile,
   ToolsIcon,
   pluralAr,
-  useAmountVisibility,
+  useAmountVisibility, formatDuration,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { absenceDaysOf, isAbsence, weeklyReminderDue } from '../../state/review';
@@ -203,7 +203,13 @@ export function TodayScreen() {
       key={o.id}
       label={orderTitleBase(o)}
       caption={[orderTitleEnd(o), o.customer, `طلب ${o.id}`].filter((p): p is string => Boolean(p))}
-      value={o.time ? time12(o.time)! : 'بلا وقت'}
+      /* البند 3 (الجولة 4): الوقت ومعه المدة إن وجدت — بلا وقت يبقى
+         «بلا وقت». */
+      value={
+        o.time
+          ? `${time12(o.time)!}${o.durationMinutes ? ` · ${formatDuration(o.durationMinutes)}` : ''}`
+          : 'بلا وقت'
+      }
       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
     />
   );

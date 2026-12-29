@@ -214,8 +214,12 @@ describe('الدَّين يُحسب ولا يُحفظ — الحساب من ال
       amount: 40_000,
       refund: { mode: 'now', fund: 'cash' },
     });
-    /* x = min(40.000, 70.000) = 40.000 كلها من المتبقي؛ y = 0. */
-    expect(debt(returned, line.id).paid).toBe(70_000);
+    /* x = min(40.000, 70.000) = 40.000 كلها من المتبقي؛ y = 0. الجولة
+     * الرابعة (المتبقي من العمليات): المرتجع يخفّض كلي الخط من السعر
+     * نفسه لا يزيد مسدَّده — الكلي 60 والمدفوع 30 (المقبوض الفعّال)
+     * والمتبقي 30، والهوية 100 = 30 + 30 + 40. */
+    expect(debt(returned, line.id).total).toBe(60_000);
+    expect(debt(returned, line.id).paid).toBe(30_000);
     expect(debt(returned, line.id).remaining).toBe(30_000);
     const retMove = returned.movements[returned.movements.length - 1]!;
     expect(retMove.op).toBe('return');
