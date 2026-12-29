@@ -161,7 +161,7 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
     movement !== undefined &&
     amountFils > 0 &&
     amountFils < movement.amount &&
-    namelessReopenedBy(state.debts, state.movements, id, amountFils).length > 0;
+    namelessReopenedBy(state.orders, state.debts, state.movements, id, amountFils).length > 0;
   const [nameAttempted, setNameAttempted] = useState(false);
   /* 12-sheet-or-page (أمر المالك 29/12/2026 البند 10): من يكتب — شاشة
    *  كتابة كاملة size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً (W07).
@@ -302,7 +302,7 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
    *  شيء (والحرز نفسه في الreducer). */
   const [customerName, setCustomerName] = useState('');
   const [nameAttempted, setNameAttempted] = useState(false);
-  const needsName = movement !== undefined && namelessReopenedBy(state.debts, state.movements, id).length > 0;
+  const needsName = movement !== undefined && namelessReopenedBy(state.orders, state.debts, state.movements, id).length > 0;
   if (!movement) return null;
   const after = state.movements.map((m) => (m.id === id ? { ...m, saved: false } : m));
   const rows: BeforeAfterRow[] = [];
