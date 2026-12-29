@@ -534,6 +534,14 @@
   pointer-events: auto;
 }
 
+/* DIAGNOSIS-PHONE 204 (30/12/2026): off the full fold the adjacent day is
+   disabled in the DOM (untouchable by ب2's rule) and wears the ONE disabled
+   colour like every disabled day — its own text-secondary rule outranks the
+   cell's :disabled otherwise, so the state never showed. */
+.mds-month-grid--tile .mds-month-cell-button--adjacent:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* State 7's own line: the adjacent day carries no today ring — its
    grays alone mark it a guest of the displayed month. */
 .mds-month-grid--tile .mds-month-cell-button--adjacent.mds-month-cell-button--today .mds-month-tile {
