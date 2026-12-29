@@ -58,16 +58,19 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     // 2.3 (D-05): بطل «طلبات جديدة» بعدد ما لم يُرد عليه، والسطر الثالث.
     expect(screen.getByText('طلبات جديدة')).toBeTruthy();
     expect(screen.getAllByText('1').length).toBeGreaterThanOrEqual(1);
-    // س1: الطلب الجديد (B-20931) صفًا في الأجندة — الضغط يفتح D-06.
-    expect(screen.getAllByText('20931').length).toBeGreaterThanOrEqual(1);
+    // س1: الطلب الجديد (B-20931) صفًا في الأجندا — الضغط يفتح D-06.
+    /* أمر الجولة 3 (البند 3 — DIAGNOSIS 242): السطر الثاني في OrderRow
+       نص خام بلا عقد أجزاء، فالرقم يُطابق احتواءً (exact: false) لا
+       تطابقاً حرفياً لعقدة وحده. */
+    expect(screen.getAllByText('20931', { exact: false }).length).toBeGreaterThanOrEqual(1);
     // س2: بانتظار موافقتهم على السعر (B-20925 عرض 3.5 د).
     expect(screen.getByText('بانتظار موافقتهم على السعر')).toBeTruthy();
-    expect(screen.getAllByText('20925').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('20925', { exact: false }).length).toBeGreaterThanOrEqual(1);
   });
 
   test('D-06: تفاصيل الطلب الجديد — بطاقة س1 بزرّيها «وافق» و«اعتذر»، وقسم المشروع، والمسار', async () => {
     await enterDriver();
-    await press(screen.getAllByText('20931')[0]!);
+    await press(screen.getAllByText('20931', { exact: false })[0]!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -85,7 +88,7 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     expect(screen.getByText('عمل اليوم')).toBeTruthy();
     // الحجوزات المؤكدة (س3) — زر الإجراء التالي «استلمت» في كل صف.
     expect(screen.getAllByText('استلمت').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('20912').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('20912', { exact: false }).length).toBeGreaterThanOrEqual(1);
   });
 
   test('D-11 سجلّي: التقييم والأجزاء الثلاثة، وD-13 ملفي: الحالة والاستقبال', async () => {
@@ -96,7 +99,7 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     expect(screen.getByText('تقييماتي')).toBeTruthy();
     expect(screen.getByText('مبالغ لديك')).toBeTruthy();
     // توصيلاتي: الأحدث أولًا (B-20801 مكتمل).
-    expect(screen.getAllByText('20801').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('20801', { exact: false }).length).toBeGreaterThanOrEqual(1);
 
     await openTab('ملفي');
     expect(screen.getAllByText('الحالة').length).toBeGreaterThanOrEqual(1);

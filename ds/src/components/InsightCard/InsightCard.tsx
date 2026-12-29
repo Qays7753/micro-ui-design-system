@@ -15,7 +15,7 @@
  *   <الجملة>»; navigate → link; none → not interactive (ق2).
  * - ق3: the collapsed card never composes its chart (children).
  */
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { BackIcon, ForwardIcon } from '../../icons';
 import { Money } from '../Money/index';
@@ -125,7 +125,11 @@ export function InsightCard({
             <Skeleton variant="caption" />
           </span>
         ) : (
-          sentence.map((part, i) => <span key={i}>{partToNode(part)}</span>)
+          /* DIAGNOSIS 242 (أمر الجولة 3 البند 3): الجملة نص يلتف
+             التفافاً عادياً — الأجزاء خام بلا عُقد غلاف، فما يلفّ
+             منها أسطراً لا يصير أشقاء مختلفي الارتفاع (m24) — كما
+             فُعل في جملة الإشعار (الرابع) وبنية النموذج. */
+          sentence.map((part, i) => <Fragment key={i}>{partToNode(part)}</Fragment>)
         )}
       </span>
       {lines ? (
@@ -138,7 +142,8 @@ export function InsightCard({
                 <span className="mds-insight-card-line-icon" aria-hidden="true">{line.icon}</span>
               ) : null}
               {line.parts.map((part, j) => (
-                <span key={j}>{typeof part === 'string' ? part : partToNode(part)}</span>
+                /* 242 كذلك: أجزاء السطر خام بلا عُقد غلاف. */
+                <Fragment key={j}>{typeof part === 'string' ? part : partToNode(part)}</Fragment>
               ))}
             </span>
           ))}

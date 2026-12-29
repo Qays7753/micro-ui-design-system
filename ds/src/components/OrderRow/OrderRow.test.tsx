@@ -25,7 +25,9 @@ describe('OrderRow (MANAGE-SPECS 2.6 + MICRO-R7 06-rows)', () => {
       />,
     );
     expect(screen.getByText('سلمى الحوراني')).not.toBeNull();
-    expect(screen.getByText('فستان سهرة')).not.toBeNull();
+    /* 242 (أمر الجولة 3 البند 3): أجزاء السطر الثاني خام داخل وصف
+       الصف — لا عُعد أجزاء — فالكلمة تُطلب من الوصف نفسه. */
+    expect(container.querySelector('.mds-object-row-caption')!.textContent).toContain('فستان سهرة');
     expect(screen.getByText('متأخر')).not.toBeNull();
     expect(screen.getByText('تم التسليم')).not.toBeNull();
     // 06-rows §1: the name rides SlideName — one line always.
@@ -215,17 +217,21 @@ describe('OrderRow — MICRO-R7 06-rows: عمود النهاية والسطر ا
         caption={['150 حبة', 'سلمى الحوراني — حي معصوم بناية 12 الطابق الثاني', 'طلب 1175']}
       />,
     );
-    const parts = [...container.querySelectorAll('.mds-object-row-caption .mds-order-row-caption-part')];
-    expect(parts).toHaveLength(3);
-    expect(parts[2]!.textContent).toContain('طلب 1175');
+    /* 242 (أمر الجولة 3 البند 3): السطر الثاني نص خام يلتف التفافاً
+       عادياً كما بنية النموذج (R05) — الأجزاء الثلاثة بفواصلها داخل
+       الوصف، بلا عُقد أجزاء (m24: ما يلفّ منها سطرين لا يصير أشقاء
+       مختلفي الارتفاع). */
+    const caption = container.querySelector('.mds-object-row-caption') as HTMLElement;
+    expect(caption.textContent).toContain('150 حبة');
+    expect(caption.textContent).toContain('سلمى الحوراني — حي معصوم بناية 12 الطابق الثاني');
+    expect(caption.textContent).toContain('طلب 1175');
+    expect(container.querySelectorAll('.mds-object-row-caption .mds-order-row-caption-part')).toHaveLength(0);
     // السطر الثاني من أصناف ObjectRow المشتركة: يلتف (white-space عادي
     // بلا flex ولا nowrap) — لا قصّ للرقم.
     const css = readFileSync(join(__dirname, '../ObjectRow/ObjectRow.css'), 'utf8');
     const capBlock = css.match(/\.mds-object-row-caption\s*\{[^}]*\}/)?.[0] ?? '';
     expect(capBlock).toMatch(/white-space:\s*normal/);
     expect(capBlock).not.toContain('nowrap');
-    // ولا علامة «الجزء المنكمش» في الوضع الافتراضي (حُذف قصّ السطر الواحد)
-    expect(parts[0]!.className).not.toContain('mds-order-row-caption-part--lead');
   });
 });
 
