@@ -350,6 +350,14 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
     fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     await settle();
+    // 1ح (جولة اسأل مايكرو): النوع إجباري بين المبلغ والصندوق
+    expect(screen.getByText('أي نوع؟')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'نوع آخر' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+    fireEvent.click(screen.getByText('أخرى'));
+    await settle();
     expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
     await act(async () => {

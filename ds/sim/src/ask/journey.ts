@@ -1,54 +1,70 @@
 /**
  * journey.ts — طبقة رحلة الأفعال في «اسأل مايكرو» (MICRO-ASK-CHAT-1.0
- * §4.2/§4.1/§5/§6، القرار 84): نوايا س6/س7 نفسها («سجّل مصروف…» و«سجّل
- * بيع…») تدخل رحلة أسئلة متتابعة حين ينقصها مبلغ أو صندوق أو طرف، ثم
- * بطاقة AskDraftCard، ثم تأكيد واحد، ثم الإيصال والهبوط إلى الرقم.
+ * §4/§5/§6، القرار 84) — جولة «اسأل مايكرو» (أمر المالك 30/12/2026):
+ * الفهم صار في parse.ts (البند 1: الأنواع السبعة، والمبلغ والكمية
+ * والتاريخ والتصنيف)، وهذه الطبقة تسأل عن الناقص وحده (1ح: سؤال واحد
+ * كل مرة) ثم بطاقة AskDraftCard ثم تأكيد واحد.
  *
  * الملكية والحدود:
- * - المحرك (answers.ts QUESTIONS) لم يُمسّ: لا سؤال جديد ولا فعل جديد
- *   (أمر المالك). هذه الطبقة تعترض نوايا س6/س7 وحدها قبل المحرك — نفس
- *   مفاتيحه («سجل» + «مصروف/بيع») — فتسأل عن الناقص بدل إرجاع مسودة
- *   ثابتة، وكل نص جواب المحرك يبقى ملكه.
- * - المكتبة ترسم: AskReplies لأزرار الجواب (§4.1) وAskDraftCard للبطاقة
- *   (§5) ووضع المبلغ في AskPanel (§4.2). لا نسخة يدوية هنا ولا قاعدة sim
- *   تغيّر شكل مكوّن.
+ * - المحرك (answers.ts QUESTIONS) لم يُمسّ: لا سؤال جديد ولا فعل جديد.
+ *   هذه الطبقة تعترض نيات التسجيل قبل المحرك.
+ * - المكتبة ترسم: AskReplies (§4.1) وAskDraftCard (§5) ووضع المبلغ في
+ *   AskPanel (§4.2). لا نسخة يدوية هنا.
  * - التأكيد فعل واحد (§5.3/ك7/ك8): لا يُحفظ شيء قبل الزر، والزر وحده
- *   يؤكد، وعملية واحدة في الموزّع، و«تراجع» (ك11) يعكس العملية نفسها.
- * - أسئلة الأشخاص فيها «بدون اسم» (أمر المالك، DECISIONS.md «الأسماء»).
- * - «نعم» مكتوبة أو منطوقة لا تؤكد (§5.3): محفوظة في المكوّن وهنا
- *   كذلك — كلمة «نعم» ليست قيمة أي خطوة.
+ *   يؤكد، و«تراجع» (ك11) يعكس العملية نفسها — التحصيل والسداد بأفعال
+ *   reducer الموجودة (form/collectPay) لا حساب ثانياً (بند 2).
+ * - أسئلة الأشخاص: للتحصيل والسداد من أصحاب الديون المفتوحة (بند 2)،
+ *   وللبيع لا سؤال للزبون أصلاً — صف اختياري «أضف اسماً» في البطاقة
+ *   (بند 1ح: لا تكتب «بدون اسم»).
  *
  * النمط المعتمد: مخزن وحدة خارجي كما في جلسة AskScreen نفسها
- * (useSyncExternalStore) — الكائن يُستبدل كاملاً بكل كتابة، فتعيش الحالة
- * إغلاق الشاشة وفتحها: الهبوط والإيصال و«تراجع» كلها بعده.
+ * (useSyncExternalStore) — الكائن يُستبدل كاملاً بكل كتابة.
  */
 import { useSyncExternalStore } from 'react';
-import type { FundId } from '../data/types';
-import type { MovementInput } from '../state/types';
+import type { ExpenseCategory, FundId } from '../data/types';
+import { parseRegistration } from './parse';
+import type { RegDebts, RegKind, RegOp } from './parse';
 import { normalizeArabic } from './normalize';
 
 /* ── الأنواع (الرحلة: الأنواع والمنطق والمحرك) ─────────────────────────── */
 
-/** نية الفعل: خارج (مصروف/شراء) أو داخل (بيع/تحصيل) — س6/س7 وحدهما. */
-export type AskJourneyKind = 'out' | 'in';
+/** العمليات السبع (البند 1ب/و) — out/in محفوظة للاتجاه في البطاقة. */
+export type AskJourneyKind = RegKind;
 
-/** المسودة قيد التجميع: القيم الناقصة null والأسئلة تملؤها. */
-export interface AskJourneyDraft {
-  kind: AskJourneyKind;
-  /** بند المصروف أو وصف البيع من كلام المستخدم نفسه (fallback: نوع الفعل). */
-  note: string;
-  /** المبلغ بالقروش (fils) — null حتى يُسأل عنه. */
-  amount: number | null;
-  /** الصندوق — null حتى يُسأل عنه. */
-  fund: FundId | null;
-  /** طرف الداخل (بيّع لمين/حُصِّل من مين): undefined لم يُسأل بعد، وnull
-   *  «بدون اسم» (أمر المالك: أسئلة الأشخاص فيها الخيار دائماً) — والفرق
-   *  بينهما يمنع إعادة سؤال من أجاب «بدون اسم». للخارج null دائماً. */
-  party?: string | null;
+/** اتجاه البطاقة (AskDraftCard.direction): الداخل والخارج والتحويل. */
+export function journeyDirectionOf(kind: AskJourneyKind): 'in' | 'out' | 'transfer' {
+  if (kind === 'sale' || kind === 'collect' || kind === 'deposit') return 'in';
+  if (kind === 'transfer') return 'transfer';
+  return 'out';
 }
 
-/** خطوات الرحلة: سؤال المبلغ، ثم الطرف (للداخل)، ثم الصندوق، ثم البطاقة. */
-export type AskJourneyStep = 'idle' | 'amount' | 'party' | 'fund' | 'card';
+/** المسودة قيد التجميع: القيم الناقصة null والأسئلة تملؤها (1ح). */
+export interface AskJourneyDraft {
+  kind: AskJourneyKind;
+  /** بند المصروف أو وصف البيع من كلام المستخدم نفسه. */
+  note: string;
+  /** المبلغ بالفلس — null حتى يُسأل عنه. */
+  amount: number | null;
+  /** الصندوق — null حتى يُسأل عنه؛ 'personal' = من مالي الشخصي (مصروف). */
+  fund: FundId | 'personal' | null;
+  /** طرف التحصيل/السداد (بند 2) — undefined لم يُسأل بعد. */
+  party?: string | null;
+  /** الكمية (1ج: الرقم قبل اسم الصنف) — صف في بطاقة البيع. */
+  quantity?: number | null;
+  /** ISO — اليوم افتراضياً؛ «مبارح» و«يوم …» تملؤه (1د). */
+  date?: string;
+  /** تصنيف المصروف (1ح) — guessed=true يعرض «تأكّد منه». */
+  category?: ExpenseCategory | null;
+  categoryGuessed?: boolean;
+  /** «على الحساب» (1هـ): يسأل الحساب البنكي أم دين. */
+  credit?: 'none' | 'accountUnknown' | 'debt';
+  /** العمليات التانية في الرسالة (1ز): بطاقة بعد بطاقة. */
+  queue: RegOp[];
+}
+
+/** خطوات الرحلة: المبلغ، فالتصنيف (مصروف)، فالطرف (تحصيل/سداد)، فالحساب
+ *  أم دين (على الحساب — 1هـ)، فالصندوق، ثم البطاقة. */
+export type AskJourneyStep = 'idle' | 'amount' | 'category' | 'party' | 'account' | 'fund' | 'card';
 
 /** حالة البطاقة كما يقررها التطبيق (§5.3) — تسكن عقدة الدورة نفسها. */
 export type AskJourneyCardState =
@@ -62,114 +78,114 @@ export type AskJourneyCardState =
   | 'undone'
   | 'held';
 
-/** عقدة الرحلة في دورة محادثة: سؤال مايكرو (وأزرار جوابه) أو البطاقة.
- *  البطاقة تحمل لقطة مسودتها (العرض مستقل عن المخزن الحي — إيصالات
- *  «أُلغي/تراجعت/تُركت» تعيش بعده) ومعرّف حركتها بعد الحفظ («تراجع»). */
+/** عقدة الرحلة في دورة محادثة: سؤال مايكرو (وأزرار جوابه) أو البطاقة. */
 export type AskJourneyNode =
   | {
       kind: 'question';
       step: Exclude<AskJourneyStep, 'idle' | 'card'>;
-      /** نص سؤال مايكرو (كلام المحاكاة، لا رابط). */
       text: string;
-      /** أزرار الجواب (AskReplies §4.1) — تُرسم ما دامت الخطوة تنتظر. */
       options?: readonly string[];
     }
   | {
       kind: 'card';
       text: string;
-      /** حالة البطاقة كما يقررها التطبيق (§5.3) — تسكن عقدة الدورة
-       *  نفسها. null = البطاقة رحلت وبقي وصفها نصاً وحده: التعديل
-       *  بالكتابة يزيل البطاقة القديمة من دورتها (لا نسختان §5.3)
-       *  لكن جملتها («راجعها قبل أن أحفظها:») تبقى في المحادثة كما
-       *  في النموذج — o.remove() هناك يحذف البطاقة وحدها لا كلام
-       *  مايكرو. */
+      /** null = البطاقة رحلت وبقي وصفها نصاً وحده (§5.3 التعديل). */
       card: AskJourneyCardState | null;
-      /** لقطة المسودة لحظة فتح البطاقة (§5.3 التعديل ينشئ عقدة جديدة). */
       draft: AskJourneyDraft;
-      /** معرّف الحركة المحفوظة — فيه «تراجع» الإيصال وفتح الحركة نفسها. */
       savedId?: string;
     };
 
-/* ── نصوص الرحلة (ملك المحاكاة كنصوص answers.ts نفسها) ────────────────── */
+/* ── نصوص الرحلة (ملك المحاكاة) ─────────────────────────────────────────── */
 
 export const JOURNEY_TEXTS = {
-  /** §4.2: سؤال المبلغ — يُجاب في مربع الكتابة نفسه بوضع المبلغ. */
-  askAmountOut: 'كم دفعت؟',
-  askAmountIn: 'كم قبضت؟',
+  /** §4.2: سؤال المبلغ بحسب الفعل — يُجاب في مربع الكتابة (وضع المبلغ). */
+  askAmountSale: 'كم قبضت؟',
+  askAmountExpense: 'كم دفعت؟',
+  askAmountCollect: 'كم حصّلت؟',
+  askAmountSettle: 'كم سدّدت؟',
   /** §4.1: سؤال الصندوق بأزرار جواب. */
-  askFundOut: 'من أين دفعتها؟',
   askFundIn: 'أين أضعها؟',
-  /** أسئلة الأشخاص (أمر المالك): خيار «بدون اسم» دائماً معها. */
-  askParty: 'ممن؟',
+  askFundOut: 'من أين دفعتها؟',
+  /** 1ح: سؤال النوع (مصروف) — أزرار التصنيفات. */
+  askCategory: 'أي نوع؟',
+  /** 1هـ: «على الحساب» يسأل دائماً. */
+  askAccount: 'الحساب البنكي أم دين؟',
+  accountBank: 'الحساب البنكي',
+  accountDebt: 'دين',
+  /** أسئلة الأشخاص (بند 2): التحصيل ممن والسداد لمن. */
+  askPartyCollect: 'ممن؟',
+  askPartySettle: 'لمين؟',
   noName: 'بدون اسم',
+  anotherType: 'نوع آخر',
+  personal: 'من مالي الشخصي',
   /** §5: ما يقوله مايكرو قبل البطاقة. */
   reviewOut: 'راجعها قبل أن أحفظها:',
   reviewIn: 'راجعها قبل أن أحفظها:',
-  /** §5.3: التعديل بالكتابة — البطاقة نفسها تنتقل بقيمتها الجديدة. */
+  /** §5.3: التعديل بالكتابة. */
   edited: 'عدّلتها:',
-  /** §5.1: عنوان البطاقة. */
-  titleOut: 'تسجيل مصروف',
-  titleIn: 'تسجيل بيع',
-  /** §6 خطوة 9: Toast الهبوط وفيه «تراجع». */
-  toastOut: 'سُجّل المصروف',
-  toastIn: 'سُجّل البيع',
+  /** 1ز: عمليتان في رسالة. */
+  twoOps: 'هاتان عمليتان.',
+  secondOp: 'والثانية:',
+  /** 1أ: «مبيعات 5» — هل تقصد تسجيل بيع؟ */
+  clarifyYes: 'نعم',
+  clarifyNo: 'لا',
+  /** §5.1: عنوان البطاقة بحسب الفعل. */
+  titleSale: 'تسجيل بيع',
+  titleExpense: 'تسجيل مصروف',
+  titleCollect: 'تحصيل',
+  titleSettle: 'سداد',
+  /** §6 خطوة 9: Toast الهبوط. */
+  toastSale: 'سُجّل البيع',
+  toastExpense: 'سُجّل المصروف',
+  toastCollect: 'تم التحصيل',
+  toastSettle: 'تم السداد',
   /** ك11: ما بعد «تراجع». */
-  toastUndoneOut: 'تراجعت عن المصروف',
-  toastUndoneIn: 'تراجعت عن البيع',
-  /** §3.3: النص الإرشادي بحسب الموقف (قرار 9: الأفعال تعمل فعلاً الآن). */
+  toastUndoneSale: 'تراجعت عن البيع',
+  toastUndoneExpense: 'تراجعت عن المصروف',
+  toastUndoneCollect: 'تراجعت عن التحصيل',
+  toastUndoneSettle: 'تراجعت عن السداد',
+  /** §3.3: النص الإرشادي بحسب الموقف. */
   hintNormal: 'اسأل أو اطلب…',
   hintQuestion: 'أو اكتب جوابك…',
   hintCard: 'أو اكتب ما تريد تغييره…',
   /** صفوف البطاقة (§5.1). */
   rowNote: 'البند',
   rowParty: 'الزبون',
+  rowPartyCollect: 'الطرف',
+  rowQuantity: 'الكمية',
+  rowCategory: 'النوع',
   rowFund: 'الصندوق',
   rowDate: 'التاريخ',
+  /** 1ح: صف الزبون الاختياري في بطاقة البيع. */
+  addName: 'أضف اسماً',
 } as const;
 
-/* ── المنطق: قراءة النية والقيم من كلام المستخدم ─────────────────────── */
-
-/** كلمات الأمر (مفاتيح س6/س7 نفسها بعد التوحيد). */
-const CMD_KEYS = ['سجل', 'اكتب', 'دون'];
-/** الفعل الخارج: مصروف/شراء (س6). «شرا» لا «شراء»: النص موحّد
- * (normalizeArabic يحذف الء) فالمفتاح يُكتب بشكله الموحّد ليطابق. */
-const OUT_KEYS = ['مصروف', 'شرا'];
-/** الفعل الداخل: بيع/تحصيل (س7 — التحصيل «قبض» لغة سوق مألوفة). */
-const IN_KEYS = ['بيع', 'تحصيل', 'قبض'];
-/** أفعال المصروف المحكية (بند ما قبل النشر 4 — أمر المالك):
- * «دفعت كهرباء» و«اشتريت قماش» لا تُفهمان مع أن سؤالنا نفسه يقول
- * «كم دفعت؟» — الفعل المحكي نفسه أمرٌ فلا يحتاج «سجّل» أمامه.
- * المفاتيح موحّدة (ى→ي) لتطابق النص الموحّد. */
-const OUT_VERB_KEYS = ['دفع', 'اشتري'];
+/* ── المنطق: قراءة النية من كلام المستخدم (parse.ts) ──────────────────── */
 
 /** هل الرسالة تبدو سؤالاً جديداً لا جزءاً من الرحلة؟ (نمط النموذج: «؟»
- *  أو استفهامات المحرك) — تُغادر الرحلة ويبقى سؤالها نصاً (§4.1 «غيّر
- *  الموضوع»، §5.3 «تُركت»). */
+ *  أو استفهامات المحرك) — تُغادر الرحلة ويبقى سؤالها نصاً. */
 export function looksLikeNewQuestion(text: string): boolean {
-  return /[؟?]/.test(text) || /^(كم|شو|وين|مين|من |هل|كيف|ليش|متى)\b/.test(text.trim());
+  return /[؟?]/.test(text) || /^(كم|شو|وين|مين|من |هل|كيف|ليش|متى)\b/.test(normalizeArabic(text).trim());
 }
 
-/** الأرقام العربية الشرقية → غربية (normalizeAmount للوحة؛ هذا للنص الحر). */
+/** الأرقام العربية الشرقية → غربية. */
 function easternDigits(text: string): string {
   const map = '٠١٢٣٤٥٦٧٨٩';
   return text.replace(/[٠-٩]/g, (d) => String(map.indexOf(d)));
 }
 
-/** أول مبلغ في النص بالقروش (fils)، أو null: «7.000 د» و«7 دنانير»
- *  و«7.5» و«خليها 8» — الأرقام الشرقية والفاصلة الغربية معاً. */
+/** أول مبلغ في النص بالفلس، أو null: «7.000 د» و«7 دنانير» و«7.5» —
+ *  الأرقام الشرقية والفاصلة الغربية معاً. */
 export function parseAmountFils(text: string): number | null {
   const t = easternDigits(text).replace(/,/g, '');
-  const m = t.match(/(\d+(?:\.\d+)?)/);
+  const m = t.match(/(\d+(?:[.\u066B]\d+)?)/);
   if (!m) return null;
-  const fils = Math.round(Number.parseFloat(m[1]!) * 1000);
+  const fils = Math.round(Number.parseFloat(m[1]!.replace('\u066B', '.')) * 1000);
   return Number.isFinite(fils) && fils > 0 ? fils : null;
 }
 
 /** صندوق الرسالة من كلماته (درج/كاش → cash، حساب → account)، أو null.
- *  أسماء الصناديق نفسها تُقبل («الكاش»). قرار المالك 24/12/2026:
- *  صندوقان فقط — حُذفت «المحفظة» فكلمتها لم تعد تدل على صندوق (ترجع
- *  null فتسأل الرحلة عن الصندوق — سطر الصندوق وحده عُدل في ملف
- *  الخامس لأن النوع لم يعد يحمل المحفظة). */
+ *  قرار المالك 24/12/2026: صندوقان فقط. */
 export function fundIdFromText(text: string): FundId | null {
   const t = normalizeArabic(text);
   if (t.includes('درج') || t.includes('كاش')) return 'cash';
@@ -177,75 +193,65 @@ export function fundIdFromText(text: string): FundId | null {
   return null;
 }
 
-/** طرف البيع من «لـ…»: «لرنا العبادي» → «رنا العبادي». null حين لا ذكر.
- * حدود الكلمات لا تعمل مع الحروف العربية في JS (\b لا يعرفها — عيب
- * رُصد بسيناريو س7 نفسه: «سجّل بيع 25 دينار لرنا العبادي» ما كان يقرأ
- * الطرف فيسأل «ممن؟» بلا داعٍ) — فالحد الحقيقي: لا حرف عربي ولا رقم
- * قبل اللام. والاسم يقف عند أول رقم أو « من » (الصندوق) أو اسم صندوق. */
-function partyFromText(text: string): string | null {
-  const t = normalizeArabic(text);
-  const m = t.match(/(?:^|[^\u0600-\u06FF\d])لـ?([\u0600-\u06FF][\u0600-\u06FF\s]*)/);
-  if (!m) return null;
-  const name = m[1]!
-    .split(/[\d\u0660-\u0669]/)[0]!
-    .split(' من ')[0]!
-    .replace(/\s+(?:من\s+)?(?:درج|الكاش|الحساب|المحفظه).*$/, '')
-    .trim();
-  return name.length >= 2 ? name : null;
+/** نية من RegOp (parse.ts) — بالحقول الناقصة null كما جاءت (لا مخترعة). */
+export function journeyDraftFromReg(op: RegOp): AskJourneyDraft {
+  return {
+    kind: op.kind,
+    note: op.note,
+    amount: op.amount,
+    fund: (op.fund === 'cash' || op.fund === 'account' || op.fund === 'personal') ? op.fund : null,
+    ...(op.party !== null ? { party: op.party } : {}),
+    ...(op.quantity !== null && op.quantity !== undefined ? { quantity: op.quantity } : {}),
+    ...(op.date !== undefined ? { date: op.date } : {}),
+    ...(op.category !== null && op.category !== undefined ? { category: op.category } : {}),
+    ...(op.categoryGuessed ? { categoryGuessed: true } : {}),
+    ...(op.credit !== 'none' ? { credit: op.credit } : {}),
+    queue: op.queue,
+  };
 }
 
-/** نية الرحلة من الرسالة: null إن لم تكن نية س6/س7. القيم المذكورة
- *  تُقرأ من الكلام نفسه والناقص يبقى null فتسأل عنه الرحلة. */
-export function parseJourneyIntent(text: string): AskJourneyDraft | null {
-  const t = normalizeArabic(text);
-  // بند ما قبل النشر 4: فعل المصروف المحكي («دفعت/اشتريت») أمر بذاته —
-  // إلا إن كانت الرسالة سؤالاً («كم دفعت؟» سؤالنا نحن) فتذهب للمحرك
-  // كما كانت. الكلمات الاسمية («سجّل مصروف») كما هي لا تحتاج هذا الحرز
-  // لأن «سجّل» شرطها.
-  const verbExpense = OUT_VERB_KEYS.some((k) => t.includes(k));
-  const hasCmd = CMD_KEYS.some((k) => t.includes(k)) || (verbExpense && !looksLikeNewQuestion(text));
-  if (!hasCmd) return null;
-  const isOut = OUT_KEYS.some((k) => t.includes(k)) || verbExpense;
-  const isIn = IN_KEYS.some((k) => t.includes(k));
-  if (isOut === isIn) return null; // ليست نية فعل معروفة (س6/س7 وحدهما).
-  const kind: AskJourneyKind = isOut ? 'out' : 'in';
-  const amount = parseAmountFils(text);
-  const fund = fundIdFromText(text);
-  // الداخل: الطرف undefined حتى يُسأل عنه (null محجوزة لـ«بدون اسم»).
-  const party = kind === 'in' ? (partyFromText(text) ?? undefined) : null;
-  // البند: كلام المستخدم بعد نزع الأمر والفعل والأرقام وعملاتها
-  // والصناديق والطرف — النموذج نفسه («طباعة ملصقات» من «سجّل مصروف
-  // طباعة ملصقات»). الفارغ يسقط إلى كلمة الفعل. (بلا \b: حدود الكلمات
-  // لا تعمل مع الحروف العربية في JS.)
-  const note = easternDigits(text)
-    .replace(/[\u064B-\u065F\u0670]/gu, '')
-    .replace(/\d+(?:[.,]\d+)?/g, ' ')
-    .replace(/دينار|دنانير|فلس|قروش/g, ' ')
-    .replace(/من\s+(?:درج|الحساب|المحفظة)|الكاش|درج|كاش|الحساب|حساب|المحفظة|محفظة/g, ' ')
-    .replace(/سجّل لي|سجل لي|اكتب لي|سجّل|سجل|اكتب|دوّن|دون|لي/g, ' ')
-    // بند 4: أفعال المصروف المحكية تُنزع من البند كما تُنزع أسماء الأفعال
-    // (الأشكال الخام واليائية معًا — النص هنا غير موحّد).
-    .replace(/اشتريت|اشتري|اشترى|دفعت|دفع/g, ' ')
-    .replace(/مصروف|شراء?|بيع|تحصيل|قبض/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return { kind, note: note || (kind === 'out' ? 'مصروف' : 'بيع'), amount, fund, party };
+/** نية الرحلة من الرسالة: null إن لم تكن تسجيلاً؛ clarify = استيضاح
+ *  («مبيعات 5» أو الدين أم عملية جديدة — البندان 1أ/1ب)؛ ops = عمليات. */
+export function parseJourneyIntent(
+  text: string,
+  debts: RegDebts,
+  today: string,
+): { draft: AskJourneyDraft } | { clarify: { question: 'bare-type' | 'debt-or-new'; op: RegOp } } | null {
+  const r = parseRegistration(text, debts, today);
+  if (r === null) return null;
+  if ('clarify' in r) return { clarify: r.clarify };
+  return { draft: journeyDraftFromReg(r.ops[0]!) };
 }
 
-/** الخطوة التالية الناقصة (ترتيب §4.2 ثم الأشخاص ثم §4.1): المبلغ أولاً،
- *  ثم طرف الداخل، ثم الصندوق — أو null إن اكتملت المسودة. */
+/** الخطوة الناقصة التالية (1ح: سؤال واحد كل مرة بترتيب الفعل):
+ *  البيع والتحصيل والسداد والسحب والإيداع والتحويل: المبلغ ثم الصندوق؛
+ *  المصروف: المبلغ ثم النوع ثم الصندوق (مع مالي الشخصي)؛
+ *  التحصيل والسداد: المبلغ ثم الطرف (من أصحاب الديون) ثم الصندوق؛
+ *  «على الحساب» (1هـ): سؤال الحساب أم دين قبل الصندوق. */
 export function nextJourneyStep(draft: AskJourneyDraft): Exclude<AskJourneyStep, 'idle' | 'card'> | null {
   if (draft.amount === null) return 'amount';
-  if (draft.kind === 'in' && draft.party === undefined) return 'party';
+  if (draft.kind === 'expense' && draft.category == null) return 'category';
+  if ((draft.kind === 'collect' || draft.kind === 'settle') && draft.party === undefined) return 'party';
+  if (draft.credit === 'accountUnknown') return 'account';
   if (draft.fund === null) return 'fund';
   return null;
 }
 
 /** نص سؤال الخطوة بحسب الفعل. */
-export function journeyQuestionText(step: Exclude<AskJourneyStep, 'idle' | 'card'>, kind: AskJourneyKind): string {
-  if (step === 'amount') return kind === 'out' ? JOURNEY_TEXTS.askAmountOut : JOURNEY_TEXTS.askAmountIn;
-  if (step === 'fund') return kind === 'out' ? JOURNEY_TEXTS.askFundOut : JOURNEY_TEXTS.askFundIn;
-  return JOURNEY_TEXTS.askParty;
+export function journeyQuestionText(
+  step: Exclude<AskJourneyStep, 'idle' | 'card'>,
+  kind: AskJourneyKind,
+): string {
+  if (step === 'amount') {
+    if (kind === 'expense' || kind === 'withdraw') return JOURNEY_TEXTS.askAmountExpense;
+    if (kind === 'collect') return JOURNEY_TEXTS.askAmountCollect;
+    if (kind === 'settle') return JOURNEY_TEXTS.askAmountSettle;
+    return JOURNEY_TEXTS.askAmountSale;
+  }
+  if (step === 'category') return JOURNEY_TEXTS.askCategory;
+  if (step === 'account') return JOURNEY_TEXTS.askAccount;
+  if (step === 'party') return kind === 'collect' ? JOURNEY_TEXTS.askPartyCollect : JOURNEY_TEXTS.askPartySettle;
+  return kind === 'sale' || kind === 'collect' || kind === 'deposit' ? JOURNEY_TEXTS.askFundIn : JOURNEY_TEXTS.askFundOut;
 }
 
 /* ── المحرك: المخزن الحي للرحلة (نمط الجلسة نفسه) ────────────────────── */
@@ -253,15 +259,13 @@ export function journeyQuestionText(step: Exclude<AskJourneyStep, 'idle' | 'card
 /** ما يحمله الهبوط من معلومات الفعل — يُسلَّح عند «saved» ويُستهلك في
  *  onClosed (§6: لا انتقال قبل أن تختفي المحادثة كاملة — ك10). */
 export interface AskJourneyLanding {
-  /** حمولة movement/save الواحدة (ك7/ك8: فعل واحد). */
-  input: MovementInput;
+  /** حمولة الفعل الواحد (ك7/ك8) — شكل actionOf في الشاشة (movement أو
+   *  form/collectPay أو form/expense) — تصرّفه الشاشة عند الهبوط. */
+  action: unknown;
   /** معرّف الحركة القادم (ح{n+1}) — يقرأه «تراجع» (ك11). */
   movementId: string;
-  /** عنوان البطاقة (سطر الإيصال). */
   title: string;
-  /** §6 خطوة 9: نص Toast الهبوط («سُجّل المصروف»). */
   label: string;
-  /** ك11: نص Toast ما بعد التراجع («تراجعت عن المصروف»). */
   undoneLabel: string;
 }
 
@@ -269,22 +273,22 @@ export interface AskJourneyLanding {
 export interface AskJourneyToast {
   label: string;
   movementId: string;
-  /** معه «تراجع» (5000)؛ بدونه 3000 (بعد التراجع نفسه). */
   action: boolean;
-  /** ك11: نص Toast ما بعد التراجع («تراجعت عن المصروف»). */
   undoneLabel: string;
 }
 
 interface AskJourneyLive {
   step: AskJourneyStep;
   draft: AskJourneyDraft | null;
+  /** استيضاح معلق: «مبيعات 5» أو الدين أم عملية جديدة (1أ/1ب). */
+  clarify: { question: 'bare-type' | 'debt-or-new'; op: RegOp } | null;
   /** مايكرو يفكر في سؤال الرحلة (مثل ui.askPending لكن بلا محرك). */
   thinking: boolean;
   landing: AskJourneyLanding | null;
   toast: AskJourneyToast | null;
 }
 
-let live: AskJourneyLive = { step: 'idle', draft: null, thinking: false, landing: null, toast: null };
+let live: AskJourneyLive = { step: 'idle', draft: null, clarify: null, thinking: false, landing: null, toast: null };
 const listeners = new Set<() => void>();
 
 function writeLive(next: AskJourneyLive) {
@@ -302,22 +306,34 @@ export function useAskJourney(): AskJourneyLive {
   return useSyncExternalStore(subscribe, () => live);
 }
 
-/** آخر حالة حية خارج المكوّنات (مؤقتات onClosed خارج التركيب). */
+/** آخر حالة حية خارج المكوّنات. */
 export function askJourneyLive(): AskJourneyLive {
   return live;
 }
 
 /** للاختبارات وحدها: إعادة الحالة بين الاختبارات. */
 export function __resetAskJourney() {
-  writeLive({ step: 'idle', draft: null, thinking: false, landing: null, toast: null });
+  writeLive({ step: 'idle', draft: null, clarify: null, thinking: false, landing: null, toast: null });
 }
 
 /* ── المحرك: الانتقالات (كلها نقية فوق الكائن الحي) ──────────────────── */
 
 /** بداية الرحلة: المسودة من النية، والخطوة أول ناقص، والتفكير يعمل. */
 export function journeyStart(draft: AskJourneyDraft) {
-  const step = nextJourneyStep(draft);
-  writeLive({ ...live, draft, step: step ?? 'card', thinking: true });
+  const step = nextJourneyStep(draft) ?? 'card';
+  writeLive({ ...live, draft, step, clarify: null, thinking: true });
+}
+
+/** استيضاح معلق (1أ/1ب): «مبيعات 5» أو الدين أم عملية جديدة — أزراره
+ *  تعيش مسار سؤال الأشخاص (step: 'party') فتُرسم AskReplies وتُجاب
+ *  من الشاشة عبر answerClarify (قبل خطوات الرحلة). */
+export function journeyClarify(clarify: { question: 'bare-type' | 'debt-or-new'; op: RegOp }) {
+  writeLive({ ...live, clarify, step: 'party', thinking: true });
+}
+
+/** جواب الاستيضاح استُهلك (نعم/لا أو على الدين/عملية جديدة). */
+export function journeyClarifyDone() {
+  writeLive({ ...live, clarify: null });
 }
 
 /** وصل عقدة السؤال بعد التفكير — لا شيء لو غادر المستخدم الرحلة. */
@@ -326,56 +342,54 @@ export function journeyThinkingDone() {
   writeLive({ ...live, thinking: false });
 }
 
-/** جواب خطوة عمِل (مبلغ/طرف/صندوق): المسودة تُحدَّث والخطوة تنتقل. */
+/** جواب خطوة عمِل (مبلغ/طرف/تصنيف/صندوق): المسودة تُحدَّث وتنتقل. */
 export function journeyAnswer(patch: Partial<AskJourneyDraft>) {
   if (live.draft === null) return;
   const draft = { ...live.draft, ...patch };
-  const step = nextJourneyStep(draft);
-  writeLive({ ...live, draft, step: step ?? 'card', thinking: true });
+  const step = nextJourneyStep(draft) ?? 'card';
+  writeLive({ ...live, draft, step, thinking: true });
 }
 
-/** البطاقة تنتظر (§5.3 pending) — وصل عقدتها بعد سؤالها/تعديلها. */
+/** البطاقة تنتظر (§5.3 pending). */
 export function journeyCardOpen() {
   writeLive({ ...live, step: 'card', thinking: true });
 }
 
-/** «افتحها» (§5.3 held): البطاقة تعود تنتظر في مكانها — بلا تفكير. */
+/** «افتحها» (§5.3 held). */
 export function journeyCardReopen() {
   writeLive({ ...live, step: 'card', thinking: false });
 }
 
-/** تحديث المسودة الحية بلا انتقال (أدوات التعديل على البطاقة — تم
- *  والصندوق): المصدر الواحد للمسودة حتى التعديل بالكتابة بعدها. */
+/** تحديث المسودة الحية بلا انتقال (أدوات التعديل على البطاقة). */
 export function journeyDraftPatch(patch: Partial<AskJourneyDraft>) {
   if (live.draft === null) return;
   writeLive({ ...live, draft: { ...live.draft, ...patch } });
 }
 
-/** التعديل بالكتابة (§5.3): قيمة جديدة في البطاقة نفسها، لا نسختان. */
+/** التعديل بالكتابة (§5.3). */
 export function journeyEditByWriting(patch: Partial<AskJourneyDraft>) {
   if (live.draft === null) return;
   writeLive({ ...live, draft: { ...live.draft, ...patch }, step: 'card', thinking: true });
 }
 
-/** غادر المستخدم الرحلة (تغيّر الموضوع/إيقاف): لا مسودة ولا خطوة. */
+/** غادر المستخدم الرحلة (تغيّر الموضوع/إيقاف). */
 export function journeyAbort() {
-  writeLive({ ...live, draft: null, step: 'idle', thinking: false });
+  writeLive({ ...live, draft: null, step: 'idle', clarify: null, thinking: false });
 }
 
-/** البطاقة صارت حالة (sending/saved/failed/…) — تُحفظ في عقدة الدورة
- *  عند الشاشة؛ هنا يُسلَّح الهبوط عند «saved» فقط. */
+/** يسلَّح الهبوط عند «saved». */
 export function journeyArmLanding(landing: AskJourneyLanding) {
   writeLive({ ...live, landing });
 }
 
-/** استهلاك الهبوط في onClosed: مرة واحدة (القيمة تُصفَّر). */
+/** استهلاك الهبوط في onClosed: مرة واحدة. */
 export function journeyTakeLanding(): AskJourneyLanding | null {
   const landing = live.landing;
   if (landing !== null) writeLive({ ...live, landing: null });
   return landing;
 }
 
-/** Toast الهبوط (§6 خطوة 9) — يركبه App فوق الشاشات. */
+/** Toast الهبوط (§6 خطوة 9). */
 export function journeyToastSet(toast: AskJourneyToast | null) {
   writeLive({ ...live, toast });
 }
@@ -392,7 +406,7 @@ export function nextJourneyMovementId(movements: ReadonlyArray<{ id: string }>):
 
 /* ── التوقيتات (النموذج + رموز الحركة، ملك المحاكاة) ──────────────────── */
 
-/** تفكير سؤال الرحلة — نفس مهلة المحرك م-ر20 (وحدة واحدة للشاشة كلها). */
+/** تفكير سؤال الرحلة — نفس مهلة المحرك م-ر20. */
 export const JOURNEY_THINK_MS = 1200;
 /** «يحفظ…» حتى جواب الخادم (النموذج 900). */
 export const JOURNEY_SAVE_MS = 900;
