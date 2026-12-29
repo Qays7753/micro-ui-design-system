@@ -8,8 +8,10 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { App } from '../App';
+import { SIM_OPENED_AT } from '../clock';
 import { SimProvider } from '../state/store';
-import { DELIVERIES, LISTINGS, ORDERS, SIM_TODAY } from '../data';
+import { DELIVERIES, ORDERS, SIM_TODAY } from '../data';
+import { MARKET_LISTINGS } from '../data/marketData';
 import { moneyText } from './parts';
 import { arabicCount } from '../lib/arabicCount';
 import { ORDERS_NOUN } from '../texts';
@@ -46,14 +48,14 @@ function approveButton(): HTMLElement {
 }
 
 describe('NotificationsScreen والمفتاح مفتوح', () => {
-  test('الجرس يفتح الصفحة الكاملة، وصفوف المالك الخمسة بمجموعات أيامها', async () => {
+  test('الجرس يفتح الصفحة الكاملة، وصفوف المالك الستة بمجموعات أيامها (مع بلاغي السوق الجديدين)', async () => {
     render(
       <SimProvider>
         <App />
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     expect(document.querySelector('.mds-notifications-page')).not.toBeNull();
     // §4: الفعل أولاً والاسم عريض، والسياق المنتج ثم المكان.
     expect(approveButton().textContent).toContain('3.000');
@@ -71,7 +73,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     await press(approveButton());
     // N04: الأزرار تختفي ومكانها سطر النتيجة، وToast فيه «تراجع».
     expect(screen.getByText('وافقت على السعر.')).toBeTruthy();
@@ -89,7 +91,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     await press(approveButton());
     expect(screen.getByText('وافقت على السعر.')).toBeTruthy();
     await act(async () => {
@@ -110,15 +112,24 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
   });
 
   test('ما يُحسم هنا يختفي من «يحتاجك» أيضاً — بلا تحديث للصفحة', async () => {
+    /* تثبيت الساعة عند ثلاث ساعات بعد فتح المحاكاة: انتهاء العرض
+     * (ساعتان بعد الفتح) يقع يومها دائماً فيكون العرض أول «يحتاجك»
+     * أياً كانت ساعة تشغيل الاختبار — وبين 22:00 و24:00 UTC يعبر
+     * الانتهاء منتصف الليل فيسقط من المعروض بلا هذا التثبيت. Date
+     * وحدها مزيفة فالمؤقتات الحية كما هي. */
+    vi.useFakeTimers({ toFake: ['Date'], now: SIM_OPENED_AT + 3 * 60 * 60 * 1000 });
     render(
       <SimProvider>
         <App />
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    // «يحتاجك» على الشاشة الرئيسية: بطاقة «عرض سعر ساري» لعمر الزعبي
-    expect(screen.getByText('عرض سعر ساري')).toBeTruthy();
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    // «يحتاجك» على الشاشة الرئيسية (MICRO-R7 05): بطاقة «ردّ على عرض
+    // عمر الزعبي» — أول القائمة (ينتهي اليوم) فجملتها الكاملة في
+    // الكبيرة ومعها مبلغها.
+    const needsText = () => document.querySelector('[data-section-kind="needs-you"]')?.textContent ?? '';
+    expect(needsText()).toContain('ردّ على عرض عمر الزعبي');
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     await press(approveButton());
     expect(screen.getByText('وافقت على السعر.')).toBeTruthy();
     // الرجوع إلى الشاشة الرئيسية: بطاقة السعر سقطت من «يحتاجك» —
@@ -127,7 +138,8 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    expect(screen.queryByText('عرض سعر ساري')).toBeNull();
+    expect(needsText()).not.toContain('ردّ على عرض عمر الزعبي');
+    vi.useRealTimers();
   });
 
   test('فتح إشعار من آخر القائمة ثم الرجوع: الشاشة نفسها والصف يضيء (N06)', async () => {
@@ -137,24 +149,26 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
-    // آخر الصفوف (تقرير الردّ — أمس) يفتح الإعلان، ثم الرجوع من الورقة.
-    // زر الصف شفاف فوق الشبكة المرئية — اسمه المتاح يحمل الجملة كاملة.
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
+    // صف بلاغ السوق الجديد (أمس) يفتح الإعلان نفسه — شاشة التفاصيل لا
+    // ورقة (أمر الجولة 3: نتيجة البلاغ ← الإعلان). زر الصف شفاف فوق
+    // الشبكة المرئية — اسمه المتاح يحمل الجملة كاملة.
     const lastRow = screen
       .getAllByRole('button')
-      .find((b) => (b.getAttribute('aria-label') ?? '').includes('على بلاغك'));
+      .find((b) => (b.getAttribute('aria-label') ?? '').includes('واتخذنا إجراءً'));
     expect(lastRow).toBeTruthy();
     await press(lastRow!);
-    expect(document.querySelector('.mds-notifications-page')).not.toBeNull();
-    // إغلاق ورقة الكائن
-    const dismiss = document.querySelector('[data-sim-bar] .mds-icon-button, .mds-sheet button[aria-label]');
-    if (dismiss) await press(dismiss);
+    // الشاشة انتقلت إلى تفاصيل الإعلان المُبلّغ عنه (20942)
+    expect(document.querySelector('[data-sim-screen-body="marketListing"], [data-sim-screen-body="marketListing-kit"]')).not.toBeNull();
+    expect(document.querySelector('.mds-notifications-page')).toBeNull();
+    // رجوع الهاتف يعيد صفحة الإشعارات بموضعها (useScrollRestore) والصف
+    // المفتوح يضيء ثم يهدأ.
+    window.history.back();
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 60));
+      await new Promise((r) => setTimeout(r, 120));
     });
-    // الصفحة باقية بموضعها (الشاشة لا تُفكك تحت الورقة) والصف يضيء ثم يهدأ.
     expect(document.querySelector('.mds-notifications-page')).not.toBeNull();
-    expect(screen.getAllByRole('button').some((b) => (b.getAttribute('aria-label') ?? '').includes('على بلاغك'))).toBe(true);
+    expect(screen.getAllByRole('button').some((b) => (b.getAttribute('aria-label') ?? '').includes('واتخذنا إجراءً'))).toBe(true);
   });
 
   test('السائق والمورّد بصفوفهما، والمراجع فارغ حقيقة', async () => {
@@ -169,7 +183,8 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     expect(document.querySelector('.mds-notifications-page')).not.toBeNull();
     expect(screen.getByText('افتح الطلب')).toBeTruthy();
     expect(screen.getByText('أرفق إثبات التسليم قبل انتهاء المهلة')).toBeTruthy();
-    // المورّد: قرار المراجعة بزره
+    // المورّد: قرار المراجعة بزره، وإشعارات السوق السبعة الجديدة
+    // (أمر الجولة 3): نشر وتعديل وإيقاف وإخفاء وتوثيق ونشر فوري.
     cleanup();
     window.localStorage.clear();
     render(
@@ -178,11 +193,26 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('مخبز الأصيل للجملة'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 2 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 6 غير مقروءة' }));
     expect(document.querySelector('.mds-notifications-page')).not.toBeNull();
     expect(screen.getByText('لم يُقبل إعلانك: الصور غير واضحة')).toBeTruthy();
     expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
     expect(screen.getByText('عدّل الإعلان')).toBeTruthy();
+    // إشعارات السوق (أمر الجولة 3): النصوص المعتمدة — الجملة بجزئيها
+    // (الفعل ثم الاسم العريض) لأن الاسم عنصر مستقل داخل الجملة.
+    expect(screen.getByText(/نُشر إعلانك/)).toBeTruthy();
+    expect(screen.getByText('كراتين شحن مضلعة 40×30 سم — كرتون خمس طبقات')).toBeTruthy();
+    expect(screen.getByText(/يحتاج تعديلاً قبل النشر/)).toBeTruthy();
+    expect(screen.getByText('سكر ناعم للتزيين — كيس 10 كغ')).toBeTruthy();
+    expect(screen.getByText(/أوقفت الإدارة إعلانك/)).toBeTruthy();
+    expect(screen.getByText('ورق كب كيك — رول 500 قطعة')).toBeTruthy();
+    /* «اطّلع على السبب» في إشعارين: الإيقاف والتوثيق المرفوض. */
+    expect(screen.getAllByText(/اطّلع على السبب/).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/لعدم تأكيد التوفر. أعد نشره بضغطة/)).toBeTruthy();
+    expect(screen.getByText('بسكويت شاي مغطى — كرتونة 12 علبة')).toBeTruthy();
+    expect(screen.getByText(/وُثّق نشاطك. تظهر شارة "موثّق" على إعلاناتك/)).toBeTruthy();
+    expect(screen.getByText(/لم يُقبل التوثيق/)).toBeTruthy();
+    expect(screen.getByText(/إعلاناتك الجديدة ستُنشر فوراً/)).toBeTruthy();
     // المراجع: فارغ بسرده §7
     cleanup();
     window.localStorage.clear();
@@ -204,7 +234,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     const card = document.querySelector('.sim-morning-message');
     expect(card).not.toBeNull();
     expect(screen.getByText('يومك في Zman Greens')).toBeTruthy();
@@ -240,7 +270,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     const btn = approveButton();
     // المعروض: شكل المال الواحد (ثلاث كسور وفاصل آلاف) بدلالة البيانات.
     expect(btn.textContent).toContain(expected);
@@ -259,17 +289,86 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     const page = document.querySelector('.mds-notifications-page');
     expect(page).not.toBeNull();
     const text = page?.textContent ?? '';
     // الكلمتان الباقيتان من المشروع القديم اختفتا من صفحة المالك.
     expect(text).not.toContain('قماش');
     expect(text).not.toContain('كوز');
-    // السياقان مشتقان من البيانات: وصف ت3 وعنوان الإعلان المُبلّغ عنه.
+    // السياقان مشتقان من البيانات: وصف ت3 وعنوانا الإعلانين المُبلّغ
+    // عنهما (أمر الجولة 3: بلاغا المالك على إعلاني السوق الجديدة
+    // 20942 و20943 — القصة المتصلة مع إشعار الإيقاف عند المورد).
     const d3 = DELIVERIES.find((x) => x.id === 'ت3')!;
     expect(text).toContain(`${d3.description} · ${d3.from} إلى ${d3.to}`);
-    const reported = LISTINGS.find((l) => l.id === 'ع1')!;
-    expect(text).toContain(reported.title);
+    const taken = MARKET_LISTINGS.find((l) => l.id === '20942')!;
+    const clear = MARKET_LISTINGS.find((l) => l.id === '20943')!;
+    expect(text).toContain(`راجعنا بلاغك عن الإعلان ${taken.id}، واتخذنا إجراءً.`);
+    expect(text).toContain(taken.title);
+    expect(text).toContain(`راجعنا بلاغك عن الإعلان ${clear.id}، ولم نجد مخالفة.`);
+    expect(text).toContain(clear.title);
   });
+  test('إشعارات السوق (أمر الجولة 3): كل إشعار يفتح وجهته — المنشور والبلاغان يفتحان الإعلان، وما يحتاج صاحبه يفتح إعلاناتي، والتوثيق المقبول صفحة المورد والمرفوض شاشة التوثيق', async () => {
+    /* المورّد: الإعلانات الأربعة والتوثيق */
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('مخبز الأصيل للجملة'));
+    await press(screen.getByRole('button', { name: 'الإشعارات، 6 غير مقروءة' }));
+    const rowOf = (part: string) =>
+      screen.getAllByRole('button').find((b) => (b.getAttribute('aria-label') ?? '').includes(part))!;
+    // المنشور: يفتح تفاصيل الإعلان نفسه (20931)
+    await press(rowOf('نُشر إعلانك'));
+    expect(document.querySelector('[data-sim-screen-body="marketListing"], [data-sim-screen-body="marketListing-kit"]')).not.toBeNull();
+    window.history.back();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // يحتاج تعديلاً: يفتح إعلاناتي (مجموع «يحتاج إجراء» فيها السكر)
+    await press(rowOf('يحتاج تعديلاً قبل النشر'));
+    expect(document.querySelector('[data-sim-screen-body="myListings"]')).not.toBeNull();
+    expect(screen.getByText('سكر ناعم للتزيين — كيس 10 كغ')).toBeTruthy();
+    window.history.back();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // أوقفت الإدارة: إعلاناتي (الموقوفة)
+    await press(rowOf('أوقفت الإدارة إعلانك'));
+    expect(document.querySelector('[data-sim-screen-body="myListings"]')).not.toBeNull();
+    expect(screen.getByText('ورق كب كيك — رول 500 قطعة')).toBeTruthy();
+    window.history.back();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // أُخفي لعدم تأكيد التوفر: إعلاناتي (يحتاج إجراء)
+    await press(rowOf('لعدم تأكيد التوفر'));
+    expect(document.querySelector('[data-sim-screen-body="myListings"]')).not.toBeNull();
+    expect(screen.getByText('بسكويت شاي مغطى — كرتونة 12 علبة')).toBeTruthy();
+    window.history.back();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // وُثّق نشاطك: صفحة المورد (إعلانات مخبز الأصيل للجملة)
+    await press(rowOf('وُثّق نشاطك'));
+    expect(document.querySelector('[data-sim-screen-body="marketResults"]')).not.toBeNull();
+    expect(screen.getByText('إعلانات مخبز الأصيل للجملة')).toBeTruthy();
+    window.history.back();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // لم يُقبل التوثيق: شاشة التوثيق (S-04 — ورقة «وثّق نشاطك»)
+    await press(rowOf('لم يُقبل التوثيق'));
+    expect([...document.querySelectorAll('.mds-sheet')].some((s) => (s.getAttribute('aria-label') ?? '').includes('وثّق نشاطك'))).toBe(true);
+    const dismiss = document.querySelector('.mds-sheet button[aria-label]');
+    if (dismiss) await press(dismiss);
+    // إعلاناتك الجديدة ستُنشر فوراً: إعلاناتي
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    await press(rowOf('ستُنشر فوراً'));
+    expect(document.querySelector('[data-sim-screen-body="myListings"]')).not.toBeNull();
+  });
+
 });

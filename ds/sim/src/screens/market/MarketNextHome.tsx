@@ -271,15 +271,16 @@ export function MarketNextHomeBody({ onNavigate }: { onNavigate: (view: MarketNe
       {seen.length > 0 ? (
         <>
           <Section label={NEXT_WORDS.recentTitle}>
-            {/* §1.5 (أمر المطابقة 26/12): بلا بطاقة بيضاء — الصورة 104
-                والاسم والسعر تحتها؛ sim-next-recent يجرد بطاقة mini من
-                سطحها هنا وحده (شريط الرئيسية القديمة لا يمس). */}
-            <div className="sim-market-strip sim-next-recent" role="list">
+            {/* MICRO-R7 (3/11 §1/§3): «شاهدتها مؤخراً» هي بطاقة الإعلان
+                نفسها أصغر (142) بسعرها ووحدتها وزر حفظها — والصف صف
+                المكوّن mds-card-strip يبلغ حافة الشاشة ويمر بالإصبع. */}
+            <div className="mds-card-strip" role="list">
               {seen.map((l) => (
                 <ListingCard
                   key={l.id}
                   {...marketCardProps(l, {
                     saved: state.market.savedIds.includes(l.id),
+                    onSave: () => saveOrLogin(l.id),
                     onOpen: () => openListing(l.id),
                     mini: true,
                   })}

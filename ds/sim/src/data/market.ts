@@ -53,10 +53,29 @@ export const NOTIFICATIONS: readonly SimNotification[] = [
   // بقايا المشروع القديم وسط عالم المالك. صار على ع1 (مواد خام) وإعلان
   // ع6 وأقمشة المورّدين في السوق كما هي لغير المالك (بلاغات المراجعة
   // الثلاثة عند ع6 من مستخدمي السوق الآخرين).
-  { key: 'report_replied', role: 'owner', object: 'ع1', time: 'أمس 2:00 م', read: true },
+  // أمر الجولة 3 (إشعارات السوق): بلاغا المالك صارا على إعلاني السوق
+  // الجديدة (20942 و20943) بنصّيهما المعتمدين — قصة متصلة: بلاغه على
+  // ورق الكب كيك (20942) اتخذت الإدارة فيه إجراءً (الإعلان موقوف
+  // بإدارتها وإشعار المورد عنه موجود أدناه)، وبلاغه الأقدم على شرنك
+  // التغليف (20943) لم يجد مخالفة.
+  { key: 'report_action_taken', role: 'owner', object: '20942', time: 'أمس 2:00 م', read: false },
+  { key: 'report_no_violation', role: 'owner', object: '20943', time: '24/11 5:00 م', read: true },
   { key: 'booking_request_received', role: 'driver', object: 'ت4', time: '9:10 ص', read: false },
   { key: 'evidence_expiry_reminder', role: 'driver', object: 'ت3', time: '11:30 ص', read: false },
   { key: 'driver_review_decision', role: 'driver', object: 'اعتماد عمر الزعبي', time: '24/11 10:00 ص', read: true },
   { key: 'moderation_decision', role: 'supplier', object: 'ع5', time: 'أمس 4:00 م', read: false },
   { key: 'listing_freshness_reminder', role: 'supplier', object: 'ع2', time: '9:00 ص', read: false },
+  /* إشعارات السوق للمورد (أمر الجولة 3): الإعلانات والتوثيق — القصة:
+     طحين فاخره نُشر (20931)، وسكر التزيين يحتاج تعديلاً قبل النشر
+     (20935 — إعلان جديد في مجموع «يحتاج إجراء» في إعلاناتي)، وورق
+     الكب كيك أوقفته الإدارة (20942 — مجموع «الموقوفة»)، وبسكويت الشاي
+     أُخفي لعدم تأكيد التوفر (20933 — «أعد نشره بضغطة»). والتوثيق:
+     المحاولة الأولى لم تُقبل ثم وُثّق النشاط، ومعه أصبح النشر الفوري. */
+  { key: 'listing_published', role: 'supplier', object: '20931', time: '11:40 ص', read: false },
+  { key: 'listing_needs_edits', role: 'supplier', object: '20935', time: '10:05 ص', read: false },
+  { key: 'listing_suspended_by_admin', role: 'supplier', object: '20942', time: 'أمس 4:30 م', read: true },
+  { key: 'listing_hidden_no_availability', role: 'supplier', object: '20933', time: 'أمس 11:00 ص', read: true },
+  { key: 'supplier_verified', role: 'supplier', object: 'aseel', time: 'أمس 12:00 م', read: false },
+  { key: 'supplier_verification_rejected', role: 'supplier', object: 'aseel', time: '24/11 10:00 ص', read: true },
+  { key: 'supplier_auto_publish', role: 'supplier', object: 'aseel', time: 'أمس 12:05 م', read: false },
 ];

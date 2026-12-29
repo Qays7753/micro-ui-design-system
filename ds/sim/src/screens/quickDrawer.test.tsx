@@ -108,12 +108,12 @@ function totalText(): string {
   return heroNew?.textContent ?? '';
 }
 
-/** بلغة صندوق من شبكة «فلوسك» في المالية. */
+/** بلغة صندوق من قطع «فلوسك» في المالية (MICRO-R7 2/08: MoneyQuad). */
 function fundTile(name: string): string {
-  const tile = [...document.querySelectorAll('.mds-tile-grid .mds-tile')].find((el) =>
-    el.textContent?.includes(name),
+  const cell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')].find((el) =>
+    el.querySelector('.mds-money-quad-name')?.textContent === name,
   );
-  return tile?.querySelector('.mds-tile-value')?.textContent ?? tile?.textContent ?? '';
+  return cell?.textContent ?? '';
 }
 
 /** زر «حفظ» شريط إجراءات الورقة العليا (§4.1-3). */
@@ -214,15 +214,12 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       await saveBar('حفظ');
       expect(totalText()).toBe('2,281.750'); // دفعة مقدمة +10.000
       if (which === 'today') {
-        // والطلب نفسه في مجموعة «غداً» من «طلبات اليوم والغد» (صفه
-        // باسم عميلته — البند في ورقته).
-        const groups = document.querySelector('.sim-day-group--today')?.parentElement;
-        const ghada = [...(groups?.querySelectorAll('.sim-day-group') ?? [])].find(
-          /* جولة عيوب 28/12 (بند 3): عنوان «غداً» يحمل عدده الكلي —
-             العنوان يبدأ بالكلمة ويليه عددها (طلبان). */
-          (g) => (g.textContent ?? '').startsWith('غداً'),
+        // والطلب نفسه في قسم «طلبات غداً» (MICRO-R7 07: قسمان بعنوانيهما
+        // — صفه باسم عميلته، والبند في ورقته).
+        const tomorrowSection = [...document.querySelectorAll('[data-section-kind="data"]')].find((el) =>
+          (el.querySelector('.mds-section-header')?.textContent ?? '').includes('طلبات غداً'),
         );
-        expect(ghada?.parentElement?.textContent).toContain('ليلى نصر');
+        expect(tomorrowSection?.textContent).toContain('ليلى نصر');
       }
     },
   },

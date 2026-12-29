@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
 import { NOTIFY_ORDERS_NEXT_READY, MARKET_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
+import { BarLogo } from '../shell/BarLogo';
 import type { ComponentType, ReactNode } from 'react';
 import {
   AskAboutThis,
@@ -19,10 +20,15 @@ import {
   ChartIcon,
   ContextBar,
   DataTable,
+  DebtIcon,
+  DeliveryIcon,
   DriverIcon,
+  FundBankIcon,
+  FundCashIcon,
   IconButton,
   Money,
   MenuIcon,
+  NoteIcon,
   NotificationsIcon,
   HandArrowDownIcon,
   HandArrowUpIcon,
@@ -30,7 +36,9 @@ import {
   OpExpenseIcon,
   OpOwnerIcon,
   OpSaleIcon,
+  OrderIcon,
   QuickActions,
+  RetryIcon,
   TransferIcon,
   UserCircleMinusIcon,
   UserCirclePlusIcon,
@@ -53,8 +61,8 @@ import {
   NavOrdersIcon,
   NavTodayIcon,
 } from '@micro/ds';
-import type { IconSize } from '@micro/ds';
-import { REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
+import type { IconSize, NeedsYouItem } from '@micro/ds';
+import { REEF, SIM_TODAY, FUNDS, MOVEMENT_OP_WORDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
 import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
@@ -91,8 +99,10 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
     const todayItems: BarSearchItem[] = [
       ...needs.map((n) => ({
         key: `need:${n.ref}`,
-        text: n.line,
-        label: n.line,
+        // MICRO-R7 (05): الجملة بلا مبلغه عنوان النتيجة، والسبب يدخل
+        // نص البحث فيجدها البحث بكلمته أيضاً.
+        text: `${needsTitle(n)} ${n.reason}`,
+        label: needsTitle(n),
         caption: 'يحتاجك',
         group: 'يحتاجك',
         open: { type: 'ui/openSheet', id: 'needsYouAll' } as SimAction,
@@ -407,7 +417,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة).
                 البند 127 (القرار 35): لا «اسأل» للزائر — المرساة كلها
                 تسقط في فرعه (طبقة الوصول تعالج غيابها). */}
-            {isGuest ? null : (
+            {/* أمر الجولة 3 البند 6: الشعار في شريط السائق والمورد
+                والمراجع ساكن (BarLogo) — بلا ضغط ولا ضغطة طويلة ولا
+                دعوة ولا فقاعة وليس زراً لقارئ الشاشة؛ المالك زره
+                التفاعلي كما هو والزائر بلا شيء. */}
+            {isGuest ? null : role && role !== 'owner' ? (
+              <BarLogo />
+            ) : (
               <span className="sim-ask-anchor" data-sim-ask-target="" data-sim-ask-loading={ui.askPending ? '' : undefined}>
                 <AskButton
                   selected={ui.askUnread}
@@ -634,54 +650,295 @@ export function projectView(s: SimState): ProjectView {
   };
 }
 
-// ── The live «يحتاجك» selectors (§5.1's fixed order, from the live state) ─
+// ── The live «يحتاجك» selectors (MICRO-R7 2/05 §3/§4) ──────────────────
 
+/** أنواع «يحتاجك» — جدول 05 §4 (طلب متأخر جديد في القائمة). */
+export type NeedsKind =
+  | 'quote'
+  | 'overdueReceivable'
+  | 'negativeFund'
+  | 'incomplete'
+  | 'deliveredUnpaid'
+  | 'proposal'
+  | 'draft'
+  | 'overdueOrder';
+
+/** عنصر «يحتاجك» الخام (05 §3): todayNeedsYouList ترجع الجملة والسبب
+ *  والمبلغ والموعد بدل line واحد — تركيب الجملة الكبيرة (مبلغها فيها)
+ *  والصف الصغير (بلا مبلغه، والمبلغ في عمود النهاية) عند المضيف
+ *  (useNeedsYouItems هنا تركّبهما بحسب الموضع كما حالات 05). */
 export interface NeedsItem {
-  kind: 'quote' | 'overdueReceivable' | 'negativeFund' | 'incomplete' | 'deliveredUnpaid' | 'proposal' | 'draft';
+  kind: NeedsKind;
   ref: string;
-  /** The object's display line (e.g. «ت1 · عرض سعر ساري 3 د»). */
-  line: string;
+  /** افتتاح الجملة — يبدأ بفعل: «حصّل»، «ردّ على عرض عمر الزعبي». */
+  lead: string;
+  /** ذيل الجملة بعد المبلغ (الدين وحده): «من سلمى الحوراني». */
+  tail: string;
+  /** أين يقف المبلغ في الجملة الكبيرة: وسطها، أو آخرها بنقطتين (العرض)،
+   *  أو لا يقف فيها (بقية الأنواع — مبلغها في عمود النهاية وحده). */
+  amountAt: 'mid' | 'end' | 'none';
+  /** السبب: «تأخرت 5 أيام، طلب 1172». */
+  reason: string;
+  /** السبب مستعجل (تأخر أو ينتهي اليوم — 05 §4): لون التنبيه في الكبيرة. */
+  urgent: boolean;
+  /** المبلغ فلساً، أو null حين لا يُعرف (N06 «قيمة مفقودة»). */
+  amount: number | null;
+  /** عمود النهاية في الصف الصغير: قيمة (Money أو «—») أو سهم تقدم. */
+  valueSlot: boolean;
+  /** اتجاه مبلغ الصف: داخل/خارج/تحويل، أو flat بلا اتجاه (السالب يُرسم
+   *  تحت الصفر وحده، والعرض بلا لون اتجاه). */
+  amountTone: 'in' | 'out' | 'transfer' | 'flat';
+  /** كلمة تحت مبلغ الصف: «لم يُحفظ». */
+  status?: string;
+  /** الموعد: دقائق من منتصف الليل إن انتهى اليوم (يرتّب أولاً، الأقرب
+   *  ساعةً أولاً)، وإلا null. */
+  endsTodayMinutes: number | null;
+  /** مرساة العمر (ISO، أو معرف حين يغيب التاريخ) — الأقدم أولاً في ما
+   *  بلا مبلغ معروف. */
+  since: string;
 }
 
-/** The «يحتاجك» of مشروع اليوم — §5.1's fixed order, live، بكلمات مانج:
- *  المستحقات المتأخرة، وبيانات غير مكتملة، وطلبات بانتظار التحصيل (MC2). */
-export function todayNeedsYouList(s: SimState): NeedsItem[] {
+/** مقارنة الترتيب (05 §4): ما ينتهي اليوم أولاً (الأقرب ساعةً أولاً)،
+ *  ثم الأكبر مبلغاً بقيمته بلا إشارة، ثم ما بلا مبلغ معروف والأقدم
+ *  أولاً. */
+function needsCompare(a: NeedsItem, b: NeedsItem): number {
+  if (a.endsTodayMinutes !== null || b.endsTodayMinutes !== null) {
+    if (a.endsTodayMinutes !== null && b.endsTodayMinutes !== null) {
+      return a.endsTodayMinutes - b.endsTodayMinutes;
+    }
+    return a.endsTodayMinutes !== null ? -1 : 1;
+  }
+  if (a.amount !== null || b.amount !== null) {
+    if (a.amount !== null && b.amount !== null) return Math.abs(b.amount) - Math.abs(a.amount);
+    return a.amount !== null ? -1 : 1;
+  }
+  return a.since.localeCompare(b.since);
+}
+
+/** عمر الدين بكلمة بلا «منذ» — «تأخرت 5 أيام» لا «تأخرت منذ 5 أيام»
+ *  (TEXTS الدفعة 2: «تأخرت 5 أيام، طلب 1172»). */
+function debtAgeSince(since: string): string {
+  return debtAgeWord(since).replace(/^منذ /, '');
+}
+
+/** كلمة العملية القصيرة لجملة المسودة (TEXTS: «مصروف من الكاش») —
+ *  تسميات الدرج القصيرة، وورد العملية الكامل لما لا اختصار له. */
+const DRAFT_OP_SHORT: Partial<Record<Movement['op'], string>> = {
+  expense: 'مصروف',
+  sale: 'بيع',
+  collect: 'تحصيل',
+  pay: 'سداد',
+  deposit: 'إيداع',
+  withdraw: 'سحب',
+  transfer: 'تحويل',
+};
+
+/** موعد انتهاء العرض الساري: دقائق منتصف الليل إن انتهى اليوم، وكلمة
+ *  الموعد («ينتهي اليوم 8:00 م» / «غداً» / تاريخ) — من دقائق العرض
+ *  بعد فتح المحاكاة (الساعة الحية نفسها التي تقرأها QuoteExpiry). */
+function quoteDue(valid: { expiresInMinutes?: number } | undefined, now: number): {
+  endsTodayMinutes: number | null;
+  reason: string;
+  urgent: boolean;
+} {
+  if (!valid?.expiresInMinutes) return { endsTodayMinutes: null, reason: '', urgent: false };
+  const at = new Date(SIM_OPENED_AT + valid.expiresInMinutes * 60_000);
+  const dayOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const todayIso = dayOf(new Date(now));
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const time = time12(`${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`);
+  if (dayOf(at) === todayIso) {
+    return {
+      endsTodayMinutes: at.getHours() * 60 + at.getMinutes(),
+      reason: `ينتهي اليوم ${time}`,
+      urgent: true,
+    };
+  }
+  if (dayOf(at) === dayOf(tomorrow)) return { endsTodayMinutes: null, reason: `ينتهي غداً ${time}`, urgent: false };
+  return { endsTodayMinutes: null, reason: `ينتهي ${dateDisplay(dayOf(at))}`, urgent: false };
+}
+
+/** «يحتاجك» مشروع اليوم (MICRO-R7 2/05): المصادر كما كانت (حساب ما
+ *  يحتاجك لا يُلمس — 05 §5) مع الطلب المتأخر الجديد في القائمة،
+ *  والشيء الواحد يظهر مرة (طلب سُلّم ولم يُدفع وعليه دين متأخر يظهر
+ *  كدين فقط)، وترتيب §4. عناصرها خام — useNeedsYouItems تركّبها. */
+export function todayNeedsYouList(s: SimState, now: number = Date.now()): NeedsItem[] {
   const view = projectView(s);
   const out: NeedsItem[] = [];
+  // الشيء الواحد مرة (05 §4): الدين المتأخر المفتوح المرتبط بالطلب
+  // يغطيه — الطلب المسلّم غير المدفوع يظهر كدين فقط.
+  const coveredByOverdueDebt = (o: Order): boolean =>
+    view.debts.some(
+      (d) =>
+        d.side === 'forYou' &&
+        d.overdue &&
+        !d.settled &&
+        (d.linkedOrderId === o.id || o.linkedDebtId === d.id),
+    );
   const quote = view.deliveries.find((d) => d.status === 'quoteArrived');
   if (quote) {
     const valid = quote.quotes.find((q) => q.state === 'valid');
-    // عيب جولة التصليح 7هـ: سطر إنساني بلا رمز ت1 الداخلي — الاسم يميّز.
+    const due = quoteDue(valid, now);
+    // جولة عيوب 28/12 بند 1: الجملة تعرّف صاحب العرض — لا رمز ت1.
     out.push({
       kind: 'quote',
       ref: quote.id,
-      line: `عرض سعر ساري من ${quote.driver ?? 'السائق'} ${valid ? moneyText(valid.amount) : ''} د`,
+      lead: `ردّ على عرض ${quote.driver ?? 'السائق'}`,
+      tail: '',
+      amountAt: valid ? 'end' : 'none',
+      reason: valid ? due.reason : 'لم يصل السعر بعد',
+      urgent: valid ? due.urgent : false,
+      amount: valid ? valid.amount : null,
+      valueSlot: true,
+      amountTone: 'flat',
+      endsTodayMinutes: valid ? due.endsTodayMinutes : null,
+      since: quote.date ?? quote.id,
     });
   }
   for (const d of view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled)) {
-    out.push({ kind: 'overdueReceivable', ref: d.id, line: `${d.party}: ${moneyText(d.remaining)} د · ${debtAgeWord(d.since)}` });
+    out.push({
+      kind: 'overdueReceivable',
+      ref: d.id,
+      lead: 'حصّل',
+      tail: `من ${d.party}`,
+      amountAt: 'mid',
+      reason: `تأخرت ${debtAgeSince(d.since)}${d.linkedOrderId ? `، طلب ${d.linkedOrderId}` : ''}`,
+      urgent: true,
+      amount: d.remaining,
+      valueSlot: true,
+      amountTone: 'in',
+      endsTodayMinutes: null,
+      since: d.since,
+    });
   }
   for (const f of FUNDS) {
-    if (fundBalance(view.movements, f.id) < 0) {
-      out.push({ kind: 'negativeFund', ref: f.id, line: `${f.name} · رصيده سالب` });
+    const balance = fundBalance(view.movements, f.id);
+    if (balance < 0) {
+      out.push({
+        kind: 'negativeFund',
+        ref: f.id,
+        lead: `راجع ${f.name}، صار تحت الصفر`,
+        tail: '',
+        amountAt: 'none',
+        reason: 'ربما نسيت تسجيل شيء',
+        urgent: false,
+        amount: balance,
+        valueSlot: true,
+        amountTone: 'flat',
+        endsTodayMinutes: null,
+        since: '',
+      });
     }
   }
+  for (const o of view.orders.filter((o) => orderStatusOf(o) === 'overdue')) {
+    out.push({
+      kind: 'overdueOrder',
+      ref: o.id,
+      lead: `سلّم طلب ${o.customer}`,
+      tail: '',
+      amountAt: 'none',
+      reason: `متأخر منذ ${o.dueDate ? dateDisplay(o.dueDate) : '—'}، طلب ${o.id}`,
+      urgent: true,
+      amount: null,
+      valueSlot: false,
+      amountTone: 'flat',
+      endsTodayMinutes: null,
+      since: o.dueDate ?? o.id,
+    });
+  }
   for (const o of view.orders.filter((o) => o.missing?.length)) {
-    out.push({ kind: 'incomplete', ref: o.id, line: `طلب ${o.id} · ${o.content} · أكمل: ${o.missing!.join(' و')}` });
+    out.push({
+      kind: 'incomplete',
+      ref: o.id,
+      lead: `أكمل طلب ${o.customer}`,
+      tail: '',
+      amountAt: 'none',
+      reason: `طلب ${o.id}، ينقصه ${o.missing!.join(' و')}`,
+      urgent: false,
+      amount: null,
+      valueSlot: false,
+      amountTone: 'flat',
+      endsTodayMinutes: null,
+      since: o.dueDate ?? o.id,
+    });
   }
   for (const o of view.orders.filter((o) => orderStatusOf(o) === 'deliveredUnpaid')) {
-    out.push({ kind: 'deliveredUnpaid', ref: o.id, line: `طلب ${o.id} · ${o.content} · تحصيل` });
+    if (coveredByOverdueDebt(o)) continue;
+    // المبلغ المستحق فعلاً: دين الطلب المفتوح إن وُجد، وإلا سعره الكامل.
+    const debt = view.debts.find((d) => (d.linkedOrderId === o.id || o.linkedDebtId === d.id) && d.side === 'forYou' && !d.settled);
+    const collectable = debt ? debt.remaining : o.price;
+    out.push({
+      kind: 'deliveredUnpaid',
+      ref: o.id,
+      lead: 'حصّل',
+      tail: `من ${o.customer}`,
+      amountAt: collectable !== null && collectable !== undefined ? 'mid' : 'none',
+      reason: collectable !== null && collectable !== undefined ? `سُلّم ولم يُدفع، طلب ${o.id}` : `سُلّم طلب ${o.id}، وينقصه السعر`,
+      urgent: true,
+      amount: collectable ?? null,
+      valueSlot: true,
+      amountTone: 'in',
+      endsTodayMinutes: null,
+      since: o.dueDate ?? o.id,
+    });
   }
   const proposal = view.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
-  // عيب جولة التصليح 7هـ: بلا رمز البطاقة الداخلي في السطر.
-  if (proposal) out.push({ kind: 'proposal', ref: proposal.id, line: 'مقترح تعذّر ينتظر موافقتك' });
+  if (proposal) {
+    const customer = proposal.linkedOrderId
+      ? view.orders.find((o) => o.id === proposal.linkedOrderId)?.customer
+      : undefined;
+    out.push({
+      kind: 'proposal',
+      ref: proposal.id,
+      lead: customer ? `قرّر ماذا نفعل بطلب ${customer}` : 'قرّر ماذا نفعل بالتوصيلة',
+      tail: '',
+      amountAt: 'none',
+      reason: 'لم يستطع السائق التسليم',
+      urgent: false,
+      amount: null,
+      valueSlot: false,
+      amountTone: 'flat',
+      endsTodayMinutes: null,
+      since: proposal.date ?? proposal.id,
+    });
+  }
   /* V06 (MICRO-EDIT-MOVEMENT خلف MONEY_NEXT_READY، سطر واحد عند
    *  الثالث): الملغاة saved=false كذلك فلا تُعدّ مسودة — حراسة وحدها
    *  لا تغير شيئاً ما دام المفتاح مطفأاً (لا ملغاة في البذرة). */
   for (const m of view.movements.filter((m) => !m.saved && !m.cancelled)) {
-    out.push({ kind: 'draft', ref: m.id, line: `مسودة ${m.type === 'out' ? 'خارج' : m.type === 'in' ? 'داخل' : 'تحويل'} ${moneyText(m.amount)} د · ${m.note}` });
+    const opWord = DRAFT_OP_SHORT[m.op] ?? MOVEMENT_OP_WORDS[m.op];
+    const fromName = m.type === 'transfer' ? FUNDS.find((f) => f.id === m.from)?.name : FUNDS.find((f) => f.id === m.fund)?.name;
+    const toName = FUNDS.find((f) => f.id === m.to)?.name;
+    const where =
+      m.type === 'transfer' && fromName && toName
+        ? `من ${fromName} إلى ${toName}`
+        : fromName
+          ? `من ${fromName}`
+          : '';
+    out.push({
+      kind: 'draft',
+      ref: m.id,
+      lead: `أعد حفظ: ${m.note || MOVEMENT_OP_WORDS[m.op]}`,
+      tail: '',
+      amountAt: 'none',
+      reason: where ? `${opWord} ${where}` : opWord,
+      urgent: false,
+      amount: m.amount,
+      valueSlot: true,
+      amountTone: m.type === 'out' ? 'out' : m.type === 'in' ? 'in' : 'transfer',
+      status: 'لم يُحفظ',
+      endsTodayMinutes: null,
+      since: m.date ?? m.id,
+    });
   }
-  return out;
+  return out.sort(needsCompare);
+}
+
+/** عنوان عنصر «يحتاجك» بلا مبلغه — جملة الصف الصغير (05/TEXTS:
+ *  «حصّل من سلمى الحوراني» والمبلغ على اليسار). */
+export function needsTitle(item: NeedsItem): string {
+  return item.tail ? `${item.lead} ${item.tail}` : item.lead;
 }
 
 /** MC3 — صف الأزرار السريعة (C-07 بأ7/د1): مكوّن QuickActions الحقيقي
@@ -797,38 +1054,125 @@ export function QuickActionsDrawer() {
  *  المحاكاة. شبكة المكتبة نفسها (layout="grid" وmaxVisible و«المزيد»)
  *  باقية في ds/src كما أمر §2.3 — لا تُحذف. */
 
-/** MC3 — «يحتاجك» في «مشروعي الآن»: كل الأنواع ما عدا ما صار له قسم مانج
- *  خاص (المستحقات المتأخرة لها قسمها، والسالب له بطاقته) — بقيت الرحلات:
- *  العرض الساري، ويحتاج مراجعة، وبيانات غير مكتملة، وبانتظار التحصيل،
- *  ومقترح التعذّر، والمسودة. */
-export function todayNeedsAfterManag(s: SimState): NeedsItem[] {
-  return todayNeedsYouList(s).filter((i) => i.kind !== 'overdueReceivable' && i.kind !== 'negativeFund');
+/* MICRO-R7 (2/05 §3): todayNeedsAfterManag حُذفت — أقسام مانج الخاصة
+ *  (المتأخرة والموقف) دخلت كلها بطاقة «يحتاجك» الواحدة، فلم يبقَ مستهلك
+ *  لفلترتها. needsCard (خريطة أسماء البطاقات القديمة) حُذفت معها —
+ *  NeedsYou صفوفه من 06 لا بطاقات لكل نوع. */
+
+/** «يحتاجك» المالية (05 §4 «في المالية؟ نعم»): أشياء المال وحدها
+ *  بترتيب القائمة نفسه — الدين المتأخر والطلب غير المدفوع والمسودة
+ *  والصندوق السالب. بلا قطع: القسم يعرض الأول وصفّين و«الكل» فوق
+ *  الثلاثة (المكوّن والشاشة يقطعان للعرض). */
+export function financeNeedsYou(s: SimState, now: number = Date.now()): NeedsItem[] {
+  const MONEY_KINDS: NeedsKind[] = ['overdueReceivable', 'deliveredUnpaid', 'negativeFund', 'draft'];
+  return todayNeedsYouList(s, now).filter((i) => MONEY_KINDS.includes(i.kind));
 }
 
-/** The needs of a needs-item row's card component (the map's name). */
-export function needsCard(kind: NeedsItem['kind']): string {
-  switch (kind) {
-    case 'quote':
-      return 'QuoteCard';
-    case 'overdueReceivable':
-      return 'DebtCard';
-    case 'negativeFund':
-      return 'FundCard';
-    case 'proposal':
-      return 'IssueProposalCard';
-    case 'incomplete':
-    case 'deliveredUnpaid':
-      return 'OrderCard';
-    case 'draft':
-      return 'ObjectRow';
-  }
-}
-
-/** The finance screen's «يحتاجك» (2.7 item 5): drafts then overdue receivables. */
-export function financeNeedsYou(s: SimState): NeedsItem[] {
-  const drafts = todayNeedsYouList(s).filter((i) => i.kind === 'draft');
-  const overdue = todayNeedsYouList(s).filter((i) => i.kind === 'overdueReceivable');
-  return [...drafts, ...overdue].slice(0, 3);
+/** عناصر NeedsYou الجاهزة للرسم (05 §2/§3) — تركّبها الشاشتان
+ *  («مشروعي الآن» و«المالية») من القائمة الخام نفسها: الأول كبيراً
+ *  بجملته الكاملة (مبلغها فيها — N01)، والصفوف الصغيرة بجملة بلا
+ *  مبلغه والمبلغ في عمود النهاية (N02) — فالجملة تُركّب بحسب الموضع.
+ *  الإخفاء (N09): «المبلغ» مكان المبلغ في الكبيرة، وMoney في العمود
+ *  يخفي نفسه من السياق. الأزرار والصفوف تفتح ما في جدول 05 §4. */
+export function useNeedsYouItems(opts: { finance?: boolean; query?: string } = {}): NeedsYouItem[] {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const { hidden } = useAmountVisibility();
+  const q = opts.query?.trim() ?? '';
+  let raw = opts.finance ? financeNeedsYou(state) : todayNeedsYouList(state);
+  // S3: يُفلتر بالبحث المعتمد — نص العنصر عنوانه وسببه (كما في سجلّ
+  // البحث)، والفارغ يخفي القسم كله (N07).
+  if (q) raw = raw.filter((n) => `${needsTitle(n)} ${n.reason}`.includes(q));
+  return raw.map((item, index): NeedsYouItem => {
+    const icon: ReactNode =
+      item.kind === 'overdueReceivable' || item.kind === 'deliveredUnpaid' ? (
+        <DebtIcon size={20} />
+      ) : item.kind === 'draft' ? (
+        <RetryIcon size={20} />
+      ) : item.kind === 'negativeFund' ? (
+        item.ref === 'account' ? (
+          <FundBankIcon size={20} />
+        ) : (
+          <FundCashIcon size={20} />
+        )
+      ) : item.kind === 'quote' || item.kind === 'proposal' ? (
+        <DeliveryIcon size={20} />
+      ) : item.kind === 'incomplete' ? (
+        <NoteIcon size={20} />
+      ) : (
+        <OrderIcon size={20} />
+      );
+    const tone: NeedsYouItem['tone'] =
+      item.kind === 'overdueReceivable' || item.kind === 'deliveredUnpaid'
+        ? 'in'
+        : item.kind === 'draft'
+          ? 'waiting'
+          : undefined;
+    // جملة الأول تحمل مبلغها (N01)؛ ومع الإخفاء تحمل كلمة «المبلغ»
+    // (N09) — والعرض (amountAt end) يسقط مبلغه مع الإخفاء لا يكتبه.
+    const amount = item.amount;
+    const hasAmount = amount !== null && item.amountAt !== 'none';
+    const sentence: ReactNode =
+      index === 0 && hasAmount && !hidden && item.amountAt === 'mid' && amount !== null ? (
+        <>
+          {item.lead} <Money size="md" value={moneyText(amount)} /> {item.tail}
+        </>
+      ) : index === 0 && hasAmount && !hidden && item.amountAt === 'end' && amount !== null ? (
+        <>
+          {item.lead}: <Money size="md" value={moneyText(amount)} />
+        </>
+      ) : index === 0 && hasAmount && hidden && item.amountAt === 'mid' ? (
+        <>
+          {item.lead} المبلغ {item.tail}
+        </>
+      ) : (
+        needsTitle(item)
+      );
+    // عمود النهاية في الصف الصغير: المبلغ باتجاهه، أو «—» للقيمة
+    // المفقودة (N06)، أو لا عمود فيصير سهم تقدم (المكوّن).
+    const value: ReactNode | undefined = item.valueSlot ? (
+      amount === null ? (
+        <Money size="md" fils="small" value={null} />
+      ) : (
+        <Money
+          size="md"
+          fils="small"
+          value={moneyText(amount)}
+          direction={item.amountTone === 'flat' ? undefined : item.amountTone}
+        />
+      )
+    ) : undefined;
+    // زر الأول: الفعل نفسه لا «افتح» (جدول 05 §4).
+    const action: NeedsYouItem['action'] =
+      item.kind === 'overdueReceivable' || item.kind === 'deliveredUnpaid'
+        ? { label: 'سجّل التحصيل', onPress: () => dispatch({ type: 'ui/openSheet', id: `collect:${item.ref}` }) }
+        : item.kind === 'draft'
+          ? { label: 'أعد الحفظ', onPress: () => dispatch({ type: 'draft/save' }) }
+          : item.kind === 'negativeFund'
+            ? {
+                label: `راجع ${FUNDS.find((f) => f.id === item.ref)?.name ?? 'فلوسك'}`,
+                onPress: () => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' }),
+              }
+            : item.kind === 'quote'
+              ? { label: 'اعرض السعر', onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` }) }
+              : item.kind === 'proposal'
+                ? { label: 'اعرض الاقتراح', onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` }) }
+                : item.kind === 'incomplete'
+                  ? { label: 'أكمل الطلب', onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` }) }
+                  : { label: 'افتح الطلب', onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` }) };
+    return {
+      id: `${item.kind}:${item.ref}`,
+      icon,
+      tone,
+      sentence,
+      reason: item.reason || undefined,
+      urgent: item.urgent,
+      value,
+      status: item.status,
+      action,
+      onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` }),
+    };
+  });
 }
 
 /** A money string for Money's input (fils → the western-decimal string).

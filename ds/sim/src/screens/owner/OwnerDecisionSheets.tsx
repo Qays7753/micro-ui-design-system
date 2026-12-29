@@ -14,15 +14,16 @@
 import {
   AmountField,
   Button,
+  ConfirmSheet,
   ContactBar,
+  InlineBanner,
   ObjectRow,
-  SelectedIcon,
   Radio,
   RatingStars,
+  SaveState,
+  SelectedIcon,
   Sheet,
   TextArea,
-  InlineBanner,
-  SaveState,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -96,7 +97,7 @@ export function ApprovePriceSheet({ bookingId, onDismiss }: { bookingId: string;
   if (!b) return null;
   const price = b.offeredPrice ?? 0;
   return (
-    <Sheet label={`هل توافق على ${moneyD(price)} د؟`} onDismiss={onDismiss}>
+    <Sheet label={`هل توافق على ${moneyD(price)} د؟`} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">
           يصير الحجز مؤكدًا، ويلتزم {driverName} بالتنفيذ بهذا السعر
@@ -128,7 +129,7 @@ export function RejectPriceSheet({ bookingId, onDismiss }: { bookingId: string; 
   const { b, driverName } = useBooking(bookingId);
   if (!b) return null;
   return (
-    <Sheet label="هل ترفض السعر؟" onDismiss={onDismiss}>
+    <Sheet label="هل ترفض السعر؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">
           سيُلغى الطلب، ويصل {driverName} إشعار. يمكنك إرسال الطلب نفسه لسائق آخر.
@@ -159,7 +160,7 @@ export function NoShowSheet({ bookingId, onDismiss }: { bookingId: string; onDis
   const { b, driver, driverName } = useBooking(bookingId);
   if (!b) return null;
   return (
-    <Sheet label="ألم يحضر السائق؟" onDismiss={onDismiss}>
+    <Sheet label="ألم يحضر السائق؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">
           إن أخذ الغرض ونسي التسجيل، فلا تسجّل أنه لم يحضر. اتصل به أولًا.
@@ -194,9 +195,15 @@ export function ArrivedSheet({ bookingId, onDismiss }: { bookingId: string; onDi
   const dispatch = useSimDispatch();
   const { b, driverName } = useBooking(bookingId);
   const [paid, setPaid] = useState(b?.cod ? moneyText(b.cod.amount) : '');
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const initialPaid = b?.cod ? moneyText(b.cod.amount) : '';
+  const dirty = paid !== initialPaid;
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   if (!b) return null;
   return (
-    <Sheet label="هل وصل الغرض؟" onDismiss={onDismiss}>
+    <Sheet label="هل وصل الغرض؟" size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">سجّل هذا إن أكّد لك الزبون أنه استلم.</p>
         {b.cod ? (
@@ -228,6 +235,17 @@ export function ArrivedSheet({ bookingId, onDismiss }: { bookingId: string; onDi
           </Button>
         </div>
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -252,7 +270,7 @@ export function ReasonThenAdminSheet({
   const [reason, setReason] = useState<string | undefined>(undefined);
   const [note, setNote] = useState('');
   return (
-    <Sheet label={title} onDismiss={onDismiss}>
+    <Sheet label={title} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <Radio label="السبب" items={reasons.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
         {reason === 'سبب آخر' ? (
@@ -317,7 +335,7 @@ export function ReceivedMoneySheet({ bookingId, onDismiss }: { bookingId: string
   const { b, driverName } = useBooking(bookingId);
   if (!b || !b.cod) return null;
   return (
-    <Sheet label={`هل استلمت ${moneyD(b.cod.amount)} د من ${driverName}؟`} onDismiss={onDismiss}>
+    <Sheet label={`هل استلمت ${moneyD(b.cod.amount)} د من ${driverName}؟`} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <div className="sim-sheet__actions">
           <Button
@@ -349,7 +367,7 @@ export function RateSheet({ bookingId, onDismiss, presetStars }: { bookingId: st
   const low = stars === 1 || stars === 2;
   const ready = stars >= 1 && (!low || reason !== undefined);
   return (
-    <Sheet label={`كيف كان ${driverName}؟`} onDismiss={onDismiss}>
+    <Sheet label={`كيف كان ${driverName}؟`} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">التقييم مرة واحدة، ولا يتغير.</p>
         <RatingStars mode="input" value={stars} onChange={setStars} />
@@ -396,7 +414,7 @@ export function CancelBookingSheet({ bookingId, onDismiss }: { bookingId: string
   // قبل رد السائق (قرار 11): تأكيد بخطوة واحدة بلا سبب.
   if (!afterDriver) {
     return (
-      <Sheet label="هل تلغي الطلب؟" onDismiss={onDismiss}>
+      <Sheet label="هل تلغي الطلب؟" variant="choice" onDismiss={onDismiss}>
         <div className="sim-sheet__body">
           <p className="sim-form-section__caption">سيُلغى الطلب، ويصل {driverName} إشعار.</p>
           <div className="sim-sheet__actions">
@@ -420,7 +438,7 @@ export function CancelBookingSheet({ bookingId, onDismiss }: { bookingId: string
 
   // بعد رد السائق: خطوتان — الأسباب ثم التأكيد (2.2.7).
   return (
-    <Sheet label={step === 'reasons' ? 'لماذا تريد الإلغاء؟' : 'هل تريد الإلغاء فعلًا؟'} onDismiss={onDismiss}>
+    <Sheet label={step === 'reasons' ? 'لماذا تريد الإلغاء؟' : 'هل تريد الإلغاء فعلًا؟'} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         {step === 'reasons' ? (
           <>
@@ -537,7 +555,7 @@ export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
 
   if (sent) {
     return (
-      <Sheet label="هل تحتاج سائقاً لهذا الطريق؟" onDismiss={onDismiss}>
+      <Sheet label="هل تحتاج سائقاً لهذا الطريق؟" variant="choice" onDismiss={onDismiss}>
         <div className="sim-sheet__body">
           <InlineBanner tone="info" label="أُرسل طلبك إلى الإدارة لتبحث عن سائقين لهذا الطريق." />
         </div>
@@ -553,7 +571,7 @@ export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
         : ['أي محافظة', ...GOVERNORATES];
     const current = picking === 'from' ? from : picking === 'to' ? to : day;
     return (
-      <Sheet label={picking === 'from' ? 'من أين؟' : picking === 'to' ? 'إلى أين؟' : 'أي يوم؟'} onDismiss={() => setPicking(null)}>
+      <Sheet label={picking === 'from' ? 'من أين؟' : picking === 'to' ? 'إلى أين؟' : 'أي يوم؟'} variant="choice" onDismiss={() => setPicking(null)}>
         <div className="sim-sheet__body">
           <div className="sim-rows">
             {options.map((o) => {
@@ -579,7 +597,7 @@ export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
   }
 
   return (
-    <Sheet label="هل تحتاج سائقاً لهذا الطريق؟" onDismiss={onDismiss}>
+    <Sheet label="هل تحتاج سائقاً لهذا الطريق؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">نرسل طلبك إلى الإدارة لتبحث عن سائقين لهذا الطريق.</p>
         <div className="sim-rows">

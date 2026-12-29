@@ -135,7 +135,7 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
   if (!order || !order.location) return null;
 
   return (
-    <Sheet label="من يوصّل الطلب؟" onDismiss={onDismiss}>
+    <Sheet label="من يوصّل الطلب؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-driverpick-caption">إلى {order.customer}، {order.location.area}</p>
         {favorites.length ? (

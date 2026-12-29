@@ -471,7 +471,14 @@ export function OrdersScreen() {
             weekStart={0}
             max={MAX_DMY}
             today={SIM_TODAY}
-            hideJump
+            /* MICRO-R7 (2/09-week-and-month §ب — رفعة 24c6af20): وسط
+               شريط الحجم الواحد زر يرجع لليوم — backToToday الموجودة
+               (ui/selectDate SIM_TODAY: في الشهر الحالي يختار اليوم إن
+               كان يوم آخر مختاراً، وفي غيره يعيد شهر اليوم)، وتلميحه
+               يُحسب من قيمة الفترة واليوم (اليوم 27 في الشهر الحالي
+               و«ارجع لليوم» خارجه — M01/M02) وhideJump صارت بلا حاجة
+               هنا (البند 10 في «يختلف عن المعتمد»). */
+            onToday={backToToday}
             {...(view === 'calendar' && fold.isWeek
               ? { weekArrows: { from: selected, onStep: weekStep } }
               : {})}

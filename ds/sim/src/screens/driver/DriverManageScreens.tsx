@@ -14,9 +14,9 @@
 import {
   ActionBar,
   AmountField,
-  AskButton,
   BackIcon,
   Button,
+  ConfirmSheet,
   ContextBar,
   IconButton,
   Money,
@@ -34,8 +34,8 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../parts';
 import { filsToMoneyString } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
+import { BarLogo } from '../../shell/BarLogo';
 import { liveDriver } from '../../delivery/parts';
-import { askVoiceLongPress } from '../../ask/voice';
 import { useToastExit } from '../../motion/toastMotion';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { APPLY_VEHICLES } from './DriverApplyScreens';
@@ -77,11 +77,10 @@ export function DriverPricesScreen() {
           </IconButton>
         }
         trailing={
-          <AskButton
-            selected={state.ui.askUnread}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-            onLongPress={() => askVoiceLongPress(dispatch)}
-          />
+          /* أمر الجولة 3 البند 6: شاشات السائق — الشعار ظاهر بلا ضغط
+             ولا ضغطة طويلة ولا دعوة ولا فقاعة، وليس زراً لقارئ
+             الشاشة (الموضع والمقاس كما زر «اسأل»). */
+          <BarLogo />
         }
       />
       <div className="sim-screen__body">
@@ -191,9 +190,14 @@ function AddPriceSheet({
   const [from, setFrom] = useState(mine[0]!);
   const [to, setTo] = useState('');
   const [error, setError] = useState<string | null>(null);
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const dirty = amount !== '' || from !== mine[0] || to !== '';
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
 
   return (
-    <Sheet label="أضف سعراً" onDismiss={onDismiss}>
+    <Sheet label="أضف سعراً" size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         {/* الجرد (الوكيل الخامس): حقل «السعر» الخام صار AmountField —
             ت8 (السعر أولاً) يبقى، والاسم المقروء «السعر» نفسه يصبح
@@ -224,6 +228,17 @@ function AddPriceSheet({
           onDismiss();
         }}
       />
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -258,11 +273,10 @@ export function DriverEditScreen() {
           </IconButton>
         }
         trailing={
-          <AskButton
-            selected={state.ui.askUnread}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-            onLongPress={() => askVoiceLongPress(dispatch)}
-          />
+          /* أمر الجولة 3 البند 6: شاشات السائق — الشعار ظاهر بلا ضغط
+             ولا ضغطة طويلة ولا دعوة ولا فقاعة، وليس زراً لقارئ
+             الشاشة (الموضع والمقاس كما زر «اسأل»). */
+          <BarLogo />
         }
       />
       <div className="sim-screen__body">

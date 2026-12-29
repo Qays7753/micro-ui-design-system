@@ -1,0 +1,217 @@
+[
+ {
+  "name": "M01 اللوحة على الشاشة ومفتوحة",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 304, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': False, 'bodyScrollTop': 0, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose'"
+ },
+ {
+  "name": "M01 العرض 100%−gap بسقف اللوحة",
+  "ok": true,
+  "detail": "width=304 expected=304"
+ },
+ {
+  "name": "M01 الحافة مستقيمة (radius صفر)",
+  "ok": true,
+  "detail": "0px"
+ },
+ {
+  "name": "M01 الرأس ثابت أعلى اللوحة بارتفاع 56",
+  "ok": true,
+  "detail": "top=0 h=56"
+ },
+ {
+  "name": "M01 العنوان «حسابي» و✕ من المكوّن",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 304, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': False, 'bodyScrollTop': 0, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose'"
+ },
+ {
+  "name": "M01 لا فيض أفقي",
+  "ok": true,
+  "detail": "360"
+ },
+ {
+  "name": "M02 خط الرأس عند أول تمرير",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 304, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': True, 'bodyScrollTop': 300, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose"
+ },
+ {
+  "name": "M03 سطر الإصدار مرئي آخر القائمة",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "M03 بدّل الحساب: أيقونة 24 بلا دائرة",
+  "ok": true,
+  "detail": "{'text': 'بدّل الحساب', 'danger': False, 'circleBg': None, 'iconSize': ['24', '24'], 'iconColor': 'rgb(16, 23, 25)'}"
+ },
+ {
+  "name": "M03 سجّل الخروج: أيقونة 24 بلا دائرة وبلون الخطر",
+  "ok": true,
+  "detail": "{'text': 'سجّل الخروج', 'danger': True, 'circleBg': None, 'iconSize': ['24', '24'], 'iconColor': 'rgb(16, 23, 25)'}"
+ },
+ {
+  "name": "تأكيد الخروج مفتوح كـConfirmSheet",
+  "ok": true,
+  "detail": "{'present': True, 'titles': ['سجّل الخروج؟'], 'bodyH2': 0, 'message': 'سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي.', 'labels': ['إبقاء', 'سجّل الخروج'], 'focus': True, 'alertdialog': 'ale"
+ },
+ {
+  "name": "العنوان «سجّل الخروج؟» مرة واحدة",
+  "ok": true,
+  "detail": "{'present': True, 'titles': ['سجّل الخروج؟'], 'bodyH2': 0, 'message': 'سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي.', 'labels': ['إبقاء', 'سجّل الخروج'], 'focus': True, 'alertdialog': 'ale"
+ },
+ {
+  "name": "الجملة في .mds-sheet-message",
+  "ok": true,
+  "detail": "سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي."
+ },
+ {
+  "name": "الزران: الآمن أولاً ثم الفعل",
+  "ok": true,
+  "detail": "['إبقاء', 'سجّل الخروج']"
+ },
+ {
+  "name": "التركيز الابتدائي على الزر الآمن",
+  "ok": true,
+  "detail": "mds-button mds-button--secondary mds-button--md mds-confirm-sheet-back"
+ },
+ {
+  "name": "التركيز لا يهبط على الفعل المدمّر أبداً",
+  "ok": true,
+  "detail": "mds-sheet-title mds-type-title-section"
+ },
+ {
+  "name": "role=alertdialog",
+  "ok": true,
+  "detail": "alertdialog"
+ },
+ {
+  "name": "«إبقاء» يغلق الورقة واللوحة تبقى",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 304, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': True, 'bodyScrollTop': 388, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose"
+ },
+ {
+  "name": "«سجّل الخروج» يغلق ورقة التأكيد",
+  "ok": true,
+  "detail": "{'confirmGone': True, 'panel': True}"
+ },
+ {
+  "name": "M06 المفتاح على والسطر «المبالغ مخفية الآن»",
+  "ok": true,
+  "detail": "{'line': 'المبالغ مخفية الآن', 'switchOn': 'true', 'slideName': True, 'slideText': 'Zman Greens'}"
+ },
+ {
+  "name": "M04 اسم المشروع على SlideName",
+  "ok": true,
+  "detail": "{'line': 'المبالغ مخفية الآن', 'switchOn': 'true', 'slideName': True, 'slideText': 'Zman Greens'}"
+ },
+ {
+  "name": "M01 اللوحة على الشاشة ومفتوحة",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 264, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': False, 'bodyScrollTop': 0, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose'"
+ },
+ {
+  "name": "M01 العرض 100%−gap بسقف اللوحة",
+  "ok": true,
+  "detail": "width=264 expected=264"
+ },
+ {
+  "name": "M01 الحافة مستقيمة (radius صفر)",
+  "ok": true,
+  "detail": "0px"
+ },
+ {
+  "name": "M01 الرأس ثابت أعلى اللوحة بارتفاع 56",
+  "ok": true,
+  "detail": "top=0 h=56"
+ },
+ {
+  "name": "M01 العنوان «حسابي» و✕ من المكوّن",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 264, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': False, 'bodyScrollTop': 0, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose'"
+ },
+ {
+  "name": "M01 لا فيض أفقي",
+  "ok": true,
+  "detail": "320"
+ },
+ {
+  "name": "M02 خط الرأس عند أول تمرير",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 264, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': True, 'bodyScrollTop': 300, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose"
+ },
+ {
+  "name": "M03 سطر الإصدار مرئي آخر القائمة",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "M03 بدّل الحساب: أيقونة 24 بلا دائرة",
+  "ok": true,
+  "detail": "{'text': 'بدّل الحساب', 'danger': False, 'circleBg': None, 'iconSize': ['24', '24'], 'iconColor': 'rgb(16, 23, 25)'}"
+ },
+ {
+  "name": "M03 سجّل الخروج: أيقونة 24 بلا دائرة وبلون الخطر",
+  "ok": true,
+  "detail": "{'text': 'سجّل الخروج', 'danger': True, 'circleBg': None, 'iconSize': ['24', '24'], 'iconColor': 'rgb(16, 23, 25)'}"
+ },
+ {
+  "name": "تأكيد الخروج مفتوح كـConfirmSheet",
+  "ok": true,
+  "detail": "{'present': True, 'titles': ['سجّل الخروج؟'], 'bodyH2': 0, 'message': 'سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي.', 'labels': ['إبقاء', 'سجّل الخروج'], 'focus': True, 'alertdialog': 'ale"
+ },
+ {
+  "name": "العنوان «سجّل الخروج؟» مرة واحدة",
+  "ok": true,
+  "detail": "{'present': True, 'titles': ['سجّل الخروج؟'], 'bodyH2': 0, 'message': 'سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي.', 'labels': ['إبقاء', 'سجّل الخروج'], 'focus': True, 'alertdialog': 'ale"
+ },
+ {
+  "name": "الجملة في .mds-sheet-message",
+  "ok": true,
+  "detail": "سيعيدك إلى شاشة الأدوار. دخول مايكرو شكلي فلا ربط حقيقي."
+ },
+ {
+  "name": "الزران: الآمن أولاً ثم الفعل",
+  "ok": true,
+  "detail": "['إبقاء', 'سجّل الخروج']"
+ },
+ {
+  "name": "التركيز الابتدائي على الزر الآمن",
+  "ok": true,
+  "detail": "mds-button mds-button--secondary mds-button--md mds-confirm-sheet-back"
+ },
+ {
+  "name": "التركيز لا يهبط على الفعل المدمّر أبداً",
+  "ok": true,
+  "detail": "mds-sheet-title mds-type-title-section"
+ },
+ {
+  "name": "role=alertdialog",
+  "ok": true,
+  "detail": "alertdialog"
+ },
+ {
+  "name": "«إبقاء» يغلق الورقة واللوحة تبقى",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 264, 'panelX': 56, 'radius': '0px', 'headH': 56, 'headTop': 0, 'headScrolled': True, 'bodyScrollTop': 388, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose"
+ },
+ {
+  "name": "«سجّل الخروج» يغلق ورقة التأكيد",
+  "ok": true,
+  "detail": "{'confirmGone': True, 'panel': True}"
+ },
+ {
+  "name": "M06 المفتاح على والسطر «المبالغ مخفية الآن»",
+  "ok": true,
+  "detail": "{'line': 'المبالغ مخفية الآن', 'switchOn': 'true', 'slideName': True, 'slideText': 'Zman Greens'}"
+ },
+ {
+  "name": "M04 اسم المشروع على SlideName",
+  "ok": true,
+  "detail": "{'line': 'المبالغ مخفية الآن', 'switchOn': 'true', 'slideName': True, 'slideText': 'Zman Greens'}"
+ },
+ {
+  "name": "M08 خط 200%: لا فيض أفقي والرأس ثابت",
+  "ok": true,
+  "detail": "{'present': True, 'open': True, 'panelW': 304, 'panelX': 56, 'radius': '0px', 'headH': 61, 'headTop': 0, 'headScrolled': False, 'bodyScrollTop': 0, 'bodyScrollable': True, 'title': 'حسابي', 'hasClose'"
+ }
+]
