@@ -311,9 +311,14 @@ describe('أعطال صفحة الطلب — conf90', () => {
     expect(priceMoves.length).toBeGreaterThanOrEqual(1);
     expect(priceMoves[priceMoves.length - 1]!.date).toBe(lastDeliver.date);
     // وخط المتبقي بعدّل السعر الجديد: 1195 عليه دفعة مقدمة
-    // 40000 (البذرة) فالمتبقي = 60000 − 40000 = 20000.
+    // 40000 (البذرة) فالمتبقي = 60000 − 40000 = 20000. الجولة الرابعة
+    // (المتبقي يُحسب من العمليات): الكلي هو السعر نفسه والمدفوع
+    // المقبوض الفعّال — «دُفع 40 من 60» والمتبقي 20 (الهوية:
+    // 60000 = 40000 + 20000).
     const debt3 = st3.debts.find((d) => d.linkedOrderId === '1195' && d.kind === 'saleRemainder' && !d.settled);
-    expect(debt3?.total).toBe(20000);
+    expect(debt3?.total).toBe(60_000);
+    expect(debt3?.paid).toBe(40_000);
+    expect(debt3?.remaining).toBe(20_000);
   });
 
   test('7: «تاريخ التسجيل» المحفوظ أو «—» — لا يختلق اليوم', async () => {
