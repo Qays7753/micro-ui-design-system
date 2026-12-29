@@ -190,6 +190,15 @@ export function MonthGrid({
   // (uncontrolled, the default false).
   const [collapsedInternal, setCollapsedInternal] = useState(false);
   const collapsed = collapsedProp ?? collapsedInternal;
+  /** MICRO-ORDERS-CALENDAR أ3 state 7 — DIAGNOSIS-PHONE 204 (30/12/2026):
+   *  the adjacent days are unavailable unless the grid is at the full
+   *  fold, so the DOM `disabled` follows the live fold at the very
+   *  threshold that writes data-fold-week (drawFold below): a day the
+   *  user can neither see nor touch (ب2) is not left an enabled button
+   *  in the tree. The fold is imperative (the host drives its pixels),
+   *  so the flag is mirrored into state only when it flips. */
+  const [weekFold, setWeekFold] = useState(false);
+  const weekFoldRef = useRef(false);
   const setCollapsed = (next: boolean): void => {
     if (collapsedProp === undefined) setCollapsedInternal(next);
     onCollapsedChange?.(next);
@@ -271,6 +280,10 @@ export function MonthGrid({
     lastFoldPxRef.current = c;
     const p = distance > 0 ? c / distance : 0;
     const week = p >= 0.99;
+    if (week !== weekFoldRef.current) {
+      weekFoldRef.current = week;
+      setWeekFold(week);
+    }
     const shift = p * Math.max(0, anchorWeekIndex) * rowHeightRef.current;
     rootEl.style.setProperty('--mds-month-clip', `${Math.round(c * 100) / 100}px`);
     rootEl.style.setProperty('--mds-month-p', String(Math.round(p * 1e4) / 1e4));
@@ -487,6 +500,8 @@ export function MonthGrid({
                     disabled={
                       (min !== undefined && dateKey(day.date) < dateKey(min))
                       || (max !== undefined && dateKey(day.date) > dateKey(max))
+                      // state 7 (DIAGNOSIS 204): untouchable off the full fold
+                      || (tile && outOfMonth && !weekFold)
                     }
                     focusable={focusable}
                     mode={mode}

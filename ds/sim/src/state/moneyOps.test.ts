@@ -396,16 +396,21 @@ describe('العملية: مرتجع', () => {
       refund: { mode: 'now', fund: 'cash' },
     });
     const retMove = returned.movements[returned.movements.length - 1]!;
-    /* أكثر: 50 (كله من الخط، المتبقي 70). */
+    /* أكثر: 50 (كله من الخط، المتبقي 70). الجولة الرابعة (المتبقي من
+     *  العمليات): المرتجع يخفّض كلي الخط من السعر — الكلي 50 والمدفوع
+     *  المقبوض الفعّال 30 والمتبقي 20 (الهوية: 100 = 30 + 20 + 50). */
     const more = run(returned, { type: 'movement/edit', id: retMove.id, values: { amount: 50_000 } });
     let line = more.debts.find((d) => d.id === debtId)!;
-    expect(line.paid).toBe(80_000); // 30 محصَّل + 50 مرتجع من الخط
+    expect(line.total).toBe(50_000);
+    expect(line.paid).toBe(30_000);
+    expect(line.remaining).toBe(20_000);
     const cancelledMore = run(more, { type: 'movement/cancel', id: retMove.id });
     expect(snap(cancelledMore)).toEqual(before);
-    /* أقل: 10. */
+    /* أقل: 10 — الكلي 90 والمدفوع 30 والمتبقي 60. */
     const less = run(returned, { type: 'movement/edit', id: retMove.id, values: { amount: 10_000 } });
     line = less.debts.find((d) => d.id === debtId)!;
-    expect(line.paid).toBe(40_000);
+    expect(line.paid).toBe(30_000);
+    expect(line.remaining).toBe(60_000);
     const cancelledLess = run(less, { type: 'movement/cancel', id: retMove.id });
     expect(snap(cancelledLess)).toEqual(before);
   });
@@ -437,11 +442,16 @@ describe('العملية: شطب', () => {
     const woMove = written.movements[written.movements.length - 1]!;
     const more = run(written, { type: 'movement/edit', id: woMove.id, values: { amount: 60_000 } });
     let line = more.debts.find((d) => d.id === debtId)!;
-    expect(line.paid).toBe(90_000); // 30 محصَّل + 60 شطب
+    /* الجولة الرابعة: المشطوب يخفّض كلي الخط من السعر — الكلي 40
+     *  والمدفوع 30 والمتبقي 10 (الهوية: 100 = 30 + 10 + 60). */
+    expect(line.total).toBe(40_000);
+    expect(line.paid).toBe(30_000);
+    expect(line.remaining).toBe(10_000);
     expect(snap(run(more, { type: 'movement/cancel', id: woMove.id }))).toEqual(before);
     const less = run(written, { type: 'movement/edit', id: woMove.id, values: { amount: 10_000 } });
     line = less.debts.find((d) => d.id === debtId)!;
-    expect(line.paid).toBe(40_000);
+    expect(line.paid).toBe(30_000);
+    expect(line.remaining).toBe(60_000);
     expect(snap(run(less, { type: 'movement/cancel', id: woMove.id }))).toEqual(before);
   });
 });
@@ -457,7 +467,11 @@ describe('العملية: تصحيح سعر', () => {
     /* الإيراد: 100 قديم أُلغي و130 جديداً — الربح +30. */
     expect(after.profit).toBe(before.profit + 30_000);
     let line = fixed.debts.find((d) => d.id === debtId)!;
-    expect(line.total).toBe(100_000); // 130 − 30 محصَّل
+    /* الجولة الرابعة: الكلي هو السعر نفسه (130) والمدفوع المقبوض
+     *  الفعّال 30 فالمتبقي 100 (الهوية: 130 = 30 + 100). */
+    expect(line.total).toBe(130_000);
+    expect(line.paid).toBe(30_000);
+    expect(line.remaining).toBe(100_000);
     /* إلغاء حركة التصحيح يعكس الزوج كاملاً: الإيراد القديم يعود والخط
      * يعود لكله القديم (البند 3: كل دين وربح يعود إلى رقمه). */
     const correctMove = fixed.movements[fixed.movements.length - 1]!;
@@ -466,7 +480,11 @@ describe('العملية: تصحيح سعر', () => {
     const undone = snap(cancelled);
     expect(undone.profit).toBe(before.profit);
     line = cancelled.debts.find((d) => d.id === debtId)!;
-    expect(line.total).toBe(70_000); // الكلي القديم: 100 − 30
+    /* السعر القديم عاد على الطلب نفسه (الجولة الرابعة): الكلي 100
+     *  والمدفوع 30 والمتبقي 70. */
+    expect(cancelled.orders.find((o) => o.id === orderId)!.price).toBe(100_000);
+    expect(line.total).toBe(100_000);
+    expect(line.remaining).toBe(70_000);
     expect(fundBalance(cancelled.movements, 'cash')).toBe(fundBalance(delivered.movements, 'cash'));
   });
 
@@ -479,12 +497,18 @@ describe('العملية: تصحيح سعر', () => {
     /* أكثر: 150. */
     const more = run(fixed, { type: 'movement/edit', id: correctMove.id, values: { amount: 150_000 } });
     let line = more.debts.find((d) => d.id === debtId)!;
-    expect(line.total).toBe(120_000); // 150 − 30
+    /* السعر الجديد يسري على الطلب (الجولة الرابعة): الكلي 150
+     *  والمدفوع 30 والمتبقي 120. */
+    expect(more.orders.find((o) => o.id === orderId)!.price).toBe(150_000);
+    expect(line.total).toBe(150_000);
+    expect(line.remaining).toBe(120_000);
     expect(snap(more).profit).toBe(before.profit + 50_000);
     /* أقل: 90. */
     const less = run(fixed, { type: 'movement/edit', id: correctMove.id, values: { amount: 90_000 } });
     line = less.debts.find((d) => d.id === debtId)!;
-    expect(line.total).toBe(60_000); // 90 − 30
+    expect(less.orders.find((o) => o.id === orderId)!.price).toBe(90_000);
+    expect(line.total).toBe(90_000);
+    expect(line.remaining).toBe(60_000);
     expect(snap(less).profit).toBe(before.profit - 10_000);
   });
 });

@@ -129,7 +129,7 @@ export function ListingDetailScreen() {
 
   const openMore = () => dispatch({ type: 'ui/openSheet', id: 'market-more' });
   const toggleSave = () => {
-    if (isGuest) dispatch({ type: 'ui/openSheet', id: 'market-login:save' });
+    if (isGuest) dispatch({ type: 'ui/openSheet', id: `market-login:save:${listing.id}` });
     else dispatch({ type: 'market/toggleSave', id: listing.id });
   };
   // الزائر: الزران يفتحان الدخول؛ والأولى للمسجل تفتح النصيحة (M-13)،

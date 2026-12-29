@@ -577,9 +577,15 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
   );
 }
 
-/* ── M-12: طلب الدخول ── */
+/* ── M-12: طلب الدخول — الجولة 4 (4/TEXTS و4/04-guest البند 3) ──
+ * الحفظ بالكلمتين الجديدتين «ادخل لتحفظه» و«نحفظه في حسابك، فتجده
+ * متى رجعت.»، وبعد الدخول يُحفظ الإعلان نفسه ويرجع الزائر إلى مكانه
+ * (الورقة تُغلق والشاشة نفسها تحتوي). سطر «ليس لديك حساب؟ أنشئ
+ * حسابًا» أسفلها حُذف (4/TEXTS: «أسفلها يُحذف»). */
 function LoginSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
-  const action = id.split(':')[1] ?? 'save';
+  const parts = id.split(':');
+  const action = parts[1] ?? 'save';
+  const listingId = action === 'save' && parts[2] ? parts.slice(2).join(':') : null;
   const dispatch = useSimDispatch();
   const titles: Record<string, string> = {
     save: MK.login.save,
@@ -596,20 +602,20 @@ function LoginSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
         <p className="sim-login-sheet__title">{titles[action] ?? MK.login.save}</p>
         <p className="sim-login-sheet__body">{MK.login.body}</p>
         <GoogleSignInSlot size="md" state="idle" />
-        <Button variant="primary" onPress={() => { dispatch({ type: 'role/guestLogin' }); onDismiss(); }}>
-          تابع
-        </Button>
-        {/* R4-47: مسار إنشاء الحساب في وجه الدخول نفسه — نمط بوابة دليل
-            السائقين (V-03) بالحرف: يفتح «كيف تريد استعمال مايكرو؟» (G-01)
-            قبل أي شيء (خطة 1.4)، والورقة تُغلق خلفه. */}
+        {/* الدخول ثم نتيجة النية: «حفظ» يُحفظ الإعلان نفسه (والورقة
+            تُغلق والزائر في مكانه)، وباقي الأنوية الدخول وحده يكمل
+            الفعل من مكانه. */}
         <Button
-          variant="text"
+          variant="primary"
           onPress={() => {
-            dispatch({ type: 'ui/navigate', screen: 'usageChoice', kind: 'forward' });
+            dispatch({ type: 'role/guestLogin' });
+            if (action === 'save' && listingId) {
+              dispatch({ type: 'market/toggleSave', id: listingId });
+            }
             onDismiss();
           }}
         >
-          {MK.login.createAccount}
+          تابع
         </Button>
       </div>
     </Sheet>

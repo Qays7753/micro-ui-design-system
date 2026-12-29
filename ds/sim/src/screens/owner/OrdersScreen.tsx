@@ -32,7 +32,8 @@
  *   caption ثانوي في الحالتين، و«N متأخرة» في نهايته تفتح القائمة
  *   على المتأخرة، ويوم آخر «الثلاثاء 29/12» وزر نصي «ارجع لليوم».
  * - **أ6 — الصفوف:** Surface على هامش 16 بفواصل شعرية، السطر الأول
- *   الاسم وفي نهايته الوقت (بلا وقت: النهاية فارغة)، والثاني المحتوى
+ *   الاسم وفي نهايته الوقت (بلا وقت: «بلا وقت» — أمر الجولة 4
+ *   البند 3)، والثاني المحتوى
  *   ورقم الطلب وفي نهايته الحالة — لـ«متأخر» و«بانتظار الدفع» و«ملغى»
  *   وحدها — عبر عمود النهاية الحر الجديد في OrderRow.
  * - **ج5 — القارئ واللوحة:** أسهم الشبكة والتركيز والمقبض من المكتبة،
@@ -60,6 +61,7 @@ import {
   MonthGrid,
   OrderRow,
   PeriodSwitcher,
+  formatDuration,
   PlusIcon,
   StatusBadge,
   Surface,
@@ -381,7 +383,10 @@ export function OrdersScreen() {
               label: orderTitleBase(o),
               labelEnd: orderTitleEnd(o),
               caption: o.customer ? `${o.customer} · طلب ${o.id}` : `طلب ${o.id}`,
-              time: time12(o.time) ?? '',
+              time:
+                o.time
+                  ? `${time12(o.time) ?? ''}${o.durationMinutes ? ` · ${formatDuration(o.durationMinutes)}` : ''}`
+                  : 'بلا وقت',
               // د3: الشارة بنغمة حالتها — مجدول ومكتمل بلا شارة
               badge: s ? <StatusBadge tone={s.tone} label={s.label} /> : undefined,
               onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
@@ -636,7 +641,13 @@ export function OrdersScreen() {
                             o.customer,
                             `طلب ${o.id}`,
                           ].filter((p): p is string => Boolean(p))}
-                          value={o.time ? time12(o.time)! : 'بلا وقت'}
+                          /* البند 3 (الجولة 4): الوقت ومعه المدة إن وجدت —
+                             بلا وقت يبقى «بلا وقت». */
+                          value={
+                            o.time
+                              ? `${time12(o.time)!}${o.durationMinutes ? ` · ${formatDuration(o.durationMinutes)}` : ''}`
+                              : 'بلا وقت'
+                          }
                           status={(() => {
                             const s = STATUS[orderStatusOf(o)];
                             return s ? { label: s.label, tone: s.tone } : undefined;
