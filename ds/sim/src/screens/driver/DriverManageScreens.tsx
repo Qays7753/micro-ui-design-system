@@ -16,6 +16,7 @@ import {
   AmountField,
   BackIcon,
   Button,
+  ConfirmSheet,
   ContextBar,
   IconButton,
   Money,
@@ -189,9 +190,14 @@ function AddPriceSheet({
   const [from, setFrom] = useState(mine[0]!);
   const [to, setTo] = useState('');
   const [error, setError] = useState<string | null>(null);
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const dirty = amount !== '' || from !== mine[0] || to !== '';
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
 
   return (
-    <Sheet label="أضف سعراً" onDismiss={onDismiss}>
+    <Sheet label="أضف سعراً" size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         {/* الجرد (الوكيل الخامس): حقل «السعر» الخام صار AmountField —
             ت8 (السعر أولاً) يبقى، والاسم المقروء «السعر» نفسه يصبح
@@ -222,6 +228,17 @@ function AddPriceSheet({
           onDismiss();
         }}
       />
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }

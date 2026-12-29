@@ -15,6 +15,7 @@ import {
   AmountField,
   Button,
   Checkbox,
+  ConfirmSheet,
   FilterChips,
   Radio,
   Sheet,
@@ -76,6 +77,13 @@ export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string;
   const [price, setPrice] = useState(b?.expectedPrice != null ? moneyText(b.expectedPrice) : '');
   const t = b ? resolveTimes(b) : null;
   const [pickup, setPickup] = useState<string>(t?.pickup?.split('T')[1] ?? '11:00');
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ فوق كتابة غير
+     محفوظة يسأل أولاً (W07: «تترك ما كتبته؟»). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const initialPrice = b?.expectedPrice != null ? moneyText(b.expectedPrice) : '';
+  const initialPickup = t?.pickup?.split('T')[1] ?? '11:00';
+  const dirty = price !== initialPrice || pickup !== initialPickup;
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   if (!b) return null;
   const priceNum = Math.round(Number.parseFloat(price) * 1000);
   const priceOk = Number.isFinite(priceNum) && priceNum > 0;
@@ -101,7 +109,7 @@ export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string;
   })();
 
   return (
-    <Sheet label="وافق على الطلب" variant="form" onDismiss={onDismiss}>
+    <Sheet label="وافق على الطلب" size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         <RouteLineOf b={b} variant="full" />
         {expected != null && priceNum !== expected ? (
@@ -147,6 +155,17 @@ export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string;
       >
         وافق بـ {price || '—'} د
       </Button>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -161,7 +180,7 @@ export function DriverDeclineSheet({ bookingId, onDismiss }: { bookingId: string
   if (!b) return null;
   const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
-    <Sheet label="لماذا تعتذر؟" onDismiss={onDismiss}>
+    <Sheet label="لماذا تعتذر؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">يصل السبب إلى {project}.</p>
         <Radio label="السبب" items={DECLINE_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
@@ -202,8 +221,14 @@ export function DriverAcceptAllSheet({ day, project, onDismiss }: { day: string;
   const [price, setPrice] = useState(items[0]?.expectedPrice != null ? moneyText(items[0].expectedPrice) : '');
   const [pickup, setPickup] = useState('11:00');
   const projectName = project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const initialPrice = items[0]?.expectedPrice != null ? moneyText(items[0].expectedPrice) : '';
+  const dirty = price !== initialPrice || pickup !== '11:00';
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   return (
-    <Sheet label={`وافق على طلبات ${projectName}`} variant="detail" onDismiss={onDismiss}>
+    <Sheet label={`وافق على طلبات ${projectName}`} size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         {/* عيب جولة التصليح 7: يوم الأسبوع والتاريخ الكامل لا ISO الخام. */}
         <p className="sim-form-section__caption">{weekdayDateDisplay(day)} · {items.length} طلبات — وقت جلب واحد للكل.</p>
@@ -242,6 +267,17 @@ export function DriverAcceptAllSheet({ day, project, onDismiss }: { day: string;
       >
         وافق على {items.length}
       </Button>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -254,7 +290,7 @@ export function DriverPickupSheet({ bookingId, onDismiss }: { bookingId: string;
   if (!b) return null;
   const fullDay = b.kind === 'fullDay';
   return (
-    <Sheet label={fullDay ? 'هل بدأت اليوم؟' : 'هل استلمت الغرض؟'} onDismiss={onDismiss}>
+    <Sheet label={fullDay ? 'هل بدأت اليوم؟' : 'هل استلمت الغرض؟'} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">بعد تسجيل الاستلام، لا يمكنك إلغاء الحجز.</p>
         <div className="sim-sheet__actions">
@@ -284,10 +320,16 @@ export function DriverDeliverSheet({ bookingId, onDismiss }: { bookingId: string
   const [collected, setCollected] = useState<boolean | null>(null);
   const [amount, setAmount] = useState(b?.cod ? moneyText(b.cod.amount) : '');
   const [reason, setReason] = useState<string | undefined>(undefined);
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const initialAmount = b?.cod ? moneyText(b.cod.amount) : '';
+  const dirty = collected !== null || amount !== initialAmount || reason !== undefined;
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   if (!b) return null;
   const fullDay = b.kind === 'fullDay';
   return (
-    <Sheet label={fullDay ? 'هل أنهيت اليوم؟' : `هل سلّمت الغرض؟`} onDismiss={onDismiss}>
+    <Sheet label={fullDay ? 'هل أنهيت اليوم؟' : `هل سلّمت الغرض؟`} size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         {b.cod ? (
           <>
@@ -340,11 +382,22 @@ export function DriverDeliverSheet({ bookingId, onDismiss }: { bookingId: string
           >
             سجّل التسليم
           </Button>
-          <Button variant="text" onPress={onDismiss}>
+          <Button variant="text" onPress={askClose}>
             رجوع
           </Button>
         </div>
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -360,7 +413,7 @@ export function DriverFailSheet({ bookingId, onDismiss }: { bookingId: string; o
   const fullDay = b.kind === 'fullDay';
   const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
-    <Sheet label={fullDay ? 'لماذا تعذّر إكمال اليوم؟' : 'ماذا حدث؟'} onDismiss={onDismiss}>
+    <Sheet label={fullDay ? 'لماذا تعذّر إكمال اليوم؟' : 'ماذا حدث؟'} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <Radio
           label="السبب"
@@ -401,9 +454,15 @@ export function DriverReturnSheet({ bookingId, onDismiss }: { bookingId: string;
   const b = useBooking(bookingId);
   const [withFee, setWithFee] = useState(false);
   const [fee, setFee] = useState(b ? moneyText(b.expectedPrice ?? b.offeredPrice ?? 0) : '');
+  /* 12-sheet-or-page (أمر الجولة 3): شاشة كتابة — ✕ يسأل أولاً فوق
+     كتابة غير محفوظة (W07). */
+  const [exitAsk, setExitAsk] = useState(false);
+  const initialFee = b ? moneyText(b.expectedPrice ?? b.offeredPrice ?? 0) : '';
+  const dirty = withFee || fee !== initialFee;
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
   if (!b) return null;
   return (
-    <Sheet label={b.kind === 'fullDay' ? 'هل أنهيت اليوم دون إكماله؟' : 'هل أرجعت الغرض؟'} onDismiss={onDismiss}>
+    <Sheet label={b.kind === 'fullDay' ? 'هل أنهيت اليوم دون إكماله؟' : 'هل أرجعت الغرض؟'} size="full" onDismiss={askClose}>
       <div className="sim-sheet__body">
         <Checkbox label="اتفقنا على أجرة للإرجاع" selected={withFee} onChange={setWithFee} />
         {withFee ? (
@@ -421,11 +480,22 @@ export function DriverReturnSheet({ bookingId, onDismiss }: { bookingId: string;
           >
             سجّل الإرجاع
           </Button>
-          <Button variant="text" onPress={onDismiss}>
+          <Button variant="text" onPress={askClose}>
             رجوع
           </Button>
         </div>
       </div>
+      {exitAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={onDismiss}
+          onDismiss={() => setExitAsk(false)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -437,7 +507,7 @@ export function DriverHandedMoneySheet({ bookingId, onDismiss }: { bookingId: st
   const b = useBooking(bookingId);
   if (!b || !b.cod) return null;
   return (
-    <Sheet label={`هل سلّمت ${moneyD(b.cod.amount)} د؟`} onDismiss={onDismiss}>
+    <Sheet label={`هل سلّمت ${moneyD(b.cod.amount)} د؟`} variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <div className="sim-sheet__actions">
           <Button
@@ -465,7 +535,7 @@ export function DriverObjectionSheet({ bookingId, onDismiss }: { bookingId: stri
   const b = useBooking(bookingId);
   if (!b) return null;
   return (
-    <Sheet label="هل تعترض على أنك لم تحضر؟" onDismiss={onDismiss}>
+    <Sheet label="هل تعترض على أنك لم تحضر؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <p className="sim-form-section__caption">
           يذهب اعتراضك إلى الإدارة، وتتواصل معكما. وإن كنت استلمت الغرض فعلًا، سجّل الاستلام بدلًا من ذلك.
@@ -504,7 +574,7 @@ export function DriverCancelSheet({ bookingId, onDismiss }: { bookingId: string;
   const [note, setNote] = useState('');
   if (!b) return null;
   return (
-    <Sheet label="ألغِ الحجز؟" onDismiss={onDismiss}>
+    <Sheet label="ألغِ الحجز؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         <Radio label="السبب" items={DRIVER_CANCEL_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
         {reason === 'سبب آخر' ? <TextArea label="ملاحظة" value={note} onChange={setNote} /> : null}
