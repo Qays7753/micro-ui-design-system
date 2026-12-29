@@ -56,6 +56,7 @@ function renderAskScreen() {
       dismissScreen = () => setOpen(false);
       reopenScreen = () => setOpen(true);
       simDispatch = dispatch as never;
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
     }, []);
     return (
       <>
@@ -100,12 +101,28 @@ function keypadAmount(digits: string[]) {
   fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
 }
 
-/** مسار الرحلة الكامل حتى البطاقة تنتظر (مصروف 7 دنانير من الكاش). */
+/** اختيار نوع في ورقة «نوع آخر» (1ح: قائمة التصنيفات كلها). */
+async function pickCategory(label: string) {
+  fireEvent.click(screen.getByRole('button', { name: 'نوع آخر' }));
+  // نبضة الجواب 200 قبل معالجة الضغطة (§4.1)
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(300);
+  });
+  const sheet = document.querySelector('[data-ds-check="ask-category-sheet"]') as HTMLElement;
+  expect(sheet).not.toBeNull();
+  fireEvent.click(within(sheet).getByText(label));
+  await settle();
+}
+
+/** مسار الرحلة الكامل حتى البطاقة تنتظر (مصروف 7 دنانير من الكاش) —
+ *  1ح: المبلغ ثم النوع (إجباري) ثم الصندوق. */
 async function walkToCard() {
   typeAndSend('سجّل مصروف');
   await settle();
   keypadAmount(['سبعة']);
   await settle();
+  expect(screen.getByText('أي نوع؟')).toBeTruthy();
+  await pickCategory('أخرى');
   fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
   await act(async () => {
     await vi.advanceTimersByTimeAsync(1800); // نبضة الجواب 200 + التفكير 1200
@@ -157,6 +174,9 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(screen.getAllByText('كم دفعت؟').length).toBe(2);
     keypadAmount(['اثنان']);
     await settle();
+    // 1ح: قماش بلا تصنيف — سؤال النوع ثم الصندوق
+    expect(screen.getByText('أي نوع؟')).toBeTruthy();
+    await pickCategory('مواد وتغليف');
     fireEvent.click(screen.getByRole('button', { name: 'الحساب' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
@@ -195,9 +215,13 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
     // ك7: لم يُحفظ شيء بعد
     expect(savedCount()).toBe(before);
-    // §4.1: السؤال الثاني بأزرار الصناديق
+    // §4.1/1ح: السؤال الثاني «أي نوع؟» بأزرار التصنيفات (الأكثر
+    //  استعمالاً ثم «نوع آخر»)، والثالث أزرار الصناديق
     keypadAmount(['سبعة']);
     await settle();
+    expect(screen.getByText('أي نوع؟')).toBeTruthy();
+    expect(document.querySelector('[data-ds-check="ask-replies"]')!.textContent).toContain('نوع آخر');
+    await pickCategory('أخرى');
     expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
     const replies = document.querySelector('[data-ds-check="ask-replies"]');
     expect(replies).not.toBeNull();
@@ -268,7 +292,9 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     await settle();
-    // الجواب المكتوب قيمة صحيحة: 7.500 د في سؤال الصندوق
+    // الجواب المكتوب قيمة صحيحة: 7.500 د — ثم سؤال النوع فالصندوق (1ح)
+    expect(screen.getByText('أي نوع؟')).toBeTruthy();
+    await pickCategory('أخرى');
     expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
     await act(async () => {
@@ -278,7 +304,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(card.textContent).toContain('7.500');
   });
 
-  test('أسئلة الأشخاص فيها «بدون اسم» — رحلة البيع تكمل بلا عميل', async () => {
+  test('بيع بلا سؤال للزبون (1ح جولة اسأل مايكرو): المبلغ فالصندوق مباشرة، وصف «أضف اسماً» في البطاقة', async () => {
     renderAskScreen();
     const before = savedCount();
     typeAndSend('سجّل بيع');
@@ -286,13 +312,8 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(screen.getByText('كم قبضت؟')).toBeTruthy();
     keypadAmount(['اثنان', 'خمسة']);
     await settle();
-    // سؤال الأشخاص (أمر المالك): «ممن؟» وبين خياراته «بدون اسم»
-    expect(screen.getByText('ممن؟')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'بدون اسم' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'بدون اسم' }));
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1800);
-    });
+    // 1ح: لا يسأل عن الزبون — الصندوق مباشرة بعد المبلغ
+    expect(screen.queryByText('ممن؟')).toBeNull();
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
     // قرار المالك 24/12/2026: صندوقان فقط (الكاش والحساب) — حُذفت
     // «المحفظة» فنضغط «الحساب» (سطر الصندوق وحده في ملف الخامس).
@@ -302,7 +323,9 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     });
     const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
     expect(card.textContent).toContain('تسجيل بيع');
-    expect(card.textContent).not.toContain('العميل'); // «بدون اسم»: بلا صف عميل
+    // 1ح: صف الزبون الاختياري — «أضف اسماً» لا «بدون اسم» ولا عميل فارغ
+    expect(card.textContent).toContain('أضف اسماً');
+    expect(card.textContent).not.toContain('بدون اسم');
     fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(2400);
