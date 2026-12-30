@@ -4365,26 +4365,75 @@ button.sim-later--tap {
 .sim-screen__body .sim-first .sim-start-body > * { margin: 0; }
 
 /* ── MICRO-R8 (الوكيل الخامس — «اسأل»: الأشكال التسعة). كتلة الخامس في
-   آخر الملف وحده. عناوين الشكل (اسم المجموعة، «ما الذي غيّره؟»، تسمية
-   الصندوق) بنمط رأس الجدول نفسه (caption ثانوي). ── */
+   آخر الملف وحده. قواعد تركيب الأجوبة من 1-answers/ask.css (مكانها هنا
+   كما يقول README القسم 1): البطاقة الأولى، صندوقا المقارنة، عناوين
+   المجموعات، لون المتأخر، وتلميح الرسم. ── */
+/* غلاف شكل الجواب: محايد — التفصيل (prop «detail» في AskAnswer) يوزّع
+   أبناءه بمسافته هو (12)، والغلاف يحمل data-sim-a84-shape للفحص فقط. */
 .sim-a84 {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
+  display: contents;
 }
-.sim-a84-heading,
-.sim-a84-note,
-.sim-a84-well-label {
+.sim-a84-note {
   margin: 0;
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
 }
-.sim-a84-wells {
+
+/* أول صف في القائمة (301، 805): كبير ومعه فعله داخل بطاقة بإطار اللون
+   المعتمد، والزر بعرض البطاقة. */
+.sim-ask-first {
+  padding: 0 var(--mds-space-12) var(--mds-space-12);
+  border: var(--mds-border-field) solid var(--mds-color-brand-anchor);
+  border-radius: var(--mds-radius-lg);
+}
+.sim-ask-first .mds-object-row {
+  padding-inline: 0;
+}
+.sim-ask-first .mds-button {
+  inline-size: 100%;
+}
+
+/* المقارنة (401): الشهر الماضي، ثم هذا الشهر بلونه المعتمد. */
+.sim-ask-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(var(--mds-size-listing-card-text-min), 1fr));
   gap: var(--mds-space-8);
+}
+.sim-ask-pair > * {
+  display: grid;
+  min-inline-size: 0;
+}
+.sim-ask-pair .mds-type-caption {
+  color: var(--mds-color-text-secondary);
+}
+.sim-ask-pair-now {
+  background-color: var(--mds-color-brand-selected-bg);
+}
+
+/* «ما الذي غيّره؟» ومجموعات المواعيد: عنوان ثم محتواه. */
+.sim-ask-why,
+.sim-ask-group {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+.sim-ask-why h3,
+.sim-ask-group h3 {
+  margin: 0;
+}
+
+/* المتأخر: بكلمته ولونه (عنوان «فات موعدها»، وعدد الدفعات في الملخص). */
+.sim-ask-late {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* تلميح تحت الرسم (501، 505). */
+.sim-ask-hint {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
 }
 
 /* البند 3: ورقة «كل الأسئلة» — تركيب في الشاشة (2-questions.css): صف
