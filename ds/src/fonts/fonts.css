@@ -73,10 +73,13 @@
   descent-override: 30.909%;
   line-gap-override: 0%;
 }
-/* --- Font stacks (tokens.css holds the literal tokens.json values; the
- * only change here inserts each metric-matched fallback right after its
- * webfont, order otherwise preserved — documented deviation) --- */
+/* --- Font stacks: composed from the tokens.json font.* parts that
+ * tokens.css emits (--mds-font-<stack>-family-N and -generic), with
+ * each metric-matched fallback inserted right after its webfont.
+ * The families themselves live in tokens.json alone — a change to
+ * font.* there reaches the page (change-from-one-place, components
+ * round item 1) --- */
 :root {
-  --mds-font-display: 'Rubik', 'MDS Fallback Display', 'IBM Plex Sans Arabic', 'MDS Fallback Text', sans-serif;
-  --mds-font-text: 'IBM Plex Sans Arabic', 'MDS Fallback Text', sans-serif;
+  --mds-font-display: var(--mds-font-display-family-1), 'MDS Fallback Display', var(--mds-font-display-family-2), 'MDS Fallback Text', var(--mds-font-display-generic);
+  --mds-font-text: var(--mds-font-text-family-1), 'MDS Fallback Text', var(--mds-font-text-generic);
 }
