@@ -40,6 +40,7 @@ import type { FundId, Movement } from '../../data/types';
 import { moneyNode, moneyText, projectView } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { computeDiffs, questionsFor, transferProposal, unknownOpening, unexplainedMovement } from '../../state/recon';
+import { fundOpeningKnown } from '../../state/projectStage';
 import type { ReconQuestionKind } from '../../state/recon';
 
 /** نصوص الأسئلة (spec §10.4 حرفيًا). */
@@ -77,6 +78,14 @@ function questionSheet(kind: ReconQuestionKind, fund: FundId, amount: number): s
   }
 }
 
+/** جملة §7.3 للصناديق غير المعروفة — نصها القائم بصيغته (الكاش وحده
+ *  = كما كان حرفياً)، وأكثر من صندوق تُعطف أسماؤها بالواو. تقرأه ورقة
+ *  المطابقة وتذكير «مشروعي الآن» من مصدر واحد. */
+export function unknownOpeningLine(funds: readonly FundId[]): string {
+  const names = funds.map((id) => FUNDS.find((f) => f.id === id)?.name ?? '');
+  return `رصيد ${names.join(' و')} المسجَّل غير معروف. راجع فلوسك. أدخل الموجود في الصناديق.`;
+}
+
 /** نص الحقل ← فلس (بلا إدخال = NaN → يعالجه المستدعي). */
 function fieldToFils(text: string): number {
   const n = Number.parseFloat(text);
@@ -92,8 +101,21 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   const session = state.ui.recon;
-  // مفتاح لوحة المحاكاة: رصيد الكاش الافتتاحي غير معروف (§7.3).
-  const unknownFund: FundId | null = state.toggles.unknownOpening ? 'cash' : null;
+  // الجزء 1 («راجع فلوسك»): نطاق المشروع الحالي وحده — «نفس النطاق
+  // للديون والحركات والصناديق»: الريف مشروع تبديل بنقده وحده وبلا
+  // ديون (projectView)، والياسمين بصناديقه الثلاثة وحركاته وديونه.
+  const view = projectView(state);
+  const funds = (state.project === 'reef' ? FUNDS.filter((f) => f.id === 'cash') : FUNDS).map((f) => f.id);
+  /* §7.3 — معرفة رصيد كل صندوق من المصدر الواحد (fundOpeningKnown): مفتاح
+   * اللوحة «افتتاحي غير معروف (الكاش)» أو مشروع جديد لم يُكتب رصيده.
+   * الصندوق غير المعروف أول القائمة (الكاش أولاً) هو الذي تحسبه أول
+   * مطابقة تُتم فيصير معروفاً؛ وما بعده ينتظر دورته (لا يُسأل عنه الآن
+   * ولا يُدخل رقمه في الفروق). قراءة المفتاح وحده كانت تُرقّم رصيد
+   * المشروع الجديد في هذه الورقة. */
+  const isUnknown = (fund: FundId) => !fundOpeningKnown(state, fund);
+  const unknownFund: FundId | null = funds.find((f) => isUnknown(f)) ?? null;
+  const asked = funds.filter((fund) => !isUnknown(fund) || fund === unknownFund);
+  const anyUnknown = funds.some((fund) => isUnknown(fund));
   // P-50 المحلية: اختيار كل صندوق (مطابق/غير مطابق) وقيمة الموجود.
   const [choice, setChoice] = useState<Record<string, 'match' | 'mismatch' | undefined>>({});
   const [counted, setCounted] = useState<Record<string, string>>({});
@@ -106,13 +128,8 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     Object.values(choice).some((v) => v !== undefined);
   const askLeave = () => (wroteAny ? setExitAsk(true) : leave());
 
-  // الجزء 1 («راجع فلوسك»): نطاق المشروع الحالي وحده — «نفس النطاق
-  // للديون والحركات والصناديق»: الريف مشروع تبديل بنقده وحده وبلا
-  // ديون (projectView)، والياسمين بصناديقه الثلاثة وحركاته وديونه.
-  const view = projectView(state);
-  const funds = (state.project === 'reef' ? FUNDS.filter((f) => f.id === 'cash') : FUNDS).map((f) => f.id);
   /** الفروق الحيّة — المسجَّل من الحركات كل عرض (كل إجابة حركة تغيّره). */
-  const liveCountings = funds.map((fund) => ({
+  const liveCountings = asked.map((fund) => ({
     fund,
     counted: session
       ? (session.countings.find((c) => c.fund === fund)?.counted ?? null)
@@ -132,7 +149,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
 
   /** P-50 «التالي» — كل الفروق صفر ← P-53، وفرقان متعاكسان ← P-51، وإلا P-52. */
   const startSession = () => {
-    const countings = funds.map((fund) => ({
+    const countings = asked.map((fund) => ({
       fund,
       counted: choice[fund] === 'mismatch' || fund === unknownFund ? fieldToFils(counted[fund] ?? '') || 0 : null,
     }));
@@ -288,12 +305,14 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   }
 
   // ── P-50 — الأرصدة (الخطوة 1). ─────────────────────────────────────
-  const total = funds.reduce((s, f) => s + fundBalance(view.movements, f), 0);
-  const breakdown = funds
+  const knownFunds = funds.filter((fund) => !isUnknown(fund));
+  const total = knownFunds.reduce((s, f) => s + fundBalance(view.movements, f), 0);
+  const breakdown = knownFunds
     .map((f) => `${FUNDS.find((x) => x.id === f)!.name} ${moneyText(fundBalance(view.movements, f))}`)
     .join(' + ');
-  const allAnswered = funds.every((fund) => {
-    if (fund === unknownFund) {
+  const unknownLine = unknownOpeningLine(funds.filter(isUnknown));
+  const allAnswered = asked.every((fund) => {
+    if (isUnknown(fund)) {
       const v = fieldToFils(counted[fund] ?? '');
       return Number.isFinite(v) && v >= 0;
     }
@@ -310,24 +329,23 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
         <Button variant="text" onPress={leave}>
           لاحقاً
         </Button>
-        {unknownFund ? (
-          <p>رصيد الكاش المسجَّل غير معروف. راجع فلوسك. أدخل الموجود في الصناديق.</p>
+        {anyUnknown ? (
+          <p>{unknownLine}</p>
         ) : (
           <p>
             رصيدك المسجَّل {moneyText(total)} ({breakdown}). هل يطابق الموجود فعلاً؟
           </p>
         )}
-        {funds.map((fund) => {
+        {asked.map((fund) => {
           const name = FUNDS.find((f) => f.id === fund)!.name;
           const recorded = fundBalance(view.movements, fund);
-          const isUnknown = fund === unknownFund;
           return (
             <Surface key={fund}>
               <p>{name}</p>
               <Well>
-                <KeyValueList items={[{ label: 'المسجَّل', value: isUnknown ? 'غير معروف' : moneyText(recorded) }]} />
+                <KeyValueList items={[{ label: 'المسجَّل', value: isUnknown(fund) ? 'غير معروف' : moneyText(recorded) }]} />
               </Well>
-              {isUnknown ? (
+              {isUnknown(fund) ? (
                 <AmountField
                   label="الموجود"
                   value={counted[fund] ?? ''}
