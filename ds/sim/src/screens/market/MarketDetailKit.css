@@ -129,6 +129,9 @@
 .kit-price-prefix,
 .kit-price-unit {
   font-size: 14px;
+  /* وزن عادي — سطر السعر نفسه 600 (المقياس على .kit-price) وهذان
+   * S Small يبقيان 400 كما في النموذج. */
+  font-weight: 400;
   color: var(--mds-color-text-secondary);
 }
 
