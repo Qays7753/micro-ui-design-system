@@ -188,45 +188,56 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     expect(screen.getAllByText(/سلمى الحوراني · طلب/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('نموذج P-60: وقت التسليم ومدته حقلان اختياريان (الجولة 4 البند 3 — كان التاريخ وحده)', async () => {
+  test('نموذج P-60 (MICRO-R8 البند 3): «أضف وقتاً» ثم الساعات السريعة، و«وقت آخر» بساعة الهاتف، و✕ يمسح الوقت والمدة معاً', async () => {
     await ownerOrders();
     await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    // التاريخ المخطط بخياراته كما كان (اليوم/غداً/تقويم)، والوقت حقل
-    // اختيار: لا يُفرض — بلا وقت يبقى «بلا وقت» في القوائم.
     expect(screen.getByRole('radio', { name: /اليوم/ })).toBeTruthy();
-    const timeField = screen.getByRole('button', { name: 'وقت التسليم' });
-    expect(timeField).toBeTruthy();
-    // المدة لا تظهر قبل اختيار وقت.
-    expect(screen.queryByRole('button', { name: 'المدة' })).toBeNull();
-    // اختيار وقت 4:30 م: ورقة الوقت (ساعة/دقيقة/ص م ثم اعتمد الوقت).
-    await press(timeField);
+    // السعر بلا بنود فارغ وفيه «اكتب السعر» (لا 0.000) — وصفر كتبه
+    // المستخدم يبقى صفراً.
+    const total = screen.getByLabelText(/السعر النهائي/) as HTMLInputElement;
+    expect(total.value).toBe('');
+    expect(total.placeholder).toBe('اكتب السعر');
+    fireEvent.change(total, { target: { value: '0' } });
+    expect(total.value.startsWith('0')).toBe(true);
+    fireEvent.change(total, { target: { value: '' } });
+    // «أضف وقتاً» وحده؛ لا «أضف مدة» قبل الوقت.
+    const addTime = screen.getByRole('button', { name: 'أضف وقتاً' });
+    expect(screen.queryByRole('button', { name: 'أضف مدة' })).toBeNull();
+    // لوح الساعات السريعة («أي ساعة؟») بمجموعاته الثلاث.
+    await press(addTime);
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    await press(screen.getByRole('radio', { name: '4' }));
-    await press(screen.getByRole('radio', { name: '30' }));
-    // الفترة (ص/م) أزرار مبدّل لا رقائق راديو (SegmentedControl).
-    await press(screen.getByRole('button', { name: 'م' }));
-    await press(screen.getByRole('button', { name: 'اعتمد الوقت' }));
+    expect(screen.getByRole('dialog', { name: 'أي ساعة؟' })).toBeTruthy();
+    for (const g of ['صباحاً', 'بعد الظهر', 'مساءً']) {
+      expect(screen.getAllByText(g).length).toBeGreaterThan(0);
+    }
+    // «وقت آخر»: ساعة الهاتف 16:30 ثم «اختر 4:30 م» يحفظ.
+    const other = document.querySelector('.mds-time-other-input') as HTMLInputElement;
+    fireEvent.change(other, { target: { value: '16:30' } });
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    await press(screen.getByRole('button', { name: 'اختر 4:30 م' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
-    // بعد الوقت تظهر المدة (تُختار 45 دقيقة).
-    const durationField = screen.getByRole('button', { name: 'المدة' });
-    await press(durationField);
+    expect(screen.queryByRole('dialog', { name: 'أي ساعة؟' })).toBeNull();
+    // سطر «وقت آخر» بمسافة عادية كما النموذج V05 («9:15 م»).
+    expect(document.querySelector('.sim-order-time .mds-add-line--set')?.textContent).toMatch(/4:30[\s\u00A0]م/);
+    // بعد الوقت تظهر «أضف مدة» (تُختار 45 دقيقة).
+    await press(screen.getByRole('button', { name: 'أضف مدة' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     await press(screen.getByRole('radio', { name: '45 دقيقة' }));
     await press(screen.getByRole('button', { name: 'اعتمد المدة' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
-    // مسح الوقت يمسح المدة معه: زر المسح داخل حقل الوقت نفسه (مسح
-    // المدة الآخر بجانبه — حقلا الوقت والمدة كلاهما بقيمة).
-    const timeClear = screen
-      .getByRole('button', { name: /وقت التسليم/ })
-      .closest('.mds-time-field')!
-      .querySelector('button[aria-label="مسح"]')!;
+    expect(document.querySelector('.sim-order-time')?.textContent).toContain('45 دقيقة');
+    // ✕ في حقل الوقت يمسح الوقت والمدة معاً.
+    const timeClear = document.querySelector('.mds-time-field button[aria-label="مسح"]')!;
     await press(timeClear);
     await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
-    expect(screen.queryByRole('button', { name: 'المدة' })).toBeNull();
+    expect(document.querySelectorAll('.sim-order-time .mds-add-line--set').length).toBe(0);
+    expect(document.querySelector('.mds-duration-field')).toBeNull();
+    expect(screen.getByRole('button', { name: 'أضف وقتاً' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'أضف مدة' })).toBeNull();
   });
 
-  test('بند 3 (الجولة 4): الحفظ بالوقت والمدة يظهر في القائمة وصفحة الطلب ومشروعي الآن', async () => {
+  test('بند 3 (الجولة 4 — MICRO-R8): الحفظ بالوقت والمدة يظهر في القائمة وصفحة الطلب ومشروعي الآن، والتعديل يمسحهما', async () => {
     await ownerOrders();
     await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
@@ -242,15 +253,12 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     await press(screen.getByRole('button', { name: 'حفظ' }));
     // غداً: رقاقة التاريخ.
     await press(screen.getByRole('radio', { name: /غداً/ }));
-    // الوقت 4:30 م والمدة 45 دقيقة.
-    await press(screen.getByRole('button', { name: 'وقت التسليم' }));
+    // «أضف وقتاً» → ساعة سريعة 4:00 م، ثم «أضف مدة» → 45 دقيقة.
+    await press(screen.getByRole('button', { name: 'أضف وقتاً' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    await press(screen.getByRole('radio', { name: '4' }));
-    await press(screen.getByRole('radio', { name: '30' }));
-    await press(screen.getByRole('button', { name: 'م' }));
-    await press(screen.getByRole('button', { name: 'اعتمد الوقت' }));
+    await press(screen.getByRole('radio', { name: '4:00 مساءً' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
-    await press(screen.getByRole('button', { name: 'المدة' }));
+    await press(screen.getByRole('button', { name: 'أضف مدة' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     await press(screen.getByRole('radio', { name: '45 دقيقة' }));
     await press(screen.getByRole('button', { name: 'اعتمد المدة' }));
@@ -263,7 +271,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const row = [...document.querySelectorAll('[data-ds-row]')].find((r) =>
       (r.textContent ?? '').includes('تقصير عباءة'),
     )!;
-    expect(row.textContent).toContain('4:30\u00A0م');
+    expect(row.textContent).toContain('4:00\u00A0م');
     expect(row.textContent).toContain('45 دقيقة');
     // صفحة الطلب: سطرا الوقت والمدة في قسم التواريخ.
     await press(row);
@@ -271,7 +279,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const sheet = [...document.querySelectorAll('.mds-sheet')].pop()!;
     const rows = [...sheet.querySelectorAll('.mds-object-row')];
     expect(rows.some((r) => (r.textContent ?? '').includes('وقت التسليم المخطط'))).toBe(true);
-    expect(sheet.textContent).toContain('4:30\u00A0م');
+    expect(sheet.textContent).toContain('4:00\u00A0م');
     expect(sheet.textContent).toContain('45 دقيقة');
     // رجوع ثم «مشروعي الآن»: صف اليوم يحمل الوقت والمدة.
     const close = sheet.querySelector('button[aria-label="أغلق"]')!;
@@ -283,9 +291,40 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const todayRow = [...document.querySelectorAll('.mds-order-row')].find((r) =>
       (r.textContent ?? '').includes('تقصير عباءة'),
     );
-    expect(todayRow?.textContent).toContain('4:30\u00A0م');
+    expect(todayRow?.textContent).toContain('4:00\u00A0م');
     expect(todayRow?.textContent).toContain('45 دقيقة');
-  });
+    // التعديل: صفحة الطلب → «إجراءات» → «تعديل»: النموذج يعرض الوقت
+    // المحفوظ، و✕ يمسح الوقت والمدة معاً، والحفظ يُذهبهما من الطلب.
+    const ordersTab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
+    await press(ordersTab);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    // العرض محفوظ (قائمة) — وإلا فبلاطة التبديل.
+    if (!document.querySelector('[data-sim-orders-view="list"]')) await switchView('list');
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    const savedRow = [...document.querySelectorAll('[data-ds-row]')].find((r) =>
+      (r.textContent ?? '').includes('تقصير عباءة'),
+    )!;
+    await press(savedRow);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    await press([...document.querySelectorAll('.mds-sheet')].pop()!.querySelector('button[aria-label="إجراءات"]')!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    await press(screen.getByRole('button', { name: 'تعديل' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    const form = document.querySelector('.sim-order-form')!;
+    expect(form.textContent).toMatch(/4:00[\s\u00A0]م/);
+    expect(form.textContent).toContain('45 دقيقة');
+    await press(form.querySelector('.mds-time-field button[aria-label="مسح"]')!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    expect(form.querySelectorAll('.mds-add-line--set').length).toBe(0);
+    await press(screen.getByRole('button', { name: 'حفظ' }).closest('button')!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    // النموذج أُغلق وعاد إلى صفحة الطلب: بلا سطر وقت ولا مدة.
+    expect(document.querySelector('.sim-order-form')).toBeNull();
+    const page = [...document.querySelectorAll('.mds-sheet')].pop()!;
+    expect([...page.querySelectorAll('.mds-object-row')].some((r) => (r.textContent ?? '').includes('وقت التسليم'))).toBe(false);
+    expect(page.textContent).not.toContain('4:00\u00A0م');
+    expect(page.textContent).not.toContain('45 دقيقة');
+  }, 20_000);
 
   test('بند 4 (الجولة 4): «تم الحفظ» بعد الحفظ من النموذج، و«عرض» فيها تفتح الطلب نفسه', async () => {
     await ownerOrders();
