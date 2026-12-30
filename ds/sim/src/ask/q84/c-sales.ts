@@ -5,7 +5,8 @@ import { SIM_TODAY } from '../../data';
 import type { Question84 } from './shared';
 import { THIS_WEEK, addDays, c, ctx, daySales, inRange, monthLabel, ordersCount, salesRowsOf, saved, sumOf, viewOf, w } from './shared';
 
-const DAY_NAMES = ['أحد', 'اثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+// 505: أسماء الأيام كما في التصميم (بلا أداة التعريف)
+const DAY_NAMES = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
 export const C_SALES: Question84[] = [
   {
@@ -70,7 +71,7 @@ export const C_SALES: Question84[] = [
         n: 24, shape: 'time',
         sentence: dated.length === 0 ? [w('لا طلبات بموعد بعد.')] : [w(`${DAY_NAMES[topIndex]}.`), w(` تسلّم فيه ${shareWord} طلباتك.`)],
         value: null, source: 'الطلبات المسلَّمة في آخر 3 أشهر، كل طلب في يوم موعده',
-        time: { bars: DAY_NAMES.map((label, i) => ({ label, value: count[i]!, current: i === topIndex })), hint: 'عدد الطلبات المسلَّمة في آخر 3 أشهر.', counts: true },
+        time: { bars: DAY_NAMES.map((label, i) => ({ label, value: count[i]!, current: i === topIndex })), hint: 'عدد الطلبات المسلّمة في آخر 3 أشهر.', counts: true },
       };
     },
   },

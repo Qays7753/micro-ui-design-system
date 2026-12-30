@@ -76,6 +76,8 @@ export interface Answer84 {
   n: number;
   shape: Shape84;
   sentence: AskInlinePart[];
+  /** قاعدة 6: جملة المبالغ المخفية حين يختفي الرسم (504). */
+  sentenceHidden?: AskInlinePart[];
   /** جملة ترتيب «الأكبر» حين تختلف عن جملة «الأقدم» (قاعدة 2: الجملة تتغير معه). */
   sentenceByOrder?: Partial<Record<'oldest' | 'largest', AskInlinePart[]>>;
   /** الرقم الكبير: مبلغ، أو كلمة (عدد/نعم-لا)، أو كسر عشري، أو null بلا رقم. */
@@ -105,6 +107,8 @@ export interface Answer84 {
     first?: { row: Row84; action?: { label: string; target: string } };
     lines: { label: string; caption?: string; amount: number | null; text?: string; direction?: Dir84; late?: boolean; icon: Icon84; target: string }[];
   };
+  /** 405: زوجان فأكثر — عنوان ثم صندوقا الفترتين (بلا رقم كبير). */
+  pairs?: { title: string; a: { label: string; amount: number }; b: { label: string; amount: number } }[];
   trial?: { kind: 'markup' | 'margin' };
   /** أقرب شيء يعرفه مايكرو حين لا يعرف الجواب — نص سؤال يُقترح. */
   nearest?: string;

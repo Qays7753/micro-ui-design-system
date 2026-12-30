@@ -132,7 +132,7 @@ function navsOf(x: Answer84, hidden: boolean): AskPart[] {
 
 /** الجواب كأجزاء تُعرض اليوم: الجملة، فالرقم ومصدره، فالجداول، فصفوف النقل. */
 export function parts84(x: Answer84, hidden: boolean): AskPart[] {
-  const parts: AskPart[] = [{ kind: 'answer', inline: x.sentence }];
+  const parts: AskPart[] = [{ kind: 'answer', inline: hidden && x.sentenceHidden !== undefined ? x.sentenceHidden : x.sentence }];
   if (x.nearest !== undefined) parts.push({ kind: 'answer', inline: [{ t: 'word', text: `أقرب ما أعرفه: «${x.nearest}»` }] });
   if (x.value !== null && 'fils' in x.value) parts.push({ kind: 'computed', fils: x.value.fils, source: x.source });
   for (const t of tablesOf(x)) parts.push({ kind: 'table', headers: t.headers, rows: t.rows });

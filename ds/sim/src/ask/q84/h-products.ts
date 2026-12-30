@@ -129,8 +129,8 @@ export const H_PRODUCTS: Question84[] = [
   },
   {
     n: 69, question: 'شو المنتجات اللي ما حطيت تكلفتها؟', keys: ['تكلفتها'], shape: 'list',
-    build: () => {
-      const noCost = PRODUCTS.filter((p) => !p.archived && productUnitCost(p) === null);
+    build: (s) => {
+      const noCost = (s.products ?? PRODUCTS).filter((p) => !p.archived && productUnitCost(p) === null);
       return {
         n: 69, shape: 'list',
         sentence: [w(`${countText(noCost.length, ITEMS[0], ITEMS[1], ITEMS[2], ITEMS[3])}. لا أعرف ربحك منها قبل أن تكتب تكلفتها.`)],

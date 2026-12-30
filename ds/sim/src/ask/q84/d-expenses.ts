@@ -150,14 +150,13 @@ export const D_EXPENSES: Question84[] = [
       const both = adsNow > adsBefore && salesNow > salesBefore;
       return {
         n: 37, shape: 'compare',
+        // 405: لا رقم كبير ولا قول بالسبب — عنوانان (الإعلانات، المبيعات) وتحتهما صندوقا الفترتين
         sentence: [w(both ? 'زاد الاثنان معاً. لا أعرف إن كان الإعلان هو السبب.' : 'لا أرى زيادة في الاثنين معاً. لا أعرف إن كان الإعلان هو السبب.')],
-        value: salesNow === salesBefore ? null : { fils: Math.abs(salesNow - salesBefore) }, source: `مبيعات هذا الشهر و${monthLabel(x.prev.start)}`,
-        compare: {
-          diff: salesNow - salesBefore,
-          a: { label: 'هذا الشهر', amount: salesNow },
-          b: { label: monthLabel(x.prev.start), amount: salesBefore },
-          changes: [{ label: 'الإعلانات', delta: adsNow - adsBefore, direction: 'out' }, { label: 'المبيعات', delta: salesNow - salesBefore, direction: 'in' }],
-        },
+        value: null, source: `الإعلانات والمبيعات: هذا الشهر و${monthLabel(x.prev.start)}`,
+        pairs: [
+          { title: 'الإعلانات', a: { label: 'هذا الشهر', amount: adsNow }, b: { label: monthLabel(x.prev.start), amount: adsBefore } },
+          { title: 'المبيعات', a: { label: 'هذا الشهر', amount: salesNow }, b: { label: monthLabel(x.prev.start), amount: salesBefore } },
+        ],
       };
     },
   },

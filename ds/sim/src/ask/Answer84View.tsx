@@ -151,14 +151,15 @@ function Head({ x, hidden, onOpen }: { x: Answer84; hidden: boolean; onOpen: (t:
   if (v === null) return null;
   const act = x.action;
   const action = act === undefined ? undefined : { label: act.label, onPress: () => (isMoneyAction(act.target) ? undefined : onOpen(act.target)) };
-  if ('word' in v) return <AskComputedResult label="النتيجة" word={hidden && /\d/.test(v.word) ? '—' : v.word} items={{ caption: x.source, rows: [] }} action={action} />;
+  // قاعدة 6: المبلغ المخفي «••••» من سياق المكتبة (AmountVisibilityProvider)، لا «—»
+  if ('word' in v) return <AskComputedResult label="النتيجة" word={v.word} items={{ caption: x.source, rows: [] }} action={action} />;
   if ('decimal' in v) {
     return <AskComputedResult label="النتيجة" value={hidden ? '—' : String(v.decimal)} items={{ caption: x.source, rows: [] }} />;
   }
   return (
     <AskComputedResult
       label="النتيجة"
-      value={hidden ? '—' : moneyText(v.fils)}
+      value={moneyText(v.fils)}
       direction={v.fils < 0 ? 'loss' : undefined}
       trailing="د"
       items={{ caption: x.source, rows: [] }}
@@ -266,7 +267,7 @@ function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean })
 
 /** الشكل بحسب جدوله — تفصيل الجواب تحت الرقم. */
 function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84ViewProps, 'answer'> & { x: Answer84 }): ReactNode {
-  const { list, compare, time, schedule, summary, trial } = x;
+  const { list, compare, time, schedule, summary, trial, pairs } = x;
   /* قاعدة 2: الترتيب الأقدم أولاً، والأكبر بمفتاح (302) — من بيانات الجواب
    * وحده؛ والبطاقة الأولى تتبع الترتيب نفسه، والجملة تتبعه من الشاشة. */
   const [localOrder, setLocalOrder] = useState<ListOrder84>(list?.sort ?? 'oldest');
@@ -329,23 +330,49 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     const best = bars.reduce((m, b, i) => (b.value > bars[m]!.value ? i : m), 0);
     return (
       <>
-        <ChartBars
-          items={bars.map((b) => ({ label: b.label, shortLabel: b.shortLabel, value: time.counts === true ? b.value : dinars(b.value) }))}
-          best={bars.length > 1 ? best : undefined}
-          hidden={hidden || time.counts === true}
-        />
-        {time.hint !== undefined ? <p className="sim-ask-hint">{time.hint}</p> : null}
+        {hidden ? null : (
+        <>
+          <ChartBars
+            items={bars.map((b) => ({ label: b.label, shortLabel: b.shortLabel, value: time.counts === true ? b.value : dinars(b.value) }))}
+            best={bars.length > 1 ? best : undefined}
+            hidden={time.counts === true}
+          />
+          {time.hint !== undefined ? <p className="sim-ask-hint">{time.hint}</p> : null}
+        </>
+      )}
       </>
     );
   }
-  if (compare !== undefined) {
-    const verb = (delta: number): string => (delta > 0 ? 'زادت' : delta < 0 ? 'نقصت' : 'كما كانت');
-    const well = (w: { label: string; amount: number }, now: boolean): ReactNode => (
+  const well = (w: { label: string; amount: number }, now: boolean): ReactNode => (
       <Well className={now ? 'sim-ask-pair-now' : undefined}>
         <span className="mds-type-caption">{w.label}</span>
         <Money value={moneyText(w.amount)} size="lg" fils="small" direction={w.amount < 0 ? 'loss' : undefined} />
       </Well>
     );
+  if (pairs !== undefined) {
+    // 405: «الإعلانات زادت مبيعاتي؟» — عنوان ثم صندوقا الفترتين، بلا رقم كبير
+    return (
+      <>
+        {pairs.map((p) => (
+          <div key={p.title} className="sim-ask-why">
+            <h3 className="mds-type-label-strong">{p.title}</h3>
+            <div className="sim-ask-pair">
+              {well(p.b, false)}
+              {well(p.a, true)}
+            </div>
+          </div>
+        ))}
+      </>
+    );
+  }
+  if (compare !== undefined && hidden) {
+    // 404: المبالغ مخفية — لا صناديق ولا رسم (طوله يكشف المبلغ)؛ الأسطر بأسمائها
+    return compare.changes !== undefined && compare.changes.length > 0 ? (
+      <Surface density="list">{rowsOf(compare.changes.map((ch) => ({ id: ch.label, label: ch.label, amount: Math.abs(ch.delta) })), onOpen, onReview)}</Surface>
+    ) : null;
+  }
+  if (compare !== undefined) {
+    const verb = (delta: number): string => (delta > 0 ? 'زادت' : delta < 0 ? 'نقصت' : 'كما كانت');
     return (
       <>
         {/* المقارنة (401): الشهر الماضي، ثم هذا الشهر بلونه المعتمد. */}
@@ -395,7 +422,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     // شريط الحصص (201) للتفصيل بلا أهداف — صناديق وأنواع؛ والأسماء والطلبات صفوف تُفتح
     // 203: الشهر الخاسر لا يُرسم حصصاً (السالب ليس حصة) — أسطر عادية
     const nonNegative = x.value === null || typeof x.value !== 'object' || !('fils' in x.value) || x.value.fils >= 0;
-    const stackable = nonNegative && first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
+    const stackable = !hidden && nonNegative && first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
     // 201: الأكبر أولاً في الشريط والمفتاح
     const stackRows = [...rest].sort((p2, q) => (q.amount ?? 0) - (p2.amount ?? 0));
     const stack = stackable ? stackRows.map((r) => ({ label: r.label, value: dinars(r.amount ?? 0), percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rest), 1)) * 100) })) : [];

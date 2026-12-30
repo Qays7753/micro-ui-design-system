@@ -67,6 +67,8 @@ export const B_PROFIT: Question84[] = [
         sentence:
           best === undefined ? [w('ما ربحت في شهر بعد.')]
             : [w(`${best.label}.`), ...(best.value > 0 && thisMonth < best.value / 2 ? [w(' هذا الشهر أقل من نصفه حتى الآن.')] : [])],
+        // 504: المبالغ مخفية — لا رقم ولا رسم
+        sentenceHidden: best === undefined ? undefined : [w(`${best.label}. والرسم يظهر حين تُظهر المبالغ.`)],
         value: best === undefined ? null : { fils: best.value },
         source: best === undefined ? 'صافي ربح كل شهر' : `صافي ربح ${best.label} ${yearOf(best.date)}`,
         time: {

@@ -144,7 +144,7 @@ export const K_SUMMARY: Question84[] = [
     // 807: الجملة «ينقصك شيئان. الباقي كامل.» ثم أسطر بما ينقص، بأيقوناتها، بلا رقم.
     build: (s) => {
       const v = viewOf(s);
-      const noCost = PRODUCTS.filter((p) => !p.archived && productUnitCost(p) === null).length;
+      const noCost = (s.products ?? PRODUCTS).filter((p) => !p.archived && productUnitCost(p) === null).length;
       const unpriced = v.orders.filter((o) => (o.price === null || o.price <= 0) && o.status !== 'cancelled').length;
       const noDate = v.orders.filter((o) => o.dueDate === null && o.status !== 'completed' && o.status !== 'cancelled').length;
       const last = s.reviews?.lastDone ?? null;
