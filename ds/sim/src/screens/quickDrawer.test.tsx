@@ -179,7 +179,9 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(sheetTitle()).toBe('تحصيل أو سداد');
       // الاتجاه مقفول على التحصيل: لا سؤال «العملية»، وخيار التحصيل ظاهر.
       expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
-      expect(screen.getByText('دين قديم لك')).toBeTruthy();
+      // MICRO-R8 (القسم 4، البند 5): صف «دين قديم لك» صار ظاهراً دائماً
+      // في «المالية» إلى جانب مربع الاختيار في النموذج — فالنص اثنان.
+      expect(screen.getAllByText('دين قديم لك').length).toBeGreaterThan(0);
       type(/الاسم/, 'زياد العمري');
       const prior = screen.getByRole('checkbox', { name: /دين قديم لك/ });
       await press(prior);
@@ -230,7 +232,8 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(sheetTitle()).toBe('تحصيل أو سداد');
       // الاتجاه مقفول على السداد: لا سؤال «العملية»، وخيار السداد ظاهر.
       expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
-      expect(screen.getByText('دين قديم عليك')).toBeTruthy();
+      // MICRO-R8 (القسم 4، البند 5): صف «دين قديم عليك» ظاهر دائماً كذلك.
+      expect(screen.getAllByText('دين قديم عليك').length).toBeGreaterThan(0);
       type(/الاسم/, 'مؤسسة النور');
       await press(screen.getByRole('checkbox', { name: /دين قديم عليك/ }));
       type(/المبلغ/, '4.000');
