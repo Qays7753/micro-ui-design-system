@@ -206,6 +206,10 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
     expect(projectStage(s)).toBe('empty');
     expect(s.noProject).toBe(false);
     expect(s.admin.quickProjectName).toBe('مشروعي');
+    // باسمه: الاسم الذي كتبه المالك في تحريرات الإعدادات باقٍ بعد الدخول
+    // (شاشة البداية تعرضه عنواناً) — وباقي ui عاد إلى بدايته.
+    expect(s.ui.settingsEdits.nameOverrides.yasmine).toBe('مشروعي');
+    expect(s.ui.screen).toBe(S().ui.screen);
     expectTrulyEmpty(s);
   });
 

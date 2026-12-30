@@ -463,27 +463,37 @@ export function OrdersScreen() {
 
   /** ب1 — الصف الأول في وضع الأسبوع: أسماء + صف المرساة + المقبض. */
 
-  /* MICRO-R8 (R01–R03): قبل أول طلب لا تقويم — شريط الأسبوع وبطاقة «كل
-     طلب يظهر في يومه» وزرها يفتح نموذج الطلب (تقويم الطلبات بعد أول
-     طلب كما هو). */
-  if (facts.stage === 'empty') {
+  /* MICRO-R8 (R01–R03 وN03): قبل أول طلب لا تقويم — شريط الأسبوع وبطاقة
+     «كل طلب يظهر في يومه» وزرها يفتح نموذج الطلب (تقويم الطلبات بعد
+     أول طلب كما هو)؛ والمالك بلا مشروع يرى بطاقة «هنا طلبات مشروعك»
+     وزرها يفتح شاشة اسم المشروع. */
+  if (facts.stage === 'none' || facts.stage === 'empty') {
+    const none = facts.stage === 'none';
     return (
       <SimEdgeBack>
         <SearchNextHost screen="orders" data-ordcal-view={view}>
           <div className="sim-screen__body sim-ordcal">
-            <WeekStrip
-              items={weekStripDays(selected)}
-              value={selected}
-              today={SIM_TODAY}
-              weekStart={0}
-              onChange={(date) => dispatch({ type: 'ui/selectDate', date })}
-            />
+            {none ? null : (
+              <WeekStrip
+                items={weekStripDays(selected)}
+                value={selected}
+                today={SIM_TODAY}
+                weekStart={0}
+                onChange={(date) => dispatch({ type: 'ui/selectDate', date })}
+              />
+            )}
             <StageEmptyCard
               art="orders"
-              heading={FIRST.empty.orders.heading}
-              label={FIRST.empty.orders.label}
-              action={FIRST.empty.orders.action}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
+              heading={none ? FIRST.noProject.orders.heading : FIRST.empty.orders.heading}
+              label={none ? FIRST.noProject.orders.label : FIRST.empty.orders.label}
+              action={none ? FIRST.noProject.create : FIRST.empty.orders.action}
+              onPress={() =>
+                dispatch(
+                  none
+                    ? { type: 'ui/navigate', screen: 'quickProject', kind: 'forward' }
+                    : { type: 'ui/openSheet', id: `newOrder:${selected}` },
+                )
+              }
             />
           </div>
         </SearchNextHost>

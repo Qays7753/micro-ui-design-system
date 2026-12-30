@@ -457,10 +457,13 @@ function MyBookings({ needs }: { needs: ReturnType<typeof needsDecisionRows> }) 
   const shownUpcoming = showAllUpcoming ? upcomingFlat : upcomingFlat.slice(0, 3);
 
   if (mine.length === 0) {
-    /* MICRO-R8 (T01/T02): مشروع جديد قبل أول حجز — بطاقة «سائقون من كل
-       المحافظات» وزرها يفتح دليل السائقين (بلا مربعين: لا رقم قبل
-       أول حركة). */
-    if (firstFacts(state).stage === 'empty') {
+    /* MICRO-R8 (T01/T02 وN04): مشروع جديد قبل أول حجز — بطاقة «سائقون من
+       كل المحافظات» وزرها يفتح دليل السائقين (بلا مربعين: لا رقم قبل
+       أول حركة)؛ وبلا مشروع — بطاقة «هنا توصيلات مشروعك» وزرها يفتح
+       شاشة اسم المشروع. */
+    const facts = firstFacts(state);
+    if (facts.stage === 'none' || facts.stage === 'empty') {
+      const none = facts.stage === 'none';
       return (
         <>
           {suspended ? (
@@ -468,10 +471,16 @@ function MyBookings({ needs }: { needs: ReturnType<typeof needsDecisionRows> }) 
           ) : null}
           <StageEmptyCard
             art="delivery"
-            heading={FIRST.empty.delivery.heading}
-            label={FIRST.empty.delivery.label}
-            action={FIRST.empty.delivery.action}
-            onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' })}
+            heading={none ? FIRST.noProject.delivery.heading : FIRST.empty.delivery.heading}
+            label={none ? FIRST.noProject.delivery.label : FIRST.empty.delivery.label}
+            action={none ? FIRST.noProject.create : FIRST.empty.delivery.action}
+            onPress={() =>
+              dispatch(
+                none
+                  ? { type: 'ui/navigate', screen: 'quickProject', kind: 'forward' }
+                  : { type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' },
+              )
+            }
           />
         </>
       );

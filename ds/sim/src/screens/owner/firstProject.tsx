@@ -74,6 +74,14 @@ export const FIRST = {
     orders: { heading: 'كل طلب يظهر في يومه', label: 'سجّل أول طلب، ويذكّرك مايكرو بموعده.', action: 'سجّل أول طلب' },
     delivery: { heading: 'سائقون من كل المحافظات', label: 'تختار السائق، وتتفق معه على السعر، وتتابع الغرض حتى يصل.', action: 'احجز توصيلاً' },
   },
+  /** المالك بلا مشروع (N01–N04): الزر نفسه في الأربعة يفتح شاشة الاسم. */
+  noProject: {
+    create: 'أنشئ مشروعك',
+    today: { heading: 'كل مشروعك في مكان واحد', label: 'أنشئ مشروعك، ويلزم اسمه فقط.' },
+    finance: { heading: 'هنا فلوس مشروعك', label: 'أنشئ مشروعك، ثم سجّل البيع والمصروف.' },
+    orders: { heading: 'هنا طلبات مشروعك', label: 'أنشئ مشروعك، ثم أضف طلباتك بمواعيدها.' },
+    delivery: { heading: 'هنا توصيلات مشروعك', label: 'أنشئ مشروعك، ثم احجز مع أي سائق.' },
+  },
   /** وصف الرسم لقارئ الشاشة — كما في states/ (StartArt role=img). */
   artLabel: {
     orders: 'تقويم عليه يوم مختار',
@@ -89,7 +97,7 @@ export const FIRST = {
 
 export type StageArt = 'orders' | 'money' | 'delivery' | 'project';
 
-/** بطاقة الشاشة الفارغة كلها (MICRO-R8 §4 — R01/T01): رسم
+/** بطاقة الشاشة الفارغة كلها (MICRO-R8 §4 — R01/T01 وN01–N04): رسم
  *  من StartArt في مكان الأيقونة، وعنوان، وجملة، وزر أساسي بعرض البطاقة
  *  (EmptyState `art` + `heading` — تعديل الرابع في المكتبة). */
 export function StageEmptyCard({

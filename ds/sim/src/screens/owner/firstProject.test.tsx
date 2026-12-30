@@ -13,6 +13,7 @@ import { App } from '../../App';
 import { SimProvider } from '../../state/store';
 import { initialState } from '../../state/initial';
 import { reducer } from '../../state/reducer';
+import { MARKET_LISTINGS } from '../../data/marketData';
 import { DATA_VERSION } from '../../state/storage';
 import { hasSaleOrExpense } from '../../state/projectStage';
 import type { SimAction, SimState } from '../../state/types';
@@ -275,6 +276,59 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     await goTab('المالية');
     expect(sectionTitles()).toEqual(expect.arrayContaining(['فلوسك', 'مين عليه لك', 'لمين عليك', 'الحركات']));
     expect(rowTitles()).toEqual(expect.arrayContaining(['دين قديم لك', 'دين قديم عليك']));
+  });
+
+  it('N01–N04 — بلا مشروع: بطاقة المشروع في الأربعة بلا رقم ولا شاشة بداية، وزر «أنشئ مشروعك» يفتح شاشة الاسم وبعدها المشروع فارغ باسمه', async () => {
+    await mount(run(initialState(), enter('none')));
+    const cards: Array<[string, string, string]> = [
+      ['مشروعي الآن', 'كل مشروعك في مكان واحد', 'أنشئ مشروعك، ويلزم اسمه فقط.'],
+      ['المالية', 'هنا فلوس مشروعك', 'أنشئ مشروعك، ثم سجّل البيع والمصروف.'],
+      ['الطلبات', 'هنا طلبات مشروعك', 'أنشئ مشروعك، ثم أضف طلباتك بمواعيدها.'],
+      ['التوصيل', 'هنا توصيلات مشروعك', 'أنشئ مشروعك، ثم احجز مع أي سائق.'],
+    ];
+    expect(document.querySelector('.sim-first')).toBeNull();
+    expect(document.querySelector('.mds-hero-surface')).toBeNull();
+    expect(sectionTitles()).toEqual([]);
+    for (const [tabName, heading, label] of cards) {
+      if (tabName !== 'مشروعي الآن') await goTab(tabName);
+      const card = document.querySelector('.mds-empty-state--art');
+      expect(card).toBeTruthy();
+      expect(card!.querySelector('.mds-empty-state-heading')?.textContent).toBe(heading);
+      expect(card!.querySelector('.mds-empty-state-sentence')?.textContent).toBe(label);
+      expect(card!.querySelector('.mds-start-art')?.getAttribute('role')).toBe('img');
+      expect(screen.getAllByRole('button', { name: 'أنشئ مشروعك' }).length).toBeGreaterThan(0);
+      expect(document.querySelector('.mds-hero-surface, .mds-section, .mds-quick-actions-drawer, .mds-week-strip')).toBeNull();
+    }
+    await goTab('مشروعي الآن');
+    await press(screen.getByRole('button', { name: 'أنشئ مشروعك' }));
+    // شاشة اسم المشروع (V-04 «مشروع جديد بسرعة» — القائمة على main): الاسم
+    // إلزامي (2–40)، و«أنشئ المشروع» يدخل المشروع فارغاً.
+    expect(document.querySelector('[data-sim-screen-body="quickProject"]')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('اسم المشروع'), { target: { value: 'ورشة الريم' } });
+    await press(screen.getByRole('button', { name: 'أنشئ المشروع' }));
+    expect(document.querySelector('[data-sim-screen-body="today"] .sim-first')).toBeTruthy();
+    expect(document.querySelector('.sim-first .sim-start-title')?.textContent).toBe('ورشة الريم');
+    expect(screen.queryByText('كل مشروعك في مكان واحد')).toBeNull();
+    expect(sectionTitles()).toEqual([]);
+    await goTab('المالية');
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
+  });
+
+  it('بلا مشروع: السوق مفتوح كاملاً كما في السيناريو العادي', async () => {
+    const market = async () => {
+      await goTab('السوق');
+      return { sections: sectionTitles(), first: screen.getAllByText(MARKET_LISTINGS[0]!.title).length > 0, cards: document.querySelectorAll('[data-ds-check="listing-card"], .mds-listing-card').length };
+    };
+    await mount(initialState());
+    const normal = await market();
+    cleanup();
+    window.localStorage.clear();
+    await mount(run(initialState(), enter('none')));
+    const none = await market();
+    expect(none.sections).toEqual(normal.sections);
+    expect(none.sections.length).toBeGreaterThan(0);
+    expect(none.first).toBe(true);
+    expect(document.querySelector('.mds-empty-state--art')).toBeNull();
   });
 
   it('R01 — الطلبات قبل أول طلب: شريط أسبوع بلا نقاط وبطاقة «كل طلب يظهر في يومه» وزرها يفتح نموذج الطلب، وبعد أول طلب التقويم كما كان', async () => {
