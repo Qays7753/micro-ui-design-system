@@ -3186,6 +3186,5 @@
   "tools/ui-system-showcase-check.py": "363e64b5ad9e0006d51bc75c121a6d259390fa4b29300af532bcf5964a4bc1b9",
   "tools/visual-baseline-capture.py": "8a4d149a70480a42b4413ac145193c4ca54c02f26eab6fa1d57c39bce0edebce",
   "tools/visual-regression-check.py": "5fe386aec36988f4528a17e6becc24ec818a33abab4cd5a5d8f17aa556cfc788",
-  "uv.lock": "83a4747b9c6ffde5fbf169f4557e460bf4d7a99b6f752ac4240071d7b3d54fc7",
-  "ds/tools/design-standard-check.py": "ba9d44e17271eb3cef341364966980b92c21a28560858c08cd3b7d1a031c8cd6"
+  "uv.lock": "83a4747b9c6ffde5fbf169f4557e460bf4d7a99b6f752ac4240071d7b3d54fc7"
 }
