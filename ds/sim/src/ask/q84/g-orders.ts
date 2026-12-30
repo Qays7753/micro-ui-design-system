@@ -144,9 +144,10 @@ export const G_ORDERS: Question84[] = [
         source: `${st === 'overdue' ? `كان ${dayWord(o.dueDate ?? SIM_TODAY)}` : dayWord(o.dueDate ?? SIM_TODAY)}${o.time === null ? '' : ` ${time12(o.time) ?? ''}`}`,
         list: {
           rows: [
-            orderRow(o),
+            // صف الطلب: سعره كاملاً، وسطره الثاني الكمية ثم الزبون («× 150، رنا العبادي»)
+            { ...orderRow(o), caption: [orderRow(o).labelEnd, o.customer].filter(Boolean).join('، '), labelEnd: undefined },
             ...(o.prepaid !== undefined && o.prepaid > 0 ? [{ label: 'دفعت مقدماً', amount: o.prepaid, direction: 'in' as const }] : []),
-            ...(o.price === null ? [] : [{ label: 'باقي عليا', amount: o.price - (o.prepaid ?? 0), direction: 'out' as const }]),
+            ...(o.price === null ? [] : [{ label: 'باقي عليا', amount: o.price - (o.prepaid ?? 0) }]),
           ],
         },
         action: { label: 'افتح الطلب', target: o.id },

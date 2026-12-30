@@ -18,7 +18,7 @@ import {
   duePayments,
   dueRow,
   figuresOf,
-  monthLabel,
+
   openFor,
   statusOf,
   viewOf,
@@ -36,8 +36,8 @@ function latePart(n: number) {
   return [c(n), w(` ${PAYMENTS_COUNT(n).replace(/^\d+\s*/, '')} فات موعدها.`)];
 }
 
-/** عمر بالكلمات لسطر الملخص: «تأخر يومين»، «منذ أسبوعين». */
-const lateCaption = (date: string): string => agoWord(date);
+/** عمر بالكلمات لسطر الملخص كما في 805: «تأخر يومين»، «منذ أسبوعين». */
+const lateCaption = (date: string): string => agoWord(date).replace(/^قبل/, 'منذ');
 
 export const K_SUMMARY: Question84[] = [
   {
@@ -54,7 +54,7 @@ export const K_SUMMARY: Question84[] = [
         { label: 'معك الآن', amount: total, icon: 'wallet', target: 'screen:finance' },
         { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'in', target: 'screen:moneyReview' },
         { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'out', target: 'screen:finance' },
-        { label: `ربح ${monthLabel(x.month.start)}`, amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
+        { label: 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
       ];
       if (late.length > 0) lines.push({ label: 'فات موعدها', amount: null, text: PAYMENTS_COUNT(late.length), late: true, icon: 'clock', target: 'screen:moneyReview' });
       return {
@@ -78,7 +78,7 @@ export const K_SUMMARY: Question84[] = [
       const orders = v.orders.filter((o) => statusOf(o) === 'overdue' && o.dueDate !== null).slice(0, 2);
       const debts = openFor(v).filter(isLate).slice(0, 2);
       const lines: Line[] = [
-        ...orders.map((o) => ({ label: `سلّم طلب ${o.customer}`, caption: `تأخر ${lateCaption(o.dueDate!).replace(/^(قبل|منذ)\s*/, '')}`, amount: null, icon: 'order' as const, target: o.id })),
+        ...orders.map((o) => ({ label: `سلّم طلب ${o.customer}`, caption: `تأخر ${lateCaption(o.dueDate!).replace(/^منذ\s*/, '')}`, amount: null, icon: 'order' as const, target: o.id })),
         ...debts.map((d) => ({ label: `حصّل من ${d.party}`, caption: lateCaption(d.since), amount: d.remaining, direction: 'in' as Dir, icon: 'debt' as const, target: d.id })),
       ].slice(0, 2);
       return {
@@ -86,7 +86,8 @@ export const K_SUMMARY: Question84[] = [
         sentence: first === undefined ? [w('لا دفعة متأخرة اليوم.')] : [w(`ادفع ${first.name}. تأخر أكثر من غيره.`)],
         value: null, source: 'الدفعات المتأخرة، والطلبات والديون المتأخرة',
         summary: {
-          first: first === undefined ? undefined : { row: dueRow(first), action: { label: 'دفعتها', target: first.id } },
+          // صف البطاقة بلا زر «دفعتها» في نهايته — زر البطاقة هو الفعل.
+          first: first === undefined ? undefined : { row: { ...dueRow(first), pay: false }, action: { label: 'دفعتها', target: first.id } },
           lines,
         },
       };

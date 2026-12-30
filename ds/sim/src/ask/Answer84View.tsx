@@ -29,13 +29,13 @@ import {
   ChartBars,
   ChartRanked,
   ChartStacked,
+  ArrowDownLeftIcon,
+  ArrowUpRightIcon,
   ChartIcon,
   ClockIcon,
   DebtIcon,
   FundWalletIcon,
   Money,
-  MovementInIcon,
-  MovementOutIcon,
   NoteIcon,
   ObjectRow,
   OrderIcon,
@@ -72,8 +72,8 @@ const navigable = (target: string | undefined): target is string =>
 /** أيقونة سطر الملخص — من مكتبة الأيقونات، 20 كما في الصور (801، 805، 807). */
 const ICON84: Readonly<Record<Icon84, ReactNode>> = {
   wallet: <FundWalletIcon size={20} />,
-  in: <MovementInIcon size={20} />,
-  out: <MovementOutIcon size={20} />,
+  in: <ArrowDownLeftIcon size={20} />,
+  out: <ArrowUpRightIcon size={20} />,
   chart: <ChartIcon size={20} />,
   clock: <ClockIcon size={20} />,
   order: <OrderIcon size={20} />,
@@ -123,7 +123,7 @@ function Row({ r, onOpen, onReview }: RowProps): ReactNode {
           </Button>
         )
       }
-      onPress={navigable(target) ? () => onOpen(target) : undefined}
+      onPress={navigable(target) ? () => onOpen(target) : pay !== undefined ? () => onOpen('screen:moneyReview') : undefined}
     />
   );
 }
@@ -204,7 +204,17 @@ function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean })
           label: 'يصير ربحك',
           value: hidden || profit === null ? null : moneyText(profit),
           loss: profit !== null && profit < 0,
-          line: hidden ? 'المبالغ مخفية.' : `تكلفة «${product.name}» الآن ${moneyText(cost)} د، وربحك ${moneyText(product.unitPrice - cost)} د.`,
+          line: (
+            <>
+              {'تكلفة «'}
+              {product.name}
+              {'» الآن '}
+              <Money value={moneyText(cost)} fils="small" />
+              {'، وربحك '}
+              <Money value={moneyText(product.unitPrice - cost)} fils="small" />
+              {'.'}
+            </>
+          ),
         }}
       />
     );
@@ -228,7 +238,15 @@ function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean })
       result={{
         label: 'بيع بـ',
         value: hidden ? null : moneyText(rounded),
-        line: hidden ? 'المبالغ مخفية.' : `التكلفة ${moneyText(cost)} د، وربحك ${moneyText(rounded - cost)} د.`,
+        line: (
+          <>
+            {'التكلفة '}
+            <Money value={moneyText(cost)} fils="small" />
+            {'، وربحك في الحبة '}
+            <Money value={moneyText(rounded - cost)} fils="small" />
+            {'.'}
+          </>
+        ),
       }}
     />
   );
@@ -250,7 +268,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
       <>
         <Trial kind={trial.kind} hidden={hidden} />
         {/* 901: السطر تحت النتيجة — التجربة لا تُحفظ أبداً */}
-        <p className="sim-a84-note">للتجربة فقط. لا يُحفظ شيء.</p>
+        <p className="sim-ask-hint">للتجربة فقط. لا يُحفظ شيء.</p>
       </>
     );
   }
@@ -300,7 +318,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     return (
       <>
         <ChartBars
-          items={bars.map((b) => ({ label: b.label, shortLabel: b.shortLabel, value: dinars(b.value) }))}
+          items={bars.map((b) => ({ label: b.label, shortLabel: b.shortLabel, value: time.counts === true ? b.value : dinars(b.value) }))}
           best={bars.length > 1 ? best : undefined}
           hidden={hidden || time.counts === true}
         />
@@ -348,6 +366,11 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
         ))}
       </>
     );
+  }
+  // نص (701): كلمة بفعلها في الرقم، والصفوف (الطلب والمدفوع والباقي) تحتها —
+  // بلا ترتيب ولا بطاقة ولا زر ثانٍ.
+  if (x.shape === 'text' && list !== undefined) {
+    return list.rows.length > 0 ? rowsOf(list.rows, onOpen, onReview) : null;
   }
   if (list !== undefined) {
     // قائمة (301–307): الأول في بطاقة وحده (ولا يتكرر تحتها)، ثم خمسة على الأكثر،

@@ -58,7 +58,7 @@ export const D_EXPENSES: Question84[] = [
         value: top === undefined || top.delta <= 0 ? null : { fils: top.delta }, source: `مصاريف كل نوع في هذا الشهر و${monthLabel(x.prev.start)}`,
         compare: {
           diff: top?.delta ?? null,
-          a: { label: monthLabel(x.month.start), amount: totalOf(now) },
+          a: { label: 'هذا الشهر', amount: totalOf(now) },
           b: { label: monthLabel(x.prev.start), amount: totalOf(before) },
           changes,
         },
@@ -154,7 +154,7 @@ export const D_EXPENSES: Question84[] = [
         value: salesNow === salesBefore ? null : { fils: Math.abs(salesNow - salesBefore) }, source: `مبيعات هذا الشهر و${monthLabel(x.prev.start)}`,
         compare: {
           diff: salesNow - salesBefore,
-          a: { label: monthLabel(x.month.start), amount: salesNow },
+          a: { label: 'هذا الشهر', amount: salesNow },
           b: { label: monthLabel(x.prev.start), amount: salesBefore },
           changes: [{ label: 'الإعلانات', delta: adsNow - adsBefore, direction: 'out' }, { label: 'المبيعات', delta: salesNow - salesBefore, direction: 'in' }],
         },

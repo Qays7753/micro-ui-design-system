@@ -5,7 +5,7 @@ import { SIM_TODAY } from '../../data';
 import type { Question84 } from './shared';
 import { THIS_WEEK, addDays, c, ctx, daySales, inRange, monthLabel, ordersCount, salesRowsOf, saved, sumOf, viewOf, w } from './shared';
 
-const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const DAY_NAMES = ['أحد', 'اثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
 export const C_SALES: Question84[] = [
   {
@@ -47,6 +47,7 @@ export const C_SALES: Question84[] = [
         n: 23, shape: 'compare',
         sentence: [w(now > before ? 'طالعة.' : now < before ? 'نازلة.' : 'مثل الشهر الماضي.')],
         value: now === before ? null : { fils: Math.abs(now - before) }, source: `مبيعات هذا الشهر و${monthLabel(x.prev.start)}`,
+        compare: { diff: now - before, a: { label: 'هذا الشهر', amount: now }, b: { label: monthLabel(x.prev.start), amount: before } },
       };
     },
   },

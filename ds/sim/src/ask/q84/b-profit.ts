@@ -32,7 +32,7 @@ export const B_PROFIT: Question84[] = [
         value: diff === 0 ? null : { fils: Math.abs(diff) }, source: `هذا الشهر و${monthLabel(x.prev.start)}`,
         compare: {
           diff,
-          a: { label: monthLabel(x.month.start), amount: x.now.netProfit },
+          a: { label: 'هذا الشهر', amount: x.now.netProfit },
           b: { label: monthLabel(x.prev.start), amount: x.before.netProfit },
         },
       };
@@ -195,7 +195,7 @@ function compareProfit(s: Parameters<Question84['build']>[0]): ReturnType<Questi
     value: diff === 0 ? null : { fils: Math.abs(diff) }, source: `${diff > 0 ? 'زيادة' : 'نقص'} عن ${monthLabel(x.prev.start)}`,
     compare: {
       diff,
-      a: { label: monthLabel(x.month.start), amount: now.netProfit },
+      a: { label: 'هذا الشهر', amount: now.netProfit },
       b: { label: monthLabel(x.prev.start), amount: before.netProfit },
       changes: [{ label: 'المبيعات', delta: dSales, direction: 'in' }, { label: 'المصاريف', delta: dExpenses, direction: 'out' }],
     },
