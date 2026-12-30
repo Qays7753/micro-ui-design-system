@@ -2930,8 +2930,9 @@ button.sim-later--tap {
   line-height: var(--mds-type-title-card-line);
 }
 
-/* إيقاع أسئلة المطابقة: السطحان (الرأس والقائمة) بمسافة المجموعات. */
-.sim-recon-questions > .mds-surface + .mds-surface {
+/* إيقاع أسئلة المطابقة: السطحان (الرأس والقائمة) بمسافة المجموعات —
+   مسافة تركيب الشاشة على صنف الشاشة نفسه (كانت تلمس .mds-surface). */
+.sim-recon-questions > .sim-recon-list {
   margin-top: var(--mds-space-4);
 }
 
