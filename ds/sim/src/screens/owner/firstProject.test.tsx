@@ -1,0 +1,289 @@
+/**
+ * firstProject.test.tsx — MICRO-R8 (القسم 4: المشروع الجديد) في
+ * «مشروعي الآن» و«المالية»: لا رقم قبل أول حركة تصنعه، ومكانه يعرض
+ * الخطوة التي تصنعه. الحالات من README «متى يظهر كل قسم لأول مرة»:
+ * H01 (البداية بلا رقم)، F01–F07 (كم معك الآن؟: ابدأ/لاحقاً/فشل
+ * الحفظ/صفر حقيقي)، H02/H04/H05 (أول طلب/بيع/حجز)، H06 (صفر حقيقي)،
+ * و«دين قديم» دائماً في المشروع الذي فيه حركات (البند 5).
+ * الحالة تُزرع في تخزين الجهاز قبل render (النمط القائم — money-colors).
+ */
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { App } from '../../App';
+import { SimProvider } from '../../state/store';
+import { initialState } from '../../state/initial';
+import { reducer } from '../../state/reducer';
+import { DATA_VERSION } from '../../state/storage';
+import { hasSaleOrExpense } from '../../state/projectStage';
+import type { SimAction, SimState } from '../../state/types';
+
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+});
+
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1 });
+  fireEvent.pointerUp(target, { pointerId: 1 });
+  fireEvent.click(target);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 60));
+  });
+}
+
+function run(state: SimState, ...actions: SimAction[]): SimState {
+  return actions.reduce((s, a) => reducer(s, a), state);
+}
+
+const enter = (stage: 'none' | 'empty' | 'active'): SimAction => ({ type: 'project/enter-stage', stage });
+const EMPTY = () => run(initialState(), enter('empty'));
+/** أول بيع: 25.000 د في الكاش اليوم (F06/H04). */
+const SALE: SimAction = { type: 'movement/save', input: { type: 'in', op: 'sale', fund: 'cash', amount: 25000, party: 'رنا العبادي', note: '' } };
+/** أول طلب: غداً 9:00 ص (H02). */
+const ORDER: SimAction = { type: 'order/save', input: { customer: 'رنا العبادي', content: 'توزيعة عصارية، عبوة كونكريت', price: 150000, dueDate: '2026-11-28', time: '09:00', durationMinutes: null } };
+const sale = (s: SimState = EMPTY()) => run(s, SALE);
+const order = (s: SimState = EMPTY()) => run(s, ORDER);
+
+/** زرع الحالة في تخزين الجهاز ثم فتح التطبيق مالكاً. */
+async function mount(state: SimState) {
+  window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state }));
+  render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+  await press(screen.getByText('Zman Greens'));
+}
+
+async function goTab(label: string) {
+  const tab = screen.getAllByRole('tab').find((b) => b.textContent === label)!;
+  await press(tab);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 80));
+  });
+  return document.querySelector(`[data-sim-screen-body="${label === 'المالية' ? 'finance' : label === 'مشروعي الآن' ? 'today' : label}"]`) ?? document.body;
+}
+
+const sectionTitles = () => [...document.querySelectorAll('.mds-section-title')].map((e) => e.textContent?.trim());
+const heroValue = () => document.querySelector('.mds-hero-value')?.textContent?.replace(/\s/g, '') ?? null;
+const rowTitles = () => [...document.querySelectorAll('.mds-object-row-title')].map((e) => e.textContent?.trim());
+
+describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشروعي الآن» و«المالية»', () => {
+  it('H01 — المشروع الفارغ: شاشة البداية داخل «مشروعي الآن» بلا أي رقم: لا بطاقة مبيعات ولا «رصيدك» ولا رقم على الجرس', async () => {
+    await mount(EMPTY());
+    expect(document.querySelector('[data-sim-screen-body="today"] .sim-first')).toBeTruthy();
+    expect(screen.getByText('من أين تحب أن تبدأ؟')).toBeTruthy();
+    expect(document.querySelector('.sim-first .sim-start-title')?.textContent).toBe('Zman Greens');
+    expect([...document.querySelectorAll('.sim-first .sim-start-j07-tile-title')].map((e) => e.textContent)).toEqual([
+      'سجّل أول طلب',
+      'ابحث عن مورّد',
+      'احجز توصيلاً',
+      'اسأل مايكرو',
+    ]);
+    expect(document.querySelector('.mds-hero-surface')).toBeNull();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
+    expect(sectionTitles()).not.toContain('رصيدك');
+    expect(sectionTitles()).not.toContain('أكمل متى شئت');
+    expect(screen.queryByText(/أعلى من أمس/)).toBeNull();
+    // الجرس بلا رقم (الإشعارات المزروعة ليست لمشروع جديد).
+    expect(screen.queryByRole('button', { name: /غير مقروءة/ })).toBeNull();
+    // بطاقة «كم معك الآن؟» في آخر البداية.
+    expect(screen.getByText('اكتب المبلغ متى شئت.')).toBeTruthy();
+  });
+
+  it('F01 — المالية في المشروع الفارغ: بطاقة «كم معك الآن؟» مكان «رصيدك 0.000»، «ابدأ» معطأ، وزرا «بيع» و«مصروف» بلا درج', async () => {
+    await mount(EMPTY());
+    await goTab('المالية');
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
+    expect(document.querySelector('.mds-hero-surface')).toBeNull();
+    const start = screen.getByRole('button', { name: 'ابدأ' });
+    expect(start.hasAttribute('disabled')).toBe(true);
+    expect(screen.getByRole('button', { name: 'لاحقاً' })).toBeTruthy();
+    expect(document.querySelectorAll('.mds-quick-actions-chip').length).toBe(2);
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
+    expect(rowTitles()).not.toContain('دين قديم لك');
+    expect(sectionTitles()).not.toContain('الحركات');
+  });
+
+  it('F02/F04 — «ابدأ» بعد مبلغين: «رصيدك 370.000 د» و«في صندوقين» و«رصيدك في» 120.000 و250.000 — ولا قسم «الحركات» (الافتتاح مال لا عمل)', async () => {
+    await mount(EMPTY());
+    await goTab('المالية');
+    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '120.000' } });
+    fireEvent.change(screen.getByLabelText('الحساب'), { target: { value: '250.000' } });
+    const start = screen.getByRole('button', { name: 'ابدأ' });
+    expect(start.hasAttribute('disabled')).toBe(false);
+    await press(start);
+    expect(screen.queryByRole('heading', { name: 'كم معك الآن؟' })).toBeNull();
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('رصيدك');
+    expect(heroValue()).toBe('370.000');
+    expect(document.querySelector('.mds-hero-source')?.textContent).toBe('في صندوقين');
+    expect(sectionTitles()).toContain('رصيدك في');
+    expect(rowTitles()).toEqual(expect.arrayContaining(['الكاش', 'الحساب']));
+    expect(document.querySelector('[data-section-kind="history"]')).toBeNull();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
+  });
+
+  it('F05 — «لاحقاً»: «رصيدك —» بلا وحدة ولا رقم من الحركات وحدها، و«اكتب كم معك» يرجع إلى البطاقة نفسها', async () => {
+    await mount(EMPTY());
+    await goTab('المالية');
+    await press(screen.getByRole('button', { name: 'لاحقاً' }));
+    expect(heroValue()).toBe('—');
+    expect(document.querySelector('.mds-hero-unit')).toBeNull();
+    const write = screen.getByRole('button', { name: 'اكتب كم معك' });
+    expect(sectionTitles()).not.toContain('رصيدك في');
+    await press(write);
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
+  });
+
+  it('F03 — فشل الحفظ: «لم يُحفظ. أعد المحاولة.» وما كتبه باقٍ في مكانه، والبطاقة لا تُغلق', async () => {
+    await mount({ ...EMPTY(), toggles: { ...EMPTY().toggles, saveError: true } });
+    await goTab('المالية');
+    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '120.000' } });
+    await press(screen.getByRole('button', { name: 'ابدأ' }));
+    expect(screen.getByText('لم يُحفظ. أعد المحاولة.')).toBeTruthy();
+    expect((screen.getByLabelText('الكاش') as HTMLInputElement).value).toBe('120.000');
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
+    expect(document.querySelector('.mds-hero-surface')).toBeNull();
+  });
+
+  it('F07 — صفر حقيقي: كتب صفراً في الصندوقين فالصفر جوابه (لا «—»)، والحقل الفارغ يبقى «—»', async () => {
+    await mount(EMPTY());
+    await goTab('المالية');
+    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '0' } });
+    fireEvent.change(screen.getByLabelText('الحساب'), { target: { value: '0' } });
+    await press(screen.getByRole('button', { name: 'ابدأ' }));
+    expect(heroValue()).toBe('0.000');
+    const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent ?? '');
+    expect(amounts.length).toBe(2);
+    expect(amounts[0]).toContain('0.000');
+    expect(amounts[1]).toContain('0.000');
+  });
+
+  it('الفارغ يبقى «—»: كتب الكاش صفراً وترك الحساب — الكاش 0.000 والحساب «—» والمجموع «—»', async () => {
+    await mount(EMPTY());
+    await goTab('المالية');
+    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '0' } });
+    await press(screen.getByRole('button', { name: 'ابدأ' }));
+    expect(heroValue()).toBe('—');
+    const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent?.replace(/\s/g, ''));
+    expect(amounts.length).toBe(2);
+    expect(amounts[0]).toContain('0.000');
+    expect(amounts[1]).toBe('—');
+  });
+
+  it('H04/F06 — أول بيع: تظهر بطاقة «مبيعات اليوم» «من حركة واحدة» بلا «0% أعلى من أمس» ولا خط مستقيم، والدرج بعدها — والرصيد «—» حتى يُكتب', async () => {
+    await mount(sale());
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('مبيعات اليوم');
+    expect(heroValue()).toBe('25.000');
+    expect(document.querySelector('.mds-hero-source')?.textContent).toBe('من حركة واحدة');
+    expect(screen.queryByText(/أعلى من أمس|أدنى من أمس|%/)).toBeNull();
+    expect(document.querySelector('.mds-hero-sparkline')).toBeNull();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+    expect(sectionTitles()).toContain('رصيدك');
+    expect(document.querySelector('.mds-tile .mds-money-missing')).toBeTruthy();
+    expect(rowTitles()).toEqual(expect.arrayContaining(['كم معك الآن؟', 'سجّل أول طلب', 'ابحث عن مورّد', 'احجز توصيلاً']));
+    // المالية قبل أن يجيب: البطاقة نفسها لا تزال مكان البطل (لم يُكتب ولم
+    // يُتخطَّ)، وأزرار الدرج بعد البيع.
+    await goTab('المالية');
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+  });
+
+  it('بيع النموذج («حفظ وتم التسليم») بيع: بطاقة «مبيعات اليوم» والأزرار تظهران بعده (حركة التسليم إيراد)، والدفع المقدمة وحدها لا تُظهرها', async () => {
+    // الرحلة بلمس حقيقي كشفت أن «بيع» في المحاكاة يسجّل حركة deliver
+    // («تسليم — إيراد»، القرار 80ب) لا sale — فلا بطاقة بعده أبداً.
+    const directSale: SimState = run(EMPTY(), {
+      type: 'order/saveDelivered',
+      input: { customer: 'رنا العبادي', content: 'باشون توت', price: 10000, dueDate: '2026-11-27', time: null, durationMinutes: null },
+      collect: { fund: 'cash', amount: 10000 },
+    });
+    expect(directSale.movements.some((m) => m.op === 'deliver')).toBe(true);
+    expect(directSale.movements.some((m) => m.op === 'sale')).toBe(false);
+    await mount(directSale);
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('مبيعات اليوم');
+    expect(document.querySelector('.sim-hero-delta')).toBeNull();
+    expect(document.querySelector('.mds-hero-sparkline')).toBeNull();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+    expect(sectionTitles()).toContain('رصيدك');
+    await goTab('المالية');
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+    expect(sectionTitles()).toContain('الحركات');
+    // طلب مستقبلي بدفعته (الافتراضي في النموذج «المبلغ كاملاً»): مال دخل لا
+    // بيع — «رصيدك» يظهر (أول حركة) وبطاقة المبيعات لا.
+    const prepaid: SimState = run(EMPTY(), ORDER, {
+      type: 'movement/save',
+      input: { type: 'in', op: 'prepayment', fund: 'cash', amount: 150000, party: 'رنا العبادي', note: 'دفعة مقدمة', linkedOrderId: '1001' },
+    });
+    expect(prepaid.movements.length).toBe(1);
+    expect(hasSaleOrExpense(prepaid)).toBe(false);
+  });
+
+  it('F06 — «لاحقاً» ثم بيعاً: «رصيدك — اكتب كم معك» لا 25.000 من الحركة وحدها، والدرج، و«الحركات» بصف البيع وصفّا «دين قديم لك/عليك»', async () => {
+    await mount(run(EMPTY(), { type: 'project/openingSkip' }, SALE));
+    await goTab('المالية');
+    expect(heroValue()).toBe('—');
+    expect(screen.getByRole('button', { name: 'اكتب كم معك' })).toBeTruthy();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+    expect(sectionTitles()).toContain('الحركات');
+    expect(document.querySelector('[data-section-kind="history"] .mds-object-row-title')?.textContent).toContain('رنا العبادي');
+    expect(sectionTitles()).not.toContain('رصيدك في');
+    expect(rowTitles()).toEqual(expect.arrayContaining(['دين قديم لك', 'دين قديم عليك']));
+    expect(sectionTitles()).not.toContain('فلوسك');
+  });
+
+  it('H02 — أول طلب: «سجّلت أول طلب. موعده غداً 9:00 ص.» مرة واحدة، و«طلبات غداً»، وصف «سجّل أول طلب» يختفي — واللافتة تذهب عند الخروج', async () => {
+    await mount(order());
+    const banner = document.querySelector('.mds-inline-banner--done');
+    expect(banner?.textContent?.replace(/\s/g, '')).toContain('سجّلتأولطلب.موعدهغداً9:00ص.');
+    expect(sectionTitles()).toContain('طلبات غداً');
+    expect(sectionTitles()).not.toContain('طلبات اليوم');
+    expect(rowTitles()).toEqual(expect.arrayContaining(['كم معك الآن؟', 'ابحث عن مورّد', 'احجز توصيلاً']));
+    expect(rowTitles()).not.toContain('سجّل أول طلب');
+    // الخروج من «مشروعي الآن» والرجوع: اللافتة ذهبت ولا تعود.
+    await goTab('المالية');
+    await goTab('مشروعي الآن');
+    expect(document.querySelector('.mds-inline-banner--done')).toBeNull();
+    expect(screen.getByText('توزيعة عصارية، عبوة كونكريت')).toBeTruthy();
+  });
+
+  it('«ابحث عن مورّد» يختفي بعد أول فتح للسوق', async () => {
+    await mount(sale());
+    expect(rowTitles()).toContain('ابحث عن مورّد');
+    await goTab('السوق');
+    await goTab('مشروعي الآن');
+    expect(rowTitles()).not.toContain('ابحث عن مورّد');
+  });
+
+  it('H05 — بعد أول حجز: «التوصيل» في «مشروعي الآن» مع «الكل»، واللافتة «حجزت أول توصيلة…»', async () => {
+    const base = initialState();
+    const withBooking: SimState = { ...sale(), bookings: [base.bookings[0]!] };
+    await mount(withBooking);
+    const banner = document.querySelector('.mds-inline-banner--done');
+    expect(banner?.textContent).toContain('حجزت أول توصيلة. ينتظر موافقة السائق.');
+    expect(sectionTitles()).toContain('التوصيل');
+    const section = [...document.querySelectorAll('.mds-section')].find((sec) => sec.querySelector('.mds-section-title')?.textContent === 'التوصيل')!;
+    expect(section.querySelector('.mds-section-see-all')).toBeTruthy();
+    expect(section.querySelector('.mds-object-row-title')?.textContent).toMatch(/^إلى /);
+  });
+
+  it('السيناريو العادي كما كان: النسبة عن أمس في بطاقة مبيعات اليوم، وصفّا «دين قديم لك/عليك» ظاهران في المالية مع الديون', async () => {
+    await mount(initialState());
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('مبيعات اليوم');
+    expect(document.querySelector('.sim-hero-delta')).toBeTruthy();
+    expect(sectionTitles()).toEqual(expect.arrayContaining(['رصيدك', 'طلبات اليوم', 'التوصيل']));
+    await goTab('المالية');
+    expect(sectionTitles()).toEqual(expect.arrayContaining(['فلوسك', 'مين عليه لك', 'لمين عليك', 'الحركات']));
+    expect(rowTitles()).toEqual(expect.arrayContaining(['دين قديم لك', 'دين قديم عليك']));
+  });
+
+  it('بلا مشروع: لا رقم ولا بطاقة مال في المالية ولا شاشة بداية', async () => {
+    await mount(run(initialState(), enter('none')));
+    expect(document.querySelector('.sim-first')).toBeNull();
+    expect(document.querySelector('.mds-hero-surface')).toBeNull();
+    expect(sectionTitles()).toEqual([]);
+    await goTab('المالية');
+    expect(screen.queryByRole('heading', { name: 'كم معك الآن؟' })).toBeNull();
+    expect(document.querySelector('.mds-hero-surface')).toBeNull();
+  });
+});
