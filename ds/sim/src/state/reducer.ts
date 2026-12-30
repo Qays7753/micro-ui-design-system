@@ -386,7 +386,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       return { ...state, role: null, ui: initialUi() };
     case 'project/switch':
       return { ...state, project: action.project };
-    case 'project/wipe':
+    case 'project/wipe': {
       /* «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع
          المفتوح وحده — المشاريع الأخرى والحساب لا يتغيران. ياسمين
          بياناته في الحالة فتُمسح من مصدرها (طلباته وحركاته وديونه
@@ -398,11 +398,22 @@ function baseReducer(state: SimState, action: SimAction): SimState {
          «فارغ» من البيانات وحدها (projectIsEmpty لا يعدّهما). */
       /* MICRO-R8 (القسم 4): المشروع الممسوح «فارغ» من بياناته (projectStage)
          — ورصيد بدايته غير مكتوب فبطاقة «كم معك الآن؟» مكان الرصيد. */
+      /* MICRO-R8 (البند 3): إشعارات البيانات الممسوحة تذهب معها —
+         إشعار عنصر من بيانات المشروع الممسوح يذهب مع المسح، فلا يبقى
+         رقم على الجرس ولا نقطة على القائمة عن بيانات لم تعد موجودة.
+         والبيانات الممسوحة بعد أمر المالك (جولة المكوّنات، 31/12):
+         الطلبات والحركات والديون ومواعيد الدفع — والتوصيلات والحجوزات
+         والسوق باقية فإشعاراتها باقية (ت1 وت3 وإشعار السوق)، وإشعارات
+         دور آخر والمشاريع الأخرى لا تتغير. */
+      const wipedObjects = new Set<string>(
+        state.orders.filter((o) => o.project === state.project).map((o) => o.id),
+      );
       if (state.project === 'reef') {
         return {
           ...state,
           orders: state.orders.filter((o) => o.project !== 'reef'),
           wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
+          notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
           openingState: 'unasked',
           projectCreatedAt: SIM_TODAY,
         };
@@ -414,9 +425,11 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         orders: state.orders.filter((o) => o.project !== 'yasmine'),
         paymentSchedules: [],
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
+        notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
         openingState: 'unasked',
         projectCreatedAt: SIM_TODAY,
       };
+    }
     /* MICRO-R8 (القسم 4): دخول المرحلة من صفحة السيناريوهات — البيانات
        فارغة فعلاً وبيانات المشروع المزروع محفوظة (projectStage.ts). */
     case 'project/enter-stage':

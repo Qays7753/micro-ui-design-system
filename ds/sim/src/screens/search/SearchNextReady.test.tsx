@@ -7,11 +7,8 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { useEffect } from 'react';
 import { App } from '../../App';
-import { useSim, useSimDispatch, SimProvider } from '../../state/store';
-import { SearchNextGuest } from './SearchNext';
-import type { SimState } from '../../state/types';
+import { SimProvider } from '../../state/store';
 import type * as FeatureFlags from '../../state/featureFlags';
 
 vi.mock('../../state/featureFlags', async (importOriginal) => {
@@ -56,26 +53,6 @@ function searchBox(): HTMLElement {
   return btn;
 }
 
-/* MICRO-R8 (الوكيل الأول البند 5أ): مضيف بحث الزائر SearchNextGuest لم
-   يعد يُركَّب في صفحة الزائر (الشريط الثاني أُزل — البحث في الشريط العلوي
-   وحده)، فمنطقه يُفحص بقيامته: يُركَّب داخل المخزن بدور الزائر. */
-const guestProbe: { state: SimState | null } = { state: null };
-function GuestHost() {
-  const dispatch = useSimDispatch();
-  const state = useSim();
-  useEffect(() => {
-    dispatch({ type: 'role/enter', role: 'guest' });
-  }, [dispatch]);
-  /* المسبار يُكتب في تأثير لا في الرسم (react-hooks/immutability). */
-  useEffect(() => {
-    guestProbe.state = state;
-  }, [state]);
-  return (
-    <SearchNextGuest screen="market">
-      <div>جسم الزائر</div>
-    </SearchNextGuest>
-  );
-}
 
 describe('SearchNext والمفتاح مفتوح', () => {
   test('الطلبات: المربع اسم الصفحة، والفتح يظهر «ابحث في الطلبات»، والكتابة تجد بمجموعتها، والإلغاء يغلق', async () => {
@@ -207,10 +184,11 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(screen.getAllByText(/كراتين/).length).toBeGreaterThanOrEqual(1);
     await press(screen.getByRole('button', { name: 'إلغاء' }));
     /* MICRO-R8 (الوكيل الأول البند 5أ — أمر المالك): صفحة الزائر بحثها في
-       الشريط العلوي وحده — الشريط الثاني (SearchNextGuest تحت GuestShell
-       بplacement=below) أُزل من MarketNextFlow: لا مضيف PageSearch في
-       صفحتها، ومدخل الشريط «ابحث في السوق» واحداً يفتح «السوق» كاملة
-       وحقلها فيها (الأقسام دائماً في الفارغ كان حقه تحته — ذهب معه). */
+       الشريط العلوي وحده — الشريط الثاني تحت GuestShell بplacement=below
+       أُزل من MarketNextFlow مع مضيفه (MICRO-R8 البند 6: SearchNextGuest
+       حُذف — لا استعمال له): لا مضيف PageSearch في صفحتها، ومدخل الشريط
+       «ابحث في السوق» واحداً يفتح «السوق» كاملة وحقلها فيها (الأقسام
+       دائماً في الفارغ كان حقه تحته — ذهب معه). */
     cleanup();
     window.localStorage.clear();
     render(
@@ -292,52 +270,6 @@ describe('SearchNext والمفتاح مفتوح', () => {
     const none = document.querySelector('.mds-page-search-results')?.textContent ?? '';
     expect(none).toContain('لا يوجد');
     expect(none).toContain('هذا البحث في هذه الصفحة فقط');
-  });
-
-  test('أمر المالك 28/12 الجزء 3: الزائر يجد إعلانات السوق في بحثه، ولا يرى كلمات المالك في «بحثت عنه» — في مضيفه SearchNextGuest بقيامته (لا يُركَّب في صفحة الزائر بعد MICRO-R8 البند 5أ)', async () => {
-    /* منطق مضيف الزائر باقٍ في المكوّن (نتائجه سوقه وحده، وسجلّه «بحثت
-       عنه» بمفتاحه guest:market) ويُفحص بقيامته — وسجلّ المالك مزروع في
-       التخزين باسمه (مفتاح الشاشة وحدها) ويجب ألا يظهر للزائر ولا
-       يُكتب فوقه. */
-    window.localStorage.setItem(
-      'sim.recentSearches.v1',
-      JSON.stringify({ market: ['تغليف'], 'guest:market': [] }),
-    );
-    render(
-      <SimProvider>
-        <GuestHost />
-      </SimProvider>,
-    );
-    const guestBox = await screen.findByRole('button', { name: /اضغط للبحث/ });
-    expect(guestBox.closest('.mds-page-search')?.classList.contains('mds-page-search--below')).toBe(true);
-    await press(guestBox);
-    // «بحثت عنه» للزائر فارغ — لا كلمات المالك فيه
-    expect(document.querySelector('.sim-searchnext-recents')).toBeNull();
-    // وكتابة كلمة تجد إعلانات السوق العامة (نتائج الزائر سوقه وحده)
-    const gInput = document.activeElement as HTMLInputElement;
-    fireEvent.change(gInput, { target: { value: 'كراتين' } });
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 400));
-    });
-    const gText = document.querySelector('.mds-page-search-results')?.textContent ?? '';
-    expect(gText).toContain('إعلانات');
-    expect(gText).toContain('كراتين');
-    // ولا شيء من صفحات المالك في نتائجه
-    expect(gText).not.toContain('لك وعليك');
-    expect(gText).not.toContain('حركات');
-    // نتيجة الزائر: تفتح تفاصيلها وتسجّل جلسته (§6 له أيضاً — رجوع شاشة
-    // النتيجة يعيد شاشة بحثه بكلمتها)
-    const gRow = document.querySelector('.mds-page-search-results .mds-object-row') as HTMLElement;
-    expect(gRow?.textContent).toContain('كراتين شحن');
-    await press(gRow);
-    expect(guestProbe.state!.ui.searchReturn?.query).toBe('كراتين');
-    expect(guestProbe.state!.ui.searchReturn?.screen).toBe('market');
-    /* والسجلّ: كلمة الزائر في مفتاحه guest:market وحده، وسجلّ المالك كما
-       بُزرع لم يُمسّ (قبل الأمر 28/12 كان مفتاح السجل الشاشة وحدها فتظهر
-       كلمات المالك للزائر). */
-    const map = JSON.parse(window.localStorage.getItem('sim.recentSearches.v1') ?? '{}') as Record<string, string[]>;
-    expect(map['guest:market']).toEqual(['كراتين']);
-    expect(map.market).toEqual(['تغليف']);
   });
 
   test('عيوب المنسق 2+3: نتائج التوصيل غرضها أولاً والسائق والرقم ثانياً، و«خالد» في المالية يجد حركاته ودينه بمبالغها', async () => {

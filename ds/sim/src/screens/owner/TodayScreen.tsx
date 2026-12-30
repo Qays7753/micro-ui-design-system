@@ -52,6 +52,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { absenceDaysOf, isAbsence, weeklyReminderDue } from '../../state/review';
 import { firstBannerKind } from '../../state/projectStage';
 import type { FirstKind } from '../../state/projectStage';
+import { daySalesOf } from '../../indicators/figures';
 import { QuickActionsDrawer, moneyText, projectView, useNeedsYouItems, todayNeedsYouList, needsTitle } from '../parts';
 import { SearchNextHost } from '../search/SearchNext';
 import { StartHome } from '../start/StartHome';
@@ -143,12 +144,11 @@ export function TodayScreen() {
   const facts = firstFacts(state);
 
   // MAIN-SCREENS 2.3 (P-10) — بطل «مبيعات اليوم»: مبيعات اليوم الحية
-  // (حركات البيع المسجّلة اليوم)، وفرقها عن أمس، وسطر المصدر يعدّ حركات
-  // اليوم (الرابط يفتح الحركات)، والخط الصغير مبيعات آخر 14 يومًا.
-  const daySales = (iso: string) =>
-    view.movements
-      .filter((m) => m.saved && !m.cancelled && m.date === iso && m.type === 'in' && m.op === 'sale')
-      .reduce((s, m) => s + m.amount, 0);
+  // من الدالة الواحدة daySalesOf (MICRO-R8 البند 1: البيع المسلَّم —
+  // حركة «تسليم — إيراد» — بيع بسعره كاملاً ولو بقي منه دين، والعربون
+  // وحده ليس بيعاً)، وفرقها عن أمس، وسطر المصدر يعدّ حركات اليوم
+  // (الرابط يفتح الحركات)، والخط الصغير مبيعات آخر 14 يومًا بالدالة نفسها.
+  const daySales = (iso: string) => daySalesOf(view.movements, iso);
   const yesterdayIso = (() => {
     const d = new Date(`${SIM_TODAY}T00:00:00Z`);
     d.setUTCDate(d.getUTCDate() - 1);
@@ -336,6 +336,11 @@ export function TodayScreen() {
     const onEnter = (place: StartHomePlace) => {
       if (place === 'orders') {
         dispatch({ type: 'ui/openSheet', id: `newOrder:${SIM_TODAY}` });
+      } else if (place === 'money') {
+        /* «اكتبه» يفتح «كم معك الآن؟» في «المالية» (DIAGNOSIS 259 —
+         * مكان البطاقة المالية نفسه، لا الطلبات). */
+        dispatch({ type: 'ui/openingCard', open: true });
+        dispatch({ type: 'ui/navigate', screen: 'finance', kind: 'forward' });
       } else if (place === 'market') {
         dispatch({ type: 'market/opened' });
         dispatch({ type: 'ui/navigate', screen: 'market' });
@@ -349,20 +354,9 @@ export function TodayScreen() {
       <SearchNextHost screen="today">
         <div className="sim-screen__body">
           {bannerKind ? <FirstBanner kind={bannerKind} /> : null}
-          {/* «اكتبه» في بطاقة «كم معك الآن؟» يفتح بطاقة المال في «المالية»
-              — StartHome يستعمل له مكان 'orders' نفسه (عقد الوكيل الأول)،
-              فيُمسك في مرحلة الالتقاط قبل أن يصل معالج البطاقة. */}
-          <div
-            className="sim-first"
-            onClickCapture={(e) => {
-              const target = e.target as HTMLElement;
-              if (!target.closest('.sim-start-j07-amount')) return;
-              e.stopPropagation();
-              e.preventDefault();
-              dispatch({ type: 'ui/openingCard', open: true });
-              dispatch({ type: 'ui/navigate', screen: 'finance', kind: 'forward' });
-            }}
-          >
+          {/* «اكتبه» مكانه 'money' من StartHome نفسه (DIAGNOSIS 259) —
+              لا التقاطٌ ولا ملاطةٌ مع «سجّل أول طلب». */}
+          <div className="sim-first">
             <StartHome projectName={projectName} onEnter={onEnter} embedded />
           </div>
         </div>

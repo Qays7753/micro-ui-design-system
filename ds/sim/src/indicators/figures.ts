@@ -24,10 +24,54 @@
  *   القيمة) فتتوازن دائماً؛ بذرة المحاكاة قوائم واجهة لا دفتر كامل
  *   (فاتورة المورد د3 بلا قيد مصروف مثلاً) فاستُخلص الافتتاحي رصيداً
  *   لا ثابتاً.
+ *
+ * دالة المبيعات الواحدة (MICRO-R8 القسم 4 — البند 1، قرار المالك
+ * 30/12/2026): البيع المسلَّم يُحسب مرة واحدة بسعره كاملاً ولو بقي منه
+ * دين، والطلب غير المسلَّم والعربون وحده ليسا بيعاً. «مبيعات اليوم» في
+ * البطاقة و«أعلى من أمس» والخط الصغير و«أرقام مشروعك» كلها من salesOf
+ * وحدها — لا حساب موازٍ في شاشة.
  */
 import type { Debt, ExpenseCategory, Fund, FundId, Movement, Order } from '../data/types';
 import { movementEffectOnFund } from '../data';
 import { inRange, type PeriodRange } from './periods';
+
+/* ── دالة المبيعات الواحدة ──────────────────────────────────────────
+ * عمليات البيع: «بيع» مباشر (sale)، وتسليم طلب (deliver — حركة إيراد
+ * بالسعر كله ولو بقي منه دين)، وتصحيح السعر (priceCorrection — الإيراد
+ * الجديد). وعكس التسليم (deliver/out — إبطال تسليم أو عكس إيراد قديم
+ * في تصحيح السعر) يُطرح فيُحسب البيع مرة واحدة لا مرتين.
+ * ليست مبيعات: الدفعة المقدمة (prepayment — عربون على طلب غير مسلَّم)،
+ * والدفعات المحتفَظ بها من إلغاء بيع (cancelSale — عربون بقي بعد
+ * الإلغاء)، والتحصيل (collect — دين قديم يُقبض لا بيع جديد).
+ */
+
+/** هل الحركة من عمليات البيع (رجل الإيراد)؟ — saved وحده كافٍ: الملغاة
+ *  saved=false (V05) فتسقط من كل المجاميع. */
+function isSaleRevenue(m: Movement): boolean {
+  return m.type === 'in' && (m.op === 'sale' || m.op === 'deliver' || m.op === 'priceCorrection');
+}
+
+/** عكس التسليم (deliver/out) — يُطرح من المبيعات لا يُحسب بيعاً سالباً. */
+function isSaleReversal(m: Movement): boolean {
+  return m.op === 'deliver' && m.type === 'out';
+}
+
+/** المبيعات في فترة — الدالة الواحدة لكل شاشة تحسب مبيعات (MICRO-R8
+ *  القسم 4 — البند 1). */
+export function salesOf(movements: readonly Movement[], range: PeriodRange): number {
+  let total = 0;
+  for (const m of movements) {
+    if (!m.saved || !inRange(m.date, range)) continue;
+    if (isSaleRevenue(m)) total += m.amount;
+    else if (isSaleReversal(m)) total -= m.amount;
+  }
+  return total;
+}
+
+/** مبيعات يوم واحد بالدالة الواحدة — البطاقة و«أعلى من أمس» والخط الصغير. */
+export function daySalesOf(movements: readonly Movement[], iso: string): number {
+  return salesOf(movements, { start: iso, end: iso });
+}
 
 /** مدخلات الحساب: ما في الحالة من بيانات (نقية — لا تعتمد على React). */
 export interface FiguresInput {
@@ -39,26 +83,19 @@ export interface FiguresInput {
   today: string;
 }
 
-/** تصنيف عائلة الإيراد — حسب op لا حسب الصندوق. */
-type RevKind = 'delivery' | 'kept_prepayment' | 'direct' | 'return' | 'write_off' | null;
+/** تصنيف عائلة الإيراد الباقية خارج الدالة الواحدة — حسب op لا حسب
+ *  الصندوق. عمليات البيع نفسها (sale/deliver/priceCorrection وعكس
+ *  التسليم deliver/out) في salesOf وحدها، وهنا ما حولها: الدفعات
+ *  المحتفَظ بها (إيراد ليس مبيعات)، والمرتجع، والخصم. */
+type RevKind = 'kept_prepayment' | 'return' | 'write_off' | null;
 
 function revKind(m: Movement, debts: readonly Debt[]): RevKind {
   switch (m.op) {
-    case 'deliver':
-      /* P-75/P-76: الرجل العكسي (deliver/out — إلغاء التسليم أو عكس
-       * الإيراد القديم في تصحيح السعر) خصم إيراد لا بيع جديد — قبل
-       * هذا كان يُحسب بيعاً فيزيد الربح بسعر التسليم كله بدل أن
-       * يعكسه (عينه البند 3 الدائم: إبطال تسليم 100 يرفع الربح 200
-       * بدل إعادته). يُحسب مرتجعاً: سالب في صافي المبيعات. */
-      return m.type === 'out' ? 'return' : 'delivery';
-    case 'priceCorrection':
-      /* P-76 (Q20+Q5): قيد الإيراد الجديد بالسعر المصحَّح — بيع
-       * (deliver/in نفسه بمبلغ السعر الجديد). */
-      return 'delivery';
     case 'cancelSale':
-      return 'kept_prepayment';
-    case 'sale':
-      return 'direct';
+      // Q15: دفعة محتفَظ بها من إلغاء بيع — إيراد في صافي المبيعات
+      // وليست مبيعات (عربون بقي بعد إلغاء — MICRO-R8 البند 1). ورجل
+      // الرد النقدي (cancelSale/out) ليس إيراداً.
+      return m.type === 'in' ? 'kept_prepayment' : null;
     case 'return':
       // رجل الإيراد بلا صندوق («مرتجع»)؛ رجل الرد النقدي يحمل صندوقاً.
       return m.fund === undefined ? 'return' : null;
@@ -87,11 +124,16 @@ function signedAmount(m: Movement): number {
 
 /** قيم فترة واحدة — كلها بمعادلات §8 (فلس صحيح). */
 export interface PeriodFigures {
-  /** المبيعات: Σ REV بفئة delivery وkept_prepayment وoverpayment (§8). */
+  /** المبيعات بالدالة الواحدة salesOf (MICRO-R8 البند 1): البيع المسلَّم
+   *  بسعره كاملاً ولو بقي منه دين، وعكس التسليم يُطرح — والعربون
+   *  والدفعات المحتفَظ بها ليست مبيعات. */
   sales: number;
   /** المرتجعات والخصومات: −Σ REV بفئة return وwrite_off (سالب أو صفر). */
   returnsAndDiscounts: number;
-  /** صافي المبيعات = المبيعات + المرتجعات والخصومات. */
+  /** الدفعات المحتفَظ بها من إلغاء بيع (Q15) — إيراد في صافي المبيعات
+   *  وليست مبيعات (عربون بقي بعد إلغاء — MICRO-R8 البند 1). */
+  keptPrepayments: number;
+  /** صافي المبيعات = المبيعات + الدفعات المحتفَظ بها + المرتجعات والخصومات. */
   netSales: number;
   /** المصاريف: Σ EXP (يشمل توصيل الطلب). */
   expenses: number;
@@ -121,7 +163,9 @@ export function periodFigures(
   opts: { unknownOpening: boolean; /** الجزء 3 (§8): فجوة انقطاع غير محسومة في الفترة. */ absenceGap?: boolean },
 ): PeriodFigures {
   const inPeriod = (m: Movement) => m.saved && inRange(m.date, range);
-  let sales = 0;
+  // المبيعات من الدالة الواحدة وحدها (MICRO-R8 البند 1) — لا طبقة موازية.
+  const sales = salesOf(input.movements, range);
+  let keptPrepayments = 0;
   let returnsAndDiscounts = 0;
   const byCategory = new Map<ExpenseCategory, number>();
   let withdrawals = 0;
@@ -129,10 +173,8 @@ export function periodFigures(
   for (const m of input.movements) {
     if (!inPeriod(m)) continue;
     switch (revKind(m, input.debts)) {
-      case 'delivery':
       case 'kept_prepayment':
-      case 'direct':
-        sales += m.amount;
+        keptPrepayments += m.amount;
         break;
       case 'return':
       case 'write_off':
@@ -152,7 +194,7 @@ export function periodFigures(
       if (d?.kind === 'loan') withdrawals += m.amount; // Q17: السلفة سحب شخصي
     }
   }
-  const netSales = sales + returnsAndDiscounts;
+  const netSales = sales + keptPrepayments + returnsAndDiscounts;
   const expenses = [...byCategory.values()].reduce((s, v) => s + v, 0);
   const netProfit = netSales - expenses;
   const per10 =
@@ -169,6 +211,7 @@ export function periodFigures(
   return {
     sales,
     returnsAndDiscounts,
+    keptPrepayments,
     netSales,
     expenses,
     netProfit,
