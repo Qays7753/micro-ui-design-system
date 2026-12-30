@@ -86,3 +86,13 @@
 | Toast | تستعمله 26 ملفاً | حي |
 | SidePanel، StepList، AgendaList، MonthGrid، WeekStrip، TimePicker، DurationPicker، DateQuickChips، DateLine، PeriodSwitcher، AmountKeypad، OrderCard، PaymentProgress، NeedsYou | تستعملها الشاشات | حية |
 | SlotPicker | داخل DurationPicker وTextField وTile وTimePicker | — |
+
+### رحلة الطلب بلمس حقيقي (360×740، chromium، خط 100%) — `tools/ds-gates/probe-c3-order-journey.py`
+
+الرحلة: طلب بوقت (4:00 م) ومدة (45 دقيقة) وسعر 30 مدفوعاً كاملاً ← تعديل السعر إلى 35 (بقى 5) ← تسليم بدين (الاسم مطلوب) ← تحصيل 5 بـ«تم الحفظ» و«تراجع» ← تراجع التحصيل ← مرتجع 5 بردّ الآن. النتيجة 30/30، بلا overflow في أي خطوة.
+
+| العيب | الأصل | ما عُمل |
+|---|---|---|
+| اختيار ساعة في `TimePicker quick` يغلق اللوح ثم يعيد فتحه فوراً (ونفسه في `DurationPicker quick`) | المكوّن: زر «أضف وقتاً»/«أضف مدة» بـ`onClick` خام؛ النقر بعد اللمس يُعاد توجيهه إليه بعد حذف الرقاقة | الزران بـ`usePress` (النقر ذو الأصل اللمسي لا يُعدّ ضغطة ثانية)؛ اختبار يعيد إنتاج العيب على الكود القديم |
+| تحصيل أو دفعة مقدمة من صفحة الطلب بلا «تم الحفظ» ولا «تراجع» (كل أنواع الحفظ الأخرى لها) | الشاشة/المخفّض: `movement/save` بطلب مرتبط لا يرفع القطعة | `withSavedNotice` للحفظ المرتبط بطلب؛ الحر (بيع ومصروف) كما هو |
+| تحذير React «non-boolean attribute» في خادم dev | قائم على main قبل أي لمسة؛ معاملاته فارغة في Playwright | بند DIAGNOSIS مفتوح للتحديد |

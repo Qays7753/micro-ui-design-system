@@ -243,10 +243,12 @@ function Shell() {
    * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى
    * الزائر. لا زر بلا نتيجة. */
   const enterFromStart = useCallback(
-    (role: 'owner' | 'supplier' | 'visitor', at?: 'orders' | 'market' | 'delivery' | 'ask') => {
+    (role: 'owner' | 'supplier' | 'visitor', at?: 'orders' | 'market' | 'delivery' | 'ask' | 'money') => {
       const r = role === 'visitor' ? 'guest' : role;
       dispatch({ type: 'role/enter', role: r });
-      const first = at === 'orders' ? 'orders' : at === 'market' ? 'market' : at === 'delivery' ? 'delivery' : 'today';
+      /* 'money': «اكتبه» في بطاقة «كم معك الآن؟» على J07 — المالية
+         ببطاقة «كم معك الآن؟» مكان الرصيد (DIAGNOSIS 259). */
+      const first = at === 'orders' ? 'orders' : at === 'market' ? 'market' : at === 'delivery' ? 'delivery' : at === 'money' ? 'finance' : 'today';
       dispatch({ type: 'ui/navigate', screen: first });
       setStartOpen(false);
     },

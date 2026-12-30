@@ -203,6 +203,20 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
     expect(y.deliveries).toBe(base.deliveries);
     expect(y.bookings).toBe(base.bookings);
     expect(projectIsEmpty(y)).toBe(true);
+    // MICRO-R8 (البند 3): إشعارات البيانات الممسوحة تذهب معها — والبيانات
+    // الممسوحة الطلباتُ وحدها (31/12): إشعار عن طلب من طلبات المشروع يذهب،
+    // وإشعارات ما بقي (توصيلات المشروع ت1 وت3، والسوق 20942، وت4 لمشروع
+    // آخر، وإشعارات المورد والسائق) لا تتغير.
+    const before = S().notifications;
+    const withOrderNotice: SimState = {
+      ...base,
+      notifications: [...before, { key: 'status_changed', role: 'owner', object: '1195', time: '12:00 م', read: false }],
+    };
+    const wipedWithNotice = run(withOrderNotice, { type: 'project/wipe' });
+    expect(wipedWithNotice.notifications.some((n) => n.object === '1195')).toBe(false);
+    expect(wipedWithNotice.notifications.some((n) => n.object === 'ت1' && n.key === 'quote_submitted')).toBe(true);
+    expect(wipedWithNotice.notifications.some((n) => n.object === '20942' && n.key === 'report_action_taken')).toBe(true);
+    expect(wipedWithNotice.notifications.filter((n) => n.role !== 'owner')).toEqual(before.filter((n) => n.role !== 'owner'));
     // والريف كذلك: طلباته وحدها، وحجوزاته باقية.
     const rb = run(S(), { type: 'project/switch', project: 'reef' });
     const r = run(rb, { type: 'project/wipe' });
@@ -211,6 +225,9 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
     expect(r.openingState).toBe('unasked');
     expect(r.orders.filter((o) => o.project === 'reef')).toEqual([]);
     expect(r.bookings).toBe(rb.bookings);
+    // وإشعارات الريف الممسوح: طلباته بلا إشعارات في البذرة فلا شيء يذهب —
+    // إشعارات المشروع الآخر (ياسمين من بعيد) كما هي.
+    expect(r.notifications).toEqual(before);
   });
 
   it('من «بلا مشروع»: «مشروع جديد بسرعة» يجعل المشروع فارغاً (المشروع موجود بلا بيانات)', () => {

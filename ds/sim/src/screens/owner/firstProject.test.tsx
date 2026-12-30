@@ -14,6 +14,7 @@ import { SimProvider } from '../../state/store';
 import { initialState } from '../../state/initial';
 import { reducer } from '../../state/reducer';
 import { MARKET_LISTINGS } from '../../data/marketData';
+import { FUNDS } from '../../data';
 import { DATA_VERSION } from '../../state/storage';
 import { hasSaleOrExpense } from '../../state/projectStage';
 import type { SimAction, SimState } from '../../state/types';
@@ -309,10 +310,36 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     }
     await goTab('مشروعي الآن');
     await press(screen.getByRole('button', { name: 'أنشئ مشروعك' }));
-    // شاشة اسم المشروع (V-04 «مشروع جديد بسرعة» — القائمة على main): الاسم
-    // إلزامي (2–40)، و«أنشئ المشروع» يدخل المشروع فارغاً.
-    expect(document.querySelector('[data-sim-screen-body="quickProject"]')).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('اسم المشروع'), { target: { value: 'ورشة الريم' } });
+    // شاشة الاسم J06 المستخرجة من رحلة الدخول كما هي (MICRO-R8 البند 2):
+    // «ما اسم مشروعك؟» والحقل placeholder وحده، و«أنشئ المشروع» يدخل
+    // المشروع فارغاً باسمه.
+    expect(document.querySelector('[data-start-screen="projectName"]')).toBeTruthy();
+    expect(screen.getByText('ما اسم مشروعك؟')).toBeTruthy();
+    // الرجوع من شاشة الاسم يعيد إلى المكان الذي جاء منه (بلا مشروع:
+    // بطاقة «مشروعي الآن»).
+    await press(screen.getAllByRole('button', { name: 'رجوع' })[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    expect(screen.getAllByRole('button', { name: 'أنشئ مشروعك' }).length).toBeGreaterThan(0);
+    // ومن المالية: تفتح شاشة الاسم نفسها والرجوع يعيد إلى المالية.
+    await goTab('المالية');
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    await press(screen.getByRole('button', { name: 'أنشئ مشروعك' }));
+    expect(document.querySelector('[data-start-screen="projectName"]')).toBeTruthy();
+    await press(screen.getAllByRole('button', { name: 'رجوع' })[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 700));
+    });
+    // الرجوع يعيد إلى المالية بلا مشروع كما هي — بطاقة «أنشئ مشروعك».
+    expect(screen.getAllByRole('button', { name: 'أنشئ مشروعك' }).length).toBeGreaterThan(0);
+    expect(screen.getByText('هنا فلوس مشروعك')).toBeTruthy();
+    // الإنشاء: «أنشئ المشروع» من شاشة الاسم.
+    await press(screen.getByRole('button', { name: 'أنشئ مشروعك' }));
+    expect(document.querySelector('[data-start-screen="projectName"]')).toBeTruthy();
+    fireEvent.change(screen.getByPlaceholderText('اسم مشروعك'), { target: { value: 'ورشة الريم' } });
     await press(screen.getByRole('button', { name: 'أنشئ المشروع' }));
     expect(document.querySelector('[data-sim-screen-body="today"] .sim-first')).toBeTruthy();
     expect(document.querySelector('.sim-first .sim-start-title')?.textContent).toBe('ورشة الريم');
@@ -389,5 +416,127 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(document.querySelector('.mds-empty-state--art')).toBeNull();
     await goTab('المالية');
     expect(document.querySelector('.mds-empty-state--art')).toBeNull();
+  });
+});
+
+/* ── MICRO-R8 البند 1 — الدالة الواحدة للمبيعات: البيع المسلَّم يُحسب
+   مرة واحدة بسعره كاملاً ولو بقي منه دين، والطلب غير المسلَّم والعربون
+   وحده ليسا بيعاً. البطاقة و«أعلى من أمس» والخط الصغير من daySalesOf. */
+describe('MICRO-R8 البند 1 — أول بيع يظهر في «مبيعات اليوم» من الدالة الواحدة', () => {
+  /** «حفظ وتم التسليم» من نموذج «بيع أو طلب» — فعل واحد يركّب الحفظ
+   *  والتحصيل والتسليم (الجولة 3 البند 2). */
+  const saveDelivered = (collect: number): SimAction => ({
+    type: 'order/saveDelivered',
+    input: { customer: 'رنا العبادي', content: 'باشون توت', price: 25000, dueDate: '2026-11-27', time: null, durationMinutes: null },
+    ...(collect > 0 ? { collect: { fund: 'cash', amount: collect } } : {}),
+  });
+
+  it('بيع مسلَّم مدفوع: يظهر 25.000 مرة واحدة — حركة التحصيل لا تُضاف على التسليم', async () => {
+    const s = run(EMPTY(), saveDelivered(25000));
+    // القيدان (تحصيل وتسليم) في السجل، والبيع رقم واحد بالسعر كله.
+    expect(s.movements.filter((m) => m.op === 'deliver' && m.type === 'in').length).toBe(1);
+    expect(s.movements.some((m) => m.op === 'prepayment')).toBe(true);
+    await mount(s);
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('مبيعات اليوم');
+    expect(heroValue()).toBe('25.000');
+  });
+
+  it('مسلَّم بدين: يُحسب بسعره الكاملاً ولو بقي منه دين (متبقٍ على طلب)', async () => {
+    const s = run(EMPTY(), saveDelivered(5000));
+    const debt = s.debts.find((d) => d.kind === 'saleRemainder');
+    expect(debt?.remaining).toBe(20000);
+    await mount(s);
+    expect(heroValue()).toBe('25.000');
+  });
+
+  it('طلب لغد (بلا تسليم): ليس بيعاً — لا بطاقة ولا رقم ولا «أعلى من أمس»', async () => {
+    const s = run(EMPTY(), { type: 'order/save', input: { customer: 'رنا العبادي', content: 'باشون توت', price: 25000, dueDate: '2026-11-28', time: '09:00', durationMinutes: null } });
+    await mount(s);
+    expect(document.querySelector('.mds-hero-headline-name')).toBeNull();
+    expect(screen.queryByText('مبيعات اليوم')).toBeNull();
+  });
+
+  it('إلغاء بيع بدفعة محتفَظ بها: ليس بيعاً — لا بطاقة، والعربون المحتفَظ ليس في المبيعات', async () => {
+    const saved = run(EMPTY(), { type: 'order/save', input: { customer: 'رنا العبادي', content: 'باشون توت', price: 25000, dueDate: '2026-11-28', time: null, durationMinutes: null } });
+    const withDeposit = run(saved, { type: 'movement/save', input: { type: 'in', op: 'prepayment', fund: 'cash', amount: 12000, party: 'رنا العبادي', note: 'دفعة مقدمة', linkedOrderId: saved.orders[saved.orders.length - 1]!.id } });
+    const cancelled = run(withDeposit, { type: 'order/cancelSale', id: withDeposit.orders[withDeposit.orders.length - 1]!.id, kept: 12000, refund: { mode: 'later' } });
+    expect(cancelled.movements.some((m) => m.op === 'cancelSale' && m.type === 'in')).toBe(true);
+    // المبيعات من الدالة الواحدة: لا بيع هنا — والعربون المحتفَظ إيراد
+    // في صافي المبيعات وحده (أرقام مشروعك).
+    const { periodFigures, periodRange } = await import('../../indicators');
+    const f = periodFigures({ movements: cancelled.movements, debts: cancelled.debts, orders: cancelled.orders, funds: FUNDS, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
+    expect(f.sales).toBe(0);
+    expect(f.keptPrepayments).toBe(12000);
+    expect(f.netSales).toBe(12000);
+    await mount(cancelled);
+    expect(document.querySelector('.mds-hero-headline-name')).toBeNull();
+  });
+
+  it('مرتجع على مُسلَّم: البيع يبقى مرة واحدة بسعره (المرتجع في «المرجّع والخصم» لا في البطاقة)', async () => {
+    const s = run(EMPTY(), saveDelivered(25000));
+    const id = s.orders[s.orders.length - 1]!.id;
+    const returned = run(s, { type: 'order/return', id, amount: 10000, refund: { mode: 'later' } });
+    expect(returned.movements.some((m) => m.op === 'return' && m.type === 'out' && m.fund === undefined)).toBe(true);
+    await mount(returned);
+    expect(heroValue()).toBe('25.000');
+    const { periodFigures, periodRange } = await import('../../indicators');
+    const f = periodFigures({ movements: returned.movements, debts: returned.debts, orders: returned.orders, funds: FUNDS, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
+    expect(f.sales).toBe(25000);
+    expect(f.returnsAndDiscounts).toBe(-10000);
+    expect(f.netSales).toBe(15000);
+  });
+});
+
+/* ── MICRO-R8 البند 4 وDIAGNOSIS 259 ──────────────────────────────── */
+describe('MICRO-R8 البند 4 — رصيد معروف في صندوق واحد فقط، وDIAGNOSIS 259', () => {
+  /** كتب الكاش (صفر) وترك الحساب فارغاً: صندوق معروف واحد. */
+  const oneFund = () =>
+    run(run(EMPTY(), { type: 'project/opening', cash: 0, account: null }), { type: 'ui/openingCard', open: false });
+
+  it('المالية بصندوق معروف واحد: رقم الصندوق يظهر والمجموع «—» ومعه «اكتب كم معك»', async () => {
+    const s = oneFund();
+    expect(s.openingState).toBe('written');
+    expect(s.openingUnknown).toEqual(['account']);
+    await mount(s);
+    await goTab('المالية');
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('رصيدك');
+    expect(heroValue()).toBe('—');
+    expect(document.querySelector('.mds-hero-unit')).toBeNull();
+    expect(document.querySelector('.mds-hero-source')?.textContent).toContain('اكتب كم معك');
+    const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent?.replace(/\s/g, ''));
+    expect(amounts[0]).toContain('0.000');
+    expect(amounts[1]).toBe('—');
+  });
+
+  it('مواعيد الدفع بصندوق معروف واحد: «عليك حتى …» وحده بلا «رصيدك» وبلا «يبقى بعدها»', async () => {
+    const s = run(oneFund(), {
+      type: 'paymentSchedule/add',
+      input: { id: 'م1', name: 'الإيجار', amount: 60000, firstDueOn: '2026-11-30', repeat: 'none', category: 'rent', stoppedOn: null, source: 'user' },
+    });
+    await mount(s);
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    await press(screen.getByRole('button', { name: 'مواعيد الدفع' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    expect(document.querySelector('[data-sim-screen-body="paymentSchedules"]')).toBeTruthy();
+    const labels = [...document.querySelectorAll('[data-sim-screen-body="paymentSchedules"] .mds-key-value-term')].map((e) => e.textContent?.trim());
+    expect(labels).toEqual([expect.stringContaining('عليك حتى')]);
+    expect(labels?.some((l) => l === 'رصيدك')).toBe(false);
+    expect(labels?.some((l) => l === 'يبقى بعدها' || l === 'ينقصك')).toBe(false);
+  });
+
+  it('DIAGNOSIS 259 — شاشة البداية داخل «مشروعي الآن»: الاسم h2، و«اكتبه» يفتح «كم معك الآن؟» في «المالية» لا الطلبات', async () => {
+    await mount(EMPTY());
+    expect(document.querySelector('.sim-first .sim-start-title')?.tagName).toBe('H2');
+    await press(screen.getByRole('button', { name: 'اكتبه' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 700));
+    });
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
   });
 });
