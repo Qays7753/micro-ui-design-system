@@ -24,7 +24,9 @@ const orderRows = (orders: readonly Order[]): ReturnType<typeof orderRow>[] => o
 function orderRow(o: Order) {
   const m = o.content.match(/\s×\s(\d+)$/u);
   const label = m ? o.content.slice(0, o.content.length - m[0].length).trimEnd() : o.content;
-  return { id: o.id, label, caption: o.customer, labelEnd: m ? `× ${m[1]}` : undefined, amount: o.price, target: o.id };
+  // الكمية من نهاية العنوان، وإلا من بنود الطلب (606: «× 1، سلمى الحوراني»)
+  const qty = m ? Number(m[1]) : (o.lines ?? []).reduce((t, l) => t + l.qty, 0);
+  return { id: o.id, label, caption: o.customer, labelEnd: qty > 0 ? `× ${qty}` : undefined, amount: o.price, target: o.id };
 }
 /** صف طلب في «طلبات اليوم» (606): قيمته وقت تسليمه، وسطره الثاني الكمية والزبون. */
 function todayRow(o: Order) {

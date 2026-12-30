@@ -390,7 +390,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     const sorted = current === 'largest' ? [...list.rows].sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0)) : list.rows;
     const sameAs = (r: Row84, f: Row84 | undefined): boolean => f !== undefined && (f.id !== undefined ? r.id === f.id : r.label === f.label && r.amount === f.amount);
     // البطاقة الأولى تتبع الترتيب: الأقدم (كما جاء) أو الأكبر (أول المرتّب).
-    const first = list.first === undefined ? undefined : current === 'largest' ? sorted.find((r) => sameAs(r, list.first)) ?? sorted[0] : list.first;
+    const first = list.first === undefined ? undefined : current === 'largest' ? (sorted[0] ?? list.first) : list.first;
     const rest = sorted.filter((r) => !sameAs(r, first)).slice(0, 5);
     // شريط الحصص (201) للتفصيل بلا أهداف — صناديق وأنواع؛ والأسماء والطلبات صفوف تُفتح
     const stackable = first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
