@@ -85,6 +85,16 @@ function MovementRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
         <Surface><MovementRow label="…" value={0} direction="in" state="loading" /></Surface>
       </div>
+      {/* جولة المكوّنات (31/12/2026، البند 3): الخطأ والتعطيل والمبلغ المفقود «—» لا صفر. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <Surface><MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" state="error" onPress={press} /></Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.rowDisabled')}</span>
+        <Surface><MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" disabled onPress={press} /></Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.missing')}</span>
+        <Surface><MovementRow label="رول طباعة UV DTF" caption="الكاش" value={null} direction="out" time="27/11" onPress={press} /></Surface>
+      </div>
       {/* المبالغ مخفية: الدائرة تبقى شكلاً وترتاح رمادياً (06-rows R09). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.hidden')}</span>
         <AmountVisibilityProvider hidden>
@@ -156,6 +166,15 @@ function TransferRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
         <Surface><TransferRow from="أ" to="ب" value={1} state="loading" /></Surface>
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <Surface><TransferRow from={CASH} to={BANK} value={45} time="26/11" state="error" onPress={() => setPressed(pressed + 1)} /></Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.rowDisabled')}</span>
+        <Surface><TransferRow from={CASH} to={BANK} value={45} time="26/11" disabled onPress={() => setPressed(pressed + 1)} /></Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.missing')}</span>
+        <Surface><TransferRow from={CASH} to={BANK} value={null} time="26/11" onPress={() => setPressed(pressed + 1)} /></Surface>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.pressed')} <bdi dir="ltr">{pressed}</bdi></span></div>
     </div>
   );
@@ -220,6 +239,18 @@ function DebtCardGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOff')}</span>
         <DebtCard label="مؤسسة الخطيب للأقمشة" value="1,280" debt="you-owe" mark={false} />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+        <DebtCard label="رنا العبادي" value={0} debt="owed-to-you" state="loading" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <DebtCard label="رنا العبادي" value={0} debt="owed-to-you" state="error" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.longest')}</span>
+        <DebtCard label="مؤسسة الخطيب للشمع والفتائل والعطور والرصيف الأول بجوار المسجد الكبير" value="1,892,750.250" debt="you-owe" caption="يستحق 30/11/2026" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.missing')}</span>
+        <DebtCard label="أبو محمد (بقالة النور)" value={null} debt="owed-to-you" caption="يستحق 25/11/2026" />
+      </div>
     </div>
   );
 }
@@ -236,6 +267,12 @@ function DebtSummaryGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
         <DebtSummary forYou={{ value: 1, counted: 'x' }} againstYou={{ value: 2, counted: 'y' }} state="loading" />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <DebtSummary forYou={{ value: 1, counted: 'x' }} againstYou={{ value: 2, counted: 'y' }} state="error" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <DebtSummary forYou={{ value: 0, counted: 'لا شيء' }} againstYou={{ value: 0, counted: 'لا شيء' }} state="empty" />
+      </div>
     </div>
   );
 }
@@ -249,6 +286,12 @@ function PaymentProgressGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
         <PaymentProgress value={0} total={80} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+        <PaymentProgress value={35} total={80} state="loading" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <PaymentProgress value={35} total={80} state="error" />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['badge.done'].text}</span>
         <PaymentProgress value={80} total={80} />

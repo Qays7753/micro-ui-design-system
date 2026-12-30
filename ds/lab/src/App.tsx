@@ -830,6 +830,9 @@ const NOTIF_DEMO_IDS = {
   ];
   const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
+  /* جولة المكوّنات (31/12/2026، البند 3): عيّنة الخطأ حيّة — بلا صندوق مختار يظهر
+     سطر «اختر الصندوق»، واختيار صندوق يذهب به. */
+  const [errFund, setErrFund] = useState<string | undefined>(undefined);
   const [transferFrom] = useState<string | undefined>('cash');
   const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
   // 4.18 — PhotoUploader: §1.11-10's data (4 photos, the first the
@@ -4360,6 +4363,11 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">MICRO-R8: الحقل الفارغ بكلام لا رقم</span>
             <AmountField label="السعر" placeholder="اكتب السعر" value={priceDemo} onChange={setPriceDemo} />
           </div>
+          {/* جولة المكوّنات (31/12/2026، البند 3): الحقل المعطّل. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.disabled')}</span>
+            <AmountField label={t('field.amount')} value="12.500" onChange={() => {}} disabled />
+          </div>
         </section>
 
         {/* ---- AmountKeypad (ADDENDUM §1.4): the pad under the field ---- */}
@@ -4453,6 +4461,11 @@ const NOTIF_DEMO_IDS = {
                 {t('button.saveMovement')}
               </Button>
             </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.disabled')}</span>
+            {/* جولة المكوّنات (31/12/2026، البند 3): المبدّل المعطّل. */}
+            <MovementTypeControl value="out" onChange={() => {}} disabled />
           </div>
         </section>
 
@@ -5212,6 +5225,22 @@ const NOTIF_DEMO_IDS = {
             <FundPicker
               label={t('fundLab.fromFund')}
               items={manyFunds}
+              value={manyFund}
+              direction="out"
+              onChange={setManyFund}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.error')}</span>
+            {/* جولة المكوّنات (31/12/2026، البند 3): الخطأ — لا صندوق مختار وسطر
+                «اختر الصندوق»؛ والرصيد غير المعروف بلا سطر رصيد (صندوق «المحفظة»). */}
+            <FundPicker label={t('fundLab.fromFund')} items={fundItems} value={errFund} onChange={setErrFund} state={errFund === undefined ? 'error' : 'idle'} />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.missing')}</span>
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={fundItems.map((fund) => (fund.value === 'wallet' ? { ...fund, balance: undefined } : fund))}
               value={manyFund}
               direction="out"
               onChange={setManyFund}
