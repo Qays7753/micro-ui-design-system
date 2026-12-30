@@ -1,0 +1,1010 @@
+{
+ "what": "حركة شعار الفتح بعد اختيار السيناريو — 360×740، chromium، المفاتيح كلها مفتوحة، عينة كل 100ms + تتبع كل إطار حركة (rAF). جولة MICRO-R8 الوكيل الأول البند 2.",
+ "fields": {
+  "raf.dist_last": "مسافة آخر إطار طائر عن مركز شعار الشريط (px) — 0.0 = يستقر في الزر",
+  "raf.bar_away_frames": "عدد إطارات الطيران التي كان فيها شعار الشريط مخفياً (away) — عدد إطارات الطيران كلها = لا شعارين معاً",
+  "raf.two_apart_after_reveal": "إطارات بشعارين ظاهرين معاً بعد كشف الصفحة (الطائر وشعار الشريط وبينهما > 2px)",
+  "two_logos_after_reveal_100ms": "عدد عينات 100ms بشعارين معاً بعد كشف الصفحة"
+ },
+ "mine_after_fix": {
+  "label": "mine-after",
+  "scenarios": [
+   {
+    "role": "owner",
+    "screen": "today",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 155,
+    "spot_last_t": 2103,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 76.3,
+     "y": 71.1,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 36,
+     "y": 28,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 22,
+    "two_logos_after_reveal_100ms": 0,
+    "errors": [],
+    "raf": {
+     "frames": 143,
+     "first_t": 808,
+     "last_t": 3169,
+     "end_t": 3852,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 36,
+      "y": 28,
+      "w": 40
+     },
+     "bar": {
+      "x": 36,
+      "y": 28,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 143,
+     "two_apart_after_reveal": 0,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "driver",
+    "screen": "driverOrders",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 106,
+    "spot_last_t": 2104,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.5,
+     "y": 70.6,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 27.5,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "barlogo",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 22,
+    "two_logos_after_reveal_100ms": 0,
+    "errors": [],
+    "raf": {
+     "frames": 145,
+     "first_t": 793,
+     "last_t": 3186,
+     "end_t": 3869,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 27.5,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 27.5,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 145,
+     "two_apart_after_reveal": 0,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "supplier",
+    "screen": "market",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 23,
+    "spot_first_t": 251,
+    "spot_last_t": 2205,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 90.6,
+     "y": 87.1,
+     "w": 40.6,
+     "h": 40.6
+    },
+    "bar_mark_100ms": {
+     "x": 36,
+     "y": 28,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "barlogo",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 23,
+    "two_logos_after_reveal_100ms": 0,
+    "errors": [],
+    "raf": {
+     "frames": 141,
+     "first_t": 923,
+     "last_t": 3366,
+     "end_t": 4049,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 36,
+      "y": 28,
+      "w": 40
+     },
+     "bar": {
+      "x": 36,
+      "y": 28,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 141,
+     "two_apart_after_reveal": 0,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "reviewer",
+    "screen": "review",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 114,
+    "spot_last_t": 2104,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.5,
+     "y": 70.6,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 27.5,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "barlogo",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 22,
+    "two_logos_after_reveal_100ms": 0,
+    "errors": [],
+    "raf": {
+     "frames": 145,
+     "first_t": 901,
+     "last_t": 3285,
+     "end_t": 3968,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 27.5,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 27.5,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 145,
+     "two_apart_after_reveal": 0,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "guest",
+    "screen": "market",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 163,
+    "spot_last_t": 2104,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 317.1,
+     "y": 71.5,
+     "w": 30.6,
+     "h": 30.6
+    },
+    "bar_mark_100ms": {
+     "x": 330,
+     "y": 28,
+     "w": 28,
+     "h": 28
+    },
+    "bar_kind": "barmark",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 22,
+    "two_logos_after_reveal_100ms": 0,
+    "errors": [],
+    "raf": {
+     "frames": 142,
+     "first_t": 842,
+     "last_t": 3207,
+     "end_t": 3890,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 330,
+      "y": 28,
+      "w": 28
+     },
+     "bar": {
+      "x": 330,
+      "y": 28,
+      "w": 28
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 28,
+     "size_bar": 28,
+     "bar_away_frames": 142,
+     "two_apart_after_reveal": 0,
+     "bar_after_shown": true
+    }
+   }
+  ]
+ },
+ "reference_f23e3e561_all_flags_open": {
+  "label": "ref-f23e3e561-all-flags-open",
+  "scenarios": [
+   {
+    "role": "owner",
+    "screen": "today",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 159,
+    "spot_last_t": 2102,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "bar_mark_100ms": {
+     "x": 36,
+     "y": 28,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 143,
+     "first_t": 820,
+     "last_t": 3174,
+     "end_t": 3857,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "bar": {
+      "x": 36,
+      "y": 28,
+      "w": 40
+     },
+     "dist_last": 408.8,
+     "size_spot_last": 42.4,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 26,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "driver",
+    "screen": "driverOrders",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 105,
+    "spot_last_t": 2103,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.6,
+     "y": 69.1,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 25.7,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 146,
+     "first_t": 760,
+     "last_t": 3154,
+     "end_t": 3838,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 10,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "supplier",
+    "screen": "market",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 186,
+    "spot_last_t": 2103,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "bar_mark_100ms": {
+     "x": 36,
+     "y": 28,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 142,
+     "first_t": 805,
+     "last_t": 3168,
+     "end_t": 3852,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "bar": {
+      "x": 36,
+      "y": 28,
+      "w": 40
+     },
+     "dist_last": 408.8,
+     "size_spot_last": 42.4,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 26,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "reviewer",
+    "screen": "review",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 95,
+    "spot_last_t": 2102,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.6,
+     "y": 69.1,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 25.7,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 146,
+     "first_t": 760,
+     "last_t": 3159,
+     "end_t": 3842,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 10,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "guest",
+    "screen": "market",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 168,
+    "spot_last_t": 2102,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 317.1,
+     "y": 71.5,
+     "w": 30.6,
+     "h": 30.6
+    },
+    "bar_mark_100ms": {
+     "x": 330,
+     "y": 28,
+     "w": 28,
+     "h": 28
+    },
+    "bar_kind": "barmark",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 143,
+     "first_t": 783,
+     "last_t": 3147,
+     "end_t": 3830,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 330,
+      "y": 28,
+      "w": 28
+     },
+     "bar": null,
+     "dist_last": null,
+     "size_spot_last": 28,
+     "size_bar": null,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 0,
+     "bar_after_shown": null
+    }
+   }
+  ]
+ },
+ "reference_f23e3e561_search_next_off": {
+  "label": "ref-f23e3e561-search-off",
+  "scenarios": [
+   {
+    "role": "owner",
+    "screen": "today",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 143,
+    "spot_last_t": 2103,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.5,
+     "y": 69,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 25.7,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 143,
+     "first_t": 797,
+     "last_t": 3165,
+     "end_t": 3849,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 10,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "driver",
+    "screen": "driverOrders",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 110,
+    "spot_last_t": 2103,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.5,
+     "y": 69,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 25.7,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 146,
+     "first_t": 783,
+     "last_t": 3172,
+     "end_t": 3855,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 10,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "supplier",
+    "screen": "market",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 178,
+    "spot_last_t": 2103,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.6,
+     "y": 69.1,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 25.7,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 142,
+     "first_t": 809,
+     "last_t": 3172,
+     "end_t": 3855,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 10,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "reviewer",
+    "screen": "review",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 97,
+    "spot_last_t": 2102,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 79.6,
+     "y": 69.1,
+     "w": 40.4,
+     "h": 40.4
+    },
+    "bar_mark_100ms": {
+     "x": 40,
+     "y": 25.7,
+     "w": 40,
+     "h": 40
+    },
+    "bar_kind": "ask",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 146,
+     "first_t": 773,
+     "last_t": 3172,
+     "end_t": 3855,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "bar": {
+      "x": 40,
+      "y": 25.7,
+      "w": 40
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 40,
+     "size_bar": 40,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 10,
+     "bar_after_shown": true
+    }
+   },
+   {
+    "role": "guest",
+    "screen": "market",
+    "viewport": [
+     360,
+     740
+    ],
+    "screen_center": [
+     180.0,
+     370.0
+    ],
+    "sample_frames": 31,
+    "spot_frames_100ms": 22,
+    "spot_first_t": 184,
+    "spot_last_t": 2103,
+    "spot_start_100ms": {
+     "x": 258.5,
+     "y": 371,
+     "w": 42.4,
+     "h": 42.4
+    },
+    "spot_end_100ms": {
+     "x": 317.1,
+     "y": 71.5,
+     "w": 30.6,
+     "h": 30.6
+    },
+    "bar_mark_100ms": {
+     "x": 330,
+     "y": 28,
+     "w": 28,
+     "h": 28
+    },
+    "bar_kind": "barmark",
+    "bar_mark_shown_at_end": true,
+    "bar_hidden_frames_100ms": 0,
+    "two_logos_after_reveal_100ms": 1,
+    "errors": [],
+    "raf": {
+     "frames": 143,
+     "first_t": 798,
+     "last_t": 3169,
+     "end_t": 3852,
+     "start": {
+      "x": 258.5,
+      "y": 371,
+      "w": 42.4
+     },
+     "last": {
+      "x": 330,
+      "y": 28,
+      "w": 28
+     },
+     "bar": {
+      "x": 330,
+      "y": 28,
+      "w": 28
+     },
+     "dist_last": 0.0,
+     "size_spot_last": 28,
+     "size_bar": 28,
+     "bar_away_frames": 0,
+     "two_apart_after_reveal": 10,
+     "bar_after_shown": true
+    }
+   }
+  ]
+ }
+}
