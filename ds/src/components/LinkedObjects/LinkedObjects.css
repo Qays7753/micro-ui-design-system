@@ -11,6 +11,12 @@
 /* ---- sm: the card's scrolling chips row (23.16) ---- */
 
 .mds-linked-scroll {
+  /* البند 252 (ds-small-screen): النص المخفي بصرياً (‏.mds-visually-hidden،
+     position: absolute) داخل الممر كان يُحلّ إلى جذر الصفحة فلا يقصّه
+     الممر، وبتمرير الممر في RTL يخرج عن يسار الشاشة فيوسّع المستند
+     إلى 715px على 360. الممر نفسه صار حاوية التموضع فتُقصّ النصوص
+     مع محتواه. */
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--mds-layout-chip-gap);
