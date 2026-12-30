@@ -50,6 +50,23 @@ export const K_SUMMARY: Question84[] = [
       const ds = debtsSummary(x.v.debts);
       const late = duePayments(s, x.v).filter((o) => o.dueOn < SIM_TODAY);
       const short = total < ds.againstYou;
+      // 803: الرصيد الافتتاحي غير معروف — «معك الآن» مفقود، ولا حكم بالكفاية
+      if (s.toggles?.unknownOpening === true) {
+        return {
+          n: 80, shape: 'summary',
+          sentence: [w('لا أعرف كم معك، فلم تكتب رصيدك الأول.')],
+          value: null, source: 'رصيدك، وما لك، وما عليك، وربح هذا الشهر',
+          summary: {
+            lines: [
+              { label: 'معك الآن', amount: null, icon: 'wallet', target: 'screen:finance' },
+              { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'in', target: 'screen:moneyReview' },
+              { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'out', target: 'screen:finance' },
+              { label: 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
+            ],
+          },
+          action: { label: 'اكتب كم معك', target: 'screen:finance' },
+        };
+      }
       const lines: Line[] = [
         { label: 'معك الآن', amount: total, icon: 'wallet', target: 'screen:finance' },
         { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'in', target: 'screen:moneyReview' },

@@ -107,6 +107,8 @@ export interface Answer84 {
     first?: { row: Row84; action?: { label: string; target: string } };
     lines: { label: string; caption?: string; amount: number | null; text?: string; direction?: Dir84; late?: boolean; icon: Icon84; target: string }[];
   };
+  /** 703: أكثر من اسم — «أيهما تقصد؟» وأزرار الأسماء؛ كل زر سؤاله الكامل. */
+  clarify?: { options: { label: string; caption?: string; question: string }[] };
   /** 405: زوجان فأكثر — عنوان ثم صندوقا الفترتين (بلا رقم كبير). */
   pairs?: { title: string; a: { label: string; amount: number }; b: { label: string; amount: number } }[];
   trial?: { kind: 'markup' | 'margin' };
@@ -332,9 +334,9 @@ export function duePayments(s: SimStateLike, v: View): Due84[] {
  *  يومها كلمة (اليوم / غداً / الخميس). */
 export const dueRow = (o: Due84): Row84 => {
   const late = o.dueOn < SIM_TODAY;
-  // المتأخرة من شهر آخر: اسم الشهر ثم عمرها («تشرين الأول، منذ 57 يوماً») كما في 601.
+  // المتأخرة: اسم الشهر ثم عمرها («تشرين الأول، منذ 57 يوماً»، و«تشرين الثاني، منذ 26 يوماً») كما في 601.
   const age = daysAgoWord(daysSince(o.dueOn));
-  const caption = late ? (o.dueOn.slice(0, 7) === SIM_TODAY.slice(0, 7) ? age : `${monthLabel(o.dueOn)}، ${age}`) : dueWord(o.dueOn);
+  const caption = late ? `${monthLabel(o.dueOn)}، ${age}` : dueWord(o.dueOn);
   return { id: o.id, label: o.name, caption, amount: o.amount, target: o.id, late, pay: true };
 };
 

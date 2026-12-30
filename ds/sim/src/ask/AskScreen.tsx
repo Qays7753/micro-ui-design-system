@@ -1722,6 +1722,11 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       return;
     }
     if (target.startsWith('all:')) return;
+    // 703: زر اسم في «أيهما تقصد؟» يسأل سؤاله الكامل
+    if (target.startsWith('ask:')) {
+      send(target.slice('ask:'.length));
+      return;
+    }
     // 102: «أضف طلباً» — ورقة طلب جديد كما في زر المشروع الفارغ
     if (target === 'newOrder') {
       dispatch({ type: 'ui/openSheet', id: `newOrder:${state.ui.selectedDate ?? SIM_TODAY}` });

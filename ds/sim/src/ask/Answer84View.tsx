@@ -22,29 +22,7 @@
  * التي فيها مبلغ تسقط من العارض أعلاه).
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import {
-  AskComputedResult,
-  AskTrial,
-  Button,
-  ChartBars,
-  ChartRanked,
-  ChartStacked,
-  ArrowDownLeftIcon,
-  ArrowUpRightIcon,
-  ChartIcon,
-  ClockIcon,
-  DebtIcon,
-  FundWalletIcon,
-  Money,
-  NoteIcon,
-  ObjectRow,
-  OrderIcon,
-  TrayInboxIcon,
-  SegmentedControl,
-  Surface,
-  TasksIcon,
-  Well,
-} from '@micro/ds';
+import { AskComputedResult, AskTrial, Button, ChartBars, ChartRanked, ChartStacked, ArrowDownLeftIcon, ArrowUpRightIcon, ChartIcon, ClockIcon, DebtIcon, FundWalletIcon, Money, NoteIcon, ObjectRow, OrderIcon, TrayInboxIcon, SegmentedControl, Surface, TasksIcon, Well, AskReplies } from '@micro/ds';
 import { PRODUCTS, productUnitCost } from '../data';
 import { moneyText } from '../screens/parts';
 import type { Answer84, Dir84, Icon84, Row84 } from './q84/shared';
@@ -53,7 +31,8 @@ export type ListOrder84 = 'oldest' | 'largest';
 
 export interface Answer84ViewProps {
   answer: Answer84;
-  /** المبالغ مخفية: القيم «—»/الرسوم بلا أرقام (Money يخفيها بسياقه). */
+  /** المبالغ مخفية (قاعدة 6): الرسوم لا تظهر (طولها يكشف المبلغ) وتحل محلها
+   *  الأسطر؛ والمبالغ «••••» من سياق المكتبة (AmountVisibilityProvider). */
   hidden: boolean;
   /** فتح هدف: طلب أو دين أو منتج أو شاشة (screen:…). */
   onOpen: (target: string) => void;
@@ -107,7 +86,10 @@ function Row({ r, onOpen, onReview }: RowProps): ReactNode {
   const pay = r.pay === true && target !== undefined ? { label: 'دفعتها', target } : undefined;
   const value: ReactNode = r.text !== undefined ? (
     <span className={r.late === true ? 'sim-ask-late' : undefined}>{timeNode(r.text)}</span>
-  ) : r.amount === null ? undefined : (
+  ) : r.amount === null ? (
+    // المفقود «—» (قاعدة الأرقام الصادقة 6) — كالرصيد غير المعروف في 803
+    <Money value={null} fils="small" />
+  ) : (
     moneyNode(r.amount, r.direction)
   );
   return (
@@ -146,7 +128,7 @@ function rowsOf(rows: readonly Row84[], onOpen: (t: string) => void, onReview: (
 }
 
 /** الرقم الكبير — مبلغ، أو كلمة بمقاس الرقم (مع فعلها)، أو كسر عشري. */
-function Head({ x, hidden, onOpen }: { x: Answer84; hidden: boolean; onOpen: (t: string) => void }): ReactNode {
+function Head({ x, onOpen }: { x: Answer84; onOpen: (t: string) => void }): ReactNode {
   const v = x.value;
   if (v === null) return null;
   const act = x.action;
@@ -154,7 +136,7 @@ function Head({ x, hidden, onOpen }: { x: Answer84; hidden: boolean; onOpen: (t:
   // قاعدة 6: المبلغ المخفي «••••» من سياق المكتبة (AmountVisibilityProvider)، لا «—»
   if ('word' in v) return <AskComputedResult label="النتيجة" word={v.word} items={{ caption: x.source, rows: [] }} action={action} />;
   if ('decimal' in v) {
-    return <AskComputedResult label="النتيجة" value={hidden ? '—' : String(v.decimal)} items={{ caption: x.source, rows: [] }} />;
+    return <AskComputedResult label="النتيجة" value={String(v.decimal)} items={{ caption: x.source, rows: [] }} />;
   }
   return (
     <AskComputedResult
@@ -267,7 +249,7 @@ function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean })
 
 /** الشكل بحسب جدوله — تفصيل الجواب تحت الرقم. */
 function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84ViewProps, 'answer'> & { x: Answer84 }): ReactNode {
-  const { list, compare, time, schedule, summary, trial, pairs } = x;
+  const { list, compare, time, schedule, summary, trial, pairs, clarify } = x;
   /* قاعدة 2: الترتيب الأقدم أولاً، والأكبر بمفتاح (302) — من بيانات الجواب
    * وحده؛ والبطاقة الأولى تتبع الترتيب نفسه، والجملة تتبعه من الشاشة. */
   const [localOrder, setLocalOrder] = useState<ListOrder84>(list?.sort ?? 'oldest');
@@ -313,7 +295,9 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
                 value={
                   l.text !== undefined ? (
                     <span className={l.late === true ? 'sim-ask-late' : undefined}>{l.text}</span>
-                  ) : l.amount === null ? undefined : (
+                  ) : l.amount === null ? (
+                    <Money value={null} fils="small" />
+                  ) : (
                     <Money value={moneyText(l.amount)} direction={l.direction} fils="small" />
                   )
                 }
@@ -406,10 +390,27 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
       </>
     );
   }
+  // 703: أكثر من اسم — أزرار الأسماء، وكل زر يسأل سؤاله الكامل
+  if (clarify !== undefined) {
+    return (
+      <AskReplies
+        options={clarify.options.map((o) => ({ label: o.label, caption: o.caption }))}
+        onPress={(label) => {
+          const option = clarify.options.find((o) => o.label === label);
+          if (option !== undefined) onOpen(`ask:${option.question}`);
+        }}
+      />
+    );
+  }
   // نص (701): كلمة بفعلها في الرقم، والصفوف (الطلب والمدفوع والباقي) تحتها —
-  // بلا ترتيب ولا بطاقة ولا زر ثانٍ.
+  // بلا ترتيب ولا بطاقة ولا زر ثانٍ. (704: بلا صفوف — زر «ابحث في الطلبات».)
   if (x.shape === 'text' && list !== undefined) {
-    return list.rows.length > 0 ? rowsOf(list.rows, onOpen, onReview) : null;
+    return (
+      <>
+        {list.rows.length > 0 ? rowsOf(list.rows, onOpen, onReview) : null}
+        {list.rows.length === 0 ? <ActionButton x={x} onOpen={onOpen} onReview={onReview} /> : null}
+      </>
+    );
   }
   if (list !== undefined) {
     // قائمة (301–307): الأول في بطاقة وحده (ولا يتكرر تحتها)، ثم خمسة على الأكثر،
@@ -507,13 +508,13 @@ export function Answer84View(props: Answer84ViewProps): ReactNode {
   if (answer.shape === 'number')
     return (
       <div className="sim-a84" data-sim-a84-shape={answer.shape}>
-        <Head x={answer} hidden={hidden} onOpen={onOpen} />
+        <Head x={answer} onOpen={onOpen} />
         {answer.value === null || 'word' in answer.value ? null : <ActionButton x={answer} onOpen={onOpen} onReview={onReview} />}
       </div>
     );
   return (
     <div className="sim-a84" data-sim-a84-shape={answer.shape}>
-      <Head x={answer} hidden={hidden} onOpen={onOpen} />
+      <Head x={answer} onOpen={onOpen} />
       <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} order={order} onOrder={onOrder} />
     </div>
   );

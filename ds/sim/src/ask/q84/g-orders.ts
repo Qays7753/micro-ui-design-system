@@ -128,7 +128,22 @@ export const G_ORDERS: Question84[] = [
       const name = param ?? '';
       const key = norm(name);
       const hers = viewOf(s).orders.filter((o) => key !== '' && (norm(o.customer).includes(key) || norm(o.content).includes(key)));
-      if (hers.length === 0) return { n: 56, shape: 'text', sentence: [w(`لا طلب باسم ${name === '' ? 'هذا الاسم' : name}.`)], value: null, source: 'طلباتك حسب اسم الزبون أو المنتج' };
+      // 704: لا طلب بهذا الاسم — الجملة كما في التصميم وزر «ابحث في الطلبات»
+      if (hers.length === 0) return { n: 56, shape: 'text', sentence: [w(`لا طلب باسم ${name === '' ? 'هذا الاسم' : name}. جرّب اسم المنتج، أو الاسم كما كتبته في الطلب.`)], value: null, source: 'طلباتك حسب اسم الزبون أو المنتج', action: { label: 'ابحث في الطلبات', target: 'screen:orders' } };
+      // 703: الاسم يقع في أكثر من زبون («رنا» و«رنا العبادي») — يسأل أيهما بقصد
+      const names = [...new Set(hers.map((o) => o.customer).filter((c) => norm(c).includes(key)))];
+      if (names.length > 1) {
+        const captionOf = (customer: string): string => {
+          const mine = byDue(hers.filter((o) => o.customer === customer));
+          const first = mine[0];
+          return `${sentenceText(ordersPart(mine.length))}، ${first === undefined ? '' : first.dueDate === null ? 'بلا موعد' : dayWord(first.dueDate)}`.replace(/، $/, '');
+        };
+        return {
+          n: 56, shape: 'text',
+          sentence: [w(`عندك أكثر من ${name}. أيهما تقصد؟`)], value: null, source: 'الطلبات التي يقع فيها الاسم',
+          clarify: { options: names.slice(0, 5).map((customer) => ({ label: customer, caption: captionOf(customer), question: `وين صار طلب ${customer}؟` })) },
+        };
+      }
       const scheduled = byDue(hers.filter((o) => statusOf(o) === 'scheduled' && o.dueDate !== null));
       const o = scheduled[0] ?? hers[0]!;
       const st = statusOf(o);
@@ -147,9 +162,10 @@ export const G_ORDERS: Question84[] = [
         list: {
           rows: [
             // صف الطلب: سعره كاملاً، وسطره الثاني الكمية ثم الزبون («× 150، رنا العبادي»)
+            // 701: الصفوف تُفتح على الطلب (button.mds-object-row في التصميم)
             { ...orderRow(o), caption: [orderRow(o).labelEnd, o.customer].filter(Boolean).join('، '), labelEnd: undefined },
-            ...(o.prepaid !== undefined && o.prepaid > 0 ? [{ label: 'دفعت مقدماً', amount: o.prepaid, direction: 'in' as const }] : []),
-            ...(o.price === null ? [] : [{ label: 'باقي عليا', amount: o.price - (o.prepaid ?? 0) }]),
+            ...(o.prepaid !== undefined && o.prepaid > 0 ? [{ label: 'دفعت مقدماً', amount: o.prepaid, direction: 'in' as const, target: o.id }] : []),
+            ...(o.price === null ? [] : [{ label: 'باقي عليا', amount: o.price - (o.prepaid ?? 0), target: o.id }]),
           ],
         },
         action: { label: 'افتح الطلب', target: o.id },
@@ -234,3 +250,7 @@ export const G_ORDERS: Question84[] = [
   },
 ];
 
+/** نص أجزاء جملة (للتسميات). */
+function sentenceText(parts: readonly { t: string; text?: string }[]): string {
+  return parts.map((p) => p.text ?? '').join('').trim();
+}

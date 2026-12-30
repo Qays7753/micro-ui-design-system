@@ -16,6 +16,16 @@ export const A_MONEY: Question84[] = [
       const v = viewOf(s);
       const k = cashOf(v);
       const acc = fundBalance(v.movements, 'account');
+      // 205: الرصيد الافتتاحي غير معروف (الكاش) — لا رقم، والناقص وزر لكتابته
+      if (s.toggles?.unknownOpening === true) {
+        return {
+          n: 1, shape: 'numberDetail',
+          sentence: [w('لا أعرف بعد. لم تكتب كم كان في الكاش حين بدأت.')],
+          value: null, source: 'الكاش والحساب معاً',
+          list: { rows: [{ id: 'cash', label: 'الكاش', amount: null }, { id: 'account', label: 'الحساب', amount: acc }] },
+          action: { label: 'اكتب كم في الكاش', target: 'screen:finance' },
+        };
+      }
       return {
         n: 1, shape: 'numberDetail',
         sentence: [w(k === acc ? 'مثل بعضهما في الكاش والحساب.' : `أكثره في ${acc > k ? 'الحساب' : 'الكاش'}.`)],
