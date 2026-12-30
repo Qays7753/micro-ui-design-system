@@ -295,7 +295,9 @@ function answerTextOf(
                 ? `${hidden ? '—' : moneyText(piece.fils)} د`
                 : piece.t === 'count'
                   ? `${piece.n}`
-                  : `${Math.abs(piece.signed)}`,
+                  : piece.t === 'decimal'
+                    ? (hidden ? '—' : String(piece.value))
+                    : `${Math.abs(piece.signed)}`,
           )
           .join(''),
       );
@@ -1406,6 +1408,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                («18% أعلى من أمس»): علامة % تأتي من كلمة المحرك
                المجاورة لا من هنا (رُصد حياً: إضافتها هنا تضاعفها). */
             <bdi key={k} dir="ltr">{Math.abs(piece.signed)}</bdi>
+          ) : piece.t === 'decimal' ? (
+            /* MICRO-R8: الكسر العشري المشتق من المبالغ («6.1 من كل 10») —
+               يُخفى مع «إخفاء المبالغ» لأنه يحسب منها. */
+            <bdi key={k} dir="ltr">{hidden ? '—' : String(piece.value)}</bdi>
           ) : (
             /* DIAGNOSIS 219 (القناة المستقلة): عدّ المواعيد/الأطراف/
                الحركات/المهام في جزئه المستقل كما المبالغ — لا رقم فوق
