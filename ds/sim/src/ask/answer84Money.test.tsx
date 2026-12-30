@@ -9,6 +9,7 @@
  */
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { AmountVisibilityProvider } from '@micro/ds';
 import { initialState } from '../state/initial';
 import type { SimState } from '../state/types';
 import { PRODUCTS } from '../data';
@@ -36,8 +37,22 @@ const shown = (el: Element): string =>
     .replace(/د$/, '');
 const moneyIn = (root: ParentNode, selector: string): string[] => [...root.querySelectorAll(selector)].map(shown);
 
+/** كما في الشاشة: إخفاء المبالغ سياق المكتبة (Money يخفي نفسه من السياق)،
+ *  والـprop «hidden» هنا للرسوم والرقم الكبير. */
 const view = (x: Answer84, hidden = false): HTMLElement =>
-  render(<Answer84View answer={x} hidden={hidden} onOpen={() => undefined} onReview={() => undefined} />).container;
+  render(
+    <AmountVisibilityProvider hidden={hidden}>
+      <Answer84View answer={x} hidden={hidden} onOpen={() => undefined} onReview={() => undefined} />
+    </AmountVisibilityProvider>,
+  ).container;
+
+/** نص عنصر كاملاً كما يُقرأ (المبلغ ثم «· 61%» مثلاً) بلا نص قارئ الشاشة
+ *  ولا مسافات ولا عزل، والوحدة مرة واحدة في آخر المبلغ. */
+const flat = (el: Element): string => {
+  const clone = el.cloneNode(true) as Element;
+  clone.querySelectorAll('.mds-visually-hidden').forEach((n) => n.remove());
+  return (clone.textContent ?? '').replace(/[\u00A0\u200E\u200F\s]/g, '').replace(/د·/g, '·').replace(/د$/, '');
+};
 
 const ask84 = (q: string, s: SimState = owner()): Answer84 => {
   const m = findQuestion84(q);
@@ -67,17 +82,17 @@ describe('البند 1 — الرسوم تعرض الدينار لا الفلس'
     expect(x.list?.rows.length).toBeGreaterThanOrEqual(2);
     const root = view(x);
     const names = [...root.querySelectorAll('.mds-chart-stacked-name')].map((n) => n.textContent);
-    const values = moneyIn(root, '.mds-chart-stacked-value');
+    const values = [...root.querySelectorAll('.mds-chart-stacked-value')].map(flat);
     expect(values.length).toBe(x.list!.rows.length);
     x.list!.rows.forEach((r, i) => {
       expect(names[i]).toBe(r.label);
       expect(r.amount).not.toBeNull();
       // «1,379.000 د · 61%» — المبلغ كما في الصورة 201، ثم النسبة
-      expect(values[i]).toMatch(new RegExp(`^${moneyText(r.amount!).replace(/[.,]/g, '\\$&')}\\.\\d+%$`));
+      expect(values[i]).toMatch(new RegExp(`^${moneyText(r.amount!).replace(/[.,]/g, '\\$&')}·\\d+%$`));
     });
-    // الرقم الكبير = مجموع الجزأين
-    const head = moneyIn(root, '.mds-ask-computed-result .mds-money');
-    expect(head).toEqual([moneyText(x.value && 'fils' in x.value ? x.value.fils : 0)]);
+    // الرقم الكبير = مجموع الجزأين (نص الرقم في عزله، والوحدة عنصر أخ)
+    const head = root.querySelector('.mds-ask-computed-value bdi')?.textContent ?? '';
+    expect(head).toBe(moneyText(x.value && 'fils' in x.value ? x.value.fils : 0));
   });
 
   it('ChartRanked: «ليش ربحي نزل أو زاد؟» — قيمة كل صف هي مقدار تغيّره بالدينار', () => {
