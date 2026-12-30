@@ -5,6 +5,7 @@
 import { debtsSummary } from '../../data';
 import type { Question84 } from './shared';
 import { ageOf, c, ctx, daysSince, debtRows, inRange, largestFirst, openFor, oldestFirst, saved, sumOf, viewOf, w } from './shared';
+import { normalizeArabic as norm } from '../normalize';
 
 const isLateForYou = (d: { since: string; overdue: boolean }): boolean => d.overdue || daysSince(d.since) >= 14;
 
@@ -81,7 +82,9 @@ export const E_OWED: Question84[] = [
       const v = viewOf(s);
       const name = param ?? '';
       if (name === '') return { n: 42, shape: 'numberDetail', sentence: [w('اكتب اسم من عليه لك دين.')], value: null, source: 'كل طلب وما بقي منه' };
-      const debts = openFor(v).filter((d) => d.party.includes(name));
+      // الاسم كما كتبه المستخدم (بلا همزات و بواحدة) يطابق الاسم المخزَّن بتطبيعتهما معاً.
+      const key = norm(name);
+      const debts = openFor(v).filter((d) => norm(d.party).includes(key));
       if (debts.length === 0) return { n: 42, shape: 'numberDetail', sentence: [w(`لا دين باسم ${name}.`)], value: null, source: 'كل طلب وما بقي منه' };
       const linked = v.orders.filter((o) => debts.some((d) => d.id === o.linkedDebtId));
       const rows = linked.length > 0

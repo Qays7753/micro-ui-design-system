@@ -9,7 +9,6 @@ import { DRIVER_FINANCE_KEYS, QUESTIONS, availableQuestions } from './answers';
 
 export { availableQuestions };
 import { findQuestion84, parts84 } from './questions84';
-import { findQuestion84, parts84 } from './questions84';
 import { matchesKeys, normalizeArabic } from './normalize';
 import type { AskResult, SimStateLike } from './types';
 

@@ -32,7 +32,7 @@ export const QUESTIONS_84: readonly Question84[] = [...A_MONEY, ...B_PROFIT, ...
 const NAV_SCREENS: readonly string[] = ['finance', 'indicators', 'moneyReview', 'today'];
 
 /** كلمة يعقبها الاسم/المنتج في السؤال ([اسم] أو [منتج]) — من نصه المطابَق. */
-const PARAM_AFTER: Readonly<Record<number, string>> = { 42: 'على', 56: 'طلب', 64: 'من' };
+const PARAM_AFTER: Readonly<Record<number, string>> = { 42: 'على', 56: 'طلب', 64: 'من', 92: 'يدفعلي' };
 
 /** كلمة نوع المصروف كما يكتبها المستخدم → مفتاح التصنيف (33: كم دفعت على X؟). */
 const CATEGORY_WORDS: Readonly<Record<string, string>> = {

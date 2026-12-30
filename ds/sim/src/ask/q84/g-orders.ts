@@ -4,6 +4,7 @@
  */
 import { SIM_TODAY, WEEK_END } from '../../data';
 import { time12 } from '../../format';
+import { normalizeArabic as norm } from '../normalize';
 import type { Order } from '../../data';
 import type { AskInlinePart } from '../types';
 import type { Question84 } from './shared';
@@ -116,7 +117,8 @@ export const G_ORDERS: Question84[] = [
     n: 56, question: 'وين صار طلب [اسم أو عنوان]؟', keys: ['وين', 'صار', 'طلب'], shape: 'text',
     build: (s, param) => {
       const name = param ?? '';
-      const hers = viewOf(s).orders.filter((o) => name !== '' && (o.customer.includes(name) || o.content.includes(name)));
+      const key = norm(name);
+      const hers = viewOf(s).orders.filter((o) => key !== '' && (norm(o.customer).includes(key) || norm(o.content).includes(key)));
       if (hers.length === 0) return { n: 56, shape: 'text', sentence: [w(`لا طلب باسم ${name === '' ? 'هذا الاسم' : name}.`)], value: null, source: 'الطلب والمدفوع والباقي' };
       const scheduled = byDue(hers.filter((o) => statusOf(o) === 'scheduled' && o.dueDate !== null));
       const o = scheduled[0] ?? hers[0]!;

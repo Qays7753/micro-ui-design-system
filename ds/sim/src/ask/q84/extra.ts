@@ -6,6 +6,7 @@
  */
 import { PRODUCTS, SIM_TODAY, productUnitCost } from '../../data';
 import type { Question84 } from './shared';
+import { normalizeArabic as norm } from '../normalize';
 import { LAST30, a, agoWord, ctx, figuresIn, inRange, monthLabel, openFor, oldestFirst, saved, statusOf, sumOf, viewOf, w } from './shared';
 
 const lastDayOf = (monthStart: string): string => {
@@ -42,7 +43,8 @@ export const X_UNKNOWN: Question84[] = [
   {
     n: 92, question: 'متى رح يدفعلي فلان؟', keys: ['متى', 'يدفعلي'], shape: 'text',
     build: (s, param) => {
-      const hers = oldestFirst(openFor(viewOf(s)).filter((d) => (param ?? '') !== '' && d.party.includes(param ?? '')));
+      const key = norm(param ?? '');
+      const hers = oldestFirst(openFor(viewOf(s)).filter((d) => key !== '' && norm(d.party).includes(key)));
       const first = hers[0];
       if (first === undefined) return { n: 92, shape: 'text', sentence: [w('لا أعرف متى يدفع، ولا دين بهذا الاسم عندك.')], value: null, source: 'الديون لك' };
       return {

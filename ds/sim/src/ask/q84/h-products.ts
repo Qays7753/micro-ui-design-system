@@ -11,7 +11,7 @@ const withProfit = (p: { profit: number | null }) => p.profit !== null;
 
 export const H_PRODUCTS: Question84[] = [
   {
-    n: 61, question: 'شو أكثر منتج مبيعاً؟', keys: ['مبيعا'], shape: 'list',
+    n: 61, question: 'شو أكثر منتج مبيعاً؟', keys: ['اكثر', 'منتج', 'مبيعا'], shape: 'list',
     build: (s) => {
       const ranked = soldByProduct(viewOf(s)).sort((p, q) => q.qty - p.qty);
       const top = ranked[0];
