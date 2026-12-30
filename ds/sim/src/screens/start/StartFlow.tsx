@@ -22,7 +22,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AmountsHiddenIcon,
-  Button,
   CarIcon,
   CopyIcon,
   ProfileIcon,
@@ -48,7 +47,6 @@ import {
   StartArt,
   StepList,
   SidePanel,
-  TextField,
   ToneDoneIcon,
   ar,
 } from '@micro/ds';
@@ -56,9 +54,12 @@ import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
 /* جولة MICRO-R8 (عقد الوكيل الأول): قشرة الشاشات وشاشة J07 في
- * ملفين مستقلين — StartShell وStartHome — كما كانتا هنا. */
-import { StartShell } from './StartShell';
+ * ملفين مستقلين — StartShell وStartHome — كما كانتا هنا.
+ * البند 2: مع القشرة زر الرجوع والشريط السفلي المثبت (كانا هنا)
+ * — وJ06 المستخرجة شاشة مستقلة تشترك فيها. */
+import { BackButton, FixedBottom, StartShell, TextLinks } from './StartShell';
 import { StartHome } from './StartHome';
+import { StartProjectName } from './StartProjectName';
 
 /** «نسيت كلمة السر» (MICRO-R7 4/03 §3): صفحة استرجاع حساب Google —
  *  الرابط يفتحه التطبيق المضيف لا المكتبة، والمحاكاة بنمط
@@ -83,8 +84,6 @@ const ROLE_ART: Record<string, string> = {
 
 /** صورة العرض: الانتقال من الشاشة معطل — كل ضغطة تبقى في مكانها. */
 const stayHere = (): void => undefined;
-/** صورة العرض: الكتابة في الحقل لا تغيّر شيئاً (حقل بلا onChange). */
-const stayText = (): void => undefined;
 
 /** شعار مايكرو مع الاسم (J01/J02/J10/J13/J14/J15): نافذة
  * 120×28 تقص من شعار 144×45 — MicroLogo lockup بلا motion
@@ -110,87 +109,10 @@ function LogoLockup({
   );
 }
 
-/** زر الرجوع: دائرة 48 فوق الرسم (أعلى 52، جانب 16)، لا يحجز
- *  صفًا — absolute فوق الرسم كما في النموذج. */
-function BackButton({ onBack }: { onBack: () => void }) {
-  return (
-    <div className="sim-start-back">
-      <IconButton label={ar['button.back'].text} onPress={onBack}>
-        {/* النموذج (2-start J04/J05): سهم كامل «→» من Phosphor
-            (arrow-right خام — في RTL يشير يمينًا)، لا caret. */}
-        <ArrowBackIcon />
-      </IconButton>
-    </div>
-  );
-}
-
 /** عنوان الترحيب: سطر واحد 27/38 وزن 600 (MICRO-R7 4/02 §1:
  *  type.welcome-title الجديد — لا <br>). */
 function WelcomeTitle({ text }: { text: string }) {
   return <h1 className="sim-start-title-welcome">{text}</h1>;
-}
-
-/** الروابط النصية أسفل الزر الأساسي: 48 لمسًا لكل رابط. */
-function TextLinks({
-  items,
-}: {
-  items: ReadonlyArray<{ label: string; onPress: () => void; disabled?: boolean }>;
-}) {
-  return (
-    <div className="sim-start-links">
-      {/* النموذج: رابط <a> مباشر flex:1 h48 — النص في العنصر
-       * نفسه (لا span داخلي) كي يطابق القياس. */}
-      {items.map((it) => (
-        <a
-          key={it.label}
-          href="#"
-          className="sim-start-linkrow"
-          aria-disabled={it.disabled || undefined}
-          onClick={(e) => {
-            e.preventDefault();
-            if (!it.disabled) it.onPress();
-          }}
-        >
-          {it.label}
-        </a>
-      ))}
-    </div>
-  );
-}
-
-/** الشريط السفلي المثبت: الزر الأساسي 52 ثم الروابط. الأيقونة
- *  عبر leading في Button (فجوة 8 من رمز المكتبة بين الأيقونة
- *  والنص — نموذج J04/J09/J16)، لا span مخصوص. */
-function FixedBottom({
-  primary,
-  links,
-}: {
-  primary?: {
-    label: string;
-    onPress: () => void;
-    disabled?: boolean;
-    busy?: boolean;
-    /* أيقونة الزر الأساسي من المكتبة (J04/J09/J16 في النموذج). */
-    leading?: React.ReactNode;
-  };
-  links?: ReadonlyArray<{ label: string; onPress: () => void; disabled?: boolean }>;
-}) {
-  return (
-    <div className="sim-start-fixed">
-      {primary ? (
-        <Button
-          variant="primary"
-          disabled={primary.disabled}
-          aria-busy={primary.busy || undefined}
-          onPress={primary.onPress}
-          leading={primary.leading}
-        >
-          {primary.label}
-        </Button>
-      ) : null}
-      {links && links.length > 0 ? <TextLinks items={links} /> : null}
-    </div>
-  );
 }
 
 
@@ -219,7 +141,9 @@ export function StartFlow({
    *  الزائر. لا زر بلا نتيجة. */
   onEnter?: (
     role: 'owner' | 'supplier' | 'visitor',
-    at?: 'orders' | 'market' | 'delivery' | 'ask',
+    /* 'money': «اكتبه» في بطاقة «كم معك الآن؟» على J07 (DIAGNOSIS 259) —
+       يدخل المالك في «المالية» ببطاقة «كم معك الآن؟» مكان الرصيد. */
+    at?: 'orders' | 'market' | 'delivery' | 'ask' | 'money',
   ) => void;
 }) {
   const [screen, setScreenState] = useState<StartScreenId>(startScreen);
@@ -259,9 +183,11 @@ export function StartFlow({
    * ومربع بعلامة، و«تابع» مفعّل. */
   const [picked, setPicked] = useState<readonly string[]>(['owner']);
   const [copied, setCopied] = useState(false);
+  /* اسم المشروع: مرآة ما كُتب في J06 (المستخرجة StartProjectName
+   * تحمل حالتها) — يظهر على بطاقة الصندوق في رسم J06 وشريط J07،
+   * وقيمته الأولى Zman Greens (قرار المنسق conf98: بدل «ورشة
+   * الياسمين»). */
   const [name, setName] = useState('');
-  const [creating, setCreating] = useState(false);
-  const [failed, setFailed] = useState(false);
 
   /** اسم المشروع: ما كتبه المستخدم في J06 (يظهر على بطاقة
    *  الصندوق في رسم J06 وشريط J07)، وقيمته الأولى
@@ -602,56 +528,21 @@ export function StartFlow({
       )}
 
       {/* ── J06: ما اسم مشروعك؟ — الاسم على الصندوق ──── */}
+      {/* جولة MICRO-R8 (البند 2): الشاشة مستخرجة كما هي إلى
+          StartProjectName.tsx وتشترك فيها رحلة العرض والتطبيق. */}
       {screen === 'projectName' && (
-        <StartShell
-          onExit={onExit}
-          screen="projectName"
-          back={<BackButton onBack={() => setScreen('roles')} />}
-          art={
-            <StartArt
-              scene="project"
-              label={`صندوق فيه منتجات متنوعة، وعليه اسم مشروعك: ${projectName}`}
-              projectName={projectName}
-            />
+        <StartProjectName
+          present={present}
+          onBack={() => setScreen('roles')}
+          onNameChange={setName}
+          onCreate={() =>
+            new Promise<void>((resolve) => {
+              /* محاكاة: لا شبكة — نجاح فوري ثم أول شاشة
+               * (J07) لصاحب المشروع. */
+              window.setTimeout(resolve, 600);
+            }).then(() => setScreen('firstOpen'))
           }
-          fixed={
-            <FixedBottom
-            primary={{
-              label: creating ? START_TEXTS.projectName.creating : START_TEXTS.projectName.create,
-              disabled: name.trim().length === 0 || creating,
-              busy: creating,
-              onPress: () => {
-                setCreating(true);
-                setFailed(false);
-                /* محاكاة: لا شبكة — نجاح فوري ثم أول شاشة
-                 * (J07) لصاحب المشروع. */
-                window.setTimeout(() => {
-                  setCreating(false);
-                  setScreen('firstOpen');
-                }, 600);
-              },
-            }}
-          />
-          }
-        >
-          <h1 className="sim-start-title">{START_TEXTS.projectName.title}</h1>
-          <div className="sim-start-input">
-            {/* الحقل بلا عنوان مكرر فوقه (النموذج J06): العنوان
-             * في h1 وحده، والحقل placeholder وحده. */}
-            <TextField
-              label=" "
-              placeholder="اسم مشروعك"
-              value={name}
-              maxLength={40}
-              /* النموذج J06: الحقل مفتوح وعليه التركيز — وفي صورة العرض
-                 لا تركيز تلقائي (لا لوحة مفاتيح تُفتح وحدها) ولا كتابة. */
-              onChange={present ? stayText : setName}
-              autoFocus={!present}
-            />
-          </div>
-          <p className="sim-start-hint">{START_TEXTS.projectName.hint}</p>
-          {failed ? <InlineBanner tone="problem" label={START_TEXTS.projectName.failed} /> : null}
-        </StartShell>
+        />
       )}
 
       {/* ── J04: أنشئ حساب Google — خطوات بخط ثانٍ ──── */}
