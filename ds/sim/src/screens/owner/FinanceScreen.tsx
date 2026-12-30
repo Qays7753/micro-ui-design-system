@@ -66,6 +66,7 @@ import {
   FirstMoneyCard,
   FirstQuickChips,
   PriorDebtRow,
+  StageEmptyCard,
   firstFacts,
   tradeMovements,
   fundFilsOrUnknown,
@@ -366,7 +367,17 @@ export function FinanceScreen() {
        الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */
     <SearchNextHost screen="finance">
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
-      {facts.stage === 'none' ? null : (
+      {/* المالك بلا مشروع (N02): بطاقة المال — «هنا فلوس مشروعك»، والزر
+          يفتح شاشة اسم المشروع؛ لا بطاقة رصيد ولا أقسام ولا أزرار. */}
+      {facts.stage === 'none' ? (
+        <StageEmptyCard
+          art="money"
+          heading={FIRST.noProject.finance.heading}
+          label={FIRST.noProject.finance.label}
+          action={FIRST.noProject.create}
+          onPress={() => dispatch({ type: 'ui/navigate', screen: 'quickProject', kind: 'forward' })}
+        />
+      ) : (
       <>
       {/* MICRO-R8 (F01–F03): بطاقة «كم معك الآن؟» مكان بطاقة الرصيد قبل
           أن يُكتب الرصيد، وبضغط «اكتب كم معك» فوق «رصيدك —» (رجوع إلى

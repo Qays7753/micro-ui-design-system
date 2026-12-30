@@ -20,6 +20,7 @@ import {
   Button,
   CategoryStoreIcon,
   DeliveryIcon,
+  EmptyState,
   FundWalletIcon,
   InlineBanner,
   ObjectRow,
@@ -27,6 +28,7 @@ import {
   OpSaleIcon,
   QuickActions,
   Section,
+  StartArt,
   Surface,
 } from '@micro/ds';
 import type { ReactNode } from 'react';
@@ -67,11 +69,59 @@ export const FIRST = {
   },
   balanceIn: 'رصيدك في',
   delivery: 'التوصيل',
+  /** الشاشة الفارغة كلها (R01 الطلبات، T01 التوصيل): عنوان + جملة + زر. */
+  empty: {
+    orders: { heading: 'كل طلب يظهر في يومه', label: 'سجّل أول طلب، ويذكّرك مايكرو بموعده.', action: 'سجّل أول طلب' },
+    delivery: { heading: 'سائقون من كل المحافظات', label: 'تختار السائق، وتتفق معه على السعر، وتتابع الغرض حتى يصل.', action: 'احجز توصيلاً' },
+  },
+  /** المالك بلا مشروع (N01–N04): الزر نفسه في الأربعة يفتح شاشة الاسم. */
+  noProject: {
+    create: 'أنشئ مشروعك',
+    today: { heading: 'كل مشروعك في مكان واحد', label: 'أنشئ مشروعك، ويلزم اسمه فقط.' },
+    finance: { heading: 'هنا فلوس مشروعك', label: 'أنشئ مشروعك، ثم سجّل البيع والمصروف.' },
+    orders: { heading: 'هنا طلبات مشروعك', label: 'أنشئ مشروعك، ثم أضف طلباتك بمواعيدها.' },
+    delivery: { heading: 'هنا توصيلات مشروعك', label: 'أنشئ مشروعك، ثم احجز مع أي سائق.' },
+  },
+  /** وصف الرسم لقارئ الشاشة — كما في states/ (StartArt role=img). */
+  artLabel: {
+    orders: 'تقويم عليه يوم مختار',
+    money: 'أعمدة من النقود',
+    delivery: 'طريق عليه طرد ومكان الوصول',
+    project: 'صندوق فيه منتجات مشروع',
+  } as Record<StageArt, string>,
   /** بعد 7 أيام من إنشاء المشروع يختفي «أكمل متى شئت» كله. */
   finishDays: 7,
   /** الخط الصغير وبطاقة الأسبوع من اليوم الثالث (يومان كاملان بعده). */
   thirdDay: 2,
 } as const;
+
+export type StageArt = 'orders' | 'money' | 'delivery' | 'project';
+
+/** بطاقة الشاشة الفارغة كلها (MICRO-R8 §4 — R01/T01 وN01–N04): رسم
+ *  من StartArt في مكان الأيقونة، وعنوان، وجملة، وزر أساسي بعرض البطاقة
+ *  (EmptyState `art` + `heading` — تعديل الرابع في المكتبة). */
+export function StageEmptyCard({
+  art,
+  heading,
+  label,
+  action,
+  onPress,
+}: {
+  art: StageArt;
+  heading: string;
+  label: string;
+  action: string;
+  onPress: () => void;
+}) {
+  return (
+    <EmptyState
+      art={<StartArt scene={art} label={FIRST.artLabel[art]} />}
+      heading={heading}
+      label={label}
+      trailing={<Button onPress={onPress}>{action}</Button>}
+    />
+  );
+}
 
 /** كلمة اليوم في الجمل: «اليوم» أو «غداً» أو اسم اليوم (لافتة أول
  *  طلب، صف «التوصيل»). */
