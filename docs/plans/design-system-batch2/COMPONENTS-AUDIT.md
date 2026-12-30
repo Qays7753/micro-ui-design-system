@@ -37,9 +37,9 @@
 | GoogleSlotSim | زر Google الشكلي خام | استثناء | أداة محاكاة (GoogleSignInSlot حاوية فقط — Google يرسم زره)؛ يُستعمل في StartFlow وGuestHome وGuestDelivery |
 | StartShell «تجاوز» | زر خام عائم | استثناء | أداة محاكاة (قرار المالك 27/12) |
 | StartHome (J07) وStartShow.css | — | ليست لل الأول | لم تُلمس؛ قواعد J07 في StartFlow.css (‏TabBar 84 وButton--text 44) مسجّلة في 265 |
-| MarketDetailKit المعرض | ‏`.kit-body .mds-gallery-overlays { padding-block-start: 12px }` و`.kit-save::before { content: none }` و‏40 سطر لرسم الحلقة البيضاء | المكوّن ينقصه خيار | ‏`Gallery overlayTone="light" overlayInset="frame"` — الحلقة 40 بيضاء عند 12/12 وعلامة brand-text داخل Gallery.css؛ حُذفت القاعدتان ورسم `.kit-save` |
+| MarketDetailKit المعرض | ‏`.kit-body .mds-gallery-overlays { padding-block-start: 12px }` و`.kit-save::before { content: none }` و‏40 سطر لرسم الحلقة البيضاء | المكوّن ينقصه خيار | ‏`Gallery tone="light" indent="frame"` — الحلقة 40 بيضاء عند 12/12 وعلامة brand-text داخل Gallery.css؛ حُذفت القاعدتان ورسم `.kit-save` |
 | MarketDetailKit السعر | ‏`.kit-price .mds-money { 24/34/600 }` وكسر الكسر | المكوّن ينقصه خيار (مشترك) | ‏`Money size="inherit"` والمقاس على عنصر الشاشة؛ قاعدة الكسر ميتة (Money أصلاً)؛ وحدة «د» 0.6em بند 265/6 |
-| MarketDetailKit بطاقات الشرائح | ‏`.mds-price-tier-cards { margin-top: 0 }` ميتة + سعر 17/24/500 وصندوق 24 | المكوّن ينقصه خيار | ‏`PriceTierTable priceSize="sm"` (نموذج S12)؛ حُذفت القواعد الثلاث |
+| MarketDetailKit بطاقات الشرائح | ‏`.mds-price-tier-cards { margin-top: 0 }` ميتة + سعر 17/24/500 وصندوق 24 | المكوّن ينقصه خيار | ‏`PriceTierTable size="sm"` (نموذج S12)؛ حُذفت القواعد الثلاث |
 | MarketDetailKit العدّاد | ‏QuantityStepper: هامش/عرض، رقم 20/44، مجموع 20/24/500 و«تقريباً» 13/20 | مشترك | بند 265/7؛ باقية (الهامش والعرض تركيب الشاشة) |
 | MarketDetailKit رسالة «غير متوفر» | ‏`.kit-banner .mds-inline-banner { flex-wrap: nowrap }` | مشترك | بند 265/3؛ باقية |
 | MarketDetailKit الشريط | ‏`kit-act` + `kit-bt` (اتصل/واتساب بترولي وأخضر) مرسومين | الشاشة ترسم شيئاً له مكوّن | ‏`ContactBar` هو المكوّن: يُستعمل في الفرع الحي (زوج القنوات)؛ الفرع «البوابة» (زائر/نصيحة/بلا إنترنت) مرسوم لأن ContactBar بلا خيار «مفتوح بلا رقم» مع whatsapp بأخضر وزرين بعرض متساوٍ. **مرشح**: خيار `locked`/`gate` في ContactBar مع لون whatsapp (مواضع: kit، ListingDetailScreen القديم ‏`.sim-market-gate-bar`) |
@@ -87,6 +87,6 @@
 | ‏`ContactBar` | مستعمل | kit (الفرع الحي) + 10 شاشات أخرى |
 
 ### ما رُفع (الوكيل الأول)
-- المكتبة: ‏StartArt `mode`، StartCard مطابقة J05، Gallery `overlayTone`/`overlayInset`، PriceTierTable `priceSize`، PageSearch `--guest`، `declare module '*.svg'` — واختبارات لكل خيار وعيّنات وسطور README.
+- المكتبة: ‏StartArt `mode`، StartCard مطابقة J05، Gallery `tone`/`indent`، PriceTierTable `size`، PageSearch `--guest`، `declare module '*.svg'` — واختبارات لكل خيار وعيّنات وسطور README.
 - المحاكاة: StartFlow (StartCard + mode)، MarketDetailKit (Gallery/PriceTierTable/Money/‏showNumber)، MarketSheets (لا بلاغ على إعلانك)، ListingEditor (كل القسم + خطأ الحالة)، sim.css وmarket.css.
 - رحلتا المورد والزائر باللمس على 360×740: سالكتان بعد الإصلاحات (سابقاً: المحرر يقف بلا سبب ظاهر في حالتين).
