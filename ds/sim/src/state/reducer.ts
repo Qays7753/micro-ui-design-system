@@ -2548,7 +2548,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
   /* MICRO-R8 (القسم 4): «مشروع جديد بسرعة» من سيناريو «بلا مشروع» —
      بعد المشروع الجديد فارغاً (noProject يُسقط والبيانات فارغة كما هي). */
   if (action.type === 'project/quickCreate' && next.noProject === true) {
-    return enterProjectStage(next, 'empty');
+    // باسمه: الدخول يعيد ui إلى بدايته، فتُحفظ تحريرات الإعدادات (الاسم
+    // الذي كتبه المالك للتو في quickCreate) من ui التي كتبها الفعل.
+    const entered = enterProjectStage(next, 'empty');
+    return { ...entered, ui: { ...entered.ui, settingsEdits: next.ui.settingsEdits } };
   }
   /* MICRO-R8 (القسم 4): الخروج من «مشروعي الآن» واللافتة الخضراء «أول…»
      معروضة — صارت مرئية مرة واحدة فتُحفظ ولا تعود (تذهب عند الخروج

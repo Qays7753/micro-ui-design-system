@@ -15,6 +15,7 @@ import {
   NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
+import { usePressLog, PressLog } from '../press-log';
 
 const SOURCE = {
   caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11',
@@ -419,18 +420,20 @@ function AskPanelGarden() {
 }
 
 function AskCompose() {
+  // البند 256: أزرار الشريط كانت بلا فعل — كل ضغطة تُكتب في سطر النتيجة تحت الشريط.
+  const [barLog, barPress] = usePressLog('الشريط');
   // Frozen like every compose page: the panel's wing. The ask button
   // itself is live (the owner's 26/12 order: no inert ask-button samples
   // in the lab) — its press lands on the page as a visible count, the
   // same live-counter discipline as the market bar's specimens.
-  const [askHits, setAskHits] = useState(0);
   return (
     <div className="lab-compose-screen" data-ds-check="ask-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
-        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => setAskHits((n) => n + 1)} /></>}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => barPress('تغيير المشروع')} />}
+        trailing={<><NotificationsButton value={3} onPress={() => barPress('الإشعارات')} /><AskButton onPress={() => barPress('اسأل')} /></>}
       />
+        <PressLog text={barLog} />
       <Surface>
         <AskUserMessage label="كم بعت هذا الأسبوع؟" />
         <AskAnswer>
@@ -442,9 +445,6 @@ function AskCompose() {
           <Button variant="secondary" size="sm" onPress={() => {}}>{ar['ask.title'].text}</Button>
         </div>
       </div>
-      {askHits > 0 ? (
-        <div className="lab-row lab-row--full"><span className="lab-label">زر «اسأل» — نُقر {askHits}</span></div>
-      ) : null}
     </div>
   );
 }

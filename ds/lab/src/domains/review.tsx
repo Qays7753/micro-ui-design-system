@@ -15,6 +15,7 @@ import {
   ar, t, ReviewIcon, ReportIcon, DriverIcon } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
 import type { DomainSection } from './index';
+import { usePressLog, PressLog } from '../press-log';
 
 const FLOUR = 'https://picsum.photos/seed/flour/288/216';
 const TIERS = [
@@ -150,14 +151,17 @@ function ReportItemGarden() {
 }
 
 function ReviewCompose() {
+  // البند 256: أزرار الشريط كانت بلا فعل — كل ضغطة تُكتب في سطر النتيجة تحت الشريط.
+  const [barLog, barPress] = usePressLog('الشريط');
   // Frozen like every compose page: both wings stacked, no view swaps.
   return (
     <div className="lab-compose-screen" data-ds-check="review-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
-        trailing={<><NotificationsButton value={3} onPress={() => {}} /></>}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => barPress('تغيير المشروع')} />}
+        trailing={<><NotificationsButton value={3} onPress={() => barPress('الإشعارات')} /></>}
       />
+        <PressLog text={barLog} />
       <PageHeader label="المراجعة" />
       <Surface>
         {/* البند 104/2 (فحص 9، C2.4): الفاصل ملحم بما قبله وبما بعده —

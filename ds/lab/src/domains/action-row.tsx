@@ -24,7 +24,7 @@
  */
 import { useState } from 'react';
 import {
-  Button, HeroSurface, NavDeliveryIcon, PlusIcon,
+  AmountVisibilityProvider, Button, HeroSurface, NavDeliveryIcon, PlusIcon,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -49,6 +49,7 @@ function ActionRow({
 }
 
 function ActionRowGarden() {
+  const [heroHidden, setHeroHidden] = useState(false);
   const [presses, setPresses] = useState<string[]>([]);
   return (
     <div>
@@ -88,7 +89,11 @@ function ActionRowGarden() {
           the plain secondary destination. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.withHero')}</span>
         <div className="lab-action-row-stage">
-          <HeroSurface label={ar['actionRow.heroPendingYou'].text} value="3" />
+          {/* البند 256: عين «إخفاء المبالغ» في البطل كانت بلا معالج فلا فعل لها؛
+              صارت تحت مزوّد حقيقي فتخفي المبلغ وتنقلب العين. */}
+          <AmountVisibilityProvider hidden={heroHidden}>
+            <HeroSurface label={ar['actionRow.heroPendingYou'].text} value="3" onChange={(visible) => setHeroHidden(!visible)} />
+          </AmountVisibilityProvider>
           <ActionRow groupLabel={ar['actionRow.deliveryGroup'].text}>
             <Button variant="secondary" size="sm" mode="canvas" tone="anchor"
               aria-label={ar['actionRow.bookDelivery'].text}
