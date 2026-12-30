@@ -1,0 +1,167 @@
+# جرد المكوّنات في المحاكي (جولة المكوّنات — 31/12/2026)
+
+قاعدة الجولة وأسئلتها في `coordinator/ROUND-COMPONENTS.md`. كل وكيل يكتب قسمه وحده.
+الحالات: **مكتبة كما هي** · **تغيير خارجي** (المكوّن ينقصه خيار) · **رسم له مكوّن** (استعماله) · **رسم متكرر بلا مكوّن** (مرشح) · **تركيب خاص بشاشة** (يبقى بقيم الرموز).
+
+---
+
+## الوكيل الثالث — المالك: الطلبات وصفحة الطلب ونماذجها، والقائمة والإعدادات (عدا «الخصوصية»)، والإشعارات، و«أدواتي»، ولوحة المؤشرات
+
+**القياس على main ‏624a080e0 (قبل تعديلات هذا القسم):** 25 زراً خاماً `<button>` في شاشاتي (12 في PanelScreens، و7 في DashboardNext، و2 في SettingsScreens، و1 في كل من NotificationsScreen وOrdersScreen وPricingScreen)، و11 قاعدة تغيّر شكل مكوّن من خارجه (6 في الطلبات، و2 في القائمة، و1 في كل من الإشعارات/الحفظ والوقت ولوحة المؤشرات).
+
+### الجرد (بلا تعديل)
+
+#### الأزرار الخام — 25
+
+| الشاشة | الموضع | الجزء | الحالة | ما عُمل |
+|---|---|---|---|---|
+| PanelScreens | ‏143 `SubRow` | صف صفحة فرعية (أيقونة 20 + عنوان + سطر + نهاية) — يتكرر في K05–K10 | رسم متكرر بلا مكوّن (ObjectRow ‏72 بعلامة 44 ليس هذا الصف؛ والصفوف 56/64 «أنماط تطبيق» بحسب README ‏ObjectRow) | مرشح «صف قائمة بإعدادات» |
+| PanelScreens | ‏324 `sim-apanel-account` | بطاقة الحساب كزر — داخل `PROJECT_SWITCH_READY` ‏(false) | تركيب خاص بشاشة (بطاقة K01) | بلا مدخل حي؛ يبقى |
+| PanelScreens | ‏412 صف المشروع الآخر | مبدّل المشروع K03 — داخل `PROJECT_SWITCH_READY` ‏(false) | رسم له مكوّن: `ProjectSwitcher` موجود ولا تستورده أي شاشة | سؤال للمالك (أسفل) |
+| PanelScreens | ‏659، 667، 675 | صفوف ورقة «صورة المشروع» (صوّر الآن / اختر من الصور / احذف الصورة) | تركيب خاص بشاشة (K04) — لكنها بلا معالج: ضغطها بلا أثر | مرشح؛ والقياس الحي يقرأ ضغطاتها خاملة |
+| PanelScreens | ‏684، 697 | زرا نص في ورقة الصورة | له بديل: `Button variant="text"` بلون brand لا text-primary | طلب خيار محايد (البند DIAGNOSIS أدناه) |
+| PanelScreens | ‏775 | صف صورة «معلوماتي» (أفاتار 56 + شارة + نص) | تركيب خاص بشاشة | يبقى |
+| PanelScreens | ‏1400 «غيّر الصورة» | زر نص | مثل 684 | مثل 684 |
+| PanelScreens | ‏1418 «حفظ»، 1421 «إلغاء» | زران نص في تحرير الاسم | مثل 684 | مثل 684 |
+| SettingsScreens | ‏162، 332 `sim-settings-logo` | صف الشعار/الصورة (EntityMark ‏lg + نص) | رسم له مكوّن: `ObjectRow` بـ`leading` (القاعدة تستعمل رموز الصف نفسها) | استعمال ObjectRow — انتظر قياس 360 |
+| NotificationsScreen | ‏282 `sim-morning-message-button` | بطاقة «يومك في Zman Greens» (قرار 90) | تركيب خاص بشاشة واحدة | يبقى |
+| OrdersScreen | ‏638 `sim-ordcal-late` | «N متأخرة» بجانب «ارجع لليوم» | له مكوّن: `Button variant="text"` (نفس الرموز: caption-strong وbrand-text ولمس 48) | استعمال Button |
+| PricingScreen | ‏518 `DemandRow` | صف بند الطلب (اسم + تلميح) | له مكوّن: `ObjectRow` بlabel وcaption | استعمال ObjectRow — انتظر قياس 360 |
+| DashboardNext | ‏679 `sim-dash-empty-btn` | «سجّل بيعاً» في المشروع الفارغ | له مكوّن: `Button` primary (52 مقابل ارتفاع الزر) | خلف `DASHBOARD_NEXT_READY=false`؛ مرشح |
+| DashboardNext | ‏836 `sim-dash-needs-row` | صف «يحتاجك» (نقطة + جملتان + سهم) | له مكوّن: `NeedsYou` (M07 نقطة 5) | خلف المفتاح؛ استعمال NeedsYou عند فتحه |
+| DashboardNext | ‏897 أيام الأعمدة (7 لكل أسبوع) | عمود اليوم بفقاعته وأعمدته | له مكوّن: `ChartBars` (محور «الماضي» وshortLabel) | خلف المفتاح؛ مع الـstyle التسعة |
+| DashboardNext | ‏1078–1094 `sim-dash-link` ×4 | «التفاصيل»: أربعة مداخل بسهم | له مكوّن: `ObjectRow` بtrailing سهم | خلف المفتاح؛ مرشح |
+
+#### ‏style مباشرة في Indicators — 9 (كلها في رسم الأعمدة اليدوي)
+
+‏771 (فقاعة العمود)، 888–890 (خطوط الشبكة 0/50/100%)، 916 و921 (ارتفاع عمودي هذا الأسبوع والماضي + تأخير الحركة)، 932–934 (تسميات المحور). كلها تختفي باستعمال `ChartBars`؛ المفتاح مطفأ فلم تُمسّ في هذه الجولة.
+
+#### قواعد تغيّر مكوّناً من خارجه — 11 (والباقي تركيب شاشة)
+
+| الملف | القاعدة | المكوّن | الحالة | ما عُمل |
+|---|---|---|---|---|
+| sim.css | ‏1656 `.sim-ordcal-cal > .mds-month-grid { pointer-events:auto }` | MonthGrid | تركيب تمرير خاص بالشاشة (منطقة لاصقة) | يبقى — ليست شكلاً |
+| sim.css | ‏1660 `.sim-ordcal-cal .mds-month-grid { margin-inline:-8 }` | MonthGrid | تغيير خارجي | طلب خيار `bleed` (أوّل مكونات الطلبات) |
+| sim.css | ‏1785 `.sim-ordcal .mds-agenda-list { gap:0; isolation:isolate }` | AgendaList | تغيير خارجي | طلب خيار `gap="none"` والسياق |
+| sim.css | ‏1809 `@media ≤359 .sim-ordcal-tools .mds-period-switcher { gap:0 }` | PeriodSwitcher | تغيير خارجي على 320 | خيار `compact` أو سلوك المكوّن الافتراضي على 320 |
+| sim.css | ‏1815 `.sim-ordcal .mds-agenda-list-group { gap:0 }` | AgendaList | تغيير خارجي | مثل 1785 |
+| sim.css | ‏1826–1833 `.sim-ordcal .mds-order-row/.mds-object-row { 64px; padding 10 }` و`gap:0` للنص | OrderRow (الثاني) وObjectRow (الثاني) | تغيير خارجي | طلب للثاني: كثافة «تقويم» (64) في ObjectRow/OrderRow |
+| sim.css | ‏3799 `.sim-notifications-undo .mds-toast { pointer-events:auto }` | Toast | تركيب تمرير خاص بالشاشة (ليس شكلاً) | يبقى |
+| sim.css | ‏3849 `.sim-saved-notice__actions .mds-button { color:on-dark-action }` | Button (الرابع) | تغيير خارجي: زر نص فوق خلفية داكنة | طلب خيار `onDark` للرابع |
+| sim.css | ‏4501 `.sim-order-time > .mds-time-field/.mds-duration-field { inline-size:auto }` | TimeField/DurationField | تغيير خارجي: الحقلان بعرض المحتوى في سطر واحد | طلب خيار `inline` (الوقت من مكوناتي) |
+| PanelScreens.css | ‏22 `.sim-kpanel .mds-side-panel-body { padding:0 }` | SidePanel | تغيير خارجي | خيار `bodyPadding="none"` في SidePanel (مكوّني) |
+| PanelScreens.css | ‏776 `.sim-wipe .mds-button.sim-danger-fill` | Button (الرابع) | تغيير خارجي: زر خطر ممتلئ | طلب خيار `variant="danger"` ممتلئ للرابع |
+| PanelScreens.css | ‏785–794 `.sim-ppage-security .mds-section/.mds-inline-banner` هوامش | Section/InlineBanner | هوامش تركيب الصفحة (قيم الرموز) | يبقى — تركيب خاص |
+| dashboardNext.css | ‏240 `.sim-dash-hero .mds-amount-visibility-toggle` | AmountVisibilityToggle (الأول) | تغيير خارجي | خلف المفتاح؛ للرابع/الأول عند فتحه |
+| dashboardNext.css | ‏77–79، 90، 231–232، 383–408 | صنف على عنصر صنف (`.sim-dash-delta--good` …) — ليست مكونات مكتبة | — | ليست تغييراً خارجياً؛ تصحيح العدّ |
+
+العدّ: 6 (الطلبات) + 2 (القائمة) + 1 (الحفظ) + 1 (الوقت) + 1 (المؤشرات) = **11 قاعدة تغيير خارجي**؛ وقاعدتا `pointer-events` تركيب تمرير لا شكل، وقواعد هوامش «الدخول والأمان» مسافات تركيب، وقواعد dashboardNext على أصناف الشاشة نفسها ليست مكونات مكتبة.
+
+### مرشحون لمكوّن (لا تُنشأ — قرار المالك وClaude Design)
+
+1. **صف القائمة الجانبية** (`PanelRow`: دائرة 36 بلون مجموعة + أيقونة 20 + عنوان + سطر + مفتاح/«تعمل»، ‏64؛ و`bare` ‏56 بأيقونة 24) — يتكرر 11 مرة في K01 وحده. التصميم: design-kit/3-panel K01 (micro-r7 1/13 §3: المحتوى «كما هو»).
+2. **صف الصفحة الفرعية** (`SubRow`: أيقونة 20 + عنوان 16/500 + سطر 13 + قيمة) — K05–K10.
+3. **زر نص محايد** (`sim-ppage-textbtn`: text-primary 600، لمس 48، بلا حشو) — 5 مواضع في K-صفحات؛ والمكتبة عندها النصي بbrand-text وحده.
+4. **صفوف ورقة الصورة** (K04: 56 بأيقونة 24، أحدها بلون الخطر) — 3.
+5. **بطاقة رسالة الصباح** (قرار 90) — 1.
+6. **رسم الأعمدة في لوحة المؤشرات** — بديله الجاهز `ChartBars`؛ مرشح فقط إن لم يطابق المحور «الماضي».
+
+### مكوّنات لا تُستعمل — السبب
+
+| المكوّن | الحالة | الدليل |
+|---|---|---|
+| NotificationRow | داخل NotificationCenter | `src/components/NotificationsPage/*` |
+| NotificationBanner | داخل Toast | `src/components/Toast/*` |
+| NotificationsBell | داخل NotificationsButton | `src/components/NotificationsButton/*` |
+| NotificationsButton | تستعمله الشاشات (parts.tsx) | حي |
+| NotificationsPage | داخل NotificationCenter | — |
+| NotificationCenter | تستعمله الشاشات (NotificationsScreen وparts وSheets) | حي |
+| DatePicker | داخل DateQuickChips وPeriodSwitcher | — |
+| LineItemRow | تستعمله SaleOrderForm | حي |
+| StatusTrack | داخل ObjectSheet، وفي motion/lab وحده | لا شاشة تركّبه مباشرة — بديل: PaymentProgress في صفحة الطلب |
+| LinkedObjects | داخل ObjectSheet | — |
+| DayTimeline | لا يستورده أحد (ذكر في map.ts نصاً فقط) | الشاشة تعرض الوقت في صف التقويم (OrderRow بtime) — سؤال للمالك: هل يُعرض يوم بمدة بـDayTimeline أم يُحذف؟ |
+| ProjectSwitcher | لا يستورده أحد (PROJECT_SWITCH_READY=false) | PanelScreens يرسم K03 بيده خلف المفتاح — سؤال للمالك |
+| ToolRow | يستعمله MarketNextHome وحده (الأول) | «الطلبات» تستعمل PeriodSwitcher بtrailing — بديل قائم |
+| Toast | تستعمله 26 ملفاً | حي |
+| SidePanel، StepList، AgendaList، MonthGrid، WeekStrip، TimePicker، DurationPicker، DateQuickChips، DateLine، PeriodSwitcher، AmountKeypad، OrderCard، PaymentProgress، NeedsYou | تستعملها الشاشات | حية |
+| SlotPicker | داخل DurationPicker وTextField وTile وTimePicker | — |
+
+### رحلة الطلب بلمس حقيقي (360×740، chromium، خط 100%) — `tools/ds-gates/probe-c3-order-journey.py`
+
+الرحلة: طلب بوقت (4:00 م) ومدة (45 دقيقة) وسعر 30 مدفوعاً كاملاً ← تعديل السعر إلى 35 (بقى 5) ← تسليم بدين (الاسم مطلوب) ← تحصيل 5 بـ«تم الحفظ» و«تراجع» ← تراجع التحصيل ← مرتجع 5 بردّ الآن. النتيجة 30/30، بلا overflow في أي خطوة.
+
+| العيب | الأصل | ما عُمل |
+|---|---|---|
+| اختيار ساعة في `TimePicker quick` يغلق اللوح ثم يعيد فتحه فوراً (ونفسه في `DurationPicker quick`) | المكوّن: زر «أضف وقتاً»/«أضف مدة» بـ`onClick` خام؛ النقر بعد اللمس يُعاد توجيهه إليه بعد حذف الرقاقة | الزران بـ`usePress` (النقر ذو الأصل اللمسي لا يُعدّ ضغطة ثانية)؛ اختبار يعيد إنتاج العيب على الكود القديم |
+| تحصيل أو دفعة مقدمة من صفحة الطلب بلا «تم الحفظ» ولا «تراجع» (كل أنواع الحفظ الأخرى لها) | الشاشة/المخفّض: `movement/save` بطلب مرتبط لا يرفع القطعة | `withSavedNotice` للحفظ المرتبط بطلب؛ الحر (بيع ومصروف) كما هو |
+| تحذير React «non-boolean attribute» في خادم dev | قائم على main قبل أي لمسة؛ معاملاته فارغة في Playwright | بند DIAGNOSIS مفتوح للتحديد |
+
+---
+
+## قسم الوكيل الرابع — السائق والمراجع والتوصيل عند المالك، وكل المشترك، والرسوم البيانية، و`tokens.json` والمختبر والبوابات
+
+> في قسم الرابع: **A** مكتبة كما هي · **B** تغيير خارجي (المكوّن ينقصه خيار) · **C** رسم له مكوّن (استعماله) · **D** رسم متكرر بلا مكوّن (مرشح) · **E** تركيب خاص بشاشة.
+
+### 1. البند 1 — تغيير من مكان واحد (قلب الرموز محلياً ثم ردّها)
+
+**الطريقة:** قُلبت خمس مجموعات في `docs/design-system/tokens.json` مؤقتاً (brand-anchor/pressed ← بنفسجي، brand-text ← أخضر، brand-signal ← أزرق، font.text ← DejaVu Sans Mono، radius lg/xl/signature-outer/money-tile/notification-card ← 2px)، وبُني المختبر والمحاكي بالمفاتيح كلها مفتوحة، ومشى المسبار الدائم `tools/ds-gates/probe-token-flip.py` كل شاشات الأدوار الخمسة وشاشات `?start=` و`?panel=` و`?dash=` و`?extra=`، وقرأ لكل عنصر ظاهر قيمه المحسوبة. ثم أُعيدت القيم: `sha256` لـ`tokens.json` قبل القلب وبعده واحد (`f7f18c3b…`).
+
+| ما بقي على القديم | قبل | بعد | الحكم |
+|---|---|---|---|
+| **الألوان** (anchor/الفعل/البرتقالي): عناصر ما زالت على القيم القديمة | 0 في المختبر و0 في 88 شاشة محاكاة | 0 | كل لون يجري من الرمز. القيم الخام الوحيدة في `ds/sim/src` خارج ملفات هذه الجولة: `screens/panel/PanelScreens.css:451` ‏`#0E3E46` و`:516` و`:576` ‏`#0B6A75` و`:557` ‏`#0E7550` (الثالث) — لم تظهر في الشاشات الممسوحة فتُسجَّل له بالموضع |
+| **خط الأساس**: عناصر صريحة على «IBM Plex Sans Arabic» بعد قلب `font.text` | 655 في المختبر و219 في المحاكاة | **0** | **عيب في ds/src أُصلح من أصله:** `fonts/fonts.css` كان يعيد كتابة `--mds-font-text` و`--mds-font-display` بنص حرفي (`'IBM Plex Sans Arabic', 'MDS Fallback Text', sans-serif`) فوق قيمة الرمز، فأي تغيير لـ`font.*` لا يصل الصفحة. الآن `generate-tokens.mjs` يخرج أجزاء كل مكدّس (`--mds-font-text-family-1` و`-generic`) و`generate-fonts.mjs` و`fonts.css` يركّبان المكدّس منها مع إدخال الخط الاحتياطي بعد خط الويب نفسه (الترتيب والقيم كما كانت) |
+| **استدارة البطاقات** (16/20/24/28px) | 24: إطوار المختبر `lab-*-stage` فقط (أداة لا تصميم) · 20: `span.mds-page-search-cap--right/left` (PageSearch.css:109-124 — قيمة خام معفاة بقرار المالك 91 «أطراف مربع البحث (20 و21) ليست رموزاً» في `raw_values_allowlist`) · 16: `button.kit-sf.kit-rw` و`div.kit-sf` في `screens/market/MarketDetailKit.css` (الخامس) | كما هي | بطاقات المكتبة كلها تتبع الرمز؛ الباقي معفى موثق أو عند صاحبه |
+| **خط الأساس حجم 16px** | 430 عنصرًا | — | لم يُقلب الحجم (الثابت 1)؛ القيمة من `type.body` وغيره، فليست عيبًا |
+
+**قائمة المستثنين (رسوم الصور والشعار):** `ds/src/components/QuickActions/art/*.svg` (21 ملفاً)، `ds/src/icons/assets/ask-symbol.svg`، `ds/sim/src/symbol.ts:14-17` (رمز مايكرو بألوانه)، `assets/brand/micro-logo/**`، رسوم `StartArt` و`MicroLogoFirst`، وكل رموز `color.art-*` في `tokens.json`، وخيار `art` في `EmptyState`. ومعها أدوات لا تصميم: أطراف `lab-*-stage` في المختبر.
+
+**ما لم تصلْه الجولة:** `owner/driverFile` و`owner/bookingForm` و`owner/balances` (رحلة الأداة لم تصلها في البناءين تحت حمل الجهاز) — شاشات من مكوّنات المكتبة، وتُقاس في جولة مستقلة.
+
+### 2. البند 2 — بوابة دائمة: `tools/ds-gates/ds-sim-raw.py`
+
+تعدّ في `ds/sim/src` (الاختبارات وأدوات المحاكير مستثناة **بالاسم**: `shell/RoleScreen.tsx` و`SimPanel.tsx` و`SimBar.tsx` و`TasksSheet.tsx` و`VersionBadge.tsx` و`tasks/tasks.ts` و`motion/lab/**`، ومنتقيات `.sim-panel` و`.sim-bar` و`.sim-motion-lab`): الأزرار الخام `<button>`، وقواعد CSS التي تصيب صنف مكتبة معرَّفاً في `ds/src` (تغيير المكوّن من خارجه)، وقيم اللون الخام، و`px` الخام. **الأرقام المثبّتة لكل ملف في `config.json` ← `sim_raw_pins`: 221 ملفاً؛ المجاميع: أزرار خام 66، تجاوزات من خارج المكوّن 93، قيم لون 23، px خام 437.** الرقم ينزل ولا يزيد: فوق المثبّت فشل، وتحته فشل حتى يُنزل المثبّت، وملف بلا سطر فشل، وسطر لملف محذوف فشل. مثبتة بشواهد خمسة (`--prove`: bad وclean وstale وunpinned وdeadpin) ومسجّلة في `run-ds-gates.py` و`check-all.py`.
+
+### 3. البند 3 — الأحمر الباقي في المكتبة
+
+| البند | ما عُمل | الدليل |
+|---|---|---|
+| **13.21** PeriodSwitcher | عنوان بطاقة الأسبوع («8 إلى 14/11») كان نصًا خامًا؛ صار عبر `IsolatedText` (`PeriodSwitcher.tsx:151`) | أداة 13 على المختبر محركين: صفر 13.21 في PeriodSwitcher |
+| **13.21** NotificationRow | الوقت والسياق والموعد والنتيجة نصوص خام؛ صارت عبر `IsolatedText` (`NotificationRow.tsx:63-80`) | كما أعلاه |
+| **13.21** الباقي | `span.mds-ask-draft-row-value` «23/12/2026» ×10 (محركان) — `AskDraftCard` ملف الخامس | مسجَّل له |
+| **13.9** الفواصل المرسومة | (1) `IsolatedText` يلصق « · » بجيرتيه بفراغين غير قابلين للكسر (U+00A0) — مساعد واحد يخدم كل مكوّن؛ صُحّحت ستة اختبارات حرفية وفق قاعدة U+00A0. (2) `FundCard` (caption نصي) و`ReviewCard` (label في مساريه الثلاثة) صارت عبر المساعد. (3) `OrderRow`: الفاصلة بعد جزء نصي يسبقها رابط كلمات U+2060، وبعد جزء Money (سطر ذرّي inline-flex — قيس على المحركين أن U+00A0 لا يمنع الكسر بعده) المال وفاصلتها وحدة واحدة `mds-order-row-caption-unit` والفراغ بعدها خارجها؛ مفتاح قاموس جديد `order.captionComma`. (4) عيّنتا `FundCard` في `ds/lab/src/domains/finance.tsx` (عقد ReactNode لا يستطيع المكوّن لمسها): المبلغ والفاصل في `span` بلا التفاف | أداة 13 على المختبر: 13.9 صفر في كل شاشات compose على المحركين (كان 13 فشلاً)؛ m24 خضراء |
+| **13.41** وشهاداته | الفحص يستنسخ الحالة المضادة بحذف صنف الحالة وحده؛ Toggle يحمل حالته في `input:checked` فقيس الحالة بنفسها (0 قناة) وأسقط الشهادتين النظيفتين. الآن يُلغي اختيار كل إدخال في النسخة، وشهادتا `clean` و`money-tiles-clean` صارتا بتشريح Toggle الحقيقي | `--prove`: 7 ok، 0 failed — PROVEN |
+| **13.38** ×4 | `.mds-filter-bar-quick` على 360 بمجموعة L06 — البند 261 | قرار المالك |
+
+**بنود DIAGNOSIS-PHONE.md (تحقق على main اليوم):** 203 مغلق سابقًا ومؤكد (ds-copy أخضر) · 204: جزء البطل وأيام MonthGrid أُصلحا في 30/12، وبقي قياس الشرائح على بناء ساكن (تُقاس في بطارية هذه الجولة) · 236: ds-dup أخضر (كتلة caption زالت) · 238: ds-raw-values أخضر (0px معفى موثق) · 239: `delivery/parts.tsx:1105-1112` يمرّر «امسح الكل» في `headerActions` بالفعل (الحل المؤقت زال) · 240: ds-copy أخضر (النصوص الثلاثة في القاموس) · 156 (تحديث 77): رحلة touch_audit للمالك في قسم التوصيل — رحلة هذه الجولة بلمس حقيقي قطعت الحجز والقبول والتسليم والفلوس (أدناه) · 159: `drafts.ts:102-104` و`Sheets.tsx:750` عبر `filsToMoneyString` · 160: الخياران `contentHeight` و`corner` في Tile ولا مستعمل لهما اليوم في شاشات المحاكاة (فinance صارت MoneyQuad) · 162: «نقداً ·» في بطاقة الإعلان — IsolatedText يلصق الفاصل الآن.
+
+### 4. البند 4 — جرد السائق والمراجع والتوصيل عند المالك
+
+الجرد قرائي كامل (كل موضع بملف وسطر)؛ وفيما يلي ما عُمل وما بقي مرتبًا بالحالة. القاعدة: لا يتغير الشكل المعتمد، وكل خيار جديد في المكوّن اختياري.
+
+| الشاشة | الجزء | الحالة | الموضع | ما عُمل / ما بقي |
+|---|---|---|---|---|
+| DriverApplyScreens | حالة التقديم (شارة + سبب) | C | `DriverApplyScreens.tsx:174-187` | بقي: `DriverApprovalStatus` يرسم الشارة والجملة والسبب، والشاشة تزيد `PageHeader` «لم يُقبل طلبك» — الاستبدال يغيّر الشكل فيحتاج قرار شكل (انظر المرشحين) |
+| DriverScreens | وصلة نصية في البطل («أوقف الاستقبال») | B | `DriverScreens.tsx:651` زر خام `sim-hero-link` داخل HeroSurface | بقي: HeroSurface بلا خيار وصلة نصية في `actions` (الأفعال أيقونات) — مطلوب خيار في المكتبة |
+| DriverScreens/Reviewer/DriverFile/Admin | رأس الكيان (علامة + اسم + تعليق + تقييم) | D | 6 مواضع: `DriverScreens.tsx:678-697`، `DriverFileScreen.tsx:210-234`، `AdminScreens.tsx:331-337` و`438-444` و`633-658` و`1318-1329` | مرشح لمكوّن |
+| parts.tsx و5 شاشات | سطر النتيجة (عدد + فرز/خلايا/مسح/مفضلة) | D | `delivery/parts.tsx:756-774` و`1049-1055`، `DriverScreens.tsx:483-518`، `ReviewerScreens.tsx:203-238`، `AdminTasks.tsx:134-161`، `AdminScreens.tsx:208-238` و`896-926` | مرشح لمكوّن؛ زرّاه الخامان `parts.tsx:764` و`:1051` مثبّتان في البوابة (66) |
+| DriverManageScreens | اختيار المركبة | C | `DriverManageScreens.tsx:301` زر خام `aria-pressed` | بقي: `Radio`/`ChoiceGrid` — يحتاج مطابقة شكل قبل وبعد |
+| 13 موضعًا | أجسام الأوراق `sim-sheet__body` وأكواد الأزرار `sim-sheet__actions` | B | `DriverSheets.tsx` و`OwnerDecisionSheets.tsx` و`AdminScreens.tsx` و`parts.tsx` | بقي: Sheet بلا كثافة قائمة ولا مقعد أزرار سفلية — خياران مطلوبان في المكتبة |
+| 10 مواضع | تأكيدات «نعم/لا» غير هدمية مبنية يدويًا | C | `DriverSheets.tsx:293-311` و`510-527` و`538-564`، `OwnerDecisionSheets.tsx:100-121` و`132-152` و`163-188` و`338-355` و`417-435` | بقي: `ConfirmSheet destructive={false}` موجود؛ التعليق القائل إنه هدمي فقط متقادم |
+| DeliveryScreen | لافتة الاختيار | B/C | `sim.css:2534-2537` على `.mds-inline-banner` | بقي: `InlineBanner` بلا `actions`/`trailing` تفي بالشكل |
+| ReviewerScreens | أيقونة الشخص في صف الدليل | B | `sim.css:2182-2185` على `ProfileIcon` | بقي: خانة بداية ObjectRow بلا حجم أيقونة |
+| DriverManageScreens/decisionToast | صنف خروج `mds-toast--closing` من الخارج | B | `DriverManageScreens.tsx:151-170`، `decisionToast.tsx:70` | بقي: Toast بلا خاصية خروج |
+| sim.css | عنوان الورقة الكاملة يلتف | B | `sim.css:2460-2462` | بقي: Sheet `size=full` بلا خيار التفاف العنوان |
+| DeliveryScreen/DriverScreens/… | الفراغ «لا يوجد» نصيًا | C | `DeliveryScreen.tsx:370-385` و`406-418`، `DriverScreens.tsx:139-146` و`321-324`، `DeliveryAdminScreen.tsx:145` و`171` | بقي: `EmptyState` موجود |
+
+**مرشحون لمكوّن (لا يُنشأ مكوّن — القرار للمالك وClaude Design):** (1) رأس الكيان (6 مواضع أعلاه)؛ (2) سطر النتيجة مع فرزه وخلاياه (7 مواضع)؛ (3) عنوان الكائن `sim-entity-title` (`DriverBookingScreen.tsx:108`، `BookingDetailScreen.tsx:183`، `AdminScreens.tsx:810` و`1039`)؛ (4) رأس خطوات أفقي `sim-steps` (`BookingFormScreen.tsx:75-89`، `DriverApplyScreens.tsx:415-427`)؛ (5) غلاف «تترك ما كتبته؟» المتكرر (10 مواضع)؛ (6) شريط رجوع فرعي (ContextBar + رجوع + شعار) (`AdminScreens.tsx:81-97` وغيرها)؛ (7) ورقة اختيار من قائمة (Sheet + صفوف + علامة الاختيار) (3 مواضع)؛ (8) صف أفعال الكائن `sim-admin-links` (3 مواضع)؛ (9) سطر نص ثانوي واحد بثلاثة أسماء (`sim-form-section__caption` ×50 و`sim-delivery-empty__line` ×31 و`sim-apply-line` ×16)؛ (10) ورقة السبب (راديو + نص + زر) (7 مواضع)؛ (11) زوج وقت من/إلى (`BookingFormScreen.tsx:442-457`).
+
+**مكوّنات لا تُستعمل (تسعة):** `DriverApprovalStatus` — الشاشة ترسمه بيدها (`DriverApplyScreens.tsx:174-187`) ← يُستعمل بعد قرار الشكل. `ChartCard` — `WeekBars` في `screens/parts.tsx:1304-1365` (الأول) ترسمه بيدها ← يستعمله. `ChartCompare` — `DashboardNext.tsx:886-956` (الثالث) ترسمه بيدها ← يستعمله. `ChartLine` — `DashboardNext.tsx:726-768` يرسم خط البطل بيده (سطح داكن لا يناسب ChartCard… ChartLine كما صُمّم) ← قرار المالك. `SlideToConfirm` — إتمام التسليم زر عادي (`Sheets.tsx:1406-1436`) ونص المهمة `tasks/tasks.ts:176-177` يذكره ← قرار المالك. `SlotPicker` — لا شاشة مواعيد متاحة؛ `TimePicker` شبكته الخاصة ← قرار المالك. `DebtSummary` — `MoneyQuad` يعرض الرقمين (`FinanceScreen.tsx:267` و`309-330`) ← قرار المالك. `LedgerRow` — `MovementRow` يغطيه ← قرار المالك. `LockedDetails` — لا حالة مقفلة في المحاكاة، وأخوته (`ListingCard.tsx:385-388` و`ContactBar.tsx:147-148` و`PriceTierTable.tsx:49-51`) يرسمون أقفالهم بيدهم ← قرار المالك.
+
+### 5. البند 5 — الرحلة بلمس حقيقي على 360×740
+
+`ds/sim/tools/probe_delivery_journey.py` (لمس بإحداثيات، `hasTouch/isMobile`، على بناء `ds/sim/dist`): حجز من المالك (O-14 ← O-05 ← O-07 ← O-10) ← تبديل الدور بلا مسح البيانات ← قبول السائق بورقة D-06 (يحدد سعره) ← موافقة المالك على السعر (ص3، ورقة قرار 34) ← «استلمت» ← «وصّلت» مع سؤال المبلغ ← «سلّمت المبلغ» من «مبالغ لديك» ← «تمام» ← «استلمت 25 د» بقرار فوري وToast «تراجع». **46/46 سليماً** (`reports/delivery-journey/journey-360x740-chromium.json`).
+
+**عيبان وُجدا وأُصلاا من أصلهما:**
+1. زر ورقة القبول كان يعرض نص الحقل خامًا «وافق بـ 3.5 د» (مخالف 79ز) — صار `moneyD` «وافق بـ 3.500 د» (`DriverSheets.tsx:156`) مع اختبار كاسر (`driver.test.tsx`).
+2. رقم اللوحة في بطاقة «مؤكد» يُرسم معكوسًا «55021-13» (الواصلة محايدة في خوارزمية الاتجاه) — `IsolatedText` يعزل الآن `أرقام-أرقام` كوحدة LTR واحدة (`lib/isolate.tsx`) مع اختبار.

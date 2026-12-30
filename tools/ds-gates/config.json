@@ -3059,6 +3059,12 @@
       "colorValues": 0,
       "rawPx": 0
     },
+    "ds/sim/src/screens/start/StartProjectName.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
     "ds/sim/src/screens/start/StartShell.tsx": {
       "rawButtons": 1,
       "outsideOverrides": 0,

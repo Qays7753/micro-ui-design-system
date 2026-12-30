@@ -34,7 +34,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--engine", default="chromium", choices=["chromium", "webkit"])
     ap.add_argument("--out", default=str(ROOT / "reports" / "delivery-journey" / "journey.json"))
-    ap.add_argument("--shots", default="/tmp/c4/journey")
+    ap.add_argument("--shots", default=os.path.join(tempfile.gettempdir(), "ds-journey-shots"))
     args = ap.parse_args()
     Path(args.shots).mkdir(parents=True, exist_ok=True)
 

@@ -15,6 +15,15 @@ export interface AmountVisibilityToggleProps extends Omit<ButtonHTMLAttributes<H
     disabled?: boolean;
     /** regular = 48 touch; large = driver mode 56 (BRIEF 23.18, 7). */
     density?: Density;
+    /**
+     * `tone="on-anchor"` (DIAGNOSIS 269) — the eye rides a DARK (anchor)
+     * card: its ink becomes the card's own secondary ink (on-anchor-secondary,
+     * 6.35:1) instead of text-secondary, which is unreadable there. Disabled
+     * keeps the one disabled colour of the system (DIAGNOSIS 204). HeroSurface's
+     * dark card passes this tone; a host's own dark hero passes it too instead
+     * of repainting the component from outside.
+     */
+    tone?: 'on-anchor';
     /** React 19 ref-as-prop on the button. */
     ref?: Ref<HTMLButtonElement>;
 }

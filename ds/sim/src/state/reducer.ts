@@ -386,22 +386,34 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       return { ...state, role: null, ui: initialUi() };
     case 'project/switch':
       return { ...state, project: action.project };
-    case 'project/wipe':
+    case 'project/wipe': {
       /* «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع
          المفتوح وحده — المشاريع الأخرى والحساب لا يتغيران. ياسمين
          بياناته في الحالة فتُمسح من مصدرها (طلباته وحركاته وديونه
-         وتوصيلاته وحجوزاته ومواعيد دفعه)، والريف حركاته عرض ثابت
-         (REEF) فيُعلَّم في wipedProjects ليُعرض فارغاً. */
+         ومواعيد دفعه)، والريف حركاته عرض ثابت (REEF) فيُعلَّم في
+         wipedProjects ليُعرض فارغاً. */
+      /* أمر المالك (جولة المكوّنات، 31/12): المسح لا يشمل السوق ولا
+         التوصيل — التوصيلات (deliveries) والحجوزات (bookings) لا تُعدّ
+         في «سيُمسح» وتبقى بعد المسح ظاهرة في «التوصيل»؛ والمشروع بعده
+         «فارغ» من البيانات وحدها (projectIsEmpty لا يعدّهما). */
       /* MICRO-R8 (القسم 4): المشروع الممسوح «فارغ» من بياناته (projectStage)
          — ورصيد بدايته غير مكتوب فبطاقة «كم معك الآن؟» مكان الرصيد. */
+      /* MICRO-R8 (البند 3): إشعارات البيانات الممسوحة تذهب معها —
+         إشعار عنصر من بيانات المشروع الممسوح يذهب مع المسح، فلا يبقى
+         رقم على الجرس ولا نقطة على القائمة عن بيانات لم تعد موجودة.
+         والبيانات الممسوحة بعد أمر المالك (جولة المكوّنات، 31/12):
+         الطلبات والحركات والديون ومواعيد الدفع — والتوصيلات والحجوزات
+         والسوق باقية فإشعاراتها باقية (ت1 وت3 وإشعار السوق)، وإشعارات
+         دور آخر والمشاريع الأخرى لا تتغير. */
+      const wipedObjects = new Set<string>(
+        state.orders.filter((o) => o.project === state.project).map((o) => o.id),
+      );
       if (state.project === 'reef') {
         return {
           ...state,
           orders: state.orders.filter((o) => o.project !== 'reef'),
-          // حجوزات الريف في الحالة كطلباته — تُمسح معها حتى يكون الممسوح
-          // فارغاً فعلاً (بلا توصيلة) في «التوصيل» وفي projectStage.
-          bookings: state.bookings.filter((b) => b.project !== 'reef'),
           wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
+          notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
           openingState: 'unasked',
           projectCreatedAt: SIM_TODAY,
         };
@@ -411,13 +423,13 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         movements: [],
         debts: [],
         orders: state.orders.filter((o) => o.project !== 'yasmine'),
-        deliveries: [],
-        bookings: state.bookings.filter((b) => b.project !== 'yasmine'),
         paymentSchedules: [],
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
+        notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
         openingState: 'unasked',
         projectCreatedAt: SIM_TODAY,
       };
+    }
     /* MICRO-R8 (القسم 4): دخول المرحلة من صفحة السيناريوهات — البيانات
        فارغة فعلاً وبيانات المشروع المزروع محفوظة (projectStage.ts). */
     case 'project/enter-stage':
@@ -768,7 +780,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
             : d,
         );
       }
-      return {
+      const next: SimState = {
         ...state,
         movements: [...state.movements, m],
         debts: debtsAfter,
@@ -782,6 +794,12 @@ function baseReducer(state: SimState, action: SimAction): SimState {
           },
         },
       };
+      /* جولة المكوّنات (رحلة الطلب بلمس حقيقي): حفظ على طلب من صفحة
+       * الطلب (تحصيل أو دفعة مقدمة) يرفع قطعة «تم الحفظ» ومعها «تراجع»
+       * ككل أنواع الحفظ (MICRO-R8 البند 1) — كان بلا قطعة فلا تراجع إلا
+       * من حركة السجل. الحفظ الحر (بيع ومصروف) كما هو: قطعته ترفع من
+       * SavedNotice عند هبوط رحلة «اسأل». */
+      return input.linkedOrderId ? withSavedNotice(state, next, 'تم الحفظ') : next;
     }
     case 'movement/undo': {
       /* ك11 (رحلة اسأل §6): «تراجع» يعكس عملية الرحلة الواحدة — الحركة

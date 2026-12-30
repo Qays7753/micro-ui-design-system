@@ -4076,6 +4076,14 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "خطر";
     };
+    readonly 'variant.dangerFilled': {
+        readonly kind: "badge";
+        readonly text: "خطر ممتلئ";
+    };
+    readonly 'variant.onDark': {
+        readonly kind: "badge";
+        readonly text: "فوق داكن";
+    };
     readonly 'state.withIcon': {
         readonly kind: "badge";
         readonly text: "بأيقونة";
@@ -11483,6 +11491,14 @@ export declare const ar: {
     'variant.danger': {
         readonly kind: "badge";
         readonly text: "خطر";
+    };
+    'variant.dangerFilled': {
+        readonly kind: "badge";
+        readonly text: "خطر ممتلئ";
+    };
+    'variant.onDark': {
+        readonly kind: "badge";
+        readonly text: "فوق داكن";
     };
     'state.withIcon': {
         readonly kind: "badge";

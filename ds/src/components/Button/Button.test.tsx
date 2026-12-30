@@ -442,4 +442,19 @@ describe('Button sm — the visible height IS the touch (ش1، القرار 47)'
     // ش8: sm's radius is radius.md — radius.inset is retired from the library
     expect(css).not.toContain('var(--mds-radius-inset)');
   });
+
+  it('DIAGNOSIS 269: tone="filled" marks a danger button as the filled confirm; other variants ignore it', () => {
+    const danger = render(<Button variant="danger" tone="filled">{ar['button.back'].text}</Button>);
+    expect(danger.container.querySelector('.mds-button--tone-filled')).not.toBeNull();
+    const primary = render(<Button tone="filled">{ar['button.back'].text}</Button>);
+    expect(primary.container.querySelector('.mds-button--tone-filled')).toBeNull();
+  });
+
+  it('DIAGNOSIS 269: mode="on-dark" marks a text button riding a dark surface; other variants ignore it', () => {
+    const text = render(<Button variant="text" mode="on-dark">{ar['button.back'].text}</Button>);
+    expect(text.container.querySelector('.mds-button--on-dark')).not.toBeNull();
+    const secondary = render(<Button variant="secondary" mode="on-dark">{ar['button.back'].text}</Button>);
+    expect(secondary.container.querySelector('.mds-button--on-dark')).toBeNull();
+  });
 });
+
