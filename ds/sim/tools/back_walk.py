@@ -365,7 +365,7 @@ def run_engine(pw, engine):
     tap(page, selector='a.sim-start-linkrow:has-text("ليس عندي حساب")', plain=True)
     page.wait_for_selector('[data-start-screen="noAccount"]', timeout=9000)
     settle(page)
-    tap(page, selector='button.sim-start-card:has-text("أنشئ حساباً جديداً")', plain=True)
+    tap(page, selector='button.mds-object-row:has-text("أنشئ حساباً جديداً")', plain=True)
     page.wait_for_selector('[data-start-screen="createAccount"]', timeout=9000)
     settle(page)
     sys_back(page)

@@ -39,13 +39,13 @@ import {
   HelpIcon,
   SettingsAppIcon,
   NotificationsIcon,
-  SelectedIcon,
   Sheet,
   SignOutIcon,
   SlideName,
   UserPlusIcon,
   UserSwitchIcon,
   StartArt,
+  StartCard,
   StepList,
   SidePanel,
   TextField,
@@ -71,7 +71,8 @@ import optionDriver from './art/option-driver.svg?raw';
 import optionProject from './art/option-project.svg?raw';
 import optionSupplier from './art/option-supplier.svg?raw';
 
-/* رسوم بطاقات الأدوار (J05) من ملفات النموذج. */
+/* رسوم بطاقات الأدوار (J05) من ملفات النموذج — صوراً (StartCard
+ * يقبل img: صندوق 60 يقيّدها كما inline svg). */
 const ROLE_ART: Record<string, string> = {
   owner: optionProject,
   supplier: optionSupplier,
@@ -292,7 +293,7 @@ export function StartFlow({
         <StartShell onExit={onExit} screen={screen} art={(
             /* 4/02 §6: في أول فتح تسبقه حركة 01 — الرسم متوقف حتى
                تنتهي (paused يجمّد كل جزء في مكانه). */
-            <StartArt scene="welcome" paused={logoFlight} label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+            <StartArt scene="welcome" mode="fill" paused={logoFlight} label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup ref={j01LogoRef} hidden={logoFlight} />
           <WelcomeTitle text={START_TEXTS.welcome.title} />
@@ -401,7 +402,7 @@ export function StartFlow({
       {/* ── J02: ننتظر Google… ──────────────────────── */}
       {screen === 'waiting' && (
         <StartShell onExit={onExit} screen="waiting" art={(
-            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+            <StartArt scene="welcome" mode="fill" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup />
           <WelcomeTitle text={START_TEXTS.welcome.title} />
@@ -428,6 +429,7 @@ export function StartFlow({
           art={(
             <StartArt
               scene="welcome"
+              mode="fill"
               space="banner"
               label="مساعد ذكي، وموعد طلبك، وحركاتك المالية"
             />
@@ -470,7 +472,7 @@ export function StartFlow({
           onExit={onExit}
           terms
           screen="return"
-          art={<StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />}
+          art={<StartArt scene="welcome" mode="shrink" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />}
         >
           <LogoLockup />
           <h1 className="sim-start-title-welcome">{START_TEXTS.return.title}</h1>
@@ -492,7 +494,7 @@ export function StartFlow({
           onExit={onExit}
           screen="browser"
           back={<BackButton onBack={() => setScreen('welcome')} />}
-          art={<StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />}
+          art={<StartArt scene="browser" mode="shrink" label="الانتقال من تطبيق آخر إلى المتصفح" />}
           fixed={
             <FixedBottom
             primary={{
@@ -560,41 +562,20 @@ export function StartFlow({
             {START_TEXTS.roles.choices.map((c) => {
               const on = picked.includes(c.id);
               return (
-                <button
+                <StartCard
                   key={c.id}
-                  type="button"
-                  className="sim-start-card sim-start-role"
-                  data-selected={on}
-                  aria-pressed={on}
-                  onClick={() => {
+                  variant="choice"
+                  selected={on}
+                  label={c.label}
+                  line={c.line}
+                  art={<img src={ROLE_ART[c.id]} alt="" />}
+                  onPress={() => {
                     /* «أتصفّح وأسأل» وحده يلغي ما قبله (منطق J05
                      * القائم — لا تغيير). */
                     if (c.id === 'visitor') setPicked(on ? [] : [c.id]);
                     else setPicked(on ? picked.filter((p) => p !== c.id) : [...picked, c.id]);
                   }}
-                >
-                  {/* رسم كل بطاقة من ملفات النموذج (60×60) —
-                   * لا حروف مكان الرسوم. */}
-                  {/* رسم svg inline كما في النموذج — svg
-                   * قابل للقياس لا صورة. */}
-                  <span
-                    className="sim-start-role-art"
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: ROLE_ART[c.id] }}
-                  />
-                  <span className="sim-start-card-text">
-                    <span className="sim-start-card-title">{c.label}</span>
-                    <span className="sim-start-card-line">{c.line}</span>
-                  </span>
-                  {/* مربع الاختيار: داكن بعلامة SelectedIcon حين
-                   * تُختار، وفارغ بحد وحدها حين لا (النموذج). */}
-                  <span
-                    className={on ? 'sim-start-check sim-start-check--on' : 'sim-start-check'}
-                    aria-hidden="true"
-                  >
-                    {on ? <SelectedIcon /> : null}
-                  </span>
-                </button>
+                />
               );
             })}
           </div>
@@ -610,6 +591,7 @@ export function StartFlow({
           art={
             <StartArt
               scene="project"
+              mode="shrink"
               label={`صندوق فيه منتجات متنوعة، وعليه اسم مشروعك: ${projectName}`}
               projectName={projectName}
             />
@@ -662,7 +644,7 @@ export function StartFlow({
           scroll
           /* MICRO-R7 4/03 §3: ورجوعها إلى الشاشة الأولى. */
           back={<BackButton onBack={() => setScreen('welcome')} />}
-          art={<StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" />}
+          art={<StartArt scene="account" mode="shrink" label="هاتف عليه حساب، وبجانبه مفتاح" />}
           fixed={
             <FixedBottom
             primary={{
@@ -707,7 +689,7 @@ export function StartFlow({
           screen="driverStart"
           scroll
           back={<BackButton onBack={() => setScreen('roles')} />}
-          art={<StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" />}
+          art={<StartArt scene="driver" mode="shrink" label="سيارة توصيل وبطاقة سائق" />}
           fixed={
             <FixedBottom
             primary={{ label: START_TEXTS.driverStart.apply, onPress: () => setScreen('driverWait') }}
@@ -751,7 +733,7 @@ export function StartFlow({
         <StartShell
           onExit={onExit}
           screen="driverWait"
-          art={<StartArt scene="review" label="لوح مراجعة وساعة" />}
+          art={<StartArt scene="review" mode="shrink" label="لوح مراجعة وساعة" />}
           fixed={
             <FixedBottom
               primary={{
@@ -892,6 +874,7 @@ export function StartFlow({
           art={(
             <StartArt
               scene="welcome"
+              mode="shrink"
               space="banner"
               label="مساعد ذكي، وموعد طلب، وصندوق فيه منتجات مشاريع متنوعة، وطرد في طريقه إلى الزبون، ومواد خام على رفوف، وتطريز، ونقود"
             />
@@ -918,7 +901,7 @@ export function StartFlow({
           onExit={onExit}
           screen="supplierStart"
           art={(
-            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+            <StartArt scene="welcome" mode="shrink" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}
           fixed={
             <FixedBottom
