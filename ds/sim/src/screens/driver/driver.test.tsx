@@ -82,6 +82,21 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     expect(screen.getAllByText('اتصل').length).toBeGreaterThanOrEqual(1);
   });
 
+  test('D-06 ورقة القبول: زر «وافق بـ» يعرض السعر بصيغة المال الواحدة (79ز) لا نص الحقل الخام — جولة المكوّنات البند 5', async () => {
+    await enterDriver();
+    await press(screen.getAllByText('20931', { exact: false })[0]!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
+    await press(screen.getAllByText('وافق')[0]!);
+    const field = document.querySelector('.mds-sheet input[inputmode="decimal"]') as HTMLInputElement | null;
+    expect(field).toBeTruthy();
+    // المستخدم يكتب «3.5» كما يكتبها في الحقل.
+    fireEvent.change(field!, { target: { value: '3.5' } });
+    const btn = screen.getAllByRole('button').find((b) => (b.textContent ?? '').includes('وافق بـ'));
+    expect(btn).toBeTruthy();
+    expect(btn!.textContent).toContain('وافق بـ 3.500 د');
+    expect(btn!.textContent).not.toContain('3.5 د');
+  });
+
   test('D-08 عملي: بطل عمل اليوم، والحجز المؤكد بزره في الصف (س3 «استلمت»)', async () => {
     await enterDriver();
     await openTab('عملي');

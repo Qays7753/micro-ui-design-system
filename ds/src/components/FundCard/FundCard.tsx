@@ -19,6 +19,7 @@
  */
 import { t } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { FundBankIcon, FundCashIcon, FundWalletIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
@@ -126,7 +127,8 @@ export function FundCard({
                 line — after the last-movement text, one badge, never
                 truncated. */}
             <span className="mds-fund-card-last mds-type-caption">
-              {caption}
+              {/* R3/13.21 وC2.4/13.9 (جولة المكوّنات البند 3): النص الخام يعزل أرقامه ويلصق فواصل «·» بجيرتيها. */}
+              {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}
               {belowZero ? <StatusBadge tone="problem" label={t('money.badgeBelowZero')} /> : null}
             </span>
           </>

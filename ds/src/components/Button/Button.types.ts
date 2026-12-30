@@ -24,7 +24,7 @@ export interface ButtonProps
    *  surface (Surface focus, role.surface-focus) takes the same surface
    *  background + surface-edge border treatment (ج2: «الزر الثانوي يصير
    *  خلفية surface + حد surface-edge، كما في ت3»). */
-  mode?: 'surface' | 'canvas' | 'focus';
+  mode?: 'surface' | 'canvas' | 'focus' | 'on-dark';
   variant?: ButtonVariant;
   /**
    * القرار 37 (P6.1): `tone="anchor"` — a SECONDARY riding a hero screen.
@@ -35,8 +35,23 @@ export interface ButtonProps
    * `MAIN-SCREENS` 3.1). Starts as a draft option (DESIGN-STANDARD 4.0
    * الجزء 12); on `primary`/`text`/`danger` it does nothing (a filled
    * primary next to a hero is the case the rule exists to replace).
+   *
+   * `tone="filled"` (DIAGNOSIS 269) — a DANGER button takes the filled
+   * confirm look outside ConfirmSheet (problem-fg fill, on-anchor label;
+   * pressed and disabled fall to the problem bg/fg pair exactly as the
+   * sheet's confirm does). A host's destructive primary inside a plain
+   * Sheet asks for it by name instead of repainting the class from
+   * outside. On the other variants it does nothing (the filled primary
+   * is already the default look; text stays text).
    */
-  tone?: 'anchor';
+  tone?: 'anchor' | 'filled';
+  /**
+   * `mode="on-dark"` (DIAGNOSIS 269) — the button rides a DARK surface (a
+   * saved notice, a dark strip): a TEXT button's ink becomes
+   * on-dark-action (23.12 — the toast action's own ink) because
+   * brand-text has no contrast there. Press, hover and disabled keep
+   * their text-button treatment; nothing changes for the other variants.
+   */
   /** md (default, 52) · sm (44 inside the 48 touch zone) (23.3). */
   size?: ButtonSize;
   /** أ2 (spec 2.3.3): the driver density — md+large rides size.touch-driver

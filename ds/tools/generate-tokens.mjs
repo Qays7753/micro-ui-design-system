@@ -238,6 +238,21 @@ function generateTokensCss(json) {
       return;
     }
     lines.push(`  ${cssVarName(path)}: ${css};`);
+    // «تغيير من مكان واحد» (جولة المكوّنات، البند 1): a font stack token
+    // also emits its parts — one variable per family and the generic — so
+    // fonts.css can insert each metric-matched fallback WITHOUT restating
+    // the families. Before this, fonts.css hardcoded 'Rubik' / 'IBM Plex
+    // Sans Arabic' and a change to font.* in tokens.json never reached
+    // the page (measured: flipping font.text left 655 lab elements on the
+    // old face).
+    if (path[0] === 'font' && path.length === 2 && typeof value === 'string' && value.includes(',')) {
+      const parts = value.split(',').map((s) => s.trim());
+      const generic = parts.pop();
+      parts.forEach((family, i) => {
+        lines.push(`  ${cssVarName(path)}-family-${i + 1}: ${family};`);
+      });
+      lines.push(`  ${cssVarName(path)}-generic: ${generic};`);
+    }
   }
 
   return lines.join('\n');

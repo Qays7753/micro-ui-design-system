@@ -1,0 +1,171 @@
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.css b/ds/src/components/BeforeAfter/BeforeAfter.css
+index 898be6b63..387a07621 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.css
++++ b/ds/src/components/BeforeAfter/BeforeAfter.css
+@@ -78,3 +78,31 @@
+   flex-direction: column;
+   gap: var(--mds-space-8);
+ }
++
++/* MICRO-ADMIN: قائمة فيها كلام: مسافة بين الصفوف، وتبدأ من أول السطر. */
++.mds-before-after-rows--text {
++  display: flex;
++  flex-direction: column;
++  gap: var(--mds-space-16);
++  margin: 0;
++}
++
++/* MICRO-ADMIN: صف من كلام: الاسم، ثم «كان»، ثم «صار»، تحت بعضها. */
++.mds-before-after-row--text {
++  flex-direction: column;
++  align-items: stretch;
++  gap: var(--mds-space-4);
++}
++
++.mds-before-after-side {
++  display: grid;
++  grid-template-columns: var(--mds-size-touch-min) minmax(0, 1fr);
++  align-items: baseline;
++  margin: 0;
++  overflow-wrap: anywhere;
++}
++
++.mds-before-after-side--was,
++.mds-before-after-word {
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.states.ts b/ds/src/components/BeforeAfter/BeforeAfter.states.ts
+index e386f25a9..c208f1857 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.states.ts
++++ b/ds/src/components/BeforeAfter/BeforeAfter.states.ts
+@@ -9,7 +9,6 @@ export const BeforeAfterStates = [
+   'idle',
+   'belowZero',
+   'hiddenBalances',
+-  'loading',
+-] as const;
++  'loading', 'text'] as const;
+ 
+ export type BeforeAfterStateId = (typeof BeforeAfterStates)[number];
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.test.tsx b/ds/src/components/BeforeAfter/BeforeAfter.test.tsx
+index 34cf87a80..47b144805 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.test.tsx
++++ b/ds/src/components/BeforeAfter/BeforeAfter.test.tsx
+@@ -102,3 +102,12 @@ describe('BeforeAfter (MICRO-R3-2 4-edit-movement — القرار 89)', () => {
+     expect(container.getAttribute('aria-busy') ?? container.querySelector('dl')?.getAttribute('aria-busy')).toBe('true');
+   });
+ });
++
++describe('MICRO-ADMIN: words', () => {
++  it('names both sides, and money rows beside it stay money', () => {
++    const { container } = render(<BeforeAfter heading="ما تغيّر" items={[{ label: 'السعر', now: '1', after: '2' }, { label: 'العنوان', now: { text: 'كراتين' }, after: { text: 'كراتين شحن' } }]} />);
++    expect(container.querySelector('.mds-before-after-row--text')!.textContent).toBe('العنوانكانكراتينصاركراتين شحن');
++    expect(container.querySelectorAll('.mds-money').length).toBeGreaterThanOrEqual(2);
++    expect(container.querySelector('[data-below]')).toBeNull();
++  });
++});
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.tsx b/ds/src/components/BeforeAfter/BeforeAfter.tsx
+index e933c46f8..8a78b3703 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.tsx
++++ b/ds/src/components/BeforeAfter/BeforeAfter.tsx
+@@ -37,9 +37,13 @@ import { Money } from '../Money/index';
+ import { Skeleton } from '../Skeleton/index';
+ import { StatusBadge } from '../StatusBadge/index';
+ import { AmountVisibilityProvider, useAmountVisibility } from '../../lib/amount-visibility';
+-import type { BeforeAfterProps, BeforeAfterRow } from './BeforeAfter.types';
++import type { MoneyInput } from '../../lib/format-money';
++import type { BeforeAfterProps, BeforeAfterRow, BeforeAfterText } from './BeforeAfter.types';
+ import './BeforeAfter.css';
+ 
++const isText = (side: BeforeAfterRow['now']): side is BeforeAfterText =>
++  typeof side === 'object' && side !== null;
++
+ export function BeforeAfter({
+   heading,
+   items,
+@@ -59,7 +63,7 @@ export function BeforeAfter({
+   // on (the same bullets everywhere a balance shows).
+   const balancesAreHidden = balancesHidden || contextHidden;
+   const idle = items.length === 0;
+-  const anyBelow = state === 'idle' && !balancesAreHidden && items.some((r) => (Number(r.after) || 0) < 0);
++  const anyBelow = state === 'idle' && !balancesAreHidden && items.some((r) => !isText(r.after) && (Number(r.after) || 0) < 0);
+ 
+   return (
+     <dl
+@@ -83,7 +87,7 @@ export function BeforeAfter({
+         /* §3: «لم تغيّر شيئاً بعد.» — the idle line under the heading. */
+         <dd className="mds-before-after-idle mds-type-body">{t('beforeAfter.idle' as ArKey)}</dd>
+       ) : (
+-        <dd className="mds-before-after-rows">
++        <dd className={items.some((r) => isText(r.now) || isText(r.after)) ? 'mds-before-after-rows mds-before-after-rows--text' : 'mds-before-after-rows'}>
+           {/* §3: الأرصدة وحدها تخفى — عمودا الآن وبعد يرقدان على نقاط
+               Money المخفية بمزوّد الإخفاء نفسه (قواعد 23.22 واحدة)،
+               ويعملان أيضاً حين يكون إخفاء التطبيق العام مشتعلاً من
+@@ -110,6 +114,28 @@ export function BeforeAfter({
+ 
+ /** One effect row: name at the start, now → arrow → after at the end. */
+ function EffectRow({ row, hidden }: { row: BeforeAfterRow; hidden: boolean }) {
++  // MICRO-ADMIN: words sit one above the other, each named — a long
++  // sentence never squeezes beside its own replacement.
++  if (isText(row.now) || isText(row.after)) {
++    const words = (side: BeforeAfterRow['now']) => (isText(side) ? side.text : String(side ?? ''));
++    return (
++      <div className="mds-before-after-row mds-before-after-row--text">
++        <dt className="mds-before-after-name mds-type-label">{row.label}</dt>
++        <dd className="mds-before-after-side mds-before-after-side--was">
++          <span className="mds-before-after-word mds-type-caption">{t('beforeAfter.was' as ArKey)}</span>
++          <span className="mds-type-body">{words(row.now)}</span>
++        </dd>
++        <dd className="mds-before-after-side">
++          <span className="mds-before-after-word mds-type-caption">{t('beforeAfter.now' as ArKey)}</span>
++          <span className="mds-type-body-strong">{words(row.after)}</span>
++        </dd>
++      </div>
++    );
++  }
++  return <MoneyRow label={row.label} now={row.now} after={row.after} hidden={hidden} />;
++}
++
++function MoneyRow({ hidden, ...row }: { label: string; now: MoneyInput; after: MoneyInput; hidden: boolean }) {
+   const afterNum = Number(row.after);
+   const below = !hidden && Number.isFinite(afterNum) && afterNum < 0;
+   return (
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.types.ts b/ds/src/components/BeforeAfter/BeforeAfter.types.ts
+index 9629ea625..8718a7d6f 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.types.ts
++++ b/ds/src/components/BeforeAfter/BeforeAfter.types.ts
+@@ -11,6 +11,11 @@
+ import type { HTMLAttributes, ReactNode, Ref } from 'react';
+ import type { MoneyInput } from '../../lib/format-money';
+ 
++/** MICRO-ADMIN: a side that is words, not money (a listing's title). */
++export interface BeforeAfterText {
++  text: string;
++}
++
+ /** One effect row: the app's term, the number NOW, and the number the
+  *  save makes it. Only rows that CHANGE ride the table (§3: «يظهر فقط
+  *  ما سيتغير» — the app filters; a note-only edit sends no rows). */
+@@ -19,11 +24,11 @@ export interface BeforeAfterRow {
+    *  «ربح الشهر»). */
+   label: string;
+   /** The number as it is NOW (§3: 15 — caption, text-secondary). */
+-  now: MoneyInput;
++  now: MoneyInput | BeforeAfterText;
+   /** The number the save makes it (§3: 18, weight 600). The component
+    *  colors it: below zero renders red with the «تحت الصفر» badge and the
+    *  hint line (V04); a known zero stays ordinary. */
+-  after: MoneyInput;
++  after: MoneyInput | BeforeAfterText;
+ }
+ 
+ export interface BeforeAfterProps extends Omit<HTMLAttributes<HTMLDListElement>, 'children'> {
+diff --git a/ds/src/components/BeforeAfter/index.ts b/ds/src/components/BeforeAfter/index.ts
+index 0835aee88..14e30fbc1 100644
+--- a/ds/src/components/BeforeAfter/index.ts
++++ b/ds/src/components/BeforeAfter/index.ts
+@@ -1,3 +1,3 @@
+ export { BeforeAfter } from './BeforeAfter';
+-export type { BeforeAfterProps, BeforeAfterRow } from './BeforeAfter.types';
++export type { BeforeAfterProps, BeforeAfterRow, BeforeAfterText } from './BeforeAfter.types';
+ export { BeforeAfterStates, type BeforeAfterStateId } from './BeforeAfter.states';

@@ -370,20 +370,11 @@
  * محايد السطح (الرصفة الفاتحة كرصفة المشاريع تحتفظ بلونها)،
  * والبطاقة الداكنة وحدها تعكسه عبر صنفها.
  * ========================================================== */
-.mds-amount-visibility-toggle.mds-hero-toggle {
-  color: var(--mds-color-on-anchor-secondary);
-}
-
-/* DIAGNOSIS-PHONE 204 (30/12/2026): the hero rule above has the same
-   specificity as the component's own `:disabled` and comes later in the
-   bundle, so it pinned the eye's colour and the disabled state never
-   showed (13 specimens on both engines). Disabled here is the ONE disabled
-   colour of the system, exactly what the component paints off the hero —
-   the dark card changes the resting ink only, never the disabled one. */
-.mds-amount-visibility-toggle.mds-hero-toggle:disabled {
-  color: var(--mds-color-disabled-fg);
-  background-color: transparent;
-}
+/* DIAGNOSIS 269: the two colour rules that lived here (the resting
+   on-anchor-secondary ink and the restated disabled colour of 204) moved
+   INTO AmountVisibilityToggle as `tone="on-anchor"`, which the card above
+   passes; a host's own dark hero can pass the same tone instead of
+   repainting the eye from outside. */
 
 /* ============================================================
  * لوحة المؤشرات §2.1/§2.4 (البند 1 من 1.2، معتمد) —

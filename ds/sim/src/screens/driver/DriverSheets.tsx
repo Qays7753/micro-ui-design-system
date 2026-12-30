@@ -153,7 +153,8 @@ export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string;
           onDismiss();
         }}
       >
-        وافق بـ {price || '—'} د
+        {/* 79ز (قرار المالك): كل مبلغ بثلاث خانات — كان الزر يعرض نص الحقل خاماً («3.5 د»)؛ جولة المكوّنات البند 5. */}
+        وافق بـ {priceOk ? moneyD(priceNum) : '—'} د
       </Button>
       {exitAsk ? (
         <ConfirmSheet
