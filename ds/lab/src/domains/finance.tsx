@@ -161,6 +161,7 @@ function TransferRowGarden() {
   );
 }
 
+/* C2.4 (الفحص 13.9): الفاصل «·» في عقدة يركّبها المضيف يُكتب بفراغين غير قابلين للكسر (U+00A0 قبل «·» وبعده) — المكوّن يلصق الفاصل تلقائياً في النص الخام (IsolatedText) لا داخل عقدة ReactNode. */
 function FundCardGarden() {
   const [opened, setOpened] = useState('');
   const [fundPresses, setFundPresses] = useState(0);
@@ -168,14 +169,14 @@ function FundCardGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.fundTypes')}</span>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
-          <FundCard label={BANK} variant="bank" value="12,450.125" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(BANK); }} />
+          <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
+          <FundCard label={BANK} variant="bank" value="12,450.125" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(BANK); }} />
           <FundCard label={WALLET} variant="wallet" value={0} caption={<>{ar['fund.lastMovement'].text} <Money value={23} flow="out" /></>} onPress={() => { setFundPresses((n) => n + 1); setOpened(WALLET); }} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.draft'].text}</span>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
+          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
@@ -307,8 +308,8 @@ function FinanceCompose() {
       <Section label={t('title.funds')} caption={3}>
         <div role="status" aria-live="polite"><span className="lab-label">{fundOpened ? fundOpened : '—'}</span></div>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => setFundOpened(CASH)} />
-          <FundCard label={BANK} variant="bank" value="327.250" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => setFundOpened(BANK)} />
+          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => setFundOpened(CASH)} />
+          <FundCard label={BANK} variant="bank" value="327.250" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => setFundOpened(BANK)} />
           <FundCard label={WALLET} variant="wallet" value={-3} caption={<>{ar['fund.lastMovement'].text} <Money value={3} flow="out" /></>} onPress={() => setFundOpened(WALLET)} />
         </div>
       </Section>
