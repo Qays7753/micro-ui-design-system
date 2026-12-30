@@ -10,8 +10,8 @@
  */
 import { useEffect, useState } from 'react';
 import {
-  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
-  AskPanel, AskReplies, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskConsent, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
+  AskPanel, AskReplies, AskTrial, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
   NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -92,18 +92,47 @@ function AskAnswerGarden() {
           <p>لم يكتمل.</p>
         </AskAnswer>
       </div>
+      {/* MICRO-R8: `detail` — ما يكمل الجملة (الرقم، والقائمة، والرسم)
+          بعرض المحادثة كله تحت سطر الشعار، لا في العمود الذي بجانبه. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8: ما يكمل الجملة بعرض المحادثة كله</span>
+        <AskAnswer
+          detail={
+            <>
+              <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
+            </>
+          }
+        >
+          <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+        </AskAnswer>
+      </div>
+      {/* MICRO-R8: `kind="advice"` — جواب المساعد الذكي: إطار وعنوان
+          «نصيحة عامة» وسطر مصدره، بلا شعار مايكرو. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8: نصيحة عامة (جواب المساعد الذكي)</span>
+        <AskAnswer kind="advice">
+          <p>لتحسين إضاءة صور منتجاتك، ضعها قرب نافذة في النهار واستخدم خلفية بلون واحد.</p>
+        </AskAnswer>
+      </div>
     </div>
   );
 }
 
 function AskComputedResultGarden() {
   // The source sheet's open/close rides the link's own press.
+  const [opened1175, setOpened1175] = useState(false);
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
       <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
       {/* القرار 85 §2.6/§8: رقم النتيجة يأخذ لون معناه — الخسارة حمراء
           وبلا قيمة عادي. */}
       <AskComputedResult label="خسارتك هذا الشهر" value="140.000" trailing="د" direction="loss" items={SOURCE} />
+      {/* MICRO-R8: كلمة مكان الرقم («قادم») وفعل مكان «كيف حُسبت؟» —
+          القيم من المضيف والفعل يظهر نتيجته على الصفحة. */}
+      <AskComputedResult
+        label="الطلب 1175"
+        word="قادم"
+        action={{ label: 'افتح الطلب', onPress: () => setOpened1175((v) => !v) }}
+      />
+      {opened1175 ? <span className="lab-label">الطلب 1175 — تفاصيله عند المضيف</span> : null}
     </div>
   );
 }
