@@ -82,7 +82,7 @@ const ROLE_ART: Record<string, string> = {
 /* ── عناصر مشتركة (قيم النموذج) ──────────────────────── */
 
 /** صورة العرض: الانتقال من الشاشة معطل — كل ضغطة تبقى في مكانها. */
-const stayHere = (_next: StartScreenId): void => undefined;
+const stayHere = (): void => undefined;
 /** صورة العرض: الكتابة في الحقل لا تغيّر شيئاً (حقل بلا onChange). */
 const stayText = (): void => undefined;
 

@@ -21,7 +21,7 @@
  *   يُمنع التمرير أبداً؛ وpointercancel (المتصفح أخذ التمرير) يلغيه.
  * خلف START_FLOW_READY (false على main) — لا مدخل إليها إلا بالمفتاح.
  */
-import { useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { ArrowBackIcon, ArrowPrevIcon, Button, IconButton, getToken } from '@micro/ds';
 import { StartFlow } from './StartFlow';
 import type { StartScreenId } from './startTexts';
@@ -82,31 +82,57 @@ export function StartShow({
   const at = Math.max(0, Math.min(SHOW_SELECTION, index));
   const go = (next: number) => onIndex(Math.max(0, Math.min(SHOW_SELECTION, next)));
 
-  /* السحب: يبدأ بأي لمسة على منطقة الشاشة، ويُحسب عند رفعها. */
+  /* السحب: يبدأ بأي لمسة على منطقة الشاشة، ويُحسب عند رفعها.
+     المستمعون أصليون في مرحلة الالتقاط على المنطقة نفسها، لا خصائص
+     React في مرحلة الفقاعة. قياس المتصفح (reports/r8-startshow): لمسة
+     على طبقة حركة الشعار (MicroLogoFirst) تنهي الحركة في مستمع
+     pointerdown أصلي عليها فيُزال هدف اللمسة من الشجرة قبل أن تصل فقاعة
+     React إلى المنطقة — فضاع onPointerDown فما سُجّل بدء السحب، وما
+     سحبت الشريحة الأولى أثناء الحركة أبداً. ومكوّنات المكتبة توقف
+     انتشار pointer (ListingCard وOrderRow). الالتقاط على المنطقة يسبق
+     الهدف فلا يضيع؛ ولا يُمنع سلوك افتراضي ولا يُوقف انتشار. */
+  const areaRef = useRef<HTMLDivElement | null>(null);
   const swipe = useRef<SwipeStart | null>(null);
-  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    swipe.current = { x: e.clientX, y: e.clientY, t: performance.now() };
-  };
-  const onPointerCancel = () => {
-    swipe.current = null;
-  };
-  const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const start = swipe.current;
-    swipe.current = null;
-    if (!start) return;
-    const dx = e.clientX - start.x;
-    const dy = e.clientY - start.y;
-    if (Math.abs(dx) < SLOP) return;
-    /* الأفقي أقوى من الرأسي، وإلا فهو تمرير عمودي. */
-    if (Math.abs(dx) <= AXIS_RATIO * Math.abs(dy)) return;
-    const width = e.currentTarget.clientWidth || 1;
-    const velocity = Math.abs(dx) / Math.max(1, performance.now() - start.t);
-    if (Math.abs(dx) < COMMIT_RATIO * width && velocity < COMMIT_VELOCITY) return;
-    /* RTL: السحب يميناً (الأصبع إلى اليمين) يكشف الشريحة التالية على
-       اليسار، والسحب يساراً يرجع إلى السابقة — اتجاه رجوع الحافة نفسه. */
-    if (dx > 0) go(at + 1);
-    else go(at - 1);
-  };
+  const latest = useRef({ at, go });
+  useEffect(() => {
+    latest.current = { at, go };
+  });
+  useEffect(() => {
+    const el = areaRef.current;
+    if (!el) return;
+    const down = (e: PointerEvent) => {
+      swipe.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+    };
+    const cancel = () => {
+      swipe.current = null;
+    };
+    const up = (e: PointerEvent) => {
+      const start = swipe.current;
+      swipe.current = null;
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (Math.abs(dx) < SLOP) return;
+      /* الأفقي أقوى من الرأسي، وإلا فهو تمرير عمودي. */
+      if (Math.abs(dx) <= AXIS_RATIO * Math.abs(dy)) return;
+      const width = el.clientWidth || 1;
+      const velocity = Math.abs(dx) / Math.max(1, performance.now() - start.t);
+      if (Math.abs(dx) < COMMIT_RATIO * width && velocity < COMMIT_VELOCITY) return;
+      const { at: here, go: move } = latest.current;
+      /* RTL: السحب يميناً (الأصبع إلى اليمين) يكشف الشريحة التالية على
+         اليسار، والسحب يساراً يرجع إلى السابقة — اتجاه رجوع الحافة نفسه. */
+      if (dx > 0) move(here + 1);
+      else move(here - 1);
+    };
+    el.addEventListener('pointerdown', down, { capture: true });
+    el.addEventListener('pointerup', up, { capture: true });
+    el.addEventListener('pointercancel', cancel, { capture: true });
+    return () => {
+      el.removeEventListener('pointerdown', down, { capture: true });
+      el.removeEventListener('pointerup', up, { capture: true });
+      el.removeEventListener('pointercancel', cancel, { capture: true });
+    };
+  }, []);
 
   const slide = at < SHOW_SELECTION ? SHOW_SLIDES[at] : null;
 
@@ -141,12 +167,7 @@ export function StartShow({
           </Button>
         ) : null}
       </nav>
-      <div
-        className="sim-startshow-screen"
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerCancel}
-      >
+      <div ref={areaRef} className="sim-startshow-screen">
         {slide ? (
           /* مفتاح الشريحة يركّب StartFlow من جديد لكل شريحة: حركة الشعار
              تعمل في المقدمة وتُعاد عند الرجوع إليها، ولا حالة تنتقل. */

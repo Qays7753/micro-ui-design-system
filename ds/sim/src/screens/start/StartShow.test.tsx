@@ -12,6 +12,8 @@
  * مخزن التطبيق (نمط SearchNextBarWiring.test.tsx).
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type * as Store from '../../state/store';
 import type * as FeatureFlags from '../../state/featureFlags';
@@ -91,7 +93,7 @@ describe('StartShow — عرض المشاهدة', () => {
     expect(counter()).toBe(`1 / ${SHOW_COUNT}`);
     expect(screen.getByText(START_TEXTS.welcome.title)).toBeTruthy();
     /* حركة الشعار في الشاشة الأولى: طبقة الفتح مركّبة. */
-    expect(document.querySelector('.mds-micro-logo-opening')).not.toBeNull();
+    expect(document.querySelector('.mds-logo-first')).not.toBeNull();
     /* صفحة اختيار السيناريو آخر الشرائح لا أولها. */
     expect(screen.queryByText('عمر الزعبي')).toBeNull();
     /* الشريط منفصل عن الشاشة ويحمل علامة أداة المحاكاة. */
@@ -124,9 +126,9 @@ describe('StartShow — عرض المشاهدة', () => {
   test('حركة الشعار تُعاد عند الرجوع إلى المقدمة (تركيب جديد للشريحة)', async () => {
     render(<App />);
     await next();
-    expect(document.querySelector('.mds-micro-logo-opening')).toBeNull();
+    expect(document.querySelector('.mds-logo-first')).toBeNull();
     await prev();
-    expect(document.querySelector('.mds-micro-logo-opening')).not.toBeNull();
+    expect(document.querySelector('.mds-logo-first')).not.toBeNull();
   });
 
   test('لا انتقال تلقائي: شريحة الانتظار تبقى (J02 لا تمضي وحدها)', async () => {
@@ -243,5 +245,61 @@ describe('StartShow — عرض المشاهدة', () => {
     await swipe(60, 500, 260, 498);
     expect(counter()).toBe('18 / 18');
     expect(within(deck()).getByText('مراجعة المنصة')).toBeTruthy();
+  });
+
+  test('السحب يُدرَك في مرحلة الالتقاط: لمسة تبدأ على طبقة حركة الشعار أو على عنصر يوقف الانتشار', async () => {
+    /* قياس المتصفح: لمسة على طبقة الحركة (MicroLogoFirst) تنهيها في
+       مستمع أصلي فيُزال هدفها قبل فقاعة React، فما سُجّل بدء السحب
+       بخصائص React، وما تحركت الشريحة الأولى أثناء الحركة. */
+    render(<App />);
+    const layer = document.querySelector('.mds-logo-first-page')!;
+    fireEvent.pointerDown(layer, { pointerId: 3, clientX: 80, clientY: 518 });
+    fireEvent.pointerUp(screenArea(), { pointerId: 3, clientX: 300, clientY: 520 });
+    await sleep(60);
+    expect(counter()).toBe('2 / 18');
+    /* ومكوّن يوقف انتشار pointer (نمط ListingCard/OrderRow): السحب يعمل. */
+    const title = screen.getByText(START_TEXTS.noAccount.title);
+    const stop = (e: Event) => e.stopPropagation();
+    title.addEventListener('pointerdown', stop);
+    fireEvent.pointerDown(title, { pointerId: 4, clientX: 300, clientY: 420 });
+    fireEvent.pointerUp(screenArea(), { pointerId: 4, clientX: 80, clientY: 418 });
+    await sleep(60);
+    expect(counter()).toBe('1 / 18');
+  });
+
+  test('كل شريحة تحمل شاشتها نفسها مرة واحدة، وبلا تركيز تلقائي ولا لوحة مفاتيح', async () => {
+    render(<App />);
+    const seen: string[] = [];
+    for (let i = 0; i < SHOW_SLIDES.length; i += 1) {
+      const root = document.querySelector('[data-start-screen]');
+      expect(root!.getAttribute('data-start-screen')).toBe(SHOW_SLIDES[i]);
+      expect(counter()).toBe(`${i + 1} / ${SHOW_COUNT}`);
+      expect(document.activeElement!.tagName).not.toBe('INPUT');
+      seen.push(root!.getAttribute('data-start-screen')!);
+      await next();
+    }
+    expect(new Set(seen).size).toBe(SHOW_SLIDES.length);
+    expect(counter()).toBe(`${SHOW_COUNT} / ${SHOW_COUNT}`);
+    expect(document.querySelector('[data-start-screen]')).toBeNull();
+  });
+
+  test('الأوراق داخل الشريحة محصورة في منطقة الشاشة فلا تغطي شريط التنقل (احتواء التخطيط)', async () => {
+    /* قياس المتصفح (reports/r8-startshow): ورقة «ليس عندي حساب Google»
+       (Sheet: fixed inset 0) كانت تغطي الشريط وتبتلع لمس السهمين. الحل
+       قاعدة CSS — فقدانها يعيد العيب، فهذا الاختبار يفشل بدونه. */
+    const css = readFileSync(join(__dirname, 'StartShow.css'), 'utf8');
+    const block = css.match(/\.sim-startshow-screen\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(block).toMatch(/contain:\s*layout/);
+    /* والحالة المعروضة تُركَّب داخل المنطقة (لا بواب إلى body) — وإلا
+       لما أحاطها شيء. */
+    render(<App />);
+    await next();
+    expect(screen.getByText(START_TEXTS.noAccount.title)).toBeTruthy();
+    const sheets = Array.from(document.querySelectorAll('.mds-sheet'));
+    expect(sheets.length).toBeGreaterThan(0);
+    for (const sheet of sheets) {
+      expect(sheet.closest('.sim-startshow-screen')).not.toBeNull();
+      expect(sheet.closest('.sim-startshow-bar')).toBeNull();
+    }
   });
 });
