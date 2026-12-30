@@ -4784,6 +4784,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "، ";
     };
+    readonly 'order.captionComma': {
+        readonly kind: "badge";
+        readonly text: "،";
+    };
     readonly 'movement.captionSep': {
         readonly kind: "badge";
         readonly text: "، ";
@@ -12179,6 +12183,10 @@ export declare const ar: {
     'order.captionSep': {
         readonly kind: "badge";
         readonly text: "، ";
+    };
+    'order.captionComma': {
+        readonly kind: "badge";
+        readonly text: "،";
     };
     'movement.captionSep': {
         readonly kind: "badge";
