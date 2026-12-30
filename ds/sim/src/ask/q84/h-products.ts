@@ -136,7 +136,8 @@ export const H_PRODUCTS: Question84[] = [
         sentence: [w(`${countText(noCost.length, ITEMS[0], ITEMS[1], ITEMS[2], ITEMS[3])}. لا أعرف ربحك منها قبل أن تكتب تكلفتها.`)],
         value: null, source: 'منتجات بلا تكلفة',
         list: {
-          rows: noCost.slice(0, 5).map((p) => ({ id: p.id, label: p.name, amount: null, target: p.id })),
+          // 307: صف المنتج بلا خانة قيمة (لا مبلغ له هنا)
+          rows: noCost.slice(0, 5).map((p) => ({ id: p.id, label: p.name, target: p.id })),
           ...(noCost.length > 5 ? { more: { label: `كل المنتجات (${noCost.length})`, count: noCost.length } } : {}),
         },
       };

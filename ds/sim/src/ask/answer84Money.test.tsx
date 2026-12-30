@@ -64,14 +64,14 @@ const ask84 = (q: string, s: SimState = owner()): Answer84 => {
 function amountsOf(x: Answer84): number[] {
   const out: number[] = [];
   if (x.value !== null && 'fils' in x.value) out.push(x.value.fils);
-  for (const r of x.list?.rows ?? []) if (r.amount !== null) out.push(r.amount);
+  for (const r of x.list?.rows ?? []) if (r.amount !== null && r.amount !== undefined) out.push(r.amount);
   if (x.list?.first?.amount !== undefined && x.list.first.amount !== null) out.push(x.list.first.amount);
   if (x.compare !== undefined) {
     out.push(x.compare.a.amount, x.compare.b.amount);
     for (const ch of x.compare.changes ?? []) out.push(Math.abs(ch.delta));
   }
   for (const b of x.time?.bars ?? []) out.push(Math.abs(b.value));
-  for (const g of x.schedule?.groups ?? []) for (const r of g.rows) if (r.amount !== null) out.push(r.amount);
+  for (const g of x.schedule?.groups ?? []) for (const r of g.rows) if (r.amount !== null && r.amount !== undefined) out.push(r.amount);
   for (const l of x.summary?.lines ?? []) if (l.amount !== null) out.push(l.amount);
   for (const p of x.pairs ?? []) out.push(p.a.amount, p.b.amount);
   return out;

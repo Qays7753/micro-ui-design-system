@@ -86,7 +86,7 @@ function Row({ r, onOpen, onReview }: RowProps): ReactNode {
   const pay = r.pay === true && target !== undefined ? { label: 'دفعتها', target } : undefined;
   const value: ReactNode = r.text !== undefined ? (
     <span className={r.late === true ? 'sim-ask-late' : undefined}>{timeNode(r.text)}</span>
-  ) : r.amount === null ? (
+  ) : r.amount === undefined ? undefined : r.amount === null ? (
     // المفقود «—» (قاعدة الأرقام الصادقة 6) — كالرصيد غير المعروف في 803
     <Money value={null} fils="small" />
   ) : (
@@ -128,20 +128,21 @@ function rowsOf(rows: readonly Row84[], onOpen: (t: string) => void, onReview: (
 }
 
 /** الرقم الكبير — مبلغ، أو كلمة بمقاس الرقم (مع فعلها)، أو كسر عشري. */
-function Head({ x, onOpen }: { x: Answer84; onOpen: (t: string) => void }): ReactNode {
+function Head({ x, hidden, onOpen }: { x: Answer84; hidden: boolean; onOpen: (t: string) => void }): ReactNode {
   const v = x.value;
-  if (v === null) return null;
+  // قاعدة 6 (404، 504): المقارنة والزمن مخفيي المبالغ بلا رقم كبير — الأسطر وحدها
+  if (v === null || (hidden && (x.shape === 'compare' || x.shape === 'time'))) return null;
   const act = x.action;
   const action = act === undefined ? undefined : { label: act.label, onPress: () => (isMoneyAction(act.target) ? undefined : onOpen(act.target)) };
-  // قاعدة 6: المبلغ المخفي «••••» من سياق المكتبة (AmountVisibilityProvider)، لا «—»
+  // قاعدة 6: المبلغ المخفي «••••» — الرقم الكبير نص لا Money، فيُخفى هنا كما في الصور (103، 204)
   if ('word' in v) return <AskComputedResult label="النتيجة" word={v.word} items={{ caption: x.source, rows: [] }} action={action} />;
   if ('decimal' in v) {
-    return <AskComputedResult label="النتيجة" value={String(v.decimal)} items={{ caption: x.source, rows: [] }} />;
+    return <AskComputedResult label="النتيجة" value={hidden ? '••••' : String(v.decimal)} items={{ caption: x.source, rows: [] }} />;
   }
   return (
     <AskComputedResult
       label="النتيجة"
-      value={moneyText(v.fils)}
+      value={hidden ? '••••' : moneyText(v.fils)}
       direction={v.fils < 0 ? 'loss' : undefined}
       trailing="د"
       items={{ caption: x.source, rows: [] }}
@@ -351,9 +352,10 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     );
   }
   if (compare !== undefined && hidden) {
-    // 404: المبالغ مخفية — لا صناديق ولا رسم (طوله يكشف المبلغ)؛ الأسطر بأسمائها
+    // 404: المبالغ مخفية — لا صناديق ولا رسم (طوله يكشف المبلغ)؛ الأسطر بأسمائها واتجاهها كلمة
+    const word = (delta: number): string => (delta > 0 ? 'زادت' : delta < 0 ? 'نقصت' : 'كما كانت');
     return compare.changes !== undefined && compare.changes.length > 0 ? (
-      <Surface density="list">{rowsOf(compare.changes.map((ch) => ({ id: ch.label, label: ch.label, amount: Math.abs(ch.delta) })), onOpen, onReview)}</Surface>
+      <Surface density="list">{rowsOf(compare.changes.map((ch) => ({ id: ch.label, label: ch.label, text: word(ch.delta) })), onOpen, onReview)}</Surface>
     ) : null;
   }
   if (compare !== undefined) {
@@ -424,7 +426,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     // شريط الحصص (201) للتفصيل بلا أهداف — صناديق وأنواع؛ والأسماء والطلبات صفوف تُفتح
     // 203: الشهر الخاسر لا يُرسم حصصاً (السالب ليس حصة) — أسطر عادية
     const nonNegative = x.value === null || typeof x.value !== 'object' || !('fils' in x.value) || x.value.fils >= 0;
-    const stackable = !hidden && nonNegative && first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
+    const stackable = !hidden && nonNegative && first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount !== undefined && r.amount >= 0 && r.target === undefined && r.id === undefined);
     // 201: الأكبر أولاً في الشريط والمفتاح
     const stackRows = [...rest].sort((p2, q) => (q.amount ?? 0) - (p2.amount ?? 0));
     const stack = stackable ? stackRows.map((r) => ({ label: r.label, value: dinars(r.amount ?? 0), percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rest), 1)) * 100) })) : [];
@@ -510,14 +512,14 @@ export function Answer84View(props: Answer84ViewProps): ReactNode {
   if (answer.shape === 'number')
     return (
       <div className="sim-a84" data-sim-a84-shape={answer.shape}>
-        <Head x={answer} onOpen={onOpen} />
+        <Head x={answer} hidden={hidden} onOpen={onOpen} />
         {/* بلا رقم (102: لا طلب له سعر) الزر وحده تحت الجملة كما في التصميم. */}
         {answer.value !== null && 'word' in answer.value ? null : <ActionButton x={answer} onOpen={onOpen} onReview={onReview} />}
       </div>
     );
   return (
     <div className="sim-a84" data-sim-a84-shape={answer.shape}>
-      <Head x={answer} onOpen={onOpen} />
+      <Head x={answer} hidden={hidden} onOpen={onOpen} />
       <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} order={order} onOrder={onOrder} />
     </div>
   );
