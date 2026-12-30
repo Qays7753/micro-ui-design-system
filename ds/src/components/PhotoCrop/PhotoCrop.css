@@ -93,7 +93,7 @@
 .mds-photo-crop-image {
   position: absolute;
   inset-block-start: 50%;
-  left: 50%;
+  inset-inline-start: 50%;
   display: block;
   block-size: auto;
   max-inline-size: none;
@@ -103,7 +103,7 @@
 .mds-photo-crop-frame {
   position: absolute;
   inset-block-start: 50%;
-  left: 50%;
+  inset-inline-start: 50%;
   box-sizing: border-box;
   inline-size: var(--mds-photo-crop-side);
   block-size: var(--mds-photo-crop-side);

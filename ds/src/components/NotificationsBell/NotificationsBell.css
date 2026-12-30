@@ -59,7 +59,7 @@
 .mds-notifications-bell-count {
   position: absolute;
   inset-block-start: -5px;
-  left: -5px;
+  inset-inline-end: -5px;
   box-sizing: border-box;
   min-inline-size: var(--mds-size-notification-count);
   block-size: var(--mds-size-notification-count);

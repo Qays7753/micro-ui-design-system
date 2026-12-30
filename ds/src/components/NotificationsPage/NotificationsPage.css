@@ -83,6 +83,10 @@
   flex: 1;
   min-block-size: 0;
   overflow: hidden auto;
+  /* البند 253 (13.28): رؤوس الأيام على layer.sticky — والقائمة سياق
+     تراكب مستقل فلا تخرج طبقاتها عنها، و«إشعار جديد» (بعدها في DOM
+     على الطبقة نفسها) يبقى فوقها كما كان (4 فوق 2 سابقاً). */
+  isolation: isolate;
   padding: 0 var(--mds-space-16) calc(var(--mds-space-16) + var(--mds-safe-bottom));
   /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
@@ -95,7 +99,7 @@
 
 .mds-notifications-page-day {
   position: sticky;
-  z-index: 2;
+  z-index: var(--mds-layer-sticky);
   inset-block-start: 0;
   display: flex;
   flex-wrap: wrap;
@@ -303,9 +307,9 @@
 /* ── «إشعار جديد» ── */
 .mds-notifications-page-new {
   position: absolute;
-  z-index: 4;
+  z-index: var(--mds-layer-sticky);
   inset-block-start: calc(var(--mds-size-control-lg) + var(--mds-space-8));
-  left: 50%;
+  inset-inline-start: 50%;
   min-block-size: var(--mds-size-control-xs);
   margin: 0;
   padding: 0 var(--mds-space-16);

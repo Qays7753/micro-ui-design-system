@@ -1,4 +1,6 @@
-/* MicroLogoFirst.css — MICRO-R7، النقطة 1. الأماكن والأحجام من first.ts. */
+/* MicroLogoFirst.css — MICRO-R7، النقطة 1. الأماكن والأحجام من first.ts.
+   البند 253 (13.20): المواضع منطقية (inset-inline-start) — الجذر direction: ltr
+   فالموضع كما كان حرفياً من يسار اللوحة، والشعار لا يُعكس. */
 .mds-logo-first {
   position: fixed;
   inset: 0;
@@ -19,7 +21,7 @@
 .mds-logo-first-window {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   overflow: hidden;
   inline-size: 100%;
   block-size: calc(var(--mds-motion-brand-logo-first-symbol-small) * 2px);
@@ -29,7 +31,7 @@
 .mds-logo-first-name {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   aspect-ratio: 1440 / 450;
   fill: var(--mds-color-brand-logo);
   transform-origin: 0 0;
@@ -44,7 +46,7 @@
 .mds-logo-first-symbol {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   overflow: visible;
   transform-origin: 0 0;
 }
@@ -52,7 +54,7 @@
 .mds-logo-first-still {
   position: absolute;
   top: 50%;
-  left: 50%;
+  inset-inline-start: 50%;
   inline-size: var(--mds-size-start-logo-splash);
   aspect-ratio: 1440 / 450;
   transform: translate(-50%, -50%);
