@@ -215,8 +215,8 @@ export function PeriodSwitcher({
      *  الخطوة نفسها («الشهر التالي» ← «الشهر»، و«اليوم التالي» ←
      *  «اليوم»، و«الفترة التالية» ← «الفترة») — بلا كلمة جديدة. */
     const groupLabel = t(stepWord(normalized.size, 1))
-      .replace(' التالي', '')
-      .replace(' التالية', '');
+      .replace(t('period.nextSuffixM'), '')
+      .replace(t('period.nextSuffixF'), '');
     return (
       <div
         ref={ref}

@@ -1,0 +1,45 @@
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.css b/ds/src/components/SegmentedControl/SegmentedControl.css
+index 1e09015df..72ae2d41f 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.css
++++ b/ds/src/components/SegmentedControl/SegmentedControl.css
+@@ -155,3 +155,6 @@
+     transition: none;
+   }
+ }
++
++/* MICRO-R8: خياران أو ثلاثة، بالتساوي. */
++.mds-segmented--equal .mds-segmented-segment { flex: 1 1 0; }
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.tsx b/ds/src/components/SegmentedControl/SegmentedControl.tsx
+index 843917066..1af72c9b5 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.tsx
++++ b/ds/src/components/SegmentedControl/SegmentedControl.tsx
+@@ -30,6 +30,7 @@ export function SegmentedControl({
+   value,
+   onChange,
+   disabled = false,
++  equal = false,
+   label,
+   className,
+   id,
+@@ -52,7 +53,7 @@ export function SegmentedControl({
+       ref={ref}
+       id={id}
+       style={style}
+-      className={['mds-segmented', className].filter(Boolean).join(' ')}
++      className={['mds-segmented', equal ? 'mds-segmented--equal' : '', className].filter(Boolean).join(' ')}
+       role="group"
+       aria-label={label}
+       data-ds-check="segmented-control"
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.types.ts b/ds/src/components/SegmentedControl/SegmentedControl.types.ts
+index d0a80ce92..6fff5b48b 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.types.ts
++++ b/ds/src/components/SegmentedControl/SegmentedControl.types.ts
+@@ -30,6 +30,8 @@ export interface SegmentedControlProps {
+   onChange: (value: string) => void;
+   /** Disables the whole control (23.2). */
+   disabled?: boolean;
++  /** MICRO-R8: خياران أو ثلاثة يقتسمون العرض بالتساوي. */
++  equal?: boolean;
+   /** The group's accessible name (23.17: natural Arabic words). */
+   label: string;
+   /** React 19 ref-as-prop on the group container. */

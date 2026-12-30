@@ -3,7 +3,9 @@
 """ask_round_probe.py — دليل جولة «اسأل مايكرو» بلمس حقيقي (أمر المالك
 30/12/2026): عملية من كل نوع (بيع ومصروف وتحصيل وسداد) حتى الحفظ من
 المحادثة نفسها، ثم قراءة الصندوق والدين في المالية، ثم «تراجع» —
-والقيم تعود كما كانت.
+والقيم تعود كما كانت. والبند 7: أول سؤال غير مفهوم يستأذن «المساعد
+الذكي» بما سيُرسل — الرفض والقبول كلاهما بلمس حقيقي (قبول في جلسة
+متصفح جديدة كلياً).
 
 360×740 بلمس حقيقي (usePress يحتاج لمساً بإحداثيات): دخول دور المالك،
 فتح «اسأل» من زره، كتابة الجملة، أجوبة الناقص بأزرار المحادثة، «تأكيد»
@@ -118,6 +120,61 @@ def answer_fund(page, answer):
     return False
 
 
+def assistant_refused_probe(page):
+    """بند 7 (رفض): أول سؤال غير مفهوم يظهر استئذان «المساعد الذكي» بما
+    سيُرسل وموافق/لا؛ «لا» → «هذا السؤال يحتاج المساعد الذكي» مع أقرب
+    الأسئلة، وغير المفهوم التالي كذلك مباشرة (الاختيار يُذكر)."""
+    open_ask(page)
+    send_message(page, "شو طقس عمّان بكرة؟")
+    consent = page.locator('[data-sim-ask-assistant-consent]')
+    ok = consent.count() > 0
+    body = page.locator('[data-ds-check="ask-answer"]').last.inner_text() if ok else ""
+    check("بند 7: الاستئذان ظهر (ما سيُرسل = نص السؤال وحده)", ok
+          and "المساعد الذكي" in body and "شو طقس عمّان بكرة؟" in body
+          and consent.get_by_role("button", name="موافق", exact=True).count() > 0
+          and consent.get_by_role("button", name="لا", exact=True).count() > 0, body[:140])
+    consent.get_by_role("button", name="لا", exact=True).first.tap()
+    page.wait_for_timeout(900)
+    check("بند 7: الرفض → «هذا السؤال يحتاج المساعد الذكي»",
+          page.get_by_text("هذا السؤال يحتاج المساعد الذكي.", exact=True).count() > 0)
+    refused = page.locator('[data-sim-ask-assistant-refused]')
+    check("بند 7: أقرب الأسئلة أزراراً بعد الرفض",
+          refused.count() > 0 and refused.get_by_role("button").count() >= 2)
+    send_message(page, "وين أرخص محل قهوة؟")
+    check("بند 7: غير المفهوم التالي — الرفض مباشرة بلا استئذان جديد",
+          page.get_by_text("هذا السؤال يحتاج المساعد الذكي.", exact=True).count() >= 2
+          and page.locator('[data-sim-ask-assistant-consent]').count() == 0)
+
+
+def assistant_approved_probe(browser):
+    """بند 7 (موافق): جلسة جديدة كلياً (سياق متصفح جديد = إذن جديد) —
+    الاستئذان ثم «موافق» فيقول بصدق إن المحاكاة لم ترسل شيئاً، وغير
+    المفهوم التالي يقوله مباشرة."""
+    ctx = browser.new_context(
+        viewport={"width": 360, "height": 740},
+        has_touch=True, is_mobile=True, device_scale_factor=3, locale="ar",
+    )
+    page = ctx.new_page()
+    page.goto(URL, wait_until="networkidle", timeout=30000)
+    page.wait_for_timeout(1500)
+    page.get_by_role("button", name=re.compile("مالك")).first.tap()
+    page.wait_for_timeout(1800)
+    open_ask(page)
+    send_message(page, "شو طقس عمّان بكرة؟")
+    consent = page.locator('[data-sim-ask-assistant-consent]')
+    check("بند 7 (جلسة جديدة): الاستئذان ظهر", consent.count() > 0)
+    consent.get_by_role("button", name="موافق", exact=True).first.tap()
+    page.wait_for_timeout(900)
+    check("بند 7: الموافق → «لم يُرسل شيء» بصدق",
+          page.get_by_text(re.compile("لم يُرسل شيء")).count() > 0,
+          "المحاكاة تقول إنها لا ترسل شيئاً")
+    send_message(page, "وين أرخص محل قهوة؟")
+    check("بند 7: غير المفهوم التالي — الصدق مباشرة بلا استئذان جديد",
+          page.get_by_text(re.compile("لم يُرسل شيء")).count() >= 2
+          and page.locator('[data-sim-ask-assistant-consent]').count() == 0)
+    ctx.close()
+
+
 def run_op(page, base, name, message, fund_answer):
     """عملية واحدة: الرسالة ← أجوبة الناقص ← تأكيد ← قراءة ← تراجع ← قراءة."""
     open_ask(page)
@@ -198,6 +255,10 @@ def main():
             run_op(page, base, "تحصيل", "سجّل تحصيل 20 من أبو محمد", "الكاش")
             # 4. سداد: سجّل سداد 30 لأم جهاد
             run_op(page, base, "سداد", "سجّل سداد 30 لأم جهاد", "الكاش")
+            # بند 7: الاستئذان — الرفض في الجلسة نفسها (لا يمس المال
+            # والدين شيئاً)، ثم الموافق في جلسة جديدة كلياً.
+            assistant_refused_probe(page)
+            assistant_approved_probe(browser)
             browser.close()
     finally:
         srv.shutdown()

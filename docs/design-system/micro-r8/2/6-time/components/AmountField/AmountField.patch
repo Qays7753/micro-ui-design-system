@@ -1,0 +1,52 @@
+diff --git a/ds/src/components/AmountField/AmountField.css b/ds/src/components/AmountField/AmountField.css
+index 3f70545d2..57e46bc9d 100644
+--- a/ds/src/components/AmountField/AmountField.css
++++ b/ds/src/components/AmountField/AmountField.css
+@@ -107,3 +107,14 @@
+ .mds-amount-field--disabled .mds-amount-field-help {
+   color: var(--mds-color-disabled-fg);
+ }
++
++/* MICRO-R8: كلام لا رقم، فلا يشبه مبلغاً مكتوباً. */
++.mds-amount-field-input::placeholder {
++  color: var(--mds-role-placeholder);
++  font-family: var(--mds-type-body-font);
++  font-size: var(--mds-type-body-size);
++  font-weight: var(--mds-type-body-weight);
++  opacity: 1;
++}
++
++.mds-amount-field-input:placeholder-shown { direction: rtl; }
+diff --git a/ds/src/components/AmountField/AmountField.tsx b/ds/src/components/AmountField/AmountField.tsx
+index 43c327d32..df3143673 100644
+--- a/ds/src/components/AmountField/AmountField.tsx
++++ b/ds/src/components/AmountField/AmountField.tsx
+@@ -41,6 +41,7 @@ export function AmountField({
+   ref,
+   useSystemKeyboard = true,
+   allowZero = false,
++  placeholder,
+   ...rest
+ }: AmountFieldProps) {
+   const [focused, setFocused] = useState(false);
+@@ -100,6 +101,7 @@ export function AmountField({
+           inputMode={useSystemKeyboard ? 'decimal' : 'none'}
+           enterKeyHint="next"
+           value={display}
++          placeholder={placeholder}
+           disabled={disabled}
+           aria-label={label}
+           aria-invalid={state === 'error' || undefined}
+diff --git a/ds/src/components/AmountField/AmountField.types.ts b/ds/src/components/AmountField/AmountField.types.ts
+index 5d397c9b0..2414d8c37 100644
+--- a/ds/src/components/AmountField/AmountField.types.ts
++++ b/ds/src/components/AmountField/AmountField.types.ts
+@@ -37,6 +37,8 @@ export interface AmountFieldProps {
+    *  wording («اكتب مبلغاً أكبر من صفر»); true accepts zero as a valid
+    *  entry. */
+   allowZero?: boolean;
++  /** MICRO-R8: «اكتب السعر». حين لا يكون السعر معروفاً بعد، بدل 0.000. بلا قيمة: حقل فارغ كما كان. */
++  placeholder?: string;
+   /** React 19 ref-as-prop on the input element. */
+   ref?: Ref<HTMLInputElement>;
+   /** Standard pass-throughs. */

@@ -287,6 +287,42 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     expect(todayRow?.textContent).toContain('45 دقيقة');
   });
 
+  test('بند 4 (الجولة 4): «تم الحفظ» بعد الحفظ من النموذج، و«عرض» فيها تفتح الطلب نفسه', async () => {
+    await ownerOrders();
+    await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+    const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'صبار مزخرف' } });
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    await press(screen.getByRole('button', { name: 'صبار مزخرف — وصف نصي' }));
+    const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
+    fireEvent.change(priceField, { target: { value: '20' } });
+    await press(screen.getByRole('button', { name: 'حفظ' }));
+    // طلب لغد (مجدول) — القطعة تظهر فوق Toast بعد إغلاق النموذج.
+    await press(screen.getByRole('radio', { name: /غداً/ }));
+    await press(screen.getByRole('button', { name: 'حفظ' }).closest('button')!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    const notice = document.querySelector('[data-ds-check="saved-notice"]');
+    expect(notice).not.toBeNull();
+    expect(screen.getByText('تم الحفظ')).toBeTruthy();
+    // رقم الطلب الجديد من صف القائمة (أعلى رقم للمشروع +1).
+    await switchView('list');
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    const row = [...document.querySelectorAll('[data-ds-row]')].find((r) =>
+      (r.textContent ?? '').includes('صبار مزخرف'),
+    )!;
+    const num = /طلب (\d+)/.exec(row.textContent ?? '')![1]!;
+    // «عرض»: صفحة الطلب نفسه الذي حُفظ للتو تُفتح فوق الشاشة.
+    await press(screen.getByText('عرض'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    const sheet = [...document.querySelectorAll('.mds-sheet')].pop()!;
+    expect(sheet.textContent).toContain(`طلب ${num}`);
+    expect(sheet.textContent).toContain('صبار مزخرف');
+    // القطعة تختفي مع «عرض» (فعل واحد).
+    expect(document.querySelector('[data-ds-check="saved-notice"]')).toBeNull();
+  });
+
   test('P-60: الحفظ معطّل بلا بنود، والسعر النهائي مجموعها', async () => {
     await ownerOrders();
     await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));

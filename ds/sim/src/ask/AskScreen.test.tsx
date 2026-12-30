@@ -13,7 +13,7 @@
  *   مكتمل وحده — لا أثناء البث ولا تحت القديمة — والنص المنسوخ نص
  *   الجواب كله، والتأكيد «نُسخ» لثانيتين.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useEffect, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { SimProvider, useSim, useSimDispatch } from '../state/store';
@@ -144,12 +144,20 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).value).toBe('سؤال جديد بعده');
   });
 
-  test('سؤال مجهول: نص الرفض و3 اقتراحات لدور المستخدم', async () => {
+  test('سؤال مجهول: استئذان المساعد الذكي (بند 7) بما سيُرسل وموافق/لا', async () => {
     renderAskScreen('owner');
     typeAndSend('كيف الطقس اليوم؟');
     await settle();
-    expect(screen.getByText('لا أعرف جواب هذا السؤال في هذه النسخة.')).toBeTruthy();
-    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(3);
+    // أول سؤال غير مفهوم: الاستئذان يذكر المساعد الذكي وما سيُرسل (نص
+    // السؤال وحده) — لا اقتراحات بند 4 القديمة معه.
+    expect(screen.getByText(/لم أفهم سؤالك/)).toBeTruthy();
+    expect(screen.getByText(/سيُرسل نص سؤالك وحده/)).toBeTruthy();
+    expect(document.body.textContent).toContain('«كيف الطقس اليوم؟»');
+    const consent = document.querySelector('[data-sim-ask-assistant-consent]');
+    expect(consent).not.toBeNull();
+    expect(within(consent as HTMLElement).getByRole('button', { name: 'موافق' })).toBeTruthy();
+    expect(within(consent as HTMLElement).getByRole('button', { name: 'لا' })).toBeTruthy();
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
 
   test('السائق: سؤال المالية خارج صلاحياته (س9/محرك SA4)', async () => {
@@ -466,5 +474,197 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
     } finally {
       window.matchMedia = real;
     }
+  });
+});
+
+describe('بند 4 — لا يجيب سؤال غير سؤاله (أمر المالك 30/12/2026)', () => {
+  test('محتمل: «مبيعات الشهر الماضي؟» → «هل تقصد:» بأزرار والضغط يرسل السؤال المقصود', async () => {
+    renderAskScreen('owner');
+    typeAndSend('مبيعات الشهر الماضي؟');
+    await settle();
+    // لا جواب مباشراً لسؤال غير سؤاله — أزرار هل تقصد تحت الجملة
+    expect(screen.getByText('هل تقصد:')).toBeTruthy();
+    const btn = screen.getByRole('button', { name: 'كم مبيعات اليوم؟' });
+    fireEvent.pointerDown(btn, { pointerId: 1 });
+    fireEvent.pointerUp(btn, { pointerId: 1 });
+    await settle();
+    // الضغط أرسل السؤال المقصود فأجاب جوابه (س12 يذكر فترته) —
+    // وجملة «هل تقصد:» تبقى نصاً في دورتها (تاريخ المحادثة)
+    expect(screen.getAllByText(/مبيعات اليوم/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  test('أثناء الكتابة: أقرب ثلاثة أسئلة تظهر (دين → أسئلة الديون)', async () => {
+    renderAskScreen('owner');
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: 'دين' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    const chips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+    // أقرب الأسئلة (حتى ثلاثة — بكلمة الموضوع المشتركة)
+    expect(chips.length).toBeGreaterThanOrEqual(1);
+    expect(chips.length).toBeLessThanOrEqual(3);
+    expect(chips.some((c) => c.includes('مين عليه دين لي؟'))).toBe(true);
+    // كلمة صلة وحدها (اليوم) لا تظهر أقرباً
+    fireEvent.change(field, { target: { value: 'اليوم' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
+  });
+});
+
+describe('بند 5 — أشكال الأجوبة في الشاشة (أمر المالك 30/12/2026)', () => {
+  test('ملخص «كيف وضعي المالي؟»: الأسطر الخمسة تفتح شاشاتها (دعوة لا صفر)', async () => {
+    let lastState: SimState | null = null;
+    function Probe() {
+      const s = useSim();
+      useEffect(() => {
+        lastState = s;
+      });
+      return null;
+    }
+    function Inner() {
+      const dispatch = useSimDispatch();
+      useEffect(() => {
+        dispatch({ type: 'role/change', role: 'owner' });
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
+      }, []);
+      return (
+        <>
+          <AskWatcher />
+          <AskScreen onDismiss={() => {}} />
+        </>
+      );
+    }
+    render(
+      <SimProvider>
+        <Probe />
+        <Inner />
+      </SimProvider>,
+    );
+    await settle();
+    typeAndSend('كيف وضعي المالي؟');
+    await settle();
+    // خمسة أسطر تفتح شاشاتها: «معك الآن …» ينقل إلى المالية
+    expect(screen.getByText('وضعك المالي بخمس نقاط:')).toBeTruthy();
+    const row = screen.getByText(/معك الآن/);
+    fireEvent.pointerDown(row, { pointerId: 1 });
+    fireEvent.pointerUp(row, { pointerId: 1 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
+    });
+    expect((lastState as SimState | null)?.ui.screen).toBe('finance');
+  });
+
+  test('تجربة «بكم أبيع عشان أربح 30%؟»: الجدول بأسعاره — ولا شيء يُخزن', async () => {
+    renderAskScreen('owner');
+    typeAndSend('بكم أبيع عشان أربح 30%؟');
+    await settle();
+    expect(screen.getByText(/تجربة، لا تُحفظ/)).toBeTruthy();
+    // جدول المنتجات يُرسم في المحادثة (مكوّن الجدول نفسه)
+    expect(document.querySelector('.sim-ask-table')).not.toBeNull();
+  });
+});
+
+describe('بند 6 — «كل الأسئلة» (أمر المالك 30/12/2026)', () => {
+  test('الورقة: مجموعات بحسب الموضوع مع بحث، والضغط يرسل السؤال ويجيب', async () => {
+    renderAskScreen('owner');
+    // صف الدخول في المحادثة الفارغة
+    fireEvent.click(screen.getByText('كل الأسئلة'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
+    });
+    const sheet = document.querySelector('[data-ds-check="ask-questions-sheet"]') as HTMLElement;
+    expect(sheet).not.toBeNull();
+    // مجموعات الموضوع والأولى ديون المتأخرة (حالة المشروع: ديون متأخرة)
+    const topics = [...sheet.querySelectorAll('[data-sim-ask-topic]')].map((t) => t.getAttribute('data-sim-ask-topic'));
+    expect(topics.length).toBeGreaterThanOrEqual(6);
+    expect(topics).toContain('الديون والتحصيل');
+    expect(topics).toContain('الربح');
+    // البحث: «صناديق» تبقي مجموعتها وحدها
+    const search = within(sheet).getByLabelText('ابحث في الأسئلة') as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'صناديق' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    const visibleTopics = [...sheet.querySelectorAll('[data-sim-ask-topic]')].map((t) => t.getAttribute('data-sim-ask-topic'));
+    expect(visibleTopics).toEqual(['الصناديق والرصيد']);
+    fireEvent.change(search, { target: { value: '' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    // الضغط يرسل السؤال إلى المحادثة نفسها
+    fireEvent.click(within(sheet).getByText('كم في الصناديق الآن؟'));
+    await settle();
+    expect(screen.getAllByText(/في الصناديق/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('[data-ds-check="ask-questions-sheet"]')).toBeNull();
+  });
+
+  test('البداية 4-6 بحسب حالة المشروع: الدين المتأخر أولاً', async () => {
+    renderAskScreen('owner');
+    const chips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+    expect(chips.length).toBeGreaterThanOrEqual(4);
+    expect(chips.length).toBeLessThanOrEqual(6);
+    // البذرة فيها متأخر واحد (أبو محمد) فسؤال الديون أول اقتراح
+    expect(chips[0]).toContain('مين عليه دين لي؟');
+  });
+
+  test('بعد كل جواب سؤالان مرتبطان من موضوعه', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم مبيعات اليوم؟');
+    await settle();
+    const chips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+    expect(chips.length).toBe(2);
+    // من موضوع الدخل والمبيعات: الدخل أو المعدل أو الخرج — لا الديون
+    expect(chips.every((c) => ['كم دخل هذا الأسبوع؟', 'كم معدل الطلب عندي؟', 'كم خرج هذا الأسبوع؟'].some((q) => c.includes(q)))).toBe(true);
+  });
+});
+
+describe('بند 7 — استئذان المساعد الذكي (أمر المالك 30/12/2026)', () => {
+  test('موافق: المحاكاة لا ترسل شيئاً وتقول ذلك بصدق — والاختيار يُذكر فلا يعاد الاستئذان', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    // «موافق» يصير رسالة المستخدم (النمط الرسمي للزر المختار)
+    fireEvent.click(within(document.querySelector('[data-sim-ask-assistant-consent]') as HTMLElement).getByRole('button', { name: 'موافق' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    expect(screen.getByText(/لم يُرسل شيء/)).toBeTruthy();
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    // سؤال غير مفهوم آخر: الصدق مباشرة بلا استئذان جديد
+    typeAndSend('وين أرخص محل قهوة؟');
+    await settle();
+    expect(screen.getAllByText(/لم يُرسل شيء/).length).toBe(2);
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+  });
+
+  test('لا: «هذا السؤال يحتاج المساعد الذكي» مع أقرب الأسئلة — والتالي كذلك مباشرة', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    fireEvent.click(within(document.querySelector('[data-sim-ask-assistant-consent]') as HTMLElement).getByRole('button', { name: 'لا' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    expect(screen.getByText('هذا السؤال يحتاج المساعد الذكي.')).toBeTruthy();
+    const refused = document.querySelector('[data-sim-ask-assistant-refused]');
+    expect(refused).not.toBeNull();
+    // أقرب الأسئلة أزراراً (2 على الأقل — ضغطها يرسل السؤال المقصود)
+    expect(within(refused as HTMLElement).getAllByRole('button').length).toBeGreaterThanOrEqual(2);
+    typeAndSend('وين أرخص محل قهوة؟');
+    await settle();
+    expect(screen.getAllByText('هذا السؤال يحتاج المساعد الذكي.').length).toBe(2);
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+  });
+
+  test('الجاهز بلا استئذان: سؤال مطمئن عليه يجاب جوابه ولا يظهر الاستئذان أصلاً', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم مبيعات اليوم؟');
+    await settle();
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    // س12 يجاب جوابه (الممحّك لم يغيره) — بيدأ بـ«مبيعات اليوم»
+    expect(screen.getByText(/^مبيعات اليوم/)).toBeTruthy();
   });
 });

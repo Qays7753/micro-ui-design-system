@@ -16,7 +16,7 @@
  * (8) اختبار المتصفح يقيس كل ذلك على 360 و320 وبخط 200%
  * للحالات الخمس.
  */
-import { ActionBar, AmountField, Button, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface, TextField, formatDuration,
+import { ActionBar, AmountField, Button, ConfirmSheet, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface, TextField, formatDuration,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
@@ -392,7 +392,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
       {/* النقطة 6: ورقة «إجراءات» — صفوف ObjectRow بمسافات
           الرموز (لا أزرارًا متلاصقة). */}
       {menuOpen ? (
-        <Sheet label="إجراءات" onDismiss={() => setMenuOpen(false)} variant="form">
+        <Sheet label="إجراءات" onDismiss={() => setMenuOpen(false)} variant="choice">
           <div className="sim-sheet-rows">
             <Surface>
               {more.map((a) => (
@@ -447,6 +447,24 @@ function OrderActionSheet({
   const [deliverName, setDeliverName] = useState('');
   const [fixName, setFixName] = useState('');
   const [fund, setFund] = useState<FundId>('cash');
+  /* 12-sheet-or-page (الجولة 4 البند 5): من يكتب — شاشة كتابة كاملة
+   *  size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً (W07). المختصرات
+   *  («إجراءات» و«لن يُحصَّل» و«إلغاء التسليم») ألواح قصيرة
+   *  variant="choice". الحفظ يغلق الورقة بنفسه فلا سؤال بعده. */
+  const [exitAsk, setExitAsk] = useState(false);
+  const dirty = amountText !== '' || fixName !== '' || deliverName !== '';
+  const askClose = () => (dirty ? setExitAsk(true) : onDismiss());
+  const exitConfirm = exitAsk ? (
+    <ConfirmSheet
+      label="تترك ما كتبته؟"
+      caption="لم يُحفظ بعد."
+      value="اتركه"
+      dismissLabel="أكمل الكتابة"
+      destructive={false}
+      onPress={onDismiss}
+      onDismiss={() => setExitAsk(false)}
+    />
+  ) : null;
   const boxes = FUNDS.length;
 
   const filsOf = (t: string) => {
@@ -458,7 +476,7 @@ function OrderActionSheet({
     const amount = filsOf(amountText);
     const complete = Number.isFinite(amount) && amount > 0;
     return (
-      <Sheet label="دفعة مقدمة" variant="form" onDismiss={onDismiss}>
+      <Sheet label="دفعة مقدمة" size="full" onDismiss={askClose}>
         <AmountField label="المبلغ" value={amountText} onChange={setAmountText} />
         {boxes > 1 ? (
           <FundPicker
@@ -484,6 +502,7 @@ function OrderActionSheet({
             onDismiss();
           }}
         />
+        {exitConfirm}
       </Sheet>
     );
   }
@@ -492,7 +511,7 @@ function OrderActionSheet({
     const amount = filsOf(amountText);
     const complete = Number.isFinite(amount) && amount > 0 && amount <= remainder;
     return (
-      <Sheet label="تحصيل" variant="form" onDismiss={onDismiss}>
+      <Sheet label="تحصيل" size="full" onDismiss={askClose}>
         <AmountField
           label="المبلغ"
           value={amountText}
@@ -523,13 +542,14 @@ function OrderActionSheet({
             onDismiss();
           }}
         />
+        {exitConfirm}
       </Sheet>
     );
   }
 
   if (action.kind === 'writeoff') {
     return (
-      <Sheet label="لن يُحصَّل" variant="form" onDismiss={onDismiss}>
+      <Sheet label="لن يُحصَّل" variant="choice" onDismiss={onDismiss}>
         <ObjectRow label={`سيُخصم ${fmt(remainder)} د من إيراد الطلب`} leading={false} />
         <ActionBar
           label="تأكيد"
@@ -554,7 +574,7 @@ function OrderActionSheet({
     const upward = Number.isFinite(newPrice) && newPrice > (order.price ?? 0);
     const nameRequired = upward && paidNow < newPrice && !order.customer?.trim();
     return (
-      <Sheet label="تصحيح السعر" variant="form" onDismiss={onDismiss}>
+      <Sheet label="تصحيح السعر" size="full" onDismiss={askClose}>
         <AmountField label="السعر النهائي" value={amountText} onChange={setAmountText} />
         {nameRequired ? (
           <>
@@ -583,13 +603,14 @@ function OrderActionSheet({
             onDismiss();
           }}
         />
+        {exitConfirm}
       </Sheet>
     );
   }
 
   if (action.kind === 'undoDelivery') {
     return (
-      <Sheet label="إلغاء التسليم" variant="form" onDismiss={onDismiss}>
+      <Sheet label="إلغاء التسليم" variant="choice" onDismiss={onDismiss}>
         <ObjectRow label="سيُلغى الإيراد ويعود الطلب «قادماً»" leading={false} />
         <ActionBar
           label="تأكيد"
@@ -629,7 +650,7 @@ function OrderActionSheet({
     const paidNow = orderPaid(order, state.movements);
     if (!order.customer?.trim() && paidNow < (order.price ?? 0)) {
       return (
-        <Sheet label="تم التسليم" variant="form" onDismiss={onDismiss}>
+        <Sheet label="تم التسليم" size="full" onDismiss={askClose}>
           <p className="sim-form-help">بقي على الطلب مبلغ — الاسم مطلوب للدين.</p>
           <TextField
             label="اسم الزبون"
@@ -650,6 +671,7 @@ function OrderActionSheet({
               onDismiss();
             }}
           />
+          {exitConfirm}
         </Sheet>
       );
     }

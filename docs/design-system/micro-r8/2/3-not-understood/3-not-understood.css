@@ -1,0 +1,7 @@
+/* 3-not-understood.css — MICRO-R8، القسم 3. مكانها sim.css. */
+
+/* السطر تحت صفوف الخصوصية. */
+.sim-ppage-note {
+  margin: var(--mds-space-8) var(--mds-space-4) 0;
+  color: var(--mds-color-text-secondary);
+}

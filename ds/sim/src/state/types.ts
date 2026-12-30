@@ -231,9 +231,15 @@ export interface SavedNoticeState {
   label: string;
   /** «تراجع» — يظهر فقط حين يمكن عكس الحفظ. */
   undo?: SavedNoticeUndo;
-  /** «عرض» — وجهة تفتح بلمسة الزر. */
-  view?: { screen: Screen };
+  /** «عرض» — وجهة تفتح بلمسة الزر: شاشة تُنتقل إليها، أو ورقة
+   *  (مثل صفحة الطلب المحفوظ للتو — الجولة 4 البند 4). */
+  view?: SavedNoticeView;
 }
+
+/** وجهة «عرض» في قطعة «تم الحفظ»: شاشة أو ورقة — واحدة لا غير. */
+export type SavedNoticeView =
+  | { screen: Screen }
+  | { sheet: string };
 
 /** The transient UI slice — never persisted (the app opens at the role screen every time). */
 export interface UiState {
@@ -511,6 +517,10 @@ export interface SimState {
   role: SimRole | null;
   /** The owner's active project (switching projects §04). */
   project: ProjectId;
+  /** أمر الجولة 4 البند 3 («ابدأ من جديد»): المشروعات التي مُسحت بياناتها —
+   *  ياسمين بياناته في الحالة فتُمسح من مصدرها، والريف حركاته عرض ثابت
+   *  (REEF) فيُعلَّم هنا ليُعرض فارغاً (projectView وbarSearch يقرآه). */
+  wipedProjects?: ProjectId[];
 
   /** الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): بعد الدمج يصير
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
@@ -701,6 +711,9 @@ export type SimAction =
   | { type: 'role/change'; role: SimRole }
   | { type: 'role/exit' }
   | { type: 'project/switch'; project: ProjectId }
+  /** «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع المفتوح
+   *  وحده — المشاريع الأخرى والحساب لا يتغيران. */
+  | { type: 'project/wipe' }
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
@@ -763,7 +776,7 @@ export type SimAction =
   /* ── قطعة «تم الحفظ» المشتركة فوق Toast (أمر المالك 29/12/2026):
    *  إظهارها من أي حفظ نموذج، والجديد يحل محل القديم، و«تراجع»
    *  يعكس الحفظ كاملاً بصورة ما قبله المسجلة في القطعة. ── */
-  | { type: 'savedNotice/show'; label: string; undo?: SavedNoticeUndo; view?: { screen: Screen } }
+  | { type: 'savedNotice/show'; label: string; undo?: SavedNoticeUndo; view?: SavedNoticeView }
   | { type: 'savedNotice/dismiss' }
   | { type: 'savedNotice/undo' }
   /* ── الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): الدمج تحويل

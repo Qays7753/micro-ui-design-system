@@ -14,6 +14,7 @@ import re
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
@@ -429,7 +430,7 @@ def enable_dev_bar(page, attempts=6):
     for _ in range(attempts):
         page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
         time.sleep(1.2)
-        b = page.evaluate("""(() => { const e = [...document.querySelectorAll('button')].find((e) => e.textContent.includes('أعد البيانات')); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+        b = page.evaluate("""(() => { const e = [...document.querySelectorAll('button')].find((e) => e.textContent.includes('أعد البيانات')); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
         page.touchscreen.tap(b["x"], b["y"])
         page.wait_for_selector(".mds-sheet-panel", timeout=8000)
         time.sleep(1.4)
@@ -450,7 +451,18 @@ def enable_dev_bar(page, attempts=6):
     page.mouse.move(pt["x"], pt["y"]); page.mouse.down(); time.sleep(0.7); page.mouse.up()
     page.wait_for_selector(".sim-panel", timeout=8000); time.sleep(0.4)
     key = page.evaluate("""(() => { const t = [...document.querySelectorAll('.mds-toggle')].find((e) => e.textContent.includes('إظهار شريط المطوّر')); const i = t && t.querySelector('input'); if (!i) return null; const r = i.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
-    page.touchscreen.tap(key["x"], key["y"]); time.sleep(0.4)
+    if key:
+        page.touchscreen.tap(key["x"], key["y"]); time.sleep(0.4)
+    # الجولة 4 (الأول): اللمس بالإحداثيات الخام لم يقلب مفتاح المكتبة في
+    # هذه البيئة (رصد المشي: الشريط لا يظهر بعد الدخول و«غير منطبق»
+    # التاريخي للشريط) — locator.tap يحمل الضغطة إلى المفتاح نفسه كما
+    # في خطوة مفتاح المبالغ القائمة، فيظهر الشريط وتصبح شارته هي مدخل
+    # لوحة المحاكاة بعد الدخول (مفاتيح فشل الجولة 4 تُقرأ منها).
+    dev_row = page.locator(".sim-panel .mds-toggle", has_text="إظهار شريط المطوّر").first
+    if not (page.evaluate("(() => { const t = [...document.querySelectorAll('.mds-toggle')].find((e) => e.textContent.includes('إظهار شريط المطوّر')); const i = t && t.querySelector('input'); return i ? i.checked : false; })()")):
+        dev_row.scroll_into_view_if_needed()
+        dev_row.tap(timeout=6000)
+        time.sleep(0.4)
     page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000); time.sleep(1.0)
 
 
@@ -904,6 +916,491 @@ def defects_main():
     print(f"\n=== {engine}: جولة الأعطال اكتملت ===")
 
 
+# ═══ الجولة 4 (الأول) — البندان 2 إلى 4 (أمر البند 5): توقعات القائمة
+# الجديدة مع PANEL_NEXT_READY مفتوحاً ومغلقاً، بلا حذف خطوة — الأداة
+# تتبع عقد بنائها (البند 221): المغلق = لوحة الحساب القائمة بفحوصها
+# نفسها والبنود الجديدة غائبة غياباً مسجلاً، والمفتوح = القائمة
+# الجديدة بفحوصها المكافئة: نسخة بيانات المشروع تنزّل ملفاً حقيقياً
+# يُقرأ محتواه، و«ابدأ من جديد» بفشل كل خطوة (لا يُمسح شيء) ثم نجاحاً
+# يمسح المشروع المفتوح وحده والمشروع الآخر كما هو، وقسم الأجهزة
+# بكل حالاته. تُشغَّل خطوات القائمة وحدها: ‎--only menu. ══════════
+
+
+def sim_counts(page):
+    """أعداد الطلبات والحركات والديون من التخزين المحفوظ — الدليل على
+    ما تغير وما بقي بعد فشل خطوة أو نجاح المسح."""
+    return page.evaluate(
+        """(() => { try {
+             const raw = window.localStorage.getItem('micro-sim:v7');
+             if (!raw) return null;
+             const s = (JSON.parse(raw).state ?? {});
+             return {
+               yOrders: (s.orders ?? []).filter((o) => o.project === 'yasmine').length,
+               rOrders: (s.orders ?? []).filter((o) => o.project === 'reef').length,
+               movements: (s.movements ?? []).length,
+               debts: (s.debts ?? []).length,
+             };
+           } catch { return null; } })()"""
+    )
+
+
+def sim_panel_toggle(a, page, label):
+    """قلب مفتاح في لوحة المحاكاة بالاسم — تُفتح بالضغطة المطوّلة على
+    شارة النسخة ويُقلب المفتاح باللمس الحقيقي (locator.tap يجلب
+    الفعل إلى المفتاح نفسه) ويُغلق: نمط «إظهار شريط المطوّر»."""
+    a.long_press("[data-sim-version]", f"لوحة المحاكاة (قلب «{label}»)")
+    page.wait_for_selector(".sim-panel", timeout=8000)
+    time.sleep(0.4)
+    row = page.locator(".sim-panel .mds-toggle", has_text=label).first
+    if row.count() == 0:
+        page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000)
+        print(f"!! مفتاح «{label}» غير موجود في لوحة المحاكاة")
+        return False
+    row.scroll_into_view_if_needed()
+    row.tap(timeout=6000)
+    time.sleep(0.4)
+    page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000)
+    time.sleep(0.5)
+    return True
+
+
+def _owner_panel_legacy(a, page):
+    """القائمة القائمة (PANEL_NEXT مغلق): فحوصها كما كانت حرفياً —
+    لا حذف ولا إضعاف — مع سطر غياب بنود الجولة 4."""
+    panel_open = page.evaluate("Boolean(document.querySelector('.mds-side-panel'))")
+    panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { projects: t.includes('مشاريعي'), reef: t.includes('حلويات بيت الريف'), settings: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('مايكرو، الإصدار') }; })()")
+    a.record("اليوم", "لوحة الحساب تفتح من زر القائمة (115/K4)",
+             f"اللوحة مفتوحة ({panel_open}) · مشاريعي ({panel_has['projects']}) · الريف ({panel_has['reef']}) · الإعدادات ({panel_has['settings']}) · الخروج ({panel_has['signOut']}) · الإصدار ({panel_has['version']})",
+             panel_open and all(panel_has.values()))
+    a.shot("owner-account-panel")
+    # الجولة 4 (البندان 2 و3): في المغلق القائمة القائمة — البنود
+    # الجديدة غائبة كلياً (خلف المفتاح: لا مدخل مستخدم).
+    absent = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { dl: t.includes('نزّل نسخة من بيانات مشروعك'), fresh: t.includes('ابدأ من جديد'), devices: t.includes('الأجهزة') }; })()")
+    a.record("القائمة", "PANEL_NEXT مغلق: بنود الجولة 4 غائبة",
+             f"لا تنزيل نسخة ({not absent['dl']}) · لا ابدأ من جديد ({not absent['fresh']}) · لا قسم أجهزة ({not absent['devices']})",
+             not absent['dl'] and not absent['fresh'] and not absent['devices'])
+    # التبديل من اللوحة: يغلقها (ح06). الاسم صار في رأس اللوحة
+    # (115/K4) فلا مربع في الشريط يتبدل — ننتظر خروجها فعلًا ثم
+    # نفتحها بالزر ونقرأ الرأس بعد استقراره.
+    a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف داخل اللوحة")
+    a.wait_no_panel()
+    time.sleep(0.3)
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد التبديل)")
+    a.wait_panel()
+    time.sleep(0.4)
+    a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
+             "سطر الواجهة في رأس اللوحة اسمه الحلويات (115/K4: h2 اسم الشخص، والمشروع في السطر تحته — 5.4)",
+             page.evaluate("document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('الريف') ?? false"))
+    a.close_panel("إغلاق اللوحة بعد فحص الرأس")
+    # DIAGNOSIS #34 (للوكيل الأول): على ويب‌كِت، النقرة اللاحقة لصفٍّ
+    # يُغلق لوحته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
+    # مكوّن مسجَّل بالدليل، لا يُصلح هنا ولا يُخفى. (جسر التاريخ
+    # في المحاكاة حُصّن ضده في ح39 فلا يفسد التوازن بعد الآن.)
+    # قرار المالك 2026-12-08: التسجيل «سليم» كان يخفي عيبًا حقيقيًا
+    # (الثابت 10: لا يُخفى عيب) — يُسجَّل «معطوب» بإحالة إلى #34،
+    # والمشي يتكمل كما هو.
+    ghost = a.sheet()
+    if ghost["open"] and ghost.get("label") == "سجّل حركة":
+        a.record("اليوم", "النقرة الشبحية بعد صف المشروع (DIAGNOSIS #34)",
+                 f"ورقة «{ghost['label']}» فُتحت خلف الإصبع على ويب‌كِت — عيب مكوّن مسجَّل للوكيل الأول بالدليل (DIAGNOSIS-PHONE #34)", False)
+        a.close_by_scrim("إغلاق ورقة الحركة الشبحية (#34)")
+    a.tap('button[aria-label="القائمة"]', "زر القائمة مجددًا")
+    a.wait_panel()
+    a.tap('.mds-side-panel .mds-object-row:has-text("Zman Greens")', "عودة إلى Zman Greens")
+    time.sleep(0.8)
+    # النقرة الشبحية الثانية (DIAGNOSIS #34 نفسه): صفُّ العودة يُغلق
+    # اللوحة فتسقط نقرته اللاحقة على بلاطة — تُغلق والتوازن محفوظ (ح39).
+    ghost2 = a.sheet()
+    if ghost2["open"] and ghost2.get("label") == "سجّل حركة":
+        a.close_by_scrim("إغلاق ورقة الحركة الشبحية الثانية (#34)")
+    # إخفاء المبالغ من «السريعة» في اللوحة — Toggle هو الصف نفسه
+    # (كل الصف يُضغط) ويكتب الحالة المحفوظة نفسها.
+    a.tap('button[aria-label="القائمة"]', "زر القائمة")
+    a.wait_panel()
+    a.tap('.mds-side-panel .mds-toggle', "صف إخفاء المبالغ (Toggle)")
+    time.sleep(0.4)
+    toggle_on = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel .mds-toggle'); return t ? t.className.includes('mds-toggle--selected') : false; })()")
+    a.record("اليوم", "«إخفاء المبالغ» داخل اللوحة", f"المفتاح مفعّل الآن ({toggle_on})", toggle_on)
+    # إعادة الإظهار: يُحطّ صف المفتاح في وسط عرض اللوحة أولًا —
+    # scroll_into_view يحاذيه بأعلى اللوحة فيقع تحت شريط المطوّر
+    # الثابت (المشي بإبرازه) فتُحجب نقرته.
+    page.evaluate(
+        "(() => { const p = document.querySelector('.mds-side-panel-panel'); const t = p && p.querySelector('.mds-toggle');"
+        " if (p && t) { const r = t.getBoundingClientRect(); const pr = p.getBoundingClientRect();"
+        " p.scrollTop += Math.max(0, (r.top - pr.top) - 260); } })()"
+    )
+    time.sleep(0.25)
+    a.tap('.mds-side-panel .mds-toggle', "إعادة إظهار المبالغ")
+    time.sleep(0.3)
+    a.close_panel()
+
+
+def _fresh_download_step(a, page):
+    """خطوة تنزيل النسخة داخل ورقة «ابدأ من جديد» — تنزيل حقيقي يُقرأ
+    محتواه (المفتاح إلزامي قبل المسح)."""
+    with page.expect_download(timeout=15000) as dlinfo:
+        a.tap('.mds-sheet--size-full .sim-ppage-dl-step button', "خطوة تنزيل النسخة")
+    dl = dlinfo.value
+    data = json.loads(Path(dl.path()).read_text(encoding="utf-8"))
+    ok = data.get("project", {}).get("name") == "Zman Greens"
+    counts = data.get("counts", {})
+    a.record("ابدأ من جديد", "خطوة التنزيل الإلزامية تنزّل النسخة نفسها",
+             f"{dl.suggested_filename} — {counts}",
+             ok and counts.get("orders", 0) > 0 and counts.get("movements", 0) > 0)
+    time.sleep(0.3)
+
+
+def _open_fresh_sheet(a, page):
+    """فتح ورقة «ابدأ من جديد» من «إعدادات المشروع» (اللوحة مفتوحة)."""
+    a.tap('.mds-side-panel .sim-apanel-row:has-text("إعدادات المشروع")', "صف «إعدادات المشروع»")
+    page.wait_for_selector('.sim-ppage-title:has-text("إعدادات المشروع")', timeout=8000)
+    a.tap('.sim-ppage .sim-apanel-row:has-text("ابدأ من جديد")', "«ابدأ من جديد»")
+    page.wait_for_selector('.mds-sheet--size-full', timeout=8000)
+    time.sleep(0.4)
+
+
+def _close_fresh_sheet(a, page):
+    """إغلاق ورقة «ابدأ من جديد» من ✕ — فوق كتابة غير محفوظة يسأل
+    أولاً (W07) ف«اتركه» يغلقها. الشاشة الكاملة رأسها contextbar: ✕
+    أولاً ثم العنوان (12-sheet-or-page)."""
+    a.tap('.mds-sheet--size-full .mds-sheet-contextbar button', "✕ ورقة «ابدأ من جديد»")
+    time.sleep(0.5)
+    if page.evaluate("Boolean([...document.querySelectorAll('.mds-sheet')].some((s) => s.getAttribute('aria-label') === 'تترك ما كتبته؟'))"):
+        a.tap('.mds-sheet button:has-text("اتركه")', "«اتركه» — مغادرة الكتابة")
+        time.sleep(0.4)
+    try:
+        page.wait_for_selector('.mds-sheet--size-full', state='detached', timeout=8000)
+    except Exception:
+        pass
+    time.sleep(0.3)
+
+
+def _leave_to_today(a, page):
+    """الخروج من صفحة القائمة الفرعية وإغلاق اللوحة — لقلب مفتاح في
+    لوحة المحاكاة (شريطها تحت طبقات اللوحة والأوراق)."""
+    a.tap('.sim-ppage-back button', "رجوع من صفحة القائمة الفرعية")
+    time.sleep(0.4)
+    a.close_panel("إغلاق اللوحة (قبل قلب مفتاح لوحة المحاكاة)")
+
+
+def _owner_panel_next(a, page):
+    """القائمة الجديدة (PANEL_NEXT مفتوح): فحوصها المكافئة القوية —
+    البند 2 (نسخة بيانات المشروع: نجح بملف يُقرأ، وفشل بلا اتصال مع
+    «حاول مرة ثانية») والبند 4 (قسم الأجهزة: تحميل، وخطأ مع محاولة،
+    وثلاثة أجهزة ثم واحداً، وتأكيد الخروج من كل الأجهزة)؛ البند 3 في
+    owner_fresh_walk آخر جولة المالك لأنه يمسح بيانات المشروع المفتوح.
+    مفاتيح الفشل تُقلب من لوحة المحاكاة واللوحة مغلقة (شريطها تحت
+    الطبقات)، فتُبنى كل حالة قبل فتح صفحتها — لا فحص يُحذف."""
+    panel_open = page.evaluate("Boolean(document.querySelector('.mds-side-panel'))")
+    panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { settings: t.includes('إعدادات المشروع'), login: t.includes('الدخول والأمان'), app: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('مايكرو، الإصدار') }; })()")
+    a.record("القائمة", "القائمة الجديدة (PANEL_NEXT مفتوح) تفتح من زر القائمة",
+             f"اللوحة مفتوحة ({panel_open}) · إعدادات المشروع ({panel_has['settings']}) · الدخول والأمان ({panel_has['login']}) · إعدادات التطبيق ({panel_has['app']}) · الخروج ({panel_has['signOut']}) · الإصدار ({panel_has['version']})",
+             panel_open and all(panel_has.values()))
+    a.shot("owner-panel-next")
+
+    # ═══ البند 2: «نزّل نسخة من بيانات مشروعك» آخر «إعدادات المشروع» ═
+    a.tap('.mds-side-panel .sim-apanel-row:has-text("إعدادات المشروع")', "صف «إعدادات المشروع»")
+    page.wait_for_selector('.sim-ppage-title:has-text("إعدادات المشروع")', timeout=8000)
+    dl_ok = page.evaluate(
+        """(() => { const row = document.querySelector('.sim-ppage-dl');
+             return Boolean(row && row.textContent.includes('نزّل نسخة من بيانات مشروعك')
+               && row.textContent.includes('للاحتفاظ فقط. لا يمكن استعادتها داخل مايكرو حالياً.')); })()"""
+    )
+    no_import = not page.evaluate("Boolean(document.querySelector('.sim-ppage')?.textContent.includes('استيراد'))")
+    a.record("إعدادات المشروع", "«نزّل نسخة من بيانات مشروعك» آخر البنود وتحتها ملاحظتها — ولا زر استيراد",
+             f"الصف والملاحظة ({dl_ok}) · بلا استيراد ({no_import})",
+             dl_ok and no_import)
+    # نجح: التنزيل الحقيقي — ملف يُفتح ويُقرأ محتواه (الدليل).
+    with page.expect_download(timeout=15000) as dlinfo:
+        a.tap('.sim-ppage-dl', "صف تنزيل النسخة")
+    dl = dlinfo.value
+    data = json.loads(Path(dl.path()).read_text(encoding="utf-8"))
+    counts = data.get("counts", {})
+    file_ok = (
+        dl.suggested_filename.startswith("micro-yasmine-data-")
+        and data.get("project", {}).get("name") == "Zman Greens"
+        and counts.get("orders", 0) > 0
+        and counts.get("movements", 0) > 0
+        and counts.get("debts", 0) > 0
+    )
+    a.record("إعدادات المشروع", "النسخة ملف حقيقي من المشروع المفتوح وحده يُقرأ محتواه",
+             f"{dl.suggested_filename}: طلبات {counts.get('orders')} · حركات {counts.get('movements')} · ديون {counts.get('debts')}",
+             file_ok)
+    time.sleep(0.4)
+    done_ok = page.evaluate("Boolean(document.querySelector('.sim-ppage-dl')?.textContent.includes('نجح — نُزّلت النسخة'))")
+    a.record("إعدادات المشروع", "نجح التنزيل يظهر على الصف", f"«نجح — نُزّلت النسخة إلى جهازك.» ({done_ok})", done_ok)
+    # فشل: بلا اتصال → «لم يُنزَّل الملف» مع «حاول مرة ثانية» (ومنها
+    # تعاد فتفشل ثانية)، ثم رجوع الاتصال فنجح الصف نفسه.
+    _leave_to_today(a, page)
+    if sim_panel_toggle(a, page, "بلا اتصال"):
+        a.tap('button[aria-label="القائمة"]', "زر القائمة (قبل فشل التنزيل)")
+        a.wait_panel()
+        a.tap('.mds-side-panel .sim-apanel-row:has-text("إعدادات المشروع")', "صف «إعدادات المشروع» (بلا اتصال)")
+        page.wait_for_selector('.sim-ppage-title:has-text("إعدادات المشروع")', timeout=8000)
+        a.tap('.sim-ppage-dl', "صف التنزيل (بلا اتصال)")
+        time.sleep(1.4)
+        failed = page.evaluate("Boolean(document.querySelector('.sim-ppage-dl')?.textContent.includes('لم يُنزَّل الملف'))")
+        retry = page.evaluate("Boolean([...document.querySelectorAll('.sim-ppage-dl button')].some((b) => b.textContent.trim() === 'حاول مرة ثانية'))")
+        a.record("إعدادات المشروع", "فشل التنزيل بلا اتصال مع «حاول مرة ثانية»",
+                 f"«لم يُنزَّل الملف.» ({failed}) · زر المحاولة ({retry})",
+                 failed and retry)
+        a.tap('.sim-ppage-dl .sim-ppage-retry', "«حاول مرة ثانية» (بلا اتصال بعد)")
+        time.sleep(1.4)
+        failed2 = page.evaluate("Boolean(document.querySelector('.sim-ppage-dl')?.textContent.includes('لم يُنزَّل الملف'))")
+        a.record("إعدادات المشروع", "المحاولة بلا اتصال تفشل ثانية — لا شيء يُخفى",
+                 f"«لم يُنزَّل الملف.» باقية ({failed2})", failed2)
+        _leave_to_today(a, page)
+        sim_panel_toggle(a, page, "بلا اتصال")
+        a.tap('button[aria-label="القائمة"]', "زر القائمة (بعد رجوع الاتصال)")
+        a.wait_panel()
+        a.tap('.mds-side-panel .sim-apanel-row:has-text("إعدادات المشروع")', "صف «إعدادات المشروع» (بعد رجوع الاتصال)")
+        page.wait_for_selector('.sim-ppage-title:has-text("إعدادات المشروع")', timeout=8000)
+        with page.expect_download(timeout=15000) as dlinfo2:
+            a.tap('.sim-ppage-dl', "صف التنزيل بعد رجوع الاتصال")
+        dl2 = dlinfo2.value
+        a.record("إعدادات المشروع", "بعد رجوع الاتصال التنزيل ينجح من جديد",
+                 f"نُزّل {dl2.suggested_filename}", dl2.suggested_filename.startswith("micro-yasmine-data-"))
+        _leave_to_today(a, page)
+
+    # ═══ البند 4: قسم الأجهزة في «الدخول والأمان» ═════════════════════
+    # الخطأ أولاً (المفتاح مقلوب قبل الفتح)، ثم الحالات الباقية باتصال.
+    sim_panel_toggle(a, page, "بلا اتصال")
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (قبل خطأ الأجهزة)")
+    a.wait_panel()
+    a.tap('.mds-side-panel .sim-apanel-row:has-text("الدخول والأمان")', "صف «الدخول والأمان» (بلا اتصال)")
+    page.wait_for_selector('.sim-ppage-title:has-text("الدخول والأمان")', timeout=8000)
+    skel = page.evaluate("Boolean(document.querySelector('.sim-ppage-dev .mds-skeleton'))")
+    a.record("الدخول والأمان", "تحميل الأجهزة هيكل (لا أصفار ولا نص وهمي)",
+             f"هيكل Skeleton ظاهر عند الفتح ({skel})", skel)
+    time.sleep(1.4)
+    err = page.evaluate("Boolean(document.querySelector('.sim-ppage-dev')?.textContent.includes('تعذّر جلب الأجهزة'))")
+    retry = page.evaluate("Boolean([...document.querySelectorAll('.sim-ppage-dev button')].some((b) => b.textContent.trim() === 'حاول مرة ثانية'))")
+    a.record("الدخول والأمان", "خطأ بلا اتصال مع «حاول مرة ثانية»",
+             f"«تعذّر جلب الأجهزة.» ({err}) · زر المحاولة ({retry})", err and retry)
+    a.tap('.sim-ppage-dev .sim-ppage-retry', "«حاول مرة ثانية» (بلا اتصال بعد)")
+    time.sleep(1.4)
+    err2 = page.evaluate("Boolean(document.querySelector('.sim-ppage-dev')?.textContent.includes('تعذّر جلب الأجهزة'))")
+    a.record("الدخول والأمان", "المحاولة بلا اتصال تفشل ثانية",
+             f"«تعذّر جلب الأجهزة.» باقية ({err2})", err2)
+    _leave_to_today(a, page)
+    sim_panel_toggle(a, page, "بلا اتصال")
+    # وبالاتصال: الهيكل ثم ثلاثة أجهزة.
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (أجهزة باتصال)")
+    a.wait_panel()
+    a.tap('.mds-side-panel .sim-apanel-row:has-text("الدخول والأمان")', "صف «الدخول والأمان» (باتصال)")
+    page.wait_for_selector('.sim-ppage-title:has-text("الدخول والأمان")', timeout=8000)
+    skel2 = page.evaluate("Boolean(document.querySelector('.sim-ppage-dev .mds-skeleton'))")
+    a.record("الدخول والأمان", "التحميل هيكل عند كل فتح",
+             f"هيكل Skeleton ظاهر ({skel2})", skel2)
+    time.sleep(1.4)
+    dev = page.evaluate(
+        """(() => { const t = document.querySelector('.sim-ppage-dev')?.textContent ?? '';
+             return { rows: document.querySelectorAll('.sim-ppage-dev-row').length,
+                      thisDev: t.includes('هذا الجهاز'), now: t.includes('آخر استعمال: الآن'),
+                      removes: document.querySelectorAll('.sim-ppage-dev-remove').length }; })()"""
+    )
+    a.record("الدخول والأمان", "ثلاثة أجهزة تجريبية: الاسم وآخر استعمال، و«هذا الجهاز» على الحالي، و«أخرجه» للآخرين",
+             f"{dev['rows']} صفوف · هذا الجهاز ({dev['thisDev']}) · الآن ({dev['now']}) · أخرجه ×{dev['removes']}",
+             dev['rows'] == 3 and dev['thisDev'] and dev['now'] and dev['removes'] == 2)
+    # «أخرجه» لكل جهاز آخر → جهاز واحد فقط.
+    for i in range(2):
+        a.tap('.sim-ppage-dev-remove >> nth=0', f"«أخرجه» لجهاز آخر ({i + 1})")
+        time.sleep(0.35)
+    single = page.evaluate(
+        """(() => { const t = document.querySelector('.sim-ppage-dev')?.textContent ?? '';
+             return { current: t.includes('هاتفك الحالي'), removes: document.querySelectorAll('.sim-ppage-dev-remove').length }; })()"""
+    )
+    a.record("الدخول والأمان", "بعد «أخرجه» لكل جهاز آخر: جهاز واحد فقط",
+             f"الحالي وحده ({single['current']}) · بلا «أخرجه» ({single['removes'] == 0})",
+             single['current'] and single['removes'] == 0)
+    # «سجّل الخروج من كل الأجهزة» بتأكيد variant=choice — «إبقاء» يبقي
+    # الجلسة (خروجها الحقيقي مسار «سجّل الخروج» المفحوص في موضعه).
+    a.tap('.sim-ppage .sim-apanel-row:has-text("سجّل الخروج من كل الأجهزة")', "«سجّل الخروج من كل الأجهزة»")
+    time.sleep(0.5)
+    s = a.wait_sheet()
+    ask_ok = bool(s and s.get("label") == "سجّل الخروج من كل الأجهزة؟")
+    body = page.evaluate("(() => { const t = document.querySelector('.mds-sheet')?.textContent ?? ''; return { caption: t.includes('حسابك يُخرج من كل جهاز'), keep: Boolean([...document.querySelectorAll('.mds-sheet button')].find((b) => b.textContent.trim() === 'إبقاء')), out: Boolean([...document.querySelectorAll('.mds-sheet button')].find((b) => b.textContent.trim() === 'سجّل الخروج')) }; })()")
+    a.record("الدخول والأمان", "«سجّل الخروج من كل الأجهزة» ورقة تأكيد variant=choice",
+             f"السؤال ({ask_ok}) · الجملة ({body['caption']}) · إبقاء ({body['keep']}) · سجّل الخروج ({body['out']})",
+             ask_ok and body['caption'] and body['keep'] and body['out'])
+    a.tap('.mds-sheet button:has-text("إبقاء")', "«إبقاء» — لا خروج")
+    time.sleep(0.5)
+    a.record("الدخول والأمان", "«إبقاء» يغلق التأكيد بلا خروج",
+             "الأجهزة باقية بعد الإبقاء",
+             page.evaluate("Boolean(document.querySelector('.sim-ppage-dev-row'))"))
+    a.tap('.sim-ppage-back button', "رجوع من الدخول والأمان")
+    time.sleep(0.5)
+    a.close_panel()
+
+
+def owner_panel_steps(a, page):
+    """خطوات القائمة (المالك): عقد البناء هو الفاصل — لا حذف أي خطوة
+    من عقدين، ولكل عقده أسطره القوية المكافئة (البند 221)."""
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (فتح اللوحة — 115/K4)")
+    a.wait_panel()
+    nxt = page.evaluate("Boolean(document.querySelector('.mds-side-panel.sim-kpanel'))")
+    if nxt:
+        _owner_panel_next(a, page)
+    else:
+        _owner_panel_legacy(a, page)
+
+
+def owner_fresh_walk(a, page):
+    """البند 3 (الجولة 4): «ابدأ من جديد» — في بناء PANEL_NEXT المفتوح
+    تُمشى خطواته بالترتيب كله: ما يُمسح وما يبقى، ثم تنزيل النسخة
+    إلزامي، ثم كتابة «ابدأ من جديد» حرفياً، ثم زر المسح. فشل كل خطوة
+    (التنزيل بلا اتصال، والمسح نفسه بخطأ الحفظ) لا يمسح شيئاً —
+    الأعداد نفسها — ثم النجاح يمسح المشروع المفتوح وحده والمشروع
+    الآخر كما هو. في المغلق: القسم غائب مع القائمة القديمة.
+    يُمشى آخر جولة المالك لأنه يمسح بيانات المشروع المفتوح (دخول الدور
+    التالي يمسح التخزين فيعيد البذرة). مفاتيح الفشل تُقلب من لوحة
+    المحاكاة والورقة مغلقة (شريطها تحت الطبقات)، فتُبنى كل حالة قبل
+    فتح الورقة — كل مرحلة دورة كاملة صادقة."""
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (قبل «ابدأ من جديد»)")
+    a.wait_panel()
+    nxt = page.evaluate("Boolean(document.querySelector('.mds-side-panel.sim-kpanel'))")
+    if not nxt:
+        gone = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { fresh: !t.includes('ابدأ من جديد'), dl: !t.includes('نزّل نسخة من بيانات مشروعك') }; })()")
+        a.record("ابدأ من جديد", "PANEL_NEXT مغلق: لا «ابدأ من جديد» في القائمة القديمة",
+                 f"القسم غائب ({gone['fresh']}) · التنزيل غائب ({gone['dl']})",
+                 gone['fresh'] and gone['dl'])
+        a.close_panel("إغلاق اللوحة (مغلق)")
+        return
+    # بعد خطوات الحفظ قد يكون المشروع المفتوح الريف — «ابدأ من جديد»
+    # للمشروع المفتوح وحده: نعود إلى Zman Greens أولاً (K07).
+    cur = page.evaluate("document.querySelector('.mds-side-panel .sim-apanel-account-name')?.textContent ?? ''")
+    if "Zman" not in cur:
+        a.tap('.mds-side-panel .sim-apanel-row:has-text("مشاريعي وأعمالي")', "صف «مشاريعي وأعمالي»")
+        page.wait_for_selector('.sim-ppage-title:has-text("مشاريعي وأعمالي")', timeout=8000)
+        a.tap('.sim-ppage .sim-apanel-row:has-text("Zman Greens")', "العودة إلى Zman Greens")
+        time.sleep(0.6)
+        a.tap('.sim-ppage-back button', "رجوع من مشاريعي وأعمالي")
+        time.sleep(0.4)
+    a.tap('.mds-side-panel .sim-apanel-row:has-text("إعدادات المشروع")', "صف «إعدادات المشروع» (قبل «ابدأ من جديد»)")
+    page.wait_for_selector('.sim-ppage-title:has-text("إعدادات المشروع")', timeout=8000)
+    fresh_row = page.evaluate("Boolean([...document.querySelectorAll('.sim-ppage .sim-apanel-row')].some((x) => x.textContent.includes('ابدأ من جديد')))")
+    note = page.evaluate("Boolean(document.querySelector('.sim-ppage')?.textContent.includes('يمسح بيانات هذا المشروع وحده'))")
+    a.record("ابدأ من جديد", "قسم منفصل أحمر بعد نسخة البيانات — «ابدأ من جديد» وتحته ملاحظته",
+             f"الصف حاضر ({fresh_row}) · الملاحظة ({note})", fresh_row and note)
+    counts_before = sim_counts(page)
+
+    def _fresh_top(step_name):
+        top = page.evaluate(
+            """(() => { const s = document.querySelector('.mds-sheet--size-full'); const t = s?.textContent ?? '';
+                 const erase = [...s.querySelectorAll('button')].find((b) => b.textContent.includes('امسح بيانات المشروع'));
+                 return { label: s?.getAttribute('aria-label'), wiped: t.includes('يُمسح'), stays: t.includes('يبقى'),
+                          field: Boolean(s.querySelector('input')), erase: Boolean(erase),
+                          disabled: erase ? erase.disabled : null,
+                          dlReason: t.includes('نزّل نسخة بيانات المشروع أولاً'),
+                          typeReason: t.includes('اكتب «ابدأ من جديد» في الحقل') }; })()"""
+        )
+        return top
+
+    # ── المرحلة أ (بلا اتصال): فشل خطوة التنزيل — لا تقدم ولا مسح ──
+    _leave_to_today(a, page)
+    sim_panel_toggle(a, page, "بلا اتصال")
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (المرحلة أ: بلا اتصال)")
+    a.wait_panel()
+    _open_fresh_sheet(a, page)
+    top = _fresh_top(None)
+    a.record("ابدأ من جديد", "شاشة كتابة size=full: ما يُمسح وما يبقى أولاً، وزر المسح معطل وسببه الظاهر",
+             f"العنوان «{top.get('label')}» · يُمسح ({top['wiped']}) · يبقى ({top['stays']}) · الحقل ({top['field']}) · الزر معطل ({top['disabled']}) · سبب التنزيل ({top['dlReason']})",
+             top.get('label') == 'ابدأ من جديد' and top['wiped'] and top['stays'] and top['field'] and top['erase'] and top['disabled'] is True and top['dlReason'])
+    a.fill('.mds-sheet--size-full input', "ابدأ")
+    time.sleep(0.3)
+    still = page.evaluate("(() => { const s = document.querySelector('.mds-sheet--size-full'); const erase = [...s.querySelectorAll('button')].find((b) => b.textContent.includes('امسح بيانات المشروع')); return { disabled: erase.disabled, reason: s.textContent.includes('نزّل نسخة بيانات المشروع أولاً') }; })()")
+    a.record("ابدأ من جديد", "كتابة غير حرفية لا تُفعّل الزر — السبب يبقى التنزيل أولاً (الترتيب)",
+             f"معطل ({still['disabled']}) · السبب ({still['reason']})", still['disabled'] is True and still['reason'])
+    a.tap('.mds-sheet--size-full .sim-ppage-dl-step button', "خطوة التنزيل (بلا اتصال)")
+    time.sleep(1.4)
+    dl_failed = page.evaluate("Boolean(document.querySelector('.mds-sheet--size-full')?.textContent.includes('لم يُنزَّل الملف'))")
+    erase_still = page.evaluate("(() => { const s = document.querySelector('.mds-sheet--size-full'); const erase = [...s.querySelectorAll('button')].find((b) => b.textContent.includes('امسح بيانات المشروع')); return erase.disabled; })()")
+    unchanged = sim_counts(page)
+    a.record("ابدأ من جديد", "فشل خطوة التنزيل يوقف العملية ولا يمسح شيئاً",
+             f"«لم يُنزَّل الملف.» ({dl_failed}) · الزر معطل ({erase_still}) · الأعداد كما كانت ({unchanged == counts_before})",
+             dl_failed and erase_still is True and unchanged == counts_before)
+    a.tap('.mds-sheet--size-full .sim-ppage-dl-step button', "«حاول مرة ثانية» للخطوة (بلا اتصال بعد)")
+    time.sleep(1.4)
+    dl_failed2 = page.evaluate("Boolean(document.querySelector('.mds-sheet--size-full')?.textContent.includes('لم يُنزَّل الملف'))")
+    a.record("ابدأ من جديد", "المحاولة بلا اتصال تفشل ثانية — لا شيء يُخفى",
+             f"«لم يُنزَّل الملف.» باقية ({dl_failed2})", dl_failed2)
+    _close_fresh_sheet(a, page)
+    _leave_to_today(a, page)
+    sim_panel_toggle(a, page, "بلا اتصال")
+
+    # ── المرحلة ب (اتصال): التنزيل إلزامي ثم الكتابة الحرفية ──
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (المرحلة ب: تنزيل ناجح)")
+    a.wait_panel()
+    _open_fresh_sheet(a, page)
+    _fresh_download_step(a, page)
+    after_dl = page.evaluate("(() => { const s = document.querySelector('.mds-sheet--size-full'); const erase = [...s.querySelectorAll('button')].find((b) => b.textContent.includes('امسح بيانات المشروع')); return { disabled: erase.disabled, reason: s.textContent.includes('اكتب «ابدأ من جديد» في الحقل') }; })()")
+    a.record("ابدأ من جديد", "بعد التنزيل: سبب التعطيل صار الكتابة الحرفية",
+             f"معطل ({after_dl['disabled']}) · سبب الكتابة ({after_dl['reason']})",
+             after_dl['disabled'] is True and after_dl['reason'])
+    a.fill('.mds-sheet--size-full input', "ابدأ من جديد")
+    time.sleep(0.3)
+    enabled = page.evaluate("(() => { const s = document.querySelector('.mds-sheet--size-full'); const erase = [...s.querySelectorAll('button')].find((b) => b.textContent.includes('امسح بيانات المشروع')); return !erase.disabled; })()")
+    a.record("ابدأ من جديد", "كتابة «ابدأ من جديد» حرفياً تُفعّل زر المسح", f"الزر مفعّل ({enabled})", enabled)
+    _close_fresh_sheet(a, page)
+    _leave_to_today(a, page)
+
+    # ── المرحلة ج (خطأ في الحفظ): فشل المسح نفسه لا يمسح شيئاً ──
+    sim_panel_toggle(a, page, "خطأ في الحفظ")
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (المرحلة ج: خطأ في الحفظ)")
+    a.wait_panel()
+    _open_fresh_sheet(a, page)
+    _fresh_download_step(a, page)
+    a.fill('.mds-sheet--size-full input', "ابدأ من جديد")
+    time.sleep(0.3)
+    a.tap('.mds-sheet--size-full .mds-action-bar-primary', "زر المسح (خطأ في الحفظ)")
+    time.sleep(1.4)
+    failed = page.evaluate("Boolean(document.querySelector('.mds-sheet--size-full')?.textContent.includes('لم يُمسح شيء — حاول مرة ثانية'))")
+    unchanged2 = sim_counts(page)
+    a.record("ابدأ من جديد", "فشل خطوة المسح لا يمسح شيئاً — «حاول مرة ثانية»",
+             f"«لم يُمسح شيء» ({failed}) · الأعداد كما كانت ({unchanged2 == counts_before})",
+             failed and unchanged2 == counts_before)
+    a.tap('.mds-sheet--size-full .mds-action-bar-secondary', "«لم يُمسح شيء — حاول مرة ثانية» (خطأ الحفظ بعد)")
+    time.sleep(1.4)
+    failed2 = page.evaluate("Boolean(document.querySelector('.mds-sheet--size-full')?.textContent.includes('لم يُمسح شيء — حاول مرة ثانية'))")
+    unchanged3 = sim_counts(page)
+    a.record("ابدأ من جديد", "المحاولة بخطأ الحفظ تفشل ثانية ولا تمسح شيئاً",
+             f"«لم يُمسح شيء» باقية ({failed2}) · الأعداد كما كانت ({unchanged3 == counts_before})",
+             failed2 and unchanged3 == counts_before)
+    _close_fresh_sheet(a, page)
+    _leave_to_today(a, page)
+    sim_panel_toggle(a, page, "خطأ في الحفظ")
+
+    # ── المرحلة د (نجاح): المسح ✓ — المشروع المفتوح صفر والآخر كما هو ──
+    a.tap('button[aria-label="القائمة"]', "زر القائمة (المرحلة د: النجاح)")
+    a.wait_panel()
+    _open_fresh_sheet(a, page)
+    _fresh_download_step(a, page)
+    a.fill('.mds-sheet--size-full input', "ابدأ من جديد")
+    time.sleep(0.3)
+    a.tap('.mds-sheet--size-full .mds-action-bar-primary', "زر المسح (نجاح)")
+    page.wait_for_selector('.mds-sheet--size-full', state='detached', timeout=10000)
+    time.sleep(0.6)
+    after = sim_counts(page)
+    a.record("ابدأ من جديد", "النجاح يمسح المشروع المفتوح وحده والورقة تُغلق بعد ✓",
+             f"بعد المسح: ياسمين {after['yOrders']} طلباً · {after['movements']} حركة · {after['debts']} ديناً — والريف {after['rOrders']} كما هو",
+             after['yOrders'] == 0 and after['movements'] == 0 and after['debts'] == 0 and after['rOrders'] == counts_before['rOrders'])
+    # المشروع الآخر كما هو: الرجوع من K08 أولاً (الورقة أُغلقت بعد ✓
+    # وصفحتها باقية فوق اللوحة المفتوحة تحتها)، ثم «مشاريعي وأعمالي» —
+    # طلباته اثنان (حركاته الثلاثة عرض ثابت لا يعيش في الحالة).
+    time.sleep(0.8)
+    a.tap('.sim-ppage-back button', "رجوع من إعدادات المشروع (بعد المسح)")
+    time.sleep(0.5)
+    a.tap('.mds-side-panel .sim-apanel-row:has-text("مشاريعي وأعمالي")', "«مشاريعي وأعمالي» (التحقق)")
+    page.wait_for_selector('.sim-ppage-title:has-text("مشاريعي وأعمالي")', timeout=8000)
+    reef = page.evaluate("Boolean([...document.querySelectorAll('.sim-ppage .sim-apanel-row')].some((x) => x.textContent.includes('حلويات بيت الريف')))")
+    a.record("ابدأ من جديد", "المشروع الآخر كما هو في مشاريعي وأعمالي",
+             f"صف الريف حاضر ({reef})", reef)
+    # الرجوع من صفحة K07 قبل إغلاق اللوحة — الطبقة (z41) تغطي رأسها.
+    a.tap('.sim-ppage-back button', "رجوع من مشاريعي وأعمالي (نهاية المشي)")
+    time.sleep(0.4)
+    a.close_panel("إغلاق اللوحة — نهاية مشي القائمة")
+
+
 def main():
     if "--defects" in sys.argv:
         defects_main()
@@ -932,6 +1429,16 @@ def main():
         page.reload(wait_until="networkidle")
         a = Audit(page, engine)
 
+        # ═══ خطوات القائمة وحدها (الجولة 4 أمر البند 5): ‎--only menu —
+        #     توقعات القائمة الجديدة والبنود 2 إلى 4 مع PANEL_NEXT_READY
+        #     مفتوحاً ومغلقاً، بلا حذف خطوة ولا جولة كاملة. ═══════════
+        if only == "menu":
+            enter_owner_with_devbar(page)
+            a.record("اختيار الدور", "صف «Zman Greens» (مالك)",
+                     f"دخل «مشروعي الآن» ({a.body()})", a.body() == "today")
+            owner_panel_steps(a, page)
+            owner_fresh_walk(a, page)
+
         # ═══ المالك ═══════════════════════════════════════════════════════
         if only in (None, "owner"):
             enter_owner_with_devbar(page)
@@ -941,68 +1448,10 @@ def main():
             # ContextBar: the three shared openers — المجموعة 3 (§5.1)
             # مع 115/K4: زر القائمة هو المدخل الوحيد (مربع الحساب حُذف
             # من الشريط)، ويفتح اللوحة الجانبية الحقيقية.
-            a.tap('button[aria-label="القائمة"]', "زر القائمة (فتح اللوحة — 115/K4)")
-            a.wait_panel()
-            panel_open = page.evaluate("Boolean(document.querySelector('.mds-side-panel'))")
-            panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { projects: t.includes('مشاريعي'), reef: t.includes('حلويات بيت الريف'), settings: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('مايكرو، الإصدار') }; })()")
-            a.record("اليوم", "لوحة الحساب تفتح من زر القائمة (115/K4)",
-                     f"اللوحة مفتوحة ({panel_open}) · مشاريعي ({panel_has['projects']}) · الريف ({panel_has['reef']}) · الإعدادات ({panel_has['settings']}) · الخروج ({panel_has['signOut']}) · الإصدار ({panel_has['version']})",
-                     panel_open and all(panel_has.values()))
-            a.shot("owner-account-panel")
-            # التبديل من اللوحة: يغلقها (ح06). الاسم صار في رأس اللوحة
-            # (115/K4) فلا مربع في الشريط يتبدل — ننتظر خروجها فعلًا ثم
-            # نفتحها بالزر ونقرأ الرأس بعد استقراره.
-            a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف داخل اللوحة")
-            a.wait_no_panel()
-            time.sleep(0.3)
-            a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد التبديل)")
-            a.wait_panel()
-            time.sleep(0.4)
-            a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
-                     "سطر الواجهة في رأس اللوحة اسمه الحلويات (115/K4: h2 اسم الشخص، والمشروع في السطر تحته — 5.4)",
-                     page.evaluate("document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('الريف') ?? false"))
-            a.close_panel("إغلاق اللوحة بعد فحص الرأس")
-            # DIAGNOSIS #34 (للوكيل الأول): على ويب‌كِت، النقرة اللاحقة لصفٍّ
-            # يُغلق لوحته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
-            # مكوّن مسجَّل بالدليل، لا يُصلح هنا ولا يُخفى. (جسر التاريخ
-            # في المحاكاة حُصّن ضده في ح39 فلا يفسد التوازن بعد الآن.)
-            # قرار المالك 2026-12-08: التسجيل «سليم» كان يخفي عيبًا حقيقيًا
-            # (الثابت 10: لا يُخفى عيب) — يُسجَّل «معطوب» بإحالة إلى #34،
-            # والمشي يتكمل كما هو.
-            ghost = a.sheet()
-            if ghost["open"] and ghost.get("label") == "سجّل حركة":
-                a.record("اليوم", "النقرة الشبحية بعد صف المشروع (DIAGNOSIS #34)",
-                         f"ورقة «{ghost['label']}» فُتحت خلف الإصبع على ويب‌كِت — عيب مكوّن مسجَّل للوكيل الأول بالدليل (DIAGNOSIS-PHONE #34)", False)
-                a.close_by_scrim("إغلاق ورقة الحركة الشبحية (#34)")
-            a.tap('button[aria-label="القائمة"]', "زر القائمة مجددًا")
-            a.wait_panel()
-            a.tap('.mds-side-panel .mds-object-row:has-text("Zman Greens")', "عودة إلى Zman Greens")
-            time.sleep(0.8)
-            # النقرة الشبحية الثانية (DIAGNOSIS #34 نفسه): صفُّ العودة يُغلق
-            # اللوحة فتسقط نقرته اللاحقة على بلاطة — تُغلق والتوازن محفوظ (ح39).
-            ghost2 = a.sheet()
-            if ghost2["open"] and ghost2.get("label") == "سجّل حركة":
-                a.close_by_scrim("إغلاق ورقة الحركة الشبحية الثانية (#34)")
-            # إخفاء المبالغ من «السريعة» في اللوحة — Toggle هو الصف نفسه
-            # (كل الصف يُضغط) ويكتب الحالة المحفوظة نفسها.
-            a.tap('button[aria-label="القائمة"]', "زر القائمة")
-            a.wait_panel()
-            a.tap('.mds-side-panel .mds-toggle', "صف إخفاء المبالغ (Toggle)")
-            time.sleep(0.4)
-            toggle_on = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel .mds-toggle'); return t ? t.className.includes('mds-toggle--selected') : false; })()")
-            a.record("اليوم", "«إخفاء المبالغ» داخل اللوحة", f"المفتاح مفعّل الآن ({toggle_on})", toggle_on)
-            # إعادة الإظهار: يُحطّ صف المفتاح في وسط عرض اللوحة أولًا —
-            # scroll_into_view يحاذيه بأعلى اللوحة فيقع تحت شريط المطوّر
-            # الثابت (المشي بإبرازه) فتُحجب نقرته.
-            page.evaluate(
-                "(() => { const p = document.querySelector('.mds-side-panel-panel'); const t = p && p.querySelector('.mds-toggle');"
-                " if (p && t) { const r = t.getBoundingClientRect(); const pr = p.getBoundingClientRect();"
-                " p.scrollTop += Math.max(0, (r.top - pr.top) - 260); } })()"
-            )
-            time.sleep(0.25)
-            a.tap('.mds-side-panel .mds-toggle', "إعادة إظهار المبالغ")
-            time.sleep(0.3)
-            a.close_panel()
+            # الجولة 4 (أمر البند 5): الخطوات انتقلت حرفياً إلى
+            # owner_panel_steps — عقد البناء هو الفاصل (لا حذف خطوة)،
+            # ومعها توقعات القائمة الجديدة والبنود 2 إلى 4.
+            owner_panel_steps(a, page)
 
             # أدواتي (MICRO-TOOLS-1.0 — الوكيل الرابع): المدخلان الحقيقيان
             # والرجوع منها — زرا بطاقة «مبيعات اليوم» (الظاهران معاً بعد
@@ -2269,6 +2718,11 @@ def main():
             a.record("الحفظ على الجهاز", "إعادة فتح التطبيق",
                      f"شاشة الأدوار فُتحت ({role_screen == 1}) ودخل المالك ({entered}) — المشروع «{proj}» والمبالغ ما تزال مخفية ({hidden_now})",
                      role_screen == 1 and entered and "الريف" in proj and hidden_now is True)
+
+            # الجولة 4 البند 3 (الأول): «ابدأ من جديد» آخر جولة المالك —
+            # يمسح بيانات المشروع المفتوح وحده (دخول الدور التالي يمسح
+            # التخزين فيعيد البذرة للجولات الباقية).
+            owner_fresh_walk(a, page)
 
 
         # ═══ السائق ═══════════════════════════════════════════════════════

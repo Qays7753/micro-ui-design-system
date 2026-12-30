@@ -1,0 +1,175 @@
+diff --git a/ds/src/components/AskPanel/AskPanel.css b/ds/src/components/AskPanel/AskPanel.css
+index 9e540b8f9..ed9914fa0 100644
+--- a/ds/src/components/AskPanel/AskPanel.css
++++ b/ds/src/components/AskPanel/AskPanel.css
+@@ -395,7 +395,7 @@
+    دائماً — بالنِسب بلا معايرة بكسلية، فتسري على كل عرض وخط ومحرك.
+    الصفوف بلا ثالثة تبقى على سقف الرقاقة الواحدة (لا قطع مطلوب
+    منها: ثانية 79د تكفيها). */
+-.mds-ask-panel-suggestions:has(> .mds-ask-suggestion:nth-child(3))
++.mds-ask-panel-suggestions:not(.mds-ask-panel-suggestions--list):has(> .mds-ask-suggestion:nth-child(3))
+   > .mds-ask-suggestion:nth-child(-n + 2) {
+   max-width: min(
+     var(--mds-size-chip-max-width),
+@@ -430,6 +430,44 @@
+   animation-delay: var(--mds-motion-duration-xs);
+ }
+ 
++/* MICRO-R8: الاقتراحات قائمة عمودية. كل سؤال كامل في سطره، وعلى خط كبير ينزل لسطرين. */
++.mds-ask-panel-suggestions--list {
++  flex-flow: column nowrap;
++  gap: 0;
++  margin-inline: 0;
++  padding-inline: 0;
++  overflow-x: visible;
++}
++
++.mds-ask-panel-suggestions--list > .mds-ask-suggestion:nth-child(n) {
++  inline-size: 100%;
++  font-size: var(--mds-type-body-size);
++  line-height: var(--mds-type-body-line);
++  max-width: none;
++  min-height: var(--mds-size-touch-min);
++  height: auto;
++  padding: var(--mds-space-8) 0;
++  border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
++  border-radius: 0;
++  background-color: transparent;
++  text-align: start;
++}
++
++.mds-ask-panel-suggestions--list > .mds-ask-suggestion:nth-child(n):active { background-color: var(--mds-color-surface-pressed); }
++.mds-ask-panel-suggestions--list > .mds-ask-suggestion:last-child { border-block-end: none; }
++.mds-ask-panel-suggestions--list .mds-ask-suggestion-label { white-space: normal; }
++.mds-ask-suggestion-line {
++  display: block;
++  color: var(--mds-color-status-waiting-fg);
++}
++
++.mds-ask-suggestion-match {
++  background-color: transparent;
++  color: var(--mds-color-brand-signal-text);
++}
++
++.mds-ask-panel-suggestions--list > .mds-ask-suggestion--all { color: var(--mds-color-brand-text); }
++
+ @keyframes mds-ask-suggestion-slide {
+   from {
+     opacity: 0;
+@@ -461,7 +499,9 @@
+ }
+ 
+ .mds-ask-panel-jump.mds-icon-button {
+-  position: relative;
++  /* MICRO-R8: كانت position: relative هنا تلغي absolute فوقها، فيقف الزر
++     نصفه خارج الشاشة. */
++  position: absolute;
+   color: var(--mds-color-text-primary);
+ }
+ 
+diff --git a/ds/src/components/AskPanel/AskPanel.tsx b/ds/src/components/AskPanel/AskPanel.tsx
+index 8ee8b2438..321278789 100644
+--- a/ds/src/components/AskPanel/AskPanel.tsx
++++ b/ds/src/components/AskPanel/AskPanel.tsx
+@@ -49,6 +49,19 @@ import type { MicroLogoSymbolMotion } from '../../lib/micro-logo';
+ import type { AskPanelProps } from './AskPanel.types';
+ import './AskPanel.css';
+ 
++/** MICRO-R8: الكلمة التي كتبها المستخدم، داخل السؤال المقترح. */
++function marked(text: string, match?: string) {
++  const at = match ? text.indexOf(match) : -1;
++  if (!match || at < 0) return text;
++  return (
++    <>
++      {text.slice(0, at)}
++      <mark className="mds-ask-suggestion-match">{match}</mark>
++      {text.slice(at + match.length)}
++    </>
++  );
++}
++
+ export function AskPanel({
+   label,
+   caption,
+@@ -58,6 +71,9 @@ export function AskPanel({
+   empty = false,
+   welcome,
+   suggestions,
++  suggestionsLayout = 'row',
++  onAllSuggestions,
++  match,
+   placeholder,
+   inputMode = 'text',
+   onModeChange,
+@@ -140,6 +156,7 @@ export function AskPanel({
+   const suggestionsRow = useRef<HTMLDivElement>(null);
+   const guaranteePeek = () => {
+     const row = suggestionsRow.current;
++    if (row?.classList.contains('mds-ask-panel-suggestions--list')) return;
+     if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+     const peek = tokens.layout['scroll-peek-min'];
+     const gap = tokens.layout['chip-gap'];
+@@ -173,7 +190,7 @@ export function AskPanel({
+     }
+   };
+ 
+-  useLayoutEffect(guaranteePeek, [suggestions]);
++  useLayoutEffect(guaranteePeek, [suggestions, suggestionsLayout]);
+   useEffect(() => {
+     /* 162: نفس مراقبة FilterChips — الصندوق وحده لا يتغير حين يكبر
+      * الخط (رقاقاته تتغير)، فالرقاقات نفسها تُراقَب، وخط 200% عبر
+@@ -618,7 +635,12 @@ export function AskPanel({
+                40 (size.chip): خلفية surface-well، بلا إطار، وradius.full،
+                وأيقونة 16 بلون text-secondary، ونص type.label بلون
+                text-primary — لا تراكوتا (ف11). حتى 6 (§6). */
+-            <div className="mds-ask-panel-suggestions" role="group" aria-label={t('ask.suggestions')} ref={suggestionsRow}>
++            <div
++              className={['mds-ask-panel-suggestions', suggestionsLayout === 'list' ? 'mds-ask-panel-suggestions--list' : ''].filter(Boolean).join(' ')}
++              role="group"
++              aria-label={t('ask.suggestions')}
++              ref={suggestionsRow}
++            >
+               {suggestions.slice(0, 6).map((s) => {
+                 const text = typeof s === 'string' ? s : s.text;
+                 const icon =
+@@ -641,10 +663,20 @@ export function AskPanel({
+                     onClick={() => onSuggestion?.(text)}
+                   >
+                     {icon ? <span className="mds-ask-suggestion-icon" aria-hidden="true">{icon}</span> : null}
+-                    <span className="mds-ask-suggestion-label">{text}</span>
++                    <span className="mds-ask-suggestion-label">
++                      {suggestionsLayout === 'list' ? marked(text, match) : text}
++                      {typeof s === 'object' && s.line && suggestionsLayout === 'list' ? (
++                        <span className="mds-ask-suggestion-line mds-type-caption">{s.line}</span>
++                      ) : null}
++                    </span>
+                   </button>
+                 );
+               })}
++              {suggestionsLayout === 'list' && onAllSuggestions ? (
++                <button type="button" className="mds-ask-suggestion mds-ask-suggestion--all" onClick={onAllSuggestions}>
++                  <span className="mds-ask-suggestion-label">{t('ask.allQuestions')}</span>
++                </button>
++              ) : null}
+             </div>
+           ) : null}
+           {/* Decision 86 §4-9/§5: ONE semantic line ABOVE the box — the
+diff --git a/ds/src/components/AskPanel/AskPanel.types.ts b/ds/src/components/AskPanel/AskPanel.types.ts
+index 3163d397c..cd7a05af2 100644
+--- a/ds/src/components/AskPanel/AskPanel.types.ts
++++ b/ds/src/components/AskPanel/AskPanel.types.ts
+@@ -63,7 +63,13 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
+    *  Post-answer suggestions stay with their AskAnswer (74هـ) — this
+    *  slot serves the empty greeting and the answer-follow-ups alike.
+    *  DECISIONS.md treatment 2: they HIDE while a recording runs. */
+-  suggestions?: (string | { text: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' })[];
++  suggestions?: (string | { text: string; line?: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' })[];
++  /** MICRO-R8: ما كتبه المستخدم. يظهر بلون مختلف داخل القائمة العمودية. */
++  match?: string;
++  /** MICRO-R8: `list` = كل اقتراح في سطر كامل، تحت بعض، بلا قص. للبداية ولأثناء الكتابة. الافتراضي `row`. */
++  suggestionsLayout?: 'row' | 'list';
++  /** MICRO-R8: آخر سطر في القائمة، «كل الأسئلة». يظهر حين يُعطى الفعل. */
++  onAllSuggestions?: () => void;
+   /** The empty-state suggestion press — the ONLY send path (the chip
+    *  sends directly, K2.4's own behaviour in its new home). */
+   onSuggestion?: (text: string) => void;

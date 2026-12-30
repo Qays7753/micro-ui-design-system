@@ -87,10 +87,10 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(css).toContain('z-index: var(--mds-layer-sheet-2)');
   });
 
-  it('form variant: surface background, always 92%, fields directly (ت6/ت7)', () => {
+  it('12-sheet-or-page §2: the form variant is RETIRED — no class, no CSS, no type user', () => {
     const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
-    expect(css).toContain('.mds-sheet--form .mds-sheet-panel');
-    expect(css).toContain('height: 92%');
+    expect(css).not.toContain('.mds-sheet--form');
+    // the height pair and surface stay for whoever needs them elsewhere
     expect(css).toContain('background-color: var(--mds-color-surface)');
     // ت6: the content height floors/ceilings
     expect(css).toContain('min-height: 50%');
@@ -104,11 +104,13 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     // ت6: between two surfaces the surface-to-surface rhythm
     expect(css).toContain('var(--mds-layout-surface-to-surface)');
     const { container } = render(
-      <Sheet variant="form" label="سجّل حركة" onDismiss={() => {}}>
+      <Sheet label="سجّل حركة" onDismiss={() => {}}>
         <div />
       </Sheet>,
     );
-    expect(container.querySelector('.mds-sheet--form')).not.toBeNull();
+    expect(container.querySelector('.mds-sheet--form')).toBeNull();
+    // the short-sheet cap no longer carries the retired selector
+    expect(css).not.toContain('.mds-sheet:not(.mds-sheet--form');
   });
 
   it('MICRO-R7 12 §2: the choice variant — white panel, rows directly on it, the content height capped at 62%', () => {
@@ -116,7 +118,7 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     // the SHORT sheet: content height, capped at --mds-size-sheet-short-max
     // (62%) — the old 50% floor and 92% ceiling fall away for it
     expect(css).toContain(
-      '.mds-sheet:not(.mds-sheet--form, .mds-sheet--full, .mds-sheet--size-full) .mds-sheet-panel',
+      '.mds-sheet:not(.mds-sheet--full, .mds-sheet--size-full) .mds-sheet-panel',
     );
     expect(css).toContain('max-block-size: var(--mds-size-sheet-short-max)');
     expect(css).toContain('min-block-size: 0');

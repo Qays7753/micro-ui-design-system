@@ -10,6 +10,7 @@ import { useId } from 'react';
 import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names } from '../../lib/chart-kit/index';
 import { IsolatedText } from '../../lib/isolate';
 import { ArrowNextIcon, ArrowPrevIcon } from '../../icons';
+import { t } from '../../i18n/ar';
 import type { ChartBalanceProps, ChartBalanceSide } from './ChartBalance.types';
 import './ChartBalance.css';
 
@@ -113,7 +114,7 @@ export function ChartBalance({
           <button
             type="button"
             className="mds-chart-balance-heading"
-            aria-label={`${title}، ${onReturn.srLabel}`}
+            aria-label={t('chart.srTitleReturn', { title, back: onReturn.srLabel })}
             onClick={onReturn.onPress}
           >
             {/* العنوان داخل الزر: heading بدوره — القارئ يسمع aria-label
