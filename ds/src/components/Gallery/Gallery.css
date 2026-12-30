@@ -465,6 +465,32 @@
 .mds-gallery-overlay > *:disabled::before {
   background-color: var(--mds-color-disabled-bg);
 }
+/* ── overlayTone="light" (نموذج 13-market S12): حلقة surface وأيقونة
+   brand-text، والضغط يغيّر لون الحلقة وحدها (لا مربع 48 خلفها). ── */
+.mds-gallery--overlay-light .mds-gallery-overlay > * {
+  color: var(--mds-color-brand-text);
+}
+
+.mds-gallery--overlay-light .mds-gallery-overlay > *::before {
+  background-color: var(--mds-color-surface);
+}
+
+.mds-gallery--overlay-light .mds-gallery-overlay > *:active {
+  background-color: transparent;
+}
+
+.mds-gallery--overlay-light .mds-gallery-overlay > *:active::before {
+  transform: none;
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ── overlayInset="frame" (نموذج S12): الحلقة 40 عند 12 من أعلى
+   الصورة ومن جانبيها — صندوق اللمس 48 يتمركز عليها فينزل نصف الفرق
+   (4) من كل جهة، فالحشوة 12−4 (كانت قاعدة في CSS المحاكي). ── */
+.mds-gallery--overlay-frame .mds-gallery-overlays {
+  padding-block-start: calc(var(--mds-space-12) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  padding-inline: calc(var(--mds-space-12) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+}
 
 .mds-gallery-overlay > *:disabled:active::before {
   transform: none;

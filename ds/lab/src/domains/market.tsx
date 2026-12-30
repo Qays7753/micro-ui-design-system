@@ -216,6 +216,8 @@ function GalleryGarden() {
   const [idx, setIdx] = useState(0);
   const [navPresses, setNavPresses] = useState(0);
   const [viewer, setViewer] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [savedLight, setSavedLight] = useState(false);
   const four = [
     { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
     { value: SATIN, caption: 'طحين أبيض 50 كغ' },
@@ -234,6 +236,34 @@ function GalleryGarden() {
           the press-on-a-photo wiring is the host's (the spec pins no
           inline-press prop); the specimen lives in a lab-sheet-stage so
           the press scan keeps its stage discipline. */}
+      {/* جولة المكوّنات: أزرار الطرف فوق الصورة — الحفظ يبدّل حالته
+          (عادي/محفوظ/معطّل) في اللونين والبعدَين. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">overlays + dots="overlay": overlayTone="light" وoverlayInset="frame" (نموذج S12) — احفظ/أزل الحفظ</span>
+        <Gallery
+          items={four}
+          bleed
+          dots="overlay"
+          overlayTone="light"
+          overlayInset="frame"
+          value={idx}
+          onChange={setIdx}
+          overlays={{ end: (
+            <button type="button" aria-label="احفظ الإعلان" onClick={() => setSaved(!saved)} aria-pressed={saved}>
+              <SaveIcon size={20} weight={saved ? 'fill' : 'regular'} />
+            </button>
+          ) }}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">overlays بلون dark الافتراضي وبعد default — معطّل</span>
+        <Gallery
+          items={four}
+          overlays={{ end: (
+            <button type="button" aria-label="احفظ الإعلان" disabled onClick={() => setSavedLight(!savedLight)}>
+              <SaveIcon size={20} weight={savedLight ? 'fill' : 'regular'} />
+            </button>
+          ) }}
+        />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
         {/* The app's OWN trigger stays mounted in its own row (the 4.11
             lesson: its press must not unmount it) — the specimen stage
@@ -252,10 +282,23 @@ function GalleryGarden() {
 }
 
 function PriceTierTableGarden() {
+  const [hi, setHi] = useState(1);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <PriceTierTable items={TIERS} />
+      </div>
+      {/* جولة المكوّنات: البطاقات بمقاسَي السعر، والشريحة المطابقة تتبدل. */}
+      <div className="lab-row"><span className="lab-label">cards priceSize="sm" (نموذج S12) — الشريحة {hi + 1} مطابقة</span>
+        {[0, 1, 2].map((i) => (
+          <Button key={i} variant="text" size="sm" aria-pressed={hi === i} onPress={() => setHi(i)}>{`من ${TIERS[i].from}`}</Button>
+        ))}
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">cards priceSize="sm" + highlight</span>
+        <PriceTierTable variant="cards" unit="كرتونة" items={TIERS} highlight={hi} priceSize="sm" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">cards priceSize="md" (الافتراضي)</span>
+        <PriceTierTable variant="cards" unit="كرتونة" items={TIERS} highlight={hi} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.hidden'].text}</span>
         <PriceTierTable items={TIERS} locked />

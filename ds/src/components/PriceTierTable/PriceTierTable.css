@@ -139,6 +139,21 @@
   color: var(--mds-color-text-primary);
 }
 
+/* priceSize="sm" (نموذج S12 .ti .nm): السعر 17/24/500 في صندوق 24
+   بالضبط (‏8+20+24+8=60) — محاذاة وسطية تكبح امتداد صندوق السطر. */
+.mds-price-tier-cards--price-sm .mds-price-tier-card-price {
+  display: flex;
+  align-items: center;
+  block-size: var(--mds-type-amount-row-line);
+}
+
+.mds-price-tier-cards--price-sm .mds-price-tier-card-price .mds-money {
+  display: inline-block;
+  font-size: var(--mds-type-number-17-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-number-lg-weight);
+}
+
 .mds-price-tier-card--yours {
   /* العنصر المختار: بطاقة «سعرك» — خلفية الاسم المستقل (جولة الأساس،
      البند 2)؛ حبرها الدرجة الثانوية كما هو. */
