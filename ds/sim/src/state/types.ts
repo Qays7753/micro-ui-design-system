@@ -5,6 +5,7 @@
  * dispatch. What the experimenter records persists on the device (owner
  * decision 2) through state/storage.ts.
  */
+import type { AssistantConsent } from '../ask/assistant';
 import type {
   Debt,
   Delivery,
@@ -379,6 +380,10 @@ export interface UiState {
     personPhoto: string | null;
     /** اسم الحساب المحرَّر. */
     personName: string | null;
+    /** MICRO-R8 (البند 4): إذن الحساب للمساعد الذكي — مرة واحدة (granted)،
+     *  أو رفض سابق فلا يُسأل ثانية (refused)، أو أوقف من «الخصوصية»
+     *  (stopped). ولا شيء منه: بطاقة الإذن على أول سؤال غير مفهوم. */
+    assistant?: AssistantConsent;
   };
   /** المطابقة (P-50–P-53): جولة مطابقة جارية بمدخلات الموجود — عابر في
    *  الجلسة (الإجابات المحفوظة حركات حقيقية تبقى؛ والخروج بالنص «لاحقاً»
@@ -444,6 +449,9 @@ export interface SimToggles {
   slow: boolean;
   /** خطأ في الحفظ — every save fails while on. */
   saveError: boolean;
+  /** MICRO-R8 (البند 4، C11): فشل إرسال السؤال إلى المساعد الذكي — كل
+   *  إرسال يفشل ما دام التبديل مفتوحاً، والإذن باقٍ. */
+  assistantFail: boolean;
   /** وضع السائق — density="large" everywhere, all roles. */
   driverMode: boolean;
   /** O-16 (3.3 §7.3): حجز التوصيل موقوف للمشروع — حالة تصل من الإدارة

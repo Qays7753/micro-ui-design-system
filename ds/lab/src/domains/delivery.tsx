@@ -28,6 +28,7 @@ import {
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
+import { usePressLog, PressLog } from '../press-log';
 import { GOVERNORATE_OPTIONS as GOVERNORATES, DAY_OPTIONS as DAYS, CAR_OPTIONS as CARS } from '../filter-options';
 
 const PHONE = '079 123 4567';
@@ -409,6 +410,8 @@ function DriverApprovalStatusGarden() {
 }
 
 function DeliveryCompose() {
+  // البند 256: أزرار الشريط كانت بلا فعل — كل ضغطة تُكتب في سطر النتيجة تحت الشريط.
+  const [barLog, barPress] = usePressLog('الشريط');
   // أ11 (PLAN-DELIVERY): the delivery lab page built FROM COMPONENTS ALONE —
   // the three screens (O-01 directory, O-09 my bookings, O-10 booking detail)
   // with every state. The states gate presses every control — a REAL view
@@ -435,9 +438,10 @@ function DeliveryCompose() {
           SegmentedControl (P4). */}
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption="متصل" onPress={() => {}} />}
-        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption="متصل" onPress={() => barPress('تغيير المشروع')} />}
+        trailing={<><NotificationsButton value={3} onPress={() => barPress('الإشعارات')} /><AskButton onPress={() => barPress('اسأل')} /></>}
       />
+        <PressLog text={barLog} />
       <PageHeader label={ar['delivery.myBookings'].text} />
       {/* ب2 wireframe: «بانتظار قرارك 6 / 11 حجوزات قادمة» — the hero
           carries the decision count (variant=status words at
@@ -613,7 +617,7 @@ function DeliveryCompose() {
     <ContextBar
       label={ar['delivery.drivers'].text}
       leading={<Button variant="text" size="sm" onPress={() => fire('رجوع')}>{'→ ' + ar['delivery.drivers'].text}</Button>}
-      trailing={<AskButton onPress={() => {}} />}
+      trailing={<AskButton onPress={() => fire('اسأل')} />}
     />
     <FilterChips
       layout="cells"
@@ -826,6 +830,9 @@ function SearchFiltersGarden() {
           quickLabel={t('searchFilters.quick')}
         />
       </div>
+      {/* البند 256: نتيجة ضغط شرائح الزائر ظاهرة نصاً أيضاً (عدد المختار)،
+          فلا تعتمد قراءة الحياة على صفّ الحبات الذي يعيد ترتيب نفسه. */}
+      {guestSel.length ? <div className="lab-row lab-row--full"><span className="lab-label">شرائح الزائر المختارة: {guestSel.length}</span></div> : null}
       {/* داخل الصفحة (P01/P02): البطاقات — صفوف القيم والرقائق اللافّة. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stChosen')}</span>
         <FilterGroup title={t('searchFilters.route')}>

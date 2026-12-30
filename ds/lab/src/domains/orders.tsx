@@ -12,6 +12,7 @@
 import { useState } from 'react';
 import {AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText, IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField, Section, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon} from '@micro/ds';
 import type { DomainSection } from './index';
+import { usePressLog, PressLog } from '../press-log';
 
 const WEEK = [
   { date: '2026-11-22', items: 1 },
@@ -182,6 +183,8 @@ function SlotPickerGarden() {
 }
 
 function OrdersCompose() {
+  // البند 256: أزرار الشريط كانت بلا فعل — كل ضغطة تُكتب في سطر النتيجة تحت الشريط.
+  const [barLog, barPress] = usePressLog('الشريط');
   const [calNote, setCalNote] = useState('');
   const [calPresses, setCalPresses] = useState(0);
   const [chips, setChips] = useState<string[]>(['all']);
@@ -191,9 +194,10 @@ function OrdersCompose() {
     <div className="lab-compose-screen" data-ds-check="orders-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
-        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => barPress('تغيير المشروع')} />}
+        trailing={<><NotificationsButton value={3} onPress={() => barPress('الإشعارات')} /><AskButton onPress={() => barPress('اسأل')} /></>}
       />
+        <PressLog text={barLog} />
       <PageHeader label={t('nav.orders')} />
       {/* #84 (الملحق ب، P4 + الفحص 45): المبدّل «القائمة/التقويم» حُذف —
           وجهتان بمحتوى مختلف لا عروضٌ للمحتوى نفسه (ليس SegmentedControl،

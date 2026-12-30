@@ -66,6 +66,13 @@ export function SimPanel({
               selected={toggles.saveError}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { saveError: v } })}
             />
+            {/* MICRO-R8 (البند 4، C11): كل إرسال إلى المساعد الذكي يفشل ما دام
+                التبديل مفتوحاً — والإذن باقٍ. */}
+            <Toggle
+              label="فشل إرسال المساعد الذكي"
+              selected={toggles.assistantFail === true}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { assistantFail: v } })}
+            />
             <Toggle
               label="إخفاء المبالغ"
               selected={amountsHidden}
