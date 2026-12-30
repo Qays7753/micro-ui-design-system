@@ -112,9 +112,9 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   test('س9: «كم ربحت؟» من حساب المؤشرات نفسه (بند 3)', async () => {
     await openAsk('Zman Greens');
     await askQuestion('كم ربحت هالشهر؟');
-    /* الجملة تقول معنى الرقم: صافي المبيعات ناقص المصاريف، مع مصدر
-       «كيف حُسبت؟» من المؤشرات نفسها. */
-    expect(screen.getAllByText(/ربح هذا الشهر/).length).toBeGreaterThanOrEqual(1);
+    /* MICRO-R8 (السؤال 11): الجملة المعتمدة «ربحت هذا الشهر.» وتحتها صافي
+       المبيعات والمصاريف — من حساب المؤشرات نفسها («كيف حُسبت؟»). */
+    expect(screen.getAllByText(/ربحت هذا الشهر/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/صافي المبيعات/).length).toBeGreaterThanOrEqual(1);
   });
 

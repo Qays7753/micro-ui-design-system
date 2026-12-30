@@ -62,7 +62,8 @@ PASS/FAIL لكل فحص، ومحركان Chromium وWebKit، و`--target`، و`-
   23 على التابلت: عمود المحتوى لا يتجاوز breakpoint.content-max وهو في
      الوسط
   24 كل README.md مكوّن يبدأ بسطر الحالة
-  28 لا box-shadow ظل إلا elevation.float (الحلقات 0 0 0 W — هالة
+  28 لا box-shadow ظل إلا رموز elevation.* (float وsurface
+     وnotification-banner؛ الحلقات 0 0 0 W — هالة
      التركيز وحلقة النقطة وحد الصورة — ليست ظلال ارتفاع فلا تُحظر)،
      ولا z-index خارج layer.*
   33 TabBar بثوابته في كل دور: عدد التبويبات وترتيبها وأسماؤها (21.1)
@@ -85,7 +86,8 @@ PASS/FAIL لكل فحص، ومحركان Chromium وWebKit، و`--target`، و`-
      (بالقياس: عرض العنصر × عدده يملأ 288، لا إعفاء بالاسم)
   39 كل EmptyState له علامة K6: أيقونة 24 بلون brand-signal-text داخل
      دائرة size.empty-mark بلون brand-signal-tint، أول عنصر، محاذاة
-     البداية
+     البداية — إلا خيار art المعتمد (MICRO-R8 §4، 30/12/2026): الرسم مكانه
+     وأوله، والجملة على بدايته (البند 260)
   40 لا TabBar في شاشة فرعية، في أي دور (قرار 30)
 """
 import argparse
@@ -382,7 +384,7 @@ PART13_COVERAGE = [
     (25, "الارتفاع المضغوط من size.control-* أو touch-min", "linked", "ds-raw-values (قيم بالرمز وحدها؛ اختيار الدرجة مراجعة)"),
     (26, "المدد والمنحنيات من رموز الحركة", "linked", "ds-motion"),
     (27, "ألوان الضغط والتحديد والخطأ من role.*", "linked", "ds-raw-values (قيم بالرمز وحدها؛ اختيار الدور مراجعة)"),
-    (28, "لا box-shadow إلا elevation.float ولا z-index خارج layer.*", "here", "F12"),
+    (28, "لا box-shadow إلا رموز elevation.* ولا z-index خارج layer.*", "here", "F12"),
     (29, "كل مكوّن جديد له SPEC.md من القالب", "na", "لا مكوّن جديد بعد القائمة المغلقة (الموجز §9): يُفحص أول مكوّن جديد"),
     (30, "لا اسم مهجور يستعمله شيء", "stage", "A13 (بعد حذف المرادفات — القرار 46)"),
     (31, "60 إطاراً ولا تحريك width/height/inset", "stage", "A10 (صفحات مختبر الحركة)"),
@@ -393,7 +395,7 @@ PART13_COVERAGE = [
     (36, "لا تلميح ولا لفة دعوة لغير صاحب المشروع", "here", "K1.5، و21.1"),
     (37, "محاذاة السطح: الرأس والنص على خط واحد", "here", "L10"),
     (38, "القوائم الأفقية: توقف وpadding وحافة ظاهرة", "here", "L9"),
-    (39, "كل EmptyState بعلامة K6", "here", "K6، والقرار 48"),
+    (39, "كل EmptyState بعلامة K6 أو برسم art المعتمد", "here", "K6، والقرار 48، ومicro-r8/1 §4 (30/12/2026)"),
     (40, "لا TabBar في شاشة فرعية", "here", "L1، والقرار 30"),
     (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "here", "Y7، والقرار 49"),
     (42, "هامش الأمان لا يدخل ارتفاع الشريط", "here", "L11، والقرار 49"),
@@ -585,7 +587,9 @@ def check_shadow_layer(gate, target_root, files):
             if "box-shadow" in stripped:
                 value = stripped.split(":", 1)[1].strip().rstrip(";").strip() if ":" in stripped else ""
                 is_ring = bool(ring_re.match(stripped)) or value.startswith("inset")
-                is_none_or_float = value in ("none",) or "var(--mds-elevation-float)" in value
+                # البند 253: عائلة elevation.* كلها رموز ارتفاع (float وsurface
+                # وnotification-banner من micro-r5/2) — الظل برمز منها حلال.
+                is_none_or_float = value in ("none",) or "var(--mds-elevation-" in value
                 if not (is_ring or is_none_or_float):
                     if exempt:
                         waived += 1
@@ -1220,7 +1224,22 @@ PROBE_JS = r"""
     if (!vis(es)) continue;
     const mark = es.querySelector(':scope > .mds-empty-state-mark');
     const problems = [];
-    if (!mark) {
+    // البند 260 (MICRO-R8 — micro-r8/1/4-new-project، القرار المعتمد
+    // 30/12/2026): خيار `art` المعتمد يضع الرسم (جزء من لوحة StartArt)
+    // مكان علامة K6 في شاشة المشروع الجديد الفارغة («بلا الخيارين يبقى
+    // كما هو») — فالحالة ذات art تُفحص على عقد الرسم: أول عنصر ظاهر هو
+    // .mds-empty-state-art وفيه رسم، والجملة على بدايته؛ وكل EmptyState
+    // بلا art يبقى على عقد K6 كاملاً كما كان.
+    const art = es.classList.contains('mds-empty-state--art') ? es.querySelector(':scope > .mds-empty-state-art') : null;
+    if (art) {
+      const ar = art.getBoundingClientRect();
+      if (ar.width < 1 || ar.height < 1) problems.push('رسم الفراغ بلا حجم');
+      if (!art.firstElementChild) problems.push('رسم الفراغ فارغ');
+      const firstArt = [...es.children].filter(vis)[0];
+      if (firstArt !== art) problems.push('الرسم ليس أول عنصر');
+      const sentenceArt = es.querySelector('.mds-empty-state-sentence');
+      if (sentenceArt && Math.abs(startOf(sentenceArt) - startOf(art)) > 1) problems.push('الجملة ليست محاذاة بداية الرسم');
+    } else if (!mark) {
       problems.push('بلا علامة K6');
     } else {
       const cs = getComputedStyle(mark);
@@ -1591,6 +1610,18 @@ PROBE_JS = r"""
     const labelEl = grid.querySelector('.mds-quick-actions-tile-label');
     const font = parseFloat(getComputedStyle(labelEl || track).fontSize) || 14;
     const perRow = Math.max(1, Math.ceil(tiles.length / 2));
+    // البند 253: الشبكة المرسومة (art-home) لا تنهار أبداً بأمر
+    // المطابقة 26/12 (MARKET 2.0 §1.4: الرئيسية أربعة في الصف في
+    // صفّين على كل عرض وخط — «لا حالة عمودين في نموذج الأقسام أصلاً»،
+    // والمكوّن لا يُدخلها قياس الانهيار: `if (art) return`). فعمودها
+    // المرتسم هو عقدها كما catalog أعلاه، ولا اختبار اتساع اسم عليها.
+    if (grid.classList.contains('mds-quick-actions-grid--art-home')) {
+      if (xs !== perRow) {
+        out.gridColumns.push('شبكة الرئيسية المرسومة ' + (gi + 1) + ': ' + xs
+          + ' أعمدة لـ' + tiles.length + ' بلاطات — الصفّان من ' + perRow + ' على كل عرض وخط (§1.4)');
+      }
+      return;
+    }
     const colW = (container - (perRow - 1) * GAP) / perRow;
     let widest = 0;
     tiles.forEach((t2) => {

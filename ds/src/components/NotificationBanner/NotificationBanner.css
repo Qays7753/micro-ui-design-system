@@ -33,9 +33,7 @@
   border: 0;
   border-radius: var(--mds-radius-notification-card);
   background-color: var(--mds-color-surface);
-  box-shadow:
-    var(--mds-elevation-notification-banner),
-    0 0 0 1px var(--mds-color-surface-edge);
+  box-shadow: var(--mds-elevation-notification-banner), 0 0 0 1px var(--mds-color-surface-edge);
   color: var(--mds-color-text-primary);
   cursor: pointer;
   font-family: var(--mds-font-text);

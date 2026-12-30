@@ -55,13 +55,17 @@
   color: var(--mds-color-brand-anchor);
 }
 
-/* صف واحد يتحرك بالإصبع حتى حافة الشاشة. */
+/* صف واحد يتحرك بالإصبع حتى حافة الشاشة. البند 253 (13.38، L9): يتوقف
+   على حباته (proximity — السحبة القصيرة لا تقفز) بداية كل حبة على خط
+   المحتوى، وعقد الحافة: طرف الحبة التالية ظاهراً عند الحافة. */
 .mds-filter-bar-quick {
   position: relative;
   display: flex;
   gap: var(--mds-layout-chip-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) var(--mds-space-4);
 
@@ -73,6 +77,7 @@
 
 .mds-filter-bar-chip {
   position: relative;
+  scroll-snap-align: start;
   display: inline-flex;
   flex: none;
   align-items: center;
