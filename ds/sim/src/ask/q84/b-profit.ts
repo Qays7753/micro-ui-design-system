@@ -165,6 +165,19 @@ function countProducts(n: number): string {
   return n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : `${n} منتجات`;
 }
 
+/** سبب تغيّر الربح كلمة فصحى بسيطة — من تغيّر صافي المبيعات والمصاريف الفعلي. */
+export function profitCause(dSales: number, dExpenses: number, up: boolean): string {
+  if (dSales === 0 && dExpenses === 0) return 'لم تتغير مبيعاتك ولا مصاريفك';
+  if (dSales > 0 && dExpenses < 0) return 'لأن مبيعاتك زادت ونقصت مصاريفك';
+  if (dSales > 0 && dExpenses === 0) return 'لأن مبيعاتك زادت والمصاريف كما كانت';
+  if (dSales > 0) return up ? 'لأن مبيعاتك زادت أكثر من مصاريفك' : 'لأن مصاريفك زادت أكثر مما زادت مبيعاتك';
+  if (dSales === 0 && dExpenses < 0) return 'لأن مصاريفك نقصت والمبيعات كما كانت';
+  if (dSales === 0) return 'لأن مصاريفك زادت والمبيعات كما كانت';
+  if (dExpenses < 0) return up ? 'لأن مصاريفك نقصت أكثر مما نقصت مبيعاتك' : 'لأن مبيعاتك نقصت أكثر مما نقصت مصاريفك';
+  if (dExpenses === 0) return 'لأن مبيعاتك نقصت والمصاريف كما كانت';
+  return 'لأن مبيعاتك نقصت وزادت مصاريفك';
+}
+
 /** «ليش ربحي نزل أو زاد؟» — الجملة من التغيّر الفعلي للمبيعات والمصاريف. */
 function compareProfit(s: Parameters<Question84['build']>[0]): ReturnType<Question84['build']> {
   const x = ctx(s);
@@ -174,15 +187,7 @@ function compareProfit(s: Parameters<Question84['build']>[0]): ReturnType<Questi
   const dSales = now.netSales - before.netSales;
   const dExpenses = now.expenses - before.expenses;
   const up = diff > 0;
-  let cause: string;
-  if (dSales > 0 && dExpenses < 0) cause = 'لأن مبيعاتك زادت ونقصت مصاريفك';
-  else if (dSales > 0 && dExpenses === 0) cause = 'لأن مبيعاتك زادت والمصاريف كما كانت';
-  else if (dSales > 0) cause = up ? 'لأن مبيعاتك زادت أكثر من مصاريفك' : 'لأن مصاريفك زادت أكثر مما زادت مبيعاتك';
-  else if (dSales === 0 && dExpenses < 0) cause = 'لأن مصاريفك نقصت والمبيعات كما كانت';
-  else if (dSales === 0 && dExpenses > 0) cause = 'لأن مصاريفك زادت والمبيعات كما كانت';
-  else if (dSales < 0 && dExpenses < 0) cause = up ? 'لأن مصاريفك نقصت أكثر مما نقصت مبيعاتك' : 'لأن مبيعاتك نقصت أكثر مما نقصت مصاريفك';
-  else if (dSales < 0 && dExpenses === 0) cause = 'لأن مبيعاتك نقصت والمصاريف كما كانت';
-  else cause = 'لأن مبيعاتك نقصت وزادت مصاريفك';
+  const cause = profitCause(dSales, dExpenses, up);
   const unchanged = dSales === 0 && dExpenses === 0;
   return {
     n: 13, shape: 'compare',
