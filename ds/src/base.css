@@ -406,3 +406,25 @@ button,
   display: block;
 }
 
+
+/* MICRO-R8: شيء اختياري في نموذج: سطر صغير بدل حقل كامل («أضف وقتاً»، «أضف مدة»). */
+.mds-add-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-touch-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mds-color-brand-text);
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+}
+
+.mds-add-line--set { color: var(--mds-color-text-primary); }
+.mds-add-line:active { background-color: var(--mds-color-surface-pressed); }
+/* 23.2: السطر المعطَّل يهدأ بلون المعطَّل، كسائر أزرار المكتبة. */
+.mds-add-line:disabled { color: var(--mds-color-disabled-fg); cursor: default; }
+.mds-add-line-row { display: inline-flex; align-items: center; }

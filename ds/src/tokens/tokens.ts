@@ -583,6 +583,7 @@ export const tokens = {
     "control-md": 52,
     "control-lg": 56,
     "empty-mark": 48,
+    "empty-art": 136,
     "button": 52,
     "button-min-width": 96,
     "icon-button": 48,

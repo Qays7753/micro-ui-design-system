@@ -48,3 +48,34 @@
   display: inline-flex;
   max-width: var(--mds-size-empty-state-content-max);
 }
+
+/* ── MICRO-R8: الشاشة الفارغة كلها، برسم وعنوان وزر ── */
+.mds-empty-state--art {
+  align-items: stretch;
+  gap: var(--mds-space-4);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.mds-empty-state-art {
+  block-size: var(--mds-size-empty-art);
+  margin-block-end: var(--mds-space-12);
+  border-radius: var(--mds-radius-md);
+  overflow: hidden;
+}
+
+.mds-empty-state-art .mds-start-art { block-size: 100%; }
+
+.mds-empty-state-heading {
+  margin: 0;
+}
+
+.mds-empty-state--art .mds-empty-state-sentence {
+  max-width: none;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-empty-state--art .mds-empty-state-action {
+  display: grid;
+  max-width: none;
+  margin-block-start: var(--mds-space-12);
+}

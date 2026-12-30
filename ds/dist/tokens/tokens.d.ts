@@ -546,6 +546,7 @@ export declare const tokens: {
         readonly "control-md": 52;
         readonly "control-lg": 56;
         readonly "empty-mark": 48;
+        readonly "empty-art": 136;
         readonly button: 52;
         readonly "button-min-width": 96;
         readonly "icon-button": 48;

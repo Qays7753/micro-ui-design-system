@@ -936,6 +936,34 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "اعتمد الوقت";
     };
+    readonly 'timePicker.add': {
+        readonly kind: "button";
+        readonly text: "أضف وقتاً";
+    };
+    readonly 'timePicker.morning': {
+        readonly kind: "title";
+        readonly text: "صباحاً";
+    };
+    readonly 'timePicker.noon': {
+        readonly kind: "title";
+        readonly text: "بعد الظهر";
+    };
+    readonly 'timePicker.evening': {
+        readonly kind: "title";
+        readonly text: "مساءً";
+    };
+    readonly 'timePicker.other': {
+        readonly kind: "button";
+        readonly text: "وقت آخر";
+    };
+    readonly 'timePicker.use': {
+        readonly kind: "button";
+        readonly text: "اختر {time}";
+    };
+    readonly 'durationPicker.add': {
+        readonly kind: "button";
+        readonly text: "أضف مدة";
+    };
     readonly 'timePicker.choose': {
         readonly kind: "help";
         readonly text: "اختر الوقت";
@@ -1111,6 +1139,18 @@ export declare const arBase: {
     readonly 'period.srCustomNext': {
         readonly kind: "screen-reader";
         readonly text: "الفترة التالية";
+    };
+    readonly 'period.nextSuffixM': {
+        readonly kind: "screen-reader";
+        readonly text: " التالي";
+    };
+    readonly 'period.nextSuffixF': {
+        readonly kind: "screen-reader";
+        readonly text: " التالية";
+    };
+    readonly 'chart.srTitleReturn': {
+        readonly kind: "screen-reader";
+        readonly text: "{title}، {back}";
     };
     readonly 'period.backToToday': {
         readonly kind: "button";
@@ -4072,6 +4112,50 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "اقتراحات";
     };
+    readonly 'ask.allQuestions': {
+        readonly kind: "title";
+        readonly text: "كل الأسئلة";
+    };
+    readonly 'ask.advice': {
+        readonly kind: "title";
+        readonly text: "نصيحة عامة";
+    };
+    readonly 'ask.adviceSource': {
+        readonly kind: "help";
+        readonly text: "من المساعد الذكي. لا يعرف شيئاً عن مشروعك، وقد يخطئ.";
+    };
+    readonly 'ask.consent.sent': {
+        readonly kind: "title";
+        readonly text: "يُرسل";
+    };
+    readonly 'ask.consent.kept': {
+        readonly kind: "title";
+        readonly text: "لا يُرسل";
+    };
+    readonly 'ask.consent.keptWhat': {
+        readonly kind: "help";
+        readonly text: "فلوسك، وطلباتك، وأسماء زبائنك";
+    };
+    readonly 'ask.consent.note': {
+        readonly kind: "help";
+        readonly text: "ما تكتبه في السؤال نفسه يُرسل، ومنه الأسماء والمبالغ.";
+    };
+    readonly 'ask.consent.once': {
+        readonly kind: "help";
+        readonly text: "بعد موافقتك أرسل الأسئلة التي لا أفهمها دون أن أسأل. توقف هذا من «الخصوصية» متى شئت.";
+    };
+    readonly 'ask.consent.edit': {
+        readonly kind: "button";
+        readonly text: "عدّل";
+    };
+    readonly 'ask.consent.send': {
+        readonly kind: "button";
+        readonly text: "أرسل السؤال";
+    };
+    readonly 'ask.consent.refuse': {
+        readonly kind: "button";
+        readonly text: "لا ترسل";
+    };
     readonly 'filter.clearFrom': {
         readonly kind: "option";
         readonly text: "أي محافظة";
@@ -4700,6 +4784,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "، ";
     };
+    readonly 'movement.captionSep': {
+        readonly kind: "badge";
+        readonly text: "، ";
+    };
     readonly 'order.draft': {
         readonly kind: "badge";
         readonly text: "مسودة";
@@ -5089,7 +5177,7 @@ export declare const ar: {
         readonly text: "من {from} إلى {to}";
     };
     'transfer.routeTitle': {
-        readonly kind: "title";
+        readonly kind: "caption";
         readonly text: "من {from} إلى {to}";
     };
     'sr.fundHasDraft': {
@@ -6716,6 +6804,14 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "أزرار جواب مايكرو";
     };
+    'lab.h.askTrial': {
+        readonly kind: "title";
+        readonly text: "تجربة داخل المحادثة";
+    };
+    'lab.h.askConsent': {
+        readonly kind: "title";
+        readonly text: "إذن المساعد الذكي";
+    };
     'askDraft.badgeUnsaved': {
         readonly kind: "badge";
         readonly text: "لم يُحفظ";
@@ -8336,6 +8432,34 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "اعتمد الوقت";
     };
+    'timePicker.add': {
+        readonly kind: "button";
+        readonly text: "أضف وقتاً";
+    };
+    'timePicker.morning': {
+        readonly kind: "title";
+        readonly text: "صباحاً";
+    };
+    'timePicker.noon': {
+        readonly kind: "title";
+        readonly text: "بعد الظهر";
+    };
+    'timePicker.evening': {
+        readonly kind: "title";
+        readonly text: "مساءً";
+    };
+    'timePicker.other': {
+        readonly kind: "button";
+        readonly text: "وقت آخر";
+    };
+    'timePicker.use': {
+        readonly kind: "button";
+        readonly text: "اختر {time}";
+    };
+    'durationPicker.add': {
+        readonly kind: "button";
+        readonly text: "أضف مدة";
+    };
     'timePicker.choose': {
         readonly kind: "help";
         readonly text: "اختر الوقت";
@@ -8511,6 +8635,18 @@ export declare const ar: {
     'period.srCustomNext': {
         readonly kind: "screen-reader";
         readonly text: "الفترة التالية";
+    };
+    'period.nextSuffixM': {
+        readonly kind: "screen-reader";
+        readonly text: " التالي";
+    };
+    'period.nextSuffixF': {
+        readonly kind: "screen-reader";
+        readonly text: " التالية";
+    };
+    'chart.srTitleReturn': {
+        readonly kind: "screen-reader";
+        readonly text: "{title}، {back}";
     };
     'period.backToToday': {
         readonly kind: "button";
@@ -11380,6 +11516,50 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "اقتراحات";
     };
+    'ask.allQuestions': {
+        readonly kind: "title";
+        readonly text: "كل الأسئلة";
+    };
+    'ask.advice': {
+        readonly kind: "title";
+        readonly text: "نصيحة عامة";
+    };
+    'ask.adviceSource': {
+        readonly kind: "help";
+        readonly text: "من المساعد الذكي. لا يعرف شيئاً عن مشروعك، وقد يخطئ.";
+    };
+    'ask.consent.sent': {
+        readonly kind: "title";
+        readonly text: "يُرسل";
+    };
+    'ask.consent.kept': {
+        readonly kind: "title";
+        readonly text: "لا يُرسل";
+    };
+    'ask.consent.keptWhat': {
+        readonly kind: "help";
+        readonly text: "فلوسك، وطلباتك، وأسماء زبائنك";
+    };
+    'ask.consent.note': {
+        readonly kind: "help";
+        readonly text: "ما تكتبه في السؤال نفسه يُرسل، ومنه الأسماء والمبالغ.";
+    };
+    'ask.consent.once': {
+        readonly kind: "help";
+        readonly text: "بعد موافقتك أرسل الأسئلة التي لا أفهمها دون أن أسأل. توقف هذا من «الخصوصية» متى شئت.";
+    };
+    'ask.consent.edit': {
+        readonly kind: "button";
+        readonly text: "عدّل";
+    };
+    'ask.consent.send': {
+        readonly kind: "button";
+        readonly text: "أرسل السؤال";
+    };
+    'ask.consent.refuse': {
+        readonly kind: "button";
+        readonly text: "لا ترسل";
+    };
     'filter.clearFrom': {
         readonly kind: "option";
         readonly text: "أي محافظة";
@@ -11997,6 +12177,10 @@ export declare const ar: {
         readonly text: "كانون الأول";
     };
     'order.captionSep': {
+        readonly kind: "badge";
+        readonly text: "، ";
+    };
+    'movement.captionSep': {
         readonly kind: "badge";
         readonly text: "، ";
     };
