@@ -1621,14 +1621,20 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     const typed = question.trim();
     if (typed === '' || journeyHolds || thinking || journey.step !== 'idle' || journey.clarify !== null) return [];
     /* MICRO-R8 (البند 3): من حرفين، ثلاثة أسئلة على الأكثر من الـ84 —
-       سؤاله وتحته موضوعه — ثم ما بقي من أسئلة الدور القديمة. */
+       سؤاله وتحته موضوعه — ثم ما بقي من أسئلة الدور القديمة. فحص المنسق
+       (31/12): السؤال نفسه قد يأتي من الجدولين فيتكرر (وkey النص نفسه في
+       AskPanel يضاعفه ويُبقي القديم فوق الجديد) — كل سؤال مرة واحدة،
+       والقائمة للمكتوب الآن وحده، وثلاثة على الأكثر. */
     const from84 = role === 'owner' ? searchQuestions(typed).map((h) => ({ text: displayTextOf(h.q), line: h.topic.topic })) : [];
-    return [
-      ...from84,
-      ...nearestQuestions(role, typed)
-        .slice(0, 3 - from84.length)
-        .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q)),
-    ];
+    const seen = new Set<string>();
+    return [...from84, ...nearestQuestions(role, typed).map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))]
+      .filter((s) => {
+        const text = typeof s === 'string' ? s : s.text;
+        if (seen.has(text)) return false;
+        seen.add(text);
+        return true;
+      })
+      .slice(0, 3);
   })();
 
   // K2.5: الإيقاف — جواب المحرك أو سؤال رحلة يفكر: ما كُتب يبقي،
