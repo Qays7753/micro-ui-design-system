@@ -8,7 +8,7 @@ interactive element (button, [role=button], anchor, input), presses it for
 real (trusted Playwright click with a JS-click fallback, or a typed value
 for inputs), then requires ONE of:
   - the element's own state changed (class / aria-checked / aria-expanded /
-    aria-selected / aria-current / aria-label / value),
+    aria-selected / aria-current / aria-pressed / aria-label / value),
   - the element was replaced by the press (remount — the old node detaches),
   - the PAGE changed (a sheet/confirm/toast appeared or changed text, the
     hash moved, the visible text length moved).
@@ -99,6 +99,10 @@ EL_SIG_JS = """
     expanded: el.getAttribute('aria-expanded'),
     selected: el.getAttribute('aria-selected'),
     current: el.getAttribute('aria-current'),
+    // البند 256: الحبة المضغوطة (aria-pressed — زر التبديل القياسي) حالة
+    // العنصر نفسها مثل aria-checked؛ بلا قراءتها تُقرأ حبات الفلاتر
+    // السريع «خاملة» وهي تنقلب ظاهرةً.
+    pressed: el.getAttribute('aria-pressed'),
     label: el.getAttribute('aria-label'),
     value: el.value !== undefined && el.value !== null ? String(el.value) : null,
   };
