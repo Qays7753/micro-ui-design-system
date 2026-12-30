@@ -149,7 +149,8 @@ export function PeriodSwitcher({
         <div className="mds-period-card-head">
           {cardTitle !== undefined ? (
             <span key={cardTitle} className="mds-period-card-title mds-type-title-card mds-truncate">
-              {cardTitle}
+              {/* R3/الفحص 21 (13.21 — جولة المكوّنات البند 3): عنوان الأسبوع «8 إلى 14/11» يحمل تاريخاً فيعزل كما يعزل السطر التحتاني. */}
+              {IsolatedText({ text: cardTitle })}
             </span>
           ) : null}
           {cardSubtitle !== undefined ? (
