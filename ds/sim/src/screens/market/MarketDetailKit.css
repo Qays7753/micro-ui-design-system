@@ -112,22 +112,17 @@
   color: var(--mds-color-text-primary);
 }
 
-.kit-price .mds-money {
-  display: inline-block;
+/* السعر: 24/34/600 (النموذج .dpr .nm) — Money بsize="inherit" يركّب
+ * مقاس سطره، فالمقاس على عنصر الشاشة نفسها لا على المكوّن. */
+.kit-price {
   font-size: 24px;
-  line-height: 34px;
   font-weight: 600;
 }
 
-/* كسر السعر الرئيسي بحجم الدينار نفسه (النموذج ‎.nm .f لونٌ وحده بلا
-   حجم — 24 مع 24، ثانوي اللون): كان عندنا 14 فبدا «.300» أصغر من «6»
-   (رصد المنسق). وحده «د» يصغر ‎0.6em كما في النموذج حرفياً
-   (‏.dpr .nm .u). */
-.kit-price .mds-money .mds-money-fraction {
-  font-size: inherit;
-}
-
-.kit-price .mds-money .mds-money-unit {
+/* كسر السعر بحجم الدينار نفسه (لونٌ وحده ثانوي) — أصلاً هكذا في
+ * Money. وحدة «د» تصغر 0.6em كما في النموذج حرفياً (.dpr .nm .u) —
+ * خيار ناقص في Money (بند DIAGNOSIS للرابع). */
+.kit-price .mds-money-unit {
   font-size: 0.6em;
 }
 
@@ -187,29 +182,8 @@
   width: 100%;
 }
 
-/* لا هامش فوق البطاقات (النموذج: .ts في أعلى .pc مباشرة)؛ هامش 8
-   للعدّاد وحده (.qt margin-top 8). */
-.kit-pc .mds-price-tier-cards {
-  margin-top: 0;
-}
-
-/* مقاسات النموذج الحرفية داخل البطاقة (css المحاكاة):
-   سعر الشريحة 17/24/500 (‏.ti .nm)، رقم العدّاد 20/44، والمجموع 20/500
-   (‏.qt .nm و.to .nm) — فوق مقاسات السلّم الافتراضية للمكوّنات. */
-.kit-pc .mds-price-tier-card-price .mds-money {
-  display: inline-block;
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 500;
-}
-
-/* صندوق السعر في الشريحة 24 بالضبط (النموذج .ti: ‏8+20+24+8=60) —
-   محاذاة وسطى تكبح امتداد صندوق السطر الداخلي. */
-.kit-pc .mds-price-tier-card-price {
-  display: flex;
-  align-items: center;
-  height: 24px;
-}
+/* بطاقات الشرائح: بلا هامش فوقها أصلاً في المكوّن، وسعرها 17/24/500
+   بخيار priceSize="sm" — المقاسات داخل البطاقة من المكوّن لا من هنا. */
 
 .kit-pc .mds-quantity-stepper-input {
   font-size: 20px;

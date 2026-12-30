@@ -28,6 +28,7 @@ export function PriceTierTable({
   columns = 'range',
   unit,
   highlight,
+  priceSize = 'md',
   locked = false,
   className,
   id,
@@ -65,7 +66,9 @@ export function PriceTierTable({
         style={style}
         role="list"
         aria-label={t('tier.tableName')}
-        className={['mds-price-tier-cards', className].filter(Boolean).join(' ')}
+        className={['mds-price-tier-cards', priceSize === 'sm' ? 'mds-price-tier-cards--price-sm' : '', className]
+          .filter(Boolean)
+          .join(' ')}
         data-ds-check="price-tier-table"
         {...rest}
       >

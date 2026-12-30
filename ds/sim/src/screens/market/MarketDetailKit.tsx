@@ -240,21 +240,21 @@ export function MarketDetailKit() {
           <h2 className="kit-dtl">{listing.title}</h2>
           {listing.pricing === 'fixed' && listing.price != null ? (
             <p className="kit-price">
-              <Money value={listing.price} />
+              <Money value={listing.price} size="inherit" />
               {unit ? <small className="kit-price-unit"> / {unit}</small> : null}
             </p>
           ) : null}
           {tiered && tierIndex >= 0 ? (
             <p className="kit-price">
               <small className="kit-price-prefix">{KIT.fromPrefix} </small>
-              <Money value={tiers[tiers.length - 1].price} />
+              <Money value={tiers[tiers.length - 1].price} size="inherit" />
               {unit ? <small className="kit-price-unit"> / {unit}</small> : null}
             </p>
           ) : null}
           {listing.pricing === 'startsAt' && listing.price != null ? (
             <p className="kit-price">
               <small className="kit-price-prefix">{MK.price.startsAt} </small>
-              <Money value={listing.price} />
+              <Money value={listing.price} size="inherit" />
             </p>
           ) : null}
           {listing.pricing === 'byRequest' ? (
@@ -295,7 +295,7 @@ export function MarketDetailKit() {
           <>
             <div className="kit-mh"><h2 className="kit-h">{KIT.tiersTitle}</h2></div>
             <div className="kit-sf kit-pc">
-              <PriceTierTable variant="cards" unit={unit} items={tiers} highlight={tierIndex} />
+              <PriceTierTable variant="cards" unit={unit} items={tiers} highlight={tierIndex} priceSize="sm" />
               <QuantityStepper
                 label={MK.quantity(unit)}
                 value={qty}
@@ -438,6 +438,10 @@ export function MarketDetailKit() {
           primaryChannel={listing.preferredChannel}
           label={supplier?.name ?? ''}
           value={revealed ? listing.phone : ''}
+          /* رقم محلي فوق الزرين بعد أول ضغطة (2.3.1 كالشاشة القديمة —
+           * كان غائباً هنا فبقي الرقم مخفياً بعد كشفه: رحلة الزائر
+           * باللمس، جولة المكوّنات). */
+          showNumber={revealed}
           channels={listing.whatsapp ? 'both' : 'call'}
           disabled={unavailable}
           offline={state.toggles.offline}
