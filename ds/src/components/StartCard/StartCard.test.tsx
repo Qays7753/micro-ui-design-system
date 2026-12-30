@@ -76,4 +76,29 @@ describe('StartCard (micro-final/2-start §11.1)', () => {
     fireEvent.click(container.querySelector('.mds-start-card-art') as Element);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
+  it('disabled: الزر معطّل بلا onPress، وhasOwnProperty يمنع تمرير undefined (23.24(15))', () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<StartCard label="خيار" line="سطر" art={ART} disabled onPress={onPress} />);
+    const btn = screen.getByRole('button', { name: /خيار/ }) as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
+    fireEvent.click(btn);
+    expect(onPress).not.toHaveBeenCalled();
+    rerender(<StartCard label="خيار" line="سطر" art={ART} onPress={onPress} />);
+    fireEvent.click(screen.getByRole('button', { name: /خيار/ }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+  it('جولة المكوّنات — J05 حرفياً: الفجوة 14 والحشو 0/16 وبلا فجوة بين الاسم والسطر، ومربع 24 بألوان النموذج', () => {
+    const css = readFileSync(join(__dirname, 'StartCard.css'), 'utf8');
+    expect(css).toMatch(/\.mds-start-card--choice \{[^}]*gap: var\(--mds-space-14\)[^}]*padding: 0 var\(--mds-space-16\)/);
+    expect(css).toMatch(/\.mds-start-card-text \{[^}]*gap: 0/);
+    expect(css).toMatch(/\.mds-start-card-mark \{[^}]*border: var\(--mds-border-field\) solid var\(--mds-color-border-field\)/);
+    expect(css).toMatch(/\.mds-start-card--selected \.mds-start-card-mark \{[^}]*background: var\(--mds-color-brand-anchor\)/);
+    expect(css).toMatch(/\.mds-start-card-line \{[^}]*font-weight: var\(--mds-type-label-weight\)/);
+  });
+  it('art كصورة: تدخل صندوق الرسم --choice وتُقاس منه (المحاكاة تمرر img)', () => {
+    const { container } = render(<StartCard label="خيار" line="سطر" art={<img src="x.svg" alt="" />} />);
+    const box = container.querySelector('.mds-start-card-art--choice');
+    expect(box).not.toBeNull();
+    expect(box?.querySelector('img')).not.toBeNull();
+  });
 });

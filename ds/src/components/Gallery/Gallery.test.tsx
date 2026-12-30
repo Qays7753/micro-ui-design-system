@@ -315,4 +315,14 @@ describe('Gallery dots="overlay" (13-market S12/S13)', () => {
     expect(css).toContain('var(--mds-color-gallery-dot-idle)');
     expect(css).toContain('var(--mds-space-12)');
   });
+  it('overlayTone/overlayInset (جولة المكوّنات): الصنفان على الجذر مع overlays وحدها — بلا overlays لا صنف', () => {
+    const { container, rerender } = render(<Gallery items={FOUR} overlays={{ end: <button type="button">حفظ</button> }} overlayTone="light" overlayInset="frame" />);
+    const root = container.querySelector('.mds-gallery') as HTMLElement;
+    expect(root.className).toContain('mds-gallery--overlay-light');
+    expect(root.className).toContain('mds-gallery--overlay-frame');
+    rerender(<Gallery items={FOUR} />);
+    expect(container.querySelector('.mds-gallery')?.className).not.toMatch(/mds-gallery--overlay-(light|dark|frame|default)/);
+    rerender(<Gallery items={FOUR} overlays={{ end: <button type="button">حفظ</button> }} />);
+    expect(container.querySelector('.mds-gallery')?.className).toContain('mds-gallery--overlay-dark');
+  });
 });
