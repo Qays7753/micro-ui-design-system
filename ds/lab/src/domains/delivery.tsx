@@ -830,6 +830,9 @@ function SearchFiltersGarden() {
           quickLabel={t('searchFilters.quick')}
         />
       </div>
+      {/* البند 256: نتيجة ضغط شرائح الزائر ظاهرة نصاً أيضاً (عدد المختار)،
+          فلا تعتمد قراءة الحياة على صفّ الحبات الذي يعيد ترتيب نفسه. */}
+      {guestSel.length ? <div className="lab-row lab-row--full"><span className="lab-label">شرائح الزائر المختارة: {guestSel.length}</span></div> : null}
       {/* داخل الصفحة (P01/P02): البطاقات — صفوف القيم والرقائق اللافّة. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stChosen')}</span>
         <FilterGroup title={t('searchFilters.route')}>
