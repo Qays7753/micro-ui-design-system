@@ -19,6 +19,7 @@ import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
 import { saveMenuSettings } from './state/menuPersist';
 import { StartFlow } from './screens/start/StartFlow';
+import { StartShow, SHOW_SELECTION } from './screens/start/StartShow';
 import type { StartScreenId } from './screens/start/startTexts';
 import { START_FLOW_READY, PANEL_NEXT_READY, DASHBOARD_NEXT_READY } from './state/featureFlags';
 import { PanelScreen } from './screens/panel/PanelScreens';
@@ -178,6 +179,23 @@ function Shell() {
     return q !== null;
   });
   const startOpenEffective = START_FLOW_READY && (startOpen || startFlowRequested);
+  /* جولة MICRO-R8 (قرار المالك 1 — عرض المشاهدة): موضع الشريحة الحالية
+     في StartShow. البداية الباردة من المقدمة (0)، والخروج من سيناريو
+     يرجع إلى صفحة الاختيار لا إلى أول المقدمة — يُضبط في الرسم نفسه
+     لحظة الخروج (النمط الموثق compare-and-adjust) فلا إطار بالمقدمة
+     قبل صفحة الاختيار؛ والرجوع بالسحب من صفحة الاختيار إلى المقدمة
+     بعدها لا يُعاد (المرجع يُحدَّث في تأثير بعد الالتزام). */
+  const [showIndex, setShowIndex] = useState(0);
+  /* دور الرسم السابق (نمط React الموثق «معلومات من رسم سابق» بحالة لا
+     بمرجع) — يُحدَّث في الرسم نفسه حين يتغير الدور. */
+  const [roleBefore, setRoleBefore] = useState(state.role);
+  if (roleBefore !== state.role) {
+    setRoleBefore(state.role);
+    if (roleBefore !== null && state.role === null && showIndex !== SHOW_SELECTION) {
+      setShowIndex(SHOW_SELECTION);
+    }
+  }
+
   const [startScreen] = useState<StartScreenId | undefined>(() => {
     if (!START_FLOW_READY) return undefined;
     const q = new URLSearchParams(window.location.search).get('start');
@@ -271,7 +289,7 @@ function Shell() {
   if (state.role === null) {
     // م4 — اللوحة تُفتح من شارة النسخة أسفل شاشة الأدوار (ضغطة مطوّلة):
     // فتُعرض هنا أيضًا لا في الهيكل فقط.
-    return (
+    const rolesPage = (
       <>
         <RoleScreen
             onOpenPanel={openPanel}
@@ -286,6 +304,13 @@ function Shell() {
         {tasksOpen ? <TasksSheet onDismiss={closeTasks} /> : null}
       </>
     );
+    /* جولة MICRO-R8 (قرار المالك 1 — عرض المشاهدة): بداية المحاكي
+       المقدمة ثم شاشات الدخول شريحة بعد شريحة وآخرها صفحة اختيار
+       السيناريو (شاشة الأدوار نفسها كما هي). */
+    if (START_FLOW_READY) {
+      return <StartShow index={showIndex} onIndex={setShowIndex} selectionPage={rolesPage} />;
+    }
+    return rolesPage;
   }
 
   return (
