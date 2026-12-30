@@ -325,4 +325,14 @@ describe('Gallery dots="overlay" (13-market S12/S13)', () => {
     rerender(<Gallery items={FOUR} overlays={{ end: <button type="button">حفظ</button> }} />);
     expect(container.querySelector('.mds-gallery')?.className).toContain('mds-gallery--tone-dark');
   });
+  it('tone="light" حالتا الضغط والتعطيل على الزر نفسه (23.2 — فحص ds-states)', () => {
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    // الضغط: الصندوق ينكمش (تغيير مرئي على الزر) والحلقة surface-pressed — لا «transparent» يلغي التغيير.
+    expect(css).toMatch(/\.mds-gallery--tone-light \.mds-gallery-overlay > \*:active \{[^}]*transform: scale\(var\(--mds-motion-press-scale-button\)\)/);
+    expect(css).toMatch(/\.mds-gallery--tone-light \.mds-gallery-overlay > \*:active::before \{[^}]*background-color: var\(--mds-color-surface-pressed\)/);
+    // التعطيل: اللون والحلقة بلون disabled كما في اللون الداكن (قاعدة اللون light كانت تلغيه).
+    expect(css).toMatch(/\.mds-gallery--tone-light \.mds-gallery-overlay > \*:disabled \{[^}]*color: var\(--mds-color-disabled-fg\)/);
+    expect(css).toMatch(/\.mds-gallery--tone-light \.mds-gallery-overlay > \*:disabled::before \{[^}]*background-color: var\(--mds-color-disabled-bg\)/);
+    expect(css).not.toMatch(/\.mds-gallery--tone-light \.mds-gallery-overlay > \*:active \{\s*background-color: transparent/);
+  });
 });
