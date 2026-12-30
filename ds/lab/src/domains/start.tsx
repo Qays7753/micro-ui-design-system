@@ -58,7 +58,7 @@ function StepListGarden() {
               items={[
                 { label: 'نزّل النسخة', state: taskStep > 0 ? 'done' : 'now', content: taskStep === 0 ? <Button size="sm" onPress={() => setTaskStep(1)}>نزّل النسخة</Button> : undefined },
                 { label: 'اكتب اسم المشروع', state: taskStep === 1 ? 'now' : taskStep > 1 ? 'done' : 'next', content: taskStep === 1 ? <Button size="sm" onPress={() => setTaskStep(2)}>التالي</Button> : undefined },
-                { label: 'امسح بيانات المشروع', state: taskStep === 2 ? 'now' : 'next', content: taskStep === 2 ? <Button size="sm" onPress={() => setTaskStep(3)}>تمّت</Button> : undefined },
+                { label: 'امسح بيانات المشروع', state: taskStep > 2 ? 'done' : taskStep === 2 ? 'now' : 'next', content: taskStep === 2 ? <Button size="sm" onPress={() => setTaskStep(3)}>تمّت</Button> : undefined },
               ]}
             />
           </div>
