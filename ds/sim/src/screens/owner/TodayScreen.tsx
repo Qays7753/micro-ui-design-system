@@ -62,6 +62,7 @@ import { NOW_SECTIONS, ORDERS_NOUN } from '../../texts';
 import { arabicCount } from '../../lib/arabicCount';
 import { orderSearchText } from '../barSearch';
 import { agendaDayLabel, liveDriver } from '../../delivery/parts';
+import { UPCOMING_STATES } from '../../delivery/types';
 import { bookingNumber, driverNumber, resolveTimes } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
 import { FIRST, FirstBanner, FinishSection, finishRows, firstFacts, totalFilsOrUnknown } from './firstProject';
@@ -158,7 +159,9 @@ export function TodayScreen() {
   const salesDiff = todaySales - yesterdaySales;
   const salesPercent = yesterdaySales === 0 ? null : Math.round((Math.abs(salesDiff) / yesterdaySales) * 100);
   const salesUp = salesDiff >= 0;
-  const todayMovementsCount = view.movements.filter((m) => m.saved && !m.cancelled && m.date === SIM_TODAY).length;
+  // MICRO-R8: الافتتاح مال لا عمل — عدّ حركات اليوم من غيره («من حركة
+  // واحدة» بعد أول بيع لا «من 3 حركات» بحركتَي الافتتاح).
+  const todayMovementsCount = view.movements.filter((m) => m.saved && !m.cancelled && m.op !== 'opening' && m.date === SIM_TODAY).length;
   const salesSpark = (() => {
     const out: number[] = [];
     const start = new Date(`${SIM_TODAY}T00:00:00Z`);
@@ -287,7 +290,7 @@ export function TodayScreen() {
   // MICRO-R8: «التوصيل» بعد أول حجز — الحجوزات القادمة (حتى ثلاثة) ثم
   // «الكل» إلى تبويب «التوصيل».
   const upcoming = state.bookings
-    .filter((b) => b.project === state.project && b.deliveryDate.split('T')[0]! >= SIM_TODAY)
+    .filter((b) => b.project === state.project && UPCOMING_STATES.includes(b.state) && b.deliveryDate.split('T')[0]! >= SIM_TODAY)
     .sort((a, b) => a.deliveryDate.localeCompare(b.deliveryDate));
 
   // MICRO-R8: «أكمل متى شئت» — صفوف البداية الباقية في المشروع الجديد.
@@ -529,8 +532,8 @@ export function TodayScreen() {
             الظاهر)، و«الكل» فوق ثلاثة فقط يفتح «الطلبات». اليوم الفارغ
             سطره الهادئ، واليومان الفارغان سطر واحد يذكرهما (D05).
             MICRO-R8: بعد أول طلب. */}
-        /* MICRO-R8 (H02): بعد أول طلب؛ واليوم بلا طلب وغداً له طلب —
-           قسمه لا يظهر (يبقى قسم غد وحده)، واليومان فارغان سطر واحد. */
+        {/* MICRO-R8 (H02): بعد أول طلب؛ واليوم بلا طلب وغداً له طلب —
+            قسمه لا يظهر (يبقى قسم غد وحده)، واليومان فارغان سطر واحد. */}
         {facts.hasOrder && (todayOrders.length > 0 || tomorrowOrders.length === 0) ? (
           <Section
             label="طلبات اليوم"

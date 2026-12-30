@@ -194,7 +194,9 @@ function orderBannerLabel(state: SimState): ReactNode {
 export function FirstBanner({ kind }: { kind: FirstKind }) {
   const state = useSim();
   const label = kind === 'order' ? orderBannerLabel(state) : FIRST.banner[kind];
-  return <InlineBanner tone="done" placement="inline" label={label} />;
+  // الشريط الأخضر كما في النموذج (H02/H03/H05): النغمة على سطحه الملون
+  // لا سطحاً أبيض — بلا placement="inline".
+  return <InlineBanner tone="done" label={label} />;
 }
 
 /* ── «أكمل متى شئت» ───────────────────────────────────────────────── */
@@ -320,7 +322,8 @@ export function FirstMoneyCard({ onDone }: { onDone: () => void }) {
           state={accountRaw.trim() !== '' && account === null ? 'error' : 'idle'}
         />
       </div>
-      {failed ? <InlineBanner tone="problem" placement="inline" label={FIRST.money.saveFailed} /> : null}
+      {/* شريط المشكلة كما في النموذج (F03): سطحه الملون داخل البطاقة. */}
+      {failed ? <InlineBanner tone="problem" label={FIRST.money.saveFailed} /> : null}
       <Button
         variant="secondary"
         mode="focus"

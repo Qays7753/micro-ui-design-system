@@ -4336,3 +4336,30 @@ button.sim-later--tap {
 
 /* الحقل يأخذ عرض البطاقة. الرقم الطويل يصغر داخله، ولا يخرج. */
 .sim-first-money .mds-amount-field { min-inline-size: 0; }
+
+/* داخل «مشروعي الآن» الهوامش من الشاشة نفسها (16) — جسم شاشة البداية
+   يأتي بهوامش 20 في رحلة الدخول فتُصفَّر هنا (H01: 16/328 كالنموذج). */
+.sim-screen__body .sim-first .sim-start-body {
+  padding: 0;
+  background: transparent;
+}
+
+/* شبكة البداية داخل الشاشة: الفجوة من الشبكة (12) لا من هوامش رحلة
+   الدخول (H01: 64/112/150/518 كالنموذج) — واسم المشروع سطران على
+   الأكثر (H07). */
+.sim-screen__body .sim-first > * { margin: 0; }
+.sim-screen__body .sim-first .sim-start-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* جسم شاشة البداية داخل «مشروعي الآن» شبكة بفجوة 12 كما في first.css
+   (.sim-first) — لا أعمدة رحلة الدخول ولا هوامشها. */
+.sim-screen__body .sim-first .sim-start-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mds-space-12);
+}
+.sim-screen__body .sim-first .sim-start-body > * { margin: 0; }
