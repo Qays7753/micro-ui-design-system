@@ -1,0 +1,60 @@
+diff --git a/ds/src/components/TabBar/TabBar.css b/ds/src/components/TabBar/TabBar.css
+index f1d7b2c21..48e2891e3 100644
+--- a/ds/src/components/TabBar/TabBar.css
++++ b/ds/src/components/TabBar/TabBar.css
+@@ -36,6 +36,8 @@
+   gap: var(--mds-layout-tab-label-gap);
+   flex: 1 1 0;
+   min-width: 0;
++  /* MICRO-R8-3: مقاس الكلمة أدناه يُحسب من عرض التبويب نفسه. */
++  container-type: inline-size;
+   max-width: var(--mds-size-tab-item-max-width);
+   /* 64 (size.tab-bar) — the tab's own height, with NO safe-area
+      padding inside it (K7: «يُحذف من .mds-tab»). */
+@@ -84,8 +86,13 @@
+    with it (64 is a floor). */
+ .mds-tab-label {
+   font-family: var(--mds-type-tab-label-font);
+-  font-size: var(--mds-type-tab-label-size);
+-  line-height: var(--mds-type-tab-label-line);
++  /* MICRO-R8-3: الكلمة تكبر مع خط الهاتف حتى تملأ عرض تبويبها، ثم تقف.
++     26.5% من عرض التبويب: أطول كلمة («التوصيل») تبقى قطعة واحدة. على
++     الخط العادي لا يتغير شيء (12 أصغر من الحد على كل عرض). */
++  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
++  font-size: min(var(--mds-type-tab-label-size), 26.5cqi);
++  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
++  line-height: min(var(--mds-type-tab-label-line), 36cqi);
+   font-weight: var(--mds-type-tab-label-weight);
+   text-align: center;
+   max-width: 100%;
+@@ -106,8 +113,10 @@
+ 
+ .mds-tab--active .mds-tab-label {
+   font-family: var(--mds-type-micro-font);
+-  font-size: var(--mds-type-micro-size);
+-  line-height: var(--mds-type-micro-line);
++  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
++  font-size: min(var(--mds-type-micro-size), 26.5cqi);
++  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
++  line-height: min(var(--mds-type-micro-line), 36cqi);
+   font-weight: var(--mds-type-micro-weight);
+   color: var(--mds-color-text-primary);
+ }
+diff --git a/ds/src/components/TabBar/TabBar.test.tsx b/ds/src/components/TabBar/TabBar.test.tsx
+index fd708266d..cb0eac301 100644
+--- a/ds/src/components/TabBar/TabBar.test.tsx
++++ b/ds/src/components/TabBar/TabBar.test.tsx
+@@ -152,3 +152,13 @@ describe('TabBar (K7, Decision 49)', () => {
+     expect(onPress).toHaveBeenCalledTimes(1);
+   });
+ });
++
++describe('TabBar على خط كبير (MICRO-R8-3)', () => {
++  it('مقاس الكلمة محدود بعرض التبويب، فلا تنكسر', async () => {
++    const { readFileSync } = await import('node:fs');
++    const { join } = await import('node:path');
++    const css = readFileSync(join(__dirname, 'TabBar.css'), 'utf8');
++    const label = css.match(/\n\.mds-tab-label \{[^}]*\}/s)?.[0] ?? '';
++    expect(label).toMatch(/font-size:\s*min\(var\(--mds-type-tab-label-size\), 26\.5cqi\)/);
++  });
++});

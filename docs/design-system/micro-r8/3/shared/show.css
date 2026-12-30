@@ -1,0 +1,5 @@
+/* للعرض هنا وحده: يعطي الشاشة ارتفاعها. لا يُنقل. */
+html,body{margin:0;height:100%}
+.x-ask{block-size:100dvh;display:grid;background:var(--mds-color-surface)}
+.x-ask>.mds-ask-panel{block-size:100dvh;min-block-size:0}
+.x-ask>.sim-ppage{position:relative;block-size:100dvh;box-sizing:border-box}
