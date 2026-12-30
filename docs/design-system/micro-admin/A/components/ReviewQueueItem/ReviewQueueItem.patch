@@ -1,0 +1,113 @@
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.css b/ds/src/components/ReviewQueueItem/ReviewQueueItem.css
+index e3b058870..593b098ad 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.css
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.css
+@@ -23,3 +23,21 @@
+   background-color: var(--mds-role-dot-unread);
+   flex: none;
+ }
++
++/* MICRO-ADMIN: العمر تجاوز حده، والعنصر المفتوح بجانب القائمة. */
++.mds-review-queue-item-age--problem {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--mds-layout-badge-icon-gap);
++  font-weight: var(--mds-type-caption-strong-weight);
++  color: var(--mds-color-status-problem-fg);
++}
++
++/* المفتوح قرص مدوّر داخل البطاقة، والكلام يبقى على خطه. */
++.mds-review-queue-item.mds-object-row--current {
++  inline-size: calc(100% - 2 * var(--mds-space-8));
++  margin-inline: var(--mds-space-8);
++  padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-space-8));
++  border-radius: var(--mds-radius-md);
++  background-color: var(--mds-role-selected-bg);
++}
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts b/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts
+index 9b50f2050..c7276ed49 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts
+@@ -2,6 +2,6 @@
+  * ReviewQueueItem.states.ts — the component's axis (BATCH2-SPECS §6.1):
+  * a fresh unread item, an opened one (no dot), and one with no age yet.
+  */
+-export const ReviewQueueItemStates = ['unread', 'opened', 'no-age'] as const;
++export const ReviewQueueItemStates = ['unread', 'opened', 'no-age', 'late', 'selected'] as const;
+ 
+ export type ReviewQueueItemStateId = (typeof ReviewQueueItemStates)[number];
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx b/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx
+index 0c296b518..cf5f391bc 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx
+@@ -53,3 +53,16 @@ describe('ReviewQueueItem (BATCH2-SPECS §6.1)', () => {
+     expect(onPress).toHaveBeenCalledTimes(1);
+   });
+ });
++
++describe('MICRO-ADMIN: late, and open beside the list', () => {
++  it('the late age carries an icon with its colour', () => {
++    const { container } = render(<ReviewQueueItem label="الحجز" caption="حجز" age="يوم" ageTone="problem" selected onPress={() => {}} />);
++    expect(container.querySelector('.mds-review-queue-item-age--problem svg')).not.toBeNull();
++    expect(container.querySelector('.mds-object-row--current')!.getAttribute('aria-current')).toBe('true');
++  });
++  it('is plain by default', () => {
++    const { container } = render(<ReviewQueueItem label="الحجز" caption="حجز" age="يوم" />);
++    expect(container.querySelector('.mds-review-queue-item-age')!.className).toBe('mds-review-queue-item-age mds-type-caption');
++    expect(container.querySelector('svg')).toBeNull();
++  });
++});
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx b/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx
+index f5573c790..22e3cb60f 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx
+@@ -15,6 +15,7 @@
+  *   the row's pieces after, «،» between.
+  */
+ import { t } from '../../i18n/ar';
++import { ToneProblemIcon } from '../../icons';
+ import { ObjectRow } from '../ObjectRow/index';
+ import type { ReviewQueueItemProps } from './ReviewQueueItem.types';
+ import './ReviewQueueItem.css';
+@@ -24,6 +25,7 @@ export function ReviewQueueItem({
+   caption,
+   age,
+   unread = false,
++  ageTone = 'neutral',
+   leading,
+   landed,
+   onLandedEnd,
+@@ -53,7 +55,17 @@ export function ReviewQueueItem({
+       leading={leading}
+       trailing={
+         <span className="mds-review-queue-item-end">
+-          {age ? <span className="mds-review-queue-item-age mds-type-caption">{t('review.sinceAgo', { duration: age })}</span> : null}
++          {age ? (
++            <span
++              className={[
++                'mds-review-queue-item-age mds-type-caption',
++                ageTone === 'problem' ? 'mds-review-queue-item-age--problem' : '',
++              ].filter(Boolean).join(' ')}
++            >
++              {ageTone === 'problem' ? <ToneProblemIcon size={16} /> : null}
++              {t('review.sinceAgo', { duration: age })}
++            </span>
++          ) : null}
+           {unread ? <span className="mds-review-queue-item-dot" aria-hidden="true" /> : null}
+         </span>
+       }
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts b/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts
+index d8be37d24..0bb999b20 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts
+@@ -17,4 +17,10 @@ export interface ReviewQueueItemProps extends Omit<ObjectRowProps, 'caption' | '
+   age?: string;
+   /** Not opened yet: the dot-unread at the end + «غير مقروء» in the sr name. */
+   unread?: boolean;
++  /** MICRO-ADMIN: `problem` = the age passed its limit; it takes the problem
++   *  colour AND the tone icon, never the colour alone. */
++  ageTone?: 'neutral' | 'problem';
++  /** MICRO-ADMIN: the item open beside the list (`selected` of ObjectRow)
++   *  now paints brand-selected-bg here. */
++  selected?: boolean;
+ }

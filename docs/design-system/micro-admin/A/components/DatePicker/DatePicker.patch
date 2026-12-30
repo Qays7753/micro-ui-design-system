@@ -1,0 +1,280 @@
+diff --git a/ds/src/components/DatePicker/DatePicker.css b/ds/src/components/DatePicker/DatePicker.css
+index c9e906cc6..819cc84a8 100644
+--- a/ds/src/components/DatePicker/DatePicker.css
++++ b/ds/src/components/DatePicker/DatePicker.css
+@@ -61,3 +61,30 @@
+   color: var(--mds-color-status-problem-fg);
+   margin-block-start: var(--mds-layout-field-to-help);
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026): التاريخ المكتوب ═══ */
++.mds-date-typed {
++  position: relative;
++  display: block;
++}
++
++.mds-date-typed-input {
++  inline-size: 100%;
++  padding-inline: var(--mds-size-touch-min) var(--mds-space-16);
++  font-variant-numeric: tabular-nums;
++  /* الأرقام LTR، والحقل نفسه في صفحة عربية: يبدأ الكلام من اليمين. */
++  text-align: end;
++}
++
++.mds-date-typed-input:disabled {
++  border-color: var(--mds-color-disabled-bg);
++  background-color: var(--mds-color-disabled-bg);
++  color: var(--mds-color-disabled-fg);
++}
++
++.mds-date-typed .mds-icon-button {
++  position: absolute;
++  inset-block: 0;
++  inset-inline-end: 0;
++  margin-block: auto;
++}
+diff --git a/ds/src/components/DatePicker/DatePicker.states.ts b/ds/src/components/DatePicker/DatePicker.states.ts
+index 4e80641ee..5cf79b020 100644
+--- a/ds/src/components/DatePicker/DatePicker.states.ts
++++ b/ds/src/components/DatePicker/DatePicker.states.ts
+@@ -15,7 +15,6 @@ export const DatePickerStates = [
+   'month-stepped',
+   'day-disabled',
+   'error',
+-  'disabled',
+-] as const;
++  'disabled', 'typed'] as const;
+ 
+ export type DatePickerStateId = (typeof DatePickerStates)[number];
+diff --git a/ds/src/components/DatePicker/DatePicker.test.tsx b/ds/src/components/DatePicker/DatePicker.test.tsx
+index 5c36c93a5..9f250b382 100644
+--- a/ds/src/components/DatePicker/DatePicker.test.tsx
++++ b/ds/src/components/DatePicker/DatePicker.test.tsx
+@@ -1,3 +1,4 @@
++import { readDate, writeDate } from './typed-date';
+ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+ import { afterEach, describe, expect, it, vi } from 'vitest';
+ import { ar } from '../../i18n/ar';
+@@ -195,3 +196,32 @@ function visibleText(root: HTMLElement): string {
+   }
+   return out;
+ }
++
++describe('MICRO-ADMIN: the typed date', () => {
++  it('writes the slashes and reads Arabic digits; deleting never fights back', () => {
++    expect(writeDate('31', '3')).toBe('31/');
++    expect(writeDate('31122029')).toBe('31/12/2029');
++    expect(writeDate('\u0663\u0661\u0661\u0662\u0662\u0660\u0662\u0669')).toBe('31/12/2029');
++    expect(writeDate('31', '31/')).toBe('31');
++  });
++  it('refuses a day that does not exist, and honours both ends', () => {
++    expect(readDate('31/02/2030')).toBe('format');
++    expect(readDate('29/02/2028')).toBe('ok');
++    expect(readDate('30/12/2026', '31/12/2026')).toBe('before');
++    expect(readDate('31/12/2026', '31/12/2026')).toBe('ok');
++    expect(readDate('01/01/2050', undefined, '01/01/2040')).toBe('after');
++  });
++  it('reports a whole date only, and names the mistake after leaving', () => {
++    const onChange = vi.fn();
++    render(<DatePicker typed label="تاريخ الانتهاء" onChange={onChange} />);
++    const input = screen.getByRole('textbox', { name: 'تاريخ الانتهاء' });
++    fireEvent.change(input, { target: { value: '3112' } });
++    expect(onChange).not.toHaveBeenCalled();
++    expect(screen.queryByText(/اكتب التاريخ هكذا/)).toBeNull();
++    fireEvent.blur(input);
++    expect(input.getAttribute('aria-invalid')).toBe('true');
++    fireEvent.change(input, { target: { value: '31122029' } });
++    expect(onChange).toHaveBeenLastCalledWith('31/12/2029');
++    expect(input.hasAttribute('aria-invalid')).toBe(false);
++  });
++});
+diff --git a/ds/src/components/DatePicker/DatePicker.tsx b/ds/src/components/DatePicker/DatePicker.tsx
+index 75e160a4f..9e4080ad1 100644
+--- a/ds/src/components/DatePicker/DatePicker.tsx
++++ b/ds/src/components/DatePicker/DatePicker.tsx
+@@ -17,7 +17,7 @@
+  *   «<التسمية>، 30 تشرين الثاني 2026» (the Levantine month through the
+  *   format-period words — host overrides flow in, 3ج.1).
+  */
+-import { useState } from 'react';
++import { useId, useState } from 'react';
+ import { t } from '../../i18n/ar';
+ import { CalendarIcon, ClearIcon } from '../../icons';
+ import { formatPeriod } from '../../lib/format-period';
+@@ -25,6 +25,7 @@ import { IsolatedText } from '../../lib/isolate';
+ import { usePress } from '../../lib/use-press';
+ import { IconButton } from '../IconButton/index';
+ import { MonthSheet } from './MonthSheet';
++import { readDate, writeDate } from './typed-date';
+ import type { DatePickerProps } from './DatePicker.types';
+ import './DatePicker.css';
+ 
+@@ -37,6 +38,7 @@ export function DatePicker({
+   optional = false,
+   disabled = false,
+   state = 'idle',
++  typed = false,
+   className,
+   id,
+   style,
+@@ -62,6 +64,9 @@ export function DatePicker({
+   return (
+     <span ref={ref} id={id} style={style} className={classes} data-ds-check="date-picker" {...rest}>
+       <span className="mds-date-field-label mds-type-label">{label}</span>
++      {typed ? (
++        <TypedField label={label} value={value} min={min} max={max} disabled={disabled} missing={state === 'error'} onChange={onChange} onOpen={() => setOpen(true)} />
++      ) : (
+       <FieldButton
+         name={name}
+         text={value}
+@@ -72,7 +77,8 @@ export function DatePicker({
+         optional={optional}
+         onClearValue={() => onChange?.(undefined)}
+       />
+-      {state === 'error' ? (
++      )}
++      {state === 'error' && !typed ? (
+         <span className="mds-date-field-error mds-type-caption">{t('dateQuick.choose')}</span>
+       ) : null}
+       {open ? (
+@@ -92,6 +98,72 @@ export function DatePicker({
+   );
+ }
+ 
++/** MICRO-ADMIN: the typed field. A complete valid date is reported at once;
++ *  an unfinished or impossible one is named when the field is left, never
++ *  while it is being written. */
++function TypedField({ label, value, min, max, disabled, missing, onChange, onOpen }: {
++  label: string;
++  value: string | undefined;
++  min: string | undefined;
++  max: string | undefined;
++  disabled: boolean;
++  missing: boolean;
++  onChange: ((value: string | undefined) => void) | undefined;
++  onOpen: () => void;
++}) {
++  const errorId = useId();
++  const [draft, setDraft] = useState(value ?? '');
++  const [seen, setSeen] = useState(value);
++  const [left, setLeft] = useState(false);
++  // The calendar (or the app) moved the value: the text follows it.
++  if (seen !== value) {
++    setSeen(value);
++    if (value !== undefined) setDraft(value);
++  }
++  const read = readDate(draft, min, max);
++  const error =
++    left && draft !== '' && read !== 'ok'
++      ? read === 'before'
++        ? t('datePicker.beforeMin', { min: min ?? '' })
++        : read === 'after'
++          ? t('datePicker.afterMax', { max: max ?? '' })
++          : t('datePicker.format')
++      : missing && draft === ''
++        ? t('dateQuick.choose')
++        : undefined;
++  return (
++    <>
++      <span className="mds-date-typed">
++        <input
++          type="text"
++          inputMode="numeric"
++          autoComplete="off"
++          dir="ltr"
++          aria-label={label}
++          aria-invalid={error ? true : undefined}
++          aria-describedby={error ? errorId : undefined}
++          placeholder="DD/MM/YYYY"
++          className={['mds-text-field-input mds-date-typed-input', error ? 'mds-date-field-box--error' : ''].filter(Boolean).join(' ')}
++          disabled={disabled}
++          value={draft}
++          onFocus={() => setLeft(false)}
++          onBlur={() => setLeft(true)}
++          onChange={(e) => {
++            const next = writeDate(e.target.value, draft);
++            setDraft(next);
++            const good = readDate(next, min, max) === 'ok' ? next : undefined;
++            if (good !== value) onChange?.(good);
++          }}
++        />
++        <IconButton label={t('datePicker.openCalendar', { label })} disabled={disabled} onPress={onOpen}>
++          <CalendarIcon size={20} />
++        </IconButton>
++      </span>
++      {error ? <span id={errorId} className="mds-date-field-error mds-type-caption">{IsolatedText({ text: error })}</span> : null}
++    </>
++  );
++}
++
+ /** The display field: the TextField-look trigger, the calendar icon, and
+  *  the optional clear button. */
+ function FieldButton({
+diff --git a/ds/src/components/DatePicker/DatePicker.types.ts b/ds/src/components/DatePicker/DatePicker.types.ts
+index 3e4eb7d3c..2f690f1eb 100644
+--- a/ds/src/components/DatePicker/DatePicker.types.ts
++++ b/ds/src/components/DatePicker/DatePicker.types.ts
+@@ -23,6 +23,10 @@ export interface DatePickerProps extends Omit<HTMLAttributes<HTMLSpanElement>, '
+   /** An OPTIONAL field carries the clear button when it has a value
+    *  (§3.4-2 — the lesson rule 67 «اختياري» mark is the host's own). */
+   optional?: boolean;
++  /** MICRO-ADMIN: the date is typed (DD/MM/YYYY; the slashes write
++   *  themselves), and the calendar stays one press away. For far dates — a
++   *  document that ends in five years. Default false: the field as it was. */
++  typed?: boolean;
+   /** Disables the field (23.2). */
+   disabled?: boolean;
+   /** idle · error — the error looks like TextField's (§3.4-4). */
+diff --git a/ds/src/components/DatePicker/typed-date.ts b/ds/src/components/DatePicker/typed-date.ts
+new file mode 100644
+index 000000000..0294089bc
+--- /dev/null
++++ b/ds/src/components/DatePicker/typed-date.ts
+@@ -0,0 +1,47 @@
++/**
++ * typed-date.ts — MICRO-ADMIN: reading and writing a typed DD/MM/YYYY.
++ * Pure: no clock, no locale. Arabic-Indic digits become 0-9 (the code
++ * points are entry data, as in lib/normalize-amount).
++ */
++const ARABIC_INDIC_ZERO = 0x0660;
++
++/** What the field shows after a keystroke: digits, with the slashes placed.
++ *  Deleting never fights the finger: a removed slash stays removed. */
++export function writeDate(raw: string, before = ''): string {
++  let digits = '';
++  for (const ch of raw) {
++    const code = ch.codePointAt(0)!;
++    if (code >= ARABIC_INDIC_ZERO && code <= ARABIC_INDIC_ZERO + 9) digits += String(code - ARABIC_INDIC_ZERO);
++    else if (ch >= '0' && ch <= '9') digits += ch;
++  }
++  digits = digits.slice(0, 8);
++  const deleting = raw.length < before.length;
++  const parts = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)];
++  let out = parts[0]!;
++  if (digits.length > 2 || (digits.length === 2 && !deleting)) out += `/${parts[1]}`;
++  if (digits.length > 4 || (digits.length === 4 && !deleting)) out += `/${parts[2]}`;
++  return out;
++}
++
++/** YYYYMMDD, or undefined when the day does not exist. */
++function order(text: string): number | undefined {
++  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text);
++  if (!m) return undefined;
++  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
++  const date = new Date(Date.UTC(y, mo - 1, d));
++  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return undefined;
++  return y * 10000 + mo * 100 + d;
++}
++
++export type DateReading = 'ok' | 'format' | 'before' | 'after';
++
++/** `min` and `max` are selectable themselves, exactly like the calendar's. */
++export function readDate(text: string, min?: string, max?: string): DateReading {
++  const day = order(text);
++  if (day === undefined) return 'format';
++  const lo = min === undefined ? undefined : order(min);
++  const hi = max === undefined ? undefined : order(max);
++  if (lo !== undefined && day < lo) return 'before';
++  if (hi !== undefined && day > hi) return 'after';
++  return 'ok';
++}

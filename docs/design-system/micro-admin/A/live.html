@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة إدارة مايكرو: تجربة</title>
+<link rel="stylesheet" href="shared/library.css">
+<link rel="stylesheet" href="shared/admin.css">
+<link rel="stylesheet" href="shared/show.css">
+<div id="root"></div>
+<script>
+/* للتجربة وحدها: ?mode=busy تبدأ بحالة، و?fail=1 يفشل أول قرار بسبب، و#b20931 يفتح قراراً بعينه (كإشعار الهاتف). */
+const q=new URLSearchParams(location.search);window.ADM_IMG='shared/img/';window.ADM_FAIL=q.has('fail');
+window.ADM_START={mode:q.get('mode')||'idle',page:q.get('page')||'queue',item:location.hash.slice(1)||undefined};
+</script>
+<script src="shared/live.js"></script>
+</html>
