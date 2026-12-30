@@ -22,6 +22,7 @@ import { AskWatcher } from '../motion/askWatcher';
 import { AskScreen, __resetAskSession } from './AskScreen';
 import { availableQuestions, askRoleOf } from './ask';
 import { ASSISTANT_SEND_MS, ASSISTANT_TEXTS, adviceFor, countSent, resetAssistantDay } from './assistant';
+import { projectStage } from '../state/projectStage';
 import { fundBalance } from '../data';
 
 afterEach(cleanup);
@@ -1006,3 +1007,66 @@ describe('MICRO-R8 · البند 4 — حين لا يفهم مايكرو: الإ
     expect(screen.getByText(/^مبيعات اليوم/)).toBeTruthy();
   });
 });
+
+describe('MICRO-R8 · البند 5 — «اسأل» في المشروع الفارغ (K01–K02) وبلا مشروع (N05)', () => {
+  const stageProbe = (s: SimState) => `${projectStage(s)}|${s.ui.screen ?? ''}|${s.ui.sheet ?? ''}`;
+  const stageText = () => document.querySelector('[data-sim-probe]')?.textContent ?? '';
+  async function enterStage(stage: 'empty' | 'none') {
+    renderAskScreen('owner', stageProbe);
+    await settle();
+    act(() => {
+      lastDispatch!({ type: 'project/enter-stage', stage });
+    });
+    await settle();
+  }
+  const stageButton = () => document.querySelector('[data-sim-ask-stage-action]') as HTMLButtonElement | null;
+  const chips = () => [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+
+  test('K01: المشروع الفارغ — ثلاثة أسئلة بلا سبب، ثم «كل الأسئلة»', async () => {
+    await enterStage('empty');
+    expect(stageText().startsWith('empty|')).toBe(true);
+    expect(chips()).toEqual(['سجّل بيع 25 دينار', 'سجّل مصروف 7 دنانير', 'كيف أضيف طلباً؟', 'كل الأسئلة']);
+  });
+
+  test('K02: سؤال رقم ولا بيانات — «لم تسجّل أي بيع أو مصروف بعد» بلا رقم، وزر «سجّل أول بيع» يبدأ الرحلة', async () => {
+    await enterStage('empty');
+    typeAndSend('كم ربحت هالشهر؟');
+    await settle();
+    expect(screen.getByText('لم تسجّل أي بيع أو مصروف بعد، فلا ربح أحسبه.')).toBeTruthy();
+    expect(stageButton()?.textContent).toBe('سجّل أول بيع');
+    expect(document.querySelector('.mds-ask-computed')).toBeNull();
+    expect(screen.queryByText(/\d\.\d{3}/)).toBeNull();
+    fireEvent.click(stageButton()!);
+    await settle();
+    // الرحلة بدأت في المحادثة نفسها: سؤال المستخدم «سجّل بيع» دخل دورة
+    expect(screen.getByText('سجّل بيع')).toBeTruthy();
+    expect(document.querySelectorAll('[data-sim-ask-stage-action]').length).toBe(1);
+  });
+
+  test('«كيف أضيف طلباً؟» في المشروع الفارغ: كيف يُصنع الطلب، وزره يفتح ورقة طلب جديد', async () => {
+    await enterStage('empty');
+    typeAndSend('كيف أضيف طلباً؟');
+    await settle();
+    expect(screen.getByText('افتح «الطلبات» واضغط «سجّل أول طلب»: اسم الزبون، وما يطلب، وموعده.')).toBeTruthy();
+    expect(stageButton()?.textContent).toBe('سجّل أول طلب');
+    fireEvent.click(stageButton()!);
+    await settle();
+    expect(stageText()).toContain('newOrder:');
+  });
+
+  test('N05: بلا مشروع — «اسأل مايكرو / بلا مشروع»، والجواب «هذا يحتاج مشروعاً» وزر «أنشئ مشروعك» يفتح شاشة الاسم', async () => {
+    await enterStage('none');
+    expect(stageText().startsWith('none|')).toBe(true);
+    expect(screen.getByText('بلا مشروع')).toBeTruthy();
+    typeAndSend('كم مبيعات اليوم؟');
+    await settle();
+    expect(screen.getByText('هذا يحتاج مشروعاً، وليس عندك مشروع بعد.')).toBeTruthy();
+    const button = stageButton();
+    expect(button?.textContent).toBe('أنشئ مشروعك');
+    expect(document.querySelector('.mds-ask-computed')).toBeNull();
+    fireEvent.click(button!);
+    await settle();
+    expect(stageText()).toContain('|quickProject|');
+  });
+});
+

@@ -6,6 +6,7 @@
  * every DINAR amount riding its own typed part so the hidden-amounts rule
  * (23.22: never an amount inside Ask answers) can be applied by the UI.
  */
+import type { StageAction } from './stage';
 import type { SimRole } from '../data/types';
 import type { Answer84 } from './q84/shared';
 
@@ -127,7 +128,10 @@ export type AskResult =
   /** بند 4 (أمر المالك 30/12/2026): محتمل — «هل تقصد:» بأزرار
    *  أقرب الأسئلة (2-3). */
   | { status: 'plausible'; text: string; options: readonly string[] }
-  | { status: 'unknown'; text: string; available: readonly { question: string }[] };
+  | { status: 'unknown'; text: string; available: readonly { question: string }[] }
+  /** MICRO-R8 (البند 5 — القسم 4): جوابه من بيانات لا توجد بعد في
+   *  المشروع الفارغ أو بلا مشروع — جملة بلا رقم وزر يصنعها (K02، N05). */
+  | { status: 'stage'; text: string; action: StageAction };
 
 /** AskThinking's delay — sim.ask-delay (addendum م-ر20), simulation only. */
 export const ASK_DELAY_MS = 1200;
