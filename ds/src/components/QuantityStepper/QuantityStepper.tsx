@@ -251,7 +251,9 @@ export function QuantityStepper({
             at layer.sheet-2 automatically when the stepper rides a sheet. */
         <Sheet
           label={label}
-          variant="form"
+          /* 12-sheet-or-page (الجولة 4 البند 6): لوح الإدخال القصير —
+           *  variant="choice" (أبيض، لوحة المفاتيح مباشرة عليه). */
+          variant="choice"
           onDismiss={() => {
             setKeypadOpen(false);
             setKeypadDraft(null);

@@ -1,0 +1,119 @@
+diff --git a/ds/src/components/AskAnswer/AskAnswer.css b/ds/src/components/AskAnswer/AskAnswer.css
+index 0cf050f8e..095c45234 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.css
++++ b/ds/src/components/AskAnswer/AskAnswer.css
+@@ -148,6 +148,15 @@
+   flex-basis: 100%;
+ }
+ 
++/* MICRO-R8: ما يكمل الجملة، بعرض المحادثة كله. */
++.mds-ask-answer-detail {
++  display: flex;
++  flex-direction: column;
++  gap: var(--mds-space-12);
++  flex-basis: 100%;
++  min-inline-size: 0;
++}
++
+ @keyframes mds-ask-suggestions-in {
+   from { opacity: 0; }
+   to { opacity: 1; }
+@@ -210,3 +219,22 @@
+   background-color: var(--mds-color-disabled-bg);
+   color: var(--mds-color-disabled-fg);
+ }
++
++/* MICRO-R8: «نصيحة عامة». الإطار يفصلها عن أجوبة مايكرو من بيانات المشروع. */
++.mds-ask-answer--advice {
++  display: flex;
++  flex-direction: column;
++  gap: var(--mds-space-8);
++  padding: var(--mds-space-12) var(--mds-space-16);
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-md);
++}
++
++.mds-ask-answer-kind {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--mds-space-4);
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-ask-answer-source { color: var(--mds-color-text-secondary); }
+diff --git a/ds/src/components/AskAnswer/AskAnswer.tsx b/ds/src/components/AskAnswer/AskAnswer.tsx
+index 41064452d..b1fabdc99 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.tsx
++++ b/ds/src/components/AskAnswer/AskAnswer.tsx
+@@ -18,7 +18,7 @@
+  */
+ import { useId } from 'react';
+ import { t } from '../../i18n/ar';
+-import { AskSymbolIcon } from '../../icons';
++import { AskSymbolIcon, AdviceIcon } from '../../icons';
+ import { AskThinking } from '../AskThinking/index';
+ import { Button } from '../Button/index';
+ import { IconButton } from '../IconButton/index';
+@@ -32,6 +32,8 @@ export function AskAnswer({
+   onSuggestion,
+   actions,
+   mark,
++  detail,
++  kind = 'data',
+   working = false,
+   onRetry,
+   className,
+@@ -46,7 +48,7 @@ export function AskAnswer({
+       ref={ref}
+       id={id}
+       style={style}
+-      className={['mds-ask-answer', mark ? 'mds-ask-answer--mark' : '', className]
++      className={['mds-ask-answer', mark ? 'mds-ask-answer--mark' : '', kind === 'advice' ? 'mds-ask-answer--advice' : '', className]
+         .filter(Boolean)
+         .join(' ')}
+       data-ds-check="ask-answer"
+@@ -58,6 +60,12 @@ export function AskAnswer({
+         <AskThinking />
+       ) : (
+         <>
++          {kind === 'advice' ? (
++            <span className="mds-ask-answer-kind mds-type-label-strong">
++              <AdviceIcon size={20} />
++              {t('ask.advice')}
++            </span>
++          ) : (
+           <span className="mds-ask-answer-first">
+             {/* MICRO-R6 §4: the app's mark REPLACES the built-in symbol —
+              * the MicroLogo carries the think/answer/wait/saved motions
+@@ -68,9 +76,14 @@ export function AskAnswer({
+               </span>
+             )}
+           </span>
++          )}
+           <span id={liveId} className="mds-ask-answer-body">
+             {children}
+           </span>
++          {kind === 'advice' ? (
++            <span className="mds-ask-answer-source mds-type-caption">{t('ask.adviceSource')}</span>
++          ) : null}
++          {detail && state !== 'loading' ? <div className="mds-ask-answer-detail">{detail}</div> : null}
+           {state === 'error' ? (
+             <span className="mds-error-row">
+               <span className="mds-ask-answer-error-text mds-type-caption">{t('ask.incomplete')}</span>
+diff --git a/ds/src/components/AskAnswer/AskAnswer.types.ts b/ds/src/components/AskAnswer/AskAnswer.types.ts
+index 4d82a5745..1beb28f72 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.types.ts
++++ b/ds/src/components/AskAnswer/AskAnswer.types.ts
+@@ -40,6 +40,12 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
+    *  app owns the motion (the panel stays shape-only). The mark is
+    *  decorative — its screen-reader name is the app's. */
+   mark?: ReactNode;
++  /** MICRO-R8: `advice` = جواب المساعد الذكي. إطار وعنوان «نصيحة عامة»
++   *  وسطر مصدره، بلا شعار مايكرو. لا يأخذ `mark` ولا `detail`. */
++  kind?: 'data' | 'advice';
++  /** MICRO-R8: ما يكمل الجملة (الرقم، والقائمة، والرسم). يأخذ عرض
++   *  المحادثة كله تحت سطر الشعار، لا العمود الذي بجانبه. */
++  detail?: ReactNode;
+   /** MICRO-R6 §4: while the answer WORKS (the mark thinks) the region
+    *  is NOT live — the polite announcement carries the answer's words
+    *  only once complete (23.17); the working state's own announcement

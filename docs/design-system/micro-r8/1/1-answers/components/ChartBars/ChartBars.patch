@@ -1,0 +1,64 @@
+diff --git a/ds/src/components/ChartBars/ChartBars.css b/ds/src/components/ChartBars/ChartBars.css
+index b991b1073..cff4883a0 100644
+--- a/ds/src/components/ChartBars/ChartBars.css
++++ b/ds/src/components/ChartBars/ChartBars.css
+@@ -95,6 +95,9 @@
+   background-color: var(--mds-role-chart-highlight-negative);
+ }
+ 
++/* MICRO-R8: العمود الذي يجيب السؤال. */
++.mds-chart-bars-bar--best { background-color: var(--mds-color-brand-anchor); }
++
+ /* §8.2: the negative bar — hangs BELOW the zero line (inline
+    insetBlockStart = zeroOffset places its top edge on the line), in
+    status-problem-fg, rounded at its FAR end from zero. */
+diff --git a/ds/src/components/ChartBars/ChartBars.tsx b/ds/src/components/ChartBars/ChartBars.tsx
+index 9acdd0bc0..fa488e30e 100644
+--- a/ds/src/components/ChartBars/ChartBars.tsx
++++ b/ds/src/components/ChartBars/ChartBars.tsx
+@@ -40,6 +40,7 @@ function barHeight(value: number, min: number, max: number): string {
+ export function ChartBars({
+   items,
+   latest: latestProp,
++  best,
+   hidden = false,
+   className,
+   id,
+@@ -188,6 +189,7 @@ export function ChartBars({
+                     'mds-chart-bars-bar',
+                     'mds-chart-bars-bar--negative',
+                     i === latest ? 'mds-chart-bars-bar--latest-negative' : '',
++                    i === best ? 'mds-chart-bars-bar--best' : '',
+                     d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
+                     scrub === i ? 'mds-chart-bars-bar--scrub' : '',
+                   ]
+@@ -207,6 +209,7 @@ export function ChartBars({
+                   className={[
+                     'mds-chart-bars-bar',
+                     i === latest ? (anyNegative ? 'mds-chart-bars-bar--latest-negative' : 'mds-chart-bars-bar--latest') : '',
++                    i === best ? 'mds-chart-bars-bar--best' : '',
+                     d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
+                     scrub === i ? 'mds-chart-bars-bar--scrub' : '',
+                   ]
+@@ -238,7 +241,7 @@ export function ChartBars({
+                 دالة المكتبة (79ز: «−35.000 د» لا «−35») فوق العمود تحت
+                 خط الصفر، ولا تُكتب البتة حين يزيد عدد الأعمدة على 6
+                 (تظهر عند اللمس) — والدرع يقيها الإخفاء كما البقية. */}
+-            {d.value < 0 && !hidden && items.length <= 6 ? (
++            {d.value < 0 && !hidden && i !== best && items.length <= 6 ? (
+               <span
+                 className="mds-chart-bars-negative-value"
+                 style={{ insetBlockEnd: `calc(100% - ${zeroOffset} + var(--mds-space-4))` }}
+diff --git a/ds/src/components/ChartBars/ChartBars.types.ts b/ds/src/components/ChartBars/ChartBars.types.ts
+index 29392269f..9e333b0d6 100644
+--- a/ds/src/components/ChartBars/ChartBars.types.ts
++++ b/ds/src/components/ChartBars/ChartBars.types.ts
+@@ -29,6 +29,8 @@ export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
+    *  TODAY's name). The default stays the last item (a closed series'
+    *  own latest). */
+   latest?: number;
++  /** MICRO-R8: أعلى عمود في السؤال «أحسن شهر». لونه brand-anchor. */
++  best?: number;
+   /** Hidden amounts: the written values and the touch badge hide; the
+    *  bars stay (§8.0 المخفية). */
+   hidden?: boolean;

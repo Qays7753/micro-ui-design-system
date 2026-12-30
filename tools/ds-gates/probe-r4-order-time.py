@@ -9,6 +9,11 @@
   2. في النموذج: بند بسعر 30 ثم غداً ثم «وقت التسليم» 4:30 م —
      حقل «المدة» يظهر بعد اختيار الوقت فقط، والمسح فيهما متاح.
   3. المدة 45 دقيقة ثم «حفظ».
+  3ب. البند 4: «تم الحفظ» فوق Toast بعد الحفظ، و«عرض» فيها تفتح
+      صفحة الطلب المحفوظ نفسه وتخفي القطعة.
+  3ج. البند 5: النموذج شاشة كتابة كاملة (size=full) و✕ فوق كتابة
+      غير محفوظة يسأل أولاً (W07) — «أكمل الكتابة» يبقيها و«اتركه»
+      يغلقها، والمختصرات (إجراءات/لن يُحصَّل) ألواح قصيرة choice.
   4. القائمة: الصف يحمل «4:30 م · 45 دقيقة»، والطلب بلا وقت يظهر
      «بلا وقت».
   5. صفحة الطلب: سطرا «وقت التسليم المخطط» و«المدة» في التواريخ.
@@ -16,6 +21,7 @@
   7. لا overflow أفقي في الشاشات والورقات المعدّلة.
 """
 import json
+import re
 import subprocess
 import sys
 import time
@@ -158,10 +164,74 @@ def main():
             page.wait_for_timeout(900)
             w = overflow(page)
             check('form-no-overflow', w <= 360, f'عرض المحتوى {w}px')
+
+            # ── (3ج) البند 5: شاشة كتابة و✕ يسأل (W07) ──
+            # النموذج كامل الشاشة لا 92% (متغير form المهجور زال)
+            check('form-is-fullscreen',
+                  page.locator('.mds-sheet--size-full').count() > 0
+                  and page.locator('.mds-sheet--form').count() == 0)
+            # ✕ فوق بنود مكتوبة: يسأل أولاً — «أكمل الكتابة» يبقيها
+            close_btn = page.locator('.mds-sheet-contextbar button[aria-label="أغلق"]').first
+            tap(page, close_btn)
+            page.wait_for_timeout(900)
+            ask = page.locator('.mds-sheet', has_text='تترك ما كتبته؟')
+            check('w07-ask-shown', ask.count() > 0 and 'لم يُحفظ بعد.' in (ask.last.text_content() or ''))
+            tap(page, page.locator('.mds-sheet button', has_text='أكمل الكتابة').last)
+            page.wait_for_timeout(900)
+            check('w07-stay-keeps-writing',
+                  page.locator('.mds-sheet', has_text='تقصير عباءة').count() > 0
+                  and page.locator('.mds-sheet', has_text='تترك ما كتبته؟').count() == 0)
             # زر الحفظ الأساسي للطلب المستقبلي: «حفظ» وحده (لكن يوجد
             # «حفظ فقط» الثانوي قبله فالاسم محصور بالمطابقة التامة).
             tap(page, page.get_by_role('button', name='حفظ', exact=True))
             page.wait_for_timeout(1200)
+
+            # ── (3ب) البند 4: «تم الحفظ» بعد الحفظ، و«عرض» تفتح الطلب ──
+            notice = page.evaluate(
+                """() => {
+                  const n = document.querySelector('[data-ds-check="saved-notice"]');
+                  if (!n) return null;
+                  const box = n.getBoundingClientRect();
+                  return { text: n.textContent ?? '', w: Math.round(box.width), h: Math.round(box.height) };
+                }"""
+            )
+            check('saved-notice-shown', notice is not None and 'تم الحفظ' in (notice or {}).get('text', ''),
+                  f"{(notice or {}).get('text', '')} · {(notice or {}).get('w')}×{(notice or {}).get('h')}")
+            check('saved-notice-has-view', notice is not None and 'عرض' in (notice or {}).get('text', ''))
+            check('saved-notice-fits', notice is not None and (notice or {}).get('w', 999) <= 360,
+                  f"عرض القطعة {(notice or {}).get('w')}px")
+            saved_num = None
+            tap(page, page.get_by_role('button', name='عرض', exact=True))
+            page.wait_for_timeout(1100)
+            page_text = page.evaluate(
+                """() => {
+                  const sheet = [...document.querySelectorAll('.mds-sheet')].pop();
+                  const notice = document.querySelector('[data-ds-check="saved-notice"]');
+                  return { sheet: sheet ? (sheet.textContent ?? '') : null, notice: notice !== null };
+                }"""
+            )
+            m = re.search(r'طلب (\d+)', page_text['sheet'] or '')
+            saved_num = m.group(1) if m else None
+            check('view-opens-order-page', page_text['sheet'] is not None and saved_num is not None,
+                  f"صفحة الطلب رقم {saved_num}")
+            check('view-opens-same-content', page_text['sheet'] is not None
+                  and 'تقصير عباءة' in (page_text['sheet'] or ''))
+            check('view-hides-notice', page_text['notice'] is False)
+
+            # ── (3ج2) البند 5: «إجراءات» في صفحة الطلب لوح قصير (choice) ──
+            tap(page, page.get_by_role('button', name='إجراءات'))
+            page.wait_for_timeout(900)
+            cls = page.evaluate(
+                """() => ([...document.querySelectorAll('.mds-sheet')].pop()?.className) ?? ''"""
+            )
+            check('actions-sheet-is-choice', 'mds-sheet--choice' in cls and 'mds-sheet--form' not in cls,
+                  cls[:80])
+            # إغلاق لوح الإجراءات ثم صفحة الطلب والعودة إلى القائمة
+            tap(page, page.locator('.mds-sheet button[aria-label="أغلق"]').last)
+            page.wait_for_timeout(800)
+            close = page.locator('.mds-sheet button[aria-label="أغلق"]').last
+            tap(page, close)
+            page.wait_for_timeout(900)
 
             # ── (4) القائمة: الصف يحمل الوقت والمدة؛ وبلا وقت لغيره ──
             tap(page, page.get_by_role('button', name='اعرض كقائمة'))
@@ -171,6 +241,10 @@ def main():
             )
             mine = [t for t in rows if 'تقصير عباءة' in t]
             check('list-row-saved', len(mine) > 0, mine[:1])
+            # نفس الطلب الذي فتحته «عرض»: رقمه ظاهر في صف القائمة (نص
+            # الصف يلصق الوقت برقم الطلب بلا فاصل فالمطابقة بالبداية).
+            check('list-row-same-order', bool(mine) and saved_num is not None
+                  and f'طلب {saved_num}' in mine[0], f"الصفحة {saved_num} في الصف")
             check('list-row-has-time', any('4:30' in t and '45 دقيقة' in t for t in mine), mine[:1])
             no_time = [t for t in rows if 'بلا وقت' in t]
             check('list-no-time-label', len(no_time) > 0, f'{len(no_time)} صف بلا وقت')

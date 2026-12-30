@@ -33,9 +33,18 @@
  *   تعمل فعلاً)، و«أو اكتب جوابك…» لسؤال ينتظر (ومنه بعد زر keyboard)،
  *   و«أو اكتب ما تريد تغييره…» لبطاقة تنتظر. والاقتراحات تختفي ما دام
  *   سؤال أو بطاقة ينتظر (ك3) وأثناء التسجيل (DECISIONS 2 — داخل اللوحة).
+ *
+ * بند 7 (أمر المالك 30/12/2026 — الاستئذان، الشكل فقط): الجاهز من
+ * الأسئلة والتسجيل بلا استئذان؛ وعلى أول سؤال غير مفهوم يظهر استئذان
+ * «المساعد الذكي» بما سيُرسل (نص سؤال المستخدم وحده) بزري «موافق/لا».
+ * الرافض يرى «هذا السؤال يحتاج المساعد الذكي» مع أقرب الأسئلة، والموافق:
+ * المحاكاة لا ترسل شيئاً وتقول ذلك بصدق؛ والاختيار يُذكر للجلسة فلا
+ * يعاد الاستئذان. سحب الإذن من الإعدادات ليس هنا (مالك الواجهة غيرها).
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
+  ObjectCard,
+  TextField,
   AskAnswer,
   AskComputedResult,
   AskDraftCard,
@@ -61,12 +70,13 @@ import {
 import type { AskDraftRow, MicroLogoSnapshot, MicroLogoSymbolMotion, SheetHandle } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { todayISO } from '../state/clock';
-import { PROJECTS, FUNDS, SIM_TODAY } from '../data';
+import { PROJECTS, FUNDS, SIM_TODAY, fundBalance } from '../data';
 import { SCREEN_NAMES, EXPENSE_CATEGORIES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
 import type { MovementInput, SimAction } from '../state/types';
-import { askRoleOf, availableQuestions } from './ask';
+import { askRoleOf, nearestOptionsOf, nearestQuestions } from './ask';
+import { QUESTION_TOPICS, availableQuestions, relatedQuestionsOf, startQuestionsFor } from './answers';
 import type { AskResult } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
@@ -118,6 +128,11 @@ export interface AskTurn {
   result: AskResult | null;
   stopped: boolean;
   journey?: AskJourneyNode;
+  /** بند 7 (أمر المالك 30/12/2026): عرض سؤال غير مفهوم — استئذان
+   *  المساعد الذكي أول مرة (consent)، وبعد الاختيار يبقى نصه بلا أزرار
+   *  (asked)، والصدق أن المحاكاة لا ترسل شيئاً (sent)، وبعد الرفض
+   *  «يحتاج المساعد الذكي» مع أقرب الأسئلة (refused). */
+  assistant?: 'consent' | 'asked' | 'sent' | 'refused';
 }
 
 /** عقدة البطاقة (الفرع الثاني من AskJourneyNode) — لقطة مسودتها معها. */
@@ -145,14 +160,18 @@ interface AskSession {
   open: AskTurn[];
   history: AskConversationRecord[];
   active: AskConversationRecord | null;
+  /** بند 7: إذن المساعد الذكي للجلسة — يُطلب على أول سؤال غير مفهوم
+   *  وحده، ثم يُذكر بعد الاختيار (موافق/لا) لبقية الجلسة. */
+  assistant: 'none' | 'granted' | 'declined';
 }
 
-let session: AskSession = { open: [], history: [], active: null };
+let session: AskSession = { open: [], history: [], active: null, assistant: 'none' };
 const listeners = new Set<() => void>();
 
-/** استبدال كائن الجلسة كاملاً — من خارج المكوّنات (النمط الرسمي للقيمة الخارجية). */
-function writeSession(next: AskSession) {
-  session = next;
+/** استبدال كائن الجلسة كاملاً — من خارج المكوّنات (النمط الرسمي للقيمة الخارجية).
+ *  إذن بند 7 يمر اختيارياً: من أغفلته المواضع القديمة يبقي ما كان عليه. */
+function writeSession(next: Omit<AskSession, 'assistant'> & { assistant?: AskSession['assistant'] }) {
+  session = { ...session, ...next };
   for (const l of listeners) l();
 }
 
@@ -168,7 +187,7 @@ export function useAskSession(): AskSession {
 
 /** للاختبارات وحدها: جلسة الوحدة والرحلة تُعادان بين حالات الاختبار. */
 export function __resetAskSession() {
-  writeSession({ open: [], history: [], active: null });
+  writeSession({ open: [], history: [], active: null, assistant: 'none' });
   __resetAskJourney();
 }
 
@@ -211,11 +230,16 @@ function patchTurnCard(index: number, patch: (node: CardNode) => CardNode) {
 }
 
 /** إلحاق جواب المخزن بدورته (من آخرها تنازلياً) — بنسخة جديدة بلا تعديل. */
-function attachResult(prev: AskSession, q: string, result: AskResult): AskSession {
+function attachResult(
+  prev: AskSession,
+  q: string,
+  result: AskResult,
+  assistantMark?: AskTurn['assistant'],
+): AskSession {
   const open = [...prev.open];
   for (let i = open.length - 1; i >= 0; i -= 1) {
     if (open[i]!.question === q && open[i]!.result === null) {
-      open[i] = { ...open[i]!, result };
+      open[i] = { ...open[i]!, result, ...(assistantMark ? { assistant: assistantMark } : {}) };
       break;
     }
   }
@@ -224,6 +248,7 @@ function attachResult(prev: AskSession, q: string, result: AskResult): AskSessio
     open,
     active,
     history: active ? prev.history.map((r) => (r === prev.active ? active : r)) : prev.history,
+    assistant: prev.assistant,
   };
 }
 
@@ -316,23 +341,6 @@ const SUGGESTION_ICONS: Record<string, NonNullable<AskSuggestion['icon']>> = {
   'سجّل مصروف 7 دنانير طباعة من الدرج': 'note',
   'سجّل بيع 25 دينار لرنا العبادي': 'note',
 };
-
-function suggestionPool(role: string, asked: Set<string>): AskSuggestion[] {
-  if (role === 'guest') return [];
-  const hour = new Date().getHours();
-  const morning = hour < 12;
-  const all = availableQuestions(role as never)
-    .map((q) => q.question)
-    .filter((q) => !asked.has(q));
-  const morningFirst = ['شو عندي اليوم؟', 'شو مهامي اليوم؟'];
-  const eveningFirst = ['كم دخل هذا الأسبوع؟', 'كم ربحت هالشهر؟', 'كم في الصناديق الآن؟'];
-  const priority = morning ? morningFirst : eveningFirst;
-  const ordered = [
-    ...priority.filter((q) => all.includes(q)),
-    ...all.filter((q) => !priority.includes(q)),
-  ];
-  return ordered.map((text) => ({ text, icon: SUGGESTION_ICONS[text] }));
-}
 
 /** القرار 85 §2.6 (اسأل): معنى النتيجة المحسوبة من سطر الطريق نفسه —
  *  «حركات «داخل»» دخل، و«خارج» خرج، و«تحويل» تحويل؛ وما سوى ذلك
@@ -460,6 +468,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
    *  التصنيفات كلها لجواب «نوع آخر» (1ح — قائمة طويلة §4.4). */
   const [fundSheetIndex, setFundSheetIndex] = useState<number | null>(null);
   const [categorySheet, setCategorySheet] = useState(false);
+  /* بند 6: ورقة «كل الأسئلة» — مجموعات بحسب الموضوع مع بحث، والأسئلة
+   * التي لها أجوبة صحيحة في المحاكاة وحدها. */
+  const [questionsSheet, setQuestionsSheet] = useState(false);
+  const [questionsSearch, setQuestionsSearch] = useState('');
   /* 1ح: صف «أضف اسماً» في بطاقة البيع يفتح ورقة الأسماء المعروفة. */
   const [addNameIndex, setAddNameIndex] = useState<number | null>(null);
 
@@ -520,13 +532,24 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   // الجواب يصل إلى المخزن مرة واحدة لكل طلب — يُلحق بدورته (من آخرها
   // تنازلياً: سؤال الإيقاف القديم يلحق دوره لا دورة سؤال أحدث).
+  // بند 7: السؤال غير المفهوم يعرض استئذان المساعد الذكي أول مرة،
+  // وبعد الاختيار يذكر الصدق (موافق) أو «يحتاج المساعد الذكي» مع
+  // الأقرب (لا) مباشرة.
   const answeredRef = useRef<{ q: string; done: boolean } | null>(null);
   useEffect(() => {
     if (storeResult === null) return;
     const entry = answeredRef.current;
     if (!entry || entry.done) return;
     entry.done = true;
-    writeSession(attachResult(session, entry.q, storeResult));
+    const mark =
+      storeResult.status === 'unknown'
+        ? session.assistant === 'granted'
+          ? 'sent'
+          : session.assistant === 'declined'
+            ? 'refused'
+            : 'consent'
+        : undefined;
+    writeSession(attachResult(session, entry.q, storeResult, mark));
   }, [storeResult, session]);
 
   const role = askRoleOf(state);
@@ -577,13 +600,27 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     return head === saidN || head.startsWith(`${saidN} `);
   };
 
-  /** حل اسم الطرف إلى اسم الدين المفتوح الكامل (بند 2: فعل reducer
-   *  يقارن بالاسم الحرفي — «أبو محمد» يصل «أبو محمد (محل النور…)»). */
-  const resolveDebtParty = (draft: AskJourneyDraft): AskJourneyDraft => {
-    if ((draft.kind !== 'collect' && draft.kind !== 'settle') || draft.party == null) return draft;
+  /** ديون الطرف المفتوحة المطابقة (بند 2) — بالاتجاه، الأقدم أولاً:
+   *  «أكثر من دين للاسم: الأقدم أولاً، ويقول ذلك». */
+  const openDebtsOf = (draft: Pick<AskJourneyDraft, 'kind' | 'party'>) => {
+    if ((draft.kind !== 'collect' && draft.kind !== 'settle') || draft.party == null) return [];
     const side = draft.kind === 'collect' ? 'forYou' : 'againstYou';
-    const match = regDebts()[side].find((d) => matchesDebtParty(draft.party!, d.party));
-    return match ? { ...draft, party: match.party } : draft;
+    return state.debts
+      .filter((d) => !d.settled && d.remaining > 0 && d.side === side && matchesDebtParty(draft.party!, d.party))
+      .slice()
+      .sort((a, b) => a.since.localeCompare(b.since) || a.id.localeCompare(b.id));
+  };
+
+  /** رأس الاسم بلا القوس («أبو محمد» من «أبو محمد (محل النور…)») —
+   *  لما يقوله مايكرو عن الطرف. */
+  const bareHead = (party: string): string => party.split('(')[0]!.trim();
+
+  /** حل اسم الطرف إلى اسم الدين المفتوح الكامل (بند 2: فعل reducer
+   *  يقارن بالاسم الحرفي — «أبو محمد» يصل «أبو محمد (محل النور…)»،
+   *  وأكثر من دين للاسم يُحل إلى أقدمها). */
+  const resolveDebtParty = (draft: AskJourneyDraft): AskJourneyDraft => {
+    const open = openDebtsOf(draft);
+    return open.length > 0 ? { ...draft, party: open[0]!.party } : draft;
   };
 
   /** ديون الحالة بصيغة المحلّل (بند 2): المفتوح «لك» والمفتوح «عليك». */
@@ -789,7 +826,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       return;
     }
     appendUserTurn(answer);
-    journeyAnswer({ party: answer });
+    // بند 2: الجواب من أصحاب الديون يُحل إلى اسم الدين الكامل؛ واسم
+    // بلا دين مفتوح — يقولها ويعرض النموذج الكامل، لا ينشئ ديناً.
+    if (openDebtsOf({ kind: draft.kind, party: answer }).length === 0) {
+      dispatch({ type: 'ui/openSheet', id: draft.kind === 'collect' ? 'movement:collect' : 'movement:pay' });
+      const open = currentSession().open;
+      patchTurn(open.length - 1, (t) => ({
+        ...t,
+        journey: {
+          kind: 'question',
+          step: 'party',
+          text: `لا دين مفتوح عند ${bareHead(answer)} — فتحت لك ${draft.kind === 'collect' ? 'نموذج التحصيل' : 'نموذج السداد'} الكامل بما كتبت.`,
+        },
+      }));
+      journeyAbort();
+      return;
+    }
+    journeyAnswer({ party: resolveDebtParty({ ...draft, party: answer }).party });
     afterStepAnswer();
   };
 
@@ -921,6 +974,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const confirmJourney = (turnIndex: number, draft: AskJourneyDraft) => {
     if (draft.amount === null || draft.fund === null) return;
     if (state.toggles.offline) return; // وضع offline يمنع الزر أصلاً (§5.3).
+    // بند 2: مبلغ أكبر من المتبقي — لا يُحفظ؛ يقول المتبقي ويسأل
+    // المبلغ ثانية (وضع المبلغ في المربع — §4.2).
+    const over = overRemainingOf(draft);
+    if (over !== null) {
+      const ask = draft.kind === 'collect' ? JOURNEY_TEXTS.askAmountCollect : JOURNEY_TEXTS.askAmountSettle;
+      patchTurn(turnIndex, (t) => ({
+        ...t,
+        journey: {
+          kind: 'question',
+          step: 'amount',
+          text: `المتبقي عند ${bareHead(draft.party ?? '')} ${moneyText(over.total)} د. ${ask}`,
+        },
+      }));
+      journeyAnswer({ amount: null });
+      journeyThinkingDone();
+      return;
+    }
     setCardStateAt(turnIndex, 'sending');
     window.setTimeout(() => {
       if (state.toggles.saveError) {
@@ -939,7 +1009,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         // الجلسة الحية (لا لقطة الرسم) كي لا يُكتب فوق حالة «saved»
         // التي وُضعت للتو في دورة الأولى.
         dispatchAction(action, movementId);
-        const second = journeyDraftFromReg(next);
+        const second = resolveDebtParty(journeyDraftFromReg(next));
         journeyStart(second);
         setAmountKeyboard(false);
         const base = currentSession();
@@ -1166,6 +1236,22 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           }));
           return;
         }
+        if ((draft.kind === 'collect' || draft.kind === 'settle') && draft.party != null && openDebtsOf(draft).length === 0) {
+          // بند 2: اسم بلا دين مفتوح — يقولها ويعرض النموذج الكامل
+          // بما كتب، ولا ينشئ ديناً.
+          appendUserTurn(q);
+          dispatch({ type: 'ui/openSheet', id: draft.kind === 'collect' ? 'movement:collect' : 'movement:pay' });
+          const open = currentSession().open;
+          patchTurn(open.length - 1, (t) => ({
+            ...t,
+            journey: {
+              kind: 'question',
+              step: 'party',
+              text: `لا دين مفتوح عند ${bareHead(draft.party!)} — فتحت لك ${draft.kind === 'collect' ? 'نموذج التحصيل' : 'نموذج السداد'} الكامل بما كتبت.`,
+            },
+          }));
+          return;
+        }
         startJourney(draft, q, draft.queue.length > 0);
         return;
       }
@@ -1179,16 +1265,54 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     <Money value={moneyText(fils)} direction={direction} />
   );
 
-  // K2.4: أسئلة الاقتراح — تحت آخر جواب حتى 3 (بلا ما سُأل)، وتختفي
-  // ما دام سؤال أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل اللوحة).
+  // K2.4/بند 6: أسئلة الاقتراح — بعد كل جواب سؤالان مرتبطان من موضوعه
+  // نفسه؛ وتختفي ما دام سؤال أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل
+  // اللوحة). غير المفهوم لا يقترح شيئاً: بند 7 يملك عرضه (استئذان
+  // المساعد الذكي أو الصدق أو «يحتاج المساعد الذكي» مع الأقرب).
   const asked = new Set(turns.map((t) => t.question));
   const suggestions =
-    !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
-      ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
-      : !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
-        ? suggestionPool(role, asked).slice(0, 3)
-        : [];
+    !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
+      ? relatedQuestionsOf(lastTurn.question, role)
+          .filter((q) => !asked.has(q) || q === lastTurn.question)
+          .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
+      : [];
   const onSuggestion = (text: string) => send(text);
+
+  /** بند 7: جواب الاستئذان — أزرار دورته ترحل ونصه يبقى (asked)، ورد
+   *  المستخدم دوراً (النمط الرسمي: الزر المختار يصير رسالة المستخدم)
+   *  جوابه الصدق أن المحاكاة لا ترسل شيئاً (موافق) أو «يحتاج المساعد
+   *  الذكي» مع أقرب الأسئلة (لا)، ويُذكر الاختيار لبقية الجلسة فلا
+   *  يعاد الاستئذان. */
+  const answerAssistantConsent = (label: string) => {
+    const granted = label === 'موافق';
+    // الاستئذان المحلول هو آخر دورة معلقة (أزراره على الأخيرة وحدها).
+    const open = currentSession().open;
+    let consentIndex = -1;
+    for (let i = open.length - 1; i >= 0; i -= 1) {
+      if (open[i]!.assistant === 'consent') {
+        consentIndex = i;
+        break;
+      }
+    }
+    if (consentIndex >= 0) patchTurn(consentIndex, (t) => ({ ...t, assistant: 'asked' }));
+    appendUserTurn(label);
+    const after = currentSession().open;
+    patchTurn(after.length - 1, (t) => ({
+      ...t,
+      assistant: granted ? 'sent' : 'refused',
+    }));
+    writeSession({ ...currentSession(), assistant: granted ? 'granted' : 'declined' });
+  };
+
+  /* بند 4: أثناء الكتابة — أقرب ثلاثة أسئلة لما كُتب (كلمات الموضوع
+   *  بعد تساقط كلمات الصلة — nearestQuestions في المحرك نفسه). */
+  const typedNearest = (() => {
+    const typed = question.trim();
+    if (typed === '' || journeyHolds || thinking || journey.step !== 'idle' || journey.clarify !== null) return [];
+    return nearestQuestions(role, typed)
+      .slice(0, 3)
+      .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q));
+  })();
 
   // K2.5: الإيقاف — جواب المحرك أو سؤال رحلة يفكر: ما كُتب يبقي،
   // والدورة تعرض إيقافها («أعد السؤال» يعيد الرسالة نفسها).
@@ -1319,8 +1443,11 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         /* 79 (§6، ف8): الجدول بلا صندوق — سطر رأس type.caption بلون
             text-secondary، ثم صفوف بحشوة space.8 عمودياً، والقيمة
             type.amount-row في النهاية، وفاصل line-table بين الصفوف.
-            §2.6 (القرار 85): صفوف الجدول تأخذ ألوانها من معنى رأسها. */
+            §2.6 (القرار 85): صفوف الجدول تأخذ ألوانها من معنى رأسها.
+            بند 3 (أمر المالك 30/12/2026): عمود «منذ» (عمر الدين لا
+            تاريخ استحقاقه) يُعرض سطراً ثانوياً تحت المبلغ. */
         const tableDirection = tableDirectionOf(part.headers);
+        const ageUnder = part.headers[2] === 'منذ';
         return (
           <div key={j} className="sim-ask-table">
             <p className="sim-ask-table-head">{part.headers.join(' · ')}</p>
@@ -1330,6 +1457,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                   <span className="sim-ask-table-label">{'text' in row[0]! ? row[0].text : ''}</span>
                   <span className="sim-ask-table-value">
                     {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount, tableDirection) : row[1].text) : undefined}
+                    {ageUnder && row[2] && 'text' in row[2] ? (
+                      <span className="sim-ask-table-age">{row[2].text}</span>
+                    ) : null}
                   </span>
                 </div>
               ))}
@@ -1338,13 +1468,25 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         );
       }
       if (part.kind === 'nav') {
-        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح. */
+        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح.
+         * بند 5 (أمر المالك 30/12/2026): سطر الملخص «يفتح شاشته» —
+         * هدف screen: ينقل إليها بلا فعل مالي (دعوة لا صفر). */
+        const screen = part.target.startsWith('screen:')
+          ? (part.target.slice('screen:'.length) as 'finance' | 'indicators' | 'moneyReview' | 'today')
+          : null;
         return (
           <AskNavResult
             key={j}
             label={part.label}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
-          />
+            onPress={() =>
+              screen
+                ? dispatch({ type: 'ui/navigate', screen, kind: 'forward' })
+                : dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
+          >
+            {/* الصف المرئي: بطاقة مكتبة (اسم السطر نفسه) — كانت الرحلة
+                ترسم الاسم للقارئ وحده والبطاقة فارغة. */}
+            <ObjectCard label={part.label} />
+          </AskNavResult>
         );
       }
       /* draft: ك15 — لا مسودة خام في المحاكي؛ نوايا س6/س7 تعترضها طبقة
@@ -1394,28 +1536,39 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         : FUNDS.find((f) => f.id === draft.fund)?.name,
       ...(shown === 'editing' ? { onPress: () => setFundSheetIndex(turnIndex) } : {}),
     });
+    // بند 2: الصندوق تحت الصفر — تحذير في البطاقة، لا مانع.
+    if (draft.fund !== null && draft.fund !== 'personal' && fundBalance(state.movements, draft.fund) < 0) {
+      rows.push({
+        label: 'تنبيه',
+        value: `${FUNDS.find((f) => f.id === draft.fund)?.name ?? ''} صار تحت الصفر — راجعه. الحفظ يعمل.`,
+      });
+    }
     rows.push({ label: JOURNEY_TEXTS.rowDate, value: dateDisplay(draft.date ?? SIM_TODAY) ?? '' });
     return rows;
   };
 
-  /** صف الدين المقصود (بند 2): «الدين: 45.000 د — الباقي 25.000 د بعده». */
+  /** صف الدين المقصود (بند 2): «الدين: 45.000 د — الباقي 25.000 د بعده»،
+   *  وأكثر من دين للاسم يقوله: «90.000 د على دينين — الأقدم أولاً». */
   const debtRowOf = (draft: AskJourneyDraft): AskDraftRow | null => {
-    if (draft.party == null || (draft.kind !== 'collect' && draft.kind !== 'settle')) return null;
-    const side = draft.kind === 'collect' ? 'forYou' : 'againstYou';
-    const said = normalize(draft.party).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
-    const matches = (party: string) => {
-      const bare = normalize(party).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
-      const head = bare.split('(')[0]!.trim();
-      return bare === said || bare.startsWith(`${said} `) || head === said || head.startsWith(`${said} `);
-    };
-    const open = state.debts.filter((d) => !d.settled && d.remaining > 0 && d.side === side && matches(d.party));
-    const total = open.reduce((t, d) => t + d.remaining, 0);
+    const open = openDebtsOf(draft);
     if (open.length === 0) return null;
+    const total = open.reduce((t, d) => t + d.remaining, 0);
     const after = total - (draft.amount ?? 0);
+    const count =
+      open.length > 1 ? ` على ${open.length === 2 ? 'دينين' : open.length <= 10 ? `${open.length} ديون` : `${open.length} ديناً`} — الأقدم أولاً` : '';
     return {
       label: 'الدين',
-      value: `${moneyText(total)} د — الباقي ${after > 0 ? moneyText(after) : '0.000'} د بعده`,
+      value: `${moneyText(total)} د${count} — الباقي ${after > 0 ? moneyText(after) : '0.000'} د بعده`,
     };
+  };
+
+  /** بند 2: المبلغ أكبر من كل المتبقي المفتوح للطرف — لا يُحفظ. */
+  const overRemainingOf = (draft: AskJourneyDraft): { total: number } | null => {
+    if (draft.amount === null) return null;
+    const open = openDebtsOf(draft);
+    if (open.length === 0) return null;
+    const total = open.reduce((t, d) => t + d.remaining, 0);
+    return draft.amount > total ? { total } : null;
   };
 
   /** الحالة المعروضة: مفتاح offline في اللوحة يجمّد التأكيد (§5.3:
@@ -1528,7 +1681,18 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         /* MICRO-R6 §4: مرجع شعار الوسط — لقطة السؤال الأول والعودة
            عند الإغلاق تقرآن مكانه من هنا. */
         landingRef={landingRef}
-        suggestions={turns.length === 0 && !journeyHolds ? suggestionPool(role, asked).slice(0, 6) : undefined}
+        /* بند 4 (أمر المالك 30/12/2026): أثناء الكتابة تظهر أقرب ثلاثة
+           أسئلة (بتراكب كلمات الموضوع) — والبداية الفارغة تبقى على
+           اقتراحاتها الست. */
+        suggestions={
+          turns.length === 0 && !journeyHolds && question.trim() === ''
+            ? startQuestionsFor(state, role)
+                .filter((q) => !asked.has(q))
+                .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
+            : typedNearest.length > 0
+              ? typedNearest
+              : undefined
+        }
         onSuggestion={onSuggestion}
         /* §6 (بلا الصف 5): الهبوط يستهلك هنا — الحركة تُسجَّل بعد اكتمال
            خروج المحادثة كاملة (ك10: الرقم القديم حتى اختفائها)، بفعل
@@ -1557,6 +1721,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       >
         {/* K2.4 — اقتراحات ما بعد الجواب تحت آخر جواب مكتمل وحده (74هـ)،
             وتختفي ما دام سؤال أو بطاقة ينتظر (ك3). */}
+        {/* بند 6: صف الدخول إلى «كل الأسئلة» — أول جسم اللوحة في
+            المحادثة الفارغة (حيث يتصفح الأحدهم الأسئلة). */}
+        {turns.length === 0 && !journeyHolds && role !== 'guest' ? (
+          <ObjectRow
+            label="كل الأسئلة"
+            caption="مجموعة بحسب الموضوع مع بحث"
+            onPress={() => setQuestionsSheet(true)}
+            data-sim-ask-all-questions=""
+          />
+        ) : null}
         {turns.map((turn, i) => {
           const last = i === turns.length - 1;
           const node = turn.journey;
@@ -1614,8 +1788,24 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
             />
           );
           const unknownResult = !working && turn.result?.status === 'unknown' ? turn.result : null;
+          const plausibleResult = !working && turn.result?.status === 'plausible' ? turn.result : null;
           const answerResult = !working && !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
           const limitResult = !working && turn.result?.status === 'limit' ? turn.result : null;
+          /* بند 7: عرض السؤال غير المفهوم — الاستئذان على آخر دورة
+           * (الدورة القديمة المعلقة تبقى نصه بلا أزرار: رحل عنها
+           * المستخدم)، والصدق بعد الموافقة، و«يحتاج المساعد الذكي»
+           * مع أقرب الأسئلة بعد الرفض — كله مكان بند 4 القديم. */
+          const assistantState = !working && turn.assistant ? turn.assistant : null;
+          const consentButtons =
+            assistantState === 'consent' && last && !journeyHolds && !thinking && !turn.stopped;
+          const assistantText =
+            assistantState === 'sent'
+              ? 'لم يُرسل شيء — هذه محاكاة تعمل على جهازك وحده، ولا يخرج منها شيء إلى المساعد الذكي.'
+              : assistantState === 'refused'
+                ? 'هذا السؤال يحتاج المساعد الذكي.'
+                : assistantState === 'consent' || assistantState === 'asked'
+                  ? `لم أفهم سؤالك. أأذن أن أسأل عنه المساعد الذكي؟ سيُرسل نص سؤالك وحده: «${turn.question}»`
+                  : null;
           /* الجواب النصي الأول (الجملة الافتتاحية) هو ما يكتبه الخط
            * (المعتمد سطران — ما بعدهما يظهر معاً)؛ النتائج المدمجة
            * (النتيجة المحسوبة والجدول والبطاقة) تنزل بعده كما هي. */
@@ -1637,15 +1827,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                     working={working}
                     mark={messageMark}
                     actions={showActions}
-                    suggestions={
-                      unknownResult
-                        ? !journeyHolds
-                          ? unknownResult.available
-                              .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
-                              .slice(0, 3)
-                          : undefined
-                        : showSuggestions
-                    }
+                    suggestions={assistantState ? undefined : showSuggestions}
                     onSuggestion={onSuggestion}
                   >
                     {working ? (
@@ -1656,20 +1838,88 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       (cardNode ?? bareNode)!.text
                     ) : questionNode ? (
                       questionNode.text
+                    ) : assistantText ? (
+                      assistantText
                     ) : unknownResult ? (
                       unknownResult.text
+                    ) : plausibleResult ? (
+                      plausibleResult.text
                     ) : answerResult ? (
                       writeChildren
                     ) : null}
                   </AskAnswer>
                   {cardNode ? renderJourneyCard(cardNode, i) : null}
                   {questionNode ? renderJourneyReplies(questionNode, last) : null}
+                  {/* بند 4: محتمل — أزرار «هل تقصد:» تحت الجملة؛ الضغط
+                      يرسل السؤال المقصود مباشرة (K2.4 نفسها). */}
+                  {plausibleResult ? (
+                    <AskReplies options={[...plausibleResult.options]} onPress={onSuggestion} data-sim-ask-plausible="" />
+                  ) : null}
+                  {/* بند 7: استئذان المساعد الذكي — ما سيُرسل (نص السؤال
+                      وحده) بزري موافق/لا؛ والرفض «يحتاج المساعد الذكي»
+                      مع أقرب الأسئلة (الضغط يرسل السؤال المقصود). */}
+                  {consentButtons ? (
+                    <AskReplies
+                      options={['موافق', 'لا']}
+                      onPress={answerAssistantConsent}
+                      data-sim-ask-assistant-consent=""
+                    />
+                  ) : null}
+                  {assistantState === 'refused' ? (
+                    <AskReplies
+                      options={nearestOptionsOf(role, turn.question)}
+                      onPress={onSuggestion}
+                      data-sim-ask-assistant-refused=""
+                    />
+                  ) : null}
                 </>
               )}
             </div>
           );
         })}
       </AskPanel>
+      {/* بند 6: ورقة «كل الأسئلة» — مجموعات بحسب الموضوع مع بحث،
+          وأسئلة الدور التي لها أجوبة صحيحة في المحاكاة وحدها؛ الضغط
+          يرسل السؤال إلى المحادثة نفسها. */}
+      {questionsSheet ? (
+        <Sheet
+          variant="detail"
+          label="كل الأسئلة"
+          onDismiss={() => setQuestionsSheet(false)}
+          data-ds-check="ask-questions-sheet"
+        >
+          <TextField
+            label="ابحث في الأسئلة"
+            value={questionsSearch}
+            onChange={(text) => setQuestionsSearch(text)}
+            dir="rtl"
+          />
+          {(() => {
+            const needle = normalize(questionsSearch.trim());
+            const roleSet = new Set(availableQuestions(role).map((q) => q.question));
+            const groups = QUESTION_TOPICS.map((g) => ({
+              topic: g.topic,
+              questions: g.questions.filter((q) => roleSet.has(q) && (needle === '' || normalize(q).includes(needle))),
+            })).filter((g) => g.questions.length > 0);
+            return groups.map((g) => (
+              <div key={g.topic} data-sim-ask-topic={g.topic}>
+                <p className="sim-ask-topic">{g.topic}</p>
+                {g.questions.map((q) => (
+                  <ObjectRow
+                    key={q}
+                    label={q}
+                    onPress={() => {
+                      setQuestionsSheet(false);
+                      setQuestionsSearch('');
+                      send(q);
+                    }}
+                  />
+                ))}
+              </div>
+            ));
+          })()}
+        </Sheet>
+      ) : null}
       {/* §5.3 التعديل — ورقة الصندوق (كل صف يفتح أداته). */}
       {categorySheet ? (
         <Sheet variant="detail" label="أي نوع؟" onDismiss={() => setCategorySheet(false)} data-ds-check="ask-category-sheet">

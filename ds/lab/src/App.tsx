@@ -1475,13 +1475,15 @@ const NOTIF_DEMO_IDS = {
         </Sheet>
       ) : null}
       {sheetOpen ? (
-        /* ت6/ت7 (1.7): the creation sheet — form variant (surface background,
-           fields directly on it, always 92%), titled by the OPENING BUTTON'S
-           action, the ActionBar a direct child of the body riding the
-           panel's bottom edge. ت11/ت12: the save runs a real pending phase
-           (spinner + «يُرسل…» wait out motion.pending-delay; response at
-           600ms), then the sheet closes and the affected row LANDS. */
-        <Sheet variant="form" label={t('button.recordMovement')} onDismiss={() => setSheetOpen(false)}>
+        /* ت6/ت7 (1.7) + 12-sheet-or-page §2 (الجولة 4 البند 6): the
+           creation sheet is a WRITING screen — size="full" (the retired
+           form variant's writers moved here), titled by the OPENING
+           BUTTON'S action, the ActionBar a direct child of the body
+           riding the panel's bottom edge. ت11/ت12: the save runs a real
+           pending phase (spinner + «يُرسل…» wait out motion.pending-delay;
+           response at 600ms), then the sheet closes and the affected row
+           LANDS. */
+        <Sheet size="full" label={t('button.recordMovement')} onDismiss={() => setSheetOpen(false)}>
           {/* 4.8 — §1.5-1: the type switch is the FIRST element of the
               movement form; a save with nothing chosen shows the line under
               it (§1.5-4) and the save refuses. */}

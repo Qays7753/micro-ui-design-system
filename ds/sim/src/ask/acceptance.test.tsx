@@ -17,6 +17,7 @@ import { __resetAskJourney } from './journey';
 import { useEffect, useState } from 'react';
 
 let lastState: SimState | null = null;
+let simDispatch: ((action: { type: string } & Record<string, unknown>) => void) | null = null;
 
 vi.useFakeTimers();
 
@@ -24,6 +25,8 @@ afterEach(cleanup);
 beforeEach(() => {
   __resetAskSession();
   __resetAskJourney();
+  simDispatch = null;
+  window.localStorage.clear(); // الحالة المحفوظة لا تعبر الاختبارات
 });
 
 function StateProbe() {
@@ -39,6 +42,7 @@ function Harness() {
   const [open, setOpen] = useState(true);
   useEffect(() => {
     dispatch({ type: 'role/change', role: 'owner' });
+    simDispatch = dispatch as never;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
   }, []);
   return (
@@ -284,5 +288,179 @@ describe('حرز البطاقة (البند 1: لا مبلغ ولا نوع خا�
     // مصروف من مالي الشخصي خيار ثالث (1ح)
     const replies = document.querySelector('[data-ds-check="ask-replies"]');
     expect(replies!.textContent).toContain('من مالي الشخصي');
+  });
+});
+
+describe('بند 2 — التحصيل والسداد من المحادثة', () => {
+  test('أكثر من دين للاسم: الأقدم أولاً، والبطاقة تقول ذلك', async () => {
+    renderAskScreen();
+    // دين ثانٍ مفتوح لأبو محمد أقدم من د2 (منذ 1/11 مقابل 25/11)
+    await act(async () => {
+      simDispatch?.({
+        type: 'form/priorDebt',
+        input: { direction: 'collect', party: 'أبو محمد (محل النور للهدايا)', amount: 45000, since: '2026-11-01' },
+      } as never);
+    });
+    typeAndSend('سجّل تحصيل 30 من أبو محمد');
+    await settle();
+    expect(screen.getByText('أين أضعها؟')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    // البطاقة تقول الدينين معاً وأن الأقدم أولاً (بند 2)
+    expect(card.textContent).toContain('90.000');
+    expect(card.textContent).toContain('دينين');
+    expect(card.textContent).toContain('الأقدم أولاً');
+    expect(card.textContent).toContain('الباقي 60.000');
+    fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2600);
+    });
+    // الحفظ وزّع الأقدم أولاً: الدين الأقدم (منذ 1/11) قبض منه 30.000
+    // ودين 25/11 لم يُمسّ.
+    const debts = lastState!.debts;
+    const oldest = debts.find((d) => d.party === 'أبو محمد (محل النور للهدايا)' && d.since === '2026-11-01');
+    const newer = debts.find((d) => d.id === 'د2');
+    expect(oldest!.remaining).toBe(15000);
+    expect(newer!.remaining).toBe(45000);
+  });
+
+  test('مبلغ أكبر من المتبقي: لا يُحفظ، ويقول المتبقي (بند 2)', async () => {
+    renderAskScreen();
+    const before = savedCount();
+    typeAndSend('سجّل تحصيل 100 من أبو محمد');
+    await settle();
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('100.000');
+    fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2600);
+    });
+    // لم يُحفظ شيء — والبطاقة صارت سؤال المبلغ يقول المتبقي (45.000)
+    expect(savedCount()).toBe(before);
+    expect(document.querySelector('[data-ds-check="ask-draft-card"]')).toBeNull();
+    expect(screen.getByText(/المتبقي عند أبو محمد 45\.000 د/)).toBeTruthy();
+    expect(screen.getByText(/كم حصّلت\؟/)).toBeTruthy();
+    // المبلغ الأصح يُقبل بعدها في وضع المبلغ (§4.2 — لوحة الأرقام مع
+    // السؤال، والمبلغ 40)
+    expect(document.querySelector('.mds-ask-panel-keypad')).not.toBeNull();
+    for (const key of ['أربعة', 'صفر']) {
+      fireEvent.click(screen.getByRole('button', { name: key }));
+    }
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
+    fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
+    await settle();
+    const card2 = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card2.textContent).toContain('40.000');
+    expect(card2.textContent).toContain('الباقي 5.000');
+  });
+
+  test('اسم بلا دين مفتوح: يقولها ويعرض النموذج الكامل، لا ينشئ ديناً', async () => {
+    renderAskScreen();
+    typeAndSend('حصّلت 20 من رنا');
+    await settle();
+    expect(screen.getByText(/لا دين مفتوح عند رنا/)).toBeTruthy();
+    expect(screen.getByText(/نموذج التحصيل الكامل/)).toBeTruthy();
+    // النموذج الكامل فُتح (movement:collect)
+    expect(lastState!.ui.sheet).toBe('movement:collect');
+    // لا دين أُنشئ لرنا ولا حركة حُفظت
+    expect(lastState!.debts.some((d) => d.party.includes('رنا') && !d.settled && d.remaining > 0)).toBe(false);
+    const saved = lastState!.movements.filter((m) => m.saved).length;
+    expect(saved).toBeGreaterThan(0); // البذرة نفسها
+  });
+
+  test('الصندوق تحت الصفر: تحذير في البطاقة لا يمنع الحفظ', async () => {
+    renderAskScreen();
+    // الكاش 892.750 — مصروف 893.000 يجعله تحت الصفر بـ250 فلس
+    await act(async () => {
+      simDispatch?.({
+        type: 'movement/save',
+        input: { type: 'out', op: 'expense', fund: 'cash', amount: 893000, date: '2026-11-26', note: 'عجز الصندوق' },
+      } as never);
+    });
+    typeAndSend('صرفت 3 كهرباء');
+    await settle();
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('تنبيه');
+    expect(card.textContent).toContain('تحت الصفر');
+    // التحذير لا يمنع (بند 2): التأكيد يعمل ويحفظ
+    const before = savedCount();
+    fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2600);
+    });
+    expect(savedCount()).toBe(before + 1);
+  });
+
+  test('السداد بلا اسم: «لمين؟» من أصحاب الديون ثم الصندوق (بند 2)', async () => {
+    renderAskScreen();
+    typeAndSend('سدّدت 30');
+    await settle();
+    expect(screen.getByText('لمين؟')).toBeTruthy();
+    // الخيارات من «عليك» المفتوحة: أم جهاد بينها
+    const replies = document.querySelector('[data-ds-check="ask-replies"]');
+    expect(replies!.textContent).toContain('أم جهاد');
+    fireEvent.click(screen.getByRole('button', { name: 'أم جهاد' }));
+    await settle();
+    expect(screen.getByText(/من أين دفعتها/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('سداد');
+    expect(card.textContent).toContain('أم جهاد');
+    expect(card.textContent).toContain('30.000');
+    expect(card.textContent).toContain('الباقي 0.000');
+  });
+
+  test('جواب الطرف بلا دين مفتوح: يقولها ويعرض النموذج الكامل', async () => {
+    renderAskScreen();
+    typeAndSend('حصّلت 20');
+    await settle();
+    expect(screen.getByText('ممن؟')).toBeTruthy();
+    // جواب حر باسم لا دين مفتوح له: النموذج الكامل لا دين جديد
+    typeAndSend('رنا');
+    await settle();
+    expect(screen.getByText(/لا دين مفتوح عند رنا/)).toBeTruthy();
+    expect(lastState!.ui.sheet).toBe('movement:collect');
+    expect(lastState!.debts.some((d) => d.party.includes('رنا') && !d.settled)).toBe(false);
+  });
+
+  test('حالات البطاقة على التحصيل: التعديل بالإدخال ثم الإلغاء (بند 2)', async () => {
+    renderAskScreen();
+    typeAndSend('سجّل تحصيل 20 من أبو محمد');
+    await settle();
+    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    let card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('الباقي 25.000'); // 45.000 - 20.000
+    // §5.3 التعديل بالكتابة: «خليها 10» — البطاقة تنتقل بقيمتها الجديدة
+    typeAndSend('خليها 10');
+    await settle();
+    expect(screen.getByText('عدّلتها:')).toBeTruthy();
+    card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('10.000');
+    expect(card.textContent).toContain('الباقي 35.000');
+    // إلغاء: لا شيء يُحفظ ولا يتغير دين أبو محمد
+    const before = savedCount();
+    fireEvent.click(screen.getByRole('button', { name: 'إلغاء' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1200);
+    });
+    expect(savedCount()).toBe(before);
+    expect(lastState!.debts.find((d) => d.id === 'د2')!.remaining).toBe(45000);
   });
 });
