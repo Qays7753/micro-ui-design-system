@@ -9,6 +9,7 @@
 
 import { useEffect, useRef } from 'react';
 import { answerQuestion } from '../ask/ask';
+import { lastAnsweredQuestion } from '../ask/AskScreen';
 import { ASK_DELAY_MS, type AskResult } from '../ask/types';
 import { useSim, useSimDispatch } from '../state/store';
 
@@ -25,10 +26,12 @@ export function AskWatcher() {
   useEffect(() => {
     if (!pending) return undefined;
     const t = window.setTimeout(() => {
+      // البند 4: سؤال المتابعة بالفترة يُفهم على آخر سؤال جاء جوابه
       const result: AskResult = answerQuestion(
         stateRef.current,
         pending,
         new Date().getHours() * 60 + new Date().getMinutes(),
+        lastAnsweredQuestion(),
       );
       dispatch({ type: 'ui/askAnswered', result });
     }, ASK_DELAY_MS);
