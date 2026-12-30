@@ -46,6 +46,7 @@ import {
   UserPlusIcon,
   UserSwitchIcon,
   StartArt,
+  StartCard,
   StepList,
   SidePanel,
   TextField,
@@ -71,7 +72,8 @@ import optionDriver from './art/option-driver.svg?raw';
 import optionProject from './art/option-project.svg?raw';
 import optionSupplier from './art/option-supplier.svg?raw';
 
-/* رسوم بطاقات الأدوار (J05) من ملفات النموذج. */
+/* رسوم بطاقات الأدوار (J05) من ملفات النموذج — صوراً (StartCard
+ * يقبل img: صندوق 60 يقيّدها كما inline svg). */
 const ROLE_ART: Record<string, string> = {
   owner: optionProject,
   supplier: optionSupplier,
@@ -561,41 +563,20 @@ export function StartFlow({
             {START_TEXTS.roles.choices.map((c) => {
               const on = picked.includes(c.id);
               return (
-                <button
+                <StartCard
                   key={c.id}
-                  type="button"
-                  className="sim-start-card sim-start-role"
-                  data-selected={on}
-                  aria-pressed={on}
-                  onClick={() => {
+                  variant="choice"
+                  selected={on}
+                  label={c.label}
+                  line={c.line}
+                  art={<img src={ROLE_ART[c.id]} alt="" />}
+                  onPress={() => {
                     /* «أتصفّح وأسأل» وحده يلغي ما قبله (منطق J05
                      * القائم — لا تغيير). */
                     if (c.id === 'visitor') setPicked(on ? [] : [c.id]);
                     else setPicked(on ? picked.filter((p) => p !== c.id) : [...picked, c.id]);
                   }}
-                >
-                  {/* رسم كل بطاقة من ملفات النموذج (60×60) —
-                   * لا حروف مكان الرسوم. */}
-                  {/* رسم svg inline كما في النموذج — svg
-                   * قابل للقياس لا صورة. */}
-                  <span
-                    className="sim-start-role-art"
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: ROLE_ART[c.id] }}
-                  />
-                  <span className="sim-start-card-text">
-                    <span className="sim-start-card-title">{c.label}</span>
-                    <span className="sim-start-card-line">{c.line}</span>
-                  </span>
-                  {/* مربع الاختيار: داكن بعلامة SelectedIcon حين
-                   * تُختار، وفارغ بحد وحدها حين لا (النموذج). */}
-                  <span
-                    className={on ? 'sim-start-check sim-start-check--on' : 'sim-start-check'}
-                    aria-hidden="true"
-                  >
-                    {on ? <SelectedIcon /> : null}
-                  </span>
-                </button>
+                />
               );
             })}
           </div>

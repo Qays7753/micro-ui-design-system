@@ -261,66 +261,8 @@
   margin-block-start: var(--mds-space-16);
 }
 
-/* ── J03: ثلاث بطاقات منفصلة ─────────────────────────── */
-
-/* نصف قطر 16، أيقونة 44 يمينًا وسهم 20 يسارًا، الأولى مميزة.
-   النموذج: فجوة 10 بين البطاقات، حشو 12×16 وحد 1. */
-.sim-start-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-block-start: var(--mds-space-16);
-}
-
-.sim-start-card {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-12);
-  padding: var(--mds-space-12) var(--mds-space-16);
-  border-radius: var(--mds-radius-lg, 16px);
-  border: 1px solid var(--mds-color-surface-edge);
-  background: var(--mds-color-surface);
-  text-align: start;
-  cursor: pointer;
-  inline-size: 100%;
-}
-
-.sim-start-card--selected {
-  border-color: var(--mds-color-brand-selected-bg);
-  background: var(--mds-color-brand-selected-bg);
-}
-
-/* مربع الأيقونة 44: الأولى داكن بأيقونة بيضاء، والبقية فاتح
-   بأيقونة anchor (النموذج J03). */
-.sim-start-card-icon {
-  inline-size: 44px;
-  block-size: 44px;
-  flex: none;
-  border-radius: var(--mds-radius-md);
-  color: var(--mds-color-brand-anchor);
-  background: var(--mds-color-entity-bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sim-start-card-icon--dark {
-  background: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
-}
-
-.sim-start-card-text {
-  flex: 1;
-  min-inline-size: 0;
-}
-
-.sim-start-card-title {
-  display: block;
-  font-weight: 600;
-  font-size: var(--mds-type-title-card-size);
-  line-height: var(--mds-type-title-card-line);
-}
-
+/* ── سطر البطاقة: StartHome (J07 وحدها) تستعمله؛ بطاقات الأدوار
+   في J05 صارت StartCard من المكتبة. ───────────────────── */
 .sim-start-card-line {
   display: block;
   font-size: var(--mds-type-label-size);
@@ -329,83 +271,16 @@
   color: var(--mds-color-text-secondary);
 }
 
-/* وصف البطاقة الأولى سطران على 390 (النموذج). */
-.sim-start-card--selected .sim-start-card-line {
-  white-space: normal;
-}
-
-.sim-start-card-arrow {
-  flex: none;
-  color: var(--mds-color-text-secondary);
-  /* أسهم البطاقات تشير يسارًا (نهاية الاتجاه في RTL). */
-  transform: scaleX(-1);
-}
-
 /* ── J05: الأدوار ────────────────────────────────────── */
 
+/* بطاقات الأدوار نفسها StartCard من المكتبة (variant="choice": رسم
+   60 والاسم title-card والسطر label ومربع 24 — النموذج J05)؛ هنا
+   حاوية الفجوة بينها وفوقها وحدها. */
 .sim-start-choices {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8, 10px);
   margin-block-start: var(--mds-space-16);
-}
-
-/* المختارة: خلفيتها وحدّها (brand-selected-bg). */
-.sim-start-choices .mds-start-card[data-selected='true'] {
-  background: var(--mds-color-brand-selected-bg);
-  border-color: var(--mds-color-brand-selected-bg);
-}
-
-/* بطاقات الأدوار (النموذج: 104px، رسم 60×60، مربع 24). */
-.sim-start-role {
-  min-block-size: 104px;
-  block-size: auto;
-  padding: 0 var(--mds-space-16);
-  align-items: center;
-  gap: var(--mds-space-14);
-}
-
-/* المختارة: حد 2px brand-text وخلفية brand-selected-bg
-   (النموذج). */
-.sim-start-role[data-selected='true'] {
-  border: 2px solid var(--mds-color-brand-text);
-  background: var(--mds-color-brand-selected-bg);
-}
-
-.sim-start-role-art {
-  inline-size: 60px;
-  block-size: 60px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sim-start-role-art svg {
-  inline-size: 60px;
-  block-size: 60px;
-  display: block;
-}
-
-/* مربع الاختيار 24: داكن بعلامة عند الاختيار، حد وحده
-   حين لا (النموذج). */
-.sim-start-check {
-  inline-size: 24px;
-  block-size: 24px;
-  flex: none;
-  box-sizing: border-box;
-  border-radius: var(--mds-radius-xs);
-  border: 1px solid var(--mds-color-surface-edge);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--mds-color-surface);
-}
-
-.sim-start-check--on {
-  border: none;
-  background: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
 }
 
 /* J05: زر الرجوع في التدفق — النموذج: صف 48 عند 52 (مثلث
@@ -957,7 +832,6 @@
 .sim-start-time,
 .mds-step-list-heading,
 .mds-step-list-line,
-.sim-start-card-title,
 .sim-start-card-line {
   font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
 }

@@ -57,9 +57,11 @@
 /* ── choice (J05) ─────────────────────────────── */
 .mds-start-card--choice {
   flex-direction: row;
-  gap: var(--mds-space-12);
+  /* نموذج design-kit/2-start J05 (البند 11.1): الفجوة 14 والحشو
+     الجانبي 16 بلا رأسي — الارتفاع الأدنى 104 يحمل الصف. */
+  gap: var(--mds-space-14);
   min-height: var(--mds-size-start-choice-min-h);
-  padding: var(--mds-space-16);
+  padding: 0 var(--mds-space-16);
 }
 
 .mds-start-card-art {
@@ -121,6 +123,7 @@
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-secondary);
   white-space: normal;
   overflow-wrap: anywhere;
@@ -133,7 +136,8 @@
   inline-size: var(--mds-size-badge);
   block-size: var(--mds-size-badge);
   border-radius: var(--mds-radius-xs);
-  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
+  /* نموذج J05: حد المربع غير المختار بلون border-field لا حافة السطح. */
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -153,8 +157,9 @@
 }
 
 .mds-start-card--selected .mds-start-card-mark {
-  background: var(--mds-color-brand-text);
-  border-color: var(--mds-color-brand-text);
+  /* نموذج J05: المربع المختار داكن brand-anchor وعلامة بيضاء. */
+  background: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
 }
 
 .mds-start-card--selected .mds-start-card-mark svg {
