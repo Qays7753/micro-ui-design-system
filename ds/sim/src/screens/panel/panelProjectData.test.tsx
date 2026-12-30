@@ -5,8 +5,9 @@
  * «حاول مرة ثانية»)، وورقة «ابدأ من جديد» بترتيب خطواتها (ما يُمسح
  * وما يبقى، ثم تنزيل النسخة إلزامي، ثم كتابة «ابدأ من جديد» حرفياً،
  * ثم زر المسح معطلاً وسببه ظاهر حتى إكمالها)، وقسم الأجهزة في K06
- * (تحميل، وخطأ مع «حاول مرة ثانية»، وجهاز واحد بعد «أخرجه»، وتأكيد
- * «سجّل الخروج من كل الأجهزة» variant=choice) — وفعل project/wipe يمسح
+ * (MICRO-R8 §5: D01–D12 — قسم هذا الهاتف وخروجه، وأجهزة أخرى بأسمائها
+ * أو «هاتف آخر» بتاريخ الدخول، والتحميل والفشل والتأكيدات والإشعار) —
+ * وفعل project/wipe يمسح
  * المشروع المفتوح وحده: المشاريع الأخرى والحساب لا يتغيران، وفشل أي
  * خطوة لا يمسح شيئاً.
  */
@@ -306,85 +307,227 @@ describe('البند 3 — ورقة «ابدأ من جديد» بترتيب خط
   });
 });
 
-/* ── البند 4: قسم الأجهزة في K06 ─────────────────────────────── */
+/* ── MICRO-R8 §5: أجهزة الدخول في «الدخول والأمان» (D01–D12) ───── */
 
-describe('البند 4 — قسم الأجهزة في «الدخول والأمان»', () => {
-  const open = (actions: SimAction[] = []) =>
+/** لمسة على مكوّن usePress: pointerDown/Up/click على الزر الأقرب. */
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1 });
+  fireEvent.pointerUp(target, { pointerId: 1 });
+  fireEvent.click(target);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 60));
+  });
+}
+
+describe('MICRO-R8 §5 — الأجهزة في «الدخول والأمان»', () => {
+  const open = (id = 'k06', actions: SimAction[] = []) =>
     render(
       <Harness actions={actions}>
-        <PanelScreen id="k06" />
+        <PanelScreen id={id} />
       </Harness>,
     );
-
-  it('تحميل (هيكل) ثم ثلاثة أجهزة: الحالي بشارة «هذا الجهاز» والآخران بـ«أخرجه»', async () => {
-    open();
-    expect(document.querySelector('.sim-ppage-dev[aria-busy="true"]')).toBeTruthy();
+  const settle = async () => {
     await act(async () => {
       vi.advanceTimersByTime(700);
     });
-    expect(screen.getByText('هاتفك الحالي')).toBeTruthy();
-    expect(screen.getByText('آخر استعمال: الآن')).toBeTruthy();
-    expect(screen.getByText('هذا الجهاز')).toBeTruthy();
+  };
+
+  it('D01: هذا الهاتف وحده في قسم ومعه خروجه، والآخرون بأسمائهم و«أخرجه» وصف الكل وتحته الجملة', async () => {
+    open();
+    await settle();
+    expect(screen.getByText('أنت هنا الآن')).toBeTruthy();
+    expect(screen.getByText('هذا الهاتف')).toBeTruthy();
+    expect(screen.getByText('Samsung S25')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'سجّل الخروج من هذا الهاتف' })).toBeTruthy();
+    expect(screen.getByText('أجهزة أخرى')).toBeTruthy();
     expect(screen.getByText('آيفون مها')).toBeTruthy();
+    expect(screen.getByText('آخر استعمال أمس')).toBeTruthy();
     expect(screen.getByText('هاتف المتجر القديم')).toBeTruthy();
-    expect(screen.getAllByText('أخرجه')).toHaveLength(2);
+    expect(screen.getByText('آخر استعمال قبل أسبوعين')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'أخرجه' })).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' })).toBeTruthy();
+    expect(screen.getByText('أنت تبقى داخلاً على هذا الهاتف.')).toBeTruthy();
+    /* صف «سجّل الخروج» القديم حُذف من بطاقة الحساب حتى لا يتكرر، ولا
+       مدينة ولا «هاتفك الحالي» ولا «هذا الجهاز». */
+    expect(screen.queryByText('سجّل الخروج')).toBeNull();
+    expect(screen.queryByText(/هاتفك الحالي|هذا الجهاز|عمّان/)).toBeNull();
+    /* بطاقة الحساب كما هي (ما لا يُلمس) و«احذف الحساب» تحتها. */
+    expect(screen.getByText('حساب Google')).toBeTruthy();
+    expect(screen.getByText('مرتبط')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'بدّل الحساب' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'احذف الحساب' })).toBeTruthy();
   });
 
-  it('«أخرجه» لكل جهاز آخر: جهاز واحد فقط يبقى (الحالي) بلا «أخرجه»', async () => {
+  it('D02: حين لا يُعرف الاسم — «هاتف آخر» مع تاريخ الدخول، وهذا الهاتف بلا سطر ثانٍ، ولا مدينة', async () => {
+    open('k06-unknown');
+    await settle();
+    expect(screen.getAllByText('هاتف آخر')).toHaveLength(2);
+    /* أرقام التاريخ معزولة (bdi من IsolatedText) فالنص يُقرأ كاملاً من
+       السطر نفسه لا من عقدته المباشرة. */
+    const captions = () => [...document.querySelectorAll('.mds-object-row-caption')].map((c) => c.textContent);
+    expect(captions()).toContain('آخر استعمال أمس، ودخل في 03/11/2026');
+    expect(captions()).toContain('آخر استعمال قبل أسبوعين، ودخل في 20/06/2026');
+    expect(screen.queryByText('Samsung S25')).toBeNull();
+    expect(screen.queryByText(/عمّان/)).toBeNull();
+  });
+
+  it('D02 (مكمّل): مع الاسم المعروف لا تاريخ دخول', async () => {
     open();
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
-    for (const b of screen.getAllByText('أخرجه')) {
-      await act(async () => {
-        fireEvent.click(b);
-      });
-    }
-    expect(screen.queryByText('آيفون مها')).toBeNull();
-    expect(screen.queryByText('هاتف المتجر القديم')).toBeNull();
-    expect(screen.getByText('هاتفك الحالي')).toBeTruthy();
-    expect(screen.queryByText('أخرجه')).toBeNull();
+    await settle();
+    expect(screen.queryByText(/دخل في/)).toBeNull();
+    expect(screen.queryByText('هاتف آخر')).toBeNull();
   });
 
-  it('خطأ بلا اتصال مع «حاول مرة ثانية»، والمحاولة بعد رجوع الاتصال تجلب الأجهزة', async () => {
-    open([{ type: 'toggles/set', patch: { offline: true } }]);
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
+  it('D03: هذا الهاتف وحده — «لا يوجد جهاز آخر» بلا «أخرجه» ولا صف للكل ولا جملة', async () => {
+    open('k06-alone');
+    await settle();
+    expect(screen.getByText('لا يوجد جهاز آخر داخل بحسابك.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'أخرجه' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' })).toBeNull();
+    expect(screen.queryByText('أنت تبقى داخلاً على هذا الهاتف.')).toBeNull();
+    expect(screen.getByText('هذا الهاتف')).toBeTruthy();
+  });
+
+  it('D04: التحميل هيكلان داخل سطح aria-busy، وقسم هذا الهاتف كامل قبله', async () => {
+    open();
+    const busy = document.querySelector('[aria-busy="true"]');
+    expect(busy).toBeTruthy();
+    expect(busy!.querySelectorAll('[data-ds-check="skeleton"]')).toHaveLength(2);
+    expect(screen.getByText('هذا الهاتف')).toBeTruthy();
+    expect(screen.queryByText('آيفون مها')).toBeNull();
+    await settle();
+    expect(document.querySelector('[aria-busy="true"]')).toBeNull();
+    expect(screen.getByText('آيفون مها')).toBeTruthy();
+  });
+
+  it('D05: تعذّر الجلب بلا اتصال مع «أعد المحاولة»، والمحاولة بعد رجوع الاتصال تجلب القائمة', async () => {
+    open('k06', [{ type: 'toggles/set', patch: { offline: true } }]);
+    await settle();
+    const error = document.querySelector('[data-ds-check="error-state"]');
+    expect(error).toBeTruthy();
+    expect(error!.getAttribute('role')).toBe('status');
     expect(screen.getByText('تعذّر جلب الأجهزة.')).toBeTruthy();
-    expect(screen.getByText('لا يوجد اتصال الآن.')).toBeTruthy();
+    const retry = screen.getByRole('button', { name: 'أعد المحاولة' });
+    expect(retry.tagName).toBe('BUTTON');
+    expect(screen.queryByText('لا يوجد اتصال الآن.')).toBeNull();
     await act(async () => {
       dispatchRef?.({ type: 'toggles/set', patch: { offline: false } });
     });
-    await act(async () => {
-      fireEvent.click(screen.getByText('حاول مرة ثانية'));
-    });
-    expect(document.querySelector('.sim-ppage-dev[aria-busy="true"]')).toBeTruthy();
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
-    expect(screen.getByText('هاتفك الحالي')).toBeTruthy();
+    await press(retry);
+    expect(document.querySelector('[aria-busy="true"]')).toBeTruthy();
+    await settle();
+    expect(screen.getByText('آيفون مها')).toBeTruthy();
+    expect(screen.queryByText('تعذّر جلب الأجهزة.')).toBeNull();
   });
 
-  it('«سجّل الخروج من كل الأجهزة» بتأكيد variant=choice: السؤال والزران، و«إبقاء» يغلق بلا خروج', async () => {
+  it('D06: «أخرجه» بتأكيد واحد — «رجوع» يغلق بلا تغيير، والتأكيد يخرج الجهاز ويبقي الباقي', async () => {
     open();
+    await settle();
+    await press(screen.getAllByRole('button', { name: 'أخرجه' })[0]!);
+    const dialog = screen.getByRole('alertdialog', { name: 'تُخرج «آيفون مها»؟' });
+    expect(within(dialog).getByText('من يستعمله يحتاج إلى الدخول بحساب Google من جديد.')).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'رجوع' })).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'أخرجه' })).toBeTruthy();
+    await press(within(dialog).getByRole('button', { name: 'رجوع' }));
     await act(async () => {
-      vi.advanceTimersByTime(700);
+      vi.advanceTimersByTime(400);
     });
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.getByText('آيفون مها')).toBeTruthy();
+    /* التأكيد: الجهاز يختفي والآخر يبقى — ومع جهاز واحد يكفي «أخرجه». */
+    await press(screen.getAllByRole('button', { name: 'أخرجه' })[0]!);
+    await press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'أخرجه' }));
     await act(async () => {
-      fireEvent.click(screen.getByText('سجّل الخروج من كل الأجهزة'));
+      vi.advanceTimersByTime(400);
     });
-    /* التأكيد حوار مستقل (variant=choice، role=alertdialog) — زر
-       «سجّل الخروج» فيه غير صف «سجّل الخروج» في الصفحة، فالاستعلام
-       محصور بالحوار. */
-    const dialog = screen.getByRole('alertdialog', { name: 'سجّل الخروج من كل الأجهزة؟' });
-    expect(within(dialog).getByText(/حسابك يُخرج من كل جهاز/)).toBeTruthy();
-    expect(within(dialog).getByText('إبقاء')).toBeTruthy();
-    expect(within(dialog).getByText('سجّل الخروج')).toBeTruthy();
+    expect(screen.queryByText('آيفون مها')).toBeNull();
+    expect(screen.getByText('هاتف المتجر القديم')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'أخرجه' })).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' })).toBeNull();
+    expect(screen.getByText('هذا الهاتف')).toBeTruthy();
+    /* ما بقيت غيرها: لا إشعار. */
+    expect(screen.queryByText('خرجت الأجهزة الأخرى.')).toBeNull();
+  });
+
+  it('D07: «أخرج الأجهزة الأخرى كلها» بتأكيد — «رجوع» يغلق، والتأكيد يخرج الاثنين وهذا الهاتف يبقى (D08)', async () => {
+    open();
+    await settle();
+    await press(screen.getByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'تُخرج جهازين؟' });
+    expect(within(dialog).getByText('أنت تبقى داخلاً على هذا الهاتف.')).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'رجوع' })).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'أخرج الجهازين' })).toBeTruthy();
+    await press(within(dialog).getByRole('button', { name: 'رجوع' }));
     await act(async () => {
-      fireEvent.click(within(dialog).getByText('إبقاء'));
+      vi.advanceTimersByTime(400);
     });
-    expect(screen.queryByRole('alertdialog', { name: 'سجّل الخروج من كل الأجهزة؟' })).toBeNull();
-    expect(screen.getByText('هاتفك الحالي')).toBeTruthy();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.getByText('آيفون مها')).toBeTruthy();
+    /* التأكيد: الإشعار تحت العنوان، والقائمة فارغة، وهذا الهاتف باقٍ —
+       لا عودة إلى شاشة الأدوار (الصفحة كما هي). */
+    await press(screen.getByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' }));
+    await press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'أخرج الجهازين' }));
+    await act(async () => {
+      vi.advanceTimersByTime(400);
+    });
+    const banner = screen.getByText('خرجت الأجهزة الأخرى.');
+    expect(banner.closest('[role="status"]')).toBeTruthy();
+    expect(banner.closest('.mds-inline-banner--done')).toBeTruthy();
+    expect(document.querySelector('.sim-ppage-title')!.textContent).toBe('الدخول والأمان');
+    expect(screen.getByText('هذا الهاتف')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'سجّل الخروج من هذا الهاتف' })).toBeTruthy();
+    expect(screen.getByText('لا يوجد جهاز آخر داخل بحسابك.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'أخرجه' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' })).toBeNull();
+    expect(screen.queryByText('أنت تبقى داخلاً على هذا الهاتف.')).toBeNull();
+  });
+
+  it('D09: فشل الإخراج (خطأ الحفظ) — «لم يخرج «آيفون مها». أعد المحاولة.» والقائمة كما كانت', async () => {
+    open('k06', [{ type: 'toggles/set', patch: { saveError: true } }]);
+    await settle();
+    await press(screen.getAllByRole('button', { name: 'أخرجه' })[0]!);
+    await press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'أخرجه' }));
+    await act(async () => {
+      vi.advanceTimersByTime(400);
+    });
+    const banner = screen.getByText('لم يخرج «آيفون مها». أعد المحاولة.');
+    expect(banner.closest('.mds-inline-banner--problem')).toBeTruthy();
+    expect(banner.closest('[role="status"]')).toBeTruthy();
+    expect(screen.getByText('آيفون مها')).toBeTruthy();
+    expect(screen.getByText('هاتف المتجر القديم')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'أخرجه' })).toHaveLength(2);
+    /* وفشل الكل كذلك: لا يُخرج شيء. */
+    await press(screen.getByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' }));
+    await press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'أخرج الجهازين' }));
+    await act(async () => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(screen.getByText('لم تخرج الأجهزة الأخرى. أعد المحاولة.')).toBeTruthy();
+    expect(screen.getByText('آيفون مها')).toBeTruthy();
+  });
+
+  it('D10: أسماء طويلة — سطر هذا الهاتف واحداً، والآخر بلا صف للكل ومعه الجملة', async () => {
+    open('k06-long');
+    await settle();
+    expect(screen.getByText('Samsung Galaxy S25 Ultra 5G Dual SIM')).toBeTruthy();
+    expect(screen.getByText('هاتف المتجر القديم عند باب المستودع')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'أخرجه' })).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'أخرج الأجهزة الأخرى كلها' })).toBeNull();
+    expect(screen.getByText('أنت تبقى داخلاً على هذا الهاتف.')).toBeTruthy();
+  });
+
+  it('آخر جهاز يخرج بـ«أخرجه»: الإشعار «خرجت الأجهزة الأخرى.» يظهر حين تفرغ القائمة', async () => {
+    open();
+    await settle();
+    for (let i = 0; i < 2; i += 1) {
+      await press(screen.getAllByRole('button', { name: 'أخرجه' })[0]!);
+      await press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'أخرجه' }));
+      await act(async () => {
+        vi.advanceTimersByTime(400);
+      });
+    }
+    expect(screen.getByText('خرجت الأجهزة الأخرى.')).toBeTruthy();
+    expect(screen.getByText('لا يوجد جهاز آخر داخل بحسابك.')).toBeTruthy();
   });
 });
