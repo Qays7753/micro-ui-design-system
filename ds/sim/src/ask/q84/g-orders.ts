@@ -19,9 +19,12 @@ const STATUS_WORD: Readonly<Record<string, string>> = {
 };
 
 const orderRows = (orders: readonly Order[]): ReturnType<typeof orderRow>[] => orders.map(orderRow);
+/** عنوان الطلب بلا الكمية المفصولة في نهايته («… × 150»)، والكمية وحدها —
+ *  كما في صف الطلبات (البندان 215 و216): الكمية في labelEnd لا تُقص مع الاسم. */
 function orderRow(o: Order) {
-  const qty = (o.lines ?? []).reduce((t, l) => t + l.qty, 0);
-  return { id: o.id, label: o.content, caption: o.customer, labelEnd: qty > 0 ? `× ${qty}` : undefined, amount: o.price, target: o.id };
+  const m = o.content.match(/\s×\s(\d+)$/u);
+  const label = m ? o.content.slice(0, o.content.length - m[0].length).trimEnd() : o.content;
+  return { id: o.id, label, caption: o.customer, labelEnd: m ? `× ${m[1]}` : undefined, amount: o.price, target: o.id };
 }
 /** صف طلب في «طلبات اليوم» (606): قيمته وقت تسليمه، وسطره الثاني الكمية والزبون. */
 function todayRow(o: Order) {

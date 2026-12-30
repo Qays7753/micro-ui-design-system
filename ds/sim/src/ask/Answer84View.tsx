@@ -430,7 +430,12 @@ function sumRows(rows: readonly Row84[]): number {
 export function Answer84View(props: Answer84ViewProps): ReactNode {
   const { answer, hidden, onOpen, onReview, order, onOrder } = props;
   // الملخص بلا رقم كبير (801–807): الجملة ثم الأسطر.
-  if (answer.shape === 'summary') return <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} order={order} onOrder={onOrder} />;
+  if (answer.shape === 'summary')
+    return (
+      <div className="sim-a84" data-sim-a84-shape={answer.shape}>
+        <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} order={order} onOrder={onOrder} />
+      </div>
+    );
   // رقم بفعل (105: «أكمل التكلفة»): الرقم ثم الفعل تحته؛ والكلمة تأخذ فعلها مكان
   // «كيف حُسبت؟» (106: «اعرض المتأخر»).
   if (answer.shape === 'number')
