@@ -18,9 +18,10 @@
  *  8. «ملاحظة» للملاحظة الحقيقية وحدها (لا تكرر اسم البند).
  *  9. حافة نص واحدة داخل كل السطوح (شريط الدفع والصفوف).
  */
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { StrictMode } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { SimProvider, useSim, useSimDispatch } from '../../../state/store';
+import { SimProvider, liveState, useSim, useSimDispatch } from '../../../state/store';
 import { ObjectSheetShell } from '../../Sheets';
 import { App } from '../../../App';
 import { orderPaid } from '../../../data';
@@ -349,6 +350,58 @@ describe('أعطال صفحة الطلب — conf90', () => {
     for (const row of document.querySelectorAll('.mds-object-row')) {
       expect(row.closest('.mds-surface') ?? row.closest('.sim-order-page')).toBeTruthy();
     }
+  });
+
+  test('10 (البند 264): «تعديل» و«إلغاء» تحت StrictMode يفتحان ورقتهما مرة واحدة — لا setState للأب أثناء عرض الابن', async () => {
+    const errors: string[] = [];
+    const spy = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+      errors.push(args.map(String).join(' '));
+    });
+    await act(async () => {
+      render(
+        <StrictMode>
+          <SimProvider>
+            <App />
+          </SimProvider>
+        </StrictMode>,
+      );
+    });
+    await settle(300);
+    const proj = screen.queryByText('Zman Greens');
+    if (proj) press(proj);
+    await settle(300);
+    press((await screen.findAllByText(/شمعة معطرة/))[0]!);
+    await settle(300);
+    // الحالة من المرآة الحية (App يركّب SimProvider خاصه فالProbe
+    // الخارجي يقرأ مخزنًا آخر).
+    const ui = () => liveState.current!.ui;
+    const pageId = ui().sheet!;
+    expect(pageId).toMatch(/^object:\d+$/);
+    const orderId = pageId.slice('object:'.length);
+    const openMenu = async () => {
+      const menuBtn = [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'إجراءات');
+      press(menuBtn!);
+      await settle(300);
+    };
+    // «تعديل»: ورقة واحدة فوق صفحة الطلب — لا تكرار
+    await openMenu();
+    press(screen.getByText('تعديل'));
+    await settle(300);
+    expect(ui().sheet).toBe(`editOrder:${orderId}`);
+    expect(ui().sheetStack).toEqual([pageId]);
+    // إغلاق ورقة التعديل تعيد صفحة الطلب وحدها
+    const close = document.querySelector('.mds-sheet-scrim');
+    if (close) press(close);
+    await settle(400);
+    expect(ui().sheet).toBe(pageId);
+    // «إلغاء»: مثلها
+    await openMenu();
+    press(screen.getByText('إلغاء'));
+    await settle(300);
+    expect(ui().sheet).toBe(`cancelSale:${orderId}`);
+    expect(ui().sheetStack).toEqual([pageId]);
+    spy.mockRestore();
+    expect(errors.filter((e) => e.includes('Cannot update a component'))).toEqual([]);
   });
 });
 

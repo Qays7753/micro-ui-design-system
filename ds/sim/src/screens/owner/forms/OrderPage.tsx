@@ -156,6 +156,33 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
     Boolean(order.location) &&
     !order.missing?.length &&
     !order.linkedDeliveryId;
+  /* البند 264 (DIAGNOSIS): الإجراءات التي لا تُرسم لها ورقة هنا —
+   * تعديل وإلغاء ومرتجع (تفتح أوراقها بمعرّف في طبقة الأوراق) وتسليم
+   * لا يحتاج اسمًا (ينفّذ فورًا) — يعالجها الأب في onPress نفسه.
+   * كانت فروع OrderActionSheet تستدعي onDismiss (setState الأب) ثم
+   * ترسل openSheet أثناء عرض الابن، فيُؤجَّل تحديث الأب ويُعاد عرض
+   * الابن والفعل ما زال مفتوحًا فيُرسل الفتح مرتين (StrictMode). */
+  const deliverNeedsName = !order.customer?.trim() && orderPaid(order, state.movements) < price;
+  const runAction = (a: OrderAction) => {
+    setMenuOpen(false);
+    if (a.kind === 'edit') {
+      dispatch({ type: 'ui/openSheet', id: `editOrder:${order.id}` });
+      return;
+    }
+    if (a.kind === 'cancel') {
+      dispatch({ type: 'ui/openSheet', id: `cancelSale:${order.id}` });
+      return;
+    }
+    if (a.kind === 'return') {
+      dispatch({ type: 'ui/openSheet', id: `returnOrder:${order.id}` });
+      return;
+    }
+    if (a.kind === 'deliver' && !deliverNeedsName) {
+      dispatch({ type: 'order/deliver', id: order.id });
+      return;
+    }
+    setOpen(a);
+  };
 
   return (
     <ObjectSheet
@@ -387,7 +414,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
         ) : null}
       </div>
 
-      {primary ? <ActionBar label={ACTION_WORDS[primary.kind]} onPress={() => setOpen(primary)} /> : null}
+      {primary ? <ActionBar label={ACTION_WORDS[primary.kind]} onPress={() => runAction(primary)} /> : null}
 
       {/* النقطة 6: ورقة «إجراءات» — صفوف ObjectRow بمسافات
           الرموز (لا أزرارًا متلاصقة). */}
@@ -400,10 +427,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
                   key={a.kind}
                   label={ACTION_WORDS[a.kind]}
                   leading={false}
-                  onPress={() => {
-                    setMenuOpen(false);
-                    setOpen(a);
-                  }}
+                  onPress={() => runAction(a)}
                 />
               ))}
             </Surface>
@@ -427,7 +451,8 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
 
 /** نوافذ الأفعال: P-68 دفعة مقدمة، وP-63 تحصيل مقفول على متبقي
  *  الطلب، وP-77 لن يُحصَّل، وP-76 تصحيح السعر، وP-75 إلغاء
- *  التسليم؛ والإلغاء والمرتجع والتعديل والحجز تفتح أوراقها. */
+ *  التسليم، وتسليم بلا اسم يحتاج خطوة الاسم؛ أما الإلغاء والمرتجع
+ *  والتعديل فتفتح أوراقها من الأب (runAction — البند 264). */
 function OrderActionSheet({
   order,
   action,
@@ -623,61 +648,40 @@ function OrderActionSheet({
     );
   }
 
-  if (action.kind === 'edit') {
-    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
-    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
-    onDismiss();
-    dispatch({ type: 'ui/openSheet', id: `editOrder:${order.id}` });
-    return null;
-  }
-  if (action.kind === 'cancel') {
-    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
-    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
-    onDismiss();
-    dispatch({ type: 'ui/openSheet', id: `cancelSale:${order.id}` });
-    return null;
-  }
-  if (action.kind === 'return') {
-    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
-    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
-    onDismiss();
-    dispatch({ type: 'ui/openSheet', id: `returnOrder:${order.id}` });
+  if (action.kind === 'edit' || action.kind === 'cancel' || action.kind === 'return') {
+    // البند 264: هذه الأوراق يفتحها الأب بمعرّف في طبقة الأوراق
+    // (runAction) — لا ورقة هنا ولا أثر جانبي أثناء العرض.
     return null;
   }
   if (action.kind === 'deliver') {
     // قرار المالك (الدين لازم له اسم — الجولة 3): تسليم بلا اسم
-    // وبقي مبلغ يُطلب في شاشة التسليم نفسها — خطوة الاسم هنا.
-    const paidNow = orderPaid(order, state.movements);
-    if (!order.customer?.trim() && paidNow < (order.price ?? 0)) {
-      return (
-        <Sheet label="تم التسليم" size="full" onDismiss={askClose}>
-          <p className="sim-form-help">بقي على الطلب مبلغ — الاسم مطلوب للدين.</p>
-          <TextField
-            label="اسم الزبون"
-            value={deliverName}
-            onChange={(v) => setDeliverName(v)}
-            {...(deliverName.trim().length === 0 ? { error: true } : {})}
-          />
-          {deliverName.trim().length === 0 ? (
-            <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
-          ) : null}
-          <ActionBar
-            label="تم التسليم"
-            disabled={deliverName.trim().length === 0}
-            onPress={() => {
-              const name = deliverName.trim();
-              if (!name) return;
-              dispatch({ type: 'order/deliver', id: order.id, customer: name });
-              onDismiss();
-            }}
-          />
-          {exitConfirm}
-        </Sheet>
-      );
-    }
-    dispatch({ type: 'order/deliver', id: order.id });
-    onDismiss();
-    return null;
+    // وبقي مبلغ يُطلب في شاشة التسليم نفسها — خطوة الاسم هنا. أما
+    // التسليم الذي لا يحتاج اسمًا فينفّذه الأب فورًا (runAction).
+    return (
+      <Sheet label="تم التسليم" size="full" onDismiss={askClose}>
+        <p className="sim-form-help">بقي على الطلب مبلغ — الاسم مطلوب للدين.</p>
+        <TextField
+          label="اسم الزبون"
+          value={deliverName}
+          onChange={(v) => setDeliverName(v)}
+          {...(deliverName.trim().length === 0 ? { error: true } : {})}
+        />
+        {deliverName.trim().length === 0 ? (
+          <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+        ) : null}
+        <ActionBar
+          label="تم التسليم"
+          disabled={deliverName.trim().length === 0}
+          onPress={() => {
+            const name = deliverName.trim();
+            if (!name) return;
+            dispatch({ type: 'order/deliver', id: order.id, customer: name });
+            onDismiss();
+          }}
+        />
+        {exitConfirm}
+      </Sheet>
+    );
   }
   return null;
 }
