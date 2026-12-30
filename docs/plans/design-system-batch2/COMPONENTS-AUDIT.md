@@ -14,7 +14,7 @@
 | القواعد نفسها: MarketDetailKit.css | 13 | 6 | Gallery 2 + Money 4 + PriceTierTable 3 |
 | القواعد نفسها: market.css | 4 | 3 | SupplierHeader ميتة 1 |
 | القواعد نفسها: sim.css (قسم البحث) | 5 | 4 | PageSearch guestBar 1 |
-| **المجموع** | **47** | **30** | بقيت 30: كلها لخيار ناقص في مكوّن مشترك (بند 266 في DIAGNOSIS-PHONE.md) أو تركيب شاشة |
+| **المجموع** | **47** | **30** | بقيت 30: كلها لخيار ناقص في مكوّن مشترك (بند 272 في DIAGNOSIS-PHONE.md) أو تركيب شاشة |
 
 ### الجدول
 | الشاشة | الجزء | الحالة | ما عُمل |
@@ -24,11 +24,11 @@
 | StartFlow كل الشاشات ذات الرسم | 6 قواعد تغيّر ‎`.mds-start-art` (عرض/flex، وثلاث media، وshrink بلا fixed، وfill للترحيب) | المكوّن ينقصه خيار | ‏`StartArt mode?: 'fixed' \| 'shrink' \| 'fill'` — نفس القيم الحرفية (46/38/34% على 800/700/660) داخل StartArt.css؛ الشاشات تمرر ‏`mode="fill"` (J01/J02/J03/J14/J15) و‏`mode="shrink"` (الباقي)؛ حُذفت القواعد الست |
 | StartFlow J06 بعد دمج main | الثاني استخرج J06 إلى ‏`StartProjectName.tsx` (MICRO-R8/2): رسمها بلا ‏`mode` (.fixed) بعد حذف قواعد StartFlow.css، و«Zman Greens» سقطت عن صندوق الرسم (قرار المنسق conf98 والنموذج J06 يرسم اسماً على الصندوق) | عيبان حدثا بالدمج في شاشة من نطاق الأول | ‏`mode="shrink"` وprop ‏`emptyArtName` تمرره الرحلة وحدها (التطبيق: صندوق بلا اسم حتى يُكتب)؛ قياس J06 على 360×740 مطابق لما قبل الجولة؛ اختبار في StartFlow.test |
 | StartFlow الزر المثبت | ‏`.mds-button--primary/secondary { min-block-size: 52px }` | مكررة | ‏Button md = 52 أصلاً (`size.button`)؛ حُذفت |
-| StartFlow الزر المثبت | عرض 100% + box-sizing؛ أيقونة leading 22 | المكوّن ينقصه خيار (مشترك) | بند 266/1 للرابع (`Button`)؛ القاعدتان باقيتان حتى يدخل الخيار |
-| StartFlow J04/J16/J09 | ‏StepList: 6 قواعد (هامش، فجوة، دائرة 32، حشوة، فجوات 22/20/0) + خط Rubik | مشترك | بند 266/2؛ باقية |
-| StartFlow J13/J14/J15 + Kit «غير متوفر» | ‏InlineBanner هامش/استدارة/حشوة، وnowrap | مشترك | بند 266/3؛ باقية |
-| StartFlow J12 | ‏`.mds-side-panel-body { padding: 0 }` | مشترك | بند 266/4؛ باقية |
-| StartFlow J03 لوح «ليس عندي حساب Google؟» | 3 أزرار خامة بأصناف المكتبة (‏`.mds-object-row--circle` بدائرة neutral وأيقونة 20 + شرح يلتف) | الشاشة ترسم شيئاً له مكوّن، والمكوّن ينقصه خيار (مشترك) | ObjectRow لا يعرض دائرة neutral ولا شرحاً بلا قصّ من خواصه: بند 266/5؛ الأزرار باقية حتى يدخل الخياران |
+| StartFlow الزر المثبت | عرض 100% + box-sizing؛ أيقونة leading 22 | المكوّن ينقصه خيار (مشترك) | بند 272/1 للرابع (`Button`)؛ القاعدتان باقيتان حتى يدخل الخيار |
+| StartFlow J04/J16/J09 | ‏StepList: 6 قواعد (هامش، فجوة، دائرة 32، حشوة، فجوات 22/20/0) + خط Rubik | مشترك | بند 272/2؛ باقية |
+| StartFlow J13/J14/J15 + Kit «غير متوفر» | ‏InlineBanner هامش/استدارة/حشوة، وnowrap | مشترك | بند 272/3؛ باقية |
+| StartFlow J12 | ‏`.mds-side-panel-body { padding: 0 }` | مشترك | بند 272/4؛ باقية |
+| StartFlow J03 لوح «ليس عندي حساب Google؟» | 3 أزرار خامة بأصناف المكتبة (‏`.mds-object-row--circle` بدائرة neutral وأيقونة 20 + شرح يلتف) | الشاشة ترسم شيئاً له مكوّن، والمكوّن ينقصه خيار (مشترك) | ObjectRow لا يعرض دائرة neutral ولا شرحاً بلا قصّ من خواصه: بند 272/5؛ الأزرار باقية حتى يدخل الخياران |
 | StartFlow J11 «انتهت الجلسة» | ورقة مرسومة يدوياً (‏`.sim-start-j11-sheet` بhandle) فوق خلفية معتمة | الشاشة ترسم شيئاً له مكوّن | ‏`Sheet` موجود: لم يُستعمل — الورقة هنا ثابتة بلا ستارة تُغلق (عرض ساكن) وبعنوان وبطاقة حساب وزر Google؛ نقلها يغيّر الحشوات. **مرشح:** يُقرر مع بند Sheet ‏`presentation` بلا حشوة |
 | StartFlow J11 + J12 | بطاقة الحساب (‏`.sim-start-account-card`: رمز 44 + اسم + بريد) مرسومة مرتين | رسم مكرر | لا مكوّن لها في القائمة؛ **مرشح لمكوّن** (مواضعها: J11 وJ12) |
 | StartFlow J08 | قائمة «جهّز هذه قبل أن تبدأ» (‏`ul.sim-start-gear` بأيقونات 24) | تركيب شاشة | يبقى؛ لا مكوّن قائم مطابق |
@@ -37,12 +37,12 @@
 | StartFlow J01 وJ10 | شعار القفل (‏`.sim-start-logo` img 144×45 في نافذة 120×28) | الشاشة ترسم شيئاً له مكوّن | `MicroLogo` يحركه الخامس (lockup الحركة) — يُترك له؛ **مرشح**: lockup ثابت (J01/J10/J13) |
 | GoogleSlotSim | زر Google الشكلي خام | استثناء | أداة محاكاة (GoogleSignInSlot حاوية فقط — Google يرسم زره)؛ يُستعمل في StartFlow وGuestHome وGuestDelivery |
 | StartShell «تجاوز» | زر خام عائم | استثناء | أداة محاكاة (قرار المالك 27/12) |
-| StartHome (J07) وStartShow.css | — | ليست لل الأول | لم تُلمس؛ قواعد J07 في StartFlow.css (‏TabBar 84 وButton--text 44) مسجّلة في 266 |
+| StartHome (J07) وStartShow.css | — | ليست لل الأول | لم تُلمس؛ قواعد J07 في StartFlow.css (‏TabBar 84 وButton--text 44) مسجّلة في 272 |
 | MarketDetailKit المعرض | ‏`.kit-body .mds-gallery-overlays { padding-block-start: 12px }` و`.kit-save::before { content: none }` و‏40 سطر لرسم الحلقة البيضاء | المكوّن ينقصه خيار | ‏`Gallery tone="light" indent="frame"` — الحلقة 40 بيضاء عند 12/12 وعلامة brand-text داخل Gallery.css؛ حُذفت القاعدتان ورسم `.kit-save` |
-| MarketDetailKit السعر | ‏`.kit-price .mds-money { 24/34/600 }` وكسر الكسر | المكوّن ينقصه خيار (مشترك) | ‏`Money size="inherit"` والمقاس على عنصر الشاشة؛ قاعدة الكسر ميتة (Money أصلاً)؛ وحدة «د» 0.6em بند 266/6 |
+| MarketDetailKit السعر | ‏`.kit-price .mds-money { 24/34/600 }` وكسر الكسر | المكوّن ينقصه خيار (مشترك) | ‏`Money size="inherit"` والمقاس على عنصر الشاشة؛ قاعدة الكسر ميتة (Money أصلاً)؛ وحدة «د» 0.6em بند 272/6 |
 | MarketDetailKit بطاقات الشرائح | ‏`.mds-price-tier-cards { margin-top: 0 }` ميتة + سعر 17/24/500 وصندوق 24 | المكوّن ينقصه خيار | ‏`PriceTierTable size="sm"` (نموذج S12)؛ حُذفت القواعد الثلاث |
-| MarketDetailKit العدّاد | ‏QuantityStepper: هامش/عرض، رقم 20/44، مجموع 20/24/500 و«تقريباً» 13/20 | مشترك | بند 266/7؛ باقية (الهامش والعرض تركيب الشاشة) |
-| MarketDetailKit رسالة «غير متوفر» | ‏`.kit-banner .mds-inline-banner { flex-wrap: nowrap }` | مشترك | بند 266/3؛ باقية |
+| MarketDetailKit العدّاد | ‏QuantityStepper: هامش/عرض، رقم 20/44، مجموع 20/24/500 و«تقريباً» 13/20 | مشترك | بند 272/7؛ باقية (الهامش والعرض تركيب الشاشة) |
+| MarketDetailKit رسالة «غير متوفر» | ‏`.kit-banner .mds-inline-banner { flex-wrap: nowrap }` | مشترك | بند 272/3؛ باقية |
 | MarketDetailKit الشريط | ‏`kit-act` + `kit-bt` (اتصل/واتساب بترولي وأخضر) مرسومين | الشاشة ترسم شيئاً له مكوّن | ‏`ContactBar` هو المكوّن: يُستعمل في الفرع الحي (زوج القنوات)؛ الفرع «البوابة» (زائر/نصيحة/بلا إنترنت) مرسوم لأن ContactBar بلا خيار «مفتوح بلا رقم» مع whatsapp بأخضر وزرين بعرض متساوٍ. **مرشح**: خيار `locked`/`gate` في ContactBar مع لون whatsapp (مواضع: kit، ListingDetailScreen القديم ‏`.sim-market-gate-bar`) |
 | MarketDetailKit الرأس | رجوع/‏⋯/اسأل أزرار `KitPress` خام (IconButton وAskButton موجودان) | الشاشة ترسم شيئاً له مكوّن | لم يُنقل: IconButton دائرة 48 بخلفية محددة و«اسأل» شعار MicroLogo 36 في 48 — قياس J12/S12 يختلف عن افتراضات IconButton؛ **مرشح**: خيار خلفية/حجم في IconButton (مشترك) |
 | MarketDetailKit صف المورّد | ‏`kit-rw` (رمز 44 + اسم + «موثّق · N» + سهم) مرسوم | الشاشة ترسم شيئاً له مكوّن | ‏`SupplierHeader` موجود (mark + caption + items + approved) لكن بلا سهم تابع ولا «أعلانات أخرى» بصيغة العدد: لم يُنقل كي لا يتغير الشكل؛ **مرشح**: خيار `trailing` في SupplierHeader (مواضع: kit، ListingDetailScreen) |
@@ -55,9 +55,9 @@
 | MarketNextHome صف السوق | ‏`button.sim-next-toolrow__city` (المدينة + caret) و‏`button.sim-next-sellerline` | الشاشة ترسم شيئاً متكرراً لا مكوّن له | **مرشح**: «رأس موقع» (أيقونة + نص + caret 48) و«سطر دعوة» (سطران + سهم) — 2 موضعين |
 | MarketNextFlow | ‏`button.sim-next-topbar__back` | الشاشة ترسم شيئاً له مكوّن | ‏IconButton موجود؛ لم يُنقل (شريط MarketNext بلا ContextBar) — يقيس مع القاعدة 1 |
 | SearchNext | ‏4 أزرار خامة (chip قسم، سطر حديث، إزالة chip، chip مطبَّق) | الشاشة ترسم شيئاً له مكوّن جزئياً | ‏FilterChips `layout="applied"` موجود (يُستعمل في MarketSheets)؛ chips الأقسام في شريط الزائر وسطور «حديث» بلا مكوّن مطابق بالشكل: **مرشح** «chip قسم مصغّر» |
-| SearchNext | sim.css: ‏PageSearch flex:1 (تركيب شاشة) + padding-block-start 64 للزائر + صفوف ObjectRow حشوة 8 | الأخيرة مشترك | ‏64 دخلت PageSearch (`guestBar` → ‏`--guest`)؛ ‏ObjectRow بند 266/10؛ flex:1 تركيب |
+| SearchNext | sim.css: ‏PageSearch flex:1 (تركيب شاشة) + padding-block-start 64 للزائر + صفوف ObjectRow حشوة 8 | الأخيرة مشترك | ‏64 دخلت PageSearch (`guestBar` → ‏`--guest`)؛ ‏ObjectRow بند 272/10؛ flex:1 تركيب |
 | MarketScreens/MarketScreen/SupplierListings | ‏Use المكتبة (ListingCard، FilterChips، Section، ObjectRow…) | صحيح | لم يتغير |
-| market.css | ‏`.mds-supplier-header { width: 100% }` | ميتة | حُذفت (أصلاً 100%)؛ ‏ActionBar caption (بند 266/8) وTile action-text (بند 266/9)؛ ‏`.sim-actions-row > .mds-button:only-child { flex: 1 }` تركيب صف الشاشة — يبقى |
+| market.css | ‏`.mds-supplier-header { width: 100% }` | ميتة | حُذفت (أصلاً 100%)؛ ‏ActionBar caption (بند 272/8) وTile action-text (بند 272/9)؛ ‏`.sim-actions-row > .mds-button:only-child { flex: 1 }` تركيب صف الشاشة — يبقى |
 | GuestMarket/GuestDelivery | GuestShell وTile وGoogleSlotSim وDriverCard | صحيح | لم يتغير؛ «بلّغ» في MarketSheets مشترك |
 | SearchNext القسم/النتائج | ‏FilterBar/FilterGroup/FilterRow (SearchFilters) وPageSearch وSkeleton وEmptyState | صحيح | لم يتغير |
 
@@ -70,7 +70,7 @@
 6. **خيار «بوابة» في ContactBar** (زيران بعرض متساوٍ وواتساب أخضر بلا رقم): kit وListingDetailScreen القديم.
 7. **chip قسم مصغّر** في نتائج البحث: SearchNext.
 8. **lockup الشعار الثابت** (120×28 من 144×45): StartFlow J01/J10/J13 — مع الخامس (حركة الشعار).
-9. **ورقة عرض ساكنة بلا حشوة** (J11): خيار في `Sheet` مع بند 266/4.
+9. **ورقة عرض ساكنة بلا حشوة** (J11): خيار في `Sheet` مع بند 272/4.
 
 ### مكوّنات لا تُستعمل من قائمة الأول
 | المكوّن | الحكم | البيان |
@@ -91,3 +91,102 @@
 - المكتبة: ‏StartArt `mode`، StartCard مطابقة J05، Gallery `tone`/`indent`، PriceTierTable `size`، PageSearch `--guest`، `declare module '*.svg'` — واختبارات لكل خيار وعيّنات وسطور README.
 - المحاكاة: StartFlow (StartCard + mode)، MarketDetailKit (Gallery/PriceTierTable/Money/‏showNumber)، MarketSheets (لا بلاغ على إعلانك)، ListingEditor (كل القسم + خطأ الحالة)، sim.css وmarket.css.
 - رحلتا المورد والزائر باللمس على 360×740: سالكتان بعد الإصلاحات (سابقاً: المحرر يقف بلا سبب ظاهر في حالتين).
+
+# جرد المكوّنات في المحاكي (جولة المكوّنات — 31/12/2026)
+
+قاعدة الجولة وأسئلتها في `coordinator/ROUND-COMPONENTS.md`. كل وكيل يكتب قسمه وحده.
+الحالات: **مكتبة كما هي** · **تغيير خارجي** (المكوّن ينقصه خيار) · **رسم له مكوّن** (استعماله) · **رسم متكرر بلا مكوّن** (مرشح) · **تركيب خاص بشاشة** (يبقى بقيم الرموز).
+
+---
+
+## الوكيل الثالث — المالك: الطلبات وصفحة الطلب ونماذجها، والقائمة والإعدادات (عدا «الخصوصية»)، والإشعارات، و«أدواتي»، ولوحة المؤشرات
+
+**القياس على main ‏624a080e0 (قبل تعديلات هذا القسم):** 25 زراً خاماً `<button>` في شاشاتي (12 في PanelScreens، و7 في DashboardNext، و2 في SettingsScreens، و1 في كل من NotificationsScreen وOrdersScreen وPricingScreen)، و11 قاعدة تغيّر شكل مكوّن من خارجه (6 في الطلبات، و2 في القائمة، و1 في كل من الإشعارات/الحفظ والوقت ولوحة المؤشرات).
+
+### الجرد (بلا تعديل)
+
+#### الأزرار الخام — 25
+
+| الشاشة | الموضع | الجزء | الحالة | ما عُمل |
+|---|---|---|---|---|
+| PanelScreens | ‏143 `SubRow` | صف صفحة فرعية (أيقونة 20 + عنوان + سطر + نهاية) — يتكرر في K05–K10 | رسم متكرر بلا مكوّن (ObjectRow ‏72 بعلامة 44 ليس هذا الصف؛ والصفوف 56/64 «أنماط تطبيق» بحسب README ‏ObjectRow) | مرشح «صف قائمة بإعدادات» |
+| PanelScreens | ‏324 `sim-apanel-account` | بطاقة الحساب كزر — داخل `PROJECT_SWITCH_READY` ‏(false) | تركيب خاص بشاشة (بطاقة K01) | بلا مدخل حي؛ يبقى |
+| PanelScreens | ‏412 صف المشروع الآخر | مبدّل المشروع K03 — داخل `PROJECT_SWITCH_READY` ‏(false) | رسم له مكوّن: `ProjectSwitcher` موجود ولا تستورده أي شاشة | سؤال للمالك (أسفل) |
+| PanelScreens | ‏659، 667، 675 | صفوف ورقة «صورة المشروع» (صوّر الآن / اختر من الصور / احذف الصورة) | تركيب خاص بشاشة (K04) — لكنها بلا معالج: ضغطها بلا أثر | مرشح؛ والقياس الحي يقرأ ضغطاتها خاملة |
+| PanelScreens | ‏684، 697 | زرا نص في ورقة الصورة | له بديل: `Button variant="text"` بلون brand لا text-primary | طلب خيار محايد (البند DIAGNOSIS أدناه) |
+| PanelScreens | ‏775 | صف صورة «معلوماتي» (أفاتار 56 + شارة + نص) | تركيب خاص بشاشة | يبقى |
+| PanelScreens | ‏1400 «غيّر الصورة» | زر نص | مثل 684 | مثل 684 |
+| PanelScreens | ‏1418 «حفظ»، 1421 «إلغاء» | زران نص في تحرير الاسم | مثل 684 | مثل 684 |
+| SettingsScreens | ‏162، 332 `sim-settings-logo` | صف الشعار/الصورة (EntityMark ‏lg + نص) | رسم له مكوّن: `ObjectRow` بـ`leading` (القاعدة تستعمل رموز الصف نفسها) | استعمال ObjectRow — انتظر قياس 360 |
+| NotificationsScreen | ‏282 `sim-morning-message-button` | بطاقة «يومك في Zman Greens» (قرار 90) | تركيب خاص بشاشة واحدة | يبقى |
+| OrdersScreen | ‏638 `sim-ordcal-late` | «N متأخرة» بجانب «ارجع لليوم» | له مكوّن: `Button variant="text"` (نفس الرموز: caption-strong وbrand-text ولمس 48) | استعمال Button |
+| PricingScreen | ‏518 `DemandRow` | صف بند الطلب (اسم + تلميح) | له مكوّن: `ObjectRow` بlabel وcaption | استعمال ObjectRow — انتظر قياس 360 |
+| DashboardNext | ‏679 `sim-dash-empty-btn` | «سجّل بيعاً» في المشروع الفارغ | له مكوّن: `Button` primary (52 مقابل ارتفاع الزر) | خلف `DASHBOARD_NEXT_READY=false`؛ مرشح |
+| DashboardNext | ‏836 `sim-dash-needs-row` | صف «يحتاجك» (نقطة + جملتان + سهم) | له مكوّن: `NeedsYou` (M07 نقطة 5) | خلف المفتاح؛ استعمال NeedsYou عند فتحه |
+| DashboardNext | ‏897 أيام الأعمدة (7 لكل أسبوع) | عمود اليوم بفقاعته وأعمدته | له مكوّن: `ChartBars` (محور «الماضي» وshortLabel) | خلف المفتاح؛ مع الـstyle التسعة |
+| DashboardNext | ‏1078–1094 `sim-dash-link` ×4 | «التفاصيل»: أربعة مداخل بسهم | له مكوّن: `ObjectRow` بtrailing سهم | خلف المفتاح؛ مرشح |
+
+#### ‏style مباشرة في Indicators — 9 (كلها في رسم الأعمدة اليدوي)
+
+‏771 (فقاعة العمود)، 888–890 (خطوط الشبكة 0/50/100%)، 916 و921 (ارتفاع عمودي هذا الأسبوع والماضي + تأخير الحركة)، 932–934 (تسميات المحور). كلها تختفي باستعمال `ChartBars`؛ المفتاح مطفأ فلم تُمسّ في هذه الجولة.
+
+#### قواعد تغيّر مكوّناً من خارجه — 11 (والباقي تركيب شاشة)
+
+| الملف | القاعدة | المكوّن | الحالة | ما عُمل |
+|---|---|---|---|---|
+| sim.css | ‏1656 `.sim-ordcal-cal > .mds-month-grid { pointer-events:auto }` | MonthGrid | تركيب تمرير خاص بالشاشة (منطقة لاصقة) | يبقى — ليست شكلاً |
+| sim.css | ‏1660 `.sim-ordcal-cal .mds-month-grid { margin-inline:-8 }` | MonthGrid | تغيير خارجي | طلب خيار `bleed` (أوّل مكونات الطلبات) |
+| sim.css | ‏1785 `.sim-ordcal .mds-agenda-list { gap:0; isolation:isolate }` | AgendaList | تغيير خارجي | طلب خيار `gap="none"` والسياق |
+| sim.css | ‏1809 `@media ≤359 .sim-ordcal-tools .mds-period-switcher { gap:0 }` | PeriodSwitcher | تغيير خارجي على 320 | خيار `compact` أو سلوك المكوّن الافتراضي على 320 |
+| sim.css | ‏1815 `.sim-ordcal .mds-agenda-list-group { gap:0 }` | AgendaList | تغيير خارجي | مثل 1785 |
+| sim.css | ‏1826–1833 `.sim-ordcal .mds-order-row/.mds-object-row { 64px; padding 10 }` و`gap:0` للنص | OrderRow (الثاني) وObjectRow (الثاني) | تغيير خارجي | طلب للثاني: كثافة «تقويم» (64) في ObjectRow/OrderRow |
+| sim.css | ‏3799 `.sim-notifications-undo .mds-toast { pointer-events:auto }` | Toast | تركيب تمرير خاص بالشاشة (ليس شكلاً) | يبقى |
+| sim.css | ‏3849 `.sim-saved-notice__actions .mds-button { color:on-dark-action }` | Button (الرابع) | تغيير خارجي: زر نص فوق خلفية داكنة | طلب خيار `onDark` للرابع |
+| sim.css | ‏4501 `.sim-order-time > .mds-time-field/.mds-duration-field { inline-size:auto }` | TimeField/DurationField | تغيير خارجي: الحقلان بعرض المحتوى في سطر واحد | طلب خيار `inline` (الوقت من مكوناتي) |
+| PanelScreens.css | ‏22 `.sim-kpanel .mds-side-panel-body { padding:0 }` | SidePanel | تغيير خارجي | خيار `bodyPadding="none"` في SidePanel (مكوّني) |
+| PanelScreens.css | ‏776 `.sim-wipe .mds-button.sim-danger-fill` | Button (الرابع) | تغيير خارجي: زر خطر ممتلئ | طلب خيار `variant="danger"` ممتلئ للرابع |
+| PanelScreens.css | ‏785–794 `.sim-ppage-security .mds-section/.mds-inline-banner` هوامش | Section/InlineBanner | هوامش تركيب الصفحة (قيم الرموز) | يبقى — تركيب خاص |
+| dashboardNext.css | ‏240 `.sim-dash-hero .mds-amount-visibility-toggle` | AmountVisibilityToggle (الأول) | تغيير خارجي | خلف المفتاح؛ للرابع/الأول عند فتحه |
+| dashboardNext.css | ‏77–79، 90، 231–232، 383–408 | صنف على عنصر صنف (`.sim-dash-delta--good` …) — ليست مكونات مكتبة | — | ليست تغييراً خارجياً؛ تصحيح العدّ |
+
+العدّ: 6 (الطلبات) + 2 (القائمة) + 1 (الحفظ) + 1 (الوقت) + 1 (المؤشرات) = **11 قاعدة تغيير خارجي**؛ وقاعدتا `pointer-events` تركيب تمرير لا شكل، وقواعد هوامش «الدخول والأمان» مسافات تركيب، وقواعد dashboardNext على أصناف الشاشة نفسها ليست مكونات مكتبة.
+
+### مرشحون لمكوّن (لا تُنشأ — قرار المالك وClaude Design)
+
+1. **صف القائمة الجانبية** (`PanelRow`: دائرة 36 بلون مجموعة + أيقونة 20 + عنوان + سطر + مفتاح/«تعمل»، ‏64؛ و`bare` ‏56 بأيقونة 24) — يتكرر 11 مرة في K01 وحده. التصميم: design-kit/3-panel K01 (micro-r7 1/13 §3: المحتوى «كما هو»).
+2. **صف الصفحة الفرعية** (`SubRow`: أيقونة 20 + عنوان 16/500 + سطر 13 + قيمة) — K05–K10.
+3. **زر نص محايد** (`sim-ppage-textbtn`: text-primary 600، لمس 48، بلا حشو) — 5 مواضع في K-صفحات؛ والمكتبة عندها النصي بbrand-text وحده.
+4. **صفوف ورقة الصورة** (K04: 56 بأيقونة 24، أحدها بلون الخطر) — 3.
+5. **بطاقة رسالة الصباح** (قرار 90) — 1.
+6. **رسم الأعمدة في لوحة المؤشرات** — بديله الجاهز `ChartBars`؛ مرشح فقط إن لم يطابق المحور «الماضي».
+
+### مكوّنات لا تُستعمل — السبب
+
+| المكوّن | الحالة | الدليل |
+|---|---|---|
+| NotificationRow | داخل NotificationCenter | `src/components/NotificationsPage/*` |
+| NotificationBanner | داخل Toast | `src/components/Toast/*` |
+| NotificationsBell | داخل NotificationsButton | `src/components/NotificationsButton/*` |
+| NotificationsButton | تستعمله الشاشات (parts.tsx) | حي |
+| NotificationsPage | داخل NotificationCenter | — |
+| NotificationCenter | تستعمله الشاشات (NotificationsScreen وparts وSheets) | حي |
+| DatePicker | داخل DateQuickChips وPeriodSwitcher | — |
+| LineItemRow | تستعمله SaleOrderForm | حي |
+| StatusTrack | داخل ObjectSheet، وفي motion/lab وحده | لا شاشة تركّبه مباشرة — بديل: PaymentProgress في صفحة الطلب |
+| LinkedObjects | داخل ObjectSheet | — |
+| DayTimeline | لا يستورده أحد (ذكر في map.ts نصاً فقط) | الشاشة تعرض الوقت في صف التقويم (OrderRow بtime) — سؤال للمالك: هل يُعرض يوم بمدة بـDayTimeline أم يُحذف؟ |
+| ProjectSwitcher | لا يستورده أحد (PROJECT_SWITCH_READY=false) | PanelScreens يرسم K03 بيده خلف المفتاح — سؤال للمالك |
+| ToolRow | يستعمله MarketNextHome وحده (الأول) | «الطلبات» تستعمل PeriodSwitcher بtrailing — بديل قائم |
+| Toast | تستعمله 26 ملفاً | حي |
+| SidePanel، StepList، AgendaList، MonthGrid، WeekStrip، TimePicker، DurationPicker، DateQuickChips، DateLine، PeriodSwitcher، AmountKeypad، OrderCard، PaymentProgress، NeedsYou | تستعملها الشاشات | حية |
+| SlotPicker | داخل DurationPicker وTextField وTile وTimePicker | — |
+
+### رحلة الطلب بلمس حقيقي (360×740، chromium، خط 100%) — `tools/ds-gates/probe-c3-order-journey.py`
+
+الرحلة: طلب بوقت (4:00 م) ومدة (45 دقيقة) وسعر 30 مدفوعاً كاملاً ← تعديل السعر إلى 35 (بقى 5) ← تسليم بدين (الاسم مطلوب) ← تحصيل 5 بـ«تم الحفظ» و«تراجع» ← تراجع التحصيل ← مرتجع 5 بردّ الآن. النتيجة 30/30، بلا overflow في أي خطوة.
+
+| العيب | الأصل | ما عُمل |
+|---|---|---|
+| اختيار ساعة في `TimePicker quick` يغلق اللوح ثم يعيد فتحه فوراً (ونفسه في `DurationPicker quick`) | المكوّن: زر «أضف وقتاً»/«أضف مدة» بـ`onClick` خام؛ النقر بعد اللمس يُعاد توجيهه إليه بعد حذف الرقاقة | الزران بـ`usePress` (النقر ذو الأصل اللمسي لا يُعدّ ضغطة ثانية)؛ اختبار يعيد إنتاج العيب على الكود القديم |
+| تحصيل أو دفعة مقدمة من صفحة الطلب بلا «تم الحفظ» ولا «تراجع» (كل أنواع الحفظ الأخرى لها) | الشاشة/المخفّض: `movement/save` بطلب مرتبط لا يرفع القطعة | `withSavedNotice` للحفظ المرتبط بطلب؛ الحر (بيع ومصروف) كما هو |
+| تحذير React «non-boolean attribute» في خادم dev | قائم على main قبل أي لمسة؛ معاملاته فارغة في Playwright | بند DIAGNOSIS مفتوح للتحديد |

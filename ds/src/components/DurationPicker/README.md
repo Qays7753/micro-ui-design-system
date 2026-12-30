@@ -27,3 +27,7 @@ import { DurationPicker } from '@micro/ds';
   <DurationPicker label="المدة" value={duration} onChange={setDuration} />
 )}
 ```
+
+## الوضع السريع `quick`
+
+زر «أضف مدة» على سطر واحد (يظهر بعد الوقت في نموذج البيع) يفتح لوح المدد الشائعة، و✕ يمسح القيمة. الزر بـ`usePress` لا `onClick` — سببه مثل `TimePicker quick`: لا يعيد فتح اللوح بعد اختيار مدة.
