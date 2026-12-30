@@ -32,7 +32,7 @@ import { MicroLogo } from '@micro/ds';
 import type { MicroLogoOpeningMotion } from '@micro/ds';
 import { useSim } from '../state/store';
 import { daysBetween, todayISO } from '../state/clock';
-import { askMarkRef, guestMarkRef } from './logoRefs';
+import { askMarkLive, guestMarkLive } from './logoRefs';
 
 /** أول إقلاع (التثبيت) — العلم نفسه الذي كان في arrivalGate. */
 const ARRIVAL_FLAG = 'micro-sim:arrived';
@@ -121,7 +121,10 @@ export function LogoGate({ evaluationOverride }: { evaluationOverride?: boolean 
     }
   }, []);
   if (ended) return null;
-  const to = role === 'guest' || buyer ? guestMarkRef : askMarkRef;
+  /* جولة MICRO-R8 (الوكيل الأول، البند 2): الهدف حي (logoRefs.ts) —
+     شعار الشريط يُقرأ من الشجرة في كل إطار، فهو حاضر حين يبدأ الفتح
+     (المرجع المركّب كان يُقرأ فراغاً في begin) وتُخفى رمزه حتى الهبوط. */
+  const to = role === 'guest' || buyer ? guestMarkLive : askMarkLive;
   return (
     <MicroLogo
       shape="lockup"

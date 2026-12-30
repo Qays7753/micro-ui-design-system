@@ -57,7 +57,9 @@ import {
   type BarSearchItem,
 } from '../barSearch';
 import { normalizeMarketText } from '../market/marketParts';
-import { guestMarkRef } from '../../motion/logoRefs';
+import { askMarkRef, guestMarkRef } from '../../motion/logoRefs';
+import { todayISO } from '../../state/clock';
+import { BarLogo } from '../../shell/BarLogo';
 import { askVoiceLongPress } from '../../ask/voice';
 import { HOME_CATEGORY_ORDER, MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
 import type { Screen } from '../../state/types';
@@ -366,6 +368,7 @@ function AppliedChipRow({ word, count, spec, onClear }: { word: string; count: n
  *  جولات الإشعارات). */
 function useSearchNextBar() {
   const { notifications, role, ui } = useSim();
+  const isGuest = role === 'guest';
   const dispatch = useSimDispatch();
   const unread = notifications.filter((n) => !n.read && n.role === role).length;
   const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
@@ -400,12 +403,43 @@ function useSearchNextBar() {
             </span>
           ) : null}
         </IconButton>
-        <AskButton
-          selected={ui.askUnread}
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-          onLongPress={() => askVoiceLongPress(dispatch)}
-          showLabel={false}
-        />
+        {/* جولة MICRO-R8 (الوكيل الأول، البند 2): الربط الكامل كما في
+            ContextBarShell (parts.tsx) — منطق الأدوار نفسه (الزائر بلا
+            شعار، والسائق والمورد والمراجع BarLogo ساكناً، والمالك زر
+            «اسأل»). قبل هذا الإصلاح كان الزر بلا markRef ولا invite ولا
+            عودة: شعار الفتح (LogoGate) لم يجد هدفه فيبقى وسط الشاشة ثم
+            يختفي وشعار الشريط ظاهر، والبطاقة وعودة المحادثة بلا
+            مرساة. markRef: هدف الفتح (logoRefs) ومرساة الدعوة
+            (MicroLogoTip) ومنطلق رحلة «اسأل» ومقصد العودة. */}
+        {isGuest ? null : role && role !== 'owner' ? (
+          <BarLogo />
+        ) : (
+          <span
+            className="sim-ask-anchor"
+            data-sim-ask-target=""
+            data-sim-ask-loading={ui.askPending ? '' : undefined}
+          >
+            <AskButton
+              selected={ui.askUnread}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+              onLongPress={() => askVoiceLongPress(dispatch)}
+              showLabel={false}
+              /* MICRO-R6 §3: السلاح يلعب الحركة فوراً، والنهاية الطبيعية
+                 وحدها تسجل اليوم ولحظته (كما في parts.tsx). */
+              invite={ui.inviteArmed}
+              onInviteEnd={(played) => {
+                if (played) dispatch({ type: 'invite/end', day: todayISO(), at: Date.now() });
+              }}
+              /* r6 §4: مرجع الشعار الواحد — هدف الفتح ومرساة البطاقة
+                 ومنطلق الرحلة ومقصد العودة. */
+              markRef={askMarkRef}
+              /* r6 §3/§4 — العودة إلى الزر: إغلاق المحادثة يسلّم لقطة
+                 شعارها (from + run) فيعيدها الزر إلى مكانه. */
+              returnFrom={ui.askReturnShot}
+              returnRun={ui.askReturnRun}
+            />
+          </span>
+        )}
       </>
     ),
   };
