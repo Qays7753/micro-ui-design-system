@@ -83,14 +83,20 @@ export function IncomeListScreen() {
     absenceGap: unresolvedAbsenceGap(input.movements, range, gapsResolvedUntil(state)),
   });
   const byCat = expensesByCategory(input, range);
-  const empty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0;
+  const empty = f.sales === 0 && f.keptPrepayments === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0;
 
   /* القرار 85 §2.4: ألوان قائمة الدخل — المبيعات وصافيها أخضر،
      والمردودات والمصاريف وبنودها بترولية بلا «−» (ف1)، وصافي الربح
      أخضر، والخسارة «خسارتك» حمراء بلا إشارة (ف12)، والصفر «لا ربح ولا
-     خسارة» عادي. الشاشة تمرر المعنى وحده. */
+     خسارة» عادي. الشاشة تمرر المعنى وحده.
+     MICRO-R8 البند 1: المبيعات من الدالة الواحدة — والدفعات المحتفَظ
+     بها من إلغاء بيع سطرٌ مستقل بينها وبين المرجّع (إيراد ليس مبيعات)
+     فيبقى حساب القائمة صادقاً: مبيعات + محتفَظ − مرجّع = صافي المبيعات. */
   const rows: StatementRow[] = [
     { mode: 'item', label: 'المبيعات', amount: { value: moneyText(f.sales), direction: 'in' } },
+    ...(f.keptPrepayments > 0
+      ? [{ mode: 'item', label: 'دفعات محتفَظ بها', amount: { value: moneyText(f.keptPrepayments), direction: 'in' } } as StatementRow]
+      : []),
     { mode: 'item', label: 'المرجّع والخصم', amount: { value: moneyText(Math.abs(f.returnsAndDiscounts)), direction: 'out' } },
     { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: moneyText(f.netSales), direction: 'in' } },
     { mode: 'item', label: 'المصاريف', amount: { value: moneyText(f.expenses), direction: 'out' } },

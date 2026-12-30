@@ -391,3 +391,71 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(document.querySelector('.mds-empty-state--art')).toBeNull();
   });
 });
+
+/* ── MICRO-R8 البند 1 — الدالة الواحدة للمبيعات: البيع المسلَّم يُحسب
+   مرة واحدة بسعره كاملاً ولو بقي منه دين، والطلب غير المسلَّم والعربون
+   وحده ليسا بيعاً. البطاقة و«أعلى من أمس» والخط الصغير من daySalesOf. */
+describe('MICRO-R8 البند 1 — أول بيع يظهر في «مبيعات اليوم» من الدالة الواحدة', () => {
+  /** «حفظ وتم التسليم» من نموذج «بيع أو طلب» — فعل واحد يركّب الحفظ
+   *  والتحصيل والتسليم (الجولة 3 البند 2). */
+  const saveDelivered = (collect: number): SimAction => ({
+    type: 'order/saveDelivered',
+    input: { customer: 'رنا العبادي', content: 'باشون توت', price: 25000, dueDate: '2026-11-27', time: null, durationMinutes: null },
+    ...(collect > 0 ? { collect: { fund: 'cash', amount: collect } } : {}),
+  });
+
+  it('بيع مسلَّم مدفوع: يظهر 25.000 مرة واحدة — حركة التحصيل لا تُضاف على التسليم', async () => {
+    const s = run(EMPTY(), saveDelivered(25000));
+    // القيدان (تحصيل وتسليم) في السجل، والبيع رقم واحد بالسعر كله.
+    expect(s.movements.filter((m) => m.op === 'deliver' && m.type === 'in').length).toBe(1);
+    expect(s.movements.some((m) => m.op === 'prepayment')).toBe(true);
+    await mount(s);
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('مبيعات اليوم');
+    expect(heroValue()).toBe('25.000');
+  });
+
+  it('مسلَّم بدين: يُحسب بسعره الكاملاً ولو بقي منه دين (متبقٍ على طلب)', async () => {
+    const s = run(EMPTY(), saveDelivered(5000));
+    const debt = s.debts.find((d) => d.kind === 'saleRemainder');
+    expect(debt?.remaining).toBe(20000);
+    await mount(s);
+    expect(heroValue()).toBe('25.000');
+  });
+
+  it('طلب لغد (بلا تسليم): ليس بيعاً — لا بطاقة ولا رقم ولا «أعلى من أمس»', async () => {
+    const s = run(EMPTY(), { type: 'order/save', input: { customer: 'رنا العبادي', content: 'باشون توت', price: 25000, dueDate: '2026-11-28', time: '09:00', durationMinutes: null } });
+    await mount(s);
+    expect(document.querySelector('.mds-hero-headline-name')).toBeNull();
+    expect(screen.queryByText('مبيعات اليوم')).toBeNull();
+  });
+
+  it('إلغاء بيع بدفعة محتفَظ بها: ليس بيعاً — لا بطاقة، والعربون المحتفَظ ليس في المبيعات', async () => {
+    const saved = run(EMPTY(), { type: 'order/save', input: { customer: 'رنا العبادي', content: 'باشون توت', price: 25000, dueDate: '2026-11-28', time: null, durationMinutes: null } });
+    const withDeposit = run(saved, { type: 'movement/save', input: { type: 'in', op: 'prepayment', fund: 'cash', amount: 12000, party: 'رنا العبادي', note: 'دفعة مقدمة', linkedOrderId: saved.orders[saved.orders.length - 1]!.id } });
+    const cancelled = run(withDeposit, { type: 'order/cancelSale', id: withDeposit.orders[withDeposit.orders.length - 1]!.id, kept: 12000, refund: { mode: 'later' } });
+    expect(cancelled.movements.some((m) => m.op === 'cancelSale' && m.type === 'in')).toBe(true);
+    // المبيعات من الدالة الواحدة: لا بيع هنا — والعربون المحتفَظ إيراد
+    // في صافي المبيعات وحده (أرقام مشروعك).
+    const { periodFigures, periodRange } = await import('../../indicators');
+    const f = periodFigures({ movements: cancelled.movements, debts: cancelled.debts, orders: cancelled.orders, funds: cancelled.funds, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
+    expect(f.sales).toBe(0);
+    expect(f.keptPrepayments).toBe(12000);
+    expect(f.netSales).toBe(12000);
+    await mount(cancelled);
+    expect(document.querySelector('.mds-hero-headline-name')).toBeNull();
+  });
+
+  it('مرتجع على مُسلَّم: البيع يبقى مرة واحدة بسعره (المرتجع في «المرجّع والخصم» لا في البطاقة)', async () => {
+    const s = run(EMPTY(), saveDelivered(25000));
+    const id = s.orders[s.orders.length - 1]!.id;
+    const returned = run(s, { type: 'order/return', id, amount: 10000, refund: { mode: 'later' } });
+    expect(returned.movements.some((m) => m.op === 'return' && m.type === 'out' && m.fund === undefined)).toBe(true);
+    await mount(returned);
+    expect(heroValue()).toBe('25.000');
+    const { periodFigures, periodRange } = await import('../../indicators');
+    const f = periodFigures({ movements: returned.movements, debts: returned.debts, orders: returned.orders, funds: returned.funds, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
+    expect(f.sales).toBe(25000);
+    expect(f.returnsAndDiscounts).toBe(-10000);
+    expect(f.netSales).toBe(15000);
+  });
+});

@@ -52,6 +52,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { absenceDaysOf, isAbsence, weeklyReminderDue } from '../../state/review';
 import { firstBannerKind } from '../../state/projectStage';
 import type { FirstKind } from '../../state/projectStage';
+import { daySalesOf } from '../../indicators/figures';
 import { QuickActionsDrawer, moneyText, projectView, useNeedsYouItems, todayNeedsYouList, needsTitle } from '../parts';
 import { SearchNextHost } from '../search/SearchNext';
 import { StartHome } from '../start/StartHome';
@@ -143,12 +144,11 @@ export function TodayScreen() {
   const facts = firstFacts(state);
 
   // MAIN-SCREENS 2.3 (P-10) — بطل «مبيعات اليوم»: مبيعات اليوم الحية
-  // (حركات البيع المسجّلة اليوم)، وفرقها عن أمس، وسطر المصدر يعدّ حركات
-  // اليوم (الرابط يفتح الحركات)، والخط الصغير مبيعات آخر 14 يومًا.
-  const daySales = (iso: string) =>
-    view.movements
-      .filter((m) => m.saved && !m.cancelled && m.date === iso && m.type === 'in' && m.op === 'sale')
-      .reduce((s, m) => s + m.amount, 0);
+  // من الدالة الواحدة daySalesOf (MICRO-R8 البند 1: البيع المسلَّم —
+  // حركة «تسليم — إيراد» — بيع بسعره كاملاً ولو بقي منه دين، والعربون
+  // وحده ليس بيعاً)، وفرقها عن أمس، وسطر المصدر يعدّ حركات اليوم
+  // (الرابط يفتح الحركات)، والخط الصغير مبيعات آخر 14 يومًا بالدالة نفسها.
+  const daySales = (iso: string) => daySalesOf(view.movements, iso);
   const yesterdayIso = (() => {
     const d = new Date(`${SIM_TODAY}T00:00:00Z`);
     d.setUTCDate(d.getUTCDate() - 1);

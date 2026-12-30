@@ -166,7 +166,7 @@ export function IndicatorDashboardScreen() {
      جملة صافي القيمة، ولا حساب جديد ولا تعديل في figures. بعد الـmemo
      حتى لا يعطّل react-compiler حفظ التذكير. */
   const prepay = prepayments(input);
-  const periodEmpty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0 && f.withdrawals === 0;
+  const periodEmpty = f.sales === 0 && f.keptPrepayments === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0 && f.withdrawals === 0;
 
   /* البند 194 (§6/ف17): مع إخفاء المبالغ لا تظهر «ينقصك» ولا «يتبقى لك»
      في الجملة — مكانهما «صافي قيمة المشروع» فلا يُعرف من الشاشة ربح من

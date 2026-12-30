@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { DEBTS, FUNDS, MOVEMENTS, ORDERS, SIM_TODAY } from '../data';
 import type { Debt, Movement } from '../data/types';
 import {
+  daySalesOf,
   expensesByCategory,
   holdings,
   netWorthFigures,
@@ -187,6 +188,59 @@ describe('لوحة المؤشرات §8 — البيع المباشر والمر
     expect(f.sales).toBe(100_000);
     expect(f.returnsAndDiscounts).toBe(-50_000);
     expect(f.netSales).toBe(50_000);
+  });
+
+  it('MICRO-R8 البند 1 — الدالة الواحدة: التسليم بيع بسعره الكامل مرة واحدة، والعربون والدفعات المحتفَظ بها ليست مبيعات', () => {
+    const f = periodFigures(
+      {
+        movements: [
+          // «حفظ وتم التسليم» بسعر كامل: حركة التحصيل prepayment وحركة
+          // التسليم deliver بالمبلغ نفسه — البيع مرة واحدة لا مرتين.
+          M({ op: 'deliver', type: 'in', amount: 25_000, linkedOrderId: 'س1' }),
+          M({ op: 'prepayment', type: 'in', fund: 'cash', amount: 25_000, linkedOrderId: 'س1' }),
+          // عربون وحده على طلب لم يُسلَّم: ليس بيعاً.
+          M({ op: 'prepayment', type: 'in', fund: 'cash', amount: 40_000, linkedOrderId: 'س2' }),
+          // إلغاء بيع بدفعة محتفَظ بها: إيراد في صافي المبيعات وليس مبيعات.
+          M({ op: 'cancelSale', type: 'in', amount: 12_000, linkedOrderId: 'س3' }),
+        ],
+        debts: [],
+        orders: [],
+        funds: FUNDS,
+        today: SIM_TODAY,
+      },
+      { start: `${SIM_TODAY.slice(0, 7)}-01`, end: SIM_TODAY },
+      { unknownOpening: false },
+    );
+    expect(f.sales).toBe(25_000);
+    expect(f.keptPrepayments).toBe(12_000);
+    expect(f.returnsAndDiscounts).toBe(0);
+    expect(f.netSales).toBe(37_000);
+    // واليوم الواحد بالدالة نفسها (بطاقة «مبيعات اليوم»).
+    expect(daySalesOf([M({ op: 'deliver', type: 'in', amount: 25_000, linkedOrderId: 'س1' }), M({ op: 'prepayment', type: 'in', fund: 'cash', amount: 25_000, linkedOrderId: 'س1' })], SIM_TODAY)).toBe(25_000);
+    expect(daySalesOf([M({ op: 'prepayment', type: 'in', fund: 'cash', amount: 40_000, linkedOrderId: 'س2' })], SIM_TODAY)).toBe(0);
+  });
+
+  it('MICRO-R8 البند 1 — عكس التسليم يُطرح فيُحسب البيع مرة واحدة (إبطال تسليم أو تصحيح سعر)', () => {
+    const f = periodFigures(
+      {
+        movements: [
+          M({ op: 'deliver', type: 'in', amount: 100_000, linkedOrderId: 'س1' }),
+          // إبطال التسليم: عكس الإيراد القديم (deliver/out).
+          M({ op: 'deliver', type: 'out', amount: 100_000, linkedOrderId: 'س1' }),
+          // تصحيح السعر: الإيراد الجديد بالسعر المصحَّح.
+          M({ op: 'priceCorrection', type: 'in', amount: 120_000, linkedOrderId: 'س1' }),
+        ],
+        debts: [],
+        orders: [],
+        funds: FUNDS,
+        today: SIM_TODAY,
+      },
+      { start: `${SIM_TODAY.slice(0, 7)}-01`, end: SIM_TODAY },
+      { unknownOpening: false },
+    );
+    expect(f.sales).toBe(120_000);
+    expect(f.returnsAndDiscounts).toBe(0); // العكس ليس مرتجعاً — طرح من المبيعات
+    expect(f.netSales).toBe(120_000);
   });
 
   it('الشطب (Q17): خصم «متبقٍ على طلب» إيرادٌ، والسابق لا، والسلفة سحب شخصي', () => {
