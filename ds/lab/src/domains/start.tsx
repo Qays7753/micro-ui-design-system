@@ -21,6 +21,7 @@ const STEP_LABELS: Record<string, string> = {
 function StepListGarden() {
   const [stepState, setStepState] = useState<'early' | 'mid' | 'last' | 'single'>('mid');
   const [taskStep, setTaskStep] = useState(0);
+  const [taskLog, setTaskLog] = useState('');
   return (
     <div>
       <div className="lab-row">
@@ -47,22 +48,31 @@ function StepListGarden() {
       </div>
       {/* MICRO-R8 (الدفعة 2، القسم 5): خطوات تُعمل في مكانها — المكتملة ✓
           خضراء، والحالية رقم ممتلئ ومعها فعلها، والقادمة رقم بإطار.
-          الفعل تحت الخطوة الحقيقية: ضغطته ينقل إلى الخطوة التالية. */}
+          فعل الخطوة الحقيقية تحت الخطوة الحالية، وضغطه يُظهر نتيجته في
+          السطر أسفل القائمة؛ ومفاتيح المختبر وحدها تنقل الخطوة (لا
+          يُفكَّك الزر المضغوط تحت المسبار — قاعدة المختبر). */}
+      <div className="lab-row">
+        <Button variant="text" size="sm" aria-pressed={taskStep === 0} onPress={() => { setTaskStep(0); setTaskLog(''); }}>الخطوة 1</Button>
+        <Button variant="text" size="sm" aria-pressed={taskStep === 1} onPress={() => { setTaskStep(1); setTaskLog(''); }}>الخطوة 2</Button>
+        <Button variant="text" size="sm" aria-pressed={taskStep === 2} onPress={() => { setTaskStep(2); setTaskLog(''); }}>الخطوة 3</Button>
+        <Button variant="text" size="sm" aria-pressed={taskStep === 3} onPress={() => { setTaskStep(3); setTaskLog(''); }}>تمّت</Button>
+      </div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">MICRO-R8: خطوات تُعمل في مكانها (مسح بيانات المشروع) — الخطوة {taskStep + 1} من 3</span>
+        <span className="lab-label">MICRO-R8: خطوات تُعمل في مكانها (مسح بيانات المشروع) — الخطوة {Math.min(taskStep, 2) + 1} من 3{taskStep === 3 ? '، وكلها مكتملة' : ''}</span>
         <Surface>
           <div style={{ padding: 'var(--mds-space-16)' }}>
             <StepList
               label="مسح بيانات المشروع"
               tasks
               items={[
-                { label: 'نزّل النسخة', state: taskStep > 0 ? 'done' : 'now', content: taskStep === 0 ? <Button size="sm" onPress={() => setTaskStep(1)}>نزّل النسخة</Button> : undefined },
-                { label: 'اكتب اسم المشروع', state: taskStep === 1 ? 'now' : taskStep > 1 ? 'done' : 'next', content: taskStep === 1 ? <Button size="sm" onPress={() => setTaskStep(2)}>التالي</Button> : undefined },
-                { label: 'امسح بيانات المشروع', state: taskStep > 2 ? 'done' : taskStep === 2 ? 'now' : 'next', content: taskStep === 2 ? <Button size="sm" onPress={() => setTaskStep(3)}>تمّت</Button> : undefined },
+                { label: 'نزّل النسخة', state: taskStep > 0 ? 'done' : 'now', content: taskStep === 0 ? <Button size="sm" onPress={() => setTaskLog('النسخة في هاتفك · اليوم 11:20 ص')}>نزّل النسخة</Button> : undefined },
+                { label: 'اكتب اسم المشروع', state: taskStep === 1 ? 'now' : taskStep > 1 ? 'done' : 'next', content: taskStep === 1 ? <Button size="sm" onPress={() => setTaskLog('كتبت اسم المشروع')}>التالي</Button> : undefined },
+                { label: 'امسح بيانات المشروع', state: taskStep > 2 ? 'done' : taskStep === 2 ? 'now' : 'next', content: taskStep === 2 ? <Button size="sm" onPress={() => setTaskLog('لم يُمسَح شيء في المختبر — هذا عرض')}>امسح بيانات المشروع</Button> : undefined },
               ]}
             />
           </div>
         </Surface>
+        {taskLog ? <span className="lab-label">{taskLog}</span> : null}
       </div>
     </div>
   );

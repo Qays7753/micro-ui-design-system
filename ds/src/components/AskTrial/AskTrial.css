@@ -21,6 +21,14 @@
 
 .mds-ask-trial-pick:active { background-color: var(--mds-color-surface-pressed); }
 
+/* 23.2: زر الاختيار المعطَّل (من المضيف) يهدأ بلوني المعطَّل. */
+.mds-ask-trial-pick:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
 .mds-ask-trial-pick-label {
   flex: none;
   color: var(--mds-color-text-secondary);

@@ -425,4 +425,6 @@ button,
 
 .mds-add-line--set { color: var(--mds-color-text-primary); }
 .mds-add-line:active { background-color: var(--mds-color-surface-pressed); }
+/* 23.2: السطر المعطَّل يهدأ بلون المعطَّل، كسائر أزرار المكتبة. */
+.mds-add-line:disabled { color: var(--mds-color-disabled-fg); cursor: default; }
 .mds-add-line-row { display: inline-flex; align-items: center; }
