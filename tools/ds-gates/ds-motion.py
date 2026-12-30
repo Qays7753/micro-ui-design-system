@@ -84,6 +84,17 @@ def motion_durations(tokens):
         'tile-in', 'tile-in-at', 'label-in-at', 'enter-android',
         'attack', 'release', 'update',
         'start-art-welcome-cycle',
+        # البند 250 (MICRO-R8، الوكيل الرابع — 30/12/2026): الأسماء التي
+        # أضافها المولّد بعد آخر مزامنة هنا ولم تُضَف إلى هذه المجموعة،
+        # فكانت مددها (مدد StartArt الحادية عشرة وchart-kit وcheck-draw
+        # وعودات البحث) خارج مجموعة المرجع تُرصد خاماً وهي رموز معرفة:
+        # chart-kit (القرار 91) وswitch-spin ومدد StartArt (motion.start-art.*)
+        # ومدد الإشعارات/البحث وcheck-draw — الترتيب كما في المولّد.
+        'balance', 'change', 'grow', 'ring', 'wave', 'switch-spin',
+        'arrow', 'box-delay', 'bump', 'clock', 'items', 'key',
+        'star', 'star-offset', 'voice', 'voice-step', 'wheel',
+        'notification-returned', 'page-search-return', 'page-search-guest-return',
+        'check-draw',
         'left', 'top', 'bottom', 'right',
     }
 
