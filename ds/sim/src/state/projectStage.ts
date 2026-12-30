@@ -41,7 +41,7 @@
 import type { SimState } from './types';
 import type { FundId } from '../data/types';
 import { initialDeliveryUi, initialPricing, initialUi } from './initial';
-import { REEF } from '../data';
+import { REEF, SIM_TODAY } from '../data';
 
 /** مراحل المشروع (القسم 4). */
 export type ProjectStage = 'none' | 'empty' | 'active';
@@ -64,6 +64,11 @@ export interface ProjectStageBackup {
   openingState: SimState['openingState'];
   /** قيمة مفتاح «الافتتاحية غير معروفة» في المؤشرات قبل الدخول. */
   unknownOpening: boolean;
+  /** يوم إنشاء المشروع المزروع (غائب: لم يُنشأ من السيناريو) وإشعاراته
+   *  وعلم أول فتح للسوق — قبل الدخول. */
+  projectCreatedAt: string | undefined;
+  marketOpened: boolean | undefined;
+  notifications: SimState['notifications'];
 }
 
 /** بيانات المشروع الحالي وحده — قرار projectView نفسه، والحجوزات من
@@ -88,11 +93,13 @@ function projectData(state: SimState) {
   };
 }
 
-/** «فارغ» = بلا طلب ولا مبلغ (حركة ولا دين) ولا توصيلة ولا حجز. */
+/** «فارغ» = بلا طلب ولا مبلغ (حركة ولا دين، ولا رصيد بداية مكتوب —
+ *  والصفر المكتوب مبلغ) ولا توصيلة ولا حجز. */
 export function projectIsEmpty(state: SimState): boolean {
   const d = projectData(state);
   return (
-    d.orders.length === 0
+    state.openingState !== 'written'
+    && d.orders.length === 0
     && d.movements.length === 0
     && d.debts.length === 0
     && d.deliveries.length === 0
@@ -121,11 +128,38 @@ export function openingUnasked(state: SimState): boolean {
   return state.openingState === 'unasked';
 }
 
+/** أنصاف «أول…» — لافتة «مشروعي الآن» الخضراء بعد أول طلب أو أول
+ *  مبلغ (كتابة الرصيد) أو أول حجز. */
+export type FirstKind = 'order' | 'amount' | 'delivery';
+
+/** هل حجز واحد على الأقل لمشروع المالك الحالي؟ (شاشة «التوصيل» تقرأ
+ *  الحجوزات من المشروع نفسه). */
+export function projectHasBooking(state: SimState): boolean {
+  return state.bookings.some((b) => b.project === state.project);
+}
+
+/** أي لافتة «أول…» تُعرض الآن: أول حصل ولم يُرَ (الخروج من «مشروعي
+ *  الآن» يحفظه مرئياً في ui.firstSeen — المخفّض) — في المشروع الجديد
+ *  وحده (projectCreatedAt) وإلا لقالت للسيناريو العادي «سجّلت أول
+ *  طلب» عن طلبه المزروع. */
+export function firstBannerKind(state: SimState): FirstKind | null {
+  if (state.projectCreatedAt === undefined) return null;
+  const seen = state.ui.firstSeen ?? {};
+  const sandbox = state.openingState !== undefined;
+  if (sandbox && projectData(state).orders.length > 0 && !seen.order) return 'order';
+  if (sandbox && projectHasBooking(state) && !seen.delivery) return 'delivery';
+  if (state.openingState === 'written' && !seen.amount) return 'amount';
+  return null;
+}
+
 /** هل للبيع أو المصروف حركة محفوظة واحدة على الأقل؟ — «بطاقة «مبيعات
- *  اليوم» والأزرار: بعد أول بيع أو مصروف». الافتتاح حركة مال لا بيع. */
+ *  اليوم» والأزرار: بعد أول بيع أو مصروف». الافتتاح حركة مال لا بيع،
+ *  والدفعات المقدمة مال لا بيع. تسليم الطلب بيع: نموذج «بيع أو طلب»
+ *  (الرحلة بلمس حقيقي) يسجّل بيعه حركة `deliver` («تسليم — إيراد»،
+ *  القرار 80ب) مع التحصيل، فبدونها لا تظهر البطاقة بعده أبداً. */
 export function hasSaleOrExpense(state: SimState): boolean {
   const { movements } = projectData(state);
-  return movements.some((m) => m.saved && !m.cancelled && (m.op === 'sale' || m.op === 'expense'));
+  return movements.some((m) => m.saved && !m.cancelled && (m.op === 'sale' || m.op === 'expense' || m.op === 'deliver'));
 }
 
 /** نسخة كاملة مما يُفرغ بالدخول (لا تُنسخ شريحة السوق ولا الإدارة ولا
@@ -146,6 +180,9 @@ function backupOf(state: SimState): ProjectStageBackup {
     wipedProjects: [...(state.wipedProjects ?? [])],
     openingState: state.openingState,
     unknownOpening: state.toggles.unknownOpening,
+    projectCreatedAt: state.projectCreatedAt,
+    marketOpened: state.marketOpened,
+    notifications: state.notifications,
   };
 }
 
@@ -158,6 +195,13 @@ function enterSandBox(state: SimState, noProject: boolean): SimState {
     ...state,
     noProject,
     stageBackup: backup,
+    // يوم إنشاء المشروع الجديد: «أكمل متى شئت» يختفي بعد 7 أيام منه.
+    projectCreatedAt: SIM_TODAY,
+    // «ابحث عن مورّد» يختفي بعد أول فتح للسوق — لم يُفتح بعد.
+    marketOpened: false,
+    // الجرس: لا رقم قبل أول إشعار حقيقي — إشعارات المشروع المزروع
+    // ليست لهذا المشروع.
+    notifications: [],
     orders: state.orders.filter((o) => o.project !== project),
     movements: [],
     debts: [],
@@ -201,6 +245,9 @@ function leaveSandBox(state: SimState): SimState {
     delivery: b.delivery,
     wipedProjects: b.wipedProjects,
     openingState: b.openingState,
+    projectCreatedAt: b.projectCreatedAt,
+    marketOpened: b.marketOpened,
+    notifications: b.notifications,
     toggles: { ...state.toggles, unknownOpening: b.unknownOpening },
     ui: initialUi(),
   };
