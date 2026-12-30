@@ -33,6 +33,13 @@
  *   تعمل فعلاً)، و«أو اكتب جوابك…» لسؤال ينتظر (ومنه بعد زر keyboard)،
  *   و«أو اكتب ما تريد تغييره…» لبطاقة تنتظر. والاقتراحات تختفي ما دام
  *   سؤال أو بطاقة ينتظر (ك3) وأثناء التسجيل (DECISIONS 2 — داخل اللوحة).
+ *
+ * بند 7 (أمر المالك 30/12/2026 — الاستئذان، الشكل فقط): الجاهز من
+ * الأسئلة والتسجيل بلا استئذان؛ وعلى أول سؤال غير مفهوم يظهر استئذان
+ * «المساعد الذكي» بما سيُرسل (نص سؤال المستخدم وحده) بزري «موافق/لا».
+ * الرافض يرى «هذا السؤال يحتاج المساعد الذكي» مع أقرب الأسئلة، والموافق:
+ * المحاكاة لا ترسل شيئاً وتقول ذلك بصدق؛ والاختيار يُذكر للجلسة فلا
+ * يعاد الاستئذان. سحب الإذن من الإعدادات ليس هنا (مالك الواجهة غيرها).
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
@@ -68,7 +75,7 @@ import { SCREEN_NAMES, EXPENSE_CATEGORIES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
 import type { MovementInput, SimAction } from '../state/types';
-import { askRoleOf, nearestQuestions } from './ask';
+import { askRoleOf, nearestOptionsOf, nearestQuestions } from './ask';
 import { QUESTION_TOPICS, availableQuestions, relatedQuestionsOf, startQuestionsFor } from './answers';
 import type { AskResult } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
@@ -121,6 +128,11 @@ export interface AskTurn {
   result: AskResult | null;
   stopped: boolean;
   journey?: AskJourneyNode;
+  /** بند 7 (أمر المالك 30/12/2026): عرض سؤال غير مفهوم — استئذان
+   *  المساعد الذكي أول مرة (consent)، وبعد الاختيار يبقى نصه بلا أزرار
+   *  (asked)، والصدق أن المحاكاة لا ترسل شيئاً (sent)، وبعد الرفض
+   *  «يحتاج المساعد الذكي» مع أقرب الأسئلة (refused). */
+  assistant?: 'consent' | 'asked' | 'sent' | 'refused';
 }
 
 /** عقدة البطاقة (الفرع الثاني من AskJourneyNode) — لقطة مسودتها معها. */
@@ -148,14 +160,18 @@ interface AskSession {
   open: AskTurn[];
   history: AskConversationRecord[];
   active: AskConversationRecord | null;
+  /** بند 7: إذن المساعد الذكي للجلسة — يُطلب على أول سؤال غير مفهوم
+   *  وحده، ثم يُذكر بعد الاختيار (موافق/لا) لبقية الجلسة. */
+  assistant: 'none' | 'granted' | 'declined';
 }
 
-let session: AskSession = { open: [], history: [], active: null };
+let session: AskSession = { open: [], history: [], active: null, assistant: 'none' };
 const listeners = new Set<() => void>();
 
-/** استبدال كائن الجلسة كاملاً — من خارج المكوّنات (النمط الرسمي للقيمة الخارجية). */
-function writeSession(next: AskSession) {
-  session = next;
+/** استبدال كائن الجلسة كاملاً — من خارج المكوّنات (النمط الرسمي للقيمة الخارجية).
+ *  إذن بند 7 يمر اختيارياً: من أغفلته المواضع القديمة يبقي ما كان عليه. */
+function writeSession(next: Omit<AskSession, 'assistant'> & { assistant?: AskSession['assistant'] }) {
+  session = { ...session, ...next };
   for (const l of listeners) l();
 }
 
@@ -171,7 +187,7 @@ export function useAskSession(): AskSession {
 
 /** للاختبارات وحدها: جلسة الوحدة والرحلة تُعادان بين حالات الاختبار. */
 export function __resetAskSession() {
-  writeSession({ open: [], history: [], active: null });
+  writeSession({ open: [], history: [], active: null, assistant: 'none' });
   __resetAskJourney();
 }
 
@@ -214,11 +230,16 @@ function patchTurnCard(index: number, patch: (node: CardNode) => CardNode) {
 }
 
 /** إلحاق جواب المخزن بدورته (من آخرها تنازلياً) — بنسخة جديدة بلا تعديل. */
-function attachResult(prev: AskSession, q: string, result: AskResult): AskSession {
+function attachResult(
+  prev: AskSession,
+  q: string,
+  result: AskResult,
+  assistantMark?: AskTurn['assistant'],
+): AskSession {
   const open = [...prev.open];
   for (let i = open.length - 1; i >= 0; i -= 1) {
     if (open[i]!.question === q && open[i]!.result === null) {
-      open[i] = { ...open[i]!, result };
+      open[i] = { ...open[i]!, result, ...(assistantMark ? { assistant: assistantMark } : {}) };
       break;
     }
   }
@@ -227,6 +248,7 @@ function attachResult(prev: AskSession, q: string, result: AskResult): AskSessio
     open,
     active,
     history: active ? prev.history.map((r) => (r === prev.active ? active : r)) : prev.history,
+    assistant: prev.assistant,
   };
 }
 
@@ -510,13 +532,24 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   // الجواب يصل إلى المخزن مرة واحدة لكل طلب — يُلحق بدورته (من آخرها
   // تنازلياً: سؤال الإيقاف القديم يلحق دوره لا دورة سؤال أحدث).
+  // بند 7: السؤال غير المفهوم يعرض استئذان المساعد الذكي أول مرة،
+  // وبعد الاختيار يذكر الصدق (موافق) أو «يحتاج المساعد الذكي» مع
+  // الأقرب (لا) مباشرة.
   const answeredRef = useRef<{ q: string; done: boolean } | null>(null);
   useEffect(() => {
     if (storeResult === null) return;
     const entry = answeredRef.current;
     if (!entry || entry.done) return;
     entry.done = true;
-    writeSession(attachResult(session, entry.q, storeResult));
+    const mark =
+      storeResult.status === 'unknown'
+        ? session.assistant === 'granted'
+          ? 'sent'
+          : session.assistant === 'declined'
+            ? 'refused'
+            : 'consent'
+        : undefined;
+    writeSession(attachResult(session, entry.q, storeResult, mark));
   }, [storeResult, session]);
 
   const role = askRoleOf(state);
@@ -1232,19 +1265,44 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     <Money value={moneyText(fils)} direction={direction} />
   );
 
-  // K2.4/بند 6: أسئلة الاقتراح — غير المفهوم أقرب أسئلة دوره (3)،
-  // وبعد كل جواب سؤالان مرتبطان من موضوعه نفسه؛ وتختفي ما دام سؤال
-  // أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل اللوحة).
+  // K2.4/بند 6: أسئلة الاقتراح — بعد كل جواب سؤالان مرتبطان من موضوعه
+  // نفسه؛ وتختفي ما دام سؤال أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل
+  // اللوحة). غير المفهوم لا يقترح شيئاً: بند 7 يملك عرضه (استئذان
+  // المساعد الذكي أو الصدق أو «يحتاج المساعد الذكي» مع الأقرب).
   const asked = new Set(turns.map((t) => t.question));
   const suggestions =
-    !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
-      ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
-      : !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
-        ? relatedQuestionsOf(lastTurn.question, role)
-            .filter((q) => !asked.has(q) || q === lastTurn.question)
-            .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
-        : [];
+    !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
+      ? relatedQuestionsOf(lastTurn.question, role)
+          .filter((q) => !asked.has(q) || q === lastTurn.question)
+          .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
+      : [];
   const onSuggestion = (text: string) => send(text);
+
+  /** بند 7: جواب الاستئذان — أزرار دورته ترحل ونصه يبقى (asked)، ورد
+   *  المستخدم دوراً (النمط الرسمي: الزر المختار يصير رسالة المستخدم)
+   *  جوابه الصدق أن المحاكاة لا ترسل شيئاً (موافق) أو «يحتاج المساعد
+   *  الذكي» مع أقرب الأسئلة (لا)، ويُذكر الاختيار لبقية الجلسة فلا
+   *  يعاد الاستئذان. */
+  const answerAssistantConsent = (label: string) => {
+    const granted = label === 'موافق';
+    // الاستئذان المحلول هو آخر دورة معلقة (أزراره على الأخيرة وحدها).
+    const open = currentSession().open;
+    let consentIndex = -1;
+    for (let i = open.length - 1; i >= 0; i -= 1) {
+      if (open[i]!.assistant === 'consent') {
+        consentIndex = i;
+        break;
+      }
+    }
+    if (consentIndex >= 0) patchTurn(consentIndex, (t) => ({ ...t, assistant: 'asked' }));
+    appendUserTurn(label);
+    const after = currentSession().open;
+    patchTurn(after.length - 1, (t) => ({
+      ...t,
+      assistant: granted ? 'sent' : 'refused',
+    }));
+    writeSession({ ...currentSession(), assistant: granted ? 'granted' : 'declined' });
+  };
 
   /* بند 4: أثناء الكتابة — أقرب ثلاثة أسئلة لما كُتب (كلمات الموضوع
    *  بعد تساقط كلمات الصلة — nearestQuestions في المحرك نفسه). */
@@ -1733,6 +1791,21 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           const plausibleResult = !working && turn.result?.status === 'plausible' ? turn.result : null;
           const answerResult = !working && !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
           const limitResult = !working && turn.result?.status === 'limit' ? turn.result : null;
+          /* بند 7: عرض السؤال غير المفهوم — الاستئذان على آخر دورة
+           * (الدورة القديمة المعلقة تبقى نصه بلا أزرار: رحل عنها
+           * المستخدم)، والصدق بعد الموافقة، و«يحتاج المساعد الذكي»
+           * مع أقرب الأسئلة بعد الرفض — كله مكان بند 4 القديم. */
+          const assistantState = !working && turn.assistant ? turn.assistant : null;
+          const consentButtons =
+            assistantState === 'consent' && last && !journeyHolds && !thinking && !turn.stopped;
+          const assistantText =
+            assistantState === 'sent'
+              ? 'لم يُرسل شيء — هذه محاكاة تعمل على جهازك وحده، ولا يخرج منها شيء إلى المساعد الذكي.'
+              : assistantState === 'refused'
+                ? 'هذا السؤال يحتاج المساعد الذكي.'
+                : assistantState === 'consent' || assistantState === 'asked'
+                  ? `لم أفهم سؤالك. أأذن أن أسأل عنه المساعد الذكي؟ سيُرسل نص سؤالك وحده: «${turn.question}»`
+                  : null;
           /* الجواب النصي الأول (الجملة الافتتاحية) هو ما يكتبه الخط
            * (المعتمد سطران — ما بعدهما يظهر معاً)؛ النتائج المدمجة
            * (النتيجة المحسوبة والجدول والبطاقة) تنزل بعده كما هي. */
@@ -1754,15 +1827,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                     working={working}
                     mark={messageMark}
                     actions={showActions}
-                    suggestions={
-                      unknownResult
-                        ? !journeyHolds
-                          ? unknownResult.available
-                              .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
-                              .slice(0, 3)
-                          : undefined
-                        : showSuggestions
-                    }
+                    suggestions={assistantState ? undefined : showSuggestions}
                     onSuggestion={onSuggestion}
                   >
                     {working ? (
@@ -1773,6 +1838,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       (cardNode ?? bareNode)!.text
                     ) : questionNode ? (
                       questionNode.text
+                    ) : assistantText ? (
+                      assistantText
                     ) : unknownResult ? (
                       unknownResult.text
                     ) : plausibleResult ? (
@@ -1787,6 +1854,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       يرسل السؤال المقصود مباشرة (K2.4 نفسها). */}
                   {plausibleResult ? (
                     <AskReplies options={[...plausibleResult.options]} onPress={onSuggestion} data-sim-ask-plausible="" />
+                  ) : null}
+                  {/* بند 7: استئذان المساعد الذكي — ما سيُرسل (نص السؤال
+                      وحده) بزري موافق/لا؛ والرفض «يحتاج المساعد الذكي»
+                      مع أقرب الأسئلة (الضغط يرسل السؤال المقصود). */}
+                  {consentButtons ? (
+                    <AskReplies
+                      options={['موافق', 'لا']}
+                      onPress={answerAssistantConsent}
+                      data-sim-ask-assistant-consent=""
+                    />
+                  ) : null}
+                  {assistantState === 'refused' ? (
+                    <AskReplies
+                      options={nearestOptionsOf(role, turn.question)}
+                      onPress={onSuggestion}
+                      data-sim-ask-assistant-refused=""
+                    />
                   ) : null}
                 </>
               )}

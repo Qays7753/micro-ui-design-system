@@ -118,15 +118,23 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(screen.getAllByText(/صافي المبيعات/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('سؤال غير مفهوم: «لم أفهم سؤالك.» و3 اقتراحات للدور — والضغط يُرسلها مباشرة (K2.4/بند 4)', async () => {
+  test('سؤال غير مفهوم: استئذان المساعد الذكي (بند 7) — «لا» ثم أقرب سؤال يُرسل مباشرة', async () => {
     await openAsk('Zman Greens');
     await askQuestion('كيف الطقس اليوم؟');
-    expect(screen.getAllByText('لم أفهم سؤالك.').length).toBeGreaterThanOrEqual(1);
-    const chips = document.querySelectorAll('.mds-ask-suggestion');
-    expect(chips.length).toBe(3);
-    // K2.4: الضغط يُرسل السؤال مباشرة — لا يكتبه في الحقل
+    /* بند 7 (أمر المالك 30/12/2026): أول سؤال غير مفهوم يستأذن
+       «المساعد الذكي» بما سيُرسل (نص السؤال وحده) بزري موافق/لا —
+       بند 4 القديم (النص و3 اقتراحات) صار هذا. */
+    expect(screen.getAllByText(/لم أفهم سؤالك/).length).toBeGreaterThanOrEqual(1);
+    const consent = document.querySelector('[data-sim-ask-assistant-consent]');
+    expect(consent).not.toBeNull();
+    fireEvent.click(within(consent as HTMLElement).getByRole('button', { name: 'لا' }));
+    await act(async () => { await vi.advanceTimersByTimeAsync(80); });
+    expect(screen.getByText('هذا السؤال يحتاج المساعد الذكي.')).toBeTruthy();
+    // أقرب الأسئلة أزراراً: الضغط يرسل السؤال مباشرة — لا يكتبه في الحقل
     const field = screen.getByLabelText(/اكتب سؤالك لمايكرو/, { selector: 'textarea' }) as HTMLInputElement;
-    fireEvent.click(chips[0]!);
+    const refused = document.querySelector('[data-sim-ask-assistant-refused]') as HTMLElement;
+    const btn = within(refused).getAllByRole('button')[0]!;
+    fireEvent.click(btn);
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
     expect(field.value).toBe('');
     await act(async () => { await vi.advanceTimersByTimeAsync(1300); });
