@@ -13,6 +13,11 @@
  * الرحلة بعد دخول التطبيق (الخروج من الرحلة ينظّف ما بقي دفعة واحدة).
  *
  * الربط في StartFlow.tsx سطر واحد: useStartFlowBack(screen, setScreen).
+ *
+ * `active` (جولة MICRO-R8، الوكيل الأول البند 3): صورة العرض
+ * (StartShow.tsx — قرار المالك 1) تركّب الشاشة بصورة present وسلسلة
+ * التاريخ فيها لصنف العرض وحده (startShowBack.ts) — فالخطاف هنا
+ * مطفأ: لا مدخلات ولا صدى ولا تنظيف.
  */
 import { useEffect, useRef } from 'react';
 
@@ -36,7 +41,11 @@ interface FlowEntry {
   from: string;
 }
 
-export function useStartFlowBack<T extends string>(screen: T, setScreen: (next: T) => void): void {
+export function useStartFlowBack<T extends string>(
+  screen: T,
+  setScreen: (next: T) => void,
+  active = true,
+): void {
   // السلسلة فوق الجذر؛ الجذر أول شاشة رُؤيت (welcome عادة، وقد تكون
   // شاشة قياس ‎?start= — فالرجوع من الجذر يخرج من الصفحة كما كل جذر).
   const stackRef = useRef<FlowEntry[]>([]);
@@ -59,11 +68,13 @@ export function useStartFlowBack<T extends string>(screen: T, setScreen: (next: 
       selfBackRef.current += 1;
       setScreen(target);
     };
+    if (!active) return undefined;
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, [setScreen]);
+  }, [setScreen, active]);
 
   useEffect(() => {
+    if (!active) return;
     if (selfBackRef.current > 0) {
       selfBackRef.current -= 1;
       return;
@@ -87,16 +98,17 @@ export function useStartFlowBack<T extends string>(screen: T, setScreen: (next: 
     // تقدم: مدخل جديد فوق السلسلة.
     stack.push({ screen, from: prev });
     window.history.pushState({ simStart: screen }, '');
-  }, [screen]);
+  }, [screen, active]);
 
   // الخروج من الرحلة (دخول التطبيق أو مغادرتها): ما بقي فوق الجذر
   // يُنظّف دفعة واحدة فلا مدخلات ميتة فوق التطبيق. popstate الواحد
   // يصل الجسرَ بعد التركيب ولا يطابق شيئاً على جذر تبويب — سليم.
   useEffect(() => {
+    if (!active) return undefined;
     const stack = stackRef.current;
     return () => {
       const left = stack.length;
       if (left > 0) window.history.go(-left);
     };
-  }, []);
+  }, [active]);
 }
