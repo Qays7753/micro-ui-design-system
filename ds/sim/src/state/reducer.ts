@@ -5,7 +5,7 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { PROJECTS, SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers, syncSaleDebts, nextDebtId } from '../data';
+import { SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers, syncSaleDebts, nextDebtId } from '../data';
 import type { Delivery, Debt, FundId, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
@@ -390,30 +390,28 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       /* «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع
          المفتوح وحده — المشاريع الأخرى والحساب لا يتغيران. ياسمين
          بياناته في الحالة فتُمسح من مصدرها (طلباته وحركاته وديونه
-         وتوصيلاته وحجوزاته ومواعيد دفعه)، والريف حركاته عرض ثابت
-         (REEF) فيُعلَّم في wipedProjects ليُعرض فارغاً. */
+         ومواعيد دفعه)، والريف حركاته عرض ثابت (REEF) فيُعلَّم في
+         wipedProjects ليُعرض فارغاً. */
+      /* أمر المالك (جولة المكوّنات، 31/12): المسح لا يشمل السوق ولا
+         التوصيل — التوصيلات (deliveries) والحجوزات (bookings) لا تُعدّ
+         في «سيُمسح» وتبقى بعد المسح ظاهرة في «التوصيل»؛ والمشروع بعده
+         «فارغ» من البيانات وحدها (projectIsEmpty لا يعدّهما). */
       /* MICRO-R8 (القسم 4): المشروع الممسوح «فارغ» من بياناته (projectStage)
          — ورصيد بدايته غير مكتوب فبطاقة «كم معك الآن؟» مكان الرصيد. */
       /* MICRO-R8 (البند 3): إشعارات البيانات الممسوحة تذهب معها —
-         إشعار عنصر من بيانات المشروع الممسوح (طلبه أو حجزه أو توصيلته)
-         يذهب مع المسح، فلا يبقى رقم على الجرس ولا نقطة على القائمة
-         عن بيانات لم تعد موجودة. وإشعارات السوق وإشعارات دور آخر
-         وإشعارات المشاريع الأخرى لا تتغير. */
-      const projectName = PROJECTS.find((p) => p.id === state.project)?.name ?? '';
-      const wipedObjects = new Set<string>([
-        ...state.orders.filter((o) => o.project === state.project).map((o) => o.id),
-        ...state.bookings.filter((b) => b.project === state.project).map((b) => b.id),
-        ...state.deliveries
-          .filter((d) => d.owner === projectName || d.owner === (state.ui.settingsEdits.nameOverrides[state.project] ?? projectName))
-          .map((d) => d.id),
-      ]);
+         إشعار عنصر من بيانات المشروع الممسوح يذهب مع المسح، فلا يبقى
+         رقم على الجرس ولا نقطة على القائمة عن بيانات لم تعد موجودة.
+         والبيانات الممسوحة بعد أمر المالك (جولة المكوّنات، 31/12):
+         الطلبات والحركات والديون ومواعيد الدفع — والتوصيلات والحجوزات
+         والسوق باقية فإشعاراتها باقية (ت1 وت3 وإشعار السوق)، وإشعارات
+         دور آخر والمشاريع الأخرى لا تتغير. */
+      const wipedObjects = new Set<string>(
+        state.orders.filter((o) => o.project === state.project).map((o) => o.id),
+      );
       if (state.project === 'reef') {
         return {
           ...state,
           orders: state.orders.filter((o) => o.project !== 'reef'),
-          // حجوزات الريف في الحالة كطلباته — تُمسح معها حتى يكون الممسوح
-          // فارغاً فعلاً (بلا توصيلة) في «التوصيل» وفي projectStage.
-          bookings: state.bookings.filter((b) => b.project !== 'reef'),
           wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
           notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
           openingState: 'unasked',
@@ -425,8 +423,6 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         movements: [],
         debts: [],
         orders: state.orders.filter((o) => o.project !== 'yasmine'),
-        deliveries: [],
-        bookings: state.bookings.filter((b) => b.project !== 'yasmine'),
         paymentSchedules: [],
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
         notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
