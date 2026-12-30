@@ -474,6 +474,16 @@
   overflow: hidden;
 }
 
+/* StartHome داخل «مشروعي الآن» (embedded، MICRO-R8 1/4-new-project:
+   «شاشة البداية تنتقل داخل مشروعي الآن بالشريط العلوي العادي»):
+   المحتوى وحده — بلا فرض ارتفاع الشاشة كاملة ولا قصّ، فالشاشة
+   المضيفة تتحكم في التمرير. الهوامش والألوان من القاعدة نفسها. */
+.sim-start-j07--embedded {
+  min-block-size: 0;
+  background: transparent;
+  overflow: visible;
+}
+
 /* الشريط العلوي (النموذج: أعلى 44 ثم صف 56، حشو 16 وفجوة 4). */
 .sim-start-j07-bar {
   display: flex;
