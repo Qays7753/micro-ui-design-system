@@ -53,7 +53,7 @@
 | MarketDetailKit شريط الاتصال | الرقم لا يظهر بعد كشفه | عيب شاشة | ‏`showNumber={revealed}` كالشاشة القديمة |
 | MarketNextHome صف السوق | ‏`button.sim-next-toolrow__city` (المدينة + caret) و‏`button.sim-next-sellerline` | الشاشة ترسم شيئاً متكرراً لا مكوّن له | **مرشح**: «رأس موقع» (أيقونة + نص + caret 48) و«سطر دعوة» (سطران + سهم) — 2 موضعين |
 | MarketNextFlow | ‏`button.sim-next-topbar__back` | الشاشة ترسم شيئاً له مكوّن | ‏IconButton موجود؛ لم يُنقل (شريط MarketNext بلا ContextBar) — يقيس مع القاعدة 1 |
-| SearchNext | ‏4 أزرار خامة (chip قسم، سطر حديث، إزالة chip، chip مطبَّق) | الشاشة ترسم شيئاً له مكوّن | ‏FilterChips `layout="applied"` موجود (يُستعمل في MarketScreens)؛ chips الأقسام في شريط الزائر وسطور «حديث» بلا مكوّن مطابق بالشكل: **مرشح** «chip قسم مصغّر» |
+| SearchNext | ‏4 أزرار خامة (chip قسم، سطر حديث، إزالة chip، chip مطبَّق) | الشاشة ترسم شيئاً له مكوّن جزئياً | ‏FilterChips `layout="applied"` موجود (يُستعمل في MarketSheets)؛ chips الأقسام في شريط الزائر وسطور «حديث» بلا مكوّن مطابق بالشكل: **مرشح** «chip قسم مصغّر» |
 | SearchNext | sim.css: ‏PageSearch flex:1 (تركيب شاشة) + padding-block-start 64 للزائر + صفوف ObjectRow حشوة 8 | الأخيرة مشترك | ‏64 دخلت PageSearch (`guestBar` → ‏`--guest`)؛ ‏ObjectRow بند 265/10؛ flex:1 تركيب |
 | MarketScreens/MarketScreen/SupplierListings | ‏Use المكتبة (ListingCard، FilterChips، Section، ObjectRow…) | صحيح | لم يتغير |
 | market.css | ‏`.mds-supplier-header { width: 100% }` | ميتة | حُذفت (أصلاً 100%)؛ ‏ActionBar caption (بند 265/8) وTile action-text (بند 265/9)؛ ‏`.sim-actions-row > .mds-button:only-child { flex: 1 }` تركيب صف الشاشة — يبقى |
@@ -76,13 +76,13 @@
 |---|---|---|
 | ‏`StartCard` | الشاشة ترسمه بيدها ← استُعمل | J05 الآن StartCard (كان 0 استعمال في المحاكي والمختبر بلا رسوم)؛ عيّنات المختبر الآن برسومها واختيار متعدد ومعطّل ونص طويل |
 | ‏`SearchFilters` (FilterBar/FilterGroup/FilterRow) | مستعمل | ‏MarketNextSection (ورقة «كل الفلاتر») وdelivery/parts — لا يستورد باسم SearchFilters (صدّر الأسماء الثلاثة) |
-| ‏`ListingStatusBadge` | مستعمل داخل شاشة خارج قائمة الأول | SupplierListings يستعمل StatusBadge + أيقونات الحالة (‏LISTING_STATUS_META) لا ListingStatusBadge؛ الشاشة (الجرد السابق) رسمته؛ **لم يُنقل** لأن الأيقونات/الألوان المقاسة تختلف — مرشح توحيد لاحق |
+| ‏`ListingStatusBadge` | له بديل في الشاشة | صفوف «إعلاناتي» (SupplierListings) ترسم الشارة بـStatusBadge + أيقونات ‏LISTING_STATUS_META (نموذج S-01: السبب سطر الصف)؛ ListingStatusBadge (caption تحت الشارة) لا يطابق شكل الصف؛ المختبر يعرضه. لا حذف |
 | ‏`PermissionNotice` | له بديل | InlineBanner (‏locked/offline) + LockedDetails في السوق؛ لا موضع لها في شاشات الأول؛ المختبر يعرضها (App.tsx) |
 | ‏`GoogleSignInSlot` | مستعمل | GuestShell وGuestDelivery (وضع sm) |
 | ‏`LockedDetails` | له بديل | ورقة «سجّل دخولك» (MarketSheets ‏market-login) تحل محله في المحاكاة؛ المكوّن في المختبر |
 | ‏`RatingStars`/`PriceTierBuilder` | مستعملة | PriceTierBuilder في المحرر؛ RatingStars لعرض التقييم لا موضع له في شاشات الأول |
-| ‏`ListingStatusBadge` في map.ts | — | مذكور في map.ts (أدوات) لا في شاشة |
 | ‏`PriceTierTable` | مستعمل | kit وMarketSheets وReviewerSheets |
+| ‏`ListingStatusBadge` في map.ts | — | مذكور في map.ts (أدوات) لا في شاشة |
 | ‏`SupplierHeader` | مستعمل | ListingDetailScreen القديم (kit يرسم صف المورّد بيده — مرشح 6) |
 | ‏`ContactBar` | مستعمل | kit (الفرع الحي) + 10 شاشات أخرى |
 
