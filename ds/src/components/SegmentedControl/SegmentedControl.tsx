@@ -30,6 +30,7 @@ export function SegmentedControl({
   value,
   onChange,
   disabled = false,
+  equal = false,
   label,
   className,
   id,
@@ -52,7 +53,7 @@ export function SegmentedControl({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-segmented', className].filter(Boolean).join(' ')}
+      className={['mds-segmented', equal ? 'mds-segmented--equal' : '', className].filter(Boolean).join(' ')}
       role="group"
       aria-label={label}
       data-ds-check="segmented-control"

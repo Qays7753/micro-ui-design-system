@@ -11,13 +11,15 @@
  * to come, quieter). The words never number themselves — the circle
  * is the number, so a screen reader hears «الخطوة 2: …».
  */
-import type { HTMLAttributes, Ref } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 /** One step's state through the journey (§11.1 «بحالات»). */
 export type StepListStepState = 'done' | 'now' | 'next';
 export interface StepListStep {
     /** The step's words from the app («افتح متصفحك واكتب micro.iq»). */
     label: string;
     line?: string;
+    /** MICRO-R8: ما يُفعل في هذه الخطوة (زر أو حقل). يظهر تحتها وهي `now` فقط. */
+    content?: ReactNode;
     /** `done` | `now` | `next` — defaults to `next`. */
     state?: StepListStepState;
 }
@@ -27,6 +29,8 @@ export interface StepListProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
     /** The list's name for screen readers («خطوات إنشاء الحساب»). */
     label: string;
     marks?: boolean;
+    /** MICRO-R8: خطوات تُعمل في مكانها: المكتملة ✓ خضراء، والحالية رقم ممتلئ ومعها فعلها، والقادمة رقم بإطار. */
+    tasks?: boolean;
     /** React 19 ref-as-prop on the root element. */
     ref?: Ref<HTMLOListElement>;
 }

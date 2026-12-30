@@ -27,6 +27,8 @@ export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
      *  TODAY's name). The default stays the last item (a closed series'
      *  own latest). */
     latest?: number;
+    /** MICRO-R8: أعلى عمود في السؤال «أحسن شهر». لونه brand-anchor. */
+    best?: number;
     /** Hidden amounts: the written values and the touch badge hide; the
      *  bars stay (§8.0 المخفية). */
     hidden?: boolean;

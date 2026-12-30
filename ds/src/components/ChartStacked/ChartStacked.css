@@ -36,6 +36,7 @@
 /* The legend: a row per part — the 12 swatch (r-2xs) in its color, the
    name, the value + percent at the end. */
 .mds-chart-stacked-legend {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
@@ -76,6 +77,12 @@
      reading). The whole value+percent rides one no-break line; the
      row's grid column (auto) keeps sizing it as one unit. */
   white-space: nowrap;
+}
+
+/* MICRO-R8: على خط 200% ينزل المبلغ تحت الاسم، ولا يركب عليه. */
+@container (inline-size < 18rem) {
+  .mds-chart-stacked-row { grid-template-columns: auto minmax(0, 1fr); }
+  .mds-chart-stacked-value { grid-column: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

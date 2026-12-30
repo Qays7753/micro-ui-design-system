@@ -86,3 +86,42 @@
   font-variant-numeric: tabular-nums;
   direction: ltr;
 }
+
+/* MICRO-R8: أربع ساعات في السطر، واثنتان على خط كبير. اللوح كله يظهر بلا تحريك على هاتف عادي. */
+.mds-time-quick {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+.mds-time-quick .mds-time-slot { margin-block-start: 0; }
+.mds-time-quick .mds-time-slot-title { margin-block-end: 0; }
+
+.mds-time-quick .mds-time-slot-grid {
+  grid-template-columns: repeat(auto-fill, minmax(3.875rem, 1fr));
+  row-gap: 0;
+}
+
+/* MICRO-R8: «وقت آخر». حقل الهاتف شفاف فوق الكلمة، فاللمس نفسه يفتح ساعة الهاتف. */
+.mds-time-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-4);
+}
+
+.mds-time-other-open { position: relative; }
+
+.mds-time-other-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  opacity: 0;
+}
+
+.mds-time-other-open:focus-within {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+  border-radius: var(--mds-radius-sm);
+}

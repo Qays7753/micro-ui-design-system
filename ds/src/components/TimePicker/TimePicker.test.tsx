@@ -137,3 +137,23 @@ describe('TimePicker (BATCH2-SPECS §1.9 + ADDENDUM §2.4)', () => {
     expect(formatTimeValue(975).text).toBe('4:15 م');
   });
 });
+
+describe('TimePicker quick (MICRO-R8)', () => {
+  it('ضغطة واحدة تختار الساعة وتغلق اللوح', () => {
+    const onChange = vi.fn();
+    render(<TimePicker quick label="وقت التسليم" onChange={onChange} />);
+    fireEvent.click(screen.getByRole('button', { name: 'أضف وقتاً' }));
+    fireEvent.click(screen.getByRole('radio', { name: '9:00 صباحاً' }));
+    expect(onChange).toHaveBeenCalledWith(540);
+    expect(screen.queryByRole('radio')).toBeNull();
+  });
+  it('«وقت آخر»: لا يُعتمد قبل الضغط على زر الوقت', () => {
+    const onChange = vi.fn();
+    render(<TimePicker quick label="وقت التسليم" onChange={onChange} />);
+    fireEvent.click(screen.getByRole('button', { name: 'أضف وقتاً' }));
+    fireEvent.change(screen.getByLabelText('وقت آخر', { selector: 'input' }), { target: { value: '09:15' } });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /9:15/ }));
+    expect(onChange).toHaveBeenCalledWith(555);
+  });
+});

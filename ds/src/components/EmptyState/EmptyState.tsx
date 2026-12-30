@@ -17,6 +17,8 @@ import './EmptyState.css';
 export function EmptyState({
   label,
   icon,
+  heading,
+  art,
   trailing,
   className,
   id,
@@ -29,11 +31,13 @@ export function EmptyState({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-empty-state', className].filter(Boolean).join(' ')}
+      className={['mds-empty-state', art ? 'mds-empty-state--art' : '', className].filter(Boolean).join(' ')}
       data-ds-check="empty-state"
       {...rest}
     >
-      {icon ? (
+      {art ? <div className="mds-empty-state-art">{art}</div> : null}
+      {heading ? <h2 className="mds-empty-state-heading mds-type-title-card">{heading}</h2> : null}
+      {icon && !art ? (
         <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true" data-ds-check="empty-mark">
           {icon}
         </span>

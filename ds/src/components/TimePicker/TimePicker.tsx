@@ -24,11 +24,12 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { ClockIcon } from '../../icons';
-import { ClearIcon } from '../../icons';
+import { ClearIcon, PlusIcon } from '../../icons';
 import { formatTimeValue } from '../../lib/format-time';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { ActionBar } from '../ActionBar/index';
+import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
 import { SegmentedControl } from '../SegmentedControl/index';
 import { Sheet } from '../Sheet/index';
@@ -46,6 +47,7 @@ export function TimePicker({
   max,
   onChange,
   disabled = false,
+  quick = false,
   state = 'idle',
   className,
   id,
@@ -65,6 +67,43 @@ export function TimePicker({
   ]
     .filter(Boolean)
     .join(' ');
+
+  if (quick) {
+    return (
+      <span ref={ref} id={id} style={style} className={classes} data-ds-check="time-picker" {...rest}>
+        <span className="mds-add-line-row">
+          <button
+            type="button"
+            className={['mds-add-line', formatted ? 'mds-add-line--set' : ''].filter(Boolean).join(' ')}
+            disabled={disabled}
+            aria-label={formatted ? t('timePicker.srName', { label, time: formatted.spoken }) : undefined}
+            onClick={() => setOpen(true)}
+          >
+            {formatted ? <ClockIcon size={20} /> : <PlusIcon size={20} />}
+            <span>{formatted ? IsolatedText({ text: formatted.text }) : t('timePicker.add')}</span>
+          </button>
+          {formatted ? (
+            <IconButton label={t('sr.clear')} disabled={disabled} onPress={() => onChange?.(undefined)}>
+              <ClearIcon size={20} />
+            </IconButton>
+          ) : null}
+        </span>
+        {open ? (
+          <QuickSheet
+            label={label}
+            value={value}
+            min={min}
+            max={max}
+            onApply={(next) => {
+              onChange?.(next);
+              setOpen(false);
+            }}
+            onDismiss={() => setOpen(false)}
+          />
+        ) : null}
+      </span>
+    );
+  }
 
   return (
     <span ref={ref} id={id} style={style} className={classes} data-ds-check="time-picker" {...rest}>
@@ -157,6 +196,79 @@ function FieldButton({
         </IconButton>
       ) : null}
     </span>
+  );
+}
+
+/** MICRO-R8: ساعات العمل كاملة. الضغط على ساعة يختارها ويغلق اللوح.
+ *  «وقت آخر» يفتح ساعة الهاتف نفسه، ثم يظهر زر واحد بالوقت المختار:
+ *  ساعة iPhone ترسل كل حركة، فلا نغلق قبل أن يقول المستخدم. */
+function QuickSheet({
+  label,
+  value,
+  min = 8 * 60,
+  max = 21 * 60,
+  onApply,
+  onDismiss,
+}: {
+  label: string;
+  value: number | undefined;
+  min: number | undefined;
+  max: number | undefined;
+  onApply: (value: number) => void;
+  onDismiss: () => void;
+}) {
+  const [other, setOther] = useState<number | undefined>(value !== undefined && value % 60 !== 0 ? value : undefined);
+  const hours = Array.from({ length: 24 }, (_, h) => h * 60).filter((m) => m >= min && m <= max);
+  const groups = [
+    { title: t('timePicker.morning'), items: hours.filter((m) => m < 720) },
+    { title: t('timePicker.noon'), items: hours.filter((m) => m >= 720 && m < 1080) },
+    { title: t('timePicker.evening'), items: hours.filter((m) => m >= 1080) },
+  ].filter((g) => g.items.length);
+  const chosen = other !== undefined ? formatTimeValue(other) : undefined;
+  return (
+    <Sheet variant="choice" label={label} onDismiss={onDismiss}>
+      <div className="mds-time-quick">
+      {groups.map((g) => (
+        <SlotGrid
+          key={g.title}
+          title={g.title}
+          options={g.items.map((m) => ({
+            value: String(m),
+            label: `${Math.floor(m / 60) % 12 === 0 ? 12 : Math.floor(m / 60) % 12}:00`,
+            spoken: formatTimeValue(m).spoken,
+            disabled: false,
+          }))}
+          selected={value === undefined ? undefined : String(value)}
+          onChange={(v) => onApply(Number(v))}
+        />
+      ))}
+      </div>
+      <div className="mds-time-other">
+        <label className="mds-add-line mds-time-other-open">
+          <ClockIcon size={20} />
+          <span>{t('timePicker.other')}</span>
+          <input
+            type="time"
+            className="mds-time-other-input"
+            aria-label={t('timePicker.other')}
+            onClick={(e) => {
+              try {
+                e.currentTarget.showPicker();
+              } catch {
+                /* الهاتف يفتح ساعته بنفسه عند اللمس. */
+              }
+            }}
+            onChange={(e) => {
+              const [h, m] = e.target.value.split(':').map(Number);
+              setOther(h === undefined || m === undefined || Number.isNaN(h) ? undefined : h * 60 + m);
+            }}
+          />
+        </label>
+        {chosen && other !== undefined ? (
+          <Button onPress={() => onApply(other)}>{IsolatedText({ text: t('timePicker.use', { time: chosen.text }) })}</Button>
+        ) : null}
+      </div>
+    </Sheet>
   );
 }
 
@@ -280,7 +392,7 @@ function SlotGrid({
   onChange,
 }: {
   title: string;
-  options: ReadonlyArray<{ value: string; label: string; disabled: boolean }>;
+  options: ReadonlyArray<{ value: string; label: string; spoken?: string; disabled: boolean }>;
   selected: string | undefined;
   onChange: (value: string) => void;
 }) {
@@ -306,7 +418,7 @@ function SlotChip({
   selected,
   onChange,
 }: {
-  option: { value: string; label: string; disabled: boolean };
+  option: { value: string; label: string; spoken?: string; disabled: boolean };
   selected: boolean;
   onChange: (value: string) => void;
 }) {
@@ -326,7 +438,7 @@ function SlotChip({
       role="radio"
       className={classes}
       aria-checked={selected}
-      aria-label={option.label}
+      aria-label={option.spoken ?? option.label}
       disabled={option.disabled}
       data-ds-exempt={option.disabled ? undefined : ''}
       {...pressProps}

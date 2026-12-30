@@ -18,7 +18,7 @@
  */
 import { useId } from 'react';
 import { t } from '../../i18n/ar';
-import { AskSymbolIcon } from '../../icons';
+import { AskSymbolIcon, AdviceIcon } from '../../icons';
 import { AskThinking } from '../AskThinking/index';
 import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
@@ -32,6 +32,8 @@ export function AskAnswer({
   onSuggestion,
   actions,
   mark,
+  detail,
+  variant = 'data',
   working = false,
   onRetry,
   className,
@@ -46,7 +48,7 @@ export function AskAnswer({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-ask-answer', mark ? 'mds-ask-answer--mark' : '', className]
+      className={['mds-ask-answer', mark ? 'mds-ask-answer--mark' : '', variant === 'advice' ? 'mds-ask-answer--advice' : '', className]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="ask-answer"
@@ -58,6 +60,12 @@ export function AskAnswer({
         <AskThinking />
       ) : (
         <>
+          {variant === 'advice' ? (
+            <span className="mds-ask-answer-kind mds-type-label-strong">
+              <AdviceIcon size={20} />
+              {t('ask.advice')}
+            </span>
+          ) : (
           <span className="mds-ask-answer-first">
             {/* MICRO-R6 §4: the app's mark REPLACES the built-in symbol —
              * the MicroLogo carries the think/answer/wait/saved motions
@@ -68,9 +76,14 @@ export function AskAnswer({
               </span>
             )}
           </span>
+          )}
           <span id={liveId} className="mds-ask-answer-body">
             {children}
           </span>
+          {variant === 'advice' ? (
+            <span className="mds-ask-answer-source mds-type-caption">{t('ask.adviceSource')}</span>
+          ) : null}
+          {detail && state !== 'loading' ? <div className="mds-ask-answer-detail">{detail}</div> : null}
           {state === 'error' ? (
             <span className="mds-error-row">
               <span className="mds-ask-answer-error-text mds-type-caption">{t('ask.incomplete')}</span>

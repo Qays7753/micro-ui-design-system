@@ -14,6 +14,8 @@ export interface TimePickerProps {
     label: string;
     /** The chosen time, minutes since midnight; undefined = empty (§1.9-4). */
     value?: number;
+    /** MICRO-R8: للوقت الاختياري. سطر «أضف وقتاً» بدل الحقل، ولوح بساعات كاملة: ضغطة تختار وتغلق. `min` و`max` يحددان الساعات (الافتراضي 8 ص إلى 9 م). */
+    quick?: boolean;
     /** The minute step (م-خ1) — 15 per the addendum; the minute chips ride
      * it (00/15/30/45 at 15). */
     step?: number;

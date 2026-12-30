@@ -89,6 +89,19 @@ const TWO_WEEKS = [
   { label: 'سبت', value: 240, previous: 210 },
 ];
 
+/* MICRO-R8 (الدفعة 1): ربح الشهور حتى آب — العمود الذي يجيب سؤال
+   «أحسن شهر» يأخذ `best`. */
+const MONTHS_PROFIT = [
+  { label: 'كانون الثاني', value: 210 },
+  { label: 'شباط', value: 320 },
+  { label: 'آذار', value: 280 },
+  { label: 'نيسان', value: 450 },
+  { label: 'أيار', value: 390 },
+  { label: 'حزيران', value: 520 },
+  { label: 'تموز', value: 480 },
+  { label: 'آب', value: 615 },
+];
+
 function ChartCardGarden() {
   return (
     <div>
@@ -137,6 +150,13 @@ function ChartBarsGarden() {
             }))}
             latest={11}
           />
+        </ChartCard>
+      </div>
+      {/* MICRO-R8 (الدفعة 1): العمود الذي يجيب السؤال («أحسن شهر») بلون
+          brand-anchor — والباقي بلون السلسلة. */}
+      <div className="lab-row lab-row--full" data-ds-check="chart-bars-best"><span className="lab-label">MICRO-R8: العمود الذي يجيب السؤال (أحسن شهر)</span>
+        <ChartCard label={<>أحسن شهر ربحاً: آب <Money value="615" /></>} caption="ربح شهراً بشهر" onPress={() => {}}>
+          <ChartBars items={MONTHS_PROFIT} best={7} />
         </ChartCard>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.h.chartNegative'].text}</span>
