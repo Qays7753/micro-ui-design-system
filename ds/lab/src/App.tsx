@@ -744,6 +744,9 @@ const NOTIF_DEMO_IDS = {
   // («ارجع لليوم» + --away)، والأسبوع المطوي على البطاقة نفسها. التقويم
   // المثبت 27/11/2026 كما بقية حدائق المختبر.
   const [barMonth, setBarMonth] = useState<PeriodValue>({ size: 'month', start: '01/11/2026' });
+  // البند 256: زر الوسط في الشهر الحالي يرجع إلى الشهر نفسه فلا يتغير شيء —
+  // ضغطته تُعدّ في سطر تحت العيّنة.
+  const [barTodayPresses, setBarTodayPresses] = useState(0);
   const [barAwayMonth, setBarAwayMonth] = useState<PeriodValue>({ size: 'month', start: '01/12/2026' });
   const [barFoldFrom, setBarFoldFrom] = useState('2026-11-22');
   const stepIsoWeek = (iso: string, delta: 1 | -1): string => {
@@ -4645,9 +4648,10 @@ const NOTIF_DEMO_IDS = {
               items={['month']}
               today="2026-11-27"
               max="31/12/2027"
-              onToday={() => setBarMonth({ size: 'month', start: '01/11/2026' })}
+              onToday={() => { setBarMonth({ size: 'month', start: '01/11/2026' }); setBarTodayPresses((n) => n + 1); }}
             />
           </div>
+          {barTodayPresses ? <div className="lab-row lab-row--full"><span className="lab-label">زر «اليوم» في الشهر الحالي — نُقر {barTodayPresses}</span></div> : null}
           <div className="lab-row lab-row--full" data-ds-check="period-bar-away">
             <span className="lab-label">الشريط: شهر بعيد — الوسط يرجعك (M02)</span>
             <PeriodSwitcher

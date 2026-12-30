@@ -17,6 +17,7 @@ import {
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
+import { usePressLog, PressLog } from '../press-log';
 import type { ChartQuadCenter, ChartQuadItem, ChartRingCenter, ChartRingItem, ChartTanksItem } from '@micro/ds';
 
 const DAYS = [
@@ -130,10 +131,12 @@ function ChartCardGarden() {
 }
 
 function ChartBarsGarden() {
+  // البند 256: أزرار «اسأل عن هذا» على البطاقات كانت بلا فعل — الضغطة تُكتب في سطر النتيجة.
+  const [log, press] = usePressLog();
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <ChartCard label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} caption="مبيعات الأسبوع" onPress={() => {}}>
+        <ChartCard label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} caption="مبيعات الأسبوع" onPress={() => press('اسأل عن هذا')}>
           <ChartBars items={DAYS} />
         </ChartCard>
       </div>
@@ -141,7 +144,7 @@ function ChartBarsGarden() {
           يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
           لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
       <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (أرقام مشروعك)</span>
-        <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => {}}>
+        <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => press('اسأل عن هذا')}>
           <ChartBars
             items={Array.from({ length: 12 }, (_, i) => ({
               label: `${i + 1}/2026`,
@@ -155,63 +158,73 @@ function ChartBarsGarden() {
       {/* MICRO-R8 (الدفعة 1): العمود الذي يجيب السؤال («أحسن شهر») بلون
           brand-anchor — والباقي بلون السلسلة. */}
       <div className="lab-row lab-row--full" data-ds-check="chart-bars-best"><span className="lab-label">MICRO-R8: العمود الذي يجيب السؤال (أحسن شهر)</span>
-        <ChartCard label={<>أحسن شهر ربحاً: آب <Money value="615" /></>} caption="ربح شهراً بشهر" onPress={() => {}}>
+        <ChartCard label={<>أحسن شهر ربحاً: آب <Money value="615" /></>} caption="ربح شهراً بشهر" onPress={() => press('اسأل عن هذا')}>
           <ChartBars items={MONTHS_PROFIT} best={7} />
         </ChartCard>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.h.chartNegative'].text}</span>
-        <ChartCard label="صافي 6 أسابيع: أسبوع خاسر واحد" caption="صافي الأسابيع" onPress={() => {}}>
+        <ChartCard label="صافي 6 أسابيع: أسبوع خاسر واحد" caption="صافي الأسابيع" onPress={() => press('اسأل عن هذا')}>
           <ChartBars items={NET_WEEKS} />
         </ChartCard>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['chart.incomplete'].text}</span>
-        <ChartCard label="مبيعات الأسبوع (بيانات 25/11 غير مكتملة)" caption="مبيعات الأسبوع" onPress={() => {}}>
+        <ChartCard label="مبيعات الأسبوع (بيانات 25/11 غير مكتملة)" caption="مبيعات الأسبوع" onPress={() => press('اسأل عن هذا')}>
           <ChartBars items={INCOMPLETE_DAYS} />
         </ChartCard>
       </div>
+      <PressLog text={log} />
     </div>
   );
 }
 
 function ChartRankedGarden() {
+  // البند 256: «اسأل عن هذا» و«الكل» في الرسوم المرتبة كانت بلا فعل.
+  const [log, press] = usePressLog();
   return (
     <div className="lab-row lab-row--full" data-ds-check="chart-ranked-all"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="أعلى 5 زبائن بالقيمة هذا الشهر" caption="أعلى الزبائن" onPress={() => {}}>
-        <ChartRanked items={TOP5} onPress={() => {}} />
+      <ChartCard label="أعلى 5 زبائن بالقيمة هذا الشهر" caption="أعلى الزبائن" onPress={() => press('اسأل عن هذا')}>
+        <ChartRanked items={TOP5} onPress={() => press('الكل')} />
       </ChartCard>
-      <ChartCard label="أعلى الزبائن هذا الشهر" caption="أعلى الزبائن" onPress={() => {}}>
-        <ChartRanked items={TOP7} onPress={() => {}} />
+      <ChartCard label="أعلى الزبائن هذا الشهر" caption="أعلى الزبائن" onPress={() => press('اسأل عن هذا')}>
+        <ChartRanked items={TOP7} onPress={() => press('الكل')} />
       </ChartCard>
+      <PressLog text={log} />
     </div>
   );
 }
 
 function ChartLineGarden() {
+  const [log, press] = usePressLog();
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => {}}>
+      <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => press('اسأل عن هذا')}>
         <ChartLine items={YEAR} />
       </ChartCard>
+      <PressLog text={log} />
     </div>
   );
 }
 
 function ChartStackedGarden() {
+  const [log, press] = usePressLog();
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="خارج الشهر: المواد 60% والتوصيل 25%" caption="توزيع الخارج" onPress={() => {}}>
+      <ChartCard label="خارج الشهر: المواد 60% والتوصيل 25%" caption="توزيع الخارج" onPress={() => press('اسأل عن هذا')}>
         <ChartStacked items={MONTH_OUT} />
       </ChartCard>
+      <PressLog text={log} />
     </div>
   );
 }
 
 function ChartCompareGarden() {
+  const [log, press] = usePressLog();
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="هذا الأسبوع أعلى من الماضي في 6 من 7 أيام" caption="مقارنة الأسبوعين" onPress={() => {}}>
+      <ChartCard label="هذا الأسبوع أعلى من الماضي في 6 من 7 أيام" caption="مقارنة الأسبوعين" onPress={() => press('اسأل عن هذا')}>
         <ChartCompare items={TWO_WEEKS} />
       </ChartCard>
+      <PressLog text={log} />
     </div>
   );
 }
@@ -530,6 +543,8 @@ function ChartBalanceGarden() {
 }
 
 function ChartsCompose() {
+  // البند 256: أزرار الشريط كانت بلا فعل — كل ضغطة تُكتب في سطر النتيجة تحت الشريط.
+  const [barLog, barPress] = usePressLog('الشريط');
   // 8.8: finance (bars under HeroSurface, the stacked in a Surface —
   // Disclosure «يُكمَّل بعد الدمج»), the Tile's own sparkline, and the
   // Ask answer hosting a chart. The hero's embedded visibility toggle is
@@ -543,9 +558,10 @@ function ChartsCompose() {
     <div className="lab-compose-screen" data-ds-check="charts-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
-        trailing={<NotificationsButton value={3} onPress={() => {}} />}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => barPress('تغيير المشروع')} />}
+        trailing={<NotificationsButton value={3} onPress={() => barPress('الإشعارات')} />}
       />
+        <PressLog text={barLog} />
       <HeroSurface
         label="الإجمالي"
         value="1,280"

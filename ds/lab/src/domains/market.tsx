@@ -17,6 +17,7 @@ import {
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
+import { usePressLog, PressLog } from '../press-log';
 
 const FLOUR = 'https://picsum.photos/seed/flour/288/216';
 const SATIN = 'https://picsum.photos/seed/satin/288/216';
@@ -403,6 +404,8 @@ function MarketSearch() {
 }
 
 function MarketCompose() {
+  // البند 256: أزرار الشريط كانت بلا فعل — كل ضغطة تُكتب في سطر النتيجة تحت الشريط.
+  const [barLog, barPress] = usePressLog('الشريط');
   // Frozen like every compose page: both wings stacked, no view swaps.
   // #107 (P4.1 جدول 1ب): the sheet-path cell — multi-select areas, no
   // `menu`† — fires onCellOpen and the host opens its M-05 sheet; the
@@ -413,9 +416,10 @@ function MarketCompose() {
     <div className="lab-compose-screen" data-ds-check="market-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
-        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => barPress('تغيير المشروع')} />}
+        trailing={<><NotificationsButton value={3} onPress={() => barPress('الإشعارات')} /><AskButton onPress={() => barPress('اسأل')} /></>}
       />
+        <PressLog text={barLog} />
       <h2 className="mds-type-title-section" style={{ margin: 0 }}>{t('nav.market')}</h2>
       <MarketSearch />
       {areaSheetOpen ? (
