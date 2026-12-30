@@ -1222,6 +1222,8 @@ export const arBase = {
   'variant.secondary': { kind: 'badge', text: 'ثانوي' },
   'variant.text': { kind: 'badge', text: 'نصي' },
   'variant.danger': { kind: 'badge', text: 'خطر' },
+  'variant.dangerFilled': { kind: 'badge', text: 'خطر ممتلئ' },
+  'variant.onDark': { kind: 'badge', text: 'فوق داكن' },
   'state.withIcon': { kind: 'badge', text: 'بأيقونة' },
   'title.segmentedControl': { kind: 'title', text: 'المبدّل المقسّم' },
   'state.twoSegments': { kind: 'badge', text: 'جزآن' },

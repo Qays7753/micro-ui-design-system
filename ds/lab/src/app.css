@@ -2089,3 +2089,12 @@ button.lab-pending:disabled {
   margin-block-end: var(--mds-space-8);
   color: var(--mds-color-text-primary);
 }
+
+/* DIAGNOSIS 269: a dark swatch for the «on dark» text-button sample (the
+   hero's own anchor colour as the dark surface). */
+.lab-on-dark {
+  display: inline-flex;
+  padding-inline: var(--mds-space-4);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-brand-anchor);
+}

@@ -74,3 +74,20 @@
     animation: none;
   }
 }
+
+/* DIAGNOSIS 269: tone="on-anchor" — riding a dark (anchor) card the eye
+   takes the card's own secondary ink (on-anchor-secondary, 6.35:1) instead
+   of text-secondary (1.98:1 there — «غير مقروء»). HeroSurface's dark card
+   passes the tone; a host's dark hero passes it too. This rule has the same
+   specificity as the component's own `:disabled` above and comes later, so
+   the disabled colour is restated under the tone (DIAGNOSIS 204): disabled
+   stays the ONE disabled colour of the system — the dark card changes the
+   resting ink only, never the disabled one. */
+.mds-amount-visibility-toggle--on-anchor {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-amount-visibility-toggle--on-anchor:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+}

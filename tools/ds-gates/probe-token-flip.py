@@ -11,7 +11,7 @@
 الاستعمال (من جذر المستودع، بعد البناء بالقيم المقلوبة):
   uv run python tools/ds-gates/probe-token-flip.py --mode sim --engine chromium \
       --old '#0E3E46,#0A2F35,#0B6A75,#D97757' --radius 16px,20px,24px,28px \
-      --font 'IBM Plex Sans Arabic' --size 16px --out /tmp/flip-sim.json
+      --font 'IBM Plex Sans Arabic' --size 16px --out reports/flip-sim.json
   uv run python tools/ds-gates/probe-token-flip.py --mode lab ...
 
 لا يعدّل المسبار شيئاً: قراءة من بناء قائم، وتقرير إلى مسار --out.
