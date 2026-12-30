@@ -87,7 +87,7 @@ PASS/FAIL لكل فحص، ومحركان Chromium وWebKit، و`--target`، و`-
   39 كل EmptyState له علامة K6: أيقونة 24 بلون brand-signal-text داخل
      دائرة size.empty-mark بلون brand-signal-tint، أول عنصر، محاذاة
      البداية — إلا خيار art المعتمد (MICRO-R8 §4، 30/12/2026): الرسم مكانه
-     وأوله، والجملة على بدايته (البند 259)
+     وأوله، والجملة على بدايته (البند 260)
   40 لا TabBar في شاشة فرعية، في أي دور (قرار 30)
 """
 import argparse
@@ -1224,7 +1224,7 @@ PROBE_JS = r"""
     if (!vis(es)) continue;
     const mark = es.querySelector(':scope > .mds-empty-state-mark');
     const problems = [];
-    // البند 259 (MICRO-R8 — micro-r8/1/4-new-project، القرار المعتمد
+    // البند 260 (MICRO-R8 — micro-r8/1/4-new-project، القرار المعتمد
     // 30/12/2026): خيار `art` المعتمد يضع الرسم (جزء من لوحة StartArt)
     // مكان علامة K6 في شاشة المشروع الجديد الفارغة («بلا الخيارين يبقى
     // كما هو») — فالحالة ذات art تُفحص على عقد الرسم: أول عنصر ظاهر هو
