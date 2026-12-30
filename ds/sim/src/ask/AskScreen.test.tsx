@@ -148,7 +148,7 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     renderAskScreen('owner');
     typeAndSend('كيف الطقس اليوم؟');
     await settle();
-    expect(screen.getByText('لا أعرف جواب هذا السؤال في هذه النسخة.')).toBeTruthy();
+    expect(screen.getByText('لم أفهم سؤالك.')).toBeTruthy();
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(3);
   });
 
@@ -466,5 +466,42 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
     } finally {
       window.matchMedia = real;
     }
+  });
+});
+
+describe('بند 4 — لا يجيب سؤال غير سؤاله (أمر المالك 30/12/2026)', () => {
+  test('محتمل: «مبيعات الشهر الماضي؟» → «هل تقصد:» بأزرار والضغط يرسل السؤال المقصود', async () => {
+    renderAskScreen('owner');
+    typeAndSend('مبيعات الشهر الماضي؟');
+    await settle();
+    // لا جواب مباشراً لسؤال غير سؤاله — أزرار هل تقصد تحت الجملة
+    expect(screen.getByText('هل تقصد:')).toBeTruthy();
+    const btn = screen.getByRole('button', { name: 'كم مبيعات اليوم؟' });
+    fireEvent.pointerDown(btn, { pointerId: 1 });
+    fireEvent.pointerUp(btn, { pointerId: 1 });
+    await settle();
+    // الضغط أرسل السؤال المقصود فأجاب جوابه (س12 يذكر فترته) —
+    // وجملة «هل تقصد:» تبقى نصاً في دورتها (تاريخ المحادثة)
+    expect(screen.getAllByText(/مبيعات اليوم/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  test('أثناء الكتابة: أقرب ثلاثة أسئلة تظهر (دين → أسئلة الديون)', async () => {
+    renderAskScreen('owner');
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: 'دين' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    const chips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+    // أقرب الأسئلة (حتى ثلاثة — بكلمة الموضوع المشتركة)
+    expect(chips.length).toBeGreaterThanOrEqual(1);
+    expect(chips.length).toBeLessThanOrEqual(3);
+    expect(chips.some((c) => c.includes('مين عليه دين لي؟'))).toBe(true);
+    // كلمة صلة وحدها (اليوم) لا تظهر أقرباً
+    fireEvent.change(field, { target: { value: 'اليوم' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
 });

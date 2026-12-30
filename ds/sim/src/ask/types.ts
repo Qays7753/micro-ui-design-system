@@ -87,6 +87,9 @@ export interface SimStateLike {
 export type AskResult =
   | { status: 'answer'; parts: AskPart[] }
   | { status: 'limit'; text: string }
+  /** بند 4 (أمر المالك 30/12/2026): محتمل — «هل تقصد:» بأزرار
+   *  أقرب الأسئلة (2-3). */
+  | { status: 'plausible'; text: string; options: readonly string[] }
   | { status: 'unknown'; text: string; available: readonly { question: string }[] };
 
 /** AskThinking's delay — sim.ask-delay (addendum م-ر20), simulation only. */

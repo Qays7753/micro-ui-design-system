@@ -19,7 +19,7 @@ import {
   incomeBetween,
   orderStatusOf,
 } from '../data';
-import { answerQuestion, askRoleOf, availableQuestions } from './ask';
+import { answerQuestion, askRoleOf, availableQuestions, nearestQuestions } from './ask';
 import type { AskInlinePart, AskPart, AskResult } from './types';
 
 const S = () => initialState();
@@ -328,7 +328,7 @@ describe('SA4 · سؤال غير موجود', () => {
     const r = askOwner(S(), 'شو أكلت على الغدا؟');
     expect(r.status).toBe('unknown');
     if (r.status !== 'unknown') return;
-    expect(r.text).toBe('لا أعرف جواب هذا السؤال في هذه النسخة.');
+    expect(r.text).toBe('لم أفهم سؤالك.');
     // الأسئلة العشرة + الخمسة الجديدة (رصيد/مبيعات/خرج/ديوني/متأخر)
     expect(r.available).toHaveLength(14);
     expect(r.available[0]).toEqual({ question: 'كم دخل هذا الأسبوع؟' });
@@ -412,5 +412,52 @@ describe('SA4 · the served role', () => {
     expect(askRoleOf(S())).toBe('guest');
     expect(askRoleOf({ ...S(), role: 'guest', buyer: true } as SimState)).toBe('guest');
     expect(askRoleOf({ ...S(), role: 'owner' } as SimState)).toBe('owner');
+  });
+});
+
+describe('بند 4 · لا يجيب سؤال غير سؤاله — واضح ومحتمل وغير مفهوم (أمر المالك 30/12/2026)', () => {
+  it('اليوم مع «مبيعات» يكفي لجواب اليوم (لا يسأل)', () => {
+    const r = askOwner(S(), 'شو مبيعات اليوم؟');
+    expect(r.status).toBe('answer');
+    if (r.status === 'answer') {
+      // الجواب يذكر فترته (س12 — مبيعات اليوم نفسها)
+      expect(JSON.stringify(r.parts)).toContain('مبيعات اليوم');
+    }
+  });
+
+  it('فترة مجهولة (مبيعات الشهر الماضي؟) → محتمل: «هل تقصد:» بأزرار فيها مبيعات اليوم', () => {
+    const r = askOwner(S(), 'مبيعات الشهر الماضي؟');
+    expect(r.status).toBe('plausible');
+    if (r.status !== 'plausible') return;
+    expect(r.text).toBe('هل تقصد:');
+    // الأزرار 2-3 (المكتبة لا ترسم أقل من زرين): الأقرب أولاً ثم
+    // تكملة من أسئلة الدور إن انفرد الأقرب
+    expect(r.options.length).toBeGreaterThanOrEqual(2);
+    expect(r.options.length).toBeLessThanOrEqual(3);
+    expect(r.options).toContain('كم مبيعات اليوم؟');
+    // أزرار المحتمل لا تجيب وحدها — الضغط يرسلها (K2.4 في اللوحة)
+  });
+
+  it('اسم معلوم بكلمة موضوع واحدة → محتمل يقترح سؤاله (شو عندي بكرة؟ → شو عندي اليوم؟)', () => {
+    const r = askOwner(S(), 'شو عندي بكرة؟');
+    expect(r.status).toBe('plausible');
+    if (r.status !== 'plausible') return;
+    expect(r.options).toContain('شو عندي اليوم؟');
+  });
+
+  it('غير مفهوم (كيف الطقس اليوم؟) → «لم أفهم سؤالك.» مع أقرب أسئلة الدور', () => {
+    const r = askOwner(S(), 'كيف الطقس اليوم؟');
+    expect(r.status).toBe('unknown');
+    if (r.status !== 'unknown') return;
+    expect(r.text).toBe('لم أفهم سؤالك.');
+    expect(r.available.length).toBeGreaterThan(0);
+  });
+
+  it('nearestQuestions: كلمة الموضوع ترتب أقربها أولاً وكلمات الصلة وحدها لا ترتب شيئاً', () => {
+    expect(nearestQuestions('owner', 'دين')).toContain('مين عليه دين لي؟');
+    expect(nearestQuestions('owner', 'صناديق')[0]).toBe('كم في الصناديق الآن؟');
+    // اليوم/شو/كم وحدها: بلا كلمة موضوع فلا أقرب
+    expect(nearestQuestions('owner', 'شو اليوم؟')).toEqual([]);
+    expect(nearestQuestions('owner', 'كم كم؟')).toEqual([]);
   });
 });
