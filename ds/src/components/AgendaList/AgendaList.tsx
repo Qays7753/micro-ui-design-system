@@ -204,11 +204,11 @@ export function AgendaList({
                  خارجَيه، والشارة تحتها في سطر النهاية الثاني؛
                  layout="share" يبقي وقت السطر الأول فوق النص دائماً
                  (الوصف الطويل كان يُنزله سطراً — طلب 1192). */
-              row.order ? (
+              row.detail ? (
                 /* أمر المالك (جولة المكوّنات): الطلب صف واحد في كل مكان —
                    OrderRow بخصائصه كما هي (الوقت في عمود النهاية والحالة
                    كلمة تحته، والفاصل «،» في السطر الثاني). */
-                <OrderRow key={`${row.label}-${row.time}`} {...row.order} />
+                <OrderRow key={`${row.label}-${row.time}`} {...row.detail} />
               ) : (
               <ObjectRow
                 key={`${row.label}-${row.time}`}

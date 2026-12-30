@@ -32,10 +32,11 @@ export interface AgendaRow {
   badge?: ReactNode;
   /** Fires when the row is pressed. */
   onPress?: () => void;
-  /** صف الطلب (أمر المالك، جولة المكوّنات): حين يُمرَّر يُرسم الصف
-   *  بـ`OrderRow` بخصائصه كما هي بدل `ObjectRow` — الطلب صف واحد في
-   *  كل مكان (التقويم والقائمة)؛ وبقية الحقول أعلاه تُترك. */
-  order?: OrderRowProps;
+  /** `detail` — صف تفاصيل الطلب (أمر المالك، جولة المكوّنات): حين
+   *  يُمرَّر يُرسم الصف بـ`OrderRow` بخصائصه كما هي بدل `ObjectRow` —
+   *  الطلب صف واحد في كل مكان (التقويم والقائمة)؛ وبقية الحقول أعلاه
+   *  تُترك (و`label` و`time` مفتاحا الصف وحدهما). */
+  detail?: OrderRowProps;
 }
 
 export interface AgendaDay {

@@ -409,7 +409,7 @@ export function OrdersScreen() {
             return {
               label: orderTitleBase(o),
               time: o.time ?? '',
-              order: orderRow(o),
+              detail: orderRow(o),
             };
           }),
       }));
@@ -431,7 +431,7 @@ export function OrdersScreen() {
           label: orderTitleBase(o),
           time: dayDmy(o.dueDate ?? ''),
           /* نهاية الصف تاريخ المتأخر («20/11») وتحته «متأخر» — كما كان. */
-          order: {
+          detail: {
             ...orderRow(o, dayDmy(o.dueDate ?? '')),
             status: { label: 'متأخر', tone: 'problem' as const },
           },

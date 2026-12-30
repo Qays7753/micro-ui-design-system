@@ -339,8 +339,8 @@ describe('R2-S4 (العين الجديدة): الرأس اللاصق تحت ست
   });
 });
 
-describe('AgendaList — order (أمر المالك، جولة المكوّنات: الطلب صف واحد في كل مكان) والهامش مرة واحدة', () => {
-  it('الصف بـorder يُرسم OrderRow بخصائصه، وبلا order يبقى ObjectRow، والسطح density=list', () => {
+describe('AgendaList — detail (أمر المالك، جولة المكوّنات: الطلب صف واحد في كل مكان) والهامش مرة واحدة', () => {
+  it('الصف بـdetail يُرسم OrderRow بخصائصه، وبلا detail يبقى ObjectRow، والسطح density=list', () => {
     const onPress = vi.fn();
     const { container } = render(
       <AgendaList
@@ -351,7 +351,7 @@ describe('AgendaList — order (أمر المالك، جولة المكوّنا�
             label: 'اليوم',
             count: 'طلبان',
             rows: [
-              { label: 'شمعة', time: '9:00', order: { label: 'شمعة معطرة', caption: ['طلب 1192'], value: '9:00 ص', onPress } },
+              { label: 'شمعة', time: '9:00', detail: { label: 'شمعة معطرة', caption: ['طلب 1192'], value: '9:00 ص', onPress } },
               { label: 'قارورة', time: '10:00', onPress },
             ],
           },
