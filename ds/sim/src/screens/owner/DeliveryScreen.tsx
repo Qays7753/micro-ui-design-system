@@ -65,6 +65,7 @@ import {
 import { moneyText } from '../parts';
 import { useDecisionToast } from '../../delivery/decisionToast';
 import { draftFromBooking, draftFromOrder } from '../../delivery/drafts';
+import { FIRST, StageEmptyCard, firstFacts } from './firstProject';
 import type { DeliveryFilters, DeliveryUiState } from '../../delivery/types';
 
 /** هل يطابق السائق فلاتر الدليل (القواعد — 3.1 + MICRO-R7 10-search
@@ -456,6 +457,25 @@ function MyBookings({ needs }: { needs: ReturnType<typeof needsDecisionRows> }) 
   const shownUpcoming = showAllUpcoming ? upcomingFlat : upcomingFlat.slice(0, 3);
 
   if (mine.length === 0) {
+    /* MICRO-R8 (T01/T02): مشروع جديد قبل أول حجز — بطاقة «سائقون من كل
+       المحافظات» وزرها يفتح دليل السائقين (بلا مربعين: لا رقم قبل
+       أول حركة). */
+    if (firstFacts(state).stage === 'empty') {
+      return (
+        <>
+          {suspended ? (
+            <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
+          ) : null}
+          <StageEmptyCard
+            art="delivery"
+            heading={FIRST.empty.delivery.heading}
+            label={FIRST.empty.delivery.label}
+            action={FIRST.empty.delivery.action}
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' })}
+          />
+        </>
+      );
+    }
     /* V03: أول مرة — بلا مبالغ ولا قرارات: المربعان ثم الفراغ. */
     return (
       <>

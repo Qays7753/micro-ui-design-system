@@ -277,13 +277,55 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(rowTitles()).toEqual(expect.arrayContaining(['دين قديم لك', 'دين قديم عليك']));
   });
 
-  it('بلا مشروع: لا رقم ولا بطاقة مال في المالية ولا شاشة بداية', async () => {
-    await mount(run(initialState(), enter('none')));
-    expect(document.querySelector('.sim-first')).toBeNull();
-    expect(document.querySelector('.mds-hero-surface')).toBeNull();
-    expect(sectionTitles()).toEqual([]);
+  it('R01 — الطلبات قبل أول طلب: شريط أسبوع بلا نقاط وبطاقة «كل طلب يظهر في يومه» وزرها يفتح نموذج الطلب، وبعد أول طلب التقويم كما كان', async () => {
+    await mount(EMPTY());
+    await goTab('الطلبات');
+    const strip = document.querySelector('.mds-week-strip');
+    expect(strip).toBeTruthy();
+    expect(strip!.querySelectorAll('[role="radio"]').length).toBe(7);
+    expect(strip!.querySelector('.mds-week-strip-day--selected')?.textContent).toContain('27');
+    expect(screen.getByRole('heading', { name: 'كل طلب يظهر في يومه' })).toBeTruthy();
+    expect(screen.getByText('سجّل أول طلب، ويذكّرك مايكرو بموعده.')).toBeTruthy();
+    expect(document.querySelector('[data-ds-check="month-grid-tile"]')).toBeNull();
+    expect(document.querySelector('.sim-ordcal-tools')).toBeNull();
+    await press(screen.getByRole('button', { name: 'سجّل أول طلب' }));
+    expect(screen.getByText('أضف بنداً واحداً على الأقل.')).toBeTruthy();
+    cleanup();
+    window.localStorage.clear();
+    await mount(order());
+    await goTab('الطلبات');
+    expect(document.querySelector('[data-ds-check="month-grid-tile"]')).toBeTruthy();
+    expect(screen.queryByText('كل طلب يظهر في يومه')).toBeNull();
+    // الطلب غداً 9:00 ص: عدّاده في عنوان يومه حين يُختار (اليوم بلا طلبات).
+    expect(document.querySelector('.sim-ordcal-hd')?.textContent).toContain('لا طلبات');
+  });
+
+  it('T01 — التوصيل قبل أول حجز: بطاقة «سائقون من كل المحافظات» بلا مربعين وزرها يفتح دليل السائقين؛ وبعد أول حجز «حجوزاتي» كما كانت', async () => {
+    await mount(EMPTY());
+    await goTab('التوصيل');
+    expect(screen.getByRole('heading', { name: 'سائقون من كل المحافظات' })).toBeTruthy();
+    expect(screen.getByText('تختار السائق، وتتفق معه على السعر، وتتابع الغرض حتى يصل.')).toBeTruthy();
+    expect(document.querySelector('.sim-delivery-tiles')).toBeNull();
+    expect(document.querySelector('[data-section-kind="upcoming"]')).toBeNull();
+    await press(screen.getByRole('button', { name: 'احجز توصيلاً' }));
+    expect(document.querySelector('[data-sim-screen-body="driverDirectory"]')).toBeTruthy();
+    cleanup();
+    window.localStorage.clear();
+    await mount({ ...sale(), bookings: [initialState().bookings[0]!] });
+    await goTab('التوصيل');
+    expect(screen.queryByText('سائقون من كل المحافظات')).toBeNull();
+    expect(document.querySelector('.sim-delivery-tiles')).toBeTruthy();
+  });
+
+  it('السيناريو العادي كما كان: لا بطاقة فارغة في الأربعة ولا شريط أسبوع في الطلبات', async () => {
+    await mount(initialState());
+    expect(document.querySelector('.mds-empty-state--art')).toBeNull();
+    await goTab('الطلبات');
+    expect(document.querySelector('.mds-empty-state--art, .mds-week-strip')).toBeNull();
+    expect(document.querySelector('[data-ds-check="month-grid-tile"]')).toBeTruthy();
+    await goTab('التوصيل');
+    expect(document.querySelector('.mds-empty-state--art')).toBeNull();
     await goTab('المالية');
-    expect(screen.queryByRole('heading', { name: 'كم معك الآن؟' })).toBeNull();
-    expect(document.querySelector('.mds-hero-surface')).toBeNull();
+    expect(document.querySelector('.mds-empty-state--art')).toBeNull();
   });
 });
