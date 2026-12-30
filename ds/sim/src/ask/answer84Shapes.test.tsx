@@ -187,7 +187,7 @@ describe('البند 2 — نص (701): صفوف السعر والمدفوع وا
     const titles = rowsText(root, '.mds-object-row-title');
     expect(titles[0]).toBeTruthy();
     expect(titles.slice(1)).toEqual(x.list!.rows.slice(1).map((r) => fl(r.label)));
-    expect(titles[titles.length - 1]).toBe('باقيعليا');
+    expect(titles[titles.length - 1]).toBe('باقٍعليها');
     const prices = [...root.querySelectorAll('.mds-object-row .mds-money')].map(flatV);
     // كما في التصميم: المبلغ ووحدته «د» (701: «450.000 د»)
     expect(prices[0]).toBe(`${moneyText(x.list!.rows[0]!.amount!)}د`);

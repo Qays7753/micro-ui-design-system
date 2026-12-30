@@ -165,7 +165,8 @@ export const G_ORDERS: Question84[] = [
             // 701: الصفوف تُفتح على الطلب (button.mds-object-row في التصميم)
             { ...orderRow(o), caption: [orderRow(o).labelEnd, o.customer].filter(Boolean).join('، '), labelEnd: undefined },
             ...(o.prepaid !== undefined && o.prepaid > 0 ? [{ label: 'دفعت مقدماً', amount: o.prepaid, direction: 'in' as const, target: o.id }] : []),
-            ...(o.price === null ? [] : [{ label: 'باقي عليا', amount: o.price - (o.prepaid ?? 0), target: o.id }]),
+            // 701: «باقٍ عليها» كما في التصميم
+            ...(o.price === null ? [] : [{ label: 'باقٍ عليها', amount: o.price - (o.prepaid ?? 0), target: o.id }]),
           ],
         },
         action: { label: 'افتح الطلب', target: o.id },

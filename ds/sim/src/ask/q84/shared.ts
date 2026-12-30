@@ -335,9 +335,10 @@ export function duePayments(s: SimStateLike, v: View): Due84[] {
  *  يومها كلمة (اليوم / غداً / الخميس). */
 export const dueRow = (o: Due84): Row84 => {
   const late = o.dueOn < SIM_TODAY;
-  // المتأخرة: اسم الشهر ثم عمرها («تشرين الأول، منذ 57 يوماً»، و«تشرين الثاني، منذ 26 يوماً») كما في 601.
+  // المتأخرة من شهر آخر: اسم الشهر ثم عمرها («تشرين الأول، منذ 57 يوماً» في 601)؛ ومن هذا
+  // الشهر: العمر وحده («منذ 12 يوماً» في 200c) — واليوم في 601 المصمَّم كان كانون الأول.
   const age = daysAgoWord(daysSince(o.dueOn));
-  const caption = late ? `${monthLabel(o.dueOn)}، ${age}` : dueWord(o.dueOn);
+  const caption = late ? (o.dueOn.slice(0, 7) === SIM_TODAY.slice(0, 7) ? age : `${monthLabel(o.dueOn)}، ${age}`) : dueWord(o.dueOn);
   return { id: o.id, label: o.name, caption, amount: o.amount, target: o.id, late, pay: true };
 };
 

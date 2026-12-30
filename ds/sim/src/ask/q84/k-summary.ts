@@ -4,26 +4,7 @@
  */
 import { PRODUCTS, SIM_TODAY, debtsSummary, productUnitCost } from '../../data';
 import type { Answer84, Question84 } from './shared';
-import {
-  ITEMS_COUNT,
-  ORDERS_COUNT,
-  PAYMENTS_COUNT,
-  PREV_WEEK,
-  THIS_WEEK,
-  agoWord,
-  balanceOf,
-  c,
-  ctx,
-  daysSince,
-  duePayments,
-  dueRow,
-  figuresOf,
-
-  openFor,
-  statusOf,
-  viewOf,
-  w,
-} from './shared';
+import { ITEMS_COUNT, ORDERS_COUNT, PAYMENTS_COUNT, PREV_WEEK, THIS_WEEK, agoWord, balanceOf, c, ctx, daysSince, duePayments, dueRow, figuresOf, openFor, statusOf, viewOf, w } from './shared';
 
 const isLate = (d: { since: string; overdue: boolean }): boolean => d.overdue || daysSince(d.since) >= 14;
 type Line = NonNullable<Answer84['summary']>['lines'][number];
@@ -76,10 +57,12 @@ export const K_SUMMARY: Question84[] = [
       if (late.length > 0) lines.push({ label: 'فات موعدها', amount: null, text: PAYMENTS_COUNT(late.length), late: true, icon: 'clock', target: 'screen:moneyReview' });
       return {
         n: 80, shape: 'summary',
+        // 802: «ما معك لا يكفي ما عليك. ينقصك N د.» — والمبلغ يسقط من الجملة حين تُخفى المبالغ (قاعدة 6)
         sentence: [
-          w(short ? 'ما معك يكفي كل ما عليك.' : 'معك يكفي كل ما عليك.'),
+          ...(short ? [w('ما معك لا يكفي ما عليك. ينقصك '), { t: 'amount', fils: Math.abs(total - ds.againstYou) } as const, w('.')] : [w('معك يكفي كل ما عليك.')]),
           ...(late.length === 0 ? [] : [w(' لكن '), ...latePart(late.length)]),
         ],
+        sentenceHidden: short ? [w('ما معك لا يكفي ما عليك.'), ...(late.length === 0 ? [] : [w(' لكن '), ...latePart(late.length)])] : undefined,
         value: null, source: 'رصيدك، وما لك، وما عليك، وربح هذا الشهر، والدفعات التي فات موعدها',
         summary: { lines },
       };
