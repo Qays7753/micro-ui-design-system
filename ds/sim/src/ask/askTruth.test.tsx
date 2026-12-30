@@ -309,8 +309,9 @@ describe('صدق أرقام «اسأل» · الجدول والمقارنة ال
     lines.push(`| سجّل مصروف 7 دنانير طباعة من الدرج | مسودة: ${moneyText(amountsOf(s6.parts)[0]!)} | نية المستخدم من كلام سؤاله — لا رقم شاشة | رحلة البطاقة في «اسأل» (البطاقة نفسها هي المراجعة) |`);
     lines.push(`| سجّل بيع 25 دينار لرنا العبادي | مسودة: ${moneyText(amountsOf(s7.parts)[0]!)} | نية المستخدم من كلام سؤاله — لا رقم شاشة | رحلة البطاقة في «اسأل» (الصندوق ناقص يُسأل) |`);
     const s9 = answerQuestion({ ...state, role: 'owner' } as SimState, 'كم ربحت هالشهر؟', NOON);
-    expect(s9).toMatchObject({ status: 'limit' });
-    lines.push('| كم ربحت هالشهر؟ | لا رقم — «لا أملك بيانات كافية» | الحدّ بلا بيانات (§5.3) | لا شاشة (حدّ اسأل وحده) |');
+    // بند 3 (أمر المالك 30/12/2026): الربح يُجاب من حساب المؤشرات نفسه
+    expect(s9.status).toBe('answer');
+    lines.push(`| كم ربحت هالشهر؟ | ${moneyText(amountsOf((s9 as { parts: AskPart[] }).parts)[0]!)} | حساب الربح المعروض في المؤشرات (صافي المبيعات ناقص المصاريف) | المؤشرات (البطاقة «ربح») |`);
     const s10 = answerQuestion({ ...state, role: 'driver' } as SimState, 'شو مهامي اليوم؟', NOON);
     expect(s10.status).toBe('answer');
     const mine = state.deliveries.filter((d) => d.driver === 'عمر الزعبي' && d.status === 'inProgress');
@@ -598,14 +599,14 @@ describe('صدق أرقام «اسأل» · لا احتياط ولا تسريب 
     expect(codeOnly).not.toMatch(/\|\|\s*(?:0|2)\b/);
   });
 
-  test('المفقود «—»: ديون بلا استحقاق وساعة بلا وقت — لا رقم مخترع مكانها', () => {
+  test('المفقود «—»: عمر الدين دائماً («منذ …») وساعة بلا وقت — لا رقم مخترع مكانها', () => {
     const state = S();
     const r = askOwner(state, 'كم ديوني؟');
     const table = r.parts.find((p) => p.kind === 'table')!;
-    const withoutDue = openAgainstOf(state.debts).filter((d) => !d.dueDate).length;
-    expect(withoutDue).toBeGreaterThan(0); // د3 ود6 ود8 بلا استحقاق في البذرة
-    const dashes = table.rows.filter((row) => row.some((c) => 'text' in c && c.text === '—')).length;
-    expect(dashes).toBe(withoutDue);
+    // بند 3 (أمر المالك 30/12/2026): جدول الديون يعرض عمر الدين لا
+    // تاريخ استحقاقه — والعمر موجود لكل دين (بلا خونة «—») من د BCE
+    const ageCells = table.rows.filter((row) => row[2] && 'text' in row[2]! && /^منذ /.test(row[2].text ?? '')).length;
+    expect(ageCells).toBe(openAgainstOf(state.debts).length);
     // وقت مفقود في طلب اليوم: خانته «—» لا صفر ولا رقم
     const syntheticOrder = {
       id: 'طلب-بلا-وقت',

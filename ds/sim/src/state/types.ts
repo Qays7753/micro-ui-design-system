@@ -517,6 +517,10 @@ export interface SimState {
   role: SimRole | null;
   /** The owner's active project (switching projects §04). */
   project: ProjectId;
+  /** أمر الجولة 4 البند 3 («ابدأ من جديد»): المشروعات التي مُسحت بياناتها —
+   *  ياسمين بياناته في الحالة فتُمسح من مصدرها، والريف حركاته عرض ثابت
+   *  (REEF) فيُعلَّم هنا ليُعرض فارغاً (projectView وbarSearch يقرآه). */
+  wipedProjects?: ProjectId[];
 
   /** الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): بعد الدمج يصير
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
@@ -707,6 +711,9 @@ export type SimAction =
   | { type: 'role/change'; role: SimRole }
   | { type: 'role/exit' }
   | { type: 'project/switch'; project: ProjectId }
+  /** «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع المفتوح
+   *  وحده — المشاريع الأخرى والحساب لا يتغيران. */
+  | { type: 'project/wipe' }
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }

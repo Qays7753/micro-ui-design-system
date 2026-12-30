@@ -2787,6 +2787,16 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
+/* بند 6 (أمر المالك 30/12/2026): عنوان مجموعة الأسئلة في ورقة
+   «كل الأسئلة» — نفس نمط رأس الجدول (caption ثانوي). */
+.sim-ask-topic {
+  margin: var(--mds-space-12) 0 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
 .sim-ask-table-rows {
   display: flex;
   flex-direction: column;
@@ -2821,6 +2831,17 @@ button.sim-later--tap {
   font-variant-numeric: var(--mds-font-numeric);
   color: var(--mds-color-text-primary);
   white-space: nowrap;
+}
+
+/* بند 3 (أمر المالك 30/12/2026): عمر الدين «منذ …» سطر ثانوي تحت
+   مبلغ الجدول — بلا عمود ثالث (الجدول سطران: الطرف والمتبقي). */
+.sim-ask-table-age {
+  display: block;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: 400;
+  color: var(--mds-color-text-secondary);
 }
 
 /* ف4/ف15 (المسودة القديمة sim-ask-draft): حُذفت كاملة (ك15) — بطاقة
