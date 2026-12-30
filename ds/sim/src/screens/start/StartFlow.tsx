@@ -22,7 +22,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AmountsHiddenIcon,
-  AskSymbolIcon,
   Button,
   CarIcon,
   CopyIcon,
@@ -33,16 +32,11 @@ import {
   InstallIcon,
   KeyIcon,
   InlineBanner,
-  NavDeliveryIcon,
-  NavFinanceIcon,
   ArrowBackIcon,
   ArrowSquareOutIcon,
   MicroLogoFirst,
-  NavMarketIcon,
-  NavOrdersIcon,
   NavTodayIcon,
   HelpIcon,
-  MenuIcon,
   SettingsAppIcon,
   NotificationsIcon,
   SelectedIcon,
@@ -54,8 +48,6 @@ import {
   StartArt,
   StepList,
   SidePanel,
-  TabBar,
-  TabBarTab,
   TextField,
   ToneDoneIcon,
   ar,
@@ -63,6 +55,10 @@ import {
 import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
+/* جولة MICRO-R8 (عقد الوكيل الأول): قشرة الشاشات وشاشة J07 في
+ * ملفين مستقلين — StartShell وStartHome — كما كانتا هنا. */
+import { StartShell } from './StartShell';
+import { StartHome } from './StartHome';
 
 /** «نسيت كلمة السر» (MICRO-R7 4/03 §3): صفحة استرجاع حساب Google —
  *  الرابط يفتحه التطبيق المضيف لا المكتبة، والمحاكاة بنمط
@@ -70,22 +66,10 @@ import { GoogleSlotSim } from './GoogleSlotSim';
 const GOOGLE_RECOVERY_URL = 'https://accounts.google.com/signin/recovery';
 import { useStartFlowBack } from '../../motion/startFlowBack';
 import microLogo from './art/micro-logo.svg';
-import tileAsk from './art/tile-ask.svg?raw';
-import tileDelivery from './art/tile-delivery.svg?raw';
-import tileMarket from './art/tile-market.svg?raw';
-import tileOrder from './art/tile-order.svg?raw';
 import optionAsk from './art/option-ask.svg?raw';
 import optionDriver from './art/option-driver.svg?raw';
 import optionProject from './art/option-project.svg?raw';
 import optionSupplier from './art/option-supplier.svg?raw';
-
-/* رسوم بطاقات J07 الأربع من ملفات النموذج. */
-const TILE_ART: Record<'orders' | 'market' | 'delivery' | 'ask', string> = {
-  orders: tileOrder,
-  market: tileMarket,
-  delivery: tileDelivery,
-  ask: tileAsk,
-};
 
 /* رسوم بطاقات الأدوار (J05) من ملفات النموذج. */
 const ROLE_ART: Record<string, string> = {
@@ -204,74 +188,6 @@ function FixedBottom({
   );
 }
 
-/** الشاشة كاملة: المحتوى + الشريط المثبت + شريط «تجاوز». */
-function StartShell({
-  onExit,
-  scroll = false,
-  back,
-  fixed,
-  art,
-  inFlowBack = false,
-  terms = false,
-  bare = false,
-  screen,
-  children,
-}: {
-  onExit: () => void;
-  scroll?: boolean;
-  /** J13/J14/J15: سطر الشروط تحت الروابط — يقصر الرسم 12px. */
-  terms?: boolean;
-  /** J07 وحدها: بلا حشوة على الجسم — الرسم الرمادي والشريط
-   *  السفلي بعرض الشاشة كله ومن أعلاها (النموذج). */
-  bare?: boolean;
-  /** معرّف الشاشة (J0x) — يستهدفه CSS لقيم النموذج الخاصة
-   *  (فجوات StepList في J04/J16/J09). */
-  screen?: string;
-  back?: React.ReactNode;
-  fixed?: React.ReactNode;
-  /** الرسم من الحافة إلى الحافة من أعلى الشاشة — خارج هامش
-   *  المحتوى 24 (البنية المشتركة لكل نماذج 2-start). */
-  art?: React.ReactNode;
-  /** J05 وحدها: زر الرجوع في التدفق فوق المحتوى (النموذج). */
-  inFlowBack?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={[
-        'sim-start',
-        inFlowBack ? 'sim-start--inflow-back' : '',
-        terms ? 'sim-start--with-terms' : '',
-        fixed ? 'sim-start--has-fixed' : '',
-        bare ? 'sim-start--bare' : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      data-sim-role-screen="start"
-      data-start-screen={screen}
-    >
-      {back}
-      {art}
-      {scroll ? (
-        <div className="sim-start-scroll">
-          <div className="sim-start-body">{children}</div>
-        </div>
-      ) : (
-        <div className="sim-start-body">{children}</div>
-      )}
-      {fixed}
-      {/* MICRO-R7 APPROVAL البند 2 (27/12): «تجاوز» في المحاكاة وحدها
-          للتجربة، صغيراً في زاوية الشاشة الأولى وحدها — ولا يُنقل إلى
-          التطبيق (يتقدم على 4/02 §2 الذي حذفه). زر عائم أعلى الشاشة
-          لا يأخذ أي مساحة: لمس 44 وبعده عن اليمين 16 ويحترم safe-area. */}
-      {screen === 'welcome' ? (
-        <button type="button" className="sim-start-skip" onClick={onExit}>
-          تجاوز
-        </button>
-      ) : null}
-    </div>
-  );
-}
 
 export function StartFlow({
   startScreen = 'welcome',
@@ -756,89 +672,16 @@ export function StartFlow({
         </StartShell>
       )}
 
-      {/* ── J07: أول شاشة صاحب مشروع — نهاية الرحلة ── */}
+      {/* ── J07: أول شاشة صاحب مشروع — نهاية الرحلة ──
+          (جولة MICRO-R8، عقد الوكيل الأول: الشاشة مستخرجة إلى
+           StartHome.tsx كما هي — الشريط الزخرفي والبطاقات والتبويبات —
+           وStartFlow يستعملها، فلا يتغير شيء ظاهر). */}
       {screen === 'firstOpen' && (
-        /* النموذج J07: بلا حشوة على الجسم — الرمادي من أعلى
-         * الشاشة وبعرضها كله، والشريط السفلي بعرضها. */
-        <StartShell
+        <StartHome
+          projectName={projectName}
+          onEnter={(at) => onEnter('owner', at)}
           onExit={onExit}
-          screen="firstOpen"
-          bare
-          scroll
-        >
-          <div className="sim-start-j07">
-            {/* الشريط العلوي: 44 فوق (safe-area) ثم صف 56:
-                قائمة (44) + «مشروعي الآن» (600) + اسأل (44) +
-                إشعارات (44). */}
-            <div className="sim-start-j07-bar">
-              {/* الشريط بمكوّناته كما في النموذج: قائمة (MenuIcon)
-               * والاسم وشعار مايكرو في المنتصف واسأل (Sparkle)
-               * وإشعارات (NotificationsIcon). */}
-              <span className="sim-start-j07-icon" aria-hidden="true">
-                <MenuIcon />
-              </span>
-              <span className="sim-start-j07-bar-title">مشروعي الآن</span>
-              <span className="sim-start-j07-icon" role="img" aria-label="اسأل مايكرو">
-                <AskSymbolIcon />
-              </span>
-              <span className="sim-start-j07-icon" aria-hidden="true">
-                <NotificationsIcon />
-              </span>
-            </div>
-            <div className="sim-start-body">
-              <h1 className="sim-start-title">{projectName}</h1>
-              <p className="sim-start-sub">{START_TEXTS.firstOpen.line}</p>
-              {/* أربع بطاقات 172 في صفين برسوماتها، بلا مربعات
-                  اختيار — كل واحدة تفتح مكانها في المحاكاة. */}
-              <div className="sim-start-j07-tiles">
-                {START_TEXTS.firstOpen.tiles.map((t) => (
-                  <button
-                    key={t.label}
-                    type="button"
-                    className="sim-start-j07-tile"
-                    onClick={() => onEnter('owner', t.at)}
-                  >
-                    {/* رسوم البطاقة من ملفات النموذج (60px) —
-                     * لا emoji. */}
-                    <span
-                      className="sim-start-j07-tile-art"
-                      aria-hidden="true"
-                      dangerouslySetInnerHTML={{ __html: TILE_ART[t.at] }}
-                    />
-                    {/* عنوان البطاقة في سطر واحد ثم سطرها. */}
-                    <span>
-                      <span className="sim-start-j07-tile-title">{t.label}</span>
-                      <span className="sim-start-card-line">{t.line}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-              {/* بطاقة «كم معك الآن؟» مع زر «اكتبه». */}
-              <div className="sim-start-j07-amount">
-                <span>
-                  <span className="sim-start-j07-amount-title">
-                    {START_TEXTS.firstOpen.amountTitle}
-                  </span>
-                  <span className="sim-start-j07-amount-line">
-                    {START_TEXTS.firstOpen.amountLine}
-                  </span>
-                </span>
-                <Button variant="text" onPress={() => onEnter('owner', 'orders')}>
-                  {START_TEXTS.firstOpen.amountAction}
-                </Button>
-              </div>
-            </div>
-            {/* التبويب المختار «مشروعي الآن» (الأول في الترتيب
-                البديل للمالية). */}
-            <TabBar value={2} onChange={() => undefined}>
-              <TabBarTab label="المالية" icon={NavFinanceIcon} onPress={() => onEnter('owner', 'orders')} />
-              <TabBarTab label="الطلبات" icon={NavOrdersIcon} onPress={() => onEnter('owner', 'orders')} />
-              <TabBarTab label="مشروعي الآن" icon={NavTodayIcon} selected onPress={() => undefined} />
-              <TabBarTab label="التوصيل" icon={NavDeliveryIcon} onPress={() => onEnter('owner', 'delivery')} />
-              <TabBarTab label="السوق" icon={NavMarketIcon} onPress={() => onEnter('owner', 'market')} />
-            </TabBar>
-          </div>
-        </StartShell>
+        />
       )}
 
       {/* ── J08: السائق قبل أن يبدأ — قائمة بأيقونات ── */}
