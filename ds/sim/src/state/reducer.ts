@@ -780,7 +780,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
             : d,
         );
       }
-      return {
+      const next: SimState = {
         ...state,
         movements: [...state.movements, m],
         debts: debtsAfter,
@@ -794,6 +794,12 @@ function baseReducer(state: SimState, action: SimAction): SimState {
           },
         },
       };
+      /* جولة المكوّنات (رحلة الطلب بلمس حقيقي): حفظ على طلب من صفحة
+       * الطلب (تحصيل أو دفعة مقدمة) يرفع قطعة «تم الحفظ» ومعها «تراجع»
+       * ككل أنواع الحفظ (MICRO-R8 البند 1) — كان بلا قطعة فلا تراجع إلا
+       * من حركة السجل. الحفظ الحر (بيع ومصروف) كما هو: قطعته ترفع من
+       * SavedNotice عند هبوط رحلة «اسأل». */
+      return input.linkedOrderId ? withSavedNotice(state, next, 'تم الحفظ') : next;
     }
     case 'movement/undo': {
       /* ك11 (رحلة اسأل §6): «تراجع» يعكس عملية الرحلة الواحدة — الحركة

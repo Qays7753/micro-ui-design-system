@@ -1,0 +1,152 @@
+[
+  {
+    "check": "1-time-quick-sheet",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "1-duration-after-time",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "1-form-no-overflow",
+    "ok": true,
+    "detail": "360px"
+  },
+  {
+    "check": "1-saved-notice",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "1-order-page-open",
+    "ok": true,
+    "detail": "طلب 1237"
+  },
+  {
+    "check": "1-time-row",
+    "ok": true,
+    "detail": "4:00 م"
+  },
+  {
+    "check": "1-duration-row",
+    "ok": true,
+    "detail": "45 دقيقة"
+  },
+  {
+    "check": "1-paid-30-full",
+    "ok": true,
+    "detail": "30.000ددخل 30 دينار"
+  },
+  {
+    "check": "1-no-overflow",
+    "ok": true,
+    "detail": "360px"
+  },
+  {
+    "check": "2-edit-form-open",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "2-back-to-order-page-once",
+    "ok": true,
+    "detail": "1 ورقة"
+  },
+  {
+    "check": "2-remaining-5-after-edit",
+    "ok": true,
+    "detail": "5.000ددخل 5 دينار"
+  },
+  {
+    "check": "2-no-render-error",
+    "ok": true,
+    "detail": "[]"
+  },
+  {
+    "check": "3-name-asked",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "3-delivered-unpaid",
+    "ok": true,
+    "detail": "مُسلّم – بانتظار الدفع"
+  },
+  {
+    "check": "3-remaining-5",
+    "ok": true,
+    "detail": "5.000ددخل 5 دينار"
+  },
+  {
+    "check": "3-no-overflow",
+    "ok": true,
+    "detail": "360px"
+  },
+  {
+    "check": "4-collect-sheet",
+    "ok": true,
+    "detail": "كاش922.750د922 دينار و750 فلسالحساب1,379.000د1379 دينارتحصيل"
+  },
+  {
+    "check": "4-saved-notice",
+    "ok": true,
+    "detail": "تم الحفظتراجع"
+  },
+  {
+    "check": "4-paid-35",
+    "ok": true,
+    "detail": "35.000ددخل 35 دينار"
+  },
+  {
+    "check": "4-remaining-gone",
+    "ok": true,
+    "detail": "None"
+  },
+  {
+    "check": "5-undo-present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "5-remaining-5",
+    "ok": true,
+    "detail": "5.000ددخل 5 دينار"
+  },
+  {
+    "check": "5-paid-30",
+    "ok": true,
+    "detail": "30.000ددخل 30 دينار"
+  },
+  {
+    "check": "6-return-sheet",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "6-return-logged-5",
+    "ok": true,
+    "detail": "['سلمى الحورانيمرتجع5.000دخرج 5 دينار27/11/2026']"
+  },
+  {
+    "check": "6-no-open-refund",
+    "ok": true,
+    "detail": "None"
+  },
+  {
+    "check": "6-no-overflow",
+    "ok": true,
+    "detail": "360px"
+  },
+  {
+    "check": "6-no-new-console-error",
+    "ok": true,
+    "detail": "0 جديد: "
+  },
+  {
+    "check": "known-react-non-boolean-warning",
+    "ok": true,
+    "detail": "1 مرة (قائم على main)"
+  }
+]
