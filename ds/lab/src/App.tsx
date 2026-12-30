@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -297,6 +297,8 @@ export function App() {
   const [segment3, setSegment3] = useState('in');
   const [segment4, setSegment4] = useState('all');
   const [segmentIcon, setSegmentIcon] = useState('today');
+  // MICRO-R8: the equal-parts specimen (two options sharing the width).
+  const [segmentEqual, setSegmentEqual] = useState('cost');
 
   const [chips, setChips] = useState<string[]>(['in']);
   const [chipsMulti, setChipsMulti] = useState<string[]>(['in', 'transfer']);
@@ -1006,6 +1008,10 @@ const NOTIF_DEMO_IDS = {
   const [rejectionDemo, setRejectionDemo] = useState('');
   const [amountErrorDemo, setAmountErrorDemo] = useState('');
   const [amountLongDemo, setAmountLongDemo] = useState('1,250,000.125');
+  // MICRO-R8: the empty price field — «اكتب السعر» instead of 0.000.
+  const [priceDemo, setPriceDemo] = useState('');
+  // MICRO-R8: the «أضف مدة» line instead of the full field.
+  const [quickDuration, setQuickDuration] = useState<number | undefined>(undefined);
   // Catalog samples: the exit motion plays on dismiss, THEN the app
   // (here, the lab) removes the sheet — remounted fresh at once so the
   // sample stays for review and the press scan (23.2) keeps hitting it.
@@ -2485,6 +2491,21 @@ const NOTIF_DEMO_IDS = {
               onChange={setSegmentIcon}
             />
           </div>
+          {/* MICRO-R8 (الدفعة 1): أقسام متساوية — خياران يقتسمان العرض
+              بالتساوي داخل جواب المحادثة. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">MICRO-R8: أقسام متساوية (equal)</span>
+            <SegmentedControl
+              equal
+              label="طريقة الحساب"
+              leading={[
+                { value: 'cost', label: 'فوق التكلفة' },
+                { value: 'price', label: 'من سعر البيع' },
+              ]}
+              value={segmentEqual}
+              onChange={setSegmentEqual}
+            />
+          </div>
         </section>
 
         {/* ---- FilterChips (BRIEF 9.1, 23.16): 40-in-48 chips, horizontal scroll ---- */}
@@ -3429,6 +3450,20 @@ const NOTIF_DEMO_IDS = {
               <EmptyState label={t('empty.movements')} icon={<FundWalletIcon size={24} />} trailing={<Button variant="secondary" mode="canvas" data-ds-exempt="" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>} />
             </div>
           </div>
+          {/* MICRO-R8 (الدفعة 1، القسم 4): الشاشة الفارغة كلها — رسم
+              بارتفاع size.empty-art وعنوان فوق الجملة، والزر بعرض
+              البطاقة. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">MICRO-R8: مع رسم وعنوان — الزر بعرض البطاقة</span>
+            <div className="lab-empty-stage">
+              <EmptyState
+                heading="كل طلب يظهر في يومه"
+                label="سجّل أول طلب، ويذكّرك مايكرو بموعده."
+                art={<StartArt scene="orders" label="تقويم وطلب" />}
+                trailing={<Button variant="secondary" mode="canvas" data-ds-exempt="" onClick={() => setSheetOpen(true)}>سجّل أول طلب</Button>}
+              />
+            </div>
+          </div>
         </section>
 
         {/* ---- InlineBanner (BRIEF 517 + 658 + 23.23): the three semantics ---- */}
@@ -4316,6 +4351,12 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.longNumber')}</span>
             <AmountField label="المبلغ" value={amountLongDemo} onChange={setAmountLongDemo} />
           </div>
+          {/* MICRO-R8 (الدفعة 2، القسم 6): كلام لا رقم حين لا يكون السعر
+              معروفاً بعد — «اكتب السعر» بلسان الجسم لا بلسان المبلغ. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">MICRO-R8: الحقل الفارغ بكلام لا رقم</span>
+            <AmountField label="السعر" placeholder="اكتب السعر" value={priceDemo} onChange={setPriceDemo} />
+          </div>
         </section>
 
         {/* ---- AmountKeypad (ADDENDUM §1.4): the pad under the field ---- */}
@@ -4541,6 +4582,15 @@ const NOTIF_DEMO_IDS = {
                   data-ds-check="duration-picker"
                 />
               ) : null}
+              {/* MICRO-R8 (الدفعة 2، القسم 6): سطر «أضف مدة» بدل الحقل
+                  الكامل — الاختياري في النموذج لا يأخذ حجم حقل؛ وبعد
+                  الاختيار يصبح الوقت وسطر التفريغ. */}
+              <DurationPicker
+                quick
+                label={t('field.duration')}
+                value={quickDuration}
+                onChange={setQuickDuration}
+              />
             </div>
           </div>
         </section>
