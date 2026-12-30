@@ -63,7 +63,13 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
    *  Post-answer suggestions stay with their AskAnswer (74هـ) — this
    *  slot serves the empty greeting and the answer-follow-ups alike.
    *  DECISIONS.md treatment 2: they HIDE while a recording runs. */
-  suggestions?: (string | { text: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' })[];
+  suggestions?: (string | { text: string; line?: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' })[];
+  /** MICRO-R8: ما كتبه المستخدم. يظهر بلون مختلف داخل القائمة العمودية. */
+  match?: string;
+  /** MICRO-R8: `list` = كل اقتراح في سطر كامل، تحت بعض، بلا قص. للبداية ولأثناء الكتابة. الافتراضي `row`. */
+  suggestionsLayout?: 'row' | 'list';
+  /** MICRO-R8: آخر سطر في القائمة، «كل الأسئلة». يظهر حين يُعطى الفعل. */
+  onAllSuggestions?: () => void;
   /** The empty-state suggestion press — the ONLY send path (the chip
    *  sends directly, K2.4's own behaviour in its new home). */
   onSuggestion?: (text: string) => void;

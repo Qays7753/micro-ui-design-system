@@ -17,7 +17,11 @@ export type StartArtScene =
   /** السيارة وبطاقة السائق: J08. */
   | 'driver'
   /** لوح المراجعة والساعة: J09. */
-  | 'review';
+  | 'review'
+  /* MICRO-R8: جزء واحد من لوحة الترحيب، للشاشة الفارغة. */
+  | 'orders'
+  | 'money'
+  | 'delivery';
 
 /** ما تحت اللوحة. يغيّر ارتفاعها على الشاشة القصيرة (أقل من 700) وحدها. */
 export type StartArtSpace =
@@ -26,6 +30,9 @@ export type StartArtSpace =
   | 'banner'
   /** ثلاث بطاقات تحت الرسم (J03): ‏116 بدل 160. */
   | 'three-cards';
+
+/** MICRO-R8: الأجزاء التي تُرسم وحدها. */
+export type StartArtTileScene = 'orders' | 'money' | 'delivery';
 
 export interface StartArtProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** أي رسم يظهر. */

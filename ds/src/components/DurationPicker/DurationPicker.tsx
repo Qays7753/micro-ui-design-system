@@ -22,7 +22,7 @@
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
-import { ClearIcon } from '../../icons';
+import { ClearIcon, ClockIcon, PlusIcon } from '../../icons';
 import { formatDuration } from '../../lib/format-duration';
 import { usePress } from '../../lib/use-press';
 import { ActionBar } from '../ActionBar/index';
@@ -43,6 +43,7 @@ export function DurationPicker({
   step = 15,
   onChange,
   disabled = false,
+  quick = false,
   className,
   id,
   style,
@@ -60,6 +61,26 @@ export function DurationPicker({
 
   return (
     <span ref={ref} id={id} style={style} className={classes} data-ds-check="duration-picker" {...rest}>
+      {quick ? (
+        <span className="mds-add-line-row">
+          <button
+            type="button"
+            className={['mds-add-line', value !== undefined ? 'mds-add-line--set' : ''].filter(Boolean).join(' ')}
+            disabled={disabled}
+            aria-label={value !== undefined ? t('durationPicker.srName', { label, duration: formatDuration(value) }) : undefined}
+            onClick={() => setOpen(true)}
+          >
+            {value !== undefined ? <ClockIcon size={20} /> : <PlusIcon size={20} />}
+            <span>{value !== undefined ? formatDuration(value) : t('durationPicker.add')}</span>
+          </button>
+          {value !== undefined ? (
+            <IconButton label={t('sr.clear')} disabled={disabled} onPress={() => onChange?.(undefined)}>
+              <ClearIcon size={20} />
+            </IconButton>
+          ) : null}
+        </span>
+      ) : (
+        <>
       <span className="mds-duration-field-label mds-type-label">{label}</span>
       <DurationFieldButton
         label={label}
@@ -69,6 +90,8 @@ export function DurationPicker({
         hasValue={value !== undefined}
         onClearValue={() => onChange?.(undefined)}
       />
+        </>
+      )}
       {open ? (
         <DurationSheet
           label={label}

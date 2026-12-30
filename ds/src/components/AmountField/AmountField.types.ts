@@ -37,6 +37,8 @@ export interface AmountFieldProps {
    *  wording («اكتب مبلغاً أكبر من صفر»); true accepts zero as a valid
    *  entry. */
   allowZero?: boolean;
+  /** MICRO-R8: «اكتب السعر». حين لا يكون السعر معروفاً بعد، بدل 0.000. بلا قيمة: حقل فارغ كما كان. */
+  placeholder?: string;
   /** React 19 ref-as-prop on the input element. */
   ref?: Ref<HTMLInputElement>;
   /** Standard pass-throughs. */

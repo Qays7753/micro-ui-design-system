@@ -49,6 +49,19 @@ import type { MicroLogoSymbolMotion } from '../../lib/micro-logo';
 import type { AskPanelProps } from './AskPanel.types';
 import './AskPanel.css';
 
+/** MICRO-R8: الكلمة التي كتبها المستخدم، داخل السؤال المقترح. */
+function marked(text: string, match?: string) {
+  const at = match ? text.indexOf(match) : -1;
+  if (!match || at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark className="mds-ask-suggestion-match">{match}</mark>
+      {text.slice(at + match.length)}
+    </>
+  );
+}
+
 export function AskPanel({
   label,
   caption,
@@ -58,6 +71,9 @@ export function AskPanel({
   empty = false,
   welcome,
   suggestions,
+  suggestionsLayout = 'row',
+  onAllSuggestions,
+  match,
   placeholder,
   inputMode = 'text',
   onModeChange,
@@ -140,6 +156,7 @@ export function AskPanel({
   const suggestionsRow = useRef<HTMLDivElement>(null);
   const guaranteePeek = () => {
     const row = suggestionsRow.current;
+    if (row?.classList.contains('mds-ask-panel-suggestions--list')) return;
     if (!row || row.scrollWidth <= row.clientWidth + 1) return;
     const peek = tokens.layout['scroll-peek-min'];
     const gap = tokens.layout['chip-gap'];
@@ -173,7 +190,7 @@ export function AskPanel({
     }
   };
 
-  useLayoutEffect(guaranteePeek, [suggestions]);
+  useLayoutEffect(guaranteePeek, [suggestions, suggestionsLayout]);
   useEffect(() => {
     /* 162: نفس مراقبة FilterChips — الصندوق وحده لا يتغير حين يكبر
      * الخط (رقاقاته تتغير)، فالرقاقات نفسها تُراقَب، وخط 200% عبر
@@ -618,7 +635,12 @@ export function AskPanel({
                40 (size.chip): خلفية surface-well، بلا إطار، وradius.full،
                وأيقونة 16 بلون text-secondary، ونص type.label بلون
                text-primary — لا تراكوتا (ف11). حتى 6 (§6). */
-            <div className="mds-ask-panel-suggestions" role="group" aria-label={t('ask.suggestions')} ref={suggestionsRow}>
+            <div
+              className={['mds-ask-panel-suggestions', suggestionsLayout === 'list' ? 'mds-ask-panel-suggestions--list' : ''].filter(Boolean).join(' ')}
+              role="group"
+              aria-label={t('ask.suggestions')}
+              ref={suggestionsRow}
+            >
               {suggestions.slice(0, 6).map((s) => {
                 const text = typeof s === 'string' ? s : s.text;
                 const icon =
@@ -641,10 +663,20 @@ export function AskPanel({
                     onClick={() => onSuggestion?.(text)}
                   >
                     {icon ? <span className="mds-ask-suggestion-icon" aria-hidden="true">{icon}</span> : null}
-                    <span className="mds-ask-suggestion-label">{text}</span>
+                    <span className="mds-ask-suggestion-label">
+                      {suggestionsLayout === 'list' ? marked(text, match) : text}
+                      {typeof s === 'object' && s.line && suggestionsLayout === 'list' ? (
+                        <span className="mds-ask-suggestion-line mds-type-caption">{s.line}</span>
+                      ) : null}
+                    </span>
                   </button>
                 );
               })}
+              {suggestionsLayout === 'list' && onAllSuggestions ? (
+                <button type="button" className="mds-ask-suggestion mds-ask-suggestion--all" onClick={onAllSuggestions}>
+                  <span className="mds-ask-suggestion-label">{t('ask.allQuestions')}</span>
+                </button>
+              ) : null}
             </div>
           ) : null}
           {/* Decision 86 §4-9/§5: ONE semantic line ABOVE the box — the

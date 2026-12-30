@@ -21,6 +21,7 @@
    reading row between the hairlines. */
 .mds-ask-computed-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--mds-space-8);
@@ -67,6 +68,14 @@
 
 .mds-ask-computed-value--loss {
   color: var(--mds-role-money-below);
+}
+
+/* MICRO-R8: كلمة الحالة مكان الرقم. خط النص، لا خط الأرقام. */
+.mds-ask-computed-word {
+  font-family: var(--mds-type-title-screen-font);
+  font-size: var(--mds-type-title-screen-size);
+  font-weight: var(--mds-type-title-screen-weight);
+  line-height: var(--mds-type-title-screen-line);
 }
 
 .mds-ask-computed-context {

@@ -172,6 +172,8 @@ const ICONS = [
   { semantic: 'trash', phosphor: 'trash', weights: ['regular'], size: 24, flip: false },
   { semantic: 'movement-in', phosphor: 'arrow-down-left', weights: ['regular'], size: 24, flip: true },
   { semantic: 'movement-out', phosphor: 'arrow-up-right', weights: ['regular'], size: 24, flip: true },
+  { semantic: 'device', phosphor: 'device-mobile', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'advice', phosphor: 'sparkle', weights: ['regular'], size: 20, flip: false },
   { semantic: 'phone', phosphor: 'phone', weights: ['regular'], size: 20, flip: false },
   { semantic: 'whatsapp', phosphor: 'whatsapp-logo', weights: ['regular'], size: 20, flip: false },
   { semantic: 'map-pin', phosphor: 'map-pin', weights: ['regular'], size: 20, flip: false },

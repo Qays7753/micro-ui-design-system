@@ -21,11 +21,11 @@ function stateOf(step: StepListStep): StepListStepState | null {
   return step.state ?? null;
 }
 
-export function StepList({ items, label, marks = false, ref, ...rest }: StepListProps) {
+export function StepList({ items, label, marks = false, tasks = false, ref, ...rest }: StepListProps) {
   return (
     <ol
       ref={ref}
-      className="mds-step-list"
+      className={`mds-step-list${tasks ? ' mds-step-list--tasks' : ''}`}
       aria-label={`${label} · ${t('steps-count', { n: items.length })}`}
       {...rest}
     >
@@ -49,6 +49,8 @@ export function StepList({ items, label, marks = false, ref, ...rest }: StepList
                 st === 'done' ? (
                   <ToneDoneIcon size={16} />
                 ) : null
+              ) : tasks && st === 'done' ? (
+                <ToneDoneIcon size={16} />
               ) : (
                 i + 1
               )}
@@ -61,6 +63,7 @@ export function StepList({ items, label, marks = false, ref, ...rest }: StepList
               {step.line ? (
                 <span className="mds-step-list-line">{step.line}</span>
               ) : null}
+              {step.content && st === 'now' ? <span className="mds-step-list-content">{step.content}</span> : null}
             </span>
           </li>
         );

@@ -14,6 +14,10 @@ import type { ReactNode, Ref } from 'react';
 export interface EmptyStateProps {
   /** The ONE body sentence: what appears here and how it starts (24). */
   label: string;
+  /** MICRO-R8: عنوان فوق الجملة («كل طلب يظهر في يومه»). مع `art`. */
+  heading?: string;
+  /** MICRO-R8: رسم من `StartArt` مكان الأيقونة. الزر بعرض البطاقة. للشاشة الفارغة كلها، لا لقسم فيها. */
+  art?: ReactNode;
   /** K6 (Decision 48): the object's icon — a rendered icon of the library
    *  set (e.g. `<FundWalletIcon size={24} />`). Rides inside the mark
    *  circle; its size is enforced by the mark's own CSS. Omitted only
