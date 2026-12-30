@@ -5,16 +5,21 @@
  * فتفصيل الشكل، ثم صف الاقتراحات (خارج هذا المكوّن).
  *
  * الأشكال: رقم (AskComputedResult وحده) · رقم وتفصيل (ChartStacked أو
- * صفوف ObjectRow) · قائمة (SegmentedControl + الأول في بطاقة + صفوف) ·
- * مقارنة (الفرق رقماً، صندوقا Well للفترتين، ChartRanked لما غيّره) ·
- * زمن (ChartBars) · مواعيد (مجموعات ObjectRow) · نص (كلمة بمقاس الرقم
- * مع فعلها) · ملخص (أسطر كل سطر يفتح شاشته) · تجربة (AskTrial).
+ * صفوف ObjectRow) · قائمة (SegmentedControl + الأول في بطاقة مع فعله + صفوف
+ * بلا تكرار) · مقارنة (الفرق رقماً، صندوقا Well للفترتين، ChartRanked لما
+ * غيّره) · زمن (ChartBars) · مواعيد (مجموعات ObjectRow وزر «دفعتها» عند كل
+ * دفعة) · نص (كلمة بمقاس الرقم مع فعلها، والصفوف تحتها) · ملخص (أسطر
+ * بأيقوناتها، كل سطر يفتح شاشته، بلا رقم كبير) · تجربة (AskTrial).
+ *
+ * فحص المنسق (31/12): التفصيل بعرض المحادثة كاملاً (prop «detail» في
+ * AskAnswer من الشاشة)، والمبالغ في الصفوف بفلسها الصغير، و«عليك» بلا
+ * إشارة سالب وبلا أحمر (القرار 85: السالب والأحمر لما تحت الصفر وحده).
  *
  * القواعد الثماني (1-answers/README): لا فلوس تُحفظ بضغطة — «دفعتها» و
  * «سجّل تحصيل» و«سدّد» و«رجّع المبلغ» تفتح بطاقة المراجعة من التطبيق
  * (onReview) ولا تنفّذ شيئاً هنا؛ الأقدم أولاً والأكبر بمفتاح؛ المبالغ
- * في Money/الرسوم فتُخفى مع «إخفاء المبالغ» (Money بسياق الإخفاء،
- * والجملة التي فيها مبلغ تسقط من العارض أعلاه).
+ * في Money/الرسوم فتُخفى مع «إخفاء المبالغ» (Money بسياق الإخفاء، والجملة
+ * التي فيها مبلغ تسقط من العارض أعلاه).
  */
 import { useMemo, useState, type ReactNode } from 'react';
 import {
@@ -24,15 +29,27 @@ import {
   ChartBars,
   ChartRanked,
   ChartStacked,
+  ChartIcon,
+  ClockIcon,
+  DebtIcon,
+  FundWalletIcon,
   Money,
+  MovementInIcon,
+  MovementOutIcon,
+  NoteIcon,
   ObjectRow,
+  OrderIcon,
+  TrayInboxIcon,
   SegmentedControl,
   Surface,
+  TasksIcon,
   Well,
 } from '@micro/ds';
 import { PRODUCTS, productUnitCost } from '../data';
 import { moneyText } from '../screens/parts';
-import type { Answer84, Row84 } from './q84/shared';
+import type { Answer84, Dir84, Icon84, Row84 } from './q84/shared';
+
+export type ListOrder84 = 'oldest' | 'largest';
 
 export interface Answer84ViewProps {
   answer: Answer84;
@@ -42,37 +59,78 @@ export interface Answer84ViewProps {
   onOpen: (target: string) => void;
   /** فعل مالي — بطاقة المراجعة في الشاشة (قاعدة 2)، لا حفظ هنا. */
   onReview: (label: string, target: string) => void;
+  /** ترتيب القائمة (الأقدم/الأكبر) — تملكه الشاشة لتتغير الجملة معه (قاعدة 2). */
+  order?: ListOrder84;
+  onOrder?: (order: ListOrder84) => void;
 }
-
-type Dir = 'in' | 'out' | 'loss';
 
 const isMoneyAction = (target: string): boolean =>
   /^(collect|pay|debt|ps-|occ-)/.test(target) || /^[^:]+:\d{4}-\d{2}-\d{2}$/.test(target);
 const navigable = (target: string | undefined): target is string =>
   target !== undefined && target !== '' && !target.startsWith('line:') && !target.includes(':');
 
-function moneyNode(fils: number, direction?: Dir): ReactNode {
-  return <Money value={moneyText(fils)} direction={direction} />;
+/** أيقونة سطر الملخص — من مكتبة الأيقونات، 20 كما في الصور (801، 805، 807). */
+const ICON84: Readonly<Record<Icon84, ReactNode>> = {
+  wallet: <FundWalletIcon size={20} />,
+  in: <MovementInIcon size={20} />,
+  out: <MovementOutIcon size={20} />,
+  chart: <ChartIcon size={20} />,
+  clock: <ClockIcon size={20} />,
+  order: <OrderIcon size={20} />,
+  debt: <DebtIcon size={20} />,
+  product: <TrayInboxIcon size={20} />,
+  note: <NoteIcon size={20} />,
+  tasks: <TasksIcon size={20} />,
+};
+
+function moneyNode(fils: number, direction?: Dir84): ReactNode {
+  // الفلس صغير كما في كل صفوف الصور (mds-money--fils-small)؛ والسالب وحده
+  // يحمل إشارته وحمرته (القرار 85) — «عليك» يمرّ موجباً بلون الخارج.
+  return <Money value={moneyText(fils)} direction={direction} fils="small" />;
 }
 
-/** قيمة رسم (ChartStacked/ChartRanked/ChartBars): الدينار رقماً كما في
+/** قيمة الرسم (ChartStacked/ChartRanked/ChartBars): الدينار رقماً كما في
  *  لوحة المؤشرات — الرسوم تعرض قيمتها بـMoney مباشرة، فالفلس الخام يظهر
  *  مضروباً بألف («1,379,000.000»). الهندسة (الأطوال والنسب) من الرقم نفسه. */
 const dinars = (fils: number): number => fils / 1000;
 
-/** صف واحد: الاسم كما كتبه المستخدم، وسطره الثانوي، وقيمته (المبلغ بمعناه). */
-function rowOf(r: Row84, key: string, onOpen: (t: string) => void, direction?: Dir): ReactNode {
+interface RowProps {
+  r: Row84;
+  onOpen: (t: string) => void;
+  onReview: (label: string, t: string) => void;
+}
+
+/** صف واحد: الاسم كما كتبه المستخدم، وسطره الثانوي، وقيمته (المبلغ بمعناه
+ *  أو نص كوقت الطلب)، وزر «دفعتها» عند كل دفعة (قاعدة 1: بطاقة مراجعة). */
+function Row({ r, onOpen, onReview }: RowProps): ReactNode {
   const target = r.target;
+  const pay = r.pay === true && target !== undefined ? { label: 'دفعتها', target } : undefined;
+  const value: ReactNode = r.text !== undefined ? (
+    <span className={r.late === true ? 'sim-ask-late' : undefined}>{r.text}</span>
+  ) : r.amount === null ? undefined : (
+    moneyNode(r.amount, r.direction)
+  );
   return (
     <ObjectRow
-      key={key}
-      leading={false}
       label={r.label}
       caption={r.caption}
-      value={r.amount === null ? undefined : moneyNode(r.amount, direction)}
+      labelEnd={r.labelEnd}
+      value={value}
+      trailing={
+        pay === undefined ? undefined : (
+          <Button variant="secondary" size="sm" onPress={() => onReview(pay.label, pay.target)}>
+            {pay.label}
+          </Button>
+        )
+      }
       onPress={navigable(target) ? () => onOpen(target) : undefined}
     />
   );
+}
+
+/** صفوف في سطح القائمة. */
+function rowsOf(rows: readonly Row84[], onOpen: (t: string) => void, onReview: (l: string, t: string) => void): ReactNode {
+  return <Surface density="list">{rows.map((r, i) => <Row key={r.id ?? `${r.label}-${i}`} r={r} onOpen={onOpen} onReview={onReview} />)}</Surface>;
 }
 
 /** الرقم الكبير — مبلغ، أو كلمة بمقاس الرقم (مع فعلها)، أو كسر عشري. */
@@ -106,11 +164,6 @@ function ActionButton({ x, onOpen, onReview }: { x: Answer84; onOpen: (t: string
       {act.label}
     </Button>
   );
-}
-
-/** الفعل: صفوف قائمة أو تفصيل أو أسماء — مع وقع أعمار الديون (الأقدم أولاً). */
-function rowsOf(rows: readonly Row84[], onOpen: (t: string) => void, direction?: Dir): ReactNode {
-  return <Surface density="list">{rows.map((r, i) => rowOf(r, `${r.id ?? r.label}-${i}`, onOpen, direction))}</Surface>;
 }
 
 /** التجربة (901): السؤالان 67 و68 — القيم من المستخدم، والحساب هنا، ولا يُحفظ شيء. */
@@ -182,10 +235,16 @@ function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean })
 }
 
 /** الشكل بحسب جدوله — تفصيل الجواب تحت الرقم. */
-function Detail({ x, hidden, onOpen, onReview }: Omit<Answer84ViewProps, 'answer'> & { x: Answer84 }): ReactNode {
+function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84ViewProps, 'answer'> & { x: Answer84 }): ReactNode {
   const { list, compare, time, schedule, summary, trial } = x;
-  /* قاعدة 2: الترتيب الأقدم أولاً، والأكبر بمفتاح (320) — من بيانات الجواب وحده. */
-  const [order, setOrder] = useState(list?.sort ?? 'oldest');
+  /* قاعدة 2: الترتيب الأقدم أولاً، والأكبر بمفتاح (302) — من بيانات الجواب
+   * وحده؛ والبطاقة الأولى تتبع الترتيب نفسه، والجملة تتبعه من الشاشة. */
+  const [localOrder, setLocalOrder] = useState<ListOrder84>(list?.sort ?? 'oldest');
+  const current: ListOrder84 = order ?? localOrder;
+  const setOrder = (o: ListOrder84): void => {
+    setLocalOrder(o);
+    onOrder?.(o);
+  };
   if (trial !== undefined) {
     return (
       <>
@@ -196,81 +255,114 @@ function Detail({ x, hidden, onOpen, onReview }: Omit<Answer84ViewProps, 'answer
     );
   }
   if (summary !== undefined) {
-    // ملخص: كل سطر يفتح شاشته (دعوة لا فعل) — والتنبيه الفائت بلون status-waiting-fg.
+    // ملخص (801–807): بلا رقم كبير؛ كل سطر بأيقونته ويفتح شاشته (دعوة لا فعل)
+    // — والأول في بطاقة مع فعله حين يكون (805). «عليك» موجب بلون الخارج.
+    const first = summary.first;
+    const firstMoney = first?.action !== undefined && isMoneyAction(first.action.target);
     return (
-      <Surface density="list">
-        {summary.lines.map((l, i) => (
-          <ObjectRow
-            key={`${l.label}-${i}`}
-            leading={false}
-            label={l.label}
-            value={l.amount === null ? undefined : moneyNode(l.amount, l.tone === 'good' ? 'in' : l.tone === 'bad' ? 'loss' : undefined)}
-            onPress={l.target.startsWith('screen:') || navigable(l.target) ? () => onOpen(l.target) : undefined}
-          />
-        ))}
-      </Surface>
+      <>
+        {first !== undefined ? (
+          <div className="sim-ask-first">
+            <Row r={first.row} onOpen={onOpen} onReview={onReview} />
+            {first.action !== undefined ? (
+              <Button variant="primary" onPress={() => (firstMoney ? onReview(first.action!.label, first.action!.target) : onOpen(first.action!.target))}>
+                {first.action.label}
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+        {summary.lines.length > 0 ? (
+          <Surface density="list">
+            {summary.lines.map((l, i) => (
+              <ObjectRow
+                key={`${l.label}-${i}`}
+                leading={ICON84[l.icon]}
+                label={l.label}
+                caption={l.caption}
+                value={
+                  l.text !== undefined ? (
+                    <span className={l.late === true ? 'sim-ask-late' : undefined}>{l.text}</span>
+                  ) : l.amount === null ? undefined : (
+                    <Money value={moneyText(l.amount)} direction={l.direction} fils="small" />
+                  )
+                }
+                onPress={() => onOpen(l.target)}
+              />
+            ))}
+          </Surface>
+        ) : null}
+      </>
     );
   }
   if (time !== undefined) {
-    const best = time.bars.reduce((m, b, i) => (b.value > time.bars[m]!.value ? i : m), 0);
+    const bars = time.bars;
+    const best = bars.reduce((m, b, i) => (b.value > bars[m]!.value ? i : m), 0);
     return (
       <>
-        <ChartBars items={time.bars.map((b) => ({ label: b.label, value: dinars(b.value) }))} best={time.bars.length > 1 ? best : undefined} hidden={hidden} />
-        {time.bars.some((b) => b.current) ? <p className="sim-a84-note">اضغط أي عمود لترى قيمته. هذا الشهر لم ينتهِ.</p> : null}
+        <ChartBars
+          items={bars.map((b) => ({ label: b.label, shortLabel: b.shortLabel, value: dinars(b.value) }))}
+          best={bars.length > 1 ? best : undefined}
+          hidden={hidden}
+        />
+        {time.hint !== undefined ? <p className="sim-ask-hint">{time.hint}</p> : null}
       </>
     );
   }
   if (compare !== undefined) {
     const verb = (delta: number): string => (delta > 0 ? 'زادت' : delta < 0 ? 'نقصت' : 'كما كانت');
+    const well = (w: { label: string; amount: number }, now: boolean): ReactNode => (
+      <Well className={now ? 'sim-ask-pair-now' : undefined}>
+        <span className="mds-type-caption">{w.label}</span>
+        <Money value={moneyText(w.amount)} size="lg" fils="small" direction={w.amount < 0 ? 'loss' : undefined} />
+      </Well>
+    );
     return (
       <>
-        <div className="sim-a84-wells">
-          <Well>
-            <p className="sim-a84-well-label">{compare.a.label}</p>
-            <Money value={moneyText(compare.a.amount)} />
-          </Well>
-          <Well>
-            <p className="sim-a84-well-label">{compare.b.label}</p>
-            <Money value={moneyText(compare.b.amount)} />
-          </Well>
+        {/* المقارنة (401): الشهر الماضي، ثم هذا الشهر بلونه المعتمد. */}
+        <div className="sim-ask-pair">
+          {well(compare.b, false)}
+          {well(compare.a, true)}
         </div>
         {compare.changes !== undefined && compare.changes.length > 0 ? (
-          <>
-            <p className="sim-a84-heading">ما الذي غيّره؟</p>
+          <div className="sim-ask-why">
+            <h3 className="mds-type-label-strong">ما الذي غيّره؟</h3>
             <ChartRanked
-              items={compare.changes.map((ch) => ({ label: `${ch.label} ${verb(ch.delta)}`, value: dinars(Math.abs(ch.delta)), direction: ch.delta >= 0 ? 'in' : 'out' }))}
+              items={compare.changes.map((ch) => ({ label: `${ch.label} ${verb(ch.delta)}`, value: dinars(Math.abs(ch.delta)), direction: ch.delta === 0 ? undefined : ch.direction }))}
               hidden={hidden}
             />
-          </>
+          </div>
         ) : null}
       </>
     );
   }
   if (schedule !== undefined) {
+    // مواعيد (601–606): مجموعات بعناوينها («فات موعدها» بلون التنبيه)، وكل
+    // دفعة وزر «دفعتها» في نهايتها (بطاقة المراجعة، قاعدة 1).
     return (
       <>
         {schedule.groups.map((g) => (
-          <div key={g.label} className="sim-a84-group">
-            <p className="sim-a84-heading">{g.label}</p>
-            <Surface density="list">{g.rows.map((r, i) => rowOf(r, `${g.label}-${i}`, onOpen))}</Surface>
+          <div key={g.label} className="sim-ask-group">
+            <h3 className={`mds-type-label-strong${g.late === true ? ' sim-ask-late' : ''}`}>{g.label}</h3>
+            <Surface density="list">{g.rows.map((r, i) => <Row key={r.id ?? `${g.label}-${i}`} r={r} onOpen={onOpen} onReview={onReview} />)}</Surface>
           </div>
         ))}
-        <ActionButton x={x} onOpen={onOpen} onReview={onReview} />
       </>
     );
   }
   if (list !== undefined) {
-    const ordered = order === 'largest' ? [...list.rows].sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0)) : list.rows;
-    const rows = ordered.slice(0, 5);
+    // قائمة (301–307): الأول في بطاقة وحده (ولا يتكرر تحتها)، ثم خمسة على الأكثر،
+    // ثم «كل المنتجات (N)» داخل السطح.
+    const sorted = current === 'largest' ? [...list.rows].sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0)) : list.rows;
+    const sameAs = (r: Row84, f: Row84 | undefined): boolean => f !== undefined && (f.id !== undefined ? r.id === f.id : r.label === f.label && r.amount === f.amount);
+    const first = list.sort === undefined ? list.first : sorted.find((r) => sameAs(r, list.first)) ?? sorted[0];
+    const rest = sorted.filter((r) => !sameAs(r, first)).slice(0, 5);
     // شريط الحصص (201) للتفصيل بلا أهداف — صناديق وأنواع؛ والأسماء والطلبات صفوف تُفتح
-    const stackable = list.first === undefined && rows.length >= 2 && rows.length <= 4 && rows.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
-    const stack = stackable ? rows.map((r) => ({ label: r.label, value: dinars(r.amount ?? 0), percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rows), 1)) * 100) })) : [];
+    const stackable = first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
+    const stack = stackable ? rest.map((r) => ({ label: r.label, value: dinars(r.amount ?? 0), percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rest), 1)) * 100) })) : [];
     return (
       <>
         {stackable ? (
-          <>
-            <ChartStacked items={stack} hidden={hidden} />
-          </>
+          <ChartStacked items={stack} hidden={hidden} />
         ) : (
           <>
             {list.sort !== undefined ? (
@@ -281,27 +373,53 @@ function Detail({ x, hidden, onOpen, onReview }: Omit<Answer84ViewProps, 'answer
                   { value: 'oldest', label: 'الأقدم' },
                   { value: 'largest', label: 'الأكبر' },
                 ]}
-                value={order}
+                value={current}
                 onChange={(v) => setOrder(v === 'largest' ? 'largest' : 'oldest')}
               />
             ) : null}
-            {list.first !== undefined ? (
-              <Surface>{rowOf(list.first, 'first', onOpen, 'in')}</Surface>
+            {first !== undefined && list.sort !== undefined ? (
+              <div className="sim-ask-first">
+                <Row r={first} onOpen={onOpen} onReview={onReview} />
+                {x.action !== undefined ? (
+                  <Button variant="primary" onPress={() => (isMoneyAction(x.action!.target) ? onReview(x.action!.label, x.action!.target) : onOpen(x.action!.target))}>
+                    {x.action.label}
+                  </Button>
+                ) : null}
+              </div>
             ) : null}
-            {rows.length > 0 ? rowsOf(rows, onOpen) : null}
+            {rest.length > 0 || list.more !== undefined ? (
+              <Surface density="list">
+                {rest.map((r, i) => (
+                  <Row key={r.id ?? `${r.label}-${i}`} r={r} onOpen={onOpen} onReview={onReview} />
+                ))}
+                {list.more !== undefined ? (
+                  <Button variant="text" onPress={() => onOpen(`all:${list.more!.label}`)}>
+                    {list.more.label}
+                  </Button>
+                ) : null}
+              </Surface>
+            ) : null}
           </>
         )}
-        <ActionButton x={x} onOpen={onOpen} onReview={onReview} />
-        {list.more !== undefined ? (
-          <Button variant="secondary" onPress={() => onOpen(`all:${list.more!.label}`)}>
-            {list.more.label}
-          </Button>
-        ) : null}
+        {/* بلا بطاقة أولى (305: أسماء بلا أفعال، أو قائمة أفعالها للجميع): الفعل تحت القائمة. */}
+        {first === undefined || list.sort === undefined ? <ActionButton x={x} onOpen={onOpen} onReview={onReview} /> : null}
       </>
     );
   }
-  // نص بلا قوائم أو تفصيل بلا صفوف: الرقم وحده (وفعله إن كان).
-  return <ActionButton x={x} onOpen={onOpen} onReview={onReview} />;
+  // نص (701): كلمة بفعلها في الرقم، والصفوف (الطلب والمدفوع والباقي) تحتها —
+  // بلا زر ثانٍ. ورقم وتفصيل: الصفوف ثم الفعل.
+  const rows = listRowsOf(x);
+  return (
+    <>
+      {rows.length > 0 ? rowsOf(rows, onOpen, onReview) : null}
+      {x.shape === 'text' ? null : <ActionButton x={x} onOpen={onOpen} onReview={onReview} />}
+    </>
+  );
+}
+
+/** صفوف «نص» و«رقم وتفصيل» التي لا تُفتح كقائمة: بياناتها في answer.list. */
+function listRowsOf(x: Answer84): Row84[] {
+  return x.list?.rows ?? [];
 }
 
 function sumRows(rows: readonly Row84[]): number {
@@ -309,12 +427,14 @@ function sumRows(rows: readonly Row84[]): number {
 }
 
 export function Answer84View(props: Answer84ViewProps): ReactNode {
-  const { answer, hidden, onOpen, onReview } = props;
+  const { answer, hidden, onOpen, onReview, order, onOrder } = props;
+  // الملخص بلا رقم كبير (801–807): الجملة ثم الأسطر.
+  if (answer.shape === 'summary') return <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} order={order} onOrder={onOrder} />;
   if (answer.shape === 'number') return <Head x={answer} hidden={hidden} onOpen={onOpen} />;
   return (
     <div className="sim-a84" data-sim-a84-shape={answer.shape}>
       <Head x={answer} hidden={hidden} onOpen={onOpen} />
-      <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} />
+      <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} order={order} onOrder={onOrder} />
     </div>
   );
 }

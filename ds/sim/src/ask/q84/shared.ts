@@ -53,6 +53,10 @@ export interface Row84 {
   direction?: Dir84;
   /** الكمية التي لا تُقص مع الاسم («× 150»). */
   labelEnd?: string;
+  /** المتأخر: نص قيمته بلون التنبيه. */
+  late?: boolean;
+  /** صف دفعة مستحقة: زر «دفعتها» في نهايته يفتح بطاقة المراجعة (قاعدة 1). */
+  pay?: boolean;
   target?: string;
 }
 
@@ -156,6 +160,13 @@ export const yearOf = (isoDate: string): string => isoDate.slice(0, 4);
 /** تاريخ كما يُقرأ: 18/11/2026. */
 export const dateText = (isoDate: string): string =>
   `${Number(isoDate.slice(8, 10))}/${Number(isoDate.slice(5, 7))}/${isoDate.slice(0, 4)}`;
+
+/** موعد قريب من اليوم المثبت يُكتب كلمة: اليوم / غداً، وإلا dd/mm بلا صفر قائد. */
+export function dayWord(date: string): string {
+  if (date === SIM_TODAY) return 'اليوم';
+  if (date === addDays(SIM_TODAY, 1)) return 'غداً';
+  return `${Number(date.slice(8, 10))}/${Number(date.slice(5, 7))}`;
+}
 
 /** العمر بالأيام كما في صور المواعيد (601): «منذ 57 يوماً»، «منذ يومين». */
 export function daysAgoWord(n: number): string {
@@ -313,7 +324,7 @@ export function duePayments(s: SimStateLike, v: View): Due84[] {
  *  يومها كلمة (اليوم / غداً / الخميس). */
 export const dueRow = (o: Due84): Row84 => {
   const late = o.dueOn < SIM_TODAY;
-  return { id: o.id, label: o.name, caption: late ? daysAgoWord(daysSince(o.dueOn)) : dueWord(o.dueOn), amount: o.amount, target: o.id, late };
+  return { id: o.id, label: o.name, caption: late ? daysAgoWord(daysSince(o.dueOn)) : dueWord(o.dueOn), amount: o.amount, target: o.id, late, pay: true };
 };
 
 export function byCategory(v: View, r: PeriodRange): Map<string, number> {
