@@ -1,0 +1,110 @@
+/* AskTrial.css — MICRO-R8، القسم 1، الشكل «تجربة». */
+.mds-ask-trial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* الشيء الذي نجرّب عليه. */
+.mds-ask-trial-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  text-align: start;
+}
+
+.mds-ask-trial-pick:active { background-color: var(--mds-color-surface-pressed); }
+
+/* 23.2: زر الاختيار المعطَّل (من المضيف) يهدأ بلوني المعطَّل. */
+.mds-ask-trial-pick:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-ask-trial-pick-label {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-trial-pick-value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mds-ask-trial-pick svg { flex: none; }
+
+.mds-ask-trial-pick:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
+
+/* النسبة: الزران على الطرفين، والرقم كبير بينهما. */
+.mds-ask-trial-percent {
+  display: flex;
+  gap: 0;
+}
+
+.mds-ask-trial-percent .mds-quantity-stepper-button:first-child { margin-inline-end: auto; }
+.mds-ask-trial-percent .mds-quantity-stepper-button:last-child { margin-inline-start: auto; }
+
+.mds-ask-trial-percent .mds-quantity-stepper-input {
+  inline-size: 3ch;
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+/* النتيجة: غامقة كبطاقات الأرقام في التطبيق. */
+.mds-ask-trial-result {
+  display: grid;
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-ask-trial-result-label,
+.mds-ask-trial-result .mds-money-fraction,
+.mds-ask-trial-result .mds-money-unit {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-ask-trial-result-value .mds-money {
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  font-weight: var(--mds-type-number-lg-weight);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+.mds-ask-trial-result-line { margin: 0; }
+
+.mds-ask-trial-result-line .mds-money,
+.mds-ask-trial-result-line .mds-money-fraction,
+.mds-ask-trial-result-line .mds-money-unit {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* الخسارة: سطح فاتح بنغمة المشكلة. الكلمة تقولها، لا اللون وحده. */
+.mds-ask-trial-result--loss {
+  background-color: var(--mds-color-status-problem-bg);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-trial-result--loss .mds-ask-trial-result-label { color: var(--mds-color-status-problem-fg); }
+
+.mds-ask-trial-result--loss .mds-money { color: var(--mds-color-status-problem-fg); }
+
+.mds-ask-trial-result--loss .mds-money-fraction,
+.mds-ask-trial-result--loss .mds-money-unit { color: inherit; }

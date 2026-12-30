@@ -40,6 +40,7 @@ function barHeight(value: number, min: number, max: number): string {
 export function ChartBars({
   items,
   latest: latestProp,
+  best,
   hidden = false,
   className,
   id,
@@ -188,6 +189,7 @@ export function ChartBars({
                     'mds-chart-bars-bar',
                     'mds-chart-bars-bar--negative',
                     i === latest ? 'mds-chart-bars-bar--latest-negative' : '',
+                    i === best ? 'mds-chart-bars-bar--best' : '',
                     d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
                     scrub === i ? 'mds-chart-bars-bar--scrub' : '',
                   ]
@@ -207,6 +209,7 @@ export function ChartBars({
                   className={[
                     'mds-chart-bars-bar',
                     i === latest ? (anyNegative ? 'mds-chart-bars-bar--latest-negative' : 'mds-chart-bars-bar--latest') : '',
+                    i === best ? 'mds-chart-bars-bar--best' : '',
                     d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
                     scrub === i ? 'mds-chart-bars-bar--scrub' : '',
                   ]
@@ -238,7 +241,7 @@ export function ChartBars({
                 دالة المكتبة (79ز: «−35.000 د» لا «−35») فوق العمود تحت
                 خط الصفر، ولا تُكتب البتة حين يزيد عدد الأعمدة على 6
                 (تظهر عند اللمس) — والدرع يقيها الإخفاء كما البقية. */}
-            {d.value < 0 && !hidden && items.length <= 6 ? (
+            {d.value < 0 && !hidden && i !== best && items.length <= 6 ? (
               <span
                 className="mds-chart-bars-negative-value"
                 style={{ insetBlockEnd: `calc(100% - ${zeroOffset} + var(--mds-space-4))` }}

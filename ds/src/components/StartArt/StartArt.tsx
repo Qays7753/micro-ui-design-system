@@ -9,8 +9,8 @@
  *
  * زر الرجوع فوق اللوحة من الشاشة، لا من هنا.
  */
-import { BAND_ART, WELCOME_TILES } from './StartArt.art';
-import type { StartArtProps } from './StartArt.types';
+import { BAND_ART, TILE_ART, WELCOME_TILES } from './StartArt.art';
+import type { StartArtProps, StartArtTileScene } from './StartArt.types';
 import './StartArt.css';
 import { t } from '../../i18n/ar';
 
@@ -37,6 +37,8 @@ function projectSvg(
     .replace(/>/g, '&gt;');
   return svg.replace(seed, escaped);
 }
+
+const isTile = (scene: string): scene is StartArtTileScene => scene in TILE_ART;
 
 export function StartArt({
   scene,
@@ -69,6 +71,11 @@ export function StartArt({
             dangerouslySetInnerHTML={{ __html: svg }}
           />
         ))
+      ) : isTile(scene) ? (
+        <div
+          className={`mds-start-art-tile mds-start-art-tile--${TILE_ART[scene].part} mds-start-art-tile--alone`}
+          dangerouslySetInnerHTML={{ __html: TILE_ART[scene].svg }}
+        />
       ) : (
         <div key={scene} className="mds-start-art-frame">
           {/* conf98 جولة التطابق (نموذج J06): اسم المشروع على
