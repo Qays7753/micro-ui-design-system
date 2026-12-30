@@ -447,7 +447,8 @@ describe('صدق أرقام «اسأل» · الشاشة والمحادثة يق
     await send('شو عندي اليوم؟');
     // MICRO-R8 (شكل مواعيد): عدد طلبات اليوم في قناة العدّ ثم الكلمة
     const todayCount = todayScheduledOf(ORDERS).length;
-    expect(conv()).toContain(todayCount === 1 ? 'طلب واحد' : todayCount === 2 ? 'طلبان' : `${todayCount} طلبات`);
+    // صيغ العدد من دالة العدد (فحص المنسق 31/12): «13 طلباً» لا «13 طلبات»
+    expect(conv()).toContain(todayCount === 1 ? 'طلب واحد' : todayCount === 2 ? 'طلبان' : `${todayCount} ${todayCount <= 10 ? 'طلبات' : 'طلباً'}`);
     },
     30_000,
   );
