@@ -3,12 +3,11 @@
  * (occurrencesOf) ودفعات «عليك» المتأخرة؛ الموعد القريب يُكتب «اليوم»/
  * «غداً»؛ و«دفعتها» تفتح بطاقة المراجعة لا تنفّذ (قاعدة 2).
  */
-import { debtsSummary, SIM_TODAY } from '../../data';
+import { SIM_TODAY, WEEK_END, debtsSummary } from '../../data';
 import type { Question84 } from './shared';
 import {
   MONTH_END,
   MOVES_COUNT,
-  WEEK_END,
   agoWord,
   balanceOf,
   c,
