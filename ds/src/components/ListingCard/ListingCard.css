@@ -531,6 +531,10 @@
   gap: var(--mds-layout-tile-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  /* البند 253 (13.38، L9): الشريط يتوقف على بطاقاته بداية كل واحدة على
+     خط المحتوى (proximity)، وعقد الحافة كما في أشرطة المكتبة كلها. */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   padding-inline: var(--mds-layout-screen-margin-phone);
 
@@ -539,6 +543,10 @@
 }
 
 .mds-card-strip::-webkit-scrollbar { display: none; }
+
+.mds-card-strip > * {
+  scroll-snap-align: start;
+}
 
 /* Market loading (R2 §2 التحميل): المربع 1:1 ينبض بلون الهيكل ثم
    ثلاثة مستطيلات بعرض 50% و90% و60%. */

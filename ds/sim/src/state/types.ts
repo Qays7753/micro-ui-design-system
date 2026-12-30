@@ -327,6 +327,12 @@ export interface UiState {
    *  مفاتيح (التركيب الأولي بلا تركيز). تُلغى بإغلاق البحث
    *  (ui/searchClose — §3 «إلغاء ما كُتب») وبمغادرة التبويب. */
   searchReturn: { screen: Screen; query: string } | null;
+  /** MICRO-R8 (القسم 4): لافتات «أول…» التي عُرضت وخرج المالك من الشاشة
+   *  بعدها — كل لافتة تظهر مرة واحدة في الجلسة. */
+  firstSeen?: Partial<Record<'order' | 'amount' | 'delivery', boolean>>;
+  /** MICRO-R8: بطاقة «كم معك الآن؟» مفتوحة فوق «رصيدك —» (ضغط «اكتب كم
+   *  معك» يرجع إلى البطاقة نفسها). */
+  openingCardOpen?: boolean;
   /** قرار 21 (سوق v1 — سلوك TabBar): آخر شاشة تصفح سوق (M-01..M-04
    *  وM-11) كان فيها — يرجع إليها تبويب السوق من تبويب آخر، كما
    *  تُركت بفلاترها وترتيبها وموضع تمريرها. */
@@ -537,6 +543,13 @@ export interface SimState {
   /** MICRO-R8: الصناديق التي تُرك حقلها فارغاً في «كم معك الآن؟» — رصيدها
    *  «—» لا صفر (حتى مع 'written'). */
   openingUnknown?: FundId[];
+  /** MICRO-R8: يوم إنشاء المشروع الجديد (ISO) — «أكمل متى شئت» يختفي بعد
+   *  7 أيام منه ولا يرجع إلا بعد مسح بيانات المشروع؛ وغائبه = السيناريو
+   *  العادي (لا لافتات «أول…» ولا «أكمل متى شئت»). */
+  projectCreatedAt?: string;
+  /** MICRO-R8: فُتح السوق مرة واحدة على الأقل — صف «ابحث عن مورّد»
+   *  يختفي بعدها. */
+  marketOpened?: boolean;
 
   /** الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): بعد الدمج يصير
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
@@ -739,6 +752,12 @@ export type SimAction =
    *  تتخطى السؤال فيصير الرصيد «—» مع «اكتب كم معك». */
   | { type: 'project/opening'; cash: number | null; account: number | null }
   | { type: 'project/openingSkip' }
+  /** MICRO-R8 (القسم 4): لافتة «أول…» عُرضت وخرج المالك من الشاشة. */
+  | { type: 'ui/firstSeen'; kind: 'order' | 'amount' | 'delivery' }
+  /** MICRO-R8: بطاقة «كم معك الآن؟» مفتوحة أو مغلقة فوق «رصيدك —». */
+  | { type: 'ui/openingCard'; open: boolean }
+  /** MICRO-R8: فُتح السوق — صف «ابحث عن مورّد» يختفي. */
+  | { type: 'market/opened' }
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }

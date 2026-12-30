@@ -185,7 +185,12 @@ export function PhotoCrop({
   const imageStyle: CSSProperties = box
     ? {
         inlineSize: box.naturalWidth * baseScale(box),
-        transform: `translate(calc(-50% + ${view.dx}px), calc(-50% + ${view.dy}px)) scale(${view.zoom})`,
+        // البند 253 (13.20): التمركز بلا جهة فيزيائية — حافة بداية الصورة على
+        // وسط المسرح (inset-inline-start: 50% في CSS) وهامش بداية سالب بنصف
+        // عرضها المعروف هنا، فوسطها على الوسط في الاتجاهين، والتحويل
+        // يبدأ من dy وحده (dx في الموضع لا في التحويل).
+        marginInlineStart: (-box.naturalWidth * baseScale(box)) / 2,
+        transform: `translate(${view.dx}px, calc(-50% + ${view.dy}px)) scale(${view.zoom})`,
       }
     : { visibility: 'hidden' };
 
