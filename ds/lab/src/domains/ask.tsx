@@ -226,6 +226,9 @@ function AskPanelGarden() {
   const [thinkBusy, setThinkBusy] = useState(true);
   const [pulseKey, setPulseKey] = useState(0);
   const [pulseBusy, setPulseBusy] = useState(true);
+  // MICRO-R8: the vertical-list specimen — its own typed word and key.
+  const [listKey, setListKey] = useState(0);
+  const [listTyping, setListTyping] = useState('دين');
   // The stage specimens keep their writing state after a send (the
   // pressed send would otherwise empty the field into a LIVE mic and
   // swap the specimen's tree mid-scan — DIAGNOSIS-PHONE #79's lesson:
@@ -383,6 +386,30 @@ function AskPanelGarden() {
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
           </AskPanel>
+        </div>
+      </div>
+      {/* MICRO-R8: القائمة العمودية — كل سؤال كامل في سطره تحت بعض،
+          وسبب السؤال الأول تحته، والكلمة التي كتبها المستخدم بلونها،
+          و«كل الأسئلة» آخرها (يظهر حين يُعطى فعله). الضغط على أي سؤال
+          يرسله، والعدّاد أسفل الصفحة يظهره. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8: القائمة العمودية — سبب السؤال، والكلمة المكتوبة بلونها، و«كل الأسئلة»</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={'list-' + listKey}
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
+            empty
+            welcome="كيف أساعدك اليوم؟"
+            value={listTyping}
+            onChange={setListTyping}
+            suggestionsLayout="list"
+            match="دين"
+            suggestions={[{ text: 'مين عليه دين لي؟', line: '3 دفعات فات موعدها' }, 'كم الدين عليّ الآن؟', 'كم دخل هذا الأسبوع؟']}
+            onAllSuggestions={() => setSent(ar['ask.allQuestions'].text)}
+            onSuggestion={(s) => setSent(s)}
+            onSend={(v) => { setSent(v); setListTyping(''); }}
+            onDismiss={() => setListKey((k) => k + 1)}
+          />
         </div>
       </div>
       {sent ? <div className="lab-row lab-row--full"><span className="lab-label">{sent}</span></div> : null}
@@ -1065,11 +1092,108 @@ function AskPanelOptionsGarden() {
   );
 }
 
+/** MICRO-R8 (الدفعة 1، القسم 1): الشكل «تجربة» — كل قيمة عند المضيف
+ *  (المختبر هنا): اختيار الشيء يبدّله، والنسبة وطريقة الحساب يغيّران
+ *  النتيجة، و«أضف التكلفة» يعطي المنتج الناقص تكلفته. المكوّن نفسه
+ *  لا يحسب ولا يحفظ — القيم والنتيجة تُمرَّر إليه. */
+const TRIAL_PRODUCTS: { name: string; cost: number | null }[] = [
+  { name: 'توزيعة عصارية', cost: 1100 },
+  { name: 'كيكة شوكولاتة', cost: 800 },
+  { name: 'ميدالية مطرزة', cost: null },
+];
+const dinars = (fils: number) => (fils / 1000).toFixed(3);
+
+function AskTrialGarden() {
+  const [pick, setPick] = useState(0);
+  const [percent, setPercent] = useState(30);
+  const [basis, setBasis] = useState('cost');
+  const [added, setAdded] = useState(false);
+  const product = TRIAL_PRODUCTS[pick]!;
+  const cost = product.cost ?? (added ? 900 : null);
+  const price = cost === null ? null : basis === 'cost' ? Math.round(cost * (1 + percent / 100)) : Math.round(cost / (1 - percent / 100));
+  const value = price === null ? null : dinars(price);
+  const line = cost === null
+    ? 'لا نعرف تكلفة هذا المنتج.'
+    : `التكلفة ${dinars(cost)} د، وربحك في الحبة ${dinars(price! - cost)} د`;
+  // The loss specimen: a typed price under the cost is a loss in the unit.
+  const [lossPick, setLossPick] = useState(1);
+  const [lossPrice, setLossPrice] = useState('0.600');
+  const lossCost = TRIAL_PRODUCTS[lossPick]!.cost ?? 0;
+  const loss = Math.max(0, Math.round(lossCost - Number(lossPrice) * 1000));
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskTrial
+          label="بكم أبيع؟"
+          pick={{ label: 'المنتج', value: product.name, onPress: () => { setPick((i) => (i + 1) % TRIAL_PRODUCTS.length); setAdded(false); } }}
+          input={{ kind: 'percent', label: 'النسبة', value: percent, onChange: setPercent }}
+          basis={{
+            label: 'طريقة الحساب',
+            value: basis,
+            onChange: setBasis,
+            options: [{ value: 'cost', label: 'فوق التكلفة' }, { value: 'price', label: 'من سعر البيع' }],
+          }}
+          result={{ label: 'بِع بـ', value, line }}
+          action={cost === null ? { label: 'أضف التكلفة', onPress: () => setAdded(true) } : undefined}
+        />
+      </div>
+      {/* الخسارة (البند 7 من «يختلف عن المعتمد»): البطاقة فاتحة بلون
+          الخسارة، والكلمة مكتوبة في التسمية. المدخل هنا مبلغ يكتبه
+          المستخدم. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8: خسارة في الحبة — والمدخل مبلغ يُكتب</span>
+        <AskTrial
+          label="بكم أبيع؟"
+          pick={{ label: 'المنتج', value: TRIAL_PRODUCTS[lossPick]!.name, onPress: () => setLossPick((i) => (i + 1) % TRIAL_PRODUCTS.length) }}
+          input={{ kind: 'amount', label: 'السعر الجديد للمكوّن', value: lossPrice, onChange: setLossPrice }}
+          result={{
+            label: loss > 0 ? 'خسارة في الحبة' : 'ربحك في الحبة',
+            value: dinars(loss),
+            loss: loss > 0,
+            line: `التكلفة ${dinars(lossCost)} د`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** MICRO-R8 (الدفعة 2، القسم 3): بطاقة إذن المساعد الذكي — «عدّل» يفتح
+ *  النص، و«أرسل السؤال» و«لا ترسل» يظهران نتيجتهما على الصفحة. وحالة
+ *  «يُرسل الآن» بمفتاحها (لا زر معطَّل دائماً في المختبر). */
+function AskConsentGarden() {
+  const [value, setValue] = useState('كيف أصوّر منتجاتي؟');
+  const [outcome, setOutcome] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskConsent
+          value={value}
+          onChange={setValue}
+          onSend={(text) => setOutcome(`أُرسل إلى المساعد الذكي: ${text}`)}
+          onRefuse={() => setOutcome('حسناً، لم أُرسل شيئاً.')}
+        />
+        {outcome ? <span className="lab-label">{outcome}</span> : null}
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('ask.stateBusy')}: يُرسل الآن — الزران لا يعملان</span>
+        <div className="lab-sheet-stage">
+          <Button size="sm" variant="secondary" onPress={() => setBusy((b) => !b)}>
+            {busy ? 'انتهى الإرسال' : 'يُرسل الآن'}
+          </Button>
+          <AskConsent value={value} onChange={setValue} onSend={(text) => setOutcome(`أُرسل إلى المساعد الذكي: ${text}`)} onRefuse={() => setOutcome('حسناً، لم أُرسل شيئاً.')} busy={busy} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const askSections: DomainSection[] = [
   { id: 'voice-input', name: t('lab.h.voiceInput'), content: <VoiceInputGarden /> },
   { id: 'ask-panel-options', name: 'خيارات 0.20.0 — المبلغ والصوت والنص الإرشادي', content: <AskPanelOptionsGarden /> },
   { id: 'ask-draft-card', name: t('lab.h.askDraftCard'), content: <AskDraftCardGarden /> },
   { id: 'ask-replies', name: t('lab.h.askReplies'), content: <AskRepliesGarden /> },
+  { id: 'ask-trial', name: t('lab.h.askTrial'), content: <AskTrialGarden /> },
+  { id: 'ask-consent', name: t('lab.h.askConsent'), content: <AskConsentGarden /> },
   { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
   { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
   { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <AskAnswerGarden /> },
