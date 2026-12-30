@@ -112,11 +112,17 @@ export function projectStage(state: SimState): ProjectStage {
   return projectIsEmpty(state) ? 'empty' : 'active';
 }
 
-/** رصيد صندوق معروف؟ — السيناريو العادي (غائب) أو صندوق كتبه المالك
- *  (وليس في openingUnknown). وفي 'unasked' و'skipped'، وفي الصندوق الذي
- *  تُرك حقلها فارغاً، الرصيد «—» لا رقم من الحركات وحدها (القسم 4:
- *  «الحقل المتروك فارغاً يبقى «—»» و«لا رقم من الحركات وحدها»). */
+/** رصيد صندوق معروف؟ — المصدر الوحيد: كل شاشة تعرض رصيد صندوق أو
+ *  مجموع الصناديق تسأله ولا تقرأ علم الافتتاحية من مكان آخر.
+ *  - مفتاح لوحة المحاكاة «افتتاحي غير معروف (الكاش)» (§7.3): الكاش غير
+ *    معروف حتى أول مطابقة تُتمه (recon/apply بknownFund يطفئه) — والمجموع
+ *    الذي فيه يصير مجهولاً. كان مواعيد الدفع تقرأ المفتاح وحدها،
+ *    فلما قرأت هذه الدالة قبله ظهر «رصيدك» برقم وهو غير معروف (K2).
+ *  - السيناريو العادي (openingState غائب) أو صندوق كتبه المالك (وليس
+ *    في openingUnknown)؛ وفي 'unasked' و'skipped'، وفي الصندوق الذي تُرك
+ *    حقلها فارغاً، الرصيد «—» لا رقم من الحركات وحدها (القسم 4). */
 export function fundOpeningKnown(state: SimState, fund: FundId): boolean {
+  if (state.toggles.unknownOpening && fund === 'cash') return false;
   if (state.openingState === undefined) return true;
   if (state.openingState !== 'written') return false;
   return !(state.openingUnknown ?? []).includes(fund);
