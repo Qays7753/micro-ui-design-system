@@ -2,6 +2,13 @@
  * PageSearch.css — منقول من MICRO-SEARCH.html، بمدده ومنحنياته.
  * القاعدة: ما في `.mds-page-search` زمن الإغلاق، وما في `--open` زمن الفتح.
  * لا يتحرك إلا transform وopacity.
+ *
+ * البند 253 (13.20): المواضع منطقية — «right/left» في المقيسات أسماء
+ * فيزيائية لمعنى منطقي: ‏`--mds-page-search-right` عرض أزرار طرف البداية
+ * (startRef) و`--mds-page-search-left` عرض أزرار طرف النهاية (endRef)،
+ * فصار الأول inset-inline-start والثاني inset-inline-end؛ والمكان في RTL
+ * كما كان حرفياً. إشارات translateX وأصل التحويل تبقى فيزيائية من النموذج
+ * (مقيسة على RTL) — دعم LTR لحركة الفتح لم يُقس بعد.
  */
 .mds-page-search {
   --mds-page-search-ease: var(--mds-motion-ease-micro);
@@ -28,7 +35,7 @@
 
 .mds-page-search-bar {
   position: relative;
-  z-index: 3;
+  z-index: var(--mds-layer-bars);
   flex: none;
   block-size: var(--mds-size-control-lg);
 }
@@ -78,8 +85,8 @@
 .mds-page-search-field {
   position: absolute;
   inset-block-start: var(--mds-space-8);
-  right: var(--mds-space-12);
-  left: var(--mds-space-12);
+  inset-inline-start: var(--mds-space-12);
+  inset-inline-end: var(--mds-space-12);
   block-size: var(--mds-size-control-xs);
   pointer-events: none;
   transform: translateY(var(--mds-page-search-down));
@@ -100,24 +107,24 @@
 
 /* الطرف 21: يدخل بكسلاً تحت الوسط، فلا يظهر خط بينهما. */
 .mds-page-search-cap--right {
-  right: 0;
+  inset-inline-start: 0;
   inline-size: 21px;
-  border-right-width: 1px;
+  border-inline-start-width: 1px;
   border-radius: 0 20px 20px 0;
   transform: translateX(calc(-1 * var(--mds-page-search-right)));
 }
 
 .mds-page-search-cap--left {
-  left: 0;
+  inset-inline-end: 0;
   inline-size: 21px;
-  border-left-width: 1px;
+  border-inline-end-width: 1px;
   border-radius: 20px 0 0 20px;
   transform: translateX(var(--mds-page-search-left));
 }
 
 .mds-page-search-middle {
-  right: 20px;
-  left: 20px;
+  inset-inline-start: 20px;
+  inset-inline-end: 20px;
   transform: translateX(calc(-1 * var(--mds-page-search-right))) scaleX(var(--mds-page-search-scale));
   transform-origin: 100% 50%;
 }
@@ -130,8 +137,8 @@
 .mds-page-search-content {
   position: absolute;
   inset-block: 0;
-  right: var(--mds-layout-page-search-padding);
-  left: 0;
+  inset-inline-start: var(--mds-layout-page-search-padding);
+  inset-inline-end: 0;
   display: flex;
   align-items: center;
   gap: var(--mds-space-8);
@@ -164,12 +171,12 @@
   position: relative;
   flex: 1;
   block-size: var(--mds-size-control-xs);
-  margin-left: calc(var(--mds-page-search-right) + var(--mds-page-search-left) + var(--mds-layout-page-search-padding));
+  margin-inline-end: calc(var(--mds-page-search-right) + var(--mds-page-search-left) + var(--mds-layout-page-search-padding));
   overflow: hidden;
 }
 
 .mds-page-search--open .mds-page-search-words {
-  margin-left: var(--mds-size-page-search-end);
+  margin-inline-end: var(--mds-size-page-search-end);
 }
 
 .mds-page-search-phrase {
@@ -305,7 +312,7 @@
 }
 
 .mds-page-search-clear {
-  left: var(--mds-layout-page-search-clear);
+  inset-inline-end: var(--mds-layout-page-search-clear);
   display: grid;
   place-items: center;
   inline-size: var(--mds-size-touch-min);
@@ -324,7 +331,7 @@
 }
 
 .mds-page-search-cancel {
-  left: var(--mds-space-4);
+  inset-inline-end: var(--mds-space-4);
   padding-inline: var(--mds-space-12);
   color: var(--mds-color-brand-text);
   font-family: inherit;
@@ -355,8 +362,8 @@
 .mds-page-search-opener {
   position: absolute;
   inset-block-start: var(--mds-space-4);
-  right: calc(var(--mds-space-12) + var(--mds-page-search-right));
-  left: calc(var(--mds-space-12) + var(--mds-page-search-left));
+  inset-inline-start: calc(var(--mds-space-12) + var(--mds-page-search-right));
+  inset-inline-end: calc(var(--mds-space-12) + var(--mds-page-search-left));
   block-size: var(--mds-size-touch-min);
   margin: 0;
   padding: 0;
@@ -418,7 +425,7 @@
 /* ── شاشة البحث: من تحت الشريط، ولوحة المفاتيح تغطي أسفلها ── */
 .mds-page-search-results {
   position: absolute;
-  z-index: 2;
+  z-index: var(--mds-layer-sticky);
   inset: var(--mds-size-control-lg) 0 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
