@@ -7,6 +7,7 @@
  * (23.22: never an amount inside Ask answers) can be applied by the UI.
  */
 import type { SimRole } from '../data/types';
+import type { Answer84 } from './q84/shared';
 
 /** One inline piece of an answer sentence: words stay words, amounts stay
  *  amounts — and counts ride their own part too (DIAGNOSIS 219: لا رقم
@@ -15,7 +16,10 @@ export type AskInlinePart =
   | { t: 'word'; text: string }
   | { t: 'amount'; fils: number }
   | { t: 'pct'; signed: number }
-  | { t: 'count'; n: number };
+  | { t: 'count'; n: number }
+  /* MICRO-R8: كسر عشري مشتق من المبالغ («من كل 10 دنانير: 6.1») — ليس
+   *  مبلغاً بالفلس، ويُخفى مع «إخفاء المبالغ» لأنه يحسب منها. */
+  | { t: 'decimal'; value: number };
 
 /** A table cell: text or a dinar amount. */
 export type AskCell = { text: string } | { amount: number };
@@ -73,8 +77,22 @@ export interface SimStateLike {
     fund?: string;
     from?: string;
     to?: string;
+    /* MICRO-R8 (الأسئلة الـ84): حقول يحتاجها حساب الأجوبة من الحالة
+     * نفسها — التصنيف والطلب المرتبط والملاحظة والحركة المرتبطة. */
+    category?: string;
+    linkedOrderId?: string;
+    linkedDebtId?: string;
+    note?: string | null;
   }>;
-  orders: ReadonlyArray<{ id: string; project: string; customer: string; content: string; price: number | null; dueDate: string | null; time: string | null; status: string }>;
+  orders: ReadonlyArray<{
+    id: string; project: string; customer: string; content: string; price: number | null;
+    dueDate: string | null; time: string | null; status: string;
+    /* MICRO-R8: البنود والدفعة المقدمة والتكلفة — لربح الطلبات والمنتجات. */
+    lines?: readonly { product: string; qty: number; unit: string; price: number | null }[];
+    prepaid?: number;
+    cost?: number | null;
+    note?: string;
+  }>;
   debts: ReadonlyArray<{ id: string; party: string; side: 'forYou' | 'againstYou'; remaining: number; dueDate: string | null; overdue: boolean; settled: boolean; since: string }>;
   deliveries: ReadonlyArray<{ id: string; driver: string | null; status: string; date: string }>;
   /* بند 3 (أمر المالك 30/12/2026): «كم ربحت هالشهر؟» من حساب الربح
@@ -93,11 +111,18 @@ export interface SimStateLike {
     source: 'user' | 'debt';
     linkedDebtId?: string;
   }>;
-  paymentOccurrences?: ReadonlyArray<{ scheduleId: string; dueOn: string; state: 'open' | 'paid' | 'skipped' }>;
+  paymentOccurrences?: ReadonlyArray<{
+    id?: string;
+    scheduleId: string;
+    dueOn: string;
+    /* مبلغ الدفعة المخزَّن (فلس) — من موعده إن لم يُخزَّن بعد. */
+    amount?: number;
+    state: 'open' | 'paid' | 'skipped';
+  }>;
 }
 
 export type AskResult =
-  | { status: 'answer'; parts: AskPart[] }
+  | { status: 'answer'; parts: AskPart[]; answer84?: Answer84 }
   | { status: 'limit'; text: string }
   /** بند 4 (أمر المالك 30/12/2026): محتمل — «هل تقصد:» بأزرار
    *  أقرب الأسئلة (2-3). */
