@@ -186,12 +186,9 @@
   flex-direction: column;
 }
 
-.sim-start-fixed .mds-button--primary,
-.sim-start-fixed .mds-button--secondary {
-  min-block-size: 52px;
-}
-
-/* الزر الأساسي: عرض كامل 342 (النموذج). Button بcontent-box:
+/* ارتفاع الزر 52 أصلاً من Button (size.button) — قاعدة المحاكي القديمة
+   كانت تكراره فحُذفت في جولة المكوّنات. الزر الأساسي: عرض كامل 342
+   (النموذج). Button بcontent-box:
    100% تعطي المحتوى بلا padding — border-box يجعل 342 خارجية. */
 .sim-start-fixed .mds-button--primary {
   inline-size: 100%;
