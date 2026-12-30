@@ -61,7 +61,7 @@ export function NotificationRow({
           <p className="mds-notification-row-text">
             <Sentence parts={item.text} hidden={hidden} />
           </p>
-          /* R3/الفحص 21 (13.21 — جولة المكوّنات البند 3): كل نص قد يحمل وقتاً أو تاريخاً أو هاتفاً يعزل أرقامه بـLTR من المكوّن نفسه — المضيف يمرّر نصاً خاماً. */
+          {/* R3/الفحص 21 (13.21 — جولة المكوّنات البند 3): كل نص قد يحمل وقتاً أو تاريخاً أو هاتفاً يعزل أرقامه بـLTR من المكوّن نفسه — المضيف يمرّر نصاً خاماً. */}
           {item.context ? <span className="mds-notification-row-context mds-notification-kit-context">{IsolatedText({ text: item.context })}</span> : null}
         </div>
         <span className="mds-notification-row-time" aria-hidden="true">
