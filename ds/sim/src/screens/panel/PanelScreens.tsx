@@ -258,6 +258,14 @@ function K01Body({
   const savedName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
   const person = PERSON_OF_ROLE[role ?? 'owner']?.name ?? 'مها الفايز';
   const caption = ROLE_CAPTIONS[role ?? 'owner'] ?? 'مالك';
+  /* MICRO-PANEL-2.0 §6 (الأدوار) — أمر المالك (جولة المكوّنات، البند 1):
+   * صاحب المشروع عنوانه مشروعه وسطره «اسمك، ومالك»؛ والمورّد بلا مشروع
+   * عنوانه عملُه، والسائق والمراجع عنوانهما اسمهما، وسطر كلٍّ دوره وحده.
+   * كان العنوان اسم المشروع الحالي لكل دور، فيرى المورد «Zman Greens»
+   * عنواناً له وليس مشروعه. بلا نص جديد: كل كلمة موجودة. */
+  const ownsProject = (role ?? 'owner') === 'owner';
+  const accountTitle = ownsProject ? savedName : person;
+  const accountSub = ownsProject ? `${person}، ${caption}` : caption;
   /** K03: قسم «مشاريعي وأعمالي» مفتوح — قائمة تبديل المشروع في مكانه.
    *  K04: ورقة «صورة المشروع» مفتوحة فوق القائمة. الصفحات الفرعية
    *  (k05..k10) في الحالة (ui.panelPage) للحي والقياس سويًا — الجسر
@@ -349,15 +357,15 @@ function K01Body({
                     حسب الدور — لا أسماء نموذج ثابتة. اسم المشروع الطويل
                     SlideName (MICRO-R7 1/13 §3 وM04): سطر واحد يخفّ
                     طرفه ويمشي، والطرف من `sim-apanel-account-name`. */}
-                <SlideName className="sim-apanel-account-name">{savedName}</SlideName>
-                <span className="sim-apanel-account-sub">{person}، {caption}</span>
+                <SlideName className="sim-apanel-account-name">{accountTitle}</SlideName>
+                <span className="sim-apanel-account-sub">{accountSub}</span>
               </span>
               <span className="sim-apanel-account-arrow" aria-hidden="true">
                 <ChevronDownIcon size={16} />
               </span>
             </button>
             ) : (
-            <div className="sim-apanel-account" aria-label={`${current.name} — حسابك`}>
+            <div className="sim-apanel-account" aria-label={`${accountTitle} — حسابك`}>
               <span className="sim-apanel-avatar" aria-hidden="true">
                 {role === 'owner' ? (
                   <>
@@ -378,8 +386,8 @@ function K01Body({
                 )}
               </span>
               <span className="sim-apanel-account-text">
-                <SlideName className="sim-apanel-account-name">{savedName}</SlideName>
-                <span className="sim-apanel-account-sub">{person}، {caption}</span>
+                <SlideName className="sim-apanel-account-name">{accountTitle}</SlideName>
+                <span className="sim-apanel-account-sub">{accountSub}</span>
               </span>
             </div>
             )}
@@ -389,8 +397,24 @@ function K01Body({
                 line="الوثائق، والسيارة، والأسعار"
                 circleBg={CIRCLE.account}
                 icon={<UserSwitchIcon size={20} />}
+                onPress={() => {
+                  closePanel();
+                  dispatch({ type: 'ui/navigate', screen: 'driverFile', kind: 'forward' });
+                }}
               />
-            ) : projectsOpen ? (
+            ) : role === 'supplier' ? (
+              /* §6: صفوف بطاقة المورّد بلا مشروع «إعلاناتي» وحدها — لا
+                 «إعدادات المشروع» ولا «أدواتي» (مشروع ليس له). */
+              <PanelRow
+                title="إعلاناتي"
+                circleBg={CIRCLE.project}
+                icon={<NavMarketIcon size={20} weight="fill" />}
+                onPress={() => {
+                  closePanel();
+                  dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
+                }}
+              />
+            ) : role === 'reviewer' ? null : projectsOpen ? (
               <div className="sim-apanel-picker">
                 {/* المختار: رسم المشروع في مربع 44 وعلامة التحقق نهاية
                     الصف (النموذج K03) — بطاقة مستقلة في موضع بطاقة
@@ -444,7 +468,7 @@ function K01Body({
                 </div>
                 ) : null}
               </div>
-            ) : (
+            ) : ownsProject ? (
               <>
                 <PanelRow
                   title="إعدادات المشروع"
@@ -465,13 +489,11 @@ function K01Body({
                     if (role === 'owner') {
                       closePanel();
                       dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' });
-                    } else {
-                      setToolsMark(true);
                     }
                   }}
                 />
               </>
-            )}
+            ) : null}
           </div>
 
           <PanelSection title="إعدادات الحساب" />
@@ -1097,10 +1119,16 @@ function DevicesSection({
  *  (النموذج: بطاقتان عند 188 h184 و420 h128). */
 function K07({ onBack }: { onBack: () => void }) {
   const dispatch = useSimDispatch();
-  const { project } = useSim();
+  const { project, role } = useSim();
+  /* أمر المالك (جولة المكوّنات، البند 1): لا يظهر له مشروع ليس له —
+     «مشاريعك» لصاحب المشروع وحده (PROJECTS كلها له)؛ والمورّد والسائق
+     والمراجع يرون «أعمال أخرى» وحدها. */
+  const ownsProject = (role ?? 'owner') === 'owner';
   return (
     <SubPage title="مشاريعي وأعمالي">
       <SubPageBack onBack={onBack} />
+      {ownsProject ? (
+      <>
       <PageSection title="مشاريعك" />
       <SubCard>
         {/* كل مشروع بصورته 44 برسمه، والمختار علامة التحقق نهاية
@@ -1143,6 +1171,8 @@ function K07({ onBack }: { onBack: () => void }) {
         />
         ) : null}
       </SubCard>
+      </>
+      ) : null}
       <PageSection title="أعمال أخرى" />
       <SubCard>
         <SubRow
