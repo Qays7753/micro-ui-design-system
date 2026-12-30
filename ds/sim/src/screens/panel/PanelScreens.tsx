@@ -22,9 +22,16 @@
  */
 import {
   AboutFillIcon,
+  Button,
   CheckSelectIcon,
   ConfirmSheet,
+  ErrorState,
   ImagePickerIcon,
+  InlineBanner,
+  ObjectRow,
+  OfflineIcon,
+  Section,
+  Surface,
   AccountUserIcon,
   AmountsFillIcon,
   ArrowBackIcon,
@@ -33,9 +40,9 @@ import {
   HelpFillIcon,
   IconButton,
   InstallFillIcon,
+  DeviceIcon,
   NavMarketIcon,
   NotifyFillIcon,
-  PhoneIcon,
   PickerSteeringIcon,
   PlusIcon,
   ProjectsBadgeIcon,
@@ -60,10 +67,10 @@ import { StartFlow } from '../start/StartFlow';
 import { HelpScreen } from '../help/HelpScreen';
 import { InstallSheet } from '../help/InstallSheet';
 import { useEffect, useRef, useState } from 'react';
+import { arabicCount } from '../../lib/arabicCount';
 import { NameField } from '@micro/ds';
 import { LaterMark, simPhotoDataUrl } from '../parts';
 import optionProject from '../start/art/option-project.svg?raw';
-import googleLogo from './assets/google-logo.png';
 /* الجولة 4 (الأول): بيانات المشروع المفتوح — تنزيل نسخته و«ابدأ من
    جديد» (البندان 2 و3) في ملف جديد. */
 import { DownloadDataRow, StartFreshSheet } from './ProjectDataSheets';
@@ -89,9 +96,18 @@ function SubPageBack({ onBack }: { onBack: () => void }) {
 
 /** صفحة فرعية: خلفية canvas وعنوان 28 عند 104 وبطاقات بيضاء 24
  *  عند 16 من الحافتين وصفوف 16 داخلها. */
-function SubPage({ title, children }: { title: string; children: React.ReactNode }) {
+function SubPage({
+  title,
+  children,
+  className = '',
+}: {
+  title: string;
+  children: React.ReactNode;
+  /** صنف إضافي على جذر الصفحة (K06: قواعد نموذج R8 §5). */
+  className?: string;
+}) {
   return (
-    <div className="sim-ppage">
+    <div className={`sim-ppage${className ? ` ${className}` : ''}`}>
       <h1 className="sim-ppage-title">{title}</h1>
       {children}
     </div>
@@ -593,7 +609,6 @@ function K01Body({
               onBack={closePage}
               onSwitch={() => { closePage(); setConfirm('switch'); }}
               onSignout={() => { closePage(); setConfirm('signout'); }}
-              onSignoutAll={() => { closePage(); exitToRoles(); }}
               onDelete={() => { closePage(); setConfirm('delete'); }}
             />
           ) : null}
@@ -798,103 +813,154 @@ function K05({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** K06 الدخول والأمان: حساب Google مرتبط وبدّل وسجّل واحذف
- *  (النموذج: بطاقات عند 160 h64 و272 h112 و404 h64، وملاحظة
- *  13 بينها). */
+/** K06 الدخول والأمان (MICRO-R8 §5 — النموذج 5-settings D01–D12): بطاقة
+ *  حساب Google وفيها «بدّل الحساب» (خروج هذا الهاتف انتقل إلى قسمه فلا
+ *  يتكرر)، ثم «أنت هنا الآن» — هذا الهاتف وحده ومعه خروجه — ثم «أجهزة
+ *  أخرى»، ثم «احذف الحساب» كما كان. إشعار الإخراج فوق الصفحة تحت
+ *  العنوان (D08 وD09). */
 function K06({
   onBack,
   onSwitch,
   onSignout,
-  onSignoutAll,
   onDelete,
+  devices = 'default',
 }: {
   onBack: () => void;
   onSwitch: () => void;
+  /** خروج هذا الهاتف — تأكيده واحد في K01Body كما كان. */
   onSignout: () => void;
-  /** البند 4 (أمر الجولة 4): خروج كل الأجهزة — يغلق الصفحة ويعيد إلى
-   *  شاشة الأدوار (تأكيده داخل قسم الأجهزة نفسه). */
-  onSignoutAll: () => void;
   onDelete: () => void;
+  /** مجموعة الأجهزة التجريبية: الافتراضية (اسمان معروفان)، أو
+   *  `unknown` (لا اسم معروف — D02)، أو `long` (أسماء طويلة — D10)،
+   *  أو `alone` (هذا الهاتف وحده — D03). للقياس وحده؛ الحي على
+   *  الافتراضية. */
+  devices?: DeviceSet;
 }) {
+  /* إشعار الإخراج (D08 نجح، D09 فشل): يظهر تحت العنوان ويبقى حتى
+   *  فعل آخر في الأجهزة أو إغلاق الصفحة. */
+  const [banner, setBanner] = useState<DeviceBanner | null>(null);
   return (
-    <SubPage title="الدخول والأمان">
+    <SubPage title="الدخول والأمان" className="sim-ppage-security">
+      {/* الإشعار أول أبناء الصفحة: تحت العنوان مباشرة كما في النموذج
+          (D08 وD09) — وزر الرجوع مطلق الموضع فلا يؤثر ترتيبه. */}
+      {banner ? <InlineBanner tone={banner.tone} label={banner.text} /> : null}
       <SubPageBack onBack={onBack} />
-      <SubCard>
-        <SubRow
-          title="حساب Google"
-          line={
-            <bdi dir="ltr" className="sim-ppage-value-fixed">
-              sa•••@gmail.com
-            </bdi>
-          }
-          icon={
-            <span className="sim-apanel-google" aria-hidden="true">
-              <img src={googleLogo} alt="" width={20} height={20} />
-            </span>
-          }
-          end={<span className="sim-ppage-linked">مرتبط</span>}
-        />
-      </SubCard>
-      <p className="sim-ppage-note">كلمة السر عند Google. لا يراها مايكرو.</p>
-      <SubCard>
-        <SubRow
-          title="بدّل الحساب"
-          icon={<UserSwitchIcon size={24} className="sim-ppage-row-ic" />}
+      <Surface density="list">
+        {/* بطاقة حساب Google كما يرسمها النموذج D01 (ما لا يُلمس): الصف
+            بلا شعار و«مرتبط» نهايته — الشعار القديم يزاحم العنوان عند
+            خط 200% (D12) والنموذج بلا شعار. */}
+        <ObjectRow label="حساب Google" caption="sa•••@gmail.com" value="مرتبط" />
+        <ObjectRow
+          label="بدّل الحساب"
+          leading={<UserSwitchIcon size={24} className="sim-ppage-row-ic" />}
           onPress={onSwitch}
         />
-        <SubRow
-          title="سجّل الخروج"
-          icon={<SignOutIcon size={24} className="sim-ppage-row-ic" />}
-          onPress={onSignout}
-        />
-      </SubCard>
-      {/* البند 4 (أمر الجولة 4): قسم الأجهزة — بيانات تجريبية: الاسم
-          وآخر استعمال، و«هذا الجهاز» على الحالي، و«أخرجه» لكل جهاز
-          آخر، و«سجّل الخروج من كل الأجهزة» بتأكيد variant=choice،
-          وحالاته تحميل وخطأ مع «حاول مرة ثانية» وجهاز واحد. */}
-      <DevicesSection onSignoutAll={onSignoutAll} />
-      <SubCard>
-        <SubRow
-          title="احذف الحساب"
-          className="sim-apanel-row-danger"
-          icon={<TrashIcon size={24} />}
-          onPress={onDelete}
-        />
-      </SubCard>
+      </Surface>
+      <p className="sim-ppage-note">كلمة السر عند Google. لا يراها مايكرو.</p>
+      <DevicesSection devices={devices} onSignout={onSignout} onBanner={setBanner} />
+      <Surface density="list">
+        <ObjectRow label="احذف الحساب" danger leading={<TrashIcon size={24} />} onPress={onDelete} />
+      </Surface>
       <p className="sim-ppage-note">يُحذف حسابك ومشاريعك نهائياً.</p>
     </SubPage>
   );
 }
 
-/* ── البند 4 (أمر الجولة 4): قسم الأجهزة في «الدخول والأمان» ─────── */
+/* ── MICRO-R8 §5: أجهزة الدخول في «الدخول والأمان» (D01–D12) ─────────── */
 
-/** جهاز دخول — بيانات تجريبية (لا جلسات حقيقية في المحاكاة). */
+/** جهاز دخول — بيانات تجريبية (لا جلسات حقيقية في المحاكاة). الاسم قد
+ *  لا يُعرف (null) فيظهر «هاتف آخر» مع تاريخ دخوله؛ والمدينة لا تُعرف
+ *  أبداً ولا تُذكر. */
 interface DeviceRow {
   id: string;
-  name: string;
+  /** اسم الجهاز إن عُرف، وإلا null. */
+  name: string | null;
+  /** «آخر استعمال» بكلام قريب: الآن، أمس، قبل أسبوعين. */
   last: string;
-  current?: boolean;
+  /** تاريخ الدخول — يظهر حين لا يُعرف الاسم فقط. */
+  loggedIn?: string;
 }
-const MOCK_DEVICES: DeviceRow[] = [
-  { id: 'this', name: 'هاتفك الحالي', last: 'الآن', current: true },
-  { id: 'maha', name: 'آيفون مها', last: 'أمس' },
-  { id: 'store', name: 'هاتف المتجر القديم', last: 'قبل أسبوعين' },
-];
 
-/** الأجهزة التي دخلت بحسابك — تحميل فوري ثم القائمة، وفشل الجلب
- *  بمفتاح «بلا اتصال» مع «حاول مرة ثانية»، و«أخرجه» لكل جهاز غير
- *  الحالي (بيانات تجريبية محلية)، و«سجّل الخروج من كل الأجهزة» بتأكيد
- *  ConfirmSheet من المكتبة (variant=choice). */
-function DevicesSection({ onSignoutAll }: { onSignoutAll: () => void }) {
+type DeviceSet = 'default' | 'unknown' | 'long' | 'alone';
+
+const DEVICE_SETS: Record<DeviceSet, { thisPhone: string | null; others: DeviceRow[] }> = {
+  default: {
+    thisPhone: 'Samsung S25',
+    others: [
+      { id: 'maha', name: 'آيفون مها', last: 'أمس' },
+      { id: 'store', name: 'هاتف المتجر القديم', last: 'قبل أسبوعين' },
+    ],
+  },
+  /* D02: لا نعرف الاسم ولا المدينة — «هاتف آخر» وتاريخ الدخول يفرّق
+   *  بينهما، و«هذا الهاتف» بلا سطر ثانٍ. */
+  unknown: {
+    thisPhone: null,
+    others: [
+      { id: 'a', name: null, last: 'أمس', loggedIn: '03/11/2026' },
+      { id: 'b', name: null, last: 'قبل أسبوعين', loggedIn: '20/06/2026' },
+    ],
+  },
+  /* D10: أسماء طويلة — سطر هذا الهاتف يبقى سطراً واحداً، واسم الآخر
+   *  يُخفَّف طرفه، ومع جهاز واحد تكفي «أخرجه» فلا صف للكل. */
+  long: {
+    thisPhone: 'Samsung Galaxy S25 Ultra 5G Dual SIM',
+    others: [
+      { id: 'store', name: 'هاتف المتجر القديم عند باب المستودع', last: 'قبل أسبوعين' },
+    ],
+  },
+  /* D03: هذا الهاتف وحده — لا جهاز آخر داخل الحساب. */
+  alone: {
+    thisPhone: 'Samsung S25',
+    others: [],
+  },
+};
+
+/** عنوان الجهاز: الاسم إن عُرف، وإلا «هاتف آخر». */
+const deviceTitle = (d: DeviceRow) => d.name ?? 'هاتف آخر';
+
+/** سطر الجهاز: «آخر استعمال أمس»، وتاريخ الدخول حين لا يُعرف الاسم
+ *  فقط: «آخر استعمال أمس، ودخل في 03/11/2026». */
+const deviceCaption = (d: DeviceRow) =>
+  d.name === null && d.loggedIn !== undefined
+    ? `آخر استعمال ${d.last}، ودخل في ${d.loggedIn}`
+    : `آخر استعمال ${d.last}`;
+
+/** أيقونة الجهاز من المكتبة (DeviceIcon — هاتف، بدل PhoneIcon سماعة:
+ *  README §5 «تبديل»؛ رسمها رسم النموذج D01). */
+const DEVICE_ICON = <DeviceIcon size={24} />;
+
+/** اسم العدد في تأكيد الكل: «جهازين» مثنى، و«3 أجهزة» جمع القلة. */
+const DEVICE_NOUN = { one: 'جهاز', two: 'جهازين', few: 'أجهزة', many: 'جهازاً' } as const;
+
+type DeviceBanner = { tone: 'done' | 'problem'; text: string };
+
+/** «أجهزة أخرى»: تحميل هيكل (D04)، وفشل الجلب بمفتاح «بلا اتصال»
+ *  مع «أعد المحاولة» (D05)، والقائمة وفيها «أخرجه» لكل جهاز (بتأكيد
+ *  واحد D06)، وصف «أخرج الأجهزة الأخرى كلها» حين يوجد جهازان أو أكثر
+ *  (بتأكيد D07) — وهذا الهاتف يبقى داخلاً دائماً، فلا عودة إلى شاشة
+ *  الأدوار. الفشل بمفتاح «خطأ في الحفظ»: الجهاز يبقى في القائمة
+ *  والإشعار يقول «لم يخرج…» (D09). */
+function DevicesSection({
+  devices = 'default',
+  onSignout,
+  onBanner,
+}: {
+  devices?: DeviceSet;
+  onSignout: () => void;
+  onBanner: (banner: DeviceBanner | null) => void;
+}) {
   const state = useSim();
+  const set = DEVICE_SETS[devices];
   /* الفتح يبدأ هيكلاً (الحالة الابتدائية نفسها) والمحاولة تعيد الهيكل
-     من معالج الحدث — والمؤقت وحده يقرر النتيجة عند إطلاقه. */
+   *  من معالج الحدث — والمؤقت وحده يقرر النتيجة عند إطلاقه. */
   const [phase, setPhase] = useState<'loading' | 'loaded' | 'failed'>('loading');
   const [removed, setRemoved] = useState<string[]>([]);
-  const [askAll, setAskAll] = useState(false);
+  /* التأكيد المفتوح: معرّف الجهاز، أو «all» للباقي كلها. */
+  const [ask, setAsk] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const offline = state.toggles.offline;
   const slow = state.toggles.slow;
+  const saveError = state.toggles.saveError;
   useEffect(() => {
     const t = window.setTimeout(
       () => setPhase(offline ? 'failed' : 'loaded'),
@@ -903,92 +969,111 @@ function DevicesSection({ onSignoutAll }: { onSignoutAll: () => void }) {
     return () => window.clearTimeout(t);
   }, [attempt, offline, slow]);
   const retry = () => {
+    onBanner(null);
     setPhase('loading');
     setAttempt((a) => a + 1);
   };
-  const devices = MOCK_DEVICES.filter((d) => !removed.includes(d.id));
+  const others = set.others.filter((d) => !removed.includes(d.id));
+  /* الصف «أخرج الأجهزة الأخرى كلها» حين يوجد جهازان أو أكثر؛ مع جهاز
+   *  واحد يكفي «أخرجه». وتحتهما جملة «أنت تبقى داخلاً» (D01 وD10). */
+  const showAll = others.length >= 2;
+  const confirming = ask === null || ask === 'all' ? null : (set.others.find((d) => d.id === ask) ?? null);
+  const confirm = () => {
+    /* الفشل بمفتاح «خطأ في الحفظ»: لا يُخرج شيء، والقائمة كما هي. */
+    if (saveError) {
+      onBanner(
+        ask === 'all' || confirming === null
+          ? { tone: 'problem', text: 'لم تخرج الأجهزة الأخرى. أعد المحاولة.' }
+          : { tone: 'problem', text: `لم يخرج «${deviceTitle(confirming)}». أعد المحاولة.` },
+      );
+    } else if (ask === 'all' || confirming === null) {
+      setRemoved(set.others.map((d) => d.id));
+      onBanner({ tone: 'done', text: 'خرجت الأجهزة الأخرى.' });
+    } else {
+      const next = [...removed, confirming.id];
+      setRemoved(next);
+      /* الإشعار حين تخرج كلها (آخر جهاز يخرج): «خرجت الأجهزة الأخرى.»
+       * وما بقيت غيرها يختفي الجهاز من القائمة بلا إشعار. */
+      onBanner(
+        set.others.every((d) => next.includes(d.id))
+          ? { tone: 'done', text: 'خرجت الأجهزة الأخرى.' }
+          : null,
+      );
+    }
+    setAsk(null);
+  };
   return (
     <>
-      <PageSection title="الأجهزة" />
-      <div
-        className="sim-apanel-card sim-ppage-card sim-ppage-dev"
-        aria-busy={phase === 'loading'}
-      >
+      <Section label="أنت هنا الآن">
+        <Surface density="list">
+          <ObjectRow leading={DEVICE_ICON} label="هذا الهاتف" caption={set.thisPhone ?? undefined} />
+          <ObjectRow leading={<SignOutIcon size={24} />} label="سجّل الخروج من هذا الهاتف" onPress={onSignout} />
+        </Surface>
+      </Section>
+      <Section label="أجهزة أخرى">
         {phase === 'loading' ? (
-          /* التحميل هيكل لا صفر (الثابت 6) — Skeleton من المكتبة. */
-          MOCK_DEVICES.map((d) => (
-            <div
-              key={d.id}
-              className="sim-apanel-row sim-ppage-row sim-ppage-dev-skel"
-              aria-hidden="true"
-            >
-              <span className="sim-apanel-row-text">
-                <Skeleton variant="body" />
-                <Skeleton variant="caption" />
-              </span>
-            </div>
-          ))
-        ) : phase === 'failed' ? (
-          <div className="sim-apanel-row sim-ppage-row">
-            <span className="sim-apanel-row-icon sim-ppage-row-ic-wrap" aria-hidden="true">
-              <PhoneIcon size={24} className="sim-ppage-row-ic" />
-            </span>
-            <span className="sim-apanel-row-text">
-              <span className="sim-apanel-row-title">تعذّر جلب الأجهزة.</span>
-              <span className="sim-apanel-row-line">لا يوجد اتصال الآن.</span>
-            </span>
-            <button
-              type="button"
-              className="sim-ppage-textbtn sim-ppage-retry"
-              onClick={retry}
-            >
-              حاول مرة ثانية
-            </button>
+          /* التحميل هيكل لا صفر (الثابت 6) — Skeleton من المكتبة (D04). */
+          <div className="mds-surface" aria-busy="true">
+            <Skeleton variant="body" />
+            <Skeleton variant="caption" />
           </div>
+        ) : phase === 'failed' ? (
+          /* D05: تعذّر الجلب مع «أعد المحاولة» — ErrorState من المكتبة. */
+          <ErrorState label="تعذّر جلب الأجهزة." leading={<OfflineIcon size={24} />} onRetry={retry} />
+        ) : others.length === 0 ? (
+          /* D03 وD08: هذا الهاتف وحده. */
+          <p className="mds-day-quiet">لا يوجد جهاز آخر داخل بحسابك.</p>
         ) : (
-          devices.map((d) => (
-            <div key={d.id} className="sim-apanel-row sim-ppage-row sim-ppage-dev-row">
-              <span className="sim-apanel-row-icon sim-ppage-row-ic-wrap" aria-hidden="true">
-                <PhoneIcon size={24} className="sim-ppage-row-ic" />
-              </span>
-              <span className="sim-apanel-row-text">
-                <span className="sim-apanel-row-title">{d.name}</span>
-                <span className="sim-apanel-row-line">آخر استعمال: {d.last}</span>
-              </span>
-              {d.current ? (
-                <span className="sim-apanel-row-end">
-                  <span className="sim-ppage-dev-current">هذا الجهاز</span>
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  className="sim-ppage-textbtn sim-ppage-dev-remove"
-                  onClick={() => setRemoved((r) => [...r, d.id])}
-                >
-                  أخرجه
-                </button>
-              )}
-            </div>
-          ))
+          <Surface density="list">
+            {others.map((d) => (
+              <ObjectRow
+                key={d.id}
+                leading={DEVICE_ICON}
+                label={deviceTitle(d)}
+                caption={deviceCaption(d)}
+                trailing={
+                  <Button variant="text" size="sm" onPress={() => setAsk(d.id)}>
+                    أخرجه
+                  </Button>
+                }
+              />
+            ))}
+            {showAll ? (
+              <ObjectRow
+                leading={<SignOutIcon size={24} />}
+                label={<span className="sim-danger">أخرج الأجهزة الأخرى كلها</span>}
+                onPress={() => setAsk('all')}
+              />
+            ) : null}
+          </Surface>
         )}
-      </div>
-      <SubCard>
-        <SubRow
-          title="سجّل الخروج من كل الأجهزة"
-          className="sim-apanel-row-danger"
-          icon={<SignOutIcon size={24} />}
-          onPress={() => setAskAll(true)}
-        />
-      </SubCard>
-      {askAll ? (
+        {/* الجملة تحت القائمة داخل القسم (D01 وD10): مع صف الكل ومع
+            جهاز واحد سواء — وتبقى بلا جملة حين لا جهاز آخر (D03). */}
+        {phase === 'loaded' && others.length > 0 ? (
+          <p className="mds-type-caption sim-ppage-note">أنت تبقى داخلاً على هذا الهاتف.</p>
+        ) : null}
+      </Section>
+      {ask === 'all' ? (
+        /* D07: تأكيد إخراج الباقي كلها — وهذا الهاتف يبقى. */
         <ConfirmSheet
-          label="سجّل الخروج من كل الأجهزة؟"
-          caption="حسابك يُخرج من كل جهاز — وهذا الجهاز معها، فتعود إلى شاشة الدخول."
-          value="سجّل الخروج"
-          dismissLabel="إبقاء"
+          label={others.length === 2 ? 'تُخرج جهازين؟' : `تُخرج ${arabicCount(others.length, DEVICE_NOUN)}؟`}
+          caption="أنت تبقى داخلاً على هذا الهاتف."
+          value={others.length === 2 ? 'أخرج الجهازين' : 'أخرج الأجهزة الأخرى كلها'}
+          dismissLabel="رجوع"
           destructive
-          onPress={onSignoutAll}
-          onDismiss={() => setAskAll(false)}
+          onPress={confirm}
+          onDismiss={() => setAsk(null)}
+        />
+      ) : confirming ? (
+        /* D06: تأكيد واحد — بعده يختفي الجهاز. */
+        <ConfirmSheet
+          label={`تُخرج «${deviceTitle(confirming)}»؟`}
+          caption="من يستعمله يحتاج إلى الدخول بحساب Google من جديد."
+          value="أخرجه"
+          dismissLabel="رجوع"
+          destructive
+          onPress={confirm}
+          onDismiss={() => setAsk(null)}
         />
       ) : null}
     </>
@@ -1380,7 +1465,11 @@ const SCREENS: Record<string, () => React.ReactElement> = {
   k03: () => <K01Measure variant="k03" />,
   k04: () => <K01Measure variant="k04" />,
   k05: () => <K05 onBack={() => undefined} />,
-  k06: () => <K06 onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onSignoutAll={() => undefined} onDelete={() => undefined} />,
+  k06: () => <K06 onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onDelete={() => undefined} />,
+  /* قياس حالتَي الأسماء: بلا اسم معروف (D02) وأسماء طويلة (D10). */
+  'k06-unknown': () => <K06 devices="unknown" onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onDelete={() => undefined} />,
+  'k06-long': () => <K06 devices="long" onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onDelete={() => undefined} />,
+  'k06-alone': () => <K06 devices="alone" onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onDelete={() => undefined} />,
   k07: () => <K07 onBack={() => undefined} />,
   k08: () => <K08 onBack={() => undefined} onOpenPhoto={() => undefined} onOpenFresh={() => undefined} />,
   k09: () => <K09 onBack={() => undefined} />,
