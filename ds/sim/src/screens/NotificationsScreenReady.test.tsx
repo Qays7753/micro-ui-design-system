@@ -314,7 +314,10 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     // عنهما (أمر الجولة 3: بلاغا المالك على إعلاني السوق الجديدة
     // 20942 و20943 — القصة المتصلة مع إشعار الإيقاف عند المورد).
     const d3 = DELIVERIES.find((x) => x.id === 'ت3')!;
-    expect(text).toContain(`${d3.description} · ${d3.from} إلى ${d3.to}`);
+    /* جولة المكوّنات البند 3 (13.9): الفاصل « · » يُلصق بجيرتيه بفراغين
+       غير قابلين للكسر (U+00A0) من NotificationRow نفسه، والمقارنة
+       الحرفية تحتاج U+00A0 (قواعد الوكلاء). */
+    expect(text).toContain(`${d3.description}\u00A0·\u00A0${d3.from} إلى ${d3.to}`);
     const taken = MARKET_LISTINGS.find((l) => l.id === '20942')!;
     const clear = MARKET_LISTINGS.find((l) => l.id === '20943')!;
     expect(text).toContain(`راجعنا بلاغك عن الإعلان ${taken.id}، واتخذنا إجراءً.`);
