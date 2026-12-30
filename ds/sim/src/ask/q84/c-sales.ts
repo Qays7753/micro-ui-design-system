@@ -82,7 +82,7 @@ export const C_SALES: Question84[] = [
         n: 25, shape: 'number',
         sentence: avg === null ? [w('لا طلب مسعّر بعد.')] : [w('تقريباً، من كل الطلبات التي لها سعر.')],
         value: avg === null ? null : { fils: avg },
-        source: `معدل ${countText(priced.length, 'طلب واحد', 'طلبان', 'طلبات', 'طلباً')}`,
+        source: `معدل ${ordersCount(priced.length)}`,
       };
     },
   },

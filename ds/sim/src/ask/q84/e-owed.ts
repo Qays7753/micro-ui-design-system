@@ -95,7 +95,7 @@ export const E_OWED: Question84[] = [
         : debtRows(debts);
       return {
         n: 42, shape: 'numberDetail',
-        sentence: [w('بقي عليه هذا، من '), ...ordersPart(linked.length), w('.')]
+        sentence: [w('بقي عليه هذا، من '), ...ordersPart(linked.length), w('.')],
         value: { fils: debts.reduce((t, d) => t + d.remaining, 0) }, source: `الديون المفتوحة باسم ${name}`,
         list: { rows },
         action: { label: 'سجّل تحصيل', target: `collect:${debts[0]!.id}` },

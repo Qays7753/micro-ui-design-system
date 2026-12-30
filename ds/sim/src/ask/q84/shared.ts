@@ -328,7 +328,10 @@ export function duePayments(s: SimStateLike, v: View): Due84[] {
  *  يومها كلمة (اليوم / غداً / الخميس). */
 export const dueRow = (o: Due84): Row84 => {
   const late = o.dueOn < SIM_TODAY;
-  return { id: o.id, label: o.name, caption: late ? daysAgoWord(daysSince(o.dueOn)) : dueWord(o.dueOn), amount: o.amount, target: o.id, late, pay: true };
+  // المتأخرة من شهر آخر: اسم الشهر ثم عمرها («تشرين الأول، منذ 57 يوماً») كما في 601.
+  const age = daysAgoWord(daysSince(o.dueOn));
+  const caption = late ? (o.dueOn.slice(0, 7) === SIM_TODAY.slice(0, 7) ? age : `${monthLabel(o.dueOn)}، ${age}`) : dueWord(o.dueOn);
+  return { id: o.id, label: o.name, caption, amount: o.amount, target: o.id, late, pay: true };
 };
 
 export function byCategory(v: View, r: PeriodRange): Map<string, number> {
@@ -369,6 +372,7 @@ export const THINGS = ['شيء واحد', 'شيئان', 'أشياء', 'شيئا�
  *  الجمع للعدد القليل (3–10)، والتمييز للكثير (11 فأكثر) بلا تنوين زائد. */
 export const ORDERS = ['طلب واحد', 'طلبان', 'طلبات', 'طلباً'] as const;
 export const ordersCount = (n: number): string => countText(n, ORDERS[0], ORDERS[1], ORDERS[2], ORDERS[3]);
+export const ORDERS_COUNT = ordersCount;
 /** العدد كأجزاء جملة: الرقم في قناته المستقلة ثم صيغته. */
 export function ordersPart(n: number): AskInlinePart[] {
   return n === 1 ? [w(ORDERS[0])] : n === 2 ? [w(ORDERS[1])] : [c(n), w(` ${n <= 10 ? ORDERS[2] : ORDERS[3]}`)];

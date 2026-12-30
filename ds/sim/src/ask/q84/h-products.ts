@@ -90,7 +90,7 @@ export const H_PRODUCTS: Question84[] = [
     n: 66, question: 'شو أغلى مكوّن بهالمنتج؟', keys: ['اغلي', 'مكون'], shape: 'list',
     build: (_s, param) => {
       const p = productNamed(param, true);
-      if (p === undefined) return { n: 66, shape: 'list', sentence: [w('لا أعرف مكونات هذا المنتج.')], value: null, source: `تكلفة مكوّنات ${p.name}، الأغلى أولاً` };
+      if (p === undefined) return { n: 66, shape: 'list', sentence: [w('لا أعرف مكونات هذا المنتج.')], value: null, source: `تكلفة مكوّنات ${param ?? 'المنتج'}، الأغلى أولاً` };
       const parts = [...p.components].sort((x, y) => y.cost - x.cost);
       const total = productUnitCost(p) ?? 0;
       const top = parts[0];

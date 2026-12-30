@@ -9,6 +9,7 @@ import {
   MONTH_END,
   MOVES_COUNT,
   PAYMENTS_COUNT,
+  PEOPLE_COUNT,
   ageOf,
   balanceOf,
   c,
