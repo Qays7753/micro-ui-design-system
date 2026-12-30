@@ -52,6 +52,21 @@ export function nearestQuestions(role: AskRole, text: string, limit = 3): string
     .map((s) => s.question);
 }
 
+/** بند 4/بند 7: أزرار أقرب الأسئلة — الأقرب أولاً (2-3)؛ المكتبة لا
+ *  ترسم أقل من زرين، فالأقرب المنفرد يُقرن معه التالية من أسئلة الدور
+ *  نفسه (والخالي تماماً يبدأ من أول أسئلة الدور). */
+export function nearestOptionsOf(role: AskRole, text: string): string[] {
+  const near = nearestQuestions(role, text);
+  if (near.length >= 2) return near.slice(0, 3);
+  return [
+    ...near,
+    ...availableQuestions(role)
+      .map((q) => q.question)
+      .filter((q) => !near.includes(q))
+      .slice(0, 2 - near.length),
+  ];
+}
+
 /** The engine. nowMinutes = the device clock (minutes since midnight) for س4. */
 export function answerQuestion(state: SimStateLike, question: string, nowMinutes: number): AskResult {
   const role = askRoleOf(state);
@@ -81,19 +96,7 @@ export function answerQuestion(state: SimStateLike, question: string, nowMinutes
   // مفهوم — «لم أفهم سؤالك.» مع أقرب أسئلة الدور المعروفة.
   const near = nearestQuestions(role, question);
   if (near.length > 0) {
-    // الأزرار زنان فأكثر (المكتبة لا ترسم أقل من زرين): الأقرب أولاً،
-    // فإن انفرد قُرّبت معه التالية من أسئلة الدور نفسه.
-    const options =
-      near.length >= 2
-        ? near.slice(0, 3)
-        : [
-            ...near,
-            ...availableQuestions(role)
-              .map((q) => q.question)
-              .filter((q) => !near.includes(q))
-              .slice(0, 2 - near.length),
-          ];
-    return { status: 'plausible', text: 'هل تقصد:', options };
+    return { status: 'plausible', text: 'هل تقصد:', options: nearestOptionsOf(role, question) };
   }
   return {
     status: 'unknown',

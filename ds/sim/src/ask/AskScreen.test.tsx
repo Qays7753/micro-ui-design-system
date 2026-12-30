@@ -144,12 +144,20 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).value).toBe('سؤال جديد بعده');
   });
 
-  test('سؤال مجهول: نص الرفض و3 اقتراحات لدور المستخدم', async () => {
+  test('سؤال مجهول: استئذان المساعد الذكي (بند 7) بما سيُرسل وموافق/لا', async () => {
     renderAskScreen('owner');
     typeAndSend('كيف الطقس اليوم؟');
     await settle();
-    expect(screen.getByText('لم أفهم سؤالك.')).toBeTruthy();
-    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(3);
+    // أول سؤال غير مفهوم: الاستئذان يذكر المساعد الذكي وما سيُرسل (نص
+    // السؤال وحده) — لا اقتراحات بند 4 القديمة معه.
+    expect(screen.getByText(/لم أفهم سؤالك/)).toBeTruthy();
+    expect(screen.getByText(/سيُرسل نص سؤالك وحده/)).toBeTruthy();
+    expect(document.body.textContent).toContain('«كيف الطقس اليوم؟»');
+    const consent = document.querySelector('[data-sim-ask-assistant-consent]');
+    expect(consent).not.toBeNull();
+    expect(within(consent as HTMLElement).getByRole('button', { name: 'موافق' })).toBeTruthy();
+    expect(within(consent as HTMLElement).getByRole('button', { name: 'لا' })).toBeTruthy();
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
 
   test('السائق: سؤال المالية خارج صلاحياته (س9/محرك SA4)', async () => {
@@ -610,5 +618,53 @@ describe('بند 6 — «كل الأسئلة» (أمر المالك 30/12/2026)'
     expect(chips.length).toBe(2);
     // من موضوع الدخل والمبيعات: الدخل أو المعدل أو الخرج — لا الديون
     expect(chips.every((c) => ['كم دخل هذا الأسبوع؟', 'كم معدل الطلب عندي؟', 'كم خرج هذا الأسبوع؟'].some((q) => c.includes(q)))).toBe(true);
+  });
+});
+
+describe('بند 7 — استئذان المساعد الذكي (أمر المالك 30/12/2026)', () => {
+  test('موافق: المحاكاة لا ترسل شيئاً وتقول ذلك بصدق — والاختيار يُذكر فلا يعاد الاستئذان', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    // «موافق» يصير رسالة المستخدم (النمط الرسمي للزر المختار)
+    fireEvent.click(within(document.querySelector('[data-sim-ask-assistant-consent]') as HTMLElement).getByRole('button', { name: 'موافق' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    expect(screen.getByText(/لم يُرسل شيء/)).toBeTruthy();
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    // سؤال غير مفهوم آخر: الصدق مباشرة بلا استئذان جديد
+    typeAndSend('وين أرخص محل قهوة؟');
+    await settle();
+    expect(screen.getAllByText(/لم يُرسل شيء/).length).toBe(2);
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+  });
+
+  test('لا: «هذا السؤال يحتاج المساعد الذكي» مع أقرب الأسئلة — والتالي كذلك مباشرة', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    fireEvent.click(within(document.querySelector('[data-sim-ask-assistant-consent]') as HTMLElement).getByRole('button', { name: 'لا' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    expect(screen.getByText('هذا السؤال يحتاج المساعد الذكي.')).toBeTruthy();
+    const refused = document.querySelector('[data-sim-ask-assistant-refused]');
+    expect(refused).not.toBeNull();
+    // أقرب الأسئلة أزراراً (2 على الأقل — ضغطها يرسل السؤال المقصود)
+    expect(within(refused as HTMLElement).getAllByRole('button').length).toBeGreaterThanOrEqual(2);
+    typeAndSend('وين أرخص محل قهوة؟');
+    await settle();
+    expect(screen.getAllByText('هذا السؤال يحتاج المساعد الذكي.').length).toBe(2);
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+  });
+
+  test('الجاهز بلا استئذان: سؤال مطمئن عليه يجاب جوابه ولا يظهر الاستئذان أصلاً', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم مبيعات اليوم؟');
+    await settle();
+    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    // س12 يجاب جوابه (الممحّك لم يغيره) — بيدأ بـ«مبيعات اليوم»
+    expect(screen.getByText(/^مبيعات اليوم/)).toBeTruthy();
   });
 });
