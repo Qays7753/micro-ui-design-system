@@ -51,7 +51,11 @@ function step1Errors(d: ListingDraft): Record<string, FieldError> {
   if (!d.categoryId) e.category = { text: MK.editor.categoryError };
   const cat = d.categoryId ? marketCategoryById(d.categoryId) : undefined;
   if (cat?.kind === 'both' && !d.otherKind) e.otherKind = { text: MK.editor.otherKindError };
-  if (cat?.subs.length && !d.sub) e.category = { text: MK.editor.categoryError };
+  /* «كل <قسم>» في ورقة القسم اختيار صحيح (sub فارغ) — كان يُرفض هنا
+   * والحقل يظهر اسم القسم، فرحلة النشر تقف بلا سبب ظاهر (جولة
+   * المكوّنات، الرحلة باللمس): القسم لا يُثبت إلا من الورقة، والورقة
+   * لا تغلق إلا باختيار قسم أو فرع أو «كل القسم». */
+
   const isProduct = cat ? (cat.kind === 'product' || (cat.kind === 'both' && d.otherKind === 'product')) : false;
   if (isProduct && !d.condition) e.condition = { text: MK.editor.conditionError };
   if (d.description.trim().length < 20) e.description = { text: MK.editor.descriptionError };
@@ -276,8 +280,10 @@ export function ListingEditorScreen() {
                     { value: 'used', label: MK.condition.used },
                   ]}
                   value={d.condition ?? undefined}
+                  state={err('condition') ? 'error' : 'idle'}
                   onChange={(v) => set({ condition: v as 'new' | 'used' })}
                 />
+                {err('condition') ? <p className="sim-editor-error">{err('condition')?.text}</p> : null}
                 <Toggle label={MK.editor.jordanField} selected={d.madeInJordan} onChange={(v) => set({ madeInJordan: v })} />
               </>
             ) : null}
