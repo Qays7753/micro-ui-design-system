@@ -81,6 +81,11 @@ const ROLE_ART: Record<string, string> = {
 
 /* ── عناصر مشتركة (قيم النموذج) ──────────────────────── */
 
+/** صورة العرض: الانتقال من الشاشة معطل — كل ضغطة تبقى في مكانها. */
+const stayHere = (): void => undefined;
+/** صورة العرض: الكتابة في الحقل لا تغيّر شيئاً (حقل بلا onChange). */
+const stayText = (): void => undefined;
+
 /** شعار مايكرو مع الاسم (J01/J02/J10/J13/J14/J15): نافذة
  * 120×28 تقص من شعار 144×45 — MicroLogo lockup بلا motion
  * (الشعار بلا حركة: حركة الفتح عند الوكيل الخامس). */
@@ -196,9 +201,14 @@ export function StartFlow({
   skipFlight = false,
   onExit = () => undefined,
   onEnter = () => undefined,
+  /* جولة MICRO-R8 (قرار المالك 1): صورة العرض للمشاهدة (StartShow.tsx) —
+     الشاشة تُرسم كما هي ولا شيء فيها يتركها: لا انتقال تلقائي (J02 لا
+     تمضي وحدها)، ولا تركيز تلقائي في J06، ولا كتابة، ولا خروج. */
+  present = false,
 }: {
   startScreen?: StartScreenId;
   skipFlight?: boolean;
+  present?: boolean;
   /** زر «تجاوز» يعود إلى شاشة الأدوار فورًا. */
   onExit?: () => void;
   /** نهايات الرحلة تدخل المحاكاة الموجودة (قرار المالك،
@@ -212,20 +222,25 @@ export function StartFlow({
     at?: 'orders' | 'market' | 'delivery' | 'ask',
   ) => void;
 }) {
-  const [screen, setScreen] = useState<StartScreenId>(startScreen);
+  const [screen, setScreenState] = useState<StartScreenId>(startScreen);
+  /* صورة العرض (present): كل أزرار الشاشة تبقى في مكانها — الانتقال
+     من صنف العرض وحده (StartShow.tsx يركّب الشاشة بمفتاح شريحتها). */
+  const setScreen = present ? stayHere : setScreenState;
 
   /* الدخول شكلي (عيب المالك 1): J02 «ننتظر Google…» لا تبقى — بعد
      انتظار قصير تنتقل وحدها إلى الشاشة التالية في الرحلة (اختيار
      الدور). لا ربط حقيقي ولا شبكة. و«ألغِ» يزيل الشاشة فتنظَّف
-     المؤقت قبل انقضائه ولا انتقال بعد الإلغاء. */
+     المؤقت قبل انقضائه ولا انتقال بعد الإلغاء. وفي صورة العرض لا
+     انتقال تلقائي (قرار المالك 1). */
   useEffect(() => {
-    if (screen !== 'waiting') return undefined;
-    const t = window.setTimeout(() => setScreen('roles'), 2200);
+    if (present || screen !== 'waiting') return undefined;
+    const t = window.setTimeout(() => setScreenState('roles'), 2200);
     return () => window.clearTimeout(t);
-  }, [screen]);
+  }, [screen, present]);
   /* ت6 (سطر الربط وحده): رجوع النظام في الرحلة — الخطاف في
-     motion/startFlowBack.ts (صاحب مدخلات التاريخ مكان السلسلة المحلية). */
-  useStartFlowBack(screen, setScreen);
+     motion/startFlowBack.ts (صاحب مدخلات التاريخ مكان السلسلة المحلية).
+     وفي صورة العرض سلسلة التاريخ لصنف العرض وحده (startShowBack.ts). */
+  useStartFlowBack(screen, setScreen, !present);
 
   /* قرار المالك 27/12 — حركة الشعار «أول مرة» (القرار 93):
      open-first من المكتبة كما هي بلا حركة جديدة، وهدفها رمز
@@ -628,9 +643,10 @@ export function StartFlow({
               placeholder="اسم مشروعك"
               value={name}
               maxLength={40}
-              onChange={setName}
-              /* النموذج J06: الحقل مفتوح وعليه التركيز. */
-              autoFocus
+              /* النموذج J06: الحقل مفتوح وعليه التركيز — وفي صورة العرض
+                 لا تركيز تلقائي (لا لوحة مفاتيح تُفتح وحدها) ولا كتابة. */
+              onChange={present ? stayText : setName}
+              autoFocus={!present}
             />
           </div>
           <p className="sim-start-hint">{START_TEXTS.projectName.hint}</p>
