@@ -95,6 +95,9 @@
   background-color: var(--mds-role-chart-highlight-negative);
 }
 
+/* MICRO-R8: العمود الذي يجيب السؤال. */
+.mds-chart-bars-bar--best { background-color: var(--mds-color-brand-anchor); }
+
 /* §8.2: the negative bar — hangs BELOW the zero line (inline
    insetBlockStart = zeroOffset places its top edge on the line), in
    status-problem-fg, rounded at its FAR end from zero. */

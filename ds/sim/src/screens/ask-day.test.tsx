@@ -178,7 +178,11 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     });
     // المحادثة نزلت (خروج الورقة اكتمل) والحركة دخلت البيانات بفعل واحد
     expect(document.querySelector('.mds-sheet')).toBeNull();
-    expect(screen.getByText('سُجّل المصروف')).toBeTruthy();
+    /* MICRO-R8 البند 1 (أمر المالك 30/12/2026): إشعار واحد بعد الحفظ من
+       «اسأل» — «تم الحفظ» ومعه «تراجع»؛ قطعة SavedNotice المشتركة تمتصّ
+       Toast الهبوط القديم («سُجّل المصروف») فلا يجتمع إشعاران. */
+    expect(screen.queryByText('سُجّل المصروف')).toBeNull();
+    expect(screen.getByText('تم الحفظ')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'تراجع' })).toBeTruthy();
   });
 

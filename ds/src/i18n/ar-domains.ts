@@ -508,6 +508,8 @@ export const arDomains = {
   // AskReplies (MICRO-ASK-CHAT-1.0 §4.1، القرار 84): اسم المجموعة للقارئ.
   'askReplies.group': { kind: 'screen-reader', text: 'اختر جوابك' },
   'lab.h.askReplies': { kind: 'title', text: 'أزرار جواب مايكرو' },
+  'lab.h.askTrial': { kind: 'title', text: 'تجربة داخل المحادثة' },
+  'lab.h.askConsent': { kind: 'title', text: 'إذن المساعد الذكي' },
   'askDraft.badgeUnsaved': { kind: 'badge', text: 'لم يُحفظ' },
   'askDraft.badgeSaved': { kind: 'badge', text: 'خُفظ' },
   'askDraft.badgeMissing': { kind: 'badge', text: 'ناقص' },
