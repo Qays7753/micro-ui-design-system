@@ -444,8 +444,11 @@ export function PriceTierBuilder({
       ) : null}
 
       {editTarget !== null ? (
+        /* 12-sheet-or-page (الجولة 4 البند 6): من يكتب — شاشة كتابة
+         *  كاملة size="full" و✕ (SHEETS.md §5: PriceTierBuilder شاشة
+         *  كتابة). متغير form المهجور زال. */
         <Sheet
-          variant="form"
+          size="full"
           label={sheetTitle}
           headerActions={
             editTarget !== 'new' && !lockStructure && !isFirstSlot

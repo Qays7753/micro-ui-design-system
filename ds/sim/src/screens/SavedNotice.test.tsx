@@ -20,7 +20,7 @@ import { SimProvider, useSim, useSimDispatch } from '../state/store';
 import { reducer } from '../state/reducer';
 import { initialState } from '../state/initial';
 import { fundBalance } from '../data';
-import type { SavedNoticeUndo } from '../state/types';
+import type { SavedNoticeUndo, SavedNoticeView } from '../state/types';
 import { SIM_TODAY } from '../data/types';
 
 afterEach(() => {
@@ -43,7 +43,7 @@ async function press(el: Element) {
 }
 
 /** مفتاح يدوي يظهر القطعة من الاختبار — كما يبنيها الحفظ في reducer. */
-function ShowButton({ label, undo, view }: { label: string; undo?: SavedNoticeUndo; view?: { screen: 'movements' } }) {
+function ShowButton({ label, undo, view }: { label: string; undo?: SavedNoticeUndo; view?: SavedNoticeView }) {
   const dispatch = useSimDispatch();
   return (
     <button
@@ -63,7 +63,7 @@ function StateProbe({ onState }: { onState: (s: SimState) => void }) {
 }
 
 /** إظهار القطعة عبر مخزن حقيقي — يبقى للسلوك فقط. */
-function mountNotice(opts: { undo?: SavedNoticeUndo; view?: { screen: 'movements' } } = {}) {
+function mountNotice(opts: { undo?: SavedNoticeUndo; view?: SavedNoticeView } = {}) {
   let captured: SimState | undefined;
   render(
     <SimProvider>
@@ -180,7 +180,59 @@ describe('SavedNotice — قطعة «تم الحفظ» فوق Toast (أمر ال
     expect(getState().ui.screen).toBe('movements');
     expect(document.querySelector('[data-ds-check="saved-notice"]')).toBeNull();
   });
+
+  it('«عرض» بورقة (الجولة 4 البند 4): تفتح الورقة وتخفي القطعة — والورقة المفتوحة أصلاً لا تُدفع فوق نفسها', async () => {
+    // وجهة الورقة: صفحة الطلب المحفوظ للتو (object:‎<الرقم>).
+    let captured: SimState | undefined;
+    render(
+      <SimProvider>
+        <SavedNotice />
+        <ShowButton label="تم الحفظ" view={{ sheet: 'object:1192' }} />
+        <StateProbe onState={(s) => (captured = s)} />
+      </SimProvider>,
+    );
+    const getState = () => captured!;
+    await press(screen.getByText('أظهر'));
+    expect(getState().ui.sheet).toBeNull();
+    await press(screen.getByText('عرض'));
+    expect(getState().ui.sheet).toBe('object:1192');
+    expect(getState().ui.sheetStack).toEqual([]);
+    expect(document.querySelector('[data-ds-check="saved-notice"]')).toBeNull();
+
+    // مفتوحة أصلاً: لا نسخة فوقها — القطعة وحدها تختفي (تعديل فوق
+    // صفحة الطلب نفسها: العرض يبقى كما هو بلا دفع مكرر).
+    cleanup();
+    let captured2: SimState | undefined;
+    render(
+      <SimProvider>
+        <SavedNotice />
+        <OpenSheetButton id="object:1192" />
+        <ShowButton label="تم الحفظ" view={{ sheet: 'object:1192' }} />
+        <StateProbe onState={(s) => (captured2 = s)} />
+      </SimProvider>,
+    );
+    const getState2 = () => captured2!;
+    await press(screen.getByText('افتح الورقة'));
+    await press(screen.getByText('أظهر'));
+    await press(screen.getByText('عرض'));
+    expect(getState2().ui.sheet).toBe('object:1192');
+    expect(getState2().ui.sheetStack).toEqual([]);
+    expect(document.querySelector('[data-ds-check="saved-notice"]')).toBeNull();
+  });
 });
+
+/** مفتاح يفتح ورقة من الاختبار — لفحص «عرض» فوق ورقة مفتوحة أصلاً. */
+function OpenSheetButton({ id }: { id: string }) {
+  const dispatch = useSimDispatch();
+  return (
+    <button
+      type="button"
+      onClick={() => dispatch({ type: 'ui/openSheet', id })}
+    >
+      افتح الورقة
+    </button>
+  );
+}
 
 /** الفعل الستة من نماذج العمليات (مصروف وسحب وإيداع وتحويل وتحصيل
  *  وسداد — أمر المالك 29/12/2026): الحفظ يبني القطعة بتراجعها،

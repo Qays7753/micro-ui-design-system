@@ -117,8 +117,9 @@ describe('PriceTierBuilder (BATCH2-SPECS §1.14)', () => {
     expect((fields[1] as HTMLInputElement).disabled).toBe(true);
     expect((fields[1] as HTMLInputElement).value).toBe('10');
     expect((fields[2] as HTMLInputElement).value).toBe('49');
-    // The sheet's title is the edit action (ت7) and the trash rides the header.
-    expect(container.querySelector('.mds-sheet-title')?.textContent).toBe(ar['tier.editRow'].text);
+    // The sheet's title is the edit action (ت7) and the trash rides the
+    // header — the writing screen rides .mds-sheet-title-full (ت + 12 §2).
+    expect(container.querySelector('.mds-sheet-title-full')?.textContent).toBe(ar['tier.editRow'].text);
     expect(container.querySelector('.mds-sheet-actions .mds-icon-button')).not.toBeNull();
     // The ActionBar's save.
     expect(container.querySelector('.mds-price-tier-sheet .mds-action-bar')?.textContent)

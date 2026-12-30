@@ -6,6 +6,7 @@
  */
 import { afterEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { SimProvider, useSim, useSimDispatch } from '../../../state/store';
 import { ReturnSheet } from './ReturnSheet';
 
@@ -24,6 +25,13 @@ function StateCapture({ onState }: { onState: (s: ReturnType<typeof useSim>) => 
 function press(el: Element) {
   fireEvent.pointerDown(el);
   fireEvent.pointerUp(el);
+}
+
+/** يستضيف المرتجع ويغلقه فعلاً مع onDone (فك التركيب) — W07 يحتاج
+ *  معرفة هل بقيت الورقة بعد «اتركه». */
+function ReturnHost({ orderId }: { orderId: string }) {
+  const [closed, setClosed] = useState(false);
+  return closed ? null : <ReturnSheet orderId={orderId} onDone={() => setClosed(true)} />;
 }
 
 /** يسلّم طلبًا جديدًا كاملًا ثم يحصّل جزءًا — ليصبح الموقف حرفيًا
@@ -105,7 +113,7 @@ describe('P-74 — نافذة المرتجع', () => {
       render(
         <SimProvider>
           <StateCapture onState={() => {}} />
-          <ReturnSheet orderId={orderId} onDone={() => {}} />
+          <ReturnHost orderId={orderId} />
         </SimProvider>,
       );
     });
@@ -120,5 +128,38 @@ describe('P-74 — نافذة المرتجع', () => {
     });
     // E-RETURN-AMOUNT حرفيًا من spec-final §11
     expect(screen.getByText('مبلغ المرتجع أكبر من قيمة الطلب')).toBeTruthy();
+  });
+
+  test('12-sheet-or-page (الجولة 4 البند 5): شاشة كتابة كاملة و✕ فوق مبلغ غير محفوظ يسأل (W07)', async () => {
+    const { orderId } = await deliverAndPartCollect();
+    await act(async () => {
+      cleanup();
+      render(
+        <SimProvider>
+          <StateCapture onState={() => {}} />
+          <ReturnHost orderId={orderId} />
+        </SimProvider>,
+      );
+    });
+    // شاشة كتابة كاملة — لا متغير form المهجور
+    expect(document.querySelector('.mds-sheet--size-full')).not.toBeNull();
+    expect(document.querySelector('.mds-sheet--form')).toBeNull();
+    const field = screen.getByLabelText(/المبلغ/) as HTMLInputElement;
+    await act(async () => {
+      fireEvent.change(field, { target: { value: '40' } });
+      await Promise.resolve();
+    });
+    const close = document.querySelector('.mds-sheet-contextbar button[aria-label="أغلق"]')!;
+    press(close);
+    await act(async () => { await new Promise((r) => setTimeout(r, 80)); });
+    expect(screen.getByText('تترك ما كتبته؟')).toBeTruthy();
+    press(screen.getByRole('button', { name: 'أكمل الكتابة' }));
+    await act(async () => { await Promise.resolve(); });
+    expect((screen.getByLabelText(/المبلغ/) as HTMLInputElement).value).toContain('40');
+    press(close);
+    await act(async () => { await new Promise((r) => setTimeout(r, 80)); });
+    press(screen.getByRole('button', { name: 'اتركه' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 80)); });
+    expect(screen.queryByText('مرتجع')).toBeNull();
   });
 });

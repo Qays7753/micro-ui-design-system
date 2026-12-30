@@ -160,7 +160,9 @@ function DurationSheet({
   const text = draft !== undefined ? formatDuration(draft) : undefined;
 
   return (
-    <Sheet label={label} onDismiss={onDismiss}>
+    /* 12-sheet-or-page (الجولة 4 البند 6): لوح الاختيار القصير —
+     *  variant="choice" كمنتقي الوقت نفسه (عائلة واحدة). */
+    <Sheet variant="choice" label={label} onDismiss={onDismiss}>
       <div className="mds-picker-sheet-head">
         <span className="mds-duration-sheet-value mds-type-number-lg">
           {text ?? t('money.missing')}
