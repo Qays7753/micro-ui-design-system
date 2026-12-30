@@ -752,28 +752,24 @@ body .mds-sheet {
   display: flex;
 }
 
-/* ── البند 4: قسم الأجهزة في K06 (بيانات تجريبية) ───────────────── */
-
-/* شارة «هذا الجهاز» نهاية الصف الحالي. */
-.sim-ppage-dev-current {
-  font-size: var(--mds-type-caption-size);
-  line-height: 20px;
+/* ── MICRO-R8 §5 (النموذج 5-settings.css): قواعد «الدخول والأمان»
+   محصورة بجذر الصفحة — قواعد الصفحات الأخرى كما هي. ───────────── */
+/* جملة «أنت تبقى داخلاً» داخل قسم الأجهزة — قاعدة النموذج وحدها؛
+   ملاحظات الصفحة الأخرى (كلمة السر، حذف الحساب) كما كانت. */
+.sim-ppage-security .mds-section > .sim-ppage-note {
+  margin: var(--mds-space-8) var(--mds-space-4) 0;
   color: var(--mds-color-text-secondary);
 }
 
-/* «أخرجه» نصي بلون الإجراء (منطقة لمس 48 من sim-ppage-textbtn). */
-.sim-ppage-dev-remove {
-  color: var(--mds-color-brand-text);
+.sim-ppage-security > .mds-section {
+  margin-block-start: var(--mds-space-24);
 }
 
-/* هيكل تحميل الأجهزة: صفوف بالشكل الحقيقي وSkeleton من المكتبة —
-   لا أصفار ولا نص وهمي (الثابت 6). */
-.sim-ppage-dev-skel {
-  cursor: default;
+.sim-ppage-security > .mds-inline-banner {
+  margin-block-end: var(--mds-space-16);
 }
 
-.sim-ppage-dev-skel .sim-apanel-row-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
+/* كلمة بلون الخطر داخل صف عادي: «أخرج الأجهزة الأخرى كلها». */
+.sim-danger {
+  color: var(--mds-color-status-problem-fg);
 }

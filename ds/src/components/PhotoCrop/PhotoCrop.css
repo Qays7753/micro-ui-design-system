@@ -90,6 +90,10 @@
   outline: none;
 }
 
+/* البند 253 (13.20): الصورة أعرض من المسرح غالباً فهوامش auto لا تتمركزها
+   (تُصفَّر حين لا يتسع المكان) — تمركزها بعرضها المعروف: حافة بدايتها على
+   خط المنتصف (inset-inline-start: 50%) وهامش بداية سالب بنصف عرضها يضبطه
+   المكوّن، فوسعها على وسط المسرح في الاتجاهين بلا left/right. */
 .mds-photo-crop-image {
   position: absolute;
   inset-block-start: 50%;
@@ -103,7 +107,8 @@
 .mds-photo-crop-frame {
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-start: 50%;
+  inset-inline: 0;
+  margin-inline: auto;
   box-sizing: border-box;
   inline-size: var(--mds-photo-crop-side);
   block-size: var(--mds-photo-crop-side);
@@ -111,7 +116,8 @@
   border-radius: var(--mds-radius-photo-crop-square, 22%);
   box-shadow: 0 0 0 999px var(--mds-color-photo-crop-scrim);
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  /* الإطار أصغر من المسرح دائماً فهوامش auto تتمركزه أفقياً بلا جهة. */
+  transform: translateY(-50%);
 }
 
 .mds-photo-crop--circle .mds-photo-crop-frame {
