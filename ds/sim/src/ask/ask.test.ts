@@ -330,7 +330,9 @@ describe('SA4 · سؤال غير موجود', () => {
     if (r.status !== 'unknown') return;
     expect(r.text).toBe('لم أفهم سؤالك.');
     // الأسئلة العشرة + الخمسة الجديدة (رصيد/مبيعات/خرج/ديوني/متأخر)
-    expect(r.available).toHaveLength(14);
+    // + ثمانية أشكال البند 5 (نص/رقم/رقم وتفصيل/قائمة/زمن/مواعيد/ملخص/تجربة)
+    // والمقارنة «ليش ربحي نزل أو زاد؟» قبل س9 — عشرون معها
+    expect(r.available).toHaveLength(23);
     expect(r.available[0]).toEqual({ question: 'كم دخل هذا الأسبوع؟' });
     expect(r.available.map((a) => a.question)).toContain('كم رصيدي الآن؟');
     expect(r.available.map((a) => a.question)).toContain('شو المتأخر؟');

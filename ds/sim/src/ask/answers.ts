@@ -31,6 +31,7 @@
 import { dateDisplay, time12 } from '../format';
 import {
   FUNDS,
+  PRODUCTS,
   REEF,
   SIM_TODAY,
   WEEK_END,
@@ -43,9 +44,11 @@ import {
   incomeBetween,
   orderStatusOf,
   outBetween,
+  productUnitCost,
   totalBalance,
 } from '../data';
 import type { Debt, Movement, Order } from '../data';
+import { occurrencesOf, overdueDebtPayments } from '../state/paymentSchedule';
 import { moneyText } from '../screens/parts';
 import { periodFigures, type FiguresInput } from '../indicators/figures';
 import { periodRange } from '../indicators/periods';
@@ -197,6 +200,42 @@ function debtRowsOf(open: readonly { party: string; remaining: number; dueDate: 
     cellAmount(d.remaining),
     cell(debtAgeWord(d.since)),
   ] as const);
+}
+
+/* ── بند 5 (أمر المالك 30/12/2026): الأشكال الناقصة — أدوات مشتركة ── */
+
+/** أسماء الأشهر الأردنية كما في شاشات المحاكاة (V03 — «ربح تشرين الأول»). */
+const MONTHS_AR = [
+  'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
+  'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول',
+];
+
+/** اسم الشهر من ISO (أوله): «2026-11-01» → «تشرين الثاني». */
+function monthLabel(iso: string): string {
+  return MONTHS_AR[Number(iso.slice(5, 7)) - 1] ?? iso;
+}
+
+/** الشهر الذي قبل تاريخ ISO — نطاقه (أوله إلى آخره). */
+function monthBefore(monthStart: string): { start: string; end: string } {
+  const d = new Date(`${monthStart}T00:00:00Z`);
+  d.setUTCDate(0); // آخر يوم الشهر السابق
+  const end = d.toISOString().slice(0, 10);
+  const e = new Date(`${end}T00:00:00Z`);
+  e.setUTCDate(1);
+  return { start: e.toISOString().slice(0, 10), end };
+}
+
+/** جسر FiguresInput من الحالة (كأسلوب asMovements — الحالة الحقيقية تحمل
+ *  الحقول كاملة والمحددات تقرأها — حساب واحد لا ثانٍ مع المؤشرات). */
+function figuresInputOf(s: SimStateLike, v: ReturnType<typeof viewOf>): FiguresInput {
+  void s;
+  return {
+    movements: asMovements(v.movements),
+    debts: v.debts as unknown as readonly Debt[],
+    orders: v.orders as unknown as readonly Order[],
+    funds: FUNDS,
+    today: SIM_TODAY,
+  };
 }
 
 export const QUESTIONS: readonly AskQuestionRow[] = [
@@ -546,6 +585,129 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       return parts;
     },
   },
+  // بند 5 — مقارنة: «ليش ربحي نزل أو زاد؟» (هذا الشهر مقابل الذي قبله،
+  // من periodFigures نفسها — الجملة تقول الاتجاه ونسبته ومعنى الفرق)
+  {
+    role: 'owner',
+    question: 'ليش ربحي نزل أو زاد؟',
+    keys: ['ليش', 'ربح'],
+    build: (s) => {
+      const v = viewOf(s);
+      const input = figuresInputOf(s, v);
+      const first = v.movements[0]?.date ?? SIM_TODAY;
+      const thisRange = periodRange('month', SIM_TODAY, first);
+      const prevRange = monthBefore(thisRange.start);
+      const now = periodFigures(input, thisRange, { unknownOpening: s.toggles?.unknownOpening ?? false });
+      const before = periodFigures(input, prevRange, { unknownOpening: s.toggles?.unknownOpening ?? false });
+      const diff = now.netProfit - before.netProfit;
+      /* الجملة تقول معنى الفرق لا تعيد الرقمين فقط: نزل/زاد بنسبته
+       * وسببه الفرق بين صافي المبيعات والمصاريف. */
+      const hidden = s.amountsHidden === true;
+      const inline: AskInlinePart[] =
+        before.netProfit === 0
+          ? [w('ربح الشهر الماضي كان صفراً — لا مقارنة، وربح هذا الشهر '), a(now.netProfit), w(' د.')]
+          : diff === 0
+            ? [w('ربحك كما كان: '), a(now.netProfit), w(' د، مثل الشهر الماضي.')]
+            : [
+                w(`ربحك ${diff > 0 ? 'زاد' : 'نزل'} هذا الشهر: `),
+                a(now.netProfit),
+                w(' د مقابل '),
+                a(before.netProfit),
+                w(` د في ${monthLabel(prevRange.start)}`),
+                /* النسبة تسقط بالإخفاء كما في س1/س12 (لا يُعرف هامش الفرق) */
+                ...(hidden
+                  ? []
+                  : [
+                      w(' — '),
+                      p(Math.round((Math.abs(diff) / before.netProfit) * 100)),
+                      w(diff > 0 ? '% زيادة.' : '% نقص.'),
+                    ]),
+                w(diff > 0 ? ' الفرق من زيادة صافي المبيعات أو نقص المصاريف.' : ' الفرق من نزول صافي المبيعات أو زيادة المصاريف.'),
+              ];
+      return [
+        { kind: 'answer', inline },
+        {
+          kind: 'computed',
+          fils: Math.abs(diff),
+          source: hidden
+            ? `صافي المبيعات ناقص المصاريف في ${monthLabel(thisRange.start)} و${monthLabel(prevRange.start)} — المؤشرات نفسها`
+            : `${monthLabel(thisRange.start)}: صافي مبيعات ${moneyText(now.netSales)} − مصاريف ${moneyText(now.expenses)} · ${monthLabel(prevRange.start)}: ${moneyText(before.netSales)} − ${moneyText(before.expenses)}`,
+        },
+      ];
+    },
+  },
+  // بند 5 — زمن: «شو أحسن شهر ربحت فيه؟» (أشهر الحركات كلها بحساب المؤشرات)
+  {
+    role: 'owner',
+    question: 'شو أحسن شهر ربحت فيه؟',
+    keys: ['احسن', 'شهر'],
+    build: (s) => {
+      const v = viewOf(s);
+      const input = figuresInputOf(s, v);
+      const first = v.movements[0]?.date ?? SIM_TODAY;
+      if (!first || first > SIM_TODAY) {
+        return [{ kind: 'answer', inline: [w('لا أشهر وراءك بعد — لا أحسن شهر.')] }];
+      }
+      const best: { label: string; start: string; profit: number } | null = (() => {
+        let bestOne: { label: string; start: string; profit: number } | null = null;
+        const cursor = new Date(`${first.slice(0, 8)}01T00:00:00Z`);
+        const end = new Date(`${SIM_TODAY}T00:00:00Z`);
+        while (cursor <= end) {
+          const start = cursor.toISOString().slice(0, 10);
+          const next = new Date(cursor);
+          next.setUTCMonth(next.getUTCMonth() + 1);
+          const range = { start, end: new Date(next.getTime() - 86_400_000).toISOString().slice(0, 10) };
+          const profit = periodFigures(input, range, { unknownOpening: s.toggles?.unknownOpening ?? false }).netProfit;
+          if (profit > 0 && (bestOne === null || profit > bestOne.profit)) {
+            bestOne = { label: monthLabel(start), start, profit };
+          }
+          cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+        }
+        return bestOne;
+      })();
+      if (best === null) {
+        return [{ kind: 'answer', inline: [w('ما ربحت في شهر بعد — الأفضل «—».')] }];
+      }
+      return [
+        { kind: 'answer', inline: [w(`أحسن شهر ربحت فيه: ${best.label} — `), a(best.profit), w(' د.')] },
+        { kind: 'computed', fils: best.profit, source: `صافي ربح ${best.label} (${best.start.slice(0, 7)}) من حساب المؤشرات نفسه` },
+      ];
+    },
+  },
+  // بند 5 — تجربة «تجربة، لا تُحفظ»: «بكم أبيع عشان أربح 30%؟»
+  // (سعر 30% ربحاً من السعر: التكلفة ÷ 0.7 — بمنتجاتها الحقيقية،
+  // والمعروفة التكلفة «—» بلا رقم مخترع؛ لا شيء يُخزن)
+  {
+    role: 'owner',
+    question: 'بكم أبيع عشان أربح 30%؟',
+    keys: ['بيع', 'اربح'],
+    build: () => {
+      const margin = 0.3;
+      const rows = PRODUCTS.filter((p) => !p.archived).map((p) => {
+        const cost = productUnitCost(p);
+        return [
+          cell(p.name),
+          cost !== null ? cellAmount(Math.round(cost / (1 - margin))) : cell('—'),
+        ] as const;
+      });
+      const known = PRODUCTS.filter((p) => {
+        const cost = productUnitCost(p);
+        return !p.archived && cost !== null && cost > 0;
+      });
+      const first = known[0];
+      const firstCost = first ? productUnitCost(first) : null;
+      return [
+        {
+          kind: 'answer',
+          inline:
+            first && firstCost !== null
+              ? [w(`عشان تربح 30% من سعر ما تبيع: بِع «${first.name}» بـ`), a(Math.round(firstCost / (1 - margin))), w(' د (تكلفة الوحدة على مكوناتها). تجربة، لا تُحفظ.')]
+              : [w('تكلفة منتجاتك غير معروفة — لا تجربة سعر. تجربة، لا تُحفظ.')],
+        },
+        { kind: 'table', headers: ['المنتج', 'بِع بـ'], rows },
+      ];
+    },
+  },
   // س9 — كم ربحت هالشهر؟ (بند 3: من حساب الربح المعروض في المؤشرات)
   {
     role: 'owner',
@@ -587,7 +749,9 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
         {
           kind: 'computed',
           fils: f.netProfit,
-          source: `صافي المبيعات ${moneyText(f.netSales)} − مصاريف ${moneyText(f.expenses)} · المؤشرات نفسها (${dmy(range.start)} إلى ${dmy(range.end)})`,
+          source: s.amountsHidden === true
+            ? `صافي المبيعات ناقص المصاريف · المؤشرات نفسها (${dmy(range.start)} إلى ${dmy(range.end)})`
+            : `صافي المبيعات ${moneyText(f.netSales)} − مصاريف ${moneyText(f.expenses)} · المؤشرات نفسها (${dmy(range.start)} إلى ${dmy(range.end)})`,
         },
       ];
     },
@@ -605,6 +769,178 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
         parts.push({ kind: 'nav', label: `توصيل ${mine[0].id}`, target: mine[0].id });
       }
       return parts;
+    },
+  },
+
+  /* ── بند 5 (أمر المالك 30/12/2026): الأشكال الناقصة — كل شكل بسؤال
+   *  حقيقي من بيانات المشروع، بمكونات المكتبة الموجودة وحدها (جملة
+   *  AskAnswer/نتيجة AskComputedResult/جدول AskTable/صف فتح AskNavResult)،
+   *  وبلا أفعال تابعة (دعوة لا صفر) — الملخص وحده أسطره تفتح شاشاتها. ── */
+
+  // بند 5 — نص: «وين صار طلب رنا؟» (حالة طلبها الأقرب موعداً بكلامه)
+  {
+    role: 'owner',
+    question: 'وين صار طلب رنا؟',
+    keys: ['طلب', 'رنا'],
+    build: (s) => {
+      const v = viewOf(s);
+      const hers = v.orders.filter((o) => o.customer.includes('رنا'));
+      if (hers.length === 0) {
+        return [{ kind: 'answer', inline: [w('لا طلب لرنا عندك — بيانات ناقصة لا تخميناً.')] }];
+      }
+      /* أقرب مجدول بموعده (بيانات ناقصة: بلا موعد — «بانتظار موعده»)،
+       * وحالة الطلب بكلمات الشاشات الخمس نفسها. */
+      const scheduled = hers
+        .filter((o) => statusOf(o) === 'scheduled' && o.dueDate)
+        .sort((a, b) => (a.dueDate ?? '').localeCompare(b.dueDate ?? ''));
+      const o = scheduled[0] ?? hers[0]!;
+      const when = o.dueDate
+        ? `${dateDisplay(o.dueDate)}${o.time ? ` الساعة ${time12(o.time)}` : ''}`
+        : 'بانتظار موعده';
+      return [
+        {
+          kind: 'answer',
+          inline: [w(`طلب رنا العبادي «${o.content}» ${STATUS_WORDS[statusOf(o)] ?? ''} — ${when}.`)],
+        },
+      ];
+    },
+  },
+  // بند 5 — رقم: «كم معدل الطلب عندي؟» (من الطلبات المسعّرة نفسها)
+  {
+    role: 'owner',
+    question: 'كم معدل الطلب عندي؟',
+    keys: ['معدل'],
+    build: (s) => {
+      const v = viewOf(s);
+      const priced = v.orders.filter((o) => typeof o.price === 'number' && o.price! > 0);
+      if (priced.length === 0) {
+        return [{ kind: 'answer', inline: [w('لا طلبات مسعّرة عندك — لا معدل يُحسب.')] }];
+      }
+      const avg = Math.round(priced.reduce((t, o) => t + o.price!, 0) / priced.length);
+      return [
+        { kind: 'answer', inline: [w('معدل طلبك '), a(avg), w(' د تقريباً.')] },
+        {
+          kind: 'computed',
+          fils: avg,
+          source: `${priced.length} طلبات مسعّرة — المجموع على عددها`,
+        },
+      ];
+    },
+  },
+  // بند 5 — رقم وتفصيل: «كم معي الآن؟» (الرقم وتحته صناديقه)
+  {
+    role: 'owner',
+    question: 'كم معي الآن؟',
+    keys: ['معي', 'الان'],
+    build: (s) => {
+      const v = viewOf(s);
+      const total = totalBalance(v.movements);
+      const funds = FUNDS.map((f) => [
+        cell(f.name),
+        cellAmount(fundBalance(v.movements, f.id)),
+      ] as const);
+      return [
+        { kind: 'answer', inline: [w('معك الآن '), a(total), w(' د.')] },
+        { kind: 'computed', fils: total, source: 'الكاش والحساب معاً كما في المالية' },
+        { kind: 'table', headers: ['الصندوق', 'الرصيد'], rows: funds },
+      ];
+    },
+  },
+  // بند 5 — قائمة: «مين أحصّل منه أول؟» (المستحقات المفتوحة، الأقدم أولاً)
+  {
+    role: 'owner',
+    question: 'مين أحصّل منه أول؟',
+    keys: ['احصل', 'اول'],
+    build: (s) => {
+      const v = viewOf(s);
+      const open = openForYou(v.debts).slice().sort((a, b) => a.since.localeCompare(b.since));
+      if (open.length === 0) {
+        return [{ kind: 'answer', inline: [w('لا مستحقات مفتوحة — لا أحد تُحصّل منه.')] }];
+      }
+      return [
+        {
+          kind: 'answer',
+          inline: [w(`أول من تحصّل منه: ${open[0]!.party} — `), a(open[0]!.remaining), w(' د. الأقدم ديناً أولاً.')],
+        },
+        { kind: 'table', headers: ['الطرف', 'المتبقي', 'منذ'], rows: debtRowsOf(open) },
+      ];
+    },
+  },
+  // بند 5 — مواعيد: «شو لازم أدفع هالأسبوع؟» (مواعيد الدفع المفتوحة
+  // ما يستحق هذا الأسبوع وما فات موعده — من وحدة المواعيد نفسها)
+  {
+    role: 'owner',
+    question: 'شو لازم أدفع هالأسبوع؟',
+    keys: ['ادفع', 'اسبوع'],
+    build: (s) => {
+      const v = viewOf(s);
+      const active = (s.paymentSchedules ?? []).filter((p) => p.stoppedOn === null);
+      const fromSchedules = active.flatMap((p) =>
+        occurrencesOf(p as never, (s.paymentOccurrences ?? []) as never, SIM_TODAY).map((o) => ({
+          dueOn: o.dueOn,
+          name: p.name,
+          amount: o.amount,
+          state: o.state,
+        })),
+      );
+      const fromDebts = overdueDebtPayments(v.debts as unknown as readonly Debt[], SIM_TODAY).map((o) => ({
+        dueOn: o.dueOn,
+        name: o.name,
+        amount: o.amount,
+        state: 'open' as const,
+      }));
+      const open = [...fromSchedules, ...fromDebts].filter((o) => o.state === 'open');
+      const due = open
+        .filter((o) => (o.dueOn >= SIM_TODAY && o.dueOn <= WEEK_END) || o.dueOn < SIM_TODAY)
+        .sort((a, b) => a.dueOn.localeCompare(b.dueOn));
+      if (due.length === 0) {
+        return [{ kind: 'answer', inline: [w('لا دفعات مستحقة هذا الأسبوع.')] }];
+      }
+      const overdue = due.filter((o) => o.dueOn < SIM_TODAY);
+      const rows = due.map((o) => [
+        cell(o.dueOn < SIM_TODAY ? `فات موعده ${dateDisplay(o.dueOn)}` : dateDisplay(o.dueOn)!),
+        cell(o.name),
+        cellAmount(o.amount),
+      ] as const);
+      const total = due.reduce((t, o) => t + o.amount, 0);
+      return [
+        {
+          kind: 'answer',
+          inline: overdue.length
+            ? [w('عليك هالأسبوع: '), a(total), w(` د — ومنها ${overdue.length} ${overdue.length === 1 ? 'دفعة' : 'دفعات'} فات موعدها.`)]
+            : [w('عليك هالأسبوع: '), a(total), w(' د ب مواعيدها.')],
+        },
+        { kind: 'table', headers: ['الموعد', 'الاسم', 'المبلغ'], rows },
+      ];
+    },
+  },
+  // بند 5 — ملخص: «كيف وضعي المالي؟» (خمسة أسطر، كل يفتح شاشته —
+  // دعوة لا فعل: النقل وحده، لا زر يخزن ولا عملية)
+  {
+    role: 'owner',
+    question: 'كيف وضعي المالي؟',
+    keys: ['وضع', 'المالي'],
+    build: (s) => {
+      const v = viewOf(s);
+      const total = totalBalance(v.movements);
+      const input = figuresInputOf(s, v);
+      const first = v.movements[0]?.date ?? SIM_TODAY;
+      const month = periodRange('month', SIM_TODAY, first);
+      const profit = periodFigures(input, month, { unknownOpening: s.toggles?.unknownOpening ?? false }).netProfit;
+      const forYou = debtsSummary(v.debts).forYou;
+      const againstYou = debtsSummary(v.debts).againstYou;
+      const todaySales = daySalesOf(v.movements, SIM_TODAY);
+      /* الإخفاء يفرغ المبالغ من الأسطر (لا رقم خام في نص) — الدعوة تبقى */
+      const word = (n: number) => (s.amountsHidden === true ? '' : `${moneyText(n)} د`);
+      const parties = openForYou(v.debts).length;
+      return [
+        { kind: 'answer', inline: [w('وضعك المالي بخمس نقاط:')] },
+        { kind: 'nav', label: `معك الآن ${word(total)}`.trim(), target: 'screen:finance' },
+        { kind: 'nav', label: `ربح هذا الشهر ${word(profit)}`.trim(), target: 'screen:indicators' },
+        { kind: 'nav', label: `لك ${word(forYou)} عند ${parties === 0 ? 'لا أحد' : `${parties} ${parties === 1 ? 'طرف' : parties === 2 ? 'طرفين' : 'أطراف'}`}`.trim(), target: 'screen:moneyReview' },
+        { kind: 'nav', label: `عليك ${word(againstYou)}`.trim(), target: 'screen:finance' },
+        { kind: 'nav', label: `مبيعات اليوم ${word(todaySales)}`.trim(), target: 'screen:today' },
+      ];
     },
   },
 ];

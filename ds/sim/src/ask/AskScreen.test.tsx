@@ -505,3 +505,56 @@ describe('بند 4 — لا يجيب سؤال غير سؤاله (أمر الما
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
 });
+
+describe('بند 5 — أشكال الأجوبة في الشاشة (أمر المالك 30/12/2026)', () => {
+  test('ملخص «كيف وضعي المالي؟»: الأسطر الخمسة تفتح شاشاتها (دعوة لا صفر)', async () => {
+    let lastState: SimState | null = null;
+    function Probe() {
+      const s = useSim();
+      useEffect(() => {
+        lastState = s;
+      });
+      return null;
+    }
+    function Inner() {
+      const dispatch = useSimDispatch();
+      useEffect(() => {
+        dispatch({ type: 'role/change', role: 'owner' });
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
+      }, []);
+      return (
+        <>
+          <AskWatcher />
+          <AskScreen onDismiss={() => {}} />
+        </>
+      );
+    }
+    render(
+      <SimProvider>
+        <Probe />
+        <Inner />
+      </SimProvider>,
+    );
+    await settle();
+    typeAndSend('كيف وضعي المالي؟');
+    await settle();
+    // خمسة أسطر تفتح شاشاتها: «معك الآن …» ينقل إلى المالية
+    expect(screen.getByText('وضعك المالي بخمس نقاط:')).toBeTruthy();
+    const row = screen.getByText(/معك الآن/);
+    fireEvent.pointerDown(row, { pointerId: 1 });
+    fireEvent.pointerUp(row, { pointerId: 1 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
+    });
+    expect((lastState as SimState | null)?.ui.screen).toBe('finance');
+  });
+
+  test('تجربة «بكم أبيع عشان أربح 30%؟»: الجدول بأسعاره — ولا شيء يُخزن', async () => {
+    renderAskScreen('owner');
+    typeAndSend('بكم أبيع عشان أربح 30%؟');
+    await settle();
+    expect(screen.getByText(/تجربة، لا تُحفظ/)).toBeTruthy();
+    // جدول المنتجات يُرسم في المحادثة (مكوّن الجدول نفسه)
+    expect(document.querySelector('.sim-ask-table')).not.toBeNull();
+  });
+});

@@ -79,9 +79,21 @@ export interface SimStateLike {
   deliveries: ReadonlyArray<{ id: string; driver: string | null; status: string; date: string }>;
   /* بند 3 (أمر المالك 30/12/2026): «كم ربحت هالشهر؟» من حساب الربح
    * المعروض في المؤشرات نفسه (periodFigures) — يحتاج مفتاح الافتتاحي
-   * غير المعروف وعقد المراجعة الحاسم للفجوات، إن وُجدا في الحالة. */
+   * غير المعروف وعقد المراجعة الحاسم للفجوات، إن وُجدا في الحالة.
+   * بند 5: «شو لازم أدفع هالأسبوع؟» من مواعيد الدفع نفسها. */
   toggles?: { unknownOpening: boolean };
   reviews?: { lastClean: unknown; lastDone: string | null };
+  paymentSchedules?: ReadonlyArray<{
+    id: string;
+    name: string;
+    amount: number;
+    firstDueOn: string;
+    repeat: 'none' | 'monthly';
+    stoppedOn: string | null;
+    source: 'user' | 'debt';
+    linkedDebtId?: string;
+  }>;
+  paymentOccurrences?: ReadonlyArray<{ scheduleId: string; dueOn: string; state: 'open' | 'paid' | 'skipped' }>;
 }
 
 export type AskResult =
