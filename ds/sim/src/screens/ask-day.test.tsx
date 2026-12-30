@@ -118,10 +118,10 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(screen.getAllByText(/صافي المبيعات/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('سؤال غير موجود: يعرض 3 اقتراحات للدور — والضغط يُرسلها مباشرة (K2.4)', async () => {
+  test('سؤال غير مفهوم: «لم أفهم سؤالك.» و3 اقتراحات للدور — والضغط يُرسلها مباشرة (K2.4/بند 4)', async () => {
     await openAsk('Zman Greens');
     await askQuestion('كيف الطقس اليوم؟');
-    expect(screen.getAllByText('لا أعرف جواب هذا السؤال في هذه النسخة.').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('لم أفهم سؤالك.').length).toBeGreaterThanOrEqual(1);
     const chips = document.querySelectorAll('.mds-ask-suggestion');
     expect(chips.length).toBe(3);
     // K2.4: الضغط يُرسل السؤال مباشرة — لا يكتبه في الحقل

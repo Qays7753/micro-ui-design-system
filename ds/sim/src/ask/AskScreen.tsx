@@ -66,7 +66,7 @@ import { SCREEN_NAMES, EXPENSE_CATEGORIES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
 import type { MovementInput, SimAction } from '../state/types';
-import { askRoleOf, availableQuestions } from './ask';
+import { askRoleOf, availableQuestions, nearestQuestions } from './ask';
 import type { AskResult } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
@@ -1253,6 +1253,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         : [];
   const onSuggestion = (text: string) => send(text);
 
+  /* بند 4: أثناء الكتابة — أقرب ثلاثة أسئلة لما كُتب (كلمات الموضوع
+   *  بعد تساقط كلمات الصلة — nearestQuestions في المحرك نفسه). */
+  const typedNearest = (() => {
+    const typed = question.trim();
+    if (typed === '' || journeyHolds || thinking || journey.step !== 'idle' || journey.clarify !== null) return [];
+    return nearestQuestions(role, typed)
+      .slice(0, 3)
+      .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q));
+  })();
+
   // K2.5: الإيقاف — جواب المحرك أو سؤال رحلة يفكر: ما كُتب يبقي،
   // والدورة تعرض إيقافها («أعد السؤال» يعيد الرسالة نفسها).
   const stopAnswer = () => {
@@ -1608,7 +1618,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         /* MICRO-R6 §4: مرجع شعار الوسط — لقطة السؤال الأول والعودة
            عند الإغلاق تقرآن مكانه من هنا. */
         landingRef={landingRef}
-        suggestions={turns.length === 0 && !journeyHolds ? suggestionPool(role, asked).slice(0, 6) : undefined}
+        /* بند 4 (أمر المالك 30/12/2026): أثناء الكتابة تظهر أقرب ثلاثة
+           أسئلة (بتراكب كلمات الموضوع) — والبداية الفارغة تبقى على
+           اقتراحاتها الست. */
+        suggestions={
+          turns.length === 0 && !journeyHolds && question.trim() === ''
+            ? suggestionPool(role, asked).slice(0, 6)
+            : typedNearest.length > 0
+              ? typedNearest
+              : undefined
+        }
         onSuggestion={onSuggestion}
         /* §6 (بلا الصف 5): الهبوط يستهلك هنا — الحركة تُسجَّل بعد اكتمال
            خروج المحادثة كاملة (ك10: الرقم القديم حتى اختفائها)، بفعل
@@ -1694,6 +1713,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
             />
           );
           const unknownResult = !working && turn.result?.status === 'unknown' ? turn.result : null;
+          const plausibleResult = !working && turn.result?.status === 'plausible' ? turn.result : null;
           const answerResult = !working && !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
           const limitResult = !working && turn.result?.status === 'limit' ? turn.result : null;
           /* الجواب النصي الأول (الجملة الافتتاحية) هو ما يكتبه الخط
@@ -1738,12 +1758,19 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       questionNode.text
                     ) : unknownResult ? (
                       unknownResult.text
+                    ) : plausibleResult ? (
+                      plausibleResult.text
                     ) : answerResult ? (
                       writeChildren
                     ) : null}
                   </AskAnswer>
                   {cardNode ? renderJourneyCard(cardNode, i) : null}
                   {questionNode ? renderJourneyReplies(questionNode, last) : null}
+                  {/* بند 4: محتمل — أزرار «هل تقصد:» تحت الجملة؛ الضغط
+                      يرسل السؤال المقصود مباشرة (K2.4 نفسها). */}
+                  {plausibleResult ? (
+                    <AskReplies options={[...plausibleResult.options]} onPress={onSuggestion} data-sim-ask-plausible="" />
+                  ) : null}
                 </>
               )}
             </div>

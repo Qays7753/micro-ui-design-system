@@ -438,7 +438,10 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
   {
     role: 'owner',
     question: 'كم مبيعات اليوم؟',
-    keys: ['مبيعات'],
+    /* بند 4 (أمر المالك 30/12/2026): اليوم مع «مبيعات» يكفي لجواب
+     * اليوم — و«مبيعات» وحدها (بلا اليوم) فترة مجهولة فيسأل
+     * «هل تقصد؟» لا يجيب سؤال غير سؤاله. */
+    keys: ['مبيعات', 'اليوم'],
     build: (s) => {
       const v = viewOf(s);
       const today = daySalesOf(v.movements, SIM_TODAY);
