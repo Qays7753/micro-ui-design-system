@@ -192,6 +192,20 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
     expect(projectStage(y)).toBe('empty');
     expect(y.openingState).toBe('unasked');
     expectTrulyEmpty(y, false);
+    // MICRO-R8 (البند 3): إشعارات البيانات الممسوحة تذهب معها — إشعار
+    // توصيلة من توصيلات المشروع الممسوح (ت1 وت2 وت3، وللسائق تلميح ت3
+    // أيضاً) يذهب أياً كان دوره، وإشعار السوق (20942) يبقى فالسوق
+    // لا يمسه المسح، وإشعار ت4 (توصيلة صالون لمسة — مشروع آخر) وإشعارات
+    // المورد لا تتغير.
+    const before = S().notifications;
+    expect(before.filter((n) => n.role === 'owner' && !n.read).length).toBe(4);
+    expect(y.notifications.some((n) => ['ت1', 'ت2', 'ت3'].includes(n.object))).toBe(false);
+    expect(y.notifications.some((n) => n.object === '20942' && n.key === 'report_action_taken')).toBe(true);
+    expect(y.notifications.filter((n) => !n.read && n.role === 'owner').length).toBe(1);
+    expect(y.notifications.filter((n) => n.role !== 'owner')).toEqual(
+      before.filter((n) => n.role !== 'owner' && !['ت1', 'ت2', 'ت3'].includes(n.object)),
+    );
+    expect(y.notifications.some((n) => n.object === 'ت4' && n.role === 'driver')).toBe(true);
     // والريف كذلك: حجوزاته مع طلباته.
     const r = run(S(), { type: 'project/switch', project: 'reef' }, { type: 'project/wipe' });
     expect(projectStage(r)).toBe('empty');
@@ -199,6 +213,9 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
     expect(r.openingState).toBe('unasked');
     expect(r.orders.filter((o) => o.project === 'reef')).toEqual([]);
     expect(r.bookings.filter((b) => b.project === 'reef')).toEqual([]);
+    // وإشعارات الريف الممسوح: لا توصيلة له في البذرة فلا إشعار يذهب —
+    // إشعارات المشروع الآخر (ياسمين من بعيد) كما هي.
+    expect(r.notifications).toEqual(before);
   });
 
   it('من «بلا مشروع»: «مشروع جديد بسرعة» يجعل المشروع فارغاً (المشروع موجود بلا بيانات)', () => {

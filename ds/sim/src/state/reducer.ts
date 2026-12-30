@@ -5,7 +5,7 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers, syncSaleDebts, nextDebtId } from '../data';
+import { PROJECTS, SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers, syncSaleDebts, nextDebtId } from '../data';
 import type { Delivery, Debt, FundId, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
@@ -386,7 +386,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       return { ...state, role: null, ui: initialUi() };
     case 'project/switch':
       return { ...state, project: action.project };
-    case 'project/wipe':
+    case 'project/wipe': {
       /* «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع
          المفتوح وحده — المشاريع الأخرى والحساب لا يتغيران. ياسمين
          بياناته في الحالة فتُمسح من مصدرها (طلباته وحركاته وديونه
@@ -394,6 +394,19 @@ function baseReducer(state: SimState, action: SimAction): SimState {
          (REEF) فيُعلَّم في wipedProjects ليُعرض فارغاً. */
       /* MICRO-R8 (القسم 4): المشروع الممسوح «فارغ» من بياناته (projectStage)
          — ورصيد بدايته غير مكتوب فبطاقة «كم معك الآن؟» مكان الرصيد. */
+      /* MICRO-R8 (البند 3): إشعارات البيانات الممسوحة تذهب معها —
+         إشعار عنصر من بيانات المشروع الممسوح (طلبه أو حجزه أو توصيلته)
+         يذهب مع المسح، فلا يبقى رقم على الجرس ولا نقطة على القائمة
+         عن بيانات لم تعد موجودة. وإشعارات السوق وإشعارات دور آخر
+         وإشعارات المشاريع الأخرى لا تتغير. */
+      const projectName = PROJECTS.find((p) => p.id === state.project)?.name ?? '';
+      const wipedObjects = new Set<string>([
+        ...state.orders.filter((o) => o.project === state.project).map((o) => o.id),
+        ...state.bookings.filter((b) => b.project === state.project).map((b) => b.id),
+        ...state.deliveries
+          .filter((d) => d.owner === projectName || d.owner === (state.ui.settingsEdits.nameOverrides[state.project] ?? projectName))
+          .map((d) => d.id),
+      ]);
       if (state.project === 'reef') {
         return {
           ...state,
@@ -402,6 +415,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
           // فارغاً فعلاً (بلا توصيلة) في «التوصيل» وفي projectStage.
           bookings: state.bookings.filter((b) => b.project !== 'reef'),
           wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
+          notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
           openingState: 'unasked',
           projectCreatedAt: SIM_TODAY,
         };
@@ -415,9 +429,11 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         bookings: state.bookings.filter((b) => b.project !== 'yasmine'),
         paymentSchedules: [],
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
+        notifications: state.notifications.filter((n) => !wipedObjects.has(n.object)),
         openingState: 'unasked',
         projectCreatedAt: SIM_TODAY,
       };
+    }
     /* MICRO-R8 (القسم 4): دخول المرحلة من صفحة السيناريوهات — البيانات
        فارغة فعلاً وبيانات المشروع المزروع محفوظة (projectStage.ts). */
     case 'project/enter-stage':
