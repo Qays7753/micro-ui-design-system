@@ -1,0 +1,21 @@
+/* 6-time.css — MICRO-R8، القسم 6. مكانها sim.css. */
+.sim-order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-layout-field-to-field);
+}
+
+.sim-order-when {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+/* الوقت والمدة بجانب بعضهما، وينزلان تحت بعضهما حين يضيق المكان. */
+.sim-order-time {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--mds-space-24);
+}
+
+.sim-order-time > * { inline-size: auto; }
