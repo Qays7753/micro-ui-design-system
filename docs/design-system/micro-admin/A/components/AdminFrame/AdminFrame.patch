@@ -1,0 +1,573 @@
+diff --git a/ds/src/components/AdminFrame/AdminFrame.css b/ds/src/components/AdminFrame/AdminFrame.css
+new file mode 100644
+index 000000000..839037ac8
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.css
+@@ -0,0 +1,225 @@
++/*
++ * AdminFrame.css — MICRO-ADMIN (31/12/2026). breakpoint.laptop-min = 1024
++ * at the 16px root = 64rem. Every value is a token reference.
++ */
++.mds-admin-frame {
++  display: grid;
++  grid-template-rows: auto auto minmax(0, 1fr);
++  min-block-size: 100dvh;
++  background-color: var(--mds-color-canvas);
++  color: var(--mds-color-text-primary);
++}
++
++.mds-admin-frame--pane {
++  block-size: 100dvh;
++}
++
++/* لوحة المفاتيح: أول ضغطة Tab تتجاوز القائمة. */
++.mds-admin-frame-skip {
++  position: fixed;
++  inset-block-start: var(--mds-space-8);
++  inset-inline-start: var(--mds-space-8);
++  z-index: var(--mds-layer-toast);
++  padding: var(--mds-space-12) var(--mds-space-16);
++  border: none;
++  border-radius: var(--mds-radius-md);
++  background-color: var(--mds-role-primary-bg);
++  color: var(--mds-color-on-anchor);
++}
++
++.mds-admin-frame-skip:not(:focus) {
++  opacity: 0;
++  pointer-events: none;
++}
++
++.mds-admin-frame-side,
++.mds-admin-frame-search,
++.mds-admin-frame-end {
++  display: none;
++}
++
++/* ── الشريط ── */
++.mds-admin-frame-bar {
++  position: sticky;
++  inset-block-start: 0;
++  z-index: var(--mds-layer-bars);
++  box-sizing: border-box;
++  min-block-size: calc(var(--mds-size-context-bar) + env(safe-area-inset-top));
++  padding: env(safe-area-inset-top) var(--mds-space-8) 0;
++  background-color: var(--mds-color-canvas);
++}
++
++.mds-admin-frame-phone {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-4);
++  min-block-size: var(--mds-size-context-bar);
++}
++
++.mds-admin-frame-title {
++  flex: 1 1 0;
++  min-inline-size: 0;
++  overflow-wrap: anywhere;
++}
++
++.mds-admin-frame-menu {
++  position: relative;
++  display: inline-flex;
++}
++
++.mds-admin-frame-menu .mds-admin-frame-count {
++  position: absolute;
++  inset-block-start: 0;
++  inset-inline-end: 0;
++  pointer-events: none;
++}
++
++.mds-admin-frame-count {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  flex: none;
++  box-sizing: border-box;
++  min-inline-size: var(--mds-size-icon-20);
++  min-block-size: var(--mds-size-icon-20);
++  padding-inline: var(--mds-space-4);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-role-primary-bg);
++  color: var(--mds-color-on-anchor);
++  font-variant-numeric: tabular-nums;
++}
++
++.mds-admin-frame-main {
++  min-inline-size: 0;
++  outline: none;
++}
++
++.mds-admin-frame--pane .mds-admin-frame-main {
++  grid-row: 3;
++  min-block-size: 0;
++}
++
++/* ── القائمة ── */
++.mds-admin-nav-group {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.mds-admin-nav-group + .mds-admin-nav-group {
++  margin-block-start: var(--mds-space-24);
++}
++
++.mds-admin-nav-item {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-12);
++  box-sizing: border-box;
++  inline-size: 100%;
++  min-block-size: var(--mds-size-touch-min);
++  padding: var(--mds-space-8) var(--mds-space-12);
++  border: none;
++  border-radius: var(--mds-radius-md);
++  background-color: transparent;
++  color: var(--mds-color-text-secondary);
++  font: inherit;
++  text-align: start;
++  cursor: pointer;
++}
++
++.mds-admin-nav-item > svg {
++  flex: none;
++}
++
++.mds-admin-nav-label {
++  flex: 1 1 0;
++  min-inline-size: 0;
++  color: var(--mds-color-text-primary);
++}
++
++.mds-admin-nav-item:active {
++  background-color: var(--mds-role-pressed-on-canvas);
++}
++
++@media (hover: hover) and (pointer: fine) {
++  .mds-admin-nav-item:not(.mds-admin-nav-item--current):hover {
++    background-color: var(--mds-role-pressed-on-canvas);
++  }
++}
++
++.mds-admin-nav-item--current {
++  background-color: var(--mds-color-surface);
++  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
++  color: var(--mds-role-selected-ink);
++}
++
++.mds-admin-nav-dot {
++  flex: none;
++  inline-size: var(--mds-size-dot-unread);
++  block-size: var(--mds-size-dot-unread);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-color-status-problem-fg);
++}
++
++.mds-admin-frame-panel-end {
++  margin-block-start: var(--mds-space-24);
++}
++
++/* ── اللابتوب ── */
++@media (min-width: 64rem) {
++  .mds-admin-frame {
++    grid-template-columns: var(--mds-size-frame-nav) minmax(0, 1fr);
++  }
++
++  .mds-admin-frame-phone {
++    display: none;
++  }
++
++  .mds-admin-frame-side {
++    position: sticky;
++    inset-block-start: 0;
++    grid-row: 1 / -1;
++    display: block;
++    box-sizing: border-box;
++    block-size: 100dvh;
++    padding: var(--mds-space-12);
++    overflow: hidden auto;
++    border-inline-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  }
++
++  .mds-admin-frame-brand {
++    display: flex;
++    align-items: center;
++    gap: var(--mds-space-12);
++    min-block-size: var(--mds-size-control-lg);
++    margin-block-end: var(--mds-space-12);
++    padding-inline: var(--mds-space-12);
++  }
++
++  .mds-admin-frame-bar {
++    display: flex;
++    align-items: center;
++    gap: var(--mds-space-16);
++    min-block-size: 0;
++    padding: var(--mds-space-12) var(--mds-space-24);
++    border-block-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  }
++
++  .mds-admin-frame-search {
++    display: block;
++    flex: 0 1 var(--mds-size-sheet-tablet-width);
++  }
++
++  .mds-admin-frame-end {
++    display: flex;
++    align-items: center;
++    gap: var(--mds-space-8);
++    margin-inline-start: auto;
++  }
++
++  .mds-admin-frame-main,
++  .mds-admin-frame-banner,
++  .mds-admin-frame-bar {
++    grid-column: 2;
++  }
++}
+diff --git a/ds/src/components/AdminFrame/AdminFrame.states.ts b/ds/src/components/AdminFrame/AdminFrame.states.ts
+new file mode 100644
+index 000000000..a6a9a0ecd
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.states.ts
+@@ -0,0 +1,4 @@
++/** AdminFrame.states.ts — MICRO-ADMIN: the frame's axis. */
++export const AdminFrameStates = ['idle', 'count', 'dot', 'banner', 'back', 'pane'] as const;
++
++export type AdminFrameStateId = (typeof AdminFrameStates)[number];
+diff --git a/ds/src/components/AdminFrame/AdminFrame.test.tsx b/ds/src/components/AdminFrame/AdminFrame.test.tsx
+new file mode 100644
+index 000000000..636e02edd
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.test.tsx
+@@ -0,0 +1,85 @@
++import { fireEvent, render, screen } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
++import { keyPlace } from '../../lib/key-place';
++import { AdminFrame } from './AdminFrame';
++import type { AdminFrameProps } from './AdminFrame.types';
++
++const groups = [
++  [
++    { value: 'home', label: 'نظرة عامة', icon: <i /> },
++    { value: 'queue', label: 'بانتظارك', icon: <i />, count: '7' },
++  ],
++  [{ value: 'faults', label: 'الأعطال', icon: <i />, dot: true }],
++];
++const setup = (props: Partial<AdminFrameProps> = {}) => {
++  const onChange = vi.fn();
++  const onSearch = vi.fn();
++  render(
++    <AdminFrame label="إدارة مايكرو" brand="م" groups={groups} value="queue" onChange={onChange} title="بانتظارك" search={<input aria-label="بحث" />} onSearch={onSearch} searchLabel="ابحث في اللوحة" menuCount="7" {...props}>
++      <textarea aria-label="سبب" />
++    </AdminFrame>,
++  );
++  return { onChange, onSearch };
++};
++
++describe('AdminFrame (MICRO-ADMIN)', () => {
++  it('marks the current page and reads its count', () => {
++    setup();
++    const current = document.querySelector('[aria-current="page"]')!;
++    expect(current.textContent).toContain('بانتظارك');
++    expect(current.textContent).toContain('7');
++    expect(document.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
++  });
++
++  it('keeps «100+» in its own direction', () => {
++    setup({ groups: [[{ value: 'queue', label: 'بانتظارك', icon: <i />, count: '100+' }]] });
++    expect(screen.getByText('100+').getAttribute('dir')).toBe('ltr');
++  });
++
++  it('a new fault is told in words, not by the dot alone', () => {
++    setup();
++    expect(screen.getByRole('button', { name: /الأعطال.*فيه جديد/ })).not.toBeNull();
++  });
++
++  it('changes page by press', () => {
++    const { onChange } = setup();
++    fireEvent.click(screen.getByRole('button', { name: 'نظرة عامة' }));
++    expect(onChange).toHaveBeenCalledWith('home');
++  });
++
++  it('the phone menu tells the count, and `back` takes its place', () => {
++    setup();
++    expect(screen.getByRole('button', { name: 'القائمة، 7 بانتظارك' })).not.toBeNull();
++    const onPress = vi.fn();
++    setup({ back: { label: 'رجوع', onPress } });
++    fireEvent.click(screen.getByRole('button', { name: 'رجوع' }), { detail: 0 });
++    expect(onPress).toHaveBeenCalledTimes(1);
++  });
++
++  it('the key at / focuses the search on an Arabic board, never while typing', () => {
++    setup();
++    fireEvent.keyDown(document.body, { code: 'Slash', key: 'ظ' });
++    expect(document.activeElement).toBe(screen.getByLabelText('بحث'));
++    const field = screen.getByLabelText('سبب');
++    field.focus();
++    fireEvent.keyDown(field, { code: 'Slash', key: '/' });
++    expect(document.activeElement).toBe(field);
++  });
++});
++
++describe('keyPlace', () => {
++  const press = (init: KeyboardEventInit) => keyPlace(new KeyboardEvent('keydown', init));
++  it('reads the place, not the letter', () => {
++    expect(press({ code: 'KeyJ', key: 'ت' })).toBe('KeyJ');
++    expect(press({ code: 'KeyM', key: 'j' })).toBe('KeyM');
++  });
++  it('is silent with a modifier and while a window is open', () => {
++    expect(press({ code: 'KeyJ', ctrlKey: true })).toBe('');
++    expect(press({ code: 'KeyJ', shiftKey: true })).toBe('');
++    const sheet = document.createElement('div');
++    sheet.setAttribute('aria-modal', 'true');
++    document.body.append(sheet);
++    expect(press({ code: 'KeyJ' })).toBe('');
++    sheet.remove();
++  });
++});
+diff --git a/ds/src/components/AdminFrame/AdminFrame.tsx b/ds/src/components/AdminFrame/AdminFrame.tsx
+new file mode 100644
+index 000000000..ebe1d403d
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.tsx
+@@ -0,0 +1,145 @@
++/**
++ * AdminFrame.tsx — MICRO-ADMIN: the console's frame.
++ *
++ * One navigation, two homes: beside the page on the laptop, inside
++ * SidePanel on the phone. CSS alone chooses (64rem), so nothing jumps when
++ * the first frame paints. No routing, no storage, no network here.
++ */
++import { useEffect, useRef, useState } from 'react';
++import { MenuIcon, ArrowBackIcon, SearchIcon } from '../../icons';
++import { t } from '../../i18n/ar';
++import { keyPlace } from '../../lib/key-place';
++import { IconButton } from '../IconButton/index';
++import { SidePanel } from '../SidePanel/index';
++import type { AdminFrameItem, AdminFrameProps } from './AdminFrame.types';
++import './AdminFrame.css';
++
++export function AdminFrame({
++  label,
++  brand,
++  groups,
++  value,
++  onChange,
++  title,
++  back,
++  search,
++  onSearch,
++  searchLabel,
++  end,
++  banner,
++  menuCount,
++  layout = 'page',
++  children,
++  className,
++  ref,
++  ...rest
++}: AdminFrameProps) {
++  const [menu, setMenu] = useState(false);
++  const searchRef = useRef<HTMLDivElement>(null);
++  const mainRef = useRef<HTMLElement>(null);
++
++  useEffect(() => {
++    const onKey = (e: KeyboardEvent) => {
++      if (keyPlace(e) !== 'Slash') return;
++      const input = searchRef.current?.querySelector('input');
++      if (!input) return;
++      e.preventDefault();
++      input.focus();
++      input.select();
++    };
++    document.addEventListener('keydown', onKey);
++    return () => document.removeEventListener('keydown', onKey);
++  }, []);
++
++  const go = (next: string) => {
++    setMenu(false);
++    onChange(next);
++  };
++
++  return (
++    <div
++      ref={ref}
++      className={['mds-admin-frame', layout === 'pane' ? 'mds-admin-frame--pane' : '', className].filter(Boolean).join(' ')}
++      data-ds-check="admin-frame"
++      {...rest}
++    >
++      <button type="button" className="mds-admin-frame-skip mds-type-button" onClick={() => mainRef.current?.focus()}>
++        {t('frame.skip')}
++      </button>
++      <div className="mds-admin-frame-side">
++        <div className="mds-admin-frame-brand">{brand}</div>
++        <Nav label={label} groups={groups} value={value} onChange={go} />
++      </div>
++      <header className="mds-admin-frame-bar">
++        <span className="mds-admin-frame-phone">
++          {back ? (
++            <IconButton label={back.label} onPress={back.onPress}>
++              <ArrowBackIcon />
++            </IconButton>
++          ) : (
++            <span className="mds-admin-frame-menu">
++              <IconButton
++                label={menuCount ? t('frame.menuCount', { count: menuCount }) : t('frame.menu')}
++                aria-expanded={menu}
++                onPress={() => setMenu(true)}
++              >
++                <MenuIcon />
++              </IconButton>
++              {menuCount ? <span className="mds-admin-frame-count mds-type-micro" dir="ltr" aria-hidden="true">{menuCount}</span> : null}
++            </span>
++          )}
++          <span className="mds-admin-frame-title mds-type-title-card">{title}</span>
++          <IconButton label={searchLabel} onPress={onSearch}>
++            <SearchIcon />
++          </IconButton>
++        </span>
++        <div className="mds-admin-frame-search" ref={searchRef}>{search}</div>
++        {end ? <div className="mds-admin-frame-end">{end}</div> : null}
++      </header>
++      {banner ? <div className="mds-admin-frame-banner">{banner}</div> : null}
++      <main className="mds-admin-frame-main" ref={mainRef} tabIndex={-1}>{children}</main>
++      <SidePanel open={menu} title={label} closeLabel={t('sheet.close')} onDismiss={() => setMenu(false)}>
++        <Nav label={label} groups={groups} value={value} onChange={go} />
++        {end ? (
++          <div className="mds-admin-frame-panel-end" onClick={() => setMenu(false)}>{end}</div>
++        ) : null}
++      </SidePanel>
++    </div>
++  );
++}
++
++function Nav({ label, groups, value, onChange }: Pick<AdminFrameProps, 'label' | 'groups' | 'value' | 'onChange'>) {
++  return (
++    <nav className="mds-admin-nav" aria-label={label}>
++      {groups.map((group) => (
++        <ul key={group[0]?.value} className="mds-admin-nav-group">
++          {group.map((item) => (
++            <li key={item.value}>
++              <NavItem item={item} current={item.value === value} onPress={() => onChange(item.value)} />
++            </li>
++          ))}
++        </ul>
++      ))}
++    </nav>
++  );
++}
++
++function NavItem({ item, current, onPress }: { item: AdminFrameItem; current: boolean; onPress: () => void }) {
++  return (
++    <button
++      type="button"
++      className={current ? 'mds-admin-nav-item mds-admin-nav-item--current' : 'mds-admin-nav-item'}
++      aria-current={current ? 'page' : undefined}
++      onClick={onPress}
++    >
++      {item.icon}
++      <span className="mds-admin-nav-label mds-type-body-strong">{item.label}</span>
++      {item.count ? <span className="mds-admin-frame-count mds-type-micro" dir="ltr">{item.count}</span> : null}
++      {item.dot ? (
++        <span className="mds-admin-nav-dot">
++          <span className="mds-visually-hidden">{t('frame.new')}</span>
++        </span>
++      ) : null}
++    </button>
++  );
++}
+diff --git a/ds/src/components/AdminFrame/AdminFrame.types.ts b/ds/src/components/AdminFrame/AdminFrame.types.ts
+new file mode 100644
+index 000000000..404166387
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.types.ts
+@@ -0,0 +1,52 @@
++/**
++ * AdminFrame.types.ts — MICRO-ADMIN (31/12/2026, approved by the owner):
++ * the console's frame. From breakpoint.laptop-min (1024) up: a fixed side
++ * navigation and a top bar with the search. Below it: a top bar with the
++ * menu, the page's name and a search button; the menu opens the same
++ * navigation inside SidePanel. The app owns the route and every number.
++ */
++import type { HTMLAttributes, ReactNode, Ref } from 'react';
++
++export interface AdminFrameItem {
++  value: string;
++  label: string;
++  icon: ReactNode;
++  /** The count beside the name, ready to read («7», «100+»). */
++  count?: string;
++  /** Something new, without a number (a new fault). */
++  dot?: boolean;
++}
++
++export interface AdminFrameProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange' | 'title'> {
++  /** The navigation's accessible name and the panel's title («إدارة مايكرو»). */
++  label: string;
++  /** Mark and words at the top of the navigation. */
++  brand: ReactNode;
++  /** The groups in order; a gap parts them, no headings. */
++  groups: readonly (readonly AdminFrameItem[])[];
++  /** The current page. */
++  value: string;
++  onChange: (value: string) => void;
++  /** The page's name in the phone bar. */
++  title: string;
++  /** Phone: a way back instead of the menu, while one item is open. */
++  back?: { label: string; onPress: () => void };
++  /** Laptop: the search field. `/` focuses its input, by the key's PLACE
++   *  (so it works on an Arabic keyboard), never while typing. */
++  search: ReactNode;
++  /** Phone: opens the search. */
++  onSearch: () => void;
++  searchLabel: string;
++  /** The end of the top bar on the laptop, and under the menu on the
++   *  phone (the admin's name). One press inside it closes the menu. */
++  end?: ReactNode;
++  /** A line across the top of every page (offline). */
++  banner?: ReactNode;
++  /** The count told on the phone's menu button. */
++  menuCount?: string;
++  /** `pane` = the page fills the frame and scrolls inside itself
++   *  (SplitView). Default `page` = the page scrolls as one column. */
++  layout?: 'page' | 'pane';
++  children: ReactNode;
++  ref?: Ref<HTMLDivElement>;
++}
+diff --git a/ds/src/components/AdminFrame/README.md b/ds/src/components/AdminFrame/README.md
+new file mode 100644
+index 000000000..1943c9563
+--- /dev/null
++++ b/ds/src/components/AdminFrame/README.md
+@@ -0,0 +1,18 @@
++# AdminFrame
++
++الحالة: معتمد من المالك (31/12/2026)، لوحة إدارة مايكرو، الدفعة أ.
++
++إطار اللوحة: قائمة ثابتة وشريط علوي من 1024 (`breakpoint.laptop-min`)، وزر قائمة وبحث دونها.
++
++| الخاصية | معناها |
++|---|---|
++| `groups` | مجموعات القائمة. `count` نص جاهز («7»، «100+»)، و`dot` لجديد بلا رقم |
++| `value` و`onChange` | الصفحة الحالية |
++| `title` و`back` | شريط الهاتف: اسم الصفحة، و«رجوع» مكان زر القائمة |
++| `search` و`onSearch` | حقل اللابتوب، وزر الهاتف |
++| `end` | اسم المدير: في الشريط، وتحت القائمة على الهاتف |
++| `banner` | سطر فوق كل صفحة (انقطاع الاتصال) |
++| `layout` | `pane` لصفحة تتمرر أجزاؤها (`SplitView`) |
++
++- مفتاح `/` ينقل إلى البحث بمكانه على اللوحة، لا بحرفه (`lib/key-place`). لا يعمل أثناء الكتابة، ولا ونافذة مفتوحة.
++- لا مسارات ولا تخزين ولا شبكة: كلها عند التطبيق.
+diff --git a/ds/src/components/AdminFrame/index.ts b/ds/src/components/AdminFrame/index.ts
+new file mode 100644
+index 000000000..9835daa0b
+--- /dev/null
++++ b/ds/src/components/AdminFrame/index.ts
+@@ -0,0 +1,2 @@
++export { AdminFrame } from './AdminFrame';
++export type { AdminFrameItem, AdminFrameProps } from './AdminFrame.types';

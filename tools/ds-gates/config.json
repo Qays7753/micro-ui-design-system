@@ -1907,5 +1907,1354 @@
         "refs": "DIAGNOSIS-PHONE.md البند 236 (رصد الرابع) وأمر المنسق 29/12 «#000 في mask-image قناع شفافية لا لون» — micro-r7/1/06-rows مرجع SlideName: الأسطر 24 و25 و29 و30 و34 و35 أزواج مسبقة وغير مسبقة لتدرجات قناع المشي"
       }
     ]
+  },
+  "_sim_raw_note": "جولة المكوّنات البند 2 (ds-sim-raw.py): أدوات المحاكي مستثناة بالاسم من عدّ الرسم الخام — ليست من التصميم (ROUND-COMPONENTS.md «الاستثناء»). ما عداها من ds/sim/src له سطر في sim_raw_pins، والرقم ينزل ولا يزيد.",
+  "sim_raw_exempt_files": {
+    "ds/sim/src/shell/RoleScreen.tsx": "صفحة السيناريوهات (اختيار الدور) — أداة المحاكي",
+    "ds/sim/src/shell/SimPanel.tsx": "لوحة التجربة — أداة المحاكي",
+    "ds/sim/src/shell/SimBar.tsx": "شريط بداية العرض وشريط المطوّر — أداة المحاكي",
+    "ds/sim/src/shell/TasksSheet.tsx": "ورقة المهام/الدليل — أداة المحاكي",
+    "ds/sim/src/shell/VersionBadge.tsx": "شارة الإصدار — أداة المحاكي",
+    "ds/sim/src/tasks/tasks.ts": "بيانات الدليل (المهام) — أداة المحاكي",
+    "ds/sim/src/motion/lab/**": "مختبر الحركة — مختبر لا تصميم"
+    },
+  "sim_raw_exempt_selectors": [
+    ".sim-panel",
+    ".sim-bar",
+    ".sim-motion-lab"
+    ],
+  "sim_raw_pins": {
+    "ds/sim/src/ask/answers.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/ask.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/assistant.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/journey.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/normalize.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/parse.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/a-money.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/b-profit.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/c-sales.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/d-expenses.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/e-owed.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/extra.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/f-owing.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/g-orders.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/h-products.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/ij-parties-personal.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/k-summary.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/q84/shared.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/questions84.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/questionsCatalog.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/stage.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/types.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/voice.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/clock.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/admin.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/bookings.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/contact.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/delivery.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/index.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/market.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/marketCategories.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/marketData.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/marketLocations.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/marketTypes.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/products.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/review.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/types.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/data/workspace.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/delivery/drafts.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/delivery/reducer.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/delivery/types.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/format.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/hostTexts.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/indicators/figures.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/indicators/index.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/indicators/percents.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/indicators/periods.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/lib/arabicCount.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/chartMorph.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/css-vars.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/expandInPlace.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 2
+    },
+    "ds/sim/src/motion/focusNext.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/landed.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/logoRefs.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/motionMath.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/motionPrefs.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/reducedSim.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/scrollRestore.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/sheetMotionBridge.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/skeletonGate.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/stagger.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/startFlowBack.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/startShowBack.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/tierMeasure.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/toastMotion.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/tokens.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 1,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/useEdgeBack.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/useFrameStats.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/useKeyboardOffset.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/useLiveExpiry.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/useOpenedMark.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/map.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/index.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/start/startTexts.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/shell/identityStyle.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/clock.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/featureFlags.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/initial.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/inviteEligibility.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/manageOps.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/marketReducer.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/menuPersist.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/ownerForms.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/paymentSchedule.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/pricingReducer.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/projectStage.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/recon.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/reducer.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/review.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/storage.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/types.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/symbol.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 4,
+      "rawPx": 0
+    },
+    "ds/sim/src/test-setup.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/texts.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/tools/planning.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/tools/pricing.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/tools/toolsMemory.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/version.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/whatsNew.ts": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/App.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/Answer84View.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/ask/AskScreen.tsx": {
+      "rawButtons": 5,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/delivery/decisionToast.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/delivery/parts.tsx": {
+      "rawButtons": 2,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/main.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/LandedWatcher.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/MotionProvider.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/askWatcher.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/edgeBack.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/historyBridge.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/inviteGate.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/logoGate.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/saveButton.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/screenPresence.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/valueSwap.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/AccountPanel.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/NotificationsScreen.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/SavedNotice.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/ScreenRouter.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/Sheets.tsx": {
+      "rawButtons": 2,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/barSearch.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/common/CommonScreens.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/driver/DriverApplyScreens.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/driver/DriverBookingScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/driver/DriverManageScreens.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/driver/DriverScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/driver/DriverScreens.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/driver/DriverSheets.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/help/HelpScreen.tsx": {
+      "rawButtons": 2,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/help/InstallSheet.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/help/PhotoCropScreen.tsx": {
+      "rawButtons": 2,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/indicators/DashboardNext.tsx": {
+      "rawButtons": 7,
+      "outsideOverrides": 0,
+      "colorValues": 1,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/indicators/DashboardScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/indicators/IndicatorPages.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/GuestDelivery.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/GuestMarket.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/ListingDetailScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 3,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/ListingEditorScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 2,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketDetailKit.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketNextAllSections.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketNextFlow.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketNextHome.tsx": {
+      "rawButtons": 2,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketNextSection.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketScreens.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/MarketSheets.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/SupplierListings.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 3,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/market/marketParts.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/BalancesScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/BookingDetailScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/BookingFormScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/DeliveryScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/DriverFileScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/DriverPickSheet.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/EditMovementSheets.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/FinanceScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/FundsScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/MoneyReviewScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/MovementsScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/OrdersScreen.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/OwnerDecisionSheets.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/PaymentSchedulesScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/ReconSheet.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/SuggestSheet.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/TodayScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/WeekBalanceCard.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/firstProject.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/CancelSaleSheet.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/CollectPayForm.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/ExpenseForm.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/OrderPage.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/OwnerMoneyForm.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/PriorDebtForm.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/ReturnSheet.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/SaleOrderForm.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/ShortfallChoice.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/TransferForm.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/forms/shared.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/owner/products/ProductsScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/panel/PanelScreens.tsx": {
+      "rawButtons": 12,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/panel/ProjectDataSheets.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/parts.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 5,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/reviewer/AdminScreens.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/reviewer/AdminTasks.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/reviewer/DeliveryAdminScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/reviewer/ReviewerScreens.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/reviewer/ReviewerSheets.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/search/SearchNext.tsx": {
+      "rawButtons": 4,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/settings/SettingsScreens.tsx": {
+      "rawButtons": 2,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/start/GoogleSlotSim.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/start/StartFlow.tsx": {
+      "rawButtons": 9,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/start/StartHome.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/start/StartProjectName.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/start/StartShell.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/start/StartShow.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/HourScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/IdeaScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/PricingSaved.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/PricingScreen.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/PricingSheets.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/QuantityScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/ShareScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/ToolShared.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/ToolsScreen.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/shell/BarLogo.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/shell/IdentitySection.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 1,
+      "rawPx": 0
+    },
+    "ds/sim/src/shell/SimActionBar.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/shell/SimTabBar.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/shell/SymbolMark.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/shell/WhatsNewSheet.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/state/store.tsx": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/motion/motion.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 13,
+      "colorValues": 0,
+      "rawPx": 6
+    },
+    "ds/sim/src/screens/indicators/dashboardNext.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 1,
+      "colorValues": 2,
+      "rawPx": 38
+    },
+    "ds/sim/src/screens/market/MarketDetailKit.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 6,
+      "colorValues": 0,
+      "rawPx": 78
+    },
+    "ds/sim/src/screens/market/market.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 2,
+      "colorValues": 0,
+      "rawPx": 1
+    },
+    "ds/sim/src/screens/panel/PanelScreens.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 6,
+      "colorValues": 0,
+      "rawPx": 81
+    },
+    "ds/sim/src/screens/start/StartFlow.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 17,
+      "colorValues": 1,
+      "rawPx": 89
+    },
+    "ds/sim/src/screens/start/StartShow.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    },
+    "ds/sim/src/screens/tools/pricing.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 3
+    },
+    "ds/sim/src/screens/tools/tools.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 2
+    },
+    "ds/sim/src/sim.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 34,
+      "colorValues": 0,
+      "rawPx": 110
+    },
+    "ds/sim/src/tailwind-bridge.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 0,
+      "colorValues": 0,
+      "rawPx": 0
+    }
   }
 }

@@ -403,12 +403,35 @@ export function OrderRow({
                   الارتفاع (m24). الفاصل يبقى مخفياً عن القارئ (نص
                   القارئ يُركّب فوق في srText)، والأرقام تعزل bdi كما
                   دائماً (R3/فحص 21). */}
-              {caption.map((part, i) => (
-                <Fragment key={i}>
-                  {i > 0 ? <span aria-hidden="true">{t('order.captionSep')}</span> : null}
-                  {partToNode(part)}
-                </Fragment>
-              ))}
+              {caption.map((part, i) => {
+                const last = i === caption.length - 1;
+                /* C4 (الفحص 13.9 — جولة المكوّنات البند 3): الفاصلة تلحق
+                   بجزئها السابق ولا تبدأ سطراً. بعد جزء نصي يكفي رابط
+                   الكلمات U+2060 قبلها (المحركان). بعد جزء Money (سطر
+                   ذرّي inline-flex) سمح webkit بالكسر رغم الرابط وبعد
+                   U+00A0 أي محرك، فالمال وفاصلتها وحدة واحدة inline-flex
+                   بلا كسر، والفراغ العادي بعدها خارجها يبقى فرصة الكسر
+                   الوحيدة. الوحدة عنصر وحيد من صنفها في السطر فلا يدخل
+                   m24 (الأشقاء المتساوون ارتفاعاً). */
+                if (typeof part !== 'string') {
+                  if (last) return <Fragment key={i}>{partToNode(part)}</Fragment>;
+                  return (
+                    <Fragment key={i}>
+                      <span className="mds-order-row-caption-unit">
+                        {partToNode(part)}
+                        <span aria-hidden="true">{t('order.captionComma')}</span>
+                      </span>
+                      {' '}
+                    </Fragment>
+                  );
+                }
+                return (
+                  <Fragment key={i}>
+                    {partToNode(part)}
+                    {!last ? <span aria-hidden="true">{'\u2060'}{t('order.captionSep')}</span> : null}
+                  </Fragment>
+                );
+              })}
             </span>
           ) : null}
           {meta && meta.length > 0 ? (

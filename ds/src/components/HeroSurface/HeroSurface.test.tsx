@@ -42,6 +42,18 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
     expect(HeroSurfaceStates).toContain('missing');
   });
 
+  it('missing value: the «—» glyph is hidden from the reader and a meaning sentence is announced instead (DIAGNOSIS 265)', () => {
+    const { container } = render(<HeroSurface label={LABEL} />);
+    const glyph = container.querySelector('.mds-hero-value-glyph') as HTMLElement;
+    expect(glyph.getAttribute('aria-hidden')).toBe('true');
+    const announced = container.querySelector('.mds-hero-value > .mds-visually-hidden');
+    expect(announced?.textContent).toBe(ar['money.ariaMissing'].text);
+    // A present value carries neither an aria-hidden glyph nor the sentence.
+    const present = render(<HeroSurface label={LABEL} value="1,245.750" />);
+    expect(present.container.querySelector('.mds-hero-value-glyph')).toBeNull();
+    expect(present.container.querySelector('.mds-hero-value > .mds-visually-hidden')).toBeNull();
+  });
+
   it('drops a long number to number-lg in ONE step (23.8)', () => {
     const { container } = render(<HeroSurface label={LABEL} value="1,250,000.125" trailing={UNIT} />);
     expect(container.querySelector('.mds-hero-value--lg')).not.toBeNull();
@@ -195,7 +207,11 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
       </AmountVisibilityProvider>,
     );
     expect(hiddenRender.container.querySelector('.mds-hero-value-glyph')?.textContent).toBe(getMoneyTexts().missingGlyph);
-    expect(hiddenRender.container.querySelector('.mds-visually-hidden')).toBeNull();
+    // 265: the only hidden text is the missing-value sentence — never a
+    // «hidden amounts» announcement (missing wins over hidden, like Money).
+    expect(
+      Array.from(hiddenRender.container.querySelectorAll('.mds-visually-hidden')).map((n) => n.textContent),
+    ).toEqual([ar['money.ariaMissing'].text]);
   });
 });
 

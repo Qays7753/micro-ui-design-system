@@ -26,6 +26,7 @@ ROOT = GATES_DIR.parent.parent
 # Static gates first (fast), then browser gates (Chromium + WebKit).
 GATES = [
     "ds-raw-values",
+    "ds-sim-raw",
     "ds-banned",
     "ds-structure",
     "ds-props",

@@ -190,6 +190,37 @@ function fallbackFace(web, ref) {
 // fonts.css
 // ---------------------------------------------------------------------------
 
+/** The metric-matched fallback that follows a given webfont family (BRIEF 27.8):
+ * the fallback mirrors the webfont's metrics, so it is keyed by family name. */
+const FALLBACK_AFTER_FAMILY = {
+  Rubik: 'MDS Fallback Display',
+  'IBM Plex Sans Arabic': 'MDS Fallback Text',
+};
+
+/**
+ * The two :root stack lines, composed from tokens.json font.* so the families
+ * are stated once (tokens.json) and the fallbacks are inserted by the
+ * generator. Mirrors what generate-tokens.mjs emits per stack:
+ * --mds-font-<stack>-family-1..N (one per family) and --mds-font-<stack>-generic.
+ */
+function fontStackLines() {
+  const tokens = JSON.parse(readFileSync(join(repoRoot, 'docs', 'design-system', 'tokens.json'), 'utf8'));
+  const out = [];
+  for (const stack of ['display', 'text']) {
+    const parts = String(tokens.font[stack]).split(',').map((s) => s.trim());
+    const generic = parts.pop();
+    const pieces = [];
+    parts.forEach((family, i) => {
+      pieces.push(`var(--mds-font-${stack}-family-${i + 1})`);
+      const fallback = FALLBACK_AFTER_FAMILY[family.replace(/^'|'$/g, '')];
+      if (fallback) pieces.push(`'${fallback}'`);
+    });
+    pieces.push(`var(--mds-font-${stack}-generic)`);
+    out.push(`--mds-font-${stack}: ${pieces.join(', ')};`);
+  }
+  return out;
+}
+
 function generateFontsCss(subsets, rubikFace, plexFace, rubikAxis) {
   const lines = [];
   lines.push('/* GENERATED FILE — DO NOT EDIT.');
@@ -256,13 +287,15 @@ function generateFontsCss(subsets, rubikFace, plexFace, rubikAxis) {
     lines.push('}');
   }
   lines.push('');
-  lines.push('/* --- Font stacks (tokens.css holds the literal tokens.json values; the');
-  lines.push(' * only change here inserts each metric-matched fallback right after its');
-  lines.push(' * webfont, order otherwise preserved — documented deviation) --- */');
+  lines.push('/* --- Font stacks: composed from the tokens.json font.* parts that');
+  lines.push(' * tokens.css emits (--mds-font-<stack>-family-N and -generic), with');
+  lines.push(' * each metric-matched fallback inserted right after its webfont.');
+  lines.push(' * The families themselves live in tokens.json alone — a change to');
+  lines.push(' * font.* there reaches the page (change-from-one-place, components');
+  lines.push(' * round item 1) --- */');
   lines.push('');
   lines.push(':root {');
-  lines.push(`  --mds-font-display: 'Rubik', 'MDS Fallback Display', 'IBM Plex Sans Arabic', 'MDS Fallback Text', sans-serif;`);
-  lines.push(`  --mds-font-text: 'IBM Plex Sans Arabic', 'MDS Fallback Text', sans-serif;`);
+  for (const line of fontStackLines()) lines.push(`  ${line}`);
   lines.push('}');
   lines.push('');
   return lines.filter((line) => line !== '').join('\n');
