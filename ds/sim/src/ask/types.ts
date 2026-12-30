@@ -8,6 +8,7 @@
  */
 import type { StageAction } from './stage';
 import type { SimRole } from '../data/types';
+import type { Product } from '../data/products';
 import type { Answer84 } from './q84/shared';
 
 /** One inline piece of an answer sentence: words stay words, amounts stay
@@ -66,6 +67,8 @@ export interface SimStateLike {
   role: SimRole | null;
   buyer: boolean;
   project?: string;
+  /** منتجات المشروع الحية (منتج أضافه المالك يُرى في «اسأل»). */
+  products?: ReadonlyArray<Product>;
   amountsHidden?: boolean;
   movements: ReadonlyArray<{
     saved: boolean;
