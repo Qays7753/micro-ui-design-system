@@ -40,7 +40,7 @@ import {
   HelpFillIcon,
   IconButton,
   InstallFillIcon,
-  InstallIcon,
+  DeviceIcon,
   NavMarketIcon,
   NotifyFillIcon,
   PickerSteeringIcon,
@@ -925,9 +925,9 @@ const deviceCaption = (d: DeviceRow) =>
     ? `آخر استعمال ${d.last}، ودخل في ${d.loggedIn}`
     : `آخر استعمال ${d.last}`;
 
-/** رسم الجهاز (DeviceMobile — رسم النموذج D01): يركبه InstallIcon حتى
- *  تصل DeviceIcon من الرابع فتُركّب بدله (README §5 «تبديل»). */
-const DEVICE_ICON = <InstallIcon size={24} />;
+/** أيقونة الجهاز من المكتبة (DeviceIcon — هاتف، بدل PhoneIcon سماعة:
+ *  README §5 «تبديل»؛ رسمها رسم النموذج D01). */
+const DEVICE_ICON = <DeviceIcon size={24} />;
 
 /** اسم العدد في تأكيد الكل: «جهازين» مثنى، و«3 أجهزة» جمع القلة. */
 const DEVICE_NOUN = { one: 'جهاز', two: 'جهازين', few: 'أجهزة', many: 'جهازاً' } as const;
