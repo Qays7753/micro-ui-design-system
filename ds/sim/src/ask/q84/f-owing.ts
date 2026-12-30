@@ -8,7 +8,8 @@ import type { Question84 } from './shared';
 import {
   MONTH_END,
   MOVES_COUNT,
-  agoWord,
+  PAYMENTS_COUNT,
+  ageOf,
   balanceOf,
   c,
   ctx,
@@ -16,6 +17,7 @@ import {
   debtRows,
   duePayments,
   dueRow,
+  firstWordOf,
   inRange,
   largestFirst,
   openAgainst,
@@ -25,6 +27,12 @@ import {
   viewOf,
   w,
 } from './shared';
+
+/** «ابدأ بالكهرباء» — أول كلمة من اسم الدفعة، بأل التعريف إن لم تكن فيه. */
+const withArticle = (name: string): string => {
+  const word = firstWordOf(name);
+  return /^ال/.test(word) ? word : `ال${word}`;
+};
 
 const scheduleOf = (s: Parameters<Question84['build']>[0]) =>
   (s.paymentSchedules ?? []).filter((p) => p.stoppedOn === null && p.repeat === 'monthly');
@@ -41,8 +49,8 @@ export const F_OWING: Question84[] = [
           ...(open.length === 0 ? [w('لا شيء عليك لأحد.')] : open.length === 1 ? [w('لجهة واحدة.')] : open.length === 2 ? [w('لجهتين.')] : [c(open.length), w(' جهات.')]),
           ...(open[0] === undefined ? [] : [w(` أكبرها ${open[0].party}.`)]),
         ],
-        value: { fils: debtsSummary(v.debts).againstYou }, source: 'كل اسم ومبلغه',
-        list: { rows: debtRows(open) },
+        value: { fils: debtsSummary(v.debts).againstYou }, source: `الديون المفتوحة التي عليك (${PEOPLE_COUNT(open.length)})`,
+        list: { rows: open.map((d) => ({ id: d.id, label: d.party, caption: ageOf(d), amount: d.remaining, target: d.id, direction: 'out' as const })) },
         action: open[0] === undefined ? undefined : { label: 'سدّد', target: `pay:${open[0].id}` },
       };
     },
@@ -58,17 +66,17 @@ export const F_OWING: Question84[] = [
       return {
         n: 46, shape: 'schedule',
         sentence:
-          late.length > 0 ? [w(`ابدأ بـ ${late[0]!.name}، فموعدها فات.`)]
+          late.length > 0 ? [w(`ابدأ ب${withArticle(late[0]!.name)}، فموعدها فات.`)]
             : first === undefined ? [w('لا دفعات مستحقة هذا الأسبوع.')]
               : [w(`أقربها ${first.name}، وموعدها ${dayWord(first.dueOn)}.`)],
-        value: null, source: 'فات موعدها، هذا الأسبوع',
+        // 602: المجموع رقماً كبيراً مع عدد الدفعات
+        value: due.length === 0 ? null : { fils: sumFils(due) }, source: PAYMENTS_COUNT(due.length),
         schedule: {
           groups: [
-            ...(late.length > 0 ? [{ label: 'فات موعدها', rows: late.map(dueRow) }] : []),
+            ...(late.length > 0 ? [{ label: 'فات موعدها', late: true, rows: late.map(dueRow) }] : []),
             ...(week.length > 0 ? [{ label: 'هذا الأسبوع', rows: week.map(dueRow) }] : []),
           ],
         },
-        action: first === undefined ? undefined : { label: 'دفعتها', target: first.id },
       };
     },
   },
@@ -83,9 +91,9 @@ export const F_OWING: Question84[] = [
             : late.length === 1 ? [w('دفعة واحدة متأخرة.')]
               : late.length === 2 ? [w('دفعتان متأخرتان.')]
                 : [c(late.length), w(' دفعات متأخرة.')],
-        value: null, source: late.length === 0 ? 'فات موعدها' : `أقدمها ${agoWord(late[0]!.dueOn)}`,
-        schedule: { groups: [{ label: 'فات موعدها', rows: late.map(dueRow) }] },
-        action: late[0] === undefined ? undefined : { label: 'دفعتها', target: late[0].id },
+        // 601: المجموع رقماً كبيراً مع عدد الدفعات، و«دفعتها» عند كل دفعة
+        value: late.length === 0 ? null : { fils: sumFils(late) }, source: PAYMENTS_COUNT(late.length),
+        schedule: { groups: [{ label: 'فات موعدها', late: true, rows: late.map(dueRow) }] },
       };
     },
   },
@@ -99,8 +107,8 @@ export const F_OWING: Question84[] = [
       return {
         n: 48, shape: 'numberDetail',
         sentence: left >= 0 ? [w('نعم، ويبقى معك هذا.')] : [w('لا. ينقصك هذا.')],
-        value: { fils: Math.abs(left) }, source: 'معك الآن، دفعات الشهر',
-        list: { rows: [{ label: 'معك الآن', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: -o.amount }))] },
+        value: { fils: Math.abs(left) }, source: 'رصيدك ناقص دفعات هذا الشهر',
+        list: { rows: [{ label: 'معك الآن', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: o.amount, direction: 'out' as const, pay: false }))] },
         action: { label: 'افتح مواعيد الدفع', target: 'screen:moneyReview' },
       };
     },
@@ -117,9 +125,8 @@ export const F_OWING: Question84[] = [
       return {
         n: 49, shape: 'schedule',
         sentence: monthly.length === 0 ? [w('لا دفعات ثابتة عندك.')] : [c(monthly.length), w(' دفعات كل شهر.')],
-        value: null, source: 'كل دفعة ويومها',
+        value: null, source: `${PAYMENTS_COUNT(monthly.length)} كل شهر`,
         schedule: { groups: [{ label: 'كل شهر', rows }] },
-        action: rows[0] === undefined ? undefined : { label: 'افتح الموعد', target: rows[0].id! },
       };
     },
   },
@@ -147,7 +154,7 @@ export const F_OWING: Question84[] = [
             : credits.length === 1 ? [w('زبون واحد.')]
               : credits.length === 2 ? [w('زبونان.')]
                 : [c(credits.length), w(' زبائن.')],
-        value: null, source: 'كل اسم ومبلغه',
+        value: null, source: 'أرصدة للزبائن لم تُرجع بعد',
         list: { rows: debtRows(credits) },
         action: credits[0] === undefined ? undefined : { label: 'رجّع المبلغ', target: credits[0].id },
       };

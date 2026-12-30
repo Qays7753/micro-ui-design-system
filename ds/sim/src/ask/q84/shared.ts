@@ -76,6 +76,8 @@ export interface Answer84 {
   n: number;
   shape: Shape84;
   sentence: AskInlinePart[];
+  /** جملة ترتيب «الأكبر» حين تختلف عن جملة «الأقدم» (قاعدة 2: الجملة تتغير معه). */
+  sentenceByOrder?: Partial<Record<'oldest' | 'largest', AskInlinePart[]>>;
   /** الرقم الكبير: مبلغ، أو كلمة (عدد/نعم-لا)، أو كسر عشري، أو null بلا رقم. */
   value: { fils: number } | { word: string } | { decimal: number } | null;
   /** سطر المصدر تحت الرقم («كيف حُسبت؟») — من أين جاء الرقم فعلاً (البيانات

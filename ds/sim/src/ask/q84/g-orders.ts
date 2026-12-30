@@ -8,7 +8,7 @@ import { normalizeArabic as norm } from '../normalize';
 import type { Order } from '../../data';
 import type { AskInlinePart } from '../types';
 import type { Question84 } from './shared';
-import { c, dayWord, duePayments, dueRow, saved, statusOf, viewOf, w } from './shared';
+import { c, dayWord, duePayments, dueRow, ordersCount, ordersPart, saved, statusOf, viewOf, w } from './shared';
 
 const STATUS_WORD: Readonly<Record<string, string>> = {
   scheduled: 'قادم',
@@ -20,7 +20,13 @@ const STATUS_WORD: Readonly<Record<string, string>> = {
 
 const orderRows = (orders: readonly Order[]): ReturnType<typeof orderRow>[] => orders.map(orderRow);
 function orderRow(o: Order) {
-  return { id: o.id, label: o.content, caption: o.customer, amount: o.price, target: o.id };
+  const qty = (o.lines ?? []).reduce((t, l) => t + l.qty, 0);
+  return { id: o.id, label: o.content, caption: o.customer, labelEnd: qty > 0 ? `× ${qty}` : undefined, amount: o.price, target: o.id };
+}
+/** صف طلب في «طلبات اليوم» (606): قيمته وقت تسليمه، وسطره الثاني الكمية والزبون. */
+function todayRow(o: Order) {
+  const r = orderRow(o);
+  return { ...r, caption: [r.labelEnd, o.customer].filter(Boolean).join('، '), labelEnd: undefined, amount: null, text: o.time === null ? '—' : (time12(o.time) ?? '—') };
 }
 const byDue = (rows: readonly Order[]): Order[] => [...rows].sort((p, q) => (p.dueDate ?? '').localeCompare(q.dueDate ?? ''));
 
@@ -38,21 +44,20 @@ export const G_ORDERS: Question84[] = [
       const v = viewOf(s);
       const today = byDue(v.orders.filter((o) => statusOf(o) === 'scheduled' && o.dueDate === SIM_TODAY));
       const late = duePayments(s, v).filter((o) => o.dueOn < SIM_TODAY);
-      const ordersPart: AskInlinePart[] = today.length === 0 ? [] : today.length === 1 ? [w('طلب واحد')] : today.length === 2 ? [w('طلبان')] : [c(today.length), w(' طلبات')];
+      const orders: AskInlinePart[] = today.length === 0 ? [] : ordersPart(today.length);
       const sentence: AskInlinePart[] =
         today.length === 0 && late.length === 0 ? [w('لا شيء اليوم.')]
           : today.length === 0 ? latePaymentsPart(late.length)
-            : [...ordersPart, ...(late.length > 0 ? [w('، و'), ...latePaymentsPart(late.length)] : [w('.')])];
+            : [...orders, ...(late.length > 0 ? [w('، و'), ...latePaymentsPart(late.length)] : [w('.')])];
       return {
         n: 52, shape: 'schedule',
-        sentence, value: null, source: 'فات موعدها، طلبات اليوم',
+        sentence, value: null, source: 'دفعات فات موعدها، وطلبات موعدها اليوم',
         schedule: {
           groups: [
-            ...(late.length > 0 ? [{ label: 'فات موعدها', rows: late.map(dueRow) }] : []),
-            ...(today.length > 0 ? [{ label: 'طلبات اليوم', rows: today.map((o) => ({ ...orderRow(o), caption: `${o.customer} · ${o.time === null ? '—' : (time12(o.time) ?? '—')}` })) }] : []),
+            ...(late.length > 0 ? [{ label: 'فات موعدها', late: true, rows: late.map(dueRow) }] : []),
+            ...(today.length > 0 ? [{ label: 'طلبات اليوم', rows: today.map(todayRow) }] : []),
           ],
         },
-        action: today[0] === undefined ? undefined : { label: 'افتح الطلب', target: today[0].id },
       };
     },
   },
@@ -62,7 +67,7 @@ export const G_ORDERS: Question84[] = [
       const upcoming = byDue(
         viewOf(s).orders.filter((o) => statusOf(o) === 'scheduled' && o.dueDate !== null && o.dueDate >= SIM_TODAY && o.dueDate <= WEEK_END),
       );
-      if (upcoming.length === 0) return { n: 53, shape: 'schedule', sentence: [w('لا طلبات هذا الأسبوع.')], value: null, source: 'كل يوم وما فيه' };
+      if (upcoming.length === 0) return { n: 53, shape: 'schedule', sentence: [w('لا طلبات هذا الأسبوع.')], value: null, source: 'طلبات مواعيدها في هذا الأسبوع' };
       const first = upcoming[0]!;
       const when = `${dayWord(first.dueDate ?? SIM_TODAY)}${first.time === null ? '' : ` ${(time12(first.time) ?? '').replace('\u00A0', ' ')}`}`;
       const groups = new Map<string, ReturnType<typeof orderRow>[]>();
@@ -72,10 +77,9 @@ export const G_ORDERS: Question84[] = [
       }
       return {
         n: 53, shape: 'schedule',
-        sentence: [c(upcoming.length), w(` طلبات. أقربها ${when}.`)],
-        value: null, source: 'كل يوم وما فيه',
+        sentence: [...ordersPart(upcoming.length), w(`. أقربها ${when}.`)],
+        value: null, source: 'طلبات مواعيدها في هذا الأسبوع',
         schedule: { groups: [...groups].map(([label, rows]) => ({ label, rows })) },
-        action: { label: 'افتح الطلب', target: first.id },
       };
     },
   },
@@ -89,8 +93,8 @@ export const G_ORDERS: Question84[] = [
           late.length === 0 ? [w('لا طلب متأخر.')]
             : late.length === 1 ? [w('طلب واحد فات موعده.')]
               : late.length === 2 ? [w('طلبان فات موعدهما.')]
-                : [c(late.length), w(' طلبات فات موعدها.')],
-        value: null, source: 'الطلبات، الأقدم أولاً',
+                : [...ordersPart(late.length), w(' فات موعدها.')],
+        value: null, source: 'الطلبات التي فات موعدها ولم تُسلَّم، الأقدم أولاً',
         list: { rows: late.map((o) => ({ ...orderRow(o), caption: `${o.customer} · ${dayWord(o.dueDate ?? SIM_TODAY)}` })) },
         action: late[0] === undefined ? undefined : { label: 'افتح الطلب', target: late[0].id },
       };
@@ -106,9 +110,9 @@ export const G_ORDERS: Question84[] = [
           unpaid.length === 0 ? [w('لا طلب سلّم بلا دفع كامل.')]
             : unpaid.length === 1 ? [w('طلب واحد سلّمته ولم يُدفع ثمنه كاملاً.')]
               : unpaid.length === 2 ? [w('طلبان سلّمتهما ولم يُدفع ثمنهما كاملاً.')]
-                : [c(unpaid.length), w(' طلبات سلّمتها ولم يُدفع ثمنها كاملاً.')],
-        value: null, source: 'كل طلب وما بقي منه',
-        list: { rows: unpaid.map((o) => ({ id: o.id, label: o.content, caption: o.customer, amount: (o.price ?? 0) - (o.prepaid ?? 0), target: o.id })) },
+                : [...ordersPart(unpaid.length), w(' سلّمتها ولم يُدفع ثمنها كاملاً.')],
+        value: null, source: 'الطلبات المسلَّمة ولم يُدفع ثمنها كاملاً',
+        list: { rows: unpaid.map((o) => ({ ...orderRow(o), amount: (o.price ?? 0) - (o.prepaid ?? 0), direction: 'in' as const })) },
         action: unpaid[0] === undefined ? undefined : { label: 'سجّل تحصيل', target: `collect:${unpaid[0].id}` },
       };
     },
@@ -119,7 +123,7 @@ export const G_ORDERS: Question84[] = [
       const name = param ?? '';
       const key = norm(name);
       const hers = viewOf(s).orders.filter((o) => key !== '' && (norm(o.customer).includes(key) || norm(o.content).includes(key)));
-      if (hers.length === 0) return { n: 56, shape: 'text', sentence: [w(`لا طلب باسم ${name === '' ? 'هذا الاسم' : name}.`)], value: null, source: 'الطلب والمدفوع والباقي' };
+      if (hers.length === 0) return { n: 56, shape: 'text', sentence: [w(`لا طلب باسم ${name === '' ? 'هذا الاسم' : name}.`)], value: null, source: 'طلباتك حسب اسم الزبون أو المنتج' };
       const scheduled = byDue(hers.filter((o) => statusOf(o) === 'scheduled' && o.dueDate !== null));
       const o = scheduled[0] ?? hers[0]!;
       const st = statusOf(o);
@@ -132,8 +136,16 @@ export const G_ORDERS: Question84[] = [
       return {
         n: 56, shape: 'text',
         sentence: [w(when)],
-        value: { word: STATUS_WORD[st] ?? st }, source: `الطلب والمدفوع والباقي: ${o.content}`,
-        list: { rows: [{ ...orderRow(o), amount: (o.price ?? 0) - (o.prepaid ?? 0), caption: `ما بقي من ثمن ${o.customer}` }] },
+        value: { word: STATUS_WORD[st] ?? st },
+        // 701: تحت الكلمة موعد الطلب («اليوم 9:00 ص»)، ثم صفوف السعر والمدفوع والباقي
+        source: `${st === 'overdue' ? `كان ${dayWord(o.dueDate ?? SIM_TODAY)}` : dayWord(o.dueDate ?? SIM_TODAY)}${o.time === null ? '' : ` ${time12(o.time) ?? ''}`}`,
+        list: {
+          rows: [
+            orderRow(o),
+            ...(o.prepaid !== undefined && o.prepaid > 0 ? [{ label: 'دفعت مقدماً', amount: o.prepaid, direction: 'in' as const }] : []),
+            ...(o.price === null ? [] : [{ label: 'باقي عليا', amount: o.price - (o.prepaid ?? 0), direction: 'out' as const }]),
+          ],
+        },
         action: { label: 'افتح الطلب', target: o.id },
       };
     },
@@ -148,10 +160,10 @@ export const G_ORDERS: Question84[] = [
       return {
         n: 57, shape: 'numberDetail',
         sentence: [
-          c(priced.length), w(' طلبات.'),
-          ...(missing === 0 ? [] : missing === 1 ? [w(' طلب واحد بلا سعر لم يدخل.')] : missing === 2 ? [w(' طلبان بلا سعر لم يدخلا.')] : [c(missing), w(' طلبات بلا سعر لم تدخل.')]),
+          ...ordersPart(priced.length), w('.'),
+          ...(missing === 0 ? [] : missing === 1 ? [w(' طلب واحد بلا سعر لم يدخل.')] : missing === 2 ? [w(' طلبان بلا سعر لم يدخلا.')] : [...ordersPart(missing), w(' بلا سعر لم تدخل.')]),
         ],
-        value: total === 0 ? null : { fils: total }, source: 'كل طلب وسعره',
+        value: total === 0 ? null : { fils: total }, source: 'طلبات لم تُسلَّم بعد ولها سعر',
         list: { rows: byDue(priced).map((o) => ({ ...orderRow(o), caption: `${o.customer} · ${dayWord(o.dueDate ?? SIM_TODAY)}` })) },
       };
     },
@@ -173,7 +185,7 @@ export const G_ORDERS: Question84[] = [
             : late === 1 ? [w('تأخرت في طلب واحد.')]
               : late === 2 ? [w('تأخرت في طلبين.')]
                 : [c(late), w(' طلبات تأخرت عن موعدها.')],
-        value: { word: `${done - late} من ${countText(done)}` }, source: 'كلمة: المسلّم في موعده من كل المسلّم',
+        value: { word: `${done - late} من ${ordersCount(done)}` }, source: 'الطلبات المسلَّمة في آخر 3 أشهر',
         action: late === 0 ? undefined : { label: 'اعرض المتأخر', target: 'screen:today' },
       };
     },
@@ -189,8 +201,8 @@ export const G_ORDERS: Question84[] = [
           cancelled.length === 0 ? [w('لا طلب ملغى.')]
             : cancelled.length === 1 ? [w('طلب واحد انلغى. هذه قيمته، وليست كلها خسارة.')]
               : cancelled.length === 2 ? [w('طلبان انلغيا. هذه قيمتهما، وليست كلها خسارة.')]
-                : [c(cancelled.length), w(' طلبات انلغت. هذه قيمتها، وليست كلها خسارة.')],
-        value: total === 0 ? null : { fils: total }, source: 'كل طلب وقيمته',
+                : [...ordersPart(cancelled.length), w(' انلغت. هذه قيمتها، وليست كلها خسارة.')],
+        value: total === 0 ? null : { fils: total }, source: 'الطلبات الملغاة وقيمتها',
         list: { rows: orderRows(cancelled) },
       };
     },
@@ -208,7 +220,7 @@ export const G_ORDERS: Question84[] = [
             : low.length === 1 ? [w('طلب واحد قد يخسر.')]
               : low.length === 2 ? [w('طلبان قد يخسران.')]
                 : [c(low.length), w(' طلبات قد تخسر.')],
-        value: null, source: 'كل طلب وربحه المتوقع',
+        value: null, source: 'طلبات لها سعر وتكلفة، وربحها المتوقع أقل من 10%',
         list: { rows: low.map((o) => ({ id: o.id, label: o.content, caption: o.customer, amount: (o.price ?? 0) - (o.cost ?? 0), target: o.id })) },
         action: low[0] === undefined ? undefined : { label: 'افتح الطلب', target: low[0].id },
       };
@@ -216,6 +228,3 @@ export const G_ORDERS: Question84[] = [
   },
 ];
 
-function countText(n: number): string {
-  return n === 1 ? 'طلب واحد' : n === 2 ? 'طلبان' : `${n} ${n <= 10 ? 'طلبات' : 'طلباً'}`;
-}
