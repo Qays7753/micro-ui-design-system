@@ -149,3 +149,24 @@
   font-weight: 600;
   color: var(--mds-color-text-primary);
 }
+
+/* MICRO-R8: خطوات تُعمل في مكانها (مسح بيانات المشروع). */
+.mds-step-list--tasks { gap: var(--mds-space-4); }
+.mds-step-list--tasks .mds-step-list-label { min-inline-size: 0; }
+
+.mds-step-list--tasks .mds-step-list-item--done .mds-step-list-circle {
+  background: var(--mds-color-status-done-bg);
+  color: var(--mds-color-status-done-fg);
+}
+
+.mds-step-list--tasks .mds-step-list-item--next .mds-step-list-circle {
+  border: var(--mds-border-hairline) solid var(--mds-color-border-field);
+  background: transparent;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-step-list-content {
+  display: grid;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-12);
+}

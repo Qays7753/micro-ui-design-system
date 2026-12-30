@@ -1,0 +1,56 @@
+/* AskConsent.css — MICRO-R8، القسم 3: ما يُرسل، وما لا يُرسل. */
+.mds-ask-consent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-consent-part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.mds-ask-consent-head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-consent-yes { color: var(--mds-color-status-done-fg); }
+.mds-ask-consent-no { color: var(--mds-color-status-problem-fg); }
+
+.mds-ask-consent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+}
+
+/* السؤال كاملاً مهما طال: المستخدم يرى حرفياً ما يخرج من هاتفه. */
+.mds-ask-consent-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-weight: var(--mds-type-body-strong-weight);
+  quotes: '«' '»';
+}
+
+.mds-ask-consent-note {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.mds-ask-consent-actions > :first-child { flex: 3 1 10rem; }
+.mds-ask-consent-actions > :last-child { flex: 2 1 6rem; }
