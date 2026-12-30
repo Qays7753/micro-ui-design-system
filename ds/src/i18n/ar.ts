@@ -1425,6 +1425,7 @@ export const arBase = {
   /* MICRO-R7 (06-rows TEXTS): فاصل السطر الثاني المشترك — «سلمى
    * الحوراني، طلب 1210». قطعة ترى لا تُقرأ (aria-hidden عند التركيب). */
   'order.captionSep': { kind: 'badge', text: '، ' },
+  'order.captionComma': { kind: 'badge', text: '،' },
   /* DIAGNOSIS 240 (المتبقي — البند 7 من جولة 29/12 وصف الإصلاح ولم
    *  يُرفع معها؛ يُغلق الآن): فاصل وصف صف الحركة. */
   'movement.captionSep': { kind: 'badge', text: '، ' },

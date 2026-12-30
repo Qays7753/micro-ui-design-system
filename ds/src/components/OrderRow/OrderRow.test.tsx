@@ -194,12 +194,13 @@ describe('OrderRow — MICRO-R7 06-rows: عمود النهاية والسطر ا
     expect(caption.textContent).toContain('150 حبة');
     expect(caption.textContent).toContain('رنا العبادي');
     // الفاصلة تلحق بما قبلها فلا يبدأ سطر بها (فحص 9 بنمط C2.4/C4):
-    // الفراغ قبل الفاصلة غير قابل للكسر (U+00A0 — جولة المكوّنات البند 3،
-    // جزء Money الذرّي كان يجيز الكسر قبله) والفراغ بعدها عادي يُكسر عنده.
+    // رابط الكلمات U+2060 قبل الفاصلة يلصقها بجزئها السابق (جولة المكوّنات
+    // البند 3 — جزء Money الذرّي كان يجيز الكسر قبله) والفراغ بعدها عادي
+    // يُكسر عنده.
     const separators = [...caption.querySelectorAll('span[aria-hidden="true"]')];
     expect(separators.length).toBe(1);
-    expect(separators[0]!.textContent).toBe('\u00A0، ');
-    expect(separators[0]!.textContent!.charCodeAt(0)).toBe(0xa0);
+    expect(separators[0]!.textContent).toBe('\u2060، ');
+    expect(separators[0]!.textContent!.charCodeAt(0)).toBe(0x2060);
     // ولا بنية نهاية عنوان إطلاقاً (حُذف labelEnd)
     expect(container.querySelector('.mds-order-row-name--with-end')).toBeNull();
     expect(container.querySelector('.mds-order-row-name-end')).toBeNull();

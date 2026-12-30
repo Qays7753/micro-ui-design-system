@@ -25,6 +25,7 @@ export interface IsolatedRun {
     text: string;
     isolated: boolean;
 }
+export declare const glueSeparators: (text: string) => string;
 /** Split a string into isolated digit runs and plain text runs (R3). */
 export declare function splitIsolatedRuns(text: string): IsolatedRun[];
 /**

@@ -13,6 +13,10 @@
  *   - a date: 23/11, 14/07/2026, 12/2026 (month/year)
  *   - a time: 10:24, 4:00
  *   - a phone: +962…, 07XXXXXXXX / 07XX XXX XXX
+ *   - a plate: 13-55021 (digits-hyphen-digits — a hyphen between digits is a
+ *     neutral in the bidi algorithm, so without isolation an RTL paragraph
+ *     renders the two halves in opposite order: «55021-13»; measured on
+ *     chromium — components round item 5, the confirmed card's plate line)
  *
  * The Arabic words around a run are left as plain text: the bidi
  * algorithm orders the runs by the paragraph direction, so «10:24 ص»
@@ -37,7 +41,7 @@ export interface IsolatedRun {
  * isolating the prefix alone would strand the rest).
  */
 const ISOLATED_RE =
-  /(\+962[\d\s]{6,}|\+962|07\d{2}\s?\d{3}\s?\d{3}|07\d{7}|\d{1,2}:\d{2}|\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/g;
+  /(\+962[\d\s]{6,}|\+962|07\d{2}\s?\d{3}\s?\d{3}|07\d{7}|\d{1,2}:\d{2}|\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\d{1,3}-\d{4,6})/g;
 
 /**
  * C2.4 (design standard, check 13.9): « · » never starts nor ends a drawn
