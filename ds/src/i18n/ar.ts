@@ -1222,6 +1222,8 @@ export const arBase = {
   'variant.secondary': { kind: 'badge', text: 'ثانوي' },
   'variant.text': { kind: 'badge', text: 'نصي' },
   'variant.danger': { kind: 'badge', text: 'خطر' },
+  'variant.dangerFilled': { kind: 'badge', text: 'خطر ممتلئ' },
+  'variant.onDark': { kind: 'badge', text: 'فوق داكن' },
   'state.withIcon': { kind: 'badge', text: 'بأيقونة' },
   'title.segmentedControl': { kind: 'title', text: 'المبدّل المقسّم' },
   'state.twoSegments': { kind: 'badge', text: 'جزآن' },
@@ -1425,6 +1427,7 @@ export const arBase = {
   /* MICRO-R7 (06-rows TEXTS): فاصل السطر الثاني المشترك — «سلمى
    * الحوراني، طلب 1210». قطعة ترى لا تُقرأ (aria-hidden عند التركيب). */
   'order.captionSep': { kind: 'badge', text: '، ' },
+  'order.captionComma': { kind: 'badge', text: '،' },
   /* DIAGNOSIS 240 (المتبقي — البند 7 من جولة 29/12 وصف الإصلاح ولم
    *  يُرفع معها؛ يُغلق الآن): فاصل وصف صف الحركة. */
   'movement.captionSep': { kind: 'badge', text: '، ' },

@@ -69,8 +69,16 @@ describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284, MICRO-R7 12 §2)', () => {
   });
 
   it('fills the destructive button red inside the sheet only (9.3)', () => {
-    const css = readFileSync(join(__dirname, 'ConfirmSheet.css'), 'utf8');
-    expect(css).toContain('.mds-confirm-sheet-confirm.mds-button--danger');
+    // DIAGNOSIS 269: the filled look is Button's own `tone="filled"` — the
+    // sheet's confirm carries the tone class, and Button.css holds the rules.
+    const { container } = render(
+      <ConfirmSheet label="احذف الحساب؟" caption="لا يمكن التراجع." value="احذف" destructive onPress={() => {}} onDismiss={() => {}} />,
+    );
+    const confirm = container.querySelector('.mds-confirm-sheet-confirm') as HTMLElement;
+    expect(confirm.classList.contains('mds-button--danger')).toBe(true);
+    expect(confirm.classList.contains('mds-button--tone-filled')).toBe(true);
+    const css = readFileSync(join(__dirname, '..', 'Button', 'Button.css'), 'utf8');
+    expect(css).toContain('.mds-button--danger.mds-button--tone-filled');
     expect(css).not.toContain('brand-signal-text');
   });
 

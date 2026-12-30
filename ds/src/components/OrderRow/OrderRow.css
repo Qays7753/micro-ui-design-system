@@ -134,6 +134,15 @@
   min-inline-size: 0;
 }
 
+/* جولة المكوّنات البند 3 (C4/13.9): جزء Money وفاصلة السطر الثاني وحدة
+   واحدة بلا كسر — بعد السطر الذرّي سمح المحرك بالكسر قبل «،» فبدأت
+   سطراً. الفراغ بعد الفاصلة خارج الوحدة فيبقى موضع الالتفاف الوحيد. */
+.mds-order-row-caption-unit {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: baseline;
+}
+
 /* The FIRST caption part is the yielding member (the name): it alone
    shrinks below its content and takes the ellipsis; the parts after it
    never shrink, so a long name ends with «…» right before the number's

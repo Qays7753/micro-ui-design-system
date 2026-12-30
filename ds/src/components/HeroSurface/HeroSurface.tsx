@@ -129,7 +129,10 @@ function HeroValue({ value }: { value?: string }) {
           «750.1,245»). */}
       <bdi dir="ltr">
         {glyph !== null ? (
-          <span className="mds-hero-value-glyph">{glyph}</span>
+          // البند 265: القيمة الناقصة رمزٌ يُقرأ «شرطة» — يُخفى عن القارئ
+          // وتقول جملة المعنى نفسها التي يقولها Money بقيمة ناقصة (شقيق
+          // مخفي بصرياً بعد العزلة).
+          <span className="mds-hero-value-glyph" aria-hidden={missing ? 'true' : undefined}>{glyph}</span>
         ) : (
           <>
             <span className="mds-hero-value-whole">{whole}</span>
@@ -139,6 +142,7 @@ function HeroValue({ value }: { value?: string }) {
           </>
         )}
       </bdi>
+      {missing ? <span className="mds-visually-hidden">{t('money.ariaMissing')}</span> : null}
     </span>
   );
 }
@@ -383,6 +387,7 @@ export function HeroSurface({
             {!status ? (
               <AmountVisibilityToggle
                 className="mds-hero-toggle"
+                tone="on-anchor"
                 onChange={onChange}
               />
             ) : null}
@@ -497,6 +502,7 @@ export function HeroSurface({
             {!status ? (
               <AmountVisibilityToggle
                 className="mds-hero-toggle"
+                tone="on-anchor"
                 onChange={onChange}
               />
             ) : null}

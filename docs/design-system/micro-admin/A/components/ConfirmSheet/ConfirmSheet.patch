@@ -1,0 +1,64 @@
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts b/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts
+index 3d1ca9774..e603dbc52 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts
+@@ -7,7 +7,6 @@
+ export const ConfirmSheetStates = [
+   'default',
+   'focused',
+-  'pressed',
+-] as const;
++  'pressed', 'center'] as const;
+ 
+ export type ConfirmSheetStateId = (typeof ConfirmSheetStates)[number];
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx b/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx
+index a1365537c..f8ec24726 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx
+@@ -158,3 +158,12 @@ describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284, MICRO-R7 12 §2)', () => {
+     expect((bare.container.querySelector('.mds-confirm-sheet-back') as HTMLElement).textContent).toBe(BACK);
+   });
+ });
++
++describe('MICRO-ADMIN: placement', () => {
++  it('passes `center` to its sheet, and nothing by default', () => {
++    const { container, rerender } = render(<ConfirmSheet label="تتركه؟" caption="ن" value="اتركه" onPress={() => {}} onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--center')).toBeNull();
++    rerender(<ConfirmSheet placement="center" label="تتركه؟" caption="ن" value="اتركه" onPress={() => {}} onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--center')).not.toBeNull();
++  });
++});
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.tsx b/ds/src/components/ConfirmSheet/ConfirmSheet.tsx
+index fb46304ef..1f322fc9c 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.tsx
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.tsx
+@@ -33,6 +33,7 @@ export function ConfirmSheet({
+   value,
+   destructive = true,
+   dismissLabel,
++  placement = 'bottom',
+   onPress,
+   onDismiss,
+   className,
+@@ -63,6 +64,7 @@ export function ConfirmSheet({
+            question IS the sheet's header title (rendered once, #41), the
+            body carries the sentence and the stacked button pair. */
+         variant="choice"
++        placement={placement}
+         onDismiss={onDismiss}
+         className="mds-confirm-sheet__sheet"
+         role="alertdialog"
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts b/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts
+index d733be769..e215ab66c 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts
+@@ -40,6 +40,9 @@ export interface ConfirmSheetProps {
+    *  default «رجوع» (t('button.back')) — every existing confirm stays
+    *  word-identical. */
+   dismissLabel?: string;
++  /** MICRO-ADMIN: `center` = a window in the middle from 1024 up. Below it,
++   *  and by default, the sheet is unchanged. */
++  placement?: 'bottom' | 'center';
+   /** Fires when the destructive button is pressed. */
+   onPress: () => void;
+   /** Fires when «رجوع» (or dismissal: scrim/Escape) is chosen. */

@@ -13,6 +13,10 @@
  *   - a date: 23/11, 14/07/2026, 12/2026 (month/year)
  *   - a time: 10:24, 4:00
  *   - a phone: +962…, 07XXXXXXXX / 07XX XXX XXX
+ *   - a plate: 13-55021 (digits-hyphen-digits — a hyphen between digits is a
+ *     neutral in the bidi algorithm, so without isolation an RTL paragraph
+ *     renders the two halves in opposite order: «55021-13»; measured on
+ *     chromium — components round item 5, the confirmed card's plate line)
  *
  * The Arabic words around a run are left as plain text: the bidi
  * algorithm orders the runs by the paragraph direction, so «10:24 ص»
@@ -37,7 +41,19 @@ export interface IsolatedRun {
  * isolating the prefix alone would strand the rest).
  */
 const ISOLATED_RE =
-  /(\+962[\d\s]{6,}|\+962|07\d{2}\s?\d{3}\s?\d{3}|07\d{7}|\d{1,2}:\d{2}|\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/g;
+  /(\+962[\d\s]{6,}|\+962|07\d{2}\s?\d{3}\s?\d{3}|07\d{7}|\d{1,2}:\d{2}|\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\d{1,3}-\d{4,6})/g;
+
+/**
+ * C2.4 (design standard, check 13.9): « · » never starts nor ends a drawn
+ * line. A break is allowed at any regular space, so a separator between two
+ * regular spaces can land on either edge. The two spaces around the dot
+ * become non-breaking (U+00A0), which glues the dot to BOTH neighbours — the
+ * only placement that keeps it off both edges (a break before it or after it
+ * would put it on one). Components-round item 3: the fix lives in this one
+ * shared helper, so every host string that rides it is protected.
+ */
+const SEP_DOT = / · /g;
+export const glueSeparators = (text: string): string => text.replace(SEP_DOT, '\u00A0·\u00A0');
 
 /** Split a string into isolated digit runs and plain text runs (R3). */
 export function splitIsolatedRuns(text: string): IsolatedRun[] {
@@ -45,11 +61,11 @@ export function splitIsolatedRuns(text: string): IsolatedRun[] {
   let last = 0;
   for (const match of text.matchAll(ISOLATED_RE)) {
     const index = match.index ?? 0;
-    if (index > last) runs.push({ text: text.slice(last, index), isolated: false });
+    if (index > last) runs.push({ text: glueSeparators(text.slice(last, index)), isolated: false });
     runs.push({ text: match[0], isolated: true });
     last = index + match[0].length;
   }
-  if (last < text.length) runs.push({ text: text.slice(last), isolated: false });
+  if (last < text.length) runs.push({ text: glueSeparators(text.slice(last)), isolated: false });
   return runs;
 }
 
@@ -70,7 +86,7 @@ export function IsolatedText({ text }: { text: string }): ReactNode {
       break;
     }
   }
-  if (!hasIsolated) return text;
+  if (!hasIsolated) return glueSeparators(text);
   return (
     <>
       {runs.map((run, i) =>
