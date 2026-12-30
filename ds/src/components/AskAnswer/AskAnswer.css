@@ -234,7 +234,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--mds-space-4);
-  color: var(--mds-color-text-secondary);
 }
 
+.mds-ask-answer-kind,
 .mds-ask-answer-source { color: var(--mds-color-text-secondary); }

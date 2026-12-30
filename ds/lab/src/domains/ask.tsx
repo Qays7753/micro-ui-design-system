@@ -105,10 +105,10 @@ function AskAnswerGarden() {
           <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
         </AskAnswer>
       </div>
-      {/* MICRO-R8: `kind="advice"` — جواب المساعد الذكي: إطار وعنوان
+      {/* MICRO-R8: `variant="advice"` — جواب المساعد الذكي: إطار وعنوان
           «نصيحة عامة» وسطر مصدره، بلا شعار مايكرو. */}
       <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8: نصيحة عامة (جواب المساعد الذكي)</span>
-        <AskAnswer kind="advice">
+        <AskAnswer variant="advice">
           <p>لتحسين إضاءة صور منتجاتك، ضعها قرب نافذة في النهار واستخدم خلفية بلون واحد.</p>
         </AskAnswer>
       </div>

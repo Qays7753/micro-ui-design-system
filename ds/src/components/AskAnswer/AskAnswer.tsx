@@ -33,7 +33,7 @@ export function AskAnswer({
   actions,
   mark,
   detail,
-  kind = 'data',
+  variant = 'data',
   working = false,
   onRetry,
   className,
@@ -48,7 +48,7 @@ export function AskAnswer({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-ask-answer', mark ? 'mds-ask-answer--mark' : '', kind === 'advice' ? 'mds-ask-answer--advice' : '', className]
+      className={['mds-ask-answer', mark ? 'mds-ask-answer--mark' : '', variant === 'advice' ? 'mds-ask-answer--advice' : '', className]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="ask-answer"
@@ -60,7 +60,7 @@ export function AskAnswer({
         <AskThinking />
       ) : (
         <>
-          {kind === 'advice' ? (
+          {variant === 'advice' ? (
             <span className="mds-ask-answer-kind mds-type-label-strong">
               <AdviceIcon size={20} />
               {t('ask.advice')}
@@ -80,7 +80,7 @@ export function AskAnswer({
           <span id={liveId} className="mds-ask-answer-body">
             {children}
           </span>
-          {kind === 'advice' ? (
+          {variant === 'advice' ? (
             <span className="mds-ask-answer-source mds-type-caption">{t('ask.adviceSource')}</span>
           ) : null}
           {detail && state !== 'loading' ? <div className="mds-ask-answer-detail">{detail}</div> : null}
