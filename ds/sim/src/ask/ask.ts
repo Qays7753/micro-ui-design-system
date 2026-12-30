@@ -9,6 +9,7 @@ import { DRIVER_FINANCE_KEYS, QUESTIONS, availableQuestions } from './answers';
 
 export { availableQuestions };
 import { findQuestion84, parts84 } from './questions84';
+import { stageAnswer } from './stage';
 import { matchesKeys, normalizeArabic } from './normalize';
 import type { AskResult, SimStateLike } from './types';
 
@@ -69,7 +70,13 @@ export function nearestOptionsOf(role: AskRole, text: string): string[] {
 }
 
 /** The engine. nowMinutes = the device clock (minutes since midnight) for س4. */
+/** جواب السؤال كاملاً: المحرك، ثم عقد المشروع الفارغ أو بلا مشروع
+ *  (MICRO-R8 القسم 4: لا رقم قبل أول حركة تصنعه — stage.ts). */
 export function answerQuestion(state: SimStateLike, question: string, nowMinutes: number): AskResult {
+  return stageAnswer(state, question, answerWithEngine(state, question, nowMinutes));
+}
+
+function answerWithEngine(state: SimStateLike, question: string, nowMinutes: number): AskResult {
   const role = askRoleOf(state);
 
   // The driver asking about finances: خارج صلاحياتك (§5.3) — before anything else.

@@ -69,6 +69,7 @@ import {
   ViewListIcon,
   useMonthFold,
   usePresence,
+  WeekStrip,
 } from '@micro/ds';
 import type { AgendaDay, MonthGridFoldHandle, Tone } from '@micro/ds';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -87,6 +88,7 @@ import { ORDERS_NOUN } from '../../texts';
 import type { Order, OrderStatus } from '../../data/types';
 import { orderSearchText } from '../barSearch';
 import { nextDayIso } from '../../delivery/parts';
+import { FIRST, StageEmptyCard, firstFacts } from './firstProject';
 
 /** أ1 — الحد الأقصى للشبكة (كسق المالية؛ بيانات المحاكاة حتى 12/2027). */
 const MAX_DMY = '31/12/2027';
@@ -155,6 +157,14 @@ function isoPlusDays(iso: string, days: number): string {
   return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
 }
 
+/** MICRO-R8 (R01): أيام الأسبوع (من الأحد) الذي فيه اليوم المختار —
+ *  بلا عدّات: قبل أول طلب لا نقاط على الأيام. */
+function weekStripDays(iso: string): { date: string }[] {
+  const dow = new Date(`${iso}T00:00:00Z`).getUTCDay();
+  const start = isoPlusDays(iso, -dow);
+  return Array.from({ length: 7 }, (_, i) => ({ date: isoPlusDays(start, i) }));
+}
+
 export function OrdersScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -173,6 +183,8 @@ export function OrdersScreen() {
   const selected = state.ui.selectedDate ?? SIM_TODAY;
   const view = state.ui.ordersView;
   const orders = projectView(state).orders;
+  /* MICRO-R8: متى يظهر التقويم — من البيانات (البند 3: R01 وN03). */
+  const facts = firstFacts(state);
 
   /* ── الطيّ: محرك المكتبة على تمرير الصفحة نفسها (ت7: النافذة) ── */
   const gridRef = useRef<MonthGridFoldHandle | null>(null);
@@ -450,6 +462,44 @@ export function OrdersScreen() {
   );
 
   /** ب1 — الصف الأول في وضع الأسبوع: أسماء + صف المرساة + المقبض. */
+
+  /* MICRO-R8 (R01–R03 وN03): قبل أول طلب لا تقويم — شريط الأسبوع وبطاقة
+     «كل طلب يظهر في يومه» وزرها يفتح نموذج الطلب (تقويم الطلبات بعد
+     أول طلب كما هو)؛ والمالك بلا مشروع يرى بطاقة «هنا طلبات مشروعك»
+     وزرها يفتح شاشة اسم المشروع. */
+  if (facts.stage === 'none' || facts.stage === 'empty') {
+    const none = facts.stage === 'none';
+    return (
+      <SimEdgeBack>
+        <SearchNextHost screen="orders" data-ordcal-view={view}>
+          <div className="sim-screen__body sim-ordcal">
+            {none ? null : (
+              <WeekStrip
+                items={weekStripDays(selected)}
+                value={selected}
+                today={SIM_TODAY}
+                weekStart={0}
+                onChange={(date) => dispatch({ type: 'ui/selectDate', date })}
+              />
+            )}
+            <StageEmptyCard
+              art="orders"
+              heading={none ? FIRST.noProject.orders.heading : FIRST.empty.orders.heading}
+              label={none ? FIRST.noProject.orders.label : FIRST.empty.orders.label}
+              action={none ? FIRST.noProject.create : FIRST.empty.orders.action}
+              onPress={() =>
+                dispatch(
+                  none
+                    ? { type: 'ui/navigate', screen: 'quickProject', kind: 'forward' }
+                    : { type: 'ui/openSheet', id: `newOrder:${selected}` },
+                )
+              }
+            />
+          </div>
+        </SearchNextHost>
+      </SimEdgeBack>
+    );
+  }
 
   return (
     <SimEdgeBack>

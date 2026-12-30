@@ -42,6 +42,12 @@
  * لا شبكة في المحاكاة: ما بعد الإرسال أمثلة ثابتة (assistant.ts) —
  * واحد من الـ84 فيُحسب من بيانات المشروع، أو نصيحة عامة بإطار بلا
  * رقم كبير، أو أقرب سؤالين — وحد اليوم 20، والفشل من مفتاح المحاكاة.
+ *
+ * MICRO-R8 البند 5 (القسم 4: المشروع الجديد): في المشروع الفارغ أسئلة
+ * البداية «سجّل بيع 25 دينار / سجّل مصروف 7 دنانير / كيف أضيف طلباً؟»
+ * (K01)، وسؤال جوابه بيانات لا توجد بعد يعود بجملة بلا رقم وزر يصنعها
+ * (stage.ts: K02)، وبلا مشروع الرأس «اسأل مايكرو / بلا مشروع» والزر
+ * «أنشئ مشروعك» (N05).
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
@@ -105,6 +111,8 @@ import {
   type AssistantConsent,
   type AssistantReply,
 } from './assistant';
+import { EMPTY_START, stageOf } from './stage';
+import type { StageAction } from './stage';
 import {
   CATEGORY_WORDS,
   PICK_QUESTIONS,
@@ -762,6 +770,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   }, [storeResult]);
 
   const role = askRoleOf(state);
+  // MICRO-R8 (البند 5): المشروع الفارغ أو بلا مشروع — لا رقم قبل أول حركة تصنعه
+  const stage = stageOf(state);
   const assistantTimer = useRef<number | null>(null);
   useEffect(() => () => {
     if (assistantTimer.current !== null) window.clearTimeout(assistantTimer.current);
@@ -804,12 +814,15 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const projectName =
     role === 'supplier'
       ? SUPPLIER_BUSINESS_NAME
-      : PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'مايكرو';
+      : stage === 'none'
+        ? 'اسأل مايكرو'
+        : PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'مايكرو';
   /* §2.1 (MICRO-ASK-CHAT-1.0): الرأس سطران — المشروع (label-strong) في
    * الأول، وتحته «من: {الشاشة التي فُتحت منها المحادثة}». */
   const screenName = SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? projectName;
   const contextLabel = projectName;
-  const contextCaption = `من: ${screenName}`;
+  // N05: بلا مشروع — الرأس «اسأل مايكرو / بلا مشروع»
+  const contextCaption = stage === 'none' ? 'بلا مشروع' : `من: ${screenName}`;
   const hidden = state.amountsHidden;
 
   /** تحويل رسالة إلى المحرك بعد مغادرة الرحلة — سؤال الرحلة يبقى نصاً
@@ -1393,6 +1406,29 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
             text: journeyQuestionText(step, draft.kind),
             ...(step === 'amount' ? {} : { options: replyOptionsFor(step, draft.kind) }),
           });
+  };
+
+  /* MICRO-R8 (البند 5): زر الجواب في المشروع الفارغ أو بلا مشروع — يصنع
+     البيانات نفسها: رحلة «سجّل…» في المحادثة، أو ورقة طلب جديد، أو شاشة
+     (المالية لـ«اكتب كم معك»، وإنشاء المشروع لـ«أنشئ مشروعك»). */
+  const runStageAction = (action: StageAction) => {
+    switch (action.target) {
+      case 'journey:sale':
+        send('سجّل بيع');
+        return;
+      case 'journey:expense':
+        send('سجّل مصروف');
+        return;
+      case 'newOrder':
+        dispatch({ type: 'ui/openSheet', id: `newOrder:${state.ui.selectedDate ?? SIM_TODAY}` });
+        return;
+      case 'screen:finance':
+        dispatch({ type: 'ui/navigate', screen: 'finance', kind: 'forward' });
+        return;
+      case 'screen:quickProject':
+        dispatch({ type: 'ui/navigate', screen: 'quickProject', kind: 'forward' });
+        return;
+    }
   };
 
   const send = (text: string) => {
@@ -2020,7 +2056,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         suggestions={
           turns.length === 0 && !journeyHolds && question.trim() === ''
             ? role === 'owner'
-              ? startQuestions84(state, asked)
+              ? stage === 'empty'
+                /* K01: أسئلة البداية في المشروع الفارغ بلا سبب */
+                ? EMPTY_START.map((text) => ({ text }))
+                : startQuestions84(state, asked)
               : startQuestionsFor(state, role)
                   .filter((q) => !asked.has(q))
                   .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
@@ -2118,6 +2157,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           const plausibleResult = !working && turn.result?.status === 'plausible' ? turn.result : null;
           const answerResult = !working && !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
           const limitResult = !working && turn.result?.status === 'limit' ? turn.result : null;
+          /* MICRO-R8 (البند 5): جوابه من بيانات لا توجد بعد — جملة بلا رقم وزر يصنعها */
+          const stageResult = !working && !turn.stopped && turn.result?.status === 'stage' ? turn.result : null;
           /* MICRO-R8 (البند 4): سؤال غير مفهوم — بطاقة الإذن أول مرة
            *  (C03–C06)، ثم جواب المساعد الثابت (C07–C11، C14–C15)، أو
            *  بعد «لا ترسل» أقرب الأسئلة (C12)، أو والمساعد متوقف (C13).
@@ -2183,6 +2224,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       questionNode.text
                     ) : assistantSentence !== null ? (
                       assistantSentence
+                    ) : stageResult ? (
+                      stageResult.text
                     ) : unknownResult ? (
                       unknownResult.text
                     ) : plausibleResult ? (
@@ -2197,6 +2240,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       يرسل السؤال المقصود مباشرة (K2.4 نفسها). */}
                   {plausibleResult ? (
                     <AskReplies options={[...plausibleResult.options]} onPress={onSuggestion} data-sim-ask-plausible="" />
+                  ) : null}
+                  {/* K02/N05: الزر الذي يصنع البيانات الناقصة — رحلة، أو ورقة طلب جديد، أو شاشة */}
+                  {stageResult ? (
+                    <Button
+                      variant={stageResult.action.primary === true ? 'primary' : 'secondary'}
+                      onPress={() => runStageAction(stageResult.action)}
+                      data-sim-ask-stage-action=""
+                    >
+                      {stageResult.action.label}
+                    </Button>
                   ) : null}
                   {/* C03–C06: بطاقة الإذن — ما يُرسل (نص السؤال وحده بعد
                       «عدّل») وما لا يُرسل، والزران من المكتبة. لا تُرسل شيئاً. */}

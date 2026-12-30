@@ -65,6 +65,7 @@ import {
 import { moneyText } from '../parts';
 import { useDecisionToast } from '../../delivery/decisionToast';
 import { draftFromBooking, draftFromOrder } from '../../delivery/drafts';
+import { FIRST, StageEmptyCard, firstFacts } from './firstProject';
 import type { DeliveryFilters, DeliveryUiState } from '../../delivery/types';
 
 /** هل يطابق السائق فلاتر الدليل (القواعد — 3.1 + MICRO-R7 10-search
@@ -456,6 +457,34 @@ function MyBookings({ needs }: { needs: ReturnType<typeof needsDecisionRows> }) 
   const shownUpcoming = showAllUpcoming ? upcomingFlat : upcomingFlat.slice(0, 3);
 
   if (mine.length === 0) {
+    /* MICRO-R8 (T01/T02 وN04): مشروع جديد قبل أول حجز — بطاقة «سائقون من
+       كل المحافظات» وزرها يفتح دليل السائقين (بلا مربعين: لا رقم قبل
+       أول حركة)؛ وبلا مشروع — بطاقة «هنا توصيلات مشروعك» وزرها يفتح
+       شاشة اسم المشروع. */
+    const facts = firstFacts(state);
+    if (facts.stage === 'none' || facts.stage === 'empty') {
+      const none = facts.stage === 'none';
+      return (
+        <>
+          {suspended ? (
+            <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
+          ) : null}
+          <StageEmptyCard
+            art="delivery"
+            heading={none ? FIRST.noProject.delivery.heading : FIRST.empty.delivery.heading}
+            label={none ? FIRST.noProject.delivery.label : FIRST.empty.delivery.label}
+            action={none ? FIRST.noProject.create : FIRST.empty.delivery.action}
+            onPress={() =>
+              dispatch(
+                none
+                  ? { type: 'ui/navigate', screen: 'quickProject', kind: 'forward' }
+                  : { type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' },
+              )
+            }
+          />
+        </>
+      );
+    }
     /* V03: أول مرة — بلا مبالغ ولا قرارات: المربعان ثم الفراغ. */
     return (
       <>
