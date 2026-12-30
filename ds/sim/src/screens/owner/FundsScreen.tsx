@@ -36,6 +36,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { SimEdgeBack } from '../../motion/edgeBack';
 import { ContextBarShell } from '../parts';
 import { FUNDS, fundBalance, totalBalance } from '../../data';
+import { fundOpeningKnown } from '../../state/projectStage';
 import { filsToMoneyString, moneyBandOf } from '../../format';
 import { moneyText } from '../parts';
 
@@ -58,6 +59,10 @@ export function FundsScreen() {
   );
   const total = totalBalance(state.movements);
   const band = moneyBandOf(balances);
+  /* المصدر الواحد (fundOpeningKnown): الصندوق غير المعروف رصيده «—»
+   * والمجموع «غير معروف» — لا رقم من الحركات وحدها. */
+  const known = FUNDS.map((f) => fundOpeningKnown(state, f.id));
+  const totalKnown = known.every(Boolean);
 
   return (
     <SimEdgeBack>
@@ -67,7 +72,7 @@ export function FundsScreen() {
           {/* F01: «معك الآن» والمجموع 30 — وF07: «غير معروف» بلا أرقام */}
           <div className="sim-funds-total">
             <small>معك الآن</small>
-            {accountUnknown ? (
+            {accountUnknown || !totalKnown ? (
               <span className="sim-funds-unknown">غير معروف</span>
             ) : (
               <Money size="lg" value={filsToMoneyString(total)} />
@@ -81,7 +86,13 @@ export function FundsScreen() {
               amountBand={band}
               label="الكاش"
               leading={<FundCashIcon />}
-              value={<Money size="inherit" fils="small" value={filsToMoneyString(merged ? total : balances[0]!)} />}
+              value={
+                <Money
+                  size="inherit"
+                  fils="small"
+                  value={merged ? (totalKnown ? filsToMoneyString(total) : null) : known[0] ? filsToMoneyString(balances[0]!) : null}
+                />
+              }
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:cash' })}
             />
             {accountMissing ? (
@@ -119,7 +130,7 @@ export function FundsScreen() {
                   accountUnknown ? (
                     <span className="sim-funds-unknown sim-funds-unknown--tile">غير معروف</span>
                   ) : (
-                    <Money size="inherit" fils="small" value={filsToMoneyString(balances[1]!)} />
+                    <Money size="inherit" fils="small" value={known[1] ? filsToMoneyString(balances[1]!) : null} />
                   )
                 }
                 trailing={accountUnknown ? 'اكتب رصيدك' : undefined}

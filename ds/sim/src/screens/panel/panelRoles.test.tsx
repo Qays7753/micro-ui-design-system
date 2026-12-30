@@ -8,11 +8,12 @@
  * وحدها، وبطاقة المراجع بلا صفوف). بلا نص جديد.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { useEffect } from 'react';
 import { SimProvider, useSimDispatch } from '../../state/store';
 import { PanelScreen } from './PanelScreens';
-import type { SimAction, SimRole } from '../../state/types';
+import type { SimAction } from '../../state/types';
+import type { SimRole } from '../../data/types';
 
 function Harness({ actions, children }: { actions: SimAction[]; children: React.ReactNode }) {
   return (

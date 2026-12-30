@@ -248,3 +248,48 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
     expect(s.openingState).toBeUndefined();
   });
 });
+
+describe('المصدر الواحد لمعرفة الرصيد — fundOpeningKnown يقرأ مفتاح اللوحة (البند 1، 31/12/2026)', () => {
+  it('مفتاح «افتتاحي غير معروف (الكاش)»: الكاش غير معروف والحساب معروف — والمجموع غير معروف', () => {
+    const base = S();
+    const on = run(base, { type: 'toggles/set', patch: { unknownOpening: true } });
+    expect(fundOpeningKnown(on, 'cash')).toBe(false);
+    expect(fundOpeningKnown(on, 'account')).toBe(true);
+    expect(fundOpeningKnown(base, 'cash')).toBe(true);
+  });
+
+  it('بعد أول مطابقة تُتم (recon/apply بknownFund) يعود الكاش معروفاً — والسيناريو العادي لا يُمس', () => {
+    const on = run(S(), { type: 'toggles/set', patch: { unknownOpening: true } });
+    const off = run(on, { type: 'recon/apply', opening: null, unexplained: [], knownFund: 'cash' });
+    expect(fundOpeningKnown(off, 'cash')).toBe(true);
+    expect(off.openingState).toBeUndefined();
+    expect(off.openingUnknown).toBeUndefined();
+  });
+
+  it('في المشروع الجديد (تُرك الرصيد): المطابقة تكتب المعرفة حيث تُقرأ — الصندوق المحسوب معروف وما عداه «—»', () => {
+    const skipped = run(S(), enter('empty'), { type: 'project/openingSkip' });
+    expect(fundOpeningKnown(skipped, 'cash')).toBe(false);
+    expect(fundOpeningKnown(skipped, 'account')).toBe(false);
+    const after = run(skipped, { type: 'recon/apply', opening: null, unexplained: [], knownFund: 'cash' });
+    expect(fundOpeningKnown(after, 'cash')).toBe(true);
+    expect(fundOpeningKnown(after, 'account')).toBe(false);
+    expect(after.openingState).toBe('written');
+    expect(after.openingUnknown).toEqual(['account']);
+    expect(after.toggles.unknownOpening).toBe(false);
+    // الصندوق الآخر بدورته: يصير معروفاً هو أيضاً، ولا يُفسد ما قبله.
+    const both = run(after, { type: 'recon/apply', opening: null, unexplained: [], knownFund: 'account' });
+    expect(fundOpeningKnown(both, 'cash')).toBe(true);
+    expect(fundOpeningKnown(both, 'account')).toBe(true);
+    expect(both.openingUnknown).toEqual([]);
+  });
+
+  it('المشروع الجديد بعد كتابة الرصيد بصندوق فارغ: المطابقة تعرّف الفارغ وحده', () => {
+    const written = run(S(), enter('empty'), { type: 'project/opening', cash: 500_000, account: null });
+    expect(fundOpeningKnown(written, 'cash')).toBe(true);
+    expect(fundOpeningKnown(written, 'account')).toBe(false);
+    const after = run(written, { type: 'recon/apply', opening: null, unexplained: [], knownFund: 'account' });
+    expect(fundOpeningKnown(after, 'cash')).toBe(true);
+    expect(fundOpeningKnown(after, 'account')).toBe(true);
+    expect(after.openingUnknown).toEqual([]);
+  });
+});
