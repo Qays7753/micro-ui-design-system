@@ -54,15 +54,27 @@ import {
   AskReplies,
   AskThinking,
   AskUserMessage,
+  Button,
   CopyIcon,
+  ForwardIcon,
   MicroLogo,
   MicroLogoWrite,
   Money,
   ObjectRow,
   OpExpenseIcon,
   OpSaleIcon,
+  ArrowDownLeftIcon,
+  ArrowUpRightIcon,
+  ChartIcon,
+  FundCashIcon,
+  FundWalletIcon,
+  InsightsIcon,
+  NavOrdersIcon,
+  OrderIcon,
+  UserSwitchIcon,
   PlusIcon,
   Sheet,
+  Surface,
   Toast,
   captureMicroLogo,
   getToken,
@@ -74,10 +86,26 @@ import { PROJECTS, FUNDS, SIM_TODAY, fundBalance } from '../data';
 import { SCREEN_NAMES, EXPENSE_CATEGORIES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
-import type { MovementInput, SimAction } from '../state/types';
-import { askRoleOf, nearestOptionsOf, nearestQuestions } from './ask';
+import type { MovementInput, SimAction, SimState } from '../state/types';
+import { askRoleOf, availableQuestions, nearestOptionsOf, nearestQuestions } from './ask';
 import { Answer84View } from './Answer84View';
-import { QUESTION_TOPICS, availableQuestions, relatedQuestionsOf, startQuestionsFor } from './answers';
+import {
+  CATEGORY_WORDS,
+  PICK_QUESTIONS,
+  TOPICS_84,
+  discoveryQuestion,
+  displayTextOf,
+  exampleOf,
+  fullQuestion,
+  namesOf,
+  productNames,
+  questionsOfTopic,
+  searchQuestions,
+  startQuestions84,
+} from './questionsCatalog';
+import { agoWord } from './q84/shared';
+import type { Question84 } from './q84/shared';
+import { LEGACY_TOPICS, relatedQuestionsOf, startQuestionsFor } from './answers';
 import type { AskResult, AskPart } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
@@ -329,6 +357,155 @@ function answerTextOf(
    وحده والواجهة لا تتغير. */
 type AskSuggestion = { text: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' };
 
+/** خيارات سؤال [اسم]/[منتج]/النوع: الاسم كما كُتب، ونص السؤال الكامل،
+ *  ومبلغ الدين المفتوح وعمره إن كان صاحبه مديناً لك (Q10؛ المبلغ يخفى مع
+ *  «إخفاء المبالغ» — Q12، لأنه يمرّ في Money). */
+interface PickOption {
+  key: string;
+  label: string;
+  text: string;
+  amount: number | null;
+  since: string | null;
+}
+
+function pickOptionsFor(q: Question84, s: SimState): PickOption[] {
+  if (q.n === 33) {
+    return Object.entries(CATEGORY_WORDS).map(([, word]) => ({ key: word, label: word, text: fullQuestion(q, word), amount: null, since: null }));
+  }
+  if (q.n >= 64) {
+    return productNames().map((name) => ({ key: name, label: name, text: fullQuestion(q, name), amount: null, since: null }));
+  }
+  return namesOf(s).map((row) => ({ key: row.name, label: row.name, text: fullQuestion(q, row.name), amount: row.amount, since: row.since }));
+}
+
+/** ورقة الاختيار قبل إرسال سؤال [اسم] (Q10–Q12): بحث بالاسم، وكل صف فيه
+ *  الاسم كما كُتب ومبلغ الدين وعمره؛ ثم يُرسل السؤال كاملاً. */
+function AskPickSheet({ title, searchLabel, options, onDismiss, onPick }: {
+  title: string;
+  searchLabel?: string;
+  options: readonly PickOption[];
+  onDismiss: () => void;
+  onPick: (text: string) => void;
+}) {
+  const [query, setQuery] = useState('');
+  const needle = normalize(query.trim());
+  const shown = options.filter((opt) => needle === '' || normalize(opt.label).includes(needle));
+  // «رنا» و«رنا العبادي» اسمان — يُذكَّر حين يضم اسمٌ اسماً آخر
+  const short = options.find((o) => options.some((p) => p.key !== o.key && p.label.includes(o.label)));
+  const long = short === undefined ? undefined : options.find((p) => p.key !== short.key && p.label.includes(short.label));
+  return (
+    <Sheet variant="detail" label={title} onDismiss={onDismiss} data-ds-check="ask-pick-sheet">
+      {searchLabel === undefined ? null : <TextField label={searchLabel} value={query} onChange={setQuery} dir="rtl" />}
+      {shown.length === 0 ? (
+        <p className="sim-a84-note">{options.length === 0 ? 'لا أسماء مسجّلة بعد.' : `لا اسم فيه «${query.trim()}».`}</p>
+      ) : (
+        <Surface>
+          {shown.map((opt) => (
+            <ObjectRow
+              key={opt.key}
+              label={opt.label}
+              caption={opt.since === null ? undefined : agoWord(opt.since)}
+              value={opt.amount === null ? undefined : <Money value={moneyText(opt.amount)} />}
+              onPress={() => onPick(opt.text)}
+            />
+          ))}
+        </Surface>
+      )}
+      {short === undefined || long === undefined ? null : (
+        <p className="sim-a84-note">الأسماء كما كتبتها. «{short.label}» و«{long.label}» اسمان.</p>
+      )}
+    </Sheet>
+  );
+}
+
+/* ── ورقة «كل الأسئلة» (Q06–Q09، Q13–Q16): نص السؤال ومكان [اسم]/[منتج]
+   فيه شرطة بارزة (Q07)، وصف السؤال بسهم، وبلاطات المواضيع وبطاقة
+   الاكتشاف — تركيب في الشاشة (2-questions.css) على رموز المكتبة. */
+const LIST_STRIP_RE = /\s\(أو[^)]*\)/;
+const SLOT_RE = /\[([^\]]*)\]/;
+/** نص السؤال في القائمة: بلا القوس الشارح — فيبقى نص 33 «كم دفعت على المواد؟». */
+const listTextOf = (q: Question84): string => q.question.replace(LIST_STRIP_RE, '').trim();
+
+function AskSlotText({ text }: { text: string }) {
+  const slot = SLOT_RE.exec(text);
+  if (slot === null) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, slot.index)}
+      <span className="sim-a84-q-slot">{slot[1]}</span>
+      {text.slice(slot.index + slot[0].length)}
+    </>
+  );
+}
+
+/** صف سؤال: نصه ومكان الاسم فيه، وتحته موضوعه في نتائج البحث، وسهم في نهايته. */
+function AskQuestionRow({ q, caption, onPress }: { q: Question84; caption?: string; onPress: () => void }) {
+  return (
+    <button type="button" className="sim-a84-q-row" data-sim-ask-question={q.n} onClick={onPress}>
+      <span className="sim-a84-q-text">
+        <span><AskSlotText text={listTextOf(q)} /></span>
+        {caption === undefined ? null : <span className="mds-type-caption sim-a84-q-caption">{caption}</span>}
+      </span>
+      <ForwardIcon size={16} />
+    </button>
+  );
+}
+
+/** بطاقة تُفتح: الاكتشاف (سؤال لم يُسأل بعد، يتغير كل يوم) أو موضوع من الأحد عشر. */
+function AskTile({ kind, icon, label, caption, onPress }: {
+  kind: 'new' | 'topic';
+  icon?: ReactNode;
+  label: string;
+  caption: string;
+  onPress: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={kind === 'new' ? 'sim-a84-new' : 'sim-a84-tile'}
+      data-sim-ask-topic={kind === 'topic' ? label : undefined}
+      onClick={onPress}
+    >
+      {icon}
+      <span className="mds-type-body-strong">{label}</span>
+      <span className="mds-type-caption">{caption}</span>
+    </button>
+  );
+}
+
+/** أسئلة السائق تبقى كما هي اليوم: مجموعاتها القديمة ببحثها. */
+function AskLegacyGroups({ role, search, onSend }: { role: string; search: string; onSend: (text: string) => void }) {
+  const needle = normalize(search.trim());
+  const roleSet = new Set(availableQuestions(role).map((q) => q.question));
+  return (
+    <>
+      {LEGACY_TOPICS
+        .map((g) => ({ topic: g.topic, questions: g.questions.filter((q) => roleSet.has(q) && (needle === '' || normalize(q).includes(needle))) }))
+        .filter((g) => g.questions.length > 0)
+        .map((g) => (
+          <div key={g.topic} data-sim-ask-topic={g.topic}>
+            <p className="sim-ask-topic">{g.topic}</p>
+            {g.questions.map((q) => <ObjectRow key={q} label={q} onPress={() => onSend(q)} />)}
+          </div>
+        ))}
+    </>
+  );
+}
+
+const TOPIC_ICONS: Record<string, ReactNode> = {
+  FundWalletIcon: <FundWalletIcon />,
+  InsightsIcon: <InsightsIcon />,
+  OpSaleIcon: <OpSaleIcon />,
+  OpExpenseIcon: <OpExpenseIcon />,
+  ArrowDownLeftIcon: <ArrowDownLeftIcon />,
+  ArrowUpRightIcon: <ArrowUpRightIcon />,
+  NavOrdersIcon: <NavOrdersIcon />,
+  OrderIcon: <OrderIcon />,
+  UserSwitchIcon: <UserSwitchIcon />,
+  FundCashIcon: <FundCashIcon />,
+  ChartIcon: <ChartIcon />,
+};
+
 const SUGGESTION_ICONS: Record<string, NonNullable<AskSuggestion['icon']>> = {
   'شو عندي اليوم؟': 'calendar',
   'شو مهامي اليوم؟': 'calendar',
@@ -474,6 +651,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   /* بند 6: ورقة «كل الأسئلة» — مجموعات بحسب الموضوع مع بحث، والأسئلة
    * التي لها أجوبة صحيحة في المحاكاة وحدها. */
   const [questionsSheet, setQuestionsSheet] = useState(false);
+  /* MICRO-R8 (البند 3): موضوع مفتوح داخل «كل الأسئلة»، وسؤال [اسم] ينتظر اختيار اسمه. */
+  const [openTopic, setOpenTopic] = useState<string | null>(null);
+  const [pickFor, setPickFor] = useState<Question84 | null>(null);
   const [questionsSearch, setQuestionsSearch] = useState('');
   /* 1ح: صف «أضف اسماً» في بطاقة البيع يفتح ورقة الأسماء المعروفة. */
   const [addNameIndex, setAddNameIndex] = useState<number | null>(null);
@@ -1279,6 +1459,34 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           .filter((q) => !asked.has(q) || q === lastTurn.question)
           .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
       : [];
+
+  /* MICRO-R8 (البند 3): بعد اختيار الاسم/المنتج/النوع يُرسل السؤال كاملاً. */
+  const pickSent = (text: string) => {
+    setPickFor(null);
+    setQuestionsSheet(false);
+    send(text);
+  };
+
+  /* MICRO-R8 (البند 3): سؤال من الـ84 — فيه [اسم]/[منتج]/نوع: قائمة أولاً
+     ثم السؤال كامل؛ وبلا أسماء: نصه كما هو. والكلمة التي لا سؤال فيها
+     تُرسل إلى مايكرو كما هي (Q11). */
+  const askCatalog = (q: Question84) => {
+    if (PICK_QUESTIONS.has(q.n) && pickOptionsFor(q, state).length > 0) {
+      setPickFor(q);
+      return;
+    }
+    setQuestionsSheet(false);
+    send(displayTextOf(q));
+  };
+  const sendRaw = (text: string) => {
+    setQuestionsSheet(false);
+    send(text);
+  };
+  const sheetNeedle = questionsSearch.trim();
+  const sheetHits = sheetNeedle === '' ? [] : searchQuestions(sheetNeedle, 84);
+  const sheetTopic = openTopic === null ? undefined : TOPICS_84.find((x) => x.topic === openTopic);
+  const discovery = role === 'owner' && questionsSheet ? discoveryQuestion(asked) : undefined;
+
   const onSuggestion = (text: string) => send(text);
 
   /** بند 7: جواب الاستئذان — أزرار دورته ترحل ونصه يبقى (asked)، ورد
@@ -1312,9 +1520,15 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const typedNearest = (() => {
     const typed = question.trim();
     if (typed === '' || journeyHolds || thinking || journey.step !== 'idle' || journey.clarify !== null) return [];
-    return nearestQuestions(role, typed)
-      .slice(0, 3)
-      .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q));
+    /* MICRO-R8 (البند 3): من حرفين، ثلاثة أسئلة على الأكثر من الـ84 —
+       سؤاله وتحته موضوعه — ثم ما بقي من أسئلة الدور القديمة. */
+    const from84 = role === 'owner' ? searchQuestions(typed).map((h) => ({ text: displayTextOf(h.q), line: h.topic.topic })) : [];
+    return [
+      ...from84,
+      ...nearestQuestions(role, typed)
+        .slice(0, 3 - from84.length)
+        .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q)),
+    ];
   })();
 
   // K2.5: الإيقاف — جواب المحرك أو سؤال رحلة يفكر: ما كُتب يبقي،
@@ -1735,11 +1949,20 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         /* بند 4 (أمر المالك 30/12/2026): أثناء الكتابة تظهر أقرب ثلاثة
            أسئلة (بتراكب كلمات الموضوع) — والبداية الفارغة تبقى على
            اقتراحاتها الست. */
+        /* MICRO-R8 (البند 3): البداية ثلاثة أسئلة كاملة في عمود (الأول
+           من حال المشروع اليوم ومعه سببه) ثم «كل الأسئلة»؛ وأثناء الكتابة
+           ثلاثة على الأكثر بعمود، والكلمة المكتوبة بلون مختلف. صف
+           الاقتراحات بعد الجواب (في AskAnswer) يبقى أفقياً كما كان. */
+        suggestionsLayout="list"
+        match={question.trim()}
+        onAllSuggestions={turns.length === 0 && !journeyHolds && question.trim() === '' ? () => setQuestionsSheet(true) : undefined}
         suggestions={
           turns.length === 0 && !journeyHolds && question.trim() === ''
-            ? startQuestionsFor(state, role)
-                .filter((q) => !asked.has(q))
-                .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
+            ? role === 'owner'
+              ? startQuestions84(state, asked)
+              : startQuestionsFor(state, role)
+                  .filter((q) => !asked.has(q))
+                  .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
             : typedNearest.length > 0
               ? typedNearest
               : undefined
@@ -1932,43 +2155,75 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       {/* بند 6: ورقة «كل الأسئلة» — مجموعات بحسب الموضوع مع بحث،
           وأسئلة الدور التي لها أجوبة صحيحة في المحاكاة وحدها؛ الضغط
           يرسل السؤال إلى المحادثة نفسها. */}
+      {/* MICRO-R8 (البند 3): سؤال [اسم]/[منتج]/نوع يفتح قائمة الأسماء أولاً
+          (Q10–Q11) — الأسماء من الديون والطلبات كما كُتبت، ثم يُرسل السؤال
+          كاملاً. */}
+      {pickFor !== null ? (
+        <AskPickSheet
+          title={pickFor.n === 33 ? 'أي نوع؟' : pickFor.n >= 64 ? 'أي منتج؟' : listTextOf(pickFor).replace(SLOT_RE, 'من')}
+          searchLabel={pickFor.n === 42 || pickFor.n === 56 ? 'ابحث بالاسم' : undefined}
+          options={pickOptionsFor(pickFor, state)}
+          onDismiss={() => setPickFor(null)}
+          onPick={pickSent}
+        />
+      ) : null}
       {questionsSheet ? (
         <Sheet
           variant="detail"
-          label="كل الأسئلة"
+          label={sheetTopic === undefined || sheetNeedle !== '' ? 'كل الأسئلة' : sheetTopic.topic}
           onDismiss={() => setQuestionsSheet(false)}
           data-ds-check="ask-questions-sheet"
         >
-          <TextField
-            label="ابحث في الأسئلة"
-            value={questionsSearch}
-            onChange={(text) => setQuestionsSearch(text)}
-            dir="rtl"
-          />
-          {(() => {
-            const needle = normalize(questionsSearch.trim());
-            const roleSet = new Set(availableQuestions(role).map((q) => q.question));
-            const groups = QUESTION_TOPICS.map((g) => ({
-              topic: g.topic,
-              questions: g.questions.filter((q) => roleSet.has(q) && (needle === '' || normalize(q).includes(needle))),
-            })).filter((g) => g.questions.length > 0);
-            return groups.map((g) => (
-              <div key={g.topic} data-sim-ask-topic={g.topic}>
-                <p className="sim-ask-topic">{g.topic}</p>
-                {g.questions.map((q) => (
-                  <ObjectRow
-                    key={q}
-                    label={q}
-                    onPress={() => {
-                      setQuestionsSheet(false);
-                      setQuestionsSearch('');
-                      send(q);
-                    }}
-                  />
-                ))}
-              </div>
-            ));
-          })()}
+          {role !== 'owner' ? (
+            <>
+              <TextField label="ابحث في الأسئلة" value={questionsSearch} onChange={setQuestionsSearch} dir="rtl" />
+              <AskLegacyGroups role={role} search={questionsSearch} onSend={sendRaw} />
+            </>
+          ) : (
+            <div className="sim-a84-q">
+              <TextField
+                label="ابحث في الأسئلة"
+                placeholder="دين، ربح، طلب..."
+                value={questionsSearch}
+                onChange={setQuestionsSearch}
+                dir="rtl"
+              />
+              {sheetHits.length > 0 ? (
+                /* البحث (Q06): السؤال وتحته موضوعه */
+                sheetHits.map(({ q, topic }) => <AskQuestionRow key={q.n} q={q} caption={topic.topic} onPress={() => askCatalog(q)} />)
+              ) : sheetNeedle !== '' ? (
+                /* لا نتيجة (Q11): الكلمة تُرسل إلى مايكرو */
+                <div className="sim-a84-none">
+                  <p className="sim-a84-note">لا سؤال فيه «{sheetNeedle}».</p>
+                  <Button variant="secondary" onPress={() => sendRaw(sheetNeedle)}>اسأل مايكرو عنه</Button>
+                </div>
+              ) : sheetTopic !== undefined ? (
+                /* داخل الموضوع (Q07–Q08): أسئله كلها، و«كل الأسئلة» تعيد */
+                <>
+                  <Button variant="text" onPress={() => setOpenTopic(null)}>كل الأسئلة</Button>
+                  {questionsOfTopic(sheetTopic).map((q) => <AskQuestionRow key={q.n} q={q} onPress={() => askCatalog(q)} />)}
+                </>
+              ) : (
+                <>
+                  {discovery === undefined ? null : (
+                    <AskTile kind="new" label={displayTextOf(discovery)} caption="هل تعرف أن مايكرو يجيب عن هذا؟" onPress={() => askCatalog(discovery)} />
+                  )}
+                  <div className="sim-a84-tiles">
+                    {TOPICS_84.map((x) => (
+                      <AskTile
+                        key={x.topic}
+                        kind="topic"
+                        icon={TOPIC_ICONS[x.icon]}
+                        label={x.topic}
+                        caption={displayTextOf(exampleOf(x))}
+                        onPress={() => setOpenTopic(x.topic)}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
         </Sheet>
       ) : null}
       {/* §5.3 التعديل — ورقة الصندوق (كل صف يفتح أداته). */}

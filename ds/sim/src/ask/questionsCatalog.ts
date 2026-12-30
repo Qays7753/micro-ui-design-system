@@ -17,12 +17,14 @@ export interface Topic84 {
   from: number;
   to: number;
   icon: string;
+  /** رقم السؤال المكتوب تحت الموضوع كمثال — undefined: أول سؤال فيه. */
+  example?: number;
 }
 
 /** الموضوعات الأحد عشر بالترتيب — أرقام أسئلتها من QUESTIONS.md. */
 export const TOPICS_84: readonly Topic84[] = [
   { topic: 'الفلوس الموجودة', from: 1, to: 10, icon: 'FundWalletIcon' },
-  { topic: 'الربح', from: 11, to: 20, icon: 'InsightsIcon' },
+  { topic: 'الربح', from: 11, to: 20, icon: 'InsightsIcon', example: 13 },
   { topic: 'المبيعات', from: 21, to: 28, icon: 'OpSaleIcon' },
   { topic: 'المصاريف', from: 29, to: 37, icon: 'OpExpenseIcon' },
   { topic: 'لي عند الناس', from: 38, to: 44, icon: 'ArrowDownLeftIcon' },
@@ -38,6 +40,9 @@ export const topicOf = (n: number): Topic84 | undefined =>
   TOPICS_84.find((t) => n >= t.from && n <= t.to);
 export const questionsOfTopic = (t: Topic84): Question84[] =>
   QUESTIONS_84.filter((q) => q.n >= t.from && q.n <= t.to);
+/** السؤال المكتوب تحت الموضوع كمثال (Q13): المحدد له، وإلا أول سؤال فيه. */
+export const exampleOf = (t: Topic84): Question84 =>
+  QUESTIONS_84.find((q) => q.n === t.example) ?? questionsOfTopic(t)[0]!;
 
 /** نص السؤال كما يُعرض في القائمة — بلا [اسم] وبلا القوس الشارح. */
 export function displayTextOf(q: Question84): string {
@@ -47,12 +52,26 @@ export function displayTextOf(q: Question84): string {
 /** الأسئلة التي فيها [اسم] أو [منتج] أو نوع مصروف — تفتح قائمة أولاً. */
 export const PICK_QUESTIONS: ReadonlySet<number> = new Set([33, 42, 56, 64, 66, 67]);
 
-/** الأسماء من الديون والطلبات كما كُتبت — بلا تكرار، الأقدم أولاً في الديون. */
-export function namesOf(s: SimStateLike): string[] {
+/** اسم كما كُتب، ومعه مبلغ الدين المفتوح وعمره إن كان صاحبه مديناً لك. */
+export interface NameRow {
+  name: string;
+  amount: number | null;
+  since: string | null;
+}
+
+/** الأسماء من الديون والطلبات كما كُتبت — بلا تكرار: المدينون لك الأقدم
+ *  أولاً بمبلغ كل واحد وعمره، ثم زبائن الطلبات المفتوحة بلا مبلغ. */
+export function namesOf(s: SimStateLike): NameRow[] {
   const v = viewOf(s);
-  const out: string[] = [];
-  for (const d of [...v.debts].sort((a, b) => a.since.localeCompare(b.since))) if (d.party !== '' && !out.includes(d.party)) out.push(d.party);
-  for (const o of v.orders) if (o.customer !== '' && !out.includes(o.customer)) out.push(o.customer);
+  const out: NameRow[] = [];
+  const has = (name: string): boolean => out.some((r) => r.name === name);
+  for (const d of [...openFor(v)].sort((a, b) => a.since.localeCompare(b.since))) {
+    if (d.party !== '' && !has(d.party)) out.push({ name: d.party, amount: d.remaining, since: d.since });
+  }
+  for (const o of v.orders) {
+    if (o.status === 'cancelled' || o.status === 'completed' || o.customer === '' || has(o.customer)) continue;
+    out.push({ name: o.customer, amount: null, since: null });
+  }
   return out;
 }
 export const productNames = (): string[] => PRODUCTS.filter((p) => !p.archived).map((p) => p.name);

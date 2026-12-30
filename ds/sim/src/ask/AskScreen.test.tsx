@@ -98,7 +98,9 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     // لا جواب في المحادثة الفارغة (لم يعد الترحيب AskAnswer)
     expect(document.querySelector('.mds-ask-answer')).toBeNull();
     const chips = document.querySelectorAll('.mds-ask-suggestion');
-    expect(chips.length).toBe(6); // §6: حتى 6 اقتراحات (79د)
+    // MICRO-R8 (Q01): ثلاثة أسئلة كاملة ثم «كل الأسئلة» — أربعة صفوف في عمود
+    expect(chips.length).toBe(4);
+    expect((chips[3] as HTMLElement).textContent).toContain('كل الأسئلة');
     // الاقتراحات في المنطقة العائمة فوق مربع الكتابة (75ز1) لا في المحادثة
     expect(
       document.querySelector('.mds-ask-panel-writing')?.contains(chips[0] as Node),
@@ -108,13 +110,13 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     ).toBe(false);
     // الضغط يُرسل مباشرة (K2.4) — لا يكتب في الحقل
     const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
-    const first = chips[0]!.textContent!;
+    // صف البداية الأول: السؤال وسببه في الصف، والسؤال وحده هو ما يُرسل (MICRO-R8 Q01)
     fireEvent.click(chips[0]!);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60);
     });
     expect(field.value).toBe('');
-    expect(screen.getByText(first)).toBeTruthy();
+    expect(screen.getByText('شو أهم إشي أعمله اليوم؟')).toBeTruthy();
     await settle();
     // الجواب وصل من محرك SA4 (سؤال س1 أو ما يقابله للاقتراح الأول)
     expect(screen.queryByText('لا أعرف جواب هذا السؤال في هذه النسخة.')).toBeNull();
@@ -507,8 +509,18 @@ describe('بند 4 — لا يجيب سؤال غير سؤاله (أمر الما
     expect(chips.length).toBeGreaterThanOrEqual(1);
     expect(chips.length).toBeLessThanOrEqual(3);
     expect(chips.some((c) => c.includes('مين عليه دين لي؟'))).toBe(true);
-    // كلمة صلة وحدها (اليوم) لا تظهر أقرباً
+    // MICRO-R8 (Q03): البحث من حرفين في الأسئلة الـ84 — «اليوم» يجيب أسئلة
+    // فيها الكلمة، ثلاثة على الأكثر، وتحتها موضوع كل سؤال
     fireEvent.change(field, { target: { value: 'اليوم' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    const todayChips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+    expect(todayChips.length).toBeGreaterThanOrEqual(1);
+    expect(todayChips.length).toBeLessThanOrEqual(3);
+    expect(todayChips.every((c) => c.includes('اليوم'))).toBe(true);
+    // حرف واحد لا يظهر قائمة (من حرفين)
+    fireEvent.change(field, { target: { value: 'ش' } });
     await act(async () => {
       await vi.advanceTimersByTimeAsync(80);
     });
@@ -637,46 +649,109 @@ describe('MICRO-R8 · البند 2 — لا فلوس بضغطة: تحصيل من
 });
 
 describe('بند 6 — «كل الأسئلة» (أمر المالك 30/12/2026)', () => {
-  test('الورقة: مجموعات بحسب الموضوع مع بحث، والضغط يرسل السؤال ويجيب', async () => {
+  test('الورقة (MICRO-R8 Q05–Q09): 11 موضوعاً مع سؤال مثال، وداخل الموضوع أسئله، والبحث يعرض السؤال وتحته موضوعه، والضغط يرسل السؤال ويجيب', async () => {
     renderAskScreen('owner');
-    // صف الدخول في المحادثة الفارغة
-    fireEvent.click(screen.getByText('كل الأسئلة'));
+    // صف الدخول في المحادثة الفارغة (آخر صفوف قائمة البداية؛ وعنوان القائمة في الرأس يحمل الاسم نفسه)
+    fireEvent.click(screen.getAllByText('كل الأسئلة').at(-1)!);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(200);
     });
     const sheet = document.querySelector('[data-ds-check="ask-questions-sheet"]') as HTMLElement;
     expect(sheet).not.toBeNull();
-    // مجموعات الموضوع والأولى ديون المتأخرة (حالة المشروع: ديون متأخرة)
-    const topics = [...sheet.querySelectorAll('[data-sim-ask-topic]')].map((t) => t.getAttribute('data-sim-ask-topic'));
-    expect(topics.length).toBeGreaterThanOrEqual(6);
-    expect(topics).toContain('الديون والتحصيل');
-    expect(topics).toContain('الربح');
-    // البحث: «صناديق» تبقي مجموعتها وحدها
+    // الموضوعات الأحد عشر بالترتيب، وتحت كل واحد سؤال كمثال
+    const topics = [...sheet.querySelectorAll('[data-sim-ask-topic]')].map((x) => x.getAttribute('data-sim-ask-topic'));
+    expect(topics).toEqual(['الفلوس الموجودة', 'الربح', 'المبيعات', 'المصاريف', 'لي عند الناس', 'عليّ', 'الطلبات', 'المنتجات والأسعار', 'الزبائن والموردون', 'فلوسي والمشروع', 'صورة كاملة']);
+    expect(within(sheet).getByText('كم معي الآن؟')).toBeTruthy();
+    // داخل موضوع: أسئله كلها (Q08)
+    fireEvent.click(within(sheet).getByText('لي عند الناس'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    expect(within(sheet).getByText('مين متأخر علي؟')).toBeTruthy();
+    // البحث (Q06): السؤال وتحته موضوعه
     const search = within(sheet).getByLabelText('ابحث في الأسئلة') as HTMLInputElement;
     fireEvent.change(search, { target: { value: 'صناديق' } });
     await act(async () => {
       await vi.advanceTimersByTimeAsync(100);
     });
-    const visibleTopics = [...sheet.querySelectorAll('[data-sim-ask-topic]')].map((t) => t.getAttribute('data-sim-ask-topic'));
-    expect(visibleTopics).toEqual(['الصناديق والرصيد']);
+    expect(within(sheet).getByText('كم دخل للصناديق وكم خرج هالشهر؟')).toBeTruthy();
+    // لا نتيجة (Q07): زر يرسل الكلمة إلى مايكرو
+    fireEvent.change(search, { target: { value: 'طيران' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    expect(within(sheet).getByRole('button', { name: /اسأل مايكرو عن/ })).toBeTruthy();
     fireEvent.change(search, { target: { value: '' } });
     await act(async () => {
       await vi.advanceTimersByTimeAsync(100);
     });
-    // الضغط يرسل السؤال إلى المحادثة نفسها
-    fireEvent.click(within(sheet).getByText('كم في الصناديق الآن؟'));
+    // الضغط على سؤال داخل الموضوع يرسله إلى المحادثة نفسها
+    fireEvent.click(within(sheet).getByText('مين متأخر علي؟'));
     await settle();
-    expect(screen.getAllByText(/في الصناديق/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/متأخر/).length).toBeGreaterThanOrEqual(1);
     expect(document.querySelector('[data-ds-check="ask-questions-sheet"]')).toBeNull();
   });
 
-  test('البداية 4-6 بحسب حالة المشروع: الدين المتأخر أولاً', async () => {
+  test('البداية (MICRO-R8 Q01–Q02): ثلاثة أسئلة من حال المشروع اليوم، والأول ومعه سببه — دفعة فات موعدها أولاً', async () => {
     renderAskScreen('owner');
     const chips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
-    expect(chips.length).toBeGreaterThanOrEqual(4);
-    expect(chips.length).toBeLessThanOrEqual(6);
-    // البذرة فيها متأخر واحد (أبو محمد) فسؤال الديون أول اقتراح
-    expect(chips[0]).toContain('مين عليه دين لي؟');
+    // ثلاثة أسئلة ثم «كل الأسئلة»
+    expect(chips.length).toBe(4);
+    // البذرة فيها دفعات فات موعدها فالسؤال الأول «شو أهم إشي أعمله اليوم؟» وسببه مكتوب
+    expect(chips[0]).toContain('شو أهم إشي أعمله اليوم؟');
+    expect(chips[0]).toContain('دفعة فات موعدها');
+    // والثاني والثالث من موضوعين مختلفين
+    expect(chips[1]).not.toBe(chips[2]);
+  });
+
+  test('سؤال فيه [اسم] (MICRO-R8 Q10–Q11): يفتح قائمة الأسماء أولاً ثم يُرسل السؤال كاملاً', async () => {
+    renderAskScreen('owner');
+    fireEvent.click(screen.getAllByText('كل الأسئلة').at(-1)!);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
+    });
+    const sheet = document.querySelector('[data-ds-check="ask-questions-sheet"]') as HTMLElement;
+    fireEvent.click(within(sheet).getByText('لي عند الناس'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    // السؤال في القائمة بمكان الاسم شرطة بارزة (Q07)
+    const row = sheet.querySelector('[data-sim-ask-question="42"]') as HTMLElement;
+    expect(row.textContent).toBe('كم ضل على اسم؟');
+    expect(row.querySelector('.sim-a84-q-slot')?.textContent).toBe('اسم');
+    fireEvent.click(row);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
+    });
+    // قائمة الأسماء (Q10): عنوانها السؤال و«من؟»، وبحث بالاسم، وكل صف فيه الاسم كما كُتب ومبلغ الدين وعمره
+    const pick = document.querySelector('[data-ds-check="ask-pick-sheet"]') as HTMLElement;
+    expect(pick).not.toBeNull();
+    const names = within(pick)
+      .getAllByRole('button')
+      .map((b) => b.textContent ?? '')
+      .filter((text) => text !== '');
+    expect(names.length).toBeGreaterThan(0);
+    expect(names.some((n) => n.includes('خالد الزعبي'))).toBe(true);
+    // عنوان الورقة: السؤال ومكان الاسم «من»
+    expect(within(pick).getByRole('heading', { name: 'كم ضل على من؟' })).toBeTruthy();
+    // كل صف فيه مبلغ دين فمعه عمره — والمبالغ تمرّ في Money (تخفى مع «إخفاء المبالغ»)
+    // كل صف دين مبلغه في Money (فتخفى مع «إخفاء المبالغ» — Q12)، وصف الزبون بلا دين بلا مبلغ
+    expect(pick.querySelectorAll('.mds-object-row .mds-money').length).toBe(names.filter((n) => n.includes('قبل')).length);
+    expect(names.some((n) => !n.includes('قبل'))).toBe(true);
+    const search = within(pick).getByLabelText('ابحث بالاسم') as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'خالد' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    const one = within(pick).getByRole('button', { name: /خالد الزعبي/ });
+    expect(one.textContent).toContain('خالد الزعبي');
+    fireEvent.click(one);
+    await settle();
+    // السؤال أُرسل كاملاً بالاسم كما كُتب — همزاته باقية
+    expect(screen.getByText('كم ضل على خالد الزعبي؟')).toBeTruthy();
+    expect(screen.getByText(/بقي عليه هذا|لا دين باسم خالد الزعبي/)).toBeTruthy();
+    expect(document.querySelector('[data-ds-check="ask-pick-sheet"]')).toBeNull();
+    expect(document.querySelector('[data-ds-check="ask-questions-sheet"]')).toBeNull();
   });
 
   test('بعد كل جواب سؤالان مرتبطان من موضوعه', async () => {
