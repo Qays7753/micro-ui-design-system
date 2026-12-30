@@ -165,3 +165,13 @@
 **عيبان وُجدا وأُصلاا من أصلهما:**
 1. زر ورقة القبول كان يعرض نص الحقل خامًا «وافق بـ 3.5 د» (مخالف 79ز) — صار `moneyD` «وافق بـ 3.500 د» (`DriverSheets.tsx:156`) مع اختبار كاسر (`driver.test.tsx`).
 2. رقم اللوحة في بطاقة «مؤكد» يُرسم معكوسًا «55021-13» (الواصلة محايدة في خوارزمية الاتجاه) — `IsolatedText` يعزل الآن `أرقام-أرقام` كوحدة LTR واحدة (`lib/isolate.tsx`) مع اختبار.
+
+### 6. بنود DIAGNOSIS من الأول والثالث تخص المشترك (نُفّذت أولاً بعد الدمج)
+
+| البند | ما عُمل | الدليل |
+|---|---|---|
+| 265 (بطل HeroSurface بقيمة ناقصة «—» يُقرأ «شرطة») | الرمز `aria-hidden` وشقيق `mds-visually-hidden` بجملة `money.ariaMissing` (جملة Money نفسها؛ المكوّن لا يعرف شاشة مضيفه) | `HeroSurface.test.tsx` 41/41 |
+| 269 (قواعد تغيّر مكوّناً من خارجه) | `Button` `tone="filled"` على danger (الزر الخطر الممتلئ خارج ConfirmSheet — قواعد التأكيد انتقلت من ConfirmSheet.css إلى Button.css)، `Button` `mode="on-dark"` على text (حبر on-dark-action)، `AmountVisibilityToggle` `tone="on-anchor"` (حبر on-anchor-secondary؛ بطاقة HeroSurface تمرّره) | اختبارات في `Button.test.tsx` و`AmountVisibilityToggle.test.tsx` و`ConfirmSheet.test.tsx` و`dashboard-38.test.ts`؛ عيّنتان في قسم الأزرار بالمختبر. حذف القواعد الثلاث من الشاشات وتمرير الخيارات على الثالث (مواضعها في البند) |
+| 270 (المختبر: TimePicker quick بلا عيّنة) | سطر `TimePicker quick` في قسم الوقت إلى جانب الحقل الكامل | `data-ds-check="time-picker-quick"` |
+| الباقي من 269 | كثافة تقويم الطلبات على ObjectRow وOrderRow (صف 64 وحشوة 10 وفراغ 0) تحتاج خيار كثافة بمعجم 23.18 ورموزاً لقيمها — مسجَّل للمالك | — |
+
