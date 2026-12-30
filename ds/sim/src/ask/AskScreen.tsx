@@ -34,12 +34,14 @@
  *   و«أو اكتب ما تريد تغييره…» لبطاقة تنتظر. والاقتراحات تختفي ما دام
  *   سؤال أو بطاقة ينتظر (ك3) وأثناء التسجيل (DECISIONS 2 — داخل اللوحة).
  *
- * بند 7 (أمر المالك 30/12/2026 — الاستئذان، الشكل فقط): الجاهز من
- * الأسئلة والتسجيل بلا استئذان؛ وعلى أول سؤال غير مفهوم يظهر استئذان
- * «المساعد الذكي» بما سيُرسل (نص سؤال المستخدم وحده) بزري «موافق/لا».
- * الرافض يرى «هذا السؤال يحتاج المساعد الذكي» مع أقرب الأسئلة، والموافق:
- * المحاكاة لا ترسل شيئاً وتقول ذلك بصدق؛ والاختيار يُذكر للجلسة فلا
- * يعاد الاستئذان. سحب الإذن من الإعدادات ليس هنا (مالك الواجهة غيرها).
+ * MICRO-R8 البند 4 (حين لا يفهم مايكرو — حل محل بند 7): الجاهز من
+ * الأسئلة بلا إذن؛ وأول سؤال غير مفهوم يظهر بطاقة AskConsent (نص
+ * السؤال وحده يُرسل، و«عدّل» يغيّر ما يُرسل). الإذن مرة واحدة للحساب
+ * (settingsEdits.assistant): بعده يُرسل نص السؤال فوراً بلا بطاقة،
+ * و«لا ترسل» لا يُسأل بعده ثانية، وإيقافه من «الخصوصية» يسري فوراً.
+ * لا شبكة في المحاكاة: ما بعد الإرسال أمثلة ثابتة (assistant.ts) —
+ * واحد من الـ84 فيُحسب من بيانات المشروع، أو نصيحة عامة بإطار بلا
+ * رقم كبير، أو أقرب سؤالين — وحد اليوم 20، والفشل من مفتاح المحاكاة.
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
@@ -47,6 +49,7 @@ import {
   TextField,
   AskAnswer,
   AskComputedResult,
+  AskConsent,
   AskDraftCard,
   AskLimit,
   AskNavResult,
@@ -87,8 +90,21 @@ import { SCREEN_NAMES, EXPENSE_CATEGORIES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
 import type { MovementInput, SimAction, SimState } from '../state/types';
-import { askRoleOf, availableQuestions, nearestOptionsOf, nearestQuestions } from './ask';
+import { askRoleOf, availableQuestions, nearestQuestions } from './ask';
 import { Answer84View } from './Answer84View';
+import { QUESTIONS_84 } from './questions84';
+import {
+  ASSISTANT_SEND_MS,
+  ASSISTANT_TEXTS,
+  assistantReply,
+  countSent,
+  resetAssistantDay,
+  sentToday,
+  nearestTwo,
+  understoodOf,
+  type AssistantConsent,
+  type AssistantReply,
+} from './assistant';
 import {
   CATEGORY_WORDS,
   PICK_QUESTIONS,
@@ -157,12 +173,16 @@ export interface AskTurn {
   result: AskResult | null;
   stopped: boolean;
   journey?: AskJourneyNode;
-  /** بند 7 (أمر المالك 30/12/2026): عرض سؤال غير مفهوم — استئذان
-   *  المساعد الذكي أول مرة (consent)، وبعد الاختيار يبقى نصه بلا أزرار
-   *  (asked)، والصدق أن المحاكاة لا ترسل شيئاً (sent)، وبعد الرفض
-   *  «يحتاج المساعد الذكي» مع أقرب الأسئلة (refused). */
-  assistant?: 'consent' | 'asked' | 'sent' | 'refused';
+  /** MICRO-R8 (البند 4): عرض سؤال غير مفهوم — بطاقة الإذن (consent)،
+   *  ثم الإرسال (sending) فجواب المساعد الثابت (AssistantReply)، أو بعد
+   *  «لا ترسل» أقرب الأسئلة (refused)، أو والمساعد متوقف (stopped). */
+  assistant?: 'consent' | 'sending' | AssistantReply | 'refused' | 'stopped';
+  /** جاء من بطاقة الإذن: تبقى ظاهرة أثناء «يُرسل الآن» (C06). */
+  consentCard?: boolean;
 }
+
+/** إذن الحساب للمساعد الذكي — في الحالة (مرة واحدة للحساب)، ولا شيء منه: بطاقة الإذن. */
+const consentOf = (s: SimState): AssistantConsent | undefined => s.ui.settingsEdits.assistant;
 
 /** عقدة البطاقة (الفرع الثاني من AskJourneyNode) — لقطة مسودتها معها. */
 type CardNode = Extract<AskJourneyNode, { kind: 'card' }>;
@@ -189,17 +209,14 @@ interface AskSession {
   open: AskTurn[];
   history: AskConversationRecord[];
   active: AskConversationRecord | null;
-  /** بند 7: إذن المساعد الذكي للجلسة — يُطلب على أول سؤال غير مفهوم
-   *  وحده، ثم يُذكر بعد الاختيار (موافق/لا) لبقية الجلسة. */
-  assistant: 'none' | 'granted' | 'declined';
 }
 
-let session: AskSession = { open: [], history: [], active: null, assistant: 'none' };
+let session: AskSession = { open: [], history: [], active: null };
 const listeners = new Set<() => void>();
 
 /** استبدال كائن الجلسة كاملاً — من خارج المكوّنات (النمط الرسمي للقيمة الخارجية).
- *  إذن بند 7 يمر اختيارياً: من أغفلته المواضع القديمة يبقي ما كان عليه. */
-function writeSession(next: Omit<AskSession, 'assistant'> & { assistant?: AskSession['assistant'] }) {
+ */
+function writeSession(next: AskSession) {
   session = { ...session, ...next };
   for (const l of listeners) l();
 }
@@ -216,7 +233,8 @@ export function useAskSession(): AskSession {
 
 /** للاختبارات وحدها: جلسة الوحدة والرحلة تُعادان بين حالات الاختبار. */
 export function __resetAskSession() {
-  writeSession({ open: [], history: [], active: null, assistant: 'none' });
+  writeSession({ open: [], history: [], active: null });
+  resetAssistantDay();
   __resetAskJourney();
 }
 
@@ -277,7 +295,6 @@ function attachResult(
     open,
     active,
     history: active ? prev.history.map((r) => (r === prev.active ? active : r)) : prev.history,
-    assistant: prev.assistant,
   };
 }
 
@@ -715,27 +732,73 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   // الجواب يصل إلى المخزن مرة واحدة لكل طلب — يُلحق بدورته (من آخرها
   // تنازلياً: سؤال الإيقاف القديم يلحق دوره لا دورة سؤال أحدث).
-  // بند 7: السؤال غير المفهوم يعرض استئذان المساعد الذكي أول مرة،
-  // وبعد الاختيار يذكر الصدق (موافق) أو «يحتاج المساعد الذكي» مع
-  // الأقرب (لا) مباشرة.
+  // MICRO-R8 (البند 4): السؤال غير المفهوم — معه إذن فيُرسل نصه وحده
+  // فوراً (بلا بطاقة)، وإلا فبطاقة الإذن أول مرة، أو أقرب الأسئلة بعد
+  // رفض سابق، أو «المساعد الذكي متوقف».
   const answeredRef = useRef<{ q: string; done: boolean } | null>(null);
+  /* MICRO-R8 (البند 4): مؤقت المساعد يقرأ أحدث حالة — الإذن للحساب
+     (settingsEdits.assistant) يُوقف من «الخصوصية» فيسري الإيقاف فوراً. */
+  const latest = useRef({ state, role: askRoleOf(state) });
+  useEffect(() => {
+    latest.current = { state, role: askRoleOf(state) };
+  });
   useEffect(() => {
     if (storeResult === null) return;
     const entry = answeredRef.current;
     if (!entry || entry.done) return;
     entry.done = true;
-    const mark =
+    const mark: AskTurn['assistant'] =
       storeResult.status === 'unknown'
-        ? session.assistant === 'granted'
-          ? 'sent'
-          : session.assistant === 'declined'
+        ? consentOf(latest.current.state) === 'granted'
+          ? 'sending'
+          : consentOf(latest.current.state) === 'refused'
             ? 'refused'
-            : 'consent'
+            : consentOf(latest.current.state) === 'stopped'
+              ? 'stopped'
+              : 'consent'
         : undefined;
     writeSession(attachResult(session, entry.q, storeResult, mark));
-  }, [storeResult, session]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- الحالة تُقرأ أحدثها عبر latest
+  }, [storeResult]);
 
   const role = askRoleOf(state);
+  const assistantTimer = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (assistantTimer.current !== null) window.clearTimeout(assistantTimer.current);
+  }, []);
+  // ما سيجيب به المساعد: أمثلة ثابتة من الحالة والمفاتيح — لا شبكة
+  const assistantReplyOf = (text: string): AssistantReply => {
+    const now = latest.current;
+    const reply = assistantReply(text, now.state, {
+      // C15: جهاز بلا إنترنت — والمحاكاة المحلية (أسئلة المشروع) تعمل
+      offline: typeof navigator !== 'undefined' && navigator.onLine === false,
+      fail: now.state.toggles?.assistantFail ?? false,
+      sentToday: sentToday(),
+    }, now.role);
+    if (reply.kind !== 'offline') countSent();
+    return reply;
+  };
+  const scheduleAssistantReply = (text: string) => {
+    if (assistantTimer.current !== null) window.clearTimeout(assistantTimer.current);
+    assistantTimer.current = window.setTimeout(() => {
+      assistantTimer.current = null;
+      const open = currentSession().open;
+      const i = open.findIndex((turn) => turn.assistant === 'sending' && turn.question === text);
+      if (i < 0) return;
+      // الإيقاف من «الخصوصية» يسري فوراً (قاعدة 5)
+      if (consentOf(latest.current.state) !== 'granted') {
+        patchTurn(i, (turn) => ({ ...turn, assistant: 'stopped' }));
+        return;
+      }
+      patchTurn(i, (turn) => ({ ...turn, assistant: assistantReplyOf(text) }));
+    }, ASSISTANT_SEND_MS);
+  };
+  // دورة تنتظر المساعد (مع إذن سابق، أو بعد «أرسل السؤال» أو «شغّل»): يُرسل نصها وحده
+  useEffect(() => {
+    const waiting = session.open.find((turn) => turn.assistant === 'sending');
+    if (waiting === undefined || assistantTimer.current !== null) return;
+    scheduleAssistantReply(waiting.question);
+  });
   // R4-42: المورد بلا مشروع (القرار 50) — اسم عمله في سطر الرأس الأول.
   const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
   const projectName =
@@ -1489,30 +1552,28 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   const onSuggestion = (text: string) => send(text);
 
-  /** بند 7: جواب الاستئذان — أزرار دورته ترحل ونصه يبقى (asked)، ورد
-   *  المستخدم دوراً (النمط الرسمي: الزر المختار يصير رسالة المستخدم)
-   *  جوابه الصدق أن المحاكاة لا ترسل شيئاً (موافق) أو «يحتاج المساعد
-   *  الذكي» مع أقرب الأسئلة (لا)، ويُذكر الاختيار لبقية الجلسة فلا
-   *  يعاد الاستئذان. */
-  const answerAssistantConsent = (label: string) => {
-    const granted = label === 'موافق';
-    // الاستئذان المحلول هو آخر دورة معلقة (أزراره على الأخيرة وحدها).
-    const open = currentSession().open;
-    let consentIndex = -1;
-    for (let i = open.length - 1; i >= 0; i -= 1) {
-      if (open[i]!.assistant === 'consent') {
-        consentIndex = i;
-        break;
-      }
-    }
-    if (consentIndex >= 0) patchTurn(consentIndex, (t) => ({ ...t, assistant: 'asked' }));
-    appendUserTurn(label);
-    const after = currentSession().open;
-    patchTurn(after.length - 1, (t) => ({
-      ...t,
-      assistant: granted ? 'sent' : 'refused',
-    }));
-    writeSession({ ...currentSession(), assistant: granted ? 'granted' : 'declined' });
+  /* MICRO-R8 (البند 4): بطاقة الإذن — «أرسل السؤال» يذكر الإذن للحساب
+     (مرة واحدة؛ «الخصوصية» توقفه)، وفقاعة السؤال تأخذ النص المعدَّل بعد
+     الإرسال (قاعدة 6)، و«لا ترسل» لا يُسأل بعده ثانية (C12–C13). */
+  const [consentDraft, setConsentDraft] = useState<string | null>(null);
+  const setConsent = (consent: AssistantConsent) =>
+    dispatch({ type: 'settings/apply', patch: { assistant: consent } });
+  const sendToAssistant = (i: number, text: string, fromCard: boolean) => {
+    patchTurn(i, (turn) => ({ ...turn, question: text, assistant: 'sending', ...(fromCard ? { consentCard: true } : {}) }));
+    setConsentDraft(null);
+  };
+  const onAssistantSend = (i: number, text: string) => {
+    setConsent('granted');
+    sendToAssistant(i, text, true);
+  };
+  const onAssistantRefuse = (i: number) => {
+    setConsent('refused');
+    patchTurn(i, (turn) => ({ ...turn, assistant: 'refused' }));
+    setConsentDraft(null);
+  };
+  const turnOnAssistant = (i: number) => {
+    setConsent('granted');
+    sendToAssistant(i, currentSession().open[i]!.question, false);
   };
 
   /* بند 4: أثناء الكتابة — أقرب ثلاثة أسئلة لما كُتب (كلمات الموضوع
@@ -1995,16 +2056,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       >
         {/* K2.4 — اقتراحات ما بعد الجواب تحت آخر جواب مكتمل وحده (74هـ)،
             وتختفي ما دام سؤال أو بطاقة ينتظر (ك3). */}
-        {/* بند 6: صف الدخول إلى «كل الأسئلة» — أول جسم اللوحة في
-            المحادثة الفارغة (حيث يتصفح الأحدهم الأسئلة). */}
-        {turns.length === 0 && !journeyHolds && role !== 'guest' ? (
-          <ObjectRow
-            label="كل الأسئلة"
-            caption="مجموعة بحسب الموضوع مع بحث"
-            onPress={() => setQuestionsSheet(true)}
-            data-sim-ask-all-questions=""
-          />
-        ) : null}
+        {/* MICRO-R8 (القسم 2): صف «كل الأسئلة» القديم محذوف — الكلمة وحدها
+            تكفي، وهي آخر صف في اقتراحات البداية (AskPanel). */}
         {turns.map((turn, i) => {
           const last = i === turns.length - 1;
           const node = turn.journey;
@@ -2065,26 +2118,38 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           const plausibleResult = !working && turn.result?.status === 'plausible' ? turn.result : null;
           const answerResult = !working && !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
           const limitResult = !working && turn.result?.status === 'limit' ? turn.result : null;
-          /* بند 7: عرض السؤال غير المفهوم — الاستئذان على آخر دورة
-           * (الدورة القديمة المعلقة تبقى نصه بلا أزرار: رحل عنها
-           * المستخدم)، والصدق بعد الموافقة، و«يحتاج المساعد الذكي»
-           * مع أقرب الأسئلة بعد الرفض — كله مكان بند 4 القديم. */
-          const assistantState = !working && turn.assistant ? turn.assistant : null;
-          const consentButtons =
-            assistantState === 'consent' && last && !journeyHolds && !thinking && !turn.stopped;
-          const assistantText =
-            assistantState === 'sent'
-              ? 'لم يُرسل شيء — هذه محاكاة تعمل على جهازك وحده، ولا يخرج منها شيء إلى المساعد الذكي.'
-              : assistantState === 'refused'
-                ? 'هذا السؤال يحتاج المساعد الذكي.'
-                : assistantState === 'consent' || assistantState === 'asked'
-                  ? `لم أفهم سؤالك. أأذن أن أسأل عنه المساعد الذكي؟ سيُرسل نص سؤالك وحده: «${turn.question}»`
-                  : null;
+          /* MICRO-R8 (البند 4): سؤال غير مفهوم — بطاقة الإذن أول مرة
+           *  (C03–C06)، ثم جواب المساعد الثابت (C07–C11، C14–C15)، أو
+           *  بعد «لا ترسل» أقرب الأسئلة (C12)، أو والمساعد متوقف (C13).
+           *  الرقم الكبير من بيانات مايكرو وحده، لا من المساعد. */
+          const assistantState = turn.assistant;
+          const sending = assistantState === 'sending';
+          const workingTurn = working || sending;
+          const consentOpen =
+            (assistantState === 'consent' || (sending && turn.consentCard === true)) && last && !journeyHolds && !thinking && !turn.stopped;
+          const reply: AssistantReply | null = typeof assistantState === 'object' ? assistantState : null;
+          const understood = reply?.kind === 'answer84' ? understoodOf(reply.n) : undefined;
+          const answer84 = reply?.kind === 'answer84' ? QUESTIONS_84.find((q) => q.n === reply.n)?.build(state) : undefined;
+          const nearestRows =
+            assistantState === 'refused' ? nearestTwo(state, role, turn.question) : [];
           /* الجواب النصي الأول (الجملة الافتتاحية) هو ما يكتبه الخط
            * (المعتمد سطران — ما بعدهما يظهر معاً)؛ النتائج المدمجة
            * (النتيجة المحسوبة والجدول والبطاقة) تنزل بعده كما هي. */
           const writeChildren = answerResult
             ? renderAnswerParts(answerResult, true)
+            : null;
+          const assistantSentence =
+            consentOpen ? ASSISTANT_TEXTS.consentSentence
+            : sending ? ''
+            : reply?.kind === 'answer84' ? (understood?.sentence ?? '')
+            : reply?.kind === 'advice' ? reply.text
+            : reply?.kind === 'project' ? ASSISTANT_TEXTS.project
+            : reply?.kind === 'unclear' ? ASSISTANT_TEXTS.unclear
+            : reply?.kind === 'limit' ? ASSISTANT_TEXTS.limit
+            : reply?.kind === 'offline' ? ASSISTANT_TEXTS.offline
+            : reply?.kind === 'failed' ? ''
+            : assistantState === 'refused' ? ASSISTANT_TEXTS.refused
+            : assistantState === 'stopped' ? ASSISTANT_TEXTS.stopped
             : null;
           return (
             <div key={`${turn.question}-${i}`} className="sim-ask-turn">
@@ -2098,13 +2163,17 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
               ) : (
                 <>
                   <AskAnswer
-                    working={working}
-                    mark={messageMark}
+                    working={workingTurn}
+                    variant={reply?.kind === 'advice' ? 'advice' : 'data'}
+                    state={reply?.kind === 'failed' ? 'error' : 'idle'}
+                    onRetry={() => sendToAssistant(i, turn.question, false)}
+                    mark={reply?.kind === 'advice' ? undefined : messageMark}
                     actions={showActions}
-                    suggestions={assistantState ? undefined : showSuggestions}
+                    suggestions={assistantState === undefined || reply !== null ? showSuggestions : undefined}
                     onSuggestion={onSuggestion}
+                    data-sim-ask-assistant={assistantState === undefined ? undefined : reply === null ? assistantState : reply.kind}
                   >
-                    {working ? (
+                    {workingTurn ? (
                       /* §2.4: «ما زلت أبحث…» بعد caption-after بجانب
                        * الشعار المفكر، وإعلان القارئ مرة واحدة. */
                       <AskThinking />
@@ -2112,8 +2181,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       (cardNode ?? bareNode)!.text
                     ) : questionNode ? (
                       questionNode.text
-                    ) : assistantText ? (
-                      assistantText
+                    ) : assistantSentence !== null ? (
+                      assistantSentence
                     ) : unknownResult ? (
                       unknownResult.text
                     ) : plausibleResult ? (
@@ -2129,22 +2198,45 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                   {plausibleResult ? (
                     <AskReplies options={[...plausibleResult.options]} onPress={onSuggestion} data-sim-ask-plausible="" />
                   ) : null}
-                  {/* بند 7: استئذان المساعد الذكي — ما سيُرسل (نص السؤال
-                      وحده) بزري موافق/لا؛ والرفض «يحتاج المساعد الذكي»
-                      مع أقرب الأسئلة (الضغط يرسل السؤال المقصود). */}
-                  {consentButtons ? (
-                    <AskReplies
-                      options={['موافق', 'لا']}
-                      onPress={answerAssistantConsent}
+                  {/* C03–C06: بطاقة الإذن — ما يُرسل (نص السؤال وحده بعد
+                      «عدّل») وما لا يُرسل، والزران من المكتبة. لا تُرسل شيئاً. */}
+                  {consentOpen ? (
+                    <AskConsent
+                      value={consentDraft ?? turn.question}
+                      onChange={setConsentDraft}
+                      onSend={(text) => onAssistantSend(i, text)}
+                      onRefuse={() => onAssistantRefuse(i)}
+                      busy={sending}
                       data-sim-ask-assistant-consent=""
                     />
                   ) : null}
+                  {/* C07: جواب واحد من الـ84 من بيانات مايكرو، ومصدره «من بياناتك» */}
+                  {reply?.kind === 'answer84' && answer84 !== undefined && understood !== undefined ? (
+                    <Answer84View answer={{ ...answer84, source: understood.source }} hidden={hidden} onOpen={open84} onReview={review84} />
+                  ) : null}
+                  {/* C09–C10: أقرب سؤالين — الضغط يرسل السؤال المقصود */}
+                  {reply?.kind === 'project' || reply?.kind === 'unclear' ? (
+                    <AskReplies options={reply.nearest} onPress={onSuggestion} data-sim-ask-assistant-nearest="" />
+                  ) : null}
+                  {/* C12: بعد «لا ترسل» — أقرب سؤالين و«كل الأسئلة» */}
                   {assistantState === 'refused' ? (
-                    <AskReplies
-                      options={nearestOptionsOf(role, turn.question)}
-                      onPress={onSuggestion}
-                      data-sim-ask-assistant-refused=""
-                    />
+                    <Surface data-sim-ask-assistant-refused="">
+                      {nearestRows.map((q) => (
+                        <ObjectRow key={q} label={q} trailing={<ForwardIcon size={16} />} onPress={() => send(q)} />
+                      ))}
+                      <ObjectRow label="كل الأسئلة" trailing={<ForwardIcon size={16} />} onPress={() => setQuestionsSheet(true)} />
+                    </Surface>
+                  ) : null}
+                  {/* C13: رفض من قبل، أو أوقفه — لا يسأل مرة ثانية، ورابط للتشغيل */}
+                  {assistantState === 'stopped' ? (
+                    <>
+                      <Surface data-sim-ask-assistant-stopped="">
+                        <ObjectRow label="كل الأسئلة" trailing={<ForwardIcon size={16} />} onPress={() => setQuestionsSheet(true)} />
+                      </Surface>
+                      <Button variant="text" onPress={() => turnOnAssistant(i)}>
+                        {ASSISTANT_TEXTS.turnOn}
+                      </Button>
+                    </>
                   ) : null}
                 </>
               )}

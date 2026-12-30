@@ -202,6 +202,7 @@ export function ProjectSettingsScreen() {
 export function AppSettingsScreen() {
   const dispatch = useSimDispatch();
   const { hidden } = useAmountVisibility();
+  const assistant = useSim().ui.settingsEdits.assistant;
   const [installSheet, setInstallSheet] = useState(false);
   const [tryToast, setTryToast] = useState(false);
   const [aboutSheet, setAboutSheet] = useState<string | null>(null);
@@ -257,7 +258,17 @@ export function AppSettingsScreen() {
             selected={hidden}
             onChange={(v) => dispatch({ type: 'amountsHidden/set', hidden: v })}
           />
+          {/* MICRO-R8 (البند 4، C16–C17): المساعد الذكي — إذن مرة واحدة للحساب،
+              وإيقافه هنا يسري فوراً (الدور يقرأ الحالة عند كل إرسال). */}
+          <Toggle
+            label="المساعد الذكي"
+            caption={assistant === 'granted' ? 'يُرسل نص السؤال الذي لا يفهمه مايكرو، وحده.' : 'متوقف. لا يُرسل شيء.'}
+            selected={assistant === 'granted'}
+            onChange={(v) => dispatch({ type: 'settings/apply', patch: { assistant: v ? 'granted' : 'stopped' } })}
+            data-sim-assistant-toggle=""
+          />
         </Surface>
+        <p className="sim-settings-reason">أسئلة مشروعك تعمل في الحالتين.</p>
       </Section>
       <Section label="عن مايكرو" data-section-kind="data">
         <Surface density="list">

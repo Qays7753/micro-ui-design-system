@@ -21,6 +21,7 @@ import type { SimState } from '../state/types';
 import { AskWatcher } from '../motion/askWatcher';
 import { AskScreen, __resetAskSession } from './AskScreen';
 import { availableQuestions, askRoleOf } from './ask';
+import { ASSISTANT_SEND_MS, ASSISTANT_TEXTS, adviceFor, countSent, resetAssistantDay } from './assistant';
 import { fundBalance } from '../data';
 
 afterEach(cleanup);
@@ -33,10 +34,15 @@ afterEach(() => vi.useRealTimers());
 
 /** تركّب الشاشة داخل المخزن ويضبط الدور (الحالة الابتدائية بلا دور — شاشة
  *  الأدوار — فالدور يُدخل بالفعل نفسه كما تفعله شاشة الأدوار). */
-function renderAskScreen(role: 'owner' | 'driver' | null = 'owner') {
+/** آخر مخزن أُنشئ في الاختبار — اختبارات المساعد تبدّل مفاتيح المحاكاة. */
+let lastDispatch: ReturnType<typeof useSimDispatch> | null = null;
+
+function renderAskScreen(role: 'owner' | 'driver' | null = 'owner', probe?: (s: SimState) => string) {
   function Harness() {
     const dispatch = useSimDispatch();
+    const state = useSim();
     useEffect(() => {
+      lastDispatch = dispatch;
       if (role) dispatch({ type: 'role/change', role });
       // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
     }, []);
@@ -45,6 +51,7 @@ function renderAskScreen(role: 'owner' | 'driver' | null = 'owner') {
         {/* ت17: المراقب يحسم الطلب — الشاشة وحدها لا تحسم شيئاً (كما في التطبيق) */}
         <AskWatcher />
         <AskScreen onDismiss={() => {}} />
+        {probe === undefined ? null : <output data-sim-probe="">{probe(state)}</output>}
       </>
     );
   }
@@ -59,6 +66,25 @@ async function settle() {
   await act(async () => {
     await vi.advanceTimersByTimeAsync(1400);
   });
+}
+
+/* MICRO-R8 (البند 4): أدوات اختبار المساعد الذكي. */
+const consentOf = () => document.querySelector('[data-ds-check="ask-consent"]') as HTMLElement | null;
+const consentText = () => document.querySelector('[data-sim-probe]')?.textContent ?? '';
+const probeAssistant = (s: SimState) => s.ui.settingsEdits.assistant ?? 'none';
+/** حتى يصله جواب المساعد: جواب المحرك (~1.5 ث)، ثم مهلة الإرسال — خطوات
+ *  صغيرة فتُرسم الحالة بين كل مؤقت والذي بعده. */
+async function settleAssistant() {
+  const steps = Math.ceil((3200 + ASSISTANT_SEND_MS) / 400);
+  for (let i = 0; i < steps; i += 1) {
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+  }
+}
+function press(name: string, root: HTMLElement | null = consentOf()) {
+  if (root === null) throw new Error('لا بطاقة إذن');
+  fireEvent.click(within(root).getByRole('button', { name }));
 }
 
 function typeAndSend(q: string) {
@@ -147,19 +173,21 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).value).toBe('سؤال جديد بعده');
   });
 
-  test('سؤال مجهول: استئذان المساعد الذكي (بند 7) بما سيُرسل وموافق/لا', async () => {
+  test('سؤال مجهول (MICRO-R8 C03): بطاقة الإذن — الجملة، وما يُرسل (نص السؤال وحده) وما لا يُرسل، بلا اقتراحات', async () => {
     renderAskScreen('owner');
     typeAndSend('كيف الطقس اليوم؟');
     await settle();
-    // أول سؤال غير مفهوم: الاستئذان يذكر المساعد الذكي وما سيُرسل (نص
-    // السؤال وحده) — لا اقتراحات بند 4 القديمة معه.
-    expect(screen.getByText(/لم أفهم سؤالك/)).toBeTruthy();
-    expect(screen.getByText(/سيُرسل نص سؤالك وحده/)).toBeTruthy();
-    expect(document.body.textContent).toContain('«كيف الطقس اليوم؟»');
-    const consent = document.querySelector('[data-sim-ask-assistant-consent]');
-    expect(consent).not.toBeNull();
-    expect(within(consent as HTMLElement).getByRole('button', { name: 'موافق' })).toBeTruthy();
-    expect(within(consent as HTMLElement).getByRole('button', { name: 'لا' })).toBeTruthy();
+    // جملة الإذن الجديدة: خدمة خارج مايكرو — لا «أأذن أن أسأل» القديمة
+    expect(screen.getByText(ASSISTANT_TEXTS.consentSentence)).toBeTruthy();
+    expect(screen.queryByText(/أأذن أن أسأل/)).toBeNull();
+    const card = consentOf();
+    expect(card).not.toBeNull();
+    expect(within(card!).getByText('كيف الطقس اليوم؟')).toBeTruthy();
+    expect(within(card!).getByText('يُرسل')).toBeTruthy();
+    expect(within(card!).getByText('لا يُرسل')).toBeTruthy();
+    expect(within(card!).getByText('فلوسك، وطلباتك، وأسماء زبائنك')).toBeTruthy();
+    expect(within(card!).getByText(/بعد موافقتك أرسل الأسئلة التي لا أفهمها/)).toBeTruthy();
+    // لا اقتراحات مع بطاقة الإذن (كما كان مع الاستئذان القديم)
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
 
@@ -765,42 +793,208 @@ describe('بند 6 — «كل الأسئلة» (أمر المالك 30/12/2026)'
   });
 });
 
-describe('بند 7 — استئذان المساعد الذكي (أمر المالك 30/12/2026)', () => {
-  test('موافق: المحاكاة لا ترسل شيئاً وتقول ذلك بصدق — والاختيار يُذكر فلا يعاد الاستئذان', async () => {
-    renderAskScreen('owner');
+describe('MICRO-R8 · البند 4 — حين لا يفهم مايكرو: الإذن مرة واحدة، والمساعد الذكي بأمثلة ثابتة (C03–C15)', () => {
+  test('«لا ترسل» (C12): لم يُرسل شيء وأقرب سؤالين و«كل الأسئلة» — والرفض للحساب فلا يُسأل ثانية (C13)', async () => {
+    renderAskScreen('owner', probeAssistant);
     typeAndSend('كيف الطقس اليوم؟');
     await settle();
-    // «موافق» يصير رسالة المستخدم (النمط الرسمي للزر المختار)
-    fireEvent.click(within(document.querySelector('[data-sim-ask-assistant-consent]') as HTMLElement).getByRole('button', { name: 'موافق' }));
+    press('لا ترسل');
     await act(async () => {
       await vi.advanceTimersByTimeAsync(80);
     });
-    expect(screen.getByText(/لم يُرسل شيء/)).toBeTruthy();
-    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
-    // سؤال غير مفهوم آخر: الصدق مباشرة بلا استئذان جديد
+    expect(consentText()).toBe('refused');
+    expect(screen.getByText(ASSISTANT_TEXTS.refused)).toBeTruthy();
+    expect(consentOf()).toBeNull();
+    const refused = document.querySelector('[data-sim-ask-assistant-refused]') as HTMLElement;
+    expect(refused).not.toBeNull();
+    // أقرب سؤالين صفاً، ثم «كل الأسئلة» — والضغط يرسل السؤال المقصود
+    const rows = within(refused).getAllByRole('button');
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    expect(within(refused).getByText('كل الأسئلة')).toBeTruthy();
+    // سؤال غير مفهوم آخر: لا بطاقة ثانية — الرفض يُذكر (C13)
     typeAndSend('وين أرخص محل قهوة؟');
     await settle();
-    expect(screen.getAllByText(/لم يُرسل شيء/).length).toBe(2);
-    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    expect(screen.getAllByText(ASSISTANT_TEXTS.refused).length).toBe(2);
+    expect(consentOf()).toBeNull();
+    fireEvent.click(within(document.querySelector('[data-sim-ask-assistant-refused]') as HTMLElement).getAllByRole('button')[0]!);
+    await settle();
+    // السؤال أُرسل فأُجيب جوابه من البيانات — لم يُكتب في الحقل
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    expect(field.value).toBe('');
+    expect(screen.getAllByText(/\d/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('لا: «هذا السؤال يحتاج المساعد الذكي» مع أقرب الأسئلة — والتالي كذلك مباشرة', async () => {
-    renderAskScreen('owner');
+  test('«أرسل السؤال» (C06→C08): الإذن يُذكر للحساب، والجواب نصيحة عامة بإطار بلا شعار ولا رقم كبير — والتالي بلا بطاقة', async () => {
+    renderAskScreen('owner', probeAssistant);
     typeAndSend('كيف الطقس اليوم؟');
     await settle();
-    fireEvent.click(within(document.querySelector('[data-sim-ask-assistant-consent]') as HTMLElement).getByRole('button', { name: 'لا' }));
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(80);
-    });
-    expect(screen.getByText('هذا السؤال يحتاج المساعد الذكي.')).toBeTruthy();
-    const refused = document.querySelector('[data-sim-ask-assistant-refused]');
-    expect(refused).not.toBeNull();
-    // أقرب الأسئلة أزراراً (2 على الأقل — ضغطها يرسل السؤال المقصود)
-    expect(within(refused as HTMLElement).getAllByRole('button').length).toBeGreaterThanOrEqual(2);
+    press('أرسل السؤال');
+    // C06: «يُرسل الآن» — البطاقة باقية وزراها لا يعملان، وحركة التفكير الموجودة
+    const busy = consentOf();
+    expect(busy).not.toBeNull();
+    expect(within(busy!).getByRole('button', { name: 'أرسل السؤال' }).getAttribute('aria-busy')).toBe('true');
+    expect((within(busy!).getByRole('button', { name: 'لا ترسل' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(document.querySelector('[data-sim-ask-assistant="sending"]')).not.toBeNull();
+    expect(consentText()).toBe('granted');
+    await settleAssistant();
+    expect(consentOf()).toBeNull();
+    // C08: «نصيحة عامة» بإطار، ومصدره يقول إنه لا يعرف المشروع — بلا شعار وبلا رقم كبير
+    const advice = document.querySelector('.mds-ask-answer--advice') as HTMLElement;
+    expect(advice).not.toBeNull();
+    expect(advice.textContent).toContain('نصيحة عامة');
+    expect(advice.textContent).toContain(adviceFor('طقس'));
+    expect(advice.textContent).toContain('لا يعرف شيئاً عن مشروعك، وقد يخطئ');
+    expect(advice.querySelector('.mds-ask-answer-first')).toBeNull();
+    expect(document.querySelector('.mds-ask-computed')).toBeNull();
+    expect(consentText()).toBe('granted');
+    // سؤال غير مفهوم آخر: يُرسل نصه وحده فوراً بلا بطاقة (C05)
     typeAndSend('وين أرخص محل قهوة؟');
+    await settleAssistant();
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(2);
+    expect(consentOf()).toBeNull();
+  });
+
+  test('«عدّل» (C04): يغيّر ما يُرسل وحده — وفقاعة السؤال تأخذ النص الجديد بعد الإرسال (قاعدة 6)', async () => {
+    renderAskScreen('owner', probeAssistant);
+    typeAndSend('كيف الطقس اليوم؟');
     await settle();
-    expect(screen.getAllByText('هذا السؤال يحتاج المساعد الذكي.').length).toBe(2);
-    expect(document.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    press('عدّل');
+    const field = within(consentOf()!).getByLabelText('يُرسل') as HTMLInputElement;
+    fireEvent.change(field, { target: { value: 'كيف أصوّر المنتج؟' } });
+    // قبل الإرسال: فقاعة السؤال القديمة كما هي
+    expect(screen.getByText('كيف الطقس اليوم؟')).toBeTruthy();
+    fireEvent.click(within(consentOf()!).getByRole('button', { name: 'أرسل السؤال' }));
+    await settleAssistant();
+    expect(screen.getByText('كيف أصوّر المنتج؟')).toBeTruthy();
+    expect(screen.queryByText('كيف الطقس اليوم؟')).toBeNull();
+    expect(document.querySelector('.mds-ask-answer--advice')?.textContent).toContain('خلفية فاتحة');
+  });
+
+  test('فهمه (C07): السؤال واحد من الـ84 — أول جملة تقول ما فهمه، والرقم من بيانات مايكرو ومصدره «من بياناتك»', async () => {
+    renderAskScreen('owner', probeAssistant);
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    press('أرسل السؤال');
+    await settleAssistant();
+    typeAndSend('أرباحي هالشهر شو صارت؟');
+    await settleAssistant();
+    expect(screen.getByText('تسأل عن ربح مشروعك هذا الشهر.')).toBeTruthy();
+    // جواب واحد من الـ84 ليس نصيحة عامة: النصائح في المحادثة واحدة (الطقس)
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(1);
+    expect(screen.getAllByText('من بياناتك، تشرين الثاني حتى اليوم').length).toBeGreaterThanOrEqual(1);
+  });
+
+  test('عن المشروع ولا نعرف جوابه (C09) — أقرب سؤالين تحت الجملة، والضغط يرسل', async () => {
+    renderAskScreen('owner', probeAssistant);
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    press('أرسل السؤال');
+    await settleAssistant();
+    typeAndSend('مصاري الشغل صارت كيف؟');
+    await settleAssistant();
+    expect(screen.getByText(ASSISTANT_TEXTS.project)).toBeTruthy();
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(1);
+    const nearest = document.querySelector('[data-sim-ask-assistant-nearest]') as HTMLElement;
+    expect(nearest).not.toBeNull();
+    const options = within(nearest).getAllByRole('button');
+    expect(options.length).toBe(2);
+    const answersBefore = document.querySelectorAll('.mds-ask-answer').length;
+    fireEvent.click(options[0]!);
+    await settleAssistant();
+    // أُجيب من بيانات المشروع — ليس من المساعد
+    expect(document.querySelectorAll('.mds-ask-answer').length).toBe(answersBefore + 1);
+    expect(document.querySelectorAll('[data-sim-ask-assistant]').length).toBe(2);
+  });
+
+  test('الإيقاف من «الخصوصية» يسري فوراً (C13/C17): والمساعد متوقف، وزر التشغيل يرسل — وحتى أثناء الإرسال', async () => {
+    renderAskScreen('owner', probeAssistant);
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    press('أرسل السؤال');
+    await settleAssistant();
+    // الإيقاف من الإعدادات (نفس ما يرسله المفتاح)
+    act(() => {
+      lastDispatch!({ type: 'settings/apply', patch: { assistant: 'stopped' } });
+    });
+    expect(consentText()).toBe('stopped');
+    typeAndSend('وين أرخص محل قهوة؟');
+    await settleAssistant();
+    expect(screen.getByText(ASSISTANT_TEXTS.stopped)).toBeTruthy();
+    expect(consentOf()).toBeNull();
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(1);
+    press(ASSISTANT_TEXTS.turnOn, document.querySelector('[data-sim-ask-assistant-stopped]')!.parentElement as HTMLElement);
+    expect(consentText()).toBe('granted');
+    await settleAssistant();
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(2);
+    // الإيقاف أثناء «يُرسل الآن»: لا جواب، بل «المساعد الذكي متوقف»
+    act(() => {
+      lastDispatch!({ type: 'settings/apply', patch: { assistant: 'granted' } });
+    });
+    typeAndSend('كيف أحسب ضريبة الدخل؟');
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(700);
+    });
+    act(() => {
+      lastDispatch!({ type: 'settings/apply', patch: { assistant: 'stopped' } });
+    });
+    await settleAssistant();
+    // الدورة المتوقفة الأولى صارت نصيحة بعد «شغّل»، فالواقفة الآن وحدها
+    expect(screen.getAllByText(ASSISTANT_TEXTS.stopped).length).toBe(1);
+    expect(document.querySelectorAll('[data-sim-ask-assistant="stopped"]').length).toBe(1);
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(2);
+  });
+
+  test('فشل الإرسال (C11): «لم يكتمل الجواب» و«أعد المحاولة» — والإذن باقٍ (قاعدة 7)', async () => {
+    renderAskScreen('owner', probeAssistant);
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    press('أرسل السؤال');
+    await settleAssistant();
+    act(() => {
+      lastDispatch!({ type: 'toggles/set', patch: { assistantFail: true } });
+    });
+    typeAndSend('وين أرخص محل قهوة؟');
+    await settleAssistant();
+    expect(screen.getByText(ASSISTANT_TEXTS.failed)).toBeTruthy();
+    expect(consentText()).toBe('granted');
+    expect(consentOf()).toBeNull();
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(1);
+    act(() => {
+      lastDispatch!({ type: 'toggles/set', patch: { assistantFail: false } });
+    });
+    fireEvent.click(screen.getByRole('button', { name: ASSISTANT_TEXTS.retry }));
+    await settleAssistant();
+    expect(screen.queryByText(ASSISTANT_TEXTS.failed)).toBeNull();
+    expect(document.querySelectorAll('.mds-ask-answer--advice').length).toBe(2);
+  });
+
+  test('بلا إنترنت (C15) وحد اليوم (C14): جملتان — والإذن باقٍ، وأسئلة مشروعك بلا حد', async () => {
+    renderAskScreen('owner', probeAssistant);
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    press('أرسل السؤال');
+    await settleAssistant();
+    // جهاز بلا إنترنت: جهاز الهاتف يقول ذلك (navigator.onLine)
+    const onLine = Object.getOwnPropertyDescriptor(window.navigator, 'onLine');
+    Object.defineProperty(window.navigator, 'onLine', { configurable: true, get: () => false });
+    try {
+      typeAndSend('وين أرخص محل قهوة؟');
+      await settleAssistant();
+      expect(screen.getByText(ASSISTANT_TEXTS.offline)).toBeTruthy();
+      expect(consentText()).toBe('granted');
+    } finally {
+      if (onLine === undefined) delete (window.navigator as { onLine?: boolean }).onLine;
+      else Object.defineProperty(window.navigator, 'onLine', onLine);
+    }
+    for (let i = 0; i < 20; i += 1) countSent();
+    typeAndSend('كيف أنظم وقتي؟');
+    await settleAssistant();
+    expect(screen.getByText(ASSISTANT_TEXTS.limit)).toBeTruthy();
+    // سؤال مشروع: يجيب من البيانات بلا حد
+    resetAssistantDay();
+    typeAndSend('كم مبيعات اليوم؟');
+    await settle();
+    expect(screen.getByText(/^مبيعات اليوم/)).toBeTruthy();
   });
 
   test('الجاهز بلا استئذان: سؤال مطمئن عليه يجاب جوابه ولا يظهر الاستئذان أصلاً', async () => {
