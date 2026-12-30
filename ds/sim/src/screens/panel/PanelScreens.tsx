@@ -73,7 +73,7 @@ import { LaterMark, simPhotoDataUrl } from '../parts';
 import optionProject from '../start/art/option-project.svg?raw';
 /* الجولة 4 (الأول): بيانات المشروع المفتوح — تنزيل نسخته و«ابدأ من
    جديد» (البندان 2 و3) في ملف جديد. */
-import { DownloadDataRow, StartFreshSheet } from './ProjectDataSheets';
+import { DownloadDataRow, WipeProjectSheet } from './ProjectDataSheets';
 /* رسمتا StartArt الأصليتان (tile-market وtile-delivery) كاملتان
    داخل المربع — النسختان في assets هنا كانتا ملوّثتين بقتصة HTML
    ألصقت بالملف فأظهرت أجزاء حروف داخل المربع (عيب المنسق 1-1). */
@@ -264,8 +264,8 @@ function K01Body({
    *  يغلق الطبقة بالرجوع قبل اللوحة، والعودة تعيد القائمة في موضعها. */
   const projectsOpen = initial === 'k03';
   const [photoOpen, setPhotoOpen] = useState(initial === 'k04');
-  /* البند 3 (أمر الجولة 4): ورقة «ابدأ من جديد» — تفتح من K08 وتحملها
-     K01Body فوق الطبقات (نمط ورقة الصورة). */
+  /* البند 3 (أمر الجولة 4) ثم MICRO-R8 §5: ورقة «امسح بيانات المشروع» —
+     تفتح من K08 وتحملها K01Body فوق الطبقات (نمط ورقة الصورة). */
   const [freshOpen, setFreshOpen] = useState(false);
   /* علامة «أدواتي» للواجهات التي ليست أدواتها (المورد والمراجع):
      الوجهة الصادقة لا بديل مبتدع — أدواتي شاشة المالك وحده
@@ -709,10 +709,23 @@ function K01Body({
 </div>
       </Sheet>
       ) : null}
-      {/* البند 3 (أمر الجولة 4): ورقة «ابدأ من جديد» — شاشة كتابة
-          size=full فوق القائمة كأشقائها (ورقة الصورة): فشل أي خطوة
-          فيها يوقف المسح ولا يمسح شيئاً. */}
-      {freshOpen ? <StartFreshSheet onDismiss={() => setFreshOpen(false)} /> : null}
+      {/* البند 3 (أمر الجولة 4) ثم MICRO-R8 §5: ورقة «امسح بيانات المشروع» —
+          شاشة كتابة size=full فوق القائمة كأشقائها (ورقة الصورة): فشل أي
+          خطوة فيها يوقف المسح ولا يمسح شيئاً. */}
+      {freshOpen ? (
+        <WipeProjectSheet
+          onDismiss={() => setFreshOpen(false)}
+          /* بعد نجاح المسح (MICRO-R8 §5): يُغلق اللوح والصفحة والقائمة،
+           * وتُفتح «مشروعي الآن» — بشاشة البداية التي يبنيها الثاني للمشروع
+           * الفارغ (projectStage). */
+          onWiped={() => {
+            setFreshOpen(false);
+            closePage();
+            closePanel();
+            dispatch({ type: 'ui/navigate', screen: 'today' });
+          }}
+        />
+      ) : null}
       </div>
     </>
   );
@@ -1279,7 +1292,7 @@ function K08({
   onBack: () => void;
   /** ورقة «صورة المشروع» في الجسم (النموذج K04) — زر K08 يفتحها. */
   onOpenPhoto: () => void;
-  /** البند 3 (أمر الجولة 4): ورقة «ابدأ من جديد» — القسم الأحمر يفتحها. */
+  /** البند 3 ثم MICRO-R8 §5: ورقة «امسح بيانات المشروع» — الصف الأحمر يفتحها. */
   onOpenFresh: () => void;
 }) {
   const dispatch = useSimDispatch();
@@ -1442,17 +1455,17 @@ function K08({
       <SubCard>
         <DownloadDataRow />
       </SubCard>
-      {/* البند 3: «ابدأ من جديد» قسماً منفصلاً بعده — بالأحمر، يفتح
-          ورقة المسح الكاملة (size=full). */}
-      <SubCard>
-        <SubRow
-          title="ابدأ من جديد"
-          className="sim-apanel-row-danger"
-          icon={<TrashIcon size={24} />}
+      {/* MICRO-R8 §5 (W01): «امسح بيانات المشروع» قسماً منفصلاً بعده —
+          بالأحمر، يفتح ورقة المسح الكاملة (size=full). */}
+      <div className="sim-ppage-gap" />
+      <Surface density="list">
+        <ObjectRow
+          leading={<TrashIcon size={24} />}
+          label={<span className="sim-danger">امسح بيانات المشروع</span>}
+          caption="المشروع واسمه يبقيان."
           onPress={onOpenFresh}
         />
-      </SubCard>
-      <p className="sim-ppage-note">يمسح بيانات هذا المشروع وحده — مشاريعك الأخرى وحسابك يبقيان.</p>
+      </Surface>
     </SubPage>
   );
 }
@@ -1472,6 +1485,9 @@ const SCREENS: Record<string, () => React.ReactElement> = {
   'k06-alone': () => <K06 devices="alone" onBack={() => undefined} onSwitch={() => undefined} onSignout={() => undefined} onDelete={() => undefined} />,
   k07: () => <K07 onBack={() => undefined} />,
   k08: () => <K08 onBack={() => undefined} onOpenPhoto={() => undefined} onOpenFresh={() => undefined} />,
+  /* قياس ورقة «امسح بيانات المشروع» وحدها (W02–W10). */
+  wipe: () => <WipeProjectSheet onDismiss={() => undefined} onWiped={() => undefined} />,
+  'wipe-long': () => <WipeProjectSheet onDismiss={() => undefined} onWiped={() => undefined} measureName="مشغل أم محمد للتوزيعات والهدايا والتغليف" />,
   k09: () => <K09 onBack={() => undefined} />,
   k10: () => <K10 onBack={() => undefined} />,
 };
