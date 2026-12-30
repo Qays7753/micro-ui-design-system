@@ -39,7 +39,6 @@ import {
   HelpIcon,
   SettingsAppIcon,
   NotificationsIcon,
-  SelectedIcon,
   Sheet,
   SignOutIcon,
   SlideName,
