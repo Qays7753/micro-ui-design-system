@@ -41,6 +41,11 @@ const TYPED_OF: Readonly<Record<number, (s: SimState) => string>> = {
 const owner = (s: SimState): SimState => (s.role === 'owner' ? s : ({ ...s, role: 'owner' } as SimState));
 const ask = (s: SimState, q: string): AskResult => answerQuestion(owner(s), q, 12 * 60);
 const wordsOf = (x: Answer84): string[] => x.sentence.filter((p): p is { t: 'word'; text: string } => p.t === 'word').map((p) => p.text);
+/** كلام الجمل من أجزاء الكلام وحدها (كما تعرضه الشاشة، بلا المبالغ). */
+function sentenceText(r: Extract<AskResult, { status: 'answer' }>): string {
+  return r.parts.flatMap((p) => (p.kind === 'answer' ? p.inline.filter((x): x is { t: 'word'; text: string } => x.t === 'word').map((x) => x.text) : [])).join(' ');
+}
+
 const typedQuestion = (q: (typeof QUESTIONS_84)[number], s: SimState): string => TYPED_OF[q.n]?.(s) ?? q.question.replace(/\s\(أو[^)]*\)/, '');
 
 /** الحالة بعد بيانات جديدة: مبيعات ومصاريف وديون وطلبات ومواعيد ومطابقة. */
@@ -207,7 +212,7 @@ describe('MICRO-R8 · صحة الأجوبة: البنود الصريحة', () =>
     const r = ask(base, 'ليش ربحي نزل أو زاد؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    const sentence = r.parts.filter((p) => p.kind === 'answer').map((p) => (p as { inline: { t: string; text?: string }[] }).inline.map((x) => x.text ?? '').join('')).join(' ');
+    const sentence = sentenceText(r);
     expect(sentence).toMatch(/، (لأن|لم تتغير)/);
     expect(sentence).not.toContain('الفرق من');
     // وبعد مصاريف أكبر: الجملة تقول السبب الجديد من الأرقام الجديدة
@@ -223,7 +228,7 @@ describe('MICRO-R8 · صحة الأجوبة: البنود الصريحة', () =>
     if (r.status !== 'answer') throw new Error('لم يجب');
     const sentence = r.parts.find((p) => p.kind === 'answer');
     expect(sentence?.kind === 'answer' && sentence.inline.some((p) => p.t === 'amount')).toBe(false);
-    const text = r.parts.filter((p) => p.kind === 'answer').map((p) => (p as { inline: { text?: string }[] }).inline.map((x) => x.text ?? '').join('')).join(' ');
+    const text = sentenceText(r);
     expect(text).toMatch(/^ابدأ بـ .+، فموعدها فات\.$/);
     // دفعة مستحقة اليوم: سطرها في الجدول «اليوم» لا تاريخاً كاملاً
     const today: SimState = {
