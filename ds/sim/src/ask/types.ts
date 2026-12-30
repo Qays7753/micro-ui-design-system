@@ -7,6 +7,7 @@
  * (23.22: never an amount inside Ask answers) can be applied by the UI.
  */
 import type { SimRole } from '../data/types';
+import type { Answer84 } from './q84/shared';
 
 /** One inline piece of an answer sentence: words stay words, amounts stay
  *  amounts — and counts ride their own part too (DIAGNOSIS 219: لا رقم
@@ -121,7 +122,7 @@ export interface SimStateLike {
 }
 
 export type AskResult =
-  | { status: 'answer'; parts: AskPart[]; answer84?: import('./questions84').Answer84 }
+  | { status: 'answer'; parts: AskPart[]; answer84?: Answer84 }
   | { status: 'limit'; text: string }
   /** بند 4 (أمر المالك 30/12/2026): محتمل — «هل تقصد:» بأزرار
    *  أقرب الأسئلة (2-3). */

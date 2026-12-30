@@ -60,8 +60,8 @@ export interface Answer84 {
   n: number;
   shape: Shape84;
   sentence: AskInlinePart[];
-  /** الرقم الكبير: مبلغ، أو كلمة (عدد/نعم-لا)، أو null بلا رقم. */
-  value: { fils: number } | { word: string } | null;
+  /** الرقم الكبير: مبلغ، أو كلمة (عدد/نعم-لا)، أو كسر عشري، أو null بلا رقم. */
+  value: { fils: number } | { word: string } | { decimal: number } | null;
   /** سطر المصدر تحت الرقم («كيف حُسبت؟»). */
   source: string;
   list?: { rows: Row84[]; sort?: 'oldest' | 'largest'; first?: Row84; more?: { label: string; count: number } };
