@@ -1,0 +1,237 @@
+diff --git a/ds/src/components/FilterChips/FilterChips.css b/ds/src/components/FilterChips/FilterChips.css
+index 608cec345..9c69e8f16 100644
+--- a/ds/src/components/FilterChips/FilterChips.css
++++ b/ds/src/components/FilterChips/FilterChips.css
+@@ -61,17 +61,45 @@
+      يضيف شيئاً بنفسه. */
+ }
+ 
+-/* The peek-LEAD pad (75و): when the strip nudges its initial scroll to
+-   guarantee the ≥24 peek, the FIRST chip absorbs the nudge in its own
+-   start padding — a calc of tokens (chip-padding + scroll-peek-min +
+-   chip-gap = 48 of capacity vs the 28 the math ever needs), never a
+-   raw value — so its label never clips: the pill rides wider, the
+-   nudge cuts only the pad, and the visible padding stays ≥ the
+-   chip's own 16. */
+-.mds-filter-chips--links > .mds-filter-chip--peek-lead {
+-  padding-inline-start: calc(var(--mds-space-12) + var(--mds-layout-scroll-peek-min) + var(--mds-layout-chip-gap));
++/* MICRO-R8-3 — زر «المزيد» لصف الاختصارات: ثابت عند آخر الصف، خارج
++   التمرير، فلا يغطي رقاقة ولا يحتاج خلفية. شكله شكل الرقاقة: 40 مرسومة
++   داخل لمس 48. */
++.mds-filter-strip {
++  display: flex;
++  align-items: center;
++  inline-size: 100%;
++}
++
++.mds-filter-strip > .mds-filter-chips {
++  flex: 1 1 0;
++  min-inline-size: 0;
++  gap: calc(var(--mds-layout-chip-gap) + var(--strip-spread, 0px));
++}
++
++.mds-filter-strip-more {
++  position: relative;
++  flex: none;
++  margin-inline-start: var(--mds-space-4);
++}
++
++.mds-filter-strip-more .mds-icon-button {
++  position: relative;
++  color: var(--mds-color-brand-text);
++}
++
++.mds-filter-strip-more::before {
++  content: '';
++  position: absolute;
++  inset: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-color-surface);
+ }
+ 
++/* آخر الصف: لا شيء بعده. المكان يبقى، والزر يختفي. */
++.mds-filter-strip-more--end { visibility: hidden; }
++
++
+ /* The chip (9.1): full radius, 16 inline padding, label typography;
+    capped at 200 wide (23.20).
+    أ17 (DIAGNOSIS-PHONE #24 — the owner's ruling: judge by the ACTUAL
+diff --git a/ds/src/components/FilterChips/FilterChips.links.test.tsx b/ds/src/components/FilterChips/FilterChips.links.test.tsx
+index e9ab56315..5a67241b9 100644
+--- a/ds/src/components/FilterChips/FilterChips.links.test.tsx
++++ b/ds/src/components/FilterChips/FilterChips.links.test.tsx
+@@ -1,7 +1,7 @@
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+-import { describe, expect, it } from 'vitest';
+-import { cleanup, render, screen } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
++import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+ import { FilterChips } from './FilterChips';
+ 
+ const GROUP = 'فلاتر سريعة';
+@@ -65,3 +65,34 @@ describe('FilterChips layout="links" (decision 75و — the quick-links strip)',
+     expect(base).toMatch(/overflow-x:\s*auto/);
+   });
+ });
++
++describe('زر «المزيد» في صف الاختصارات (MICRO-R8-3)', () => {
++  const size = (el: Element, k: string, v: number) => Object.defineProperty(el, k, { configurable: true, get: () => v });
++  const draw = (rowWidth: number) => {
++    const w = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
++    const c = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(rowWidth);
++    const s = vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(548);
++    const view = render(<FilterChips layout="links" leading={LINKS} value={[]} onChange={() => {}} label={GROUP} />);
++    return { ...view, done: () => [w, c, s].forEach((x) => x.mockRestore()) };
++  };
++
++  it('يظهر حين يوجد مخفي، ويختفي في آخر الصف ومكانه محجوز', () => {
++    const { container, done } = draw(328);
++    const more = container.querySelector('.mds-filter-strip-more') as HTMLElement;
++    expect(more).not.toBeNull();
++    expect(more.classList.contains('mds-filter-strip-more--end')).toBe(false);
++    const row = container.querySelector('.mds-filter-chips') as HTMLElement;
++    size(row, 'scrollLeft', -220);
++    fireEvent.scroll(row);
++    expect(more.classList.contains('mds-filter-strip-more--end')).toBe(true);
++    done();
++    cleanup();
++  });
++
++  it('كل الفلاتر تتسع: لا زر', () => {
++    const { container, done } = draw(700);
++    expect(container.querySelector('.mds-filter-strip-more')).toBeNull();
++    done();
++    cleanup();
++  });
++});
+diff --git a/ds/src/components/FilterChips/FilterChips.tsx b/ds/src/components/FilterChips/FilterChips.tsx
+index e14bf808a..91ad91a4a 100644
+--- a/ds/src/components/FilterChips/FilterChips.tsx
++++ b/ds/src/components/FilterChips/FilterChips.tsx
+@@ -72,7 +72,8 @@
+ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+ import type { CSSProperties, ReactNode, Ref } from 'react';
+ import { usePress } from '../../lib/use-press';
+-import { SelectedIcon, ExpandIcon, FiltersIcon } from '../../icons';
++import { SelectedIcon, ExpandIcon, FiltersIcon, ForwardIcon } from '../../icons';
++import { IconButton } from '../IconButton/index';
+ import { tokens } from '../../tokens/tokens';
+ import { t } from '../../i18n/ar';
+ import type { ChipOption, FilterCell, FilterCellMenu, FilterMenuOption } from './FilterChips.types';
+@@ -279,11 +280,70 @@ function Strip({
+     }
+   };
+ 
+-  useLayoutEffect(guaranteePeek, [leading, value]);
++  /* MICRO-R8-3 — صف الاختصارات (`links`): زر ثابت عند آخر الصف ما دام
++   * بعده شيء، فلا يتوقف الأمر على أين تُقطع الكلمة. مكانه محجوز ما دام
++   * الصف أطول من الشاشة، فلا يقفز شيء حين يختفي في آخر الصف. */
++  const [slot, setSlot] = useState(false);
++  const [more, setMore] = useState(false);
++  const readMore = () => {
++    const row = rowRef.current;
++    if (!row) return;
++    // آخر رقاقة تحمل حشوة نهاية القائمة: ليست محتوى مخفياً.
++    const left = row.scrollWidth - row.clientWidth - Math.abs(row.scrollLeft);
++    setMore(left > tokens.layout['chip-padding'] + 1);
++  };
++  /* التوزيع: إن وقع آخر الصف في الفراغ بين رقاقتين، تتسع المسافات قليلاً
++   * فتُقطع الرقاقة الأخيرة. لا تمرير، ولا قصّ للأولى، ولا توسيع لها. */
++  const spreadLinks = () => {
++    const row = rowRef.current;
++    if (!row || !row.parentElement) return;
++    const gap = tokens.layout['chip-gap'];
++    const peek = tokens.layout['scroll-peek-min'];
++    const chips = [...row.querySelectorAll<HTMLElement>(':scope > .mds-filter-chip')];
++    const first = chips[0];
++    if (!first) return;
++    row.style.removeProperty('--strip-spread');
++    first.style.removeProperty('padding-inline-end');
++    const widths = chips.map((c) => c.offsetWidth);
++    const total = widths.reduce((a, b) => a + b, 0) + gap * (chips.length - 1);
++    setSlot(total > row.parentElement.clientWidth + 1);
++    const room = row.clientWidth;
++    if (total > room + 1) {
++      let end = 0;
++      let inside = 0;
++      while (inside < widths.length && end + widths[inside]! <= room + 1) {
++        end += widths[inside]! + gap;
++        inside += 1;
++      }
++      // `end` = بداية الرقاقة التالية. ظاهرها أقل من الحد: ادفع التي قبلها.
++      if (inside > 0 && room - end < peek) {
++        const push = room - (end - gap) + gap;
++        if (inside > 1) row.style.setProperty('--strip-spread', `${push / (inside - 1)}px`);
++      }
++    }
++    readMore();
++  };
++  const settle = links ? spreadLinks : guaranteePeek;
++  const showMore = () => {
++    const row = rowRef.current;
++    if (!row) return;
++    const rtl = getComputedStyle(row).direction === 'rtl';
++    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
++    const step = row.clientWidth - tokens.size['touch-min'];
++    row.scrollBy({ left: rtl ? -step : step, behavior: reduced ? 'auto' : 'smooth' });
++  };
++
++  const settleRef = useRef(settle);
++  useLayoutEffect(() => {
++    settleRef.current = settle;
++  });
++  useLayoutEffect(() => {
++    settleRef.current();
++  }, [leading, value, slot]);
+   useEffect(() => {
+     const row = rowRef.current;
+     if (!row || typeof ResizeObserver === 'undefined') return;
+-    const ro = new ResizeObserver(() => requestAnimationFrame(guaranteePeek));
++    const ro = new ResizeObserver(() => requestAnimationFrame(() => settleRef.current()));
+     ro.observe(row);
+     // خط 200% (79/القسم 3): صندوق الصف نفسه لا يتغير حين يكبر الجذر —
+     // رقاقاته تتغير. مراقبة الرقاقات نفسها تعيد الضمان عند كل تغيير
+@@ -292,11 +352,11 @@ function Strip({
+       ro.observe(chip);
+     }
+     const fonts = (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
+-    if (fonts) void fonts.ready.then(() => guaranteePeek());
++    if (fonts) void fonts.ready.then(() => settleRef.current());
+     return () => ro.disconnect();
+   }, []);
+ 
+-  return (
++  const row = (
+     <div
+       ref={setRefs}
+       id={id}
+@@ -306,6 +366,7 @@ function Strip({
+       aria-label={label}
+       data-ds-check="filter-chips"
+       {...rest}
++      onScroll={links ? readMore : undefined}
+     >
+       {leading.map((chip) => (
+         <Chip
+@@ -327,6 +388,19 @@ function Strip({
+       ) : null}
+     </div>
+   );
++  if (!links) return row;
++  return (
++    <div className="mds-filter-strip">
++      {row}
++      {slot ? (
++        <span className={['mds-filter-strip-more', more ? '' : 'mds-filter-strip-more--end'].filter(Boolean).join(' ')}>
++          <IconButton label={t('filterChips.more')} onPress={showMore}>
++            <ForwardIcon size={20} />
++          </IconButton>
++        </span>
++      ) : null}
++    </div>
++  );
+ }
+ 
+ /** One chip button — the variant decides the anatomy (79/القسم 3 + ف12):

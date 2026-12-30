@@ -1,0 +1,65 @@
+/* 5-settings.css — MICRO-R8، القسم 5. مكانها PanelScreens.css. */
+.sim-ppage-note {
+  margin: var(--mds-space-8) var(--mds-space-4) 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* الأقسام في الصفحة الفرعية. */
+.sim-ppage > .mds-section { margin-block-start: var(--mds-space-24); }
+.sim-ppage > .mds-inline-banner { margin-block-end: var(--mds-space-16); }
+
+.sim-ppage-gap { block-size: var(--mds-space-20); }
+
+/* فعل يُخرج أو يمسح: الكلمة حمراء، والزر الأخير وحده ممتلئ. */
+.sim-danger { color: var(--mds-color-status-problem-fg); }
+
+.sim-wipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-space-24);
+}
+
+.sim-wipe-what {
+  display: grid;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-status-problem-bg);
+}
+
+.sim-wipe-what h3,
+.sim-wipe-what p { margin: 0; }
+.sim-wipe-what h3 { overflow-wrap: anywhere; }
+
+/* أرقام بيانات المشروع نفسها هي التحذير. */
+/* ما لا يلمسه المسح. بلا لون: ليس تحذيراً. */
+.sim-wipe-keep {
+  display: grid;
+  gap: var(--mds-space-4);
+  padding-inline: var(--mds-space-16);
+}
+
+.sim-wipe-keep h3,
+.sim-wipe-keep p { margin: 0; }
+.sim-wipe-keep p { color: var(--mds-color-text-secondary); }
+
+.sim-wipe-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  gap: var(--mds-space-8);
+}
+
+.sim-wipe-count { display: grid; }
+
+.sim-wipe-count b {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  font-weight: var(--mds-type-number-lg-weight);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+.sim-wipe .mds-button.sim-danger-fill {
+  background-color: var(--mds-color-status-problem-fg);
+  color: var(--mds-color-on-anchor);
+}

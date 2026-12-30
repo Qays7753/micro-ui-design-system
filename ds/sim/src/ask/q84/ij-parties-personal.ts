@@ -20,7 +20,7 @@ export const I_PARTIES: Question84[] = [
       return {
         n: 70, shape: 'list',
         sentence: top === undefined ? [w('لا طلبات بعد.')] : [w(`${top.party}.`)],
-        value: null, source: 'الأسماء بقيمة الطلبات',
+        value: null, source: 'قيمة طلبات كل زبون، الأكبر أولاً',
         list: { rows: by.slice(0, 5).map((p) => ({ label: p.party, caption: CUSTOMER_COUNT(p.count), amount: p.amount })) },
       };
     },
@@ -38,7 +38,7 @@ export const I_PARTIES: Question84[] = [
       return {
         n: 71, shape: 'list',
         sentence: top === undefined ? [w('لا دفعات هذا الشهر.')] : [w(`${top.party}.`)],
-        value: null, source: 'الأسماء بما دفعوه',
+        value: null, source: 'ما دفعه كل زبون هذا الشهر، الأكبر أولاً',
         list: { rows: by.slice(0, 5).map((p) => ({ label: p.party, caption: PAY_COUNT(p.count), amount: p.amount })) },
       };
     },
@@ -57,7 +57,7 @@ export const I_PARTIES: Question84[] = [
       return {
         n: 72, shape: 'list',
         sentence: top === undefined ? [w('لا زبون توقف عن الطلب.')] : [w(`${top[0]}. آخر طلب له ${agoWord(top[1])}.`)],
-        value: null, source: 'الأسماء وآخر طلب',
+        value: null, source: 'آخر طلب لكل زبون',
         list: { rows: stopped.map(([party, last]) => ({ label: party, caption: `آخر طلب ${agoWord(last)}`, amount: null })) },
       };
     },
@@ -72,7 +72,7 @@ export const I_PARTIES: Question84[] = [
       return {
         n: 73, shape: 'number',
         sentence: all === 0 ? [w('لا زبائن بعد.')] : [w('من كل 10 زبائن، يرجع '), c(per10), w('.')],
-        value: { word: `${repeat} من ${CLIENT_COUNT(all)}` }, source: 'كلمة: من رجعوا من كل الزبائن',
+        value: { word: `${repeat} من ${CLIENT_COUNT(all)}` }, source: 'زبائن طلبوا منك أكثر من مرة',
       };
     },
   },
@@ -88,7 +88,7 @@ export const I_PARTIES: Question84[] = [
       return {
         n: 74, shape: 'list',
         sentence: top === undefined ? [w('لا مدفوعات لموردين بعد.')] : [w(`${top.party}.`)],
-        value: null, source: 'الأسماء بما دفعته لهم',
+        value: null, source: 'ما دفعته لكل مورد، الأكبر أولاً',
         list: { rows: by.slice(0, 5).map((p) => ({ label: p.party, amount: p.amount })) },
       };
     },
@@ -118,7 +118,7 @@ export const J_PERSONAL: Question84[] = [
       return {
         n: 76, shape: 'compare',
         sentence: [w(withdrew > profit ? 'نعم. سحبت أكثر من ربحك.' : 'لا. سحبت أقل من ربحك.')],
-        value: withdrew === profit ? null : { fils: Math.abs(withdrew - profit) }, source: 'سحبت، ربحك',
+        value: withdrew === profit ? null : { fils: Math.abs(withdrew - profit) }, source: 'ما سحبته لنفسك وربحك هذا الشهر',
         compare: { diff: withdrew - profit, a: { label: 'سحبت', amount: withdrew }, b: { label: 'ربحك', amount: profit } },
       };
     },
@@ -144,7 +144,7 @@ export const J_PERSONAL: Question84[] = [
       return {
         n: 78, shape: 'numberDetail',
         sentence: [w('هذا ما يبقى بعد سداد كل ما عليك، وتحصيل كل ما لك.')],
-        value: { fils: total + ds.forYou - ds.againstYou }, source: 'معك، لك، عليك',
+        value: { fils: total + ds.forYou - ds.againstYou }, source: 'رصيدك، وما لك، وما عليك',
         list: { rows: [{ label: 'معك', amount: total }, { label: 'لك', amount: ds.forYou }, { label: 'عليك', amount: -ds.againstYou }] },
       };
     },
@@ -162,7 +162,7 @@ export const J_PERSONAL: Question84[] = [
       return {
         n: 79, shape: 'numberDetail',
         sentence: [w(`أكثرها ${from}.`)],
-        value: { fils: deposits + profit - withdrew }, source: 'من فلوسك، من الربح، ناقص ما سحبته',
+        value: { fils: deposits + profit - withdrew }, source: 'ما وضعته من فلوسك، وربحك، ناقص ما سحبته لنفسك',
         list: { rows: [{ label: 'من فلوسك', amount: deposits }, { label: 'من الربح', amount: profit }, { label: 'ما سحبته', amount: -withdrew }] },
       };
     },
