@@ -28,6 +28,7 @@ export function StartProjectName({
   onBack,
   onCreate,
   onNameChange,
+  emptyArtName,
 }: {
   /** صورة العرض (StartFlow): بلا كتابة ولا تركيز تلقائي. */
   present?: boolean;
@@ -38,11 +39,17 @@ export function StartProjectName({
   onCreate: (name: string) => void | Promise<void>;
   /** الرحلة وحدها: مرآة الاسم — شاشة J07 بعدها تعرض الاسم المكتوب. */
   onNameChange?: (name: string) => void;
+  /** الرحلة وحدها (جولة المكوّنات، الوكيل الأول): الاسم على صندوق
+   *  الرسم حين الحقل فارغ — قيمته الأولى بقرار المنسق conf98
+   *  («Zman Greens») كما كانت J06 قبل الاستخراج، والنموذج J06 يرسم
+   *  اسماً على الصندوق. بلا قيمة (التطبيق) يبقى الصندوق بلا اسم حتى
+   *  يُكتب الاسم. */
+  emptyArtName?: string;
 }) {
   const [name, setName] = useState('');
   const [creating, setCreating] = useState(false);
   const [failed, setFailed] = useState(false);
-  const projectName = name.trim();
+  const projectName = name.trim() || emptyArtName || '';
   const changeName = (v: string): void => {
     setName(v);
     onNameChange?.(v);
