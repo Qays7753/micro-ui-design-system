@@ -1,0 +1,109 @@
+diff --git a/ds/src/components/AskComputedResult/AskComputedResult.css b/ds/src/components/AskComputedResult/AskComputedResult.css
+index b15d0f7d4..e6016c6db 100644
+--- a/ds/src/components/AskComputedResult/AskComputedResult.css
++++ b/ds/src/components/AskComputedResult/AskComputedResult.css
+@@ -21,6 +21,7 @@
+    reading row between the hairlines. */
+ .mds-ask-computed-row {
+   display: flex;
++  flex-wrap: wrap;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: var(--mds-space-8);
+@@ -69,6 +70,14 @@
+   color: var(--mds-role-money-below);
+ }
+ 
++/* MICRO-R8: كلمة الحالة مكان الرقم. خط النص، لا خط الأرقام. */
++.mds-ask-computed-word {
++  font-family: var(--mds-type-title-screen-font);
++  font-size: var(--mds-type-title-screen-size);
++  font-weight: var(--mds-type-title-screen-weight);
++  line-height: var(--mds-type-title-screen-line);
++}
++
+ .mds-ask-computed-context {
+   color: var(--mds-color-text-secondary);
+ }
+diff --git a/ds/src/components/AskComputedResult/AskComputedResult.tsx b/ds/src/components/AskComputedResult/AskComputedResult.tsx
+index f57bff256..a67be8f3d 100644
+--- a/ds/src/components/AskComputedResult/AskComputedResult.tsx
++++ b/ds/src/components/AskComputedResult/AskComputedResult.tsx
+@@ -45,6 +45,8 @@ function isolateCaption(caption: string) {
+ export function AskComputedResult({
+   label,
+   value,
++  word,
++  action,
+   direction,
+   items,
+   trailing,
+@@ -80,24 +82,36 @@ export function AskComputedResult({
+               لأن العزل كان يحيط بالرقم ومعه الوحدة فتنعكس جهتها؛
+               والعزل هنا للرقم وحده. */}
+           <span className="mds-ask-computed-value mds-number-lg">
+-            <bdi
+-              className={direction !== undefined ? `mds-ask-computed-value--${direction}` : undefined}
+-              dir="ltr"
+-            >
+-              {value}
+-            </bdi>
+-            {trailing ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
++            {word ? (
++              <span className="mds-ask-computed-word">{word}</span>
++            ) : (
++              <bdi
++                className={direction !== undefined ? `mds-ask-computed-value--${direction}` : undefined}
++                dir="ltr"
++              >
++                {value}
++              </bdi>
++            )}
++            {trailing && !word ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
+           </span>
+           {/* §2.3: «كيف حُسبت؟» في النهاية — on the number's own row, at the
+               end side, between the hairlines. */}
+-          <button
+-            type="button"
+-            className="mds-ask-computed-link mds-type-label-strong"
+-            aria-label={t('sr.howCalculated', { label })}
+-            onClick={() => setOpen(true)}
+-          >
+-            {t('ask.howCalculated')}
+-          </button>
++          {word ? (
++            action ? (
++              <button type="button" className="mds-ask-computed-link mds-type-label-strong" onClick={action.onPress}>
++                {action.label}
++              </button>
++            ) : null
++          ) : (
++            <button
++              type="button"
++              className="mds-ask-computed-link mds-type-label-strong"
++              aria-label={t('sr.howCalculated', { label })}
++              onClick={() => setOpen(true)}
++            >
++              {t('ask.howCalculated')}
++            </button>
++          )}
+         </div>
+         {items.caption ? (
+           <p className="mds-ask-computed-context mds-type-caption">{isolateCaption(items.caption)}</p>
+diff --git a/ds/src/components/AskComputedResult/AskComputedResult.types.ts b/ds/src/components/AskComputedResult/AskComputedResult.types.ts
+index 73e31b374..e8b187419 100644
+--- a/ds/src/components/AskComputedResult/AskComputedResult.types.ts
++++ b/ds/src/components/AskComputedResult/AskComputedResult.types.ts
+@@ -9,7 +9,11 @@ export interface AskComputedResultProps extends Omit<HTMLAttributes<HTMLDivEleme
+   /** The metric's label («مبيعات الأسبوع»). */
+   label: string;
+   /** The computed number — number-lg through MetricSmall. */
+-  value: string;
++  value?: string;
++  /** MICRO-R8: كلمة مكان الرقم («قادم»). تظهر بمقاس الرقم، ولا وحدة معها. */
++  word?: string;
++  /** MICRO-R8: فعل مكان «كيف حُسبت؟» («افتح الطلب»). مع `word` وحدها. */
++  action?: { label: string; onPress: () => void };
+   /** The value's money meaning (القرار 85 §2.6/§8): the «اسأل» result's
+    *  number takes the meaning's color — in green / out petrol /
+    *  transfer terracotta / loss red; omitted keeps the ordinary ink

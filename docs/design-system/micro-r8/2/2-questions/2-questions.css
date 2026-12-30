@@ -1,0 +1,61 @@
+/* 2-questions.css — MICRO-R8، القسم 2. مكانها sim.css. */
+.sim-ask-all {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-space-16);
+}
+
+.sim-ask-all p { margin: 0; }
+
+/* الاكتشاف: سؤال واحد، يتغير كل يوم. */
+.sim-ask-new,
+.sim-ask-topic {
+  display: grid;
+  gap: var(--mds-space-4);
+  justify-items: start;
+  align-content: start;
+  padding: var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  text-align: start;
+}
+
+.sim-ask-new {
+  border-color: transparent;
+  background-color: var(--mds-color-brand-selected-bg);
+}
+
+.sim-ask-new .mds-type-caption,
+.sim-ask-topic .mds-type-caption { color: var(--mds-color-text-secondary); }
+
+.sim-ask-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--mds-layout-tile-gap);
+}
+
+.sim-ask-topic > svg {
+  margin-block-end: var(--mds-space-4);
+  color: var(--mds-color-brand-data);
+}
+
+.sim-ask-new:active { background-color: var(--mds-color-brand-selected-pressed); }
+.sim-ask-topic:active { background-color: var(--mds-color-surface-pressed); }
+
+/* [اسم] و[منتج]: مكان يُملأ، فيختار المستخدم أولاً. */
+.sim-ask-slot {
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-text);
+}
+
+.sim-ask-none {
+  display: grid;
+  gap: var(--mds-space-12);
+}
+
+.sim-ask-hint { color: var(--mds-color-text-secondary); }
