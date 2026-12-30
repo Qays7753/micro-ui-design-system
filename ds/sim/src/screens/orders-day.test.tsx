@@ -185,7 +185,8 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     // ثم رقم الطلب. البحث يجده باسم العميل كما كان.
     await switchView('list');
     expect(screen.getAllByText('1 قطعة شمعة معطرة — قارورة كونكريت').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/سلمى الحوراني · طلب/).length).toBeGreaterThanOrEqual(1);
+    /* جولة المكوّنات (البند 2أ): السطر الثاني بفاصلة «،» لا «·». */
+    expect(document.body.textContent ?? '').toContain('سلمى الحوراني، طلب');
   });
 
   test('نموذج P-60 (MICRO-R8 البند 3): «أضف وقتاً» ثم الساعات السريعة، و«وقت آخر» بساعة الهاتف، و✕ يمسح الوقت والمدة معاً', async () => {
@@ -273,8 +274,9 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     )!;
     expect(row.textContent).toContain('4:00\u00A0م');
     expect(row.textContent).toContain('45 دقيقة');
-    // صفحة الطلب: سطرا الوقت والمدة في قسم التواريخ.
-    await press(row);
+    // صفحة الطلب: سطرا الوقت والمدة في قسم التواريخ. الصف OrderRow في
+    // القائمة والتقويم: ضغطه على محتواه (معالجات الضغط على العمود الداخلي).
+    await press(row.querySelector('.mds-order-row-content') ?? row);
     await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     const sheet = [...document.querySelectorAll('.mds-sheet')].pop()!;
     const rows = [...sheet.querySelectorAll('.mds-object-row')];
@@ -304,7 +306,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const savedRow = [...document.querySelectorAll('[data-ds-row]')].find((r) =>
       (r.textContent ?? '').includes('تقصير عباءة'),
     )!;
-    await press(savedRow);
+    await press(savedRow.querySelector('.mds-order-row-content') ?? savedRow);
     await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     await press([...document.querySelectorAll('.mds-sheet')].pop()!.querySelector('button[aria-label="إجراءات"]')!);
     await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
@@ -574,7 +576,8 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     const row600 = [...document.querySelectorAll('.mds-object-row')]
       .find((r) => (r.textContent ?? '').includes('600'));
     expect(row600).toBeTruthy();
-    expect(row600!.querySelector('.mds-object-row-quantity')?.textContent).toContain('× 600');
+    /* OrderRow (البند 2أ): الكمية أول أجزاء السطر الثاني (caption). */
+    expect(row600!.querySelector('.mds-object-row-caption')?.textContent).toContain('× 600');
   });
 
   /* أمر المالك 27/12 الجزء 2 (القائمة مع البحث) والجزء 3 (شريط 320) —

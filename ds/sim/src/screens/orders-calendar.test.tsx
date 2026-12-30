@@ -263,8 +263,12 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect((firstHead.textContent ?? '').trim()).toBe('متأخرةطلب واحد');
     expect(firstHead.querySelector('.mds-agenda-list-heading-dot')).toBeNull();
     const odRow = groups[0]!.querySelector('.mds-object-row') as HTMLElement;
-    expect(odRow.querySelector('.mds-agenda-list-time')?.textContent).toContain('25/11');
-    expect(odRow.querySelector('.mds-status-badge')?.textContent).toContain('متأخر');
+    /* جولة المكوّنات (أمر المالك، البند 2أ): الطلب صف واحد في كل مكان —
+       OrderRow في القائمة كما في التقويم: التاريخ في عمود النهاية
+       (value) و«متأخر» كلمة ملوّنة تحته. */
+    expect(odRow.classList.contains('mds-order-row')).toBe(true);
+    expect(odRow.querySelector('.mds-object-row-value')?.textContent).toContain('25/11');
+    expect(odRow.querySelector('.mds-object-row-time--problem')?.textContent).toContain('متأخر');
     expect(odRow.textContent).not.toContain('25/11/2026');
     // ثم «اليوم» بنقطته وعدده الكلامي — البذرة فيها 13 طلبًا بعد مغادرة 1210؟
     // لا: 1210 غادر اليوم إلى الماضي فيبقى 12: «اليوم12 طلبًا»

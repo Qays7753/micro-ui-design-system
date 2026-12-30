@@ -63,7 +63,6 @@ import {
   PeriodSwitcher,
   formatDuration,
   PlusIcon,
-  StatusBadge,
   Surface,
   Toast,
   ViewListIcon,
@@ -71,6 +70,7 @@ import {
   usePresence,
   WeekStrip,
 } from '@micro/ds';
+import type { OrderRowProps } from '@micro/ds';
 import type { AgendaDay, MonthGridFoldHandle, Tone } from '@micro/ds';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -361,6 +361,24 @@ export function OrdersScreen() {
    * ولو كانت تسميتها «اليوم».
    */
   const dayDmy = (iso: string) => dateDisplay(iso)?.split('/').slice(0, 2).join('/') ?? '';
+  /* صف الطلب الواحد (أمر المالك، جولة المكوّنات البند 2): OrderRow في
+   * التقويم والقائمة بالخصائص نفسها. الاسم أهم من المدة: عنوان بسطرين
+   * إن لزم (labelLines)، والوقت وحده في عمود النهاية والمدة كلمة تحتـه
+   * (extraStatus) فلا يأخذ الوقتُ مكان الاسم. والسطر الثاني أجزاء
+   * بفاصلة «،» (لا «·»). */
+  const orderRow = (o: Order, endValue?: string): OrderRowProps => {
+    const s = STATUS[orderStatusOf(o)];
+    return {
+      label: orderTitleBase(o),
+      labelLines: 2,
+      caption: [orderTitleEnd(o), o.customer, `طلب ${o.id}`].filter((p): p is string => Boolean(p)),
+      value: endValue ?? (o.time ? (time12(o.time) ?? 'بلا وقت') : 'بلا وقت'),
+      ...(o.durationMinutes && !endValue ? { extraStatus: { label: formatDuration(o.durationMinutes), tone: 'neutral' as const } } : {}),
+      ...(s ? { status: { label: s.label, tone: s.tone } } : {}),
+      swipeAction: { label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) },
+      onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
+    };
+  };
   const agendaDays: readonly AgendaDay[] = (() => {
     const byDay = new Map<string, Order[]>();
     for (const o of orders) {
@@ -385,23 +403,13 @@ export function OrdersScreen() {
         rows: dayOrders
           .sort((a, b) => (a.time ?? 'zz:zz').localeCompare(b.time ?? 'zz:zz'))
           .map((o) => {
-            const s = STATUS[orderStatusOf(o)];
+            /* القرار 83 (المنتج أولاً): السطر الأول عنوان الطلب، والثاني
+               الكمية ثم اسم العميل ثم رقم الطلب — OrderRow كما في
+               التقويم (الصف الواحد). `time` مفتاح React وحده هنا. */
             return {
-              /* القرار 83 (المنتج أولاً) + البندان 215 و216 (أمر المنسق
-                 27/12: «في التقويم يعمل ذلك بـlabelEnd: استعمله في
-                 القائمة»): السطر الأول عنوان الطلب والكمية في نهايته
-                 لا تُقص أبداً — الاسم وحده يُختصر — والثاني اسم العميل
-                 ثم رقم الطلب. */
               label: orderTitleBase(o),
-              labelEnd: orderTitleEnd(o),
-              caption: o.customer ? `${o.customer} · طلب ${o.id}` : `طلب ${o.id}`,
-              time:
-                o.time
-                  ? `${time12(o.time) ?? ''}${o.durationMinutes ? ` · ${formatDuration(o.durationMinutes)}` : ''}`
-                  : 'بلا وقت',
-              // د3: الشارة بنغمة حالتها — مجدول ومكتمل بلا شارة
-              badge: s ? <StatusBadge tone={s.tone} label={s.label} /> : undefined,
-              onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
+              time: o.time ?? '',
+              order: orderRow(o),
             };
           }),
       }));
@@ -421,11 +429,12 @@ export function OrdersScreen() {
         date: 'متأخرة',
         rows: overdueRows.map((o) => ({
           label: orderTitleBase(o),
-          labelEnd: orderTitleEnd(o),
-          caption: o.customer ? `${o.customer} · طلب ${o.id}` : `طلب ${o.id}`,
           time: dayDmy(o.dueDate ?? ''),
-          badge: <StatusBadge tone="problem" label="متأخر" />,
-          onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
+          /* نهاية الصف تاريخ المتأخر («20/11») وتحته «متأخر» — كما كان. */
+          order: {
+            ...orderRow(o, dayDmy(o.dueDate ?? '')),
+            status: { label: 'متأخر', tone: 'problem' as const },
+          },
         })),
       }
     : null;
@@ -657,7 +666,7 @@ export function OrdersScreen() {
                      المعتمدة وفي عرض القائمة: من نص إلى نص، لا شيء فوق
                      الأول ولا بعد الأخير. حاوية التركيز نفسها صارت السطح
                      (focusNextInList يقريء [data-flip-key] من أي حاوي). */
-                  <Surface flip ref={selectedRowsRef}>
+                  <Surface flip density="list" ref={selectedRowsRef}>
                     {heldSelected.map((o) => (
                       <div
                         key={o.id}
@@ -679,32 +688,11 @@ export function OrdersScreen() {
                             العميل كما كان (orderSearchText يشمله)،
                             والاسم المقروء بالترتيب المرسوم نفسه (label
                             ثم caption — بناء sr في OrderRow). */}
-                        <OrderRow
-                          /* MICRO-R7 (06-rows §3): البندان 215 و216 حُلا —
-                             الكمية («× 150») أول السطر الثاني لا نهاية
-                             العنوان، والوقت في عمود النهاية (value) مع
-                             الحالة كلمة ملوّنة تحته. قارئ الشاشة يسمع
-                             الكل مرة واحدة (sr في OrderRow). */
-                          label={orderTitleBase(o)}
-                          caption={[
-                            orderTitleEnd(o),
-                            o.customer,
-                            `طلب ${o.id}`,
-                          ].filter((p): p is string => Boolean(p))}
-                          /* البند 3 (الجولة 4): الوقت ومعه المدة إن وجدت —
-                             بلا وقت يبقى «بلا وقت». */
-                          value={
-                            o.time
-                              ? `${time12(o.time)!}${o.durationMinutes ? ` · ${formatDuration(o.durationMinutes)}` : ''}`
-                              : 'بلا وقت'
-                          }
-                          status={(() => {
-                            const s = STATUS[orderStatusOf(o)];
-                            return s ? { label: s.label, tone: s.tone } : undefined;
-                          })()}
-                          swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) }}
-                          onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                        />
+                        {/* MICRO-R7 (06-rows §3): الكمية أول السطر الثاني،
+                            والوقت في عمود النهاية والحالة كلمة تحته —
+                            قارئ الشاشة يسمع الكل مرة واحدة (sr في OrderRow).
+                            الصف نفسه في القائمة (orderRow). */}
+                        <OrderRow {...orderRow(o)} />
                       </div>
                     ))}
                   </Surface>

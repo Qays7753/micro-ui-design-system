@@ -548,3 +548,29 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     );
   });
 });
+
+describe('OrderRow — labelLines={2} في الشكل المشترك (أمر المالك، جولة المكوّنات: الاسم أهم من المدة)', () => {
+  it('الاسم بسطرين بلا SlideName (mds-clamp-2)، والوقت وحده في عمود النهاية والمدة كلمة تحته', () => {
+    const { container } = render(
+      <OrderRow
+        label="جلسة اختيار — عينات الأعراس"
+        labelLines={2}
+        caption={['سلمى الحوراني', 'طلب 1210']}
+        value="11:00 ص"
+        extraStatus={{ label: '45 دقيقة', tone: 'neutral' }}
+        onPress={() => {}}
+      />,
+    );
+    const title = container.querySelector('.mds-object-row-title')!;
+    expect(title.classList.contains('mds-clamp-2')).toBe(true);
+    expect(title.innerHTML).not.toContain('mds-slide-name');
+    expect(container.querySelector('.mds-order-row--label-2')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row-end .mds-object-row-value')?.textContent).toContain('11:00');
+    expect(container.querySelector('.mds-object-row-end .mds-object-row-time')?.textContent).toBe('45 دقيقة');
+  });
+  it('دون labelLines يبقى الاسم سطراً واحداً يمشي (SlideName) كما في 06-rows', () => {
+    const { container } = render(<OrderRow label="شمعة معطرة" caption={[]} onPress={() => {}} />);
+    expect(container.querySelector('.mds-object-row-title')!.innerHTML).toContain('mds-slide-name');
+    expect(container.querySelector('.mds-order-row--label-2')).toBeNull();
+  });
+});

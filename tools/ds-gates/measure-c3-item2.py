@@ -32,6 +32,11 @@ def box(page, js):
     return page.evaluate(js)
 
 
+def save(out):
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
 def main():
     env = dict(os.environ)
     env['VITE_MARKET_NEXT'] = '1'
@@ -41,6 +46,7 @@ def main():
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     out = {}
     try:
+      try:
         for _ in range(60):
             try:
                 urllib.request.urlopen(f'http://localhost:{PORT}/', timeout=2)
@@ -80,7 +86,7 @@ def main():
               });
             }"""
             # التقويم
-            out['calendar_rows'] = box(page, row_js)('.sim-ordcal .mds-order-row')
+            out['calendar_rows'] = page.evaluate(row_js, '.sim-ordcal .mds-order-row')
             out['calendar_card'] = box(page, """() => {
               const s = document.querySelector('.sim-ordcal .mds-surface'); if (!s) return null;
               const cs = getComputedStyle(s); const r = s.querySelector('.mds-order-row, .mds-object-row');
@@ -92,7 +98,7 @@ def main():
             }""")
             # القائمة
             tap(page, page.get_by_role('button', name='اعرض كقائمة'), 1200)
-            out['list_rows'] = box(page, row_js)('.sim-ordcal .mds-agenda-list .mds-object-row')
+            out['list_rows'] = page.evaluate(row_js, '.sim-ordcal .mds-agenda-list .mds-object-row')
             out['list_card'] = box(page, """() => {
               const s = document.querySelector('.sim-ordcal .mds-agenda-list .mds-surface'); if (!s) return null;
               const cs = getComputedStyle(s); const r = s.querySelector('.mds-object-row');
@@ -122,7 +128,6 @@ def main():
             page.wait_for_timeout(900)
             out['sheet_settled'] = box(page, """() => { const p = document.querySelector('.mds-sheet-panel'); if (!p) return null;
               const b = p.getBoundingClientRect(); return { h: Math.round(b.height), top: Math.round(b.top), vh: innerHeight }; }""")
-            tap(page, page.locator('.mds-sheet button[aria-label="أغلق"]').last, 900)
             tap(page, page.locator('.mds-sheet button[aria-label="أغلق"]').last, 900)
 
             # التوصيل: «مضى يومها»
@@ -158,6 +163,10 @@ def main():
             out['notif_photos'] = box(page, """() => ({ imgs: [...document.querySelectorAll('.mds-sheet img, .mds-notifications img')].length,
                                                        letters: [...document.querySelectorAll('.mds-sheet .mds-entity-mark-letter, .mds-sheet [class*="avatar-letter"]')].length })""")
             browser.close()
+      except Exception as e:  # noqa: BLE001
+            out['error'] = str(e)[:300]
+            save(out)
+            raise
     finally:
         dev.terminate()
         try:

@@ -359,6 +359,7 @@ export function OrderRow({
         /* The shared press face rides the shared pressed class; the
            statusInline mode keeps its own above. */
         isPressed ? 'mds-object-row--pressed' : '',
+        labelLines === 2 ? 'mds-order-row--label-2' : '',
         className,
       ]
         .filter(Boolean)
@@ -384,9 +385,13 @@ export function OrderRow({
         {leading ? <span className="mds-order-row-leading">{leading}</span> : null}
         <span className="mds-object-row-text">
           {/* 06-rows §1/§2: الاسم على سطر واحد دائماً — SlideName داخل
-              عنوان الصف المشترك؛ القارئ يسمعه كاملاً (الحركة شكل لا نص). */}
-          <span className="mds-object-row-title mds-type-body-strong">
-            <SlideName>{label}</SlideName>
+              عنوان الصف المشترك؛ القارئ يسمعه كاملاً (الحركة شكل لا نص).
+              استثناء بأمر المالك (جولة المكوّنات، 31/12): labelLines={2}
+              في الشكل المشترك أيضاً — الاسم أهم من المدة فيعمود
+              النهاية، فيظهر كاملاً على سطرين إن لزم (النموذج .rw .m b
+              يلتف التفافاً حراً) بلا SlideName. */}
+          <span className={['mds-object-row-title', 'mds-type-body-strong', labelLines === 2 ? 'mds-clamp-2' : ''].filter(Boolean).join(' ')}>
+            {labelLines === 2 ? label : <SlideName>{label}</SlideName>}
           </span>
           {route ? (
             <RouteLine variant="compact" from={route.from} to={route.to} />
