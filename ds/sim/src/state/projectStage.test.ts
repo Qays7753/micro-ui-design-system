@@ -19,15 +19,16 @@ function run(state: SimState, ...actions: SimAction[]): SimState {
 
 const enter = (stage: 'none' | 'empty' | 'active'): SimAction => ({ type: 'project/enter-stage', stage });
 
-/** بيانات المالك كلها فارغة فعلاً (وليس علم واجهة). */
-function expectTrulyEmpty(s: SimState) {
+/** بيانات المالك كلها فارغة فعلاً (وليس علم واجهة) — والمنتجات في
+ *  الدخول من صفحة السيناريوهات؛ project/wipe القائم لا يمسها. */
+function expectTrulyEmpty(s: SimState, withProducts = true) {
   expect(s.movements).toEqual([]);
   expect(s.debts).toEqual([]);
   expect(s.deliveries).toEqual([]);
   expect(s.orders.filter((o) => o.project === 'yasmine')).toEqual([]);
   expect(s.bookings.filter((b) => b.project === 'yasmine')).toEqual([]);
   expect(s.paymentSchedules).toEqual([]);
-  expect(s.products).toEqual([]);
+  if (withProducts) expect(s.products).toEqual([]);
   expect(projectIsEmpty(s)).toBe(true);
 }
 
@@ -190,7 +191,7 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
     const y = run(S(), { type: 'project/wipe' });
     expect(projectStage(y)).toBe('empty');
     expect(y.openingState).toBe('unasked');
-    expectTrulyEmpty(y);
+    expectTrulyEmpty(y, false);
     // والريف كذلك: حجوزاته مع طلباته.
     const r = run(S(), { type: 'project/switch', project: 'reef' }, { type: 'project/wipe' });
     expect(projectStage(r)).toBe('empty');

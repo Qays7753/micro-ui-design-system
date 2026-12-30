@@ -416,7 +416,6 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
         openingState: 'unasked',
       };
-    }
     /* MICRO-R8 (القسم 4): دخول المرحلة من صفحة السيناريوهات — البيانات
        فارغة فعلاً وبيانات المشروع المزروع محفوظة (projectStage.ts). */
     case 'project/enter-stage':
