@@ -56,6 +56,8 @@ import { periodFigures, type FiguresInput } from '../indicators/figures';
 import { periodRange } from '../indicators/periods';
 import { unresolvedAbsenceGap } from '../state/review';
 import type { AskCell, AskInlinePart, AskPart, AskQuestionRow, SimStateLike } from './types';
+import { TOPICS_84, displayTextOf, questionsOfTopic, topicOf } from './questionsCatalog';
+import { QUESTIONS_84 } from './questions84';
 
 const w = (text: string): AskInlinePart => ({ t: 'word', text });
 const a = (fils: number): AskInlinePart => ({ t: 'amount', fils });
@@ -979,8 +981,8 @@ export const DRIVER_FINANCE_KEYS: readonly string[] = [
  *  المشروع. الأسئلة المعروضة هي التي لها أجوبة صحيحة في المحاكاة
  *  (محرك SA4 نفسه — availableQuestions). ── */
 
-/** مجموعات الأسئلة بحسب الموضوع (لكل سؤال جواب صحيح في المحاكاة). */
-export const QUESTION_TOPICS: ReadonlyArray<{ topic: string; questions: readonly string[] }> = [
+/** موضوعات أسئلة الدور القديمة (كم دخل هذا الأسبوع…) — سؤالان مرتبطان بعدها من موضوعها القديم. */
+export const LEGACY_TOPICS: ReadonlyArray<{ topic: string; questions: readonly string[] }> = [
   { topic: 'اليوم والطلبات', questions: ['شو عندي اليوم؟', 'وين صار طلب رنا؟'] },
   { topic: 'الدخل والمبيعات', questions: ['كم دخل هذا الأسبوع؟', 'كم مبيعات اليوم؟', 'كم خرج هذا الأسبوع؟', 'كم معدل الطلب عندي؟'] },
   { topic: 'الصناديق والرصيد', questions: ['كم في الصناديق الآن؟', 'كم رصيدي الآن؟', 'كم معي الآن؟'] },
@@ -991,9 +993,27 @@ export const QUESTION_TOPICS: ReadonlyArray<{ topic: string; questions: readonly
   { topic: 'مهام السائق', questions: ['شو مهامي اليوم؟'] },
 ];
 
-/** بند 6: سؤالان مرتبطان بعد كل جواب — من موضوعه نفسه (بلا المسؤول)،
- *  وإن انفرد موضوعه فبديلان من أسئلة دوره المعروفة. */
+/** MICRO-R8 (البند 3): الموضوعات الأحد عشر — أسئلة الـ84 بترتيبها (الأسئلة
+ *  نفسها من ملف الـ84)؛ وأسئلة الدور القديمة تبقى لأسئلة الدور. */
+export const QUESTION_TOPICS: ReadonlyArray<{ topic: string; questions: readonly string[] }> = [
+  ...TOPICS_84.map((t) => ({ topic: t.topic, questions: questionsOfTopic(t).map((q) => q.question) })),
+  ...LEGACY_TOPICS,
+];
+
 export function relatedQuestionsOf(question: string, role: string): string[] {
+  /* MICRO-R8 (البند 3): سؤالان مرتبطان بعد كل جواب من موضوع سؤاله نفسه. */
+  if (role === 'owner') {
+    const asked84 = QUESTIONS_84.find((q) => q.question === question || displayTextOf(q) === question);
+    if (asked84 !== undefined) {
+      const topic = topicOf(asked84.n);
+      if (topic !== undefined) {
+        return questionsOfTopic(topic)
+          .filter((q) => q.n !== asked84.n)
+          .slice(0, 2)
+          .map((q) => displayTextOf(q));
+      }
+    }
+  }
   const available = new Set(availableQuestions(role as never).map((q) => q.question));
   const group = QUESTION_TOPICS.find((g) => g.questions.includes(question));
   if (group) {

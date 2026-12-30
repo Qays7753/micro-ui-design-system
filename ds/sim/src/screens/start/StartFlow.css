@@ -733,7 +733,7 @@
   position: absolute;
   inset: 0;
   background: var(--mds-color-canvas);
-  padding: var(--mds-space-80) var(--mds-space-16) 0;
+  padding: var(--mds-space-100) var(--mds-space-16) 0;
 }
 
 .sim-start-j11-backtitle {

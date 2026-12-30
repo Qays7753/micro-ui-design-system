@@ -30,7 +30,7 @@ import { ArrowBackIcon, AskButton } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { BarLogo } from '../../shell/BarLogo';
 import { ContextBarShell } from '../parts';
-import { SearchNextGuest, SearchNextHost } from '../search/SearchNext';
+import { SearchNextHost } from '../search/SearchNext';
 import { SEARCH_NEXT_READY } from '../../state/featureFlags';
 import { useScrollRestore } from '../../motion/scrollRestore';
 import { useScreenPinned } from '../../motion/screenPresence';
@@ -171,11 +171,9 @@ export function MarketNextFlow({ guest = false }: { guest?: boolean }) {
             </>
           );
         }
-        /* الجذر: صفحة الزائر الجديدة. البحث في الشريط يفتح «بحث
-            السوق الموجود» — صفحة السوق كاملة وحقلها معتمداً. */
-        if (SEARCH_NEXT_READY) {
-          return <SearchNextGuest screen="market">{guestRoot}</SearchNextGuest>;
-        }
+        /* الجذر: صفحة الزائر الجديدة، والبحث في شريطها العلوي وحده
+         * (GuestShell) — MICRO-R8 (الوكيل الأول البند 5أ): الشريط الثاني
+         * (SearchNextGuest تحتها) أُزل، فلا شريطي بحث فوق بعضهما. */
         return guestRoot;
       }
       /* الرئيسية: شريط السوق الرئيسي نفسه (مربع البحث تحت الشريط كما

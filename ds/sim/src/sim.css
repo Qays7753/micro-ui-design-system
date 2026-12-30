@@ -4386,3 +4386,119 @@ button.sim-later--tap {
   grid-template-columns: 1fr 1fr;
   gap: var(--mds-space-8);
 }
+
+/* البند 3: ورقة «كل الأسئلة» — تركيب في الشاشة (2-questions.css): صف
+   السؤال وسهمه، ومكان [اسم]/[منتج] شرطة بارزة، وبلاطات المواضيع وبطاقة
+   الاكتشاف، وبلا نتيجة. */
+.sim-a84-q {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-space-16);
+}
+.sim-a84-q p,
+.sim-a84-none p {
+  margin: 0;
+}
+.sim-a84-q-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+  padding: var(--mds-space-12) 0;
+  border: 0;
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  background: none;
+  color: var(--mds-color-text-primary);
+  font: inherit;
+  text-align: start;
+}
+.sim-a84-q-row:last-child {
+  border-block-end: 0;
+}
+.sim-a84-q-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+.sim-a84-q-text {
+  display: grid;
+  gap: var(--mds-space-4);
+}
+.sim-a84-q-caption {
+  color: var(--mds-color-text-secondary);
+}
+.sim-a84-q-slot {
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-text);
+}
+.sim-a84-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mds-layout-tile-gap);
+}
+.sim-a84-tile,
+.sim-a84-new {
+  display: grid;
+  gap: var(--mds-space-4);
+  justify-items: start;
+  align-content: start;
+  padding: var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font: inherit;
+  text-align: start;
+}
+.sim-a84-new {
+  border-color: transparent;
+  background-color: var(--mds-color-brand-selected-bg);
+}
+.sim-a84-tile .mds-type-caption,
+.sim-a84-new .mds-type-caption {
+  color: var(--mds-color-text-secondary);
+}
+.sim-a84-tile svg {
+  margin-block-end: var(--mds-space-4);
+  color: var(--mds-color-brand-data);
+}
+.sim-a84-tile:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+.sim-a84-new:active {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+.sim-a84-none {
+  display: grid;
+  gap: var(--mds-space-12);
+}
+
+/* ── MICRO-R8 §6 (النموذج 6-time.css) — الوكيل الثالث: وقت التسليم في
+   نموذج البيع. ─────────────────────────────────────────────────── */
+.sim-order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-layout-field-to-field);
+}
+
+.sim-order-when {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+/* الوقت والمدة بجانب بعضهما، وينزلان تحت بعضهما حين يضيق المكان. */
+.sim-order-time {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--mds-space-24);
+}
+
+/* حقلا المكتبة بعرض 100% افتراضياً وتُحقن أنماطهما بعد sim.css —
+   خصوصية أعلى تُبقيهما بحجم محتواهما داخل السطر (كما في النموذج). */
+.sim-order-time > .mds-time-field,
+.sim-order-time > .mds-duration-field {
+  inline-size: auto;
+}
