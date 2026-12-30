@@ -390,17 +390,18 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       /* «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع
          المفتوح وحده — المشاريع الأخرى والحساب لا يتغيران. ياسمين
          بياناته في الحالة فتُمسح من مصدرها (طلباته وحركاته وديونه
-         وتوصيلاته وحجوزاته ومواعيد دفعه)، والريف حركاته عرض ثابت
-         (REEF) فيُعلَّم في wipedProjects ليُعرض فارغاً. */
+         ومواعيد دفعه)، والريف حركاته عرض ثابت (REEF) فيُعلَّم في
+         wipedProjects ليُعرض فارغاً. */
+      /* أمر المالك (جولة المكوّنات، 31/12): المسح لا يشمل السوق ولا
+         التوصيل — التوصيلات (deliveries) والحجوزات (bookings) لا تُعدّ
+         في «سيُمسح» وتبقى بعد المسح ظاهرة في «التوصيل»؛ والمشروع بعده
+         «فارغ» من البيانات وحدها (projectIsEmpty لا يعدّهما). */
       /* MICRO-R8 (القسم 4): المشروع الممسوح «فارغ» من بياناته (projectStage)
          — ورصيد بدايته غير مكتوب فبطاقة «كم معك الآن؟» مكان الرصيد. */
       if (state.project === 'reef') {
         return {
           ...state,
           orders: state.orders.filter((o) => o.project !== 'reef'),
-          // حجوزات الريف في الحالة كطلباته — تُمسح معها حتى يكون الممسوح
-          // فارغاً فعلاً (بلا توصيلة) في «التوصيل» وفي projectStage.
-          bookings: state.bookings.filter((b) => b.project !== 'reef'),
           wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
           openingState: 'unasked',
           projectCreatedAt: SIM_TODAY,
@@ -411,8 +412,6 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         movements: [],
         debts: [],
         orders: state.orders.filter((o) => o.project !== 'yasmine'),
-        deliveries: [],
-        bookings: state.bookings.filter((b) => b.project !== 'yasmine'),
         paymentSchedules: [],
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
         openingState: 'unasked',
