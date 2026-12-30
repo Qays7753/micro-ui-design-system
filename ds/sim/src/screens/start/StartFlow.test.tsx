@@ -85,4 +85,29 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
     fireEvent.click(screen.getByText(START_TEXTS.waiting.cancel));
     expect(screen.getByText(START_TEXTS.cancelled.banner)).toBeTruthy();
   });
+
+  it('J05 (جولة المكوّنات): بطاقات الأدوار StartCard من المكتبة — لا أزرار خام ولا رسم يدوي', () => {
+    const { container } = render(<StartFlow startScreen="roles" />);
+    const cards = container.querySelectorAll('button.mds-start-card.mds-start-card--choice');
+    expect(cards).toHaveLength(4);
+    /* «أدير مشروعي» مختارة عند الفتح (النموذج) — aria-pressed من
+     * المكوّن، والمربع 24 داخلها، والرسم صورة في صندوق 60. */
+    expect(cards[0].getAttribute('aria-pressed')).toBe('true');
+    expect(cards[0].querySelector('.mds-start-card-mark svg')).toBeTruthy();
+    expect(cards[0].querySelector('.mds-start-card-art--choice img')).toBeTruthy();
+    /* لا شيء من الرسم اليدوي القديم. */
+    expect(container.querySelector('.sim-start-role, .sim-start-check, .sim-start-card')).toBeNull();
+    /* StartArt في الشاشات ذات الرسم تحمل mode (shrink للزر المثبت، fill للترحيب). */
+    const roles = container.querySelector('.mds-start-art');
+    expect(roles).toBeNull(); // J05 بلا رسم
+  });
+
+  it('StartArt mode: الترحيب fill وشاشات الزر المثبت shrink (كانت قواعد خارجية)', () => {
+    const { unmount } = render(<StartFlow startScreen="welcome" />);
+    expect(document.querySelector('.mds-start-art')?.className).toContain('mds-start-art--fill');
+    unmount();
+    render(<StartFlow startScreen="browser" />);
+    expect(document.querySelector('.mds-start-art')?.className).toContain('mds-start-art--shrink');
+  });
+
 });
