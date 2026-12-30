@@ -336,6 +336,12 @@ function BalanceRowGarden() {
           <BalanceRow label="درج الكاش" caption="صندوق" amount="-120.500" direction="out" trailing={{ label: 'تحت الصفر', tone: 'problem' }} />
         </Surface>
       </div>
+      {/* جولة المكوّنات (31/12/2026، البند 3): المبلغ المفقود «—» لا صفر. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.missing')}</span>
+        <Surface>
+          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={null} direction="in" ageDays={5} />
+        </Surface>
+      </div>
       {/* صف بلا سطر ثانٍ: في الوسط (R06 — الأم جهاد). */}
       <div className="lab-row lab-row--full"><span className="lab-label">صف بسطر واحد (R06)</span>
         <Surface>

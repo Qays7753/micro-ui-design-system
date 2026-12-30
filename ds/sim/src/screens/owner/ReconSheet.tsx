@@ -260,8 +260,9 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
               {current.diff < 0 ? `يوجد نقص ${moneyText(absDiff)}` : `توجد زيادة ${moneyText(absDiff)}`}
             </p>
           </Surface>
-          {/* قائمة الأسئلة: صفوف ObjectRow plain بلا علامة ولا سهم. */}
-          <Surface>
+          {/* قائمة الأسئلة: صفوف ObjectRow plain بلا علامة ولا سهم —
+              المسافة عن الرأس من صنف الشاشة (تركيب) لا من صنف المكتبة. */}
+          <Surface className="sim-recon-list">
             {questions.map((q) => (
               <ObjectRow
                 key={q}
