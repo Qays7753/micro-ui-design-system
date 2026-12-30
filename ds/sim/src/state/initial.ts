@@ -307,7 +307,7 @@ export function initialState(): SimState {
     tabOrder: 'b',
     // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
     // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
-    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true, unknownOpening: false, voice: 'allow', voiceScript: 'expense' },
+    toggles: { offline: false, slow: false, saveError: false, assistantFail: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true, unknownOpening: false, voice: 'allow', voiceScript: 'expense' },
     identity: {
       brandAnchor: null,
       brandText: null,

@@ -13,6 +13,7 @@
 import { PRODUCTS } from '../data';
 import { todayISO } from '../state/clock';
 import { nearestQuestions, type AskRole } from './ask';
+import { startQuestionsFor } from './answers';
 import { normalizeArabic } from './normalize';
 import { TOPICS_84, questionsOfTopic } from './questionsCatalog';
 import { QUESTIONS_84 } from './questions84';
@@ -46,21 +47,27 @@ const STOP = new Set([
   'لي', 'لا', 'ما', 'اوكي', 'عشان', 'هاد', 'هاي', 'يلي',
 ]);
 
-/** كلمات النص المهمة: «هال» تصير «ال»، وحرف الجر (ب، ل، وال) يُحذف من أول الكلمة. */
-const wordsOf = (text: string): string[] => {
-  const out: string[] = [];
+/** كلمات النص المهمة: «هال» تصير «ال»، وحرف الجر (ب، ل، وال) يُحذف من أول الكلمة.
+ *  كل كلمة مجموعة صيغها (الأصل وما بعد حذف حرف الجر) فلا تُحسب مرتين. */
+function parseWords(text: string): string[][] {
+  const out: string[][] = [];
   for (const raw of normalizeArabic(text).replace(/(^|[^\u0621-\u064A])هال/g, '$1ال').split(/[^\u0621-\u064A]+/)) {
-    const candidates = raw.length >= 2 && !STOP.has(raw) ? [raw] : [];
+    if (raw.length < 2 || STOP.has(raw)) continue;
     const stripped = raw.replace(/^(?:وال|ب|ل)/, '');
-    if (stripped.length >= 3 && !STOP.has(stripped)) candidates.push(stripped);
-    for (const c of candidates) if (!out.includes(c)) out.push(c);
+    out.push(stripped.length >= 3 && !STOP.has(stripped) ? [raw, stripped] : [raw]);
   }
   return out;
-};
+}
+
+/** كل صيغ كلمات النص. */
+const wordsOf = (text: string): string[] => parseWords(text).flat();
 
 /** كلمتان تتشابهان: نفس الكلمة، أو إحداهما بادئة للأخرى (4 أحرف فأكثر: ربح/ربحت، فلوس/فلوسي). */
 const alike = (a: string, b: string): boolean =>
   a === b || (a.length >= 4 && b.startsWith(a)) || (b.length >= 4 && a.startsWith(b));
+
+/** كلمة من السؤال والنص فيه إحدى صيغها. */
+const wordIn = (questionWord: string[], text: string[][]): boolean => text.some((forms) => forms.some((f) => questionWord.some((q) => alike(q, f))));
 
 /** كلمة واحدة تدل على سؤال من الـ84 حين لا يشترك السؤال في كلمتين. */
 const KEYWORD_84: Readonly<Record<string, number>> = {
@@ -82,11 +89,13 @@ const PROJECT_WORDS = new Set([
 
 /** سؤال من الـ84 يشترك مع النص في كلمتين، أو كلمة واحدة دالة. */
 function question84In(text: string): number | undefined {
-  const words = wordsOf(text);
+  const textWords = parseWords(text);
+  const words = textWords.flat();
   let best: { n: number; score: number; length: number } | undefined;
   for (const q of QUESTIONS_84) {
-    const shared = wordsOf(q.question).filter((w) => words.some((x) => alike(x, w)));
-    const length = shared.reduce((t, w) => t + w.length, 0);
+    const parsed = parseWords(q.question);
+    const shared = parsed.filter((forms) => wordIn(forms, textWords));
+    const length = shared.reduce((t, forms) => t + forms[0]!.length, 0);
     if (best === undefined || shared.length > best.score || (shared.length === best.score && length > best.length)) {
       best = { n: q.n, score: shared.length, length };
     }
@@ -113,10 +122,17 @@ export function adviceFor(text: string): string {
   return 'اكتب كل مصروف يوم حدوثه، وراجع مبيعاتك ومصاريفك آخر كل أسبوع؛ الصورة المنتظمة أنفع من كبيرة متأخرة.';
 }
 
+/** أقرب سؤالين من أسئلة الدور — كما في محرك «اسأل» نفسه، وما نقص من أسئلة البداية. */
+export function nearestTwo(s: SimStateLike, role: AskRole, text: string): string[] {
+  const near = nearestQuestions(role, text, 2);
+  const fill = startQuestionsFor(s, role).filter((q) => !near.includes(q));
+  return [...near, ...fill].slice(0, 2);
+}
+
 /** بعد الإرسال: المساعد الذكي يصنّف السؤال أولاً — أمثلة ثابتة. */
 export function classifyQuestion(text: string, s: SimStateLike, role: AskRole = 'owner'): AssistantReply {
   const n = normalizeArabic(text);
-  const nearest = nearestQuestions(role, text, 2);
+  const nearest = nearestTwo(s, role, text);
   const words = wordsOf(text);
   if (n.replace(/[^\u0621-\u064A]/gu, '').length < 2 || (words.length === 0 && nearest.length === 0)) {
     return { kind: 'unclear', nearest };
@@ -134,6 +150,9 @@ export function classifyQuestion(text: string, s: SimStateLike, role: AskRole = 
 }
 
 /* ── حالة الإرسال ── */
+
+/** ما يستغرقه «يُرسل الآن» قبل أن يصنف المساعد السؤال — حركة التفكير الموجودة. */
+export const ASSISTANT_SEND_MS = 900;
 
 /** أسئلة المساعد الذكي لليوم — أسئلة مشروعك بلا حد. */
 export const ASSISTANT_DAILY_LIMIT = 20;
