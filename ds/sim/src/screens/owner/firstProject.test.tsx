@@ -14,6 +14,7 @@ import { SimProvider } from '../../state/store';
 import { initialState } from '../../state/initial';
 import { reducer } from '../../state/reducer';
 import { MARKET_LISTINGS } from '../../data/marketData';
+import { FUNDS } from '../../data';
 import { DATA_VERSION } from '../../state/storage';
 import { hasSaleOrExpense } from '../../state/projectStage';
 import type { SimAction, SimState } from '../../state/types';
@@ -309,10 +310,36 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     }
     await goTab('مشروعي الآن');
     await press(screen.getByRole('button', { name: 'أنشئ مشروعك' }));
-    // شاشة اسم المشروع (V-04 «مشروع جديد بسرعة» — القائمة على main): الاسم
-    // إلزامي (2–40)، و«أنشئ المشروع» يدخل المشروع فارغاً.
-    expect(document.querySelector('[data-sim-screen-body="quickProject"]')).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('اسم المشروع'), { target: { value: 'ورشة الريم' } });
+    // شاشة الاسم J06 المستخرجة من رحلة الدخول كما هي (MICRO-R8 البند 2):
+    // «ما اسم مشروعك؟» والحقل placeholder وحده، و«أنشئ المشروع» يدخل
+    // المشروع فارغاً باسمه.
+    expect(document.querySelector('[data-start-screen="projectName"]')).toBeTruthy();
+    expect(screen.getByText('ما اسم مشروعك؟')).toBeTruthy();
+    // الرجوع من شاشة الاسم يعيد إلى المكان الذي جاء منه (بلا مشروع:
+    // بطاقة «مشروعي الآن»).
+    await press(screen.getAllByRole('button', { name: 'رجوع' })[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    expect(screen.getAllByRole('button', { name: 'أنشئ مشروعك' }).length).toBeGreaterThan(0);
+    // ومن المالية: تفتح شاشة الاسم نفسها والرجوع يعيد إلى المالية.
+    await goTab('المالية');
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    await press(screen.getByRole('button', { name: 'أنشئ مشروعك' }));
+    expect(document.querySelector('[data-start-screen="projectName"]')).toBeTruthy();
+    await press(screen.getAllByRole('button', { name: 'رجوع' })[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 700));
+    });
+    // الرجوع يعيد إلى المالية بلا مشروع كما هي — بطاقة «أنشئ مشروعك».
+    expect(screen.getAllByRole('button', { name: 'أنشئ مشروعك' }).length).toBeGreaterThan(0);
+    expect(screen.getByText('هنا فلوس مشروعك')).toBeTruthy();
+    // الإنشاء: «أنشئ المشروع» من شاشة الاسم.
+    await press(screen.getByRole('button', { name: 'أنشئ مشروعك' }));
+    expect(document.querySelector('[data-start-screen="projectName"]')).toBeTruthy();
+    fireEvent.change(screen.getByPlaceholderText('اسم مشروعك'), { target: { value: 'ورشة الريم' } });
     await press(screen.getByRole('button', { name: 'أنشئ المشروع' }));
     expect(document.querySelector('[data-sim-screen-body="today"] .sim-first')).toBeTruthy();
     expect(document.querySelector('.sim-first .sim-start-title')?.textContent).toBe('ورشة الريم');
@@ -437,7 +464,7 @@ describe('MICRO-R8 البند 1 — أول بيع يظهر في «مبيعات �
     // المبيعات من الدالة الواحدة: لا بيع هنا — والعربون المحتفَظ إيراد
     // في صافي المبيعات وحده (أرقام مشروعك).
     const { periodFigures, periodRange } = await import('../../indicators');
-    const f = periodFigures({ movements: cancelled.movements, debts: cancelled.debts, orders: cancelled.orders, funds: cancelled.funds, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
+    const f = periodFigures({ movements: cancelled.movements, debts: cancelled.debts, orders: cancelled.orders, funds: FUNDS, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
     expect(f.sales).toBe(0);
     expect(f.keptPrepayments).toBe(12000);
     expect(f.netSales).toBe(12000);
@@ -453,7 +480,7 @@ describe('MICRO-R8 البند 1 — أول بيع يظهر في «مبيعات �
     await mount(returned);
     expect(heroValue()).toBe('25.000');
     const { periodFigures, periodRange } = await import('../../indicators');
-    const f = periodFigures({ movements: returned.movements, debts: returned.debts, orders: returned.orders, funds: returned.funds, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
+    const f = periodFigures({ movements: returned.movements, debts: returned.debts, orders: returned.orders, funds: FUNDS, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
     expect(f.sales).toBe(25000);
     expect(f.returnsAndDiscounts).toBe(-10000);
     expect(f.netSales).toBe(15000);
