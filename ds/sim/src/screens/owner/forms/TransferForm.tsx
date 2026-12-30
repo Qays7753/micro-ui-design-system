@@ -24,6 +24,7 @@ import type { FundId } from '../../../data/types';
 import { moneyText } from '../../parts';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { transfer } from '../../../state/ownerForms';
+import { fundFilsOrUnknown } from '../firstProject';
 import { fieldToFils, FORM_ERRORS, FormBody } from './shared';
 import { SaveButton } from '../../../motion/saveButton';
 
@@ -38,10 +39,12 @@ export function TransferForm({ onDismiss }: { onDismiss: () => void }) {
 
   // الرصيد الحالي تحت كل صندوق (P-66-2): خيار كل مختار يحمل رصيد صندوقه
   // من الحركات نفسها، فيُعرض في صف المختار لحظة اختياره.
+  /* المصدر الواحد (fundFilsOrUnknown ← fundOpeningKnown): رصيد صندوق غير
+   * معروف لا يُرقَّم تحت الخيار. */
   const fundOptions = FUNDS.map((f) => ({
     value: f.id,
     label: f.name,
-    balance: moneyText(fundBalance(state.movements, f.id)),
+    balance: fundFilsOrUnknown(state, state.movements, f.id) === null ? undefined : moneyText(fundBalance(state.movements, f.id)),
   }));
 
   const input = useMemo(() => ({ from, to, amount: amountFils, date: day, note: '' }), [from, to, amountFils, day]);

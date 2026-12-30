@@ -3,9 +3,10 @@
  */
 import { SIM_TODAY } from '../../data';
 import type { Question84 } from './shared';
-import { THIS_WEEK, addDays, c, countText, ctx, daySales, inRange, monthLabel, salesRowsOf, saved, sumOf, viewOf, w } from './shared';
+import { THIS_WEEK, addDays, c, ctx, daySales, inRange, monthLabel, ordersCount, salesRowsOf, saved, sumOf, viewOf, w } from './shared';
 
-const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+// 505: أسماء الأيام كما في التصميم (بلا أداة التعريف)
+const DAY_NAMES = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
 export const C_SALES: Question84[] = [
   {
@@ -17,7 +18,7 @@ export const C_SALES: Question84[] = [
       return {
         n: 21, shape: 'compare',
         sentence: [w(today > yesterday ? 'بعت اليوم أكثر من أمس.' : today < yesterday ? 'بعت اليوم أقل من أمس.' : 'بعت اليوم مثل أمس.')],
-        value: today === yesterday ? null : { fils: Math.abs(today - yesterday) }, source: 'اليوم، أمس',
+        value: today === yesterday ? null : { fils: Math.abs(today - yesterday) }, source: 'مبيعات اليوم وأمس',
         compare: { diff: today - yesterday, a: { label: 'اليوم', amount: today }, b: { label: 'أمس', amount: yesterday } },
       };
     },
@@ -32,7 +33,7 @@ export const C_SALES: Question84[] = [
       return {
         n: 22, shape: 'numberDetail',
         sentence: [c(rows.length), w(' حركات.')],
-        value: total === 0 ? null : { fils: total }, source: 'بيع مباشر، طلبات مسلّمة',
+        value: total === 0 ? null : { fils: total }, source: 'بيع مباشر وطلبات مسلَّمة هذا الأسبوع',
         list: { rows: [{ label: 'بيع مباشر', amount: sumOf(direct) }, { label: 'طلبات مسلّمة', amount: sumOf(delivered) }] },
       };
     },
@@ -46,8 +47,8 @@ export const C_SALES: Question84[] = [
       return {
         n: 23, shape: 'compare',
         sentence: [w(now > before ? 'طالعة.' : now < before ? 'نازلة.' : 'مثل الشهر الماضي.')],
-        value: now === before ? null : { fils: Math.abs(now - before) }, source: 'الشهران',
-        compare: { diff: now - before, a: { label: monthLabel(x.month.start), amount: now }, b: { label: monthLabel(x.prev.start), amount: before } },
+        value: now === before ? null : { fils: Math.abs(now - before) }, source: `مبيعات هذا الشهر و${monthLabel(x.prev.start)}`,
+        compare: { diff: now - before, a: { label: 'هذا الشهر', amount: now }, b: { label: monthLabel(x.prev.start), amount: before } },
       };
     },
   },
@@ -55,7 +56,12 @@ export const C_SALES: Question84[] = [
     n: 24, question: 'شو أكثر يوم ببيع فيه؟', keys: ['اكثر', 'يوم', 'ببيع'], shape: 'time',
     build: (s) => {
       const v = viewOf(s);
-      const dated = v.orders.filter((o) => o.dueDate !== null && o.status !== 'cancelled');
+      // كما في الصورة 505: الطلبات المسلَّمة في آخر 3 أشهر، كل طلب في يوم موعده.
+      const since = addDays(SIM_TODAY, -90);
+      const dated = saved(v)
+        .filter((m) => m.op === 'deliver' && m.type === 'in' && m.date >= since && m.linkedOrderId !== undefined)
+        .map((m) => v.orders.find((o) => o.id === m.linkedOrderId))
+        .filter((o): o is NonNullable<typeof o> => o !== undefined && o.dueDate !== null);
       const count = new Array<number>(7).fill(0);
       for (const o of dated) count[new Date(`${o.dueDate}T00:00:00Z`).getUTCDay()]! += 1;
       const topIndex = count.indexOf(Math.max(...count));
@@ -64,8 +70,8 @@ export const C_SALES: Question84[] = [
       return {
         n: 24, shape: 'time',
         sentence: dated.length === 0 ? [w('لا طلبات بموعد بعد.')] : [w(`${DAY_NAMES[topIndex]}.`), w(` تسلّم فيه ${shareWord} طلباتك.`)],
-        value: null, source: 'أعمدة أيام الأسبوع',
-        time: { bars: DAY_NAMES.map((label, i) => ({ label, value: count[i]!, current: i === topIndex })) },
+        value: null, source: 'الطلبات المسلَّمة في آخر 3 أشهر، كل طلب في يوم موعده',
+        time: { bars: DAY_NAMES.map((label, i) => ({ label, value: count[i]!, current: i === topIndex })), hint: 'عدد الطلبات المسلّمة في آخر 3 أشهر.', counts: true },
       };
     },
   },
@@ -76,9 +82,11 @@ export const C_SALES: Question84[] = [
       const avg = priced.length > 0 ? Math.round(priced.reduce((t, o) => t + (o.price ?? 0), 0) / priced.length) : null;
       return {
         n: 25, shape: 'number',
-        sentence: avg === null ? [w('لا طلب مسعّر بعد.')] : [w('تقريباً، من كل الطلبات التي لها سعر.')],
+        // 102: الجملة كما في التصميم، وزر «أضف طلباً» يصنع البيانات الناقصة
+        sentence: avg === null ? [w('لم تسلّم أي طلب له سعر بعد، فلا معدل أحسبه.')] : [w('تقريباً، من كل الطلبات التي لها سعر.')],
         value: avg === null ? null : { fils: avg },
-        source: `معدل ${countText(priced.length, 'طلب واحد', 'طلبان', 'طلبات', 'طلباً')}`,
+        source: `معدل ${ordersCount(priced.length)}`,
+        ...(avg === null ? { action: { label: 'أضف طلباً', target: 'newOrder' } } : {}),
       };
     },
   },
@@ -92,7 +100,7 @@ export const C_SALES: Question84[] = [
       return {
         n: 26, shape: 'number',
         sentence: [w(count >= before ? 'سلّمت أكثر من الشهر الماضي.' : 'سلّمت أقل من الشهر الماضي.')],
-        value: { word: countText(count, 'طلب واحد', 'طلبان', 'طلبات', 'طلباً') }, source: 'كلمة: عدد الطلبات المسلّمة',
+        value: { word: ordersCount(count) }, source: 'الطلبات المسلَّمة هذا الشهر',
       };
     },
   },
@@ -107,7 +115,7 @@ export const C_SALES: Question84[] = [
       return {
         n: 27, shape: 'number',
         sentence: total === 0 ? [w('لا خصومات ولا مرتجعات هذا الشهر.')] : [w(returns >= discounts ? 'أكثره مرتجعات.' : 'أكثره خصومات.')],
-        value: total === 0 ? null : { fils: total }, source: 'المرتجع والخصومات معاً. هذا الشهر',
+        value: total === 0 ? null : { fils: total }, source: 'المرتجع والخصومات هذا الشهر',
         list: { rows: [{ label: 'مرتجعات', amount: returns }, { label: 'خصومات', amount: discounts }] },
       };
     },
@@ -123,7 +131,7 @@ export const C_SALES: Question84[] = [
       return {
         n: 28, shape: 'list',
         sentence: first === undefined ? [w('لا طلب مسعّر بعد.')] : [w(`طلب ${first.customer}.`)],
-        value: null, source: 'الأول في بطاقة، ثم أربعة',
+        value: null, source: 'طلبات لها سعر، الأكبر أولاً',
         list: first === undefined ? { rows } : { rows, first: { id: first.id, label: first.content, caption: first.customer, amount: first.price, target: first.id } },
         action: first === undefined ? undefined : { label: 'افتح الطلب', target: first.id },
       };

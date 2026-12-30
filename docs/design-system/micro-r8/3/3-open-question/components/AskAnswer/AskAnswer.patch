@@ -1,0 +1,78 @@
+diff --git a/ds/src/components/AskAnswer/AskAnswer.css b/ds/src/components/AskAnswer/AskAnswer.css
+index abf4a5c18..8601050d3 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.css
++++ b/ds/src/components/AskAnswer/AskAnswer.css
+@@ -230,6 +230,11 @@
+   border-radius: var(--mds-radius-md);
+ }
+ 
++.mds-ask-answer-head {
++  display: flex;
++  flex-direction: column;
++}
++
+ .mds-ask-answer-kind {
+   display: inline-flex;
+   align-items: center;
+diff --git a/ds/src/components/AskAnswer/AskAnswer.test.tsx b/ds/src/components/AskAnswer/AskAnswer.test.tsx
+index 87344362e..02b15a430 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.test.tsx
++++ b/ds/src/components/AskAnswer/AskAnswer.test.tsx
+@@ -112,3 +112,13 @@ describe('AskAnswer A6 (K2.4)', () => {
+     expect(css).toMatch(/\[data-ds-motion-reduced='true'\] \.mds-ask-suggestions\s*\{[^}]*animation:\s*none/s);
+   });
+ });
++
++describe('AskAnswer advice (MICRO-R8-3)', () => {
++  it('سطر المصدر يُقرأ قبل النصيحة، وبلا شعار مايكرو', () => {
++    const { container } = render(<AskAnswer variant="advice">قارن بين الجديد والمستعمل.</AskAnswer>);
++    const text = container.textContent ?? '';
++    expect(text.indexOf('لم يرَ أرقامك')).toBeGreaterThan(-1);
++    expect(text.indexOf('لم يرَ أرقامك')).toBeLessThan(text.indexOf('قارن'));
++    expect(container.querySelector('.mds-ask-answer-symbol')).toBeNull();
++  });
++});
+diff --git a/ds/src/components/AskAnswer/AskAnswer.tsx b/ds/src/components/AskAnswer/AskAnswer.tsx
+index de82f3e0b..64a3c84b5 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.tsx
++++ b/ds/src/components/AskAnswer/AskAnswer.tsx
+@@ -61,9 +61,13 @@ export function AskAnswer({
+       ) : (
+         <>
+           {variant === 'advice' ? (
+-            <span className="mds-ask-answer-kind mds-type-label-strong">
+-              <AdviceIcon size={20} />
+-              {t('ask.advice')}
++            <span className="mds-ask-answer-head">
++              <span className="mds-ask-answer-kind mds-type-label-strong">
++                <AdviceIcon size={20} />
++                {t('ask.advice')}
++              </span>
++              {/* MICRO-R8-3: المصدر قبل النصيحة، فيُقرأ أولاً. */}
++              <span className="mds-ask-answer-source mds-type-caption">{t('ask.adviceSource')}</span>
+             </span>
+           ) : (
+           <span className="mds-ask-answer-first">
+@@ -80,9 +84,6 @@ export function AskAnswer({
+           <span id={liveId} className="mds-ask-answer-body">
+             {children}
+           </span>
+-          {variant === 'advice' ? (
+-            <span className="mds-ask-answer-source mds-type-caption">{t('ask.adviceSource')}</span>
+-          ) : null}
+           {detail && state !== 'loading' ? <div className="mds-ask-answer-detail">{detail}</div> : null}
+           {state === 'error' ? (
+             <span className="mds-error-row">
+diff --git a/ds/src/components/AskAnswer/AskAnswer.types.ts b/ds/src/components/AskAnswer/AskAnswer.types.ts
+index 4145caf3f..4f2976595 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.types.ts
++++ b/ds/src/components/AskAnswer/AskAnswer.types.ts
+@@ -41,7 +41,7 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
+    *  decorative — its screen-reader name is the app's. */
+   mark?: ReactNode;
+   /** MICRO-R8: `advice` = جواب المساعد الذكي. إطار وعنوان «نصيحة عامة»
+-   *  وسطر مصدره، بلا شعار مايكرو. لا يأخذ `mark` ولا `detail`.
++   *  وسطر مصدره فوق النص، بلا شعار مايكرو. لا يأخذ `mark` ولا `detail`.
+    *  (اسم الخاصية `variant` لا `kind`: 23.18 يمنع اسم `kind`، ونوع الشيء
+    *  عند الموجز `variant` — الشكل نفسه لا يتغير.) */
+   variant?: 'data' | 'advice';
