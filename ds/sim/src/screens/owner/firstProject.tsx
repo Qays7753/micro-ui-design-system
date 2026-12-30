@@ -38,6 +38,7 @@ import { daysBetween } from '../../state/review';
 import { fundOpeningKnown, hasSaleOrExpense, projectHasBooking, projectStage } from '../../state/projectStage';
 import type { FirstKind, ProjectStage } from '../../state/projectStage';
 import { SIM_TODAY, FUNDS, fundBalance } from '../../data';
+import { daySalesOf } from '../../indicators/figures';
 import type { SimState } from '../../state/types';
 import type { FundId, Movement } from '../../data/types';
 import { projectView, quickDrawerSheetOf } from '../parts';
@@ -135,14 +136,36 @@ export function dayWord(iso: string): string {
 
 /* ── ما يُقرأ من البيانات ─────────────────────────────────────────── */
 
-/** أول يوم فيه بيع أو مصروف محفوظ (ISO) أو null. */
-function firstSaleDay(movements: readonly Movement[]): string | null {
+/** أول يوم فيه بيع (بيع مباشر أو تسليم — عمليات الدالة الواحدة) أو
+ *  مصروف محفوظ (ISO) أو null — منه «الخط الصغير من اليوم الثالث».
+ *  تسليم الطلب بيع (MICRO-R8 البند 1) فحركته «تسليم — إيراد» تحسب
+ *  يوماً كالبيع المباشر. */
+function firstActivityDay(movements: readonly Movement[]): string | null {
   let first: string | null = null;
   for (const m of movements) {
-    if (!m.saved || m.cancelled || (m.op !== 'sale' && m.op !== 'expense')) continue;
+    if (!m.saved || m.cancelled) continue;
+    const isSale = m.type === 'in' && (m.op === 'sale' || m.op === 'deliver' || m.op === 'priceCorrection');
+    const isReversal = m.op === 'deliver' && m.type === 'out';
+    if (!isSale && !isReversal && m.op !== 'expense') continue;
     if (first === null || m.date < first) first = m.date;
   }
   return first;
+}
+
+/** هل فيه يوم سابق فيه بيع؟ — النسبة عن أمس تظهر حينها فقط (README:
+ *  «حين يوجد يوم سابق فيه بيع»). المصروف وحده ليس بيعاً، واليوم الذي
+ *  صار بيعه معكوساً بعكس تسليمه ليس يوماً فيه بيع (الدالة الواحدة
+ *  تحسب صافي يومه). */
+function hasPrevSalesDay(movements: readonly Movement[], today: string): boolean {
+  const days = new Set<string>();
+  for (const m of movements) {
+    if (!m.saved || m.cancelled || m.date >= today) continue;
+    if (m.type === 'in' && (m.op === 'sale' || m.op === 'deliver' || m.op === 'priceCorrection')) days.add(m.date);
+  }
+  for (const day of days) {
+    if (daySalesOf(movements, day) > 0) return true;
+  }
+  return false;
 }
 
 /** حركة حيّة محفوظة من غير الافتتاح — «حركات» المالك التي صنعها (الرصيد
@@ -178,7 +201,7 @@ export interface FirstFacts {
 export function firstFacts(state: SimState): FirstFacts {
   const view = projectView(state);
   const live = view.movements.filter((m) => m.saved && !m.cancelled);
-  const first = firstSaleDay(view.movements);
+  const first = firstActivityDay(view.movements);
   const created = state.projectCreatedAt;
   const balanceFundKnown = {
     cash: fundOpeningKnown(state, 'cash'),
@@ -194,7 +217,7 @@ export function firstFacts(state: SimState): FirstFacts {
     hasOrder: view.orders.length > 0,
     hasDebt: view.debts.length > 0,
     hasBooking: projectHasBooking(state),
-    hasPrevSaleDay: first !== null && first < SIM_TODAY,
+    hasPrevSaleDay: hasPrevSalesDay(view.movements, SIM_TODAY),
     chartReady: first !== null && daysBetween(first, SIM_TODAY) >= FIRST.thirdDay,
     balanceFundKnown,
     balanceKnown: balanceFundKnown.cash && balanceFundKnown.account,
