@@ -17,9 +17,11 @@ import { A_MONEY } from './q84/a-money';
 import { B_PROFIT } from './q84/b-profit';
 import { C_SALES } from './q84/c-sales';
 import { D_EXPENSES } from './q84/d-expenses';
+import { E_OWED } from './q84/e-owed';
+import { F_OWING } from './q84/f-owing';
 
 /** الأسئلة الـ84 بالترتيب. */
-export const QUESTIONS_84: readonly Question84[] = [...A_MONEY, ...B_PROFIT, ...C_SALES, ...D_EXPENSES].sort((x, y) => x.n - y.n);
+export const QUESTIONS_84: readonly Question84[] = [...A_MONEY, ...B_PROFIT, ...C_SALES, ...D_EXPENSES, ...E_OWED, ...F_OWING].sort((x, y) => x.n - y.n);
 
 /** الشاشات التي يعرفها صف النقل في شاشة «اسأل» اليوم (دعوة لا فعل مالي). */
 const NAV_SCREENS: readonly string[] = ['finance', 'indicators', 'moneyReview', 'today'];

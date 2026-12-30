@@ -73,7 +73,7 @@ export const C_SALES: Question84[] = [
     n: 25, question: 'كم معدل الطلب عندي؟', keys: ['معدل', 'الطلب'], shape: 'number',
     build: (s) => {
       const priced = viewOf(s).orders.filter((o) => typeof o.price === 'number' && o.price > 0);
-      const avg = priced.length > 0 ? Math.round(priced.reduce((t, o) => t + o.price, 0) / priced.length) : null;
+      const avg = priced.length > 0 ? Math.round(priced.reduce((t, o) => t + (o.price ?? 0), 0) / priced.length) : null;
       return {
         n: 25, shape: 'number',
         sentence: avg === null ? [w('لا طلب مسعّر بعد.')] : [w('تقريباً، من كل الطلبات التي لها سعر.')],
@@ -117,7 +117,7 @@ export const C_SALES: Question84[] = [
     build: (s) => {
       const ranked = viewOf(s).orders
         .filter((o) => typeof o.price === 'number' && o.price > 0 && o.status !== 'cancelled')
-        .sort((p, q) => q.price - p.price);
+        .sort((p, q) => (q.price ?? 0) - (p.price ?? 0));
       const first = ranked[0];
       const rows = ranked.slice(1, 5).map((o) => ({ id: o.id, label: o.content, caption: o.customer, amount: o.price, target: o.id }));
       return {
