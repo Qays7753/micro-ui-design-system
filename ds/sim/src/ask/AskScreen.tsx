@@ -36,6 +36,7 @@
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
+  ObjectCard,
   AskAnswer,
   AskComputedResult,
   AskDraftCard,
@@ -1417,13 +1418,25 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         );
       }
       if (part.kind === 'nav') {
-        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح. */
+        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح.
+         * بند 5 (أمر المالك 30/12/2026): سطر الملخص «يفتح شاشته» —
+         * هدف screen: ينقل إليها بلا فعل مالي (دعوة لا صفر). */
+        const screen = part.target.startsWith('screen:')
+          ? (part.target.slice('screen:'.length) as 'finance' | 'indicators' | 'moneyReview' | 'today')
+          : null;
         return (
           <AskNavResult
             key={j}
             label={part.label}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
-          />
+            onPress={() =>
+              screen
+                ? dispatch({ type: 'ui/navigate', screen, kind: 'forward' })
+                : dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
+          >
+            {/* الصف المرئي: بطاقة مكتبة (اسم السطر نفسه) — كانت الرحلة
+                ترسم الاسم للقارئ وحده والبطاقة فارغة. */}
+            <ObjectCard label={part.label} />
+          </AskNavResult>
         );
       }
       /* draft: ك15 — لا مسودة خام في المحاكي؛ نوايا س6/س7 تعترضها طبقة
