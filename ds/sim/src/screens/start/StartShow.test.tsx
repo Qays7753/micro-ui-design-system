@@ -250,6 +250,23 @@ describe('StartShow — عرض المشاهدة', () => {
     expect(screen.queryByText(START_TEXTS.welcome.title)).toBeNull();
   });
 
+  test('صفحة الاختيار في العرض تحمل سيناريوهي مرحلة المشروع (MICRO-R8 §4): الدخول يعمل والخروج يرجع إليها', async () => {
+    render(<App />);
+    await press(screen.getByRole('button', { name: 'تخطَّ إلى السيناريوهات' }));
+    expect(within(deck()).getByText('مشروع جديد فارغ')).toBeTruthy();
+    expect(within(deck()).getByText('مالك بلا مشروع')).toBeTruthy();
+    await press(within(deck()).getByText('مشروع جديد فارغ'));
+    expect(spies.state!.role).toBe('owner');
+    expect(spies.state!.stageBackup).toBeTruthy();
+    expect(document.querySelector('.sim-startshow')).toBeNull();
+    await act(async () => {
+      spies.dispatch!({ type: 'role/exit' });
+    });
+    await sleep(120);
+    expect(counter()).toBe('18 / 18');
+    expect(within(deck()).getByText('مشروع جديد فارغ')).toBeTruthy();
+  });
+
   test('صفحة الاختيار شريحة قابلة للسحب إلى المقدمة ثم العودة إليها بالتالي', async () => {
     render(<App />);
     await press(screen.getByRole('button', { name: 'تخطَّ إلى السيناريوهات' }));
