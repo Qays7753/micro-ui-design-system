@@ -14,9 +14,12 @@ import type { AskCell, AskPart } from './types';
 import { normalizeArabic } from './normalize';
 import type { Answer84, Question84, Row84 } from './q84/shared';
 import { A_MONEY } from './q84/a-money';
+import { B_PROFIT } from './q84/b-profit';
+import { C_SALES } from './q84/c-sales';
+import { D_EXPENSES } from './q84/d-expenses';
 
 /** الأسئلة الـ84 بالترتيب. */
-export const QUESTIONS_84: readonly Question84[] = [...A_MONEY].sort((x, y) => x.n - y.n);
+export const QUESTIONS_84: readonly Question84[] = [...A_MONEY, ...B_PROFIT, ...C_SALES, ...D_EXPENSES].sort((x, y) => x.n - y.n);
 
 /** الشاشات التي يعرفها صف النقل في شاشة «اسأل» اليوم (دعوة لا فعل مالي). */
 const NAV_SCREENS: readonly string[] = ['finance', 'indicators', 'moneyReview', 'today'];
