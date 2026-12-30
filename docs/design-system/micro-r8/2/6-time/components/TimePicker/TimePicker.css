@@ -1,0 +1,127 @@
+/*
+ * TimePicker.css — BATCH2-SPECS §1.9 + ADDENDUM §2.4. The field box rides
+ * TextField's own input class + the shared .mds-picker-field-* anatomy
+ * (base.css — the row, box, press/focus/disabled, sheet head); the chips
+ * ride FilterChips' own chip class. This file owns only the time-specific
+ * pieces. Every value rides a token by name; no raw hex/px/ms
+ * (ds-raw-values).
+ */
+
+.mds-time-field {
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.mds-time-field-label {
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  margin-block-end: var(--mds-layout-label-to-field);
+}
+
+/* The error border (§1.9-4, like TextField). */
+.mds-time-field-box--error {
+  border-color: var(--mds-color-status-problem-fg);
+}
+
+/* The time text: tabular figures (ج7). ع4: الاتجاه لم يعد ltr على الصندوق —
+   الأرقام وحدها معزولة داخل bdi (IsolatedText) والحرف ص/م خارجها في سياق
+   RTL فيقع على يسار الرقم؛ عزل السطر كله كان يقلب الصيغة «ص 4:00». */
+.mds-time-field-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.mds-time-field-icon {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-time-field--disabled .mds-time-field-label {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-time-field--disabled .mds-picker-field-box {
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-bg);
+}
+
+.mds-time-field--disabled .mds-time-field-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The save-time error line under the field (§1.9-4). */
+.mds-time-field-error {
+  color: var(--mds-color-status-problem-fg);
+  margin-block-start: var(--mds-layout-field-to-help);
+}
+
+/* The drafted time in the sheet head. */
+.mds-time-sheet-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The slot grids: a titled radiogroup of chips, 4 columns (§2.4 — 12 hour
+ * chips and 4 minute chips both ride 4). */
+.mds-time-slot {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--mds-space-16);
+}
+
+.mds-time-slot-title {
+  margin-block-end: var(--mds-space-8);
+}
+
+.mds-time-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--mds-layout-chip-gap);
+  min-height: var(--mds-size-touch-min);
+}
+
+.mds-time-slot-chip {
+  width: 100%;
+}
+
+.mds-time-slot-chip-label {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+/* MICRO-R8: أربع ساعات في السطر، واثنتان على خط كبير. اللوح كله يظهر بلا تحريك على هاتف عادي. */
+.mds-time-quick {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+.mds-time-quick .mds-time-slot { margin-block-start: 0; }
+.mds-time-quick .mds-time-slot-title { margin-block-end: 0; }
+
+.mds-time-quick .mds-time-slot-grid {
+  grid-template-columns: repeat(auto-fill, minmax(3.875rem, 1fr));
+  row-gap: 0;
+}
+
+/* MICRO-R8: «وقت آخر». حقل الهاتف شفاف فوق الكلمة، فاللمس نفسه يفتح ساعة الهاتف. */
+.mds-time-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-4);
+}
+
+.mds-time-other-open { position: relative; }
+
+.mds-time-other-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  opacity: 0;
+}
+
+.mds-time-other-open:focus-within {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+  border-radius: var(--mds-radius-sm);
+}

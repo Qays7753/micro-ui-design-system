@@ -31,7 +31,6 @@
 - تغيير في `ds/src` أو المختبر يستلزم توليد `standalone.html`.
 - أضف الملفات بأسمائها. ممنوع: `git add -A`، وforce-push، و`git stash`، و`git reset --hard`، و`git worktree` داخل المستودع، و`git checkout <commit>` على مجلد عملك.
 - تعارض في ملف مولّد: خذ نسخة origin ثم أعد التوليد. في ملف مكتوب باليد: ادمج الطرفين.
-- الرابع يغيّر الكلمات في كل الملفات في هذه الجولة. تعارض في نص: خذ كلمته، وأبقِ منطقك.
 - بند DIAGNOSIS جديد: fetch ودمج، ثم الرقم التالي لأعلى رقم، ويُرفع وحده.
 - الرمز في أمر push وأمر الحفظ وحدهما، لا في ملف ولا remote ولا رد. إن فشل الرفع فتوقف وأخبر المالك.
 - لا تعدّل `version.ts` أو `whatsNew.ts`، ولا تنشر. لا تفتح مستودع تطبيق Micro. ملفات `assets/brand` لا تُعدَّل.
@@ -40,6 +39,8 @@
 في ملفات جديدة خارج `Sheets.tsx`، خلف مفتاح `false` في `featureFlags.ts`، ومعه اختبار يثبت أن لا مدخل إليها. الكلمات من `micro-r3-1/1-words`. لا دخول حقيقي ولا شبكة. ارفع كل شاشة وحدها.
 
 ## ملكية الملفات
+في جولة MICRO-R8 يتقدم عليها جدول `coordinator/ROUND-R8.md`.
+
 | الوكيل | له |
 |---|---|
 | 1 | ContextBar وMoney وSwitch وToggle وCheckbox وChoiceGrid وSegmentedControl والرسوم وchart-kit وTodayScreen والمؤشرات وparts.tsx، و**السوق** (الرئيسية و«كل الأقسام» والفلاتر) وQuickActions |

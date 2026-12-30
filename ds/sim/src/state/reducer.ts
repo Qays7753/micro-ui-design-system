@@ -385,6 +385,29 @@ function baseReducer(state: SimState, action: SimAction): SimState {
       return { ...state, role: null, ui: initialUi() };
     case 'project/switch':
       return { ...state, project: action.project };
+    case 'project/wipe':
+      /* «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع
+         المفتوح وحده — المشاريع الأخرى والحساب لا يتغيران. ياسمين
+         بياناته في الحالة فتُمسح من مصدرها (طلباته وحركاته وديونه
+         وتوصيلاته وحجوزاته ومواعيد دفعه)، والريف حركاته عرض ثابت
+         (REEF) فيُعلَّم في wipedProjects ليُعرض فارغاً. */
+      if (state.project === 'reef') {
+        return {
+          ...state,
+          orders: state.orders.filter((o) => o.project !== 'reef'),
+          wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
+        };
+      }
+      return {
+        ...state,
+        movements: [],
+        debts: [],
+        orders: state.orders.filter((o) => o.project !== 'yasmine'),
+        deliveries: [],
+        bookings: state.bookings.filter((b) => b.project !== 'yasmine'),
+        paymentSchedules: [],
+        wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
+      };
 
     // ── Amount visibility (ر2.4) ─────────────────────────────────────────
     case 'amountsHidden/set':
@@ -1112,6 +1135,15 @@ function baseReducer(state: SimState, action: SimAction): SimState {
                 ...('content' in action.patch ? { content: action.patch.content ?? '' } : {}),
                 ...('price' in action.patch && action.patch.price != null ? { price: action.patch.price } : {}),
                 ...('dueDate' in action.patch && action.patch.dueDate ? { dueDate: action.patch.dueDate } : {}),
+                /* أمر المالك (الجولة 4، البند 3): وقت الطلب ومدته
+                 *  يُعدَّلان قبل التسليم — key في patch يعني التغيير
+                 *  (والقيمة null تمسح الوقت ومدته معه). */
+                ...('time' in action.patch ? { time: action.patch.time ?? null } : {}),
+                ...('time' in action.patch && action.patch.time == null
+                  ? { durationMinutes: null }
+                  : 'durationMinutes' in action.patch
+                    ? { durationMinutes: action.patch.durationMinutes ?? null }
+                    : {}),
                 ...('lines' in action.patch && action.patch.lines ? { lines: action.patch.lines } : {}),
               }
             : x,

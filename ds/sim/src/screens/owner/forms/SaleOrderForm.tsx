@@ -12,14 +12,14 @@
  * النموذج: «إظهار المزيد» يحته الحقول الاختيارية، وزر أساسي واحد
  * بحسب التاريخ). يحل محل NewOrderSheet.
  */
-import { ActionBar, AmountField, Button, Checkbox, DateLine, DateQuickChips, FundPicker, Money, ObjectRow, QuantityStepper, SaveState, SegmentedControl, Sheet, TextField,  } from '@micro/ds';
+import { ActionBar, AmountField, Button, Checkbox, ConfirmSheet, DateLine, DateQuickChips, DurationPicker, formatDuration, FundPicker, Money, ObjectRow, QuantityStepper, SaveState, SegmentedControl, Sheet, TextField, TimePicker, } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { nextOrderId } from '../../../state/reducer';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../../data';
 import type { FundId } from '../../../data/types';
 import { dinarText, moneyText as fmt } from '../../parts';
-import { displayToIso, isoToDisplay } from '../../../format';
+import { displayToIso, isoToDisplay, time12 } from '../../../format';
 
 /** بند الطلب: وصف، وكمية كسرية، ووحدة، وسعر وحدة. تكلفة الوحدة
  * اختيارية (لا ربح متوقع إلا بها — concept §5.1). */
@@ -38,8 +38,12 @@ function fils(text: string): number {
 }
 
 function nextDay(iso: string): string {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() + 1);
+  /* حساب UTC لا يتأثر بمنطقة الجهاز: التاريخ نص «YYYY-MM-DD» فالجمع
+     على منتصف الليل UTC يعطي الغد نفسه في كل منطقة (نمط tomorrowIso
+     في TodayScreen — ر4/بند 3: رقاقة «غداً» كانت تعطي اليوم نفسه على
+     منطقة أمام UTC مثل +08:00 لأن منتصف الليل المحلي يسقط قبلها). */
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);
 }
 
@@ -99,7 +103,21 @@ export function SaleOrderForm({
   const [picking, setPicking] = useState(false);
   const [pickQuery, setPickQuery] = useState('');
   const [editingLine, setEditingLine] = useState<SaleLine | null>(null);
+  /* 12-sheet-or-page (الجولة 4 البند 5): من يكتب — شاشة كتابة كاملة
+   *  size="full" و✕ فوق كتابة غير محفوظة يسأل أولاً (W07) — لورقة
+   *  البحث (كلمتها المكتوبة) وورقة تعديل البند (وصفه وسعره) والنموذج
+   *  كله. الحفظ يغلق الورقة بنفسه فلا سؤال بعده. */
+  const [pickAsk, setPickAsk] = useState(false);
+  const [lineAsk, setLineAsk] = useState(false);
   const [dateIso, setDateIso] = useState<string>(editOrder?.dueDate ?? initialDate ?? SIM_TODAY);
+  /* أمر المالك (الجولة 4، البند 3): وقت الطلب ومدته — حقلا اختيار (كان
+   *  يحفظان null دائماً). المدة تظهر بعد اختيار وقت، ومسح الوقت
+   *  يمسحها؛ القيمة دقائق منذ منتصف الليل (TimePicker) ودقائق مدة
+   *  (DurationPicker) — والطلب يخزن 'HH:MM' وdurationMinutes. */
+  const [timeMinutes, setTimeMinutes] = useState<number | undefined>(
+    editOrder?.time ? clockToMinutes(editOrder.time) : undefined,
+  );
+  const [durationMinutes, setDurationMinutes] = useState<number | undefined>(editOrder?.durationMinutes ?? undefined);
   const [customer, setCustomer] = useState(editOrder?.customer ?? '');
   const [manualTotal, setManualTotal] = useState<string | null>(null);
   const [moneyAnswer, setMoneyAnswer] = useState<'none' | 'full' | 'part'>(
@@ -119,6 +137,25 @@ export function SaleOrderForm({
   const [titleTouched, setTitleTouched] = useState(false);
   const [note, setNote] = useState(editOrder?.note ?? '');
   const [error, setError] = useState<string | null>(null);
+  /* 12-sheet-or-page (الجولة 4 البند 5): ✕ فوق النموذج غير المحفوظ
+   *  يسأل أولاً (W07) — وبعد الحفظ لا يسأل (saved: الحفظ يغلق
+   *  الورقة بنفسه). صورة البداية تُلتقط مرة عند التركيب. */
+  const [formAsk, setFormAsk] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [initial] = useState(() => ({
+    linesJson: JSON.stringify(lines), dateIso, timeMinutes, durationMinutes, customer,
+    manualTotal, moneyAnswer, partAmount, fund, title, titleTouched, note, deliveryCost,
+    deliveryFromPersonal,
+  }));
+  const dirty =
+    JSON.stringify(lines) !== initial.linesJson || dateIso !== initial.dateIso ||
+    timeMinutes !== initial.timeMinutes || durationMinutes !== initial.durationMinutes ||
+    customer !== initial.customer || manualTotal !== initial.manualTotal ||
+    moneyAnswer !== initial.moneyAnswer || partAmount !== initial.partAmount ||
+    fund !== initial.fund || title !== initial.title || titleTouched !== initial.titleTouched ||
+    note !== initial.note || deliveryCost !== initial.deliveryCost ||
+    deliveryFromPersonal !== initial.deliveryFromPersonal;
+  const askClose = () => (!saved && dirty ? setFormAsk(true) : onDone());
 
   const isFuture = dateIso > SIM_TODAY;
   // ── الأوضاع ──
@@ -185,8 +222,8 @@ function linesTitle(lines: readonly SaleLine[]): string {
     return (
       <Sheet
         label="إضافة منتج"
-        variant="form"
-        onDismiss={() => { setPicking(false); setPickQuery(''); }}
+        size="full"
+        onDismiss={() => { if (pickQuery.trim() !== '') setPickAsk(true); else { setPicking(false); setPickQuery(''); } }}
       >
         <TextField
             label="البحث"
@@ -248,17 +285,35 @@ function linesTitle(lines: readonly SaleLine[]): string {
               {`${q} — وصف نصي`}
             </Button>
           ) : null}
+      {pickAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={() => { setPicking(false); setPickQuery(''); setPickAsk(false); }}
+          onDismiss={() => setPickAsk(false)}
+        />
+      ) : null}
       </Sheet>
     );
   }
 
   if (editingLine) {
     // ── P-62: تعديل البند — لهذا الطلب فقط (INV-7).
+    /* ✕ فوق بند عُدِّل ولم يُحفظ يسأل أولاً (W07) — «حذف البند» فعل
+     *  صريح فلا يسأل. */
+    const stored = lines.find((l) => l.key === editingLine.key);
+    const lineDirty =
+      stored !== undefined &&
+      (editingLine.desc !== stored.desc || editingLine.qty !== stored.qty ||
+        editingLine.unit !== stored.unit || editingLine.unitPrice !== stored.unitPrice);
     return (
       <Sheet
         label="تعديل البند"
-        variant="form"
-        onDismiss={() => setEditingLine(null)}
+        size="full"
+        onDismiss={() => (lineDirty ? setLineAsk(true) : setEditingLine(null))}
       >
         <p className="sim-form-help">التعديل لهذا الطلب فقط</p>
           <TextField label="الوصف" value={editingLine.desc} onChange={(v) => setEditingLine({ ...editingLine, desc: v })} />
@@ -310,6 +365,17 @@ function linesTitle(lines: readonly SaleLine[]): string {
             setManualTotal(null); // السعر يُحسب من جديد
           }}
         />
+      {lineAsk ? (
+        <ConfirmSheet
+          label="تترك ما كتبته؟"
+          caption="لم يُحفظ بعد."
+          value="اتركه"
+          dismissLabel="أكمل الكتابة"
+          destructive={false}
+          onPress={() => { setEditingLine(null); setLineAsk(false); }}
+          onDismiss={() => setLineAsk(false)}
+        />
+      ) : null}
       </Sheet>
     );
   }
@@ -323,6 +389,17 @@ function linesTitle(lines: readonly SaleLine[]): string {
       setNameMissing(true);
       return;
     }
+    /* الجولة 4 البند 4: بعد الحفظ قطعة «تم الحفظ» فوق Toast 5 ثوانٍ.
+     * «عرض» فيها تفتح صفحة الطلب المحفوظ نفسه (SavedNotice — ورقة
+     * object:‎<رقم الطلب>)؛ وفي التعديل لا «عرض»: صفحة الطلب نفسها
+     * تحت النموذج المفتوح أصلاً (يُفتح التعديل منها وحده). */
+    const notifySaved = (id: string | null) => {
+      dispatch({
+        type: 'savedNotice/show',
+        label: 'تم الحفظ',
+        ...(id ? { view: { sheet: `object:${id}` } } : {}),
+      });
+    };
     const orderId = editOrderId ?? null;
     // رقم الطلب الجديد بنمط الـreducer (تN فوق أعلى رقم للمشروع)
     // — الـreducer يعيّن الرقم نفسه؛ نوقّع رقم الطلب في الخطوة
@@ -336,6 +413,8 @@ function linesTitle(lines: readonly SaleLine[]): string {
         note?: string;
         price?: number | null;
         dueDate?: string | null;
+        time?: string | null;
+        durationMinutes?: number | null;
         lines?: SaleLine[] extends never ? never : { product: string; qty: number; unit: string; price: number }[];
       } = {};
       patch.customer = customer.trim() || null;
@@ -343,10 +422,17 @@ function linesTitle(lines: readonly SaleLine[]): string {
       patch.note = note.trim() || undefined;
       if (!editingCancelled) {
         if (totalValid) patch.price = total;
-        if (dateEditable) patch.dueDate = dateIso;
+        if (dateEditable) {
+          patch.dueDate = dateIso;
+          // البند 3: الوقت والمدة يُعدَّلان قبل التسليم كما التاريخ (R-17).
+          patch.time = timeMinutes !== undefined ? minutesToClock(timeMinutes) : null;
+          patch.durationMinutes = timeMinutes !== undefined ? (durationMinutes ?? null) : null;
+        }
         patch.lines = lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) }));
       }
       dispatch({ type: 'order/edit', id: orderId, patch });
+      notifySaved(null);
+      setSaved(true);
       onDone();
       return;
     }
@@ -360,19 +446,25 @@ function linesTitle(lines: readonly SaleLine[]): string {
       note: note.trim() || undefined,
       price: total,
       dueDate: dateIso,
-      time: null,
-      durationMinutes: null,
+      // البند 3: الوقت والمدة المختاران (كانا null دائماً).
+      time: timeMinutes !== undefined ? minutesToClock(timeMinutes) : null,
+      durationMinutes: timeMinutes !== undefined ? (durationMinutes ?? null) : null,
       lines: lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) })),
     };
     // الجولة 3 البند 2: «حفظ وتم التسليم» فعل واحد — ينجح كله أو
     // لا يُحفظ شيء: حفظ + تحصيل + تسليم في dispatch واحد، ولا
     // فعلان متتاليان من الشاشة.
     if (deliverNow && !editOrderId) {
+      // رقم الطلب الذي سيعيّنه الـreducer في saveDelivered نفسه —
+      // «عرض» في قطعة الحفظ تفتح صفحة هذا الطلب.
+      const newId = nextOrderId(state.orders, state.project);
       dispatch({
         type: 'order/saveDelivered',
         input: orderInput,
         ...(collected > 0 ? { collect: { fund, amount: collected } } : {}),
       });
+      notifySaved(newId);
+      setSaved(true);
       onDone();
       return;
     }
@@ -400,15 +492,16 @@ function linesTitle(lines: readonly SaleLine[]): string {
     if (deliverNow) {
       dispatch({ type: 'order/deliver', id });
     }
+    notifySaved(id);
+    setSaved(true);
     onDone();
   };
 
   return (
     <Sheet
       label="بيع أو طلب"
-      variant="form"
       size="full"
-      onDismiss={onDone}
+      onDismiss={askClose}
     >        {/* 2. البنود — R-17: للقراءة بعد التسليم وفي الملغى والمطابقة */}
         {lines.length > 0 || !editingCancelled ? (
           <span className="mds-amount-field-label mds-type-label">البنود</span>
@@ -484,6 +577,32 @@ function linesTitle(lines: readonly SaleLine[]): string {
           // (المطابقة: مقفول على تاريخ المطابقة = اليوم).
           <p className="sim-form-help">{`تاريخ التسليم المخطط: ${isoToDisplay(dateIso)}`}</p>
         )}
+
+        {/* أمر المالك (الجولة 4، البند 3): وقت الطلب ومدته — حقلا
+            اختيار مع التاريخ (بلا وقت يبقى «بلا وقت» في القوائم). المدة
+            تظهر بعد اختيار وقت، ومسح الوقت يمسحها. بعد التسليم أو في
+            الملغى والمطابقة: مقفولان كسطر قراءة إن وُجد وقت. */}
+        {dateEditable ? (
+          <>
+            <TimePicker
+              label="وقت التسليم"
+              value={timeMinutes}
+              onChange={(v) => {
+                setTimeMinutes(v);
+                if (v === undefined) setDurationMinutes(undefined);
+              }}
+            />
+            {timeMinutes !== undefined ? (
+              <DurationPicker
+                label="المدة"
+                value={durationMinutes}
+                onChange={setDurationMinutes}
+              />
+            ) : null}
+          </>
+        ) : editOrder?.time ? (
+          <p className="sim-form-help">{`وقت التسليم: ${time12(editOrder.time) ?? ''}${editOrder.durationMinutes ? ` · ${formatDuration(editOrder.durationMinutes)}` : ''}`}</p>
+        ) : null}
 
         {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). الطلب:
             ظاهر اختياريًا. بيع مباشر بقي منه مبلغ: إجباري —
@@ -595,6 +714,28 @@ function linesTitle(lines: readonly SaleLine[]): string {
             }
           />
         )}
+        {formAsk ? (
+          <ConfirmSheet
+            label="تترك ما كتبته؟"
+            caption="لم يُحفظ بعد."
+            value="اتركه"
+            dismissLabel="أكمل الكتابة"
+            destructive={false}
+            onPress={onDone}
+            onDismiss={() => setFormAsk(false)}
+          />
+        ) : null}
       </Sheet>
     );
+}
+
+/** 'HH:MM' 24h → دقائق منذ منتصف الليل (قيمة TimePicker). */
+function clockToMinutes(clock: string): number | undefined {
+  const m = /(\d{1,2}):(\d{2})/.exec(clock);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : undefined;
+}
+
+/** دقائق منذ منتصف الليل → 'HH:MM' 24h (صيغة تخزين الطلب). */
+function minutesToClock(minutes: number): string {
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
 }

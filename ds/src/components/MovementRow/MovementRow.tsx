@@ -149,7 +149,7 @@ export function MovementRow({
   const tail: StatusWord | null =
     statusWord ?? (time !== undefined && time !== null && time !== '' ? { label: time, tone: 'neutral' } : null);
   const dateInCaption = statusWord && time ? time : null;
-  const captionLine = [caption, dateInCaption].filter(Boolean).join('، ') || null;
+  const captionLine = [caption, dateInCaption].filter(Boolean).join(t('movement.captionSep')) || null;
 
   const classes = [
     'mds-movement-row',

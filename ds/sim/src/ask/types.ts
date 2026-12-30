@@ -75,13 +75,33 @@ export interface SimStateLike {
     to?: string;
   }>;
   orders: ReadonlyArray<{ id: string; project: string; customer: string; content: string; price: number | null; dueDate: string | null; time: string | null; status: string }>;
-  debts: ReadonlyArray<{ id: string; party: string; side: 'forYou' | 'againstYou'; remaining: number; dueDate: string | null; overdue: boolean; settled: boolean }>;
+  debts: ReadonlyArray<{ id: string; party: string; side: 'forYou' | 'againstYou'; remaining: number; dueDate: string | null; overdue: boolean; settled: boolean; since: string }>;
   deliveries: ReadonlyArray<{ id: string; driver: string | null; status: string; date: string }>;
+  /* بند 3 (أمر المالك 30/12/2026): «كم ربحت هالشهر؟» من حساب الربح
+   * المعروض في المؤشرات نفسه (periodFigures) — يحتاج مفتاح الافتتاحي
+   * غير المعروف وعقد المراجعة الحاسم للفجوات، إن وُجدا في الحالة.
+   * بند 5: «شو لازم أدفع هالأسبوع؟» من مواعيد الدفع نفسها. */
+  toggles?: { unknownOpening: boolean };
+  reviews?: { lastClean: unknown; lastDone: string | null };
+  paymentSchedules?: ReadonlyArray<{
+    id: string;
+    name: string;
+    amount: number;
+    firstDueOn: string;
+    repeat: 'none' | 'monthly';
+    stoppedOn: string | null;
+    source: 'user' | 'debt';
+    linkedDebtId?: string;
+  }>;
+  paymentOccurrences?: ReadonlyArray<{ scheduleId: string; dueOn: string; state: 'open' | 'paid' | 'skipped' }>;
 }
 
 export type AskResult =
   | { status: 'answer'; parts: AskPart[] }
   | { status: 'limit'; text: string }
+  /** بند 4 (أمر المالك 30/12/2026): محتمل — «هل تقصد:» بأزرار
+   *  أقرب الأسئلة (2-3). */
+  | { status: 'plausible'; text: string; options: readonly string[] }
   | { status: 'unknown'; text: string; available: readonly { question: string }[] };
 
 /** AskThinking's delay — sim.ask-delay (addendum م-ر20), simulation only. */

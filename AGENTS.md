@@ -35,6 +35,7 @@
   - **«باقي الشاشات» (القرار 89):** `docs/design-system/micro-r3-2/` — `DECISIONS.md` (تسليم Claude Design الثاني، نسخة 2026-12-24 الأخيرة) ثم `START-HERE.md` ثم المجلدات (`1-orders` و`2-finance-week` و`3-market` و`4-edit-movement` و`5-funds` و`6-help-photo-install` و`7-login-360x640`). كله في 0.21.0 بعد دفعة الكلمات، إلا ما يُبنى في المكتبة والمختبر وحدهما. معه **إذن المالك (2026-12-24) بأربعة مكوّنات جديدة في القائمة المغلقة: `ChartBalance` و`ToolRow` و`BeforeAfter` و`PhotoCrop`** (الثلاثة الأخيرة تراكيب، ومكانها المكتبة). صندوقان فقط: الكاش والحساب، وتُحذف «المحفظة» من المحاكاة.
   - **«الإشعارات وفتح البحث» (القرار 90):** `docs/design-system/micro-r4/` — `DECISIONS.md` (تسليم Claude Design الرابع 2026-12-24، اعتمده المالك ومعه رسالة الصباح) ثم `START-HERE.md` ثم المجلدات (`1-notifications` و`2-search` و`3-fixes`). 0.21.0 بعد دفعة الكلمات. **لا مكوّن جديد:** خيارات على `NotificationCenter` و`NotificationsButton` و`Toast` و`ContextBar`/`SearchField`، والحركة كلها داخل المكتبة. قاعدة البحث: كل صفحة تبحث في نفسها فقط.
   - **«MICRO-R7» (تصميم اعتمده المالك 27/12/2026):** `docs/design-system/micro-r7/` — `APPROVAL.md` (قرارات المالك) ثم الدفعات `1` (الصفوف و`SlideName` و`12-sheet-or-page` و`13-side-menu`، والنموذج `MICRO-review-1.html` للشكل العام والحركة) و`2` (اليوم والمالية: `NeedsYou` و`MoneyQuad`) و`3` (البحث `SearchFilters` وبطاقات السوق والتوصيل) و`4` (الدخول `MicroLogoFirst` وصفحة الضيف). للأرقام والأسماء والحالات المجلد هو الصحيح لا النموذج. **يتقدم على ما سبقه فيما يذكره فقط**، ومنه القسم 5 من `1/06-rows/README` والقسم 4 من `1/12-sheet-or-page/README`.
+  - **«MICRO-R8» (تصميم اعتمده المالك 30/12/2026):** `docs/design-system/micro-r8/` — `APPROVAL.md` ثم `1` (المشروع الجديد، وأجوبة «اسأل» التسعة) و`2` (حين لا يفهم، والأجهزة والمسح، وكل الأسئلة، ووقت التسليم). معه إذن المالك بمكوّنين جديدين في القائمة المغلقة: `AskTrial` و`AskConsent`. **يتقدم على ما سبقه فيما يذكره فقط.**
 - صور القرارات للمالك: `docs/design-system/standard-4.0-images/`.
 - `docs/design-system/BRIEF-CHANGELOG.md` — تاريخ الموجز للمراجعة فقط؛ لا يُنفَّذ منه شيء.
 - الشعار: `assets/brand/micro-logo/v2/` هو نفسه «الخيار 02» في الموجز:
@@ -67,7 +68,7 @@
 
 ## التفويض الحالي
 
-المالك ومنسّقه (Claude Code) يعطيان كل وكيل عمله في أمر صريح، والأمر الأخير يحل محل ما قبله. قواعد كل وكيل وملكية الملفات: `coordinator/AGENT-RULES.md` (ملزمة). خطة الجولة وتوزيعها: `coordinator/ROUND-PLAN-0.21.0.md`. التصميم المعتمد للجولة: `docs/design-system/micro-r7/`.
+المالك ومنسّقه (Claude Code) يعطيان كل وكيل عمله في أمر صريح، والأمر الأخير يحل محل ما قبله. قواعد كل وكيل وملكية الملفات: `coordinator/AGENT-RULES.md` (ملزمة). خطة الجولة وتوزيعها: `coordinator/ROUND-R8.md`. التصميم المعتمد للجولة: `docs/design-system/micro-r8/`.
 - التخزين على الجهاز مسموح في المحاكاة وحدها، لا في المكتبة.
 - النشر على `gh-pages` بيد المنسق وحده وبطلب صريح من المالك.
 - التفويضات السابقة منتهية، ومنها مراحل `DESIGN-STANDARD-ROLLOUT-1.md`.

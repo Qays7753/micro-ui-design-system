@@ -1,0 +1,174 @@
+{
+  "results": [
+    {
+      "check": "orders-screen-ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "orders-no-overflow",
+      "ok": true,
+      "detail": "عرض المحتوى 360px"
+    },
+    {
+      "check": "orders-add-button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "form-open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "line-saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tomorrow-chip-found",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "time-field-present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "duration-hidden-before-time",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "time-field-value",
+      "ok": true,
+      "detail": "4:30 م"
+    },
+    {
+      "check": "duration-visible-after-time",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "form-no-overflow",
+      "ok": true,
+      "detail": "عرض المحتوى 360px"
+    },
+    {
+      "check": "form-is-fullscreen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "w07-ask-shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "w07-stay-keeps-writing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "saved-notice-shown",
+      "ok": true,
+      "detail": "تم الحفظعرض · 328×72"
+    },
+    {
+      "check": "saved-notice-has-view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "saved-notice-fits",
+      "ok": true,
+      "detail": "عرض القطعة 328px"
+    },
+    {
+      "check": "view-opens-order-page",
+      "ok": true,
+      "detail": "صفحة الطلب رقم 1237"
+    },
+    {
+      "check": "view-opens-same-content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "view-hides-notice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "actions-sheet-is-choice",
+      "ok": true,
+      "detail": "mds-sheet mds-sheet--choice mds-sheet--stacked"
+    },
+    {
+      "check": "list-row-saved",
+      "ok": true,
+      "detail": "['1 قطعة تقصير عباءةطلب 12374:30\\xa0م · 45 دقيقة']"
+    },
+    {
+      "check": "list-row-same-order",
+      "ok": true,
+      "detail": "الصفحة 1237 في الصف"
+    },
+    {
+      "check": "list-row-has-time",
+      "ok": true,
+      "detail": "['1 قطعة تقصير عباءةطلب 12374:30\\xa0م · 45 دقيقة']"
+    },
+    {
+      "check": "list-no-time-label",
+      "ok": true,
+      "detail": "2 صف بلا وقت"
+    },
+    {
+      "check": "list-no-overflow",
+      "ok": true,
+      "detail": "عرض المحتوى 360px"
+    },
+    {
+      "check": "order-page-time-row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "order-page-duration-row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "order-page-time-value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "order-page-duration-value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "order-page-no-overflow",
+      "ok": true,
+      "detail": "عرض الورقة 360px"
+    },
+    {
+      "check": "today-row-saved",
+      "ok": true,
+      "detail": "6 صف"
+    },
+    {
+      "check": "today-row-has-time",
+      "ok": true,
+      "detail": "['1 قطعة تقصير عباءةطلب 12374:30\\xa0م · 45 دقيقة1 قطعة تقصير عباءة،طلب 1237،4:30\\xa0م · 45 دقيقة']"
+    },
+    {
+      "check": "today-no-overflow",
+      "ok": true,
+      "detail": "عرض المحتوى 360px"
+    }
+  ]
+}

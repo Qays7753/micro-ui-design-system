@@ -1,21 +1,23 @@
 /**
  * جولة المستخدم — Ask works (S4: «اسأل مايكرو» شاشة كاملة — K2):
  * الترحيب والاقتراحات في المحادثة الفارغة، س1 يجيب من البيانات الحية
- * بنتيجته المحسوبة وجدوله، س3 يسمّي المتأخر، س9 (ربح) الرفض المهذب،
+ * بنتيجته المحسوبة وجدوله، س3 يسمّي المتأخر وعمر ديون تُعرض «منذ …» (بند 3)، س9 (ربح) من حساب المؤشرات نفسه،
  * سؤال مجهول يعرض اقتراحات الدور (تُرسل بالضغط مباشرة — K2.4)،
  * السائق عن المالية خارج صلاحيته، إخفاء المبالغ يسري على الأجوبة،
  * وبلا زر «ابدأ الاستماع» في المحتوى (K2.5: الصوت في مربع الكتابة
  * وحده).
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
 import { __resetAskSession } from '../ask/AskScreen';
+import { __resetAskJourney } from '../ask/journey';
 
 afterEach(cleanup);
 beforeEach(() => {
   __resetAskSession();
+  __resetAskJourney();
   window.localStorage.clear();
   vi.useFakeTimers({ shouldAdvanceTime: true });
 });
@@ -100,23 +102,39 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(sentence).toContain('عند ثلاثة زبائن');
     expect(screen.getAllByText(/متأخر/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/أبو محمد/).length).toBeGreaterThanOrEqual(1);
+    /* بند 3 (أمر المالك 30/12/2026): الجدول يعرض عمر الدين «منذ …»
+       لا تاريخ استحقاقه — د1 منذ 20/11/2026 => «منذ 7 أيام» على
+       SIM_TODAY ‏27/11 (كلمة debtAgeWord من الشاشات نفسها). */
+    expect(screen.getAllByText(/منذ (\d+ أيام|\d+ يوماً|يوم|يومين|أسبوعين|شهر|شهرين)/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/الاستحقاق/)).toBeNull();
   });
 
-  test('س9: «كم ربحت؟» يُجاب بالرفض المهذب', async () => {
+  test('س9: «كم ربحت؟» من حساب المؤشرات نفسه (بند 3)', async () => {
     await openAsk('Zman Greens');
     await askQuestion('كم ربحت هالشهر؟');
-    expect(screen.getByText('لا أملك بيانات كافية لهذا السؤال.')).toBeTruthy();
+    /* الجملة تقول معنى الرقم: صافي المبيعات ناقص المصاريف، مع مصدر
+       «كيف حُسبت؟» من المؤشرات نفسها. */
+    expect(screen.getAllByText(/ربح هذا الشهر/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/صافي المبيعات/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('سؤال غير موجود: يعرض 3 اقتراحات للدور — والضغط يُرسلها مباشرة (K2.4)', async () => {
+  test('سؤال غير مفهوم: استئذان المساعد الذكي (بند 7) — «لا» ثم أقرب سؤال يُرسل مباشرة', async () => {
     await openAsk('Zman Greens');
     await askQuestion('كيف الطقس اليوم؟');
-    expect(screen.getAllByText('لا أعرف جواب هذا السؤال في هذه النسخة.').length).toBeGreaterThanOrEqual(1);
-    const chips = document.querySelectorAll('.mds-ask-suggestion');
-    expect(chips.length).toBe(3);
-    // K2.4: الضغط يُرسل السؤال مباشرة — لا يكتبه في الحقل
+    /* بند 7 (أمر المالك 30/12/2026): أول سؤال غير مفهوم يستأذن
+       «المساعد الذكي» بما سيُرسل (نص السؤال وحده) بزري موافق/لا —
+       بند 4 القديم (النص و3 اقتراحات) صار هذا. */
+    expect(screen.getAllByText(/لم أفهم سؤالك/).length).toBeGreaterThanOrEqual(1);
+    const consent = document.querySelector('[data-sim-ask-assistant-consent]');
+    expect(consent).not.toBeNull();
+    fireEvent.click(within(consent as HTMLElement).getByRole('button', { name: 'لا' }));
+    await act(async () => { await vi.advanceTimersByTimeAsync(80); });
+    expect(screen.getByText('هذا السؤال يحتاج المساعد الذكي.')).toBeTruthy();
+    // أقرب الأسئلة أزراراً: الضغط يرسل السؤال مباشرة — لا يكتبه في الحقل
     const field = screen.getByLabelText(/اكتب سؤالك لمايكرو/, { selector: 'textarea' }) as HTMLInputElement;
-    fireEvent.click(chips[0]!);
+    const refused = document.querySelector('[data-sim-ask-assistant-refused]') as HTMLElement;
+    const btn = within(refused).getAllByRole('button')[0]!;
+    fireEvent.click(btn);
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
     expect(field.value).toBe('');
     await act(async () => { await vi.advanceTimersByTimeAsync(1300); });
@@ -127,15 +145,27 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   test('س6: «سجّل مصروف 7 دنانير طباعة من الدرج» → رحلة كاملة: بطاقة ثم تأكيد واحد', async () => {
     await openAsk('Zman Greens');
     await askQuestion('سجّل مصروف 7 دنانير طباعة من الدرج');
-    /* الرحلة (§5): النية كاملة من الرسالة نفسها (المبلغ والصندوق
-       والبند من كلام المستخدم) — بطاقة AskDraftCard مباشرة بلا أسئلة،
-       ولا مسودة خام في المحاكي (ك15: sim-ask-draft حُذف). */
+    /* جولة «اسأل مايكرو» (أمر المالك 30/12/2026) البند 1ح: النوع
+       إلزامي في المصروف — المبلغ (7 دنانير) والصندوق (الدرج = كاش)
+       والبند (طباعة) من كلامه، والنوع لا يدل عليه الوصف فسؤاله
+       الوحيد «أي نوع؟» (سؤال واحد كل مرة) ثم البطاقة. */
     expect(screen.queryByText(/هذه مسودة/)).toBeNull();
+    expect(screen.getByText('أي نوع؟')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'نوع آخر' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+    const sheet = document.querySelector('[data-ds-check="ask-category-sheet"]') as HTMLElement;
+    fireEvent.click(within(sheet).getByText('أخرى'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1300);
+    });
     expect(screen.getByText('راجعها قبل أن أحفظها:')).toBeTruthy();
     const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
     expect(card.textContent).toContain('تسجيل مصروف');
     expect(card.textContent).toContain('7.000');
     expect(card.textContent).toContain('طباعة'); // البند من كلام المستخدم لا نصاً ثابتاً
+    expect(card.textContent).toContain('أخرى'); // النوع من سؤاله (1ح)
     expect(card.textContent).toContain('الكاش');
     /* ك7: لا «احفظ» بعرض شاشة قديم — الزر الوحيد «تأكيد» وهو وحده
        يحفظ (لا شيء قبله). */

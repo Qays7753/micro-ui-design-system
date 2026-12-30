@@ -199,7 +199,9 @@ function TimeSheet({
   };
 
   return (
-    <Sheet variant="form" label={label} onDismiss={onDismiss}>
+    /* 12-sheet-or-page (الجولة 4 البند 6): لوح الاختيار القصير —
+     *  variant="choice" (الرقائق مباشرة على الأبيض). */
+    <Sheet variant="choice" label={label} onDismiss={onDismiss}>
       <div className="mds-picker-sheet-head">
         <span className="mds-time-sheet-value mds-type-number-lg">
           {/* ع4: نفس عزل الحقل — الأرقام وحدها في bdi، والحرف خارجه. */}
