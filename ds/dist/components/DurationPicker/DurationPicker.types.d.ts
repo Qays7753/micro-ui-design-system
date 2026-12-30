@@ -11,6 +11,8 @@ import type { Ref } from 'react';
 export interface DurationPickerProps {
     /** The field's label («المدة») — also the sheet's title. */
     label: string;
+    /** MICRO-R8: سطر «أضف مدة» بدل الحقل. اللوح لا يتغير. */
+    quick?: boolean;
     /** The chosen duration in minutes; undefined = empty (§3.3-4). */
     value?: number;
     /** The lower bound in minutes (default 15, the addendum's floor). */
