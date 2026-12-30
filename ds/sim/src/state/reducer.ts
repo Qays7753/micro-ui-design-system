@@ -22,7 +22,7 @@ import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
 import { occurrencesOf } from './paymentSchedule';
 import { pricingReducer } from './pricingReducer';
-import { enterProjectStage } from './projectStage';
+import { enterProjectStage, firstBannerKind } from './projectStage';
 
 const nowTime = (): string => '12:30';
 
@@ -403,6 +403,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
           bookings: state.bookings.filter((b) => b.project !== 'reef'),
           wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
           openingState: 'unasked',
+          projectCreatedAt: SIM_TODAY,
         };
       }
       return {
@@ -415,6 +416,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         paymentSchedules: [],
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
         openingState: 'unasked',
+        projectCreatedAt: SIM_TODAY,
       };
     /* MICRO-R8 (القسم 4): دخول المرحلة من صفحة السيناريوهات — البيانات
        فارغة فعلاً وبيانات المشروع المزروع محفوظة (projectStage.ts). */
@@ -462,6 +464,15 @@ function baseReducer(state: SimState, action: SimAction): SimState {
     }
     case 'project/openingSkip':
       return state.openingState === undefined ? state : { ...state, openingState: 'skipped' };
+    // MICRO-R8 (القسم 4): لافتة «أول…» عُرضت وخرج المالك من «مشروعي الآن».
+    case 'ui/firstSeen':
+      return { ...state, ui: { ...state.ui, firstSeen: { ...state.ui.firstSeen, [action.kind]: true } } };
+    // «اكتب كم معك» يرجع إلى بطاقة «كم معك الآن؟» نفسها فوق «رصيدك —».
+    case 'ui/openingCard':
+      return { ...state, ui: { ...state.ui, openingCardOpen: action.open } };
+    // صف «ابحث عن مورّد» في «أكمل متى شئت» يختفي بعد أول فتح للسوق.
+    case 'market/opened':
+      return state.marketOpened ? state : { ...state, marketOpened: true };
 
     // ── Amount visibility (ر2.4) ─────────────────────────────────────────
     case 'amountsHidden/set':
@@ -2538,6 +2549,15 @@ export function reducer(state: SimState, action: SimAction): SimState {
      بعد المشروع الجديد فارغاً (noProject يُسقط والبيانات فارغة كما هي). */
   if (action.type === 'project/quickCreate' && next.noProject === true) {
     return enterProjectStage(next, 'empty');
+  }
+  /* MICRO-R8 (القسم 4): الخروج من «مشروعي الآن» واللافتة الخضراء «أول…»
+     معروضة — صارت مرئية مرة واحدة فتُحفظ ولا تعود (تذهب عند الخروج
+     من الشاشة). الخروج = تغيّر الشاشة عن «مشروعي الآن» بأي فعل. */
+  if (state.ui.screen === 'today' && next.ui.screen !== 'today') {
+    const kind = firstBannerKind(state);
+    if (kind && !(state.ui.firstSeen ?? {})[kind]) {
+      return { ...next, ui: { ...next.ui, firstSeen: { ...next.ui.firstSeen, [kind]: true } } };
+    }
   }
   const computed = computedDebts(next.debts, next.movements);
   const withComputed = computed === next.debts ? next : { ...next, debts: computed };

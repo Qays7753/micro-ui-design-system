@@ -4265,3 +4265,74 @@ button.sim-later--tap {
   height: var(--mds-size-bar-button);
   flex: none;
 }
+
+/* ── الوكيل الثاني — MICRO-R8 القسم 4 (المشروع الجديد): first.css من
+   docs/design-system/micro-r8/1/4-new-project — البداية داخل «مشروعي الآن»
+   وبطاقة «كم معك الآن؟». كل قيمة رمز. */
+
+/* البداية داخل «مشروعي الآن»: الهوامش من الشاشة نفسها. */
+.sim-first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mds-space-12);
+}
+
+.sim-first > * { margin: 0; }
+
+/* اسم المشروع: سطران على الأكثر. */
+.sim-first-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* على خط كبير: البطاقات تطول، ولا يُقص كلامها. */
+.sim-first .sim-start-j07-tile {
+  block-size: auto;
+  min-block-size: 172px;
+}
+
+@container (inline-size < 18rem) {
+  .sim-first .sim-start-j07-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+.sim-screen__body:has(> .sim-first) { container-type: inline-size; }
+
+/* «كم معك الآن؟»: بطاقة غامقة مكان بطاقة الرصيد. */
+.sim-first-money {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-20) var(--mds-space-16) var(--mds-space-8);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.sim-first-money h2,
+.sim-first-money p { margin: 0; }
+.sim-first-money p { color: var(--mds-color-on-anchor-secondary); }
+
+.sim-first-money-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mds-space-12);
+}
+
+/* الاسم فوق الحقل على لون غامق. */
+.sim-first-money .mds-amount-field-label { color: var(--mds-color-on-anchor); }
+
+/* فعل ثانٍ هادئ: يتخطى السؤال، ويظهر «—». */
+.sim-first-later {
+  min-block-size: var(--mds-size-touch-min);
+  border: 0;
+  background: transparent;
+  color: var(--mds-color-on-anchor);
+  font: var(--mds-type-label-weight) var(--mds-type-label-size) / var(--mds-type-label-line) var(--mds-type-label-font);
+}
+
+.sim-first-later:active { color: var(--mds-color-on-anchor-secondary); }
+
+/* الحقل يأخذ عرض البطاقة. الرقم الطويل يصغر داخله، ولا يخرج. */
+.sim-first-money .mds-amount-field { min-inline-size: 0; }

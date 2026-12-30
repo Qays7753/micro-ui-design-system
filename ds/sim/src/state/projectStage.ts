@@ -93,11 +93,13 @@ function projectData(state: SimState) {
   };
 }
 
-/** «فارغ» = بلا طلب ولا مبلغ (حركة ولا دين) ولا توصيلة ولا حجز. */
+/** «فارغ» = بلا طلب ولا مبلغ (حركة ولا دين، ولا رصيد بداية مكتوب —
+ *  والصفر المكتوب مبلغ) ولا توصيلة ولا حجز. */
 export function projectIsEmpty(state: SimState): boolean {
   const d = projectData(state);
   return (
-    d.orders.length === 0
+    state.openingState !== 'written'
+    && d.orders.length === 0
     && d.movements.length === 0
     && d.debts.length === 0
     && d.deliveries.length === 0

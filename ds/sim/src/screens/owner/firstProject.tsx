@@ -2,8 +2,8 @@
  * firstProject.tsx — MICRO-R8 (القسم 4: المشروع الجديد): ما يُقرأ من
  * البيانات ليظهر كل قسم حين تصنعه أول حركة — والمشترك بين الشاشات
  * الأربع (مشروعي الآن والمالية والطلبات والتوصيل): لافتة «أول…»
- * الخضراء، وقسم «أكمل متى شئت»، وبطاقة «كم معك الآن؟»، وصفّا «دين
- * قديم».
+ * الخضراء، وقسم «أكمل متى شئت»، وبطاقة «كم معك الآن؟»، وأزرار «بيع»
+ * و«مصروف» قبل أول بيع، وصفّا «دين قديم».
  *
  * القرار المعتمد (30/12/2026): لا يظهر رقم قبل أول حركة تصنعه، ومكانه
  * يعرض الخطوة التي تصنعه، والتحول بالتدريج شيئاً بعد شيء. جدول «متى
@@ -12,7 +12,8 @@
  * النسبة عن أمس حين يوجد يوم سابق فيه بيع؛ الخط الصغير من اليوم
  * الثالث؛ «رصيدك» بعد كتابة الرصيد أو أول حركة؛ «طلبات اليوم» و«غداً»
  * بعد أول طلب؛ «التوصيل» بعد أول حجز. الصفر الحقيقي يظهر، و«—» لما لا
- * نعرفه فقط.
+ * نعرفه فقط (الرصيد المكتوب صفر يظهر صفراً، وما لا نعرفه «—» لا رقم
+ * من الحركات وحدها).
  */
 import {
   AmountField,
@@ -22,19 +23,22 @@ import {
   FundWalletIcon,
   InlineBanner,
   ObjectRow,
+  OpExpenseIcon,
+  OpSaleIcon,
+  QuickActions,
   Section,
   Surface,
 } from '@micro/ds';
-import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
+import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { daysBetween } from '../../state/review';
-import { fundOpeningKnown, hasSaleOrExpense, projectStage } from '../../state/projectStage';
-import type { ProjectStage } from '../../state/projectStage';
+import { fundOpeningKnown, hasSaleOrExpense, projectHasBooking, projectStage } from '../../state/projectStage';
+import type { FirstKind, ProjectStage } from '../../state/projectStage';
 import { SIM_TODAY, FUNDS, fundBalance } from '../../data';
 import type { SimState } from '../../state/types';
-import type { FundId } from '../../data/types';
-import type { Debt, Movement } from '../../data/types';
-import { moneyText, projectView } from '../parts';
+import type { FundId, Movement } from '../../data/types';
+import { moneyText, projectView, quickDrawerSheetOf } from '../parts';
 import { time12, weekdayAr } from '../../format';
 
 /* ── النصوص (MICRO-R8/1/TEXTS.md — القسم 4) ────────────────────────── */
@@ -69,16 +73,15 @@ export const FIRST = {
   thirdDay: 2,
 } as const;
 
-/** «اليوم» من الغد؟ — كلمة اليوم في الجمل (لافتة أول طلب، صف التوصيل). */
-function dayWord(iso: string): string {
+/** كلمة اليوم في الجمل: «اليوم» أو «غداً» أو اسم اليوم (لافتة أول
+ *  طلب، صف «التوصيل»). */
+export function dayWord(iso: string): string {
   if (iso === SIM_TODAY) return 'اليوم';
   const d = new Date(`${SIM_TODAY}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 1);
   if (iso === d.toISOString().slice(0, 10)) return 'غداً';
   return weekdayAr(iso) ?? iso;
 }
-
-export type FirstKind = 'order' | 'amount' | 'delivery';
 
 /* ── ما يُقرأ من البيانات ─────────────────────────────────────────── */
 
@@ -92,14 +95,23 @@ function firstSaleDay(movements: readonly Movement[]): string | null {
   return first;
 }
 
+/** حركة حيّة محفوظة من غير الافتتاح — «حركات» المالك التي صنعها (الرصيد
+ *  الافتتاحي مال لا عمل: F04 بعد «ابدأ» بلا قسم «الحركات»). */
+export function tradeMovements(movements: readonly Movement[]): Movement[] {
+  return movements.filter((m) => m.saved && !m.cancelled && m.op !== 'opening');
+}
+
 export interface FirstFacts {
   stage: ProjectStage;
   /** مشروع جديد (دخل من صفحة السيناريوهات أو مُسح) — «أكمل متى شئت»
-   *  واللافتات الخضراء له وحده. */
+   *  واللافتات الخضراء وتركيب المالية الجديد له وحده. */
   fresh: boolean;
   /** مضى 7 أيام على إنشاء المشروع: «أكمل متى شئت» يختفي كله. */
   freshExpired: boolean;
+  /** أي حركة محفوظة حيّة (الافتتاح منها) — «رصيدك» يظهر بعدها. */
   hasMovement: boolean;
+  /** حركة من غير الافتتاح — «الحركات» وصفوف «دين قديم» تظهر بعدها. */
+  hasTrade: boolean;
   hasSale: boolean;
   hasOrder: boolean;
   hasDebt: boolean;
@@ -108,20 +120,14 @@ export interface FirstFacts {
   hasPrevSaleDay: boolean;
   /** الخط الصغير وبطاقة الأسبوع: من اليوم الثالث. */
   chartReady: boolean;
-  balanceKnown: boolean;
   balanceFundKnown: Record<FundId, boolean>;
-}
-
-/** المشروع الحالي: حجوزاته (شاشة «التوصيل» تقرأها كذلك). */
-export function projectBookings(state: SimState) {
-  return state.bookings.filter((b) => b.project === state.project);
+  balanceKnown: boolean;
 }
 
 /** قراءة «متى يظهر كل قسم» من البيانات — مشتقة لا مخزنة. */
 export function firstFacts(state: SimState): FirstFacts {
   const view = projectView(state);
   const live = view.movements.filter((m) => m.saved && !m.cancelled);
-  const hasSale = hasSaleOrExpense(state);
   const first = firstSaleDay(view.movements);
   const created = state.projectCreatedAt;
   const balanceFundKnown = {
@@ -133,70 +139,55 @@ export function firstFacts(state: SimState): FirstFacts {
     fresh: created !== undefined,
     freshExpired: created !== undefined && daysBetween(created, SIM_TODAY) >= FIRST.finishDays,
     hasMovement: live.length > 0,
-    hasSale,
+    hasTrade: tradeMovements(view.movements).length > 0,
+    hasSale: hasSaleOrExpense(state),
     hasOrder: view.orders.length > 0,
     hasDebt: view.debts.length > 0,
-    hasBooking: projectBookings(state).length > 0,
-    hasPrevSaleDay: first !== null && first < SIM_TODAY && view.movements.some(
-      (m) => m.saved && !m.cancelled && m.op === 'sale' && m.date < SIM_TODAY,
-    ),
+    hasBooking: projectHasBooking(state),
+    hasPrevSaleDay: first !== null && first < SIM_TODAY,
     chartReady: first !== null && daysBetween(first, SIM_TODAY) >= FIRST.thirdDay,
-    balanceKnown: balanceFundKnown.cash && balanceFundKnown.account,
     balanceFundKnown,
+    balanceKnown: balanceFundKnown.cash && balanceFundKnown.account,
   };
 }
 
 /** رصيد صندوق بالفلس أو null حين لا نعرفه («—»). */
-export function fundFilsOrUnknown(state: SimState, fund: FundId): number | null {
-  return fundOpeningKnown(state, fund) ? fundBalance(projectView(state).movements, fund) : null;
+export function fundFilsOrUnknown(state: SimState, movements: readonly Movement[], fund: FundId): number | null {
+  return fundOpeningKnown(state, fund) ? fundBalance(movements, fund) : null;
 }
 
-/** مجموع «معك الآن» أو null: أي صندوق غير معروف يجعل المجموع «—» لا
- *  رقمًا من الحركات وحدها. */
+/** نص مبلغ صندوق أو «—» — لا رقم من الحركات وحدها. */
+export function fundMoneyOrDash(state: SimState, movements: readonly Movement[], fund: FundId): string {
+  const v = fundFilsOrUnknown(state, movements, fund);
+  return v === null ? '—' : moneyText(v);
+}
+
+/** مجموع الصندوقين أو null: صندوق غير معروف يجعل المجموع «—». */
 export function totalFilsOrUnknown(state: SimState): number | null {
-  const known = fundOpeningKnown(state, 'cash') && fundOpeningKnown(state, 'account');
-  if (!known) return null;
+  if (!fundOpeningKnown(state, 'cash') || !fundOpeningKnown(state, 'account')) return null;
   const movements = projectView(state).movements;
-  return FUNDS.reduce((s, f) => s + fundBalance(movements, f.id), 0);
-}
-
-/** رصيد الصندوقين معروفان معاً؟ (بطاقة «رصيدك في») — في مشروع جديد
- *  الرقم من الكاش + الحساب لا من «الحساب مفقود» (MONEY_NEXT): الصندوقان
- *  موجودان دائماً هنا. */
-export function balanceTotal(movements: readonly Movement[]): number {
   return FUNDS.reduce((s, f) => s + fundBalance(movements, f.id), 0);
 }
 
 /* ── لافتة «أول…» ─────────────────────────────────────────────────── */
 
-/** أي لافتة تُعرض الآن: أول «أول» حصل ولم يُرَ (يخرج من الشاشة
- *  فتُحفظ مرئية وتختفي إلى الأبد في الجلسة). المشروع الجديد وحده. */
-export function firstBannerKind(state: SimState): FirstKind | null {
-  if (state.projectCreatedAt === undefined) return null;
-  const seen = state.ui.firstSeen ?? {};
-  const f = firstFacts(state);
-  const orderFirst = state.openingState !== undefined && f.hasOrder;
-  const amountFirst = state.openingState === 'written';
-  const deliveryFirst = state.hasBooking && state.openingState !== undefined;
-  if (orderFirst && !seen.order) return 'order';
-  if (deliveryFirst && !seen.delivery) return 'delivery';
-  if (amountFirst && !seen.amount) return 'amount';
-  return null;
-}
-
-/** جملة لافتة أول طلب: «سجّلت أول طلب. موعده غداً 9:00 ص.» */
-function orderBannerLabel(state: SimState): React.ReactNode {
-  const orders = projectView(state).orders;
-  const first = [...orders].sort((a, b) => (a.id.localeCompare(b.id, undefined, { numeric: true })))[0];
+/** جملة لافتة أول طلب: «سجّلت أول طلب. موعده غداً 9:00 ص.» — أول طلب
+ *  بحسب رقمه. */
+function orderBannerLabel(state: SimState): ReactNode {
+  const first = [...projectView(state).orders].sort((a, b) =>
+    a.id.localeCompare(b.id, undefined, { numeric: true }),
+  )[0];
   const when = first?.dueDate ? dayWord(first.dueDate) : '';
   const clock = first?.time ? time12(first.time) : null;
+  const clockDigits = clock ? clock.replace(/\s*(ص|م)$/u, '') : '';
+  const clockHalf = clock && clock.endsWith('م') ? 'م' : 'ص';
   return (
     <>
       {FIRST.banner.orderLead} {when}
       {clock ? (
         <>
           {' '}
-          <bdi dir="ltr">{clock.replace(/\s*(ص|م)$/, '')}</bdi> {clock.endsWith('م') ? 'م' : 'ص'}
+          <bdi dir="ltr">{clockDigits}</bdi> {clockHalf}
         </>
       ) : null}
       .
@@ -204,13 +195,10 @@ function orderBannerLabel(state: SimState): React.ReactNode {
   );
 }
 
-/** لافتة خضراء تظهر مرة واحدة بعد أول طلب أو أول مبلغ أو أول حجز —
- *  تذهب عند الخروج من الشاشة (الجملة من TEXTS). */
+/** لافتة خضراء بعد أول طلب أو أول مبلغ أو أول حجز — تظهر مرة واحدة
+ *  وتذهب عند الخروج من الشاشة (المخفّض يحفظها مرئية: ui/firstSeen). */
 export function FirstBanner({ kind }: { kind: FirstKind }) {
   const state = useSim();
-  const dispatch = useSimDispatch();
-  // الخروج من الشاشة (أو تبدّل اللافتة): هذه اللافتة صارت مرئية.
-  useEffect(() => () => dispatch({ type: 'ui/firstSeen', kind }), [dispatch, kind]);
   const label = kind === 'order' ? orderBannerLabel(state) : FIRST.banner[kind];
   return <InlineBanner tone="done" placement="inline" label={label} />;
 }
@@ -220,23 +208,37 @@ export function FirstBanner({ kind }: { kind: FirstKind }) {
 export interface FinishRow {
   key: 'money' | 'order' | 'market' | 'delivery';
   label: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   onPress: () => void;
 }
 
-/** الصفوف الباقية بالترتيب الثابت — كل صف يختفي حين يُعمل. */
-export function finishRows(state: SimState, actions: Record<'money' | 'order' | 'market' | 'delivery', () => void>): FinishRow[] {
+/** الصفوف الباقية بالترتيب الثابت (كم معك الآن؟ / سجّل أول طلب / ابحث
+ *  عن مورّد / احجز توصيلاً) — كل صف يختفي حين يُعمل، و«ابحث عن مورّد»
+ *  بعد أول فتح للسوق، والقسم كله بعد 7 أيام من إنشاء المشروع، ولا
+ *  يظهر إلا في المشروع الجديد ذي الحركات. */
+export function finishRows(
+  state: SimState,
+  actions: Record<'money' | 'order' | 'market' | 'delivery', () => void>,
+): FinishRow[] {
   const f = firstFacts(state);
   if (!f.fresh || f.freshExpired || f.stage !== 'active') return [];
   const rows: FinishRow[] = [];
-  if (state.openingState === 'unasked') rows.push({ key: 'money', label: FIRST.finishRows.money, icon: <FundWalletIcon size={20} />, onPress: actions.money });
-  if (!f.hasOrder) rows.push({ key: 'order', label: FIRST.finishRows.order, icon: <CategoryStoreIcon size={20} />, onPress: actions.order });
-  if (!state.marketOpened) rows.push({ key: 'market', label: FIRST.finishRows.market, icon: <CategoryStoreIcon size={20} />, onPress: actions.market });
-  if (!f.hasBooking) rows.push({ key: 'delivery', label: FIRST.finishRows.delivery, icon: <DeliveryIcon size={20} />, onPress: actions.delivery });
+  if (state.openingState === 'unasked') {
+    rows.push({ key: 'money', label: FIRST.finishRows.money, icon: <FundWalletIcon size={20} />, onPress: actions.money });
+  }
+  if (!f.hasOrder) {
+    rows.push({ key: 'order', label: FIRST.finishRows.order, icon: <CategoryStoreIcon size={20} />, onPress: actions.order });
+  }
+  if (!state.marketOpened) {
+    rows.push({ key: 'market', label: FIRST.finishRows.market, icon: <CategoryStoreIcon size={20} />, onPress: actions.market });
+  }
+  if (!f.hasBooking) {
+    rows.push({ key: 'delivery', label: FIRST.finishRows.delivery, icon: <DeliveryIcon size={20} />, onPress: actions.delivery });
+  }
   return rows;
 }
 
-/** «أكمل متى شئت»: قائمة الصفوف الباقية في سطح قائمة، بلا عنوان فرعي. */
+/** «أكمل متى شئت»: الصفوف الباقية في سطح قائمة. */
 export function FinishSection({ rows }: { rows: readonly FinishRow[] }) {
   if (!rows.length) return null;
   return (
@@ -250,12 +252,39 @@ export function FinishSection({ rows }: { rows: readonly FinishRow[] }) {
   );
 }
 
+/* ── أزرار المال قبل أول بيع ──────────────────────────────────────── */
+
+/** «بيع» و«مصروف» زران قبل أول بيع أو مصروف (F01/F04/F05) — بعدها
+ *  الدرج الكامل (QuickActionsDrawer كما هو). */
+export function FirstQuickChips() {
+  const dispatch = useSimDispatch();
+  const items = (['sale', 'expense'] as const).map((value) => {
+    const a = QUICK_CHIPS[value];
+    return { value, label: a.label, fullLabel: a.fullLabel, featured: value === 'sale', icon: a.icon };
+  });
+  return (
+    <QuickActions
+      layout="row"
+      label="سجّل"
+      items={items}
+      onPress={(value) => dispatch({ type: 'ui/openSheet', id: quickDrawerSheetOf(value) })}
+    />
+  );
+}
+
+/* الكلمات والأيقونات نفسها التي في الدرج (QUICK_DRAWER_ICONS في parts.tsx). */
+const QUICK_CHIPS: Record<'sale' | 'expense', { label: string; fullLabel: string; icon: ReactNode }> = {
+  sale: { label: 'بيع', fullLabel: 'بيع مباشر', icon: <OpSaleIcon weight="fill" /> },
+  expense: { label: 'مصروف', fullLabel: 'مصروف أو شراء', icon: <OpExpenseIcon /> },
+};
+
 /* ── «كم معك الآن؟» ───────────────────────────────────────────────── */
 
 /** بطاقة «كم معك الآن؟» في المالية: حقلان وزران — «ابدأ» يعمل حين
  *  كُتب مبلغ واحد على الأقل (وصفر مقبول)، والفارغ يبقى «—»؛ «لاحقاً»
  *  يتخطى ف«رصيدك —» و«اكتب كم معك»؛ وفشل الحفظ يبقي ما كتبه في مكانه
- *  ويقول «لم يُحفظ. أعد المحاولة.» (مفتاح saveError في لوحة المحاكاة). */
+ *  ويقول «لم يُحفظ. أعد المحاولة.» (مفتاحا saveError/offline في لوحة
+ *  المحاكاة). */
 export function FirstMoneyCard({ onDone }: { onDone: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -279,14 +308,20 @@ export function FirstMoneyCard({ onDone }: { onDone: () => void }) {
         <AmountField
           label={FIRST.money.cash}
           value={cashRaw}
-          onChange={(v) => { setCashRaw(v); setFailed(false); }}
+          onChange={(v) => {
+            setCashRaw(v);
+            setFailed(false);
+          }}
           allowZero
           state={cashRaw.trim() !== '' && cash === null ? 'error' : 'idle'}
         />
         <AmountField
           label={FIRST.money.account}
           value={accountRaw}
-          onChange={(v) => { setAccountRaw(v); setFailed(false); }}
+          onChange={(v) => {
+            setAccountRaw(v);
+            setFailed(false);
+          }}
           allowZero
           state={accountRaw.trim() !== '' && account === null ? 'error' : 'idle'}
         />
@@ -323,25 +358,18 @@ export function FirstMoneyCard({ onDone }: { onDone: () => void }) {
 
 /* ── «دين قديم» ───────────────────────────────────────────────────── */
 
-/** «دين قديم لك» و«دين قديم عليك» يظهران دائماً في المشروع الذي فيه
- *  حركات — آخر كل قائمة، وبالبحث المعتمد كذلك (اليوم كانا يختفيان). */
-export function PriorDebtRows({ side }: { side: 'forYou' | 'againstYou' }) {
+/** «دين قديم لك» و«دين قديم عليك»: مدخل دين نشأ قبل استعمال مايكرو
+ *  ولم يُدفع — يظهران دائماً في المشروع الذي فيه حركات (آخر كل قائمة
+ *  وبالبحث المعتمد كذلك: اليوم كانا يختفيان). */
+export function PriorDebtRow({ side }: { side: 'forYou' | 'againstYou' }) {
   const dispatch = useSimDispatch();
   return (
     <ObjectRow
       label={side === 'forYou' ? 'دين قديم لك' : 'دين قديم عليك'}
       caption="قبل استعمال مايكرو"
-      onPress={() => dispatch({ type: 'ui/openSheet', id: side === 'forYou' ? 'priorDebt:collect' : 'priorDebt:pay' })}
+      onPress={() =>
+        dispatch({ type: 'ui/openSheet', id: side === 'forYou' ? 'priorDebt:collect' : 'priorDebt:pay' })
+      }
     />
   );
-}
-
-/** رصيد صندوق للعرض: نص مبلغ أو «—» (لا رقم من الحركات وحدها). */
-export function fundMoneyOrDash(state: SimState, fund: FundId): string {
-  const v = fundFilsOrUnknown(state, fund);
-  return v === null ? '—' : moneyText(v);
-}
-
-export function debtRowsOf(debts: readonly Debt[], side: 'forYou' | 'againstYou') {
-  return debts.filter((d) => !d.settled && d.side === side);
 }
