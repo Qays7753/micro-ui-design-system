@@ -1,0 +1,49 @@
+/*
+ * ask.css — MICRO-R8، القسم 1. تركيب الأجوبة داخل المحادثة.
+ * مكانها sim.css، بجانب قواعد sim-ask-*. وتُحذف منها sim-ask-table وأخواتها.
+ */
+
+/* أول صف في القائمة: كبير ومعه فعله. */
+.sim-ask-first {
+  padding: 0 var(--mds-space-12) var(--mds-space-12);
+  border: var(--mds-border-field) solid var(--mds-color-brand-anchor);
+  border-radius: var(--mds-radius-lg);
+}
+
+.sim-ask-first .mds-object-row { padding-inline: 0; }
+.sim-ask-first .mds-button { inline-size: 100%; }
+
+/* المقارنة: قبل، ثم الآن. */
+.sim-ask-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--mds-size-listing-card-text-min), 1fr));
+  gap: var(--mds-space-8);
+}
+
+.sim-ask-pair > * {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.sim-ask-pair .mds-type-caption { color: var(--mds-color-text-secondary); }
+
+.sim-ask-pair-now { background-color: var(--mds-color-brand-selected-bg); }
+
+.sim-ask-why,
+.sim-ask-group {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+.sim-ask-why h3,
+.sim-ask-group h3 { margin: 0; }
+
+/* المتأخر: بكلمته ولونه. */
+.sim-ask-late { color: var(--mds-color-status-waiting-fg); }
+
+.sim-ask-hint {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
