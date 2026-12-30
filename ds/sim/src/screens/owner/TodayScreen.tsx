@@ -10,6 +10,23 @@
  * MICRO-R7 (2/07): «طلبات اليوم» و«طلبات غداً» قسمان بعنوانيهما
  * وعددهما (لا سطح واحد بعنوانين فرعيين) — حتى ثلاثة صفوف لكل يوم ثم
  * «الكل»، وغداً الفارغ يختفي قسمه، وسطر اليوم الفارغ من 07.
+ *
+ * MICRO-R8 (القسم 4: المشروع الجديد): لا رقم قبل أول حركة تصنعه، ومكانه
+ * يعرض الخطوة التي تصنعه — جدول «متى يظهر كل قسم لأول مرة» حرفياً:
+ *  - المشروع بلا طلب ولا مبلغ ولا توصيلة: شاشة البداية (StartHome من
+ *    الوكيل الأول، `embedded` — الشريط العلوي العادي هو شريط هذه الشاشة)
+ *    وبطاقة «كم معك الآن؟» فيها.
+ *  - بطاقة «مبيعات اليوم» والأزرار: بعد أول بيع أو مصروف فقط (الافتتاح
+ *    حركة مال لا بيع). النسبة عن أمس حين يوم سابق فيه بيع واليوم فيه
+ *    بيع؛ والفرق صفر «مثل أمس» لا «0% أعلى من أمس». الخط الصغير من اليوم
+ *    الثالث.
+ *  - «رصيدك»: بعد كتابة الرصيد أو أول حركة — «—» حين لا نعرفه (تخطّى السؤال
+ *    أو لم يُكتب) لا رقمًا من الحركات وحدها، و«لك» بعد أول دين.
+ *  - «طلبات اليوم» و«طلبات غداً» بعد أول طلب. «التوصيل» بعد أول حجز.
+ *  - «أكمل متى شئت»: صفوف البداية الباقية في المشروع الجديد وحده،
+ *    بالترتيب الثابت، وكل صف يختفي حين يُعمل، والقسم بعد 7 أيام.
+ *  - لافتة «أول…» الخضراء تظهر مرة واحدة وتذهب عند الخروج من الشاشة
+ *    (المخفّض يحفظها: ui/firstSeen).
  * كل المكوّنات من المكتبة: لا يُبتدع بدل.
  */
 import {
@@ -21,6 +38,7 @@ import {
   InsightsIcon,
   Money,
   NeedsYou,
+  ObjectRow,
   OrderRow,
   Section,
   StatusBadge,
@@ -32,13 +50,22 @@ import {
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { absenceDaysOf, isAbsence, weeklyReminderDue } from '../../state/review';
+import { firstBannerKind } from '../../state/projectStage';
+import type { FirstKind } from '../../state/projectStage';
 import { QuickActionsDrawer, moneyText, projectView, useNeedsYouItems, todayNeedsYouList, needsTitle } from '../parts';
 import { SearchNextHost } from '../search/SearchNext';
-import { FUNDS, SIM_TODAY, fundBalance, orderStatusOf, totalBalance } from '../../data';
+import { StartHome } from '../start/StartHome';
+import type { StartHomePlace } from '../start/StartHome';
+import { FUNDS, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf, totalBalance } from '../../data';
 import { time12, moneyBandOf } from '../../format';
 import { NOW_SECTIONS, ORDERS_NOUN } from '../../texts';
 import { arabicCount } from '../../lib/arabicCount';
 import { orderSearchText } from '../barSearch';
+import { agendaDayLabel, liveDriver } from '../../delivery/parts';
+import { UPCOMING_STATES } from '../../delivery/types';
+import { bookingNumber, driverNumber, resolveTimes } from '../../data/bookings';
+import type { Booking } from '../../data/bookings';
+import { FIRST, FirstBanner, FinishSection, finishRows, firstFacts, totalFilsOrUnknown } from './firstProject';
 
 /** غد اليوم المثبت — «طلبات غداً» تنظر إلى الغد وحده. */
 function tomorrowIso(today: string): string {
@@ -81,6 +108,29 @@ function orderTitleBase(o: { content: string; lines?: readonly { product: string
   return end ? title.slice(0, title.length - end.length).trimEnd() : title;
 }
 
+/** صف «التوصيل» (H05): «إلى أين» عنواناً، والسائق ورقم الحجز سطراً
+ *  ثانياً، ومتى في عمود النهاية — «غداً 9:00 ص» لغد، والوقت وحده لليوم. */
+function DeliveryRow({ b }: { b: Booking }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const driver = liveDriver(state.bookingDrivers, b.driverId);
+  const name = driver?.name ?? driverNumber(b.driverId);
+  const day = b.deliveryDate.split('T')[0]!;
+  const clock = time12((b.pickup ?? resolveTimes(b).arrivalStart).split('T')[1]!) ?? '';
+  const when = day === SIM_TODAY ? clock : `${agendaDayLabel(day)} ${clock}`;
+  return (
+    <ObjectRow
+      label={`إلى ${b.to?.governorate ?? '—'}`}
+      caption={`${name}، حجز ${bookingNumber(b.id)}`}
+      value={when}
+      onPress={() => {
+        dispatch({ type: 'delivery/openBooking', id: b.id });
+        dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+      }}
+    />
+  );
+}
+
 export function TodayScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -90,13 +140,14 @@ export function TodayScreen() {
 
   const view = projectView(state);
   const viewOrders = view.orders;
+  const facts = firstFacts(state);
 
   // MAIN-SCREENS 2.3 (P-10) — بطل «مبيعات اليوم»: مبيعات اليوم الحية
   // (حركات البيع المسجّلة اليوم)، وفرقها عن أمس، وسطر المصدر يعدّ حركات
   // اليوم (الرابط يفتح الحركات)، والخط الصغير مبيعات آخر 14 يومًا.
   const daySales = (iso: string) =>
     view.movements
-      .filter((m) => m.saved && m.date === iso && m.type === 'in' && m.op === 'sale')
+      .filter((m) => m.saved && !m.cancelled && m.date === iso && m.type === 'in' && m.op === 'sale')
       .reduce((s, m) => s + m.amount, 0);
   const yesterdayIso = (() => {
     const d = new Date(`${SIM_TODAY}T00:00:00Z`);
@@ -108,7 +159,9 @@ export function TodayScreen() {
   const salesDiff = todaySales - yesterdaySales;
   const salesPercent = yesterdaySales === 0 ? null : Math.round((Math.abs(salesDiff) / yesterdaySales) * 100);
   const salesUp = salesDiff >= 0;
-  const todayMovementsCount = view.movements.filter((m) => m.saved && m.date === SIM_TODAY).length;
+  // MICRO-R8: الافتتاح مال لا عمل — عدّ حركات اليوم من غيره («من حركة
+  // واحدة» بعد أول بيع لا «من 3 حركات» بحركتَي الافتتاح).
+  const todayMovementsCount = view.movements.filter((m) => m.saved && !m.cancelled && m.op !== 'opening' && m.date === SIM_TODAY).length;
   const salesSpark = (() => {
     const out: number[] = [];
     const start = new Date(`${SIM_TODAY}T00:00:00Z`);
@@ -119,6 +172,12 @@ export function TodayScreen() {
     }
     return out;
   })();
+  /* MICRO-R8: النسبة عن أمس حين يوم سابق فيه بيع واليوم فيه بيع —
+     والصفر الحقيقي لا يحمل نسبة (0.000 و«لا حركات اليوم» يقولان كل شيء)،
+     والفرق صفر «مثل أمس» لا «0% أعلى من أمس»، والخط الصغير من اليوم
+     الثالث (facts.chartReady). */
+  const showDelta = facts.hasPrevSaleDay && todaySales > 0;
+  const showSpark = facts.chartReady;
 
   // القسم مانج الفارغ يختفي كله (مانج 3.6) — فالأقسام تُبنى من بيانات حية.
   // S3 (K1.3): البحث المعتمد من مربع الشريط يفلتر طلبات الشاشة وقوائمها
@@ -160,9 +219,17 @@ export function TodayScreen() {
   // أعلى «مشروعي الآن» — وعندها يختفي التذكير الأسبوعي، ولا شيء يُفتح
   // تلقائياً. وتبقى حتى إكمال المراجعة (عدّ مكتمل اليوم). بطاقة الموقف
   // (الصندوق السالب) صارت صف «راجع الكاش…» داخل «يحتاجك» (05 §3).
+  // MICRO-R8: في المشروع الجديد لا تذكير ولا عودة قبل أول مراجعة
+  // (lastDone) — السؤال «هل يطابق الموجود فعلاً» لا يُسأل من أنشأ
+  // مشروعه للتو وبلا رصيد معروف.
   const absenceDays = absenceDaysOf(state);
-  const returnCard = isAbsence(absenceDays) && state.reviews.lastDone !== SIM_TODAY;
-  const weeklyReminder = !returnCard && weeklyReminderDue(state);
+  const returnCard = facts.stage === 'active' && facts.hasTrade && isAbsence(absenceDays) && state.reviews.lastDone !== SIM_TODAY;
+  const weeklyReminder =
+    facts.stage === 'active'
+    && facts.hasTrade
+    && !returnCard
+    && (state.reviews.lastDone !== null || !facts.fresh)
+    && weeklyReminderDue(state);
   // الجزء 1 («نفس النطاق للحركات والصناديق»): رصيد المشروع الحالي وحده —
   // الريف بنقده وحده (projectView)، والياسمين بصناديقه الثلاثة.
   const reminderFunds = state.project === 'reef' ? FUNDS.filter((f) => f.id === 'cash') : FUNDS;
@@ -172,10 +239,17 @@ export function TodayScreen() {
   // ق2 — البلاطات حُذفت من هذه الشاشة؛ تكرارها للرصيد وعدد الطلبات كان
   // يطيل الشاشة ويمحو التسلسل البصري (ف-ت2/ف-ب4).
 
-  const total = totalBalance(view.movements);
+  /* MICRO-R8: «رصيدك» بعد كتابة الرصيد أو أول حركة — والرصيد «—» حين لا
+     نعرفه (تخطّى السؤال أو لم يُكتب) لا رقمًا من الحركات وحدها؛ والصفر
+     المكتوب صفر ظاهر. */
+  const total = totalFilsOrUnknown(state);
+  const knownBalance = facts.balanceKnown;
+  const showBalance = state.openingState === 'written' || facts.hasMovement;
+  // «لك» بعد أول دين لك أو عليك.
+  const showForYou = facts.hasDebt;
   // القرار 88 §2: شريط حجم المبلغ للبطاقتين معاً — حجم واحد يحدده أطول
   // المبلغين (الإجمالي «معك الآن» ومجموع مستحقات «لك»).
-  const band = moneyBandOf([total, forYouTotal]);
+  const band = moneyBandOf([knownBalance ? total ?? 0 : 0, forYouTotal]);
 
   /* لوحة المؤشرات §2.1/§2.3 (الأمر 12/2026): بطاقة «مبيعات اليوم»
    * الجديدة بالتصميم المعتمد — الترتيب headline (الاسم 22/600 والفرق في
@@ -195,7 +269,6 @@ export function TodayScreen() {
     dispatch({ type: 'ui/selectDate', date: tomorrowIso(SIM_TODAY) });
     dispatch({ type: 'ui/navigate', screen: 'orders', kind: 'forward' });
   };
-
   // صف طلب داخل يوم (07 §2: الترتيب بالوقت وما بلا وقت آخر القائمة —
   // الفرز في القائمة أعلاه؛ الحالة العادية «قادم» لا تُكتب — 06 §1).
   const dayRow = (o: (typeof viewOrders)[number]) => (
@@ -214,12 +287,78 @@ export function TodayScreen() {
     />
   );
 
+  // MICRO-R8: «التوصيل» بعد أول حجز — الحجوزات القادمة (حتى ثلاثة) ثم
+  // «الكل» إلى تبويب «التوصيل».
+  const upcoming = state.bookings
+    .filter((b) => b.project === state.project && UPCOMING_STATES.includes(b.state) && b.deliveryDate.split('T')[0]! >= SIM_TODAY)
+    .sort((a, b) => a.deliveryDate.localeCompare(b.deliveryDate));
+
+  // MICRO-R8: «أكمل متى شئت» — صفوف البداية الباقية في المشروع الجديد.
+  const finish = finishRows(state, {
+    money: () => {
+      dispatch({ type: 'ui/openingCard', open: true });
+      dispatch({ type: 'ui/navigate', screen: 'finance', kind: 'forward' });
+    },
+    order: () => dispatch({ type: 'ui/openSheet', id: `newOrder:${SIM_TODAY}` }),
+    market: () => {
+      dispatch({ type: 'market/opened' });
+      dispatch({ type: 'ui/navigate', screen: 'market' });
+    },
+    delivery: () => dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' }),
+  });
+
+  const bannerKind: FirstKind | null = firstBannerKind(state);
+
+  /* الشاشة الفارغة كلها: شاشة البداية «من أين تحب أن تبدأ؟» (StartHome
+     من الوكيل الأول، `embedded`) — البطاقات الأربع تفتح أماكنها، وبطاقة
+     «كم معك الآن؟» في آخرها تفتح بطاقة المال في «المالية»؛ واسم المشروع
+     كما كتبه المالك. */
+  if (facts.stage === 'empty') {
+    const projectName = state.ui.settingsEdits.nameOverrides[state.project] ?? PROJECT_NAME_OF(state);
+    const onEnter = (place: StartHomePlace) => {
+      if (place === 'orders') {
+        dispatch({ type: 'ui/openSheet', id: `newOrder:${SIM_TODAY}` });
+      } else if (place === 'market') {
+        dispatch({ type: 'market/opened' });
+        dispatch({ type: 'ui/navigate', screen: 'market' });
+      } else if (place === 'delivery') {
+        dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' });
+      } else {
+        dispatch({ type: 'ui/openSheet', id: 'ask' });
+      }
+    };
+    return (
+      <SearchNextHost screen="today">
+        <div className="sim-screen__body">
+          {bannerKind ? <FirstBanner kind={bannerKind} /> : null}
+          {/* «اكتبه» في بطاقة «كم معك الآن؟» يفتح بطاقة المال في «المالية»
+              — StartHome يستعمل له مكان 'orders' نفسه (عقد الوكيل الأول)،
+              فيُمسك في مرحلة الالتقاط قبل أن يصل معالج البطاقة. */}
+          <div
+            className="sim-first"
+            onClickCapture={(e) => {
+              const target = e.target as HTMLElement;
+              if (!target.closest('.sim-start-j07-amount')) return;
+              e.stopPropagation();
+              e.preventDefault();
+              dispatch({ type: 'ui/openingCard', open: true });
+              dispatch({ type: 'ui/navigate', screen: 'finance', kind: 'forward' });
+            }}
+          >
+            <StartHome projectName={projectName} onEnter={onEnter} embedded />
+          </div>
+        </div>
+      </SearchNextHost>
+    );
+  }
+
   return (
     /* الجزء 2 (البحث الجديد — أمر المالك 27/12): المضيف يرسم الشكل
        القائم نفسه خلف SEARCH_NEXT_READY=false، وPageSearch عند فتحه —
        الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */
     <SearchNextHost screen="today">
       <div className="sim-screen__body">
+        {bannerKind ? <FirstBanner kind={bannerKind} /> : null}
         {/* الجزء 3 — بطاقة العودة بعد الانقطاع (R-6): أول الصفحة، جملة
             المحايدة الوحيدة عن الغياب (r.absence_intro) وزر «ابدأ» يفتح
             «راجع فلوسك». عند ظهورها يختفي التذكير الأسبوعي تحتها. */}
@@ -252,62 +391,72 @@ export function TodayScreen() {
             </Button>
           </Surface>
         ) : null}
-        {/* 2.3 (P-10) + لوحة المؤشرات §2.1: بطل «مبيعات اليوم» الجديد
-            بترتيب headline — الاسم والفرق في صف، فالرقم والمصدر، فخط
-            التراكوتا من صفر (قاعدة مقارنة صادقة)، فالفاصل، فزرا
-            «المؤشرات» و«أدواتي» (مخفيان حتى تصل الشاشة واللوحة). */}
-        <HeroSurface
-          data-section-kind="now"
-          data-primary=""
-          layout="headline"
-          label="مبيعات اليوم"
-          value={hidden ? '••••' : moneyText(todaySales)}
-          trailing="د"
-          draft={salesSpark}
-          draftScale="zero"
-          direction={
-            <span className="sim-hero-delta">
-              {salesUp ? <DeltaUpIcon /> : <DeltaDownIcon />}
-              <span>
-                {/* §2.2/قرار 14: مع إخفاء المبالغ يختفي الفرق النسبي —
-                    «أعلى من أمس» بلا نسبة، فلا يُعرف هامش الربح. */}
-                {hidden || salesPercent === null
-                  ? salesDiff === 0
-                    ? 'مثل أمس'
-                    : salesUp
-                      ? 'أعلى من أمس'
-                      : 'أدنى من أمس'
-                  : `${salesPercent}% ${salesUp ? 'أعلى' : 'أدنى'} من أمس`}
-              </span>
-            </span>
-          }
-          debt={TODAY_SOURCE(todayMovementsCount)}
-          /* إصلاح جولة المراجعة 0.10.4 (سجل #4): المدخل من «اليوم» forward —
-             كان يفتح «الحركات» بلا prevScreen فيصمت زر الرجوع ورجوع المتصفح
-             يخرج من التطبيق (ui/navigate: sub يتطلب kind:'forward'). */
-          onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
-          onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
-          actions={SHORTCUTS_READY ? [
-            {
-              /* §2.1: الزر الأول — يُقرأ «لوحة المؤشرات» ويفتحها. */
-              label: 'المؤشرات',
-              srLabel: 'أرقام مشروعك',
-              icon: <InsightsIcon size={20} />,
-              onPress: () => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' }),
-            },
-            {
-              /* §2.1 + قرارات أدواتي: الزر الثاني — «أدواتي» (الاسم المعتمد
-               * في كل مكان) ويفتح شاشة أدواتي. */
-              label: 'أدواتي',
-              icon: <ToolsIcon size={20} />,
-              onPress: () => dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' }),
-            },
-          ] : undefined}
-        />
-        {/* §6.3 بند 10 + §3.3: الإجراءات جزء من الصفحة تحت البطل —
-            القرار 81ب: الأفعال السريعة درج أفقي بثمانية أزرار («إيداع
-            وسحب» و«تحصيل أو سداد» زرين بعد اليوم). */}
-      <QuickActionsDrawer />
+        {/* MICRO-R8: بطاقة «مبيعات اليوم» والأزرار بعد أول بيع أو مصروف —
+            قبلها لا تظهر (ولا صفر ولا «0% أعلى من أمس» ولا خط مستقيم). */}
+        {facts.hasSale ? (
+          <>
+            {/* 2.3 (P-10) + لوحة المؤشرات §2.1: بطل «مبيعات اليوم» الجديد
+                بترتيب headline — الاسم والفرق في صف، فالرقم والمصدر، فخط
+                التراكوتا من صفر (قاعدة مقارنة صادقة)، فالفاصل، فزرا
+                «المؤشرات» و«أدواتي» (مخفيان حتى تصل الشاشة واللوحة). */}
+            <HeroSurface
+              data-section-kind="now"
+              data-primary=""
+              layout="headline"
+              label="مبيعات اليوم"
+              value={hidden ? '••••' : moneyText(todaySales)}
+              trailing="د"
+              draft={showSpark ? salesSpark : undefined}
+              draftScale="zero"
+              direction={
+                showDelta ? (
+                  <span className="sim-hero-delta">
+                    {salesUp ? <DeltaUpIcon /> : <DeltaDownIcon />}
+                    <span>
+                      {/* §2.2/قرار 14: مع إخفاء المبالغ يختفي الفرق النسبي —
+                          «أعلى من أمس» بلا نسبة، فلا يُعرف هامش الربح. */}
+                      {hidden || salesPercent === null
+                        ? salesDiff === 0
+                          ? 'مثل أمس'
+                          : salesUp
+                            ? 'أعلى من أمس'
+                            : 'أدنى من أمس'
+                        : salesDiff === 0
+                          ? 'مثل أمس'
+                          : `${salesPercent}% ${salesUp ? 'أعلى' : 'أدنى'} من أمس`}
+                    </span>
+                  </span>
+                ) : undefined
+              }
+              debt={TODAY_SOURCE(todayMovementsCount)}
+              /* إصلاح جولة المراجعة 0.10.4 (سجل #4): المدخل من «اليوم» forward —
+                 كان يفتح «الحركات» بلا prevScreen فيصمت زر الرجوع ورجوع المتصفح
+                 يخرج من التطبيق (ui/navigate: sub يتطلب kind:'forward'). */
+              onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
+              onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
+              actions={SHORTCUTS_READY ? [
+                {
+                  /* §2.1: الزر الأول — يُقرأ «لوحة المؤشرات» ويفتحها. */
+                  label: 'المؤشرات',
+                  srLabel: 'أرقام مشروعك',
+                  icon: <InsightsIcon size={20} />,
+                  onPress: () => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' }),
+                },
+                {
+                  /* §2.1 + قرارات أدواتي: الزر الثاني — «أدواتي» (الاسم المعتمد
+                   * في كل مكان) ويفتح شاشة أدواتي. */
+                  label: 'أدواتي',
+                  icon: <ToolsIcon size={20} />,
+                  onPress: () => dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' }),
+                },
+              ] : undefined}
+            />
+            {/* §6.3 بند 10 + §3.3: الإجراءات جزء من الصفحة تحت البطل —
+                القرار 81ب: الأفعال السريعة درج أفقي بثمانية أزرار («إيداع
+                وسحب» و«تحصيل أو سداد» زرين بعد اليوم). */}
+            <QuickActionsDrawer />
+          </>
+        ) : null}
         {/* MICRO-R7 (05 §3): بطاقة «يحتاجك» الواحدة — NeedsYou: الأول
             كبيراً (جملته تحمل مبلغه ومعه زر الفعل نفسه) ثم صفّان من 06،
             والباقي في «الكل» (ورقة كل ما يحتاجك). العدد في العنوان عدد
@@ -332,68 +481,80 @@ export function TodayScreen() {
             فتبقى مع الإخفاء) تفتح قسم «مين عليه لك» في «المالية».
             الشريط a محسوب من المبلغين (§2 — أطولهما)، والمبلغ Money
             بمقاس inherit وفلس صغير — الدائرة من direction والمخفي من
-            السياق، و«الكل» في رأس القسم كما هو. */}
-        <Section
-          label={NOW_SECTIONS.balance}
-          data-section-kind="data"
-          onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
-        >
-          <div className="mds-tile-grid">
-            <Tile
-              align="center"
-              amountBand={band}
-              label="معك الآن"
-              leading={<FundWalletIcon />}
-              value={<Money size="inherit" fils="small" value={moneyText(total)} />}
-              trailing={`في ${pluralAr(FUNDS.length, { zero: 'لا صناديق', one: 'صندوق واحد', two: 'صندوقين', few: 'صناديق', many: 'صندوقاً' })}`}
-              onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
-            />
-            <Tile
-              align="center"
-              amountBand={band}
-              direction="in"
-              label="لك"
-              value={<Money size="inherit" fils="small" value={moneyText(forYouTotal)} direction="in" srDebt="forYou" />}
-              status={overdueCount > 0 ? (
-                <StatusBadge tone="waiting" label={overdueLine} />
-              ) : undefined}
-              onPress={() => {
-                dispatch({ type: 'ui/navigate', screen: 'finance' });
-                /* M02: «لك» تفتح «مين عليه لك» — القسم داخل «المالية»،
-                   فالنزول إليه بعد اكتمال انتقال الشاشة (حراسة jsdom:
-                   scrollIntoView قد تغيب في بيئة الاختبار). */
-                window.setTimeout(() => {
-                  const target = document.getElementById('finance-for-you');
-                  if (target && typeof target.scrollIntoView === 'function') {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }
-                }, 500);
-              }}
-            />
-          </div>
-        </Section>
+            السياق، و«الكل» في رأس القسم كما هو. MICRO-R8: تظهر بعد كتابة
+            الرصيد أو أول حركة، و«لك» بعد أول دين. */}
+        {showBalance ? (
+          <Section
+            label={NOW_SECTIONS.balance}
+            data-section-kind="data"
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
+          >
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand={band}
+                label="معك الآن"
+                leading={<FundWalletIcon />}
+                /* «—» حين لا نعرفه: Money نفسه يرسم المفقود — لا رقمًا من
+                   الحركات وحدها؛ والمخفي يخفي رقمه وحده. */
+                value={<Money size="inherit" fils="small" value={knownBalance ? moneyText(total ?? 0) : null} />}
+                trailing={`في ${pluralAr(FUNDS.length, { zero: 'لا صناديق', one: 'صندوق واحد', two: 'صندوقين', few: 'صناديق', many: 'صندوقاً' })}`}
+                onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
+              />
+              {showForYou ? (
+                <Tile
+                  align="center"
+                  amountBand={band}
+                  direction="in"
+                  label="لك"
+                  value={<Money size="inherit" fils="small" value={moneyText(forYouTotal)} direction="in" srDebt="forYou" />}
+                  status={overdueCount > 0 ? (
+                    <StatusBadge tone="waiting" label={overdueLine} />
+                  ) : undefined}
+                  onPress={() => {
+                    dispatch({ type: 'ui/navigate', screen: 'finance' });
+                    /* M02: «لك» تفتح «مين عليه لك» — القسم داخل «المالية»،
+                       فالنزول إليه بعد اكتمال انتقال الشاشة (حراسة jsdom:
+                       scrollIntoView قد تغيب في بيئة الاختبار). */
+                    window.setTimeout(() => {
+                      const target = document.getElementById('finance-for-you');
+                      if (target && typeof target.scrollIntoView === 'function') {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }, 500);
+                  }}
+                />
+              ) : null}
+            </div>
+          </Section>
+        ) : null}
         {/* MICRO-R7 (07): «طلبات اليوم» — العدد عدد اليوم كله (لا
             الظاهر)، و«الكل» فوق ثلاثة فقط يفتح «الطلبات». اليوم الفارغ
-            سطره الهادئ، واليومان الفارغان سطر واحد يذكرهما (D05). */}
-        <Section
-          label="طلبات اليوم"
-          caption={arabicCount(todayOrders.length, ORDERS_NOUN)}
-          data-section-kind="data"
-          onPress={todayOrders.length > 3 ? openOrders : undefined}
-        >
-          {todayOrders.length ? (
-            <Surface density="list">
-              {todayOrders.slice(0, 3).map(dayRow)}
-            </Surface>
-          ) : tomorrowOrders.length ? (
-            <p className="mds-day-quiet">لا طلبات اليوم.</p>
-          ) : (
-            <p className="mds-day-quiet">لا طلبات اليوم ولا غداً.</p>
-          )}
-        </Section>
+            سطره الهادئ، واليومان الفارغان سطر واحد يذكرهما (D05).
+            MICRO-R8: بعد أول طلب. */}
+        {/* MICRO-R8 (H02): بعد أول طلب؛ واليوم بلا طلب وغداً له طلب —
+            قسمه لا يظهر (يبقى قسم غد وحده)، واليومان فارغان سطر واحد. */}
+        {facts.hasOrder && (todayOrders.length > 0 || tomorrowOrders.length === 0) ? (
+          <Section
+            label="طلبات اليوم"
+            caption={arabicCount(todayOrders.length, ORDERS_NOUN)}
+            data-section-kind="data"
+            onPress={todayOrders.length > 3 ? openOrders : undefined}
+          >
+            {todayOrders.length ? (
+              <Surface density="list">
+                {todayOrders.slice(0, 3).map(dayRow)}
+              </Surface>
+            ) : tomorrowOrders.length ? (
+              <p className="mds-day-quiet">لا طلبات اليوم.</p>
+            ) : (
+              <p className="mds-day-quiet">لا طلبات اليوم ولا غداً.</p>
+            )}
+          </Section>
+        ) : null}
         {/* MICRO-R7 (07): «طلبات غداً» — قسمه يختفي حين يخلو يومه (D04)،
             و«الكل» فيه يفتح «الطلبات» ويوم غد مختاراً. */}
-        {tomorrowOrders.length ? (
+        {facts.hasOrder && tomorrowOrders.length ? (
           <Section
             label="طلبات غداً"
             caption={arabicCount(tomorrowOrders.length, ORDERS_NOUN)}
@@ -405,7 +566,33 @@ export function TodayScreen() {
             </Surface>
           </Section>
         ) : null}
+        {/* MICRO-R8 (H05): «التوصيل» بعد أول حجز — حتى ثلاثة صفوف ثم
+            «الكل» إلى «التوصيل». */}
+        {facts.hasBooking && upcoming.length ? (
+          <Section
+            label={FIRST.delivery}
+            data-section-kind="data"
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'delivery' })}
+          >
+            <Surface density="list">
+              {upcoming.slice(0, 3).map((b) => (
+                <DeliveryRow key={b.id} b={b} />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+        {/* MICRO-R8: «أكمل متى شئت» — صفوف البداية الباقية في المشروع
+            الجديد (كم معك الآن؟ / سجّل أول طلب / ابحث عن مورّد / احجز
+            توصيلاً) وكل صف يختفي حين يُعمل. */}
+        <FinishSection rows={finish} />
       </div>
     </SearchNextHost>
   );
+}
+
+/** اسم المشروع الحالي كما يعرضه الشريط (اسمه المزروع أو ما كتبه
+ *  المالك من القائمة). */
+function PROJECT_NAME_OF(state: ReturnType<typeof useSim>): string {
+  const current = PROJECTS.find((p) => p.id === state.project);
+  return current?.name ?? '';
 }
