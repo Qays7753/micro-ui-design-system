@@ -3,16 +3,20 @@
  * area like the cover (§9.ب 4), NO sim bar. م4: شارة النسخة هنا فقط، ولوحة
  * المحاكاة تفتح منها بضغطة مطوّلة (الشريط العلوي مخفي افتراضيًا في التجربة). The symbol at 64 centered, then a
  * Surface with the five role rows (title + second line ONLY — no explanation
- * text), «ما الجديد» (0.3.19: سجلّ التحديثات بعلامة «جديد» لما لم يُفتح)،
+ * text) and, under them (MICRO-R8 §4), the two project-stage scenario rows
+ * «مشروع جديد فارغ» and «مالك بلا مشروع» (owner, entered through
+ * `project/enter-stage`), «ما الجديد» (0.3.19: سجلّ التحديثات بعلامة «جديد» لما لم يُفتح)،
  * «أعد البيانات» with its ConfirmSheet, and the version at the bottom.
  */
 import { useState } from 'react';
 import {
+  AccountUserIcon,
   Button,
   ConfirmSheet,
   EntityMark,
   NavMarketIcon,
   ObjectRow,
+  PlusIcon,
   ReviewIcon,
   Surface,
 } from '@micro/ds';
@@ -24,6 +28,7 @@ import { VersionBadge } from './VersionBadge';
 import { WhatsNewSheet } from './WhatsNewSheet';
 import { hasUnseenWhatsNew } from '../whatsNew';
 import { START_FLOW_READY } from '../state/featureFlags';
+import type { ProjectStage } from '../state/projectStage';
 
 /** §5.8: each role's FIRST screen. */
 const FIRST_SCREEN: Record<SimRole, Screen> = {
@@ -48,6 +53,18 @@ const ROWS: readonly RoleRow[] = [
   { mark: 'م', name: 'مخبز الأصيل للجملة', role: 'supplier', roleLabel: 'مورد' },
   { mark: '', name: 'مراجعة المنصة', role: 'reviewer', roleLabel: 'مراجع', icon: true },
   { mark: '', name: 'بلا حساب', role: 'guest', roleLabel: 'زائر', icon: true },
+];
+/** MICRO-R8 (القسم 4 «المشروع الجديد»): سيناريوهان لمرحلة المشروع
+ *  على صفحة السيناريوهات — الدخول بـproject/enter-stage (state/projectStage.ts):
+ *  «مشروع جديد فارغ» (بلا طلب ولا مبلغ ولا توصيلة) و«مالك بلا مشروع».
+ *  الدور في الاثنين المالك، فالسطر الثاني «مالك» كالصفوف الخمسة. */
+const STAGE_ROWS: readonly {
+  name: string;
+  stage: Extract<ProjectStage, 'empty' | 'none'>;
+  icon: 'plus' | 'user';
+}[] = [
+  { name: 'مشروع جديد فارغ', stage: 'empty', icon: 'plus' },
+  { name: 'مالك بلا مشروع', stage: 'none', icon: 'user' },
 ];
 
 export function RoleScreen({
@@ -75,8 +92,19 @@ export function RoleScreen({
   const enter = (role: SimRole) => {
     // ملحق الحركة 1.1 (§1.3 ق1): إطار طبقة الوصول الأول = توأم صورة البدء
     // (الشعار الكامل 240×75 في وسط الشاشة) — لا التقاط من شاشة الأدوار.
+    /* MICRO-R8 (القسم 4): السيناريو العادي مرحلة 'active' — إن كان آخر
+       دخول من سيناريو مرحلة (stageBackup محفوظ) يستعيد Zman Greens كاملة،
+       وبلا نسخة لا يغيّر شيئاً (مشروع مُسح يبقى فارغاً من بياناته). */
+    if (role === 'owner') dispatch({ type: 'project/enter-stage', stage: 'active' });
     dispatch({ type: 'role/enter', role });
     dispatch({ type: 'ui/navigate', screen: FIRST_SCREEN[role] });
+  };
+  // MICRO-R8 (القسم 4): الدخول إلى سيناريو مرحلة — البيانات أولاً
+  // (enter-stage يفرغها ويحفظ نسخة Zman Greens) ثم الدور كأي صف.
+  const enterStage = (stage: Extract<ProjectStage, 'empty' | 'none'>) => {
+    dispatch({ type: 'project/enter-stage', stage });
+    dispatch({ type: 'role/enter', role: 'owner' });
+    dispatch({ type: 'ui/navigate', screen: FIRST_SCREEN.owner });
   };
 
   return (
@@ -120,6 +148,21 @@ export function RoleScreen({
             />
             );
           })}
+          {STAGE_ROWS.map((row) => (
+            <ObjectRow
+              key={`stage-${row.stage}`}
+              label={row.name}
+              caption="مالك"
+              leading={
+                /* أيقونتا السيناريوهين داخل مربع الكيان نفسه (44×44) —
+                   نمطا صفّي المراجع والزائر أعلاه. */
+                <span className="sim-role__icon-mark" aria-hidden="true">
+                  {row.icon === 'plus' ? <PlusIcon size={24} /> : <AccountUserIcon size={24} />}
+                </span>
+              }
+              onPress={() => enterStage(row.stage)}
+            />
+          ))}
         </Surface>
         <div className="sim-role__meta" data-sim-whatsnew-open="">
           {/* conf98 الجزء 2 — المدخل حين يصير المفتاح true:
