@@ -93,7 +93,7 @@ export declare const arDomains: {
         readonly text: "من {from} إلى {to}";
     };
     readonly 'transfer.routeTitle': {
-        readonly kind: "title";
+        readonly kind: "caption";
         readonly text: "من {from} إلى {to}";
     };
     readonly 'sr.fundHasDraft': {
@@ -1719,6 +1719,14 @@ export declare const arDomains: {
     readonly 'lab.h.askReplies': {
         readonly kind: "title";
         readonly text: "أزرار جواب مايكرو";
+    };
+    readonly 'lab.h.askTrial': {
+        readonly kind: "title";
+        readonly text: "تجربة داخل المحادثة";
+    };
+    readonly 'lab.h.askConsent': {
+        readonly kind: "title";
+        readonly text: "إذن المساعد الذكي";
     };
     readonly 'askDraft.badgeUnsaved': {
         readonly kind: "badge";

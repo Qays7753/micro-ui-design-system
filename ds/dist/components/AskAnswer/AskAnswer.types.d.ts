@@ -42,6 +42,14 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
      *  app owns the motion (the panel stays shape-only). The mark is
      *  decorative — its screen-reader name is the app's. */
     mark?: ReactNode;
+    /** MICRO-R8: `advice` = جواب المساعد الذكي. إطار وعنوان «نصيحة عامة»
+     *  وسطر مصدره، بلا شعار مايكرو. لا يأخذ `mark` ولا `detail`.
+     *  (اسم الخاصية `variant` لا `kind`: 23.18 يمنع اسم `kind`، ونوع الشيء
+     *  عند الموجز `variant` — الشكل نفسه لا يتغير.) */
+    variant?: 'data' | 'advice';
+    /** MICRO-R8: ما يكمل الجملة (الرقم، والقائمة، والرسم). يأخذ عرض
+     *  المحادثة كله تحت سطر الشعار، لا العمود الذي بجانبه. */
+    detail?: ReactNode;
     /** MICRO-R6 §4: while the answer WORKS (the mark thinks) the region
      *  is NOT live — the polite announcement carries the answer's words
      *  only once complete (23.17); the working state's own announcement
