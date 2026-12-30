@@ -4363,3 +4363,54 @@ button.sim-later--tap {
   gap: var(--mds-space-12);
 }
 .sim-screen__body .sim-first .sim-start-body > * { margin: 0; }
+
+/* ── MICRO-R8 (الوكيل الخامس — «اسأل»: الأشكال التسعة). كتلة الخامس في
+   آخر الملف وحده. عناوين الشكل (اسم المجموعة، «ما الذي غيّره؟»، تسمية
+   الصندوق) بنمط رأس الجدول نفسه (caption ثانوي). ── */
+.sim-a84 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+.sim-a84-heading,
+.sim-a84-note,
+.sim-a84-well-label {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+.sim-a84-wells {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--mds-space-8);
+}
+
+/* ── MICRO-R8 §6 (النموذج 6-time.css) — الوكيل الثالث: وقت التسليم في
+   نموذج البيع. ─────────────────────────────────────────────────── */
+.sim-order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-layout-field-to-field);
+}
+
+.sim-order-when {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+/* الوقت والمدة بجانب بعضهما، وينزلان تحت بعضهما حين يضيق المكان. */
+.sim-order-time {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--mds-space-24);
+}
+
+/* حقلا المكتبة بعرض 100% افتراضياً وتُحقن أنماطهما بعد sim.css —
+   خصوصية أعلى تُبقيهما بحجم محتواهما داخل السطر (كما في النموذج). */
+.sim-order-time > .mds-time-field,
+.sim-order-time > .mds-duration-field {
+  inline-size: auto;
+}
