@@ -492,15 +492,9 @@ export function TodayScreen() {
                 amountBand={band}
                 label="معك الآن"
                 leading={<FundWalletIcon />}
-                value={
-                  knownBalance ? (
-                    <Money size="inherit" fils="small" value={moneyText(total ?? 0)} />
-                  ) : (
-                    // «—» لا رقمًا من الحركات وحدها (المخفي: Money نفسه
-                    // يخفي رقمه؛ «—» ليس رقمًا فيُعطى كما هو).
-                    <span className="mds-tile-value-dash">—</span>
-                  )
-                }
+                /* «—» حين لا نعرفه: Money نفسه يرسم المفقود — لا رقمًا من
+                   الحركات وحدها؛ والمخفي يخفي رقمه وحده. */
+                value={<Money size="inherit" fils="small" value={knownBalance ? moneyText(total ?? 0) : null} />}
                 trailing={`في ${pluralAr(FUNDS.length, { zero: 'لا صناديق', one: 'صندوق واحد', two: 'صندوقين', few: 'صناديق', many: 'صندوقاً' })}`}
                 onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
               />
