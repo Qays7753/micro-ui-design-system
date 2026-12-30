@@ -37,6 +37,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
   ObjectCard,
+  TextField,
   AskAnswer,
   AskComputedResult,
   AskDraftCard,
@@ -67,7 +68,8 @@ import { SCREEN_NAMES, EXPENSE_CATEGORIES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
 import type { MovementInput, SimAction } from '../state/types';
-import { askRoleOf, availableQuestions, nearestQuestions } from './ask';
+import { askRoleOf, nearestQuestions } from './ask';
+import { QUESTION_TOPICS, availableQuestions, relatedQuestionsOf, startQuestionsFor } from './answers';
 import type { AskResult } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
@@ -318,23 +320,6 @@ const SUGGESTION_ICONS: Record<string, NonNullable<AskSuggestion['icon']>> = {
   'سجّل بيع 25 دينار لرنا العبادي': 'note',
 };
 
-function suggestionPool(role: string, asked: Set<string>): AskSuggestion[] {
-  if (role === 'guest') return [];
-  const hour = new Date().getHours();
-  const morning = hour < 12;
-  const all = availableQuestions(role as never)
-    .map((q) => q.question)
-    .filter((q) => !asked.has(q));
-  const morningFirst = ['شو عندي اليوم؟', 'شو مهامي اليوم؟'];
-  const eveningFirst = ['كم دخل هذا الأسبوع؟', 'كم ربحت هالشهر؟', 'كم في الصناديق الآن؟'];
-  const priority = morning ? morningFirst : eveningFirst;
-  const ordered = [
-    ...priority.filter((q) => all.includes(q)),
-    ...all.filter((q) => !priority.includes(q)),
-  ];
-  return ordered.map((text) => ({ text, icon: SUGGESTION_ICONS[text] }));
-}
-
 /** القرار 85 §2.6 (اسأل): معنى النتيجة المحسوبة من سطر الطريق نفسه —
  *  «حركات «داخل»» دخل، و«خارج» خرج، و«تحويل» تحويل؛ وما سوى ذلك
  *  فعادي («إن لم يُعرف المعنى فعادي») — الجملة المكتوبة تبقى بلون
@@ -461,6 +446,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
    *  التصنيفات كلها لجواب «نوع آخر» (1ح — قائمة طويلة §4.4). */
   const [fundSheetIndex, setFundSheetIndex] = useState<number | null>(null);
   const [categorySheet, setCategorySheet] = useState(false);
+  /* بند 6: ورقة «كل الأسئلة» — مجموعات بحسب الموضوع مع بحث، والأسئلة
+   * التي لها أجوبة صحيحة في المحاكاة وحدها. */
+  const [questionsSheet, setQuestionsSheet] = useState(false);
+  const [questionsSearch, setQuestionsSearch] = useState('');
   /* 1ح: صف «أضف اسماً» في بطاقة البيع يفتح ورقة الأسماء المعروفة. */
   const [addNameIndex, setAddNameIndex] = useState<number | null>(null);
 
@@ -1243,14 +1232,17 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     <Money value={moneyText(fils)} direction={direction} />
   );
 
-  // K2.4: أسئلة الاقتراح — تحت آخر جواب حتى 3 (بلا ما سُأل)، وتختفي
-  // ما دام سؤال أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل اللوحة).
+  // K2.4/بند 6: أسئلة الاقتراح — غير المفهوم أقرب أسئلة دوره (3)،
+  // وبعد كل جواب سؤالان مرتبطان من موضوعه نفسه؛ وتختفي ما دام سؤال
+  // أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل اللوحة).
   const asked = new Set(turns.map((t) => t.question));
   const suggestions =
     !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
       ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
       : !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
-        ? suggestionPool(role, asked).slice(0, 3)
+        ? relatedQuestionsOf(lastTurn.question, role)
+            .filter((q) => !asked.has(q) || q === lastTurn.question)
+            .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
         : [];
   const onSuggestion = (text: string) => send(text);
 
@@ -1636,7 +1628,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
            اقتراحاتها الست. */
         suggestions={
           turns.length === 0 && !journeyHolds && question.trim() === ''
-            ? suggestionPool(role, asked).slice(0, 6)
+            ? startQuestionsFor(state, role)
+                .filter((q) => !asked.has(q))
+                .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))
             : typedNearest.length > 0
               ? typedNearest
               : undefined
@@ -1669,6 +1663,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       >
         {/* K2.4 — اقتراحات ما بعد الجواب تحت آخر جواب مكتمل وحده (74هـ)،
             وتختفي ما دام سؤال أو بطاقة ينتظر (ك3). */}
+        {/* بند 6: صف الدخول إلى «كل الأسئلة» — أول جسم اللوحة في
+            المحادثة الفارغة (حيث يتصفح الأحدهم الأسئلة). */}
+        {turns.length === 0 && !journeyHolds && role !== 'guest' ? (
+          <ObjectRow
+            label="كل الأسئلة"
+            caption="مجموعة بحسب الموضوع مع بحث"
+            onPress={() => setQuestionsSheet(true)}
+            data-sim-ask-all-questions=""
+          />
+        ) : null}
         {turns.map((turn, i) => {
           const last = i === turns.length - 1;
           const node = turn.journey;
@@ -1790,6 +1794,48 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           );
         })}
       </AskPanel>
+      {/* بند 6: ورقة «كل الأسئلة» — مجموعات بحسب الموضوع مع بحث،
+          وأسئلة الدور التي لها أجوبة صحيحة في المحاكاة وحدها؛ الضغط
+          يرسل السؤال إلى المحادثة نفسها. */}
+      {questionsSheet ? (
+        <Sheet
+          variant="detail"
+          label="كل الأسئلة"
+          onDismiss={() => setQuestionsSheet(false)}
+          data-ds-check="ask-questions-sheet"
+        >
+          <TextField
+            label="ابحث في الأسئلة"
+            value={questionsSearch}
+            onChange={(text) => setQuestionsSearch(text)}
+            dir="rtl"
+          />
+          {(() => {
+            const needle = normalize(questionsSearch.trim());
+            const roleSet = new Set(availableQuestions(role).map((q) => q.question));
+            const groups = QUESTION_TOPICS.map((g) => ({
+              topic: g.topic,
+              questions: g.questions.filter((q) => roleSet.has(q) && (needle === '' || normalize(q).includes(needle))),
+            })).filter((g) => g.questions.length > 0);
+            return groups.map((g) => (
+              <div key={g.topic} data-sim-ask-topic={g.topic}>
+                <p className="sim-ask-topic">{g.topic}</p>
+                {g.questions.map((q) => (
+                  <ObjectRow
+                    key={q}
+                    label={q}
+                    onPress={() => {
+                      setQuestionsSheet(false);
+                      setQuestionsSearch('');
+                      send(q);
+                    }}
+                  />
+                ))}
+              </div>
+            ));
+          })()}
+        </Sheet>
+      ) : null}
       {/* §5.3 التعديل — ورقة الصندوق (كل صف يفتح أداته). */}
       {categorySheet ? (
         <Sheet variant="detail" label="أي نوع؟" onDismiss={() => setCategorySheet(false)} data-ds-check="ask-category-sheet">

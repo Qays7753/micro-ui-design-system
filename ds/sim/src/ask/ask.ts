@@ -5,9 +5,11 @@
  * role except the driver (whose ربح is finance scope); anything else is
  * «سؤال غير موجود» with the role's available questions.
  */
-import { DRIVER_FINANCE_KEYS, QUESTIONS } from './answers';
+import { DRIVER_FINANCE_KEYS, QUESTIONS, availableQuestions } from './answers';
+
+export { availableQuestions };
 import { matchesKeys, normalizeArabic } from './normalize';
-import type { AskQuestionRow, AskResult, SimStateLike } from './types';
+import type { AskResult, SimStateLike } from './types';
 
 export type AskRole = 'owner' | 'driver' | 'supplier' | 'reviewer' | 'guest';
 
@@ -17,13 +19,6 @@ export function askRoleOf(state: SimStateLike): AskRole {
 }
 
 /** The questions a role may ask (the unknown-question Surface lists them). */
-export function availableQuestions(role: AskRole): AskQuestionRow[] {
-  const own = QUESTIONS.filter((q) => q.role === role);
-  // س9 (ربح) is known to every role EXCEPT the driver (finance scope).
-  if (role === 'driver' || own.some((q) => q.keys.length === 1 && q.keys[0] === 'ربح')) return own;
-  return [...own, QUESTIONS.find((q) => q.role === 'owner' && q.keys.length === 1 && q.keys[0] === 'ربح')!];
-}
-
 /** بند 4 (أمر المالك 30/12/2026): كلمات الصلة لا تقرب سؤالاً وحدها —
  *  الاستفهام والفترات والضمائر (شو/كم/اليوم/الأسبوع…) تسقط من
  *  الترقية فيسأل مايكرو «هل تقصد؟»، وإنما تقرّب كلمة الموضوع نفسها
