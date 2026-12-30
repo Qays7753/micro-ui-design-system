@@ -110,4 +110,14 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
     expect(document.querySelector('.mds-start-art')?.className).toContain('mds-start-art--shrink');
   });
 
+  it('J06 (جولة المكوّنات): صندوق الرسم يحمل «Zman Greens» والحقل فارغ — كما كان قبل استخراج الشاشة (قرار المنسق conf98)', () => {
+    const { container } = render(<StartFlow startScreen="projectName" />);
+    const field = screen.getByPlaceholderText('اسم مشروعك') as HTMLInputElement;
+    expect(field.value).toBe('');
+    /* الاسم الأولي على صندوق الرسم داخل StartArt، وعلى الرسم وحده
+     * mode=shrink (كانت قاعدة خارجية في StartFlow.css). */
+    expect(container.querySelector('.mds-start-art')?.textContent).toContain('Zman Greens');
+    expect(container.querySelector('.mds-start-art')?.className).toContain('mds-start-art--shrink');
+  });
+
 });

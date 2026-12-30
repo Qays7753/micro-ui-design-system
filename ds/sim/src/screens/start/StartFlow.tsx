@@ -514,6 +514,7 @@ export function StartFlow({
       {screen === 'projectName' && (
         <StartProjectName
           present={present}
+          emptyArtName="Zman Greens"
           onBack={() => setScreen('roles')}
           onNameChange={setName}
           onCreate={() =>
