@@ -199,6 +199,13 @@ export function ctx(s: SimStateLike): Ctx {
     input,
   };
 }
+/** قيمة فترة بعقد الشاشة نفسه (الافتتاحي غير المعروف والفجوات) — كالمؤشرات. */
+export function figuresOf(x: Ctx, s: SimStateLike, r: PeriodRange): PeriodFigures {
+  return periodFigures(x.input, r, {
+    unknownOpening: s.toggles?.unknownOpening ?? false,
+    absenceGap: unresolvedAbsenceGap(x.input.movements, r, s.reviews?.lastClean ? (s.reviews?.lastDone ?? null) : null),
+  });
+}
 /** قيم فترة أخرى من الحساب نفسه (بلا عقد الفجوات — للشهور المكتملة). */
 export const figuresIn = (x: Ctx, r: PeriodRange): PeriodFigures =>
   periodFigures(x.input, r, { unknownOpening: false, absenceGap: false });

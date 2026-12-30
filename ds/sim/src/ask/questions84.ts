@@ -20,9 +20,11 @@ import { D_EXPENSES } from './q84/d-expenses';
 import { E_OWED } from './q84/e-owed';
 import { F_OWING } from './q84/f-owing';
 import { G_ORDERS } from './q84/g-orders';
+import { H_PRODUCTS } from './q84/h-products';
+import { I_PARTIES, J_PERSONAL } from './q84/ij-parties-personal';
 
 /** الأسئلة الـ84 بالترتيب. */
-export const QUESTIONS_84: readonly Question84[] = [...A_MONEY, ...B_PROFIT, ...C_SALES, ...D_EXPENSES, ...E_OWED, ...F_OWING, ...G_ORDERS].sort((x, y) => x.n - y.n);
+export const QUESTIONS_84: readonly Question84[] = [...A_MONEY, ...B_PROFIT, ...C_SALES, ...D_EXPENSES, ...E_OWED, ...F_OWING, ...G_ORDERS, ...H_PRODUCTS, ...I_PARTIES, ...J_PERSONAL].sort((x, y) => x.n - y.n);
 
 /** الشاشات التي يعرفها صف النقل في شاشة «اسأل» اليوم (دعوة لا فعل مالي). */
 const NAV_SCREENS: readonly string[] = ['finance', 'indicators', 'moneyReview', 'today'];
