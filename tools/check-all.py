@@ -70,6 +70,7 @@ def build_gates(quick, out, skip_visual):
     # them any time with `--prove` (they must fail on their fixtures).
     matrix += [
         ("ds-raw-values", PY + ["tools/ds-gates/ds-raw-values.py"]),
+        ("ds-sim-raw", PY + ["tools/ds-gates/ds-sim-raw.py"]),
         ("ds-banned", PY + ["tools/ds-gates/ds-banned.py"]),
         ("ds-structure", PY + ["tools/ds-gates/ds-structure.py"]),
         ("ds-props", PY + ["tools/ds-gates/ds-props.py"]),

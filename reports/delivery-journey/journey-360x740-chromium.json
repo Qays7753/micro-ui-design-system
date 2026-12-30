@@ -1,0 +1,380 @@
+{
+ "viewport": {
+  "width": 360,
+  "height": 740
+ },
+ "engine": "chromium",
+ "date": "2026-12-31 04:53",
+ "ok": 46,
+ "total": 46,
+ "results": [
+  {
+   "section": "A الحجز",
+   "step": "ورقة الطلب 1192 بفعل «احجز توصيلاً»",
+   "ok": true,
+   "detail": "ورقة «شمعة معطرة — قارورة كونكريت × 150، طلب 1192»",
+   "body": "orders",
+   "screen": "orders"
+  },
+  {
+   "section": "A الحجز",
+   "step": "O-14 «من يوصّل الطلب؟»",
+   "ok": true,
+   "detail": "ورقة «من يوصّل الطلب؟»",
+   "body": "orders",
+   "screen": "orders"
+  },
+  {
+   "section": "A الحجز",
+   "step": "O-05 معبأة من الطلب",
+   "ok": true,
+   "detail": "الشاشة bookingForm · الخطوة 1 (True)",
+   "body": "bookingForm",
+   "screen": "bookingForm"
+  },
+  {
+   "section": "A الحجز",
+   "step": "الخطوة 2 المواعيد",
+   "ok": true,
+   "detail": "الخطوة 2 (True)",
+   "body": "bookingForm",
+   "screen": "bookingForm"
+  },
+  {
+   "section": "A الحجز",
+   "step": "الخطوة 3 الحمولة والمبلغ",
+   "ok": true,
+   "detail": "الخطوة 3 (True)",
+   "body": "bookingForm",
+   "screen": "bookingForm"
+  },
+  {
+   "section": "A الحجز",
+   "step": "O-07 راجع الطلب",
+   "ok": true,
+   "detail": "عنوان «راجع الطلب» ظاهر (True) · الشاشة bookingForm · ورقة: None",
+   "body": "bookingForm",
+   "screen": "bookingForm"
+  },
+  {
+   "section": "A الحجز",
+   "step": "الموافقة على نص المسؤولية تخفيه",
+   "ok": true,
+   "detail": "النص اختفى (True)",
+   "body": "bookingForm",
+   "screen": "bookingForm"
+  },
+  {
+   "section": "A الحجز",
+   "step": "الحجز أُنشئ وفتح تفاصيله (O-10)",
+   "ok": true,
+   "detail": "الشاشة bookingDetail · «طلبك لدى عمر الزعبي» (True)",
+   "body": "bookingDetail",
+   "screen": "bookingDetail"
+  },
+  {
+   "section": "A الحجز",
+   "step": "رقم الحجز الجديد مقروء من O-10",
+   "ok": true,
+   "detail": "رقم الحجز 20932",
+   "body": "bookingDetail",
+   "screen": "bookingDetail"
+  },
+  {
+   "section": "تبديل الدور",
+   "step": "العودة إلى شاشة الأدوار بلا مسح البيانات",
+   "ok": true,
+   "detail": "شاشة الأدوار (True)",
+   "body": null,
+   "screen": null
+  },
+  {
+   "section": "B القبول",
+   "step": "دخل السائق إلى «الطلبات»",
+   "ok": true,
+   "detail": "الشاشة driverOrders",
+   "body": "driverOrders",
+   "screen": "driverOrders"
+  },
+  {
+   "section": "B القبول",
+   "step": "حجز المالك الجديد ظاهر للسائق في «الطلبات»",
+   "ok": true,
+   "detail": "1 صف يحمل رقم الحجز 20932",
+   "body": "driverOrders",
+   "screen": "driverOrders"
+  },
+  {
+   "section": "B القبول",
+   "step": "فتح الحجز من الصف",
+   "ok": true,
+   "detail": "الشاشة driverBooking · بطاقة الإجراء (1)",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "B القبول",
+   "step": "بطاقة الإجراء فيها «وافق»",
+   "ok": true,
+   "detail": "أزرار البطاقة: ['وافق', 'اعتذر']",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "B القبول",
+   "step": "«وافق» يفتح ورقة D-06 «وافق على الطلب»",
+   "ok": true,
+   "detail": "ورقة «وافق على الطلب»",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "B القبول",
+   "step": "ورقة القبول فيها حقل السعر",
+   "ok": true,
+   "detail": "حقل السعر (1) · السعر المبدئي «»",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "B القبول",
+   "step": "«وافق بـ — د» معطّل بلا سعر",
+   "ok": true,
+   "detail": "disabled قبل السعر = True",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "B القبول",
+   "step": "كتابة السعر تُفعّل «وافق بـ 3.500 د»",
+   "ok": true,
+   "detail": "الزر «وافق بـ 3.500 د»",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "B القبول",
+   "step": "قبول السائق يفتح انتظار موافقة المشروع على السعر (س2)",
+   "ok": true,
+   "detail": "الشاشة driverBooking · «وافقت بـ» (True) · «بانتظار موافقة» (True)",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "B2 موافقة المالك",
+   "step": "حجز 20932 في «التوصيل» عند المالك",
+   "ok": true,
+   "detail": "الشاشة delivery · 1 صف",
+   "body": "delivery",
+   "screen": "delivery"
+  },
+  {
+   "section": "B2 موافقة المالك",
+   "step": "بطاقة القرار «وافق بـ 3.500 د» (ص3)",
+   "ok": true,
+   "detail": "الشاشة bookingDetail · الزر «وافق بـ 3.500 د»",
+   "body": "bookingDetail",
+   "screen": "bookingDetail"
+  },
+  {
+   "section": "B2 موافقة المالك",
+   "step": "ورقة تأكيد تسمي المبلغ (قرار 34)",
+   "ok": true,
+   "detail": "ورقة «هل توافق على 3.500 د؟»",
+   "body": "bookingDetail",
+   "screen": "bookingDetail"
+  },
+  {
+   "section": "B2 موافقة المالك",
+   "step": "الحجز 20932 صار مؤكداً (ص4)",
+   "ok": true,
+   "detail": "«مؤكد» (True) · الشاشة bookingDetail · رقم الحجز في الشاشة (True)",
+   "body": "bookingDetail",
+   "screen": "bookingDetail"
+  },
+  {
+   "section": "C التسليم",
+   "step": "تبويب «عملي» بصفوف عمل",
+   "ok": true,
+   "detail": "الشاشة myJobs · 12 صف عمل",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "الحجز 20932 في «عملي» بعد التأكيد",
+   "ok": true,
+   "detail": "1 صف",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "إجراء الصف «استلمت»",
+   "ok": true,
+   "detail": "لمس «استلمت» في صف العمل 20932",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "ورقة «هل استلمت الغرض؟»",
+   "ok": true,
+   "detail": "ورقة «هل استلمت الغرض؟»",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "الحجز صار «مع السائق»",
+   "ok": true,
+   "detail": "صف العمل يذكر الغرض معك (True)",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "زر «وصّلت» متاح",
+   "ok": true,
+   "detail": "الشاشة myJobs",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "ورقة التسليم",
+   "ok": true,
+   "detail": "ورقة «هل سلّمت الغرض؟»",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "ورقة التسليم تسأل عن المبلغ (مبلغ عند التسليم موجود)",
+   "ok": true,
+   "detail": "خيار «استلمت المبلغ» (1) · زر «سجّل التسليم» (1)",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "«سجّل التسليم» معطّل قبل اختيار المبلغ",
+   "ok": true,
+   "detail": "disabled=True",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "اختيار المبلغ يُفعّل «سجّل التسليم»",
+   "ok": true,
+   "detail": "disabled=False",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "الحجز سُلّم (س7)",
+   "ok": true,
+   "detail": "النص يذكر التسليم (True) · الشاشة myJobs",
+   "body": "myJobs",
+   "screen": "myJobs"
+  },
+  {
+   "section": "C التسليم",
+   "step": "«مبالغ لديك» يعرض الحجز 20932 بمبلغ 25.000 د",
+   "ok": true,
+   "detail": "الصف «Zman Greensالحجز 2093225.000د25 دينار»",
+   "body": "driverLog",
+   "screen": "driverLog"
+  },
+  {
+   "section": "C التسليم",
+   "step": "صف المبلغ يفتح حجز التسليم",
+   "ok": true,
+   "detail": "الشاشة driverBooking",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "C التسليم",
+   "step": "بطاقة «سلّمت المبلغ» (س7)",
+   "ok": true,
+   "detail": "1 زر · الشاشة driverBooking",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "C التسليم",
+   "step": "ورقة «سلّمت المبلغ»",
+   "ok": true,
+   "detail": "ورقة «هل سلّمت 25.000 د؟»",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "C التسليم",
+   "step": "تأكيد تسليم المبلغ يُخرج الحجز من «مبالغ لديك»",
+   "ok": true,
+   "detail": "الصف خرج (True) · الورقة مغلقة (True)",
+   "body": "driverBooking",
+   "screen": "driverBooking"
+  },
+  {
+   "section": "D الفلوس",
+   "step": "تبويب التوصيل للمالك",
+   "ok": true,
+   "detail": "الشاشة delivery",
+   "body": "delivery",
+   "screen": "delivery"
+  },
+  {
+   "section": "D الفلوس",
+   "step": "صف «سلّم عمر الزعبي الغرض إلى رنا» (ص11) في بانتظار قرارك",
+   "ok": true,
+   "detail": "1 صف",
+   "body": "delivery",
+   "screen": "delivery"
+  },
+  {
+   "section": "D الفلوس",
+   "step": "«تمام» تؤكد وصول الغرض",
+   "ok": true,
+   "detail": "الصف خرج (True)",
+   "body": "delivery",
+   "screen": "delivery"
+  },
+  {
+   "section": "D الفلوس",
+   "step": "صف «استلمت 25 د من عمر الزعبي؟» في بانتظار قرارك",
+   "ok": true,
+   "detail": "1 صف · الصفوف: [\"استلمت 6 د من عمر الزعبي؟سجّل أنه سلّمك إياهااستلمت\", \"استلمت 25 د من عمر الزعبي؟سجّل أنه سلّمك إياهااستلمت\"]",
+   "body": "delivery",
+   "screen": "delivery"
+  },
+  {
+   "section": "D الفلوس",
+   "step": "«استلمت» قرار فوري بToast «سُجّل استلام المبلغ.»",
+   "ok": true,
+   "detail": "toasts: [\"سُجّل استلام المبلغ.تراجع\"] · الشاشة delivery",
+   "body": "delivery",
+   "screen": "delivery"
+  },
+  {
+   "section": "D الفلوس",
+   "step": "الصف خرج من «بانتظار قرارك»",
+   "ok": true,
+   "detail": "بقي 0 صف · الشاشة delivery",
+   "body": "delivery",
+   "screen": "delivery"
+  },
+  {
+   "section": "D الفلوس",
+   "step": "Toast الاستلام فيه «تراجع»",
+   "ok": true,
+   "detail": "1 زر تراجع",
+   "body": "delivery",
+   "screen": "delivery"
+  }
+ ]
+}

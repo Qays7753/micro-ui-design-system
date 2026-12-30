@@ -69,4 +69,12 @@ describe('AmountVisibilityToggle (BRIEF 23.22)', () => {
     expect(AmountVisibilityToggleStates).toContain('amountsHidden');
     expect(AmountVisibilityToggleStates).toContain('disabled');
   });
+
+  it('DIAGNOSIS 269: tone="on-anchor" adds the dark-card ink class (a host dark hero asks for it by name)', () => {
+    const { container } = render(<AmountVisibilityToggle tone="on-anchor" />);
+    expect(container.querySelector('.mds-amount-visibility-toggle--on-anchor')).not.toBeNull();
+    const plain = render(<AmountVisibilityToggle />);
+    expect(plain.container.querySelector('.mds-amount-visibility-toggle--on-anchor')).toBeNull();
+  });
 });
+

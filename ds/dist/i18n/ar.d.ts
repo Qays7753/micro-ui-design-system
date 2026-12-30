@@ -4076,6 +4076,14 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "خطر";
     };
+    readonly 'variant.dangerFilled': {
+        readonly kind: "badge";
+        readonly text: "خطر ممتلئ";
+    };
+    readonly 'variant.onDark': {
+        readonly kind: "badge";
+        readonly text: "فوق داكن";
+    };
     readonly 'state.withIcon': {
         readonly kind: "badge";
         readonly text: "بأيقونة";
@@ -4783,6 +4791,10 @@ export declare const arBase: {
     readonly 'order.captionSep': {
         readonly kind: "badge";
         readonly text: "، ";
+    };
+    readonly 'order.captionComma': {
+        readonly kind: "badge";
+        readonly text: "،";
     };
     readonly 'movement.captionSep': {
         readonly kind: "badge";
@@ -11480,6 +11492,14 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "خطر";
     };
+    'variant.dangerFilled': {
+        readonly kind: "badge";
+        readonly text: "خطر ممتلئ";
+    };
+    'variant.onDark': {
+        readonly kind: "badge";
+        readonly text: "فوق داكن";
+    };
     'state.withIcon': {
         readonly kind: "badge";
         readonly text: "بأيقونة";
@@ -12179,6 +12199,10 @@ export declare const ar: {
     'order.captionSep': {
         readonly kind: "badge";
         readonly text: "، ";
+    };
+    'order.captionComma': {
+        readonly kind: "badge";
+        readonly text: "،";
     };
     'movement.captionSep': {
         readonly kind: "badge";
