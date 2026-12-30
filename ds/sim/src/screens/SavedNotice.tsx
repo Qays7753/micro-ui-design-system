@@ -20,11 +20,15 @@
  *   الفعل يملك on-dark كما يمتلكه مقعد التوست (Toast.css).
  * - حركة الدخول والخروج من رموز التوست نفسها (toast.in/out وshift
  *   وmicro/exit) في sim.css — ح27 نفسه.
+ * - **إشعار واحد بعد الحفظ من «اسأل» (MICRO-R8 البند 1):** Toast
+ *   الهبوط الخاص برحلة اسأل يُمتصّ حين تظهر القطعة — يبقى «تم الحفظ»
+ *   ومعه «تراجع» لكل أنواع الحفظ.
  */
 import { Button } from '@micro/ds';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { MOTION } from '../motion/tokens';
+import { journeyToastSet, useAskJourney } from '../ask/journey';
 
 /** 5 ثوانٍ (أمر المالك 29/12/2026) — مهلة Toast ذاته مع فعل (23.12). */
 const SAVED_NOTICE_MS = MOTION.toast['with-action-ms'];
@@ -89,6 +93,31 @@ export function SavedNotice() {
     startedAt.current = Date.now();
     timer.current = window.setTimeout(() => setPhase('closing'), Math.max(0, remaining.current));
   };
+
+  /* MICRO-R8 (البند 1): إشعار واحد بعد الحفظ من «اسأل» — «تم الحفظ»
+   * ومعه «تراجع». رحلة اسأل تُظهر Toast هبوطها الخاص («تم التحصيل»
+   * وفيه «تراجع») بعد إغلاق المحادثة بـ300، فيجتمع إشعاران فوق
+   * الشاشة. Toast الهبوط يُمتصّ هنا حين تكون القطعة الظاهرة هي
+   * إشعار الحفظ نفسه: قبل الرسم (layout effect) فلا يومض، و«تراجع»
+   * القطعة يعكس الحفظ كاملاً (savedNotice/undo). Toast التراجع بعده
+   * («تراجعت عن التحصيل»، بلا زر) ليس إشعار حفظ فيبقى لصاحبه. */
+  const askToast = useAskJourney().toast;
+  useLayoutEffect(() => {
+    if (askToast === null || !askToast.action) return;
+    if (notice !== null && phase === 'hold') {
+      journeyToastSet(null);
+      return;
+    }
+    /* هبوط بحركة وحدها (بيع، أو مصروف من الصندوق): الموزّع لا يرفع
+     * قطعة لهذه الأفعال فترتفع هنا، وتراجعها يرفع الحركة نفسها كما
+     * كان تراجع Toast الرحلة يفعل (movement/undo). */
+    dispatch({
+      type: 'savedNotice/show',
+      label: 'تم الحفظ',
+      undo: { movementIds: [askToast.movementId] },
+    });
+    journeyToastSet(null);
+  }, [askToast, noticeKey, phase, notice === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* وقفة أخرى: ورقة مفتوحة فوق القطعة (نموذج الحفظ نفسه) — الخمس
    * ثوانٍ تبدأ حين تراها عين المستخدم لا حين يضغط «حفظ»: الحفظ يغلق

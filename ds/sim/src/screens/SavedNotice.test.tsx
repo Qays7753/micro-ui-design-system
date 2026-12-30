@@ -22,6 +22,8 @@ import { initialState } from '../state/initial';
 import { fundBalance } from '../data';
 import type { SavedNoticeUndo, SavedNoticeView } from '../state/types';
 import { SIM_TODAY } from '../data/types';
+import { AskJourneyToast } from '../ask/AskScreen';
+import { __resetAskJourney, journeyToastSet } from '../ask/journey';
 
 afterEach(() => {
   cleanup();
@@ -350,5 +352,96 @@ describe('SavedNotice — ربط نماذج العمليات الأربعة (ا�
     const after = reducer(saved, { type: 'savedNotice/undo' });
     expect(after.debts).toEqual(before.debts);
     expect(after.movements).toEqual(before.movements);
+  });
+});
+
+describe('SavedNotice — إشعار واحد بعد الحفظ من «اسأل» (MICRO-R8 البند 1)', () => {
+  /** هبوط رحلة اسأل كما في AskScreen: فعل واحد في الموزّع (يُظهر القطعة
+   *  «تم الحفظ») ثم Toast الهبوط الخاص بالرحلة بعده. */
+  function AskLand({ label, action = true, kind = 'expense' }: { label: string; action?: boolean; kind?: 'expense' | 'movement' }) {
+    const dispatch = useSimDispatch();
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          if (kind === 'expense') {
+            dispatch({
+              type: 'form/expense',
+              input: { amount: 5000, category: 'other', deliveryCost: 0, payKind: 'full', paidAmount: 5000, source: 'personal', supplier: 'مخبز', date: SIM_TODAY, note: 'مصروف' },
+            });
+          } else {
+            /* هبوط بحركة وحدها (بيع): الموزّع لا يرفع قطعة له. */
+            dispatch({
+              type: 'movement/save',
+              input: { type: 'in', op: 'sale', fund: 'cash', amount: 25000, party: null, note: '', date: SIM_TODAY },
+            });
+          }
+          journeyToastSet({ label, movementId: 'ح1', action, undoneLabel: 'تراجعت عن المصروف' });
+        }}
+      >
+        اهبط
+      </button>
+    );
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    __resetAskJourney();
+  });
+  afterEach(() => {
+    __resetAskJourney();
+  });
+
+  it('Toast الهبوط («سُجّل المصروف» وفيه «تراجع») يُمتصّ حين تظهر القطعة: يبقى «تم الحفظ» و«تراجع» وحدهما', async () => {
+    render(
+      <SimProvider>
+        <SavedNotice />
+        <AskJourneyToast />
+        <AskLand label="سُجّل المصروف" />
+      </SimProvider>,
+    );
+    await press(screen.getByText('اهبط'));
+    expect(screen.getByText('تم الحفظ')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تراجع' })).toBeTruthy();
+    expect(screen.queryByText('سُجّل المصروف')).toBeNull();
+    expect(document.querySelectorAll('.mds-toast')).toHaveLength(0);
+    expect(document.querySelectorAll('[data-ds-check="saved-notice"]')).toHaveLength(1);
+    /* التراجع يعكس الحفظ كما كان. */
+    await press(screen.getByRole('button', { name: 'تراجع' }));
+    expect(screen.queryByText('تم الحفظ')).toBeNull();
+  });
+
+  it('بيع من «اسأل» (حركة وحدها): القطعة تُرفع مكان Toast الرحلة، و«تراجعها» يرفع الحركة', async () => {
+    let captured: SimState | undefined;
+    render(
+      <SimProvider>
+        <SavedNotice />
+        <AskJourneyToast />
+        <AskLand label="سُجّل البيع" kind="movement" />
+        <StateProbe onState={(s) => (captured = s)} />
+      </SimProvider>,
+    );
+    await press(screen.getByText('اهبط'));
+    expect(screen.getByText('تم الحفظ')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تراجع' })).toBeTruthy();
+    expect(screen.queryByText('سُجّل البيع')).toBeNull();
+    expect(document.querySelectorAll('.mds-toast')).toHaveLength(0);
+    const savedCount = captured!.movements.length;
+    await press(screen.getByRole('button', { name: 'تراجع' }));
+    expect(captured!.movements.length).toBe(savedCount - 1);
+    expect(screen.queryByText('تم الحفظ')).toBeNull();
+  });
+
+  it('Toast التراجع بعد التراجع («تراجعت عن المصروف»، بلا زر) ليس إشعار حفظ فيبقى', async () => {
+    render(
+      <SimProvider>
+        <SavedNotice />
+        <AskJourneyToast />
+        <AskLand label="تراجعت عن المصروف" action={false} />
+      </SimProvider>,
+    );
+    await press(screen.getByText('اهبط'));
+    expect(screen.getByText('تراجعت عن المصروف')).toBeTruthy();
+    expect(screen.getByText('تم الحفظ')).toBeTruthy();
   });
 });
