@@ -65,7 +65,7 @@ import { agendaDayLabel, liveDriver } from '../../delivery/parts';
 import { UPCOMING_STATES } from '../../delivery/types';
 import { bookingNumber, driverNumber, resolveTimes } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
-import { FIRST, FirstBanner, FinishSection, finishRows, firstFacts, totalFilsOrUnknown } from './firstProject';
+import { FIRST, FirstBanner, FinishSection, StageEmptyCard, finishRows, firstFacts, totalFilsOrUnknown } from './firstProject';
 
 /** غد اليوم المثبت — «طلبات غداً» تنظر إلى الغد وحده. */
 function tomorrowIso(today: string): string {
@@ -308,6 +308,24 @@ export function TodayScreen() {
   });
 
   const bannerKind: FirstKind | null = firstBannerKind(state);
+
+  /* المالك بلا مشروع (N01): بطاقة المشروع — «كل مشروعك في مكان واحد»،
+     والزر يفتح شاشة اسم المشروع؛ لا رقم ولا قسم. */
+  if (facts.stage === 'none') {
+    return (
+      <SearchNextHost screen="today">
+        <div className="sim-screen__body">
+          <StageEmptyCard
+            art="project"
+            heading={FIRST.noProject.today.heading}
+            label={FIRST.noProject.today.label}
+            action={FIRST.noProject.create}
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'quickProject', kind: 'forward' })}
+          />
+        </div>
+      </SearchNextHost>
+    );
+  }
 
   /* الشاشة الفارغة كلها: شاشة البداية «من أين تحب أن تبدأ؟» (StartHome
      من الوكيل الأول، `embedded`) — البطاقات الأربع تفتح أماكنها، وبطاقة

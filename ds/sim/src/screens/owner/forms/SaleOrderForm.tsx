@@ -171,6 +171,8 @@ export function SaleOrderForm({
   const dateEditable = !editingCancelled && !reconMode && !editingDelivered;
   const moneyLocked = reconMode || editingDelivered || editingCancelled;
   const computedTotal = lines.reduce((s, l) => s + Math.round(l.qty * l.unitPrice), 0);
+  /* MICRO-R8 §6: السعر بلا بنود فارغ («اكتب السعر» placeholder) لا 0.000. */
+  const priceFromLines = lines.length > 0 ? fmt(computedTotal) : '';
   const total = manualTotal !== null ? fils(manualTotal) : computedTotal;
   const totalValid = Number.isFinite(total) && total > 0;
   const knownCost = lines.every((l) => l.unitCost !== undefined);
@@ -502,196 +504,206 @@ function linesTitle(lines: readonly SaleLine[]): string {
       label="بيع أو طلب"
       size="full"
       onDismiss={askClose}
-    >        {/* 2. البنود — R-17: للقراءة بعد التسليم وفي الملغى والمطابقة */}
-        {lines.length > 0 || !editingCancelled ? (
-          <span className="mds-amount-field-label mds-type-label">البنود</span>
-        ) : null}
-        {lines.length === 0 && linesEditable ? <p className="sim-form-help">أضف بنداً واحداً على الأقل.</p> : null}
-        {lines.map((l) => {
-          /* conf94 ب3 (جدول 1ج): سطر البند القابل للتعديل
-             يصير ObjectRow — الوصف في label، والكمية والوحدة
-             والمجموع في caption عقدة بمبلغ Money (و-2 بند 8)،
-             والمجموع كذلك في value. الضغط يفتح التعديل قبل
-             التسليم، وبعده صف قراءة بلا ضغط. */
-          const lineTotal = Math.round(l.qty * l.unitPrice);
-          const row = (
-            <ObjectRow
-              key={l.key}
-              label={l.desc}
-              caption={
-                <span>
-                  {`${l.qty} ${l.unit} · `}
-                  <Money value={fmt(lineTotal)} />
-                </span>
-              }
-              value={<Money value={fmt(lineTotal)} />}
-              leading={false}
-              onPress={linesEditable ? () => setEditingLine(l) : undefined}
-            />
-          );
-          return row;
-        })}
-        {linesEditable ? (
-          <Button variant="secondary" onPress={() => { setPicking(true); }}>إضافة منتج</Button>
-        ) : null}
+    >
+      {/* MICRO-R8 §6 (نموذج 6-time): جسم النموذج بشبكة النموذج sim-order-form. */}
+      <div className="sim-sheet__body sim-order-form">
+          {/* 2. البنود — R-17: للقراءة بعد التسليم وفي الملغى والمطابقة */}
+          {lines.length > 0 || !editingCancelled ? (
+            <span className="mds-amount-field-label mds-type-label">البنود</span>
+          ) : null}
+          {lines.length === 0 && linesEditable ? <p className="sim-form-help">أضف بنداً واحداً على الأقل.</p> : null}
+          {lines.map((l) => {
+            /* conf94 ب3 (جدول 1ج): سطر البند القابل للتعديل
+               يصير ObjectRow — الوصف في label، والكمية والوحدة
+               والمجموع في caption عقدة بمبلغ Money (و-2 بند 8)،
+               والمجموع كذلك في value. الضغط يفتح التعديل قبل
+               التسليم، وبعده صف قراءة بلا ضغط. */
+            const lineTotal = Math.round(l.qty * l.unitPrice);
+            const row = (
+              <ObjectRow
+                key={l.key}
+                label={l.desc}
+                caption={
+                  <span>
+                    {`${l.qty} ${l.unit} · `}
+                    <Money value={fmt(lineTotal)} />
+                  </span>
+                }
+                value={<Money value={fmt(lineTotal)} />}
+                leading={false}
+                onPress={linesEditable ? () => setEditingLine(l) : undefined}
+              />
+            );
+            return row;
+          })}
+          {linesEditable ? (
+            <Button variant="secondary" onPress={() => { setPicking(true); }}>إضافة منتج</Button>
+          ) : null}
 
-        {/* 3. السعر النهائي — قبل التسليم بس فقط (R-17) */}
-        {!editingCancelled ? (
-          priceEditable ? (
-            <AmountField
-              label="السعر النهائي"
-              value={manualTotal ?? fmt(computedTotal)}
-              onChange={(v) => setManualTotal(v)}
-              caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
-            />
+          {/* 3. السعر النهائي — قبل التسليم بس فقط (R-17) */}
+          {!editingCancelled ? (
+            priceEditable ? (
+              /* MICRO-R8 §6: بلا بنود القيمة فارغة وفيها «اكتب السعر» لا
+                 0.000، وصفر كتبه المستخدم يبقى صفراً؛ ومع البنود مجموعها. */
+              <AmountField
+                label="السعر النهائي"
+                value={manualTotal ?? priceFromLines}
+                placeholder="اكتب السعر"
+                allowZero
+                onChange={(v) => setManualTotal(v)}
+                caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
+              />
+            ) : (
+              <AmountField
+                label="السعر النهائي"
+                value={manualTotal ?? priceFromLines}
+                placeholder="اكتب السعر"
+                allowZero
+                disabled
+                caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
+              />
+            )
+          ) : null}
+
+          {/* 4. موعد التسليم (MICRO-R8 §6، نموذج 6-time): العنوان ثم رقاقات
+              التاريخ (البند 171.3 — label الخاصية اسم وصول فقط، و171.4: بلا
+              min — «اليوم أو قبله» بيع مباشر)، ثم سطر «أضف وقتاً» والمدة
+              بجانبه. */}
+          <div className="sim-order-when">
+            <span className="mds-type-label">موعد التسليم</span>
+            {dateEditable ? (
+              <DateQuickChips
+                label="موعد التسليم"
+                items={[
+                  { value: isoToDisplay(SIM_TODAY), label: 'اليوم' },
+                  { value: isoToDisplay(nextDay(SIM_TODAY)), label: 'غداً' },
+                ]}
+                value={isoToDisplay(dateIso)}
+                onChange={(v) => {
+                  const iso = displayToIso(v);
+                  setDateIso(iso);
+                }}
+              />
+            ) : (
+              // R-17 / G-21: مقفول — التاريخ بالأرقام للقراءة
+              // (المطابقة: مقفول على تاريخ المطابقة = اليوم).
+              <p className="sim-form-help">{`موعد التسليم: ${isoToDisplay(dateIso)}`}</p>
+            )}
+
+            {/* أمر المالك (الجولة 4، البند 3) ثم MICRO-R8 §6: وقت الطلب
+                ومدته اختياريان — سطر «أضف وقتاً» يفتح لوح الساعات الكاملة
+                (ضغطة تختار وتغلق، و«وقت آخر» ساعة الهاتف)، والمدة سطر
+                «أضف مدة» يظهر بعد الوقت، و✕ يمسح الوقت والمدة معاً. بعد
+                التسليم أو في الملغى والمطابقة: مقفولان كسطر قراءة. */}
+            {dateEditable ? (
+              <div className="sim-order-time">
+                <TimePicker
+                  quick
+                  label="أي ساعة؟"
+                  value={timeMinutes}
+                  onChange={(v) => {
+                    setTimeMinutes(v);
+                    if (v === undefined) setDurationMinutes(undefined);
+                  }}
+                />
+                {timeMinutes !== undefined ? (
+                  <DurationPicker quick label="المدة" value={durationMinutes} onChange={setDurationMinutes} />
+                ) : null}
+              </div>
+            ) : editOrder?.time ? (
+              <p className="sim-form-help">{`وقت التسليم: ${time12(editOrder.time) ?? ''}${editOrder.durationMinutes ? ` · ${formatDuration(editOrder.durationMinutes)}` : ''}`}</p>
+            ) : null}
+          </div>
+
+          {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). الطلب:
+              ظاهر اختياريًا. بيع مباشر بقي منه مبلغ: إجباري —
+              «أدخل الاسم» عند الحقل نفسه، وكل ما كُتب يبقى. */}
+          {editingCancelled || needsCustomer || needsCustomerDirect || showMore ? (
+            <>
+              <TextField
+                label="اسم الزبون"
+                value={customer}
+                onChange={(v) => { setCustomer(v); setError(null); setNameMissing(false); }}
+                {...(needsCustomerDirect && nameMissing && customer.trim().length === 0 ? { error: true } : {})}
+              />
+              {needsCustomerDirect && nameMissing && customer.trim().length === 0 ? (
+                <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
+              ) : null}
+            </>
+          ) : null}
+
+          {/* 6. سؤال الفلوس حسب التاريخ — المطابقة: مقفل على
+              «المبلغ كاملاً» بصندوق الفرق (G-21)؛ الملغى: بلا سؤال. */}
+          {editingCancelled ? null : (
+            <span className="mds-amount-field-label mds-type-label">
+              {isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
+            </span>
+          )}
+          {editingCancelled ? null : moneyLocked ? (
+            // G-21: التحصيل مقفل كاملًا — سطر للمستخدم لا يتغير.
+            <p className="sim-form-help">{`المبلغ كاملاً — ${FUNDS.find((f) => f.id === fund)?.name ?? 'الكاش'}`}</p>
           ) : (
-            <AmountField
-              label="السعر النهائي"
-              value={manualTotal ?? fmt(computedTotal)}
-              disabled
-              caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
+            <SegmentedControl
+              label={isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
+              value={moneyAnswer}
+              onChange={(v) => setMoneyAnswer(v as 'none' | 'full' | 'part')}
+              leading={
+                isFuture
+                  ? [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
+                  : [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
+              }
             />
-          )
-        ) : null}
+          )}
+          {moneyAnswer === 'part' ? (
+            <AmountField label="مبلغ الجزء" value={partAmount} onChange={(v) => setPartAmount(v)} />
+          ) : null}
+          {collected > 0 && boxes > 1 ? (
+            <FundPicker
+              label="الصندوق"
+              direction="in"
+              items={FUNDS.map((f) => ({ value: f.id, label: f.name, balance: fmt(fundBalance(state.movements, f.id)) }))}
+              value={fund}
+              onChange={(v) => setFund(v as FundId)}
+            />
+          ) : null}
 
-        {/* 4. تاريخ التسليم المخطط — البند 171.3: سطر التسمية
-            الظاهر فوق الرقاقات (23.1 — label الخاصية اسم وصول فقط)،
-            و171.4: بلا min — المرجع يسمح بأي تاريخ من التقويم،
-            و«اليوم أو قبله» بيع مباشر. */}
-        <span className="mds-amount-field-label mds-type-label">تاريخ التسليم المخطط</span>
-        {dateEditable ? (
-          <DateQuickChips
-            label="تاريخ التسليم المخطط"
-            items={[
-              { value: isoToDisplay(SIM_TODAY), label: 'اليوم' },
-              { value: isoToDisplay(nextDay(SIM_TODAY)), label: 'غداً' },
-            ]}
-            value={isoToDisplay(dateIso)}
-            onChange={(v) => {
-              const iso = displayToIso(v);
-              setDateIso(iso);
-            }}
+          {/* conf92 ج2-5: عنوان الطلب — حقل ظاهر بعد البنود. */}
+          <TextField
+            label="عنوان الطلب"
+            value={title}
+            onChange={(v) => { setTitle(v); setTitleTouched(true); }}
           />
-        ) : (
-          // R-17 / G-21: مقفول — التاريخ بالأرقام للقراءة
-          // (المطابقة: مقفول على تاريخ المطابقة = اليوم).
-          <p className="sim-form-help">{`تاريخ التسليم المخطط: ${isoToDisplay(dateIso)}`}</p>
-        )}
+          <p className="sim-form-help">اختياري. إن تركته فارغاً نكتبه من البنود.</p>
 
-        {/* أمر المالك (الجولة 4، البند 3): وقت الطلب ومدته — حقلا
-            اختيار مع التاريخ (بلا وقت يبقى «بلا وقت» في القوائم). المدة
-            تظهر بعد اختيار وقت، ومسح الوقت يمسحها. بعد التسليم أو في
-            الملغى والمطابقة: مقفولان كسطر قراءة إن وُجد وقت. */}
-        {dateEditable ? (
-          <>
-            <TimePicker
-              label="وقت التسليم"
-              value={timeMinutes}
-              onChange={(v) => {
-                setTimeMinutes(v);
-                if (v === undefined) setDurationMinutes(undefined);
-              }}
-            />
-            {timeMinutes !== undefined ? (
-              <DurationPicker
-                label="المدة"
-                value={durationMinutes}
-                onChange={setDurationMinutes}
+          {/* 7. إظهار المزيد */}
+          {!showMore && !editingCancelled ? (
+            <Button variant="text" onPress={() => setShowMore(true)}>إظهار المزيد</Button>
+          ) : (
+            <>
+              {!needsCustomer && !needsCustomerDirect && !editingCancelled ? (
+                <TextField label="اسم الزبون" value={customer} onChange={(v) => setCustomer(v)} />
+              ) : null}
+              <AmountField
+                label="تكلفة التوصيل التي دفعتها"
+                value={deliveryCost}
+                onChange={(v) => setDeliveryCost(v)}
               />
-            ) : null}
-          </>
-        ) : editOrder?.time ? (
-          <p className="sim-form-help">{`وقت التسليم: ${time12(editOrder.time) ?? ''}${editOrder.durationMinutes ? ` · ${formatDuration(editOrder.durationMinutes)}` : ''}`}</p>
-        ) : null}
-
-        {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). الطلب:
-            ظاهر اختياريًا. بيع مباشر بقي منه مبلغ: إجباري —
-            «أدخل الاسم» عند الحقل نفسه، وكل ما كُتب يبقى. */}
-        {editingCancelled || needsCustomer || needsCustomerDirect || showMore ? (
-          <>
-            <TextField
-              label="اسم الزبون"
-              value={customer}
-              onChange={(v) => { setCustomer(v); setError(null); setNameMissing(false); }}
-              {...(needsCustomerDirect && nameMissing && customer.trim().length === 0 ? { error: true } : {})}
-            />
-            {needsCustomerDirect && nameMissing && customer.trim().length === 0 ? (
-              <p className="sim-form-help sim-form-help--error">أدخل الاسم</p>
-            ) : null}
-          </>
-        ) : null}
-
-        {/* 6. سؤال الفلوس حسب التاريخ — المطابقة: مقفل على
-            «المبلغ كاملاً» بصندوق الفرق (G-21)؛ الملغى: بلا سؤال. */}
-        {editingCancelled ? null : (
-          <span className="mds-amount-field-label mds-type-label">
-            {isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
-          </span>
-        )}
-        {editingCancelled ? null : moneyLocked ? (
-          // G-21: التحصيل مقفل كاملًا — سطر للمستخدم لا يتغير.
-          <p className="sim-form-help">{`المبلغ كاملاً — ${FUNDS.find((f) => f.id === fund)?.name ?? 'الكاش'}`}</p>
-        ) : (
-          <SegmentedControl
-            label={isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
-            value={moneyAnswer}
-            onChange={(v) => setMoneyAnswer(v as 'none' | 'full' | 'part')}
-            leading={
-              isFuture
-                ? [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
-                : [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
-            }
-          />
-        )}
-        {moneyAnswer === 'part' ? (
-          <AmountField label="مبلغ الجزء" value={partAmount} onChange={(v) => setPartAmount(v)} />
-        ) : null}
-        {collected > 0 && boxes > 1 ? (
-          <FundPicker
-            label="الصندوق"
-            direction="in"
-            items={FUNDS.map((f) => ({ value: f.id, label: f.name, balance: fmt(fundBalance(state.movements, f.id)) }))}
-            value={fund}
-            onChange={(v) => setFund(v as FundId)}
-          />
-        ) : null}
-
-        {/* conf92 ج2-5: عنوان الطلب — حقل ظاهر بعد البنود. */}
-        <TextField
-          label="عنوان الطلب"
-          value={title}
-          onChange={(v) => { setTitle(v); setTitleTouched(true); }}
-        />
-        <p className="sim-form-help">اختياري. إن تركته فارغاً نكتبه من البنود.</p>
-
-        {/* 7. إظهار المزيد */}
-        {!showMore && !editingCancelled ? (
-          <Button variant="text" onPress={() => setShowMore(true)}>إظهار المزيد</Button>
-        ) : (
-          <>
-            {!needsCustomer && !needsCustomerDirect && !editingCancelled ? (
-              <TextField label="اسم الزبون" value={customer} onChange={(v) => setCustomer(v)} />
-            ) : null}
-            <AmountField
-              label="تكلفة التوصيل التي دفعتها"
-              value={deliveryCost}
-              onChange={(v) => setDeliveryCost(v)}
-            />
-            {boxes > 1 ? (
-              <Checkbox
-                label="من مالي الشخصي"
-                selected={deliveryFromPersonal}
-                onChange={(v) => setDeliveryFromPersonal(v)}
-              />
-            ) : null}
-            <Checkbox label="إضافة إلى متتبّع الطلبات" selected onChange={() => {}} />
-            <DateLine value={SIM_TODAY} today={SIM_TODAY} />
-            <TextField label="ملاحظة" value={note} onChange={(v) => setNote(v)} />
-          </>
-        )}
+              {boxes > 1 ? (
+                <Checkbox
+                  label="من مالي الشخصي"
+                  selected={deliveryFromPersonal}
+                  onChange={(v) => setDeliveryFromPersonal(v)}
+                />
+              ) : null}
+              <Checkbox label="إضافة إلى متتبّع الطلبات" selected onChange={() => {}} />
+              <DateLine value={SIM_TODAY} today={SIM_TODAY} />
+              <TextField label="ملاحظة" value={note} onChange={(v) => setNote(v)} />
+            </>
+          )}
 
         {error ? <p className="sim-form-help sim-form-help--error">{error}</p> : null}
         <SaveState saveState="draft" />
+        </div>
         {/* 8. شريط الحفظ حسب التاريخ */}
         {/* «حفظ فقط» (a.save_only): للطلب المستقبلي فقط — ليس في
             المطابقة (زرها الوحيد «حفظ وتم التسليم» — G-21) ولا

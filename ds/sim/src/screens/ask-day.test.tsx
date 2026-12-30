@@ -68,9 +68,10 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
       (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
     ).toBe('كيف أساعدك اليوم؟');
     expect(document.querySelector('.mds-ask-answer')).toBeNull();
-    // اقتراحات المحادثة الفارغة: حتى 4، في المنطقة العائمة فوق المربع
+    // اقتراحات المحادثة الفارغة: ثلاثة أسئلة ثم «كل الأسئلة» (MICRO-R8
+    // القسم 2 — صف أفقي الـ79د أُلغي)، فوق مربع الكتابة
     const chips = document.querySelectorAll('.mds-ask-suggestion');
-    expect(chips.length).toBe(6); // §6: حتى 6 اقتراحات (79د)
+    expect(chips.length).toBe(4);
     expect(chips[0]?.closest('.mds-ask-panel-writing')).not.toBeNull();
   });
 
@@ -118,19 +119,18 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(screen.getAllByText(/صافي المبيعات/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('سؤال غير مفهوم: استئذان المساعد الذكي (بند 7) — «لا» ثم أقرب سؤال يُرسل مباشرة', async () => {
+  test('سؤال غير مفهوم (MICRO-R8 §3): «لا ترسل» — لم يُرسل شيء، ثم أقرب سؤال يُرسل مباشرة', async () => {
     await openAsk('Zman Greens');
     await askQuestion('كيف الطقس اليوم؟');
-    /* بند 7 (أمر المالك 30/12/2026): أول سؤال غير مفهوم يستأذن
-       «المساعد الذكي» بما سيُرسل (نص السؤال وحده) بزري موافق/لا —
-       بند 4 القديم (النص و3 اقتراحات) صار هذا. */
+    /* أول سؤال غير مفهوم: بطاقة الإذن (AskConsent من المكتبة) — ما
+       يُرسل (نص السؤال وحده) وما لا يُرسل، بزري «أرسل السؤال / لا ترسل». */
     expect(screen.getAllByText(/لم أفهم سؤالك/).length).toBeGreaterThanOrEqual(1);
-    const consent = document.querySelector('[data-sim-ask-assistant-consent]');
+    const consent = document.querySelector('[data-ds-check="ask-consent"]');
     expect(consent).not.toBeNull();
-    fireEvent.click(within(consent as HTMLElement).getByRole('button', { name: 'لا' }));
+    fireEvent.click(within(consent as HTMLElement).getByRole('button', { name: 'لا ترسل' }));
     await act(async () => { await vi.advanceTimersByTimeAsync(80); });
-    expect(screen.getByText('هذا السؤال يحتاج المساعد الذكي.')).toBeTruthy();
-    // أقرب الأسئلة أزراراً: الضغط يرسل السؤال مباشرة — لا يكتبه في الحقل
+    expect(screen.getByText('حسناً، لم أرسل شيئاً. أقدر أن أجيبك عن هذه:')).toBeTruthy();
+    // أقرب الأسئلة صفاً: الضغط يرسل السؤال مباشرة — لا يكتبه في الحقل
     const field = screen.getByLabelText(/اكتب سؤالك لمايكرو/, { selector: 'textarea' }) as HTMLInputElement;
     const refused = document.querySelector('[data-sim-ask-assistant-refused]') as HTMLElement;
     const btn = within(refused).getAllByRole('button')[0]!;
@@ -138,8 +138,8 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
     expect(field.value).toBe('');
     await act(async () => { await vi.advanceTimersByTimeAsync(1300); });
-    // السؤال أُرسل فأُجيب (لم يعد نص الرفض وحده آخر شيء)
-    expect(screen.getAllByText(/دخل هذا الأسبوع|على السائق|المطلوب|توصيل/).length).toBeGreaterThanOrEqual(1);
+    // السؤال أُرسل فأُجيب من بيانات المشروع (لم يعد نص الرفض وحده آخر شيء)
+    expect(screen.getAllByText(/دخل هذا الأسبوع|المتأخر|عنده|دين|طلبات/).length).toBeGreaterThanOrEqual(1);
   });
 
   test('س6: «سجّل مصروف 7 دنانير طباعة من الدرج» → رحلة كاملة: بطاقة ثم تأكيد واحد', async () => {
