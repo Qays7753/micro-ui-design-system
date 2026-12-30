@@ -43,6 +43,10 @@ export interface PriceTierTableProps extends HTMLAttributes<HTMLDivElement> {
      *  text-primary) instead of a ✓ — the user did not CHOOSE it, so it is
      *  not a selection (Decision 23). */
     highlight?: number;
+    /** مقاس السعر (23.18 size): `md` (الافتراضي) مقاس Money العادي؛
+     *  `sm` الرقم 17/24/500 في البطاقات (نموذج 13-market S12 لبطاقات
+     *  الشرائح — جولة المكوّنات: كان قاعدة من خارجه في تفاصيل الإعلان). */
+    size?: 'md' | 'sm';
     /** Visitor: the locked shape, no numbers in page (ق1). */
     locked?: boolean;
     /** React 19 ref-as-prop on the root element. */

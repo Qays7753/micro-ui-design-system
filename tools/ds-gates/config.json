@@ -1158,7 +1158,9 @@
     "english": "MicroLogoFirst's internal drawn DOM parts (micro-final — internal FirstParts interface in first.ts, not a prop)",
     "arabic": "MicroLogoFirst's internal drawn DOM parts (micro-final — internal FirstParts interface in first.ts, not a prop)",
     "below": "MoneyQuad's below-zero result flag (MoneyQuad.types.ts): the centre result is under zero so its word takes the alert tone — a boolean state, not a design value",
-    "todayHint": "PeriodSwitcher's hint line under the month (micro-r7/2-09-week-and-month §ب): «اليوم {day}» in the current period and «ارجع لليوم» otherwise — the app-supplied hint words, not a design value"
+    "todayHint": "PeriodSwitcher's hint line under the month (micro-r7/2-09-week-and-month §ب): «اليوم {day}» in the current period and «ارجع لليوم» otherwise — the app-supplied hint words, not a design value",
+    "indent": "جولة المكوّنات (الوكيل الأول، 31/12/2026): Gallery — بعد حلقات أزرار الطرف عن حافة الصورة ('default' | 'frame')؛ قيمة تركيب لا لون ولا مقاس حر",
+    "mode": " || جولة المكوّنات (الوكيل الأول، 31/12/2026): StartArt — كيف تجلس اللوحة في عمود الشاشة ('fixed' | 'shrink' | 'fill')؛ حركات تمرير محفوظة بقيم نسبية لا قيمة تصميم"
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
@@ -1514,6 +1516,21 @@
       {
         "value": "699px",
         "reason": "A screen-height MEDIA CONDITION, not a design value: r3-2/7 pins the short form to viewports under 700 — size.start-short-viewport=700 and the literal max-height must be 700−1=699 (a media feature cannot read a custom property)",
+        "refs": "micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px"
+      },
+      {
+        "value": "660px",
+        "reason": "A screen-height MEDIA CONDITION, not a design value: the components round's StartArt mode=shrink caps (46% under 800, 38% under 700, 34% under 660 — the journey's former media rules moved verbatim into the component)",
+        "refs": "micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px"
+      },
+      {
+        "value": "700px",
+        "reason": "A screen-height MEDIA CONDITION, not a design value: the components round's StartArt mode=shrink cap steps (38% under 700) — the journey's former media rule moved verbatim into the component",
+        "refs": "micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px"
+      },
+      {
+        "value": "800px",
+        "reason": "A screen-height MEDIA CONDITION, not a design value: the components round's StartArt mode=shrink caps (46% under 800, 38% under 700, 34% under 660 — the journey's former media rules moved verbatim into the component)",
         "refs": "micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px"
       },
       {
@@ -3048,7 +3065,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/start/StartFlow.tsx": {
-      "rawButtons": 10,
+      "rawButtons": 9,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3187,13 +3204,13 @@
     },
     "ds/sim/src/screens/market/MarketDetailKit.css": {
       "rawButtons": 0,
-      "outsideOverrides": 13,
+      "outsideOverrides": 6,
       "colorValues": 0,
-      "rawPx": 86
+      "rawPx": 78
     },
     "ds/sim/src/screens/market/market.css": {
       "rawButtons": 0,
-      "outsideOverrides": 3,
+      "outsideOverrides": 2,
       "colorValues": 0,
       "rawPx": 1
     },
@@ -3205,9 +3222,9 @@
     },
     "ds/sim/src/screens/start/StartFlow.css": {
       "rawButtons": 0,
-      "outsideOverrides": 25,
+      "outsideOverrides": 17,
       "colorValues": 1,
-      "rawPx": 107
+      "rawPx": 89
     },
     "ds/sim/src/screens/start/StartShow.css": {
       "rawButtons": 0,
@@ -3229,9 +3246,9 @@
     },
     "ds/sim/src/sim.css": {
       "rawButtons": 0,
-      "outsideOverrides": 35,
+      "outsideOverrides": 34,
       "colorValues": 0,
-      "rawPx": 111
+      "rawPx": 110
     },
     "ds/sim/src/tailwind-bridge.css": {
       "rawButtons": 0,

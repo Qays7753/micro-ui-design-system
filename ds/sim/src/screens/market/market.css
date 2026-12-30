@@ -228,11 +228,8 @@
 .sim-market-supplier-bar > * {
   flex: 1;
 }
-/* هـ.3: صف المورد داخل سطحه يملأ عرض السطح (المكوّن نفسه مسؤول عن
-   الإيقاع الداخلي والمساس). */
-.sim-market-detail .mds-supplier-header {
-  width: 100%;
-}
+/* هـ.3: صف المورد داخل سطحه يملأ عرض السطح بلا قاعدة من هنا —
+   SupplierHeader عرضه 100% أصلاً (قاعدة المحاكي القديمة حُذفت). */
 .sim-market-unavailable {
   color: var(--mds-color-text-secondary);
 }

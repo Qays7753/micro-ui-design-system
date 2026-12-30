@@ -198,6 +198,9 @@ export function PageSearch({
         applied && !open && 'mds-page-search--applied',
         below && 'mds-page-search--below',
         place?.tight && 'mds-page-search--tight',
+        /* شريط الزائر (guestBar): صفحة النتائج تُفسح للمربع المغلق —
+           نموذج t-guest (فاصل 64 قبل المحتوى) — كانت قاعدة من خارجه. */
+        guestBar && 'mds-page-search--guest',
         !place && 'mds-page-search--measuring',
         className,
       ]

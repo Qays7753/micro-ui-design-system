@@ -27,3 +27,8 @@ import { PageSearch } from '@micro/ds';
   <span>الطلبات</span>
 </PageSearch>
 ```
+
+## guestBar (جولة المكوّنات)
+مع `guestBar` يضاف الصنف `mds-page-search--guest`: صفحة النتائج تُفسح
+للمربع المغلق فوقها بفاصل `size.tab-bar` (64 — نموذج t-guest) — كانت
+قاعدة من خارجه في المحاكاة.
