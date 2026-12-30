@@ -1,0 +1,7 @@
+/* show.css — للعرض هنا وحده. لا يُنقل. */
+body { margin: 0; background: var(--mds-color-canvas); }
+.spec { display: grid; gap: 16px; padding: 24px 16px; max-inline-size: 760px; margin-inline: auto; }
+.spec h2 { margin: 16px 0 0; font: 600 18px/26px var(--mds-type-body-font); direction: ltr; text-align: right; }
+.spec-box { margin: 0; min-inline-size: 0; }
+.spec-box figcaption { margin-block-end: 8px; font: 500 14px/20px var(--mds-type-body-font); color: #3F4B51; }
+.spec-stage { position: relative; }

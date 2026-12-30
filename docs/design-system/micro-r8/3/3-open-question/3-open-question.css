@@ -1,0 +1,14 @@
+/* 3-open-question.css — MICRO-R8-3، سؤال مفتوح عن المشروع. مكانها sim.css. */
+
+/* النصيحة بعد جواب مايكرو: مسافة أوسع من التي بين أجزاء الجواب نفسه. */
+.sim-ask-turn > .mds-ask-answer ~ .mds-ask-answer { margin-block-start: var(--mds-space-24); }
+
+/* النصيحة لم تصل: سطر واحد، والجواب فوقه لا يتأثر. */
+.sim-ask-advice-none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+}

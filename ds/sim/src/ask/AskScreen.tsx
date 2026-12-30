@@ -97,7 +97,7 @@ import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
 import type { MovementInput, SimAction, SimState } from '../state/types';
 import { askRoleOf, availableQuestions, nearestQuestions } from './ask';
-import { Answer84View } from './Answer84View';
+import { Answer84View, type ListOrder84 } from './Answer84View';
 import { QUESTIONS_84 } from './questions84';
 import {
   ASSISTANT_SEND_MS,
@@ -682,6 +682,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const [questionsSearch, setQuestionsSearch] = useState('');
   /* 1ح: صف «أضف اسماً» في بطاقة البيع يفتح ورقة الأسماء المعروفة. */
   const [addNameIndex, setAddNameIndex] = useState<number | null>(null);
+  /* فحص المنسق (قاعدة 2): ترتيب قائمة الجواب (الأقدم/الأكبر) لكل دورة —
+   * تملكه الشاشة فتتبدل الجملة معه (302: «ابدأ بسلمى، لأن دينها الأكبر.»). */
+  const [listOrder84, setListOrder84] = useState<Record<number, ListOrder84>>({});
 
   /* §6 (بلا الصف 5): خروج المحادثة في الهبوط يمرّ بمسار الورقة نفسه
    *  (close() الحتمي — الخروج الحقيقي exit.lg: انزلاق الطبقة وتلاشي
@@ -1618,14 +1621,20 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     const typed = question.trim();
     if (typed === '' || journeyHolds || thinking || journey.step !== 'idle' || journey.clarify !== null) return [];
     /* MICRO-R8 (البند 3): من حرفين، ثلاثة أسئلة على الأكثر من الـ84 —
-       سؤاله وتحته موضوعه — ثم ما بقي من أسئلة الدور القديمة. */
+       سؤاله وتحته موضوعه — ثم ما بقي من أسئلة الدور القديمة. فحص المنسق
+       (31/12): السؤال نفسه قد يأتي من الجدولين فيتكرر (وkey النص نفسه في
+       AskPanel يضاعفه ويُبقي القديم فوق الجديد) — كل سؤال مرة واحدة،
+       والقائمة للمكتوب الآن وحده، وثلاثة على الأكثر. */
     const from84 = role === 'owner' ? searchQuestions(typed).map((h) => ({ text: displayTextOf(h.q), line: h.topic.topic })) : [];
-    return [
-      ...from84,
-      ...nearestQuestions(role, typed)
-        .slice(0, 3 - from84.length)
-        .map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q)),
-    ];
+    const seen = new Set<string>();
+    return [...from84, ...nearestQuestions(role, typed).map((q) => (SUGGESTION_ICONS[q] ? { text: q, icon: SUGGESTION_ICONS[q] } : q))]
+      .filter((s) => {
+        const text = typeof s === 'string' ? s : s.text;
+        if (seen.has(text)) return false;
+        seen.add(text);
+        return true;
+      })
+      .slice(0, 3);
   })();
 
   // K2.5: الإيقاف — جواب المحرك أو سؤال رحلة يفكر: ما كُتب يبقي،
@@ -1713,6 +1722,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       return;
     }
     if (target.startsWith('all:')) return;
+    // 703: زر اسم في «أيهما تقصد؟» يسأل سؤاله الكامل
+    if (target.startsWith('ask:')) {
+      send(target.slice('ask:'.length));
+      return;
+    }
+    // 102: «أضف طلباً» — ورقة طلب جديد كما في زر المشروع الفارغ
+    if (target === 'newOrder') {
+      dispatch({ type: 'ui/openSheet', id: `newOrder:${state.ui.selectedDate ?? SIM_TODAY}` });
+      return;
+    }
     dispatch({ type: 'ui/openSheet', id: `object:${target}` });
   };
   const review84 = (label: string, target: string) => {
@@ -1742,8 +1761,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         ...(a84.nearest === undefined ? [] : [{ kind: 'answer' as const, inline: [{ t: 'word' as const, text: `أقرب ما أعرفه: «${a84.nearest}»` }] }]),
       ];
       const shown = sentences.filter((part) => !(hidden && part.kind === 'answer' && part.inline.some((piece) => piece.t === 'amount' || piece.t === 'decimal')));
-      const sentenceNodes = renderAnswerParts({ status: 'answer', parts: shown }, writeFirst);
-      return [...(Array.isArray(sentenceNodes) ? sentenceNodes : [sentenceNodes]), <Answer84View key="a84" answer={a84} hidden={hidden} onOpen={open84} onReview={review84} />];
+      // فحص المنسق 31/12: التفصيل (الرقم والقائمة والرسم) بعرض المحادثة كاملاً
+      // تحت سطر الشعار — prop «detail» في AskAnswer من موضع الجواب في الشاشة
+      // (renderTurn)، لا في عمود الجملة بجانب الشعار.
+      return renderAnswerParts({ status: 'answer', parts: shown }, writeFirst);
     }
     const firstAnswer = writeFirst ? result.parts.findIndex((part) => part.kind === 'answer') : -1;
     return result.parts.map((part, j) => {
@@ -2174,11 +2195,29 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           const nearestRows =
             assistantState === 'refused' ? nearestTwo(state, role, turn.question) : [];
           /* الجواب النصي الأول (الجملة الافتتاحية) هو ما يكتبه الخط
-           * (المعتمد سطران — ما بعدهما يظهر معاً)؛ النتائج المدمجة
-           * (النتيجة المحسوبة والجدول والبطاقة) تنزل بعده كما هي. */
-          const writeChildren = answerResult
-            ? renderAnswerParts(answerResult, true)
-            : null;
+           * (المعتمد سطران — ما بعدهما يظهر معاً)؛ والتفصيل (الرقم الكبير
+           * والقائمة والرسم) في prop «detail» بعرض المحادثة كله تحته. */
+          const order84: ListOrder84 = listOrder84[i] ?? 'oldest';
+          const answer84Ordered =
+            answerResult?.answer84 !== undefined && order84 === 'largest' && answerResult.answer84.sentenceByOrder?.largest !== undefined
+              ? { ...answerResult, answer84: { ...answerResult.answer84, sentence: answerResult.answer84.sentenceByOrder.largest! } }
+              : answerResult;
+          const writeChildren = answerResult ? renderAnswerParts(answer84Ordered ?? answerResult, true) : null;
+          const detail84 =
+            answerResult?.answer84 !== undefined ? (
+              <Answer84View
+                key="a84"
+                answer={answerResult.answer84}
+                hidden={hidden}
+                onOpen={open84}
+                onReview={review84}
+                order={order84}
+                onOrder={(o) => setListOrder84((prev) => ({ ...prev, [i]: o }))}
+              />
+            ) : reply?.kind === 'answer84' && answer84 !== undefined && understood !== undefined ? (
+              /* C07: جواب واحد من الـ84 من بيانات مايكرو، ومصدره «من بياناتك» */
+              <Answer84View key="a84" answer={{ ...answer84, source: understood.source }} hidden={hidden} onOpen={open84} onReview={review84} />
+            ) : undefined;
           const assistantSentence =
             consentOpen ? ASSISTANT_TEXTS.consentSentence
             : sending ? ''
@@ -2212,6 +2251,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                     actions={showActions}
                     suggestions={assistantState === undefined || reply !== null ? showSuggestions : undefined}
                     onSuggestion={onSuggestion}
+                    detail={detail84}
                     data-sim-ask-assistant={assistantState === undefined ? undefined : reply === null ? assistantState : reply.kind}
                   >
                     {workingTurn ? (
@@ -2262,10 +2302,6 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                       busy={sending}
                       data-sim-ask-assistant-consent=""
                     />
-                  ) : null}
-                  {/* C07: جواب واحد من الـ84 من بيانات مايكرو، ومصدره «من بياناتك» */}
-                  {reply?.kind === 'answer84' && answer84 !== undefined && understood !== undefined ? (
-                    <Answer84View answer={{ ...answer84, source: understood.source }} hidden={hidden} onOpen={open84} onReview={review84} />
                   ) : null}
                   {/* C09–C10: أقرب سؤالين — الضغط يرسل السؤال المقصود */}
                   {reply?.kind === 'project' || reply?.kind === 'unclear' ? (

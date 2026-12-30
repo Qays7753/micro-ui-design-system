@@ -64,15 +64,16 @@ const ask84 = (q: string, s: SimState = owner()): Answer84 => {
 function amountsOf(x: Answer84): number[] {
   const out: number[] = [];
   if (x.value !== null && 'fils' in x.value) out.push(x.value.fils);
-  for (const r of x.list?.rows ?? []) if (r.amount !== null) out.push(r.amount);
+  for (const r of x.list?.rows ?? []) if (r.amount !== null && r.amount !== undefined) out.push(r.amount);
   if (x.list?.first?.amount !== undefined && x.list.first.amount !== null) out.push(x.list.first.amount);
   if (x.compare !== undefined) {
     out.push(x.compare.a.amount, x.compare.b.amount);
     for (const ch of x.compare.changes ?? []) out.push(Math.abs(ch.delta));
   }
   for (const b of x.time?.bars ?? []) out.push(Math.abs(b.value));
-  for (const g of x.schedule?.groups ?? []) for (const r of g.rows) if (r.amount !== null) out.push(r.amount);
+  for (const g of x.schedule?.groups ?? []) for (const r of g.rows) if (r.amount !== null && r.amount !== undefined) out.push(r.amount);
   for (const l of x.summary?.lines ?? []) if (l.amount !== null) out.push(l.amount);
+  for (const p of x.pairs ?? []) out.push(p.a.amount, p.b.amount);
   return out;
 }
 
@@ -84,7 +85,9 @@ describe('البند 1 — الرسوم تعرض الدينار لا الفلس'
     const names = [...root.querySelectorAll('.mds-chart-stacked-name')].map((n) => n.textContent);
     const values = [...root.querySelectorAll('.mds-chart-stacked-value')].map(flat);
     expect(values.length).toBe(x.list!.rows.length);
-    x.list!.rows.forEach((r, i) => {
+    // 201: الأكبر أولاً في الشريط والمفتاح
+    const rows = [...x.list!.rows].sort((p, q) => (q.amount ?? 0) - (p.amount ?? 0));
+    rows.forEach((r, i) => {
       expect(names[i]).toBe(r.label);
       expect(r.amount).not.toBeNull();
       // «1,379.000 د · 61%» — المبلغ كما في الصورة 201، ثم النسبة
@@ -155,10 +158,16 @@ describe('البند 1 — الرسوم تعرض الدينار لا الفلس'
     expect(checked).toBeGreaterThan(100);
   });
 
-  it('الرسوم لا تُخفي قيمتها حين تُخفى المبالغ — الأسماء والنسب تبقى', () => {
+  it('المبالغ مخفية (قاعدة 6، الصورة 204): الرسم لا يظهر — الأسطر بأسمائها و«••••» من سياق المكتبة', () => {
     const x = ask84('كم معي الآن؟');
     const root = view(x, true);
-    expect(root.querySelector('.mds-chart-stacked-value')).toBeNull();
-    expect([...root.querySelectorAll('.mds-chart-stacked-name')].map((n) => n.textContent)).toEqual(x.list!.rows.map((r) => r.label));
+    expect(root.querySelector('.mds-chart-stacked')).toBeNull();
+    const rows = [...root.querySelectorAll('.mds-object-row')];
+    expect(rows.map((r) => r.querySelector('.mds-object-row-title')?.textContent)).toEqual(x.list!.rows.map((r) => r.label));
+    for (const r of rows) expect(r.querySelector('.mds-money--hidden'), 'المبلغ المخفي «••••»').not.toBeNull();
+    // والزمن (504): لا رسم ولا تلميح
+    const t = view(ask84('شو أحسن شهر ربحت فيه؟'), true);
+    expect(t.querySelector('.mds-chart-bars')).toBeNull();
+    expect(t.querySelector('.sim-ask-hint')).toBeNull();
   });
 });
