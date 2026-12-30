@@ -84,7 +84,9 @@ describe('البند 1 — الرسوم تعرض الدينار لا الفلس'
     const names = [...root.querySelectorAll('.mds-chart-stacked-name')].map((n) => n.textContent);
     const values = [...root.querySelectorAll('.mds-chart-stacked-value')].map(flat);
     expect(values.length).toBe(x.list!.rows.length);
-    x.list!.rows.forEach((r, i) => {
+    // 201: الأكبر أولاً في الشريط والمفتاح
+    const rows = [...x.list!.rows].sort((p, q) => (q.amount ?? 0) - (p.amount ?? 0));
+    rows.forEach((r, i) => {
       expect(names[i]).toBe(r.label);
       expect(r.amount).not.toBeNull();
       // «1,379.000 د · 61%» — المبلغ كما في الصورة 201، ثم النسبة
@@ -159,6 +161,6 @@ describe('البند 1 — الرسوم تعرض الدينار لا الفلس'
     const x = ask84('كم معي الآن؟');
     const root = view(x, true);
     expect(root.querySelector('.mds-chart-stacked-value')).toBeNull();
-    expect([...root.querySelectorAll('.mds-chart-stacked-name')].map((n) => n.textContent)).toEqual(x.list!.rows.map((r) => r.label));
+    expect([...root.querySelectorAll('.mds-chart-stacked-name')].map((n) => n.textContent)).toEqual([...x.list!.rows].sort((p, q) => (q.amount ?? 0) - (p.amount ?? 0)).map((r) => r.label));
   });
 });

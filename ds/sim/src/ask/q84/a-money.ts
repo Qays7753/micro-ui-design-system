@@ -5,32 +5,7 @@
  */
 import { FUNDS, fundBalance } from '../../data';
 import type { AskInlinePart } from '../types';
-import {
-  type Question84,
-  MONTH_END,
-  PAYMENTS_COUNT,
-  ordersCount,
-  a,
-  agoWord,
-  balanceOf,
-  c,
-  cashOf,
-  dateText,
-  labelOf,
-  ctx,
-  dayWord,
-  duePayments,
-  dueRow,
-  inRange,
-  largestFirst,
-  lastReconcile,
-  openFor,
-  saved,
-  sumFils,
-  sumOf,
-  viewOf,
-  w,
-} from './shared';
+import { MONTH_END, PAYMENTS_COUNT, PEOPLE_COUNT, a, agoWord, balanceOf, c, cashOf, ctx, dateText, dayWord, duePayments, dueRow, inRange, labelOf, lastReconcile, openFor, ordersCount, saved, sumFils, sumOf, type Question84, type Row84, viewOf, w } from './shared';
 
 const totalOrNone = (n: number): { fils: number } | null => (n === 0 ? null : { fils: n });
 
@@ -98,21 +73,27 @@ export const A_MONEY: Question84[] = [
     n: 5, question: 'ليش عندي ربح وما معي كاش؟', keys: ['ربح', 'كاش'], shape: 'numberDetail',
     build: (s) => {
       const x = ctx(s);
-      const debts = largestFirst(openFor(x.v)).map((dd) => ({
-        id: dd.id, label: `دين لك عند ${dd.party}`, amount: dd.remaining, target: dd.id,
-      }));
-      const withdrawals = sumOf(saved(x.v).filter((m) => inRange(m.date, x.month) && m.op === 'withdraw' && m.type === 'out'));
+      // 202: ثلاثة أسطر مجمّعة — ما نقص من الربح ولم يصل إلى الصناديق
+      const open = openFor(x.v);
+      const unclosed = open.reduce((t, d) => t + d.remaining, 0);
+      const withdrawn = saved(x.v).filter((m) => inRange(m.date, x.month) && m.op === 'withdraw' && m.type === 'out');
+      const withdrawals = sumOf(withdrawn);
+      const oldDebts = new Set(x.v.debts.filter((dd) => dd.side === 'againstYou' && dd.since < x.month.start).map((dd) => dd.id));
+      const paidOld = saved(x.v).filter((m) => inRange(m.date, x.month) && m.type === 'out' && m.linkedDebtId !== undefined && oldDebts.has(m.linkedDebtId));
+      const oldPaid = sumFils(paidOld);
       const sentence: AskInlinePart[] =
-        debts.length === 0 && withdrawals === 0 ? [w('مبيعاتك كلها مقبوضة، وربحك كله في صناديقك.')]
-          : debts.length === 0 ? [w('لأنك سحبته لنفسك.')]
-            : withdrawals > 0 ? [w('لأن أكثره ديون لك عند الناس، ومنه ما سحبته لنفسك.')]
+        unclosed === 0 && withdrawals === 0 && oldPaid === 0 ? [w('مبيعاتك كلها مقبوضة، وربحك كله في صناديقك.')]
+          : unclosed === 0 ? [w('لأنك سحبته لنفسك.')]
+            : withdrawals > 0 || oldPaid > 0 ? [w('لأن أكثره ديون لك عند الناس، ومنه ما سحبته لنفسك.')]
               : [w('لأن أكثره ديون لك عند الناس.')];
-      const rows = withdrawals > 0 ? [...debts, { id: 'withdraw', label: 'ما سحبته لنفسك', amount: withdrawals, target: 'screen:finance' }] : debts;
+      const rows: Row84[] = [];
+      if (unclosed > 0) rows.push({ id: 'unclosed', label: 'ديون لك لم تُدفع', caption: PEOPLE_COUNT(open.length), amount: unclosed, target: 'screen:moneyReview' });
+      if (withdrawals > 0) rows.push({ id: 'withdraw', label: 'سحبت لنفسك', caption: timesWord(withdrawn.length), amount: withdrawals, target: 'screen:finance' });
+      if (oldPaid > 0) rows.push({ id: 'oldPaid', label: 'سددت ديوناً قديمة', caption: timesWord(paidOld.length), amount: oldPaid, target: 'screen:moneyReview' });
       return {
         n: 5, shape: 'numberDetail', sentence,
         value: { fils: x.now.netProfit }, source: 'ربح هذا الشهر. وهذا ما نقص منه',
         list: { rows },
-        action: { label: 'افتح «لك»', target: 'screen:moneyReview' },
       };
     },
   },
@@ -216,3 +197,8 @@ export const A_MONEY: Question84[] = [
     },
   },
 ];
+
+/** عدد المرات: مرة، مرتان، N مرات. */
+function timesWord(n: number): string {
+  return n === 1 ? 'مرة' : n === 2 ? 'مرتان' : `${n} مرات`;
+}

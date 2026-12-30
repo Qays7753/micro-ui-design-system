@@ -53,7 +53,11 @@ export const E_OWED: Question84[] = [
       const largest = largestFirst(open)[0];
       return {
         n: 40, shape: 'list',
-        sentence: first === undefined ? [w('لا أحد عليه فلوس لك الآن.')] : [w(`ابدأ ب${firstWordOf(first.party)}، لأن دينه الأقدم.`)],
+        sentence:
+          first === undefined ? [w('لا أحد عليه فلوس لك الآن.')]
+            // 303: شخص واحد — لا «أولاً» ولا ترتيب
+            : open.length === 1 ? [w(`${firstWordOf(first.party)} وحده عليه فلوس لك.`)]
+              : [w(`ابدأ ب${firstWordOf(first.party)}، لأن دينه الأقدم.`)],
         // قاعدة 2: الجملة تتغير مع الترتيب (302: «ابدأ بسلمى، لأن دينها الأكبر.»)
         sentenceByOrder: largest === undefined ? undefined : { largest: [w(`ابدأ ب${firstWordOf(largest.party)}، لأن دينه الأكبر.`)] },
         value: null, source: 'الديون المفتوحة التي لك عند الناس، الأقدم أولاً',

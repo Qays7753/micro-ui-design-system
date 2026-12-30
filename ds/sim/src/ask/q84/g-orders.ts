@@ -191,7 +191,7 @@ export const G_ORDERS: Question84[] = [
             : late === 1 ? [w('تأخرت في طلب واحد.')]
               : late === 2 ? [w('تأخرت في طلبين.')]
                 : [c(late), w(' طلبات تأخرت عن موعدها.')],
-        value: { word: `${done - late} من ${ordersCount(done)}` }, source: 'الطلبات المسلَّمة في آخر 3 أشهر',
+        value: { word: done === 1 ? (late === 0 ? 'الطلب الوحيد في موعده' : 'تأخر الطلب الوحيد') : `${done - late} من ${done === 2 ? 'طلبين' : ordersCount(done)}` }, source: 'الطلبات المسلّمة في آخر 3 أشهر',
         action: late === 0 ? undefined : { label: 'اعرض المتأخر', target: 'screen:today' },
       };
     },

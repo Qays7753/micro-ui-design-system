@@ -393,8 +393,12 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     const first = list.first === undefined ? undefined : current === 'largest' ? (sorted[0] ?? list.first) : list.first;
     const rest = sorted.filter((r) => !sameAs(r, first)).slice(0, 5);
     // شريط الحصص (201) للتفصيل بلا أهداف — صناديق وأنواع؛ والأسماء والطلبات صفوف تُفتح
-    const stackable = first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
-    const stack = stackable ? rest.map((r) => ({ label: r.label, value: dinars(r.amount ?? 0), percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rest), 1)) * 100) })) : [];
+    // 203: الشهر الخاسر لا يُرسم حصصاً (السالب ليس حصة) — أسطر عادية
+    const nonNegative = x.value === null || typeof x.value !== 'object' || !('fils' in x.value) || x.value.fils >= 0;
+    const stackable = nonNegative && first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
+    // 201: الأكبر أولاً في الشريط والمفتاح
+    const stackRows = [...rest].sort((p2, q) => (q.amount ?? 0) - (p2.amount ?? 0));
+    const stack = stackable ? stackRows.map((r) => ({ label: r.label, value: dinars(r.amount ?? 0), percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rest), 1)) * 100) })) : [];
     return (
       <>
         {stackable ? (

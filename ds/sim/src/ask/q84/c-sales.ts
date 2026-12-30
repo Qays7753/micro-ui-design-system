@@ -81,9 +81,11 @@ export const C_SALES: Question84[] = [
       const avg = priced.length > 0 ? Math.round(priced.reduce((t, o) => t + (o.price ?? 0), 0) / priced.length) : null;
       return {
         n: 25, shape: 'number',
-        sentence: avg === null ? [w('لا طلب مسعّر بعد.')] : [w('تقريباً، من كل الطلبات التي لها سعر.')],
+        // 102: الجملة كما في التصميم، وزر «أضف طلباً» يصنع البيانات الناقصة
+        sentence: avg === null ? [w('لم تسلّم أي طلب له سعر بعد، فلا معدل أحسبه.')] : [w('تقريباً، من كل الطلبات التي لها سعر.')],
         value: avg === null ? null : { fils: avg },
         source: `معدل ${ordersCount(priced.length)}`,
+        ...(avg === null ? { action: { label: 'أضف طلباً', target: 'newOrder' } } : {}),
       };
     },
   },

@@ -58,6 +58,8 @@ export const B_PROFIT: Question84[] = [
     build: (s) => {
       const x = ctx(s);
       const bars = profitMonths(x).slice(-12);
+      // 503: شهر واحد — لا شهر آخر يُقارن به، فلا رقم ولا رسم
+      if (bars.length <= 1) return { n: 15, shape: 'time', sentence: [w('بدأت هذا الشهر، فلا شهر آخر أقارنه به.')], value: null, source: 'بدأت هذا الشهر' };
       const best = bars.filter((b) => b.value > 0).sort((p2, q) => q.value - p2.value)[0];
       const thisMonth = bars.find((b) => b.label === monthLabel(x.month.start))?.value ?? 0;
       return {
@@ -189,10 +191,16 @@ function compareProfit(s: Parameters<Question84['build']>[0]): ReturnType<Questi
   const up = diff > 0;
   const cause = profitCause(dSales, dExpenses, up);
   const unchanged = dSales === 0 && dExpenses === 0;
+  // 403: أول شهر — لا شهر قبله يُقارن به
+  const firstMonth = saved(x.v).every((m) => m.date >= x.month.start);
+  if (firstMonth) return { n: 13, shape: 'compare', sentence: [w('هذا أول شهر لك. أقارنه بالشهر القادم حين ينتهي.')], value: null, source: 'هذا الشهر حتى اليوم' };
+  // 402: خسارة هذا الشهر — الجملة تقولها، والسبب من المبيعات والمصاريف
+  const lost = now.netProfit < 0;
+  const lossCause = `لأن مبيعاتك ${dSales < 0 ? 'نزلت' : 'كما كانت'} ومصاريفك ${dExpenses > 0 ? 'زادت' : 'كما كانت'}`;
   return {
     n: 13, shape: 'compare',
-    sentence: unchanged ? [w('ربحك كما كان: لم تتغير مبيعاتك ولا مصاريفك.')] : [w(`${up ? 'زاد' : 'نزل'}، ${cause}.`)],
-    value: diff === 0 ? null : { fils: Math.abs(diff) }, source: `${diff > 0 ? 'زيادة' : 'نقص'} عن ${monthLabel(x.prev.start)}`,
+    sentence: lost ? [w(`خسرت هذا الشهر، ${lossCause}.`)] : unchanged ? [w('ربحك كما كان: لم تتغير مبيعاتك ولا مصاريفك.')] : [w(`${up ? 'زاد' : 'نزل'}، ${cause}.`)],
+    value: diff === 0 ? null : { fils: Math.abs(diff) }, source: lost ? `${monthLabel(x.month.start)} حتى اليوم` : `${diff > 0 ? 'زيادة' : 'نقص'} عن ${monthLabel(x.prev.start)}`,
     compare: {
       diff,
       a: { label: 'هذا الشهر', amount: now.netProfit },
