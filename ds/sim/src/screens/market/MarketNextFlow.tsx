@@ -28,6 +28,7 @@
 import { useCallback } from 'react';
 import { ArrowBackIcon, AskButton } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
+import { BarLogo } from '../../shell/BarLogo';
 import { ContextBarShell } from '../parts';
 import { SearchNextGuest, SearchNextHost } from '../search/SearchNext';
 import { SEARCH_NEXT_READY } from '../../state/featureFlags';
@@ -49,7 +50,10 @@ export type MarketNextView = NextFlowView;
 /** رأس الشاشة الفرعية (S05/S15): رجوع + العنوان + اسأل مايكرو —
  *  نموذج 13-market نفسه؛ الرجوع سلسلة الجولة المحلية لا شريط المحاكاة.
  *  البند 127 (قرار 35): الزائر بلا «اسأل» في شريطه الفرعي — أسقط له
- *  وحده كما شاشات السوق الفرعية القائمة. */
+ *  وحده كما شاشات السوق الفرعية القائمة.
+ *  البند 8 (أمر المالك 30/12/2026): المالك زره التفاعلي في كل صفحاته،
+ *  والسائق والمورد والمراجع شعار ساكن (BarLogo — المورد يتصفح السوق)،
+ *  والزائر بلا شيء. */
 export function MarketNextTopBar({ title, onBack }: { title: string; onBack: () => void }) {
   const dispatch = useSimDispatch();
   const role = useSim().role;
@@ -61,7 +65,11 @@ export function MarketNextTopBar({ title, onBack }: { title: string; onBack: () 
         <ArrowBackIcon size={22} />
       </button>
       <h1 className="sim-next-topbar__title">{title}</h1>
-      {role !== 'guest' ? <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} /> : null}
+      {role === 'owner' ? (
+        <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} />
+      ) : role && role !== 'guest' ? (
+        <BarLogo />
+      ) : null}
     </header>
   );
 }
