@@ -54,9 +54,10 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
         await new Promise((r) => setTimeout(r, 60));
       });
       await press(screen.getAllByRole('button', { name: 'متابعة' })[0]!);
-      // V-04: حقل واحد و«أنشئ المشروع».
-      expect(await screen.findByText('مشروعك')).toBeTruthy();
-      fireEvent.change(screen.getByLabelText('اسم المشروع'), { target: { value: 'مخبز الساحل' } });
+      // J06 (MICRO-R8 البند 2): شاشة الاسم المستخرجة من رحلة الدخول —
+      // العنوان «ما اسم مشروعك؟» وحقل placeholder وحده و«أنشئ المشروع».
+      expect(await screen.findByText('ما اسم مشروعك؟')).toBeTruthy();
+      fireEvent.change(screen.getByPlaceholderText('اسم مشروعك'), { target: { value: 'مخبز الساحل' } });
       await press(screen.getByText('أنشئ المشروع'));
       // دخل واجهة المالك باسم مشروعه الجديد. الاسم صار في رأس اللوحة
       // (115/K4) فتُفتح للتأكد منه.

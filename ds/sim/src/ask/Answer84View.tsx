@@ -55,6 +55,11 @@ function moneyNode(fils: number, direction?: Dir): ReactNode {
   return <Money value={moneyText(fils)} direction={direction} />;
 }
 
+/** قيمة رسم (ChartStacked/ChartRanked/ChartBars): الدينار رقماً كما في
+ *  لوحة المؤشرات — الرسوم تعرض قيمتها بـMoney مباشرة، فالفلس الخام يظهر
+ *  مضروباً بألف («1,379,000.000»). الهندسة (الأطوال والنسب) من الرقم نفسه. */
+const dinars = (fils: number): number => fils / 1000;
+
 /** صف واحد: الاسم كما كتبه المستخدم، وسطره الثانوي، وقيمته (المبلغ بمعناه). */
 function rowOf(r: Row84, key: string, onOpen: (t: string) => void, direction?: Dir): ReactNode {
   const target = r.target;
@@ -210,7 +215,7 @@ function Detail({ x, hidden, onOpen, onReview }: Omit<Answer84ViewProps, 'answer
     const best = time.bars.reduce((m, b, i) => (b.value > time.bars[m]!.value ? i : m), 0);
     return (
       <>
-        <ChartBars items={time.bars.map((b) => ({ label: b.label, value: b.value }))} best={time.bars.length > 1 ? best : undefined} hidden={hidden} />
+        <ChartBars items={time.bars.map((b) => ({ label: b.label, value: dinars(b.value) }))} best={time.bars.length > 1 ? best : undefined} hidden={hidden} />
         {time.bars.some((b) => b.current) ? <p className="sim-a84-note">اضغط أي عمود لترى قيمته. هذا الشهر لم ينتهِ.</p> : null}
       </>
     );
@@ -233,7 +238,7 @@ function Detail({ x, hidden, onOpen, onReview }: Omit<Answer84ViewProps, 'answer
           <>
             <p className="sim-a84-heading">ما الذي غيّره؟</p>
             <ChartRanked
-              items={compare.changes.map((ch) => ({ label: `${ch.label} ${verb(ch.delta)}`, value: Math.abs(ch.delta), direction: ch.delta >= 0 ? 'in' : 'out' }))}
+              items={compare.changes.map((ch) => ({ label: `${ch.label} ${verb(ch.delta)}`, value: dinars(Math.abs(ch.delta)), direction: ch.delta >= 0 ? 'in' : 'out' }))}
               hidden={hidden}
             />
           </>
@@ -259,7 +264,7 @@ function Detail({ x, hidden, onOpen, onReview }: Omit<Answer84ViewProps, 'answer
     const rows = ordered.slice(0, 5);
     // شريط الحصص (201) للتفصيل بلا أهداف — صناديق وأنواع؛ والأسماء والطلبات صفوف تُفتح
     const stackable = list.first === undefined && rows.length >= 2 && rows.length <= 4 && rows.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
-    const stack = stackable ? rows.map((r) => ({ label: r.label, value: r.amount ?? 0, percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rows), 1)) * 100) })) : [];
+    const stack = stackable ? rows.map((r) => ({ label: r.label, value: dinars(r.amount ?? 0), percent: Math.round(((r.amount ?? 0) / Math.max(sumRows(rows), 1)) * 100) })) : [];
     return (
       <>
         {stackable ? (

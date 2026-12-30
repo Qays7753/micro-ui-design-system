@@ -31,10 +31,8 @@ import {
   AskButton,
   Button,
   ClockIcon,
-  GoogleSignInSlot,
   IconButton,
   MenuIcon,
-  MicroLogo,
   NavDeliveryIcon,
   NavFinanceIcon,
   NavOrdersIcon,
@@ -43,7 +41,6 @@ import {
   PageSearch,
   Skeleton,
   Surface,
-  getToken,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import type { SimAction } from '../../state/types';
@@ -57,7 +54,7 @@ import {
   type BarSearchItem,
 } from '../barSearch';
 import { normalizeMarketText } from '../market/marketParts';
-import { askMarkRef, guestMarkRef } from '../../motion/logoRefs';
+import { askMarkRef } from '../../motion/logoRefs';
 import { todayISO } from '../../state/clock';
 import { BarLogo } from '../../shell/BarLogo';
 import { askVoiceLongPress } from '../../ask/voice';
@@ -614,137 +611,6 @@ function SearchNextPage({
             onClear={() => dispatch({ type: 'ui/searchClear' })}
           />
         ) : null}
-        {children}
-      </PageSearch>
-    </div>
-  );
-}
-
-/**
- * مضيف الزائر (§8): حقه تحت الشريط يصعد 60 إلى مكان الشريط —
- * placement="below" وguestBar هو شريط الزائر (الشعار و«ادخل»).
- * المفتاح مطفأ: الشكل القائم (children كما هو).
- */
-export function SearchNextGuest({ children, screen = 'market' as Screen }: { children: ReactNode; screen?: Screen }) {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  const spec = PAGE_SPECS[screen] ?? PAGE_SPECS.market!;
-  const open = state.ui.searchOpen;
-  const applied = state.ui.search;
-  /* §6 للزائر أيضاً (أمر المالك 28/12، الجزء 2): العودة من شاشة نتيجة
-   * تركّب مضيف الزائر من جديد والبحث مفتوح بجلسة كلمته — النتائج
-   * بكلمتها ولا لوحة مفاتيح (تركيب لا فتحاً). */
-  const session = state.ui.searchReturn;
-  const sessionWord = open && session !== null && session.screen === screen ? session.query : '';
-  const [draft, setDraft] = useState(sessionWord);
-  const [debounced, setDebounced] = useState(sessionWord);
-  /* «بحثت عنه» سجلّ الزائر وحده (أمر المالك 28/12، الجزء 3: لا يرى
-   * كلمات المالك). */
-  const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen, true));
-  const [offline, setOffline] = useState(() => (typeof navigator === 'undefined' ? false : !navigator.onLine));
-  const items = useMemo(() => simBarSearchItems(state, screen) ?? [], [state, screen]);
-  const marketExtras = useMemo(() => (screen === 'market' ? marketExtraItems() : []), [screen]);
-  const allItems = useMemo(() => [...items, ...marketExtras], [items, marketExtras]);
-
-  useEffect(() => {
-    const t = setTimeout(() => setDebounced(draft), SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(t);
-  }, [draft]);
-  useEffect(() => {
-    const read = () => setOffline(typeof navigator === 'undefined' ? false : !navigator.onLine);
-    window.addEventListener('online', read);
-    window.addEventListener('offline', read);
-    return () => {
-      window.removeEventListener('online', read);
-      window.removeEventListener('offline', read);
-    };
-  }, []);
-
-  const q = debounced.trim();
-  const matches = useMemo(
-    () => (q ? allItems.filter((it) => norm(it.text).includes(norm(q))) : []),
-    [q, allItems],
-  );
-
-  if (!SEARCH_NEXT_READY) {
-    return <>{children}</>;
-  }
-
-  return (
-    <div className="sim-searchnext-guest">
-      <PageSearch
-        title={spec.barName}
-        prefix="ابحث في"
-        openLabel={`${spec.barName}. اضغط للبحث في ${spec.barName}`}
-        inputLabel={`ابحث في ${spec.barName}`}
-        cancelText="إلغاء"
-        clearLabel="امسح"
-        placement="below"
-        open={open}
-        value={draft}
-        applied={!!applied}
-        guestBar={
-          <>
-            <MicroLogo size={getToken('size.logo-lockup')} label="Micro" ref={guestMarkRef} />
-            <GoogleSignInSlot size="sm" />
-          </>
-        }
-        results={
-          <SearchNextResults
-            screen={screen}
-            spec={spec}
-            items={allItems}
-            draft={draft}
-            debounced={debounced}
-            recents={recents}
-            loading={draft.trim() !== debounced.trim()}
-            offline={offline}
-            onItemPress={(it, query) => {
-              setRecents(pushRecentSearch(screen, query, true));
-              /* §6: الجلسة للزائر أيضاً — رجوع شاشة النتيجة يعيد شاشة
-               * البحث بكلمتها ونتائجها. */
-              dispatch({ type: 'ui/searchSession', screen, query });
-              if (Array.isArray(it.open)) {
-                for (const a of it.open) dispatch(asForwardOpen(a) as never);
-              } else {
-                dispatch(asForwardOpen(it.open) as never);
-              }
-            }}
-            onRecentPress={(text) => {
-              setDraft(text);
-              setDebounced(text);
-            }}
-            onRecentRemove={(text) => setRecents(removeRecentSearch(screen, text, true))}
-            onClearRecents={() => setRecents(clearRecentSearches(screen, true))}
-            onCommit={(text) => {
-              const clean = text.trim();
-              if (!clean) return;
-              setRecents(pushRecentSearch(screen, clean, true));
-              dispatch({ type: 'ui/searchClose' });
-            }}
-            onPickCategory={() => {
-              /* «الأقسام» المرسومة (§6) للزائر كالمالك: تفتح «كل الأقسام»
-               * — كانت تغلق البحث فقط فلا فعل للبلاطة. */
-              dispatch({ type: 'ui/searchClose' });
-              dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
-            }}
-          />
-        }
-        onOpen={() => dispatch({ type: 'ui/searchOpen' })}
-        onCancel={() => {
-          setDraft('');
-          setDebounced('');
-          dispatch({ type: 'ui/searchClose' });
-        }}
-        onValueChange={setDraft}
-        onSubmit={(text) => {
-          const clean = text.trim();
-          if (!clean) return;
-          setRecents(pushRecentSearch(screen, clean, true));
-          dispatch({ type: 'ui/searchClose' });
-        }}
-      >
-        {applied ? <AppliedChipRow word={applied} count={matches.length} spec={spec} onClear={() => dispatch({ type: 'ui/searchClear' })} /> : null}
         {children}
       </PageSearch>
     </div>
