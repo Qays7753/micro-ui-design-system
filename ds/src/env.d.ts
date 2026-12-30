@@ -19,3 +19,10 @@ declare module '*.svg?raw' {
   const content: string;
   export default content;
 }
+
+/* جولة المكوّنات: الرسوم نفسها كعنوان (img) — StartCard يقبل img
+   في صندوق رسمه، والمختبر يعرضها كذلك. */
+declare module '*.svg' {
+  const url: string;
+  export default url;
+}
