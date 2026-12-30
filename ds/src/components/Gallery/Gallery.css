@@ -466,7 +466,9 @@
   background-color: var(--mds-color-disabled-bg);
 }
 /* ── tone="light" (نموذج 13-market S12): حلقة surface وأيقونة
-   brand-text، والضغط يغيّر لون الحلقة وحدها (لا مربع 48 خلفها). ── */
+   brand-text؛ الضغط: الحلقة surface-pressed وتنكمش بمقدار ضغط الزر
+   مع صندوقها (بلا مربع 48 خلفها — 23.2: التغيير على الزر نفسه
+   يُقرأ في الحالة)، والمعطّل بلون disabled كما في اللون الداكن. ── */
 .mds-gallery--tone-light .mds-gallery-overlay > * {
   color: var(--mds-color-brand-text);
 }
@@ -476,12 +478,20 @@
 }
 
 .mds-gallery--tone-light .mds-gallery-overlay > *:active {
-  background-color: transparent;
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-gallery--tone-light .mds-gallery-overlay > *:active::before {
   transform: none;
   background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery--tone-light .mds-gallery-overlay > *:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-gallery--tone-light .mds-gallery-overlay > *:disabled::before {
+  background-color: var(--mds-color-disabled-bg);
 }
 
 /* ── indent="frame" (نموذج S12): الحلقة 40 عند 12 من أعلى
