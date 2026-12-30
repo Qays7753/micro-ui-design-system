@@ -13,7 +13,7 @@
  *   مكتمل وحده — لا أثناء البث ولا تحت القديمة — والنص المنسوخ نص
  *   الجواب كله، والتأكيد «نُسخ» لثانيتين.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useEffect, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { SimProvider, useSim, useSimDispatch } from '../state/store';
@@ -556,5 +556,59 @@ describe('بند 5 — أشكال الأجوبة في الشاشة (أمر ال�
     expect(screen.getByText(/تجربة، لا تُحفظ/)).toBeTruthy();
     // جدول المنتجات يُرسم في المحادثة (مكوّن الجدول نفسه)
     expect(document.querySelector('.sim-ask-table')).not.toBeNull();
+  });
+});
+
+describe('بند 6 — «كل الأسئلة» (أمر المالك 30/12/2026)', () => {
+  test('الورقة: مجموعات بحسب الموضوع مع بحث، والضغط يرسل السؤال ويجيب', async () => {
+    renderAskScreen('owner');
+    // صف الدخول في المحادثة الفارغة
+    fireEvent.click(screen.getByText('كل الأسئلة'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
+    });
+    const sheet = document.querySelector('[data-ds-check="ask-questions-sheet"]') as HTMLElement;
+    expect(sheet).not.toBeNull();
+    // مجموعات الموضوع والأولى ديون المتأخرة (حالة المشروع: ديون متأخرة)
+    const topics = [...sheet.querySelectorAll('[data-sim-ask-topic]')].map((t) => t.getAttribute('data-sim-ask-topic'));
+    expect(topics.length).toBeGreaterThanOrEqual(6);
+    expect(topics).toContain('الديون والتحصيل');
+    expect(topics).toContain('الربح');
+    // البحث: «صناديق» تبقي مجموعتها وحدها
+    const search = within(sheet).getByLabelText('ابحث في الأسئلة') as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'صناديق' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    const visibleTopics = [...sheet.querySelectorAll('[data-sim-ask-topic]')].map((t) => t.getAttribute('data-sim-ask-topic'));
+    expect(visibleTopics).toEqual(['الصناديق والرصيد']);
+    fireEvent.change(search, { target: { value: '' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    // الضغط يرسل السؤال إلى المحادثة نفسها
+    fireEvent.click(within(sheet).getByText('كم في الصناديق الآن؟'));
+    await settle();
+    expect(screen.getAllByText(/في الصناديق/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('[data-ds-check="ask-questions-sheet"]')).toBeNull();
+  });
+
+  test('البداية 4-6 بحسب حالة المشروع: الدين المتأخر أولاً', async () => {
+    renderAskScreen('owner');
+    const chips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+    expect(chips.length).toBeGreaterThanOrEqual(4);
+    expect(chips.length).toBeLessThanOrEqual(6);
+    // البذرة فيها متأخر واحد (أبو محمد) فسؤال الديون أول اقتراح
+    expect(chips[0]).toContain('مين عليه دين لي؟');
+  });
+
+  test('بعد كل جواب سؤالان مرتبطان من موضوعه', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم مبيعات اليوم؟');
+    await settle();
+    const chips = [...document.querySelectorAll('.mds-ask-suggestion')].map((c) => c.textContent ?? '');
+    expect(chips.length).toBe(2);
+    // من موضوع الدخل والمبيعات: الدخل أو المعدل أو الخرج — لا الديون
+    expect(chips.every((c) => ['كم دخل هذا الأسبوع؟', 'كم معدل الطلب عندي؟', 'كم خرج هذا الأسبوع؟'].some((q) => c.includes(q)))).toBe(true);
   });
 });

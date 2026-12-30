@@ -948,6 +948,14 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
 /** The driver's finance scope (§5.3): these keys → خارج صلاحياتك.
  * ومع الأسئلة المالية الجديدة (أمر المالك 27/12): رصيد ومبيعات وخرج
  * وديوني ومتأخر — أرقام المالك كلها خارج صلاحياته. */
+/** أسئلة الدور المعروضة (المحرك و«كل الأسئلة» معاً): أسئلته وس9
+ *  (ربح) لكل دور غير السائق (ماله خارج الصلاحيات). */
+export function availableQuestions(role: string): AskQuestionRow[] {
+  const own = QUESTIONS.filter((q) => q.role === role);
+  if (role === 'driver' || own.some((q) => q.keys.length === 1 && q.keys[0] === 'ربح')) return own;
+  return [...own, QUESTIONS.find((q) => q.role === 'owner' && q.keys.length === 1 && q.keys[0] === 'ربح')!];
+}
+
 export const DRIVER_FINANCE_KEYS: readonly string[] = [
   'دخل',
   'صناديق',
@@ -961,3 +969,66 @@ export const DRIVER_FINANCE_KEYS: readonly string[] = [
   'ديوني',
   'متأخر',
 ];
+
+/* ── بند 6 (أمر المالك 30/12/2026): «كل الأسئلة» — المجموعات بحسب
+ *  الموضوع، وسؤالان مرتبطان بعد كل جواب، وبداية 4-6 بحسب حالة
+ *  المشروع. الأسئلة المعروضة هي التي لها أجوبة صحيحة في المحاكاة
+ *  (محرك SA4 نفسه — availableQuestions). ── */
+
+/** مجموعات الأسئلة بحسب الموضوع (لكل سؤال جواب صحيح في المحاكاة). */
+export const QUESTION_TOPICS: ReadonlyArray<{ topic: string; questions: readonly string[] }> = [
+  { topic: 'اليوم والطلبات', questions: ['شو عندي اليوم؟', 'وين صار طلب رنا؟'] },
+  { topic: 'الدخل والمبيعات', questions: ['كم دخل هذا الأسبوع؟', 'كم مبيعات اليوم؟', 'كم خرج هذا الأسبوع؟', 'كم معدل الطلب عندي؟'] },
+  { topic: 'الصناديق والرصيد', questions: ['كم في الصناديق الآن؟', 'كم رصيدي الآن؟', 'كم معي الآن؟'] },
+  { topic: 'الديون والتحصيل', questions: ['مين عليه دين لي؟', 'كم ديوني؟', 'شو المتأخر؟', 'مين أحصّل منه أول؟'] },
+  { topic: 'الربح', questions: ['كم ربحت هالشهر؟', 'ليش ربحي نزل أو زاد؟', 'شو أحسن شهر ربحت فيه؟'] },
+  { topic: 'مواعيد الدفع', questions: ['شو لازم أدفع هالأسبوع؟'] },
+  { topic: 'وضعك المالي', questions: ['كيف وضعي المالي؟', 'بكم أبيع عشان أربح 30%؟'] },
+  { topic: 'مهام السائق', questions: ['شو مهامي اليوم؟'] },
+];
+
+/** بند 6: سؤالان مرتبطان بعد كل جواب — من موضوعه نفسه (بلا المسؤول)،
+ *  وإن انفرد موضوعه فبديلان من أسئلة دوره المعروفة. */
+export function relatedQuestionsOf(question: string, role: string): string[] {
+  const available = new Set(availableQuestions(role as never).map((q) => q.question));
+  const group = QUESTION_TOPICS.find((g) => g.questions.includes(question));
+  if (group) {
+    const related = group.questions.filter((q) => q !== question && available.has(q)).slice(0, 2);
+    if (related.length > 0) return related;
+  }
+  return availableQuestions(role as never)
+    .map((q) => q.question)
+    .filter((q) => q !== question)
+    .slice(0, 2);
+}
+
+/** بند 6: بداية 4-6 بحسب حالة المشروع — المتأخر أولاً إن كان، وطلبات
+ *  اليوم إن كان لها، ثم الدخل والصناديق والربح والمواعيد، وتكملة من
+ *  أسئلة الدور حتى أربعة. */
+export function startQuestionsFor(s: SimStateLike, role: string): string[] {
+  if (role === 'guest') return []; // P15/35: الزائر بلا «اسأل» ولا اقتراحات
+  const available = availableQuestions(role as never).map((q) => q.question);
+  const inRole = (q: string) => available.includes(q);
+  const out: string[] = [];
+  const push = (q: string) => {
+    if (inRole(q) && !out.includes(q) && out.length < 6) out.push(q);
+  };
+  const overdue = s.debts.some((d) => !d.settled && d.side === 'forYou' && d.overdue && d.remaining > 0);
+  if (overdue) {
+    push('مين عليه دين لي؟');
+    push('شو المتأخر؟');
+    push('مين أحصّل منه أول؟');
+  }
+  const todayOrders = s.orders.some((o) => o.dueDate === SIM_TODAY && (o as { status?: string }).status !== 'completed');
+  if (todayOrders || out.length === 0) push('شو عندي اليوم؟');
+  const against = s.debts.some((d) => !d.settled && d.side === 'againstYou' && d.remaining > 0);
+  if (against) push('كم ديوني؟');
+  push('كم دخل هذا الأسبوع؟');
+  push('كم في الصناديق الآن؟');
+  push('كم ربحت هالشهر؟');
+  for (const q of available) {
+    if (out.length >= 4) break;
+    push(q);
+  }
+  return out.slice(0, 6);
+}
