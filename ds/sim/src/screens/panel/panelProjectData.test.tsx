@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useEffect } from 'react';
 import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { PanelScreen } from './PanelScreens';
-import { DownloadDataRow, projectDataFile, StartFreshSheet } from './ProjectDataSheets';
+import { DownloadDataRow, projectDataFile, wipeCounts, WipeProjectSheet } from './ProjectDataSheets';
 import { initialState } from '../../state/initial';
 import { projectView } from '../parts';
 import type { SimAction, SimState } from '../../state/types';
@@ -137,13 +137,13 @@ describe('البند 2 — صف التنزيل في K08 بحالاته الثل�
     await act(async () => {
       fireEvent.click(document.querySelector('button.sim-ppage-dl') as HTMLElement);
     });
-    expect(screen.getByText('يجهّز النسخة…')).toBeTruthy();
+    expect(screen.getByText(/يجهّز النسخة…/)).toBeTruthy();
     /* فشل بلا اتصال: السطر و«حاول مرة ثانية» زر حقيقي. */
     await act(async () => {
       vi.advanceTimersByTime(700);
     });
-    expect(screen.getByText('لم يُنزَّل الملف.')).toBeTruthy();
-    const retry = screen.getByText('حاول مرة ثانية');
+    expect(screen.getByText(/لم يُنزَّل الملف./)).toBeTruthy();
+    const retry = screen.getByRole('button', { name: 'حاول مرة ثانية' });
     expect(retry.tagName).toBe('BUTTON');
     /* رجوع الاتصال ثم المحاولة: نجح — والملف المنزّل نفسه يُقرأ. */
     await act(async () => {
@@ -152,11 +152,11 @@ describe('البند 2 — صف التنزيل في K08 بحالاته الثل�
     await act(async () => {
       fireEvent.click(retry);
     });
-    expect(screen.getByText('يجهّز النسخة…')).toBeTruthy();
+    expect(screen.getByText(/يجهّز النسخة…/)).toBeTruthy();
     await act(async () => {
       vi.advanceTimersByTime(700);
     });
-    expect(screen.getByText('نجح — نُزّلت النسخة إلى جهازك.')).toBeTruthy();
+    expect(screen.getByText(/نجح — نُزّلت النسخة إلى جهازك./)).toBeTruthy();
     expect(createObjectURLSpy).toHaveBeenCalled();
     const blob = createObjectURLSpy.mock.calls[0]![0] as Blob;
     const text = await act(async () => blob.text());
@@ -166,144 +166,213 @@ describe('البند 2 — صف التنزيل في K08 بحالاته الثل�
   });
 });
 
-/* ── البند 3: ورقة «ابدأ من جديد» ─────────────────────────────── */
+/* ── MICRO-R8 §5: ورقة «امسح بيانات المشروع» (W02–W14) ───────────── */
 
-describe('البند 3 — ورقة «ابدأ من جديد» بترتيب خطواتها', () => {
-  const open = (actions: SimAction[] = [], onDismiss = () => {}) =>
+describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» بثلاث خطوات ثابتة', () => {
+  const open = (actions: SimAction[] = [], onWiped = vi.fn()) => {
+    const onDismiss = vi.fn();
     render(
       <Harness actions={actions}>
-        <StartFreshSheet onDismiss={onDismiss} />
+        <WipeProjectSheet onDismiss={onDismiss} onWiped={onWiped} />
       </Harness>,
     );
+    return { onDismiss, onWiped };
+  };
+  const settle = async (ms = 700) => {
+    await act(async () => {
+      vi.advanceTimersByTime(ms);
+    });
+  };
+  /** الوصول إلى الخطوة 3: تنزيل ناجح ثم الاسم و«التالي». */
+  const reachStep3 = async (name = 'Zman Greens') => {
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'نزّل النسخة' }));
+    });
+    await settle();
+    await act(async () => {
+      fireEvent.change(screen.getByRole('textbox'), { target: { value: name } });
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'التالي' }));
+    });
+  };
 
-  it('ما يُمسح وما يبقى أولاً، وزر المسح معطّل وسببه ظاهر قبل كل خطوة', async () => {
+  it('W02: الخطوة 1 مفتوحة وحدها — الأعداد من بيانات المشروع، والزر الأحمر و«التالي» غير موجودين قبل دورهما', () => {
     open();
-    expect(screen.getByText('يُمسح')).toBeTruthy();
-    expect(screen.getByText('يبقى')).toBeTruthy();
-    expect(screen.getByText(/امسح بيانات المشروع/)).toBeTruthy();
-    /* قبل التنزيل: التعطيل بسبب التنزيل الإلزامي. */
-    const erase = screen.getByText('امسح بيانات المشروع').closest('button') as HTMLButtonElement;
-    expect(erase.disabled).toBe(true);
-    expect(screen.getByText('نزّل نسخة بيانات المشروع أولاً — الخطوة إلزامية.')).toBeTruthy();
-    /* كتابة خاطئة: السبب نفسه (الترتيب: التنزيل أولاً). */
-    await act(async () => {
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'ابدأ' } });
-    });
-    expect(erase.disabled).toBe(true);
-    /* التنزيل ينجح: السبب يصير الكتابة الحرفية. */
-    await act(async () => {
-      fireEvent.click(screen.getByText('نزّل نسخة بيانات المشروع'));
-    });
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
-    expect(screen.getByText('نجح — النسخة في جهازك.')).toBeTruthy();
-    expect(erase.disabled).toBe(true);
-    expect(screen.getByText('اكتب «ابدأ من جديد» في الحقل للتأكيد.')).toBeTruthy();
-    /* الكتابة الحرفية: يُفعَّل الزر وبلا سبب. */
-    await act(async () => {
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'ابدأ من جديد' } });
-    });
-    expect(erase.disabled).toBe(false);
-    expect(screen.queryByText('اكتب «ابدأ من جديد» في الحقل للتأكيد.')).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'امسح بيانات المشروع' })).toBeTruthy();
+    expect(screen.getByText('سيُمسح من «Zman Greens»')).toBeTruthy();
+    expect(screen.getByText('لا يمكن إرجاعها داخل مايكرو. مشاريعك الأخرى وحسابك لا يتغيران.')).toBeTruthy();
+    /* الأعداد من بيانات المشروع نفسها (projectView) — الرقم وصيغة الاسم. */
+    const counts = wipeCounts(probe!);
+    expect(counts.length).toBeGreaterThan(0);
+    for (const c of counts) {
+      expect(screen.getByText(String(c.n))).toBeTruthy();
+      expect(screen.getByText(c.word)).toBeTruthy();
+    }
+    expect(counts.map((c) => c.word)).toEqual(expect.arrayContaining(['طلباً', 'حركة', 'ديون']));
+    expect(screen.getByRole('list', { name: 'خطوات المسح · 3 خطوات' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'نزّل النسخة' })).toBeTruthy();
+    expect(screen.getByText('ملف تحتفظ به. لا يُمسح شيء قبله.')).toBeTruthy();
+    /* الزر الأحمر و«التالي» لا يوجدان قبل دورهما — الاسم يظهر مرة (العنوان). */
+    expect(screen.queryByRole('button', { name: 'التالي' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'امسح بيانات المشروع' })).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(document.querySelector('[aria-current="step"]')!.textContent).toContain('نزّل نسخة');
+    /* لا زر استيراد، ولا «ابدأ من جديد». */
+    expect(screen.queryByText(/استيراد|ابدأ من جديد/)).toBeNull();
   });
 
-  it('فشل كل خطوة يوقف العملية ولا يمسح شيئاً: تنزيل فاشل، ومسح فاشل بمفتاح خطأ الحفظ', async () => {
+  it('W11: ما عدده صفر لا يظهر — العدد وصيغته (3 طلبات، 1 طلب)', () => {
+    const base = initialState();
+    const onlyOrders = { ...base, movements: [], debts: [], deliveries: [], orders: base.orders.slice(0, 3) };
+    expect(wipeCounts(onlyOrders)).toEqual([{ n: 3, word: 'طلبات' }]);
+    expect(wipeCounts({ ...onlyOrders, orders: base.orders.slice(0, 1) })).toEqual([{ n: 1, word: 'طلب' }]);
+    expect(wipeCounts({ ...onlyOrders, orders: [] })).toEqual([]);
+  });
+
+  it('W03/W04: تنزيل يجهّز ثم يفشل بلا اتصال — «لم تُنزَّل النسخة. لم يُمسح شيء.» و«أعد المحاولة»، والخطوة تبقى مفتوحة', async () => {
+    open([{ type: 'toggles/set', patch: { offline: true } }]);
+    const before = COUNTS(probe!);
+    const btn = screen.getByRole('button', { name: 'نزّل النسخة' });
+    await act(async () => {
+      fireEvent.click(btn);
+    });
+    expect(btn.getAttribute('aria-busy')).toBe('true');
+    expect(COUNTS(probe!)).toEqual(before);
+    await settle();
+    expect(screen.getByText('لم تُنزَّل النسخة. لم يُمسح شيء.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'أعد المحاولة' })).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'امسح بيانات المشروع' })).toBeNull();
+    expect(COUNTS(probe!)).toEqual(before);
+    /* رجوع الاتصال ثم المحاولة: نجح — وفتحت الخطوة 2. */
+    await act(async () => {
+      dispatchRef?.({ type: 'toggles/set', patch: { offline: false } });
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'أعد المحاولة' }));
+    });
+    await settle();
+    expect(screen.getByText('النسخة في هاتفك')).toBeTruthy();
+    expect(screen.getByText(/اليوم \d{1,2}:\d{2}\s?[صم]/u)).toBeTruthy();
+    expect(screen.getByRole('textbox')).toBeTruthy();
+  });
+
+  it('W05–W08: بعد التنزيل تفتح الخطوة 2 — «التالي» معطّل حتى يطابق الاسم (بعد قص الفراغ)، ثم الخطوة 3 وزرها الأحمر', async () => {
+    open();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'نزّل النسخة' }));
+    });
+    await settle();
+    expect(createObjectURLSpy).toHaveBeenCalled();
+    /* W05: الحقل ب تسمية «اكتب: Zman Greens» و«التالي» معطّل. */
+    const field = screen.getByRole('textbox', { name: 'اكتب: Zman Greens' });
+    const next = screen.getByRole('button', { name: 'التالي' }) as HTMLButtonElement;
+    expect(next.disabled).toBe(true);
+    expect(screen.queryByRole('button', { name: 'امسح بيانات المشروع' })).toBeNull();
+    /* W06: اسم مختلف — الخطأ والجملة، والزر معطّل. */
+    await act(async () => {
+      fireEvent.change(field, { target: { value: 'Zman' } });
+    });
+    expect(screen.getByText('الاسم مختلف. اكتبه كما هو فوق.')).toBeTruthy();
+    expect(document.querySelector('.mds-text-field--error')).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'التالي' }) as HTMLButtonElement).disabled).toBe(true);
+    /* W07: الاسم كما هو فوق مع فراغ من الطرفين (واللصق كالكتابة) — يُفعَّل. */
+    await act(async () => {
+      fireEvent.change(field, { target: { value: '  Zman Greens  ' } });
+    });
+    expect(screen.queryByText('الاسم مختلف. اكتبه كما هو فوق.')).toBeNull();
+    expect((screen.getByRole('button', { name: 'التالي' }) as HTMLButtonElement).disabled).toBe(false);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'التالي' }));
+    });
+    /* W08: الخطوة 2 ✓ «كتبت اسم المشروع»، والخطوة 3 مفتوحة — الجملة والزر الأحمر. */
+    expect(screen.getByText('كتبت اسم المشروع')).toBeTruthy();
+    expect(screen.getByText('لا يوجد تراجع بعد هذا الزر.')).toBeTruthy();
+    const red = screen.getByRole('button', { name: 'امسح بيانات المشروع' });
+    expect(red.classList.contains('sim-danger-fill')).toBe(true);
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(document.querySelector('[aria-current="step"]')!.textContent).toContain('امسح');
+  });
+
+  it('W09/W10: فشل المسح (خطأ الحفظ) يوقف كل شيء — «لم يُمسح شيء. أعد المحاولة.» والبيانات كما هي', async () => {
     open([{ type: 'toggles/set', patch: { saveError: true } }]);
     const before = COUNTS(probe!);
-    /* تنزيل إلزامي ينجح (بلا اتصال مقفل، خطأ الحفظ لا يمنع القراءة). */
+    await reachStep3();
+    const red = screen.getByRole('button', { name: 'امسح بيانات المشروع' });
     await act(async () => {
-      fireEvent.click(screen.getByText('نزّل نسخة بيانات المشروع'));
+      fireEvent.click(red);
     });
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
-    await act(async () => {
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'ابدأ من جديد' } });
-    });
-    /* المسح يفشل بمفتاح خطأ الحفظ: لا يُمسح شيء و«حاول مرة ثانية» بيده. */
-    await act(async () => {
-      fireEvent.click(screen.getByText('امسح بيانات المشروع'));
-    });
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
-    expect(screen.getByText('لم يُمسح شيء — حاول مرة ثانية')).toBeTruthy();
+    expect(red.getAttribute('aria-busy')).toBe('true');
+    await settle();
+    expect(screen.getByText('لم يُمسح شيء. أعد المحاولة.')).toBeTruthy();
     expect(COUNTS(probe!)).toEqual(before);
-    /* وفشل المسح نفسه مرة ثانية (بلا اتصال هذه المرة) لا يمسح شيئاً
-       أيضاً — السبب الظاهر يبقى بيد المحاولة. */
+    /* المحاولة الثانية (بلا اتصال هذه المرة) لا تمسح شيئاً أيضاً. */
     await act(async () => {
       dispatchRef?.({ type: 'toggles/set', patch: { saveError: false, offline: true } });
-      fireEvent.click(screen.getByText('لم يُمسح شيء — حاول مرة ثانية'));
     });
     await act(async () => {
-      vi.advanceTimersByTime(700);
+      fireEvent.click(screen.getByRole('button', { name: 'امسح بيانات المشروع' }));
     });
-    expect(screen.getByText('لم يُمسح شيء — حاول مرة ثانية')).toBeTruthy();
+    await settle();
+    expect(screen.getByText('لم يُمسح شيء. أعد المحاولة.')).toBeTruthy();
     expect(COUNTS(probe!)).toEqual(before);
   });
 
-  it('النجاح يمسح المشروع المفتوح وحده: ياسمين صفر والريف كما هو وتُغلق الورقة بعد ✓', async () => {
-    const onDismiss = vi.fn();
-    open([], onDismiss);
+  it('النجاح يمسح المشروع المفتوح وحده، ثم ✓ ويُغلق اللوح إلى «مشروعي الآن» (onWiped)', async () => {
+    const { onWiped, onDismiss } = open();
     const before = COUNTS(probe!);
     expect(before.ordersReef).toBe(2);
+    await reachStep3();
     await act(async () => {
-      fireEvent.click(screen.getByText('نزّل نسخة بيانات المشروع'));
+      fireEvent.click(screen.getByRole('button', { name: 'امسح بيانات المشروع' }));
     });
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
-    await act(async () => {
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'ابدأ من جديد' } });
-    });
-    await act(async () => {
-      fireEvent.click(screen.getByText('امسح بيانات المشروع'));
-    });
-    await act(async () => {
-      vi.advanceTimersByTime(800);
-    });
+    await settle(800);
     /* المشروع المفتوح (ياسمين) مُسح بياناته، والآخر كما هو. */
-    expect(COUNTS(probe!)).toEqual({
-      ordersYasmine: 0,
-      ordersReef: before.ordersReef,
-      movements: 0,
-      debts: 0,
-    });
+    expect(COUNTS(probe!)).toEqual({ ordersYasmine: 0, ordersReef: before.ordersReef, movements: 0, debts: 0 });
     expect((probe as SimState & { wipedProjects?: string[] }).wipedProjects).toContain('yasmine');
-    /* ✓ ثم تُغلق (P14 — زر المكتبة يعلن اكتماله بعد check-draw + hold). */
-    await act(async () => {
-      vi.advanceTimersByTime(900);
-    });
-    expect(onDismiss).toHaveBeenCalled();
+    /* ✓ ثم يُغلق اللوح (زر المكتبة يعلن اكتماله بعد check-draw + hold). */
+    expect(onWiped).not.toHaveBeenCalled();
+    await settle(900);
+    expect(onWiped).toHaveBeenCalledTimes(1);
+    expect(onDismiss).not.toHaveBeenCalled();
   });
 
-  it('مسح الريف وحده: طلباته تُمسح وحركاته الثابتة تعرض فارغة، وياسمين كما هو', async () => {
+  it('مسح الريف وحده: يعرض فارغاً من علم wipedProjects، وياسمين كما هو', async () => {
     open([{ type: 'project/switch', project: 'reef' }]);
     const before = COUNTS(probe!);
+    expect(screen.getByText('سيُمسح من «حلويات بيت الريف»')).toBeTruthy();
+    await reachStep3('حلويات بيت الريف');
     await act(async () => {
-      fireEvent.click(screen.getByText('نزّل نسخة بيانات المشروع'));
+      fireEvent.click(screen.getByRole('button', { name: 'امسح بيانات المشروع' }));
     });
-    await act(async () => {
-      vi.advanceTimersByTime(700);
-    });
-    await act(async () => {
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'ابدأ من جديد' } });
-    });
-    await act(async () => {
-      fireEvent.click(screen.getByText('امسح بيانات المشروع'));
-    });
-    await act(async () => {
-      vi.advanceTimersByTime(800);
-    });
-    expect(COUNTS(probe!)).toEqual({
-      ordersYasmine: before.ordersYasmine,
-      ordersReef: 0,
-      movements: before.movements,
-      debts: before.debts,
-    });
-    /* projectView للريف الممسوح: حركاته الثابتة تعرض فارغة. */
+    await settle(800);
+    expect(COUNTS(probe!)).toEqual({ ordersYasmine: before.ordersYasmine, ordersReef: 0, movements: before.movements, debts: before.debts });
     expect(projectView(probe!).movements).toHaveLength(0);
+  });
+
+  it('إن أُغلق اللوح بعد التنزيل فالمرة القادمة تبدأ من الخطوة 1 — و✕ فوق كتابة غير محفوظة يسأل أولاً', async () => {
+    const first = open();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'نزّل النسخة' }));
+    });
+    await settle();
+    await act(async () => {
+      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Z' } });
+    });
+    /* ✕ فوق نص مكتوب: يسأل أولاً — «أكمل الكتابة» يبقيها. */
+    await press(document.querySelector('.mds-sheet-contextbar button[aria-label="أغلق"]')!);
+    expect(screen.getByRole('alertdialog', { name: 'تترك ما كتبته؟' })).toBeTruthy();
+    await press(screen.getByRole('button', { name: 'أكمل الكتابة' }));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('Z');
+    /* الإغلاق ثم الفتح: الخطوة 1 من جديد (لا يتذكر تنزيلاً ولا نصاً). */
+    cleanup();
+    open();
+    expect(screen.getByRole('button', { name: 'نزّل النسخة' })).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'امسح بيانات المشروع' })).toBeNull();
+    void first;
   });
 });
 
