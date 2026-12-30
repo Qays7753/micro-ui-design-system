@@ -15,6 +15,7 @@ import { SimProvider, useSimDispatch } from '../../state/store';
 import { ReconSheet } from './ReconSheet';
 import { TransferForm } from './forms/TransferForm';
 import { fundBalance } from '../../data';
+import type { FundId } from '../../data/types';
 import { initialState } from '../../state/initial';
 import { moneyText } from '../parts';
 
@@ -35,7 +36,7 @@ async function settle(ms = 200) {
 function has(text: string) {
   return document.body.textContent?.includes(text) ?? false;
 }
-const balanceOf = (fund: (typeof FUNDS)[number]['id']) => moneyText(fundBalance(initialState().movements, fund));
+const balanceOf = (fund: FundId) => moneyText(fundBalance(initialState().movements, fund));
 
 describe('معرفة الرصيد من مصدر واحد — fundOpeningKnown يقرأ المفتاح', () => {
   test('ورقة المطابقة: بلا المفتاح رصيد الصندوقين برقميه كما كان', async () => {

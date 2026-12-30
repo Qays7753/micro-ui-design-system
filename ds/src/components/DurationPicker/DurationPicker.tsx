@@ -51,6 +51,9 @@ export function DurationPicker({
   ...rest
 }: DurationPickerProps) {
   const [open, setOpen] = useState(false);
+  /* مثل TimePicker: زر «أضف مدة» بusePress — اختيار مدة يغلق اللوح على
+   * pointerup فلا يعيد فتحه النقر المعاد توجيهه (جولة المكوّنات). */
+  const quickTrigger = usePress({ onPress: () => setOpen(true), disabled });
   const classes = [
     'mds-duration-field',
     disabled ? 'mds-duration-field--disabled' : '',
@@ -68,7 +71,7 @@ export function DurationPicker({
             className={['mds-add-line', value !== undefined ? 'mds-add-line--set' : ''].filter(Boolean).join(' ')}
             disabled={disabled}
             aria-label={value !== undefined ? t('durationPicker.srName', { label, duration: formatDuration(value) }) : undefined}
-            onClick={() => setOpen(true)}
+            {...quickTrigger.pressProps}
           >
             {value !== undefined ? <ClockIcon size={20} /> : <PlusIcon size={20} />}
             <span>{value !== undefined ? formatDuration(value) : t('durationPicker.add')}</span>

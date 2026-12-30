@@ -147,6 +147,22 @@ describe('TimePicker quick (MICRO-R8)', () => {
     expect(onChange).toHaveBeenCalledWith(540);
     expect(screen.queryByRole('radio')).toBeNull();
   });
+  it('جولة المكوّنات: لمسة حقيقية على الساعة تغلق اللوح ولا تعيد فتحه — النقر المعاد توجيهه بعد الإغلاق لا يفتح', () => {
+    const onChange = vi.fn();
+    render(<TimePicker quick label="وقت التسليم" onChange={onChange} />);
+    const trigger = screen.getByRole('button', { name: 'أضف وقتاً' });
+    fireEvent.click(trigger);
+    const chip = screen.getByRole('radio', { name: '9:00 صباحاً' });
+    fireEvent.pointerDown(chip, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(chip, { pointerId: 1, pointerType: 'touch' });
+    expect(onChange).toHaveBeenCalledWith(540);
+    expect(screen.queryByRole('radio')).toBeNull();
+    // المتصفح يوجّه نقر ما بعد اللمس إلى ما تحت الإصبع بعد حذف الرقاقة:
+    // زر الحقل نفسه (detail 1). بـonClick خام كان يعيد فتح اللوح.
+    const after = screen.getByRole('button', { name: 'أضف وقتاً' });
+    fireEvent.click(after, { detail: 1 });
+    expect(screen.queryByRole('radio')).toBeNull();
+  });
   it('«وقت آخر»: لا يُعتمد قبل الضغط على زر الوقت', () => {
     const onChange = vi.fn();
     render(<TimePicker quick label="وقت التسليم" onChange={onChange} />);

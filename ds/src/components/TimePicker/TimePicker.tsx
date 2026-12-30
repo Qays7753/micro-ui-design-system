@@ -57,6 +57,12 @@ export function TimePicker({
 }: TimePickerProps) {
   const [open, setOpen] = useState(false);
   const formatted = value !== undefined ? formatTimeValue(value) : undefined;
+  /* جولة المكوّنات (لمس حقيقي 360×740): زر «أضف وقتاً» بـusePress لا
+   * onClick — اختيار ساعة يغلق اللوح على pointerup، ونقر المتصفح بعده
+   * يُعاد توجيهه إلى ما تحت الإصبع (هذا الزر) فيفتح اللوح مرة ثانية؛
+   * وusePress يترك النقر ذا الأصل اللمسي (detail ≠ 0) لأن ضغطته سُبقت
+   * على pointerup. */
+  const quickTrigger = usePress({ onPress: () => setOpen(true), disabled });
   /* البند 210: حُذف الصنف الميت mds-time-field--error من الجذر — لا قاعدة
      له في CSS قط، والشكل الحي على صنف سطر الخطأ المفرد
      (.mds-time-field-box--error على الزر و.mds-time-field-error تحته). */
@@ -77,7 +83,7 @@ export function TimePicker({
             className={['mds-add-line', formatted ? 'mds-add-line--set' : ''].filter(Boolean).join(' ')}
             disabled={disabled}
             aria-label={formatted ? t('timePicker.srName', { label, time: formatted.spoken }) : undefined}
-            onClick={() => setOpen(true)}
+            {...quickTrigger.pressProps}
           >
             {formatted ? <ClockIcon size={20} /> : <PlusIcon size={20} />}
             <span>{formatted ? IsolatedText({ text: formatted.text }) : t('timePicker.add')}</span>
