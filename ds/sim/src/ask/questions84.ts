@@ -45,10 +45,21 @@ function categoryIn(normalized: string): string | undefined {
   return Object.entries(CATEGORY_WORDS).find(([word]) => normalized.includes(word))?.[1];
 }
 
-function afterMarker(normalized: string, marker: string): string | undefined {
+/** ما بعد الكلمة في السؤال كما كتبه المستخدم (همزاته وتشكيله باقية) —
+ *  التطبيع حرف بحرف فموضع كل حرف معروف، والاسم يبقى كما كُتب. */
+function afterMarker(raw: string, marker: string): string | undefined {
+  const chars = [...raw];
+  const rawIndexOf: number[] = [];
+  let normalized = '';
+  chars.forEach((ch, i) => {
+    const n = normalizeArabic(ch);
+    if (n === '') return;
+    normalized += n;
+    rawIndexOf.push(i);
+  });
   const i = normalized.indexOf(normalizeArabic(marker));
   if (i < 0) return undefined;
-  const tail = normalized.slice(i + marker.length).replace(/[؟?]/g, '').trim();
+  const tail = chars.slice(rawIndexOf[i + marker.length] ?? chars.length).join('').replace(/[؟?]/g, '').trim();
   return tail === '' ? undefined : tail;
 }
 
@@ -68,7 +79,7 @@ export function findQuestion84(text: string): Match84 | undefined {
   const q = [...QUESTIONS_84, ...X_UNKNOWN, ...X_PERIOD].find((row) => row.keys.every((k) => normalized.includes(normalizeArabic(k))));
   if (q === undefined) return undefined;
   const marker = PARAM_AFTER[q.n];
-  const param = marker === undefined ? undefined : afterMarker(normalized, marker);
+  const param = marker === undefined ? undefined : afterMarker(text, marker);
   return { q, param: param ?? (q.n === 33 || q.n === 93 ? categoryIn(normalized) : undefined) ?? productIn(normalized) };
 }
 
