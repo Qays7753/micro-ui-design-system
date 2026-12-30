@@ -754,7 +754,9 @@ body .mds-sheet {
 
 /* ── MICRO-R8 §5 (النموذج 5-settings.css): قواعد «الدخول والأمان»
    محصورة بجذر الصفحة — قواعد الصفحات الأخرى كما هي. ───────────── */
-.sim-ppage-security .sim-ppage-note {
+/* جملة «أنت تبقى داخلاً» داخل قسم الأجهزة — قاعدة النموذج وحدها؛
+   ملاحظات الصفحة الأخرى (كلمة السر، حذف الحساب) كما كانت. */
+.sim-ppage-security .mds-section > .sim-ppage-note {
   margin: var(--mds-space-8) var(--mds-space-4) 0;
   color: var(--mds-color-text-secondary);
 }

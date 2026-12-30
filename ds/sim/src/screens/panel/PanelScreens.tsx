@@ -71,7 +71,6 @@ import { arabicCount } from '../../lib/arabicCount';
 import { NameField } from '@micro/ds';
 import { LaterMark, simPhotoDataUrl } from '../parts';
 import optionProject from '../start/art/option-project.svg?raw';
-import googleLogo from './assets/google-logo.png';
 /* الجولة 4 (الأول): بيانات المشروع المفتوح — تنزيل نسخته و«ابدأ من
    جديد» (البندان 2 و3) في ملف جديد. */
 import { DownloadDataRow, StartFreshSheet } from './ProjectDataSheets';
@@ -842,21 +841,15 @@ function K06({
   const [banner, setBanner] = useState<DeviceBanner | null>(null);
   return (
     <SubPage title="الدخول والأمان" className="sim-ppage-security">
-      <SubPageBack onBack={onBack} />
+      {/* الإشعار أول أبناء الصفحة: تحت العنوان مباشرة كما في النموذج
+          (D08 وD09) — وزر الرجوع مطلق الموضع فلا يؤثر ترتيبه. */}
       {banner ? <InlineBanner tone={banner.tone} label={banner.text} /> : null}
+      <SubPageBack onBack={onBack} />
       <Surface density="list">
-        {/* بطاقة حساب Google كما هي (ما لا يُلمس): الشعار 36 في مقدمة
-            الصف كما في النموذج K06 السابق، و«مرتبط» نهايته. */}
-        <ObjectRow
-          label="حساب Google"
-          caption="sa•••@gmail.com"
-          value="مرتبط"
-          leading={
-            <span className="sim-apanel-google" aria-hidden="true">
-              <img src={googleLogo} alt="" width={20} height={20} />
-            </span>
-          }
-        />
+        {/* بطاقة حساب Google كما يرسمها النموذج D01 (ما لا يُلمس): الصف
+            بلا شعار و«مرتبط» نهايته — الشعار القديم يزاحم العنوان عند
+            خط 200% (D12) والنموذج بلا شعار. */}
+        <ObjectRow label="حساب Google" caption="sa•••@gmail.com" value="مرتبط" />
         <ObjectRow
           label="بدّل الحساب"
           leading={<UserSwitchIcon size={24} className="sim-ppage-row-ic" />}
@@ -1054,10 +1047,12 @@ function DevicesSection({
             ) : null}
           </Surface>
         )}
+        {/* الجملة تحت القائمة داخل القسم (D01 وD10): مع صف الكل ومع
+            جهاز واحد سواء — وتبقى بلا جملة حين لا جهاز آخر (D03). */}
+        {phase === 'loaded' && others.length > 0 ? (
+          <p className="mds-type-caption sim-ppage-note">أنت تبقى داخلاً على هذا الهاتف.</p>
+        ) : null}
       </Section>
-      {phase === 'loaded' && others.length > 0 ? (
-        <p className="mds-type-caption sim-ppage-note">أنت تبقى داخلاً على هذا الهاتف.</p>
-      ) : null}
       {ask === 'all' ? (
         /* D07: تأكيد إخراج الباقي كلها — وهذا الهاتف يبقى. */
         <ConfirmSheet
