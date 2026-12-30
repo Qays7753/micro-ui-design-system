@@ -395,7 +395,7 @@
    دائماً — بالنِسب بلا معايرة بكسلية، فتسري على كل عرض وخط ومحرك.
    الصفوف بلا ثالثة تبقى على سقف الرقاقة الواحدة (لا قطع مطلوب
    منها: ثانية 79د تكفيها). */
-.mds-ask-panel-suggestions:has(> .mds-ask-suggestion:nth-child(3))
+.mds-ask-panel-suggestions:not(.mds-ask-panel-suggestions--list):has(> .mds-ask-suggestion:nth-child(3))
   > .mds-ask-suggestion:nth-child(-n + 2) {
   max-width: min(
     var(--mds-size-chip-max-width),
@@ -430,6 +430,44 @@
   animation-delay: var(--mds-motion-duration-xs);
 }
 
+/* MICRO-R8: الاقتراحات قائمة عمودية. كل سؤال كامل في سطره، وعلى خط كبير ينزل لسطرين. */
+.mds-ask-panel-suggestions--list {
+  flex-flow: column nowrap;
+  gap: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+  overflow-x: visible;
+}
+
+.mds-ask-panel-suggestions--list > .mds-ask-suggestion:nth-child(n) {
+  inline-size: 100%;
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  max-width: none;
+  min-height: var(--mds-size-touch-min);
+  height: auto;
+  padding: var(--mds-space-8) 0;
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  border-radius: 0;
+  background-color: transparent;
+  text-align: start;
+}
+
+.mds-ask-panel-suggestions--list > .mds-ask-suggestion:nth-child(n):active { background-color: var(--mds-color-surface-pressed); }
+.mds-ask-panel-suggestions--list > .mds-ask-suggestion:last-child { border-block-end: none; }
+.mds-ask-panel-suggestions--list .mds-ask-suggestion-label { white-space: normal; }
+.mds-ask-suggestion-line {
+  display: block;
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-ask-suggestion-match {
+  background-color: transparent;
+  color: var(--mds-color-brand-signal-text);
+}
+
+.mds-ask-panel-suggestions--list > .mds-ask-suggestion--all { color: var(--mds-color-brand-text); }
+
 @keyframes mds-ask-suggestion-slide {
   from {
     opacity: 0;
@@ -461,7 +499,9 @@
 }
 
 .mds-ask-panel-jump.mds-icon-button {
-  position: relative;
+  /* MICRO-R8: كانت position: relative هنا تلغي absolute فوقها، فيقف الزر
+     نصفه خارج الشاشة. */
+  position: absolute;
   color: var(--mds-color-text-primary);
 }
 

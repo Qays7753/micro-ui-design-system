@@ -41,6 +41,7 @@ export function AmountField({
   ref,
   useSystemKeyboard = true,
   allowZero = false,
+  placeholder,
   ...rest
 }: AmountFieldProps) {
   const [focused, setFocused] = useState(false);
@@ -100,6 +101,7 @@ export function AmountField({
           inputMode={useSystemKeyboard ? 'decimal' : 'none'}
           enterKeyHint="next"
           value={display}
+          placeholder={placeholder}
           disabled={disabled}
           aria-label={label}
           aria-invalid={state === 'error' || undefined}

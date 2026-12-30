@@ -30,6 +30,8 @@ export interface SegmentedControlProps {
   onChange: (value: string) => void;
   /** Disables the whole control (23.2). */
   disabled?: boolean;
+  /** MICRO-R8: خياران أو ثلاثة يقتسمون العرض بالتساوي. */
+  equal?: boolean;
   /** The group's accessible name (23.17: natural Arabic words). */
   label: string;
   /** React 19 ref-as-prop on the group container. */

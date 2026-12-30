@@ -18,7 +18,6 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { useEffect } from 'react';
 import type * as Ds from '@micro/ds';
 import type * as Store from '../../state/store';
 import type * as FeatureFlags from '../../state/featureFlags';
@@ -48,7 +47,7 @@ vi.mock('@micro/ds', async (importOriginal) => {
   return {
     ...orig,
     AskButton: (props: React.ComponentProps<typeof Real>) => {
-      spies.askProps.push(props);
+      spies.askProps.push({ ...props });
       return createElement(Real, props);
     },
   };

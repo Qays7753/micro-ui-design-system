@@ -102,6 +102,9 @@
   background-color: var(--mds-color-brand-logo);
 }
 
+/* MICRO-R8: جزء واحد يملأ إطاره. */
+.mds-start-art-tile--alone { block-size: 100%; }
+
 /* ── الرسوم الأخرى: إطار واحد بعرض الشاشة ── */
 .mds-start-art-frame {
   inline-size: 100%;
