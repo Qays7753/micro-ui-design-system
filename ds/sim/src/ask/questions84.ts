@@ -23,6 +23,7 @@ import { G_ORDERS } from './q84/g-orders';
 import { H_PRODUCTS } from './q84/h-products';
 import { I_PARTIES, J_PERSONAL } from './q84/ij-parties-personal';
 import { K_SUMMARY } from './q84/k-summary';
+import { X_PERIOD, X_UNKNOWN } from './q84/extra';
 
 /** الأسئلة الـ84 بالترتيب. */
 export const QUESTIONS_84: readonly Question84[] = [...A_MONEY, ...B_PROFIT, ...C_SALES, ...D_EXPENSES, ...E_OWED, ...F_OWING, ...G_ORDERS, ...H_PRODUCTS, ...I_PARTIES, ...J_PERSONAL, ...K_SUMMARY].sort((x, y) => x.n - y.n);
@@ -32,6 +33,17 @@ const NAV_SCREENS: readonly string[] = ['finance', 'indicators', 'moneyReview', 
 
 /** كلمة يعقبها الاسم/المنتج في السؤال ([اسم] أو [منتج]) — من نصه المطابَق. */
 const PARAM_AFTER: Readonly<Record<number, string>> = { 42: 'على', 56: 'طلب', 64: 'من' };
+
+/** كلمة نوع المصروف كما يكتبها المستخدم → مفتاح التصنيف (33: كم دفعت على X؟). */
+const CATEGORY_WORDS: Readonly<Record<string, string>> = {
+  مواد: 'materials_packaging', تغليف: 'materials_packaging', ايجار: 'rent', غاز: 'gas',
+  اعلانات: 'ads', كهرباء: 'utilities', مياه: 'utilities', اشتراكات: 'subscriptions',
+  تنقل: 'transport', ادوات: 'tools', معدات: 'equipment', اخري: 'other', رواتب: 'salaries', اجور: 'salaries',
+};
+
+function categoryIn(normalized: string): string | undefined {
+  return Object.entries(CATEGORY_WORDS).find(([word]) => normalized.includes(word))?.[1];
+}
 
 function afterMarker(normalized: string, marker: string): string | undefined {
   const i = normalized.indexOf(normalizeArabic(marker));
@@ -53,11 +65,11 @@ export interface Match84 {
 /** السؤال الـ84 الذي تطابقه كل مفاتيحه، والاسم/المنتج الذي يسأل عنه. */
 export function findQuestion84(text: string): Match84 | undefined {
   const normalized = normalizeArabic(text);
-  const q = QUESTIONS_84.find((row) => row.keys.every((k) => normalized.includes(normalizeArabic(k))));
+  const q = [...QUESTIONS_84, ...X_UNKNOWN, ...X_PERIOD].find((row) => row.keys.every((k) => normalized.includes(normalizeArabic(k))));
   if (q === undefined) return undefined;
   const marker = PARAM_AFTER[q.n];
   const param = marker === undefined ? undefined : afterMarker(normalized, marker);
-  return { q, param: param ?? productIn(normalized) };
+  return { q, param: param ?? (q.n === 33 || q.n === 93 ? categoryIn(normalized) : undefined) ?? productIn(normalized) };
 }
 
 const cell = (text: string): AskCell => ({ text });
@@ -110,6 +122,7 @@ function navsOf(x: Answer84, hidden: boolean): AskPart[] {
 /** الجواب كأجزاء تُعرض اليوم: الجملة، فالرقم ومصدره، فالجداول، فصفوف النقل. */
 export function parts84(x: Answer84, hidden: boolean): AskPart[] {
   const parts: AskPart[] = [{ kind: 'answer', inline: x.sentence }];
+  if (x.nearest !== undefined) parts.push({ kind: 'answer', inline: [{ t: 'word', text: `أقرب ما أعرفه: «${x.nearest}»` }] });
   if (x.value !== null && 'fils' in x.value) parts.push({ kind: 'computed', fils: x.value.fils, source: x.source });
   for (const t of tablesOf(x)) parts.push({ kind: 'table', headers: t.headers, rows: t.rows });
   parts.push(...navsOf(x, hidden));

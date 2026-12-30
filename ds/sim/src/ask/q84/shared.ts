@@ -76,6 +76,8 @@ export interface Answer84 {
   schedule?: { groups: { label: string; rows: Row84[] }[] };
   summary?: { lines: { label: string; amount: number | null; target: string; tone: 'good' | 'bad' | 'neutral' }[] };
   trial?: { kind: 'markup' | 'margin' };
+  /** أقرب شيء يعرفه مايكرو حين لا يعرف الجواب — نص سؤال يُقترح. */
+  nearest?: string;
   /** الفعل تحت الجواب — المالي منه لا يُنفَّذ إلا من بطاقة المراجعة (قاعدة 2). */
   action?: { label: string; target: string };
 }
