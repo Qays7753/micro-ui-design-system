@@ -46,15 +46,23 @@ const ORDER: SimAction = { type: 'order/save', input: { customer: 'رنا الع
 const sale = (s: SimState = EMPTY()) => run(s, SALE);
 const order = (s: SimState = EMPTY()) => run(s, ORDER);
 
-/** زرع الحالة في تخزين الجهاز ثم فتح التطبيق مالكاً. */
-async function mount(state: SimState) {
-  window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state }));
+/** زرع الحالة في تخزين الجهاز ثم فتح التطبيق مالكاً. صف «Zman Greens»
+ *  يدخل السيناريو العادي (project/enter-stage 'active' — الوكيل الأول في
+ *  RoleScreen) فيستعيد نسخة Zman Greens إن وُجدت: فحالات المرحلة تُزرع
+ *  بلا نسخة (كمشروع مُسح أو دخل من صفحة السيناريوهات)، و«بلا مشروع»
+ *  يدخل من صف السيناريوهات نفسه («مالك بلا مشروع»). */
+async function mount(state: SimState, stageRow?: 'مالك بلا مشروع') {
+  const { stageBackup: _backup, ...planted } = state;
+  window.localStorage.setItem(
+    `micro-sim:v${DATA_VERSION}`,
+    JSON.stringify({ version: DATA_VERSION, state: stageRow ? state : planted }),
+  );
   render(
     <SimProvider>
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('Zman Greens'));
+  await press(screen.getByText(stageRow ?? 'Zman Greens'));
 }
 
 async function goTab(label: string) {
@@ -279,7 +287,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
   });
 
   it('N01–N04 — بلا مشروع: بطاقة المشروع في الأربعة بلا رقم ولا شاشة بداية، وزر «أنشئ مشروعك» يفتح شاشة الاسم وبعدها المشروع فارغ باسمه', async () => {
-    await mount(run(initialState(), enter('none')));
+    await mount(run(initialState(), enter('none')), 'مالك بلا مشروع');
     const cards: Array<[string, string, string]> = [
       ['مشروعي الآن', 'كل مشروعك في مكان واحد', 'أنشئ مشروعك، ويلزم اسمه فقط.'],
       ['المالية', 'هنا فلوس مشروعك', 'أنشئ مشروعك، ثم سجّل البيع والمصروف.'],
@@ -323,7 +331,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     const normal = await market();
     cleanup();
     window.localStorage.clear();
-    await mount(run(initialState(), enter('none')));
+    await mount(run(initialState(), enter('none')), 'مالك بلا مشروع');
     const none = await market();
     expect(none.sections).toEqual(normal.sections);
     expect(none.sections.length).toBeGreaterThan(0);
