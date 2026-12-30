@@ -718,22 +718,8 @@ body .mds-sheet {
   z-index: var(--mds-layer-sheet-2, 60) !important;
 }
 
-/* ── الجولة 4 (الأول) البندان 2 و3: نسخة بيانات المشروع و«ابدأ من
-   جديد» في K08 ───────────────────────────────────────────────── */
-
-/* صف التنزيل: سطر الحالة فوق الملاحظة الدائمة — يجهّز ثانوي، والنجاح
-   بلون التمام، والفشل بلون الخطأ. */
-.sim-ppage-dl .sim-ppage-dl-state {
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-ppage-dl .sim-ppage-dl-state--done {
-  color: var(--mds-color-status-done-fg);
-}
-
-.sim-ppage-dl .sim-ppage-dl-state--failed {
-  color: var(--mds-color-status-problem-fg);
-}
+/* ── الجولة 4 (الأول) البندان 2 و3 ثم MICRO-R8 §5: نسخة بيانات المشروع
+   و«امسح بيانات المشروع» في K08 (النموذج 5-settings.css) ─────────── */
 
 /* ✓ التنزيل الناجح نهاية الصف. */
 .sim-ppage-dl-done {
@@ -741,15 +727,55 @@ body .mds-sheet {
   color: var(--mds-color-status-done-fg);
 }
 
-/* «حاول مرة ثانية» النصي (منطقة لمس 48 من sim-ppage-textbtn) بلون
-   الإجراء. */
-.sim-ppage-retry {
-  color: var(--mds-color-brand-text);
+/* فراغ بين بطاقة التنزيل وبطاقة المسح (W01). */
+.sim-ppage-gap {
+  block-size: var(--mds-space-20);
 }
 
-/* زر خطوة تنزيل النسخة داخل ورقة «ابدأ من جديد». */
-.sim-ppage-dl-step {
-  display: flex;
+.sim-wipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-space-24);
+}
+
+.sim-wipe-what {
+  display: grid;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-status-problem-bg);
+}
+
+.sim-wipe-what h3,
+.sim-wipe-what p {
+  margin: 0;
+}
+
+.sim-wipe-what h3 {
+  overflow-wrap: anywhere;
+}
+
+.sim-wipe-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  gap: var(--mds-space-8);
+}
+
+.sim-wipe-count {
+  display: grid;
+}
+
+.sim-wipe-count b {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  font-weight: var(--mds-type-number-lg-weight);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+.sim-wipe .mds-button.sim-danger-fill {
+  background-color: var(--mds-color-status-problem-fg);
+  color: var(--mds-color-on-anchor);
 }
 
 /* ── MICRO-R8 §5 (النموذج 5-settings.css): قواعد «الدخول والأمان»
