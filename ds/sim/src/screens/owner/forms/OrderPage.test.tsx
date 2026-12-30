@@ -208,6 +208,52 @@ describe('P-21 — صفحة الطلب: الأقسام بترتيب المرجع
     expect(document.querySelector('input[aria-label*="المبلغ"]') ?? document.querySelector('.mds-sheet-panel')).toBeTruthy();
   });
 
+  test('12-sheet-or-page (الجولة 4 البند 5): «دفعة مقدمة» شاشة كتابة كاملة و✕ فوق مبلغ غير محفوظ يسأل (W07)', async () => {
+    const id = await makeOrder();
+    const page = await openOrderPage(id);
+    press(screen.getAllByRole('button', { name: 'إجراءات' })[0]!);
+    await settle();
+    press(screen.getAllByRole('button', { name: 'دفعة مقدمة' })[0]!);
+    await settle();
+    // شاشة كتابة كاملة لا متغير form المهجور
+    expect(document.querySelector('.mds-sheet--size-full')).not.toBeNull();
+    expect(document.querySelector('.mds-sheet--form')).toBeNull();
+    // مبلغ مكتوب ثم ✕: يسأل أولاً
+    const amount = document.querySelector('input[aria-label="المبلغ"]') as HTMLInputElement;
+    fireEvent.change(amount, { target: { value: '5.000' } });
+    const close = [...document.querySelectorAll('.mds-sheet-contextbar button[aria-label="أغلق"]')].pop()!;
+    press(close);
+    await settle();
+    expect(screen.getByText('تترك ما كتبته؟')).toBeTruthy();
+    press(screen.getByRole('button', { name: 'أكمل الكتابة' }));
+    await settle();
+    expect((document.querySelector('input[aria-label="المبلغ"]') as HTMLInputElement).value).not.toBe('');
+    // «اتركه»: تغلق الورقة ولا حركة أُنشئت
+    press(close);
+    await settle();
+    press(screen.getByRole('button', { name: 'اتركه' }));
+    await settle();
+    expect(screen.queryByText('تترك ما كتبته؟')).toBeNull();
+    expect(page.getState().movements.filter((m) => m.linkedOrderId === id && m.op === 'prepayment').length).toBe(0);
+  });
+
+  test('12-sheet-or-page: «إجراءات» و«لن يُحصَّل» ألواح قصيرة (choice)', async () => {
+    const delivered = await makeOrder({ deliver: true });
+    await openOrderPage(delivered);
+    press(screen.getAllByRole('button', { name: 'إجراءات' })[0]!);
+    await settle();
+    // لوح «إجراءات» قصير (choice): أبيض والصفوف مباشرة عليه
+    const menu = [...document.querySelectorAll('.mds-sheet')].pop()!;
+    expect(menu.className).toContain('mds-sheet--choice');
+    expect(menu.className).not.toContain('mds-sheet--form');
+    press(screen.getAllByRole('button', { name: 'لن يُحصَّل' })[0]!);
+    await settle();
+    const waiv = [...document.querySelectorAll('.mds-sheet')].pop()!;
+    expect(waiv.className).toContain('mds-sheet--choice');
+    press(screen.getAllByRole('button', { name: 'تأكيد' })[0]!);
+    await settle();
+  });
+
   test('«تم التسليم» على مجدول: عند الموعد يحوّل مباشرة إلى مُسلّم مع إيراد اليوم', async () => {
     const id = await makeOrder();
     // عبر ObjectSheetShell مباشرة (تبويب «الطلبات» صار تقويمًا في

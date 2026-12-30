@@ -166,4 +166,30 @@ describe('P-73 — نافذة إلغاء الطلب', () => {
     expect(after.orders.find((o) => o.id === '1190')?.status).toBe('cancelled');
     expect(after.movements.length).toBe(movesBefore); // لا قيد أصلًا
   });
+
+  test('12-sheet-or-page (الجولة 4 البند 5): شاشة كتابة كاملة و✕ فوق تعديل غير محفوظ يسأل (W07)', async () => {
+    const { orderId, getState } = await openSheetWithPrepaidOrder();
+    // شاشة كتابة كاملة — لا متغير form المهجور
+    expect(document.querySelector('.mds-sheet--size-full')).not.toBeNull();
+    expect(document.querySelector('.mds-sheet--form')).toBeNull();
+    // عدّل المحتفَظ به (كتابة غير محفوظة) ثم ✕: يسأل أولاً
+    const keep = screen.getByLabelText(/كم المبلغ الذي ستحتفظ به؟/) as HTMLInputElement;
+    await act(async () => {
+      fireEvent.change(keep, { target: { value: '10.000' } });
+      await Promise.resolve();
+    });
+    const close = document.querySelector('.mds-sheet-contextbar button[aria-label="أغلق"]')!;
+    press(close);
+    await act(async () => { await new Promise((r) => setTimeout(r, 80)); });
+    expect(screen.getByText('تترك ما كتبته؟')).toBeTruthy();
+    // «أكمل الكتابة»: يبقى ما كُتب، ثم «اتركه» يغلق بلا إلغاء
+    press(screen.getByRole('button', { name: 'أكمل الكتابة' }));
+    await act(async () => { await Promise.resolve(); });
+    expect((screen.getByLabelText(/كم المبلغ الذي ستحتفظ به؟/) as HTMLInputElement).value).toContain('10');
+    press(close);
+    await act(async () => { await new Promise((r) => setTimeout(r, 80)); });
+    press(screen.getByRole('button', { name: 'اتركه' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 80)); });
+    expect(getState().orders.find((o) => o.id === orderId)?.status).not.toBe('cancelled');
+  });
 });

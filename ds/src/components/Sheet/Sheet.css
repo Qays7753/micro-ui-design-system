@@ -56,13 +56,6 @@
   max-height: 92%;
 }
 
-/* The creation/edit sheet (ت7): surface background, fields directly on it
-   — and ALWAYS 92% tall (ت6: creation, AskPanel, NotificationCenter). */
-.mds-sheet--form .mds-sheet-panel {
-  height: 92%;
-  background-color: var(--mds-color-surface);
-}
-
 /* The full sheet (batch-2 §1.23, ت6's list): the DETAIL anatomy — canvas
    with white surfaces — at a FIXED 92% height. NotificationCenter rides
    it: its pinned group titles and surfaces need the tall body; the empty
@@ -330,8 +323,7 @@
    direct-child-only match dropped the reservation silently whenever a
    wrapper hosted the content — the sim's .sim-sheet__body composition,
    a save-flow wrapper, a «يُركَّب لاحقًا» slot); the direct child is
-   merely the simple case of the same rule. The form sheet still puts
-   the bar directly in the body (ت7 drops the inner Surface). */
+   merely the simple case of the same rule. */
 .mds-sheet-body:has(.mds-action-bar) {
   padding-block-end: calc(
     var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block) +
@@ -435,7 +427,7 @@
 /* ── 1. اللوح القصير: اختيار أو تأكيد أو نظرة ──
    بطول محتواه، ولا يزيد عن 62% من الشاشة. ما زاد يُمرَّر داخله.
    يحل محل min-height: 50% وmax-height: 92% وradius-lg في .mds-sheet-panel. */
-.mds-sheet:not(.mds-sheet--form, .mds-sheet--full, .mds-sheet--size-full) .mds-sheet-panel {
+.mds-sheet:not(.mds-sheet--full, .mds-sheet--size-full) .mds-sheet-panel {
   min-block-size: 0;
   max-block-size: var(--mds-size-sheet-short-max);
 }
