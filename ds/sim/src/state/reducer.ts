@@ -6,7 +6,7 @@
  * once, and accepting one quote retires the others (السؤال 12).
  */
 import { SIM_TODAY, orderPaid, fundBalance, computedDebts, namelessReopenedBy, redistributeDebtCredits, priorDebtBlockers, syncSaleDebts, nextDebtId } from '../data';
-import type { Delivery, Debt, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
+import type { Delivery, Debt, FundId, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
@@ -22,6 +22,7 @@ import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
 import { occurrencesOf } from './paymentSchedule';
 import { pricingReducer } from './pricingReducer';
+import { enterProjectStage } from './projectStage';
 
 const nowTime = (): string => '12:30';
 
@@ -391,11 +392,17 @@ function baseReducer(state: SimState, action: SimAction): SimState {
          بياناته في الحالة فتُمسح من مصدرها (طلباته وحركاته وديونه
          وتوصيلاته وحجوزاته ومواعيد دفعه)، والريف حركاته عرض ثابت
          (REEF) فيُعلَّم في wipedProjects ليُعرض فارغاً. */
+      /* MICRO-R8 (القسم 4): المشروع الممسوح «فارغ» من بياناته (projectStage)
+         — ورصيد بدايته غير مكتوب فبطاقة «كم معك الآن؟» مكان الرصيد. */
       if (state.project === 'reef') {
         return {
           ...state,
           orders: state.orders.filter((o) => o.project !== 'reef'),
+          // حجوزات الريف في الحالة كطلباته — تُمسح معها حتى يكون الممسوح
+          // فارغاً فعلاً (بلا توصيلة) في «التوصيل» وفي projectStage.
+          bookings: state.bookings.filter((b) => b.project !== 'reef'),
           wipedProjects: [...(state.wipedProjects ?? []), 'reef'],
+          openingState: 'unasked',
         };
       }
       return {
@@ -407,7 +414,54 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         bookings: state.bookings.filter((b) => b.project !== 'yasmine'),
         paymentSchedules: [],
         wipedProjects: [...(state.wipedProjects ?? []), 'yasmine'],
+        openingState: 'unasked',
       };
+    /* MICRO-R8 (القسم 4): دخول المرحلة من صفحة السيناريوهات — البيانات
+       فارغة فعلاً وبيانات المشروع المزروع محفوظة (projectStage.ts). */
+    case 'project/enter-stage':
+      return enterProjectStage(state, action.stage);
+    /* MICRO-R8 (القسم 4 «كم معك الآن؟»): كتابة رصيد البداية في المشروع
+       الجديد وحده — سؤال «كم معك الآن؟» يعني ما معه الآن: حركة افتتاح
+       لكل صندوق كُتب مبلغه بمقدار (المكتوب − ما حركته حركاته)، والصفر
+       المكتوب مقبول بلا حركة، والحقل المترود فارغاً يبقى «—»
+       (openingUnknown) ولا يصير صفراً؛ والافتتاح حركة مال لا بيع فلا
+       تصنع بطاقة «مبيعات اليوم». المؤشرات بعدها معروفة الافتتاح. */
+    case 'project/opening': {
+      if (state.openingState === undefined || state.project === 'reef') return state;
+      const written: { cash: number | null; account: number | null } = { cash: action.cash, account: action.account };
+      const out: Movement[] = [];
+      const unknown: FundId[] = [];
+      for (const fund of ['cash', 'account'] as const) {
+        const v = written[fund];
+        if (v === null || v === undefined) {
+          unknown.push(fund);
+          continue;
+        }
+        const opening = v - fundBalance(state.movements, fund);
+        if (opening === 0) continue;
+        out.push({
+          id: nextMovementId([...state.movements, ...out]),
+          op: 'opening',
+          date: SIM_TODAY,
+          time: '00:00',
+          type: opening > 0 ? 'in' : 'out',
+          fund,
+          amount: Math.abs(opening),
+          party: null,
+          note: '',
+          saved: true,
+        });
+      }
+      return {
+        ...state,
+        movements: [...state.movements, ...out],
+        openingState: 'written',
+        openingUnknown: unknown,
+        toggles: { ...state.toggles, unknownOpening: false },
+      };
+    }
+    case 'project/openingSkip':
+      return state.openingState === undefined ? state : { ...state, openingState: 'skipped' };
 
     // ── Amount visibility (ر2.4) ─────────────────────────────────────────
     case 'amountsHidden/set':
@@ -2480,6 +2534,11 @@ function baseReducer(state: SimState, action: SimAction): SimState {
  *  ويختفي الدين، والتراجع يعيد الحالة الأولى كاملة. */
 export function reducer(state: SimState, action: SimAction): SimState {
   const next = baseReducer(state, action);
+  /* MICRO-R8 (القسم 4): «مشروع جديد بسرعة» من سيناريو «بلا مشروع» —
+     بعد المشروع الجديد فارغاً (noProject يُسقط والبيانات فارغة كما هي). */
+  if (action.type === 'project/quickCreate' && next.noProject === true) {
+    return enterProjectStage(next, 'empty');
+  }
   const computed = computedDebts(next.debts, next.movements);
   const withComputed = computed === next.debts ? next : { ...next, debts: computed };
   const sale = syncSaleDebts(withComputed.orders, withComputed.debts, withComputed.movements);
