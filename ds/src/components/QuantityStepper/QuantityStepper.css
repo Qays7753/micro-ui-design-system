@@ -8,6 +8,11 @@
   display: inline-flex;
   align-items: center;
   gap: var(--mds-space-8);
+  /* البند 252 (ds-small-screen): مع «المجموع» كان العدّاد 547px (حقلُه
+     بعرض <input> الأصلي 340) في موضع لا يضيّقه فيخرج عن يسار الشاشة
+     على 360 (المستند 567px). الحد الأقصى عرضُ الحاوية، فينكمش الحقل
+     (‏flex-shrink وmin-width 48) ويبقى الشكل كما هو حيث يتسع. */
+  max-inline-size: 100%;
 }
 
 /* The stepper button: size.icon-button circle, r-full, hairline
