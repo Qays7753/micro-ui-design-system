@@ -49,6 +49,7 @@ import {
   type PaymentSchedule,
 } from '../../state/paymentSchedule';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../data';
+import { fundOpeningKnown } from '../../state/projectStage';
 import { ExpenseForm } from './forms/ExpenseForm';
 import { CollectPayForm } from './forms/CollectPayForm';
 import { moneyText as fmt } from '../parts';
@@ -99,11 +100,13 @@ export function PaymentSchedulesScreen() {
     [active, state.paymentOccurrences, debtOccs],
   );
   const open = all.filter((o) => o.state === 'open');
-  // «يبقى بعدها» (2.5): من رصيد الصناديق مجتمعة. صندوق غير
-  // معروف الافتتاحية (toggles.unknownOpening — الكاش) يجعل
-  // الرصيد مجهولًا فتخفى «رصيدك» و«يبقى بعدها» ويبقى
+  // «يبقى بعدها» (2.5): من رصيد الصناديق مجتمعة. صندوق غير معروف
+  // رصيده يجعل المجموع مجهولاً فتخفى «رصيدك» و«يبقى بعدها» ويبقى
   // «عليك حتى …» وحده (L10 — 2.5 «صندوق غير معروف الرصيد»).
-  const balanceKnown = !state.toggles.unknownOpening;
+  // MICRO-R8 (البند 4): المعرفة لكل صندوق (fundOpeningKnown) لا علم
+  // عام — رصيد معروف في صندوق واحد فقط لا يجعل «رصيدك» رقمًا من
+  // صندوقه وحده، وبلا «معك الآن» وبلا «يبقى معك».
+  const balanceKnown = fundOpeningKnown(state, 'cash') && fundOpeningKnown(state, 'account');
   /* conf93 ج3-4: «عليك حتى {التاريخ}» — تاريخ آخر الشهر
    *  الفعلي بصيغة العرض نفسها (ي/ش/سنة)، لا كلمة «آخر الشهر». */
   const endOfMonthDisplay = (() => {

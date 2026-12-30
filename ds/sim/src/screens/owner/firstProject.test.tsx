@@ -486,3 +486,57 @@ describe('MICRO-R8 البند 1 — أول بيع يظهر في «مبيعات �
     expect(f.netSales).toBe(15000);
   });
 });
+
+/* ── MICRO-R8 البند 4 وDIAGNOSIS 259 ──────────────────────────────── */
+describe('MICRO-R8 البند 4 — رصيد معروف في صندوق واحد فقط، وDIAGNOSIS 259', () => {
+  /** كتب الكاش (صفر) وترك الحساب فارغاً: صندوق معروف واحد. */
+  const oneFund = () =>
+    run(run(EMPTY(), { type: 'project/opening', cash: 0, account: null }), { type: 'ui/openingCard', open: false });
+
+  it('المالية بصندوق معروف واحد: رقم الصندوق يظهر والمجموع «—» ومعه «اكتب كم معك»', async () => {
+    const s = oneFund();
+    expect(s.openingState).toBe('written');
+    expect(s.openingUnknown).toEqual(['account']);
+    await mount(s);
+    await goTab('المالية');
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('رصيدك');
+    expect(heroValue()).toBe('—');
+    expect(document.querySelector('.mds-hero-unit')).toBeNull();
+    expect(document.querySelector('.mds-hero-source')?.textContent).toContain('اكتب كم معك');
+    const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent?.replace(/\s/g, ''));
+    expect(amounts[0]).toContain('0.000');
+    expect(amounts[1]).toBe('—');
+  });
+
+  it('مواعيد الدفع بصندوق معروف واحد: «عليك حتى …» وحده بلا «رصيدك» وبلا «يبقى بعدها»', async () => {
+    const s = run(oneFund(), {
+      type: 'paymentSchedule/add',
+      input: { id: 'م1', name: 'الإيجار', amount: 60000, firstDueOn: '2026-11-30', repeat: 'none', category: 'rent', stoppedOn: null, source: 'user' },
+    });
+    await mount(s);
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    await press(screen.getByRole('button', { name: 'مواعيد الدفع' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 650));
+    });
+    expect(document.querySelector('[data-sim-screen-body="paymentSchedules"]')).toBeTruthy();
+    const labels = [...document.querySelectorAll('[data-sim-screen-body="paymentSchedules"] .mds-key-value-term')].map((e) => e.textContent?.trim());
+    expect(labels).toEqual([expect.stringContaining('عليك حتى')]);
+    expect(labels?.some((l) => l === 'رصيدك')).toBe(false);
+    expect(labels?.some((l) => l === 'يبقى بعدها' || l === 'ينقصك')).toBe(false);
+  });
+
+  it('DIAGNOSIS 259 — شاشة البداية داخل «مشروعي الآن»: الاسم h2، و«اكتبه» يفتح «كم معك الآن؟» في «المالية» لا الطلبات', async () => {
+    await mount(EMPTY());
+    expect(document.querySelector('.sim-first .sim-start-title')?.tagName).toBe('H2');
+    await press(screen.getByRole('button', { name: 'اكتبه' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 700));
+    });
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
+  });
+});
