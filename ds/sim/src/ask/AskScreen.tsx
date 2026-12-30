@@ -295,7 +295,9 @@ function answerTextOf(
                 ? `${hidden ? '—' : moneyText(piece.fils)} د`
                 : piece.t === 'count'
                   ? `${piece.n}`
-                  : `${Math.abs(piece.signed)}`,
+                  : piece.t === 'decimal'
+                    ? (hidden ? '—' : String(piece.value))
+                    : `${Math.abs(piece.signed)}`,
           )
           .join(''),
       );
@@ -1411,6 +1413,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                الحركات/المهام في جزئه المستقل كما المبالغ — لا رقم فوق
                كلمة، والعدد ليس مبلغاً فلا يُخفى مع «إخفاء المبالغ». */
             <bdi key={k} dir="ltr">{piece.n}</bdi>
+          ) : (
+            /* MICRO-R8: الكسر العشري المشتق من المبالغ («6.1 من كل 10») —
+               يُخفى مع «إخفاء المبالغ» لأنه يحسب منها. */
+            <bdi key={k} dir="ltr">{hidden ? '—' : String(piece.value)}</bdi>
           ),
         );
         return (
