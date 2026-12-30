@@ -86,7 +86,8 @@ PASS/FAIL لكل فحص، ومحركان Chromium وWebKit، و`--target`، و`-
      (بالقياس: عرض العنصر × عدده يملأ 288، لا إعفاء بالاسم)
   39 كل EmptyState له علامة K6: أيقونة 24 بلون brand-signal-text داخل
      دائرة size.empty-mark بلون brand-signal-tint، أول عنصر، محاذاة
-     البداية
+     البداية — إلا خيار art المعتمد (MICRO-R8 §4، 30/12/2026): الرسم مكانه
+     وأوله، والجملة على بدايته (البند 260)
   40 لا TabBar في شاشة فرعية، في أي دور (قرار 30)
 """
 import argparse
@@ -394,7 +395,7 @@ PART13_COVERAGE = [
     (36, "لا تلميح ولا لفة دعوة لغير صاحب المشروع", "here", "K1.5، و21.1"),
     (37, "محاذاة السطح: الرأس والنص على خط واحد", "here", "L10"),
     (38, "القوائم الأفقية: توقف وpadding وحافة ظاهرة", "here", "L9"),
-    (39, "كل EmptyState بعلامة K6", "here", "K6، والقرار 48"),
+    (39, "كل EmptyState بعلامة K6 أو برسم art المعتمد", "here", "K6، والقرار 48، ومicro-r8/1 §4 (30/12/2026)"),
     (40, "لا TabBar في شاشة فرعية", "here", "L1، والقرار 30"),
     (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "here", "Y7، والقرار 49"),
     (42, "هامش الأمان لا يدخل ارتفاع الشريط", "here", "L11، والقرار 49"),
@@ -1223,7 +1224,22 @@ PROBE_JS = r"""
     if (!vis(es)) continue;
     const mark = es.querySelector(':scope > .mds-empty-state-mark');
     const problems = [];
-    if (!mark) {
+    // البند 260 (MICRO-R8 — micro-r8/1/4-new-project، القرار المعتمد
+    // 30/12/2026): خيار `art` المعتمد يضع الرسم (جزء من لوحة StartArt)
+    // مكان علامة K6 في شاشة المشروع الجديد الفارغة («بلا الخيارين يبقى
+    // كما هو») — فالحالة ذات art تُفحص على عقد الرسم: أول عنصر ظاهر هو
+    // .mds-empty-state-art وفيه رسم، والجملة على بدايته؛ وكل EmptyState
+    // بلا art يبقى على عقد K6 كاملاً كما كان.
+    const art = es.classList.contains('mds-empty-state--art') ? es.querySelector(':scope > .mds-empty-state-art') : null;
+    if (art) {
+      const ar = art.getBoundingClientRect();
+      if (ar.width < 1 || ar.height < 1) problems.push('رسم الفراغ بلا حجم');
+      if (!art.firstElementChild) problems.push('رسم الفراغ فارغ');
+      const firstArt = [...es.children].filter(vis)[0];
+      if (firstArt !== art) problems.push('الرسم ليس أول عنصر');
+      const sentenceArt = es.querySelector('.mds-empty-state-sentence');
+      if (sentenceArt && Math.abs(startOf(sentenceArt) - startOf(art)) > 1) problems.push('الجملة ليست محاذاة بداية الرسم');
+    } else if (!mark) {
       problems.push('بلا علامة K6');
     } else {
       const cs = getComputedStyle(mark);

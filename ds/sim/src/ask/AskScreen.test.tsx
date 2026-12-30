@@ -21,6 +21,7 @@ import type { SimState } from '../state/types';
 import { AskWatcher } from '../motion/askWatcher';
 import { AskScreen, __resetAskSession } from './AskScreen';
 import { availableQuestions, askRoleOf } from './ask';
+import { fundBalance } from '../data';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -547,8 +548,9 @@ describe('بند 5 — أشكال الأجوبة في الشاشة (أمر ال�
     await settle();
     typeAndSend('كيف وضعي المالي؟');
     await settle();
-    // خمسة أسطر تفتح شاشاتها: «معك الآن …» ينقل إلى المالية
-    expect(screen.getByText('وضعك المالي بخمس نقاط:')).toBeTruthy();
+    // MICRO-R8 (ملخص): أسطر تفتح شاشاتها — «معك الآن …» ينقل إلى المالية
+    expect(document.querySelector('[data-sim-a84-shape="summary"]')).not.toBeNull();
+    expect(screen.queryByText('وضعك المالي بخمس نقاط:')).toBeNull();
     const row = screen.getByText(/معك الآن/);
     fireEvent.pointerDown(row, { pointerId: 1 });
     fireEvent.pointerUp(row, { pointerId: 1 });
@@ -558,13 +560,79 @@ describe('بند 5 — أشكال الأجوبة في الشاشة (أمر ال�
     expect((lastState as SimState | null)?.ui.screen).toBe('finance');
   });
 
-  test('تجربة «بكم أبيع عشان أربح 30%؟»: الجدول بأسعاره — ولا شيء يُخزن', async () => {
+  test('تجربة «بكم أبيع عشان أربح 30%؟»: AskTrial بنسبته ونتيجته — ولا شيء يُخزن', async () => {
     renderAskScreen('owner');
     typeAndSend('بكم أبيع عشان أربح 30%؟');
     await settle();
-    expect(screen.getByText(/تجربة، لا تُحفظ/)).toBeTruthy();
-    // جدول المنتجات يُرسم في المحادثة (مكوّن الجدول نفسه)
-    expect(document.querySelector('.sim-ask-table')).not.toBeNull();
+    // الشكل تجربة (901): النسبة والنتيجة والسطر «للتجربة فقط»، ولا جدول ولا حفظ
+    expect(document.querySelector('[data-sim-a84-shape="trial"]')).not.toBeNull();
+    expect(screen.getByText(/للتجربة فقط\. لا يُحفظ شيء/)).toBeTruthy();
+    expect(screen.getByText('فوق التكلفة')).toBeTruthy();
+    expect(document.querySelector('.sim-ask-table')).toBeNull();
+  });
+});
+
+describe('MICRO-R8 · البند 2 — لا فلوس بضغطة: تحصيل من جواب يمرّ ببطاقة المراجعة، و«تراجع» يعيده', () => {
+  test('«كم لي عند الناس؟» → «سجّل تحصيل» → «تأكيد» يغيّر الدين والصندوق، و«تراجع» يستعيد ما كان', async () => {
+    let lastState: SimState | null = null;
+    function Probe() {
+      const s = useSim();
+      useEffect(() => {
+        lastState = s;
+      });
+      return null;
+    }
+    function Inner() {
+      const dispatch = useSimDispatch();
+      useEffect(() => {
+        dispatch({ type: 'role/change', role: 'owner' });
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- مرة واحدة عند التركيب
+      }, []);
+      return (
+        <>
+          <AskWatcher />
+          <AskScreen onDismiss={() => {}} />
+        </>
+      );
+    }
+    render(
+      <SimProvider>
+        <Probe />
+        <Inner />
+      </SimProvider>,
+    );
+    await settle();
+    // صف «سجّل تحصيل» الأول لأقدم دين لك (الأقدم أولاً — قاعدة 2)
+    const owed = [...lastState!.debts].filter((d) => d.side === 'forYou' && !d.settled && d.remaining > 0).sort((a, b) => a.since.localeCompare(b.since))[0]!;
+    const partyTotal = () => lastState!.debts.filter((d) => d.side === 'forYou' && d.party === owed.party).reduce((t, d) => t + (d.settled ? 0 : d.remaining), 0);
+    const cash = () => fundBalance(lastState!.movements, 'cash');
+    const beforeDebt = partyTotal();
+    const beforeCash = cash();
+    typeAndSend('كم لي عند الناس؟');
+    await settle();
+    // السؤال وحده لا يغيّر شيئاً
+    expect(partyTotal()).toBe(beforeDebt);
+    expect(cash()).toBe(beforeCash);
+    expect(document.querySelector('[data-sim-a84-shape="numberDetail"]')).not.toBeNull();
+    // «سجّل تحصيل» تفتح بطاقة المراجعة ولا تحفظ شيئاً (قاعدة 2)
+    fireEvent.click(screen.getAllByRole('button', { name: 'سجّل تحصيل' })[0]!);
+    await settle();
+    expect(document.querySelector('[data-ds-check="ask-draft-card"]')).not.toBeNull();
+    expect(partyTotal()).toBe(beforeDebt);
+    expect(cash()).toBe(beforeCash);
+    // الحفظ من «تأكيد» وحدها
+    fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    await settle();
+    expect(beforeDebt - partyTotal()).toBe(owed.remaining);
+    expect(cash() - beforeCash).toBe(owed.remaining);
+    // «تراجع» يعيد الدين والصندوق كما كانا
+    fireEvent.click(await screen.findByRole('button', { name: 'تراجع' }));
+    await settle();
+    expect(partyTotal()).toBe(beforeDebt);
+    expect(cash()).toBe(beforeCash);
   });
 });
 
