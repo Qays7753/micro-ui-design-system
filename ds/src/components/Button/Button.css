@@ -104,6 +104,14 @@
   color: var(--mds-color-brand-text);
 }
 
+/* DIAGNOSIS 269: mode="on-dark" on TEXT — riding a dark surface (a saved
+   notice, a dark strip). brand-text has no contrast there, so the ink is
+   on-dark-action (23.12 — the toast action's own ink). Press, hover and
+   disabled keep the text button's own treatment unchanged. */
+.mds-button--text.mds-button--on-dark {
+  color: var(--mds-color-on-dark-action);
+}
+
 /* القرار 37 (P6.1, ت-ع14): tone="anchor" on SECONDARY — the action-row
    primary next to a HeroSurface. The hero is the screen's one dark block
    (MAIN-SCREENS 3.1), so its action is an outlined petroleum draft:
@@ -119,6 +127,24 @@
 
 .mds-button--danger {
   background-color: transparent;
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* DIAGNOSIS 269: tone="filled" on DANGER — the filled confirm look that
+   ConfirmSheet gives its confirm, asked for BY NAME by any host that
+   needs a destructive primary outside ConfirmSheet (9.3 keeps it the one
+   filled danger). Resting: problem-fg fill with the on-anchor label;
+   pressed and disabled fall to the problem bg + fg pair. The pressed
+   pair outranks the danger's own :active below by specificity. */
+.mds-button--danger.mds-button--tone-filled {
+  background-color: var(--mds-color-status-problem-fg);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-button--danger.mds-button--tone-filled:active,
+.mds-button--danger.mds-button--tone-filled[data-pressed],
+.mds-button--danger.mds-button--tone-filled:disabled {
+  background-color: var(--mds-color-status-problem-bg);
   color: var(--mds-color-status-problem-fg);
 }
 

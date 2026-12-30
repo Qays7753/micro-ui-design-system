@@ -35,15 +35,18 @@ describe('لوحة المؤشرات §3.8: خ6 وخ7 (تعريف title-card وع
   });
 
   it('خ7: عين البطل on-anchor-secondary فوق السطح الداكن — والمكوّن محايد السطح كما هو', () => {
-    const heroCss = readFileSync(join(__dirname, 'components/HeroSurface/HeroSurface.css'), 'utf8');
-    expect(heroCss).toContain('.mds-amount-visibility-toggle.mds-hero-toggle');
-    const heroBlock = heroCss.split('.mds-amount-visibility-toggle.mds-hero-toggle {')[1]?.split('}')[0] ?? '';
-    expect(heroBlock).toContain('var(--mds-color-on-anchor-secondary)');
-    // المكوّن نفسه يبقى محايد السطح (رصفة المشاريع الفاتحة بلونها)
+    // DIAGNOSIS 269: بطاقة البطل تمرّر نبرة المكوّن نفسه `tone="on-anchor"`،
+    // وقاعدة الحبر تعيش مع المكوّن (فيمكن لبطاقة داكنة أخرى عند المضيف
+    // أن تطلبها بالاسم بدل إعادة تلوين المكوّن من خارجه).
+    const heroTsx = readFileSync(join(__dirname, 'components/HeroSurface/HeroSurface.tsx'), 'utf8');
+    expect(heroTsx).toContain('tone="on-anchor"');
     const toggleCss = readFileSync(
       join(__dirname, 'components/AmountVisibilityToggle/AmountVisibilityToggle.css'),
       'utf8',
     );
+    const toneBlock = toggleCss.split('.mds-amount-visibility-toggle--on-anchor {')[1]?.split('}')[0] ?? '';
+    expect(toneBlock).toContain('var(--mds-color-on-anchor-secondary)');
+    // المكوّن نفسه يبقى محايد السطح (رصفة المشاريع الفاتحة بلونها)
     expect(toggleCss).toContain('var(--mds-color-text-secondary)');
   });
 });

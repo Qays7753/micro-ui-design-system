@@ -1,0 +1,2815 @@
+diff --git a/docs/design-system/tokens.json b/docs/design-system/tokens.json
+index 5948300a2..9f26a15da 100644
+--- a/docs/design-system/tokens.json
++++ b/docs/design-system/tokens.json
+@@ -800,6 +800,11 @@
+     "row-circle": 40,
+     "row-fils": "75%",
+     "sheet-short-max": "62%",
++    "frame-nav": 240,
++    "split-list": 360,
++    "window-width": 480,
++    "photo-tile-min": 200,
++    "decision-button": 160,
+     "movement-detail-row": 44,
+     "money-quad": {
+       "cell": 104,
+@@ -1227,6 +1232,7 @@
+     },
+     "start-art-welcome-cycle": 10000,
+     "notification-returned": 1070,
++    "decision-guard-ms": 600,
+     "page-search-guest-return": 100,
+     "page-search-return": 140,
+     "slide-name": {
+@@ -1254,7 +1260,8 @@
+     "phone-min": 360,
+     "phone-max": 430,
+     "tablet-min": 744,
+-    "content-max": 720
++    "content-max": 720,
++    "laptop-min": 1024
+   },
+   "quality": {
+     "font-layout-shift-max-px": 2,
+diff --git a/ds/sim/src/motion/tokens.ts b/ds/sim/src/motion/tokens.ts
+index 46fc9c547..22caa9127 100644
+--- a/ds/sim/src/motion/tokens.ts
++++ b/ds/sim/src/motion/tokens.ts
+@@ -416,6 +416,7 @@ export const MOTION = {
+   },
+   "start-art-welcome-cycle": 10000,
+   "notification-returned": 1070,
++  "decision-guard-ms": 600,
+   "page-search-guest-return": 100,
+   "page-search-return": 140,
+   "slide-name": {
+diff --git a/ds/src/components/ActionBar/ActionBar.css b/ds/src/components/ActionBar/ActionBar.css
+index 21161c3ca..c1942c1dc 100644
+--- a/ds/src/components/ActionBar/ActionBar.css
++++ b/ds/src/components/ActionBar/ActionBar.css
+@@ -90,3 +90,38 @@
+ .mds-action-bar-primary {
+   flex: 1 1 auto;
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026): شريط القرار ═══ */
++
++/* داخل نصف الشاشة: يثبت في أسفل الجزء الذي يتمرر، لا في أسفل الشاشة. */
++.mds-action-bar--pane {
++  position: sticky;
++  inset-block-end: 0;
++}
++
++/* ثلاثة قرارات على الهاتف: الأساسي بعرض الشريط، والباقي صف تحته. */
++.mds-action-bar--choices .mds-action-bar-primary {
++  flex: 1 1 100%;
++}
++
++.mds-action-bar-choice {
++  flex: 1 1 0;
++}
++
++/* اللابتوب: صف واحد. الأساسي آخره، فيبقى في مكان واحد لكل الأنواع. */
++@media (min-width: 64rem) {
++  .mds-action-bar--choices {
++    flex-wrap: nowrap;
++  }
++
++  .mds-action-bar--choices .mds-action-bar-primary {
++    flex: 0 1 auto;
++    order: 1;
++    min-inline-size: var(--mds-size-decision-button);
++    margin-inline-start: auto;
++  }
++
++  .mds-action-bar-choice {
++    flex: 0 1 auto;
++  }
++}
+diff --git a/ds/src/components/ActionBar/ActionBar.states.ts b/ds/src/components/ActionBar/ActionBar.states.ts
+index 28893f072..ae930b65e 100644
+--- a/ds/src/components/ActionBar/ActionBar.states.ts
++++ b/ds/src/components/ActionBar/ActionBar.states.ts
+@@ -14,7 +14,6 @@ export const ActionBarStates = [
+   'loading',
+   'contentMore',
+   'scrolledToEnd',
+-  'keyboardOpen',
+-] as const;
++  'keyboardOpen', 'choices', 'pane'] as const;
+ 
+ export type ActionBarStateId = (typeof ActionBarStates)[number];
+diff --git a/ds/src/components/ActionBar/ActionBar.test.tsx b/ds/src/components/ActionBar/ActionBar.test.tsx
+index 6ded5c487..f691bce4b 100644
+--- a/ds/src/components/ActionBar/ActionBar.test.tsx
++++ b/ds/src/components/ActionBar/ActionBar.test.tsx
+@@ -1,4 +1,4 @@
+-import { render, fireEvent, cleanup } from '@testing-library/react';
++import { render, fireEvent, cleanup, screen } from '@testing-library/react';
+ import { describe, expect, it, vi, afterEach } from 'vitest';
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+@@ -166,3 +166,35 @@ describe('ActionBar (BRIEF 9.2, 23.16, 27.3/27.4)', () => {
+     expect(action.className).toContain('mds-button--primary');
+   });
+ });
++
++describe('MICRO-ADMIN: the decision bar', () => {
++  const tap = (el: Element) => fireEvent.click(el, { detail: 0 });
++  it('without the new props the bar is the one it was', () => {
++    const { container } = render(<ActionBar label="احفظ" onPress={() => {}} />);
++    expect(container.querySelector('.mds-action-bar')!.className).toBe('mds-action-bar mds-action-bar--more');
++    expect(container.querySelectorAll('button')).toHaveLength(1);
++  });
++  it('shows up to three decisions, and each fires its own', () => {
++    const accept = vi.fn();
++    const edit = vi.fn();
++    const reject = vi.fn();
++    render(<ActionBar placement="pane" label="اقبل" onPress={accept} choices={[{ label: 'يحتاج تعديلاً', onPress: edit }, { label: 'ارفض', tone: 'problem', onPress: reject }]} />);
++    tap(screen.getByRole('button', { name: 'ارفض' }));
++    expect([accept, edit, reject].map((f) => f.mock.calls.length)).toEqual([0, 0, 1]);
++  });
++  it('ignores a press right after the item changed, then answers', () => {
++    const accept = vi.fn();
++    const clock = vi.spyOn(performance, 'now').mockReturnValue(1000);
++    const { rerender } = render(<ActionBar label="اقبل" onPress={accept} guardKey="a" />);
++    tap(screen.getByRole('button'));
++    expect(accept).toHaveBeenCalledTimes(1);
++    rerender(<ActionBar label="اقبل" onPress={accept} guardKey="b" />);
++    clock.mockReturnValue(1500);
++    tap(screen.getByRole('button'));
++    expect(accept).toHaveBeenCalledTimes(1);
++    clock.mockReturnValue(1700);
++    tap(screen.getByRole('button'));
++    expect(accept).toHaveBeenCalledTimes(2);
++    clock.mockRestore();
++  });
++});
+diff --git a/ds/src/components/ActionBar/ActionBar.tsx b/ds/src/components/ActionBar/ActionBar.tsx
+index a3c915899..ef03ee1fd 100644
+--- a/ds/src/components/ActionBar/ActionBar.tsx
++++ b/ds/src/components/ActionBar/ActionBar.tsx
+@@ -16,6 +16,8 @@
+  *   ActionBar lives inside the sheet's own stacking context (23.15),
+  *   which out-stacks layer.bars automatically.
+  */
++import { useEffect, useRef } from 'react';
++import { getToken } from '../../tokens/tokens';
+ import { useVisualViewport } from '../../lib/use-visual-viewport';
+ import { Button } from '../Button/index';
+ import type { ActionBarProps } from './ActionBar.types';
+@@ -35,6 +37,9 @@ export function ActionBar({
+   leadingContent,
+   leading = true,
+   trailing,
++  choices,
++  placement = 'screen',
++  guardKey,
+   className,
+   id,
+   style,
+@@ -46,17 +51,36 @@ export function ActionBar({
+   // bar's bottom pins to it instead of the layout viewport bottom.
+   const viewport = useVisualViewport();
+ 
++  // MICRO-ADMIN: the guard after an item change (see guardKey).
++  const guardUntil = useRef(0);
++  const lastKey = useRef(guardKey);
++  useEffect(() => {
++    if (lastKey.current === guardKey) return;
++    lastKey.current = guardKey;
++    guardUntil.current = performance.now() + getToken('motion.decision-guard-ms');
++  }, [guardKey]);
++  const guarded = (press: () => void) => () => {
++    if (performance.now() < guardUntil.current) return;
++    press();
++  };
++
+   // Keyboard covering the layout viewport: pin to the visible bottom.
+   // The inset needs no raw fallback: env() evaluates to 0 where no
+   // safe-area applies (see ActionBar.css note).
+   const keyboardPin =
+-    viewport.keyboardHeight > 0
++    placement === 'screen' && viewport.keyboardHeight > 0
+       ? {
+           bottom: `calc(${viewport.keyboardHeight}px + env(safe-area-inset-bottom))`,
+         }
+       : undefined;
+ 
+-  const classes = ['mds-action-bar', leading ? 'mds-action-bar--more' : '', className]
++  const classes = [
++    'mds-action-bar',
++    leading ? 'mds-action-bar--more' : '',
++    placement === 'pane' ? 'mds-action-bar--pane' : '',
++    choices ? 'mds-action-bar--choices' : '',
++    className,
++  ]
+     .filter(Boolean)
+     .join(' ');
+ 
+@@ -98,7 +122,7 @@ export function ActionBar({
+            hero of that bar, not «احفظ الحساب». Default primary keeps
+            every existing bar untouched. */
+         variant={emphasis === 'secondary' ? 'secondary' : 'primary'}
+-        onPress={onPress}
++        onPress={guardKey === undefined ? onPress : guarded(onPress)}
+         loading={loading}
+         saveState={saveState}
+         onSaveShown={onSaveShown}
+@@ -109,6 +133,17 @@ export function ActionBar({
+       >
+         {label}
+       </Button>
++      {choices?.map((choice) => (
++        <Button
++          key={choice.label}
++          variant={choice.tone === 'problem' ? 'danger' : 'secondary'}
++          disabled={choice.disabled || loading}
++          onPress={guardKey === undefined ? choice.onPress : guarded(choice.onPress)}
++          className="mds-action-bar-choice"
++        >
++          {choice.label}
++        </Button>
++      ))}
+     </div>
+   );
+ }
+diff --git a/ds/src/components/ActionBar/ActionBar.types.ts b/ds/src/components/ActionBar/ActionBar.types.ts
+index 2f6955506..c9ede9b2d 100644
+--- a/ds/src/components/ActionBar/ActionBar.types.ts
++++ b/ds/src/components/ActionBar/ActionBar.types.ts
+@@ -16,7 +16,28 @@
+  */
+ import type { ReactNode, Ref } from 'react';
+ 
++/** MICRO-ADMIN: one more decision beside the primary («ارفض»). */
++export interface ActionBarChoice {
++  label: string;
++  onPress: () => void;
++  /** `problem` writes the label in the problem colour. */
++  tone?: 'neutral' | 'problem';
++  disabled?: boolean;
++}
++
+ export interface ActionBarProps {
++  /** MICRO-ADMIN: the other decisions (none, one or two; `[]` = a decision
++   *  bar with a single decision). On the phone they share
++   *  a row UNDER the full-width primary; from 1024 up all of them share one
++   *  row and the primary ends it. Omitted = the bar as it was. */
++  choices?: readonly ActionBarChoice[];
++  /** `pane` = the bar rests at the bottom of its own scrolling pane, not of
++   *  the screen (half of a split screen). Default `screen`, unchanged. */
++  placement?: 'screen' | 'pane';
++  /** The id of the item under decision. When it changes, every press is
++   *  ignored for motion.decision-guard-ms: a double press on one item can
++   *  never decide the next one. */
++  guardKey?: string;
+   /** The primary action's label (the ONE primary button). */
+   label: string;
+   /** Fires when the primary button is pressed. */
+diff --git a/ds/src/components/ActionBar/index.ts b/ds/src/components/ActionBar/index.ts
+index 6ee811428..48576aa95 100644
+--- a/ds/src/components/ActionBar/index.ts
++++ b/ds/src/components/ActionBar/index.ts
+@@ -1,3 +1,3 @@
+ export { ActionBar } from './ActionBar';
+-export type { ActionBarProps } from './ActionBar.types';
++export type { ActionBarChoice, ActionBarProps } from './ActionBar.types';
+ export { ActionBarStates, type ActionBarStateId } from './ActionBar.states';
+diff --git a/ds/src/components/AdminFrame/AdminFrame.css b/ds/src/components/AdminFrame/AdminFrame.css
+new file mode 100644
+index 000000000..839037ac8
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.css
+@@ -0,0 +1,225 @@
++/*
++ * AdminFrame.css — MICRO-ADMIN (31/12/2026). breakpoint.laptop-min = 1024
++ * at the 16px root = 64rem. Every value is a token reference.
++ */
++.mds-admin-frame {
++  display: grid;
++  grid-template-rows: auto auto minmax(0, 1fr);
++  min-block-size: 100dvh;
++  background-color: var(--mds-color-canvas);
++  color: var(--mds-color-text-primary);
++}
++
++.mds-admin-frame--pane {
++  block-size: 100dvh;
++}
++
++/* لوحة المفاتيح: أول ضغطة Tab تتجاوز القائمة. */
++.mds-admin-frame-skip {
++  position: fixed;
++  inset-block-start: var(--mds-space-8);
++  inset-inline-start: var(--mds-space-8);
++  z-index: var(--mds-layer-toast);
++  padding: var(--mds-space-12) var(--mds-space-16);
++  border: none;
++  border-radius: var(--mds-radius-md);
++  background-color: var(--mds-role-primary-bg);
++  color: var(--mds-color-on-anchor);
++}
++
++.mds-admin-frame-skip:not(:focus) {
++  opacity: 0;
++  pointer-events: none;
++}
++
++.mds-admin-frame-side,
++.mds-admin-frame-search,
++.mds-admin-frame-end {
++  display: none;
++}
++
++/* ── الشريط ── */
++.mds-admin-frame-bar {
++  position: sticky;
++  inset-block-start: 0;
++  z-index: var(--mds-layer-bars);
++  box-sizing: border-box;
++  min-block-size: calc(var(--mds-size-context-bar) + env(safe-area-inset-top));
++  padding: env(safe-area-inset-top) var(--mds-space-8) 0;
++  background-color: var(--mds-color-canvas);
++}
++
++.mds-admin-frame-phone {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-4);
++  min-block-size: var(--mds-size-context-bar);
++}
++
++.mds-admin-frame-title {
++  flex: 1 1 0;
++  min-inline-size: 0;
++  overflow-wrap: anywhere;
++}
++
++.mds-admin-frame-menu {
++  position: relative;
++  display: inline-flex;
++}
++
++.mds-admin-frame-menu .mds-admin-frame-count {
++  position: absolute;
++  inset-block-start: 0;
++  inset-inline-end: 0;
++  pointer-events: none;
++}
++
++.mds-admin-frame-count {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  flex: none;
++  box-sizing: border-box;
++  min-inline-size: var(--mds-size-icon-20);
++  min-block-size: var(--mds-size-icon-20);
++  padding-inline: var(--mds-space-4);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-role-primary-bg);
++  color: var(--mds-color-on-anchor);
++  font-variant-numeric: tabular-nums;
++}
++
++.mds-admin-frame-main {
++  min-inline-size: 0;
++  outline: none;
++}
++
++.mds-admin-frame--pane .mds-admin-frame-main {
++  grid-row: 3;
++  min-block-size: 0;
++}
++
++/* ── القائمة ── */
++.mds-admin-nav-group {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.mds-admin-nav-group + .mds-admin-nav-group {
++  margin-block-start: var(--mds-space-24);
++}
++
++.mds-admin-nav-item {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-12);
++  box-sizing: border-box;
++  inline-size: 100%;
++  min-block-size: var(--mds-size-touch-min);
++  padding: var(--mds-space-8) var(--mds-space-12);
++  border: none;
++  border-radius: var(--mds-radius-md);
++  background-color: transparent;
++  color: var(--mds-color-text-secondary);
++  font: inherit;
++  text-align: start;
++  cursor: pointer;
++}
++
++.mds-admin-nav-item > svg {
++  flex: none;
++}
++
++.mds-admin-nav-label {
++  flex: 1 1 0;
++  min-inline-size: 0;
++  color: var(--mds-color-text-primary);
++}
++
++.mds-admin-nav-item:active {
++  background-color: var(--mds-role-pressed-on-canvas);
++}
++
++@media (hover: hover) and (pointer: fine) {
++  .mds-admin-nav-item:not(.mds-admin-nav-item--current):hover {
++    background-color: var(--mds-role-pressed-on-canvas);
++  }
++}
++
++.mds-admin-nav-item--current {
++  background-color: var(--mds-color-surface);
++  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
++  color: var(--mds-role-selected-ink);
++}
++
++.mds-admin-nav-dot {
++  flex: none;
++  inline-size: var(--mds-size-dot-unread);
++  block-size: var(--mds-size-dot-unread);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-color-status-problem-fg);
++}
++
++.mds-admin-frame-panel-end {
++  margin-block-start: var(--mds-space-24);
++}
++
++/* ── اللابتوب ── */
++@media (min-width: 64rem) {
++  .mds-admin-frame {
++    grid-template-columns: var(--mds-size-frame-nav) minmax(0, 1fr);
++  }
++
++  .mds-admin-frame-phone {
++    display: none;
++  }
++
++  .mds-admin-frame-side {
++    position: sticky;
++    inset-block-start: 0;
++    grid-row: 1 / -1;
++    display: block;
++    box-sizing: border-box;
++    block-size: 100dvh;
++    padding: var(--mds-space-12);
++    overflow: hidden auto;
++    border-inline-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  }
++
++  .mds-admin-frame-brand {
++    display: flex;
++    align-items: center;
++    gap: var(--mds-space-12);
++    min-block-size: var(--mds-size-control-lg);
++    margin-block-end: var(--mds-space-12);
++    padding-inline: var(--mds-space-12);
++  }
++
++  .mds-admin-frame-bar {
++    display: flex;
++    align-items: center;
++    gap: var(--mds-space-16);
++    min-block-size: 0;
++    padding: var(--mds-space-12) var(--mds-space-24);
++    border-block-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  }
++
++  .mds-admin-frame-search {
++    display: block;
++    flex: 0 1 var(--mds-size-sheet-tablet-width);
++  }
++
++  .mds-admin-frame-end {
++    display: flex;
++    align-items: center;
++    gap: var(--mds-space-8);
++    margin-inline-start: auto;
++  }
++
++  .mds-admin-frame-main,
++  .mds-admin-frame-banner,
++  .mds-admin-frame-bar {
++    grid-column: 2;
++  }
++}
+diff --git a/ds/src/components/AdminFrame/AdminFrame.states.ts b/ds/src/components/AdminFrame/AdminFrame.states.ts
+new file mode 100644
+index 000000000..a6a9a0ecd
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.states.ts
+@@ -0,0 +1,4 @@
++/** AdminFrame.states.ts — MICRO-ADMIN: the frame's axis. */
++export const AdminFrameStates = ['idle', 'count', 'dot', 'banner', 'back', 'pane'] as const;
++
++export type AdminFrameStateId = (typeof AdminFrameStates)[number];
+diff --git a/ds/src/components/AdminFrame/AdminFrame.test.tsx b/ds/src/components/AdminFrame/AdminFrame.test.tsx
+new file mode 100644
+index 000000000..636e02edd
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.test.tsx
+@@ -0,0 +1,85 @@
++import { fireEvent, render, screen } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
++import { keyPlace } from '../../lib/key-place';
++import { AdminFrame } from './AdminFrame';
++import type { AdminFrameProps } from './AdminFrame.types';
++
++const groups = [
++  [
++    { value: 'home', label: 'نظرة عامة', icon: <i /> },
++    { value: 'queue', label: 'بانتظارك', icon: <i />, count: '7' },
++  ],
++  [{ value: 'faults', label: 'الأعطال', icon: <i />, dot: true }],
++];
++const setup = (props: Partial<AdminFrameProps> = {}) => {
++  const onChange = vi.fn();
++  const onSearch = vi.fn();
++  render(
++    <AdminFrame label="إدارة مايكرو" brand="م" groups={groups} value="queue" onChange={onChange} title="بانتظارك" search={<input aria-label="بحث" />} onSearch={onSearch} searchLabel="ابحث في اللوحة" menuCount="7" {...props}>
++      <textarea aria-label="سبب" />
++    </AdminFrame>,
++  );
++  return { onChange, onSearch };
++};
++
++describe('AdminFrame (MICRO-ADMIN)', () => {
++  it('marks the current page and reads its count', () => {
++    setup();
++    const current = document.querySelector('[aria-current="page"]')!;
++    expect(current.textContent).toContain('بانتظارك');
++    expect(current.textContent).toContain('7');
++    expect(document.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
++  });
++
++  it('keeps «100+» in its own direction', () => {
++    setup({ groups: [[{ value: 'queue', label: 'بانتظارك', icon: <i />, count: '100+' }]] });
++    expect(screen.getByText('100+').getAttribute('dir')).toBe('ltr');
++  });
++
++  it('a new fault is told in words, not by the dot alone', () => {
++    setup();
++    expect(screen.getByRole('button', { name: /الأعطال.*فيه جديد/ })).not.toBeNull();
++  });
++
++  it('changes page by press', () => {
++    const { onChange } = setup();
++    fireEvent.click(screen.getByRole('button', { name: 'نظرة عامة' }));
++    expect(onChange).toHaveBeenCalledWith('home');
++  });
++
++  it('the phone menu tells the count, and `back` takes its place', () => {
++    setup();
++    expect(screen.getByRole('button', { name: 'القائمة، 7 بانتظارك' })).not.toBeNull();
++    const onPress = vi.fn();
++    setup({ back: { label: 'رجوع', onPress } });
++    fireEvent.click(screen.getByRole('button', { name: 'رجوع' }), { detail: 0 });
++    expect(onPress).toHaveBeenCalledTimes(1);
++  });
++
++  it('the key at / focuses the search on an Arabic board, never while typing', () => {
++    setup();
++    fireEvent.keyDown(document.body, { code: 'Slash', key: 'ظ' });
++    expect(document.activeElement).toBe(screen.getByLabelText('بحث'));
++    const field = screen.getByLabelText('سبب');
++    field.focus();
++    fireEvent.keyDown(field, { code: 'Slash', key: '/' });
++    expect(document.activeElement).toBe(field);
++  });
++});
++
++describe('keyPlace', () => {
++  const press = (init: KeyboardEventInit) => keyPlace(new KeyboardEvent('keydown', init));
++  it('reads the place, not the letter', () => {
++    expect(press({ code: 'KeyJ', key: 'ت' })).toBe('KeyJ');
++    expect(press({ code: 'KeyM', key: 'j' })).toBe('KeyM');
++  });
++  it('is silent with a modifier and while a window is open', () => {
++    expect(press({ code: 'KeyJ', ctrlKey: true })).toBe('');
++    expect(press({ code: 'KeyJ', shiftKey: true })).toBe('');
++    const sheet = document.createElement('div');
++    sheet.setAttribute('aria-modal', 'true');
++    document.body.append(sheet);
++    expect(press({ code: 'KeyJ' })).toBe('');
++    sheet.remove();
++  });
++});
+diff --git a/ds/src/components/AdminFrame/AdminFrame.tsx b/ds/src/components/AdminFrame/AdminFrame.tsx
+new file mode 100644
+index 000000000..ebe1d403d
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.tsx
+@@ -0,0 +1,145 @@
++/**
++ * AdminFrame.tsx — MICRO-ADMIN: the console's frame.
++ *
++ * One navigation, two homes: beside the page on the laptop, inside
++ * SidePanel on the phone. CSS alone chooses (64rem), so nothing jumps when
++ * the first frame paints. No routing, no storage, no network here.
++ */
++import { useEffect, useRef, useState } from 'react';
++import { MenuIcon, ArrowBackIcon, SearchIcon } from '../../icons';
++import { t } from '../../i18n/ar';
++import { keyPlace } from '../../lib/key-place';
++import { IconButton } from '../IconButton/index';
++import { SidePanel } from '../SidePanel/index';
++import type { AdminFrameItem, AdminFrameProps } from './AdminFrame.types';
++import './AdminFrame.css';
++
++export function AdminFrame({
++  label,
++  brand,
++  groups,
++  value,
++  onChange,
++  title,
++  back,
++  search,
++  onSearch,
++  searchLabel,
++  end,
++  banner,
++  menuCount,
++  layout = 'page',
++  children,
++  className,
++  ref,
++  ...rest
++}: AdminFrameProps) {
++  const [menu, setMenu] = useState(false);
++  const searchRef = useRef<HTMLDivElement>(null);
++  const mainRef = useRef<HTMLElement>(null);
++
++  useEffect(() => {
++    const onKey = (e: KeyboardEvent) => {
++      if (keyPlace(e) !== 'Slash') return;
++      const input = searchRef.current?.querySelector('input');
++      if (!input) return;
++      e.preventDefault();
++      input.focus();
++      input.select();
++    };
++    document.addEventListener('keydown', onKey);
++    return () => document.removeEventListener('keydown', onKey);
++  }, []);
++
++  const go = (next: string) => {
++    setMenu(false);
++    onChange(next);
++  };
++
++  return (
++    <div
++      ref={ref}
++      className={['mds-admin-frame', layout === 'pane' ? 'mds-admin-frame--pane' : '', className].filter(Boolean).join(' ')}
++      data-ds-check="admin-frame"
++      {...rest}
++    >
++      <button type="button" className="mds-admin-frame-skip mds-type-button" onClick={() => mainRef.current?.focus()}>
++        {t('frame.skip')}
++      </button>
++      <div className="mds-admin-frame-side">
++        <div className="mds-admin-frame-brand">{brand}</div>
++        <Nav label={label} groups={groups} value={value} onChange={go} />
++      </div>
++      <header className="mds-admin-frame-bar">
++        <span className="mds-admin-frame-phone">
++          {back ? (
++            <IconButton label={back.label} onPress={back.onPress}>
++              <ArrowBackIcon />
++            </IconButton>
++          ) : (
++            <span className="mds-admin-frame-menu">
++              <IconButton
++                label={menuCount ? t('frame.menuCount', { count: menuCount }) : t('frame.menu')}
++                aria-expanded={menu}
++                onPress={() => setMenu(true)}
++              >
++                <MenuIcon />
++              </IconButton>
++              {menuCount ? <span className="mds-admin-frame-count mds-type-micro" dir="ltr" aria-hidden="true">{menuCount}</span> : null}
++            </span>
++          )}
++          <span className="mds-admin-frame-title mds-type-title-card">{title}</span>
++          <IconButton label={searchLabel} onPress={onSearch}>
++            <SearchIcon />
++          </IconButton>
++        </span>
++        <div className="mds-admin-frame-search" ref={searchRef}>{search}</div>
++        {end ? <div className="mds-admin-frame-end">{end}</div> : null}
++      </header>
++      {banner ? <div className="mds-admin-frame-banner">{banner}</div> : null}
++      <main className="mds-admin-frame-main" ref={mainRef} tabIndex={-1}>{children}</main>
++      <SidePanel open={menu} title={label} closeLabel={t('sheet.close')} onDismiss={() => setMenu(false)}>
++        <Nav label={label} groups={groups} value={value} onChange={go} />
++        {end ? (
++          <div className="mds-admin-frame-panel-end" onClick={() => setMenu(false)}>{end}</div>
++        ) : null}
++      </SidePanel>
++    </div>
++  );
++}
++
++function Nav({ label, groups, value, onChange }: Pick<AdminFrameProps, 'label' | 'groups' | 'value' | 'onChange'>) {
++  return (
++    <nav className="mds-admin-nav" aria-label={label}>
++      {groups.map((group) => (
++        <ul key={group[0]?.value} className="mds-admin-nav-group">
++          {group.map((item) => (
++            <li key={item.value}>
++              <NavItem item={item} current={item.value === value} onPress={() => onChange(item.value)} />
++            </li>
++          ))}
++        </ul>
++      ))}
++    </nav>
++  );
++}
++
++function NavItem({ item, current, onPress }: { item: AdminFrameItem; current: boolean; onPress: () => void }) {
++  return (
++    <button
++      type="button"
++      className={current ? 'mds-admin-nav-item mds-admin-nav-item--current' : 'mds-admin-nav-item'}
++      aria-current={current ? 'page' : undefined}
++      onClick={onPress}
++    >
++      {item.icon}
++      <span className="mds-admin-nav-label mds-type-body-strong">{item.label}</span>
++      {item.count ? <span className="mds-admin-frame-count mds-type-micro" dir="ltr">{item.count}</span> : null}
++      {item.dot ? (
++        <span className="mds-admin-nav-dot">
++          <span className="mds-visually-hidden">{t('frame.new')}</span>
++        </span>
++      ) : null}
++    </button>
++  );
++}
+diff --git a/ds/src/components/AdminFrame/AdminFrame.types.ts b/ds/src/components/AdminFrame/AdminFrame.types.ts
+new file mode 100644
+index 000000000..404166387
+--- /dev/null
++++ b/ds/src/components/AdminFrame/AdminFrame.types.ts
+@@ -0,0 +1,52 @@
++/**
++ * AdminFrame.types.ts — MICRO-ADMIN (31/12/2026, approved by the owner):
++ * the console's frame. From breakpoint.laptop-min (1024) up: a fixed side
++ * navigation and a top bar with the search. Below it: a top bar with the
++ * menu, the page's name and a search button; the menu opens the same
++ * navigation inside SidePanel. The app owns the route and every number.
++ */
++import type { HTMLAttributes, ReactNode, Ref } from 'react';
++
++export interface AdminFrameItem {
++  value: string;
++  label: string;
++  icon: ReactNode;
++  /** The count beside the name, ready to read («7», «100+»). */
++  count?: string;
++  /** Something new, without a number (a new fault). */
++  dot?: boolean;
++}
++
++export interface AdminFrameProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange' | 'title'> {
++  /** The navigation's accessible name and the panel's title («إدارة مايكرو»). */
++  label: string;
++  /** Mark and words at the top of the navigation. */
++  brand: ReactNode;
++  /** The groups in order; a gap parts them, no headings. */
++  groups: readonly (readonly AdminFrameItem[])[];
++  /** The current page. */
++  value: string;
++  onChange: (value: string) => void;
++  /** The page's name in the phone bar. */
++  title: string;
++  /** Phone: a way back instead of the menu, while one item is open. */
++  back?: { label: string; onPress: () => void };
++  /** Laptop: the search field. `/` focuses its input, by the key's PLACE
++   *  (so it works on an Arabic keyboard), never while typing. */
++  search: ReactNode;
++  /** Phone: opens the search. */
++  onSearch: () => void;
++  searchLabel: string;
++  /** The end of the top bar on the laptop, and under the menu on the
++   *  phone (the admin's name). One press inside it closes the menu. */
++  end?: ReactNode;
++  /** A line across the top of every page (offline). */
++  banner?: ReactNode;
++  /** The count told on the phone's menu button. */
++  menuCount?: string;
++  /** `pane` = the page fills the frame and scrolls inside itself
++   *  (SplitView). Default `page` = the page scrolls as one column. */
++  layout?: 'page' | 'pane';
++  children: ReactNode;
++  ref?: Ref<HTMLDivElement>;
++}
+diff --git a/ds/src/components/AdminFrame/README.md b/ds/src/components/AdminFrame/README.md
+new file mode 100644
+index 000000000..1943c9563
+--- /dev/null
++++ b/ds/src/components/AdminFrame/README.md
+@@ -0,0 +1,18 @@
++# AdminFrame
++
++الحالة: معتمد من المالك (31/12/2026)، لوحة إدارة مايكرو، الدفعة أ.
++
++إطار اللوحة: قائمة ثابتة وشريط علوي من 1024 (`breakpoint.laptop-min`)، وزر قائمة وبحث دونها.
++
++| الخاصية | معناها |
++|---|---|
++| `groups` | مجموعات القائمة. `count` نص جاهز («7»، «100+»)، و`dot` لجديد بلا رقم |
++| `value` و`onChange` | الصفحة الحالية |
++| `title` و`back` | شريط الهاتف: اسم الصفحة، و«رجوع» مكان زر القائمة |
++| `search` و`onSearch` | حقل اللابتوب، وزر الهاتف |
++| `end` | اسم المدير: في الشريط، وتحت القائمة على الهاتف |
++| `banner` | سطر فوق كل صفحة (انقطاع الاتصال) |
++| `layout` | `pane` لصفحة تتمرر أجزاؤها (`SplitView`) |
++
++- مفتاح `/` ينقل إلى البحث بمكانه على اللوحة، لا بحرفه (`lib/key-place`). لا يعمل أثناء الكتابة، ولا ونافذة مفتوحة.
++- لا مسارات ولا تخزين ولا شبكة: كلها عند التطبيق.
+diff --git a/ds/src/components/AdminFrame/index.ts b/ds/src/components/AdminFrame/index.ts
+new file mode 100644
+index 000000000..9835daa0b
+--- /dev/null
++++ b/ds/src/components/AdminFrame/index.ts
+@@ -0,0 +1,2 @@
++export { AdminFrame } from './AdminFrame';
++export type { AdminFrameItem, AdminFrameProps } from './AdminFrame.types';
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.css b/ds/src/components/BeforeAfter/BeforeAfter.css
+index 898be6b63..387a07621 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.css
++++ b/ds/src/components/BeforeAfter/BeforeAfter.css
+@@ -78,3 +78,31 @@
+   flex-direction: column;
+   gap: var(--mds-space-8);
+ }
++
++/* MICRO-ADMIN: قائمة فيها كلام: مسافة بين الصفوف، وتبدأ من أول السطر. */
++.mds-before-after-rows--text {
++  display: flex;
++  flex-direction: column;
++  gap: var(--mds-space-16);
++  margin: 0;
++}
++
++/* MICRO-ADMIN: صف من كلام: الاسم، ثم «كان»، ثم «صار»، تحت بعضها. */
++.mds-before-after-row--text {
++  flex-direction: column;
++  align-items: stretch;
++  gap: var(--mds-space-4);
++}
++
++.mds-before-after-side {
++  display: grid;
++  grid-template-columns: var(--mds-size-touch-min) minmax(0, 1fr);
++  align-items: baseline;
++  margin: 0;
++  overflow-wrap: anywhere;
++}
++
++.mds-before-after-side--was,
++.mds-before-after-word {
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.states.ts b/ds/src/components/BeforeAfter/BeforeAfter.states.ts
+index e386f25a9..c208f1857 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.states.ts
++++ b/ds/src/components/BeforeAfter/BeforeAfter.states.ts
+@@ -9,7 +9,6 @@ export const BeforeAfterStates = [
+   'idle',
+   'belowZero',
+   'hiddenBalances',
+-  'loading',
+-] as const;
++  'loading', 'text'] as const;
+ 
+ export type BeforeAfterStateId = (typeof BeforeAfterStates)[number];
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.test.tsx b/ds/src/components/BeforeAfter/BeforeAfter.test.tsx
+index 34cf87a80..47b144805 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.test.tsx
++++ b/ds/src/components/BeforeAfter/BeforeAfter.test.tsx
+@@ -102,3 +102,12 @@ describe('BeforeAfter (MICRO-R3-2 4-edit-movement — القرار 89)', () => {
+     expect(container.getAttribute('aria-busy') ?? container.querySelector('dl')?.getAttribute('aria-busy')).toBe('true');
+   });
+ });
++
++describe('MICRO-ADMIN: words', () => {
++  it('names both sides, and money rows beside it stay money', () => {
++    const { container } = render(<BeforeAfter heading="ما تغيّر" items={[{ label: 'السعر', now: '1', after: '2' }, { label: 'العنوان', now: { text: 'كراتين' }, after: { text: 'كراتين شحن' } }]} />);
++    expect(container.querySelector('.mds-before-after-row--text')!.textContent).toBe('العنوانكانكراتينصاركراتين شحن');
++    expect(container.querySelectorAll('.mds-money').length).toBeGreaterThanOrEqual(2);
++    expect(container.querySelector('[data-below]')).toBeNull();
++  });
++});
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.tsx b/ds/src/components/BeforeAfter/BeforeAfter.tsx
+index e933c46f8..8a78b3703 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.tsx
++++ b/ds/src/components/BeforeAfter/BeforeAfter.tsx
+@@ -37,9 +37,13 @@ import { Money } from '../Money/index';
+ import { Skeleton } from '../Skeleton/index';
+ import { StatusBadge } from '../StatusBadge/index';
+ import { AmountVisibilityProvider, useAmountVisibility } from '../../lib/amount-visibility';
+-import type { BeforeAfterProps, BeforeAfterRow } from './BeforeAfter.types';
++import type { MoneyInput } from '../../lib/format-money';
++import type { BeforeAfterProps, BeforeAfterRow, BeforeAfterText } from './BeforeAfter.types';
+ import './BeforeAfter.css';
+ 
++const isText = (side: BeforeAfterRow['now']): side is BeforeAfterText =>
++  typeof side === 'object' && side !== null;
++
+ export function BeforeAfter({
+   heading,
+   items,
+@@ -59,7 +63,7 @@ export function BeforeAfter({
+   // on (the same bullets everywhere a balance shows).
+   const balancesAreHidden = balancesHidden || contextHidden;
+   const idle = items.length === 0;
+-  const anyBelow = state === 'idle' && !balancesAreHidden && items.some((r) => (Number(r.after) || 0) < 0);
++  const anyBelow = state === 'idle' && !balancesAreHidden && items.some((r) => !isText(r.after) && (Number(r.after) || 0) < 0);
+ 
+   return (
+     <dl
+@@ -83,7 +87,7 @@ export function BeforeAfter({
+         /* §3: «لم تغيّر شيئاً بعد.» — the idle line under the heading. */
+         <dd className="mds-before-after-idle mds-type-body">{t('beforeAfter.idle' as ArKey)}</dd>
+       ) : (
+-        <dd className="mds-before-after-rows">
++        <dd className={items.some((r) => isText(r.now) || isText(r.after)) ? 'mds-before-after-rows mds-before-after-rows--text' : 'mds-before-after-rows'}>
+           {/* §3: الأرصدة وحدها تخفى — عمودا الآن وبعد يرقدان على نقاط
+               Money المخفية بمزوّد الإخفاء نفسه (قواعد 23.22 واحدة)،
+               ويعملان أيضاً حين يكون إخفاء التطبيق العام مشتعلاً من
+@@ -110,6 +114,28 @@ export function BeforeAfter({
+ 
+ /** One effect row: name at the start, now → arrow → after at the end. */
+ function EffectRow({ row, hidden }: { row: BeforeAfterRow; hidden: boolean }) {
++  // MICRO-ADMIN: words sit one above the other, each named — a long
++  // sentence never squeezes beside its own replacement.
++  if (isText(row.now) || isText(row.after)) {
++    const words = (side: BeforeAfterRow['now']) => (isText(side) ? side.text : String(side ?? ''));
++    return (
++      <div className="mds-before-after-row mds-before-after-row--text">
++        <dt className="mds-before-after-name mds-type-label">{row.label}</dt>
++        <dd className="mds-before-after-side mds-before-after-side--was">
++          <span className="mds-before-after-word mds-type-caption">{t('beforeAfter.was' as ArKey)}</span>
++          <span className="mds-type-body">{words(row.now)}</span>
++        </dd>
++        <dd className="mds-before-after-side">
++          <span className="mds-before-after-word mds-type-caption">{t('beforeAfter.now' as ArKey)}</span>
++          <span className="mds-type-body-strong">{words(row.after)}</span>
++        </dd>
++      </div>
++    );
++  }
++  return <MoneyRow label={row.label} now={row.now} after={row.after} hidden={hidden} />;
++}
++
++function MoneyRow({ hidden, ...row }: { label: string; now: MoneyInput; after: MoneyInput; hidden: boolean }) {
+   const afterNum = Number(row.after);
+   const below = !hidden && Number.isFinite(afterNum) && afterNum < 0;
+   return (
+diff --git a/ds/src/components/BeforeAfter/BeforeAfter.types.ts b/ds/src/components/BeforeAfter/BeforeAfter.types.ts
+index 9629ea625..8718a7d6f 100644
+--- a/ds/src/components/BeforeAfter/BeforeAfter.types.ts
++++ b/ds/src/components/BeforeAfter/BeforeAfter.types.ts
+@@ -11,6 +11,11 @@
+ import type { HTMLAttributes, ReactNode, Ref } from 'react';
+ import type { MoneyInput } from '../../lib/format-money';
+ 
++/** MICRO-ADMIN: a side that is words, not money (a listing's title). */
++export interface BeforeAfterText {
++  text: string;
++}
++
+ /** One effect row: the app's term, the number NOW, and the number the
+  *  save makes it. Only rows that CHANGE ride the table (§3: «يظهر فقط
+  *  ما سيتغير» — the app filters; a note-only edit sends no rows). */
+@@ -19,11 +24,11 @@ export interface BeforeAfterRow {
+    *  «ربح الشهر»). */
+   label: string;
+   /** The number as it is NOW (§3: 15 — caption, text-secondary). */
+-  now: MoneyInput;
++  now: MoneyInput | BeforeAfterText;
+   /** The number the save makes it (§3: 18, weight 600). The component
+    *  colors it: below zero renders red with the «تحت الصفر» badge and the
+    *  hint line (V04); a known zero stays ordinary. */
+-  after: MoneyInput;
++  after: MoneyInput | BeforeAfterText;
+ }
+ 
+ export interface BeforeAfterProps extends Omit<HTMLAttributes<HTMLDListElement>, 'children'> {
+diff --git a/ds/src/components/BeforeAfter/index.ts b/ds/src/components/BeforeAfter/index.ts
+index 0835aee88..14e30fbc1 100644
+--- a/ds/src/components/BeforeAfter/index.ts
++++ b/ds/src/components/BeforeAfter/index.ts
+@@ -1,3 +1,3 @@
+ export { BeforeAfter } from './BeforeAfter';
+-export type { BeforeAfterProps, BeforeAfterRow } from './BeforeAfter.types';
++export type { BeforeAfterProps, BeforeAfterRow, BeforeAfterText } from './BeforeAfter.types';
+ export { BeforeAfterStates, type BeforeAfterStateId } from './BeforeAfter.states';
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts b/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts
+index 3d1ca9774..e603dbc52 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.states.ts
+@@ -7,7 +7,6 @@
+ export const ConfirmSheetStates = [
+   'default',
+   'focused',
+-  'pressed',
+-] as const;
++  'pressed', 'center'] as const;
+ 
+ export type ConfirmSheetStateId = (typeof ConfirmSheetStates)[number];
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx b/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx
+index a1365537c..f8ec24726 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.test.tsx
+@@ -158,3 +158,12 @@ describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284, MICRO-R7 12 §2)', () => {
+     expect((bare.container.querySelector('.mds-confirm-sheet-back') as HTMLElement).textContent).toBe(BACK);
+   });
+ });
++
++describe('MICRO-ADMIN: placement', () => {
++  it('passes `center` to its sheet, and nothing by default', () => {
++    const { container, rerender } = render(<ConfirmSheet label="تتركه؟" caption="ن" value="اتركه" onPress={() => {}} onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--center')).toBeNull();
++    rerender(<ConfirmSheet placement="center" label="تتركه؟" caption="ن" value="اتركه" onPress={() => {}} onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--center')).not.toBeNull();
++  });
++});
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.tsx b/ds/src/components/ConfirmSheet/ConfirmSheet.tsx
+index fb46304ef..1f322fc9c 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.tsx
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.tsx
+@@ -33,6 +33,7 @@ export function ConfirmSheet({
+   value,
+   destructive = true,
+   dismissLabel,
++  placement = 'bottom',
+   onPress,
+   onDismiss,
+   className,
+@@ -63,6 +64,7 @@ export function ConfirmSheet({
+            question IS the sheet's header title (rendered once, #41), the
+            body carries the sentence and the stacked button pair. */
+         variant="choice"
++        placement={placement}
+         onDismiss={onDismiss}
+         className="mds-confirm-sheet__sheet"
+         role="alertdialog"
+diff --git a/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts b/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts
+index d733be769..e215ab66c 100644
+--- a/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts
++++ b/ds/src/components/ConfirmSheet/ConfirmSheet.types.ts
+@@ -40,6 +40,9 @@ export interface ConfirmSheetProps {
+    *  default «رجوع» (t('button.back')) — every existing confirm stays
+    *  word-identical. */
+   dismissLabel?: string;
++  /** MICRO-ADMIN: `center` = a window in the middle from 1024 up. Below it,
++   *  and by default, the sheet is unchanged. */
++  placement?: 'bottom' | 'center';
+   /** Fires when the destructive button is pressed. */
+   onPress: () => void;
+   /** Fires when «رجوع» (or dismissal: scrim/Escape) is chosen. */
+diff --git a/ds/src/components/DatePicker/DatePicker.css b/ds/src/components/DatePicker/DatePicker.css
+index c9e906cc6..819cc84a8 100644
+--- a/ds/src/components/DatePicker/DatePicker.css
++++ b/ds/src/components/DatePicker/DatePicker.css
+@@ -61,3 +61,30 @@
+   color: var(--mds-color-status-problem-fg);
+   margin-block-start: var(--mds-layout-field-to-help);
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026): التاريخ المكتوب ═══ */
++.mds-date-typed {
++  position: relative;
++  display: block;
++}
++
++.mds-date-typed-input {
++  inline-size: 100%;
++  padding-inline: var(--mds-size-touch-min) var(--mds-space-16);
++  font-variant-numeric: tabular-nums;
++  /* الأرقام LTR، والحقل نفسه في صفحة عربية: يبدأ الكلام من اليمين. */
++  text-align: end;
++}
++
++.mds-date-typed-input:disabled {
++  border-color: var(--mds-color-disabled-bg);
++  background-color: var(--mds-color-disabled-bg);
++  color: var(--mds-color-disabled-fg);
++}
++
++.mds-date-typed .mds-icon-button {
++  position: absolute;
++  inset-block: 0;
++  inset-inline-end: 0;
++  margin-block: auto;
++}
+diff --git a/ds/src/components/DatePicker/DatePicker.states.ts b/ds/src/components/DatePicker/DatePicker.states.ts
+index 4e80641ee..5cf79b020 100644
+--- a/ds/src/components/DatePicker/DatePicker.states.ts
++++ b/ds/src/components/DatePicker/DatePicker.states.ts
+@@ -15,7 +15,6 @@ export const DatePickerStates = [
+   'month-stepped',
+   'day-disabled',
+   'error',
+-  'disabled',
+-] as const;
++  'disabled', 'typed'] as const;
+ 
+ export type DatePickerStateId = (typeof DatePickerStates)[number];
+diff --git a/ds/src/components/DatePicker/DatePicker.test.tsx b/ds/src/components/DatePicker/DatePicker.test.tsx
+index 5c36c93a5..9f250b382 100644
+--- a/ds/src/components/DatePicker/DatePicker.test.tsx
++++ b/ds/src/components/DatePicker/DatePicker.test.tsx
+@@ -1,3 +1,4 @@
++import { readDate, writeDate } from './typed-date';
+ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+ import { afterEach, describe, expect, it, vi } from 'vitest';
+ import { ar } from '../../i18n/ar';
+@@ -195,3 +196,32 @@ function visibleText(root: HTMLElement): string {
+   }
+   return out;
+ }
++
++describe('MICRO-ADMIN: the typed date', () => {
++  it('writes the slashes and reads Arabic digits; deleting never fights back', () => {
++    expect(writeDate('31', '3')).toBe('31/');
++    expect(writeDate('31122029')).toBe('31/12/2029');
++    expect(writeDate('\u0663\u0661\u0661\u0662\u0662\u0660\u0662\u0669')).toBe('31/12/2029');
++    expect(writeDate('31', '31/')).toBe('31');
++  });
++  it('refuses a day that does not exist, and honours both ends', () => {
++    expect(readDate('31/02/2030')).toBe('format');
++    expect(readDate('29/02/2028')).toBe('ok');
++    expect(readDate('30/12/2026', '31/12/2026')).toBe('before');
++    expect(readDate('31/12/2026', '31/12/2026')).toBe('ok');
++    expect(readDate('01/01/2050', undefined, '01/01/2040')).toBe('after');
++  });
++  it('reports a whole date only, and names the mistake after leaving', () => {
++    const onChange = vi.fn();
++    render(<DatePicker typed label="تاريخ الانتهاء" onChange={onChange} />);
++    const input = screen.getByRole('textbox', { name: 'تاريخ الانتهاء' });
++    fireEvent.change(input, { target: { value: '3112' } });
++    expect(onChange).not.toHaveBeenCalled();
++    expect(screen.queryByText(/اكتب التاريخ هكذا/)).toBeNull();
++    fireEvent.blur(input);
++    expect(input.getAttribute('aria-invalid')).toBe('true');
++    fireEvent.change(input, { target: { value: '31122029' } });
++    expect(onChange).toHaveBeenLastCalledWith('31/12/2029');
++    expect(input.hasAttribute('aria-invalid')).toBe(false);
++  });
++});
+diff --git a/ds/src/components/DatePicker/DatePicker.tsx b/ds/src/components/DatePicker/DatePicker.tsx
+index 75e160a4f..9e4080ad1 100644
+--- a/ds/src/components/DatePicker/DatePicker.tsx
++++ b/ds/src/components/DatePicker/DatePicker.tsx
+@@ -17,7 +17,7 @@
+  *   «<التسمية>، 30 تشرين الثاني 2026» (the Levantine month through the
+  *   format-period words — host overrides flow in, 3ج.1).
+  */
+-import { useState } from 'react';
++import { useId, useState } from 'react';
+ import { t } from '../../i18n/ar';
+ import { CalendarIcon, ClearIcon } from '../../icons';
+ import { formatPeriod } from '../../lib/format-period';
+@@ -25,6 +25,7 @@ import { IsolatedText } from '../../lib/isolate';
+ import { usePress } from '../../lib/use-press';
+ import { IconButton } from '../IconButton/index';
+ import { MonthSheet } from './MonthSheet';
++import { readDate, writeDate } from './typed-date';
+ import type { DatePickerProps } from './DatePicker.types';
+ import './DatePicker.css';
+ 
+@@ -37,6 +38,7 @@ export function DatePicker({
+   optional = false,
+   disabled = false,
+   state = 'idle',
++  typed = false,
+   className,
+   id,
+   style,
+@@ -62,6 +64,9 @@ export function DatePicker({
+   return (
+     <span ref={ref} id={id} style={style} className={classes} data-ds-check="date-picker" {...rest}>
+       <span className="mds-date-field-label mds-type-label">{label}</span>
++      {typed ? (
++        <TypedField label={label} value={value} min={min} max={max} disabled={disabled} missing={state === 'error'} onChange={onChange} onOpen={() => setOpen(true)} />
++      ) : (
+       <FieldButton
+         name={name}
+         text={value}
+@@ -72,7 +77,8 @@ export function DatePicker({
+         optional={optional}
+         onClearValue={() => onChange?.(undefined)}
+       />
+-      {state === 'error' ? (
++      )}
++      {state === 'error' && !typed ? (
+         <span className="mds-date-field-error mds-type-caption">{t('dateQuick.choose')}</span>
+       ) : null}
+       {open ? (
+@@ -92,6 +98,72 @@ export function DatePicker({
+   );
+ }
+ 
++/** MICRO-ADMIN: the typed field. A complete valid date is reported at once;
++ *  an unfinished or impossible one is named when the field is left, never
++ *  while it is being written. */
++function TypedField({ label, value, min, max, disabled, missing, onChange, onOpen }: {
++  label: string;
++  value: string | undefined;
++  min: string | undefined;
++  max: string | undefined;
++  disabled: boolean;
++  missing: boolean;
++  onChange: ((value: string | undefined) => void) | undefined;
++  onOpen: () => void;
++}) {
++  const errorId = useId();
++  const [draft, setDraft] = useState(value ?? '');
++  const [seen, setSeen] = useState(value);
++  const [left, setLeft] = useState(false);
++  // The calendar (or the app) moved the value: the text follows it.
++  if (seen !== value) {
++    setSeen(value);
++    if (value !== undefined) setDraft(value);
++  }
++  const read = readDate(draft, min, max);
++  const error =
++    left && draft !== '' && read !== 'ok'
++      ? read === 'before'
++        ? t('datePicker.beforeMin', { min: min ?? '' })
++        : read === 'after'
++          ? t('datePicker.afterMax', { max: max ?? '' })
++          : t('datePicker.format')
++      : missing && draft === ''
++        ? t('dateQuick.choose')
++        : undefined;
++  return (
++    <>
++      <span className="mds-date-typed">
++        <input
++          type="text"
++          inputMode="numeric"
++          autoComplete="off"
++          dir="ltr"
++          aria-label={label}
++          aria-invalid={error ? true : undefined}
++          aria-describedby={error ? errorId : undefined}
++          placeholder="DD/MM/YYYY"
++          className={['mds-text-field-input mds-date-typed-input', error ? 'mds-date-field-box--error' : ''].filter(Boolean).join(' ')}
++          disabled={disabled}
++          value={draft}
++          onFocus={() => setLeft(false)}
++          onBlur={() => setLeft(true)}
++          onChange={(e) => {
++            const next = writeDate(e.target.value, draft);
++            setDraft(next);
++            const good = readDate(next, min, max) === 'ok' ? next : undefined;
++            if (good !== value) onChange?.(good);
++          }}
++        />
++        <IconButton label={t('datePicker.openCalendar', { label })} disabled={disabled} onPress={onOpen}>
++          <CalendarIcon size={20} />
++        </IconButton>
++      </span>
++      {error ? <span id={errorId} className="mds-date-field-error mds-type-caption">{IsolatedText({ text: error })}</span> : null}
++    </>
++  );
++}
++
+ /** The display field: the TextField-look trigger, the calendar icon, and
+  *  the optional clear button. */
+ function FieldButton({
+diff --git a/ds/src/components/DatePicker/DatePicker.types.ts b/ds/src/components/DatePicker/DatePicker.types.ts
+index 3e4eb7d3c..2f690f1eb 100644
+--- a/ds/src/components/DatePicker/DatePicker.types.ts
++++ b/ds/src/components/DatePicker/DatePicker.types.ts
+@@ -23,6 +23,10 @@ export interface DatePickerProps extends Omit<HTMLAttributes<HTMLSpanElement>, '
+   /** An OPTIONAL field carries the clear button when it has a value
+    *  (§3.4-2 — the lesson rule 67 «اختياري» mark is the host's own). */
+   optional?: boolean;
++  /** MICRO-ADMIN: the date is typed (DD/MM/YYYY; the slashes write
++   *  themselves), and the calendar stays one press away. For far dates — a
++   *  document that ends in five years. Default false: the field as it was. */
++  typed?: boolean;
+   /** Disables the field (23.2). */
+   disabled?: boolean;
+   /** idle · error — the error looks like TextField's (§3.4-4). */
+diff --git a/ds/src/components/DatePicker/typed-date.ts b/ds/src/components/DatePicker/typed-date.ts
+new file mode 100644
+index 000000000..0294089bc
+--- /dev/null
++++ b/ds/src/components/DatePicker/typed-date.ts
+@@ -0,0 +1,47 @@
++/**
++ * typed-date.ts — MICRO-ADMIN: reading and writing a typed DD/MM/YYYY.
++ * Pure: no clock, no locale. Arabic-Indic digits become 0-9 (the code
++ * points are entry data, as in lib/normalize-amount).
++ */
++const ARABIC_INDIC_ZERO = 0x0660;
++
++/** What the field shows after a keystroke: digits, with the slashes placed.
++ *  Deleting never fights the finger: a removed slash stays removed. */
++export function writeDate(raw: string, before = ''): string {
++  let digits = '';
++  for (const ch of raw) {
++    const code = ch.codePointAt(0)!;
++    if (code >= ARABIC_INDIC_ZERO && code <= ARABIC_INDIC_ZERO + 9) digits += String(code - ARABIC_INDIC_ZERO);
++    else if (ch >= '0' && ch <= '9') digits += ch;
++  }
++  digits = digits.slice(0, 8);
++  const deleting = raw.length < before.length;
++  const parts = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)];
++  let out = parts[0]!;
++  if (digits.length > 2 || (digits.length === 2 && !deleting)) out += `/${parts[1]}`;
++  if (digits.length > 4 || (digits.length === 4 && !deleting)) out += `/${parts[2]}`;
++  return out;
++}
++
++/** YYYYMMDD, or undefined when the day does not exist. */
++function order(text: string): number | undefined {
++  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text);
++  if (!m) return undefined;
++  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
++  const date = new Date(Date.UTC(y, mo - 1, d));
++  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return undefined;
++  return y * 10000 + mo * 100 + d;
++}
++
++export type DateReading = 'ok' | 'format' | 'before' | 'after';
++
++/** `min` and `max` are selectable themselves, exactly like the calendar's. */
++export function readDate(text: string, min?: string, max?: string): DateReading {
++  const day = order(text);
++  if (day === undefined) return 'format';
++  const lo = min === undefined ? undefined : order(min);
++  const hi = max === undefined ? undefined : order(max);
++  if (lo !== undefined && day < lo) return 'before';
++  if (hi !== undefined && day > hi) return 'after';
++  return 'ok';
++}
+diff --git a/ds/src/components/Gallery/Gallery.css b/ds/src/components/Gallery/Gallery.css
+index 93de94dc0..443bde9c8 100644
+--- a/ds/src/components/Gallery/Gallery.css
++++ b/ds/src/components/Gallery/Gallery.css
+@@ -480,3 +480,55 @@
+ .mds-gallery--bleed.mds-gallery--dots-overlay .mds-gallery-dots {
+   padding: 6px var(--mds-space-8);
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026): المراجعة — كل الصور معاً ═══ */
++.mds-gallery-review {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--mds-space-12);
++}
++
++@media (min-width: 64rem) {
++  .mds-gallery-review {
++    grid-template-columns: repeat(auto-fill, minmax(var(--mds-size-photo-tile-min), 1fr));
++  }
++}
++
++.mds-gallery-review-item {
++  margin: 0;
++}
++
++.mds-gallery-review-open {
++  position: relative;
++  display: block;
++  inline-size: 100%;
++  aspect-ratio: 4 / 3;
++  padding: 0;
++  overflow: hidden;
++  border: none;
++  border-radius: var(--mds-radius-md);
++  background-color: var(--mds-color-surface-well);
++  cursor: pointer;
++}
++
++.mds-gallery-review-open .mds-status-badge {
++  position: absolute;
++  inset-block-start: var(--mds-space-8);
++  inset-inline-start: var(--mds-space-8);
++}
++
++/* المرفوضة تبهت، وعليها كلمتها: لا يحمل اللون المعنى وحده. */
++.mds-gallery-review-item--rejected .mds-gallery-photo {
++  opacity: 0.4;
++}
++
++.mds-gallery-review-foot {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++}
++
++.mds-gallery-review-number {
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/Gallery/Gallery.states.ts b/ds/src/components/Gallery/Gallery.states.ts
+index 7b3b4dda4..43925ced4 100644
+--- a/ds/src/components/Gallery/Gallery.states.ts
++++ b/ds/src/components/Gallery/Gallery.states.ts
+@@ -3,6 +3,6 @@
+  * ADDENDUM §1.2): four photos, two, one (no dots), a photo still
+  * loading; the viewer at rest, zoomed, and a failed photo.
+  */
+-export const GalleryStates = ['four', 'two', 'single', 'loading', 'viewer', 'viewer-zoomed', 'viewer-failed'] as const;
++export const GalleryStates = ['four', 'two', 'single', 'loading', 'viewer', 'viewer-zoomed', 'viewer-failed', 'review'] as const;
+ 
+ export type GalleryStateId = (typeof GalleryStates)[number];
+diff --git a/ds/src/components/Gallery/Gallery.test.tsx b/ds/src/components/Gallery/Gallery.test.tsx
+index c74f7e9dd..1efd0d647 100644
+--- a/ds/src/components/Gallery/Gallery.test.tsx
++++ b/ds/src/components/Gallery/Gallery.test.tsx
+@@ -316,3 +316,19 @@ describe('Gallery dots="overlay" (13-market S12/S13)', () => {
+     expect(css).toContain('var(--mds-space-12)');
+   });
+ });
++
++describe('MICRO-ADMIN: review', () => {
++  it('shows every photo with its number, opens one, turns one down and back', () => {
++    const onOpen = vi.fn();
++    const onReject = vi.fn();
++    render(<Gallery mode="review" items={[{ value: 'a' }, { value: 'b', fresh: true }, { value: 'c', rejected: true, fresh: true }]} onOpen={onOpen} onReject={onReject} />);
++    expect(screen.getByText('جديدة')).not.toBeNull();
++    expect(screen.getAllByText('مرفوضة')).toHaveLength(1);
++    fireEvent.click(screen.getByRole('button', { name: 'كبّر الصورة 2' }));
++    expect(onOpen).toHaveBeenCalledWith(1);
++    fireEvent.click(screen.getByRole('button', { name: 'ارفض الصورة 1' }), { detail: 0 });
++    expect(onReject).toHaveBeenLastCalledWith(0, true);
++    fireEvent.click(screen.getByRole('button', { name: 'أعد الصورة 3' }), { detail: 0 });
++    expect(onReject).toHaveBeenLastCalledWith(2, false);
++  });
++});
+diff --git a/ds/src/components/Gallery/Gallery.tsx b/ds/src/components/Gallery/Gallery.tsx
+index 07af88687..ac00ae480 100644
+--- a/ds/src/components/Gallery/Gallery.tsx
++++ b/ds/src/components/Gallery/Gallery.tsx
+@@ -26,7 +26,9 @@
+ import { useEffect, useRef, useState } from 'react';
+ import { t } from '../../i18n/ar';
+ import { CloseIcon, DangerIcon, ZoomInIcon, ZoomOutIcon } from '../../icons';
++import { Button } from '../Button/index';
+ import { IconButton } from '../IconButton/index';
++import { StatusBadge } from '../StatusBadge/index';
+ import type { GalleryProps } from './Gallery.types';
+ import './Gallery.css';
+ 
+@@ -50,6 +52,8 @@ export function Gallery({
+   dots = 'strip',
+   overlays,
+   onDismiss,
++  onOpen,
++  onReject,
+   className,
+   id,
+   style,
+@@ -120,6 +124,38 @@ export function Gallery({
+     onChange?.(next);
+   };
+ 
++  if (mode === 'review') {
++    // MICRO-ADMIN: the reviewer sees every photo together; each carries its
++    // number, so a written reason can name it.
++    return (
++      <div ref={ref} id={id} style={style} className={['mds-gallery-review', className].filter(Boolean).join(' ')} data-ds-check="gallery" {...rest}>
++        {items.map((item, i) => {
++          const n = i + 1;
++          return (
++            <figure key={`${item.value}-${i}`} className={item.rejected ? 'mds-gallery-review-item mds-gallery-review-item--rejected' : 'mds-gallery-review-item'}>
++              <button type="button" className="mds-gallery-review-open" aria-label={t('gallery.srOpen', { n })} onClick={() => onOpen?.(i)}>
++                <img className="mds-gallery-photo" src={item.value} alt="" />
++                {item.rejected ? (
++                  <StatusBadge tone="problem" label={t('gallery.rejected')} />
++                ) : item.fresh ? (
++                  <StatusBadge tone="info" label={t('gallery.new')} />
++                ) : null}
++              </button>
++              <figcaption className="mds-gallery-review-foot">
++                <span className="mds-gallery-review-number mds-type-label">{t('gallery.photo', { n })}</span>
++                {onReject ? (
++                  <Button variant="text" aria-label={t(item.rejected ? 'gallery.srRestore' : 'gallery.srReject', { n })} onPress={() => onReject(i, !item.rejected)}>
++                    {t(item.rejected ? 'gallery.restore' : 'gallery.reject')}
++                  </Button>
++                ) : null}
++              </figcaption>
++            </figure>
++          );
++        })}
++      </div>
++    );
++  }
++
+   if (mode === 'viewer') {
+     return (
+       <GalleryViewer
+diff --git a/ds/src/components/Gallery/Gallery.types.ts b/ds/src/components/Gallery/Gallery.types.ts
+index 4ad368a0a..029ad34fb 100644
+--- a/ds/src/components/Gallery/Gallery.types.ts
++++ b/ds/src/components/Gallery/Gallery.types.ts
+@@ -18,6 +18,10 @@ export interface GalleryItem {
+   value: string;
+   /** The alt word (the listing's title) for the screen reader. */
+   caption?: string;
++  /** MICRO-ADMIN (`review` only): added since the last published version. */
++  fresh?: boolean;
++  /** MICRO-ADMIN (`review` only): this photo is turned down. */
++  rejected?: boolean;
+ }
+ 
+ /** One overlay button over the bleed photo strip (market §2.1.3). */
+@@ -58,7 +62,12 @@ export interface GalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCh
+   onChange?: (value: number) => void;
+   /** The rendering mode: `inline` (the strip, the default) or `viewer`
+    *  (the fullscreen layer — ADDENDUM §1.2). */
+-  mode?: 'inline' | 'viewer';
++  mode?: 'inline' | 'viewer' | 'review';
++  /** `review`: every photo at once in a grid. A press on a photo asks the
++   *  app to open it large (`viewer`). */
++  onOpen?: (index: number) => void;
++  /** `review`: the button under a photo turned it down or restored it. */
++  onReject?: (index: number, rejected: boolean) => void;
+   /** Fires when the viewer asks to close (the X, Esc, the drag-down
+    *  threshold). The app unmounts the mode — the exit motion is the
+    *  honest close (و-2 item 30). */
+diff --git a/ds/src/components/ObjectRow/ObjectRow.css b/ds/src/components/ObjectRow/ObjectRow.css
+index 6a4e1b43b..659b0d337 100644
+--- a/ds/src/components/ObjectRow/ObjectRow.css
++++ b/ds/src/components/ObjectRow/ObjectRow.css
+@@ -470,3 +470,10 @@
+ .mds-object-row--share .mds-object-row-end {
+   align-self: flex-start;
+ }
++
++/* MICRO-ADMIN: مرور الفأرة، بلون الضغط نفسه. لا يصل إلى اللمس (23.2). */
++@media (hover: hover) and (pointer: fine) {
++  .mds-object-row:not(.mds-object-row--passive, .mds-object-row--current, :disabled):hover {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++}
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.css b/ds/src/components/ReviewQueueItem/ReviewQueueItem.css
+index e3b058870..593b098ad 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.css
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.css
+@@ -23,3 +23,21 @@
+   background-color: var(--mds-role-dot-unread);
+   flex: none;
+ }
++
++/* MICRO-ADMIN: العمر تجاوز حده، والعنصر المفتوح بجانب القائمة. */
++.mds-review-queue-item-age--problem {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--mds-layout-badge-icon-gap);
++  font-weight: var(--mds-type-caption-strong-weight);
++  color: var(--mds-color-status-problem-fg);
++}
++
++/* المفتوح قرص مدوّر داخل البطاقة، والكلام يبقى على خطه. */
++.mds-review-queue-item.mds-object-row--current {
++  inline-size: calc(100% - 2 * var(--mds-space-8));
++  margin-inline: var(--mds-space-8);
++  padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-space-8));
++  border-radius: var(--mds-radius-md);
++  background-color: var(--mds-role-selected-bg);
++}
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts b/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts
+index 9b50f2050..c7276ed49 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.states.ts
+@@ -2,6 +2,6 @@
+  * ReviewQueueItem.states.ts — the component's axis (BATCH2-SPECS §6.1):
+  * a fresh unread item, an opened one (no dot), and one with no age yet.
+  */
+-export const ReviewQueueItemStates = ['unread', 'opened', 'no-age'] as const;
++export const ReviewQueueItemStates = ['unread', 'opened', 'no-age', 'late', 'selected'] as const;
+ 
+ export type ReviewQueueItemStateId = (typeof ReviewQueueItemStates)[number];
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx b/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx
+index 0c296b518..cf5f391bc 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.test.tsx
+@@ -53,3 +53,16 @@ describe('ReviewQueueItem (BATCH2-SPECS §6.1)', () => {
+     expect(onPress).toHaveBeenCalledTimes(1);
+   });
+ });
++
++describe('MICRO-ADMIN: late, and open beside the list', () => {
++  it('the late age carries an icon with its colour', () => {
++    const { container } = render(<ReviewQueueItem label="الحجز" caption="حجز" age="يوم" ageTone="problem" selected onPress={() => {}} />);
++    expect(container.querySelector('.mds-review-queue-item-age--problem svg')).not.toBeNull();
++    expect(container.querySelector('.mds-object-row--current')!.getAttribute('aria-current')).toBe('true');
++  });
++  it('is plain by default', () => {
++    const { container } = render(<ReviewQueueItem label="الحجز" caption="حجز" age="يوم" />);
++    expect(container.querySelector('.mds-review-queue-item-age')!.className).toBe('mds-review-queue-item-age mds-type-caption');
++    expect(container.querySelector('svg')).toBeNull();
++  });
++});
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx b/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx
+index f5573c790..22e3cb60f 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.tsx
+@@ -15,6 +15,7 @@
+  *   the row's pieces after, «،» between.
+  */
+ import { t } from '../../i18n/ar';
++import { ToneProblemIcon } from '../../icons';
+ import { ObjectRow } from '../ObjectRow/index';
+ import type { ReviewQueueItemProps } from './ReviewQueueItem.types';
+ import './ReviewQueueItem.css';
+@@ -24,6 +25,7 @@ export function ReviewQueueItem({
+   caption,
+   age,
+   unread = false,
++  ageTone = 'neutral',
+   leading,
+   landed,
+   onLandedEnd,
+@@ -53,7 +55,17 @@ export function ReviewQueueItem({
+       leading={leading}
+       trailing={
+         <span className="mds-review-queue-item-end">
+-          {age ? <span className="mds-review-queue-item-age mds-type-caption">{t('review.sinceAgo', { duration: age })}</span> : null}
++          {age ? (
++            <span
++              className={[
++                'mds-review-queue-item-age mds-type-caption',
++                ageTone === 'problem' ? 'mds-review-queue-item-age--problem' : '',
++              ].filter(Boolean).join(' ')}
++            >
++              {ageTone === 'problem' ? <ToneProblemIcon size={16} /> : null}
++              {t('review.sinceAgo', { duration: age })}
++            </span>
++          ) : null}
+           {unread ? <span className="mds-review-queue-item-dot" aria-hidden="true" /> : null}
+         </span>
+       }
+diff --git a/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts b/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts
+index d8be37d24..0bb999b20 100644
+--- a/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts
++++ b/ds/src/components/ReviewQueueItem/ReviewQueueItem.types.ts
+@@ -17,4 +17,10 @@ export interface ReviewQueueItemProps extends Omit<ObjectRowProps, 'caption' | '
+   age?: string;
+   /** Not opened yet: the dot-unread at the end + «غير مقروء» in the sr name. */
+   unread?: boolean;
++  /** MICRO-ADMIN: `problem` = the age passed its limit; it takes the problem
++   *  colour AND the tone icon, never the colour alone. */
++  ageTone?: 'neutral' | 'problem';
++  /** MICRO-ADMIN: the item open beside the list (`selected` of ObjectRow)
++   *  now paints brand-selected-bg here. */
++  selected?: boolean;
+ }
+diff --git a/ds/src/components/SearchField/SearchField.css b/ds/src/components/SearchField/SearchField.css
+index ddbe5b538..c7a6c4c98 100644
+--- a/ds/src/components/SearchField/SearchField.css
++++ b/ds/src/components/SearchField/SearchField.css
+@@ -111,3 +111,102 @@
+     transition: none;
+   }
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026): النتائج تحت الحقل ═══ */
++.mds-search-field-key {
++  flex: none;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  inline-size: var(--mds-size-badge);
++  block-size: var(--mds-size-badge);
++  margin-inline-end: var(--mds-space-12);
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-sm);
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-field:has(> .mds-search-results) {
++  position: relative;
++}
++
++.mds-search-results {
++  position: absolute;
++  inset-inline: 0;
++  inset-block-start: calc(100% + var(--mds-space-8));
++  z-index: var(--mds-layer-sheet);
++  box-sizing: border-box;
++  max-block-size: 70vh;
++  padding-block: var(--mds-space-8);
++  overflow: hidden auto;
++  overscroll-behavior: contain;
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-lg);
++  background-color: var(--mds-color-surface);
++  box-shadow: var(--mds-elevation-float);
++  color: var(--mds-color-text-primary);
++}
++
++/* على الهاتف: تتبع الحقل في الصفحة نفسها، فتتمرر معها. */
++.mds-search-results--inline {
++  position: static;
++  padding-block: 0;
++  max-block-size: none;
++  border: none;
++  border-radius: 0;
++  background-color: transparent;
++  box-shadow: none;
++}
++
++.mds-search-results-heading {
++  padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-4);
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-results-message {
++  padding: var(--mds-space-16);
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-result {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-12);
++  min-block-size: var(--mds-size-control-lg);
++  box-sizing: border-box;
++  padding: var(--mds-space-8) var(--mds-space-16);
++  cursor: pointer;
++}
++
++.mds-search-result:active {
++  background-color: var(--mds-role-pressed-on-surface);
++}
++
++/* السهم على هذه النتيجة: خلفية وإطار، لا خلفية وحدها. */
++.mds-search-result--active {
++  background-color: var(--mds-role-selected-bg);
++  box-shadow: inset 0 0 0 var(--mds-border-field-focus) var(--mds-role-focus-ring);
++}
++
++@media (hover: hover) and (pointer: fine) {
++  .mds-search-result:not(.mds-search-result--active):hover {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++}
++
++/* الأيقونة هادئة، والكلام أولاً. */
++.mds-search-result > svg {
++  flex: none;
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-result-text {
++  display: flex;
++  flex-direction: column;
++  min-inline-size: 0;
++  overflow-wrap: anywhere;
++}
++
++.mds-search-result-caption {
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/SearchField/SearchField.states.ts b/ds/src/components/SearchField/SearchField.states.ts
+index e12be05b8..132d3acb7 100644
+--- a/ds/src/components/SearchField/SearchField.states.ts
++++ b/ds/src/components/SearchField/SearchField.states.ts
+@@ -9,7 +9,6 @@ export const SearchFieldStates = [
+   'default',
+   'focused',
+   'disabled',
+-  'withText',
+-] as const;
++  'withText', 'results', 'message'] as const;
+ 
+ export type SearchFieldStateId = (typeof SearchFieldStates)[number];
+diff --git a/ds/src/components/SearchField/SearchField.test.tsx b/ds/src/components/SearchField/SearchField.test.tsx
+index 02bfbf3f8..25b6d5b47 100644
+--- a/ds/src/components/SearchField/SearchField.test.tsx
++++ b/ds/src/components/SearchField/SearchField.test.tsx
+@@ -1,4 +1,4 @@
+-import { render, fireEvent } from '@testing-library/react';
++import { render, fireEvent, screen } from '@testing-library/react';
+ import { describe, expect, it, vi } from 'vitest';
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+@@ -55,3 +55,55 @@ describe('SearchField (ADDENDUM §1.1)', () => {
+     expect(css).toContain('--mds-color-disabled-fg');
+   });
+ });
++
++describe('MICRO-ADMIN: results under the field', () => {
++  const groups = [
++    { label: 'أشخاص', items: [{ value: 'p1', label: 'سامر' }] },
++    { label: 'حجوزات', items: [{ value: 'b1', label: 'الحجز 20931' }, { value: 'b2', label: 'الحجز 20944' }] },
++  ];
++  const setup = (over = {}) => {
++    const onSelect = vi.fn();
++    const onDismiss = vi.fn();
++    render(<SearchField label="ابحث" value="209" results={{ label: 'نتائج البحث', groups, onSelect, onDismiss, ...over }} />);
++    return { input: screen.getByRole('combobox'), onSelect, onDismiss };
++  };
++  it('without results it stays a searchbox', () => {
++    render(<SearchField label="ابحث" />);
++    expect(screen.getByRole('searchbox').hasAttribute('aria-expanded')).toBe(false);
++  });
++  it('Enter takes the first; the arrows walk across the groups and wrap', () => {
++    const { input, onSelect } = setup();
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).toHaveBeenLastCalledWith('p1');
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    expect(input.getAttribute('aria-activedescendant')).toBe(screen.getAllByRole('option')[1]!.id);
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).toHaveBeenLastCalledWith('b1');
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).toHaveBeenLastCalledWith('p1');
++  });
++  it('Escape and a press outside dismiss; a press inside does not', () => {
++    const { input, onDismiss } = setup();
++    fireEvent.pointerDown(screen.getAllByRole('option')[0]!);
++    expect(onDismiss).not.toHaveBeenCalled();
++    fireEvent.keyDown(input, { key: 'Escape' });
++    fireEvent.pointerDown(document.body);
++    expect(onDismiss).toHaveBeenCalledTimes(2);
++  });
++  it('a message stands alone, and Enter opens nothing', () => {
++    const { input, onSelect } = setup({ message: 'لا نتائج.' });
++    expect(screen.getByRole('status').textContent).toBe('لا نتائج.');
++    expect(screen.queryAllByRole('option')).toHaveLength(0);
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).not.toHaveBeenCalled();
++  });
++  it('inline results follow the field, never float inside it', () => {
++    setup({ placement: 'inline' });
++    const list = document.querySelector('.mds-search-results--inline')!;
++    expect(list.closest('.mds-search-field')).toBeNull();
++    expect(list.previousElementSibling!.className).toContain('mds-search-field');
++  });
++});
+diff --git a/ds/src/components/SearchField/SearchField.tsx b/ds/src/components/SearchField/SearchField.tsx
+index 5a3a31d2c..4c7701a1b 100644
+--- a/ds/src/components/SearchField/SearchField.tsx
++++ b/ds/src/components/SearchField/SearchField.tsx
+@@ -15,10 +15,11 @@
+  *   exception — no visible field label).
+  * - Motion: the clear button fades motion.quick (§1.1-5).
+  */
++import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+ import { SearchIcon, ClearIcon } from '../../icons';
+ import { usePress } from '../../lib/use-press';
+ import { t } from '../../i18n/ar';
+-import type { SearchFieldProps } from './SearchField.types';
++import type { SearchFieldProps, SearchResults } from './SearchField.types';
+ import './SearchField.css';
+ 
+ export function SearchField({
+@@ -27,6 +28,8 @@ export function SearchField({
+   value = '',
+   onChange,
+   disabled = false,
++  results,
++  shortcut,
+   className,
+   id,
+   style,
+@@ -34,6 +37,48 @@ export function SearchField({
+   ...rest
+ }: SearchFieldProps) {
+   const hasText = value.length > 0;
++  const listId = useId();
++  const rootRef = useRef<HTMLDivElement | null>(null);
++  const flat = results && !results.message ? results.groups.flatMap((g) => g.items) : [];
++  const [at, setAt] = useState(-1);
++  // The query changed: the arrows start again from the top.
++  const [query, setQuery] = useState(value);
++  if (query !== value) {
++    setQuery(value);
++    setAt(-1);
++  }
++  const active = at < flat.length ? at : -1;
++  const onDismiss = results?.onDismiss;
++  const drop = results !== undefined && results.placement !== 'inline';
++  useEffect(() => {
++    if (!drop || !onDismiss) return undefined;
++    const outside = (e: PointerEvent) => {
++      if (!rootRef.current?.contains(e.target as Node)) onDismiss();
++    };
++    document.addEventListener('pointerdown', outside);
++    return () => document.removeEventListener('pointerdown', outside);
++  }, [drop, onDismiss]);
++  useEffect(() => {
++    if (active >= 0) document.getElementById(`${listId}-${active}`)?.scrollIntoView?.({ block: 'nearest' });
++  }, [active, listId]);
++  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
++    if (!results) return;
++    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
++      if (!flat.length) return;
++      e.preventDefault();
++      const step = e.key === 'ArrowDown' ? 1 : -1;
++      setAt(active < 0 && step < 0 ? flat.length - 1 : (active + step + flat.length) % flat.length);
++    } else if (e.key === 'Enter') {
++      const hit = flat[Math.max(active, 0)];
++      if (!hit) return;
++      e.preventDefault();
++      results.onSelect(hit.value);
++    } else if (e.key === 'Escape') {
++      e.preventDefault();
++      e.stopPropagation();
++      results.onDismiss();
++    }
++  };
+   const classes = [
+     'mds-search-field',
+     disabled ? 'mds-search-field--disabled' : '',
+@@ -42,13 +87,30 @@ export function SearchField({
+     .filter(Boolean)
+     .join(' ');
+ 
+-  return (
+-    <div ref={ref} id={id} style={style} className={classes} data-ds-check="search-field" {...rest}>
++  const inline = results?.placement === 'inline';
++  const field = (
++    <div
++      ref={(node) => {
++        rootRef.current = node;
++        if (typeof ref === 'function') ref(node);
++        else if (ref) ref.current = node;
++      }}
++      id={id}
++      style={style}
++      className={classes}
++      data-ds-check="search-field"
++      {...rest}
++    >
+       <SearchIcon size={20} />
+       <input
+         type="search"
+         className="mds-search-field-input"
+-        role="searchbox"
++        role={results ? 'combobox' : 'searchbox'}
++        aria-expanded={results ? true : undefined}
++        aria-controls={results ? listId : undefined}
++        aria-autocomplete={results ? 'list' : undefined}
++        aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
++        onKeyDown={results ? onKeyDown : undefined}
+         aria-label={label}
+         placeholder={placeholder}
+         value={value}
+@@ -62,7 +124,60 @@ export function SearchField({
+             onChange?.('');
+           }}
+         />
++      ) : shortcut ? (
++        <kbd className="mds-search-field-key mds-type-label" aria-hidden="true">{shortcut}</kbd>
++      ) : null}
++      {results && !inline ? <Results id={listId} results={results} active={active} /> : null}
++    </div>
++  );
++  // Inline results follow the field in the page's own flow, so the page
++  // scrolls through all of them.
++  return inline ? (
++    <>
++      {field}
++      <Results id={listId} results={results} active={active} />
++    </>
++  ) : (
++    field
++  );
++}
++
++function Results({ id, results, active }: { id: string; results: SearchResults; active: number }) {
++  // The running place of each group's first item, so one arrow walks all.
++  const starts = results.groups.map((_, g) => results.groups.slice(0, g).reduce((n, x) => n + x.items.length, 0));
++  return (
++    <div className={results.placement === 'inline' ? 'mds-search-results mds-search-results--inline' : 'mds-search-results'}>
++      {results.message ? (
++        <div className="mds-search-results-message mds-type-body" role="status">{results.message}</div>
+       ) : null}
++      <div id={id} role="listbox" aria-label={results.label}>
++        {results.message
++          ? null
++          : results.groups.map((group, g) => (
++              <div key={group.label} role="group" aria-label={group.label}>
++                <div className="mds-search-results-heading mds-type-label" aria-hidden="true">{group.label}</div>
++                {group.items.map((item, i) => {
++                  const at = starts[g]! + i;
++                  return (
++                    <div
++                      key={item.value}
++                      id={`${id}-${at}`}
++                      role="option"
++                      aria-selected={at === active}
++                      className={at === active ? 'mds-search-result mds-search-result--active' : 'mds-search-result'}
++                      onClick={() => results.onSelect(item.value)}
++                    >
++                      {item.leading}
++                      <span className="mds-search-result-text">
++                        <span className="mds-type-body-strong">{item.label}</span>
++                        {item.caption ? <span className="mds-search-result-caption mds-type-caption">{item.caption}</span> : null}
++                      </span>
++                    </div>
++                  );
++                })}
++              </div>
++            ))}
++      </div>
+     </div>
+   );
+ }
+diff --git a/ds/src/components/SearchField/SearchField.types.ts b/ds/src/components/SearchField/SearchField.types.ts
+index 4cc3f8603..8ea27aab5 100644
+--- a/ds/src/components/SearchField/SearchField.types.ts
++++ b/ds/src/components/SearchField/SearchField.types.ts
+@@ -5,9 +5,45 @@
+  * (that is Ask), and not in lists shorter than 6 items. NO error state
+  * (§1.1-4) — a wrong query is «12 نتيجة», not a red field.
+  */
+-import type { Ref } from 'react';
++import type { ReactNode, Ref } from 'react';
++
++/** MICRO-ADMIN: one result. */
++export interface SearchResult {
++  value: string;
++  label: string;
++  caption?: string;
++  leading?: ReactNode;
++}
++
++/** MICRO-ADMIN: results of one kind («أشخاص»). An empty group is not sent. */
++export interface SearchResultGroup {
++  label: string;
++  items: readonly SearchResult[];
++}
++
++export interface SearchResults {
++  /** The list's accessible name («نتائج البحث»). */
++  label: string;
++  groups: readonly SearchResultGroup[];
++  /** One line instead of the groups: searching, nothing found, too short,
++   *  offline. */
++  message?: ReactNode;
++  /** A result was chosen: by press, or by Enter (the first one when no
++   *  arrow moved). */
++  onSelect: (value: string) => void;
++  /** Escape, or a press outside. */
++  onDismiss: () => void;
++  /** `drop` floats under the field; `inline` flows under it (the phone's
++   *  full screen). Default `drop`. */
++  placement?: 'drop' | 'inline';
++}
+ 
+ export interface SearchFieldProps {
++  /** MICRO-ADMIN: the results under the field. Omitted = closed, and the
++   *  field is exactly the one it was. The app searches; the field shows. */
++  results?: SearchResults;
++  /** The key that jumps here, drawn in the empty field («/»). */
++  shortcut?: string;
+   /** The accessible name (not rendered — the placeholder stands in, §1.1-8). */
+   label: string;
+   /** The guiding text: «ابحث في <اسم القسم>». */
+diff --git a/ds/src/components/SearchField/index.ts b/ds/src/components/SearchField/index.ts
+index f16d1a660..ace3f6f37 100644
+--- a/ds/src/components/SearchField/index.ts
++++ b/ds/src/components/SearchField/index.ts
+@@ -1,3 +1,3 @@
+ export { SearchField } from './SearchField';
+-export type { SearchFieldProps } from './SearchField.types';
++export type { SearchFieldProps, SearchResult, SearchResultGroup, SearchResults } from './SearchField.types';
+ export { SearchFieldStates, type SearchFieldStateId } from './SearchField.states';
+diff --git a/ds/src/components/Sheet/Sheet.css b/ds/src/components/Sheet/Sheet.css
+index 6824ed62f..c0178159a 100644
+--- a/ds/src/components/Sheet/Sheet.css
++++ b/ds/src/components/Sheet/Sheet.css
+@@ -524,3 +524,110 @@
+ }
+ 
+ /* ── 3. تقليل الحركة ── موجود في Sheet.css: يظهر في مكانه بلا انزلاق. */
++
++/* ═══ MICRO-ADMIN (31/12/2026): النافذة على اللابتوب. breakpoint.laptop-min
++   = 1024 على جذر 16 = 64rem. دون هذا العرض لا يتغير شيء. ═══ */
++
++/* نافذة السبب: آخر المحتوى لا يبقى تحت شريط الإرسال، بكل عرض. */
++.mds-sheet--side .mds-sheet-body:has(.mds-action-bar) {
++  padding-block-end: calc(
++    var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block) +
++    env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)
++  );
++}
++@media (min-width: 64rem) {
++  /* من الجانب: بكامل الارتفاع في نهاية الشاشة، والمحتوى بجانبها يُقرأ. */
++  .mds-sheet--side {
++    align-items: stretch;
++    justify-content: flex-end;
++  }
++
++  .mds-sheet--side .mds-sheet-scrim {
++    background-color: transparent;
++  }
++
++  .mds-sheet.mds-sheet--side .mds-sheet-panel {
++    --mds-sheet-window-exit: translateX(-100%);
++
++    box-sizing: border-box;
++    inline-size: var(--mds-size-window-width);
++    max-inline-size: 100%;
++    block-size: 100%;
++    max-block-size: none;
++    border-inline-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++    animation-name: mds-sheet-side-in;
++  }
++
++  [dir='ltr'] .mds-sheet.mds-sheet--side .mds-sheet-panel {
++    --mds-sheet-window-exit: translateX(100%);
++
++    animation-name: mds-sheet-side-in-ltr;
++  }
++
++  /* شريط الحفظ في أسفل النافذة، لا في أسفل الشاشة كلها. */
++  .mds-sheet--side .mds-action-bar {
++    position: absolute;
++  }
++
++  /* في الوسط: التأكيد. */
++  .mds-sheet--center {
++    align-items: center;
++  }
++
++  .mds-sheet.mds-sheet--center .mds-sheet-panel {
++    --mds-sheet-window-exit: translateY(var(--mds-space-8));
++
++    inline-size: var(--mds-size-window-width);
++    max-inline-size: 100%;
++    border-radius: var(--mds-radius-xl);
++    animation-name: mds-sheet-center-in;
++  }
++
++  .mds-sheet--center.mds-sheet--closing .mds-sheet-panel {
++    opacity: 0;
++    transition-property: transform, opacity;
++  }
++
++  .mds-sheet--center .mds-sheet-handle {
++    visibility: hidden;
++  }
++
++  /* الزران جنباً إلى جنب: الآمن أولاً كما هو. */
++  .mds-sheet--center .mds-sheet-buttons {
++    flex-direction: row;
++  }
++
++  .mds-sheet--center .mds-sheet-buttons .mds-button {
++    flex: 1 1 0;
++    inline-size: auto;
++  }
++}
++
++@keyframes mds-sheet-side-in {
++  from {
++    transform: translateX(-100%);
++  }
++  to {
++    transform: none;
++  }
++}
++
++@keyframes mds-sheet-side-in-ltr {
++  from {
++    transform: translateX(100%);
++  }
++  to {
++    transform: none;
++  }
++}
++
++@keyframes mds-sheet-center-in {
++  from {
++    opacity: 0;
++    transform: translateY(var(--mds-space-8));
++  }
++  to {
++    opacity: 1;
++    transform: none;
++  }
++}
+diff --git a/ds/src/components/Sheet/Sheet.states.ts b/ds/src/components/Sheet/Sheet.states.ts
+index ea4968ead..871754901 100644
+--- a/ds/src/components/Sheet/Sheet.states.ts
++++ b/ds/src/components/Sheet/Sheet.states.ts
+@@ -14,7 +14,6 @@ export const SheetStates = [
+   'dragging',
+   'pastThreshold',
+   'stacked',
+-  'fullscreen',
+-] as const;
++  'fullscreen', 'side', 'center'] as const;
+ 
+ export type SheetStateId = (typeof SheetStates)[number];
+diff --git a/ds/src/components/Sheet/Sheet.test.tsx b/ds/src/components/Sheet/Sheet.test.tsx
+index 233f24662..c12e31b40 100644
+--- a/ds/src/components/Sheet/Sheet.test.tsx
++++ b/ds/src/components/Sheet/Sheet.test.tsx
+@@ -788,3 +788,16 @@ describe('Sheet pages (A9 — السوق 2.1.12)', () => {
+     expect(pages[1]?.getAttribute('aria-hidden')).toBe('true');
+   });
+ });
++
++describe('MICRO-ADMIN: the window from 1024 up', () => {
++  it('default placement adds nothing', () => {
++    const { container } = render(<Sheet label="ورقة" onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet')!.className).toBe('mds-sheet');
++  });
++  it('side and center name themselves; the anatomy stays', () => {
++    const { container, rerender } = render(<Sheet label="السبب" size="full" placement="side" onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--size-full.mds-sheet--side')).not.toBeNull();
++    rerender(<Sheet label="السبب" variant="choice" placement="center" onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--choice.mds-sheet--center')).not.toBeNull();
++  });
++});
+diff --git a/ds/src/components/Sheet/Sheet.tsx b/ds/src/components/Sheet/Sheet.tsx
+index c8c1e8dc6..403901898 100644
+--- a/ds/src/components/Sheet/Sheet.tsx
++++ b/ds/src/components/Sheet/Sheet.tsx
+@@ -154,11 +154,19 @@ if (typeof document !== 'undefined') {
+   );
+ }
+ 
++/** The exit a window names for itself (`--mds-sheet-window-exit`, set in
++ *  Sheet.css from laptop-min up). Empty = a bottom sheet. */
++function windowExit(panel: HTMLElement | null): string {
++  if (!panel) return '';
++  return getComputedStyle(panel).getPropertyValue?.('--mds-sheet-window-exit')?.trim() ?? '';
++}
++
+ export function Sheet({
+   label,
+   accessibilityLabel,
+   variant = 'detail',
+   size = 'auto',
++  placement = 'bottom',
+   children,
+   pages,
+   onPageChange,
+@@ -344,7 +352,10 @@ export function Sheet({
+       }
+       const duration = getComputedStyle(panel).transitionDuration;
+       const animated = duration && duration !== '0s' && duration !== '';
+-      panel.style.transform = 'translateY(100%)';
++      // MICRO-ADMIN: a window (side/center from laptop-min up) names its own
++      // exit in CSS; everywhere else the variable is absent and the exit is
++      // the bottom sheet's own, unchanged.
++      panel.style.transform = windowExit(panel) || 'translateY(100%)';
+       if (!animated) {
+         // prefers-reduced-motion (transition: none) or a non-CSS engine:
+         // close immediately, never orphan the exit.
+@@ -418,6 +429,8 @@ export function Sheet({
+   const dragOrigin = useRef(0);
+ 
+   const onPointerDown = (e: React.PointerEvent) => {
++    // A window has no drag-to-close: nothing rests below its edge.
++    if (windowExit(panelRef.current)) return;
+     // The drag starts from the header/handle area, or from the body only
+     // when it is scrolled to the top (23.11 scrolling-inside rule).
+     const target = e.target as HTMLElement;
+@@ -589,6 +602,8 @@ export function Sheet({
+     variant === 'choice' ? 'mds-sheet--choice' : '',
+     variant === 'full' ? 'mds-sheet--full' : '',
+     full ? 'mds-sheet--size-full' : '',
++    placement === 'side' ? 'mds-sheet--side' : '',
++    placement === 'center' ? 'mds-sheet--center' : '',
+     level === 2 ? 'mds-sheet--stacked' : '',
+     dragging ? 'mds-sheet--dragging' : '',
+     closing ? 'mds-sheet--closing' : '',
+diff --git a/ds/src/components/Sheet/Sheet.types.ts b/ds/src/components/Sheet/Sheet.types.ts
+index 4a32ccc05..8161c182d 100644
+--- a/ds/src/components/Sheet/Sheet.types.ts
++++ b/ds/src/components/Sheet/Sheet.types.ts
+@@ -55,6 +55,12 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
+    *  and returning to the opener on close. Purely additive: without it the
+    *  sheet behaves exactly as before. */
+   size?: 'auto' | 'full';
++  /** MICRO-ADMIN (31/12/2026): where the sheet opens from laptop-min (1024)
++   *  up. `side` = a full-height window at the inline end, no dimming, so the
++   *  content beside it stays readable while a reason is written; `center` =
++   *  a window in the middle (a confirmation). Below 1024 both are exactly
++   *  the sheet they were. Default `bottom`: unchanged at every width. */
++  placement?: 'bottom' | 'side' | 'center';
+   /** An extra affordance in the sheet's HEADER, beside the close at the
+    *  inline end (BATCH2-SPECS §1.14: the tier editor's delete — the
+    *  title starts at the inline start, so a start-side slot would ride
+diff --git a/ds/src/components/SplitView/README.md b/ds/src/components/SplitView/README.md
+new file mode 100644
+index 000000000..b2566fb79
+--- /dev/null
++++ b/ds/src/components/SplitView/README.md
+@@ -0,0 +1,8 @@
++# SplitView
++
++الحالة: معتمد من المالك (31/12/2026)، لوحة إدارة مايكرو، الدفعة أ.
++
++قائمة بعرض `size.split-list` وبجانبها العنصر المفتوح. كل جزء يتمرر وحده. دون 1024 يظهر جزء واحد بحسب `open`.
++
++- `detailKey`: عنصر جديد يبدأ من أوله، والقائمة تبقى في مكانها.
++- `onNext` و`onPrevious`: مفتاحا `J` و`K` بمكانهما على اللوحة. ينتقلان فقط، ولا ينفذان قراراً.
+diff --git a/ds/src/components/SplitView/SplitView.css b/ds/src/components/SplitView/SplitView.css
+new file mode 100644
+index 000000000..129250628
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.css
+@@ -0,0 +1,41 @@
++/*
++ * SplitView.css — MICRO-ADMIN (31/12/2026). breakpoint.laptop-min = 1024 at
++ * the 16px root = 64rem. Every value is a token reference.
++ */
++.mds-split-view {
++  block-size: 100%;
++  min-block-size: 0;
++}
++
++.mds-split-view-list,
++.mds-split-view-detail {
++  /* ما هو مطلق الموضع في الداخل (نص القارئ) يبقى داخل الجزء. */
++  position: relative;
++  box-sizing: border-box;
++  block-size: 100%;
++  min-inline-size: 0;
++  overflow: hidden auto;
++  overscroll-behavior: contain;
++}
++
++/* الهاتف: جزء واحد في كل مرة. القائمة تبقى في مكانها تحت العنصر. */
++.mds-split-view:not(.mds-split-view--open) .mds-split-view-detail,
++.mds-split-view--open .mds-split-view-list {
++  display: none;
++}
++
++@media (min-width: 64rem) {
++  .mds-split-view {
++    display: grid;
++    grid-template-columns: var(--mds-size-split-list) minmax(0, 1fr);
++  }
++
++  .mds-split-view:not(.mds-split-view--open) .mds-split-view-detail,
++  .mds-split-view--open .mds-split-view-list {
++    display: block;
++  }
++
++  .mds-split-view-list {
++    border-inline-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  }
++}
+diff --git a/ds/src/components/SplitView/SplitView.states.ts b/ds/src/components/SplitView/SplitView.states.ts
+new file mode 100644
+index 000000000..5db1db28f
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.states.ts
+@@ -0,0 +1,4 @@
++/** SplitView.states.ts — MICRO-ADMIN: the list alone, or an item open. */
++export const SplitViewStates = ['list', 'open'] as const;
++
++export type SplitViewStateId = (typeof SplitViewStates)[number];
+diff --git a/ds/src/components/SplitView/SplitView.test.tsx b/ds/src/components/SplitView/SplitView.test.tsx
+new file mode 100644
+index 000000000..55d3144fa
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.test.tsx
+@@ -0,0 +1,41 @@
++import { fireEvent, render, screen } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
++import { SplitView } from './SplitView';
++
++const view = (over: Partial<React.ComponentProps<typeof SplitView>> = {}) => (
++  <SplitView list={<p>قائمة</p>} listLabel="القائمة" detail={<textarea aria-label="سبب" />} detailLabel="العنصر" open={false} {...over} />
++);
++
++describe('SplitView (MICRO-ADMIN)', () => {
++  it('names both sides, and `open` is the phone switch', () => {
++    const { container, rerender } = render(view());
++    expect(screen.getByRole('region', { name: 'القائمة' })).not.toBeNull();
++    expect(screen.getByRole('region', { name: 'العنصر' })).not.toBeNull();
++    expect(container.querySelector('.mds-split-view--open')).toBeNull();
++    rerender(view({ open: true }));
++    expect(container.querySelector('.mds-split-view--open')).not.toBeNull();
++  });
++
++  it('a new item starts from its top, the list stays where it was', () => {
++    const { container, rerender } = render(view({ detailKey: 'a' }));
++    const list = container.querySelector('.mds-split-view-list')!;
++    const detail = container.querySelector('.mds-split-view-detail')!;
++    list.scrollTop = 40;
++    detail.scrollTop = 90;
++    rerender(view({ detailKey: 'b' }));
++    expect(detail.scrollTop).toBe(0);
++    expect(list.scrollTop).toBe(40);
++  });
++
++  it('J and K move by the key place, and never while typing', () => {
++    const onNext = vi.fn();
++    const onPrevious = vi.fn();
++    render(view({ onNext, onPrevious }));
++    fireEvent.keyDown(document.body, { code: 'KeyJ', key: 'ت' });
++    fireEvent.keyDown(document.body, { code: 'KeyK', key: 'ن' });
++    expect(onNext).toHaveBeenCalledTimes(1);
++    expect(onPrevious).toHaveBeenCalledTimes(1);
++    fireEvent.keyDown(screen.getByLabelText('سبب'), { code: 'KeyJ', key: 'j' });
++    expect(onNext).toHaveBeenCalledTimes(1);
++  });
++});
+diff --git a/ds/src/components/SplitView/SplitView.tsx b/ds/src/components/SplitView/SplitView.tsx
+new file mode 100644
+index 000000000..6056b3feb
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.tsx
+@@ -0,0 +1,55 @@
++/**
++ * SplitView.tsx — MICRO-ADMIN: list and open item, side by side.
++ *
++ * The list keeps its scroll place while items change. The detail returns to
++ * its top with every new item, and its content is announced by its label.
++ */
++import { useEffect, useLayoutEffect, useRef } from 'react';
++import { keyPlace } from '../../lib/key-place';
++import type { SplitViewProps } from './SplitView.types';
++import './SplitView.css';
++
++export function SplitView({
++  list,
++  listLabel,
++  detail,
++  detailLabel,
++  detailKey,
++  open,
++  onNext,
++  onPrevious,
++  className,
++  ref,
++  ...rest
++}: SplitViewProps) {
++  const detailRef = useRef<HTMLElement>(null);
++
++  useLayoutEffect(() => {
++    if (detailRef.current) detailRef.current.scrollTop = 0;
++  }, [detailKey]);
++
++  useEffect(() => {
++    if (!onNext && !onPrevious) return undefined;
++    const onKey = (e: KeyboardEvent) => {
++      const place = keyPlace(e);
++      const move = place === 'KeyJ' ? onNext : place === 'KeyK' ? onPrevious : undefined;
++      if (!move) return;
++      e.preventDefault();
++      move();
++    };
++    document.addEventListener('keydown', onKey);
++    return () => document.removeEventListener('keydown', onKey);
++  }, [onNext, onPrevious]);
++
++  return (
++    <div
++      ref={ref}
++      className={['mds-split-view', open ? 'mds-split-view--open' : '', className].filter(Boolean).join(' ')}
++      data-ds-check="split-view"
++      {...rest}
++    >
++      <section className="mds-split-view-list" aria-label={listLabel}>{list}</section>
++      <section className="mds-split-view-detail" aria-label={detailLabel} ref={detailRef}>{detail}</section>
++    </div>
++  );
++}
+diff --git a/ds/src/components/SplitView/SplitView.types.ts b/ds/src/components/SplitView/SplitView.types.ts
+new file mode 100644
+index 000000000..f8e15a7b8
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.types.ts
+@@ -0,0 +1,22 @@
++/**
++ * SplitView.types.ts — MICRO-ADMIN (31/12/2026, approved by the owner): a
++ * list, and the open item beside it. Each side scrolls alone. Below
++ * breakpoint.laptop-min (1024) one side shows at a time.
++ */
++import type { HTMLAttributes, ReactNode, Ref } from 'react';
++
++export interface SplitViewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
++  list: ReactNode;
++  listLabel: string;
++  detail: ReactNode;
++  detailLabel: string;
++  /** The open item. A new one starts from its top. */
++  detailKey?: string;
++  /** Phone: the item covers the list. The app owns «رجوع». */
++  open: boolean;
++  /** The keys at J and K (their place, on any keyboard language). They only
++   *  move between items; nothing here ever decides. */
++  onNext?: () => void;
++  onPrevious?: () => void;
++  ref?: Ref<HTMLDivElement>;
++}
+diff --git a/ds/src/components/SplitView/index.ts b/ds/src/components/SplitView/index.ts
+new file mode 100644
+index 000000000..0a7f062d2
+--- /dev/null
++++ b/ds/src/components/SplitView/index.ts
+@@ -0,0 +1,2 @@
++export { SplitView } from './SplitView';
++export type { SplitViewProps } from './SplitView.types';
+diff --git a/ds/src/components/TextArea/TextArea.css b/ds/src/components/TextArea/TextArea.css
+index f9c3e814e..e381dbd41 100644
+--- a/ds/src/components/TextArea/TextArea.css
++++ b/ds/src/components/TextArea/TextArea.css
+@@ -95,3 +95,18 @@
+ .mds-text-area-input::-webkit-scrollbar {
+   display: none;
+ }
++
++/* MICRO-ADMIN: عدّاد الأحرف في نهاية السطر تحت الحقل. */
++.mds-text-area-foot {
++  display: flex;
++  inline-size: 100%;
++  flex-wrap: wrap;
++  gap: var(--mds-space-4) var(--mds-space-12);
++}
++
++.mds-text-area-count {
++  flex: none;
++  margin-inline-start: auto;
++  font-variant-numeric: tabular-nums;
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/TextArea/TextArea.states.ts b/ds/src/components/TextArea/TextArea.states.ts
+index 77697a5bb..b54709eb0 100644
+--- a/ds/src/components/TextArea/TextArea.states.ts
++++ b/ds/src/components/TextArea/TextArea.states.ts
+@@ -9,7 +9,6 @@ export const TextAreaStates = [
+   'focused',
+   'error',
+   'disabled',
+-  'grown',
+-] as const;
++  'grown', 'limit'] as const;
+ 
+ export type TextAreaStateId = (typeof TextAreaStates)[number];
+diff --git a/ds/src/components/TextArea/TextArea.test.tsx b/ds/src/components/TextArea/TextArea.test.tsx
+index a5e9d140c..7e6199dab 100644
+--- a/ds/src/components/TextArea/TextArea.test.tsx
++++ b/ds/src/components/TextArea/TextArea.test.tsx
+@@ -55,3 +55,14 @@ describe('TextArea (ADDENDUM §1.2)', () => {
+     expect(onChange).toHaveBeenCalledWith('سطر جديد');
+   });
+ });
++
++describe('MICRO-ADMIN: the limit', () => {
++  it('counts and stops; without it nothing is drawn', () => {
++    const { container, rerender } = render(<TextArea label="السبب" value="مرحبا" />);
++    expect(container.querySelector('.mds-text-area-count, .mds-text-area-foot')).toBeNull();
++    expect(container.querySelector('textarea')!.rows).toBe(1);
++    rerender(<TextArea label="السبب" value="مرحبا" maxLength={300} rows={4} caption="من 3 إلى 300 حرف" />);
++    expect(container.querySelector('.mds-text-area-count')!.textContent).toBe('5 / 300');
++    expect(container.querySelector('textarea')!.maxLength).toBe(300);
++  });
++});
+diff --git a/ds/src/components/TextArea/TextArea.tsx b/ds/src/components/TextArea/TextArea.tsx
+index b0637d716..696178d79 100644
+--- a/ds/src/components/TextArea/TextArea.tsx
++++ b/ds/src/components/TextArea/TextArea.tsx
+@@ -27,6 +27,8 @@ export function TextArea({
+   state = 'idle',
+   disabled = false,
+   optional = false,
++  maxLength,
++  rows = 1,
+   className,
+   id,
+   style,
+@@ -45,6 +47,19 @@ export function TextArea({
+     .filter(Boolean)
+     .join(' ');
+ 
++  const help = state === 'error' ? (
++      <span id={errorId} className="mds-text-area-help mds-type-caption">
++        <FieldErrorIcon size={16} />
++        {/* 125(ج)/#106: عداد المضيف الحي «0/160» في caption يعزل
++            LTR بأداة #61 — النص العربي خارج العزل. */}
++        <span>{caption ? IsolatedText({ text: caption }) : null}</span>
++      </span>
++    ) : caption ? (
++      <span className="mds-text-area-help mds-type-caption">
++        <span>{IsolatedText({ text: caption })}</span>
++      </span>
++    ) : null;
++
+   return (
+     <div id={id} style={style} className={classes} data-ds-check="text-area" {...rest}>
+       <label className="mds-text-area-label mds-type-label" htmlFor={id ?? reactId}>
+@@ -57,7 +72,8 @@ export function TextArea({
+         ref={ref}
+         id={id ?? reactId}
+         className="mds-text-area-input mds-field-input"
+-        rows={1}
++        rows={rows}
++        maxLength={maxLength}
+         value={value}
+         disabled={disabled}
+         placeholder={placeholder}
+@@ -74,18 +90,16 @@ export function TextArea({
+           el.style.height = `${el.scrollHeight}px`;
+         }}
+       />
+-      {state === 'error' ? (
+-        <span id={errorId} className="mds-text-area-help mds-type-caption">
+-          <FieldErrorIcon size={16} />
+-          {/* 125(ج)/#106: عداد المضيف الحي «0/160» في caption يعزل
+-              LTR بأداة #61 — النص العربي خارج العزل. */}
+-          <span>{caption ? IsolatedText({ text: caption }) : null}</span>
+-        </span>
+-      ) : caption ? (
+-        <span className="mds-text-area-help mds-type-caption">
+-          <span>{IsolatedText({ text: caption })}</span>
++      {maxLength !== undefined ? (
++        <span className="mds-text-area-foot">
++          {help}
++          <span className="mds-text-area-count mds-type-caption" aria-hidden="true">
++            <bdi dir="ltr">{value.length} / {maxLength}</bdi>
++          </span>
+         </span>
+-      ) : null}
++      ) : (
++        help
++      )}
+     </div>
+   );
+ }
+diff --git a/ds/src/components/TextArea/TextArea.types.ts b/ds/src/components/TextArea/TextArea.types.ts
+index f59666e65..bf7cde216 100644
+--- a/ds/src/components/TextArea/TextArea.types.ts
++++ b/ds/src/components/TextArea/TextArea.types.ts
+@@ -28,6 +28,12 @@ export interface TextAreaProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
+   disabled?: boolean;
+   /** Optional field: «اختياري» after the label (lesson rule 67). */
+   optional?: boolean;
++  /** MICRO-ADMIN: the most characters allowed. Typing stops there and a
++   *  counter («48 / 300») rests at the end of the help line. */
++  maxLength?: number;
++  /** The field opens at this many lines (a reason is a sentence, not a
++   *  word). Omitted = one line, as it was. */
++  rows?: number;
+   /** React 19 ref-as-prop on the textarea element. */
+   ref?: Ref<HTMLTextAreaElement>;
+   /** Standard pass-throughs. */
+diff --git a/ds/src/domains.ts b/ds/src/domains.ts
+index 393ae6d8c..3889acd55 100644
+--- a/ds/src/domains.ts
++++ b/ds/src/domains.ts
+@@ -64,3 +64,5 @@ export * from './components/LedgerRow';
+ export * from './components/BalanceRow';
+ export * from './components/InsightCard';
+ export * from './components/Statement';
++export * from './components/AdminFrame';
++export * from './components/SplitView';
+diff --git a/ds/src/i18n/ar.ts b/ds/src/i18n/ar.ts
+index 20af2588e..f8876b65d 100644
+--- a/ds/src/i18n/ar.ts
++++ b/ds/src/i18n/ar.ts
+@@ -660,6 +660,25 @@ export const arBase = {
+   // تحت الصفر بجانب الرقم الآتي (V04). العنوان «بعد الحفظ»/«بعد
+   // الإلغاء» من التطبيق (heading).
+   'beforeAfter.idle': { kind: 'sentence', text: 'لم تغيّر شيئاً بعد.' },
++  // MICRO-ADMIN (31/12/2026)
++  'beforeAfter.was': { kind: 'caption', text: 'كان' },
++  'beforeAfter.now': { kind: 'caption', text: 'صار' },
++  'gallery.new': { kind: 'badge', text: 'جديدة' },
++  'gallery.rejected': { kind: 'badge', text: 'مرفوضة' },
++  'gallery.photo': { kind: 'caption', text: 'صورة {n}' },
++  'gallery.reject': { kind: 'button', text: 'ارفضها' },
++  'gallery.restore': { kind: 'button', text: 'أعدها' },
++  'gallery.srReject': { kind: 'screen-reader', text: 'ارفض الصورة {n}' },
++  'gallery.srRestore': { kind: 'screen-reader', text: 'أعد الصورة {n}' },
++  'gallery.srOpen': { kind: 'screen-reader', text: 'كبّر الصورة {n}' },
++  'datePicker.format': { kind: 'error', text: 'اكتب التاريخ هكذا: 31/12/2029' },
++  'datePicker.beforeMin': { kind: 'error', text: 'اختر تاريخاً بعد {min}' },
++  'datePicker.afterMax': { kind: 'error', text: 'اختر تاريخاً قبل {max}' },
++  'datePicker.openCalendar': { kind: 'screen-reader', text: '{label}، افتح التقويم' },
++  'frame.menu': { kind: 'screen-reader', text: 'القائمة' },
++  'frame.menuCount': { kind: 'screen-reader', text: 'القائمة، {count} بانتظارك' },
++  'frame.new': { kind: 'screen-reader', text: 'فيه جديد' },
++  'frame.skip': { kind: 'button', text: 'انتقل إلى المحتوى' },
+   'beforeAfter.belowZero': { kind: 'badge', text: 'تحت الصفر' },
+   'lab.money85Zero': { kind: 'badge', text: 'صفر باتجاه' },
+   'lab.money85Hero': { kind: 'badge', text: 'مقاس 40' },
+diff --git a/ds/src/lib/key-place.ts b/ds/src/lib/key-place.ts
+new file mode 100644
+index 000000000..21a2fecde
+--- /dev/null
++++ b/ds/src/lib/key-place.ts
+@@ -0,0 +1,15 @@
++/**
++ * key-place.ts — MICRO-ADMIN: a shortcut by the key's PLACE on the board.
++ *
++ * `code` names the place («KeyJ»), `key` names the letter («ت» on an Arabic
++ * board): the owner's keyboard is Arabic most of the day, so only the place
++ * works. Returns '' — no shortcut — while typing in a field, with a
++ * modifier held, while composing, or while a window is open.
++ */
++export function keyPlace(e: KeyboardEvent): string {
++  if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return '';
++  const at = e.target instanceof Element ? e.target : null;
++  if (at?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return '';
++  if (document.querySelector('[aria-modal="true"]')) return '';
++  return e.code;
++}
+diff --git a/ds/src/motion/tokens.ts b/ds/src/motion/tokens.ts
+index 2005ef5f6..763aadc86 100644
+--- a/ds/src/motion/tokens.ts
++++ b/ds/src/motion/tokens.ts
+@@ -416,6 +416,7 @@ export const MOTION = {
+   },
+   "start-art-welcome-cycle": 10000,
+   "notification-returned": 1070,
++  "decision-guard-ms": 600,
+   "page-search-guest-return": 100,
+   "page-search-return": 140,
+   "slide-name": {
+diff --git a/ds/src/tokens/tokens.css b/ds/src/tokens/tokens.css
+index e5eb00a9e..cd8765fa1 100644
+--- a/ds/src/tokens/tokens.css
++++ b/ds/src/tokens/tokens.css
+@@ -703,6 +703,11 @@
+   --mds-size-row-circle: 40px;
+   --mds-size-row-fils: 75%;
+   --mds-size-sheet-short-max: 62%;
++  --mds-size-frame-nav: 240px;
++  --mds-size-split-list: 360px;
++  --mds-size-window-width: 480px;
++  --mds-size-photo-tile-min: 200px;
++  --mds-size-decision-button: 160px;
+   --mds-size-movement-detail-row: 44px;
+   --mds-size-money-quad-cell: 104px;
+   --mds-size-money-quad-cell-gap: 6px;
+@@ -1032,6 +1037,7 @@
+   --mds-motion-bell-swing-from-deg: 14;
+   --mds-motion-start-art-welcome-cycle: 10000ms;
+   --mds-motion-notification-returned: 1070ms;
++  --mds-motion-decision-guard-ms: 600ms;
+   --mds-motion-page-search-guest-return: 100ms;
+   --mds-motion-page-search-return: 140ms;
+   --mds-motion-slide-name-hold: 1300ms;
+@@ -1056,6 +1062,7 @@
+   --mds-breakpoint-phone-max: 430;
+   --mds-breakpoint-tablet-min: 744;
+   --mds-breakpoint-content-max: 720;
++  --mds-breakpoint-laptop-min: 1024;
+ 
+   /* Quality gates (BRIEF 27 / 29) — used from tokens.ts. */
+   --mds-quality-font-layout-shift-max-px: 2;
+diff --git a/ds/src/tokens/tokens.ts b/ds/src/tokens/tokens.ts
+index b79292fbd..0508dd2bb 100644
+--- a/ds/src/tokens/tokens.ts
++++ b/ds/src/tokens/tokens.ts
+@@ -811,6 +811,11 @@ export const tokens = {
+     "row-circle": 40,
+     "row-fils": "75%",
+     "sheet-short-max": "62%",
++    "frame-nav": 240,
++    "split-list": 360,
++    "window-width": 480,
++    "photo-tile-min": 200,
++    "decision-button": 160,
+     "movement-detail-row": 44,
+     "money-quad": {
+       "cell": 104,
+@@ -1238,6 +1243,7 @@ export const tokens = {
+     },
+     "start-art-welcome-cycle": 10000,
+     "notification-returned": 1070,
++    "decision-guard-ms": 600,
+     "page-search-guest-return": 100,
+     "page-search-return": 140,
+     "slide-name": {
+@@ -1265,7 +1271,8 @@ export const tokens = {
+     "phone-min": 360,
+     "phone-max": 430,
+     "tablet-min": 744,
+-    "content-max": 720
++    "content-max": 720,
++    "laptop-min": 1024
+   },
+   "quality": {
+     "font-layout-shift-max-px": 2,

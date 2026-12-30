@@ -1,0 +1,212 @@
+/*
+ * SearchField.css — ADDENDUM §1.1. Every value is a token reference; no raw
+ * hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-search-field {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-search);
+  box-sizing: border-box;
+  inline-size: 100%;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  padding-inline-start: var(--mds-layout-chip-padding);
+  color: var(--mds-color-text-secondary);
+  transition: border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-search-field:focus-within {
+  border-color: var(--mds-role-focus-ring);
+  outline: var(--mds-border-field-focus-halo) solid var(--mds-role-field-focus-halo);
+}
+
+/* The icon sits chip-padding from the START; then button-icon-gap to the input. */
+.mds-search-field > svg {
+  flex: none;
+}
+
+.mds-search-field-input {
+  flex: 1;
+  min-width: 0;
+  /* stretch: the input FILLS the size.search pill (م3 touch floor — the
+     whole pill is the tap zone, not just the text line). */
+  align-self: stretch;
+  border: none;
+  outline: none;
+  background: transparent;
+  margin-inline-start: var(--mds-layout-button-icon-gap);
+  /* 1-تونغل §1: the old --mds-space-3 never existed, so this padding
+     computed 0 — and 0 is what the spec's anatomy dictates: the input
+     FILLS the size.search pill (align-self: stretch, م3: the whole pill
+     is the tap zone) and centers its own text, exactly like TextField's
+     input inside its 56 box (SearchField borrows TextField's
+     focus/disabled contract). The neutral zero is written EXPLICITLY so
+     the form control's UA padding-block (1px) never creeps in — the
+     value is not guessed from the ladder; the spec gives the 52 pill and
+     the input owns it whole. */
+  padding-block: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  caret-color: var(--mds-role-caret);
+}
+
+.mds-search-field-input::placeholder {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-search-field-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* The clear button: 4 from the END edge (§1.1-2), a 48 touch zone. */
+.mds-search-field-clear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-icon-button);
+  block-size: var(--mds-size-icon-button);
+  margin-inline-end: calc(-1 * var(--mds-space-4));
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background: transparent;
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: mds-search-clear-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-search-field-clear--pressed {
+  background: var(--mds-color-surface-pressed);
+}
+
+@keyframes mds-search-clear-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.mds-search-field--disabled {
+  border-color: var(--mds-color-disabled-fg);
+}
+
+.mds-search-field--disabled .mds-search-field-input,
+.mds-search-field--disabled > svg {
+  color: var(--mds-color-disabled-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-search-field,
+  .mds-search-field-clear {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ═══ MICRO-ADMIN (31/12/2026): النتائج تحت الحقل ═══ */
+.mds-search-field-key {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-badge);
+  block-size: var(--mds-size-badge);
+  margin-inline-end: var(--mds-space-12);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-sm);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-search-field:has(> .mds-search-results) {
+  position: relative;
+}
+
+.mds-search-results {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + var(--mds-space-8));
+  z-index: var(--mds-layer-sheet);
+  box-sizing: border-box;
+  max-block-size: 70vh;
+  padding-block: var(--mds-space-8);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  box-shadow: var(--mds-elevation-float);
+  color: var(--mds-color-text-primary);
+}
+
+/* على الهاتف: تتبع الحقل في الصفحة نفسها، فتتمرر معها. */
+.mds-search-results--inline {
+  position: static;
+  padding-block: 0;
+  max-block-size: none;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.mds-search-results-heading {
+  padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-search-results-message {
+  padding: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-search-result {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-control-lg);
+  box-sizing: border-box;
+  padding: var(--mds-space-8) var(--mds-space-16);
+  cursor: pointer;
+}
+
+.mds-search-result:active {
+  background-color: var(--mds-role-pressed-on-surface);
+}
+
+/* السهم على هذه النتيجة: خلفية وإطار، لا خلفية وحدها. */
+.mds-search-result--active {
+  background-color: var(--mds-role-selected-bg);
+  box-shadow: inset 0 0 0 var(--mds-border-field-focus) var(--mds-role-focus-ring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-search-result:not(.mds-search-result--active):hover {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
+}
+
+/* الأيقونة هادئة، والكلام أولاً. */
+.mds-search-result > svg {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-search-result-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.mds-search-result-caption {
+  color: var(--mds-color-text-secondary);
+}

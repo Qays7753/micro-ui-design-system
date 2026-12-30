@@ -1,0 +1,143 @@
+diff --git a/ds/src/components/TextArea/TextArea.css b/ds/src/components/TextArea/TextArea.css
+index f9c3e814e..e381dbd41 100644
+--- a/ds/src/components/TextArea/TextArea.css
++++ b/ds/src/components/TextArea/TextArea.css
+@@ -95,3 +95,18 @@
+ .mds-text-area-input::-webkit-scrollbar {
+   display: none;
+ }
++
++/* MICRO-ADMIN: عدّاد الأحرف في نهاية السطر تحت الحقل. */
++.mds-text-area-foot {
++  display: flex;
++  inline-size: 100%;
++  flex-wrap: wrap;
++  gap: var(--mds-space-4) var(--mds-space-12);
++}
++
++.mds-text-area-count {
++  flex: none;
++  margin-inline-start: auto;
++  font-variant-numeric: tabular-nums;
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/TextArea/TextArea.states.ts b/ds/src/components/TextArea/TextArea.states.ts
+index 77697a5bb..b54709eb0 100644
+--- a/ds/src/components/TextArea/TextArea.states.ts
++++ b/ds/src/components/TextArea/TextArea.states.ts
+@@ -9,7 +9,6 @@ export const TextAreaStates = [
+   'focused',
+   'error',
+   'disabled',
+-  'grown',
+-] as const;
++  'grown', 'limit'] as const;
+ 
+ export type TextAreaStateId = (typeof TextAreaStates)[number];
+diff --git a/ds/src/components/TextArea/TextArea.test.tsx b/ds/src/components/TextArea/TextArea.test.tsx
+index a5e9d140c..7e6199dab 100644
+--- a/ds/src/components/TextArea/TextArea.test.tsx
++++ b/ds/src/components/TextArea/TextArea.test.tsx
+@@ -55,3 +55,14 @@ describe('TextArea (ADDENDUM §1.2)', () => {
+     expect(onChange).toHaveBeenCalledWith('سطر جديد');
+   });
+ });
++
++describe('MICRO-ADMIN: the limit', () => {
++  it('counts and stops; without it nothing is drawn', () => {
++    const { container, rerender } = render(<TextArea label="السبب" value="مرحبا" />);
++    expect(container.querySelector('.mds-text-area-count, .mds-text-area-foot')).toBeNull();
++    expect(container.querySelector('textarea')!.rows).toBe(1);
++    rerender(<TextArea label="السبب" value="مرحبا" maxLength={300} rows={4} caption="من 3 إلى 300 حرف" />);
++    expect(container.querySelector('.mds-text-area-count')!.textContent).toBe('5 / 300');
++    expect(container.querySelector('textarea')!.maxLength).toBe(300);
++  });
++});
+diff --git a/ds/src/components/TextArea/TextArea.tsx b/ds/src/components/TextArea/TextArea.tsx
+index b0637d716..696178d79 100644
+--- a/ds/src/components/TextArea/TextArea.tsx
++++ b/ds/src/components/TextArea/TextArea.tsx
+@@ -27,6 +27,8 @@ export function TextArea({
+   state = 'idle',
+   disabled = false,
+   optional = false,
++  maxLength,
++  rows = 1,
+   className,
+   id,
+   style,
+@@ -45,6 +47,19 @@ export function TextArea({
+     .filter(Boolean)
+     .join(' ');
+ 
++  const help = state === 'error' ? (
++      <span id={errorId} className="mds-text-area-help mds-type-caption">
++        <FieldErrorIcon size={16} />
++        {/* 125(ج)/#106: عداد المضيف الحي «0/160» في caption يعزل
++            LTR بأداة #61 — النص العربي خارج العزل. */}
++        <span>{caption ? IsolatedText({ text: caption }) : null}</span>
++      </span>
++    ) : caption ? (
++      <span className="mds-text-area-help mds-type-caption">
++        <span>{IsolatedText({ text: caption })}</span>
++      </span>
++    ) : null;
++
+   return (
+     <div id={id} style={style} className={classes} data-ds-check="text-area" {...rest}>
+       <label className="mds-text-area-label mds-type-label" htmlFor={id ?? reactId}>
+@@ -57,7 +72,8 @@ export function TextArea({
+         ref={ref}
+         id={id ?? reactId}
+         className="mds-text-area-input mds-field-input"
+-        rows={1}
++        rows={rows}
++        maxLength={maxLength}
+         value={value}
+         disabled={disabled}
+         placeholder={placeholder}
+@@ -74,18 +90,16 @@ export function TextArea({
+           el.style.height = `${el.scrollHeight}px`;
+         }}
+       />
+-      {state === 'error' ? (
+-        <span id={errorId} className="mds-text-area-help mds-type-caption">
+-          <FieldErrorIcon size={16} />
+-          {/* 125(ج)/#106: عداد المضيف الحي «0/160» في caption يعزل
+-              LTR بأداة #61 — النص العربي خارج العزل. */}
+-          <span>{caption ? IsolatedText({ text: caption }) : null}</span>
+-        </span>
+-      ) : caption ? (
+-        <span className="mds-text-area-help mds-type-caption">
+-          <span>{IsolatedText({ text: caption })}</span>
++      {maxLength !== undefined ? (
++        <span className="mds-text-area-foot">
++          {help}
++          <span className="mds-text-area-count mds-type-caption" aria-hidden="true">
++            <bdi dir="ltr">{value.length} / {maxLength}</bdi>
++          </span>
+         </span>
+-      ) : null}
++      ) : (
++        help
++      )}
+     </div>
+   );
+ }
+diff --git a/ds/src/components/TextArea/TextArea.types.ts b/ds/src/components/TextArea/TextArea.types.ts
+index f59666e65..bf7cde216 100644
+--- a/ds/src/components/TextArea/TextArea.types.ts
++++ b/ds/src/components/TextArea/TextArea.types.ts
+@@ -28,6 +28,12 @@ export interface TextAreaProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
+   disabled?: boolean;
+   /** Optional field: «اختياري» after the label (lesson rule 67). */
+   optional?: boolean;
++  /** MICRO-ADMIN: the most characters allowed. Typing stops there and a
++   *  counter («48 / 300») rests at the end of the help line. */
++  maxLength?: number;
++  /** The field opens at this many lines (a reason is a sentence, not a
++   *  word). Omitted = one line, as it was. */
++  rows?: number;
+   /** React 19 ref-as-prop on the textarea element. */
+   ref?: Ref<HTMLTextAreaElement>;
+   /** Standard pass-throughs. */

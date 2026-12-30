@@ -1,0 +1,479 @@
+/*
+ * ObjectRow.css — BRIEF 23.4 + 23.2، والمالك الشكل لترتيب الصفوف
+ * (MICRO-R7، 06-rows/component.css): كل قيمة رمز من tokens.json
+ * (ds-raw-values). الصفوف الأربعة الأخرى (Movement وTransfer وBalance
+ * وOrder) تركب هذه الأصناف نفسها — قواعدها الخاصة تبقى فوقها حتى
+ * يصلها دورها.
+ *
+ * ما حذفه الجزء الثالث من أمر MICRO-R7 (عمود «ما يُحذف» لـObjectRow):
+ * text-overflow: ellipsis في العنوان (الاسم الآن سطر واحد يمشي
+ * بطرفه الخفيف داخل SlideName)، وmax-inline-size: 50% في النهاية
+ * (المبلغ لا يُقص أبداً — عمود النهاية بلا سقف، وأرضيته سطر القيمة)،
+ * وflex-basis: max-content في النص (عمود النص flex: 1 1 0 وأرضيته
+ * خمسة أضعاف حجم الخط — عندها ينزل المبلغ سطراً تحت الاسم، R13).
+ */
+
+/* ── 06-rows/component.css: الشكل النهائي للصف المشترك ── */
+
+.mds-object-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--mds-layout-row-line-gap) var(--mds-layout-row-gap);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-row-with-mark);
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+
+/* صف بلا سطر ثانٍ: في الوسط (06-rows §1). */
+.mds-object-row--single {
+  align-items: center;
+}
+
+.mds-object-row:not(.mds-object-row--passive):active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ── البداية: دائرة 40 فيها سهم 20، أو صورة 40 (06-rows §1) ── */
+.mds-row-circle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-row-circle);
+  block-size: var(--mds-size-row-circle);
+  border-radius: var(--mds-radius-full);
+  color: var(--mds-color-surface);
+}
+
+.mds-row-circle--in { background-color: var(--mds-role-money-in); }
+.mds-row-circle--out { background-color: var(--mds-role-money-out); }
+.mds-row-circle--transfer { background-color: var(--mds-color-brand-signal); }
+
+.mds-row-circle--waiting {
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-row-circle--neutral {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* المبالغ مخفية، أو الحركة ملغاة: يبقى الشكل ويذهب لون المعنى. */
+.mds-row-circle--muted { background-color: var(--mds-color-text-secondary); }
+
+.mds-object-row--circle {
+  --mds-row-divider-lead: calc(var(--mds-layout-row-divider-inset-40) + var(--mds-layout-row-gap));
+}
+
+/* ── الوسط: الاسم على سطر واحد (SlideName)، والتفصيل تحته ── */
+.mds-object-row-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+
+  /* إن ضاق المكان عن هذا الحد، نزل المبلغ سطراً تحت الاسم. لا يُقص أبداً. */
+  min-inline-size: calc(var(--mds-type-body-size) * 5);
+}
+
+/* ع1 (COMPONENTS-AUDIT-20261225): داخل منطقة الصف (الزر الشفاف حين
+   يوجد زر جانبي) ينكمش عمود النص كي يتسع مع الأيقونة والزر — الأرضية
+   تسقط هنا (لا wrap داخل المنطقة) فلا يغطي الزرُ النصَ مهما ضاقت
+   الشاشة. */
+.mds-object-row-area .mds-object-row-text {
+  flex-shrink: 1;
+  min-inline-size: 0;
+}
+
+.mds-object-row-title {
+  /* type quartet shared via .mds-type-body-strong (base.css, ds-dup) */
+  color: var(--mds-color-text-primary);
+  /* MICRO-R7 (ما يُحذف): بلا «…» — الاسم سطر واحد دائماً: ما اتسع له
+     سكن وما طال خفّ طرفه ومشى (SlideName داخل التركيب، وقصّه هو).
+     الصفوف التي لم تهاجر بعد (الحركة والتحويل) تعتمد هذه القاعدة
+     سطراً واحداً حتى يصلها دورها فتحضّن SlideName هي أيضاً. */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* البند 231: القاعدة العامة nowrap على العنوان تبطل مُقصّ السطرين
+   المشترك (.mds-clamp-2) حين يجتمعان على العنصر — الصنف المشترك
+   له الأولية في صفوف ObjectRow فالسطران يعملان كما في مواضعه. */
+.mds-object-row-title.mds-clamp-2 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mds-object-row-caption {
+  /* type trio shared via .mds-type-caption (base.css, ds-dup) */
+  color: var(--mds-color-text-secondary);
+  /* DIAGNOSIS-PHONE #13: التفاف الوصف بدل التشبث بسطر واحد — بكلمة
+     واحدة عريضة يلتف (overflow-wrap: anywhere) فلا يخرج عن الصف.
+     MICRO-R7: الكمية (labelEnd) أول هذا السطر — عقد البندين 215
+     و216 بعد الانتقال. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* الكمية أول السطر الثاني (MICRO-R7 §1/§6): لا تنكسر ولا تختفي قبل
+   أن يمشي الاسم. */
+.mds-object-row-quantity {
+  white-space: nowrap;
+}
+
+/* ── النهاية: المبلغ أو الوقت، وتحته التاريخ أو الحالة. لا يُقص ولا يتحرك ── */
+.mds-object-row-end {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--mds-layout-row-line-gap);
+  margin-inline-start: auto;
+  /* #144 (مراجعة الهاتف): الحد الأدنى الصريح — سطر القيمة هو الأرضية.
+     MICRO-R7 (ما يُحذف): سقف النصف (50%) حُذف — عمود النهاية بعرض
+     محتواه، والمبلغ لا يُقص أبداً: إن لم يتّسع مع الأرضية نزل تحت
+     الاسم (flex-wrap على الصف). */
+  min-inline-size: min-content;
+}
+
+.mds-object-row-value {
+  /* type quartet shared via .mds-type-amount-row (base.css, ds-dup) */
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: var(--mds-font-numeric);
+  white-space: nowrap;
+}
+
+/* الفلس أصغر وأخف في الصف (MICRO-R7): 75% من الرقم — والمبلغ الأقل
+   من دينار بلا fils-small فيظهر بحجم واحد. */
+.mds-object-row-value .mds-money--fils-small .mds-money-fraction {
+  font-size: var(--mds-size-row-fils);
+}
+
+/* «ص» و«م» بعد الوقت: أخف من الرقم (MICRO-R7). */
+.mds-object-row-value-word {
+  font-size: var(--mds-type-label-size);
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-object-row-time {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك — سطر الوقت
+     واحد: إن ضاق الصف نزل عموده كله تحت الاسم (flex-wrap) فلا قصّ
+     ولا لفّ عنده. */
+  white-space: nowrap;
+}
+
+/* الحالة كلمة ملوّنة مكان الشارة (MICRO-R7 §1). */
+.mds-object-row-time--waiting,
+.mds-object-row-time--problem,
+.mds-object-row-time--neutral {
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+.mds-object-row-time--waiting { color: var(--mds-color-status-waiting-fg); }
+.mds-object-row-time--problem { color: var(--mds-color-status-problem-fg); }
+
+/* حركة ملغاة: المبلغ مشطوب ورمادي (MICRO-R7). */
+.mds-object-row--cancelled .mds-money-value { text-decoration: line-through; }
+
+/* ── التحميل: مكان الصف نفسه، فلا يقفز شيء عند الوصول (MICRO-R7) ── */
+.mds-row-skeleton {
+  align-self: center;
+  gap: var(--mds-space-12);
+}
+
+.mds-row-skeleton--end {
+  inline-size: var(--mds-size-badge);
+  min-inline-size: 22%;
+}
+
+.mds-row-skeleton--end .mds-skeleton--body { inline-size: 100%; }
+
+/* ── خصائص ObjectRow نفسها (الضغط والهبوط والتعطيل والأيقونة والعلامة) ── */
+
+/* ع6/ج1-4 (COMPONENTS-AUDIT-20261225): صف التنقل بسهم — النهاية أيقونة
+   وحدها (لا قيمة) فتبقى في طرف الصف على السطر نفسه مهما طال
+   العنوان: عمود النص ينكمش والعنوان يلتف أسطرًا بدل دفع السهم
+   لسطر وحده («كل الأقسام»). :has مدعوم في Chrome 116+ وSafari
+   16.4+ (حدود المنصة). صفوف القيمة (الأموال) خارج القاعدة —
+   سلوك C2.2 (التفاف النهاية تحت النص) يبقى لها كما هو. */
+.mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) {
+  flex-wrap: nowrap;
+}
+
+.mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) > .mds-object-row-text {
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-inline-size: 0;
+}
+
+.mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) .mds-object-row-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ج1-3 (فحص المنسق): صف بعلامة نصية وصورة وشارة (بلا قيمة ولا
+   زر) — صف التقييم «قيّم التوصيل». الصورة بجانب النص دائمًا:
+   منع الالتفاف على الجذر فينكمش النص، ولا تنزل الصورة سطرًا
+   وحدها. الشارة (mds-object-row-end) بلا أساس قيود —
+   flex-shrink:0 لها مع nowrap يجعلها وحدها تلتف تحت النص إذا
+   ضاق الصف كلية، كما طلب المالك. */
+
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-inline-size: var(--mds-size-row-text-min-width);
+}
+
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) .mds-object-row-title {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+/* ج1-3 تابع: حين تنزل الشارة وحدها تحت النص (الصف اشتد ضيقًا)
+   تبقى الصورة محاذاة لأول سطر النص لا متوسطة مع المجموع —
+   align-items: flex-start لهذه الحالة وحدها، فترى العين الصورة
+   بجانب الكلام دائمًا والشارة أسفل. */
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
+   بلون المشكلة، كما كان يرسم في المحاكاة (سجّل الخروج/احذف
+   الحساب). الشكل وحده — لا سلوك. */
+.mds-object-row--danger .mds-object-row-title {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* ج1-1 (فحص المنسق عند 65ca6d3ce): الصف ذو الزر الجانبي — عنوان
+   منطقة الصف يلتف عند المسافات وحدها (لا قص ولا كسر داخل الكلمات).
+   MICRO-R7 §4: الاسم وحده صار SlideName (سطر واحد يمشي) — قواعد
+   الالتفاف هنا باقية لأن الصفوف غير المهاجرة (حتى دورها) تمر بها،
+   وSlideName نفسه لا يتأثر بها (قصّه داخلي). */
+.mds-object-row-area .mds-object-row-title {
+  white-space: normal;
+  overflow-wrap: normal;
+  text-overflow: clip;
+  /* ب1-4: ربط «د» برقمها صار بمسافة U+00A0 عند تركيب الجملة
+     (dinarText في المحاكاة) — لا حاجة إلى text-wrap: pretty
+     (غير مدعوم في Safari 16.4، الحد الأدنى عندنا) ولا إلى
+     أي حيلة التفاف هنا: النص نفسه لا ينكسر عند المسافة. */
+}
+
+/* conf95 ب1: منطقة الصف القابلة للضغط — زر حقيقي شفاف يغطي
+   كل الصف عدا الزر الجانبي. بلا حدود ولا خلفية ولا خط
+   سفلي، يرث الخط واللون، ويمتد (flex:1) على مساحة الصف كي
+   تظل منطقة اللمس كما كانت حين كان الجذر كله منطقة النقر.
+   الأصناف الداخلية (العلامة/النص/القيمة) تبقى على أنساقها
+   الأصلية — الزر مجرد غلاف تفاعل لا يغير الشكل. */
+.mds-object-row-area {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mds-object-row-area:focus-visible {
+  /* الحلقة كالزر (23.2/23.3): 2px بلا توسّع — الحلقة داخل
+     منطقة الصف كي لا تزحزح الجيران في قائمة متراصة. */
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
+
+.mds-object-row-area:disabled {
+  cursor: default;
+  /* 204: شكل التعطيل على الزر نفسه — لون النص يتغير فيتبعه محتواه
+     (العنوان والوصف يرثان) كما يعتم الجذر في حالة الزر المفرد. */
+  color: var(--mds-color-disabled-fg);
+}
+
+/* 204: الضغط يغير أسلوب منطقة الصف المحسوب (23.2) — خلفية surface-pressed
+   فوق رسم الجذر المتطابق فلا يتغير الشكل المرئي للصف، ويصير للزر المضغوط
+   تغيير أسلوب خاص به يراه الفاحص ويراه المستخدم كضغط حي. */
+.mds-object-row-area--pressed,
+.mds-object-row-area:active {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-object-row-area:disabled:active,
+.mds-object-row-area:disabled[data-pressed] {
+  background-color: transparent;
+}
+
+/* Press (23.2 + 1.7 ت13): the row inset — surface-pressed with the
+   pressed-row inset from the surface's edges and the r-sm 8 corner (ت13:
+   16 before, to sit inside a surface whose own corner is now 16 — the
+   signature reads and the highlight floats). The box SHRINKS by the two
+   insets (width calc + margins, so a width:100% row never overflows its
+   parent) while the row's own inline padding absorbs the same 8px: the
+   CONTENT box stays byte-identical — every child sits exactly where it
+   was, only the painted highlight narrows. */
+/* R2-C5 = R4-30 (العين الجديدة؛ قرار المنسّق التنفيذي: «الصف غير
+   القابل للفتح: بلا سهم وبلا هيئة ضغط»): the component already emits
+   mds-object-row--passive for a row without onPress (a div, no
+   pressProps, and no arrow by construction), but the :active face below
+   still painted on it — a tap on a dead row answered with the pressed
+   surface and nothing else, so the driver-record rows that do not open
+   looked exactly like the one that does. The press rule now skips the
+   passive row entirely: the shape promises the behaviour, and a row
+   that opens nothing never promises opening. */
+.mds-object-row:not(.mds-object-row--passive):active,
+.mds-object-row:not(.mds-object-row--passive)[data-pressed],
+.mds-object-row:not(.mds-object-row--passive).mds-object-row--pressed {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+  width: calc(100% - 2 * var(--mds-layout-pressed-row-inset));
+  margin-inline: var(--mds-layout-pressed-row-inset);
+  padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-layout-pressed-row-inset));
+}
+
+/* Landed (ح26, A10 — Conflict 12 resolved on the ladder): the geometry
+   only lives here — the floating-inset shape the light rides; the light
+   itself is motion.css's mds-landed-hold + mds-landed-fade pair keyed by
+   data-ds-landed, in motion.landed.color (Decision 20: brand-signal-tint)
+   with the ladder's own reduced mark (landed.reduced — a static light
+   then a 150 fade), so no animation and no reduced override belongs to
+   this file anymore. */
+.mds-object-row--landed {
+  border-radius: var(--mds-radius-sm);
+  width: calc(100% - 2 * var(--mds-layout-pressed-row-inset));
+  margin-inline: var(--mds-layout-pressed-row-inset);
+  padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-layout-pressed-row-inset));
+}
+
+.mds-object-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* Disabled (23.24(15)): the row's own color dims — children inherit. */
+.mds-object-row:disabled {
+  cursor: default;
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-object-row:disabled .mds-object-row-title,
+.mds-object-row:disabled .mds-object-row-caption,
+.mds-object-row:disabled .mds-object-row-value,
+.mds-object-row:disabled .mds-object-row-time {
+  color: inherit;
+}
+
+.mds-object-row:disabled:active,
+.mds-object-row:disabled[data-pressed] {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-object-row {
+    transition: none;
+  }
+}
+
+/* ت4 (1.7): the icon row — height row-plain 56, the leading icon 20 in
+   text-secondary (no mark box). */
+.mds-object-row--icon {
+  min-height: var(--mds-size-row-plain);
+  /* القرار 75(أ): the divider lead this row hands its list surface —
+     the line starts after the 20 icon + its gap (at the text's own
+     start), never under the icon. */
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)
+  );
+}
+
+/* القرار 75(أ): the mark row's divider lead — the line starts after
+   the 44 EntityMark + its gap (the row-divider-inset token pair's mark
+   value), at the text's own start. */
+.mds-object-row--mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}
+
+/* ب1-5 (فحص المنسق): صف صورته EntityMark (44) رغم صنفه --icon —
+   خطه الفاصل يبدأ من بداية النص كصفوف الأيقونة والصورة الأخرى،
+   لا من تحت الصورة. نفس lead صنف mark. */
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark) {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}
+
+.mds-object-row-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* DIAGNOSIS-PHONE #21 (the roles screen): the slot is a MINIMUM, never a
+     fixed box. The ت4 icon is 20 so the auto box is exactly 20 (unchanged);
+     a LARGER node — the project-switcher row passes an EntityMark 44 —
+     sized its own content here, so the fixed 20 clipped the box and let
+     the mark overflow −26.5px INTO the name column while the row's own
+     layout.row-gap stayed a dead letter. min-inline-size/min-block-size
+     keep the empty-slot floor at 20 while the content sizes the box, so
+     the flex gap between the mark and the text column is REAL again —
+     whatever the node, the mark-to-name distance is layout.row-gap. */
+  min-inline-size: var(--mds-size-icon-20);
+  min-block-size: var(--mds-size-icon-20);
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 21 (#51): the accent word in the title and the plain-text
+   total paint brand-signal-text — «اليوم» و«المجموع بلونه» في سطر
+   اليوم (L6). The type itself never changes — only the color. */
+.mds-object-row-hl,
+.mds-object-row-value--hl {
+  color: var(--mds-color-brand-signal-text);
+}
+
+/* أ6 (MICRO-ORDERS-CALENDAR) — layout="share": the end column SHARES the
+   first line instead of wrapping below the text (C2.2's default `wrap`
+   keeps ruling every other row). The text column's basis drops to 0 —
+   so the end's first line (the row's time) stays at the TITLE line's end
+   and the text yields instead: the title walks (SlideName) and the
+   caption wraps INSIDE the column (the #13 story). The floor stays for
+   the rows that keep the drop-below contract. */
+.mds-object-row--share .mds-object-row-text {
+  flex-basis: 0;
+}
+
+/* أ6 نفسه لصفوف الأجندا (layout="share"): عمود النهاية يلتصق بأعلى
+   الصف فالوقت (أول سطر فيه) يجالس سطر العنوان كما في صفوف التقويم،
+   والشارة تحته تجالس سطر الوصف — التوسيط كان ينزل الوقت بين
+   السطرين خلافاً للصورة. */
+.mds-object-row--share .mds-object-row-end {
+  align-self: flex-start;
+}
+
+/* MICRO-ADMIN: مرور الفأرة، بلون الضغط نفسه. لا يصل إلى اللمس (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-object-row:not(.mds-object-row--passive, .mds-object-row--current, :disabled):hover {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
+}
