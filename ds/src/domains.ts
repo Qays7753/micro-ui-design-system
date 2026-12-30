@@ -42,6 +42,8 @@ export * from './components/AskThinking';
 export * from './components/AskAboutThis';
 export * from './components/AskDraftCard';
 export * from './components/AskReplies';
+export * from './components/AskTrial';
+export * from './components/AskConsent';
 export * from './components/ChartCard';
 export * from './components/ChartBars';
 export * from './components/ChartRanked';
