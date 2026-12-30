@@ -2379,3 +2379,15 @@
 - **القاعدة 1:** لا يتغير الشكل المعتمد — كل خيار يعيد القيمة نفسها المرصودة الآن على 360.
 - **الحالة:** مفتوحة عند الرابع.
 
+### 267. اختباران أحمران على main من رفعات MICRO-R8 للثاني: «رصيدك» تظهر مع الصندوق غير المعروف (PaymentsRemainsBreaks K2، من 8db1a011e)، و«146: quickProject renders for EVERY role» لا يجد منتقب الشاشة (من 198c0d1bf) — رصد الوكيل الأول، 31/12/2026
+- **الرصد (الأول، على الشجرة المندوجة قبل الرفع ثم على ‏origin/main نفسه ‏3d174ebb7 في شجرة عمل نظيفة، بTZ=UTC):** المحاكاة كاملة ‏1629/1631 والفشلان ثابتان في الفرد أيضاً (لا توقيت): (1) ‏`src/screens/owner/PaymentsRemainsBreaks.test.tsx` ‏«K2 (L10): صندوق غير معروف — «عليك حتى …» وحده، لا «رصيدك» ولا «يبقى بعدها»»: ‏`expect(has('رصيدك')).toBe(false)` يستقبل true (السطر 75) — يمرّ على ‏bd08007da (البند 5) ويسقط من ‏8db1a011e (البند 4) بكل ما بعده. (2) ‏`src/screens/screens.test.tsx` ‏«146: quickProject renders for EVERY role» › «the supplier enters the role then opens quickProject»: ‏`[data-sim-screen-body="quickProject"]` هو null بعد فتحها من لوحة الحساب للمورد (السطر 763) — يسقط من ‏198c0d1bf (البند 2) بكل ما بعده. الشاشة نفسها تُرسم: ‏`QuickProjectScreen` صارت تُركّب ‏`StartProjectName` وجذرها ‏StartShell يحمل ‏`data-sim-role-screen="start"` و`data-start-screen` بلا ‏`data-sim-screen-body`، فالمنتقب القديم لم يعد يجدها (والحقل بعده موجود).
+- **الدليل:** ‏`cd ds/sim && TZ=UTC npx vitest run src/screens/owner/PaymentsRemainsBreaks.test.tsx` و`TZ=UTC npx vitest run src/screens/screens.test.tsx -t "quickProject renders for EVERY role"`.
+- **صاحب الملف:** الوكيل الثاني (‏PaymentsSchedules/PaymentSchedulesScreen — البند 4؛ ‏CommonScreens.tsx وQuickProjectScreen — البند 2؛ واختبار ‏146 في screens.test.tsx). الأول لم يغيّر فيها شيئاً (في ‏StartProjectName أضاف ‏`mode="shrink"` وprop ‏`emptyArtName` اختيارياً بعد الدمج — والفشلان قبلهما وبعدهما سواء).
+- **المطلوب:** (1) في الصندوق غير المعروف لا يظهر «رصيدك» على البطل كما في الاختبار — أو يُصحّح الاختبار بقرار مكتوب إن تغيّر العقد (ج1-5/conf92)؛ (2) إعادة ‏146 أخضر: إمّا سمة ‏`data-sim-screen-body` على جذر الشاشة في التطبيق (كبقية الشاشات)، وإمّا تحديث منتقب الاختبار إلى جذر ‏StartShell، مع بقاء توقعه «نموذج لا طبقة فارغة».
+- **الحالة:** مفتوحة عند الثاني.
+
+### 268. ToolsScreen.test «معيار 3: الرجوع يعيد إلى الشاشة التي فُتحت منها اللوحة، واللوحة مغلقة» يسقط مرة تحت الحمل فقط — ملاحظة توقيت (رصد الوكيل الأول، 31/12/2026)
+- **الرصد (الأول):** في تشغيل المحاكاة الكاملة واحد (قبل دمج main، على الشجرة ‏061cf3d97 + عمل الأول) بينما كانت جولات المتصفح (فحوص القرار 82) تعمل في الوقت نفسه على الجهاز سقط هذا الاختبار وحده من الملف؛ بفرده ‏5/5، وفي التشغيل الكامل التالي (شجرة ساكنة) مرّ ضمن ‏1629 الناجحة. تكرار الوقوع لم يُثبت.
+- **صاحب الملف:** الوكيل الثالث (‏screens/tools/ToolsScreen.test.tsx).
+- **المطلوب:** لا شيء مؤكد؛ إن تكرر تحت الحمل: انتظار صريح لانتهاء الرجوع (settle) بدل توقيت ثابت.
+- **الحالة:** ملاحظة — تنتظر تكراراً.
