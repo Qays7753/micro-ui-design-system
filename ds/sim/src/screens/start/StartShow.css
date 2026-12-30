@@ -1,0 +1,60 @@
+/* ── StartShow.css — عرض المشاهدة (جولة MICRO-R8، قرار المالك 1) ───────
+   الشريط (التنقل) منفصل عن رسم الشاشة: فوقها بنمط شريط المحاكاة
+   (SimBar: ارتفاع اللمس الأدنى + safe-area، سطح surface-well وحد
+   hairline) ويحمل data-sim-bar — ليس من التصميم. الشاشة تحته تأخذ
+   ارتفاع النافذة الباقي كما كانت تملؤه (100dvh هنا نسبة إلى الحاوية). */
+
+.sim-startshow {
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  overflow: hidden;
+  background: var(--mds-color-canvas);
+}
+
+.sim-startshow-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-block-size: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
+  padding-block-start: env(safe-area-inset-top);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  box-sizing: border-box;
+  flex: none;
+  background: var(--mds-color-surface-well);
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* رقم الشاشة من المجموع في الوسط: تسمية ثانوية بأرقام ثابتة العرض. */
+.sim-startshow-count {
+  flex: 1;
+  text-align: center;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* منطقة الشاشة: تملأ الباقي؛ السحب الأفقي لا يمنع التمرير الرأسي
+   (المتصفح يأخذ الرأسي فيُلغى السحب بpointercancel). */
+.sim-startshow-screen {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  touch-action: pan-y;
+}
+
+/* الشاشة المعروضة تأخذ ارتفاع المنطقة كاملاً — لا نافذة كاملة تحت
+   الشريط (StartFlow 100dvh) ولا حد أدنى لنافذة (RoleScreen). */
+.sim-startshow-screen .sim-start {
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+.sim-startshow-screen .sim-role {
+  min-block-size: 0;
+  block-size: 100%;
+}
