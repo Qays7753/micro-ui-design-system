@@ -35,6 +35,9 @@ const d = (value: number): AskInlinePart => ({ t: 'decimal', value });
 
 export type Shape84 = 'number' | 'numberDetail' | 'list' | 'compare' | 'time' | 'schedule' | 'text' | 'summary' | 'trial';
 
+/** معنى المبلغ في صفوف الجواب (القرار 85): دخل لك، خارج منك، أو تحت الصفر. */
+export type Dir84 = 'in' | 'out' | 'loss';
+
 /** صف واحد في قائمة/جدول/مواعيد. */
 export interface Row84 {
   id?: string;
@@ -43,7 +46,18 @@ export interface Row84 {
   /** سطر ثانوي: قيمة النهاية في الصف (الزبون، اليوم، العمر، «ما بقي»). */
   caption?: string;
   /** فلس، أو null حين لا يُعرف. */
-  amount: number | null;
+  /** المبلغ (فلساً)؛ null = مفقود «—» (رصيد غير معروف)؛ بلا حقل = بلا خانة قيمة أصلاً. */
+  amount?: number | null;
+  /** قيمة نصية في عمود النهاية بدل المبلغ: وقت الطلب «9:00 ص» (من time12). */
+  text?: string;
+  /** معنى المبلغ في الصف — «لك» أخضر، وعليك بلون الخارج، والسالب أحمر وحده. */
+  direction?: Dir84;
+  /** الكمية التي لا تُقص مع الاسم («× 150»). */
+  labelEnd?: string;
+  /** المتأخر: نص قيمته بلون التنبيه. */
+  late?: boolean;
+  /** صف دفعة مستحقة: زر «دفعتها» في نهايته يفتح بطاقة المراجعة (قاعدة 1). */
+  pay?: boolean;
   target?: string;
 }
 
@@ -56,25 +70,48 @@ export interface Due84 {
   id: string;
 }
 
+/** أيقونة سطر الملخص — من مكتبة الأيقونات (Phosphor) بالاسم الدلالي. */
+export type Icon84 = 'wallet' | 'in' | 'out' | 'chart' | 'clock' | 'order' | 'debt' | 'product' | 'note' | 'tasks';
+
 export interface Answer84 {
   n: number;
   shape: Shape84;
   sentence: AskInlinePart[];
+  /** قاعدة 6: جملة المبالغ المخفية حين يختفي الرسم (504). */
+  sentenceHidden?: AskInlinePart[];
+  /** جملة ترتيب «الأكبر» حين تختلف عن جملة «الأقدم» (قاعدة 2: الجملة تتغير معه). */
+  sentenceByOrder?: Partial<Record<'oldest' | 'largest', AskInlinePart[]>>;
   /** الرقم الكبير: مبلغ، أو كلمة (عدد/نعم-لا)، أو كسر عشري، أو null بلا رقم. */
   value: { fils: number } | { word: string } | { decimal: number } | null;
-  /** سطر المصدر تحت الرقم («كيف حُسبت؟»). */
+  /** سطر المصدر تحت الرقم («كيف حُسبت؟») — من أين جاء الرقم فعلاً (البيانات
+   *  والفترة والعدد)، لا وصف للشكل (فحص المنسق 31/12). */
   source: string;
   list?: { rows: Row84[]; sort?: 'oldest' | 'largest'; first?: Row84; more?: { label: string; count: number } };
   compare?: {
     diff: number | null;
+    /** a = هذا الشهر (الآن)، b = الشهر الماضي. */
     a: { label: string; amount: number };
     b: { label: string; amount: number };
-    /** ما الذي غيّره؟ — كل نوع: زاد أو نزل (فلس بالموجب والسالب). */
-    changes?: { label: string; delta: number }[];
+    /** ما الذي غيّره؟ — كل نوع: زاد أو نزل (فلس بالموجب والسالب)، ومعناه. */
+    changes?: { label: string; delta: number; direction: Dir84 }[];
   };
-  time?: { bars: { label: string; value: number; current?: boolean; loss?: boolean }[] };
-  schedule?: { groups: { label: string; rows: Row84[] }[] };
-  summary?: { lines: { label: string; amount: number | null; target: string; tone: 'good' | 'bad' | 'neutral' }[] };
+  time?: {
+    bars: { label: string; shortLabel?: string; value: number; current?: boolean; loss?: boolean }[];
+    /** السطر تحت الرسم («اضغط أي شهر لترى ربحه. هذا الشهر لم ينتهِ.»). */
+    hint?: string;
+    /** أعمدة أعداد لا مبالغ (أيام الأسبوع): لا تُكتب قيمها ولا تظهر في الشارة. */
+    counts?: boolean;
+  };
+  schedule?: { groups: { label: string; late?: boolean; rows: Row84[] }[] };
+  summary?: {
+    /** الأول في بطاقة مع فعله (س81: «ادفع إيجار المحل»). */
+    first?: { row: Row84; action?: { label: string; target: string } };
+    lines: { label: string; caption?: string; amount: number | null; text?: string; direction?: Dir84; late?: boolean; icon: Icon84; target: string }[];
+  };
+  /** 703: أكثر من اسم — «أيهما تقصد؟» وأزرار الأسماء؛ كل زر سؤاله الكامل. */
+  clarify?: { options: { label: string; caption?: string; question: string }[] };
+  /** 405: زوجان فأكثر — عنوان ثم صندوقا الفترتين (بلا رقم كبير). */
+  pairs?: { title: string; a: { label: string; amount: number }; b: { label: string; amount: number } }[];
   trial?: { kind: 'markup' | 'margin' };
   /** أقرب شيء يعرفه مايكرو حين لا يعرف الجواب — نص سؤال يُقترح. */
   nearest?: string;
@@ -122,6 +159,18 @@ const MONTHS_AR = ['كانون الثاني', 'شباط', 'آذار', 'نيسا�
 export function monthLabel(isoDate: string): string {
   return MONTHS_AR[Number(isoDate.slice(5, 7)) - 1] ?? isoDate;
 }
+/** الشهر ذو الاسم المركّب في المحور القصير (501): تشرين الأول → «ت1»، كانون الثاني → «ك2»؛
+ *  وما اسمه كلمة واحدة لا يُختصر (undefined). */
+export function monthShort(isoDate: string): string | undefined {
+  const parts = monthLabel(isoDate).split(' ');
+  if (parts.length < 2) return undefined;
+  return parts[0]!.slice(0, 1) + (/^الأ/.test(parts[1]!) ? '1' : '2');
+}
+/** السنة من تاريخ ISO. */
+export const yearOf = (isoDate: string): string => isoDate.slice(0, 4);
+/** تاريخ كما يُقرأ: 18/11/2026. */
+export const dateText = (isoDate: string): string =>
+  `${Number(isoDate.slice(8, 10))}/${Number(isoDate.slice(5, 7))}/${isoDate.slice(0, 4)}`;
 
 /** موعد قريب من اليوم المثبت يُكتب كلمة: اليوم / غداً، وإلا dd/mm بلا صفر قائد. */
 export function dayWord(date: string): string {
@@ -129,6 +178,26 @@ export function dayWord(date: string): string {
   if (date === addDays(SIM_TODAY, 1)) return 'غداً';
   return `${Number(date.slice(8, 10))}/${Number(date.slice(5, 7))}`;
 }
+
+/** العمر بالأيام كما في صور المواعيد (601): «منذ 57 يوماً»، «منذ يومين». */
+export function daysAgoWord(n: number): string {
+  if (n === 1) return 'منذ يوم';
+  if (n === 2) return 'منذ يومين';
+  return `منذ ${n} ${n <= 10 ? 'أيام' : 'يوماً'}`;
+}
+
+const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] as const;
+/** موعد قريب من اليوم المثبت كما في صور المواعيد (602): اليوم / غداً، ثم اسم
+ *  اليوم في هذا الأسبوع، وإلا dd/mm بلا صفر قائد. */
+export function dueWord(date: string): string {
+  if (date === SIM_TODAY || date === addDays(SIM_TODAY, 1)) return dayWord(date);
+  const offset = daysSince(date) * -1;
+  if (offset > 1 && offset <= 6) return DAY_NAMES[new Date(`${date}T00:00:00Z`).getUTCDay()] ?? dayWord(date);
+  return dayWord(date);
+}
+
+/** أول كلمة من اسم: الجملة تقول «ابدأ بخالد» (301) والصف يبقى «خالد الزعبي» كما كُتب. */
+export const firstWordOf = (name: string): string => name.trim().split(/\s+/)[0] ?? name;
 
 /** العمر كلمة «قبل …» — من كلمات عمر الدين نفسها (قبل يومين، قبل 9 أيام، قبل شهرين…). */
 export function agoWord(date: string): string {
@@ -262,7 +331,16 @@ export function duePayments(s: SimStateLike, v: View): Due84[] {
   }));
   return [...fromSchedules, ...fromDebts].sort((x, y) => x.dueOn.localeCompare(y.dueOn));
 }
-export const dueRow = (o: Due84): Row84 => ({ id: o.id, label: o.name, caption: dayWord(o.dueOn), amount: o.amount, target: o.id });
+/** صف دفعة مستحقة: المتأخرة عمرها «منذ N يوماً» (لا تاريخ 1/10)، والقادمة
+ *  يومها كلمة (اليوم / غداً / الخميس). */
+export const dueRow = (o: Due84): Row84 => {
+  const late = o.dueOn < SIM_TODAY;
+  // المتأخرة من شهر آخر: اسم الشهر ثم عمرها («تشرين الأول، منذ 57 يوماً» في 601)؛ ومن هذا
+  // الشهر: العمر وحده («منذ 12 يوماً» في 200c) — واليوم في 601 المصمَّم كان كانون الأول.
+  const age = daysAgoWord(daysSince(o.dueOn));
+  const caption = late ? (o.dueOn.slice(0, 7) === SIM_TODAY.slice(0, 7) ? age : `${monthLabel(o.dueOn)}، ${age}`) : dueWord(o.dueOn);
+  return { id: o.id, label: o.name, caption, amount: o.amount, target: o.id, late, pay: true };
+};
 
 export function byCategory(v: View, r: PeriodRange): Map<string, number> {
   const by = new Map<string, number>();
@@ -278,8 +356,9 @@ export const labelOf = (k: string): string => CATEGORY_LABEL[k] ?? k;
 export const categoryRows = (by: Map<string, number>): Row84[] =>
   rankedCategories(by).map(([k, amount]) => ({ label: labelOf(k), amount }));
 export const ageOf = (x: { since: string }): string => debtAgeWord(x.since);
+/** صفوف ديون «لك»: مبلغها بلون الدخل (أخضر) كما في 301. */
 export const debtRows = (rows: readonly Debt[]): Row84[] =>
-  rows.map((x) => ({ id: x.id, label: x.party, caption: ageOf(x), amount: x.remaining, target: x.id }));
+  rows.map((x) => ({ id: x.id, label: x.party, caption: ageOf(x), amount: x.remaining, target: x.id, direction: 'in' }));
 
 /** صيغ العدد: كلمات للواحد والاثنين، والعدد في قناته. */
 export function countParts(n: number, one: string, two: string, few: string, many: string): AskInlinePart[] {
@@ -297,14 +376,26 @@ export const PEOPLE = ['شخص واحد', 'شخصان', 'أشخاص', 'شخصا�
 export const CLIENTS = ['زبون واحد', 'زبونان', 'زبائن', 'زبوناً'] as const;
 export const PAYMENTS = ['دفعة واحدة', 'دفعتان', 'دفعات', 'دفعة'] as const;
 export const THINGS = ['شيء واحد', 'شيئان', 'أشياء', 'شيئاً'] as const;
-/** «طلب واحد / طلبان / N طلبات» بلا تنوين. */
-export const ordersCount = (n: number): string => countText(n, 'طلب واحد', 'طلبان', 'طلبات', 'طلبات');
+/** «طلب واحد / طلبان / 3 طلبات / 13 طلباً» — صيغ العدد من دالة العدد نفسها (countText):
+ *  الجمع للعدد القليل (3–10)، والتمييز للكثير (11 فأكثر) بلا تنوين زائد. */
+export const ORDERS = ['طلب واحد', 'طلبان', 'طلبات', 'طلباً'] as const;
+export const ordersCount = (n: number): string => countText(n, ORDERS[0], ORDERS[1], ORDERS[2], ORDERS[3]);
+export const ORDERS_COUNT = ordersCount;
+/** العدد كأجزاء جملة: الرقم في قناته المستقلة ثم صيغته. */
+export function ordersPart(n: number): AskInlinePart[] {
+  return n === 1 ? [w(ORDERS[0])] : n === 2 ? [w(ORDERS[1])] : [c(n), w(` ${n <= 10 ? ORDERS[2] : ORDERS[3]}`)];
+}
 export const MOVES_COUNT = (n: number): string => countText(n, MOVES[0], MOVES[1], MOVES[2], MOVES[3]);
+/** «دفعة واحدة / دفعتان / 3 دفعات / 13 دفعة» — صيغ العدد للدفعات. */
+export const PAYMENTS_COUNT = (n: number): string => countText(n, PAYMENTS[0], PAYMENTS[1], PAYMENTS[2], PAYMENTS[3]);
+export const PEOPLE_COUNT = (n: number): string => countText(n, PEOPLE[0], PEOPLE[1], PEOPLE[2], PEOPLE[3]);
+export const ITEMS_COUNT = (n: number): string => countText(n, ITEMS[0], ITEMS[1], ITEMS[2], ITEMS[3]);
+export const CLIENTS_COUNT = (n: number): string => countText(n, CLIENTS[0], CLIENTS[1], CLIENTS[2], CLIENTS[3]);
 
 /** ربح كل شهر من أول حركة إلى اليوم — من حساب المؤشرات نفسه (أعمدة 12 شهراً). */
-export function profitMonths(x: Ctx): { label: string; value: number }[] {
+export function profitMonths(x: Ctx): { label: string; value: number; date: string }[] {
   const first = saved(x.v).find((m) => m.op !== 'opening')?.date ?? SIM_TODAY;
-  const out: { label: string; value: number }[] = [];
+  const out: { label: string; value: number; date: string }[] = [];
   const cursor = new Date(`${first.slice(0, 8)}01T00:00:00Z`);
   const end = new Date(`${SIM_TODAY}T00:00:00Z`);
   while (cursor <= end) {
@@ -312,7 +403,7 @@ export function profitMonths(x: Ctx): { label: string; value: number }[] {
     const next = new Date(cursor);
     next.setUTCMonth(next.getUTCMonth() + 1);
     const range = { start, end: iso(new Date(next.getTime() - DAY_MS)) };
-    out.push({ label: monthLabel(start), value: figuresIn(x, range).netProfit });
+    out.push({ label: monthLabel(start), value: figuresIn(x, range).netProfit, date: start });
     cursor.setUTCMonth(cursor.getUTCMonth() + 1);
   }
   return out;

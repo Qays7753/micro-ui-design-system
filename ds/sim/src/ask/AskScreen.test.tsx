@@ -555,6 +555,37 @@ describe('بند 4 — لا يجيب سؤال غير سؤاله (أمر الما
     });
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
+
+  test('أثناء الكتابة (فحص المنسق 31/12): السؤال المكتوب كاملاً يظهر مرة واحدة، والقائمة للمكتوب الآن وحده وثلاثة على الأكثر', async () => {
+    renderAskScreen('owner');
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    const chipsNow = () => [...document.querySelectorAll('.mds-ask-panel-suggestions .mds-ask-suggestion-label')].map((c) => (c.firstChild?.textContent ?? c.textContent) ?? '');
+    const type = async (text: string) => {
+      fireEvent.change(field, { target: { value: text } });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(80);
+      });
+    };
+    // السؤال كاملاً: اقتراح واحد به لا اثنان (كان يتكرر من الجدولين)
+    await type('مين أحصّل منه أول؟');
+    let chips = chipsNow();
+    expect(chips.filter((c) => c.includes('مين أحصّل منه أول'))).toHaveLength(1);
+    expect(chips.length).toBeLessThanOrEqual(3);
+    expect(chips.every((c) => c.includes('أحصّل'))).toBe(true);
+    // ثم سؤال آخر: القائمة الجديدة للمكتوب الآن وحده — لا قديم يبقى ولا تراكم
+    await type('كم ربحت هالشهر؟');
+    chips = chipsNow();
+    expect(chips.length).toBeGreaterThanOrEqual(1);
+    expect(chips.length).toBeLessThanOrEqual(3);
+    expect(chips.some((c) => c.includes('أحصّل'))).toBe(false);
+    expect(chips.every((c) => c.includes('ربحت'))).toBe(true);
+    expect(new Set(chips).size).toBe(chips.length);
+    await type('مين متأخر علي؟');
+    chips = chipsNow();
+    expect(chips.every((c) => c.includes('متأخر'))).toBe(true);
+    expect(new Set(chips).size).toBe(chips.length);
+    expect(chips.length).toBeLessThanOrEqual(3);
+  });
 });
 
 describe('بند 5 — أشكال الأجوبة في الشاشة (أمر المالك 30/12/2026)', () => {

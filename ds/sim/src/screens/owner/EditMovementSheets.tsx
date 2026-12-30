@@ -22,6 +22,7 @@ import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../../screens/parts';
 import { FUNDS, SIM_TODAY, MOVEMENT_OP_WORDS, fundBalance, namelessReopenedBy } from '../../data';
+import { fundOpeningKnown } from '../../state/projectStage';
 import { dateDisplay, time12 } from '../../format';
 import { periodFigures } from '../../indicators/figures';
 import { monthStartOf } from '../../indicators/periods';
@@ -74,6 +75,9 @@ export function editEffectRows(
   orders: readonly Order[],
   funds: readonly Fund[],
   edited: Movement,
+  /* المصدر الواحد (fundOpeningKnown): صندوق رصيده غير معروف لا يُرقَّم
+   * له «قبل/بعد» — صفه يُترك وصف الربح يبقى. */
+  unknownFunds: readonly FundId[] = [],
 ): BeforeAfterRow[] {
   const after = movements.map((m) => (m.id === edited.id ? edited : m));
   const rows: BeforeAfterRow[] = [];
@@ -96,6 +100,7 @@ export function editEffectRows(
     addFund(orig.fund);
   }
   for (const f of touched) {
+    if (unknownFunds.includes(f)) continue;
     const now = fundBalance(movements, f);
     const next = fundBalance(after, f);
     if (now !== next) {
@@ -176,9 +181,12 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
       }
     : null;
   const rows = useMemo(
-    () => (edited ? editEffectRows(movements, debts, orders, FUNDS, edited) : []),
+    () =>
+      edited
+        ? editEffectRows(movements, debts, orders, FUNDS, edited, FUNDS.map((f) => f.id).filter((f) => !fundOpeningKnown(state, f)))
+        : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [amount, fund, note, movements, debts, orders],
+    [amount, fund, note, movements, debts, orders, state],
   );
 
   if (!movement || !edited) return null;
@@ -308,6 +316,7 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
   const rows: BeforeAfterRow[] = [];
   const touched = movement.type === 'transfer' ? [movement.from!, movement.to!] : [movement.fund!];
   for (const f of touched) {
+    if (!fundOpeningKnown(state, f)) continue;
     const now = fundBalance(state.movements, f);
     const next = fundBalance(after, f);
     if (now !== next) {

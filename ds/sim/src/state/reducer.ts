@@ -710,6 +710,18 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         movements: [...state.movements, ...all],
         // §7.3: بعدها يصبح الصندوق معروفًا — المفتاح ينطفئ.
         ...(action.knownFund ? { toggles: { ...state.toggles, unknownOpening: false } } : {}),
+        // المصدر الواحد (fundOpeningKnown): في المشروع الجديد (رصيد البداية
+        // لم يُكتب أو تُرك صندوق فارغاً) صار هذا الصندوق معروفاً من
+        // المطابقة كما صار من المفتاح — فتُكتب المعرفة حيث تُقرأ، وما
+        // عداه يبقى «—» كما كان.
+        ...(action.knownFund && state.openingState !== undefined
+          ? {
+              openingState: 'written' as const,
+              openingUnknown: (
+                state.openingState === 'written' ? (state.openingUnknown ?? []) : (['cash', 'account'] as const)
+              ).filter((f) => f !== action.knownFund),
+            }
+          : {}),
         ui: { ...state.ui, landPending: { ids: all.map((m) => m.id), kind: 'frequent' } },
       };
     }
