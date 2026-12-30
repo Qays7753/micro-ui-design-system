@@ -20,6 +20,7 @@ const STEP_LABELS: Record<string, string> = {
 
 function StepListGarden() {
   const [stepState, setStepState] = useState<'early' | 'mid' | 'last' | 'single'>('mid');
+  const [taskStep, setTaskStep] = useState(0);
   return (
     <div>
       <div className="lab-row">
@@ -41,6 +42,25 @@ function StepListGarden() {
         <Surface>
           <div style={{ padding: 'var(--mds-space-16)' }}>
             <StepList label="خطوات إنشاء الحساب" items={STEPLIST_STATE_ITEMS[stepState]} />
+          </div>
+        </Surface>
+      </div>
+      {/* MICRO-R8 (الدفعة 2، القسم 5): خطوات تُعمل في مكانها — المكتملة ✓
+          خضراء، والحالية رقم ممتلئ ومعها فعلها، والقادمة رقم بإطار.
+          الفعل تحت الخطوة الحقيقية: ضغطته ينقل إلى الخطوة التالية. */}
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">MICRO-R8: خطوات تُعمل في مكانها (مسح بيانات المشروع) — الخطوة {taskStep + 1} من 3</span>
+        <Surface>
+          <div style={{ padding: 'var(--mds-space-16)' }}>
+            <StepList
+              label="مسح بيانات المشروع"
+              tasks
+              items={[
+                { label: 'نزّل النسخة', state: taskStep > 0 ? 'done' : 'now', content: taskStep === 0 ? <Button size="sm" onPress={() => setTaskStep(1)}>نزّل النسخة</Button> : undefined },
+                { label: 'اكتب اسم المشروع', state: taskStep === 1 ? 'now' : taskStep > 1 ? 'done' : 'next', content: taskStep === 1 ? <Button size="sm" onPress={() => setTaskStep(2)}>التالي</Button> : undefined },
+                { label: 'امسح بيانات المشروع', state: taskStep === 2 ? 'now' : 'next', content: taskStep === 2 ? <Button size="sm" onPress={() => setTaskStep(3)}>تمّت</Button> : undefined },
+              ]}
+            />
           </div>
         </Surface>
       </div>
@@ -102,6 +122,17 @@ function StartArtGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">review</span>
         <StartArt scene="review" label="لوح مراجعة وساعة" paused={paused} />
+      </div>
+      {/* MICRO-R8 (الدفعة 1، القسم 4): جزء واحد من لوحة الترحيب يملأ
+          إطاره — للشاشة الفارغة داخل EmptyState. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8 — جزء وحده: orders</span>
+        <StartArt scene="orders" label="تقويم وطلب" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8 — جزء وحده: money</span>
+        <StartArt scene="money" label="عملات وحركات مالية" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">MICRO-R8 — جزء وحده: delivery</span>
+        <StartArt scene="delivery" label="سيارة توصيل وطرود" paused={paused} />
       </div>
     </div>
   );
