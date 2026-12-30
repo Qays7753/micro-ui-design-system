@@ -2544,7 +2544,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
  *  والحالة «مُسلّم — بانتظار الدفع»، ويرجع إلى صفر فيكتمل الطلب
  *  ويختفي الدين، والتراجع يعيد الحالة الأولى كاملة. */
 export function reducer(state: SimState, action: SimAction): SimState {
-  const next = baseReducer(state, action);
+  let next = baseReducer(state, action);
   /* MICRO-R8 (القسم 4): «مشروع جديد بسرعة» من سيناريو «بلا مشروع» —
      بعد المشروع الجديد فارغاً (noProject يُسقط والبيانات فارغة كما هي). */
   if (action.type === 'project/quickCreate' && next.noProject === true) {
@@ -2556,8 +2556,13 @@ export function reducer(state: SimState, action: SimAction): SimState {
   if (state.ui.screen === 'today' && next.ui.screen !== 'today') {
     const kind = firstBannerKind(state);
     if (kind && !(state.ui.firstSeen ?? {})[kind]) {
-      return { ...next, ui: { ...next.ui, firstSeen: { ...next.ui.firstSeen, [kind]: true } } };
+      next = { ...next, ui: { ...next.ui, firstSeen: { ...next.ui.firstSeen, [kind]: true } } };
     }
+  }
+  /* MICRO-R8 (القسم 4): «ابحث عن مورّد» يختفي بعد أول فتح للسوق — من
+     أي مدخل (تبويب أو صف) — ففتح شاشة السوق يُسجَّل. */
+  if (next.ui.screen === 'market' && !next.marketOpened) {
+    next = { ...next, marketOpened: true };
   }
   const computed = computedDebts(next.debts, next.movements);
   const withComputed = computed === next.debts ? next : { ...next, debts: computed };

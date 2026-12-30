@@ -529,7 +529,9 @@ export function TodayScreen() {
             الظاهر)، و«الكل» فوق ثلاثة فقط يفتح «الطلبات». اليوم الفارغ
             سطره الهادئ، واليومان الفارغان سطر واحد يذكرهما (D05).
             MICRO-R8: بعد أول طلب. */}
-        {facts.hasOrder ? (
+        /* MICRO-R8 (H02): بعد أول طلب؛ واليوم بلا طلب وغداً له طلب —
+           قسمه لا يظهر (يبقى قسم غد وحده)، واليومان فارغان سطر واحد. */
+        {facts.hasOrder && (todayOrders.length > 0 || tomorrowOrders.length === 0) ? (
           <Section
             label="طلبات اليوم"
             caption={arabicCount(todayOrders.length, ORDERS_NOUN)}
@@ -567,7 +569,7 @@ export function TodayScreen() {
           <Section
             label={FIRST.delivery}
             data-section-kind="data"
-            onPress={upcoming.length > 3 ? () => dispatch({ type: 'ui/navigate', screen: 'delivery' }) : undefined}
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'delivery' })}
           >
             <Surface density="list">
               {upcoming.slice(0, 3).map((b) => (

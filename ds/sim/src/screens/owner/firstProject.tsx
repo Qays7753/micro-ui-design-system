@@ -38,7 +38,7 @@ import type { FirstKind, ProjectStage } from '../../state/projectStage';
 import { SIM_TODAY, FUNDS, fundBalance } from '../../data';
 import type { SimState } from '../../state/types';
 import type { FundId, Movement } from '../../data/types';
-import { moneyText, projectView, quickDrawerSheetOf } from '../parts';
+import { projectView, quickDrawerSheetOf } from '../parts';
 import { time12, weekdayAr } from '../../format';
 
 /* ── النصوص (MICRO-R8/1/TEXTS.md — القسم 4) ────────────────────────── */
@@ -154,12 +154,6 @@ export function firstFacts(state: SimState): FirstFacts {
 /** رصيد صندوق بالفلس أو null حين لا نعرفه («—»). */
 export function fundFilsOrUnknown(state: SimState, movements: readonly Movement[], fund: FundId): number | null {
   return fundOpeningKnown(state, fund) ? fundBalance(movements, fund) : null;
-}
-
-/** نص مبلغ صندوق أو «—» — لا رقم من الحركات وحدها. */
-export function fundMoneyOrDash(state: SimState, movements: readonly Movement[], fund: FundId): string {
-  const v = fundFilsOrUnknown(state, movements, fund);
-  return v === null ? '—' : moneyText(v);
 }
 
 /** مجموع الصندوقين أو null: صندوق غير معروف يجعل المجموع «—». */

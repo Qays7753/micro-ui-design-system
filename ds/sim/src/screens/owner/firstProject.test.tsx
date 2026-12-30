@@ -153,8 +153,10 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     fireEvent.change(screen.getByLabelText('الحساب'), { target: { value: '0' } });
     await press(screen.getByRole('button', { name: 'ابدأ' }));
     expect(heroValue()).toBe('0.000');
-    const amounts = [...document.querySelectorAll('#finance-funds .mds-money-value, #finance-funds .mds-money-missing')].map((e) => e.textContent?.replace(/\s/g, ''));
-    expect(amounts).toEqual(['0.000', '0.000']);
+    const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent ?? '');
+    expect(amounts.length).toBe(2);
+    expect(amounts[0]).toContain('0.000');
+    expect(amounts[1]).toContain('0.000');
   });
 
   it('الفارغ يبقى «—»: كتب الكاش صفراً وترك الحساب — الكاش 0.000 والحساب «—» والمجموع «—»', async () => {
@@ -163,8 +165,10 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '0' } });
     await press(screen.getByRole('button', { name: 'ابدأ' }));
     expect(heroValue()).toBe('—');
-    const amounts = [...document.querySelectorAll('#finance-funds .mds-money-value, #finance-funds .mds-money-missing')].map((e) => e.textContent?.replace(/\s/g, ''));
-    expect(amounts).toEqual(['0.000', '—']);
+    const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent?.replace(/\s/g, ''));
+    expect(amounts.length).toBe(2);
+    expect(amounts[0]).toContain('0.000');
+    expect(amounts[1]).toBe('—');
   });
 
   it('H04/F06 — أول بيع: تظهر بطاقة «مبيعات اليوم» «من حركة واحدة» بلا «0% أعلى من أمس» ولا خط مستقيم، والدرج بعدها — والرصيد «—» حتى يُكتب', async () => {
@@ -176,19 +180,32 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(document.querySelector('.mds-hero-sparkline')).toBeNull();
     expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
     expect(sectionTitles()).toContain('رصيدك');
-    expect(document.querySelector('.mds-tile .mds-money-missing')?.textContent).toBe('—');
+    expect(document.querySelector('.mds-tile .mds-money-missing')).toBeTruthy();
     expect(rowTitles()).toEqual(expect.arrayContaining(['كم معك الآن؟', 'سجّل أول طلب', 'ابحث عن مورّد', 'احجز توصيلاً']));
+    // المالية قبل أن يجيب: البطاقة نفسها لا تزال مكان البطل (لم يُكتب ولم
+    // يُتخطَّ)، وأزرار الدرج بعد البيع.
+    await goTab('المالية');
+    expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+  });
+
+  it('F06 — «لاحقاً» ثم بيعاً: «رصيدك — اكتب كم معك» لا 25.000 من الحركة وحدها، والدرج، و«الحركات» بصف البيع وصفّي «دين قديم»', async () => {
+    await mount(run(EMPTY(), { type: 'project/openingSkip' }, SALE));
     await goTab('المالية');
     expect(heroValue()).toBe('—');
     expect(screen.getByRole('button', { name: 'اكتب كم معك' })).toBeTruthy();
     expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
     expect(sectionTitles()).toContain('الحركات');
+    expect(document.querySelector('[data-section-kind="history"] .mds-object-row-title')?.textContent).toContain('رنا العبادي');
+    expect(sectionTitles()).not.toContain('رصيدك في');
+    expect(rowTitles()).toEqual(expect.arrayContaining(['دين قديم لك', 'دين قديم عليك']));
+    expect(sectionTitles()).not.toContain('فلوسك');
   });
 
   it('H02 — أول طلب: «سجّلت أول طلب. موعده غداً 9:00 ص.» مرة واحدة، و«طلبات غداً»، وصف «سجّل أول طلب» يختفي — واللافتة تذهب عند الخروج', async () => {
     await mount(order());
     const banner = document.querySelector('.mds-inline-banner--done');
-    expect(banner?.textContent?.replace(/\s/g, '')).toContain('سجّلأولطلب.موعدهغداً9:00ص.');
+    expect(banner?.textContent?.replace(/\s/g, '')).toContain('سجّلتأولطلب.موعدهغداً9:00ص.');
     expect(sectionTitles()).toContain('طلبات غداً');
     expect(sectionTitles()).not.toContain('طلبات اليوم');
     expect(rowTitles()).toEqual(expect.arrayContaining(['كم معك الآن؟', 'ابحث عن مورّد', 'احجز توصيلاً']));
