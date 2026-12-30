@@ -28,6 +28,7 @@ import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEd
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 import type { PricingInput } from '../tools/pricing';
 import type { CollectPayInput, ExpenseInput, OwnerMoneyInput, TransferInput } from './ownerForms';
+import type { ProjectStage, ProjectStageBackup } from './projectStage';
 
 /** أدواتي-1 «التكلفة والسعر» (5.7): حساب محفوظ على الجهاز. */
 export interface PricingSavedAccount {
@@ -521,6 +522,21 @@ export interface SimState {
    *  ياسمين بياناته في الحالة فتُمسح من مصدرها، والريف حركاته عرض ثابت
    *  (REEF) فيُعلَّم هنا ليُعرض فارغاً (projectView وbarSearch يقرآه). */
   wipedProjects?: ProjectId[];
+  /** MICRO-R8 (القسم 4 — مشروع جديد فارغ ومالك بلا مشروع): مرحلة
+   *  المشروع تُشتق من البيانات (projectStage.ts) — و'none' علم صريح:
+   *  المالك لم ينشئ مشروعاً بعد. */
+  noProject?: boolean;
+  /** MICRO-R8: بيانات المشروع المزروع قبل دخول مرحلة الفراغ من صفحة
+   *  السيناريوهات (project/enter-stage) — تُستعاد كاملة بالعودة إلى
+   *  'active'، فلا تتغيّر بيانات Zman Greens في السيناريو العادي. */
+  stageBackup?: ProjectStageBackup;
+  /** MICRO-R8: رصيد بداية المشروع — 'unasked' لم يُكتب (بطاقة «كم معك
+   *  الآن؟» مكان بطاقة الرصيد)، 'skipped' ضغط «لاحقاً» («رصيدك —»)،
+   *  'written' كتب المبلغين. غائب = السيناريو العادي (رصيد معروف). */
+  openingState?: 'unasked' | 'skipped' | 'written';
+  /** MICRO-R8: الصناديق التي تُرك حقلها فارغاً في «كم معك الآن؟» — رصيدها
+   *  «—» لا صفر (حتى مع 'written'). */
+  openingUnknown?: FundId[];
 
   /** الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): بعد الدمج يصير
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
@@ -714,6 +730,15 @@ export type SimAction =
   /** «ابدأ من جديد» (أمر الجولة 4 البند 3): مسح بيانات المشروع المفتوح
    *  وحده — المشاريع الأخرى والحساب لا يتغيران. */
   | { type: 'project/wipe' }
+  /** MICRO-R8 (القسم 4): دخول المالك في مرحلة المشروع من صفحة
+   *  السيناريوهات — 'empty' و'none' ببيانات فارغة فعلاً وبيانات المشروع
+   *  المزروع محفوظة، و'active' يستعيدها (projectStage.ts). لا يغيّر الدور. */
+  | { type: 'project/enter-stage'; stage: ProjectStage }
+  /** MICRO-R8 (القسم 4 «كم معك الآن؟»): كتابة رصيد البداية — مبلغا الكاش
+   *  والحساب بالفلس (null: الحقل فارغ فيبقى «—»؛ الصفر مقبول)، و«لاحقاً»
+   *  تتخطى السؤال فيصير الرصيد «—» مع «اكتب كم معك». */
+  | { type: 'project/opening'; cash: number | null; account: number | null }
+  | { type: 'project/openingSkip' }
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
