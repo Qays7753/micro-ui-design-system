@@ -165,7 +165,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
     run: async () => {
       expect(sheetTitle()).toBe('بيع أو طلب');
       // الوضع «بيع»: رقاقة «اليوم» مختارة، وسؤال الفلوس بصيغة البيع.
-      expect(checkedRadioIn('تاريخ التسليم المخطط')).toContain('اليوم');
+      expect(checkedRadioIn('موعد التسليم')).toContain('اليوم');
       expect(screen.getByText('هل حصّلت مبلغاً الآن؟')).toBeTruthy();
       await addLine('صينية كنافة', '10.000');
       await saveBar('حفظ وتم التسليم');
@@ -206,7 +206,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
     run: async (which) => {
       expect(sheetTitle()).toBe('بيع أو طلب');
       // الوضع «طلب»: رقاقة «غداً» مختارة، وسؤال الفلوس بصيغة الدفعة.
-      expect(checkedRadioIn('تاريخ التسليم المخطط')).toContain('غداً');
+      expect(checkedRadioIn('موعد التسليم')).toContain('غداً');
       expect(screen.getByText('هل استلمت دفعة؟')).toBeTruthy();
       await addLine('عباية سهرة', '10.000');
       type(/اسم الزبون/, 'ليلى نصر');

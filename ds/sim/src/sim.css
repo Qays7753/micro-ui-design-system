@@ -4265,3 +4265,31 @@ button.sim-later--tap {
   height: var(--mds-size-bar-button);
   flex: none;
 }
+
+/* ── MICRO-R8 §6 (النموذج 6-time.css) — الوكيل الثالث: وقت التسليم في
+   نموذج البيع. ─────────────────────────────────────────────────── */
+.sim-order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mds-layout-field-to-field);
+}
+
+.sim-order-when {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+/* الوقت والمدة بجانب بعضهما، وينزلان تحت بعضهما حين يضيق المكان. */
+.sim-order-time {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--mds-space-24);
+}
+
+/* حقلا المكتبة بعرض 100% افتراضياً وتُحقن أنماطهما بعد sim.css —
+   خصوصية أعلى تُبقيهما بحجم محتواهما داخل السطر (كما في النموذج). */
+.sim-order-time > .mds-time-field,
+.sim-order-time > .mds-duration-field {
+  inline-size: auto;
+}
