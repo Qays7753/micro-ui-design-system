@@ -427,21 +427,24 @@ describe('بند 4 · لا يجيب سؤال غير سؤاله — واضح وم
     }
   });
 
-  it('فترة مجهولة (مبيعات الشهر الماضي؟) → محتمل: «هل تقصد:» بأزرار فيها مبيعات اليوم', () => {
+  it('فترة مجهولة (مبيعات الشهر الماضي؟) → محتمل يسأل الفترة وحدها، وكل خيار يجيب فترته (MICRO-R8)', () => {
     const r = askOwner(S(), 'مبيعات الشهر الماضي؟');
     expect(r.status).toBe('plausible');
     if (r.status !== 'plausible') return;
-    expect(r.text).toBe('هل تقصد:');
-    // الأزرار 2-3 (المكتبة لا ترسم أقل من زرين): الأقرب أولاً ثم
-    // تكملة من أسئلة الدور إن انفرد الأقرب
-    expect(r.options.length).toBeGreaterThanOrEqual(2);
-    expect(r.options.length).toBeLessThanOrEqual(3);
-    expect(r.options).toContain('كم مبيعات اليوم؟');
-    // أزرار المحتمل لا تجيب وحدها — الضغط يرسلها (K2.4 في اللوحة)
+    // القطعة الناقصة وحدها: شهر تشرين الأول أم آخر 30 يوماً؟
+    expect(r.text).toBe('تشرين الأول، أم آخر 30 يوماً؟');
+    expect([...r.options]).toEqual(['مبيعات تشرين الأول؟', 'مبيعات آخر 30 يوماً؟']);
+    // أزرار المحتمل لا تجيب وحدها — الضغط يرسلها (K2.4 في اللوحة)، وكل
+    // واحدة تجيب فترتها لا فترة الأخرى
+    const oct = askOwner(S(), 'مبيعات تشرين الأول؟');
+    const last30 = askOwner(S(), 'مبيعات آخر 30 يوماً؟');
+    expect(oct.status).toBe('answer');
+    expect(last30.status).toBe('answer');
+    expect(JSON.stringify(oct)).not.toBe(JSON.stringify(last30));
   });
 
-  it('اسم معلوم بكلمة موضوع واحدة → محتمل يقترح سؤاله (شو عندي بكرة؟ → شو عندي اليوم؟)', () => {
-    const r = askOwner(S(), 'شو عندي بكرة؟');
+  it('اسم معلوم بكلمة موضوع واحدة → محتمل يقترح سؤاله (شو اللي عندي؟ → شو عندي اليوم؟)', () => {
+    const r = askOwner(S(), 'شو اللي عندي؟');
     expect(r.status).toBe('plausible');
     if (r.status !== 'plausible') return;
     expect(r.options).toContain('شو عندي اليوم؟');
