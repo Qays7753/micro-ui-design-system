@@ -70,6 +70,19 @@ const deck = () => document.querySelector<HTMLElement>('.sim-startshow')!;
 const screenArea = () => document.querySelector<HTMLElement>('.sim-startshow-screen')!;
 const next = () => press(screen.getByRole('button', { name: 'الشاشة التالية' }));
 const prev = () => press(screen.getByRole('button', { name: 'الشاشة السابقة' }));
+/** حدث لمس على عنصر (jsdom بلا TouchEvent): النقاط تُعرَّف خصائصاً. */
+function touchEvent(
+  el: Element,
+  type: 'touchstart' | 'touchend' | 'touchcancel',
+  touches: Array<{ x: number; y: number }>,
+  changed: Array<{ x: number; y: number }> = touches,
+) {
+  const ev = new Event(type, { bubbles: true, cancelable: true });
+  const point = (p: { x: number; y: number }) => ({ identifier: 0, clientX: p.x, clientY: p.y });
+  Object.defineProperty(ev, 'touches', { value: touches.map(point) });
+  Object.defineProperty(ev, 'changedTouches', { value: changed.map(point) });
+  el.dispatchEvent(ev);
+}
 /** سحب على منطقة الشاشة: من (x1,y1) إلى (x2,y2). */
 async function swipe(x1: number, y1: number, x2: number, y2: number) {
   const area = screenArea();
@@ -265,6 +278,38 @@ describe('StartShow — عرض المشاهدة', () => {
     fireEvent.pointerUp(screenArea(), { pointerId: 4, clientX: 80, clientY: 418 });
     await sleep(60);
     expect(counter()).toBe('1 / 18');
+  });
+
+  test('اللمس داخل حاوية تمرير سحبٌ أيضاً: أحداث touch تصل بعد pointercancel، والرأسي واللغيّ لا', async () => {
+    /* قياس المتصفح: في J04 وJ07 المتصفح يأخذ اللمسة تمريراً (pointercancel)
+       فما كانت السحبة تُحسب بأحداث pointer وحدها. */
+    render(<App />);
+    for (let i = 0; i < SHOW_SLIDES.indexOf('createAccount'); i += 1) await next();
+    expect(counter()).toBe('6 / 18');
+    const scroller = document.querySelector('.sim-start-scroll')!;
+    expect(scroller).not.toBeNull();
+    fireEvent.pointerDown(scroller, { pointerId: 5, pointerType: 'touch', clientX: 80, clientY: 420 });
+    fireEvent.pointerCancel(scroller, { pointerId: 5 });
+    touchEvent(scroller, 'touchstart', [{ x: 80, y: 420 }]);
+    touchEvent(scroller, 'touchend', [], [{ x: 300, y: 422 }]);
+    await sleep(60);
+    expect(counter()).toBe('7 / 18');
+    /* تمرير رأسي: ليس سحباً. */
+    touchEvent(screenArea(), 'touchstart', [{ x: 180, y: 600 }]);
+    touchEvent(screenArea(), 'touchend', [], [{ x: 182, y: 300 }]);
+    await sleep(60);
+    expect(counter()).toBe('7 / 18');
+    /* لمس ملغى (المتصفح أخذه إيماءة نظام): لا شيء. */
+    touchEvent(screenArea(), 'touchstart', [{ x: 300, y: 420 }]);
+    touchEvent(screenArea(), 'touchcancel', []);
+    touchEvent(screenArea(), 'touchend', [], [{ x: 60, y: 420 }]);
+    await sleep(60);
+    expect(counter()).toBe('7 / 18');
+    /* يساراً باللمس: السابق. */
+    touchEvent(screenArea(), 'touchstart', [{ x: 300, y: 420 }]);
+    touchEvent(screenArea(), 'touchend', [], [{ x: 60, y: 418 }]);
+    await sleep(60);
+    expect(counter()).toBe('6 / 18');
   });
 
   test('كل شريحة تحمل شاشتها نفسها مرة واحدة، وبلا تركيز تلقائي ولا لوحة مفاتيح', async () => {

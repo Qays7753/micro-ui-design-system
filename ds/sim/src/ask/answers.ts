@@ -50,6 +50,8 @@ import {
 import type { Debt, Movement, Order } from '../data';
 import { occurrencesOf, overdueDebtPayments } from '../state/paymentSchedule';
 import { moneyText } from '../screens/parts';
+import { profitCause } from './q84/b-profit';
+import { dayWord } from './q84/shared';
 import { periodFigures, type FiguresInput } from '../indicators/figures';
 import { periodRange } from '../indicators/periods';
 import { unresolvedAbsenceGap } from '../state/review';
@@ -620,9 +622,11 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
                   : [
                       w(' — '),
                       p(Math.round((Math.abs(diff) / before.netProfit) * 100)),
-                      w(diff > 0 ? '% زيادة.' : '% نقص.'),
+                      w(diff > 0 ? '% زيادة' : '% نقص'),
                     ]),
-                w(diff > 0 ? ' الفرق من زيادة صافي المبيعات أو نقص المصاريف.' : ' الفرق من نزول صافي المبيعات أو زيادة المصاريف.'),
+                /* MICRO-R8 (صحة الأجوبة): السبب محسوب من تغيّر صافي المبيعات
+                   والمصاريف الفعلي بين الشهرين — لا ذيل ثابت. */
+                w(`، ${profitCause(now.netSales - before.netSales, now.expenses - before.expenses, diff > 0)}.`),
               ];
       return [
         { kind: 'answer', inline },
@@ -701,10 +705,10 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
           kind: 'answer',
           inline:
             first && firstCost !== null
-              ? [w(`عشان تربح 30% من سعر ما تبيع: بِع «${first.name}» بـ`), a(Math.round(firstCost / (1 - margin))), w(' د (تكلفة الوحدة على مكوناتها). تجربة، لا تُحفظ.')]
+              ? [w(`لتكسب 30% من سعر ما تبيع: بيع «${first.name}» بـ`), a(Math.round(firstCost / (1 - margin))), w(' د (تكلفة الوحدة على مكوناتها). تجربة، لا تُحفظ.')]
               : [w('تكلفة منتجاتك غير معروفة — لا تجربة سعر. تجربة، لا تُحفظ.')],
         },
-        { kind: 'table', headers: ['المنتج', 'بِع بـ'], rows },
+        { kind: 'table', headers: ['المنتج', 'بيع بـ'], rows },
       ];
     },
   },
@@ -897,19 +901,19 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
         return [{ kind: 'answer', inline: [w('لا دفعات مستحقة هذا الأسبوع.')] }];
       }
       const overdue = due.filter((o) => o.dueOn < SIM_TODAY);
-      const rows = due.map((o) => [
-        cell(o.dueOn < SIM_TODAY ? `فات موعده ${dateDisplay(o.dueOn)}` : dateDisplay(o.dueOn)!),
-        cell(o.name),
-        cellAmount(o.amount),
-      ] as const);
-      const total = due.reduce((t, o) => t + o.amount, 0);
+      /* MICRO-R8 (صحة الأجوبة): الموعد القريب يُكتب «اليوم»/«غداً» لا
+         تاريخاً كاملاً، والجملة تقول من تبدأ به بلا مبلغ (المبالغ في
+         الجدول وحدها، بقناتها المستقلة) وكلام مايكرو فصحى. */
+      const rows = due.map((o) => [cell(dayWord(o.dueOn)), cell(o.name), cellAmount(o.amount)] as const);
+      const first = overdue[0] ?? due[0];
+      const inline: AskInlinePart[] =
+        overdue.length > 0 && first !== undefined
+          ? [w(`ابدأ بـ ${first.name}، فموعدها فات.`)]
+          : first === undefined
+            ? [w('لا دفعات مستحقة هذا الأسبوع.')]
+            : [w(`أقربها ${first.name}، وموعدها ${dayWord(first.dueOn)}.`)];
       return [
-        {
-          kind: 'answer',
-          inline: overdue.length
-            ? [w('عليك هالأسبوع: '), a(total), w(` د — ومنها ${overdue.length} ${overdue.length === 1 ? 'دفعة' : 'دفعات'} فات موعدها.`)]
-            : [w('عليك هالأسبوع: '), a(total), w(' د ب مواعيدها.')],
-        },
+        { kind: 'answer', inline },
         { kind: 'table', headers: ['الموعد', 'الاسم', 'المبلغ'], rows },
       ];
     },

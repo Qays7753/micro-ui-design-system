@@ -84,15 +84,23 @@ export function StartShow({
 
   /* السحب: يبدأ بأي لمسة على منطقة الشاشة، ويُحسب عند رفعها.
      المستمعون أصليون في مرحلة الالتقاط على المنطقة نفسها، لا خصائص
-     React في مرحلة الفقاعة. قياس المتصفح (reports/r8-startshow): لمسة
-     على طبقة حركة الشعار (MicroLogoFirst) تنهي الحركة في مستمع
-     pointerdown أصلي عليها فيُزال هدف اللمسة من الشجرة قبل أن تصل فقاعة
-     React إلى المنطقة — فضاع onPointerDown فما سُجّل بدء السحب، وما
-     سحبت الشريحة الأولى أثناء الحركة أبداً. ومكوّنات المكتبة توقف
-     انتشار pointer (ListingCard وOrderRow). الالتقاط على المنطقة يسبق
-     الهدف فلا يضيع؛ ولا يُمنع سلوك افتراضي ولا يُوقف انتشار. */
+     React في مرحلة الفقاعة، ومن مصدرين يكمّل بعضهما بعضاً — قياس
+     المتصفح بلمس حقيقي (reports/r8-startshow):
+     - لمسة على طبقة حركة الشعار (MicroLogoFirst، الشريحة الأولى أثناء
+       الحركة) تنهي الحركة في مستمع pointerdown أصلي عليها فيُزال هدفها
+       من الشجرة، فما وصلت فقاعة React إلى المنطقة (فضاع onPointerDown
+       وما سُجّل بدء السحب) وما ولّد المتصفح أحداث touch بعدها أبداً —
+       بقي مصدر pointer وحده.
+     - داخل حاوية تمرير (`.sim-start-scroll` في J04 وJ07) المتصفح يأخذ
+       اللمسة تمريراً فيطلق pointercancel قبل أن تُرفع — فما كانت السحبة
+       تُحسب بأحداث pointer وحدها؛ أحداث touch تستمر تصل خلال التمرير.
+     فكل مصدر يسجّل بدءه، وأول انتهاء (pointerup أوtouchend) يحسب السحبة
+     ويمسح البدءين معاً، فلا سحبة تُحسب مرتين. الالتقاط على المنطقة يسبق
+     الهدف فلا يضيع؛ والمستمعون لا يمنعون سلوكاً افتراضياً ولا يوقفون
+     انتشاراً، فالتمرير العمودي يعمل كما هو. */
   const areaRef = useRef<HTMLDivElement | null>(null);
-  const swipe = useRef<SwipeStart | null>(null);
+  const pointer = useRef<SwipeStart | null>(null);
+  const touch = useRef<SwipeStart | null>(null);
   const latest = useRef({ at, go });
   useEffect(() => {
     latest.current = { at, go };
@@ -100,18 +108,13 @@ export function StartShow({
   useEffect(() => {
     const el = areaRef.current;
     if (!el) return;
-    const down = (e: PointerEvent) => {
-      swipe.current = { x: e.clientX, y: e.clientY, t: performance.now() };
-    };
-    const cancel = () => {
-      swipe.current = null;
-    };
-    const up = (e: PointerEvent) => {
-      const start = swipe.current;
-      swipe.current = null;
-      if (!start) return;
-      const dx = e.clientX - start.x;
-      const dy = e.clientY - start.y;
+    const commit = (start: SwipeStart, x: number, y: number) => {
+      pointer.current = null;
+      touch.current = null;
+      const dx = x - start.x;
+      const dy = y - start.y;
+      /* بيئة بلا قياس (نقاط بلا إحداثيات) ليست سحباً. */
+      if (!Number.isFinite(dx) || !Number.isFinite(dy)) return;
       if (Math.abs(dx) < SLOP) return;
       /* الأفقي أقوى من الرأسي، وإلا فهو تمرير عمودي. */
       if (Math.abs(dx) <= AXIS_RATIO * Math.abs(dy)) return;
@@ -124,13 +127,50 @@ export function StartShow({
       if (dx > 0) move(here + 1);
       else move(here - 1);
     };
-    el.addEventListener('pointerdown', down, { capture: true });
-    el.addEventListener('pointerup', up, { capture: true });
-    el.addEventListener('pointercancel', cancel, { capture: true });
+    const pointerDown = (e: PointerEvent) => {
+      pointer.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+    };
+    const pointerUp = (e: PointerEvent) => {
+      const start = pointer.current;
+      pointer.current = null;
+      if (start) commit(start, e.clientX, e.clientY);
+    };
+    /* المتصفح أخذ اللمسة تمريراً: بدء pointer يسقط، وبدء touch يبقى
+       لأحداث touch التي تستمر تصل. */
+    const pointerCancel = () => {
+      pointer.current = null;
+    };
+    const touchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        touch.current = null;
+        return;
+      }
+      const t = e.touches[0];
+      touch.current = { x: t.clientX, y: t.clientY, t: performance.now() };
+    };
+    const touchEnd = (e: TouchEvent) => {
+      const start = touch.current;
+      touch.current = null;
+      if (!start || e.touches.length > 0) return;
+      const t = e.changedTouches[0];
+      if (t) commit(start, t.clientX, t.clientY);
+    };
+    const touchCancel = () => {
+      touch.current = null;
+    };
+    el.addEventListener('pointerdown', pointerDown, { capture: true });
+    el.addEventListener('pointerup', pointerUp, { capture: true });
+    el.addEventListener('pointercancel', pointerCancel, { capture: true });
+    el.addEventListener('touchstart', touchStart, { passive: true, capture: true });
+    el.addEventListener('touchend', touchEnd, { passive: true, capture: true });
+    el.addEventListener('touchcancel', touchCancel, { passive: true, capture: true });
     return () => {
-      el.removeEventListener('pointerdown', down, { capture: true });
-      el.removeEventListener('pointerup', up, { capture: true });
-      el.removeEventListener('pointercancel', cancel, { capture: true });
+      el.removeEventListener('pointerdown', pointerDown, { capture: true });
+      el.removeEventListener('pointerup', pointerUp, { capture: true });
+      el.removeEventListener('pointercancel', pointerCancel, { capture: true });
+      el.removeEventListener('touchstart', touchStart, { capture: true });
+      el.removeEventListener('touchend', touchEnd, { capture: true });
+      el.removeEventListener('touchcancel', touchCancel, { capture: true });
     };
   }, []);
 

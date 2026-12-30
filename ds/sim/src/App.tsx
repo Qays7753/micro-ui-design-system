@@ -299,7 +299,7 @@ function Shell() {
           <SimPanel onDismiss={closePanel} onOpenTasks={openTasks} onOpenLab={openLab} />
         ) : null}
         {/* VISUAL-TRACKER #2 — ورقة المهام تُركَّب في شاشة الأدوار أيضًا:
-            لوحة المحاكاة تفتح من شارة النسخة هنا، وصف «المهام» فيها
+            لوحة المحاكاة تفتح من شارة النسخة هنا، وصف «المهام» فيها كان
             يضبط الحالة بلا ورقة تُرسم فتبقى اللوحة وحدها. */}
         {tasksOpen ? <TasksSheet onDismiss={closeTasks} /> : null}
       </>
