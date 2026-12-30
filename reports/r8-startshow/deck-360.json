@@ -1,0 +1,1097 @@
+{
+ "what": "عرض المشاهدة StartShow (MICRO-R8 قرار المالك 1 — الوكيل الأول البند 3): قياس من بناء بالمفاتيح كلها مفتوحة (START_FLOW/SEARCH/PANEL/NOTIFY/DASHBOARD/PROJECT_SWITCH + VITE_MARKET_NEXT/VITE_MONEY_NEXT)، chromium بلمس حقيقي (hasTouch+isMobile، Input.dispatchTouchEvent وtap)، أرقام لا صور.",
+ "date": "2026-12-30",
+ "script": "startshow_probe.py (أداة الوكيل المحلية)",
+ "runs": [
+  {
+   "viewport": [
+    360,
+    740
+   ],
+   "steps": [
+    {
+     "step": "الافتتاح: المقدمة أول شريحة",
+     "counter": "1 / 18",
+     "index": "0",
+     "screen": "welcome",
+     "logoFlight": 1,
+     "bar": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 49,
+      "bottom": 49
+     },
+     "screenArea": {
+      "x": 0,
+      "y": 49,
+      "w": 360,
+      "h": 691,
+      "bottom": 740
+     },
+     "startRoot": {
+      "x": 0,
+      "y": 49,
+      "w": 360,
+      "h": 691,
+      "bottom": 740
+     },
+     "rootFillsArea": true,
+     "barSeparate": true,
+     "roleRows": 0,
+     "keyboardOpen": false
+    },
+    {
+     "step": "كل شريحة بالسهم: الحالة والرقم والشريط غير مغطى",
+     "slides": [
+      {
+       "counter": "1 / 18",
+       "screen": "welcome",
+       "sheets": 0,
+       "flight": 1,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "2 / 18",
+       "screen": "noAccount",
+       "sheets": 1,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "3 / 18",
+       "screen": "waiting",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "4 / 18",
+       "screen": "cancelled",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "5 / 18",
+       "screen": "offline",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "6 / 18",
+       "screen": "createAccount",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "7 / 18",
+       "screen": "return",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "8 / 18",
+       "screen": "expired",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "9 / 18",
+       "screen": "sharedPhone",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "10 / 18",
+       "screen": "signedOut",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "11 / 18",
+       "screen": "browser",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "12 / 18",
+       "screen": "roles",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "13 / 18",
+       "screen": "projectName",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "14 / 18",
+       "screen": "firstOpen",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "15 / 18",
+       "screen": "driverStart",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "16 / 18",
+       "screen": "driverWait",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "17 / 18",
+       "screen": "supplierStart",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "18 / 18",
+       "screen": null,
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "step": "السهم السابق ×17 يعيد المقدمة",
+     "counter": "1 / 18",
+     "screen": "welcome",
+     "logoFlightReplayed": 1
+    },
+    {
+     "step": "زر Google لا يترك الشريحة",
+     "counter": "1 / 18",
+     "screen": "welcome"
+    },
+    {
+     "step": "«التالي»",
+     "counter": "2 / 18",
+     "screen": "noAccount",
+     "noAccountSheet": true
+    },
+    {
+     "step": "«السابق» يرجع إلى المقدمة",
+     "counter": "1 / 18",
+     "screen": "welcome",
+     "logoFlightReplayed": 1
+    },
+    {
+     "step": "سحب يميناً (RTL) → التالي",
+     "counter": "2 / 18",
+     "screen": "noAccount"
+    },
+    {
+     "step": "سحب يساراً → السابق",
+     "counter": "1 / 18",
+     "screen": "welcome"
+    },
+    {
+     "step": "حركة رأسية ليست سحباً",
+     "counter": "1 / 18",
+     "screen": "welcome"
+    },
+    {
+     "step": "شريحة الأدوار بالسحب + تمرير عمودي",
+     "swipes": 11,
+     "counter": "12 / 18",
+     "screen": "roles",
+     "scrollHeightClientHeight": [
+      536,
+      511
+     ],
+     "scrollTopBefore": 0,
+     "scrollTopAfter": 25,
+     "scrolled": true,
+     "counterAfterScroll": "12 / 18"
+    },
+    {
+     "step": "J07: سحب أفقي داخل حاوية تمرير يتنقل",
+     "counter": "14 / 18",
+     "screen": "firstOpen",
+     "scrollHeightClientHeight": [
+      691,
+      691
+     ],
+     "counterAfterSwipe": "15 / 18",
+     "screenAfter": "driverStart"
+    },
+    {
+     "step": "«تخطَّ إلى السيناريوهات»",
+     "counter": "18 / 18",
+     "roleRows": 8,
+     "nextDisabled": true,
+     "skipButtonGone": true,
+     "deckStillThere": true
+    },
+    {
+     "step": "صفحة الاختيار: تمرير عمودي لا يغير الشريحة",
+     "areaScrollHeightClientHeight": [
+      766,
+      691
+     ],
+     "scrollTopBefore": 0,
+     "scrollTopAfter": 75,
+     "scrolled": true,
+     "counterAfterScroll": "18 / 18"
+    },
+    {
+     "step": "الدخول في سيناريو المالك",
+     "deckGone": true,
+     "appScreen": "today"
+    },
+    {
+     "step": "الخروج من السيناريو يرجع إلى صفحة الاختيار",
+     "counter": "18 / 18",
+     "index": "17",
+     "roleRows": 8,
+     "introShown": false,
+     "deckBack": true
+    },
+    {
+     "step": "رجوع الهاتف مرة",
+     "counter": "17 / 18",
+     "screen": "supplierStart"
+    },
+    {
+     "step": "رجوع الهاتف حتى المقدمة",
+     "backs": 17,
+     "counter": "1 / 18",
+     "screen": "welcome",
+     "logoFlightReplayed": 1
+    }
+   ],
+   "errors": []
+  },
+  {
+   "viewport": [
+    360,
+    640
+   ],
+   "steps": [
+    {
+     "step": "الافتتاح: المقدمة أول شريحة",
+     "counter": "1 / 18",
+     "index": "0",
+     "screen": "welcome",
+     "logoFlight": 1,
+     "bar": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 49,
+      "bottom": 49
+     },
+     "screenArea": {
+      "x": 0,
+      "y": 49,
+      "w": 360,
+      "h": 591,
+      "bottom": 640
+     },
+     "startRoot": {
+      "x": 0,
+      "y": 49,
+      "w": 360,
+      "h": 591,
+      "bottom": 640
+     },
+     "rootFillsArea": true,
+     "barSeparate": true,
+     "roleRows": 0,
+     "keyboardOpen": false
+    },
+    {
+     "step": "كل شريحة بالسهم: الحالة والرقم والشريط غير مغطى",
+     "slides": [
+      {
+       "counter": "1 / 18",
+       "screen": "welcome",
+       "sheets": 0,
+       "flight": 1,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "2 / 18",
+       "screen": "noAccount",
+       "sheets": 1,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "3 / 18",
+       "screen": "waiting",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "4 / 18",
+       "screen": "cancelled",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "5 / 18",
+       "screen": "offline",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "6 / 18",
+       "screen": "createAccount",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "7 / 18",
+       "screen": "return",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "8 / 18",
+       "screen": "expired",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "9 / 18",
+       "screen": "sharedPhone",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "10 / 18",
+       "screen": "signedOut",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "11 / 18",
+       "screen": "browser",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "12 / 18",
+       "screen": "roles",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "13 / 18",
+       "screen": "projectName",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "14 / 18",
+       "screen": "firstOpen",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "15 / 18",
+       "screen": "driverStart",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "16 / 18",
+       "screen": "driverWait",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "17 / 18",
+       "screen": "supplierStart",
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ],
+        [
+         "تخطَّ إلى السيناريوهات",
+         true
+        ]
+       ]
+      },
+      {
+       "counter": "18 / 18",
+       "screen": null,
+       "sheets": 0,
+       "flight": 0,
+       "focusedInput": false,
+       "barHitOwn": true,
+       "barButtons": [
+        [
+         "الشاشة السابقة",
+         true
+        ],
+        [
+         "الشاشة التالية",
+         true
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "step": "السهم السابق ×17 يعيد المقدمة",
+     "counter": "1 / 18",
+     "screen": "welcome",
+     "logoFlightReplayed": 1
+    },
+    {
+     "step": "زر Google لا يترك الشريحة",
+     "counter": "1 / 18",
+     "screen": "welcome"
+    },
+    {
+     "step": "«التالي»",
+     "counter": "2 / 18",
+     "screen": "noAccount",
+     "noAccountSheet": true
+    },
+    {
+     "step": "«السابق» يرجع إلى المقدمة",
+     "counter": "1 / 18",
+     "screen": "welcome",
+     "logoFlightReplayed": 1
+    },
+    {
+     "step": "سحب يميناً (RTL) → التالي",
+     "counter": "2 / 18",
+     "screen": "noAccount"
+    },
+    {
+     "step": "سحب يساراً → السابق",
+     "counter": "1 / 18",
+     "screen": "welcome"
+    },
+    {
+     "step": "حركة رأسية ليست سحباً",
+     "counter": "1 / 18",
+     "screen": "welcome"
+    },
+    {
+     "step": "شريحة الأدوار بالسحب + تمرير عمودي",
+     "swipes": 11,
+     "counter": "12 / 18",
+     "screen": "roles",
+     "scrollHeightClientHeight": [
+      536,
+      411
+     ],
+     "scrollTopBefore": 0,
+     "scrollTopAfter": 125,
+     "scrolled": true,
+     "counterAfterScroll": "12 / 18"
+    },
+    {
+     "step": "J07: سحب أفقي داخل حاوية تمرير يتنقل",
+     "counter": "14 / 18",
+     "screen": "firstOpen",
+     "scrollHeightClientHeight": [
+      591,
+      591
+     ],
+     "counterAfterSwipe": "15 / 18",
+     "screenAfter": "driverStart"
+    },
+    {
+     "step": "«تخطَّ إلى السيناريوهات»",
+     "counter": "18 / 18",
+     "roleRows": 8,
+     "nextDisabled": true,
+     "skipButtonGone": true,
+     "deckStillThere": true
+    },
+    {
+     "step": "صفحة الاختيار: تمرير عمودي لا يغير الشريحة",
+     "areaScrollHeightClientHeight": [
+      766,
+      591
+     ],
+     "scrollTopBefore": 0,
+     "scrollTopAfter": 175,
+     "scrolled": true,
+     "counterAfterScroll": "18 / 18"
+    },
+    {
+     "step": "الدخول في سيناريو المالك",
+     "deckGone": true,
+     "appScreen": "today"
+    },
+    {
+     "step": "الخروج من السيناريو يرجع إلى صفحة الاختيار",
+     "counter": "18 / 18",
+     "index": "17",
+     "roleRows": 8,
+     "introShown": false,
+     "deckBack": true
+    },
+    {
+     "step": "رجوع الهاتف مرة",
+     "counter": "17 / 18",
+     "screen": "supplierStart"
+    },
+    {
+     "step": "رجوع الهاتف حتى المقدمة",
+     "backs": 17,
+     "counter": "1 / 18",
+     "screen": "welcome",
+     "logoFlightReplayed": 1
+    }
+   ],
+   "errors": []
+  }
+ ]
+}
