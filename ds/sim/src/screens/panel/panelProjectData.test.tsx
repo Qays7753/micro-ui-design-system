@@ -19,6 +19,7 @@ import { PanelScreen } from './PanelScreens';
 import { DownloadDataRow, projectDataFile, wipeCounts, WipeProjectSheet } from './ProjectDataSheets';
 import { initialState } from '../../state/initial';
 import { projectView } from '../parts';
+import { projectStage } from '../../state/projectStage';
 import type { SimAction, SimState } from '../../state/types';
 
 beforeEach(() => {
@@ -210,6 +211,9 @@ describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» ب�
       expect(screen.getByText(c.word)).toBeTruthy();
     }
     expect(counts.map((c) => c.word)).toEqual(expect.arrayContaining(['طلباً', 'حركة', 'ديون']));
+    /* أمر المالك (31/12): المسح لا يشمل التوصيل — التوصيلات لا تُعدّ. */
+    expect(counts.map((c) => c.word).some((w) => w.startsWith('توصيل'))).toBe(false);
+    expect(screen.queryByText(/^توصيل/)).toBeNull();
     expect(screen.getByRole('list', { name: 'خطوات المسح · 3 خطوات' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'نزّل النسخة' })).toBeTruthy();
     expect(screen.getByText('ملف تحتفظ به. لا يُمسح شيء قبله.')).toBeTruthy();
@@ -322,6 +326,9 @@ describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» ب�
   it('النجاح يمسح المشروع المفتوح وحده، ثم ✓ ويُغلق اللوح إلى «مشروعي الآن» (onWiped)', async () => {
     const { onWiped, onDismiss } = open();
     const before = COUNTS(probe!);
+    const beforeDeliveries = probe!.deliveries;
+    const beforeBookings = probe!.bookings;
+    expect(beforeDeliveries.length).toBeGreaterThan(0);
     expect(before.ordersReef).toBe(2);
     await reachStep3();
     await act(async () => {
@@ -331,6 +338,11 @@ describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» ب�
     /* المشروع المفتوح (ياسمين) مُسح بياناته، والآخر كما هو. */
     expect(COUNTS(probe!)).toEqual({ ordersYasmine: 0, ordersReef: before.ordersReef, movements: 0, debts: 0 });
     expect((probe as SimState & { wipedProjects?: string[] }).wipedProjects).toContain('yasmine');
+    /* المسح لا يشمل التوصيل: التوصيلات والحجوزات باقية كما كانت (تبقى
+       ظاهرة في «التوصيل») — والمشروع بعده «فارغ» (شاشة البداية). */
+    expect(probe!.deliveries).toBe(beforeDeliveries);
+    expect(probe!.bookings).toBe(beforeBookings);
+    expect(projectStage(probe!)).toBe('empty');
     /* ✓ ثم يُغلق اللوح (زر المكتبة يعلن اكتماله بعد check-draw + hold). */
     expect(onWiped).not.toHaveBeenCalled();
     await settle(900);

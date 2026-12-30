@@ -188,17 +188,29 @@ describe('MICRO-R8 — projectStage: مراحل المشروع (القسم 4)', 
   });
 
   it('project/wipe يؤدي إلى empty — ياسمين (من الحالة) والريف (بعلمه)، ورصيد بدايته غير مكتوب', () => {
-    const y = run(S(), { type: 'project/wipe' });
+    const base = S();
+    const y = run(base, { type: 'project/wipe' });
     expect(projectStage(y)).toBe('empty');
     expect(y.openingState).toBe('unasked');
-    expectTrulyEmpty(y, false);
-    // والريف كذلك: حجوزاته مع طلباته.
-    const r = run(S(), { type: 'project/switch', project: 'reef' }, { type: 'project/wipe' });
+    // الممسوح: الطلبات والحركات والديون ومواعيد الدفع وحدها.
+    expect(y.movements).toEqual([]);
+    expect(y.debts).toEqual([]);
+    expect(y.orders.filter((o) => o.project === 'yasmine')).toEqual([]);
+    expect(y.paymentSchedules).toEqual([]);
+    /* أمر المالك (31/12): المسح لا يشمل السوق ولا التوصيل — التوصيلات
+       والحجوزات باقية كما هي (تبقى ظاهرة في «التوصيل») والمرحلة مع ذلك
+       «فارغ» (شاشة البداية في «مشروعي الآن»). */
+    expect(y.deliveries).toBe(base.deliveries);
+    expect(y.bookings).toBe(base.bookings);
+    expect(projectIsEmpty(y)).toBe(true);
+    // والريف كذلك: طلباته وحدها، وحجوزاته باقية.
+    const rb = run(S(), { type: 'project/switch', project: 'reef' });
+    const r = run(rb, { type: 'project/wipe' });
     expect(projectStage(r)).toBe('empty');
     expect(r.wipedProjects).toEqual(['reef']);
     expect(r.openingState).toBe('unasked');
     expect(r.orders.filter((o) => o.project === 'reef')).toEqual([]);
-    expect(r.bookings.filter((b) => b.project === 'reef')).toEqual([]);
+    expect(r.bookings).toBe(rb.bookings);
   });
 
   it('من «بلا مشروع»: «مشروع جديد بسرعة» يجعل المشروع فارغاً (المشروع موجود بلا بيانات)', () => {
