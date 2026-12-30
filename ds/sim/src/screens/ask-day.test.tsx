@@ -68,9 +68,10 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
       (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
     ).toBe('كيف أساعدك اليوم؟');
     expect(document.querySelector('.mds-ask-answer')).toBeNull();
-    // اقتراحات المحادثة الفارغة: حتى 4، في المنطقة العائمة فوق المربع
+    // اقتراحات المحادثة الفارغة: ثلاثة أسئلة ثم «كل الأسئلة» (MICRO-R8
+    // القسم 2 — صف أفقي الـ79د أُلغي)، فوق مربع الكتابة
     const chips = document.querySelectorAll('.mds-ask-suggestion');
-    expect(chips.length).toBe(6); // §6: حتى 6 اقتراحات (79د)
+    expect(chips.length).toBe(4);
     expect(chips[0]?.closest('.mds-ask-panel-writing')).not.toBeNull();
   });
 
