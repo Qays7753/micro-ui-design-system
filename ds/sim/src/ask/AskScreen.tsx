@@ -76,8 +76,9 @@ import { moneyText } from '../screens/parts';
 import type { ExpenseCategory, FundId } from '../data/types';
 import type { MovementInput, SimAction } from '../state/types';
 import { askRoleOf, nearestOptionsOf, nearestQuestions } from './ask';
+import { Answer84View } from './Answer84View';
 import { QUESTION_TOPICS, availableQuestions, relatedQuestionsOf, startQuestionsFor } from './answers';
-import type { AskResult } from './types';
+import type { AskResult, AskPart } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
 import { useToastExit } from '../motion/toastMotion';
@@ -1388,7 +1389,51 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
    *  (MicroLogoWrite — play فور وصول الجواب): النص كامل في الصفحة من
    *  أول لحظة (قارئ الشاشة يقرؤه كاملاً والمكان محجوز)، والكشف قصّ
    *  للرسم وحده. ما بعد السطرين يظهر معاً في نهايته فلا ينتظر. */
-  const renderAnswerParts = (result: Extract<AskResult, { status: 'answer' }>, writeFirst = false) => {
+  /* MICRO-R8 (البند 2): أهداف جواب الـ84 — الشاشات الأربع المعروفة أو فتح
+   * كائن (طلب/دين/منتج)؛ والفعل المالي بطاقة مراجعة (قاعدة 2: لا فلوس
+   * بضغطة — «دفعتها» و«سجّل تحصيل» و«سدّد» و«رجّع المبلغ» تفتح البطاقة،
+   * والحفظ من «تأكيد» فيها وحده). */
+  const open84 = (target: string) => {
+    if (target.startsWith('screen:')) {
+      const screen = target.slice('screen:'.length);
+      if (screen === 'finance' || screen === 'indicators' || screen === 'moneyReview' || screen === 'today') {
+        dispatch({ type: 'ui/navigate', screen, kind: 'forward' });
+      }
+      return;
+    }
+    if (target.startsWith('all:')) return;
+    dispatch({ type: 'ui/openSheet', id: `object:${target}` });
+  };
+  const review84 = (label: string, target: string) => {
+    const colon = target.indexOf(':');
+    const kind = colon < 0 ? '' : target.slice(0, colon);
+    const id = colon < 0 ? target : target.slice(colon + 1);
+    const debt = kind === 'pay' || kind === 'debt' ? state.debts.find((x) => x.id === id) : undefined;
+    const owed = kind === 'collect' ? state.debts.find((x) => x.id === id) : undefined;
+    const schedule = state.paymentSchedules.find((x) => target.startsWith(`${x.id}:`));
+    if (owed !== undefined) {
+      startJourney({ kind: 'collect', note: '', amount: owed.remaining, fund: 'cash', party: owed.party, queue: [] }, `${label} من ${owed.party}`, false);
+    } else if (debt !== undefined) {
+      startJourney({ kind: 'settle', note: '', amount: debt.remaining, fund: 'cash', party: debt.party, queue: [] }, `${label} لـ${debt.party}`, false);
+    } else if (schedule !== undefined) {
+      startJourney({ kind: 'settle', note: '', amount: schedule.amount, fund: 'cash', party: schedule.name, queue: [] }, `${label} ${schedule.name}`, false);
+    }
+  };
+
+  const renderAnswerParts = (result: Extract<AskResult, { status: 'answer' }>, writeFirst = false): ReactNode[] => {
+    /* MICRO-R8 (البند 2 — الأشكال التسعة): جواب من الـ84 بجملته المعتمدة
+     * (QUESTIONS.md) وتفصيل شكله من Answer84View؛ والجملة التي فيها مبلغ
+     * تسقط حين الإخفاء (يبقى الشعار والرقم «—» تحته — X01). */
+    const a84 = result.answer84;
+    if (a84 !== undefined) {
+      const sentences: AskPart[] = [
+        { kind: 'answer', inline: a84.sentence },
+        ...(a84.nearest === undefined ? [] : [{ kind: 'answer' as const, inline: [{ t: 'word' as const, text: `أقرب ما أعرفه: «${a84.nearest}»` }] }]),
+      ];
+      const shown = sentences.filter((part) => !(hidden && part.kind === 'answer' && part.inline.some((piece) => piece.t === 'amount' || piece.t === 'decimal')));
+      const sentenceNodes = renderAnswerParts({ status: 'answer', parts: shown }, writeFirst);
+      return [...(Array.isArray(sentenceNodes) ? sentenceNodes : [sentenceNodes]), <Answer84View key="a84" answer={a84} hidden={hidden} onOpen={open84} onReview={review84} />];
+    }
     const firstAnswer = writeFirst ? result.parts.findIndex((part) => part.kind === 'answer') : -1;
     return result.parts.map((part, j) => {
       if (part.kind === 'answer') {

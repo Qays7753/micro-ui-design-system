@@ -445,7 +445,9 @@ describe('صدق أرقام «اسأل» · الشاشة والمحادثة يق
     await send('شو المتأخر؟');
     expect(conv()).toContain(moneyText(overdueOf(DEBTS).reduce((t, d) => t + d.remaining, 0)));
     await send('شو عندي اليوم؟');
-    expect(conv()).toContain(`عندك ${todayScheduledOf(ORDERS).length} طلبًا اليوم`);
+    // MICRO-R8 (شكل مواعيد): عدد طلبات اليوم في قناة العدّ ثم الكلمة
+    const todayCount = todayScheduledOf(ORDERS).length;
+    expect(conv()).toContain(todayCount === 1 ? 'طلب واحد' : todayCount === 2 ? 'طلبان' : `${todayCount} طلبات`);
     },
     30_000,
   );
