@@ -18,6 +18,7 @@ import {
   ArrowDownLeftIcon, ArrowUpRightIcon, FundBankIcon, FundCashIcon } from '@micro/ds';
 import type { MoneyQuadCell } from '@micro/ds';
 import type { DomainSection } from './index';
+import { usePressLog, PressLog } from '../press-log';
 
 const CASH = ar['fund.cashDrawer'].text;
 const BANK = ar['fund.bankAccount'].text;
@@ -264,6 +265,8 @@ function PaymentProgressGarden() {
 }
 
 function FinanceCompose() {
+  // البند 256: أزرار الشريط كانت بلا فعل — كل ضغطة تُكتب في سطر النتيجة تحت الشريط.
+  const [barLog, barPress] = usePressLog('الشريط');
   const [paid, setPaid] = useState(35);
   /* The hero's embedded toggle rides a REAL local hidden state (the
      lab-live lesson: the compose screens sat under the app's master
@@ -279,9 +282,10 @@ function FinanceCompose() {
     <div className="lab-compose-screen" data-ds-check="finance-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => setPaid(paid)} />}
-        trailing={<><NotificationsButton value={3} onPress={() => setPaid(paid)} /><AskButton onPress={() => setPaid(paid)} /></>}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => barPress('تغيير المشروع')} />}
+        trailing={<><NotificationsButton value={3} onPress={() => barPress('الإشعارات')} /><AskButton onPress={() => barPress('اسأل')} /></>}
       />
+        <PressLog text={barLog} />
       <PageHeader label={t('nav.finance')} />
       {/* PeriodSwitcher (stage 4) غير موجود بعد — موضعه يُكمَّل بعد الدمج */}
       <HeroSurface
