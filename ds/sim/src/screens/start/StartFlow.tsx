@@ -292,7 +292,7 @@ export function StartFlow({
         <StartShell onExit={onExit} screen={screen} art={(
             /* 4/02 §6: في أول فتح تسبقه حركة 01 — الرسم متوقف حتى
                تنتهي (paused يجمّد كل جزء في مكانه). */
-            <StartArt scene="welcome" paused={logoFlight} label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+            <StartArt scene="welcome" mode="fill" paused={logoFlight} label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup ref={j01LogoRef} hidden={logoFlight} />
           <WelcomeTitle text={START_TEXTS.welcome.title} />
@@ -401,7 +401,7 @@ export function StartFlow({
       {/* ── J02: ننتظر Google… ──────────────────────── */}
       {screen === 'waiting' && (
         <StartShell onExit={onExit} screen="waiting" art={(
-            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+            <StartArt scene="welcome" mode="fill" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup />
           <WelcomeTitle text={START_TEXTS.welcome.title} />
@@ -428,6 +428,7 @@ export function StartFlow({
           art={(
             <StartArt
               scene="welcome"
+              mode="fill"
               space="banner"
               label="مساعد ذكي، وموعد طلبك، وحركاتك المالية"
             />
@@ -470,7 +471,7 @@ export function StartFlow({
           onExit={onExit}
           terms
           screen="return"
-          art={<StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />}
+          art={<StartArt scene="welcome" mode="shrink" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />}
         >
           <LogoLockup />
           <h1 className="sim-start-title-welcome">{START_TEXTS.return.title}</h1>
@@ -492,7 +493,7 @@ export function StartFlow({
           onExit={onExit}
           screen="browser"
           back={<BackButton onBack={() => setScreen('welcome')} />}
-          art={<StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />}
+          art={<StartArt scene="browser" mode="shrink" label="الانتقال من تطبيق آخر إلى المتصفح" />}
           fixed={
             <FixedBottom
             primary={{
@@ -610,6 +611,7 @@ export function StartFlow({
           art={
             <StartArt
               scene="project"
+              mode="shrink"
               label={`صندوق فيه منتجات متنوعة، وعليه اسم مشروعك: ${projectName}`}
               projectName={projectName}
             />
@@ -662,7 +664,7 @@ export function StartFlow({
           scroll
           /* MICRO-R7 4/03 §3: ورجوعها إلى الشاشة الأولى. */
           back={<BackButton onBack={() => setScreen('welcome')} />}
-          art={<StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" />}
+          art={<StartArt scene="account" mode="shrink" label="هاتف عليه حساب، وبجانبه مفتاح" />}
           fixed={
             <FixedBottom
             primary={{
@@ -707,7 +709,7 @@ export function StartFlow({
           screen="driverStart"
           scroll
           back={<BackButton onBack={() => setScreen('roles')} />}
-          art={<StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" />}
+          art={<StartArt scene="driver" mode="shrink" label="سيارة توصيل وبطاقة سائق" />}
           fixed={
             <FixedBottom
             primary={{ label: START_TEXTS.driverStart.apply, onPress: () => setScreen('driverWait') }}
@@ -751,7 +753,7 @@ export function StartFlow({
         <StartShell
           onExit={onExit}
           screen="driverWait"
-          art={<StartArt scene="review" label="لوح مراجعة وساعة" />}
+          art={<StartArt scene="review" mode="shrink" label="لوح مراجعة وساعة" />}
           fixed={
             <FixedBottom
               primary={{
@@ -892,6 +894,7 @@ export function StartFlow({
           art={(
             <StartArt
               scene="welcome"
+              mode="shrink"
               space="banner"
               label="مساعد ذكي، وموعد طلب، وصندوق فيه منتجات مشاريع متنوعة، وطرد في طريقه إلى الزبون، ومواد خام على رفوف، وتطريز، ونقود"
             />
@@ -918,7 +921,7 @@ export function StartFlow({
           onExit={onExit}
           screen="supplierStart"
           art={(
-            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+            <StartArt scene="welcome" mode="shrink" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}
           fixed={
             <FixedBottom

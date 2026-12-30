@@ -26,14 +26,6 @@
   position: relative;
 }
 
-/* الرسم: من الحافة إلى الحافة ومن أعلى الشاشة (نموذج J01:
-   390×500 ثم المحتوى بعده). الرسم أول عنصر في العمود فيتمدد
-   خارج هامش 24 من الجانبين ومن الأعلى. */
-.sim-start .mds-start-art {
-  inline-size: 100%;
-  flex: none;
-}
-
 /* محتوى الشاشة: هامش 24 من الجانبين، محاذاة إلى البداية. */
 .sim-start-body {
   /* الجسم بمحتواه: الفضاء الحر يذهب كله إلى margin-top:auto
@@ -64,30 +56,6 @@
    ومن أعلاها، والشريط السفلي بعرضها (النموذج). */
 .sim-start--bare .sim-start-body {
   padding: 0;
-}
-
-/* حين تقصر النافذة (360×640): الرسم يتقلص أولًا كي لا يُقص
-   نص ولا زر (min-block-size 0 على الجسم والرسم flex-shrink). */
-@media (max-height: 800px) {
-  .sim-start .mds-start-art {
-    flex: 0 1 auto;
-    min-block-size: 0;
-    /* النوافذ القصيرة (360×640 و360×780): الرسم يتقلص أولًا
-       كي يبقى الزر والروابط و«تجاوز» ظاهرة بلا تمرير. */
-    max-block-size: 46%;
-  }
-}
-
-@media (max-height: 700px) {
-  .sim-start .mds-start-art {
-    max-block-size: 38%;
-  }
-}
-
-@media (max-height: 660px) {
-  .sim-start .mds-start-art {
-    max-block-size: 34%;
-  }
 }
 
 /* ── الشعار (J01/J02/J10/J13/J14/J15) ────────────────── */
@@ -995,12 +963,8 @@
 }
 
 /* ── الترحيب (J01/J02) وشاشات بلا fixed: المحتوى يدخل قبل
-   الشريط — الرسم يتقلص قبل أن يصل النص الشريط. ─────────── */
-.sim-start:not(.sim-start--has-fixed) .mds-start-art {
-  flex: 0 1 auto;
-  min-block-size: 0;
-}
-
+   الشريط — الرسم (mode="shrink"/"fill" في StartArt) يتقلص قبل أن
+   يصل النص الشريط. ─────────── */
 .sim-start:not(.sim-start--has-fixed) .sim-start-body {
   flex: 1 1 auto;
   min-block-size: 0;
@@ -1081,23 +1045,16 @@
 
 /* ── MICRO-R7 4/02 الشاشة الأولى (component.css كما هو — مكانها
    هنا بعد القواعد الموجودة). حجم العنوان من type.welcome-title
-   نفسه (27/38)، والرسم يأخذ ما بقي من الشاشة والكلام كاملاً
-   تحته، وإذا ضاقت تتحرك الصفحة. لا يتغير StartArt.css. ── */
+   نفسه (27/38)، والرسم يأخذ ما بقي من الشاشة (mode="fill" في
+   StartArt) والكلام كاملاً تحته، وإذا ضاقت تتحرك الصفحة. ── */
 
-/* الرسم يأخذ ما بقي من الشاشة، والكلام كاملاً تحته. وإذا ضاقت، تتحرك الصفحة. */
+/* وإذا ضاقت، تتحرك الصفحة. */
 .sim-start[data-start-screen='welcome'],
 .sim-start[data-start-screen='waiting'],
 .sim-start[data-start-screen='cancelled'],
 .sim-start[data-start-screen='offline'],
 .sim-start[data-start-screen='noAccount'] {
   overflow-y: auto;
-}
-
-.sim-start:is([data-start-screen='welcome'], [data-start-screen='waiting'], [data-start-screen='cancelled'], [data-start-screen='offline'], [data-start-screen='noAccount']) .mds-start-art {
-  flex: 1 0 var(--mds-size-start-art-welcome-min);
-  block-size: auto;
-  min-block-size: var(--mds-size-start-art-welcome-min);
-  max-block-size: none;
 }
 
 .sim-start:is([data-start-screen='welcome'], [data-start-screen='waiting'], [data-start-screen='cancelled'], [data-start-screen='offline'], [data-start-screen='noAccount']) .sim-start-body {

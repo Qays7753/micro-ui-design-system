@@ -17,6 +17,39 @@
   block-size: 100%;
 }
 
+/* ── mode: كيف تجلس اللوحة في عمود الشاشة (جولة المكوّنات) ──
+   fixed (الافتراضي): flex none بلا حد — كما كانت. shrink: في النوافذ
+   القصيرة (800 فأقل) يتقلص أولًا وله حد من ارتفاع النافذة (46%، ثم
+   38% تحت 700 و34% تحت 660) كي يبقى الزر والنص ظاهرين؛ فوق 800 كما
+   كانت. fill: يأخذ ما بقي من الشاشة (بلا حد). الحدود كانت media في
+   CSS المحاكي (رحلة الدخول). */
+.mds-start-art--fill {
+  flex: 1 0 var(--mds-size-start-art-welcome-min);
+  block-size: auto;
+  min-block-size: var(--mds-size-start-art-welcome-min);
+  max-block-size: none;
+}
+
+@media (max-height: 800px) {
+  .mds-start-art--shrink {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    max-block-size: 46%;
+  }
+}
+
+@media (max-height: 700px) {
+  .mds-start-art--shrink {
+    max-block-size: 38%;
+  }
+}
+
+@media (max-height: 660px) {
+  .mds-start-art--shrink {
+    max-block-size: 34%;
+  }
+}
+
 /* ── الارتفاع ── */
 .mds-start-art--welcome {
   block-size: var(--mds-size-start-art-welcome-h, 500px);
