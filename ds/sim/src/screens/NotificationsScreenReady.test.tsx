@@ -9,6 +9,21 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { App } from '../App';
 import { SIM_OPENED_AT } from '../clock';
+import type * as Clock from '../clock';
+
+/* تثبيت لحظة فتح المحاكاة نفسها (DIAGNOSIS-PHONE 255 و257 — MICRO-R8
+   البند 5ج): SIM_OPENED_AT كان Date.now() حقيقياً وقت تحميل الوحدة،
+   فبين 21:00 و22:00 UTC كان انتهاء العرض (ساعتان بعد الفتح) يقع قبل
+   منتصف الليل بينما الساعة المزيفة (+3س) بعده (اليوم التالي)، فيسقط
+   «ينتهي اليوم» عن العرض فيغادر صدارة «يحتاجك» ويفشل الاختبار — ساعة
+   واحدة كل يوم. هنا فتحٌ معلوم: يوم بيانات المحاكاة (SIM_TODAY
+   2026-11-27) الساعة 10:00 UTC، فتنتهي الساعتان بعد الفتح ظهراً
+   (12:00) والساعة المزيفة (13:00) بعدها في اليوم نفسه — أياً كانت ساعة
+   تشغيل الاختبار. التوقعات نفسها لم تتغير. */
+vi.mock('../clock', async (importOriginal) => {
+  const orig = await importOriginal<typeof Clock>();
+  return { ...orig, SIM_OPENED_AT: Date.UTC(2026, 10, 27, 10, 0, 0) };
+});
 import { SimProvider } from '../state/store';
 import { DELIVERIES, ORDERS, SIM_TODAY } from '../data';
 import { MARKET_LISTINGS } from '../data/marketData';
@@ -112,11 +127,10 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
   });
 
   test('ما يُحسم هنا يختفي من «يحتاجك» أيضاً — بلا تحديث للصفحة', async () => {
-    /* تثبيت الساعة عند ثلاث ساعات بعد فتح المحاكاة: انتهاء العرض
-     * (ساعتان بعد الفتح) يقع يومها دائماً فيكون العرض أول «يحتاجك»
-     * أياً كانت ساعة تشغيل الاختبار — وبين 22:00 و24:00 UTC يعبر
-     * الانتهاء منتصف الليل فيسقط من المعروض بلا هذا التثبيت. Date
-     * وحدها مزيفة فالمؤقتات الحية كما هي. */
+    /* تثبيت الساعة عند ثلاث ساعات بعد فتح المحاكاة المعلوم (الوحدة
+     * أعلاه): انتهاء العرض (ساعتان بعد الفتح) يقع يومها دائماً فيكون
+     * العرض أول «يحتاجك» — أياً كانت ساعة تشغيل الاختبار. Date وحدها
+     * مزيفة فالمؤقتات الحية كما هي. */
     vi.useFakeTimers({ toFake: ['Date'], now: SIM_OPENED_AT + 3 * 60 * 60 * 1000 });
     render(
       <SimProvider>

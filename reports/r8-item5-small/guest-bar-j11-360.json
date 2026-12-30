@@ -1,0 +1,53 @@
+{
+ "what": "MICRO-R8 الوكيل الأول البند 5 — قياس المتصفح (chromium، 360×740، لمس حقيقي). (أ) صفحة الزائر: بناء المفاتيح كلها مفتوحة بعد إزالة الشريط الثاني (SearchNextGuest): لا مضيف PageSearch، ومدخل الشريط العلوي «ابحث في السوق» واحداً (داخل شريط GuestShell 0–56)، وضغطته يفتح «السوق» كاملة وحقلها (input placeholder «ابحث في السوق») بلا تركيز. (ب) J11: حشوة خلفية انتهاء الجلسة قبل (مرجع f23e3e561 الذي كان فيه --mds-space-80 معرّفاً) وبعد (الشريحة 8 في العرض بـ--mds-space-100) — 100px/16px في الاثنين؛ وعلى main الحالي --mds-space-80 غير معرّف في tokens.css فالإعلان كان باطلاً عند الحساب.",
+ "date": "2026-12-30",
+ "runs": {
+  "guest_before_tap": {
+   "pageSearch": 0,
+   "barSearch": 1,
+   "barSearchBox": {
+    "x": 85.3,
+    "y": 4,
+    "w": 222.7,
+    "h": 48
+   },
+   "guestShellBar": {
+    "y": 0,
+    "h": 56
+   },
+   "searchFields": 0,
+   "screen": "market"
+  },
+  "guest_after_tap": {
+   "pageSearch": 0,
+   "barSearch": 1,
+   "searchFields": 1,
+   "body": "market",
+   "focused": "BODY"
+  },
+  "before_reference_build": {
+   "counter": null,
+   "screen": "expired",
+   "paddingTop": "100px",
+   "paddingLeft": "16px",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 740
+   }
+  },
+  "after_open_build": {
+   "counter": "8 / 18",
+   "screen": "expired",
+   "paddingTop": "100px",
+   "paddingLeft": "16px",
+   "box": {
+    "x": 0,
+    "y": 49,
+    "w": 360,
+    "h": 691
+   }
+  }
+ }
+}
