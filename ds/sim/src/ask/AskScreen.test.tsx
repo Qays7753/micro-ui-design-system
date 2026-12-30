@@ -478,19 +478,20 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
 });
 
 describe('بند 4 — لا يجيب سؤال غير سؤاله (أمر المالك 30/12/2026)', () => {
-  test('محتمل: «مبيعات الشهر الماضي؟» → «هل تقصد:» بأزرار والضغط يرسل السؤال المقصود', async () => {
+  test('محتمل: «مبيعات الشهر الماضي؟» → يسأل الفترة الناقصة، والضغط يرسل الخيار فتجيب فترته (MICRO-R8)', async () => {
     renderAskScreen('owner');
     typeAndSend('مبيعات الشهر الماضي؟');
     await settle();
-    // لا جواب مباشراً لسؤال غير سؤاله — أزرار هل تقصد تحت الجملة
-    expect(screen.getByText('هل تقصد:')).toBeTruthy();
-    const btn = screen.getByRole('button', { name: 'كم مبيعات اليوم؟' });
-    fireEvent.pointerDown(btn, { pointerId: 1 });
-    fireEvent.pointerUp(btn, { pointerId: 1 });
+    // لا جواب مباشراً لسؤال غير سؤاله — الفترة الناقصة تُسأل بخيارين
+    expect(screen.getByText('تشرين الأول، أم آخر 30 يوماً؟')).toBeTruthy();
+    // AskReplies يختار بـclick
+    fireEvent.click(screen.getByRole('button', { name: 'مبيعات تشرين الأول؟' }));
     await settle();
-    // الضغط أرسل السؤال المقصود فأجاب جوابه (س12 يذكر فترته) —
-    // وجملة «هل تقصد:» تبقى نصاً في دورتها (تاريخ المحادثة)
-    expect(screen.getAllByText(/مبيعات اليوم/).length).toBeGreaterThanOrEqual(1);
+    await settle();
+    // الضغط أرسل الخيار فأجاب فترته (تشرين الأول) — وتبقى جملة السؤال
+    // نصاً في دورتها (تاريخ المحادثة)
+    expect(screen.getByText('صافي مبيعات تشرين الأول:')).toBeTruthy();
+    expect(screen.getByText('تشرين الأول، أم آخر 30 يوماً؟')).toBeTruthy();
   });
 
   test('أثناء الكتابة: أقرب ثلاثة أسئلة تظهر (دين → أسئلة الديون)', async () => {

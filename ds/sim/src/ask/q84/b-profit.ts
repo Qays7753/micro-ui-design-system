@@ -1,0 +1,203 @@
+/**
+ * MICRO-R8 — ب. الربح (11–20): من حساب المؤشرات نفسه (periodFigures)
+ * على نافذة لوحة المؤشرات (الشهر الحالي إلى اليوم) والشهر الذي قبلها.
+ */
+import { PRODUCTS, SIM_TODAY, productUnitCost } from '../../data';
+import type { Question84 } from './shared';
+import { addDays, agoWord, c, ctx, d, dayProfit, dayWord, expenseRowsOf, figuresIn, labelOf, monthLabel, profitMonths, saved, viewOf, w } from './shared';
+import { a } from './shared';
+
+export const B_PROFIT: Question84[] = [
+  {
+    n: 11, question: 'كم ربحت هالشهر؟', keys: ['ربحت', 'هالشهر'], shape: 'numberDetail',
+    build: (s) => {
+      const x = ctx(s);
+      const f = x.now;
+      return {
+        n: 11, shape: 'numberDetail',
+        sentence: f.netProfit >= 0 ? [w('ربحت هذا الشهر.')] : [w('خسرت هذا الشهر. مصاريفك أكثر من مبيعاتك.')],
+        value: { fils: f.netProfit }, source: 'صافي المبيعات، المصاريف',
+        list: { rows: [{ label: 'صافي المبيعات', amount: f.netSales }, { label: 'المصاريف', amount: -f.expenses }] },
+      };
+    },
+  },
+  {
+    n: 12, question: 'ربحي أحسن من الشهر الماضي؟', keys: ['احسن', 'الماضي'], shape: 'compare',
+    build: (s) => {
+      const x = ctx(s);
+      const diff = x.now.netProfit - x.before.netProfit;
+      return {
+        n: 12, shape: 'compare',
+        sentence: [w(diff > 0 ? 'نعم، زاد.' : diff < 0 ? 'لا، نزل.' : 'كما كان في الشهر الماضي.')],
+        value: diff === 0 ? null : { fils: Math.abs(diff) }, source: 'الشهران',
+        compare: {
+          diff,
+          a: { label: monthLabel(x.month.start), amount: x.now.netProfit },
+          b: { label: monthLabel(x.prev.start), amount: x.before.netProfit },
+        },
+      };
+    },
+  },
+  {
+    n: 13, question: 'ليش ربحي نزل أو زاد؟', keys: ['ليش', 'ربح', 'نزل'], shape: 'compare',
+    build: (s) => compareProfit(s),
+  },
+  {
+    n: 14, question: 'كم بيضل لي من كل 10 دنانير؟', keys: ['من كل', '10'], shape: 'number',
+    build: (s) => {
+      const per10 = ctx(s).now.per10;
+      return {
+        n: 14, shape: 'number',
+        sentence: per10 === null ? [w('لا مبيعات هذا الشهر بعد.')] : [w('من كل 10 دنانير، يبقى لك '), d(per10), w('.')],
+        value: per10 === null ? null : { decimal: per10 }, source: 'هذا الشهر حتى اليوم',
+      };
+    },
+  },
+  {
+    n: 15, question: 'شو أحسن شهر ربحت فيه؟', keys: ['احسن', 'شهر', 'ربحت'], shape: 'time',
+    build: (s) => {
+      const x = ctx(s);
+      const bars = profitMonths(x).slice(-12);
+      const best = bars.filter((b) => b.value > 0).sort((p2, q) => q.value - p2.value)[0];
+      const thisMonth = bars.find((b) => b.label === monthLabel(x.month.start))?.value ?? 0;
+      return {
+        n: 15, shape: 'time',
+        sentence:
+          best === undefined ? [w('ما ربحت في شهر بعد.')]
+            : [w(`${best.label}.`), ...(best.value > 0 && thisMonth < best.value / 2 ? [w(' هذا الشهر أقل من نصفه حتى الآن.')] : [])],
+        value: best === undefined ? null : { fils: best.value },
+        source: 'أعمدة 12 شهراً',
+        time: { bars: bars.map((b) => ({ ...b, current: b.label === monthLabel(x.month.start) })) },
+        action: { label: 'اضغط الشهر', target: 'screen:indicators' },
+      };
+    },
+  },
+  {
+    n: 16, question: 'أي شهر خسرت فيه؟', keys: ['شهر', 'خسرت'], shape: 'time',
+    build: (s) => {
+      const x = ctx(s);
+      const bars = profitMonths(x).slice(-12);
+      const lost = bars.filter((b) => b.value < 0);
+      return {
+        n: 16, shape: 'time',
+        sentence:
+          lost.length === 0 ? [w('لا شهر خسرت فيه.')]
+            : lost.length === 1 ? [w(`شهر واحد: ${lost[0]!.label}.`)]
+              : lost.length === 2 ? [w(`شهران: ${lost.map((l) => l.label).join(' و')}.`)]
+                : [c(lost.length), w(` أشهر: ${lost.map((l) => l.label).join('، ')}.`)],
+        value: lost.length === 0 ? null : { fils: lost.reduce((t, l) => t - l.value, 0) },
+        source: 'أعمدة 12 شهراً',
+        time: { bars: bars.map((b) => ({ ...b, current: b.label === monthLabel(x.month.start), loss: b.value < 0 })) },
+        action: { label: 'اضغط الشهر', target: 'screen:indicators' },
+      };
+    },
+  },
+  {
+    n: 17, question: 'كم ربحت من يوم ما بلشت؟', keys: ['من يوم', 'بلشت'], shape: 'number',
+    build: (s) => {
+      const x = ctx(s);
+      const first = saved(x.v).find((m) => m.op !== 'opening')?.date ?? SIM_TODAY;
+      const profit = figuresIn(x, { start: first, end: SIM_TODAY }).netProfit;
+      return {
+        n: 17, shape: 'number',
+        sentence: [w(`من أول حركة سجّلتها، ${agoWord(first)}.`)],
+        value: { fils: profit }, source: `صافي الربح منذ ${dayWord(first)}`,
+      };
+    },
+  },
+  {
+    n: 18, question: 'كيف مشى ربحي يوم بيوم؟', keys: ['يوم', 'بيوم'], shape: 'time',
+    build: (s) => {
+      const v = viewOf(s);
+      const bars: { label: string; value: number }[] = [];
+      for (let i = 13; i >= 0; i -= 1) {
+        const day = addDays(SIM_TODAY, -i);
+        bars.push({ label: i === 0 ? 'اليوم' : dayWord(day), value: dayProfit(v, day) });
+      }
+      const total = bars.reduce((t, b) => t + b.value, 0);
+      const last7 = bars.slice(-7).reduce((t, b) => t + b.value, 0);
+      const top = bars.slice(0, -1).reduce((m, b) => (b.value > m.value ? b : m), bars[0]!);
+      return {
+        n: 18, shape: 'time',
+        sentence: total > 0 && last7 >= total * 0.6 ? [w('أكثره جاء في الأسبوع الأخير.')] : [w(`أعلى ربح فيه ${top.label}.`)],
+        value: { fils: total }, source: 'عمود لكل يوم',
+        time: { bars: bars.map((b) => ({ ...b, current: b.label === 'اليوم' })) },
+        action: { label: 'اضغط اليوم', target: 'screen:indicators' },
+      };
+    },
+  },
+  {
+    n: 19, question: 'في مشتريات كبيرة مأثرة على ربح هالشهر؟', keys: ['مشتريات', 'كبيرة'], shape: 'text',
+    build: (s) => {
+      const x = ctx(s);
+      const biggest = expenseRowsOf(x.v, x.month).sort((p2, q) => q.amount - p2.amount)[0];
+      const strong = biggest !== undefined && x.now.netSales > 0 && biggest.amount >= 0.2 * x.now.netSales ? biggest : undefined;
+      return {
+        n: 19, shape: 'text',
+        sentence:
+          strong === undefined ? [w('لا مشتريات كبيرة هذا الشهر.')]
+            : [w(`نعم: ${labelOf(strong.category ?? 'other')} بـ `), a(strong.amount), w('. بدونها كان ربحك '), a(x.now.netProfit + strong.amount), w('.')],
+        value: { word: strong === undefined ? 'لا' : 'نعم' }, source: 'كلمة: نعم أو لا',
+        action: strong === undefined ? undefined : { label: 'افتح الحركة', target: strong.id },
+      };
+    },
+  },
+  {
+    n: 20, question: 'كم لازم أبيع عشان أغطي مصاريفي؟', keys: ['اغطي', 'مصاريفي'], shape: 'number',
+    build: (s) => {
+      const x = ctx(s);
+      const live = PRODUCTS.filter((pr) => !pr.archived);
+      const noCost = live.filter((pr) => productUnitCost(pr) === null).length;
+      return {
+        n: 20, shape: 'number',
+        sentence: [w('هذا أقل مبلغ مبيعات في الشهر يغطي مصاريفك الثابتة.')],
+        value: { fils: x.now.expenses },
+        source:
+          noCost === 0 ? `من ${countProducts(live.length)}. كل التكاليف معروفة`
+            : `من ${countProducts(live.length)}. ${countProducts(noCost)} بلا تكلفة لم ${noCost === 1 ? 'يدخل' : noCost === 2 ? 'يدخلا' : 'تدخل'}`,
+        action: noCost === 0 ? undefined : { label: 'أكمل التكلفة', target: 'screen:products' },
+      };
+    },
+  },
+];
+
+function countProducts(n: number): string {
+  return n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : `${n} منتجات`;
+}
+
+/** سبب تغيّر الربح كلمة فصحى بسيطة — من تغيّر صافي المبيعات والمصاريف الفعلي. */
+export function profitCause(dSales: number, dExpenses: number, up: boolean): string {
+  if (dSales === 0 && dExpenses === 0) return 'لم تتغير مبيعاتك ولا مصاريفك';
+  if (dSales > 0 && dExpenses < 0) return 'لأن مبيعاتك زادت ونقصت مصاريفك';
+  if (dSales > 0 && dExpenses === 0) return 'لأن مبيعاتك زادت والمصاريف كما كانت';
+  if (dSales > 0) return up ? 'لأن مبيعاتك زادت أكثر من مصاريفك' : 'لأن مصاريفك زادت أكثر مما زادت مبيعاتك';
+  if (dSales === 0 && dExpenses < 0) return 'لأن مصاريفك نقصت والمبيعات كما كانت';
+  if (dSales === 0) return 'لأن مصاريفك زادت والمبيعات كما كانت';
+  if (dExpenses < 0) return up ? 'لأن مصاريفك نقصت أكثر مما نقصت مبيعاتك' : 'لأن مبيعاتك نقصت أكثر مما نقصت مصاريفك';
+  if (dExpenses === 0) return 'لأن مبيعاتك نقصت والمصاريف كما كانت';
+  return 'لأن مبيعاتك نقصت وزادت مصاريفك';
+}
+
+/** «ليش ربحي نزل أو زاد؟» — الجملة من التغيّر الفعلي للمبيعات والمصاريف. */
+function compareProfit(s: Parameters<Question84['build']>[0]): ReturnType<Question84['build']> {
+  const x = ctx(s);
+  const now = x.now;
+  const before = x.before;
+  const diff = now.netProfit - before.netProfit;
+  const dSales = now.netSales - before.netSales;
+  const dExpenses = now.expenses - before.expenses;
+  const up = diff > 0;
+  const cause = profitCause(dSales, dExpenses, up);
+  const unchanged = dSales === 0 && dExpenses === 0;
+  return {
+    n: 13, shape: 'compare',
+    sentence: unchanged ? [w('ربحك كما كان: لم تتغير مبيعاتك ولا مصاريفك.')] : [w(`${up ? 'زاد' : 'نزل'}، ${cause}.`)],
+    value: diff === 0 ? null : { fils: Math.abs(diff) }, source: 'الشهران، ثم ما الذي غيّره؟',
+    compare: {
+      diff,
+      a: { label: monthLabel(x.month.start), amount: now.netProfit },
+      b: { label: monthLabel(x.prev.start), amount: before.netProfit },
+      changes: [{ label: 'المبيعات', delta: dSales }, { label: 'المصاريف', delta: dExpenses }],
+    },
+  };
+}

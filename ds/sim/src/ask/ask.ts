@@ -8,6 +8,7 @@
 import { DRIVER_FINANCE_KEYS, QUESTIONS, availableQuestions } from './answers';
 
 export { availableQuestions };
+import { findQuestion84, parts84 } from './questions84';
 import { matchesKeys, normalizeArabic } from './normalize';
 import type { AskResult, SimStateLike } from './types';
 
@@ -76,11 +77,29 @@ export function answerQuestion(state: SimStateLike, question: string, nowMinutes
     return { status: 'limit', text: 'هذا خارج صلاحياتك في هذا المشروع.' };
   }
 
-  // The first row of this role that matches.
+  // MICRO-R8 (الأسئلة الـ84): سؤال الدور القديم بنصه التام أولاً (جوابه
+  // المحسوب من الحالة نفسها)، ثم جدول الـ84 لمالك المشروع — جوابه
+  // (Answer84) من الحالة الحية ويعرضه parts84 إلى أن تصل مكوّنات الأشكال
+  // التسعة — ثم القديم بالمفاتيح الواسعة.
+  const normalized = normalizeArabic(question);
+  const m84 = role === 'owner' ? findQuestion84(question) : undefined;
+  const exact = QUESTIONS.find((q) => q.role === role && normalizeArabic(q.question) === normalized);
+  if (exact) {
+    const parts = exact.build(state, nowMinutes);
+    // A row whose whole answer is one polite refusal (س9) IS the limit result.
+    if (parts.length === 1 && parts[0]!.kind === 'limit') {
+      return { status: 'limit', text: parts[0]!.text };
+    }
+    return { status: 'answer', parts, ...(m84 === undefined ? {} : { answer84: m84.q.build(state, m84.param) }) };
+  }
+  if (m84 !== undefined) {
+    const answer84 = m84.q.build(state, m84.param);
+    return { status: 'answer', parts: parts84(answer84, state.amountsHidden === true), answer84 };
+  }
+
   const row = QUESTIONS.find((q) => q.role === role && matchesKeys(question, q.keys));
   if (row) {
     const parts = row.build(state, nowMinutes);
-    // A row whose whole answer is one polite refusal (س9) IS the limit result.
     if (parts.length === 1 && parts[0]!.kind === 'limit') {
       return { status: 'limit', text: parts[0]!.text };
     }
@@ -90,6 +109,17 @@ export function answerQuestion(state: SimStateLike, question: string, nowMinutes
   // س9 (ربح) is known to every other role too — with its limit answer.
   if (role !== 'driver' && matchesKeys(question, ['ربح'])) {
     return { status: 'limit', text: 'لا أملك بيانات كافية لهذا السؤال.' };
+  }
+
+  // MICRO-R8: «مبيعات الشهر الماضي؟» — الفترة وحدها ناقصة (شهر تشرين
+  // الأول أم آخر 30 يوماً؟): يسأل القطعة الناقصة وحدها، ويغيّر كل خيار
+  // الفترة المسؤولة عنها.
+  if (normalized.includes('مبيعات') && normalized.includes('الماضي')) {
+    return {
+      status: 'plausible',
+      text: 'تشرين الأول، أم آخر 30 يوماً؟',
+      options: ['مبيعات تشرين الأول؟', 'مبيعات آخر 30 يوماً؟'],
+    };
   }
 
   // بند 4: محتمل — «هل تقصد:» بأزرار أقرب الأسئلة (2-3)؛ وغير
