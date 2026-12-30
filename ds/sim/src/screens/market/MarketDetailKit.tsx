@@ -216,6 +216,10 @@ export function MarketDetailKit() {
           items={photos}
           bleed
           dots="overlay"
+          /* S12: زر الحفظ حلقة بيضاء بعلامة brand-text عند 12/12 — من
+           * المكوّن (overlayTone/overlayInset) لا من CSS المحاكي. */
+          overlayTone="light"
+          overlayInset="frame"
           value={photoIndex}
           onChange={setPhotoIndex}
           overlays={{

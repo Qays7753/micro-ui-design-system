@@ -465,39 +465,9 @@
   color: var(--mds-color-brand-text);
 }
 
-/* الحفظ فوق الصورة: 40 دائرة بيضاء عند 12 من طرف الصورة البعيد (S12 .sv
-   — قيس: 40×40 عند 12/12). فتحة المعرض (M-09) ترسم حول مضيفها حلقة
-   معتمة ::before بلون toast-bg فوق وجه الزر فتخفي الأيقونة وتظهر
-   «دائرة سوداء بلا أيقونة» (رصد المنسق على 320/390) — الحلقة هنا
-   ملغاة: الزر نفسه هو الدائرة البيضاء والأيقونة bookmark-simple
-   بلون brand-text داخلها كما في النموذج. الخصوصية 0,2,0 تكسر قواعد
-   الفتحة (0,1,0) في الحجم والخلفية واللون معاً بلا الاعتماد على
-   ترتيب الأوراق. */
-.kit-body .mds-gallery-overlays {
-  padding-block-start: 12px;
-}
-
-.kit-body .mds-gallery-overlay > .kit-save::before {
-  content: none;
-}
-
-.kit-body .kit-save {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background-color: var(--mds-color-surface);
-  color: var(--mds-color-brand-text);
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.kit-body .kit-save:active {
-  background-color: var(--mds-color-surface-pressed);
-}
+/* الحفظ فوق الصورة (S12 .sv): حلقة 40 بيضاء عند 12/12 بعلامة
+   brand-text — من المكتبة (Gallery overlayTone="light" وoverlayInset="frame"
+   على الفتحة نفسها)؛ هنا لا شيء. */
 
 /* الضغطة (usePress — 23.2 تبديل الخلفية وحده): الوجه المضغوط والزر
    المضغوط بلون الضغط نفسه الذي يحمله :active أعلاه. */
@@ -511,10 +481,6 @@
 
 .kit-bt.kit-pressed.kit-bt--whatsapp {
   background-color: var(--mds-color-contact-whatsapp-pressed);
-}
-
-.kit-save.kit-pressed {
-  background-color: var(--mds-color-surface-pressed);
 }
 
 .kit-rw.kit-pressed {

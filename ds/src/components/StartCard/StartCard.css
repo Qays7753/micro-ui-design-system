@@ -112,7 +112,8 @@
 .mds-start-card-text {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-2);
+  /* نموذج J05: الاسم والسطر كتلتان متلاصقتان — لا فجوة بينهما. */
+  gap: 0;
   flex: 1;
   min-inline-size: 0;
 }
