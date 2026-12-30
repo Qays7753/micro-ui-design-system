@@ -302,7 +302,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
         <ChartBars
           items={bars.map((b) => ({ label: b.label, shortLabel: b.shortLabel, value: dinars(b.value) }))}
           best={bars.length > 1 ? best : undefined}
-          hidden={hidden}
+          hidden={hidden || time.counts === true}
         />
         {time.hint !== undefined ? <p className="sim-ask-hint">{time.hint}</p> : null}
       </>
@@ -354,7 +354,8 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
     // ثم «كل المنتجات (N)» داخل السطح.
     const sorted = current === 'largest' ? [...list.rows].sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0)) : list.rows;
     const sameAs = (r: Row84, f: Row84 | undefined): boolean => f !== undefined && (f.id !== undefined ? r.id === f.id : r.label === f.label && r.amount === f.amount);
-    const first = list.sort === undefined ? list.first : sorted.find((r) => sameAs(r, list.first)) ?? sorted[0];
+    // البطاقة الأولى تتبع الترتيب: الأقدم (كما جاء) أو الأكبر (أول المرتّب).
+    const first = list.first === undefined ? undefined : current === 'largest' ? sorted.find((r) => sameAs(r, list.first)) ?? sorted[0] : list.first;
     const rest = sorted.filter((r) => !sameAs(r, first)).slice(0, 5);
     // شريط الحصص (201) للتفصيل بلا أهداف — صناديق وأنواع؛ والأسماء والطلبات صفوف تُفتح
     const stackable = first === undefined && rest.length >= 2 && rest.length <= 4 && rest.every((r) => r.amount !== null && r.amount >= 0 && r.target === undefined && r.id === undefined);
@@ -377,7 +378,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
                 onChange={(v) => setOrder(v === 'largest' ? 'largest' : 'oldest')}
               />
             ) : null}
-            {first !== undefined && list.sort !== undefined ? (
+            {first !== undefined ? (
               <div className="sim-ask-first">
                 <Row r={first} onOpen={onOpen} onReview={onReview} />
                 {x.action !== undefined ? (
@@ -402,7 +403,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
           </>
         )}
         {/* بلا بطاقة أولى (305: أسماء بلا أفعال، أو قائمة أفعالها للجميع): الفعل تحت القائمة. */}
-        {first === undefined || list.sort === undefined ? <ActionButton x={x} onOpen={onOpen} onReview={onReview} /> : null}
+        {first === undefined ? <ActionButton x={x} onOpen={onOpen} onReview={onReview} /> : null}
       </>
     );
   }
@@ -430,7 +431,15 @@ export function Answer84View(props: Answer84ViewProps): ReactNode {
   const { answer, hidden, onOpen, onReview, order, onOrder } = props;
   // الملخص بلا رقم كبير (801–807): الجملة ثم الأسطر.
   if (answer.shape === 'summary') return <Detail x={answer} hidden={hidden} onOpen={onOpen} onReview={onReview} order={order} onOrder={onOrder} />;
-  if (answer.shape === 'number') return <Head x={answer} hidden={hidden} onOpen={onOpen} />;
+  // رقم بفعل (105: «أكمل التكلفة»): الرقم ثم الفعل تحته؛ والكلمة تأخذ فعلها مكان
+  // «كيف حُسبت؟» (106: «اعرض المتأخر»).
+  if (answer.shape === 'number')
+    return (
+      <div className="sim-a84" data-sim-a84-shape={answer.shape}>
+        <Head x={answer} hidden={hidden} onOpen={onOpen} />
+        {answer.value === null || 'word' in answer.value ? null : <ActionButton x={answer} onOpen={onOpen} onReview={onReview} />}
+      </div>
+    );
   return (
     <div className="sim-a84" data-sim-a84-shape={answer.shape}>
       <Head x={answer} hidden={hidden} onOpen={onOpen} />

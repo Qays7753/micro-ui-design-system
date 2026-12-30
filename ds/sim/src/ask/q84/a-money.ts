@@ -8,11 +8,14 @@ import type { AskInlinePart } from '../types';
 import {
   type Question84,
   MONTH_END,
+  PAYMENTS_COUNT,
+  ordersCount,
   a,
   agoWord,
   balanceOf,
   c,
   cashOf,
+  dateText,
   labelOf,
   ctx,
   dayWord,
@@ -41,7 +44,7 @@ export const A_MONEY: Question84[] = [
       return {
         n: 1, shape: 'numberDetail',
         sentence: [w(k === acc ? 'مثل بعضهما في الكاش والحساب.' : `أكثره في ${acc > k ? 'الحساب' : 'الكاش'}.`)],
-        value: { fils: balanceOf(v) }, source: 'الكاش والحساب',
+        value: { fils: balanceOf(v) }, source: 'الكاش والحساب معاً',
         list: { rows: [{ label: 'الكاش', amount: k }, { label: 'الحساب', amount: acc }] },
       };
     },
@@ -55,7 +58,7 @@ export const A_MONEY: Question84[] = [
       return {
         n: 2, shape: 'numberDetail',
         sentence: [w('في الكاش '), a(k), w('، والباقي في الحساب.')],
-        value: { fils: k + acc }, source: 'الكاش، الحساب',
+        value: { fils: k + acc }, source: 'الكاش والحساب معاً',
         list: { rows: [{ label: 'الكاش', amount: k }, { label: 'الحساب', amount: acc }] },
       };
     },
@@ -70,8 +73,8 @@ export const A_MONEY: Question84[] = [
       return {
         n: 3, shape: 'numberDetail',
         sentence: left >= 0 ? [w('يكفيك، ويبقى معك هذا.')] : [w('لا يكفيك. ينقصك هذا.')],
-        value: { fils: Math.abs(left) }, source: 'معك الآن، ثم كل دفعة حتى آخر الشهر',
-        list: { rows: [{ label: 'معك الآن', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: -o.amount }))] },
+        value: { fils: Math.abs(left) }, source: `رصيدك ناقص ${due.length === 0 ? 'دفعات هذا الشهر' : PAYMENTS_COUNT(due.length)} هذا الشهر`,
+        list: { rows: [{ label: 'معك الآن', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: o.amount, direction: 'out' as const, pay: false }))] },
         action: { label: 'افتح مواعيد الدفع', target: 'screen:moneyReview' },
       };
     },
@@ -86,7 +89,7 @@ export const A_MONEY: Question84[] = [
       return {
         n: 4, shape: 'numberDetail',
         sentence: [w(inn >= out ? 'دخل أكثر مما خرج.' : 'خرج أكثر مما دخل.')],
-        value: { fils: inn }, source: 'دخل، خرج. التحويل بينهما لا يُحسب',
+        value: { fils: inn }, source: 'دخل الصناديق وخرجها هذا الشهر، بلا التحويل بينها',
         list: { rows: [{ label: 'دخل', amount: inn }, { label: 'خرج', amount: out }] },
       };
     },
@@ -107,7 +110,7 @@ export const A_MONEY: Question84[] = [
       const rows = withdrawals > 0 ? [...debts, { id: 'withdraw', label: 'ما سحبته لنفسك', amount: withdrawals, target: 'screen:finance' }] : debts;
       return {
         n: 5, shape: 'numberDetail', sentence,
-        value: { fils: x.now.netProfit }, source: 'أسباب النقص، الأكبر أولاً',
+        value: { fils: x.now.netProfit }, source: 'ربح هذا الشهر. وهذا ما نقص منه',
         list: { rows },
         action: { label: 'افتح «لك»', target: 'screen:moneyReview' },
       };
@@ -130,7 +133,7 @@ export const A_MONEY: Question84[] = [
       return {
         n: 6, shape: 'numberDetail',
         sentence: [w(sumFils(parts) === 0 ? 'لا خرج بعد.' : `أكثرها ${top.label}.`)],
-        value: { fils: parts[0]!.amount }, source: 'مصاريف، سداد، سحبت لنفسك، سلف',
+        value: { fils: parts[0]!.amount }, source: 'خرج هذا الشهر حسب نوعه، الأكبر أولاً',
         list: { rows: parts },
       };
     },
@@ -153,7 +156,7 @@ export const A_MONEY: Question84[] = [
       return {
         n: 7, shape: 'numberDetail',
         sentence: held.length === 0 ? [w('لا دفعات مقدمة لطلبات غير مسلّمة.')] : [w('هذا المبلغ لطلبات لم تسلّمها بعد.')],
-        value: totalOrNone(sumOf(held)), source: 'كل طلب ودفعته',
+        value: totalOrNone(sumOf(held)), source: `دفعات مقدمة لطلبات لم تُسلَّم بعد${held.length > 0 ? ` (${ordersCount(held.length)})` : ''}`,
         list: { rows },
         action: rows[0] === undefined ? undefined : { label: 'افتح الطلب', target: rows[0].target! },
       };
@@ -169,7 +172,7 @@ export const A_MONEY: Question84[] = [
           r.done === null ? [w('لم تطابق الصندوق بعد.')]
             : r.diff === 0 ? [w('كان الموجود مثل المسجّل.')]
               : [w(r.short ? 'كان الموجود أقل بـ ' : 'كان الموجود أكثر بـ '), a(r.diff), w('.')],
-        value: { word: r.done === null ? 'لم تطابق بعد' : agoWord(r.done) }, source: r.done ?? '—',
+        value: { word: r.done === null ? 'لم تطابق بعد' : agoWord(r.done) }, source: r.done === null ? 'لم تُطابق بعد' : dateText(r.done),
         action: { label: 'راجع فلوسك', target: 'screen:moneyReview' },
       };
     },
@@ -185,7 +188,7 @@ export const A_MONEY: Question84[] = [
             : r.diff === 0 ? [w('لا فرق منذ آخر مطابقة.')]
               : [w(r.short ? 'الموجود أقل من المسجّل.' : 'الموجود أكثر من المسجّل.')],
         value: r.done === null ? null : r.diff === 0 ? { word: 'لا فرق' } : { fils: r.diff },
-        source: r.done === null ? '—' : `الفرق منذ آخر مطابقة (${agoWord(r.done)})`,
+        source: r.done === null ? 'لم تُطابق بعد' : `الفرق منذ آخر مطابقة، ${agoWord(r.done)}`,
         action: { label: 'راجع فلوسك', target: 'screen:moneyReview' },
       };
     },
@@ -206,7 +209,7 @@ export const A_MONEY: Question84[] = [
       return {
         n: 10, shape: 'list',
         sentence: rows.length === 0 ? [w('لا صندوق تحت الصفر.')] : [c(rows.length), w(' حركات. تأكد من الصندوق الذي اخترته فيها.')],
-        value: null, source: 'الحركات، الأحدث أولاً',
+        value: null, source: 'حركات خرجت من صندوق صار تحت الصفر، الأحدث أولاً',
         list: { rows },
         action: rows[0] === undefined ? undefined : { label: 'افتح الحركة', target: rows[0].id! },
       };

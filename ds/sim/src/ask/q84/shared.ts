@@ -92,8 +92,10 @@ export interface Answer84 {
   };
   time?: {
     bars: { label: string; shortLabel?: string; value: number; current?: boolean; loss?: boolean }[];
-    /** السطر تحت الرسم حين يكون الشهر الحالي فيه («اضغط أي شهر لترى ربحه. هذا الشهر لم ينتهِ.»). */
+    /** السطر تحت الرسم («اضغط أي شهر لترى ربحه. هذا الشهر لم ينتهِ.»). */
     hint?: string;
+    /** أعمدة أعداد لا مبالغ (أيام الأسبوع): لا تُكتب قيمها ولا تظهر في الشارة. */
+    counts?: boolean;
   };
   schedule?: { groups: { label: string; late?: boolean; rows: Row84[] }[] };
   summary?: {
@@ -370,11 +372,16 @@ export function ordersPart(n: number): AskInlinePart[] {
   return n === 1 ? [w(ORDERS[0])] : n === 2 ? [w(ORDERS[1])] : [c(n), w(` ${n <= 10 ? ORDERS[2] : ORDERS[3]}`)];
 }
 export const MOVES_COUNT = (n: number): string => countText(n, MOVES[0], MOVES[1], MOVES[2], MOVES[3]);
+/** «دفعة واحدة / دفعتان / 3 دفعات / 13 دفعة» — صيغ العدد للدفعات. */
+export const PAYMENTS_COUNT = (n: number): string => countText(n, PAYMENTS[0], PAYMENTS[1], PAYMENTS[2], PAYMENTS[3]);
+export const PEOPLE_COUNT = (n: number): string => countText(n, PEOPLE[0], PEOPLE[1], PEOPLE[2], PEOPLE[3]);
+export const ITEMS_COUNT = (n: number): string => countText(n, ITEMS[0], ITEMS[1], ITEMS[2], ITEMS[3]);
+export const CLIENTS_COUNT = (n: number): string => countText(n, CLIENTS[0], CLIENTS[1], CLIENTS[2], CLIENTS[3]);
 
 /** ربح كل شهر من أول حركة إلى اليوم — من حساب المؤشرات نفسه (أعمدة 12 شهراً). */
-export function profitMonths(x: Ctx): { label: string; value: number }[] {
+export function profitMonths(x: Ctx): { label: string; value: number; date: string }[] {
   const first = saved(x.v).find((m) => m.op !== 'opening')?.date ?? SIM_TODAY;
-  const out: { label: string; value: number }[] = [];
+  const out: { label: string; value: number; date: string }[] = [];
   const cursor = new Date(`${first.slice(0, 8)}01T00:00:00Z`);
   const end = new Date(`${SIM_TODAY}T00:00:00Z`);
   while (cursor <= end) {
@@ -382,7 +389,7 @@ export function profitMonths(x: Ctx): { label: string; value: number }[] {
     const next = new Date(cursor);
     next.setUTCMonth(next.getUTCMonth() + 1);
     const range = { start, end: iso(new Date(next.getTime() - DAY_MS)) };
-    out.push({ label: monthLabel(start), value: figuresIn(x, range).netProfit });
+    out.push({ label: monthLabel(start), value: figuresIn(x, range).netProfit, date: start });
     cursor.setUTCMonth(cursor.getUTCMonth() + 1);
   }
   return out;

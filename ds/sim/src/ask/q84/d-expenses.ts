@@ -17,7 +17,7 @@ export const D_EXPENSES: Question84[] = [
       return {
         n: 29, shape: 'numberDetail',
         sentence: top === undefined ? [w('لا مصاريف هذا الشهر.')] : [w(`أكثره على ${labelOf(top[0])}.`)],
-        value: { fils: totalOf(by) }, source: 'أكبر الأنواع، بشريط',
+        value: { fils: totalOf(by) }, source: 'مصاريف هذا الشهر حسب نوعها، الأكبر أولاً',
         list: { rows: categoryRows(by) },
       };
     },
@@ -30,14 +30,14 @@ export const D_EXPENSES: Question84[] = [
       const top = rankedCategories(by)[0];
       const total = totalOf(by);
       if (top === undefined || total === 0) {
-        return { n: 30, shape: 'numberDetail', sentence: [w('لا مصاريف هذا الشهر.')], value: null, source: 'الأنواع، الأكبر أولاً' };
+        return { n: 30, shape: 'numberDetail', sentence: [w('لا مصاريف هذا الشهر.')], value: null, source: 'مصاريف هذا الشهر حسب نوعها، الأكبر أولاً' };
       }
       const share = top[1] / total;
       const shareWord = share >= 0.45 ? 'نصف مصاريفك تقريباً.' : share >= 0.2 ? 'خُمس مصاريفك.' : 'جزء من مصاريفك.';
       return {
         n: 30, shape: 'numberDetail',
         sentence: [w(labelOf(top[0])), w(`. ${shareWord}`)],
-        value: { fils: top[1] }, source: 'الأنواع، الأكبر أولاً',
+        value: { fils: top[1] }, source: 'مصاريف هذا الشهر حسب نوعها، الأكبر أولاً',
         list: { rows: categoryRows(by) },
       };
     },
@@ -49,13 +49,13 @@ export const D_EXPENSES: Question84[] = [
       const now = byCategory(x.v, x.month);
       const before = byCategory(x.v, x.prev);
       const changes = [...new Set([...now.keys(), ...before.keys()])]
-        .map((k) => ({ label: labelOf(k), delta: (now.get(k) ?? 0) - (before.get(k) ?? 0) }))
+        .map((k) => ({ label: labelOf(k), delta: (now.get(k) ?? 0) - (before.get(k) ?? 0), direction: 'out' as const }))
         .sort((p, q) => q.delta - p.delta);
       const top = changes[0];
       return {
         n: 31, shape: 'compare',
         sentence: top === undefined || top.delta <= 0 ? [w('لا نوع زاد هذا الشهر.')] : [w(`${top.label} زادت أكثر من غيرها.`)],
-        value: top === undefined || top.delta <= 0 ? null : { fils: top.delta }, source: 'كل نوع: زاد أو نزل',
+        value: top === undefined || top.delta <= 0 ? null : { fils: top.delta }, source: `مصاريف كل نوع في هذا الشهر و${monthLabel(x.prev.start)}`,
         compare: {
           diff: top?.delta ?? null,
           a: { label: monthLabel(x.month.start), amount: totalOf(now) },
@@ -74,7 +74,7 @@ export const D_EXPENSES: Question84[] = [
       return {
         n: 32, shape: 'number',
         sentence: total === 0 ? [w('لا مصاريف هذا الشهر بعد.')] : [w('تقريباً، من مصاريف هذا الشهر.')],
-        value: { fils: Math.round(total / days) }, source: `معدل ${days} يوماً`,
+        value: { fils: Math.round(total / days) }, source: `مصاريف هذا الشهر على ${days} يوماً`,
       };
     },
   },
@@ -88,7 +88,7 @@ export const D_EXPENSES: Question84[] = [
       return {
         n: 33, shape: 'number',
         sentence: total === 0 ? [w(`لم تنفق على ${labelOf(category)} هذا الشهر.`)] : [w(`دفعت هذا على ${labelOf(category)} هذا الشهر.`)],
-        value: total === 0 ? null : { fils: total }, source: `${labelOf(category)}، هذا الشهر`,
+        value: total === 0 ? null : { fils: total }, source: `${labelOf(category)} هذا الشهر`,
         action: { label: 'اعرض الحركات', target: `expense:${category}` },
       };
     },
@@ -118,7 +118,7 @@ export const D_EXPENSES: Question84[] = [
       return {
         n: 35, shape: 'list',
         sentence: ranked[0] === undefined ? [w('لا مصاريف هذا الشهر.')] : [w(`أكبرها ${labelOf(ranked[0].category ?? 'other')} ${dayWord(ranked[0].date)}.`)],
-        value: null, source: 'خمسة مصاريف',
+        value: null, source: 'أكبر مصاريف هذا الشهر',
         list: { rows },
         action: ranked[0] === undefined ? undefined : { label: 'افتح الحركة', target: ranked[0].id },
       };
@@ -134,7 +134,7 @@ export const D_EXPENSES: Question84[] = [
       return {
         n: 36, shape: 'numberDetail',
         sentence: total <= 0 ? [w('لا شيء من فلوسك في المشروع الآن.')] : [w('دفعت هذا من فلوسك، ولم ترجعه بعد.')],
-        value: { fils: Math.max(total, 0) }, source: 'كل حركة',
+        value: { fils: Math.max(total, 0) }, source: 'ما وضعته من فلوسك في المشروع ولم ترجعه',
         list: { rows: deposits.map((m) => ({ id: m.id, label: dayWord(m.date), caption: m.note || undefined, amount: m.amount, target: m.id })) },
       };
     },
@@ -151,12 +151,12 @@ export const D_EXPENSES: Question84[] = [
       return {
         n: 37, shape: 'compare',
         sentence: [w(both ? 'زاد الاثنان معاً. لا أعرف إن كان الإعلان هو السبب.' : 'لا أرى زيادة في الاثنين معاً. لا أعرف إن كان الإعلان هو السبب.')],
-        value: salesNow === salesBefore ? null : { fils: Math.abs(salesNow - salesBefore) }, source: 'الإعلانات في شهرين، المبيعات في شهرين',
+        value: salesNow === salesBefore ? null : { fils: Math.abs(salesNow - salesBefore) }, source: `مبيعات هذا الشهر و${monthLabel(x.prev.start)}`,
         compare: {
           diff: salesNow - salesBefore,
           a: { label: monthLabel(x.month.start), amount: salesNow },
           b: { label: monthLabel(x.prev.start), amount: salesBefore },
-          changes: [{ label: 'الإعلانات', delta: adsNow - adsBefore }, { label: 'المبيعات', delta: salesNow - salesBefore }],
+          changes: [{ label: 'الإعلانات', delta: adsNow - adsBefore, direction: 'out' }, { label: 'المبيعات', delta: salesNow - salesBefore, direction: 'in' }],
         },
       };
     },
