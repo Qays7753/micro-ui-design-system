@@ -47,8 +47,10 @@ const TILE_ART: Record<'orders' | 'market' | 'delivery' | 'ask', string> = {
   ask: tileAsk,
 };
 
-/** أماكن البطاقات والتبويبات في المحاكاة (دور المالك). */
-export type StartHomePlace = 'orders' | 'market' | 'delivery' | 'ask';
+/** أماكن البطاقات والتبويبات في المحاكاة (دور المالك). «money»:
+ *  زر «اكتبه» في بطاقة «كم معك الآن؟» — يفتح «كم معك الآن؟» في
+ *  «المالية» (DIAGNOSIS 259 — لا مكان الطلبات). */
+export type StartHomePlace = 'orders' | 'market' | 'delivery' | 'ask' | 'money';
 
 export function StartHome({
   projectName,
@@ -56,8 +58,9 @@ export function StartHome({
   onExit = () => undefined,
   embedded = false,
 }: {
-  /** اسم المشروع — عنوان الشاشة (h1): ما كتبه المستخدم في J06
-   *  أو قيمته الأولى. */
+  /** اسم المشروع — عنوان الشاشة: ما كتبه المستخدم في J06 أو قيمته
+   *  الأولى. في الرحلة h1 (عنوان الصفحة)، وداخل «مشروعي الآن» h2
+   *  (الصفحة تحمل h1 الشريط أصلاً — DIAGNOSIS 259). */
   projectName: string;
   /** بطاقة أو تبويب: يفتح مكانه في المحاكاة (دور المالك). */
   onEnter: (place: StartHomePlace) => void;
@@ -69,7 +72,7 @@ export function StartHome({
 }) {
   const body = (
     <div className="sim-start-body">
-      <h1 className="sim-start-title">{projectName}</h1>
+      {embedded ? <h2 className="sim-start-title">{projectName}</h2> : <h1 className="sim-start-title">{projectName}</h1>}
       <p className="sim-start-sub">{START_TEXTS.firstOpen.line}</p>
       {/* أربع بطاقات 172 في صفين برسوماتها، بلا مربعات
           اختيار — كل واحدة تفتح مكانها في المحاكاة. */}
@@ -106,7 +109,9 @@ export function StartHome({
             {START_TEXTS.firstOpen.amountLine}
           </span>
         </span>
-        <Button variant="text" onPress={() => onEnter('orders')}>
+        {/* «اكتبه» يفتح «كم معك الآن؟» في «المالية» (DIAGNOSIS 259):
+            مكانه 'money' لا 'orders' كملاطة «سجّل أول طلب». */}
+        <Button variant="text" onPress={() => onEnter('money')}>
           {START_TEXTS.firstOpen.amountAction}
         </Button>
       </div>

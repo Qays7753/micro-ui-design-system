@@ -6,7 +6,91 @@
  * StartFlow.tsx نقلت كما هي إلى ملف مستقل كي تشترك فيها StartFlow
  * وStartHome.tsx (شاشة J07 المستخرجة) بلا استيراد دائري بين
  * الملفين. لا يتغير شيء ظاهر — الأصناف وخصائص data كما كانت.
+ *
+ * جولة MICRO-R8 (البند 2 — المشروع الجديد): معها أجزاء القشرة
+ * المشتركة التي كانت داخل StartFlow.tsx — زر الرجوع والروابط
+ * النصية والشريط السفلي المثبت — ليتشاركها StartFlow و
+ * StartProjectName.tsx (شاشة J06 المستخرجة) بلا استيراد دائري.
+ * لا يتغير شيء ظاهر — الأصناف والبنية كما كانت.
  */
+import { ArrowBackIcon, Button, IconButton, ar } from '@micro/ds';
+
+/** زر الرجوع: دائرة 48 فوق الرسم (أعلى 52، جانب 16)، لا يحجز
+ *  صفًا — absolute فوق الرسم كما في النموذج. */
+export function BackButton({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="sim-start-back">
+      <IconButton label={ar['button.back'].text} onPress={onBack}>
+        {/* النموذج (2-start J04/J05): سهم كامل «→» من Phosphor
+            (arrow-right خام — في RTL يشير يمينًا)، لا caret. */}
+        <ArrowBackIcon />
+      </IconButton>
+    </div>
+  );
+}
+
+/** الروابط النصية أسفل الزر الأساسي: 48 لمسًا لكل رابط. */
+export function TextLinks({
+  items,
+}: {
+  items: ReadonlyArray<{ label: string; onPress: () => void; disabled?: boolean }>;
+}) {
+  return (
+    <div className="sim-start-links">
+      {/* النموذج: رابط <a> مباشر flex:1 h48 — النص في العنصر
+       * نفسه (لا span داخلي) كي يطابق القياس. */}
+      {items.map((it) => (
+        <a
+          key={it.label}
+          href="#"
+          className="sim-start-linkrow"
+          aria-disabled={it.disabled || undefined}
+          onClick={(e) => {
+            e.preventDefault();
+            if (!it.disabled) it.onPress();
+          }}
+        >
+          {it.label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** الشريط السفلي المثبت: الزر الأساسي 52 ثم الروابط. الأيقونة
+ *  عبر leading في Button (فجوة 8 من رمز المكتبة بين الأيقونة
+ *  والنص — نموذج J04/J09/J16)، لا span مخصوص. */
+export function FixedBottom({
+  primary,
+  links,
+}: {
+  primary?: {
+    label: string;
+    onPress: () => void;
+    disabled?: boolean;
+    busy?: boolean;
+    /* أيقونة الزر الأساسي من المكتبة (J04/J09/J16 في النموذج). */
+    leading?: React.ReactNode;
+  };
+  links?: ReadonlyArray<{ label: string; onPress: () => void; disabled?: boolean }>;
+}) {
+  return (
+    <div className="sim-start-fixed">
+      {primary ? (
+        <Button
+          variant="primary"
+          disabled={primary.disabled}
+          aria-busy={primary.busy || undefined}
+          onPress={primary.onPress}
+          leading={primary.leading}
+        >
+          {primary.label}
+        </Button>
+      ) : null}
+      {links && links.length > 0 ? <TextLinks items={links} /> : null}
+    </div>
+  );
+}
 
 export function StartShell({
   onExit,
