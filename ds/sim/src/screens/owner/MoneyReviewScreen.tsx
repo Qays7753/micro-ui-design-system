@@ -46,6 +46,7 @@ import { ActionBar, Button, ConfirmSheet, FundPicker, Money, ObjectRow, ReviewCa
 import { ContextBarShell } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../data';
+import { fundFilsOrUnknown } from './firstProject';
 import { absenceDaysOf, isAbsence, reviewDebtsOf, reviewOrdersOf } from '../../state/review';
 import { PAYMENTS_REVIEW_READY } from '../../state/featureFlags';
 import { overduePaymentOccurrences, payLapsedOccurrence } from './PaymentSchedulesScreen';
@@ -144,7 +145,7 @@ function SettleFundSheet({
           items={funds.map((f) => ({
             value: f.id,
             label: f.name,
-            balance: filsToMoneyString(fundBalance(state.movements, f.id)),
+            balance: fundFilsOrUnknown(state, state.movements, f.id) === null ? undefined : filsToMoneyString(fundBalance(state.movements, f.id)),
           }))}
           value={fund}
           onChange={(v) => onFund(v as FundId)}
