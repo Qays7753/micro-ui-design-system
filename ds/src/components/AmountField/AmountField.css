@@ -107,3 +107,14 @@
 .mds-amount-field--disabled .mds-amount-field-help {
   color: var(--mds-color-disabled-fg);
 }
+
+/* MICRO-R8: كلام لا رقم، فلا يشبه مبلغاً مكتوباً. */
+.mds-amount-field-input::placeholder {
+  color: var(--mds-role-placeholder);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  font-weight: var(--mds-type-body-weight);
+  opacity: 1;
+}
+
+.mds-amount-field-input:placeholder-shown { direction: rtl; }

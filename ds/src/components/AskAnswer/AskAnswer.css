@@ -148,6 +148,15 @@
   flex-basis: 100%;
 }
 
+/* MICRO-R8: ما يكمل الجملة، بعرض المحادثة كله. */
+.mds-ask-answer-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  flex-basis: 100%;
+  min-inline-size: 0;
+}
+
 @keyframes mds-ask-suggestions-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -210,3 +219,22 @@
   background-color: var(--mds-color-disabled-bg);
   color: var(--mds-color-disabled-fg);
 }
+
+/* MICRO-R8: «نصيحة عامة». الإطار يفصلها عن أجوبة مايكرو من بيانات المشروع. */
+.mds-ask-answer--advice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-ask-answer-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+}
+
+.mds-ask-answer-kind,
+.mds-ask-answer-source { color: var(--mds-color-text-secondary); }

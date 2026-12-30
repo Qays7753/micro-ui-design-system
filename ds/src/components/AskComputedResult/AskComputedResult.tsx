@@ -45,6 +45,8 @@ function isolateCaption(caption: string) {
 export function AskComputedResult({
   label,
   value,
+  word,
+  action,
   direction,
   items,
   trailing,
@@ -80,24 +82,36 @@ export function AskComputedResult({
               لأن العزل كان يحيط بالرقم ومعه الوحدة فتنعكس جهتها؛
               والعزل هنا للرقم وحده. */}
           <span className="mds-ask-computed-value mds-number-lg">
-            <bdi
-              className={direction !== undefined ? `mds-ask-computed-value--${direction}` : undefined}
-              dir="ltr"
-            >
-              {value}
-            </bdi>
-            {trailing ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
+            {word ? (
+              <span className="mds-ask-computed-word">{word}</span>
+            ) : (
+              <bdi
+                className={direction !== undefined ? `mds-ask-computed-value--${direction}` : undefined}
+                dir="ltr"
+              >
+                {value}
+              </bdi>
+            )}
+            {trailing && !word ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
           </span>
           {/* §2.3: «كيف حُسبت؟» في النهاية — on the number's own row, at the
               end side, between the hairlines. */}
-          <button
-            type="button"
-            className="mds-ask-computed-link mds-type-label-strong"
-            aria-label={t('sr.howCalculated', { label })}
-            onClick={() => setOpen(true)}
-          >
-            {t('ask.howCalculated')}
-          </button>
+          {word ? (
+            action ? (
+              <button type="button" className="mds-ask-computed-link mds-type-label-strong" onClick={action.onPress}>
+                {action.label}
+              </button>
+            ) : null
+          ) : (
+            <button
+              type="button"
+              className="mds-ask-computed-link mds-type-label-strong"
+              aria-label={t('sr.howCalculated', { label })}
+              onClick={() => setOpen(true)}
+            >
+              {t('ask.howCalculated')}
+            </button>
+          )}
         </div>
         {items.caption ? (
           <p className="mds-ask-computed-context mds-type-caption">{isolateCaption(items.caption)}</p>

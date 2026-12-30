@@ -13,4 +13,4 @@
  */
 import type { EmptyStateProps } from './EmptyState.types';
 import './EmptyState.css';
-export declare function EmptyState({ label, icon, trailing, className, id, style, ref, ...rest }: EmptyStateProps): import("react").JSX.Element;
+export declare function EmptyState({ label, icon, heading, art, trailing, className, id, style, ref, ...rest }: EmptyStateProps): import("react").JSX.Element;
