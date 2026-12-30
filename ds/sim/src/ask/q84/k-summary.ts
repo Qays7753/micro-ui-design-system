@@ -104,7 +104,8 @@ export const K_SUMMARY: Question84[] = [
         value: null, source: 'الدفعات المتأخرة، والطلبات والديون المتأخرة',
         summary: {
           // صف البطاقة بلا زر «دفعتها» في نهايته — زر البطاقة هو الفعل.
-          first: first === undefined ? undefined : { row: { ...dueRow(first), pay: false }, action: { label: 'دفعتها', target: first.id } },
+          // 805: صف البطاقة يُفتح على مواعيد الدفع (button.mds-object-row في التصميم)
+          first: first === undefined ? undefined : { row: { ...dueRow(first), pay: false, target: 'screen:moneyReview' }, action: { label: 'دفعتها', target: first.id } },
           lines,
         },
       };

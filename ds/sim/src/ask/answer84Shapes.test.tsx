@@ -14,6 +14,7 @@
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { initialState } from '../state/initial';
+import { parts84 } from './questions84';
 import type { SimState } from '../state/types';
 import { SIM_TODAY, orderStatusOf } from '../data';
 import { moneyText } from '../screens/parts';
@@ -242,5 +243,147 @@ describe('البند 2 — المصدر الحقيقي، والعدد بصيغه
     const x = ask84('كم معدل الطلب عندي؟');
     expect(x.source).toMatch(/^معدل (طلب واحد|طلبان|\d+ طلبات|\d+ طلباً)$/);
     expect(x.source).not.toMatch(/1[1-9] طلبات/);
+  });
+});
+
+describe('البند 2 — الحالات الخاصة من الصور (102، 205، 303، 304، 402، 403، 503، 703، 704، 803، 405)', () => {
+  const withState = (mod: (s: SimState) => void): SimState => {
+    const s = owner();
+    mod(s);
+    return s;
+  };
+  const build = (q: string, s: SimState): Answer84 => {
+    const m = findQuestion84(q);
+    if (m === undefined) throw new Error(`لا سؤال 84 يطابق «${q}»`);
+    return m.q.build(s, m.param);
+  };
+  const viewOf84 = (x: Answer84, onOpen: (t: string) => void = () => undefined): HTMLElement =>
+    render(<Answer84View answer={x} hidden={false} onOpen={onOpen} onReview={() => undefined} />).container;
+  const buttons = (root: HTMLElement): string[] => [...root.querySelectorAll('.mds-button')].map((b) => fl(b.textContent ?? ''));
+
+  it('102: لا طلب له سعر — جملة التصميم وزر «أضف طلباً» الثانوي', () => {
+    const s = withState((st) => { st.orders = []; });
+    const x = build('كم معدل الطلب عندي؟', s);
+    expect(x.value).toBeNull();
+    expect(fl(x.sentence.map((p) => ('text' in p ? p.text : '')).join(''))).toBe(fl('لم تسلّم أي طلب له سعر بعد، فلا معدل أحسبه.'));
+    expect(x.action).toEqual({ label: 'أضف طلباً', target: 'newOrder' });
+    expect(buttons(viewOf84(x))).toEqual(['أضفطلباً']);
+    expect(viewOf84(x).querySelector('.mds-button--secondary')).not.toBeNull();
+  });
+
+  it('303: شخص واحد — «وحده عليه فلوس لك»، وبطاقته بلا مفتاح ترتيب', () => {
+    const s = withState((st) => { st.debts = st.debts.filter((d) => d.side === 'forYou' && !d.settled && d.remaining > 0).slice(0, 1); });
+    const x = build('مين أحصّل منه أول؟', s);
+    expect(x.list!.rows.length).toBe(1);
+    expect(x.list!.sort).toBeUndefined();
+    const words = x.sentence.map((p) => ('text' in p ? p.text : '')).join('');
+    expect(words).toMatch(/^.+ وحده عليه فلوس لك\.$/);
+    const root = viewOf84(x);
+    expect(root.querySelector('.mds-segmented')).toBeNull();
+    expect(buttons(root)).toEqual(['سجّلتحصيل']);
+  });
+
+  it('304: لا أحد — «لا أحد عليه فلوس لك الآن»، وبلا قائمة ولا زر', () => {
+    const s = withState((st) => { st.debts = st.debts.filter((d) => d.side !== 'forYou'); for (const o of st.orders) o.status = 'completed'; });
+    const x = build('مين أحصّل منه أول؟', s);
+    expect(x.list!.rows.length).toBe(0);
+    expect(x.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا أحد عليه فلوس لك الآن.');
+    const root = viewOf84(x);
+    expect(root.querySelector('.sim-ask-first')).toBeNull();
+    expect(buttons(root)).toEqual([]);
+  });
+
+  it('402: شهر خاسر — «خسرت هذا الشهر، لأن…»، والمصدر الشهر حتى اليوم', () => {
+    const s = withState((st) => { st.movements.push({ id: 'حخ1', op: 'expense', date: '2026-11-20', time: '10:00', type: 'out', fund: 'cash', amount: 6_000_000, party: null, note: 'اختبار', saved: true } as never); });
+    const x = build('ليش ربحي نزل أو زاد؟', s);
+    const words = x.sentence.map((p) => ('text' in p ? p.text : '')).join('');
+    expect(words).toMatch(/^خسرت هذا الشهر، لأن مبيعاتك (نزلت|كما كانت) ومصاريفك (زادت|كما كانت)\.$/);
+    expect(x.source).toBe('تشرين الثاني حتى اليوم');
+  });
+
+  it('403: أول شهر — لا مقارنة ولا رقم', () => {
+    const s = withState((st) => { st.movements = st.movements.filter((m) => m.date >= '2026-11-01'); });
+    const x = build('ليش ربحي نزل أو زاد؟', s);
+    expect(x.value).toBeNull();
+    expect(x.compare).toBeUndefined();
+    expect(x.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('هذا أول شهر لك. أقارنه بالشهر القادم حين ينتهي.');
+    const root = viewOf84(x);
+    expect(root.querySelector('.mds-ask-computed')).toBeNull();
+    expect(root.querySelector('.sim-ask-pair')).toBeNull();
+  });
+
+  it('503/504: شهر واحد بلا رقم ولا رسم؛ والمبالغ المخفية جملتها «والرسم يظهر حين تُظهر المبالغ»', () => {
+    const s = withState((st) => { st.movements = st.movements.filter((m) => m.date >= '2026-11-01'); });
+    const one = build('شو أحسن شهر ربحت فيه؟', s);
+    expect(one.value).toBeNull();
+    expect(one.time).toBeUndefined();
+    expect(one.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('بدأت هذا الشهر، فلا شهر آخر أقارنه به.');
+    const full = build('شو أحسن شهر ربحت فيه؟', owner());
+    expect(full.sentenceHidden).toBeDefined();
+    const shown = parts84(full, true).find((p) => p.kind === 'answer')!;
+    expect('inline' in shown && shown.inline.map((t) => ('text' in t ? t.text : '')).join('')).toContain('والرسم يظهر حين تُظهر المبالغ');
+  });
+
+  it('703: أكثر من اسم — «أيهما تقصد؟» وزرا الاسمان يسألان سؤالهما الكامل', () => {
+    const s = withState((st) => { st.orders.push({ id: '2099', project: 'yasmine', customer: 'رنا', content: 'توزيعة اختبار × 5', price: 50000, dueDate: '2026-12-02', time: null, durationMinutes: null, status: 'scheduled', lines: [] } as never); });
+    const x = build('وين صار طلب رنا؟', s);
+    expect(x.clarify).toBeDefined();
+    expect(x.clarify!.options.map((o) => o.label).sort()).toEqual(['رنا', 'رنا العبادي']);
+    expect(x.clarify!.options.every((o) => o.question.startsWith('وين صار طلب ') && o.question.endsWith('؟'))).toBe(true);
+    expect(x.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('عندك أكثر من رنا. أيهما تقصد؟');
+    const opened: string[] = [];
+    const root = viewOf84(x, (t) => opened.push(t));
+    const replies = [...root.querySelectorAll('.mds-ask-reply')];
+    expect(replies.length).toBe(2);
+    fireEvent.click(replies.find((r) => r.textContent?.includes('رنا العبادي'))!);
+    expect(opened).toEqual(['ask:وين صار طلب رنا العبادي؟']);
+    expect(root.querySelector('.mds-ask-computed')).toBeNull();
+  });
+
+  it('704: لا طلب بهذا الاسم — جملة التصميم وزر «ابحث في الطلبات»', () => {
+    const x = build('وين صار طلب فلان؟', owner());
+    expect(x.value).toBeNull();
+    expect(x.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا طلب باسم فلان. جرّب اسم المنتج، أو الاسم كما كتبته في الطلب.');
+    expect(x.action).toEqual({ label: 'ابحث في الطلبات', target: 'screen:orders' });
+    const root = viewOf84(x);
+    expect(buttons(root)).toEqual(['ابحثفيالطلبات']);
+    expect(root.querySelector('.mds-button--secondary')).not.toBeNull();
+    expect(root.querySelector('.mds-ask-computed-link')).toBeNull();
+  });
+
+  it('205/803: الرصيد الافتتاحي غير معروف — «—» للناقص، وزر لكتابته، ولا حكم بالكفاية', () => {
+    const s = withState((st) => { st.toggles = { ...st.toggles, unknownOpening: true }; });
+    const money = build('كم معي الآن؟', s);
+    expect(money.value).toBeNull();
+    expect(money.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا أعرف بعد. لم تكتب كم كان في الكاش حين بدأت.');
+    expect(money.action!.label).toBe('اكتب كم في الكاش');
+    const root = viewOf84(money);
+    expect(root.querySelector('.mds-ask-computed')).toBeNull();
+    expect(root.querySelector('.mds-object-row .mds-money-missing')).not.toBeNull();
+    expect(buttons(root)).toEqual(['اكتبكمفيالكاش']);
+    const summary = build('كيف وضعي المالي؟', s);
+    expect(summary.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا أعرف كم معك، فلم تكتب رصيدك الأول.');
+    expect(summary.summary!.lines.map((l) => l.label)).toEqual(['معك الآن', 'لك عند الناس', 'عليك', 'ربح هذا الشهر']);
+    expect(summary.action!.label).toBe('اكتب كم معك');
+  });
+
+  it('405: «الإعلانات زادت مبيعاتي؟» — عنوانان وصندوقا كل منهما، بلا رقم كبير ولا رسم', () => {
+    const x = ask84('الإعلانات زادت مبيعاتي؟');
+    expect(x.value).toBeNull();
+    expect(x.compare).toBeUndefined();
+    expect(x.pairs!.map((p) => p.title)).toEqual(['الإعلانات', 'المبيعات']);
+    const root = viewOf84(x);
+    expect(root.querySelector('.mds-ask-computed')).toBeNull();
+    expect([...root.querySelectorAll('.sim-ask-why h3')].map((h) => h.textContent)).toEqual(['الإعلانات', 'المبيعات']);
+    expect(root.querySelectorAll('.sim-ask-pair').length).toBe(2);
+    expect(root.querySelector('.mds-chart-ranked')).toBeNull();
+    expect(x.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toMatch(/لا أعرف إن كان الإعلان هو السبب\.$/);
+  });
+
+  it('106: «N من طلبين» بعد «من» مجرورة، والمصدر كما في التصميم', () => {
+    const x = ask84('بسلّم بالموعد؟');
+    const word = (x.value as { word: string }).word;
+    expect(word).not.toMatch(/من طلبان/);
+    expect(x.source).toBe('الطلبات المسلّمة في آخر 3 أشهر');
   });
 });

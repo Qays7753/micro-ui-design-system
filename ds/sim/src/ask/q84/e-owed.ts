@@ -61,7 +61,8 @@ export const E_OWED: Question84[] = [
         // قاعدة 2: الجملة تتغير مع الترتيب (302: «ابدأ بسلمى، لأن دينها الأكبر.»)
         sentenceByOrder: largest === undefined ? undefined : { largest: [w(`ابدأ ب${firstWordOf(largest.party)}، لأن دينه الأكبر.`)] },
         value: null, source: 'الديون المفتوحة التي لك عند الناس، الأقدم أولاً',
-        list: { rows: debtRows(open), sort: 'oldest', first: first === undefined ? undefined : debtRows([first])[0] },
+        // 303: شخص واحد — بطاقته بلا مفتاح ترتيب
+        list: { rows: debtRows(open), sort: open.length > 1 ? 'oldest' : undefined, first: first === undefined ? undefined : debtRows([first])[0] },
         action: first === undefined ? undefined : { label: 'سجّل تحصيل', target: `collect:${first.id}` },
       };
     },

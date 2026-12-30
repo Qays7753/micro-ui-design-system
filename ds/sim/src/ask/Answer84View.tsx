@@ -162,8 +162,9 @@ function ActionButton({ x, onOpen, onReview }: { x: Answer84; onOpen: (t: string
 }
 
 /** التجربة (901): السؤالان 67 و68 — القيم من المستخدم، والحساب هنا، ولا يُحفظ شيء. */
-function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean }): ReactNode {
-  const known = useMemo(() => PRODUCTS.filter((p) => !p.archived && productUnitCost(p) !== null), []);
+function Trial({ kind, hidden, onOpen }: { kind: 'markup' | 'margin'; hidden: boolean; onOpen: (t: string) => void }): ReactNode {
+  // 903: المنتج بلا تكلفة يُختار أيضاً — جوابه «لا أعرف تكلفته.» وزر «أضف التكلفة» يفتحه
+  const known = useMemo(() => PRODUCTS.filter((p) => !p.archived), []);
   const [productId, setProductId] = useState(known[0]?.id ?? '');
   const product = known.find((p) => p.id === productId) ?? known[0];
   const cost = product === undefined ? null : productUnitCost(product);
@@ -178,8 +179,8 @@ function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean })
         label="تجربة السعر"
         pick={{ label: 'المنتج', value: 'بلا منتج معروف التكلفة', onPress: () => undefined }}
         input={{ kind: 'percent', label: 'النسبة', value: ratio, onChange: setRatio, min: 5, max: 300, step: 5 }}
-        result={{ label: 'بيع بـ', value: null }}
-        action={{ label: 'أضف التكلفة', onPress: () => undefined }}
+        result={{ label: 'بيع بـ', value: null, line: 'لا أعرف تكلفته.' }}
+        action={{ label: 'أضف التكلفة', onPress: () => onOpen(`product:${product.id}`) }}
       />
     );
   }
@@ -194,7 +195,7 @@ function Trial({ kind, hidden }: { kind: 'markup' | 'margin'; hidden: boolean })
       <AskTrial
         label="تجربة مكوّن أغلى"
         pick={{ label: 'المكوّن', value: component.name, onPress: () => setComponentIndex((i) => (i + 1) % Math.max(components.length, 1)) }}
-        input={{ kind: 'amount', label: 'السعر الجديد للمكوّن', value: priceText, onChange: setPriceText }}
+        input={{ kind: 'amount', label: 'سعره الجديد', value: priceText, onChange: setPriceText }}
         result={{
           label: 'يصير ربحك',
           value: hidden || profit === null ? null : moneyText(profit),
@@ -261,7 +262,7 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
   if (trial !== undefined) {
     return (
       <>
-        <Trial kind={trial.kind} hidden={hidden} />
+        <Trial kind={trial.kind} hidden={hidden} onOpen={onOpen} />
         {/* 901: السطر تحت النتيجة — التجربة لا تُحفظ أبداً */}
         <p className="sim-ask-hint">للتجربة فقط. لا يُحفظ شيء.</p>
       </>
@@ -480,7 +481,8 @@ function Detail({ x, hidden, onOpen, onReview, order, onOrder }: Omit<Answer84Vi
   return (
     <>
       {rows.length > 0 ? rowsOf(rows, onOpen, onReview) : null}
-      {x.shape === 'text' ? null : <ActionButton x={x} onOpen={onOpen} onReview={onReview} />}
+      {/* نص بلا صفوف (704): زر الفعل وحده؛ النص بصفوف (701) فعله في الرقم. */}
+      {x.shape === 'text' && rows.length > 0 ? null : <ActionButton x={x} onOpen={onOpen} onReview={onReview} />}
     </>
   );
 }
@@ -509,7 +511,8 @@ export function Answer84View(props: Answer84ViewProps): ReactNode {
     return (
       <div className="sim-a84" data-sim-a84-shape={answer.shape}>
         <Head x={answer} onOpen={onOpen} />
-        {answer.value === null || 'word' in answer.value ? null : <ActionButton x={answer} onOpen={onOpen} onReview={onReview} />}
+        {/* بلا رقم (102: لا طلب له سعر) الزر وحده تحت الجملة كما في التصميم. */}
+        {answer.value !== null && 'word' in answer.value ? null : <ActionButton x={answer} onOpen={onOpen} onReview={onReview} />}
       </div>
     );
   return (
