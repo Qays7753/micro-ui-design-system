@@ -153,10 +153,13 @@ export function firstBannerKind(state: SimState): FirstKind | null {
 }
 
 /** هل للبيع أو المصروف حركة محفوظة واحدة على الأقل؟ — «بطاقة «مبيعات
- *  اليوم» والأزرار: بعد أول بيع أو مصروف». الافتتاح حركة مال لا بيع. */
+ *  اليوم» والأزرار: بعد أول بيع أو مصروف». الافتتاح حركة مال لا بيع،
+ *  والدفعات المقدمة مال لا بيع. تسليم الطلب بيع: نموذج «بيع أو طلب»
+ *  (الرحلة بلمس حقيقي) يسجّل بيعه حركة `deliver` («تسليم — إيراد»،
+ *  القرار 80ب) مع التحصيل، فبدونها لا تظهر البطاقة بعده أبداً. */
 export function hasSaleOrExpense(state: SimState): boolean {
   const { movements } = projectData(state);
-  return movements.some((m) => m.saved && !m.cancelled && (m.op === 'sale' || m.op === 'expense'));
+  return movements.some((m) => m.saved && !m.cancelled && (m.op === 'sale' || m.op === 'expense' || m.op === 'deliver'));
 }
 
 /** نسخة كاملة مما يُفرغ بالدخول (لا تُنسخ شريحة السوق ولا الإدارة ولا

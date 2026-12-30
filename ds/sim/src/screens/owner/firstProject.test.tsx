@@ -14,6 +14,7 @@ import { SimProvider } from '../../state/store';
 import { initialState } from '../../state/initial';
 import { reducer } from '../../state/reducer';
 import { DATA_VERSION } from '../../state/storage';
+import { hasSaleOrExpense } from '../../state/projectStage';
 import type { SimAction, SimState } from '../../state/types';
 
 afterEach(() => {
@@ -189,7 +190,36 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
   });
 
-  it('F06 — «لاحقاً» ثم بيعاً: «رصيدك — اكتب كم معك» لا 25.000 من الحركة وحدها، والدرج، و«الحركات» بصف البيع وصفّي «دين قديم»', async () => {
+  it('بيع النموذج («حفظ وتم التسليم») بيع: بطاقة «مبيعات اليوم» والأزرار تظهران بعده (حركة التسليم إيراد)، والدفع المقدمة وحدها لا تُظهرها', async () => {
+    // الرحلة بلمس حقيقي كشفت أن «بيع» في المحاكاة يسجّل حركة deliver
+    // («تسليم — إيراد»، القرار 80ب) لا sale — فلا بطاقة بعده أبداً.
+    const directSale: SimState = run(EMPTY(), {
+      type: 'order/saveDelivered',
+      input: { customer: 'رنا العبادي', content: 'باشون توت', price: 10000, dueDate: '2026-11-27', time: null, durationMinutes: null },
+      collect: { fund: 'cash', amount: 10000 },
+    });
+    expect(directSale.movements.some((m) => m.op === 'deliver')).toBe(true);
+    expect(directSale.movements.some((m) => m.op === 'sale')).toBe(false);
+    await mount(directSale);
+    expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('مبيعات اليوم');
+    expect(document.querySelector('.sim-hero-delta')).toBeNull();
+    expect(document.querySelector('.mds-hero-sparkline')).toBeNull();
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+    expect(sectionTitles()).toContain('رصيدك');
+    await goTab('المالية');
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeTruthy();
+    expect(sectionTitles()).toContain('الحركات');
+    // طلب مستقبلي بدفعته (الافتراضي في النموذج «المبلغ كاملاً»): مال دخل لا
+    // بيع — «رصيدك» يظهر (أول حركة) وبطاقة المبيعات لا.
+    const prepaid: SimState = run(EMPTY(), ORDER, {
+      type: 'movement/save',
+      input: { type: 'in', op: 'prepayment', fund: 'cash', amount: 150000, party: 'رنا العبادي', note: 'دفعة مقدمة', linkedOrderId: '1001' },
+    });
+    expect(prepaid.movements.length).toBe(1);
+    expect(hasSaleOrExpense(prepaid)).toBe(false);
+  });
+
+  it('F06 — «لاحقاً» ثم بيعاً: «رصيدك — اكتب كم معك» لا 25.000 من الحركة وحدها، والدرج، و«الحركات» بصف البيع وصفّا «دين قديم لك/عليك»', async () => {
     await mount(run(EMPTY(), { type: 'project/openingSkip' }, SALE));
     await goTab('المالية');
     expect(heroValue()).toBe('—');
