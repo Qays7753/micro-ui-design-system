@@ -130,6 +130,7 @@ function AskComputedResultGarden() {
       <AskComputedResult
         label="الطلب 1175"
         word="قادم"
+        items={{ caption: 'الطلب 1175 · موعده غداً 9:00 ص', rows: [] }}
         action={{ label: 'افتح الطلب', onPress: () => setOpened1175((v) => !v) }}
       />
       {opened1175 ? <span className="lab-label">الطلب 1175 — تفاصيله عند المضيف</span> : null}
