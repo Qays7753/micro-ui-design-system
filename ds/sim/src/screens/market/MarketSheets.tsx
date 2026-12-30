@@ -745,7 +745,9 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
               onPress={() => { dispatch({ type: 'ui/openSheet', id: `market-confirm:delete:${targetId}` }); }}
             />
           ) : null}
-          {reported ? null : (
+          {/* لا «أبلغ» على إعلانك أنت (صف إعلاناتي يفتح الورقة نفسها) —
+             * كان يظهر لصاحب الإعلان (رحلة المورد باللمس، جولة المكوّنات). */}
+          {mine || reported ? null : (
             <ObjectRow
               leading={<ReportIcon size={24} />}
               label={MK.report.title}
