@@ -1,0 +1,226 @@
+/**
+ * فحص المنسّق على main (MICRO-R8، البند 2): مطابقة الأشكال التسعة لصورها
+ * (1-answers/states). ما يثبته هذا الملف من البناء في jsdom، والقياس في
+ * chromium الحقيقي مقابل states/ في reports/ (أمر الوكيل الخامس):
+ *  - قائمة (301): الأول في بطاقة وحده مع «سجّل تحصيل» داخلها، ولا يتكرر
+ *    تحتها؛ و«لك» بالأخضر؛ والبطاقة تتبع «الأكبر».
+ *  - مواعيد (601): المجموع رقماً كبيراً مع عدد الدفعات، و«دفعتها» عند كل
+ *    دفعة، والعمر «منذ N يوماً» لا تاريخ 1/10، والعنوان بلون التنبيه.
+ *  - ملخص (801): بلا رقم كبير، ومعه الأيقونات؛ «عليك» بلا سالب وبلا أحمر.
+ *  - نص (701): صفوف السعر والمدفوع والباقي، و«افتح الطلب» مرة واحدة.
+ *  - المصدر في الأسئلة كلها من أين جاء الرقم، لا وصف للشكل.
+ *  - العدد: «13 طلباً» لا «13 طلبات».
+ */
+import { fireEvent, render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { initialState } from '../state/initial';
+import type { SimState } from '../state/types';
+import { SIM_TODAY, orderStatusOf } from '../data';
+import { moneyText } from '../screens/parts';
+import { QUESTIONS_84, findQuestion84 } from './questions84';
+import { Answer84View, type ListOrder84 } from './Answer84View';
+import type { Answer84 } from './q84/shared';
+
+const owner = (): SimState => ({ ...initialState(), role: 'owner' }) as SimState;
+const ask84 = (q: string): Answer84 => {
+  const m = findQuestion84(q);
+  if (m === undefined) throw new Error(`لا سؤال 84 يطابق «${q}»`);
+  return m.q.build(owner(), m.param);
+};
+const flat = (el: Element | null | undefined): string =>
+  (el?.textContent ?? '').replace(/[\u00A0\u200E\u200F\s]/g, '');
+const rowsText = (root: HTMLElement, sel: string): string[] => [...root.querySelectorAll(sel)].map(flat);
+
+describe('البند 2 — قائمة (301): الأول في بطاقة ولا يتكرر', () => {
+  it('البطاقة الأولى مع «سجّل تحصيل» داخلها، والقائمة تحتها بلا تكرار، و«لك» بالأخضر', () => {
+    const x = ask84('مين أحصّل منه أول؟');
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    const card = root.querySelector('.sim-ask-first')!;
+    expect(card).not.toBeNull();
+    expect(flat(card.querySelector('.mds-object-row-title'))).toBe(x.list!.first!.label);
+    expect([...card.querySelectorAll('.mds-button')].map((b) => flat(b))).toEqual(['سجّلتحصيل']);
+    expect(card.querySelector('.mds-button--primary')).not.toBeNull();
+    // القائمة تحت البطاقة: كل الصفوف ما عدا الأول
+    const below = rowsText(root, '.mds-surface--list .mds-object-row-title');
+    expect(below.length).toBe(x.list!.rows.length - 1);
+    expect(below).not.toContain(flat(card.querySelector('.mds-object-row-title')));
+    // ولا زر ثانٍ خارج البطاقة
+    expect([...root.querySelectorAll('.mds-button')].map((b) => flat(b))).toEqual(['سجّلتحصيل']);
+    // «لك» الأخضر: كل المبالغ في الصفوف داخل/تحت البطاقة بلون الدخل
+    for (const m of root.querySelectorAll('.mds-object-row .mds-money')) expect(m.className, m.textContent ?? '').toContain('mds-money--in');
+    // الجملة تقول الاسم الأول («ابدأ بخالد»)، والصف يبقى الاسم كما كُتب
+    const words = x.sentence.map((p) => ('text' in p ? p.text : '')).join('');
+    expect(words).toContain(`ابدأ ب${x.list!.first!.label.split(' ')[0]}`);
+    expect(words).not.toContain('بـ ');
+  });
+
+  it('ضغط «الأكبر»: البطاقة تتبع الترتيب (الأكبر أولاً)، والجملة الكبرى جاهزة للشاشة', () => {
+    const x = ask84('مين أحصّل منه أول؟');
+    const largest = [...x.list!.rows].sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0))[0]!;
+    const view = (order: ListOrder84): HTMLElement =>
+      render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} order={order} />).container;
+    expect(flat(view('oldest').querySelector('.sim-ask-first .mds-object-row-title'))).toBe(x.list!.first!.label);
+    expect(flat(view('largest').querySelector('.sim-ask-first .mds-object-row-title'))).toBe(largest.label);
+    // قاعدة 2: جملة «الأكبر» موجودة في بيانات الجواب
+    expect(x.sentenceByOrder?.largest?.map((p) => ('text' in p ? p.text : '')).join('')).toContain(largest.label.split(' ')[0]!);
+  });
+
+  it('أكثر من خمسة (307): «كل المنتجات (N)» داخل السطح، بلا زر فعل تحت القائمة', () => {
+    const x = ask84('شو المنتجات اللي ما حطيت تكلفتها؟');
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    expect(x.list?.rows.length).toBe(5);
+    expect(x.list?.more?.label).toMatch(/^كل المنتجات \(\d+\)$/);
+    const all = [...root.querySelectorAll('.mds-surface .mds-button')].map((b) => flat(b));
+    expect(all).toEqual([flat(x.list!.more!.label)]);
+    expect(root.querySelector('.sim-ask-first')).toBeNull();
+  });
+});
+
+describe('البند 2 — مواعيد (601): المجموع وعدد الدفعات و«دفعتها» عند كل دفعة', () => {
+  it('«في دفعة فات موعدها؟»: الرقم الكبير مجموع المتأخرة، والمصدر عددها، والعنوان بلون التنبيه', () => {
+    const x = ask84('في دفعة فات موعدها؟');
+    const late = x.schedule!.groups[0]!.rows;
+    expect(x.schedule!.groups[0]!.label).toBe('فات موعدها');
+    expect(x.schedule!.groups[0]!.late).toBe(true);
+    expect(x.value).toEqual({ fils: late.reduce((t, r) => t + (r.amount ?? 0), 0) });
+    expect(x.source).toMatch(/^\d+ دفع|دفعة واحدة|دفعتان/);
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    expect(flat(root.querySelector('.mds-ask-computed-value bdi'))).toBe(moneyText((x.value as { fils: number }).fils));
+    expect(flat(root.querySelector('.mds-ask-computed-context'))).toBe(x.source.replace(/\s/g, ''));
+    const heading = root.querySelector('.sim-ask-group h3')!;
+    expect(heading.className).toContain('sim-ask-late');
+    expect(flat(heading)).toBe('فاتموعدها');
+    // «دفعتها» عند كل دفعة، وبلا زر تحت المجموعات
+    expect([...root.querySelectorAll('.mds-object-row .mds-button')].map((b) => flat(b))).toEqual(late.map(() => 'دفعتها'));
+    expect(root.querySelector('.sim-ask-group ~ .mds-button, .sim-a84 > .mds-button')).toBeNull();
+  });
+
+  it('العمر «منذ N يوماً» لا تاريخ 1/10 — و«دفعتها» تفتح بطاقة المراجعة لا تحفظ', () => {
+    const x = ask84('في دفعة فات موعدها؟');
+    const reviewed: string[] = [];
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={(label, target) => reviewed.push(`${label}:${target}`)} />).container;
+    for (const r of x.schedule!.groups[0]!.rows) {
+      expect(r.caption).toMatch(/^(\S+، )?منذ /);
+      expect(r.caption).not.toMatch(/^\d{1,2}\/\d{1,2}$/);
+    }
+    const buttons = [...root.querySelectorAll('.mds-object-row .mds-button')];
+    expect(buttons.length).toBeGreaterThan(0);
+    fireEvent.click(buttons[0]!);
+    expect(reviewed).toHaveLength(1);
+    expect(reviewed[0]).toMatch(/^دفعتها:/);
+  });
+
+  it('«شو عندي اليوم؟» (606): بلا رقم كبير، وطلبات اليوم قيمتها وقتها', () => {
+    const x = ask84('شو عندي اليوم؟');
+    expect(x.value).toBeNull();
+    const today = owner().orders.filter((o) => o.project === 'yasmine' && o.dueDate === SIM_TODAY && orderStatusOf(o, SIM_TODAY) === 'scheduled');
+    const group = x.schedule!.groups.find((g) => g.label === 'طلبات اليوم')!;
+    expect(group.rows.length).toBe(today.length);
+    for (const r of group.rows) {
+      expect(r.text).toMatch(/^\d{1,2}:\d{2}\s(ص|م)$/);
+      expect(r.amount).toBeNull();
+      expect(r.caption).toMatch(/^× \d+، /);
+    }
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    expect(root.querySelector('.mds-ask-computed')).toBeNull();
+    expect(root.querySelectorAll('.mds-isolated-value').length).toBe(today.length);
+    // الصيغة: «13 طلباً» لا «13 طلبات»
+    const words = x.sentence.map((p) => ('text' in p ? p.text : String('n' in p ? p.n : ''))).join(' ');
+    if (today.length > 10) expect(words).toContain(`${today.length} طلباً`);
+    expect(words).not.toMatch(/1[1-9] طلبات/);
+  });
+});
+
+describe('البند 2 — ملخص (801): بلا رقم كبير، ومعه الأيقونات، و«عليك» بلا سالب', () => {
+  it('«كيف وضعي المالي؟»: خمسة أسطر بأيقوناتها، و«عليك» موجب بلون الخارج لا أحمر', () => {
+    const x = ask84('كيف وضعي المالي؟');
+    expect(x.value).toBeNull();
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    expect(root.querySelector('.mds-ask-computed')).toBeNull();
+    const rows = [...root.querySelectorAll('.mds-object-row--icon')];
+    expect(rows.length).toBe(x.summary!.lines.length);
+    expect(rows.every((r) => r.querySelector('.mds-object-row-icon') !== null && r.querySelector('.mds-object-row-icon svg') !== null)).toBe(true);
+    expect(rows.map((r) => flat(r.querySelector('.mds-object-row-title')))).toEqual(['معكالآن', 'لكعندالناس', 'عليك', 'ربحهذاالشهر', 'فاتموعدها']);
+    const owing = rows[2]!.querySelector('.mds-money')!;
+    expect(owing.className).toContain('mds-money--out');
+    expect(owing.className).not.toContain('mds-money--loss');
+    expect(owing.textContent).not.toContain('−');
+    expect(owing.textContent).not.toContain('-');
+    const late = rows[4]!;
+    expect(late.querySelector('.sim-ask-late')).not.toBeNull();
+    expect(flat(late.querySelector('.mds-object-row-value'))).toMatch(/دفع/);
+  });
+
+  it('«شو أهم إشي أعمله اليوم؟» (805): الأول في بطاقة مع «دفعتها»، واثنان على الأكثر تحتها', () => {
+    const x = ask84('شو أهم إشي أعمله اليوم؟');
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    const card = root.querySelector('.sim-ask-first')!;
+    expect(card).not.toBeNull();
+    expect([...card.querySelectorAll('.mds-button')].map((b) => flat(b))).toEqual(['دفعتها']);
+    expect(card.querySelectorAll('.mds-object-row .mds-button').length).toBe(1);
+    expect(root.querySelectorAll('.mds-surface--list .mds-object-row').length).toBeLessThanOrEqual(2);
+    expect(root.querySelector('.mds-ask-computed')).toBeNull();
+  });
+});
+
+describe('البند 2 — نص (701): صفوف السعر والمدفوع والباقي، و«افتح الطلب» مرة واحدة', () => {
+  it('«وين صار طلب رنا؟»: الرابط في الرقم وحده، والصفوف تحتها، والمصدر موعد الطلب', () => {
+    const x = ask84('وين صار طلب رنا؟');
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    expect(flat(root.querySelector('.mds-ask-computed-link'))).toBe('افتحالطلب');
+    expect([...root.querySelectorAll('.mds-button')].filter((b) => flat(b) === 'افتحالطلب')).toHaveLength(0);
+    expect(root.querySelectorAll('.mds-segmented').length).toBe(0);
+    const titles = rowsText(root, '.mds-object-row-title');
+    expect(titles[0]).toBeTruthy();
+    expect(titles.slice(1)).toEqual(['دفعتمقدماً', 'باقيعليا']);
+    const prices = rowsText(root, '.mds-object-row .mds-money');
+    expect(prices[0]).toBe(moneyText(x.list!.rows[0]!.amount!));
+    expect(root.querySelector('.mds-object-row:nth-child(2) .mds-money')?.className).toContain('mds-money--in');
+    expect(x.source).toMatch(/^(اليوم|غداً|\d{1,2}\/\d{1,2}) \d{1,2}:\d{2}\s?(ص|م)$/);
+  });
+});
+
+describe('البند 2 — المقارنة (401): المصدر، وصندوق هذا الشهر باللون المعتمد', () => {
+  it('«ليش ربحي نزل أو زاد؟»: المصدر «زيادة/نقص عن الشهر الماضي»، وصندوقا الفترتين و«ما الذي غيّره؟»', () => {
+    const x = ask84('ليش ربحي نزل أو زاد؟');
+    expect(x.source).toMatch(/^(زيادة|نقص) عن /);
+    expect(x.compare!.a.label).toBe('هذا الشهر');
+    const root = render(<Answer84View answer={x} hidden={false} onOpen={() => undefined} onReview={() => undefined} />).container;
+    const wells = [...root.querySelectorAll('.sim-ask-pair .mds-well')];
+    expect(wells.length).toBe(2);
+    expect(wells.map((w) => w.querySelector('.mds-type-caption')?.textContent)).toEqual([x.compare!.b.label, 'هذا الشهر']);
+    expect(wells[1]!.className).toContain('sim-ask-pair-now');
+    expect(wells[0]!.className).not.toContain('sim-ask-pair-now');
+    expect(flat(root.querySelector('.sim-ask-why h3'))).toBe('ماالذيغيّره؟');
+    const values = [...root.querySelectorAll('.mds-chart-ranked-value .mds-money')];
+    expect(values.map((v) => v.className.includes('mds-money--in'))).toEqual([true, false]);
+    expect(values.map((v) => v.className.includes('mds-money--out'))).toEqual([false, true]);
+  });
+});
+
+describe('البند 2 — المصدر الحقيقي، والعدد بصيغه', () => {
+  it('كل مصدر في الـ84 من أين جاء الرقم — لا كلام من عمود «تحتها» في التصميم', () => {
+    const designWords = /أعمدة|الأكبر أولاً|الأقدم أولاً|الأحدث أولاً|^كلمة:|الأول في بطاقة|كل اسم ومبلغه|ثم ما الذي|ثم أربعة|ثم اثنان|الأشياء مرتبة|^ما ينقص$|^التجربة$|خمسة، ثم|^الشهران$|كل يوم وما فيه|كل طلب و|كل طلب وسعره|بشريط/;
+    for (const q of QUESTIONS_84) {
+      const m = findQuestion84(q.question.replace(/\s\(أو[^)]*\)/, ''));
+      if (m === undefined) continue;
+      const x = m.q.build(owner(), m.param);
+      expect(x.source, `#${q.n} «${q.source}»`).not.toMatch(designWords);
+      expect(x.source.trim(), `#${q.n}`).not.toBe('');
+    }
+  });
+
+  it('«بسلّم بالموعد؟»: «33 من 37 طلباً» — صيغة العدد للكثير بلا «طلبات»', () => {
+    const x = ask84('بسلّم بالموعد؟');
+    const word = (x.value as { word: string }).word;
+    expect(word).toMatch(/من (\d+ )?(طلب واحد|طلبان|\d+ طلبات|\d+ طلباً)$/);
+    expect(word).not.toMatch(/1[1-9] طلبات|2\d طلبات/);
+    expect(x.source).toBe('الطلبات المسلَّمة في آخر 3 أشهر');
+  });
+
+  it('«كم معدل الطلب عندي؟» (101): المصدر «معدل N طلباً» بالصيغة نفسها', () => {
+    const x = ask84('كم معدل الطلب عندي؟');
+    expect(x.source).toMatch(/^معدل (طلب واحد|طلبان|\d+ طلبات|\d+ طلباً)$/);
+    expect(x.source).not.toMatch(/1[1-9] طلبات/);
+  });
+});

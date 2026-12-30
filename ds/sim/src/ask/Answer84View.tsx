@@ -106,7 +106,7 @@ function Row({ r, onOpen, onReview }: RowProps): ReactNode {
   const target = r.target;
   const pay = r.pay === true && target !== undefined ? { label: 'دفعتها', target } : undefined;
   const value: ReactNode = r.text !== undefined ? (
-    <span className={r.late === true ? 'sim-ask-late' : undefined}>{r.text}</span>
+    <span className={r.late === true ? 'sim-ask-late' : undefined}>{timeNode(r.text)}</span>
   ) : r.amount === null ? undefined : (
     moneyNode(r.amount, r.direction)
   );
@@ -125,6 +125,18 @@ function Row({ r, onOpen, onReview }: RowProps): ReactNode {
       }
       onPress={navigable(target) ? () => onOpen(target) : pay !== undefined ? () => onOpen('screen:moneyReview') : undefined}
     />
+  );
+}
+
+/** وقت الطلب في عمود النهاية (606): الأرقام في عزل LTR والص/م خارجه — «9:00 ص». */
+function timeNode(text: string): ReactNode {
+  const m = text.match(/^(\d{1,2}:\d{2})\s*(ص|م)$/u);
+  return m ? (
+    <>
+      <bdi className="mds-isolated-value" dir="ltr">{m[1]}</bdi> {m[2]}
+    </>
+  ) : (
+    text
   );
 }
 
