@@ -49,8 +49,8 @@ export function Gallery({
   bleed = false,
   dots = 'strip',
   overlays,
-  overlayTone = 'dark',
-  overlayInset = 'default',
+  tone = 'dark',
+  indent = 'default',
   onDismiss,
   className,
   id,
@@ -150,7 +150,7 @@ export function Gallery({
         single ? 'mds-gallery--single' : '',
         bleed ? 'mds-gallery--bleed' : '',
         dots === 'overlay' ? 'mds-gallery--dots-overlay' : '',
-        overlays ? `mds-gallery--overlay-${overlayTone} mds-gallery--overlay-${overlayInset}` : '',
+        overlays ? `mds-gallery--tone-${tone} mds-gallery--inset-${indent}` : '',
         className,
       ]
         .filter(Boolean)

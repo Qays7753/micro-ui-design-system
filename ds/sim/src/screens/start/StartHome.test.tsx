@@ -40,7 +40,8 @@ describe('StartHome — الشاشة كاملة كما كانت في StartFlow',
       expect(onEnter).toHaveBeenLastCalledWith(t.at);
     }
     fireEvent.click(screen.getByText(START_TEXTS.firstOpen.amountAction).closest('button')!);
-    expect(onEnter).toHaveBeenLastCalledWith('orders');
+    // DIAGNOSIS 259: «اكتبه» مكانه 'money' — «كم معك الآن؟» في «المالية».
+    expect(onEnter).toHaveBeenLastCalledWith('money');
     const tab = (label: string) =>
       Array.from(container.querySelectorAll('.mds-tab-bar button')).find(
         (b) => b.textContent?.includes(label),
@@ -56,7 +57,9 @@ describe('StartHome — الشاشة كاملة كما كانت في StartFlow',
       <StartHome projectName="Zman Greens" onEnter={() => undefined} embedded />,
     );
     expect(container.querySelector('.sim-start-j07.sim-start-j07--embedded')).toBeTruthy();
-    expect(container.querySelector('h1')?.textContent).toBe('Zman Greens');
+    // DIAGNOSIS 259: داخل «مشروعي الآن» الاسم h2 (الصفحة تحمل h1 الشريط).
+    expect(container.querySelector('h2.sim-start-title')?.textContent).toBe('Zman Greens');
+    expect(container.querySelector('h1')).toBeNull();
     expect(container.querySelectorAll('.sim-start-j07-tile')).toHaveLength(4);
     expect(screen.getByText(START_TEXTS.firstOpen.amountTitle)).toBeTruthy();
     expect(container.querySelector('.sim-start-j07-bar')).toBeNull();

@@ -170,16 +170,18 @@ export function DownloadDataRow() {
 
 /* ── «امسح بيانات المشروع»: ورقة المسح الكاملة (MICRO-R8 §5) ─────────── */
 
-type WipeKey = 'orders' | 'movements' | 'debts' | 'deliveries';
+/* أمر المالك (جولة المكوّنات، 31/12): المسح لا يشمل السوق ولا التوصيل —
+   التوصيلات لا تُعدّ في «سيُمسح» (ولها تُحذف من هنا لا أن تُضاف جملة:
+   النص الجديد ينتظر التصميم). */
+type WipeKey = 'orders' | 'movements' | 'debts';
 
 /** أسماء العدد لما يُمسح — صيغة الاسم وحدها تحت الرقم (W02). */
 const COUNT_NOUNS: Record<WipeKey, ArabicCountNoun> = {
   orders: { one: 'طلب', two: 'طلبين', few: 'طلبات', many: 'طلباً' },
   movements: { one: 'حركة', two: 'حركتين', few: 'حركات', many: 'حركة' },
   debts: { one: 'دين', two: 'دينين', few: 'ديون', many: 'ديناً' },
-  deliveries: { one: 'توصيلة', two: 'توصيلتين', few: 'توصيلات', many: 'توصيلة' },
 };
-const COUNT_ORDER: readonly WipeKey[] = ['orders', 'movements', 'debts', 'deliveries'];
+const COUNT_ORDER: readonly WipeKey[] = ['orders', 'movements', 'debts'];
 
 /** اسم العدد وحده: «طلباً» لـ37، و«ديون» لـ6، و«طلبات» لـ3 (W11). */
 function countNoun(n: number, noun: ArabicCountNoun): string {

@@ -14,7 +14,7 @@
 | القواعد نفسها: MarketDetailKit.css | 13 | 6 | Gallery 2 + Money 4 + PriceTierTable 3 |
 | القواعد نفسها: market.css | 4 | 3 | SupplierHeader ميتة 1 |
 | القواعد نفسها: sim.css (قسم البحث) | 5 | 4 | PageSearch guestBar 1 |
-| **المجموع** | **47** | **30** | بقيت 30: كلها لخيار ناقص في مكوّن مشترك (بند 265 في DIAGNOSIS-PHONE.md) أو تركيب شاشة |
+| **المجموع** | **47** | **30** | بقيت 30: كلها لخيار ناقص في مكوّن مشترك (بند 266 في DIAGNOSIS-PHONE.md) أو تركيب شاشة |
 
 ### الجدول
 | الشاشة | الجزء | الحالة | ما عُمل |
@@ -23,11 +23,11 @@
 | StartFlow J05 | نص البطاقة | القديم يخالف التصميم المعتمد | خط النص ‏`type.title-card-font` (IBM Plex) بدل Rubik الذي فرضته قاعدة المحاكي؛ **المرجع:** design-kit/2-start/screens/J05.html — نصوص البطاقة ترث خط الجسم، وRubik للعنوان h1 وحده. كذلك حد مربع الاختيار ‏`border-field` (المرجع نفسه) |
 | StartFlow كل الشاشات ذات الرسم | 6 قواعد تغيّر ‎`.mds-start-art` (عرض/flex، وثلاث media، وshrink بلا fixed، وfill للترحيب) | المكوّن ينقصه خيار | ‏`StartArt mode?: 'fixed' \| 'shrink' \| 'fill'` — نفس القيم الحرفية (46/38/34% على 800/700/660) داخل StartArt.css؛ الشاشات تمرر ‏`mode="fill"` (J01/J02/J03/J14/J15) و‏`mode="shrink"` (الباقي)؛ حُذفت القواعد الست |
 | StartFlow الزر المثبت | ‏`.mds-button--primary/secondary { min-block-size: 52px }` | مكررة | ‏Button md = 52 أصلاً (`size.button`)؛ حُذفت |
-| StartFlow الزر المثبت | عرض 100% + box-sizing؛ أيقونة leading 22 | المكوّن ينقصه خيار (مشترك) | بند 265/1 للرابع (`Button`)؛ القاعدتان باقيتان حتى يدخل الخيار |
-| StartFlow J04/J16/J09 | ‏StepList: 6 قواعد (هامش، فجوة، دائرة 32، حشوة، فجوات 22/20/0) + خط Rubik | مشترك | بند 265/2؛ باقية |
-| StartFlow J13/J14/J15 + Kit «غير متوفر» | ‏InlineBanner هامش/استدارة/حشوة، وnowrap | مشترك | بند 265/3؛ باقية |
-| StartFlow J12 | ‏`.mds-side-panel-body { padding: 0 }` | مشترك | بند 265/4؛ باقية |
-| StartFlow J03 لوح «ليس عندي حساب Google؟» | 3 أزرار خامة بأصناف المكتبة (‏`.mds-object-row--circle` بدائرة neutral وأيقونة 20 + شرح يلتف) | الشاشة ترسم شيئاً له مكوّن، والمكوّن ينقصه خيار (مشترك) | ObjectRow لا يعرض دائرة neutral ولا شرحاً بلا قصّ من خواصه: بند 265/5؛ الأزرار باقية حتى يدخل الخياران |
+| StartFlow الزر المثبت | عرض 100% + box-sizing؛ أيقونة leading 22 | المكوّن ينقصه خيار (مشترك) | بند 266/1 للرابع (`Button`)؛ القاعدتان باقيتان حتى يدخل الخيار |
+| StartFlow J04/J16/J09 | ‏StepList: 6 قواعد (هامش، فجوة، دائرة 32، حشوة، فجوات 22/20/0) + خط Rubik | مشترك | بند 266/2؛ باقية |
+| StartFlow J13/J14/J15 + Kit «غير متوفر» | ‏InlineBanner هامش/استدارة/حشوة، وnowrap | مشترك | بند 266/3؛ باقية |
+| StartFlow J12 | ‏`.mds-side-panel-body { padding: 0 }` | مشترك | بند 266/4؛ باقية |
+| StartFlow J03 لوح «ليس عندي حساب Google؟» | 3 أزرار خامة بأصناف المكتبة (‏`.mds-object-row--circle` بدائرة neutral وأيقونة 20 + شرح يلتف) | الشاشة ترسم شيئاً له مكوّن، والمكوّن ينقصه خيار (مشترك) | ObjectRow لا يعرض دائرة neutral ولا شرحاً بلا قصّ من خواصه: بند 266/5؛ الأزرار باقية حتى يدخل الخياران |
 | StartFlow J11 «انتهت الجلسة» | ورقة مرسومة يدوياً (‏`.sim-start-j11-sheet` بhandle) فوق خلفية معتمة | الشاشة ترسم شيئاً له مكوّن | ‏`Sheet` موجود: لم يُستعمل — الورقة هنا ثابتة بلا ستارة تُغلق (عرض ساكن) وبعنوان وبطاقة حساب وزر Google؛ نقلها يغيّر الحشوات. **مرشح:** يُقرر مع بند Sheet ‏`presentation` بلا حشوة |
 | StartFlow J11 + J12 | بطاقة الحساب (‏`.sim-start-account-card`: رمز 44 + اسم + بريد) مرسومة مرتين | رسم مكرر | لا مكوّن لها في القائمة؛ **مرشح لمكوّن** (مواضعها: J11 وJ12) |
 | StartFlow J08 | قائمة «جهّز هذه قبل أن تبدأ» (‏`ul.sim-start-gear` بأيقونات 24) | تركيب شاشة | يبقى؛ لا مكوّن قائم مطابق |
@@ -36,12 +36,12 @@
 | StartFlow J01 وJ10 | شعار القفل (‏`.sim-start-logo` img 144×45 في نافذة 120×28) | الشاشة ترسم شيئاً له مكوّن | `MicroLogo` يحركه الخامس (lockup الحركة) — يُترك له؛ **مرشح**: lockup ثابت (J01/J10/J13) |
 | GoogleSlotSim | زر Google الشكلي خام | استثناء | أداة محاكاة (GoogleSignInSlot حاوية فقط — Google يرسم زره)؛ يُستعمل في StartFlow وGuestHome وGuestDelivery |
 | StartShell «تجاوز» | زر خام عائم | استثناء | أداة محاكاة (قرار المالك 27/12) |
-| StartHome (J07) وStartShow.css | — | ليست لل الأول | لم تُلمس؛ قواعد J07 في StartFlow.css (‏TabBar 84 وButton--text 44) مسجّلة في 265 |
-| MarketDetailKit المعرض | ‏`.kit-body .mds-gallery-overlays { padding-block-start: 12px }` و`.kit-save::before { content: none }` و‏40 سطر لرسم الحلقة البيضاء | المكوّن ينقصه خيار | ‏`Gallery overlayTone="light" overlayInset="frame"` — الحلقة 40 بيضاء عند 12/12 وعلامة brand-text داخل Gallery.css؛ حُذفت القاعدتان ورسم `.kit-save` |
-| MarketDetailKit السعر | ‏`.kit-price .mds-money { 24/34/600 }` وكسر الكسر | المكوّن ينقصه خيار (مشترك) | ‏`Money size="inherit"` والمقاس على عنصر الشاشة؛ قاعدة الكسر ميتة (Money أصلاً)؛ وحدة «د» 0.6em بند 265/6 |
-| MarketDetailKit بطاقات الشرائح | ‏`.mds-price-tier-cards { margin-top: 0 }` ميتة + سعر 17/24/500 وصندوق 24 | المكوّن ينقصه خيار | ‏`PriceTierTable priceSize="sm"` (نموذج S12)؛ حُذفت القواعد الثلاث |
-| MarketDetailKit العدّاد | ‏QuantityStepper: هامش/عرض، رقم 20/44، مجموع 20/24/500 و«تقريباً» 13/20 | مشترك | بند 265/7؛ باقية (الهامش والعرض تركيب الشاشة) |
-| MarketDetailKit رسالة «غير متوفر» | ‏`.kit-banner .mds-inline-banner { flex-wrap: nowrap }` | مشترك | بند 265/3؛ باقية |
+| StartHome (J07) وStartShow.css | — | ليست لل الأول | لم تُلمس؛ قواعد J07 في StartFlow.css (‏TabBar 84 وButton--text 44) مسجّلة في 266 |
+| MarketDetailKit المعرض | ‏`.kit-body .mds-gallery-overlays { padding-block-start: 12px }` و`.kit-save::before { content: none }` و‏40 سطر لرسم الحلقة البيضاء | المكوّن ينقصه خيار | ‏`Gallery tone="light" indent="frame"` — الحلقة 40 بيضاء عند 12/12 وعلامة brand-text داخل Gallery.css؛ حُذفت القاعدتان ورسم `.kit-save` |
+| MarketDetailKit السعر | ‏`.kit-price .mds-money { 24/34/600 }` وكسر الكسر | المكوّن ينقصه خيار (مشترك) | ‏`Money size="inherit"` والمقاس على عنصر الشاشة؛ قاعدة الكسر ميتة (Money أصلاً)؛ وحدة «د» 0.6em بند 266/6 |
+| MarketDetailKit بطاقات الشرائح | ‏`.mds-price-tier-cards { margin-top: 0 }` ميتة + سعر 17/24/500 وصندوق 24 | المكوّن ينقصه خيار | ‏`PriceTierTable size="sm"` (نموذج S12)؛ حُذفت القواعد الثلاث |
+| MarketDetailKit العدّاد | ‏QuantityStepper: هامش/عرض، رقم 20/44، مجموع 20/24/500 و«تقريباً» 13/20 | مشترك | بند 266/7؛ باقية (الهامش والعرض تركيب الشاشة) |
+| MarketDetailKit رسالة «غير متوفر» | ‏`.kit-banner .mds-inline-banner { flex-wrap: nowrap }` | مشترك | بند 266/3؛ باقية |
 | MarketDetailKit الشريط | ‏`kit-act` + `kit-bt` (اتصل/واتساب بترولي وأخضر) مرسومين | الشاشة ترسم شيئاً له مكوّن | ‏`ContactBar` هو المكوّن: يُستعمل في الفرع الحي (زوج القنوات)؛ الفرع «البوابة» (زائر/نصيحة/بلا إنترنت) مرسوم لأن ContactBar بلا خيار «مفتوح بلا رقم» مع whatsapp بأخضر وزرين بعرض متساوٍ. **مرشح**: خيار `locked`/`gate` في ContactBar مع لون whatsapp (مواضع: kit، ListingDetailScreen القديم ‏`.sim-market-gate-bar`) |
 | MarketDetailKit الرأس | رجوع/‏⋯/اسأل أزرار `KitPress` خام (IconButton وAskButton موجودان) | الشاشة ترسم شيئاً له مكوّن | لم يُنقل: IconButton دائرة 48 بخلفية محددة و«اسأل» شعار MicroLogo 36 في 48 — قياس J12/S12 يختلف عن افتراضات IconButton؛ **مرشح**: خيار خلفية/حجم في IconButton (مشترك) |
 | MarketDetailKit صف المورّد | ‏`kit-rw` (رمز 44 + اسم + «موثّق · N» + سهم) مرسوم | الشاشة ترسم شيئاً له مكوّن | ‏`SupplierHeader` موجود (mark + caption + items + approved) لكن بلا سهم تابع ولا «أعلانات أخرى» بصيغة العدد: لم يُنقل كي لا يتغير الشكل؛ **مرشح**: خيار `trailing` في SupplierHeader (مواضع: kit، ListingDetailScreen) |
@@ -54,9 +54,9 @@
 | MarketNextHome صف السوق | ‏`button.sim-next-toolrow__city` (المدينة + caret) و‏`button.sim-next-sellerline` | الشاشة ترسم شيئاً متكرراً لا مكوّن له | **مرشح**: «رأس موقع» (أيقونة + نص + caret 48) و«سطر دعوة» (سطران + سهم) — 2 موضعين |
 | MarketNextFlow | ‏`button.sim-next-topbar__back` | الشاشة ترسم شيئاً له مكوّن | ‏IconButton موجود؛ لم يُنقل (شريط MarketNext بلا ContextBar) — يقيس مع القاعدة 1 |
 | SearchNext | ‏4 أزرار خامة (chip قسم، سطر حديث، إزالة chip، chip مطبَّق) | الشاشة ترسم شيئاً له مكوّن جزئياً | ‏FilterChips `layout="applied"` موجود (يُستعمل في MarketSheets)؛ chips الأقسام في شريط الزائر وسطور «حديث» بلا مكوّن مطابق بالشكل: **مرشح** «chip قسم مصغّر» |
-| SearchNext | sim.css: ‏PageSearch flex:1 (تركيب شاشة) + padding-block-start 64 للزائر + صفوف ObjectRow حشوة 8 | الأخيرة مشترك | ‏64 دخلت PageSearch (`guestBar` → ‏`--guest`)؛ ‏ObjectRow بند 265/10؛ flex:1 تركيب |
+| SearchNext | sim.css: ‏PageSearch flex:1 (تركيب شاشة) + padding-block-start 64 للزائر + صفوف ObjectRow حشوة 8 | الأخيرة مشترك | ‏64 دخلت PageSearch (`guestBar` → ‏`--guest`)؛ ‏ObjectRow بند 266/10؛ flex:1 تركيب |
 | MarketScreens/MarketScreen/SupplierListings | ‏Use المكتبة (ListingCard، FilterChips، Section، ObjectRow…) | صحيح | لم يتغير |
-| market.css | ‏`.mds-supplier-header { width: 100% }` | ميتة | حُذفت (أصلاً 100%)؛ ‏ActionBar caption (بند 265/8) وTile action-text (بند 265/9)؛ ‏`.sim-actions-row > .mds-button:only-child { flex: 1 }` تركيب صف الشاشة — يبقى |
+| market.css | ‏`.mds-supplier-header { width: 100% }` | ميتة | حُذفت (أصلاً 100%)؛ ‏ActionBar caption (بند 266/8) وTile action-text (بند 266/9)؛ ‏`.sim-actions-row > .mds-button:only-child { flex: 1 }` تركيب صف الشاشة — يبقى |
 | GuestMarket/GuestDelivery | GuestShell وTile وGoogleSlotSim وDriverCard | صحيح | لم يتغير؛ «بلّغ» في MarketSheets مشترك |
 | SearchNext القسم/النتائج | ‏FilterBar/FilterGroup/FilterRow (SearchFilters) وPageSearch وSkeleton وEmptyState | صحيح | لم يتغير |
 
@@ -69,7 +69,7 @@
 6. **خيار «بوابة» في ContactBar** (زيران بعرض متساوٍ وواتساب أخضر بلا رقم): kit وListingDetailScreen القديم.
 7. **chip قسم مصغّر** في نتائج البحث: SearchNext.
 8. **lockup الشعار الثابت** (120×28 من 144×45): StartFlow J01/J10/J13 — مع الخامس (حركة الشعار).
-9. **ورقة عرض ساكنة بلا حشوة** (J11): خيار في `Sheet` مع بند 265/4.
+9. **ورقة عرض ساكنة بلا حشوة** (J11): خيار في `Sheet` مع بند 266/4.
 
 ### مكوّنات لا تُستعمل من قائمة الأول
 | المكوّن | الحكم | البيان |
@@ -87,6 +87,6 @@
 | ‏`ContactBar` | مستعمل | kit (الفرع الحي) + 10 شاشات أخرى |
 
 ### ما رُفع (الوكيل الأول)
-- المكتبة: ‏StartArt `mode`، StartCard مطابقة J05، Gallery `overlayTone`/`overlayInset`، PriceTierTable `priceSize`، PageSearch `--guest`، `declare module '*.svg'` — واختبارات لكل خيار وعيّنات وسطور README.
+- المكتبة: ‏StartArt `mode`، StartCard مطابقة J05، Gallery `tone`/`indent`، PriceTierTable `size`، PageSearch `--guest`، `declare module '*.svg'` — واختبارات لكل خيار وعيّنات وسطور README.
 - المحاكاة: StartFlow (StartCard + mode)، MarketDetailKit (Gallery/PriceTierTable/Money/‏showNumber)، MarketSheets (لا بلاغ على إعلانك)، ListingEditor (كل القسم + خطأ الحالة)، sim.css وmarket.css.
 - رحلتا المورد والزائر باللمس على 360×740: سالكتان بعد الإصلاحات (سابقاً: المحرر يقف بلا سبب ظاهر في حالتين).

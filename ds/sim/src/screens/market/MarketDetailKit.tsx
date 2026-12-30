@@ -217,9 +217,9 @@ export function MarketDetailKit() {
           bleed
           dots="overlay"
           /* S12: زر الحفظ حلقة بيضاء بعلامة brand-text عند 12/12 — من
-           * المكوّن (overlayTone/overlayInset) لا من CSS المحاكي. */
-          overlayTone="light"
-          overlayInset="frame"
+           * المكوّن (tone/indent) لا من CSS المحاكي. */
+          tone="light"
+          indent="frame"
           value={photoIndex}
           onChange={setPhotoIndex}
           overlays={{
@@ -295,7 +295,7 @@ export function MarketDetailKit() {
           <>
             <div className="kit-mh"><h2 className="kit-h">{KIT.tiersTitle}</h2></div>
             <div className="kit-sf kit-pc">
-              <PriceTierTable variant="cards" unit={unit} items={tiers} highlight={tierIndex} priceSize="sm" />
+              <PriceTierTable variant="cards" unit={unit} items={tiers} highlight={tierIndex} size="sm" />
               <QuantityStepper
                 label={MK.quantity(unit)}
                 value={qty}

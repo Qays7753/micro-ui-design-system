@@ -94,7 +94,8 @@ function projectData(state: SimState) {
 }
 
 /** «فارغ» = بلا طلب ولا مبلغ (حركة ولا دين، ولا رصيد بداية مكتوب —
- *  والصفر المكتوب مبلغ) ولا توصيلة ولا حجز. */
+ *  والصفر المكتوب مبلغ)؛ التوصيلات والحجوزات لا تُعدّ (أمر المالك
+ *  31/12: مسح بيانات المشروع لا يشمل التوصيل، فيبقى «فارغاً» بعده). */
 export function projectIsEmpty(state: SimState): boolean {
   const d = projectData(state);
   return (
@@ -102,8 +103,6 @@ export function projectIsEmpty(state: SimState): boolean {
     && d.orders.length === 0
     && d.movements.length === 0
     && d.debts.length === 0
-    && d.deliveries.length === 0
-    && d.bookings.length === 0
   );
 }
 

@@ -14,8 +14,11 @@
  * - **G-05 فعّل الإشعارات وجرّبها (خطوتاها):** «فعّل الإشعارات»
  *   (مفتاح الجهاز في المحاكاة) ثم «جرّب الإشعار» بإشعار حقيقي يصل
  *   مركز الإشعارات، و«نعم، وصل» و«لا، لم يصل» بخطوات هاتفه.
- * - **V-04 مشروع جديد بسرعة:** حقل واحد — اسم المشروع من 2 إلى 40
- *   حرفاً، وActionBar «أنشئ المشروع»، والنجاح إلى واجهة المالك.
+ * - **«ما اسم مشروعك؟» (J06 — MICRO-R8 البند 2):** شاشة الاسم
+ *   المستخرجة من رحلة الدخول كما هي (StartProjectName) مكان V-04 —
+ *   كل مداخل «بلا مشروع» و«اسأل» تفتحها، و«أنشئ المشروع» ينشئ
+ *   المشروع فارغاً بالاسم المكتوب ويفتح «مشروعي الآن» بشاشة
+ *   البداية، والرجوع يعيد إلى المكان الذي جاء منه.
  */
 import {
   ActionBar,
@@ -31,7 +34,6 @@ import {
   Sheet,
   StatusBadge,
   Surface,
-  TextField,
   Toast,
   Well,
 } from '@micro/ds';
@@ -39,6 +41,7 @@ import type { RadioOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { SCREEN_NAMES } from '../../texts';
+import { StartProjectName } from '../start/StartProjectName';
 import { MicroLogo } from '@micro/ds';
 
 /* ── G-01: كيف تريد استعمال Micro؟ ──────────────────────────────────── */
@@ -252,51 +255,21 @@ export function NotificationsSetupScreen() {
   );
 }
 
-/* ── V-04: مشروع جديد بسرعة ─────────────────────────────────────────── */
+/* ── «ما اسم مشروعك؟» (J06 المستخرجة — MICRO-R8 البند 2) ──────────────
+ * كانت V-04 «مشروع جديد بسرعة»؛ كل مداخل «بلا مشروع» و«اسأل» تفتح
+ * شاشة الاسم المستخرجة من رحلة الدخول كما هي، و«أنشئ المشروع» فعل
+ * الحفظ نفسه: المشروع فارغ بالاسم المكتوب و«مشروعي الآن» بشاشة
+ * البداية، والرجوع ui/back إلى المكان الذي جاء منه. */
 
 export function QuickProjectScreen() {
-  const state = useSim();
   const dispatch = useSimDispatch();
-  const prevName = SCREEN_NAMES[state.ui.prevScreen ?? 'usageChoice'] ?? 'اختيار الاستعمال';
-  const [name, setName] = useState('');
-  const valid = name.trim().length >= 2 && name.trim().length <= 40;
-  const [error, setError] = useState(false);
-
   return (
-    <div className="sim-screen" data-sim-screen-body="quickProject">
-      <ContextBar
-        label="مشروع جديد بسرعة"
-        leading={
-          <IconButton label={`رجوع إلى ${prevName}`} onPress={() => dispatch({ type: 'ui/back' })}>
-            <BackIcon size={20} />
-          </IconButton>
-        }
-      />
-      <div className="sim-screen__body">
-        <PageHeader label="مشروعك" />
-        <p className="sim-delivery-empty__line">يكون الحجز باسم مشروع. اكتب اسمه الآن، والباقي لاحقاً.</p>
-        <TextField
-          label="اسم المشروع"
-          value={name}
-          onChange={(v) => {
-            setName(v);
-            setError(false);
-          }}
-          caption={error ? 'اكتب اسم المشروع.' : 'من 2 إلى 40 حرفاً.'}
-          state={error ? 'error' : 'idle'}
-        />
-        <ActionBar
-          label="أنشئ المشروع"
-          onPress={() => {
-            if (!valid) {
-              setError(true);
-              return;
-            }
-            dispatch({ type: 'project/quickCreate', name: name.trim(), field: 'عام' });
-            dispatch({ type: 'ui/navigate', screen: 'today', kind: 'tab' });
-          }}
-        />
-      </div>
-    </div>
+    <StartProjectName
+      onBack={() => dispatch({ type: 'ui/back' })}
+      onCreate={(name) => {
+        dispatch({ type: 'project/quickCreate', name, field: 'عام' });
+        dispatch({ type: 'ui/navigate', screen: 'today', kind: 'tab' });
+      }}
+    />
   );
 }

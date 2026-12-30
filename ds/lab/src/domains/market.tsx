@@ -238,13 +238,13 @@ function GalleryGarden() {
           the press scan keeps its stage discipline. */}
       {/* جولة المكوّنات: أزرار الطرف فوق الصورة — الحفظ يبدّل حالته
           (عادي/محفوظ/معطّل) في اللونين والبعدَين. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">overlays + dots="overlay": overlayTone="light" وoverlayInset="frame" (نموذج S12) — احفظ/أزل الحفظ</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">overlays + dots="overlay": tone="light" وindent="frame" (نموذج S12) — احفظ/أزل الحفظ</span>
         <Gallery
           items={four}
           bleed
           dots="overlay"
-          overlayTone="light"
-          overlayInset="frame"
+          tone="light"
+          indent="frame"
           value={idx}
           onChange={setIdx}
           overlays={{ end: (
@@ -289,15 +289,15 @@ function PriceTierTableGarden() {
         <PriceTierTable items={TIERS} />
       </div>
       {/* جولة المكوّنات: البطاقات بمقاسَي السعر، والشريحة المطابقة تتبدل. */}
-      <div className="lab-row"><span className="lab-label">cards priceSize="sm" (نموذج S12) — الشريحة {hi + 1} مطابقة</span>
+      <div className="lab-row"><span className="lab-label">cards size="sm" (نموذج S12) — الشريحة {hi + 1} مطابقة</span>
         {[0, 1, 2].map((i) => (
           <Button key={i} variant="text" size="sm" aria-pressed={hi === i} onPress={() => setHi(i)}>{`من ${TIERS[i].from}`}</Button>
         ))}
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">cards priceSize="sm" + highlight</span>
-        <PriceTierTable variant="cards" unit="كرتونة" items={TIERS} highlight={hi} priceSize="sm" />
+      <div className="lab-row lab-row--full"><span className="lab-label">cards size="sm" + highlight</span>
+        <PriceTierTable variant="cards" unit="كرتونة" items={TIERS} highlight={hi} size="sm" />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">cards priceSize="md" (الافتراضي)</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">cards size="md" (الافتراضي)</span>
         <PriceTierTable variant="cards" unit="كرتونة" items={TIERS} highlight={hi} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.hidden'].text}</span>

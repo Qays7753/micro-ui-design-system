@@ -139,7 +139,7 @@
   color: var(--mds-color-text-primary);
 }
 
-/* priceSize="sm" (نموذج S12 .ti .nm): السعر 17/24/500 في صندوق 24
+/* size="sm" (نموذج S12 .ti .nm): السعر 17/24/500 في صندوق 24
    بالضبط (‏8+20+24+8=60) — محاذاة وسطية تكبح امتداد صندوق السطر. */
 .mds-price-tier-cards--price-sm .mds-price-tier-card-price {
   display: flex;
