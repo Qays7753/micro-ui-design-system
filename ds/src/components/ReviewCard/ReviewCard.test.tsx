@@ -154,7 +154,7 @@ describe('ReviewCard', () => {
     expect(document.querySelector('.mds-review-card-title--with-end')).toBeTruthy();
     const main = document.querySelector('.mds-review-card-title-main');
     const end = document.querySelector('.mds-review-card-title-end');
-    expect(main?.textContent).toBe('أبو محمد · طقم صلاة');
+    expect(main?.textContent).toBe('أبو محمد\u00A0·\u00A0طقم صلاة'); // C2.4 (13.9): glued dot
     expect(end?.textContent).toBe('× 600');
   });
 
@@ -169,7 +169,7 @@ describe('ReviewCard', () => {
   it('بلا labelEnd: العنوان كما كان — صنف واحد بلا تقسيم', () => {
     render(<Harness />);
     expect(document.querySelector('.mds-review-card-title--with-end')).toBeNull();
-    expect(document.querySelector('.mds-review-card-title')?.textContent).toBe('أبو محمد · طقم صلاة');
+    expect(document.querySelector('.mds-review-card-title')?.textContent).toBe('أبو محمد\u00A0·\u00A0طقم صلاة'); // C2.4 (13.9): glued dot
   });
 
   it('\u0627\u0644\u0642\u0631\u0627\u0631 79(\u0632) (\u0627\u0644\u0628\u0646\u062f 159 \u0644\u0644\u062b\u0627\u0644\u062b): \u0627\u0644\u0645\u0628\u0644\u063a \u064a\u0642\u0628\u0644 \u0645\u062f\u062e\u0644 \u0627\u0644\u0645\u0627\u0644 \u0627\u0644\u0642\u064a\u0627\u0633\u064a (MoneyInput) \u2014 \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0645\u062b\u0644 \u0627\u0644\u0631\u0642\u0645 \u060c \u0648\u0644\u0627 \u0642\u0633\u0645\u0629 \u064a\u062f\u0648\u064a\u0629 \u0641\u064a \u0627\u0644\u0645\u0636\u064a\u0641', () => {

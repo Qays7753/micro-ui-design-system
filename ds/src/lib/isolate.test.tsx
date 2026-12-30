@@ -53,7 +53,7 @@ describe('splitIsolatedRuns (R3)', () => {
 
   it('splits several runs in one string with plain text between them', () => {
     expect(splitIsolatedRuns('اليوم · التالي 4:00 م')).toEqual([
-      { text: 'اليوم · التالي ', isolated: false },
+      { text: 'اليوم\u00A0·\u00A0التالي ', isolated: false }, // C2.4: the dot glued to both sides (13.9)
       { text: '4:00', isolated: true },
       { text: ' م', isolated: false },
     ]);

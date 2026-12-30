@@ -405,7 +405,8 @@ export function OrderRow({
                   دائماً (R3/فحص 21). */}
               {caption.map((part, i) => (
                 <Fragment key={i}>
-                  {i > 0 ? <span aria-hidden="true">{t('order.captionSep')}</span> : null}
+                  {/* C4 (الفحص 13.9 — جولة المكوّنات البند 3): الفراغ قبل الفاصلة غير قابل للكسر، فلا ينفصل الفاصل عن جزئه السابق — كان فراغاً عادياً خارج العقد، وجزء Money (سطر ذرّي inline-flex) يجيز الكسر قبله فبدأ «،» سطراً (delivery-compose). الفراغ بعده يبقى فرصة الكسر الوحيدة. */}
+                  {i > 0 ? <span aria-hidden="true">{'\u00A0'}{t('order.captionSep')}</span> : null}
                   {partToNode(part)}
                 </Fragment>
               ))}

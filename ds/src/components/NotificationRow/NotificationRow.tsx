@@ -7,6 +7,7 @@
  */
 import { KitGlyph, NotificationMedia, Sentence, names, sentenceText } from '../../lib/notification-kit/index';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import type { NotificationRowProps } from './NotificationRow.types';
 import './NotificationRow.css';
 
@@ -60,24 +61,25 @@ export function NotificationRow({
           <p className="mds-notification-row-text">
             <Sentence parts={item.text} hidden={hidden} />
           </p>
-          {item.context ? <span className="mds-notification-row-context mds-notification-kit-context">{item.context}</span> : null}
+          /* R3/الفحص 21 (13.21 — جولة المكوّنات البند 3): كل نص قد يحمل وقتاً أو تاريخاً أو هاتفاً يعزل أرقامه بـLTR من المكوّن نفسه — المضيف يمرّر نصاً خاماً. */
+          {item.context ? <span className="mds-notification-row-context mds-notification-kit-context">{IsolatedText({ text: item.context })}</span> : null}
         </div>
         <span className="mds-notification-row-time" aria-hidden="true">
-          {item.time}
+          {IsolatedText({ text: item.time })}
           <span className="mds-notification-row-dot" />
         </span>
         {item.due && !item.result ? (
           <div className="mds-notification-row-line">
             <span className="mds-notification-row-due">
               <KitGlyph name="clock" className="mds-notification-row-due-icon" />
-              {item.due}
+              {IsolatedText({ text: item.due })}
             </span>
           </div>
         ) : null}
         {item.result ? (
           <div className="mds-notification-row-line mds-notification-row-result" role="status">
             <KitGlyph name="result" className="mds-notification-row-result-icon" />
-            {item.result}
+            {IsolatedText({ text: item.result })}
           </div>
         ) : null}
         {!item.result && actions.length > 0 ? (
