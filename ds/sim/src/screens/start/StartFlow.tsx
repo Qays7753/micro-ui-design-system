@@ -141,7 +141,9 @@ export function StartFlow({
    *  الزائر. لا زر بلا نتيجة. */
   onEnter?: (
     role: 'owner' | 'supplier' | 'visitor',
-    at?: 'orders' | 'market' | 'delivery' | 'ask',
+    /* 'money': «اكتبه» في بطاقة «كم معك الآن؟» على J07 (DIAGNOSIS 259) —
+       يدخل المالك في «المالية» ببطاقة «كم معك الآن؟» مكان الرصيد. */
+    at?: 'orders' | 'market' | 'delivery' | 'ask' | 'money',
   ) => void;
 }) {
   const [screen, setScreenState] = useState<StartScreenId>(startScreen);

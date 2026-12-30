@@ -336,6 +336,11 @@ export function TodayScreen() {
     const onEnter = (place: StartHomePlace) => {
       if (place === 'orders') {
         dispatch({ type: 'ui/openSheet', id: `newOrder:${SIM_TODAY}` });
+      } else if (place === 'money') {
+        /* «اكتبه» يفتح «كم معك الآن؟» في «المالية» (DIAGNOSIS 259 —
+         * مكان البطاقة المالية نفسه، لا الطلبات). */
+        dispatch({ type: 'ui/openingCard', open: true });
+        dispatch({ type: 'ui/navigate', screen: 'finance', kind: 'forward' });
       } else if (place === 'market') {
         dispatch({ type: 'market/opened' });
         dispatch({ type: 'ui/navigate', screen: 'market' });
@@ -349,20 +354,9 @@ export function TodayScreen() {
       <SearchNextHost screen="today">
         <div className="sim-screen__body">
           {bannerKind ? <FirstBanner kind={bannerKind} /> : null}
-          {/* «اكتبه» في بطاقة «كم معك الآن؟» يفتح بطاقة المال في «المالية»
-              — StartHome يستعمل له مكان 'orders' نفسه (عقد الوكيل الأول)،
-              فيُمسك في مرحلة الالتقاط قبل أن يصل معالج البطاقة. */}
-          <div
-            className="sim-first"
-            onClickCapture={(e) => {
-              const target = e.target as HTMLElement;
-              if (!target.closest('.sim-start-j07-amount')) return;
-              e.stopPropagation();
-              e.preventDefault();
-              dispatch({ type: 'ui/openingCard', open: true });
-              dispatch({ type: 'ui/navigate', screen: 'finance', kind: 'forward' });
-            }}
-          >
+          {/* «اكتبه» مكانه 'money' من StartHome نفسه (DIAGNOSIS 259) —
+              لا التقاطٌ ولا ملاطةٌ مع «سجّل أول طلب». */}
+          <div className="sim-first">
             <StartHome projectName={projectName} onEnter={onEnter} embedded />
           </div>
         </div>
