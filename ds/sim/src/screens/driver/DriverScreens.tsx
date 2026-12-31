@@ -645,7 +645,7 @@ export function DriverMineScreen() {
         data-primary=""
         variant="status"
         label="الحالة"
-        value={paused ? 'استقبال الطلبات متوقف' : 'تستقبل الطلبات'}
+        value={paused ? 'أوقفت الاستقبال' : 'تستقبل الطلبات'}
         direction={
           <span className="sim-hero-delta">
             <button
@@ -841,7 +841,7 @@ export function DriverMineScreen() {
       {/* الإشعارات (البند 10). */}
       <Section label="الإشعارات">
         <Surface>
-          <KeyValueList items={[{ label: 'الحالة', value: 'مفعّلة' }]} />
+          <KeyValueList items={[{ label: 'الحالة', value: 'تعمل' }]} />
           <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverNotifyTest' })}>
             جرّب الإشعار
           </Button>

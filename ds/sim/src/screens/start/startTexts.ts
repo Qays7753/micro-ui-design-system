@@ -107,7 +107,7 @@ export const START_TEXTS = {
       { label: 'اسأل مايكرو', line: 'اكتب أو تكلّم.', at: 'ask', art: '✦' },
     ],
     amountTitle: 'كم معك الآن؟',
-    amountLine: 'أدخل المبلغ متى شئت.',
+    amountLine: 'اكتب المبلغ متى شئت.',
     amountAction: 'اكتبه',
   },
   driverStart: {

@@ -173,12 +173,12 @@ export function NotificationsSetupScreen() {
             <Surface>
               <ObjectRow
                 label="الإشعارات"
-                caption={permission === 'granted' ? 'مفعّلة على هذا الجهاز' : 'الحالة من إعدادات الهاتف'}
+                caption={permission === 'granted' ? 'تعمل على هذا الجهاز' : 'الحالة من إعدادات الهاتف'}
                 trailing={
                   permission === 'granted' ? (
-                    <span className="sim-settings-value">مفعّلة</span>
+                    <span className="sim-settings-value">تعمل</span>
                   ) : (
-                    <StatusBadge tone="waiting" label="متوقفة" />
+                    <StatusBadge tone="waiting" label="مغلقة" />
                   )
                 }
               />

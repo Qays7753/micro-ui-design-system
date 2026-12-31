@@ -652,7 +652,7 @@ export function OrdersScreen() {
                   ) : null
                 ) : (
                   <Button variant="text" className="sim-ordcal-back" onPress={backToToday}>
-                    العودة إلى اليوم
+                    ارجع لليوم
                   </Button>
                 )}
               </div>

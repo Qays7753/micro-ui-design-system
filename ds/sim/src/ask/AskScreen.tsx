@@ -1933,7 +1933,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     if (draft.fund !== null && draft.fund !== 'personal' && fundBalance(state.movements, draft.fund) < 0) {
       rows.push({
         label: 'تنبيه',
-        value: `${FUNDS.find((f) => f.id === draft.fund)?.name ?? ''} صار سالب — راجعه. الحفظ يعمل.`,
+        value: `${FUNDS.find((f) => f.id === draft.fund)?.name ?? ''} صار تحت الصفر — راجعه. الحفظ يعمل.`,
       });
     }
     rows.push({ label: JOURNEY_TEXTS.rowDate, value: dateDisplay(draft.date ?? SIM_TODAY) ?? '' });

@@ -55,11 +55,11 @@ const FILS = {
 
 describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (§5.2.2 — قرار المالك 24/12/2026: حُذفت المحفظة)', () => {
   it('الكاش is 892.750 د — مجموع حركاته (القرار 92: عالم Zman Greens)', () => {
-    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('نقد');
+    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('الكاش');
     expect(fundBalance(MOVEMENTS, 'cash')).toBe(FILS.cash);
   });
   it('الحساب is 1.379.000 د — مجموع حركاته (قرار المالك: صندوقان فقط)', () => {
-    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('حساب');
+    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('الحساب');
     expect(fundBalance(MOVEMENTS, 'account')).toBe(FILS.account);
     expect(FUNDS).toHaveLength(2); // قرار المالك: صندوقان فقط
     expect(FUNDS.map((f) => f.id)).toEqual(['cash', 'account']); // لا محفظة في المحاكاة كلها

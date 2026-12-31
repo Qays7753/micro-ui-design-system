@@ -13,6 +13,8 @@ export const ObjectRowStates = [
   'landed',
   'focused',
   'disabled',
+  /* 284 (K03): الصف الحالي لمجموعته بخلفية brand-selected-bg. */
+  'current',
 ] as const;
 
 export type ObjectRowStateId = (typeof ObjectRowStates)[number];

@@ -36,7 +36,8 @@ import {
   Section,
   Surface,
   Tile,
-  useAmountVisibility, t } from '@micro/ds';
+  useAmountVisibility,
+} from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
@@ -638,7 +639,7 @@ function DeliveryTiles({
       />
       <Tile
         layout="action"
-        label={t('tile.actionBalances')}
+        label="مبالغ عند السائقين"
         value={
           hasBalances ? (
             <Money size="inherit" whole fils="small" value={moneyText(total)} direction="in" srDebt="forYou" />

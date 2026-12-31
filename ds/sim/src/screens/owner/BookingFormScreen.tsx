@@ -512,7 +512,7 @@ export function BookingFormScreen() {
                       value={draft.cod.amount}
                       onChange={(v) => patch({ cod: { ...draft.cod!, amount: v } })}
                       state={errors.includes('cod.amount') ? 'error' : undefined}
-                      caption={errors.includes('cod.amount') ? 'أدخل المبلغ.' : undefined}
+                      caption={errors.includes('cod.amount') ? 'اكتب المبلغ.' : undefined}
                     />
                     <Radio
                       label="الأجرة"

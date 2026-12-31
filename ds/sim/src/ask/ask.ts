@@ -154,7 +154,7 @@ function answerWithEngine(state: SimStateLike, question: string, nowMinutes: num
 
   // س9 (ربح) is known to every other role too — with its limit answer.
   if (role !== 'driver' && matchesKeys(question, ['ربح'])) {
-    return { status: 'limit', text: 'لا تتوفر بيانات كافية للإجابة عن هذا السؤال.' };
+    return { status: 'limit', text: 'لا أملك بيانات كافية لهذا السؤال.' };
   }
 
   // MICRO-R8 (البند 4): «وبالشهر الماضي؟» بعد جواب ربح أو مبيعات — على السؤال

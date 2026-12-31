@@ -52,7 +52,8 @@ import {
   MicroLogoTip,
   formatMoney,
   getMoneyTexts,
-  useAmountVisibility, t } from '@micro/ds';
+  useAmountVisibility,
+} from '@micro/ds';
 import {
   NavDeliveryIcon,
   NavFinanceIcon,
@@ -103,8 +104,8 @@ export function simBarSearchItems(state: SimStateT, screen: string): BarSearchIt
         // «يحتاجك» بعينه: ورقة الكائن نفسه (أمر الجولة 3 البند 1).
         text: `${needsTitle(n)} ${n.reason}`,
         label: needsTitle(n),
-        caption: t('title.needsYou'),
-        group: t('title.needsYou'),
+        caption: 'يحتاجك',
+        group: 'يحتاجك',
         open: { type: 'ui/openSheet', id: `object:${n.ref}` } as SimAction,
       })),
       ...soon.map((o) => ({
@@ -823,7 +824,7 @@ export function todayNeedsYouList(s: SimState, now: number = Date.now()): NeedsI
       out.push({
         kind: 'negativeFund',
         ref: f.id,
-        lead: `راجع ${f.name}، صار سالب`,
+        lead: `راجع ${f.name}، صار تحت الصفر`,
         tail: '',
         amountAt: 'none',
         reason: 'ربما نسيت تسجيل شيء',
@@ -1325,7 +1326,7 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: W
               value={`ما مصدر ${label}؟`}
               onPress={() => onAskAbout(label)}
             />
-            <IconButton label={table ? 'رسم بياني' : 'جدول'} onPress={() => setTable((v) => !v)}>
+            <IconButton label={table ? 'رسم' : 'جدول'} onPress={() => setTable((v) => !v)}>
               {table ? <ChartIcon size={20} /> : <TableIcon size={20} />}
             </IconButton>
           </span>

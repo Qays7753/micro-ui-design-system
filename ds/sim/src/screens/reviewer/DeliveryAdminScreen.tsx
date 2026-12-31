@@ -135,7 +135,7 @@ export function DeliveryAdminScreen() {
             // G-07 (خطة 1.4): فشل تحميل النتائج والاتصال مقطوع — الصادق
             // بلا نتائج مزيفة، مع إعادة المحاولة.
             <ErrorState
-              label="لم تُحمَّل النتائج. انقطع الاتصال بالإنترنت."
+              label="لم تُحمَّل النتائج. الاتصال انقطع."
               onRetry={() => setSearchNonce((n) => n + 1)}
               key={searchNonce}
             />

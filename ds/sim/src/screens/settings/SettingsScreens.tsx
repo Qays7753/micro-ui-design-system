@@ -230,10 +230,10 @@ export function AppSettingsScreen() {
         <Surface density="list">
           <ObjectRow
             label="الإشعارات"
-            caption={permission === 'granted' ? 'مفعّلة على هذا الجهاز' : 'الحالة من إعدادات الهاتف'}
+            caption={permission === 'granted' ? 'تعمل على هذا الجهاز' : 'الحالة من إعدادات الهاتف'}
             trailing={permission === 'granted'
-              ? <span className="sim-settings-value">مفعّلة</span>
-              : <StatusBadge tone="waiting" label="متوقفة" />}
+              ? <span className="sim-settings-value">تعمل</span>
+              : <StatusBadge tone="waiting" label="مغلقة" />}
             onPress={() => setTryToast(true)}
           />
           {tryToast ? <Toast label="هذا شكل إشعار مايكرو" onDismiss={() => setTryToast(false)} /> : null}

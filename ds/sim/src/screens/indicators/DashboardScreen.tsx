@@ -28,7 +28,8 @@ import {
   Sheet,
   Surface,
   useAmountVisibility,
-  type InsightSentencePart, t } from '@micro/ds';
+  type InsightSentencePart,
+} from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { FUNDS, SIM_TODAY } from '../../data';
@@ -174,13 +175,13 @@ export function IndicatorDashboardScreen() {
      للموضعين (مستخدم جديد وغيره) فلا يفترقان. */
   const netWorthSentence: ReadonlyArray<string | InsightSentencePart> = hidden
     ? nw.netWorth === null
-      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع غير معروف حتى المطابقة']
+      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، قيمة مشروعك غير معروف. راجع فلوسك']
       : [
-          'إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع ',
+          'إذا حصّلت مستحقاتك وسددت التزاماتك، قيمة مشروعك ',
           { money: moneyText(nw.netWorth < 0 ? -nw.netWorth : nw.netWorth) },
         ]
     : nw.netWorth === null
-      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
+      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف. راجع فلوسك']
       : nw.netWorth < 0
         ? [
             'إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك ',
@@ -217,7 +218,7 @@ export function IndicatorDashboardScreen() {
     if (total <= 0) return [];
     const rows = top3.map((c) => ({ label: CATEGORY_WORDS[c.category] ?? c.category, fils: c.amount }));
     if (rest.length > 0) {
-      rows.push({ label: 'أخرى', fils: rest.reduce((s, c) => s + c.amount, 0) });
+      rows.push({ label: 'غير ذلك', fils: rest.reduce((s, c) => s + c.amount, 0) });
     }
     // الأعداد الصحيحة بطريقة الباقي الأكبر (فحص المنسق: «الأكبر يأخذ
     // الفرق» أعطى 83/9/5/3 من أصل 460.000 — الصحيح 81/10/6/3):
@@ -231,7 +232,7 @@ export function IndicatorDashboardScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="indicators">
-      <ContextBarShell variant="sub" title="لوحة المؤشرات" backTo={prevName} />
+      <ContextBarShell variant="sub" title="أرقام مشروعك" backTo={prevName} />
       <div className="sim-screen__body">
         {/* §3.1: الفترة فوق البطل — تتمرر مع الصفحة، والاختيار محفوظ
             (معيار 8) في الحالة المخزنة. */}
@@ -246,13 +247,13 @@ export function IndicatorDashboardScreen() {
             {/* §3.7: مستخدم جديد — بلا فترة: EmptyState بأيقونة insights
                 وزر «سجّل بيعاً» يفتح ورقة البيع نفسها، ثم «وضعك الآن» (10). */}
             <EmptyState
-              label={t('c.empty')}
+              label="سجّل أول عملية بيع، وستظهر أرقامك هنا"
               icon={<InsightsIcon size={24} />}
               trailing={<Button onPress={() => dispatch({ type: 'ui/openSheet', id: 'saleOrder' })}>سجّل بيعاً</Button>}
             />
             <Section label="وضعك الآن">
               <InsightCard
-                title={t('rep.networth')}
+                title="قيمة مشروعك"
                 note="حتى اليوم، ولا يتغير مع الفترة."
                 expandable="navigate"
                 onNavigate={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
@@ -292,7 +293,7 @@ export function IndicatorDashboardScreen() {
             />
             {periodEmpty ? (
               <Surface className="sim-indicators-empty-period">
-                <p className="mds-type-body">{t('e.empty_period')}</p>
+                <p className="mds-type-body">لا شيء مسجّل في هذه الفترة</p>
               </Surface>
             ) : (
               <>
@@ -302,7 +303,7 @@ export function IndicatorDashboardScreen() {
                     {f.incomplete ? (
                       <p className="mds-type-caption sim-indicator-line sim-indicator-line--incomplete">
                         <ClockIcon size={14} />
-                        <span>{t('l.incomplete')}</span>
+                        <span>تسجيلك ناقص</span>
                       </p>
                     ) : null}
                     {f.unexplained !== 0 ? (
@@ -420,7 +421,7 @@ export function IndicatorDashboardScreen() {
                       : 'ربحك سنة بسنة'
                 }
                 action={{
-                  label: t('rep.income'),
+                  label: 'كيف حُسب ربحك',
                   onPress: () => dispatch({ type: 'ui/navigate', screen: 'incomeList', kind: 'forward' }),
                 }}
               >
@@ -432,7 +433,7 @@ export function IndicatorDashboardScreen() {
               <Surface density="list">
                 <ObjectRow
                   leading={false}
-                  label={t('rep.income')}
+                  label="كيف حُسب ربحك"
                   trailing={
                     <span className="mds-type-caption">
                       {periodTitleOf(period, SIM_TODAY)}
@@ -446,7 +447,7 @@ export function IndicatorDashboardScreen() {
             {/* §3.3-10: «وضعك الآن» — صافي القيمة آخراً لا يتغير مع الفترة. */}
             <Section label="وضعك الآن">
               <InsightCard
-                title={t('rep.networth')}
+                title="قيمة مشروعك"
                 note="حتى اليوم، ولا يتغير مع الفترة."
                 expandable="navigate"
                 onNavigate={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}

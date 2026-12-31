@@ -58,7 +58,7 @@ export function PricingSavedScreen() {
                   caption={multi
                     ? <>البيع <Money value={(r.total ?? 0) / 1000} /> · التكلفة <Money value={(r.totalCosts ?? 0) / 1000} /></>
                     : <>السعر {p0.price != null ? <Money value={p0.price / 1000} /> : '—'} · التكلفة {u.unitCost != null ? <Money value={u.unitCost / 1000} /> : '—'}</>}
-                  value={complete ? undefined : <StatusBadge tone="waiting" label="غير مكتمل" />}
+                  value={complete ? undefined : <StatusBadge tone="waiting" label="ناقص" />}
                   onPress={() => open(a.id)}
                   trailing={dateText}
                 />

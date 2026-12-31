@@ -105,7 +105,7 @@ export function cancelSaleEffect(input: {
     if (input.refund.mode === 'now') {
       fx.fundDeltas[input.refund.fund] = (fx.fundDeltas[input.refund.fund] ?? 0) - r;
       fx.movements.push(
-        mv('cancelSale', 'out', r, input.date, input.customer, 'رد دفعة — تم الرد الآن', {
+        mv('cancelSale', 'out', r, input.date, input.customer, 'رد دفعة — رددته الآن', {
           fund: input.refund.fund,
           linkedOrderId: input.orderId,
         }),
@@ -159,7 +159,7 @@ export function returnEffect(input: {
     if (input.refund.mode === 'now') {
       fx.fundDeltas[input.refund.fund] = (fx.fundDeltas[input.refund.fund] ?? 0) - y;
       fx.movements.push(
-        mv('return', 'out', y, input.date, input.customer, 'رد قيمة المرتجع — تم الرد الآن', {
+        mv('return', 'out', y, input.date, input.customer, 'رد قيمة المرتجع — رددته الآن', {
           fund: input.refund.fund,
           linkedOrderId: input.orderId,
         }),

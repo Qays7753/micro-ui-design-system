@@ -9,7 +9,7 @@
  * (PLAN-DELIVERY §4 البند 4)، والمبالغ كلها عبر Money، والأرقام غربية
  * 0–9 حصرًا (الموجز §8، ر-24).
  */
-import { ActivityLog, Button, ContactBar, ChevronDownIcon, FavoriteIcon, FilterBar, FilterChips, FilterGroup, FilterRow, IsolatedText, KeyValueList, Money, NextActionCard, ObjectRow, OrderRow, RatingStars, RouteLine, SelectedIcon, Sheet, StatusBadge, Toggle, Well, t } from '@micro/ds';
+import { ActivityLog, Button, ContactBar, ChevronDownIcon, FavoriteIcon, FilterBar, FilterChips, FilterGroup, FilterRow, IsolatedText, KeyValueList, Money, NextActionCard, ObjectRow, OrderRow, RatingStars, RouteLine, SelectedIcon, Sheet, StatusBadge, Toggle, Well } from '@micro/ds';
 import type { ActivityItem } from '@micro/ds';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -1039,7 +1039,7 @@ export function DeliveryFilterBar({
   return (
     <>
       <FilterBar
-        label={t('title.searchFilters')}
+        label="حدّد بحثك"
         count={deliveryFilterCount(filters)}
         onOpen={onOpenPage}
         saved={{ label: 'المحفوظون', selected: filters.favoritesOnly, onPress: () => onPatch({ favoritesOnly: !filters.favoritesOnly }) }}
@@ -1099,7 +1099,7 @@ export function DeliveryFiltersPage({
 
   return (
     <Sheet
-      label={t('title.searchFilters')}
+      label="حدّد بحثك"
       size="full"
       onDismiss={onDismiss}
       /* §4-4 (P02): «امسح الكل» في headerActions الرأس الكامل — عادت
@@ -1117,13 +1117,13 @@ export function DeliveryFiltersPage({
       <div className="sim-sheet__body sim-delivery-filters">
         <FilterGroup title="الطريق">
           <FilterRow
-            label={t('searchFilters.fromWhere')}
+            label="من أين؟"
             value={draft.from || 'أي مكان'}
             chosen={Boolean(draft.from)}
             onPress={() => setChoice('from')}
           />
           <FilterRow
-            label={t('searchFilters.toWhere')}
+            label="إلى أين؟"
             value={draft.to || 'أي مكان'}
             chosen={Boolean(draft.to)}
             onPress={() => setChoice('to')}
@@ -1182,7 +1182,7 @@ export function DeliveryFiltersPage({
       </div>
       {choice ? (
         <Sheet
-          label={choice === 'from' ? t('searchFilters.fromWhere') : t('searchFilters.toWhere')}
+          label={choice === 'from' ? 'من أين؟' : 'إلى أين؟'}
           variant="choice"
           onDismiss={() => setChoice(null)}
         >

@@ -85,7 +85,7 @@ export function CancelSaleSheet({ orderId, onDone }: { orderId: string; onDone: 
                   value={refundMode}
                   onChange={(v) => setRefundMode(v as 'now' | 'later')}
                   leading={[
-                    { value: 'now', label: 'تم الرد الآن' },
+                    { value: 'now', label: 'رددته الآن' },
                     { value: 'later', label: 'لاحقاً' },
                   ]}
                 />

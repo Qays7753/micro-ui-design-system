@@ -494,7 +494,7 @@ function ApplyStepFields({
               {/* رفع محاكى (بلا ملف فعلي في المحاكاة) — زران كما في المواصفة. */}
               <div className="sim-sheet__actions">
                 <Button variant="text" size="sm" onPress={() => patch({ photo: true })}>
-                  {draft.photo ? 'غيّر الصورة' : 'التقط صورة'}
+                  {draft.photo ? 'غيّر الصورة' : 'صوّر الآن'}
                 </Button>
                 <Button variant="text" size="sm" onPress={() => patch({ photo: true })}>
                   {draft.photo ? 'الصورة مرفوعة' : 'اختر من الصور'}

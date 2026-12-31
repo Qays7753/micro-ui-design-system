@@ -138,8 +138,8 @@ export function collectPay(
     const kind: DebtKind = input.direction === 'collect' ? 'priorReceivable' : 'priorPayable';
     const side = input.direction === 'collect' ? 'forYou' : 'againstYou';
     const movement = input.direction === 'collect'
-      ? mv('collect', 'in', input.amount, { date: input.date, party: input.party.trim(), note: input.note || 'تحصيل مستحق سابق', fund: input.fund })
-      : mv('pay', 'out', input.amount, { date: input.date, party: input.party.trim(), note: input.note || 'سداد التزام سابق', fund: input.fund });
+      ? mv('collect', 'in', input.amount, { date: input.date, party: input.party.trim(), note: input.note || 'تحصيل دين قديم لك', fund: input.fund })
+      : mv('pay', 'out', input.amount, { date: input.date, party: input.party.trim(), note: input.note || 'سداد دين قديم عليك', fund: input.fund });
     res.movements.push(movement);
     res.newDebts.push({
       party: input.party.trim(),

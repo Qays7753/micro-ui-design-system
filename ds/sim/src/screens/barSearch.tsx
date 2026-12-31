@@ -20,7 +20,7 @@
  *   تحت GuestShell (يبقى في MarketBody)، لا مربع له أصلاً.
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import { Button, ObjectRow, formatMoney, getMoneyTexts, t } from '@micro/ds';
+import { Button, ObjectRow, formatMoney, getMoneyTexts } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
 import type { Screen } from '../state/types';
@@ -228,8 +228,8 @@ function dayWord(iso: string | null | undefined, base = '2026-11-27'): string {
 const OP_REST: Record<string, string> = {
   opening: 'رصيد افتتاحي',
   deliver: 'تسليم طلب',
-  priorReceivable: t('f.prior_receivable'),
-  priorPayable: t('f.prior_payable'),
+  priorReceivable: 'دين قديم لك',
+  priorPayable: 'دين قديم عليك',
   writeoff: 'شطب',
 };
 
@@ -285,7 +285,7 @@ function financeItems(state: SimState): BarSearchItem[] {
       text: d.party,
       label: d.party,
       caption: `${d.side === 'forYou' ? 'لك' : 'عليك'} ${moneyDisplay(d.remaining)}`,
-      group: t('s.balances'),
+      group: 'لك وعليك',
       open: { type: 'ui/openSheet', id: `object:${d.id}` } as SimAction,
     })),
   ];

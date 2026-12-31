@@ -432,6 +432,7 @@
     "quote",
     "rate",
     "rating",
+    "radius",
     "readOnly",
     "reason",
     "reasons",
@@ -1003,6 +1004,7 @@
     "emptyHint": "NotificationCenter variant=page's empty-state role line (micro-r4/1-notifications §7/N10, القرار 90): «وسطر بحسب الدور» — the app's string, not a design value"
   },
   "unified_props_notes": {
+    "radius": "Surface's corner-radius pick (lg | xl) — MICRO-PANEL-2.0 §8 «المكوّنات»: خيار استدارة xl (radius.xl 24, no border) for the side panel and settings cards; a named token step, never a free value (الوكيل الرابع، جولة الإصلاح 31/12/2026)",
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
     "message": "ContactBar's prefilled WhatsApp text (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
     "whatsAppLabel": "ContactBar's custom WhatsApp label (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
@@ -2722,7 +2724,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/indicators/DashboardNext.tsx": {
-      "rawButtons": 7,
+      "rawButtons": 2,
       "outsideOverrides": 0,
       "colorValues": 1,
       "rawPx": 0
@@ -2890,7 +2892,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/owner/OrdersScreen.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3010,7 +3012,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/panel/PanelScreens.tsx": {
-      "rawButtons": 12,
+      "rawButtons": 9,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3124,7 +3126,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/tools/PricingScreen.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3211,7 +3213,7 @@
       "rawButtons": 0,
       "outsideOverrides": 1,
       "colorValues": 2,
-      "rawPx": 38
+      "rawPx": 34
     },
     "ds/sim/src/screens/market/MarketDetailKit.css": {
       "rawButtons": 0,
@@ -3227,9 +3229,9 @@
     },
     "ds/sim/src/screens/panel/PanelScreens.css": {
       "rawButtons": 0,
-      "outsideOverrides": 6,
+      "outsideOverrides": 4,
       "colorValues": 0,
-      "rawPx": 81
+      "rawPx": 77
     },
     "ds/sim/src/screens/start/StartFlow.css": {
       "rawButtons": 0,
@@ -3247,7 +3249,7 @@
       "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
-      "rawPx": 3
+      "rawPx": 2
     },
     "ds/sim/src/screens/tools/tools.css": {
       "rawButtons": 0,
@@ -3257,9 +3259,9 @@
     },
     "ds/sim/src/sim.css": {
       "rawButtons": 0,
-      "outsideOverrides": 34,
+      "outsideOverrides": 25,
       "colorValues": 0,
-      "rawPx": 110
+      "rawPx": 105
     },
     "ds/sim/src/tailwind-bridge.css": {
       "rawButtons": 0,

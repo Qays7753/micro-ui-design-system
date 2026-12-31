@@ -39,7 +39,7 @@ export const K_SUMMARY: Question84[] = [
           value: null, source: 'رصيدك، وما لك، وما عليك، وربح هذا الشهر',
           summary: {
             lines: [
-              { label: 'الرصيد المتاح', amount: null, icon: 'wallet', target: 'screen:finance' },
+              { label: 'معك الآن', amount: null, icon: 'wallet', target: 'screen:finance' },
               { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'in', target: 'screen:moneyReview' },
               { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'out', target: 'screen:finance' },
               { label: 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
@@ -49,7 +49,7 @@ export const K_SUMMARY: Question84[] = [
         };
       }
       const lines: Line[] = [
-        { label: 'الرصيد المتاح', amount: total, icon: 'wallet', target: 'screen:finance' },
+        { label: 'معك الآن', amount: total, icon: 'wallet', target: 'screen:finance' },
         { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'in', target: 'screen:moneyReview' },
         { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'out', target: 'screen:finance' },
         { label: 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },

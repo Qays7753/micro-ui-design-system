@@ -16,7 +16,7 @@ import type { FormErrorCode } from '../../../state/ownerForms';
 export const FORM_ERRORS: Record<FormErrorCode, string> = {
   'E-AMOUNT': 'المبلغ يجب أن يكون أكبر من صفر',
   'E-NAME-REQUIRED': 'أدخل الاسم',
-  'E-NO-OPEN-BALANCE': 'لا يوجد مستحق مفتوح بهذا الاسم. اختر «مستحق سابق» إذا كان من قبل',
+  'E-NO-OPEN-BALANCE': 'لا يوجد مستحق مفتوح بهذا الاسم. اختر «دين قديم لك» إذا كان من قبل',
   'E-OVERPAY': 'المبلغ أكبر من المتبقي',
   'E-FUTURE-DATE': 'لا يمكن تسجيل حركة مالية بتاريخ مستقبلي',
   'E-BOX-STATE': 'هذا الصندوق غير متاح',

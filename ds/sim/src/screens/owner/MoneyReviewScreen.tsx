@@ -564,7 +564,7 @@ export function MoneyReviewScreen() {
 
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="moneyReview">
-      <ContextBarShell backTo="مشروعي الآن" title="مطابقة الرصيد" />
+      <ContextBarShell backTo="مشروعي الآن" title="راجع فلوسك" />
       <div className="sim-screen__body">
         {/* §4.1-1: «آخر مراجعة {التاريخ}» caption — وبعد الانقطاع جملة
             المحايدة الوحيدة عن الغياب (r.absence_intro — ق4: بلا شارة
@@ -640,7 +640,7 @@ export function MoneyReviewScreen() {
               الفرق غير المفسَّر بنصوصها القائمة. */}
           {countedToday ? (
             <p className="sim-review-result">
-              {state.reviews.lastResult.length === 0 ? 'الرصيد مطابق.' : state.reviews.lastResult.join(' ')}
+              {state.reviews.lastResult.length === 0 ? 'فلوسك مطابقة.' : state.reviews.lastResult.join(' ')}
             </p>
           ) : null}
         </section>

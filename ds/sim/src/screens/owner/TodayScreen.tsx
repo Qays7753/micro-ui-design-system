@@ -46,7 +46,8 @@ import {
   Tile,
   ToolsIcon,
   pluralAr,
-  useAmountVisibility, formatDuration, t } from '@micro/ds';
+  useAmountVisibility, formatDuration,
+} from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { absenceDaysOf, isAbsence, weeklyReminderDue } from '../../state/review';
 import { firstBannerKind } from '../../state/projectStage';
@@ -205,7 +206,7 @@ export function TodayScreen() {
   const forYouTotal = debtsSummary(view.debts).forYou;
   const overdueLine = overdueCount === 0
     ? 'لا متأخر'
-    : pluralAr(overdueCount, { zero: 'لا متأخر', one: 'مبلغ متأخر واحد', two: 'متأخران', few: 'متأخرة', many: 'متأخراً' });
+    : pluralAr(overdueCount, { zero: 'لا متأخر', one: 'متأخر واحد', two: 'متأخران', few: 'متأخرة', many: 'متأخراً' });
 
   // MICRO-R7 (05 §3): بطاقة «يحتاجك» الواحدة — القائمة خام من
   // todayNeedsYouList (S3: يُفلتر بالبحث المعتمد كذلك — نصه عنوانه
@@ -405,7 +406,7 @@ export function TodayScreen() {
               mode="focus"
               onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
             >
-              {t('op.reconcile')}
+              راجع فلوسك
             </Button>
           </Surface>
         ) : null}
@@ -456,7 +457,7 @@ export function TodayScreen() {
                 {
                   /* §2.1: الزر الأول — يُقرأ «لوحة المؤشرات» ويفتحها. */
                   label: 'المؤشرات',
-                  srLabel: t('s.dashboard'),
+                  srLabel: 'أرقام مشروعك',
                   icon: <InsightsIcon size={20} />,
                   onPress: () => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' }),
                 },
@@ -481,7 +482,7 @@ export function TodayScreen() {
             القائمة كلها (N01). لا شيء يحتاجك: القسم يختفي (N07). */}
         {needs.length ? (
           <Section
-            label={t('title.needsYou')}
+            label="يحتاجك"
             caption={needs.length}
             data-section-kind="needs-you"
             onPress={needs.length > 3 ? () => dispatch({ type: 'ui/openSheet', id: 'needsYouAll' }) : undefined}
@@ -511,7 +512,7 @@ export function TodayScreen() {
               <Tile
                 align="center"
                 amountBand={band}
-                label={t('balance.withYouNow')}
+                label="معك الآن"
                 leading={<FundWalletIcon />}
                 /* «—» حين لا نعرفه: Money نفسه يرسم المفقود — لا رقمًا من
                    الحركات وحدها؛ والمخفي يخفي رقمه وحده. */

@@ -34,7 +34,7 @@ export const SCREEN_NAMES = {
   driverDirectory: 'السائقون',
   savedListings: 'المحفوظة',
   products: 'منتجاتي',
-  moneyReview: 'مطابقة الرصيد',
+  moneyReview: 'راجع فلوسك',
   // المساعدة والقص (خلف PANEL_NEXT_READY — لا مدخل)
   help: 'المساعدة',
   cropProject: 'صورة المشروع',
@@ -51,14 +51,14 @@ export const SCREEN_NAMES = {
   // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) + شاشة «أدواتي» (MICRO-TOOLS-1.0
   // §2.2 باسمه المعتمد «أدواتي» في كل مكان — قرارات أدواتي) — الشاشة
   // نفسها تُبنى في الجزء 4 / عند صاحبها.
-  indicators: 'لوحة المؤشرات',
-  incomeList: 'قائمة الدخل',
-  financialPosition: 'المركز المالي',
-  netWorthSources: 'مصادر صافي القيمة',
+  indicators: 'أرقام مشروعك',
+  incomeList: 'كيف حُسب ربحك',
+  financialPosition: 'ما لك وما عليك',
+  netWorthSources: 'من أين جاءت قيمة مشروعك',
   tools: 'أدواتي',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',
-  balances: 'مبالغ لدى السائقين',
+  balances: 'مبالغ عند السائقين',
   deliveryAdmin: 'التوصيل — المهام والبحث',
   market: 'السوق',
   // S-سوق (مواصفة السوق): أسماء الشاشات الجديدة — الثابتة منها؛ أما
@@ -98,7 +98,7 @@ export const SCREEN_NAMES = {
 /** Section titles (10.2 / §5.1). */
 export const SECTIONS = {
   now: 'الآن',
-  needsYou: 'يتطلب إجراءً',
+  needsYou: 'يحتاجك',
   funds: 'الصناديق',
   movements: 'الحركات',
   debts: 'الديون',
@@ -117,7 +117,7 @@ export const SHEETS = {
   project: 'تبديل المشروع',
   notifications: 'الإشعارات',
   ask: 'اسأل مايكرو',
-  needsYouAll: 'كل ما يتطلب إجراءً',
+  needsYouAll: 'كل ما يحتاجك',
   movement: 'سجّل حركة',
   newOperation: 'عملية جديدة',
   newOrder: 'طلب جديد',
@@ -188,11 +188,11 @@ export const NOW_SECTIONS = {
   balance: 'رصيدك',
   todayOrders: 'طلبات اليوم والغد',
   overdueOrders: 'الطلبات المتأخرة',
-  overdueReceivables: 'مستحقات متأخرة',
+  overdueReceivables: 'فلوس لك تأخرت',
   receivables: (amount: string) => `المستحقات لك ${amount}\u00A0د`,
   payables: (amount: string) => `عليك ${amount}\u00A0د`,
-  negativeBanner: 'الرصيد سالب، وقد توجد عملية غير مسجّلة.',
-  startRecon: 'ابدأ المطابقة',
+  negativeBanner: 'رصيدك تحت الصفر. ربما نسيت تسجيل شيء.',
+  startRecon: 'ابدأ المراجعة',
 } as const;
 
 /** The fixed simulation date line under the اليوم header (10.2 (1)). */
@@ -207,7 +207,7 @@ export const ALL = 'الكل';
 /** Order-list filter chips (§2.2.5 item 4): الكل، يحتاجك، الجارية، السجل. */
 export const ORDER_FILTERS = [
   { value: 'all', label: 'الكل' },
-  { value: 'needsYou', label: 'يتطلب إجراءً' },
+  { value: 'needsYou', label: 'يحتاجك' },
   { value: 'running', label: 'الجارية' },
   { value: 'log', label: 'السجل' },
 ] as const;
@@ -240,9 +240,9 @@ export const FINANCE_HERO = {
  *  كلماتها (ما ليس في مانج يبقى على المراجع السابقة). */
 export const NEEDS_YOU_REASONS = {
   quote: 'عروض أسعار سارية',
-  overdueReceivable: 'مستحقات متأخرة',
+  overdueReceivable: 'فلوس لك تأخرت',
   negativeFund: 'صناديق برصيد سالب',
-  incomplete: 'بيانات غير مكتملة',
+  incomplete: 'تسجيلك ناقص',
   deliveredUnpaid: 'طلبات بقيت لك',
   proposal: 'مقترحات تعذّر',
   draft: 'مسودات',

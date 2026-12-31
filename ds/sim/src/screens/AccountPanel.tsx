@@ -50,7 +50,8 @@ import {
   StatusBadge,
   Surface,
   Toggle,
-  ToolsIcon, t } from '@micro/ds';
+  ToolsIcon,
+} from '@micro/ds';
 import { useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { PROJECTS } from '../data';
@@ -244,7 +245,7 @@ export function AccountPanel() {
             trailing={
               <>
                 <span className="mds-type-caption sim-account-notif">
-                  {state.admin.notificationsEnabled ? t('account.notificationsOn') : t('account.notificationsClosed')}
+                  {state.admin.notificationsEnabled ? 'تعمل' : 'مغلقة'}
                 </span>
                 <ForwardIcon size={16} />
               </>
@@ -378,7 +379,7 @@ export function PanelPhotoSheet({ onDismiss }: { onDismiss: () => void }) {
       <div className="sim-sheet__body">
         <Surface>
           <ObjectRow
-            label={t('photo.shootNow')}
+            label="صوّر الآن"
             caption="بالكاميرا مباشرة"
             leading={<CameraIcon size={24} />}
             onPress={() => {

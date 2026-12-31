@@ -38,7 +38,8 @@ import {
   Well,
   BackIcon,
   DebtIcon,
-  useAmountVisibility, t } from '@micro/ds';
+  useAmountVisibility,
+} from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, moneyD, dayDisplay } from '../../data/bookings';
@@ -142,7 +143,7 @@ export function BalancesScreen() {
     return (
       <div className="sim-screen" data-sim-screen-body="balances">
         <ContextBar
-          label={t('tile.actionBalances')}
+          label="مبالغ عند السائقين"
           leading={
             <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
               <BackIcon size={20} />
@@ -159,7 +160,7 @@ export function BalancesScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="balances">
       <ContextBar
-        label={t('tile.actionBalances')}
+        label="مبالغ عند السائقين"
         leading={
           <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />

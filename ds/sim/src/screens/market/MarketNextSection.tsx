@@ -26,7 +26,8 @@ import {
   Sheet,
   TextField,
   Toggle,
-  ActionBar, t } from '@micro/ds';
+  ActionBar,
+} from '@micro/ds';
 import { ListingsIcon } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { useScrollRestore } from '../../motion/scrollRestore';
@@ -40,7 +41,7 @@ import type { MarketFilters } from '../../state/types';
 
 /* كلمات 3/10 (النقطة 10 وTEXTS) — الباقي من MK و1-words. */
 export const NEXT_FILTER_WORDS = {
-  specify: t('title.searchFilters'),
+  specify: 'حدّد بحثك',
   quickLabel: 'اختيارات سريعة',
   place: 'المكان',
   city: 'المدينة',

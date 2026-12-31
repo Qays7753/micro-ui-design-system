@@ -191,7 +191,7 @@ function missionsParts(n: number): AskInlinePart[] {
  *  الكلمات) — والعدد الأكبر في قناته المستقلة. */
 function overdueReceivablesParts(n: number, total: number, firstParty: string | null): AskInlinePart[] {
   if (n === 0) return [w('لا متأخر لك.')];
-  if (n === 1) return [w('مبلغ متأخر واحد: '), a(total), firstParty ? w(` د عند ${firstParty}.`) : w(' د.')];
+  if (n === 1) return [w('متأخر واحد: '), a(total), firstParty ? w(` د عند ${firstParty}.`) : w(' د.')];
   if (n === 2) return [w('متأخران: '), a(total), w(' د.')];
   return [w('متأخرة: '), a(total), w(' د عند '), ...partiesInline(n), w('.')];
 }
@@ -846,7 +846,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
         cellAmount(fundBalance(v.movements, f.id)),
       ] as const);
       return [
-        { kind: 'answer', inline: [w('الرصيد المتاح '), a(total), w(' د.')] },
+        { kind: 'answer', inline: [w('معك الآن '), a(total), w(' د.')] },
         { kind: 'computed', fils: total, source: 'الكاش والحساب معاً كما في المالية' },
         { kind: 'table', headers: ['الصندوق', 'الرصيد'], rows: funds },
       ];
@@ -941,7 +941,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       const parties = openForYou(v.debts).length;
       return [
         { kind: 'answer', inline: [w('وضعك المالي بخمس نقاط:')] },
-        { kind: 'nav', label: `الرصيد المتاح ${word(total)}`.trim(), target: 'screen:finance' },
+        { kind: 'nav', label: `معك الآن ${word(total)}`.trim(), target: 'screen:finance' },
         { kind: 'nav', label: `ربح هذا الشهر ${word(profit)}`.trim(), target: 'screen:indicators' },
         { kind: 'nav', label: `لك ${word(forYou)} عند ${parties === 0 ? 'لا أحد' : `${parties} ${parties === 1 ? 'طرف' : parties === 2 ? 'طرفين' : 'أطراف'}`}`.trim(), target: 'screen:moneyReview' },
         { kind: 'nav', label: `عليك ${word(againstYou)}`.trim(), target: 'screen:finance' },

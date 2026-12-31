@@ -537,7 +537,7 @@ function K01Body({
               icon={<NotifyFillIcon size={20} />}
               end={
                 <span className="sim-apanel-caption">
-                  {role === 'supplier' ? 'متوقفة' : 'مفعّلة'}
+                  {role === 'supplier' ? 'مغلقة' : 'تعمل'}
                 </span>
               }
               onPress={() => openPage('k09')}
@@ -699,7 +699,7 @@ function K01Body({
               <CameraIcon size={24} />
             </span>
             <span className="sim-apanel-row-text">
-              <span className="sim-apanel-row-title">التقط صورة</span>
+              <span className="sim-apanel-row-title">صوّر الآن</span>
             </span>
           </button>
           <button
