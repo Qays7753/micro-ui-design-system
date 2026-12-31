@@ -432,6 +432,7 @@
     "quote",
     "rate",
     "rating",
+    "radius",
     "readOnly",
     "reason",
     "reasons",
@@ -992,6 +993,7 @@
     "emptyHint": "NotificationCenter variant=page's empty-state role line (micro-r4/1-notifications §7/N10, القرار 90): «وسطر بحسب الدور» — the app's string, not a design value"
   },
   "unified_props_notes": {
+    "radius": "Surface's corner-radius pick (lg | xl) — MICRO-PANEL-2.0 §8 «المكوّنات»: خيار استدارة xl (radius.xl 24, no border) for the side panel and settings cards; a named token step, never a free value (الوكيل الرابع، جولة الإصلاح 31/12/2026)",
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
     "message": "ContactBar's prefilled WhatsApp text (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
     "whatsAppLabel": "ContactBar's custom WhatsApp label (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",

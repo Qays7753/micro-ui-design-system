@@ -34,6 +34,17 @@
   }
 }
 
+/* MICRO-PANEL-2.0 §8 (decision 6 — «استدارة البطاقات 16 ← 24 في اللسان
+   والإعدادات»): the xl card. The approved shape is one row of the spec's
+   table — «البطاقة: surface، واستدارة radius.xl (24)، بلا حد» — so the
+   option carries BOTH: the radius.xl corners and no border (the design
+   kit's K01 card: radius-xl + surface + no border at all). The default
+   (lg) is untouched: radius-lg + the hairline surface-edge border. */
+.mds-surface--radius-xl {
+  border-radius: var(--mds-radius-xl);
+  border: none;
+}
+
 /* The focus surface (VISUAL-REVIEW-1.0 ق1 + ج2, unit أ14): ONE per screen,
    on the top needs-you/now section of a hub screen. The background rides
    role.surface-focus (brand-selected-bg — a middle step between white and

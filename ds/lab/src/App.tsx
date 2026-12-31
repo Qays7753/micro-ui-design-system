@@ -2894,6 +2894,17 @@ const NOTIF_DEMO_IDS = {
               </Button>
             </Surface>
           </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.radiusXl')}</span>
+            {/* MICRO-PANEL-2.0 §8 (decision 6): the side panel's and the
+                settings pages' card — radius.xl (24) and no border. */}
+            <Surface radius="xl" data-ds-check="surface-xl">
+              <div className="lab-row-entity">
+                <span className="lab-name">{parties[1]}</span>
+                <Money value={amounts[1]} />
+              </div>
+            </Surface>
+          </div>
         </section>
 
         {/* ---- Well (BRIEF 9.2, 23.1(1)): the inset inside a Surface ---- */}
