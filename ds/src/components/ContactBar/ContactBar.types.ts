@@ -113,10 +113,12 @@ export interface ContactBarProps extends HTMLAttributes<HTMLDivElement> {
    *  the WhatsApp green bg + text-primary), NOT the primary/secondary
    *  swap. A press fills the WhatsApp button with its darker green.
    *  D1 (31/12/2026): `primaryChannel` never moves these two buttons —
-   *  the preference rides one line above the pair. Default `links` is
-   *  the OLD variant (its `primaryChannel` still swaps the places);
-   *  the approved market pair is `channel`. */
-  pair?: 'links' | 'channel';
+   *  the preference rides one line above the pair.
+   *  ROUND-FIX §9 (owner 31/12/2026): `channel` is the DEFAULT pair.
+   *  `links` is the OLD variant (two secondary buttons; `primaryChannel`
+   *  and `whatsAppLabel` swap their places) — it stays for the pages still
+   *  drawn with it and is marked «قديم». */
+  pair?: 'channel' | 'links';
   /** 13-market S14: no internet — both buttons sit on
    *  status-neutral-bg in text-secondary (the model's offline row) and
    *  their links never open. Independent of `disabled` (the daily
