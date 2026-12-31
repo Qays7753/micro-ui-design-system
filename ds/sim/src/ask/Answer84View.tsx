@@ -22,7 +22,7 @@
  * التي فيها مبلغ تسقط من العارض أعلاه).
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import { AskComputedResult, AskTrial, Button, ChartBars, ChartRanked, ChartStacked, ArrowDownLeftIcon, ArrowUpRightIcon, ChartIcon, ClockIcon, FundWalletIcon, HandArrowDownIcon, HandArrowUpIcon, Money, NoteIcon, ObjectRow, OrderIcon, TrayInboxIcon, SegmentedControl, Surface, TasksIcon, Well, AskReplies } from '@micro/ds';
+import { AskComputedResult, AskTrial, Button, ChartBars, ChartRanked, ChartStacked, ChartIcon, ClockIcon, FundWalletIcon, Money, NoteIcon, moneyIconFor, type MoneyIconMeaning, ObjectRow, OrderIcon, TrayInboxIcon, SegmentedControl, Surface, TasksIcon, Well, AskReplies } from '@micro/ds';
 import { PRODUCTS, productUnitCost } from '../data';
 import { moneyText } from '../screens/parts';
 import type { Answer84, Dir84, Icon84, Row84 } from './q84/shared';
@@ -49,18 +49,24 @@ const navigable = (target: string | undefined): target is string =>
   target !== undefined && target !== '' && !target.startsWith('line:') && !target.includes(':');
 
 /** أيقونة سطر الملخص — من مكتبة الأيقونات، 20 كما في الصور (801، 805، 807). */
+const moneyIcon = (meaning: MoneyIconMeaning): ReactNode => {
+  const Icon = moneyIconFor(meaning);
+  return <Icon size={20} />;
+};
+
 const ICON84: Readonly<Record<Icon84, ReactNode>> = {
   wallet: <FundWalletIcon size={20} />,
-  in: <ArrowDownLeftIcon size={20} />,
-  out: <ArrowUpRightIcon size={20} />,
-  // D2: مال ما زال مستحقاً — يد لا سهم
-  'owed-in': <HandArrowDownIcon size={20} />,
-  'owed-out': <HandArrowUpIcon size={20} />,
+  // D2 من المصدر الواحد للمكتبة (lib/money-icons، a377df2e): السهم للمتحرك
+  // واليد للمستحق — لا أيقونة مال تُختار هنا بجوار المصدر الواحد.
+  in: moneyIcon('in'),
+  out: moneyIcon('out'),
+  'owed-in': moneyIcon('forYou'),
+  'owed-out': moneyIcon('againstYou'),
   chart: <ChartIcon size={20} />,
   clock: <ClockIcon size={20} />,
   order: <OrderIcon size={20} />,
   // D2: تحصيل دين (لم يتحرّك بعد) — اليد بسهم لأسفل بدل يد العملات
-  debt: <HandArrowDownIcon size={20} />,
+  debt: moneyIcon('forYou'),
   product: <TrayInboxIcon size={20} />,
   note: <NoteIcon size={20} />,
   tasks: <TasksIcon size={20} />,

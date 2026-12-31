@@ -186,6 +186,7 @@ function FundCardGarden() {
   const [fundPresses, setFundPresses] = useState(0);
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.fundTypes')}</span>
         <div className="mds-fund-card-list">
           <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
@@ -212,6 +213,7 @@ function DebtCardGarden() {
   const [paid, setPaid] = useState(35);
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.forYou'].text}</span>
         <DebtCard
           label="سلمى الحوراني"
@@ -259,6 +261,7 @@ function DebtCardGarden() {
 function DebtSummaryGarden() {
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <DebtSummary forYou={{ value: '57.500', counted: 'من زبونين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
       </div>
