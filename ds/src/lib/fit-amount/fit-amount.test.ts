@@ -204,7 +204,7 @@ describe('measureFit — box mode (Metric, HeroSurface, AmountField)', () => {
     stubCss();
     const run = fakeEl(0);
     CSS_BY_ELEMENT.set(run, { fontSize: '' }); // jsdom computes no font-size
-    expect(measureFit(run, { ladder: FIT_LADDERS.md, box: () => fakeEl(294) })).toBe(0);
+    expect(measureFit(run as unknown as HTMLElement, { ladder: FIT_LADDERS.md, box: () => fakeEl(294) as unknown as HTMLElement })).toBe(0);
     expect(run.style.props.size).toBe(0);
   });
 });
