@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
+import { ArrowDownLeftIcon, HandArrowDownIcon, HandArrowUpIcon } from '../../icons';
 import { ageWords, BalanceRow } from './BalanceRow';
 
 /** A press = pointerdown+up (use-press) and click (onClick buttons). */
@@ -270,5 +271,25 @@ describe('BalanceRow MICRO-R7 06-rows §3 — the trailing slot', () => {
     expect(container.querySelector('.mds-money--below')).not.toBeNull();
     expect(container.querySelector('.mds-money-visual')?.textContent).toContain('−120.500');
     expect(tailSlot(container)?.classList.contains('mds-object-row-time--problem')).toBe(true);
+  });
+});
+
+describe('BalanceRow — the hand for money still owed or due (ROUND-FIX D2)', () => {
+  it('«لك» carries hand-arrow-down and «عليك» hand-arrow-up — never the movement arrow', () => {
+    // D2 amends decision 85: an arrow is money that MOVED (MovementRow); a
+    // debt row is money still owed or due, so its circle carries the hand.
+    const hand = render(<span data-h><HandArrowDownIcon size={20} /></span>);
+    const downHtml = hand.container.querySelector('svg')!.outerHTML;
+    hand.rerender(<span data-h><HandArrowUpIcon size={20} /></span>);
+    const upHtml = hand.container.querySelector('svg')!.outerHTML;
+    hand.rerender(<span data-h><ArrowDownLeftIcon size={20} /></span>);
+    const arrowHtml = hand.container.querySelector('svg')!.outerHTML;
+    hand.unmount();
+    const forYou = render(<BalanceRow label="فستان سهرة" amount="45.000" direction="in" />);
+    expect(forYou.container.querySelector('.mds-row-circle svg')!.outerHTML.replace(/ style="[^"]*"/, '')).toBe(downHtml.replace(/ style="[^"]*"/, ''));
+    expect(forYou.container.querySelector('.mds-row-circle svg')!.outerHTML).not.toBe(arrowHtml);
+    forYou.unmount();
+    const against = render(<BalanceRow label="فستان سهرة" amount="20.000" direction="out" />);
+    expect(against.container.querySelector('.mds-row-circle svg')!.outerHTML.replace(/ style="[^"]*"/, '')).toBe(upHtml.replace(/ style="[^"]*"/, ''));
   });
 });
