@@ -68,6 +68,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { ClockIcon, HistoryIcon, RetryIcon, RecordingDoneIcon, CloseIcon, DangerIcon, ForwardIcon, ToneDoneIcon, ToneProblemIcon } from '../../icons';
+import { IsolatedText } from '../../lib/isolate';
 import { getToken } from '../../tokens/tokens';
 import { AmountField } from '../AmountField/index';
 import { Button } from '../Button/index';
@@ -410,7 +411,7 @@ export function AskDraftCard({
             ) : null}
             {uncertain && row.value ? (
               <span className="mds-ask-draft-row-uncertain-note">
-                <span className="mds-ask-draft-row-value mds-type-body-strong">{row.value}</span>
+                <span className="mds-ask-draft-row-value mds-type-body-strong">{typeof row.value === 'string' ? <IsolatedText text={row.value} /> : row.value}</span>
                 <span className="mds-ask-draft-confirm-note mds-type-caption">
                   {t('askDraft.confirmIt')}
                   <ForwardIcon size={16} />
@@ -434,7 +435,7 @@ export function AskDraftCard({
               {t('askDraft.badgeUnsaved')}
             </span>
           ) : !uncertain && row.value ? (
-            <span className="mds-ask-draft-row-value mds-type-body-strong">{row.value}</span>
+            <span className="mds-ask-draft-row-value mds-type-body-strong">{typeof row.value === 'string' ? <IsolatedText text={row.value} /> : row.value}</span>
           ) : null}
         </>
       );
