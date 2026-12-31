@@ -2,7 +2,7 @@
  * ChartBars.types.ts — props of the vertical bars chart
  * (BATCH2-SPECS §8.1 + §8.2 + MANAGE 3.12).
  */
-import type { HTMLAttributes, Ref } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
 /** One bar: the period label under it, the value, and the MANAGE 3.12
  *  incomplete flag (ن-خ28). */
@@ -21,6 +21,12 @@ export interface ChartBarItem {
 }
 
 export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  /** ROUND-FIX B5 (R4/2): the chart's title — the answer the chart
+   *  gives — as the head line ABOVE the chart (lib/chart-kit's
+   *  ChartTitle). It wraps on as many lines as it needs; it is never
+   *  clamped. A string is isolated (its digits) and read before the
+   *  chart's own words. */
+  label?: ReactNode;
   /** The bars, 2–12 (more is the app's aggregation — 8.1 item 2). */
   items: readonly ChartBarItem[];
   /** §8.0 «الأحدث»: the LATEST point's index — the APP designates it (a

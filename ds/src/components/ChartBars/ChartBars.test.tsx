@@ -306,3 +306,20 @@ describe('ChartBars — the written loss value is never covered (ROUND-FIX A2, R
     expect(pill.slice(0, pill.indexOf('}'))).toContain('background-color: var(--mds-color-surface)');
   });
 });
+
+describe('ChartBars — the title is never clamped (ROUND-FIX B5, R4/2)', () => {
+  it('`label` renders the answer as the head line ABOVE the chart, before the img in the document', () => {
+    // The review's picture (lib-review/4 §2): the answer title was cut
+    // after two lines on the 200% font («…أعـ…»). The chart now owns its
+    // title (lib/chart-kit ChartTitle): one block, no clamp.
+    const { container } = render(<ChartBars label="مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس" items={DAYS} />);
+    expect(container.querySelector('.mds-chart-title')?.textContent).toBe('مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس');
+    expect(container.querySelector('[role="img"]')?.getAttribute('aria-label')?.startsWith('مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس. ')).toBe(true);
+    // the title comes BEFORE the chart in the document
+    expect(container.firstElementChild?.classList.contains('mds-chart-title')).toBe(true);
+    // without a label nothing precedes the chart and its words are unchanged
+    const plain = render(<ChartBars items={DAYS} />);
+    expect(plain.container.querySelector('.mds-chart-title')).toBeNull();
+    expect(plain.container.firstElementChild?.getAttribute('role')).toBe('img');
+  });
+});
