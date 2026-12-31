@@ -14,6 +14,10 @@
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 export interface SidePanelProps extends HTMLAttributes<HTMLDivElement> {
+    /** `layout="list"` (أمر المالك، جولة المكوّنات — البند 3): جسم اللوحة
+     *  بلا حشوة — المحتوى (بطاقات وصفوف) يحمل حشوته بنفسه كما في نموذج
+     *  3-panel K01، فلا يتضاعف الهامش. مكان قاعدة كانت في شاشة القائمة. */
+    layout?: 'default' | 'list';
     /** The app's open state (ACCOUNT-PANEL §ج — unlike Sheet's mount-to-open,
      *  the panel carries `open`): true shows the panel with its entrance
      *  motion; false plays the exit motion, fires onClosed when it lands,

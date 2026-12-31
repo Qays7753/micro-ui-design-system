@@ -742,6 +742,11 @@ export declare const tokens: {
         readonly "row-circle": 40;
         readonly "row-fils": "75%";
         readonly "sheet-short-max": "62%";
+        readonly "frame-nav": 240;
+        readonly "split-list": 360;
+        readonly "window-width": 480;
+        readonly "photo-tile-min": 200;
+        readonly "decision-button": 160;
         readonly "movement-detail-row": 44;
         readonly "money-quad": {
             readonly cell: 104;
@@ -1169,6 +1174,7 @@ export declare const tokens: {
         };
         readonly "start-art-welcome-cycle": 10000;
         readonly "notification-returned": 1070;
+        readonly "decision-guard-ms": 600;
         readonly "page-search-guest-return": 100;
         readonly "page-search-return": 140;
         readonly "slide-name": {
@@ -1197,6 +1203,7 @@ export declare const tokens: {
         readonly "phone-max": 430;
         readonly "tablet-min": 744;
         readonly "content-max": 720;
+        readonly "laptop-min": 1024;
     };
     readonly quality: {
         readonly "font-layout-shift-max-px": 2;

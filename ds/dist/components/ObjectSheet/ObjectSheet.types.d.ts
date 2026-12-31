@@ -9,6 +9,7 @@
  * app passes as children.
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { SheetProps } from '../Sheet/index';
 /** The sheet's data states (§1.19-4): idle shows the full anatomy;
  *  loading rests the header skeleton plus two surface skeletons; error
  *  composes ErrorState (§1.21) in the content's place; locked composes
@@ -38,6 +39,10 @@ export interface ObjectSheetProps extends Omit<HTMLAttributes<HTMLDivElement>, '
      *  icon (§1.19-2: edit/delete ride here). Forwarded to Sheet's
      *  additive slot beside the close. */
     headerActions?: ReactNode;
+    /** شكل الورقة يُمرَّر إلى Sheet كما هو (أمر المالك، جولة المكوّنات
+     *  البند 2هـ): `full` هو لوح التفاصيل الثابت (92%) وصفحة الطلب
+     *  تفتح به من أول مرة؛ والافتراضي (detail) كما هو. */
+    variant?: SheetProps['variant'];
     /** Fires when the sheet asks to close (Sheet's own contract). */
     onDismiss: () => void;
     /** Fires when the composed Sheet's exit motion has COMPLETED — right
