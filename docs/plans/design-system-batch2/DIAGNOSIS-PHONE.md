@@ -2580,7 +2580,8 @@
 - **المطلوب:** إنزال المثبّت إلى ‏0 برفعة وحده، أو إبقاء عيّنة مقصودة في الـfixtures إن كان المثبّت يقيسها.
 - **الحالة:** مفتوحة عند صاحب البوابة.
 
-### 345. `design-standard-check --mode sim --roles guest` على main: 13.50 (زاوية بلاطة السوق 20 لا 8) وانهيار 13/internal على فلترات «السوق التالي» — لصاحبيهما (رصد الوكيل الثالث، 31/12/2026)
+### 345.- **الحالة (الرابع، 1/1/2027):** مغلقة: المثبّت نُزل إلى ‏0 (الرقم المقاس) في `tools/ds-gates/config.json`؛ `ds-condition-var` على الشجرة بعد الدمج ‏1 ok و0 فاشلة، وprove ناجح (العيّنة السيئة تُسقطها والنظيفة تجتاز).
+ `design-standard-check --mode sim --roles guest` على main: 13.50 (زاوية بلاطة السوق 20 لا 8) وانهيار 13/internal على فلترات «السوق التالي» — لصاحبيهما (رصد الوكيل الثالث، 31/12/2026)
 - **الرصد (الثالث، على main بعد الدمج مع ‏70293b64، أثناء فحص الجرس ‏D9):** `uv run python ds/tools/design-standard-check.py --mode sim --roles guest --engine chromium --fonts 100` يعطي ‏167 ok و2 فاشل: (1) ‏13.50/chromium@sim:guest:market:f100: «button.mds-tile.mds-tile--action زاوية top-left محسوبة 20 والمطلوب 8» — ‏Tile (الرابع)؛ (2) ‏13/internal: «الأداة انهارت: TimeoutError … waiting for locator("[data-market-next-filters] button[aria-label*=\"الفلاتر\"]")» على شاشة السوق التالية — المحاكاة (الأول). لا علاقة لهما بالجرس؛ 13.35 (لا جرس ولا «اسأل» للزائر) ناجح.
 - **المطلوب:** من الرابع ضبط زاوية بلاطة السوق، ومن الأول/المنسق موضع مسبار الفلاتر أو ثباته.
 - **الحالة:** مفتوحة عند الرابع (1) والأول (2).
@@ -2739,6 +2740,7 @@
 - **الخلفية:** 276/6 (السوق، نموذج S12 ‎.dpr .nm .u): وحدة «د» في السعر الكبير 0.6em من حجمه؛ اليوم قاعدة في `MarketDetailKit.css` (123–126) على `Money` من خارجه. الخيار في المكوّن (`unit="small"`) جاهز في تصميمه لكن `tokens.json` ليس فيه رمز للقيمة، وds-raw-values يمنع 0.6em خاماً في المكتبة.
 - **المطلوب:** رمز `type.money-unit-small-size: 0.6em` في `tokens.json` (كما `type.money-fils-small-size: 68%`)، فيصل الثاني الخيار `unit="small"` بخطه وعيّنته واختباره ويحذف قاعدة الشاشة.
 - **الحالة:** مفتوحة عند الرابع.
+- **الحالة (الرابع، 1/1/2027):** جاهز على main: ‏`type.money-unit-small-size = 0.6em` في `tokens.json` ومتغيرها `--mds-type-money-unit-small-size`، و`tokens:check` أخضر. بقي على الثاني وصْل الخيار `unit="small"` بها وحذف قاعدة الشاشة.
 
 ### 328. طلبات D2 (اليد للدين والسهم للحركة) عند أصحابها — رصد الثاني بعد كشف مكوّناته (31/12/2026)
 - **المصدر الواحد:** أضاف الثاني `lib/money-icons.ts` (يُصدَّر من `index.ts`): `MONEY_ICONS` و`moneyIconFor()` — `in` ← arrows-down-left، `out` ← arrows-up-right، `transfer` ← transfer، `forYou` («لك») ← hand-arrow-down، `againstYou` («عليك») ← hand-arrow-up. صفوف الثاني (MovementRow وBalanceRow) تقرأ منه.
@@ -2751,7 +2753,9 @@
 - **الرصد:** `uv run python tools/ds-gates/ds-token-flow.py` → `defined-names: 1 اسم مستعمل بلا تعريف ولا ضبط زمن تشغيل موثق: --mds-object-row-tight-padding-block`؛ المصدر `ObjectRow.css:530` و`OrderRow.css:382` (كثافة `tight`، الرفعة 5bcc63cf1) بخاصية مكوّنية محلية مع بديل.
 - **المطلوب:** إما تعريفها في `tokens.json` أو توثيقها في `config.json.token_flow_runtime` (ملك الرابع).
 - **الحالة:** مفتوحة عند الثالث والرابع.
+- **الحالة (الرابع، 1/1/2027):** وُثّقت في `config.json.token_flow_runtime` بالاسم والسبب (خاصية يضبطها المضيف على الصف، وبديل في ‏var()؛ وتعريفها في `tokens.json` يثبّتها على كل الصفوف)؛ `ds-token-flow` على الشجرة بعد الدمج ‏4 ok و0 فاشلة.
 ### 306. بوابة `ds-sim-raw` حمراء على main بعد رفعة Money (‏ffe9c4fbf): ‏`sim.css` فيها 24 قاعدة خارجية والمثبّت 25 — للثاني (رصد الوكيل الأول قبل رفع ب11، 1/1/2027)
 - **الرصد:** `ds-sim-raw/outsideOverrides | ds/sim/src/sim.css: 24 < pinned 25 — lower the pin to 24` على main مدموجًا (‏914d065d5)؛ آخر من عدّل `sim.css` هو ffe9c4fbf (حذف قاعدة تُعيد تنسيق مكوّن من خارجه) ولم يُتبع بإنزال المثبّت في `tools/ds-gates/config.json`.
 - **المطلوب من الثاني:** `"outsideOverrides": 24` لملف `sim.css` في المثبّتات (الإنزال هو الإجراء الصحيح: القاعدة حُذفت فلاعودة لها).
 - **الحالة:** مفتوحة عند الثاني.
+- **الحالة (الرابع، 1/1/2027):** أُنزل المثبّت إلى ‏24 (الرقم المقاس، بلا زيادة في أي ملف)؛ `ds-sim-raw` على الشجرة بعد الدمج ‏8 ok و0 فاشلة، وprove ناجح.
