@@ -100,7 +100,7 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(titleBlock).not.toContain('text-overflow: ellipsis');
   });
 
-  it('DIAGNOSIS-PHONE #2 + C2.2 (البند 104): the end keeps its content width and DROPS BELOW the text when the row cannot hold both — nothing truncates, the money value keeps nowrap', () => {
+  it('DIAGNOSIS-PHONE #2 + C2.2 (البند 104) + R1/12: the end keeps its content width and DROPS BELOW the text when the row cannot hold both — the money value keeps nowrap, and an end line longer than the whole row wraps instead of pushing the value off-screen', () => {
     // The library decision recorded in the diagnosis: long REAL text in
     // the end column would re-overflow 320 screens again — the trailing
     // secondary line joins the caption\'s own wrap story, while the VALUE
@@ -115,19 +115,25 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     // check 9\'s separator units could never fit.
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
     const timeBlock = css.split('.mds-object-row-time {')[1]?.split('}')[0] ?? '';
-    /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك — سطر الوقت
-       واحد (nowrap)، وإن ضاق الصف نزل عموده كله تحت الاسم
-       (flex-wrap على الصف) فلا قصّ ولا لفّ عنده. */
-    expect(timeBlock).toContain('white-space: nowrap');
-    expect(timeBlock).not.toContain('overflow-wrap: anywhere');
+    /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك. R1/12 (جولة
+       الإصلاح 31/12/2026): «سطر الوقت واحد» كان nowrap مطلقاً، فسطر
+       نهاية أطول من الصف كله وسّع عمود النهاية (579px على 360/200%)
+       فخرج المبلغ من الشاشة كله (‏-268 إلى ‏-116). العقد الآن: الوقت
+       سطر واحد ما دام يتّسع (العمود بعرض محتواه بلا التفاف)، وسقف
+       العمود 100% من الصف، وما جاوز الصف يلتف داخل عموده. */
+    expect(timeBlock).toContain('white-space: normal');
+    expect(timeBlock).not.toContain('white-space: nowrap');
+    expect(timeBlock).toContain('overflow-wrap: anywhere');
     const valueBlock = css.split('.mds-object-row-value {')[1]?.split('}')[0] ?? '';
     expect(valueBlock).toContain('white-space: nowrap');
     const endBlock = css.split('.mds-object-row-end {')[1]?.split('}')[0] ?? '';
     /* MICRO-R7 (ما يُحذف): سقف النصف (max-inline-size: 50%) حُذف —
        عمود النهاية بعرض محتواه (flex: none) وأرضيته سطر القيمة
        (min-content)، والصف يلفّه تحت النص حين لا يتّسعان — لا قص
-       أبداً. */
+       أبداً. R1/12: سقف الصف كله (100%) يحل محل سقف النصف — لا يمنع
+       المبلغ ولا يقصه، ويمنع وحده السطر الأطول من الصف أن يخرج به. */
     expect(endBlock).toContain('flex: none');
+    expect(endBlock).toContain('max-inline-size: 100%');
     expect(endBlock).not.toContain('max-inline-size: 50%');
     const rowBlock = css.split('.mds-object-row {')[1]?.split('}')[0] ?? '';
     expect(rowBlock).toContain('flex-wrap: wrap');
@@ -506,5 +512,33 @@ describe('البند 231 — مُقصّ السطرين المشترك لا تب�
     // البند 231: قاعدة أعلى من nowrap العامة على الجمع نفسه.
     expect(css).toMatch(/\.mds-object-row-title\.mds-clamp-2\s*\{[^}]*white-space:\s*normal/s);
     expect(css).toMatch(/\.mds-object-row-title\.mds-clamp-2\s*\{[^}]*overflow-wrap:\s*anywhere/s);
+  });
+});
+
+describe('جولة الإصلاح 31/12/2026 (ObjectRow)', () => {
+  const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+
+  it('284 (K03): the current row paints the selected background, and its pressed face the selected-pressed colour', () => {
+    expect(css).toMatch(/\.mds-object-row--current \{[^}]*background-color: var\(--mds-role-selected-bg\)/);
+    expect(css).toMatch(
+      /\.mds-object-row--current:not\(\.mds-object-row--passive\):active,[\s\S]*?background-color: var\(--mds-role-selected-pressed\)/,
+    );
+    expect(ObjectRowStates).toContain('current');
+    const { container } = render(<ObjectRow label="ورشة الياسمين" leading="و" selected />);
+    expect(container.querySelector('.mds-object-row--current')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row')?.getAttribute('aria-current')).toBe('true');
+  });
+
+  it('280: the flex-start (photo beside the first line) rule is for two-line rows only — a one-line row with a mark node centers on it', () => {
+    const rule = css.split('\n.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(.mds-object-row--single)')[1]?.split('}')[0] ?? '';
+    expect(rule).toContain('align-items: flex-start');
+    expect(css).not.toMatch(/\.mds-object-row:has\(> \.mds-object-row-icon > \.mds-entity-mark\):not\(:has\(\.mds-object-row-value\)\):not\(:has\(\.mds-object-row-end button, \.mds-object-row-end \.mds-button\)\) \{\s*flex-wrap: wrap;\s*align-items: flex-start;/);
+  });
+
+  it('MICRO-ADMIN: hover paints the press colour, on hover-capable devices only, skipping passive/current/disabled rows (patch verbatim)', () => {
+    expect(css).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(css).toMatch(
+      /\.mds-object-row:not\(\.mds-object-row--passive, \.mds-object-row--current, :disabled\):hover \{\s*background-color: var\(--mds-role-pressed-on-surface\);/,
+    );
   });
 });

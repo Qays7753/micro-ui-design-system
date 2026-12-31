@@ -1992,6 +1992,78 @@ export declare const arBase: {
         readonly kind: "sentence";
         readonly text: "لم تغيّر شيئاً بعد.";
     };
+    readonly 'beforeAfter.was': {
+        readonly kind: "caption";
+        readonly text: "كان";
+    };
+    readonly 'beforeAfter.now': {
+        readonly kind: "caption";
+        readonly text: "صار";
+    };
+    readonly 'gallery.new': {
+        readonly kind: "badge";
+        readonly text: "جديدة";
+    };
+    readonly 'gallery.rejected': {
+        readonly kind: "badge";
+        readonly text: "مرفوضة";
+    };
+    readonly 'gallery.photo': {
+        readonly kind: "caption";
+        readonly text: "صورة {n}";
+    };
+    readonly 'gallery.reject': {
+        readonly kind: "button";
+        readonly text: "ارفضها";
+    };
+    readonly 'gallery.restore': {
+        readonly kind: "button";
+        readonly text: "أعدها";
+    };
+    readonly 'gallery.srReject': {
+        readonly kind: "screen-reader";
+        readonly text: "ارفض الصورة {n}";
+    };
+    readonly 'gallery.srRestore': {
+        readonly kind: "screen-reader";
+        readonly text: "أعد الصورة {n}";
+    };
+    readonly 'gallery.srOpen': {
+        readonly kind: "screen-reader";
+        readonly text: "كبّر الصورة {n}";
+    };
+    readonly 'datePicker.format': {
+        readonly kind: "error";
+        readonly text: "اكتب التاريخ هكذا: 31/12/2029";
+    };
+    readonly 'datePicker.beforeMin': {
+        readonly kind: "error";
+        readonly text: "اختر تاريخاً بعد {min}";
+    };
+    readonly 'datePicker.afterMax': {
+        readonly kind: "error";
+        readonly text: "اختر تاريخاً قبل {max}";
+    };
+    readonly 'datePicker.openCalendar': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، افتح التقويم";
+    };
+    readonly 'frame.menu': {
+        readonly kind: "screen-reader";
+        readonly text: "القائمة";
+    };
+    readonly 'frame.menuCount': {
+        readonly kind: "screen-reader";
+        readonly text: "القائمة، {count} بانتظارك";
+    };
+    readonly 'frame.new': {
+        readonly kind: "screen-reader";
+        readonly text: "فيه جديد";
+    };
+    readonly 'frame.skip': {
+        readonly kind: "button";
+        readonly text: "انتقل إلى المحتوى";
+    };
     readonly 'beforeAfter.belowZero': {
         readonly kind: "badge";
         readonly text: "تحت الصفر";
@@ -4116,6 +4188,10 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "أزل";
     };
+    readonly 'filterChips.more': {
+        readonly kind: "button";
+        readonly text: "أظهر المزيد";
+    };
     readonly 'ask.suggestions': {
         readonly kind: "title";
         readonly text: "اقتراحات";
@@ -4130,7 +4206,7 @@ export declare const arBase: {
     };
     readonly 'ask.adviceSource': {
         readonly kind: "help";
-        readonly text: "من المساعد الذكي. لا يعرف شيئاً عن مشروعك، وقد يخطئ.";
+        readonly text: "كتبها المساعد الذكي لأي مشروع. لم يرَ أرقامك، وقد يخطئ.";
     };
     readonly 'ask.consent.sent': {
         readonly kind: "title";
@@ -4259,6 +4335,10 @@ export declare const arBase: {
     readonly 'state.focusSurface': {
         readonly kind: "badge";
         readonly text: "سطح التركيز";
+    };
+    readonly 'state.radiusXl': {
+        readonly kind: "badge";
+        readonly text: "استدارة أكبر";
     };
     readonly 'state.driverDensity': {
         readonly kind: "badge";
@@ -9492,6 +9572,78 @@ export declare const ar: {
         readonly kind: "sentence";
         readonly text: "لم تغيّر شيئاً بعد.";
     };
+    'beforeAfter.was': {
+        readonly kind: "caption";
+        readonly text: "كان";
+    };
+    'beforeAfter.now': {
+        readonly kind: "caption";
+        readonly text: "صار";
+    };
+    'gallery.new': {
+        readonly kind: "badge";
+        readonly text: "جديدة";
+    };
+    'gallery.rejected': {
+        readonly kind: "badge";
+        readonly text: "مرفوضة";
+    };
+    'gallery.photo': {
+        readonly kind: "caption";
+        readonly text: "صورة {n}";
+    };
+    'gallery.reject': {
+        readonly kind: "button";
+        readonly text: "ارفضها";
+    };
+    'gallery.restore': {
+        readonly kind: "button";
+        readonly text: "أعدها";
+    };
+    'gallery.srReject': {
+        readonly kind: "screen-reader";
+        readonly text: "ارفض الصورة {n}";
+    };
+    'gallery.srRestore': {
+        readonly kind: "screen-reader";
+        readonly text: "أعد الصورة {n}";
+    };
+    'gallery.srOpen': {
+        readonly kind: "screen-reader";
+        readonly text: "كبّر الصورة {n}";
+    };
+    'datePicker.format': {
+        readonly kind: "error";
+        readonly text: "اكتب التاريخ هكذا: 31/12/2029";
+    };
+    'datePicker.beforeMin': {
+        readonly kind: "error";
+        readonly text: "اختر تاريخاً بعد {min}";
+    };
+    'datePicker.afterMax': {
+        readonly kind: "error";
+        readonly text: "اختر تاريخاً قبل {max}";
+    };
+    'datePicker.openCalendar': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، افتح التقويم";
+    };
+    'frame.menu': {
+        readonly kind: "screen-reader";
+        readonly text: "القائمة";
+    };
+    'frame.menuCount': {
+        readonly kind: "screen-reader";
+        readonly text: "القائمة، {count} بانتظارك";
+    };
+    'frame.new': {
+        readonly kind: "screen-reader";
+        readonly text: "فيه جديد";
+    };
+    'frame.skip': {
+        readonly kind: "button";
+        readonly text: "انتقل إلى المحتوى";
+    };
     'beforeAfter.belowZero': {
         readonly kind: "badge";
         readonly text: "تحت الصفر";
@@ -11532,6 +11684,10 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "أزل";
     };
+    'filterChips.more': {
+        readonly kind: "button";
+        readonly text: "أظهر المزيد";
+    };
     'ask.suggestions': {
         readonly kind: "title";
         readonly text: "اقتراحات";
@@ -11546,7 +11702,7 @@ export declare const ar: {
     };
     'ask.adviceSource': {
         readonly kind: "help";
-        readonly text: "من المساعد الذكي. لا يعرف شيئاً عن مشروعك، وقد يخطئ.";
+        readonly text: "كتبها المساعد الذكي لأي مشروع. لم يرَ أرقامك، وقد يخطئ.";
     };
     'ask.consent.sent': {
         readonly kind: "title";
@@ -11675,6 +11831,10 @@ export declare const ar: {
     'state.focusSurface': {
         readonly kind: "badge";
         readonly text: "سطح التركيز";
+    };
+    'state.radiusXl': {
+        readonly kind: "badge";
+        readonly text: "استدارة أكبر";
     };
     'state.driverDensity': {
         readonly kind: "badge";

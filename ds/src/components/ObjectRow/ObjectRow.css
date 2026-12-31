@@ -143,6 +143,11 @@
      محتواه، والمبلغ لا يُقص أبداً: إن لم يتّسع مع الأرضية نزل تحت
      الاسم (flex-wrap على الصف). */
   min-inline-size: min-content;
+  /* R1/12 (جولة الإصلاح 31/12/2026): عمود النهاية لا يعرض أشد من صفه.
+     سطر نهاية أطول من الصف كله كان يوسّع العمود فيخرج المبلغ من الشاشة
+     (على خط 200%: ‏-268 إلى ‏-116 على 360). الآن يسقط العمود تحت الاسم
+     بعرض الصف، ويلتف سطر النهاية داخله، والمبلغ في مكانه. */
+  max-inline-size: 100%;
 }
 
 .mds-object-row-value {
@@ -169,10 +174,13 @@
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
-  /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك — سطر الوقت
-     واحد: إن ضاق الصف نزل عموده كله تحت الاسم (flex-wrap) فلا قصّ
-     ولا لفّ عنده. */
-  white-space: nowrap;
+  /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك. R1/12 (جولة
+     الإصلاح 31/12/2026): سطر الوقت واحد ما دام يتّسع في صفه — العمود
+     بعرض محتواه (flex: none) فيبقى النص سطراً واحداً. وحده السطر الأطول
+     من الصف كله يلتف داخل العمود (سقفه 100%)، فلا يوسّع العمود فيدفع
+     المبلغ خارج الشاشة. */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* الحالة كلمة ملوّنة مكان الشارة (MICRO-R7 §1). */
@@ -246,10 +254,15 @@
    تبقى الصورة محاذاة لأول سطر النص لا متوسطة مع المجموع —
    align-items: flex-start لهذه الحالة وحدها، فترى العين الصورة
    بجانب الكلام دائمًا والشارة أسفل. */
-.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(.mds-object-row--single):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
   flex-wrap: wrap;
   align-items: flex-start;
 }
+
+/* البند 280 (جولة الإصلاح 31/12/2026): صف بعلامة صورة 64 وبسطر واحد
+   (صفّا الشعار في صفحات الحساب) — النص في وسط ارتفاع العلامة. قاعدة
+   ج1-3 أعلاه تخص الصف ذا السطرين فقط (الشارة تنزل وحدها تحت النص)،
+   فصارت تستثني الصف الواحدي (--single) الذي يتوسط نصه أصلاً. */
 
 /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
    بلون المشكلة، كما كان يرسم في المحاكاة (سجّل الخروج/احذف
@@ -469,4 +482,25 @@
    السطرين خلافاً للصورة. */
 .mds-object-row--share .mds-object-row-end {
   align-self: flex-start;
+}
+
+/* البند 284 (MICRO-PANEL-2.0 §2، K03 — جولة الإصلاح 31/12/2026): الصف
+   الحالي لمجموعته بخلفية brand-selected-bg على الصف كله (بلا استدارة
+   ولا حشوة عائمة)، وعلامة ✓ من المضيف كما كانت. الضغط عليه بلون
+   الضغط المختار نفسه، وهندسة الإبراز العائمة (أعلاه) باقية. */
+.mds-object-row--current {
+  background-color: var(--mds-role-selected-bg);
+}
+
+.mds-object-row--current:not(.mds-object-row--passive):active,
+.mds-object-row--current:not(.mds-object-row--passive)[data-pressed],
+.mds-object-row--current:not(.mds-object-row--passive).mds-object-row--pressed {
+  background-color: var(--mds-role-selected-pressed);
+}
+
+/* MICRO-ADMIN: مرور الفأرة، بلون الضغط نفسه. لا يصل إلى اللمس (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-object-row:not(.mds-object-row--passive, .mds-object-row--current, :disabled):hover {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
 }
