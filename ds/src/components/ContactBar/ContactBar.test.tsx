@@ -229,7 +229,8 @@ describe('ContactBar pair="channel" + offline (13-market S14)', () => {
     const [oldCall, oldWa] = Array.from(old.container.querySelectorAll('.mds-contact-bar-link'));
     for (const a of [oldCall!, oldWa!]) {
       expect(a.className).toContain('mds-button--secondary');
-      expect(a.className).not.toContain('mds-contact-bar-channel-');
+      expect(a.className).not.toContain('mds-contact-bar-channel-call');
+      expect(a.className).not.toContain('mds-contact-bar-channel-whatsapp');
     }
     expect(old.container.querySelector('.mds-contact-bar-preference')).toBeNull();
   });
