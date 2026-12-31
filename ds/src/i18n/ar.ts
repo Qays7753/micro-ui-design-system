@@ -1293,6 +1293,7 @@ export const arBase = {
   // MAIN-SCREENS-1.1 §1.1 (unit ج2): the bar tile family specimen's row.
   'state.barTile': { kind: 'badge', text: 'بلاطة الشريط' },
   'state.focusSurface': { kind: 'badge', text: 'سطح التركيز' },
+  'state.radiusXl': { kind: 'badge', text: 'استدارة أكبر' },
   'state.driverDensity': { kind: 'badge', text: 'كثافة السائق' },
   'state.emptySection': { kind: 'badge', text: 'فارغ' },
   'title.tile': { kind: 'title', text: 'البلاطات' },

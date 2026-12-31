@@ -2894,6 +2894,17 @@ const NOTIF_DEMO_IDS = {
               </Button>
             </Surface>
           </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.radiusXl')}</span>
+            {/* MICRO-PANEL-2.0 §8 (decision 6): the side panel's and the
+                settings pages' card — radius.xl (24) and no border. */}
+            <Surface radius="xl" data-ds-check="surface-xl">
+              <div className="lab-row-entity">
+                <span className="lab-name">{parties[1]}</span>
+                <Money value={amounts[1]} />
+              </div>
+            </Surface>
+          </div>
         </section>
 
         {/* ---- Well (BRIEF 9.2, 23.1(1)): the inset inside a Surface ---- */}
@@ -6217,6 +6228,27 @@ const NOTIF_DEMO_IDS = {
                 label={projects[0] ?? t('row.sampleTitle')}
                 caption={t('row.sampleCaption')}
                 leading={<EntityMark value={projects[0] ?? t('row.sampleTitle')} />}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">الصف الحالي (‏284 — K03) · وصفف بعلامة 64 وسطر واحد (‏280)</span>
+            <Surface>
+              {/* 284 (MICRO-PANEL-2.0 §2): الصف الحالي بخلفية brand-selected-bg
+                  وعلامة ✓ من المضيف؛ والضغط عليه بلون الضغط المختار. */}
+              <ObjectRow
+                label={projects[0] ?? t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={projects[0] ?? t('row.sampleTitle')} />}
+                trailing={<SelectedIcon />}
+                selected
+                onPress={() => setObjectOpen(true)}
+              />
+              {/* 280: علامة 64 وسطر واحد — النص في وسط ارتفاع العلامة. */}
+              <ObjectRow
+                label={t('account.settingsProject')}
+                leading={<EntityMark size="lg" value={projects[0] ?? t('row.sampleTitle')} />}
                 onPress={() => setObjectOpen(true)}
               />
             </Surface>
