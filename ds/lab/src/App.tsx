@@ -3093,6 +3093,20 @@ const NOTIF_DEMO_IDS = {
               data-ds-check="hero"
             />
           </div>
+          {/* لوحة المؤشرات §4.1 (ب4): «دخل وخرج» — سطران تحت سطر الفرق،
+              الرقم ونسبة تغيّره، والنسبة بيضاء دائماً. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">دخل وخرج (لوحة المؤشرات §4.1)</span>
+            <HeroSurface
+              label="صافي ربحك هذا الشهر"
+              value="440.000"
+              trailing={t('money.unit')}
+              direction={<><DeltaUpIcon /><span>{hidden ? 'أعلى من الشهر الماضي' : 'أعلى من الشهر الماضي بـ 60 د'}</span></>}
+              split={{ in: { value: '1280.000', change: hidden ? 'أعلى من الشهر الماضي' : '↑ 18% عن الشهر الماضي' }, out: { value: '840.000', change: hidden ? 'أقل من الشهر الماضي' : '↓ 9% عن الشهر الماضي' } }}
+              draft={[3.1, 4.4, 3.9, 5.2, 6.0, 5.6, 7.1]}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.longNumber')}</span>
             <HeroSurface
