@@ -19,6 +19,8 @@
 ## مبنية ولا يستعملها أحد (6)
 ChartCard، ChartCompare، ChartLine، DayTimeline، SearchFilters، StartCard. (SearchFilters في R8-3 فلاترها؛ DayTimeline ينتظر قرار البند 13.)
 
+**تصحيح 31/12:** SearchFilters مستعمل (بأسماء FilterBar وFilterGroup وFilterRow)، وStartCard صار مستعملاً. الباقي بلا استعمال في المحاكاة: أربعة.
+
 ## مرشحة للدمج (تحتاج نظرة ثم قرار المالك)
 1. NotificationsBell مع NotificationsButton
 2. NotificationsPage مع NotificationCenter
