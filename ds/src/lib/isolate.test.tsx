@@ -51,6 +51,49 @@ describe('splitIsolatedRuns (R3)', () => {
     ]);
   });
 
+  // R1/1 · R2/1: «079 123 4567» rendered «4567 123 079» over the contact
+  // buttons — the old pattern knew 3-3-3 only and stranded the last digit.
+  // Every common way of writing a Jordanian number is ONE run, and the
+  // string's digits outside that run are zero (nothing stranded).
+  it.each([
+    ['3-3-4 with spaces', '079 123 4567'],
+    ['ten bare digits', '0791234567'],
+    ['3-3-4 with hyphens', '079-123-4567'],
+    ['1-4-4 with spaces', '07 9123 4567'],
+    ['international, spaced', '+962 79 123 4567'],
+    ['international, bare', '+962791234567'],
+    ['international, hyphens', '+962-79-123-4567'],
+    ['00 prefix, spaced', '00962 79 123 4567'],
+    ['landline, spaced', '06 555 5555'],
+    ['landline, bare', '065555555'],
+    ['mobile without its zero', '79 123 4567'],
+    ['mobile without its zero, bare', '791234567'],
+  ])('isolates the whole number written as %s', (_name, number) => {
+    const runs = splitIsolatedRuns(number);
+    expect(runs).toEqual([{ text: number, isolated: true }]);
+    const digitsOutside = runs.filter((r) => !r.isolated).join('').replace(/\D/g, '');
+    expect(digitsOutside).toBe('');
+  });
+
+  it('isolates the number inside an Arabic sentence and keeps the words outside', () => {
+    expect(splitIsolatedRuns('اتصل بعمر على 079 123 4567 اليوم')).toEqual([
+      { text: 'اتصل بعمر على ', isolated: false },
+      { text: '079 123 4567', isolated: true },
+      { text: ' اليوم', isolated: false },
+    ]);
+  });
+
+  it('still isolates dates, times and plates beside a number — the arms never bleed into each other', () => {
+    expect(splitIsolatedRuns('اليوم 07 9123 4567 في 10:24 ص').map((r) => r.text)).toEqual([
+      'اليوم ',
+      '07 9123 4567',
+      ' في ',
+      '10:24',
+      ' ص',
+    ]);
+    expect(splitIsolatedRuns('يستحق 06/12/2026').map((r) => r.text)).toEqual(['يستحق ', '06/12/2026']);
+  });
+
   it('splits several runs in one string with plain text between them', () => {
     expect(splitIsolatedRuns('اليوم · التالي 4:00 م')).toEqual([
       { text: 'اليوم\u00A0·\u00A0التالي ', isolated: false }, // C2.4: the dot glued to both sides (13.9)
