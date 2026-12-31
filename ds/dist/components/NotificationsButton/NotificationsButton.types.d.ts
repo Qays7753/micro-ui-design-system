@@ -1,18 +1,15 @@
 /**
- * NotificationsButton.types.ts — props of the bell (BRIEF 9.1, 23.23,
- * 23.24(2)).
+ * NotificationsButton.types.ts — خصائص جرس الشريط العلوي (D9،
+ * micro-r4/1-notifications §2).
  *
- * The 8px `brand-anchor` unread dot with its ring of the bar's own
- * background — the 0.20.0 bell, unchanged. micro-r4/1 §2's count tile
- * moved to its own component `NotificationsBell` (micro-r5/2، القرار
- * 91); the `count` variant was deleted from here with it.
+ * مربع أبيض 40 داخل لمس 48، وجرس 22، وعدد 18 ثابت (من 1 إلى 9 ثم «9+»)
+ * بلون brand-anchor على زاوية المربع العليا اليسرى.
  */
 import type { HTMLAttributes, Ref } from 'react';
 export interface NotificationsButtonProps extends Omit<HTMLAttributes<HTMLButtonElement>, 'children'> {
     /**
-     * The unread count the accessible name carries — the dot itself shows
-     * no number. At 0 nothing shows and the name stays plain
-     * «الإشعارات».
+     * العدد الذي يُرى على الجرس ويحمله اسم قارئ الشاشة: من 1 إلى 9 كما هو،
+     * ثم «9+». عند 0 لا يُرى عدد والاسم «الإشعارات» وحده.
      */
     value?: number;
     /** The accessible name override — defaults to the count-aware name. */
