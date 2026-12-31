@@ -21,7 +21,7 @@
  * - The fit is applied through two custom properties, `--mds-fit-size` and
  *   `--mds-fit-line`, set on the element and holding token names (never a
  *   raw value). Each component reads them with its own token as the
- *   fallback: `font-size: var(--mds-fit-size, var(--mds-type-…-size))`.
+ *   fallback — its own type size token when the property is absent.
  * - The width of a digit run scales linearly with its font size (tabular
  *   digits, em tracking); the unit «د» and the gaps do not. One measurement
  *   gives the proportion, `pickFitStep` picks the largest step that fits.
@@ -37,10 +37,20 @@ export type FitStep = Readonly<{ size: string; line: string }>;
 export const FIT_SIZE_VAR = '--mds-fit-size';
 export const FIT_LINE_VAR = '--mds-fit-line';
 
-const step = (name: string): FitStep => ({
-  size: `var(--mds-type-${name}-size)`,
-  line: `var(--mds-type-${name}-line)`,
-});
+/* Written out per token (not built from a template): the token-flow gate
+   reads every var() name from the source and must find each one whole. */
+const STEPS = {
+  'display-hero': { size: 'var(--mds-type-display-hero-size)', line: 'var(--mds-type-display-hero-line)' },
+  'amount-input': { size: 'var(--mds-type-amount-input-size)', line: 'var(--mds-type-amount-input-line)' },
+  'number-lg': { size: 'var(--mds-type-number-lg-size)', line: 'var(--mds-type-number-lg-line)' },
+  'title-section': { size: 'var(--mds-type-title-section-size)', line: 'var(--mds-type-title-section-line)' },
+  'title-card': { size: 'var(--mds-type-title-card-size)', line: 'var(--mds-type-title-card-line)' },
+  'amount-row': { size: 'var(--mds-type-amount-row-size)', line: 'var(--mds-type-amount-row-line)' },
+  'label-strong': { size: 'var(--mds-type-label-strong-size)', line: 'var(--mds-type-label-strong-line)' },
+  'caption-strong': { size: 'var(--mds-type-caption-strong-size)', line: 'var(--mds-type-caption-strong-line)' },
+} as const satisfies Record<string, FitStep>;
+
+const step = (name: keyof typeof STEPS): FitStep => STEPS[name];
 
 /**
  * The ladders — every step is a type token of BRIEF 5.3, in descending
