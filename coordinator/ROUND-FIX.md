@@ -208,31 +208,63 @@ Then report in Arabic, short, in this order:
 5. ينتظر المالك: problem, two options, recommendation.
 6. Last commit on `main` per `git ls-remote`, and the last save.
 
-## 9. Second pass: agents 3 and 5 (owner-approved, 2026-12-31)
-Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section replaces their lists in section 7.
+## 9. Second pass: agents 1, 3, 4 and 5 (2026-12-31)
+Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section replaces their lists in section 7. Agent 2 is still on its first pass: do not touch its files.
 
 **Decisions**
-- `ErrorState` over earlier data: the connection icon in the neutral pair, through an optional `icon` on `InlineBanner`. Agent 3 adds it (item 349), with agent 1's ownership waived for that option only.
-- `leadingTone`, `trailingBeside` and `typed` are accepted names: register them in `unified_props` with a note each. `density="tight"` stays, as on `OrderRow`.
+- `ErrorState` over earlier data: the connection icon in the neutral pair, through `InlineBanner leading` (already on `main`).
+- Accepted option names. Agent 3 registers all of them in `unified_props`, with a note each: `leadingTone`, `trailingBeside`, `typed`, `axis`, `split`, `trend`, `in`, `out`. `StepList size="lg"`, `InlineBanner size="sm"`, `QuantityStepper size="lg"` and `ObjectRow density="tight"` stay as they are.
 - New option names: `KeyValueList layout="inline"`, `ActivityLog layout="cards"`.
-- Item 383: `radius.segment-rounded` = 9 and `size.segmented-compact` = 44 are accepted. Agent 5 adds these two to `tokens.json`.
-- The account panel and its pages use library rows. Agent 3 does the panel files; the rest of item 346 stays with agent 1. Order, spacing and look of the pages do not change.
+- Item 383: `radius.segment-rounded` = 9 and `size.segmented-compact` = 44 are accepted. Agent 4 adds them first.
+- ConfirmSheet: D3 everywhere, the desktop admin window included.
+- StatusBadge keeps wrapping to two lines; update the lab sample to a longer name.
+- `type.notification-name` weight: 600.
+- ActionBar: buttons in one row have equal height at 200%.
+- ContactBar: `channel` becomes the default. `links` stays, marked «قديم».
+- Phone numbers with dots (079.123.4567) are isolated too.
+- Listing header (S12) and the location and seller lines (S01) stay as screen CSS until the owner decides. Do not start them.
 - W19 and H13 (items 285, 326) wait for the page-composition phase.
 - «خسارة هذا الشهر», «الخسارة», «خسارتك» in Ask: accepted.
 - `state.decided` duplicated in both dictionaries: keep it in `ar.ts`, remove the other.
+- The simulator stays frozen: fixing a defect is allowed, a new screen, section or order is not.
+
+**Agent 1**
+1. ActionBar equal height, ContactBar default, dots in `isolate.tsx`.
+2. Silent presses on «احفظ الإعلان» and the gallery arrows (382). Market filters: the check crashes on the guest role (345, part 2); find whether the fault is in the screen or the probe. Tile debt icons (328).
+3. Simulator defects, each with a test that fails first:
+   a. A guest with no account sees a saved listing (filled bookmark).
+   b. Zman Greens sees the bakery's listings as «إعلانك», because `isMine` is tied to one supplier id (`MarketDetailKit.tsx`).
+   c. Supplier: «إعلاناتي» says 12 in the bar and 4 above the button.
+   d. Product text says «مكنسة قهوة»; the meaning is «ماكينة قهوة» (`marketData.ts` and its test).
+   e. The product name loses half its width when an order has a time and a duration. Fix it in the screen; if the cause is OrderRow, file it for agent 3.
+   f. Market section names break inside a word at 200%.
+   g. `StartHome` inside «مشروعي الآن»: heading level and the «اكتبه» target (259).
+4. Two simulator tests fail during one hour of the day (255, 257): make them independent of the clock, same assertions.
+5. Re-check every component you own at 320 and 200%, with long text and a 7-digit amount. Fix what fails.
 
 **Agent 3**
-1. Gates red because of your components: `ds-props` (303, 366) and `ds-measure` (305). Re-check 362 and 363 and close them if already fixed.
-2. Bell count in the simulator, per D9.
-3. `ErrorState` (349, R1/14).
-4. Hard-coded values: bind the tokens agent 4 added (351).
-5. Account panel and pages K04 to K10: replace the hand-drawn rows (`sim-apanel-*`, `sim-ppage-*`, `PanelRow`, `SubRow`) with `ObjectRow` and `Surface` (AUDIT section 1, rows 1 and 2).
-6. Your remaining lab samples: AgendaList, ToolRow, SidePanel frame, PeriodSwitcher and WeekStrip dates, `notification-kit`, PhotoCrop.
-7. `pricing.test.ts` depends on the machine's time zone (361, 381): fix the test, same assertions.
+1. Gates red because of your components: `ds-props` (303, 366), `ds-measure` (305), `ds-layout` on webkit (367).
+2. ObjectRow with a SlideName title is 31 high instead of 24 (309). Re-check 284, 362 and 363.
+3. Bell count in the simulator, per D9.
+4. `ErrorState` (349, R1/14).
+5. Hard-coded values: bind the tokens agent 4 added (351).
+6. Account panel and pages K04 to K10: replace the hand-drawn rows (`sim-apanel-*`, `sim-ppage-*`, `PanelRow`, `SubRow`) with `ObjectRow` and `Surface` (AUDIT section 1, rows 1 and 2). Order, spacing and look do not change.
+7. A supplier who opens the panel sees «Zman Greens» and its projects instead of «مخبز الأصيل للجملة». Fix it, with a test.
+8. Your remaining lab samples: AgendaList, ToolRow, SidePanel frame, PeriodSwitcher and WeekStrip dates, `notification-kit`, PhotoCrop.
+9. `pricing.test.ts` depends on the machine's time zone (361, 381): fix the test, same assertions.
+
+**Agent 4**
+1. First and fast, agent 5 waits for it: the two tokens of item 383, and the 600 weight, pushed alone.
+2. The lab's component gallery: one page, opened from the lab's home, that shows every current component once, grouped by type (buttons, fields, rows, cards, money, charts, calendar, market, Ask, admin, messages, navigation), each with its name, its approved look, and its main states behind one press. No «قديم», «غير مستعمل» or delivery components in it. It is for the owner to judge by eye on a 360 phone, so names and labels are in simple Arabic and nothing technical shows. It reuses the existing samples; it adds no component to the library.
+3. The full `ds-states` and `ds-lab-live` sweep that nobody has finished: split it into slices, both engines, and log the finished slices so that a restart continues. Confirm each failure by hand before you file it for its owner. Delivery components are out.
+4. DIAGNOSIS cleanup: many items are fixed but their last status line still says open. Verify each on `main`, then write the final status last in the item. Change status only for what you verified.
+5. Open items of yours: 269, 276, 281, 284, 328 and 345 (part 1), if anything in them is still missing. Item 268: find the component that causes the React warning and file it.
 
 **Agent 5**
 1. A code comment shows to users as text: `AskDraftCard.tsx` («D3 + D8 …», in every recording card), `ds/sim/src/screens/owner/DriverFileScreen.tsx` line 104, and five places in `ds/lab/src/App.tsx` («D9: سهم الرجوع بذيل»). Fix all, pushed alone. Then make lint reject comment text inside JSX in `ds/src`, `ds/sim/src` and `ds/lab/src`.
-2. Install `docs/design-system/micro-ask-2/1`, verbatim, per `micro-ask-2/APPROVAL.md`. Add `AskPoints` and `AskSection` to the closed list. Move the simulator to the new answers, for all 17 kinds, special cases and failures.
-3. The items marked «الآن» in `ASK-2.md` section 4: 1 (real operations), 6, 6ب, 7, 8, 12, 18. One push per item.
-4. `KeyValueList` on one line and `ActivityLog` with cards (R3/5), then use them in the screens. `SegmentedControl shape="rounded"` (272, 383).
-5. Open items filed for you: 300, 304 (m23), 323, 350, 365. Remaining Ask samples in the lab.
+2. AskDraftCard at 200%: an amount of 1,250.000 runs off the screen (left edge at −109 on a 360 screen). Use the shared solution agent 2 built for amounts, with a test. Then try every Ask component that shows an amount with 7 digits.
+3. Install the batches of `docs/design-system/micro-ask-2` that `APPROVAL.md` marks approved, verbatim and in its order. Add `AskPoints` and `AskSection` to the closed list. Move the simulator to the new answers, for all 17 kinds, special cases and failures.
+4. The items marked «الآن» in `ASK-2.md` section 4: 1 (real operations), 6, 6ب, 7, 8, 12, 18. One push per item.
+5. `KeyValueList` on one line and `ActivityLog` with cards (R3/5), then use them in the screens. `SegmentedControl shape="rounded"` (272).
+6. Open items filed for you: 300, 304 (m23), 323, 350, 365, 368, and `ds-dup` between Radio and FundPicker (308; change Radio only). Remaining Ask samples in the lab.
+7. Before the report, read `APPROVAL.md` again from `origin/main`. If a newer batch is approved there, install it.
