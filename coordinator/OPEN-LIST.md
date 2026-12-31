@@ -106,3 +106,13 @@
 ## إضافات 31/12 (مساءً)
 59. ثلاثة نصوص تطابق مايكرو: t.search «بحث»، r.mismatch «غير مطابق: كم الموجود؟»، f.refund_now «تم الرد الآن». في ملف النصوص المعتمد (صار 177 نصاً). لم تُطبَّق في ar.ts. جُرّبت مؤقتاً: f.refund_now ترفضها ds-copy (شارة، 3 كلمات والسقف 2)، فتدخل استثناءات البند 52 (صارت 11). والمحاكي يكتب «رددته الآن» بيده في 5 مواضع (البند 54).
 60. معتمد وناقص في المكتبة، زيادة على 38–46 (مقارنة كل الحزم بالكود): HeroSurface (trend وsplit) وChartBars (previous وaxis)، وSurface xl وObjectRow بدوائر ملونة، وسطر عدد النتائج مع الترتيب و«لا نتائج»، وسطر اليوم الهادئ، وAskAnswer مصدر النصيحة فوق النص، وTabBar من r8/3. القائمة كاملة: coordinator/REVIEW-SCOPE.md على main، القسم 0.
+
+## مراجعة المكتبة، الدفعات 3 إلى 5 (31/12): docs/design-system/lib-review/3 و4 و5 على main
+61. **يمنع التركيب (11، القائمة في آخر الدفعة 5):** التثبيت، base.css، ContactBar، AmountField، FundPicker، TabBar، Metric، HeroSurface، ObjectRow، ChartBars، PriceTierTable. الثلاثة الجديدة أكدتها بالقياس.
+62. مهم (3): Money أقل من دينار بلا لون (مؤكد)، Gallery زر الحفظ فارغ (مؤكد)، KeyValueList سطر واحد، BeforeAfter بطاقة، Disclosure بطاقة، StepList أيقونة، NotificationRow، وSidePanel (دائرة في ObjectRow واستدارة في Surface، بلا مكوّن جديد).
+63. مهم (4): عناوين الرسوم مقصوصة على 200%، ChartBars الأسبوع السابق والمحور، MonthGrid أسماء الأيام، WeekStrip.
+64. مهم (5): رسالة الميكروفون داخل مربع الكتابة (AskPanel وVoiceInput)، AskDraftCard، AskAnswer (= البند 60).
+65. بسيط: ActivityLog، Tile، EntityMark، DataTable، ErrorState، MoneyQuad التحميل، AskConsent، ListingCard، ContactBar الخط السفلي، ReviewQueueItem، DatePicker أيقونة الخطأ. وعينات مختبر قديمة: Sheet، StartCard، NeedsYou، InlineBanner، ChartQuad، AgendaList، AskNavResult.
+66. فحصان آليان ناقصان: var() في شرط الحاوية، وأيقونة تحت خلفيتها. و108 قيم بلا رمز (VALUES.csv، الدفعة 1).
+67. **ينتظر قرار المالك (7):** زرا الاتصال (يحل محل 58)، سهم أم يد، الأحمر تحت «رجوع»، الخسارة بلا ناقص، الاسم الطويل بلا حركة، «أوقف الحساب» أحمر، حذف 9 ودمج الجرسين.
+68. RecordTable يُبنى فوق DataTable بعد إصلاح حده. LinkedObjects وPermissionNotice يبقيان.
