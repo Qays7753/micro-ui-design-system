@@ -1,5 +1,5 @@
 /**
- * dashboardNextFlag.test.tsx — «لا مدخل على main» («أرقام مشروعك» القادمة
+ * dashboardNextFlag.test.tsx — «لا مدخل على main» («لوحة المؤشرات» القادمة
  * خلف DASHBOARD_NEXT_READY): المفتاح مطفأ فعلاً، وتطبيق المحاكاة لا
  * يرسم شيئاً من الجولة القادلة — زر «المؤشرات» في «مشروعي الآن» يفتح
  * اللوحة القائمة كما هي، ومدخل القياس ‎?dash=... لا يعمل مع المفتاح
@@ -47,7 +47,7 @@ describe('DASHBOARD_NEXT_READY = false على main (لا مدخل)', () => {
   test('زر «المؤشرات» يفتح اللوحة القائمة — ولا شيء من الجولة القادمة يُرسم', async () => {
     renderApp();
     await press(screen.getByText('Zman Greens'));
-    await press(screen.getByRole('button', { name: 'أرقام مشروعك' }));
+    await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });

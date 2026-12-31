@@ -125,17 +125,17 @@ describe('R2 §2 — بطاقة إعلان السوق (شبكة M-01): صورة 
     expect(meta?.textContent).not.toContain('حي النزهة');
     // «موثّق»: أيقونة SealCheck فوق الصورة (الخطيب موثّق — بيانات حقيقية)
     expect(card!.querySelector('.mds-listing-card-figure .mds-listing-card-verified svg')).toBeTruthy();
-    // «أقل طلب» ليس في البطاقة (قرأ في M-09)
-    expect(card!.textContent).not.toContain('أقل طلب');
+    // «الحد الأدنى للطلب» ليس في البطاقة (قرأ في M-09)
+    expect(card!.textContent).not.toContain('الحد الأدنى للطلب');
   });
 });
 
 /* ── MICRO-R7 (3/10): «كل الفلاتر» صارت الصفحة الكاملة — تصدير
  * AllFiltersSheet تغليف للاختبار القائم (يركّب الورقة مباشرة؛ مدخلها
- * الحقيقي زر «حدّد بحثك» من شريط القسم). فحص صفوف ورقة الموقع
+ * الحقيقي زر «تصفية النتائج» من شريط القسم). فحص صفوف ورقة الموقع
  * (قواعد المنسق الخمس) بقيت في مسبارها الحي probe-sheet-rows.py —
  * هنا الصفحة الكاملة نفسها: شكلها 12 ومسودتها وعقود §4. ── */
-describe('الصفحة الكاملة «حدّد بحثك» (MICRO-R7 3/10)', () => {
+describe('الصفحة الكاملة «تصفية النتائج» (MICRO-R7 3/10)', () => {
   test('ورقة size="full" بعنوانها و✕، وصفّا المكان يفتحان ورقتيهما القائمتين، والمسودة لا تطبق بالإغلاق', async () => {
     render(
       <SimProvider>
@@ -144,7 +144,7 @@ describe('الصفحة الكاملة «حدّد بحثك» (MICRO-R7 3/10)', ()
     );
     const page = document.querySelector('.mds-sheet--size-full');
     expect(page).not.toBeNull();
-    expect(page!.getAttribute('aria-label')).toBe('حدّد بحثك');
+    expect(page!.getAttribute('aria-label')).toBe('تصفية النتائج');
     expect(page!.querySelector('button[aria-label="أغلق"]')).toBeTruthy();
     /* صفوف المكان (FilterRow): المدينة ويوصّل إلى — القيمة «أي مكان»
      *  بلا اختيار، والضغط يفتح ورقتيهما القائمتين (سابقة M-08). */

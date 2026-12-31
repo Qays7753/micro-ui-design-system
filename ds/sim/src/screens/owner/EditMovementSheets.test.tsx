@@ -176,16 +176,16 @@ describe('حالات النموذج (V01-V09) على البذرة', () => {
     const ح12 = base.movements.find((m) => m.id === 'ح12')!;
     // V02: تعديل المبلغ وحده — صف الحساب وحده (صندوقها) وربح الشهر
     const amountRows = editEffectRows(base.movements, base.debts, base.orders, FUNDS, { ...ح12, amount: 30_000 });
-    expect(amountRows.some((r) => r.label === 'الحساب')).toBe(true);
-    expect(amountRows.some((r) => r.label === 'الكاش')).toBe(false);
+    expect(amountRows.some((r) => r.label === 'حساب')).toBe(true);
+    expect(amountRows.some((r) => r.label === 'نقد')).toBe(false);
     expect(amountRows.some((r) => r.label === 'ربح الشهر')).toBe(true);
     // V03: تغيير الصندوق (الحساب ← الكاش) — الصندوقان معاً
     const fundRows = editEffectRows(base.movements, base.debts, base.orders, FUNDS, { ...ح12, fund: 'cash' });
-    expect(fundRows.some((r) => r.label === 'الكاش')).toBe(true);
-    expect(fundRows.some((r) => r.label === 'الحساب')).toBe(true);
+    expect(fundRows.some((r) => r.label === 'نقد')).toBe(true);
+    expect(fundRows.some((r) => r.label === 'حساب')).toBe(true);
   });
 
-  it('V04: سيصير تحت الصفر — الرقم الأحمر بشارته والزر متاح (BeforeAfter من المكتبة)', () => {
+  it('V04: سيصير سالب — الرقم الأحمر بشارته والزر متاح (BeforeAfter من المكتبة)', () => {
     seed({});
     render(
       <SimProvider>
@@ -195,10 +195,10 @@ describe('حالات النموذج (V01-V09) على البذرة', () => {
     const sheet = screen.getByRole('dialog', { name: 'عدّل المصروف' });
     const input = sheet.querySelector('input[aria-label="المبلغ"]') as HTMLInputElement;
     fireEvent.change(input, { target: { value: '900' } });
-    // الحفظ متاح (لا تعطيل) والشارة تحت الصفر من BeforeAfter
+    // الحفظ متاح (لا تعطيل) والشارة سالب من BeforeAfter
     expect(screen.getByRole('button', { name: 'احفظ التعديل' }).hasAttribute('disabled')).toBe(false);
     expect(sheet.textContent).toContain('سالب');
-    expect(sheet.textContent).toContain('ربما نسيت تسجيل شيء دخل الكاش.');
+    expect(sheet.textContent).toContain('الرصيد سالب، وقد توجد عملية غير مسجّلة.');
   });
 
   it('V08: «كيف كانت» — النسخ بما اختلف فيها وحده وسطر أول تسجيل', async () => {

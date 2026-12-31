@@ -61,9 +61,9 @@ describe('بند 5 — الأشكال التسعة بأجوبتها (أمر ال
     if (r.status !== 'answer') return;
     const table = r.parts.find((p) => p.kind === 'table');
     expect(table).toBeTruthy();
-    expect(JSON.stringify(table)).toContain('الكاش');
-    expect(JSON.stringify(table)).toContain('الحساب');
-    expect(sentenceOf(r)).toContain('معك الآن');
+    expect(JSON.stringify(table)).toContain('نقد');
+    expect(JSON.stringify(table)).toContain('حساب');
+    expect(sentenceOf(r)).toContain('الرصيد المتاح');
   });
 
   it('قائمة: «مين أحصّل منه أول؟» — الأقدم أولاً بجدولها', () => {
@@ -166,7 +166,7 @@ describe('بند 5 — الأشكال التسعة بأجوبتها (أمر ال
   it('الإخفاء يسري على أشكال البند 5: المبالغ تفرغ والكلام يبقى', () => {
     const state = { ...S(), amountsHidden: true } as SimState;
     const cases = [
-      ['كم معي الآن؟', 'معك الآن'],
+      ['كم معي الآن؟', 'الرصيد المتاح'],
       ['مين أحصّل منه أول؟', 'أول من تحصّل منه'],
       ['شو لازم أدفع هالأسبوع؟', 'ابدأ بـ'],
       ['بكم أبيع عشان أربح 30%؟', 'تجربة، لا تُحفظ'],
