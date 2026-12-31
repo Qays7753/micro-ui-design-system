@@ -302,7 +302,10 @@ export function MarketDetailKit() {
                 min={listing.minOrderQty ?? 1}
                 step={listing.multiple ?? 1}
                 variant="face"
-                total={estimate != null ? <Money value={estimate} /> : undefined}
+                /* 276/7: مقاس عدّاد السوق خيار على المكوّن — كانت قواعد في
+                   MarketDetailKit.css؛ والمجموع يرث مقاسه (size=inherit). */
+                size="lg"
+                total={estimate != null ? <Money size="inherit" value={estimate} /> : undefined}
                 totalLabel={KIT.totalApprox}
                 onChange={setQty}
               />

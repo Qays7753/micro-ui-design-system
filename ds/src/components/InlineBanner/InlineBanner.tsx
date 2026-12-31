@@ -42,6 +42,7 @@ export function InlineBanner({
   size = 'md',
   actions,
   trailing,
+  leading,
   className,
   id,
   style,
@@ -74,7 +75,9 @@ export function InlineBanner({
     .filter(Boolean)
     .join(' ');
 
-  const iconNode = Icon ? <Icon /> : null;
+  /* البند 349: `leading` يضع أيقونة مستقلة عن النغمة (مثلًا أيقونة
+     الاتصال مع الزوج المحايد في «تعذّر التحديث» فوق بيانات سابقة). */
+  const iconNode = leading ?? (Icon ? <Icon /> : null);
   // R3 (check 21): the banner's label may carry a time («آخر تحديث
   // 10:42 ص») — string labels ride the shared LTR isolation.
   const textNode = (

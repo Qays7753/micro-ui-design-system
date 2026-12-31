@@ -212,6 +212,7 @@ export function HeroSurface({
   split,
   debt,
   draft,
+  trend,
   draftScale,
   layout = 'stack',
   actions,
@@ -323,6 +324,7 @@ export function HeroSurface({
     headline ? 'mds-hero-surface--headline' : '',
     headline && !shownActions.length ? 'mds-hero-surface--no-actions' : '',
     headline && direction ? 'mds-hero-surface--with-diff' : '',
+    split ? 'mds-hero-surface--split' : '',
     className,
   ]
     .filter(Boolean)
@@ -440,7 +442,7 @@ export function HeroSurface({
                 ) : null}
               </p>
               {draft ? (
-                <HeroSparkline values={draft} fill baseline={draftScale} />
+                <HeroSparkline values={draft} fill baseline={draftScale} previous={trend?.previous.filter((v): v is number => v !== null)} />
               ) : (
                 <span className="mds-hero-headline-spark" aria-hidden="true" />
               )}
@@ -557,16 +559,23 @@ export function HeroSurface({
               </p>
               {split ? (
                 /* ROUND-FIX B4 (design-kit/4-dashboard §4.1): «دخل وخرج» —
-                   the period's IN and OUT under the diff line, each a
+                   the period's IN and OUT in two columns under the diff
+                   line (one column when they do not fit): the word, the
                    number and its change ratio; the ratio is always white
                    here. Money carries the hidden bullets. */
                 <div className="mds-hero-split">
                   {(['in', 'out'] as const).map((side) => (
-                    <p className="mds-hero-split-line" key={side}>
-                      <span className="mds-hero-split-label">{side === 'in' ? getMoneyTexts().inWord : getMoneyTexts().outWord}</span>
-                      <Money size="inherit" value={split[side].value} />
-                      <span className="mds-hero-split-change">{split[side].change}</span>
-                    </p>
+                    <div className="mds-hero-split-cell" key={side}>
+                      <span className="mds-hero-split-label mds-type-caption">
+                        {side === 'in' ? getMoneyTexts().inWord : getMoneyTexts().outWord}
+                      </span>
+                      <div className="mds-hero-split-row">
+                        <Money size="section" value={split[side].value} />
+                        {split[side].change ? (
+                          <span className="mds-hero-split-change mds-type-caption-strong">{split[side].change}</span>
+                        ) : null}
+                      </div>
+                    </div>
                   ))}
                 </div>
               ) : null}
@@ -601,7 +610,7 @@ export function HeroSurface({
                   ) : null}
                 </p>
               ) : null}
-              {draft ? <HeroSparkline values={draft} baseline={draftScale} /> : null}
+              {draft ? <HeroSparkline values={draft} baseline={draftScale} previous={trend?.previous.filter((v): v is number => v !== null)} /> : null}
             </>
           )}
         </>

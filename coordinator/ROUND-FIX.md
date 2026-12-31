@@ -22,12 +22,12 @@ An independent review found the library not ready to install. This round closes 
 | D1 | Contact buttons: «اتصل» always right, «واتساب» always left, both filled, no underline. When the supplier has a preference, one line above them: «يفضّل المورد واتساب» or «يفضّل المورد الاتصال». Positions never swap |
 | D2 | Amends decision 85. Arrow = money that actually moved. Hand = money still owed or due: `hand-arrow-down` for «لك», `hand-arrow-up` for «عليك» (`docs/design-system/money/MICRO-MONEY-3.0.md`). In NeedsYou, debt collection uses `hand-arrow-down` instead of `hand-coins`. Colours unchanged |
 | D3 | Irreversible action: solid red button below «رجوع», everywhere |
-| D4 | A loss is the word «خسارة» plus the number without a minus. Minus is only for a balance below zero |
+| D4 | A loss is the word «خسارة» plus the number without a minus. Minus is only for a balance below zero. Precisely (MICRO-MONEY-3.0, rule 6): the minus drops only when the word sits right beside the number and names it («خسارتك 42.000»). When the name stays fixed (a wallet, «رصيدك») or a list or export mixes profits and losses under one title, keep the minus. Never both, never neither. A loss is always red |
 | D5 | `SlideName` under reduced motion stays as it is |
 | D6 | «أوقف الحساب» (admin) is solid red |
 | D7 | Nothing is deleted. 15 components wait for the owner (section 5) |
 | D8 | Decision pairs (save, approve, send): primary on the left. Starter row («أضف طلباً», «المنتجات»): primary on the right. When stacked: primary on top, except D3 |
-| D9 | Bell: a count on a white square, 1 to 9 then «9+». Back arrow has a tail. Save is a bookmark. The back-out word is «رجوع» |
+| D9 | Bell: a count on a white square, 1 to 9 then «9+». The count is what arrived since the user last opened Notifications, and opening clears it (`micro-r4/1-notifications/MICRO-NOTIFICATIONS-1.0.md`, section 2); it is not the unread count. Back arrow has a tail. Save is a bookmark. The back-out word is «رجوع» |
 | D10 | Every amount and every section name is fully readable at 360 and 200% font |
 | D11 | Texts come from `docs/design-system/ui-texts/MICRO-UI-TEXTS-2026-12-31.md`, verbatim. If a text does not fit, change the component, not the text |
 
@@ -207,3 +207,32 @@ Then report in Arabic, short, in this order:
 4. سجّلته لغيري.
 5. ينتظر المالك: problem, two options, recommendation.
 6. Last commit on `main` per `git ls-remote`, and the last save.
+
+## 9. Second pass: agents 3 and 5 (owner-approved, 2026-12-31)
+Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section replaces their lists in section 7.
+
+**Decisions**
+- `ErrorState` over earlier data: the connection icon in the neutral pair, through an optional `icon` on `InlineBanner`. Agent 3 adds it (item 349), with agent 1's ownership waived for that option only.
+- `leadingTone`, `trailingBeside` and `typed` are accepted names: register them in `unified_props` with a note each. `density="tight"` stays, as on `OrderRow`.
+- New option names: `KeyValueList layout="inline"`, `ActivityLog layout="cards"`.
+- Item 383: `radius.segment-rounded` = 9 and `size.segmented-compact` = 44 are accepted. Agent 5 adds these two to `tokens.json`.
+- The account panel and its pages use library rows. Agent 3 does the panel files; the rest of item 346 stays with agent 1. Order, spacing and look of the pages do not change.
+- W19 and H13 (items 285, 326) wait for the page-composition phase.
+- «خسارة هذا الشهر», «الخسارة», «خسارتك» in Ask: accepted.
+- `state.decided` duplicated in both dictionaries: keep it in `ar.ts`, remove the other.
+
+**Agent 3**
+1. Gates red because of your components: `ds-props` (303, 366) and `ds-measure` (305). Re-check 362 and 363 and close them if already fixed.
+2. Bell count in the simulator, per D9.
+3. `ErrorState` (349, R1/14).
+4. Hard-coded values: bind the tokens agent 4 added (351).
+5. Account panel and pages K04 to K10: replace the hand-drawn rows (`sim-apanel-*`, `sim-ppage-*`, `PanelRow`, `SubRow`) with `ObjectRow` and `Surface` (AUDIT section 1, rows 1 and 2).
+6. Your remaining lab samples: AgendaList, ToolRow, SidePanel frame, PeriodSwitcher and WeekStrip dates, `notification-kit`, PhotoCrop.
+7. `pricing.test.ts` depends on the machine's time zone (361, 381): fix the test, same assertions.
+
+**Agent 5**
+1. A code comment shows to users as text: `AskDraftCard.tsx` («D3 + D8 …», in every recording card), `ds/sim/src/screens/owner/DriverFileScreen.tsx` line 104, and five places in `ds/lab/src/App.tsx` («D9: سهم الرجوع بذيل»). Fix all, pushed alone. Then make lint reject comment text inside JSX in `ds/src`, `ds/sim/src` and `ds/lab/src`.
+2. Install `docs/design-system/micro-ask-2/1`, verbatim, per `micro-ask-2/APPROVAL.md`. Add `AskPoints` and `AskSection` to the closed list. Move the simulator to the new answers, for all 17 kinds, special cases and failures.
+3. The items marked «الآن» in `ASK-2.md` section 4: 1 (real operations), 6, 6ب, 7, 8, 12, 18. One push per item.
+4. `KeyValueList` on one line and `ActivityLog` with cards (R3/5), then use them in the screens. `SegmentedControl shape="rounded"` (272, 383).
+5. Open items filed for you: 300, 304 (m23), 323, 350, 365. Remaining Ask samples in the lab.

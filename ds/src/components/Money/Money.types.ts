@@ -34,7 +34,7 @@ import type { DataState } from '../../lib/types';
  * display family — the balance head's total («مبالغ عند السائقين»), a
  * size the sim used to force from its screen CSS.
  */
-export type MoneySize = 'md' | 'lg' | 'hero' | 'title' | 'inherit';
+export type MoneySize = 'md' | 'lg' | 'hero' | 'title' | 'section' | 'inherit';
 
 /**
  * Money data states (BRIEF 8: a missing value shows «—», a loading one the

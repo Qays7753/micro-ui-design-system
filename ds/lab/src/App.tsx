@@ -360,6 +360,11 @@ export function App() {
   // MICRO-ADMIN A: the search field's results sample (the lab is the app).
   const [searchResultsQuery, setSearchResultsQuery] = useState('');
   const [searchResultsMessage, setSearchResultsMessage] = useState('999');
+  /* The drop-placement garden keeps its own query: an outside press closes
+     the floating panel (the component's own dismiss) without emptying the
+     field the inline gardens share. */
+  const [searchDropMessage, setSearchDropMessage] = useState('999');
+  const [searchDropOpen, setSearchDropOpen] = useState(true);
   const searchResults = [
     { value: '20931', label: 'الحجز 20931', caption: 'حجز لدى الإدارة' },
     { value: '20917', label: 'الحجز 20917', caption: 'حجز لدى الإدارة' },
@@ -2617,6 +2622,8 @@ const NOTIF_DEMO_IDS = {
         {/* ---- FilterChips (BRIEF 9.1, 23.16): 40-in-48 chips, horizontal scroll ---- */}
         <section className="lab-section" id="filter-chips">
           <h2 className="lab-title">{t('lab.h.filterChips')}<span className="lab-tech">{t('title.filterChips')}</span></h2>
+          {/* القسم 5 من ROUND-FIX: الشكلان `cells` و`links` قديمان — بديلهما SearchFilters؛ العينات تبقى بلا إصلاح. */}
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله SearchFilters — عينات cells وlinks في هذا القسم</span></div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <FilterChips
@@ -2714,6 +2721,8 @@ const NOTIF_DEMO_IDS = {
              horizontal scroll, each opens its own dropdown ---- */}
         <section className="lab-section" id="filter-cells">
           <h2 className="lab-title">{t('lab.h.filterCells')}<span className="lab-tech">{t('title.filterChips')}</span></h2>
+          {/* القسم 5 من ROUND-FIX: الشكل `layout="cells"` قديم — بديله SearchFilters؛ العينات تبقى بلا إصلاح. */}
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله SearchFilters — عينات layout="cells" في هذا القسم</span></div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <FilterChips
@@ -3114,7 +3123,10 @@ const NOTIF_DEMO_IDS = {
                   <Money size="inherit" value="60" />
                 </>
               }
-              split={{ in: { value: '1280.000', change: hidden ? 'أعلى من الشهر الماضي' : '↑ 18% عن الشهر الماضي' }, out: { value: '840.000', change: hidden ? 'أقل من الشهر الماضي' : '↓ 9% عن الشهر الماضي' } }}
+              split={{
+                in: { value: '1280.000', change: <><DeltaUpIcon size={14} />17%</> },
+                out: { value: '840.000', change: <><DeltaDownIcon size={14} />9%</> },
+              }}
               draft={[3.1, 4.4, 3.9, 5.2, 6.0, 5.6, 7.1]}
               onChange={(visible) => setHidden(!visible)}
             />
@@ -4716,15 +4728,22 @@ const NOTIF_DEMO_IDS = {
               <SearchField
                 data-ds-check="search-field-drop"
                 label={t('search.in', { area: t('title.movements') })}
-                value={searchResultsMessage}
-                onChange={setSearchResultsMessage}
-                results={{
-                  label: 'نتائج البحث',
-                  groups: [],
-                  message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
-                  onSelect: (v) => setToastText(v),
-                  onDismiss: () => setSearchResultsMessage(''),
+                value={searchDropMessage}
+                onChange={(v) => {
+                  setSearchDropMessage(v);
+                  setSearchDropOpen(true);
                 }}
+                results={
+                  searchDropOpen
+                    ? {
+                        label: 'نتائج البحث',
+                        groups: [],
+                        message: `لا نتائج لـ«${searchDropMessage.trim()}».`,
+                        onSelect: (v) => setToastText(v),
+                        onDismiss: () => setSearchDropOpen(false),
+                      }
+                    : undefined
+                }
               />
             </div>
           </div>
@@ -4900,6 +4919,24 @@ const NOTIF_DEMO_IDS = {
         {/* ---- QuantityStepper (§1.6): the integer quantity stepper ---- */}
         <section className="lab-section" id="quantity-stepper">
           <h2 className="lab-title">{t('lab.h.quantityStepper')}<span className="lab-tech">{t('title.quantityStepper')}</span></h2>
+          {/* 276/7: size="lg" — عدّاد تفاصيل الإعلان (13-market S12): الرقم
+              20/24/500 بخط العرض في خانة 44، والمجموع يرث مقاسه، و«تقريباً» caption. */}
+          <div className="lab-row lab-row--full" data-ds-check="quantity-stepper-lg">
+            <span className="lab-label">{ar['lab.quantityStepper.lg'].text}</span>
+            <div style={{ inlineSize: '100%', maxInlineSize: 360 }}>
+              <QuantityStepper
+                label="الكمية"
+                size="lg"
+                variant="face"
+                unit="د"
+                value={3}
+                min={1}
+                onChange={() => setToastText(t('toast.movementSaved'))}
+                totalLabel="المجموع تقريباً"
+                total={<Money size="inherit" value={210} />}
+              />
+            </div>
+          </div>
           <p className="lab-note">{t('lab.quantityHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('field.quantity')}</span>
@@ -6206,6 +6243,7 @@ const NOTIF_DEMO_IDS = {
         {/* ---- LockedDetails (§1.20): the visitor's locked content ---- */}
         <section className="lab-section" id="locked-details">
           <h2 className="lab-title">{t('lab.h.lockedDetails')}<span className="lab-tech">{t('title.lockedDetails')}</span></h2>
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
           <p className="lab-note">{t('lab.lockedDetailsHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
