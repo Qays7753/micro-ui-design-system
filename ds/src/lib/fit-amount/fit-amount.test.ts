@@ -174,7 +174,7 @@ describe('measureFit — box mode (Metric, HeroSurface, AmountField)', () => {
     amount.parentElement = box;
     run.parentElement = amount;
     unit.parentElement = amount;
-    const index = measureFit(run, { ladder: FIT_LADDERS.hero, unit: () => unit, box: () => box });
+    const index = measureFit(run as unknown as HTMLElement, { ladder: FIT_LADDERS.hero, unit: () => unit, box: () => box });
     expect(index).toBe(2);
     expect(run.style.getPropertyValue(FIT_SIZE_VAR)).toBe('var(--mds-type-title-section-size)');
     expect(run.style.getPropertyValue(FIT_LINE_VAR)).toBe('var(--mds-type-title-section-line)');
@@ -185,7 +185,7 @@ describe('measureFit — box mode (Metric, HeroSurface, AmountField)', () => {
     const run = fakeEl(220);
     CSS_BY_ELEMENT.set(run, { fontSize: '80px' });
     const box = fakeEl(294);
-    expect(measureFit(run, { ladder: FIT_LADDERS.hero, box: () => box })).toBe(0);
+    expect(measureFit(run as unknown as HTMLElement, { ladder: FIT_LADDERS.hero, box: () => box })).toBe(0);
     expect(run.style.getPropertyValue(FIT_SIZE_VAR)).toBe('');
   });
 
@@ -196,7 +196,7 @@ describe('measureFit — box mode (Metric, HeroSurface, AmountField)', () => {
     run.style.setProperty(FIT_SIZE_VAR, 'var(--mds-type-title-card-size)');
     run.style.setProperty(FIT_LINE_VAR, 'var(--mds-type-title-card-line)');
     const box = fakeEl(1000);
-    expect(measureFit(run, { ladder: FIT_LADDERS.hero, box: () => box })).toBe(1);
+    expect(measureFit(run as unknown as HTMLElement, { ladder: FIT_LADDERS.hero, box: () => box })).toBe(1);
     expect(run.style.getPropertyValue(FIT_SIZE_VAR)).toBe('');
   });
 
