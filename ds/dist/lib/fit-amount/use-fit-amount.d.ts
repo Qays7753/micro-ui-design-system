@@ -53,6 +53,15 @@ export interface FitOptions {
     box?: (el: HTMLElement) => HTMLElement | null;
     /** The run's natural width when a rect cannot give it (an <input>'s text). */
     natural?: (el: HTMLElement) => number;
+    /**
+     * The element whose rect IS the run's extent when the content box can be
+     * narrower than its run: a flex item with `min-width: 0` (a host row, the
+     * lab's rows) shrinks to the row while its inner run sticks out of it.
+     * Money's root is such an item — its `.mds-money-visual` is measured
+     * instead (ROUND-FIX A1 sweep). Defaults to the content element itself;
+     * the properties are still written on the content element.
+     */
+    measure?: (el: HTMLElement) => HTMLElement | null;
     /** false while there is nothing to fit (loading, missing, hidden). */
     enabled?: boolean;
 }

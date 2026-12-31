@@ -2046,6 +2046,16 @@ button.lab-pending:disabled {
   color: var(--mds-color-text-primary);
 }
 
+/* DIAGNOSIS 278: the sample's raw navigation buttons carry the two states
+   every pressable element owes (23.2): the press tints, the disabled dims. */
+.lab-search-nav button:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-search-nav button:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* 13-market kit (الجزء 2): صف العدّاد تحت بطاقات الشرائح — S12 حرفياً
    (.qt margin-top 8 داخل بطاقة .pc). */
 .lab-market-kit-qt {
@@ -2121,6 +2131,14 @@ button.lab-pending:disabled {
 /* MICRO-ADMIN A: the stage of the console frame and the split view. The
    frame is a whole page (min-block-size 100dvh); the stage shows its top
    640 — the bar, the menu and the first rows — without changing it. */
+/* جولة الإصلاح ب5: ساحة سطح الإرساء للزر النصي فوقه (البند 272). */
+.lab-on-anchor {
+  display: inline-flex;
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-brand-anchor);
+}
+
 .lab-admin-stage {
   position: relative;
   inline-size: 100%;

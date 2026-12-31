@@ -596,14 +596,28 @@ describe('Money — the shared fit rule (ROUND-FIX A1, R1/2 · R2/2 · R3/1)', (
     '--mds-type-number-lg-size': '1.75rem',
     '--mds-type-title-section-size': '1.375rem',
     '--mds-type-title-card-size': '1.125rem',
+    '--mds-type-display-hero-size': '2.5rem',
   };
-  const stubLayout = (root: HTMLElement, width: number, left: number, font: string) => {
+  // `rootBox` stands for a host row that shrank the root below its run
+  // (`min-width: 0` on a flex item): the root's own rect then differs from
+  // the run's (the visual's).
+  const stubLayout = (
+    root: HTMLElement,
+    width: number,
+    left: number,
+    font: string,
+    rootBox?: { left: number; width: number },
+    viewport = 320,
+  ) => {
     const parent = root.parentElement;
+    const visual = root.querySelector('.mds-money-visual') as HTMLElement | null;
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
       // the run itself, its row (the full 320 line) and nothing else
-      const box = this === root
+      const box = this === visual
         ? { left, right: left + width, width }
-        : this === parent ? { left: 0, right: 320, width: 320 } : { left: 0, right: 0, width: 0 };
+        : this === root
+          ? rootBox ? { left: rootBox.left, right: rootBox.left + rootBox.width, width: rootBox.width } : { left, right: left + width, width }
+          : this === parent ? { left: 0, right: viewport, width: viewport } : { left: 0, right: 0, width: 0 };
       return { ...box, height: 24, top: 0, bottom: 24, x: box.left, y: 0 } as DOMRect;
     });
     const copy = (real: CSSStyleDeclaration, fontSize: string, tokens: boolean): CSSStyleDeclaration => ({
@@ -623,7 +637,7 @@ describe('Money — the shared fit rule (ROUND-FIX A1, R1/2 · R2/2 · R3/1)', (
       if (el === document.documentElement) return copy(real, '32px', false);
       return real;
     });
-    Object.defineProperty(document.documentElement, 'clientWidth', { value: 320, configurable: true });
+    Object.defineProperty(document.documentElement, 'clientWidth', { value: viewport, configurable: true });
   };
   const settle = () => {
     act(() => {
@@ -658,6 +672,20 @@ describe('Money — the shared fit rule (ROUND-FIX A1, R1/2 · R2/2 · R3/1)', (
     stubLayout(root, 100, 100, '22px');
     settle();
     expect(root.style.getPropertyValue('--mds-fit-size')).toBe('');
+  });
+
+  it('a host row that shrinks the root (min-width: 0) does not hide the run: the visual is the measured extent', () => {
+    // The sweep's measured case (lab, chromium, 360/200%): the money-hero
+    // sample's root sat in the lab row at 16..344 (328) while its visual
+    // «275.750 د» ran from −18 to 344 (362) — 18px off the screen, and the
+    // root's own rect said "fits". The run is measured, not the box.
+    const { container } = render(<Money value="275.750" size="hero" />);
+    const root = container.querySelector('.mds-money') as HTMLElement;
+    stubLayout(root, 362, -18, '80px', { left: 16, width: 328 }, 360);
+    settle();
+    expect(root.style.getPropertyValue('--mds-fit-size')).toBe('var(--mds-type-number-lg-size)');
+    expect(root.style.getPropertyValue('--mds-fit-line')).toBe('var(--mds-type-number-lg-line)');
+    expect(root.querySelector('.mds-money-integer')?.textContent).toBe('275');
   });
 
   it('size="inherit" is exempt — the tile band owns its fit (القرار 88 §6)', () => {
