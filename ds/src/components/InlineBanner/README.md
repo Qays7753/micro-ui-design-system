@@ -55,4 +55,3 @@ import { InlineBanner, Button, t } from '@micro/ds';
 ```tsx
 <InlineBanner size="sm" tone="done" label="تم تسجيل الخروج." />
 ```
-- **`leading`** (البند 349، R1/14): عقدة أيقونة في بداية الشريط بدل أيقونة النغمة — مثلًا `<OfflineIcon />` مع `tone="locked"` لـ«تعذّر التحديث» فوق بيانات سابقة (زوج محايد بأيقونة الاتصال). غيابها: أيقونة النغمة كما كانت.

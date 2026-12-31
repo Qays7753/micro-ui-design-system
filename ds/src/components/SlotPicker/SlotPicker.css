@@ -82,13 +82,9 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
-/* R1/15 وR2/18 (lib-review 1 و2): الموعد المحجوز — الخلفية الرمادية
-   المعتمدة بلا حد غامق؛ كان حدّه بلون disabled-fg (3.06) أغمق من حدّ
-   المتاح (1.39) فتذهب العين إلى ما لا يُحجز. */
 .mds-slot-picker-slot:disabled {
   color: var(--mds-color-disabled-fg);
-  background-color: var(--mds-color-disabled-bg);
-  border-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-fg);
   cursor: default;
 }
 

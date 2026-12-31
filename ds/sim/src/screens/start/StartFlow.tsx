@@ -48,7 +48,8 @@ import {
   StepList,
   SidePanel,
   ToneDoneIcon,
-  ar, ObjectRow } from '@micro/ds';
+  ar,
+} from '@micro/ds';
 import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
@@ -256,30 +257,50 @@ export function StartFlow({
             label={START_TEXTS.noAccount.title}
             onDismiss={() => setScreen('welcome')}
           >
-            {/* جولة الإصلاح (البند 346): الصفوف الثلاثة بمكوّن ObjectRow
-                من المكتبة (‏leadingTone="neutral" — الدائرة 40 والأيقونة 20
-                كما نموذج S01، والشرح يلتف بلا قصّ افتراضيًا) بدل الأزرار
-                الخامة التي كانت ترسم صنفه؛ حُذفت قاعدة ‎.sim-no-google. */}
-            <ObjectRow
-              leadingTone="neutral"
-              leading={<InstallIcon size={20} />}
-              label={<SlideName>{START_TEXTS.noAccount.rows[0].title}</SlideName>}
-              caption={START_TEXTS.noAccount.rows[0].line}
-              onPress={() => { setScreen('welcome'); setGHere(true); }}
-            />
-            <ObjectRow
-              leadingTone="neutral"
-              leading={<UserPlusIcon size={20} />}
-              label={<SlideName>{START_TEXTS.noAccount.rows[1].title}</SlideName>}
-              caption={START_TEXTS.noAccount.rows[1].line}
-              onPress={() => setScreen('createAccount')}
-            />
-            <ObjectRow
-              leadingTone="neutral"
-              leading={<KeyIcon size={20} />}
-              label={START_TEXTS.noAccount.rows[2].title}
-              caption={START_TEXTS.noAccount.rows[2].line}
-              onPress={() => {
+            {/* النموذج S01: صفوف mds-object-row--circle بدائرة
+                neutral والأيقونة 20 — العنوان SlideName والشرح
+                كاملاً بلا قصّ (قاعدة component.css في StartFlow.css). */}
+            <button
+              type="button"
+              className="mds-object-row mds-object-row--circle"
+              data-ds-row=""
+              onClick={() => { setScreen('welcome'); setGHere(true); }}
+            >
+              <span className="mds-row-circle mds-row-circle--neutral" aria-hidden="true">
+                <InstallIcon size={20} />
+              </span>
+              <span className="mds-object-row-text">
+                <span className="mds-object-row-title mds-type-body-strong">
+                  <SlideName>{START_TEXTS.noAccount.rows[0].title}</SlideName>
+                </span>
+                <span className="mds-object-row-caption mds-type-caption">
+                  {START_TEXTS.noAccount.rows[0].line}
+                </span>
+              </span>
+            </button>
+            <button
+              type="button"
+              className="mds-object-row mds-object-row--circle"
+              data-ds-row=""
+              onClick={() => setScreen('createAccount')}
+            >
+              <span className="mds-row-circle mds-row-circle--neutral" aria-hidden="true">
+                <UserPlusIcon size={20} />
+              </span>
+              <span className="mds-object-row-text">
+                <span className="mds-object-row-title mds-type-body-strong">
+                  <SlideName>{START_TEXTS.noAccount.rows[1].title}</SlideName>
+                </span>
+                <span className="mds-object-row-caption mds-type-caption">
+                  {START_TEXTS.noAccount.rows[1].line}
+                </span>
+              </span>
+            </button>
+            <button
+              type="button"
+              className="mds-object-row mds-object-row--circle"
+              data-ds-row=""
+              onClick={() => {
                 /* «نسيت كلمة السر»: صفحة Google لاسترجاع الحساب في
                    نافذة جديدة — الرابط يفتحه التطبيق لا المكتبة
                    (4/03 §3)، والمحاكاة بنمط «تواصل معنا». */
@@ -287,7 +308,19 @@ export function StartFlow({
                   window.open(GOOGLE_RECOVERY_URL, '_blank', 'noopener');
                 }
               }}
-            />
+            >
+              <span className="mds-row-circle mds-row-circle--neutral" aria-hidden="true">
+                <KeyIcon size={20} />
+              </span>
+              <span className="mds-object-row-text">
+                <span className="mds-object-row-title mds-type-body-strong">
+                  <SlideName>{START_TEXTS.noAccount.rows[2].title}</SlideName>
+                </span>
+                <span className="mds-object-row-caption mds-type-caption">
+                  {START_TEXTS.noAccount.rows[2].line}
+                </span>
+              </span>
+            </button>
           </Sheet>
         </div>
       ) : null}

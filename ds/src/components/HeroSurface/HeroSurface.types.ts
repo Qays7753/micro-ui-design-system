@@ -50,9 +50,7 @@ export interface HeroSplitSide {
   /** The period's amount (hidden amounts render «••••» through Money). */
   value: MoneyInput;
   /** The change ratio as the app writes it («↑ 12%», «مثل الفترة الماضية»). */
-  /** The change ratio — the app's node (an arrow icon and «17%», or
-   *  words). Always on-anchor here (no green or red inside the surface). */
-  change?: ReactNode;
+  change: string;
 }
 
 /** The dashboard's «دخل وخرج»: the period's IN and OUT. */
@@ -85,10 +83,9 @@ export interface HeroSurfaceProps {
    *  amounts the app passes the no-ratio wording (23.22: arrow + word only). */
   direction?: ReactNode;
   /** ROUND-FIX B4 (design-kit/4-dashboard §4.1 «دخل وخرج»): the SPLIT —
-   *  the period's IN and its OUT in two columns under the diff line (one
-   *  column when the two do not fit), each the word, a number (Money
-   *  size «section») and its change ratio. The ratio is ALWAYS white here
-   *  (no green, no red — the dashboard's rule); the words are the money
+   *  two lines under the diff line, the period's IN and its OUT, each a
+   *  number and its change ratio. The ratio is ALWAYS white here (no
+   *  green, no red — the dashboard's rule); the words are the money
    *  texts' own «دخل»/«خرج». With hidden amounts the numbers hide (Money
    *  carries the bullets). Omitted = no split. */
   split?: HeroSplit;
@@ -99,14 +96,6 @@ export interface HeroSurfaceProps {
    *  the diff line, one line max. With hidden amounts the line STAYS but
    *  carries no values (23.22). Not rendered while `loading`. */
   draft?: readonly number[];
-  /** 4-dashboard §4.1 (ROUND-FIX ب4): `trend` — the PREVIOUS period's
-   *  line behind the `draft` line (one value per draft point; a `null`
-   *  point is skipped), continuous and faint (on-anchor-secondary at the
-   *  anchor's own flash, size.hero-trend-previous-stroke 1.5); with it the
-   *  draft line turns white (on-anchor, size.hero-trend-stroke 2.5) and
-   *  keeps its «now» point. The two lines share ONE vertical scale, so
-   *  the comparison is honest. Hidden amounts draw neither line (23.22). */
-  trend?: { previous: readonly (number | null)[] };
   /** لوحة المؤشرات §2.1/§2.4 — مقياس خط التراكوتا العمودي: 'period'
    *  (الافتراضي: من أدنى قيمة في الفترة إلى أعلاها — «رصيدك» §2.4)
    *  أو 'zero' (من الصفر: «قاعدة المقارنة الصادقة» في «مبيعات اليوم»

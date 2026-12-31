@@ -44,15 +44,3 @@ describe('sparkline scale (لوحة المؤشرات §2.1/§2.4)', () => {
     for (const y of ys) expect(y).toBeCloseTo(H / 2, 1);
   });
 });
-
-describe('sparkGeometry scale — one scale for two lines (ROUND-FIX B4, 4-dashboard §4.1)', () => {
-  it('maps both series by the shared minimum and maximum instead of their own', () => {
-    const period = sparkGeometry([10, 20], 32, 'period', { min: 0, max: 40 });
-    const previous = sparkGeometry([0, 40], 32, 'period', { min: 0, max: 40 });
-    const top = (points: string) => Number(points.split(' ')[1].split(',')[1]);
-    // 20 of 40 sits mid-height; 40 touches the padded top — the same map for both
-    expect(top(period.points)).toBeGreaterThan(top(previous.points));
-    expect(top(period.points)).toBeCloseTo(32 / 2, 0);
-  });
-});
-

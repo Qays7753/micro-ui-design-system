@@ -1,6 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { SlotPicker } from './SlotPicker';
@@ -75,15 +73,5 @@ describe('SlotPicker (BATCH2-SPECS §3.6)', () => {
     expect(screen.getByText('صباحاً')).not.toBeNull();
     expect(container.querySelectorAll('.mds-skeleton').length).toBeGreaterThanOrEqual(6);
     expect(container.querySelector('.mds-slot-picker-grid[role="radiogroup"]')).toBeNull();
-  });
-});
-
-describe('R1/15 وR2/18: المحجوز خلفية رمادية بلا حد غامق', () => {
-  it('the disabled slot carries the approved grey with its own border, not the dark one', () => {
-    const css = readFileSync(join(__dirname, 'SlotPicker.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    const i = css.lastIndexOf('.mds-slot-picker-slot:disabled {');
-    const body = css.slice(css.indexOf('{', i) + 1, css.indexOf('}', i));
-    expect(body).toContain('background-color: var(--mds-color-disabled-bg);');
-    expect(body).toContain('border-color: var(--mds-color-disabled-bg);');
   });
 });

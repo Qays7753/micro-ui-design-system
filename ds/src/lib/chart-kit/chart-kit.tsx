@@ -121,18 +121,6 @@ export function labelHidden(mode: 'all' | 'alternate' | 'ends', index: number, l
   return index % 2 !== latest % 2;
 }
 
-/** 4-dashboard §4.4 (ROUND-FIX ب4): the axis top — the smallest rounded
- *  figure (1, 2, 2.5 or 5 × 10ⁿ) at or above `max`, so the tallest bar
- *  stays under the top line and the middle is its honest half. */
-export function axisCeiling(max: number): number {
-  if (!(max > 0)) return 1;
-  const p = 10 ** Math.floor(Math.log10(max));
-  for (const m of [1, 2, 2.5, 5, 10]) {
-    if (m * p >= max) return m * p;
-  }
-  return 10 * p;
-}
-
 /**
  * `seen`: الرسم ظهر مرة، فتبدأ حركة الدخول. و`onScreen`: ظاهر الآن،
  * فتتحرك الأمواج. بلا IntersectionObserver كلاهما صحيح من البداية.

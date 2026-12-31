@@ -3146,7 +3146,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/start/StartFlow.tsx": {
-      "rawButtons": 6,
+      "rawButtons": 9,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3285,9 +3285,9 @@
     },
     "ds/sim/src/screens/market/MarketDetailKit.css": {
       "rawButtons": 0,
-      "outsideOverrides": 2,
+      "outsideOverrides": 6,
       "colorValues": 0,
-      "rawPx": 72
+      "rawPx": 78
     },
     "ds/sim/src/screens/market/market.css": {
       "rawButtons": 0,
@@ -3303,7 +3303,7 @@
     },
     "ds/sim/src/screens/start/StartFlow.css": {
       "rawButtons": 0,
-      "outsideOverrides": 11,
+      "outsideOverrides": 12,
       "colorValues": 1,
       "rawPx": 81
     },

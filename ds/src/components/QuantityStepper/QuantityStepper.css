@@ -224,22 +224,3 @@
   display: block;
   color: var(--mds-color-text-primary);
 }
-
-/* ── 276/7: size="lg" — عدّاد تفاصيل الإعلان (نموذج 13-market S12 .qt) ──
-   كانت قواعد في MarketDetailKit.css تعيد تنسيق المكوّن من خارجه؛ صارت
-   خيارًا يعيد القيم نفسها: الرقم 20/24/500 بخط العرض (type.number-md)
-   في خانة 44 (size.stepper-value)، والمجموع كذلك، وسطره caption. */
-.mds-quantity-stepper--lg .mds-quantity-stepper-input {
-  flex: 0 0 auto;
-  inline-size: var(--mds-size-stepper-value);
-  font-family: var(--mds-type-number-md-font);
-  font-size: var(--mds-type-number-md-size);
-  line-height: var(--mds-type-number-md-line);
-  font-weight: var(--mds-type-number-md-weight);
-}
-.mds-quantity-stepper--lg .mds-quantity-stepper-total-value {
-  font-family: var(--mds-type-number-md-font);
-  font-size: var(--mds-type-number-md-size);
-  line-height: var(--mds-type-number-md-line);
-  font-weight: var(--mds-type-number-md-weight);
-}

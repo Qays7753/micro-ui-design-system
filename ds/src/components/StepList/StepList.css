@@ -69,10 +69,10 @@
 
 .mds-step-list-label {
   /* النموذج (J04/J09): محاذاة أعلى (padding-top 2/4 من الدائرة)
-   * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود؛ الأسفل 14
-   * (space.14 — VALUES.csv). */
+   * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود. قيمة 14
+   * من النموذج (لا رمز مسافة لها) — إعفاء موثق في raw_values. */
   align-self: flex-start;
-  padding-block: var(--mds-space-2) var(--mds-space-14);
+  padding-block: var(--mds-space-2) 14px;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);

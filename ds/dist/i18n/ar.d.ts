@@ -2092,10 +2092,6 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
     };
-    readonly 'lab.moneyUnitSmall': {
-        readonly kind: "help";
-        readonly text: "«د» أصغر — سعر السوق الكبير";
-    };
     readonly 'lab.periodCardRow': {
         readonly kind: "help";
         readonly text: "رأس البطاقة — الأسبوع الحالي";
@@ -6676,10 +6672,6 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "size=\"sm\" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)";
     };
-    'lab.quantityStepper.lg': {
-        readonly kind: "help";
-        readonly text: "size=\"lg\" — عدّاد تفاصيل الإعلان (S12)";
-    };
     'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";
@@ -7319,22 +7311,6 @@ export declare const ar: {
     'chart.incomplete': {
         readonly kind: "help";
         readonly text: "بيانات غير مكتملة";
-    };
-    'chart.previousPeriod': {
-        readonly kind: "help";
-        readonly text: "الفترة الماضية";
-    };
-    'chart.thisPeriod': {
-        readonly kind: "help";
-        readonly text: "هذه الفترة";
-    };
-    'chart.previousShort': {
-        readonly kind: "help";
-        readonly text: "الماضي";
-    };
-    'chart.srPrevious': {
-        readonly kind: "screen-reader";
-        readonly text: "والفترة الماضية {value}";
     };
     'chart.incompleteSr': {
         readonly kind: "screen-reader";
@@ -9855,10 +9831,6 @@ export declare const ar: {
     'lab.moneyUnitNone': {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
-    };
-    'lab.moneyUnitSmall': {
-        readonly kind: "help";
-        readonly text: "«د» أصغر — سعر السوق الكبير";
     };
     'lab.periodCardRow': {
         readonly kind: "help";

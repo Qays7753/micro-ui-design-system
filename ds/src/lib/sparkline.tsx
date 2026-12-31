@@ -51,15 +51,12 @@ export function sparkGeometry(
   values: readonly number[],
   height: number,
   baseline: SparkBaseline = 'period',
-  scale?: { min: number; max: number },
 ): SparkGeometry {
   const n = values.length;
   const vMin = Math.min(...values);
   const vMax = Math.max(...values);
-  // A caller comparing two lines passes ONE shared scale (4-dashboard §4.1:
-  // the period's line and the previous period's behind it).
-  const min = baseline === 'zero' ? 0 : (scale?.min ?? vMin);
-  const span = (scale?.max ?? vMax) - min;
+  const min = baseline === 'zero' ? 0 : vMin;
+  const span = vMax - min;
   const x = (i: number) => (n === 1 ? SPARK_W - SPARK_PAD : SPARK_PAD + (i / (n - 1)) * (SPARK_W - 2 * SPARK_PAD));
   // zero: سلسلة كلها صفر (span يساوي 0) تظل على القاعدة — تلامسها
   // كما يطلب §2.1؛ وسالب تحت أدنى نقطة القاعدة لا يوجد في مبيعات يوم.
@@ -95,11 +92,6 @@ export interface SparklineSvgProps {
    *  الفترة، الافتراضي والسلوك القائم في كل مكان) أو 'zero' (من صفر —
    *  قاعدة المقارنة الصادقة لمبيعات اليوم). */
   baseline?: SparkBaseline;
-  /** ROUND-FIX ب4 (4-dashboard §4.1): a SHARED vertical scale for lines
-   *  that are drawn together (the period and the previous period) — the
-   *  minimum and maximum of all their values; omitted, each line scales
-   *  to itself as before. */
-  scale?: { min: number; max: number };
 }
 
 export function SparklineSvg({
@@ -111,10 +103,9 @@ export function SparklineSvg({
   fullWidth = false,
   dotSize,
   baseline = 'period',
-  scale,
 }: SparklineSvgProps) {
   const h = height ?? tokens.size['sparkline-height'];
-  const geo = !hidden && values.length >= 1 ? sparkGeometry(values, h, baseline, scale) : null;
+  const geo = !hidden && values.length >= 1 ? sparkGeometry(values, h, baseline) : null;
   return (
     <svg
       viewBox={`0 0 ${SPARK_W} ${h}`}

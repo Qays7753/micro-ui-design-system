@@ -160,27 +160,6 @@ function ChartBarsGarden() {
           />
         </Surface>
       </div>
-      {/* لوحة المؤشرات §4.4 (ROUND-FIX ب4): عمود الفترة الماضية خلف عمود
-          اليوم (26 بـsurface-edge خلف 14)، ومحور بثلاثة خطوط وأرقامه في
-          عمود عند النهاية — الأعلى مدوّر فوق أطول عمود. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">الأسبوع الماضي والمحور (لوحة المؤشرات §4.4)</span>
-        <Surface>
-          <ChartBars
-            label={<>مبيعات آخر 7 أيام: <Money value="816" /></>}
-            items={[
-              { label: 'سبت', value: 85 },
-              { label: 'أحد', value: 120 },
-              { label: 'إثنين', value: 64 },
-              { label: 'ثلاثاء', value: 142 },
-              { label: 'أربعاء', value: 98 },
-              { label: 'خميس', value: 176 },
-              { label: 'اليوم', value: 131 },
-            ]}
-            previous={[92, 88, 104, 96, 120, 130, 98]}
-            axis
-          />
-        </Surface>
-      </div>
       {/* MICRO-R8 (الدفعة 1): العمود الذي يجيب السؤال («أحسن شهر») بلون
           brand-anchor — والباقي بلون السلسلة. */}
       <div className="lab-row lab-row--full" data-ds-check="chart-bars-best"><span className="lab-label">MICRO-R8: العمود الذي يجيب السؤال (أحسن شهر)</span>

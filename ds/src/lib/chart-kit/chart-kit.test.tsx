@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { axisCeiling, labelHidden, labelModeFor } from './chart-kit';
+import { labelHidden, labelModeFor } from './chart-kit';
 
 describe('labelModeFor / labelHidden — a number shows and the next hides (ROUND-FIX B4, R4/3)', () => {
   it('a text that fits its slot shows every label; two slots wide shows every other; wider shows the ends', () => {
@@ -34,15 +34,3 @@ describe('labelModeFor / labelHidden — a number shows and the next hides (ROUN
     expect(labelHidden('all', 3, 6)).toBe(false);
   });
 });
-
-describe('axisCeiling — a rounded figure at or above the tallest bar (ROUND-FIX B4)', () => {
-  it('picks the smallest of 1, 2, 2.5, 5 × 10ⁿ that covers the maximum', () => {
-    expect(axisCeiling(176)).toBe(200);
-    expect(axisCeiling(120)).toBe(200);
-    expect(axisCeiling(8)).toBe(10);
-    expect(axisCeiling(1.5)).toBe(2);
-    expect(axisCeiling(40)).toBe(50);
-    expect(axisCeiling(0)).toBe(1);
-  });
-});
-

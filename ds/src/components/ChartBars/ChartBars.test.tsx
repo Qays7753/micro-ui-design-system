@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ar, t } from '../../i18n/ar';
+import { ar } from '../../i18n/ar';
 import { ChartBars } from './ChartBars';
 
 const DAYS = [
@@ -359,54 +359,3 @@ describe('ChartBars axis labels — a number shows and the next hides (ROUND-FIX
   });
 });
 
-
-describe('ChartBars previous and axis (ROUND-FIX B4, 4-dashboard §4.4)', () => {
-  const days = [
-    { label: 'سبت', value: 85 },
-    { label: 'أحد', value: 120 },
-    { label: 'إثنين', value: 64 },
-  ];
-  const previous = [92, 88, null];
-
-  it('previous draws a wider bar behind each day (none for a null), the legend names both periods, the reader hears the previous value', () => {
-    const { container } = render(<ChartBars items={days} previous={previous} />);
-    const root = container.querySelector('.mds-chart-bars') as HTMLElement;
-    expect(root.classList.contains('mds-chart-bars--previous')).toBe(true);
-    const behind = container.querySelectorAll('.mds-chart-bars-previous');
-    expect(behind).toHaveLength(2);
-    const texts = Array.from(container.querySelectorAll('.mds-chart-bars-legend-text')).map((t) => t.textContent);
-    expect(texts).toEqual([t('chart.thisPeriod'), t('chart.previousPeriod')]);
-    expect(root.getAttribute('aria-label')).toContain('والفترة الماضية 92');
-    expect(root.getAttribute('aria-label')).not.toContain('والفترة الماضية null');
-    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
-    const rule = css.slice(css.indexOf('.mds-chart-bars-previous {'));
-    expect(rule.slice(0, rule.indexOf('}'))).toContain('inline-size: var(--mds-size-chart-bar-previous)');
-    expect(rule.slice(0, rule.indexOf('}'))).toContain('background-color: var(--mds-color-surface-edge)');
-    const bar = css.slice(css.indexOf('.mds-chart-bars--previous .mds-chart-bars-bar {'));
-    expect(bar.slice(0, bar.indexOf('}'))).toContain('inline-size: var(--mds-size-chart-bar)');
-  });
-
-  it('axis numbers the base, the honest half and a rounded top above the tallest bar of both periods; three lines; none under a loss', () => {
-    const { container, rerender } = render(<ChartBars items={days} previous={previous} axis />);
-    const numbers = Array.from(container.querySelectorAll('.mds-chart-bars-axis-number')).map((n) => n.textContent ?? '');
-    expect(numbers[0]).toContain('200');
-    expect(numbers[1]).toContain('100');
-    expect(numbers[2]).toContain('0');
-    expect(container.querySelectorAll('.mds-chart-bars-grid')).toHaveLength(3);
-    expect(container.querySelector('.mds-chart-bars-plot')?.className).toContain('mds-chart-bars-plot--axis');
-    expect(container.querySelector('.mds-chart-bars-axis')?.getAttribute('aria-hidden')).toBe('true');
-    rerender(<ChartBars items={[...days, { label: 'ثلاثاء', value: -35 }]} axis />);
-    expect(container.querySelector('.mds-chart-bars-axis')).toBeNull();
-    expect(container.querySelectorAll('.mds-chart-bars-grid')).toHaveLength(0);
-  });
-
-  it('the touch badge carries the previous value under the value', () => {
-    const { container } = render(<ChartBars items={days} previous={previous} />);
-    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
-    plot.getBoundingClientRect = () => ({ left: 0, width: 300 }) as DOMRect;
-    // RTL: the first slot (previous 92) sits at the inline start — the right
-    fireEvent.pointerDown(plot, { clientX: 50, pointerId: 1 });
-    const badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
-    expect(badge.querySelector('.mds-chart-bars-badge-previous')?.textContent).toContain('92');
-  });
-});

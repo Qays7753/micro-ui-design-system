@@ -93,7 +93,7 @@ export function Money({
     else if (ref) ref.current = node;
   }, [ref]);
   const fitLadder =
-    size === 'hero' ? FIT_LADDERS.moneyHero : size === 'title' ? FIT_LADDERS.title : size === 'section' ? FIT_LADDERS.section : size === 'lg' ? FIT_LADDERS.lg : FIT_LADDERS.md;
+    size === 'hero' ? FIT_LADDERS.moneyHero : size === 'title' ? FIT_LADDERS.title : size === 'lg' ? FIT_LADDERS.lg : FIT_LADDERS.md;
   useFitAmount({
     content: rootRef,
     ladder: fitLadder,
@@ -156,9 +156,6 @@ export function Money({
      * CSS owns the 68%/500/0.9 and the one-color rest (§5's ordinary
      * text-secondary steps aside; «جزء من المبلغ»). */
     fils === 'small' ? 'mds-money--fils-small' : '',
-    /* 276/6 (السوق، ROUND-FIX ب1): the unit «د» at 0.6em of the amount
-       (the market's big price) — type.money-unit-small-size. */
-    unit === 'small' ? 'mds-money--unit-small' : '',
     /* §8-1: the step-down rides EVERY size now — md 16→14 (label-strong)
        joins lg 28→22 and hero 40→28: «1,472.000 د» never leaves its tile
        nor drops below the name (the §8-2 200% row measurement). */
