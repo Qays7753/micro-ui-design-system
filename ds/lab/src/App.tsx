@@ -843,6 +843,7 @@ const NOTIF_DEMO_IDS = {
   // an empty garden whose pick demos the field's own sheet; the error
   // line shows when a save happens with nothing chosen (§3.4-4).
   const [dueDate, setDueDate] = useState<string | undefined>('30/11/2026');
+  const [typedDate, setTypedDate] = useState<string | undefined>(undefined);
   const [dueDateError, setDueDateError] = useState(false);
   // 4.16 — PartyPicker: §1.10-10's data (the four parties) with phone
   // second lines and a debt line (Money at the end — hidden amounts
@@ -5570,6 +5571,18 @@ const NOTIF_DEMO_IDS = {
               onChange={(next) => setDueDate(next)}
             />
           </div>
+          {/* MICRO-ADMIN (أ): التاريخ المكتوب — DD/MM/YYYY والشرطات تكتب
+              نفسها، والتقويم بضغطة واحدة. للحروف البعيدة (وثيقة تنتهي
+              بعد خمس سنوات). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')} · typed</span>
+            <DatePicker
+              typed
+              label={t('field.dueDate')}
+              value={typedDate}
+              onChange={setTypedDate}
+            />
+          </div>
         </section>
 
         {/* ---- PartyPicker (§1.10): the form's party chooser ---- */}
@@ -6128,6 +6141,8 @@ const NOTIF_DEMO_IDS = {
 
         {/* ---- NotificationCenter (§1.23 + micro-r4/1): the notifications sheet + the page ---- */}
         <section className="lab-section" id="notification-center">
+          {/* ROUND-FIX القسم 5: مكوّن غير مستعمل — بديله NotificationsPage. */}
+          <p className="lab-note">غير مستعمل في الشاشات المعتمدة — بديله <code>NotificationsPage</code>.</p>
           <h2 className="lab-title">{t('lab.h.notificationCenter')}<span className="lab-tech">{t('title.notificationCenter')}</span></h2>
           <p className="lab-note">{t('lab.notificationCenterHint')}</p>
           <div className="lab-row lab-row--full">

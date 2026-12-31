@@ -59,3 +59,29 @@
    error with DateQuickChips' own, §1.8-4). */
 /* The shared mds-field-error-row (base.css) owns the line (R2/19); the
    class stays as the component's marker. */
+
+.mds-date-typed {
+  position: relative;
+  display: block;
+}
+
+.mds-date-typed-input {
+  inline-size: 100%;
+  padding-inline: var(--mds-size-touch-min) var(--mds-space-16);
+  font-variant-numeric: tabular-nums;
+  /* الأرقام LTR، والحقل نفسه في صفحة عربية: يبدأ الكلام من اليمين. */
+  text-align: end;
+}
+
+.mds-date-typed-input:disabled {
+  border-color: var(--mds-color-disabled-bg);
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-date-typed .mds-icon-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  margin-block: auto;
+}

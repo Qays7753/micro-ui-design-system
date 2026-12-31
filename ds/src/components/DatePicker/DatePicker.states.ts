@@ -16,6 +16,7 @@ export const DatePickerStates = [
   'day-disabled',
   'error',
   'disabled',
+  'typed',
 ] as const;
 
 export type DatePickerStateId = (typeof DatePickerStates)[number];
