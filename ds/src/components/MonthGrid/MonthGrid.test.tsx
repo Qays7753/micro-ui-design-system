@@ -291,7 +291,7 @@ describe('MonthGrid cellShape="square" + items[].attention (MAIN-SCREENS-1.1 §4
     );
     const day27 = container.querySelector('button[data-day="27/11/2026"]') as HTMLElement;
     expect(day27.querySelector('.mds-month-dots--attention')).not.toBeNull();
-    expect(day27.getAttribute('aria-label')).toContain('فيه طلبات متأخرة');
+    expect(day27.getAttribute('aria-label')).toContain('يتضمن طلبات متأخرة');
     expect(MonthGridStates).toContain('square-attention');
   });
 
@@ -495,7 +495,7 @@ describe('MonthGrid collapsible + collapsed (DESIGN-STANDARD-4.0 K3.2)', () => {
     expect(handle).not.toBeNull();
     expect(handle.tagName).toBe('BUTTON');
     expect(handle.getAttribute('aria-expanded')).toBe('true');
-    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    expect(handle.getAttribute('aria-label')).toBe('عرض الأسبوع');
     // the bar: handle-width × handle-height in color.handle
     expect(handle.querySelector('.mds-month-collapse-bar')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
@@ -512,11 +512,11 @@ describe('MonthGrid collapsible + collapsed (DESIGN-STANDARD-4.0 K3.2)', () => {
     const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
     press(handle);
     expect(onCollapsedChange).toHaveBeenCalledWith(true);
-    expect(handle.getAttribute('aria-label')).toBe('اعرض الشهر كاملاً');
+    expect(handle.getAttribute('aria-label')).toBe('عرض الشهر كاملاً');
     expect(handle.getAttribute('aria-expanded')).toBe('false');
     press(handle);
     expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
-    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    expect(handle.getAttribute('aria-label')).toBe('عرض الأسبوع');
   });
 
   it('the collapsed strip: the SELECTED day\'s week alone, in WeekStrip\'s own cell height', () => {
@@ -837,7 +837,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
     );
     const day27 = container.querySelector('[data-day="27/11/2026"]') as HTMLButtonElement;
     expect(day27.getAttribute('aria-label'))
-      .toBe('27 تشرين الثاني، جمعة، اليوم، مختار، 9 طلبات، فيه طلبات متأخرة');
+      .toBe('27 تشرين الثاني، جمعة، اليوم، محدّد، 9 طلبات، يتضمن طلبات متأخرة');
   });
 
   it('the fold handle: a real button named by the standard, the 24 zone — and NOTHING below the fold edge (أ1-5/ب3-2)', () => {
@@ -848,7 +848,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
     );
     const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
     expect(handle.tagName).toBe('BUTTON');
-    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    expect(handle.getAttribute('aria-label')).toBe('عرض الأسبوع');
     expect(handle.getAttribute('aria-expanded')).toBe('true');
     press(handle);
     expect(onToggle).toHaveBeenCalledTimes(1);
@@ -893,12 +893,12 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
       expect(root.style.getPropertyValue('--mds-month-handle-shift')).toBe('-88px');
       expect(root.hasAttribute('data-fold-week')).toBe(false);
       const handleEl = container.querySelector('.mds-month-collapse') as HTMLElement;
-      expect(handleEl.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+      expect(handleEl.getAttribute('aria-label')).toBe('عرض الأسبوع');
       expect(handleEl.getAttribute('aria-expanded')).toBe('true');
       handle.setFold(176);
       expect(root.hasAttribute('data-fold-week')).toBe(true);
       expect(handle.isFolded()).toBe(true);
-      expect(handleEl.getAttribute('aria-label')).toBe('اعرض الشهر كاملاً');
+      expect(handleEl.getAttribute('aria-label')).toBe('عرض الشهر كاملاً');
       expect(handleEl.getAttribute('aria-expanded')).toBe('false');
       // the clamp: beyond D draws D, and below 0 draws 0
       handle.setFold(999);
