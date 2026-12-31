@@ -10,6 +10,10 @@
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
+/** MICRO-ADMIN: a side that is words, not money (a listing's title). */
+export interface BeforeAfterText {
+    text: string;
+}
 /** One effect row: the app's term, the number NOW, and the number the
  *  save makes it. Only rows that CHANGE ride the table (§3: «يظهر فقط
  *  ما سيتغير» — the app filters; a note-only edit sends no rows). */
@@ -18,11 +22,11 @@ export interface BeforeAfterRow {
      *  «ربح الشهر»). */
     label: string;
     /** The number as it is NOW (§3: 15 — caption, text-secondary). */
-    now: MoneyInput;
+    now: MoneyInput | BeforeAfterText;
     /** The number the save makes it (§3: 18, weight 600). The component
      *  colors it: below zero renders red with the «تحت الصفر» badge and the
      *  hint line (V04); a known zero stays ordinary. */
-    after: MoneyInput;
+    after: MoneyInput | BeforeAfterText;
 }
 export interface BeforeAfterProps extends Omit<HTMLAttributes<HTMLDListElement>, 'children'> {
     /** The table's own heading — «بعد الحفظ» in the edit form, «بعد
