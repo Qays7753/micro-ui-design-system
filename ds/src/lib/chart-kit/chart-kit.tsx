@@ -111,15 +111,14 @@ export function labelModeFor(textWidth: number, slotWidth: number): 'all' | 'alt
   return textWidth <= slotWidth * 2 - 4 ? 'alternate' : 'ends';
 }
 
-/** Whether the axis label at `index` is hidden in a label mode (the first
- *  and the latest stay whenever possible; in `alternate` the slot right
- *  before an odd latest yields to it). */
+/** Whether the axis label at `index` is hidden in a label mode. In
+ *  `alternate` the count starts from the LATEST backwards (the latest
+ *  always shows, the one before it hides, and so on), so two shown labels
+ *  are never neighbours; in `ends` the first and the latest stay. */
 export function labelHidden(mode: 'all' | 'alternate' | 'ends', index: number, latest: number): boolean {
   if (mode === 'all') return false;
   if (mode === 'ends') return index !== 0 && index !== latest;
-  if (index === latest) return false;
-  if (index === latest - 1 && latest % 2 === 1) return true;
-  return index % 2 === 1;
+  return index % 2 !== latest % 2;
 }
 
 /**

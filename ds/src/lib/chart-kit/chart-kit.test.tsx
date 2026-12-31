@@ -8,16 +8,23 @@ describe('labelModeFor / labelHidden — a number shows and the next hides (ROUN
     expect(labelModeFor(120, 42)).toBe('ends');
   });
 
-  it('alternate keeps the first and the latest: an odd latest takes the slot before it', () => {
-    expect(labelHidden('alternate', 0, 11)).toBe(false);
-    expect(labelHidden('alternate', 1, 11)).toBe(true);
-    expect(labelHidden('alternate', 2, 11)).toBe(false);
-    // latest 11 is odd: 10 yields so 10 and 11 never sit side by side
-    expect(labelHidden('alternate', 10, 11)).toBe(true);
+  it('alternate counts from the latest backwards: it always shows, the one before it hides — no two shown labels are neighbours', () => {
+    // latest 11 (odd): 11, 9, 7 … 1 show; the even slots hide
     expect(labelHidden('alternate', 11, 11)).toBe(false);
-    // latest 10 is even: everything odd hides, 10 stays
-    expect(labelHidden('alternate', 9, 10)).toBe(true);
+    expect(labelHidden('alternate', 10, 11)).toBe(true);
+    expect(labelHidden('alternate', 9, 11)).toBe(false);
+    expect(labelHidden('alternate', 0, 11)).toBe(true);
+    // latest 10 (even): 10, 8 … 0 show
     expect(labelHidden('alternate', 10, 10)).toBe(false);
+    expect(labelHidden('alternate', 9, 10)).toBe(true);
+    expect(labelHidden('alternate', 0, 10)).toBe(false);
+    for (let latest = 2; latest < 14; latest++) {
+      for (let i = 1; i <= latest; i++) {
+        const pair = !labelHidden('alternate', i, latest) && !labelHidden('alternate', i - 1, latest);
+        expect(pair, `latest ${latest}: ${i} and ${i - 1} both shown`).toBe(false);
+      }
+      expect(labelHidden('alternate', latest, latest)).toBe(false);
+    }
   });
 
   it('ends keeps only the first and the latest; all hides nothing', () => {
