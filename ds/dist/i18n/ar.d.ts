@@ -4368,6 +4368,18 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "نافذة";
     };
+    readonly 'variant.dangerOutlined': {
+        readonly kind: "badge";
+        readonly text: "خطر محدَّد";
+    };
+    readonly 'variant.onAnchor': {
+        readonly kind: "badge";
+        readonly text: "فوق الإرساء";
+    };
+    readonly 'state.stretch': {
+        readonly kind: "badge";
+        readonly text: "بعرض الحاوية";
+    };
     readonly 'state.results': {
         readonly kind: "badge";
         readonly text: "نتائج";
@@ -6559,6 +6571,10 @@ export declare const ar: {
     'lab.gallery.review': {
         readonly kind: "help";
         readonly text: "أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض";
+    };
+    'lab.stepList.keys': {
+        readonly kind: "help";
+        readonly text: "R3/8: خطوات التنزيل — أيقونة الطرف والفاصل بين السطور";
     };
     'lab.h.priceTierTable': {
         readonly kind: "title";
@@ -11911,6 +11927,18 @@ export declare const ar: {
     'state.center': {
         readonly kind: "badge";
         readonly text: "نافذة";
+    };
+    'variant.dangerOutlined': {
+        readonly kind: "badge";
+        readonly text: "خطر محدَّد";
+    };
+    'variant.onAnchor': {
+        readonly kind: "badge";
+        readonly text: "فوق الإرساء";
+    };
+    'state.stretch': {
+        readonly kind: "badge";
+        readonly text: "بعرض الحاوية";
     };
     'state.results': {
         readonly kind: "badge";

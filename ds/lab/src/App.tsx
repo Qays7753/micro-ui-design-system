@@ -2313,6 +2313,26 @@ const NOTIF_DEMO_IDS = {
               <Button variant="text" mode="on-dark" data-ds-check="button-text-on-dark" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
             </span>
           </div>
+          {/* جولة الإصلاح ب5 (البند 272): mode="canvas" على الخطر — الخطر
+              المحدَّد لشريط تعديل الحركة (لا ممتلئاً). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.dangerOutlined')}</span>
+            <Button variant="danger" mode="canvas" data-ds-check="button-danger-outlined" onClick={() => setToastText(t('toast.movementDeleted'))}>{t('button.deleteMovement')}</Button>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 272): tone="anchor" على النصي — فوق سطح
+              الإرساء («لاحقاً» في المشروع الأول). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.onAnchor')}</span>
+            <span className="lab-on-anchor">
+              <Button variant="text" tone="anchor" data-ds-check="button-text-on-anchor" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
+            </span>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 276/1): stretch — الزر بعرض حاوينه، والأيقونة
+              بمقاس مرسل (22). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.stretch')}</span>
+            <Button variant="primary" stretch leading={<NavTodayIcon size={22} />} data-ds-check="button-stretch" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.recordMovement')}</Button>
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
             <Button loading>{t('saveState.sending')}</Button>

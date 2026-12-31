@@ -37,8 +37,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--mds-size-step-state-circle);
-  block-size: var(--mds-size-step-state-circle);
+  /* R3/8: الدائرة تكبر مع رقمها — ضعف خط الرقم (label-strong 14): 28
+     على 100% (‏size.step-state-circle نفسها) و56 على 200%، فلا يخرج
+     الرقم منها على الخط الكبير. */
+  inline-size: calc(var(--mds-type-label-strong-size) * 2);
+  block-size: calc(var(--mds-type-label-strong-size) * 2);
   border-radius: 50%;
   position: relative;
   box-sizing: border-box;
@@ -170,3 +173,44 @@
   gap: var(--mds-space-8);
   margin-block-start: var(--mds-space-12);
 }
+
+/* ── جولة الإصلاح (R3/8): خطوات التنزيل — نموذج design-kit/10 ‏.sp ──
+   مع ميدالية أيقونة في طرف كل سطر: الصف 68 على الأقل، الفجوة 12،
+   والفاصل الشعري line-table بين السطرين. البطاقة البيضاء (الحد
+   والاستدارة 16) من المضيف — Surface حول القائمة. */
+.mds-step-list--keys {
+  gap: 0;
+}
+.mds-step-list--keys .mds-step-list-item {
+  grid-template-columns: calc(var(--mds-type-label-strong-size) * 2) minmax(0, 1fr) auto;
+  gap: 0 var(--mds-space-12);
+  align-items: center;
+  /* 68 = 10 + 48 (touch-min) + 10 — سطر النموذج ‎.sp li */
+  min-block-size: calc(2 * var(--mds-space-10) + var(--mds-size-touch-min));
+  margin: 0;
+  padding-block: var(--mds-space-10);
+}
+.mds-step-list--keys .mds-step-list-item + .mds-step-list-item {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+.mds-step-list--keys .mds-step-list-label {
+  padding-block: 0;
+}
+.mds-step-list--keys .mds-step-list-heading {
+  font-weight: 500;
+}
+.mds-step-list-key {
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  margin-inline-start: auto;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-brand-anchor);
+}
+.mds-step-list-key svg {
+  inline-size: var(--mds-size-icon-24);
+  block-size: var(--mds-size-icon-24);
+}
+
