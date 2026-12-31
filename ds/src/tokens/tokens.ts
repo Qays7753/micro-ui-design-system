@@ -528,7 +528,9 @@ export const tokens = {
     "notification-stack-shift": 10,
     "notifications-empty-top": 96,
     "page-search-clear": 58,
-    "page-search-padding": 14
+    "page-search-padding": 14,
+    "notification-skeleton-line-gap": 5,
+    "notifications-near-top": 40
   },
   "radius": {
     "2xs": 4,
@@ -817,6 +819,7 @@ export const tokens = {
     "notification-stack": 36,
     "notifications-art": 120,
     "page-search-end": 104,
+    "context-bar-loading-row-share": "60%",
     "row-circle": 40,
     "row-circle-category": 36,
     "row-fils": "75%",
@@ -850,7 +853,9 @@ export const tokens = {
     "tier-cards-stack-max": "15rem",
     "stepper-value": 44,
     "step-key": 44,
-    "project-camera-badge": 26
+    "project-camera-badge": 26,
+    "context-bar-loading-row-max": 240,
+    "photo-crop-scrim-spread": 999
   },
   "motion": {
     "duration": {
@@ -880,7 +885,8 @@ export const tokens = {
     "press-scale": {
       "surface": 0.98,
       "button": 0.96,
-      "tile": 0.97
+      "tile": 0.97,
+      "collapse-bar": 0.6
     },
     "press-cancel-px": 8,
     "response-max-ms": 100,
@@ -1340,6 +1346,8 @@ export const tokens = {
     "chart-area-opacity": 0.08,
     "bar-width-ratio": 0.6,
     "photo-columns": 3,
+    "notification-row-gone-opacity": 0.55,
+    "photo-crop-control-disabled-opacity": 0.5,
     "timeline-hours": 48
   }
 } as const;
