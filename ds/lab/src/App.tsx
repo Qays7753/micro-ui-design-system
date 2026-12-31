@@ -1237,11 +1237,20 @@ const NOTIF_DEMO_IDS = {
                   (البند 81 التاريخي: كان المربع/زر القائمة هنا — سقط
                   بالقرار؛ مدخل اللوحة عرض الشريط الرئيسي أعلاه).
                   probe-81-account-200 التاريخي وثّق نمط المربع الذي
-                  أحالته 72ب إلى التقاعد. */}
-              <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
-                <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                  <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
-                </IconButton>              </ContextBar>
+                  أحالته 72ب إلى التقاعد.
+                  البند 367 (m23 على webkit): الشريطان هنا متلاصقان في
+                  إطار واحد (تركيب حديقة لا يقع في التطبيق)، وhit-test
+                  في webkit يردّ زر «رجوع» من الشريط الثاني لنقطة في
+                  وسط زر «القائمة» في الأول (‏elementsFromPoint يصيب).
+                  غلاف سياق تراكم خاص للشريط الفرعي يفصل الاثنين بلا
+                  أثر بصري (قياس webkit: المركز يعود إلى زر القائمة). */}
+              <div className="lab-account-subbar">
+                <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
+                  <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
+                    <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
+                  </IconButton>
+                </ContextBar>
+              </div>
               <div className="lab-account-behind">
                 <Surface>
                   <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
@@ -5353,6 +5362,9 @@ const NOTIF_DEMO_IDS = {
                     [ordersDate(-7)]: 2,
                     [ordersDate(3)]: 1,
                   }}
+                  /* البند 305: الشبكة بلاطات (268 = مدخل month-grid-tile)،
+                     لا تشريح الدوائر 266 — تحمل مدخلها الخاص لا الافتراضي. */
+                  data-ds-check="month-grid-tile"
                   onChange={(next) => setOrdersDay(typeof next === 'string' ? next : ordersDay)}
                 />
               ) : (
@@ -5428,6 +5440,11 @@ const NOTIF_DEMO_IDS = {
               month={monthTitlePeriod.start.slice(3)}
               mode="view"
               items={monthItems}
+              /* البند 305: الشهر هنا هو شهر الساعة (عرف 4.13 أعلاه) فعدد
+                 أسابيعه يتبع التاريخ — 5 أسابيع (266) أو 6 (314). قياس
+                 التشريح ثابت على الحدائق ذات الشهر المثبّت (month-grid
+                 #0–#2)؛ هذه الحديقة تُستثنى من قياس الارتفاع وحده. */
+              data-ds-exempt="month-grid-current-month"
             />
           </div>
           {/* K3.1 (A5): the ORDERS calendar's plain cells — no fill and no
@@ -5462,6 +5479,23 @@ const NOTIF_DEMO_IDS = {
               cellShape="plain"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
               data-ds-check="month-grid-plain"
+            />
+          </div>
+          {/* البند 305: خلايا المربعات (MAIN-SCREENS-1.1 §4.2 — وحدة ج6) —
+              الشكل ما زال في المكتبة وفي README، ومدخل القياس
+              month-grid-day-square يقيس مربّعه (size.day-square 44). تقويم
+              «الطلبات» المعتمد بلاطات (القرار 81، أعلاه)؛ هذه الحديقة تُبقي
+              المربعات ظاهرة ومقيسة. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">خلايا المربعات (MAIN-SCREENS §4.2)</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="view"
+              cellShape="square"
+              today="2026-11-27"
+              items={{ '05/11/2026': 2, '20/11/2026': 3 }}
+              data-ds-check="month-grid-square"
             />
           </div>
           {/* K3.2 (A5): the collapse — the handle under the grid, the
