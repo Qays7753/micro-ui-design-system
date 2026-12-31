@@ -120,11 +120,8 @@
 }
 
 /* كسر السعر بحجم الدينار نفسه (لونٌ وحده ثانوي) — أصلاً هكذا في
- * Money. وحدة «د» تصغر 0.6em كما في النموذج حرفياً (.dpr .nm .u) —
- * خيار ناقص في Money (بند DIAGNOSIS للرابع). */
-.kit-price .mds-money-unit {
-  font-size: 0.6em;
-}
+ * Money. وحدة «د» أصغر (0.6em كما في النموذج .dpr .nm .u) من خيار
+ * Money ‏unit="small" (ROUND-FIX ب1، DIAGNOSIS 327) — بلا قاعدة خارجية. */
 
 .kit-price-prefix,
 .kit-price-unit {

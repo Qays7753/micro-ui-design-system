@@ -2155,6 +2155,12 @@ const NOTIF_DEMO_IDS = {
             <Money value="12.500" direction="in" unit="none" data-ds-check="money-unit-none" />
             <Money value="3.250" direction="out" unit="none" />
           </div>
+          {/* 276/6 (ROUND-FIX ب1): «د» أصغر في سعر السوق الكبير */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.moneyUnitSmall')}</span>
+            <Money value="120" size="lg" unit="small" />
+            <Money value="1,250.750" size="lg" unit="small" />
+          </div>
         </section>
 
         {/* ---- BeforeAfter (MICRO-R3-2 4-edit-movement §3 — القرار 89):

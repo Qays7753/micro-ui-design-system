@@ -686,6 +686,7 @@ export const arBase = {
   'lab.moneyTitle': { kind: 'badge', text: 'مقاس العنوان' },
   'lab.money85Circles': { kind: 'badge', text: 'الدوائر الثلاث' },
   'lab.moneyUnitNone': { kind: 'help', text: 'بلا «د» — رأس اليوم' },
+  'lab.moneyUnitSmall': { kind: 'help', text: '«د» أصغر — سعر السوق الكبير' },
   // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.
   'lab.periodCardRow': { kind: 'help', text: 'رأس البطاقة — الأسبوع الحالي' },
   'lab.periodCardFarRow': { kind: 'help', text: 'رأس البطاقة — قبل أسبوعين' },
