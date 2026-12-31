@@ -27884,7 +27884,12 @@ function O5({ items: e, className: n, ref: a, ...r }) {
           /* @__PURE__ */ t("span", { className: `mds-row-circle mds-row-circle--${s.tone ?? "neutral"}`, "aria-hidden": "true", children: s.icon }),
           /* @__PURE__ */ d("div", { className: "mds-needs-you-text", children: [
             /* @__PURE__ */ t("h3", { className: "mds-needs-you-sentence mds-type-title-card", children: s.sentence }),
-            s.reason ? /* @__PURE__ */ t("p", { className: `mds-needs-you-reason${s.urgent ? " mds-needs-you-reason--urgent" : ""}`, children: s.reason }) : null
+            s.reason ? (
+              /* البند 300 (check 21): a STRING reason isolates its date/time runs
+                 («ينتهي اليوم 8:27 م»، «6:00») like every ObjectRow caption; a
+                 NODE reason passes through untouched (the host's own markup). */
+              /* @__PURE__ */ t("p", { className: `mds-needs-you-reason${s.urgent ? " mds-needs-you-reason--urgent" : ""}`, children: typeof s.reason == "string" ? ie({ text: s.reason }) : s.reason })
+            ) : null
           ] }),
           /* @__PURE__ */ t(we, { variant: "primary", className: "mds-needs-you-action", onPress: s.action.onPress, children: s.action.label })
         ] }),
@@ -27892,7 +27897,7 @@ function O5({ items: e, className: n, ref: a, ...r }) {
           /* @__PURE__ */ t("span", { className: `mds-row-circle mds-row-circle--${o.tone ?? "neutral"}`, "aria-hidden": "true", children: o.icon }),
           /* @__PURE__ */ d("span", { className: "mds-object-row-text", children: [
             /* @__PURE__ */ t("span", { className: "mds-object-row-title mds-type-body-strong", children: /* @__PURE__ */ t(vn, { children: o.sentence }) }),
-            o.reason ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: o.reason }) : null
+            o.reason ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: typeof o.reason == "string" ? ie({ text: o.reason }) : o.reason }) : null
           ] }),
           o.value !== void 0 ? /* @__PURE__ */ d("span", { className: "mds-object-row-end", children: [
             /* @__PURE__ */ t("span", { className: "mds-object-row-value mds-type-amount-row", children: o.value }),
