@@ -67,10 +67,10 @@ function NeedsYouGarden() {
             {
               id: nyId(3),
               icon: <FundBankIcon size={20} />,
-              sentence: 'راجع فلوسك',
-              reason: 'رصيدك تحت الصفر في الحساب',
+              sentence: 'مطابقة الرصيد',
+              reason: 'رصيدك سالب في الحساب',
               value: <Money value={-12.5} direction="out" />,
-              action: { label: 'راجع فلوسك', onPress: () => fire('راجع فلوسك') },
+              action: { label: 'مطابقة الرصيد', onPress: () => fire('مطابقة الرصيد') },
               onPress: () => fire('صفحة الصندوق'),
             },
             {
@@ -306,7 +306,7 @@ function LedgerRowGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Surface>
-          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'الكاش']} amount={{ value: 25, direction: 'in' }} />
+          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['manage.cancelledOn'].text.replace('{date}', '')}</span>
@@ -323,7 +323,7 @@ function LedgerRowGarden() {
           row-with-mark anatomy (the default keeps NO mark exactly, C5). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'الكاش']} amount={{ value: 25, direction: 'in' }} />
+          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
         </Surface>
       </div>
     </div>
@@ -354,7 +354,7 @@ function BalanceRowGarden() {
       {/* الاسم الطويل يمشي (R01) — والوفاء الجزئي في الوصف. */}
       <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل ووفاء جزئي (R01)</span>
         <Surface>
-          <BalanceRow label="أبو محمد (محل النور للهدايا والتغليف والمناسبات)" caption={<>دُفع <Money value={150} unit="none" size="inherit" /> من <Money value="337.500" size="inherit" /></>} amount="187.500" direction="in" trailing="منذ 7 أيام" />
+          <BalanceRow label="أبو محمد (محل النور للهدايا والتغليف والمناسبات)" caption={<>المدفوع <Money value={150} unit="none" size="inherit" /> من <Money value="337.500" size="inherit" /></>} amount="187.500" direction="in" trailing="منذ 7 أيام" />
         </Surface>
       </div>
       {/* المبالغ الكبيرة: سبع خانات والفلس صغير (R06/R13). */}
@@ -373,7 +373,7 @@ function BalanceRowGarden() {
           (R06). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
         <Surface>
-          <BalanceRow label="درج الكاش" caption="صندوق" amount="-120.500" direction="out" trailing={{ label: 'تحت الصفر', tone: 'problem' }} />
+          <BalanceRow label="درج النقد" caption="صندوق" amount="-120.500" direction="out" trailing={{ label: 'سالب', tone: 'problem' }} />
         </Surface>
       </div>
       {/* جولة المكوّنات (31/12/2026، البند 3): المبلغ المفقود «—» لا صفر. */}
@@ -455,7 +455,7 @@ function InsightCardGarden() {
           line under it (§2.8). */}
       <div className="lab-row lab-row--full"><span className="lab-label">ينقصك — استثناء الجمل (القرار 85)</span>
         <InsightCard
-          title="قيمة مشروعك"
+          title="صافي قيمة المشروع"
           sentence={['إذا حصّلت ما لك ودفعت ما عليك، ينقصك ', { money: '1,069.750', direction: 'loss' }, ' د.']}
           lines={[{ parts: ['منها ', { money: '275.750', direction: 'out' }, ' د دفعها زبائن لطلبات لم تُسلَّم'] }]}
         />
@@ -471,13 +471,13 @@ function StatementGarden() {
       <Statement
         items={[
           {
-            title: 'كيف حُسب ربحك',
+            title: 'قائمة الدخل',
             rows: [
               // القرار 85 §2.4: قائمة الدخل كاملة — المبيعات والمردودات
               // خضراء والمصاريف بترولية بلا «−» و«خسارتك» حمراء بلا
               // إشارة والصفر والمجاميع العادية عادية.
               { mode: 'item', label: 'المبيعات', amount: { value: '720.000', direction: 'in' } },
-              { mode: 'item', label: 'المرجّع والخصم', amount: { value: '20.000', direction: 'out' } },
+              { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: '20.000', direction: 'out' } },
               { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: '700.000', direction: 'in' } },
               { mode: 'item', label: 'المصاريف', amount: { value: '445.250', direction: 'out' } },
               { mode: 'item', label: 'نفقات صفر', amount: { value: '0.000', direction: 'out' } },
@@ -619,18 +619,18 @@ function ManageFinanceCompose() {
           <ChartBars items={[{ label: 'أ', value: 2 }, { label: 'ب', value: 3 }]} />
         </ChartCard>
       </InsightCard>
-      <Surface label="لك وعليك">
+      <Surface label="المستحقات والالتزامات">
         <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
         <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} />
       </Surface>
       <Surface label="الحركات">
-        <LedgerRow label="بيع أو طلب" caption={['سلمى · الكاش']} amount={{ value: 25, direction: 'in' }} />
+        <LedgerRow label="بيع أو طلب" caption={['سلمى · نقد']} amount={{ value: 25, direction: 'in' }} />
         <LedgerRow label="إيجار" caption={['حساب']} amount={{ value: 150, direction: 'out' }} />
       </Surface>
       <Statement
         items={[
           {
-            title: 'كيف حُسب ربحك',
+            title: 'قائمة الدخل',
             rows: [
               { mode: 'item', label: 'المبيعات', amount: { value: 1420 } },
               { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
@@ -760,7 +760,7 @@ function Decision75DividerGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">صفوف بأيقونة 20 — الخط من بداية النص (48)</span>
         <Surface density="list">
           <ObjectRow leading={<NavTodayIcon size={20} />} label="بياناتي" caption="الاسم ورقم الهاتف" />
-          <ObjectRow leading={<NavFinanceIcon size={20} />} label="الإشعارات" caption="تعمل" />
+          <ObjectRow leading={<NavFinanceIcon size={20} />} label="الإشعارات" caption="مفعّلة" />
           <ObjectRow leading={<NavOrdersIcon size={20} />} label="اللغة" caption="العربية" />
         </Surface>
       </div>
@@ -774,8 +774,8 @@ function Decision75DividerGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">مختلطة — كل خط من نص صفه</span>
         <Surface density="list">
           <ObjectRow leading="س" label="سلمى الحوراني" value={<Money value="45.000" />} />
-          <MovementRow label="بيع لرنا العبادي" caption="بيع · درج الكاش" value="+25.000 د" direction="in" time="10:40 ص" />
-          <ObjectRow label="طباعة" caption="مصروف · درج الكاش" value={<Money value={-7} />} />
+          <MovementRow label="بيع لرنا العبادي" caption="بيع · درج النقد" value="+25.000 د" direction="in" time="10:40 ص" />
+          <ObjectRow label="طباعة" caption="مصروف · درج النقد" value={<Money value={-7} />} />
           <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} mark="خ" />
         </Surface>
       </div>
@@ -805,7 +805,7 @@ function Decision75DividerGarden() {
       {/* 75(ب): the section title now HOLDS its group — 8 from title to
           surface (was 12), the probe's own specimen. */}
       <div className="lab-row lab-row--full"><span className="lab-label">عنوان القسم ← سطحه: 8</span>
-        <Section label="لك وعليك" caption={57}>
+        <Section label="المستحقات والالتزامات" caption={57}>
           <Surface density="list">
             <BalanceRow label="سلمى الحوراني" caption="يستحق 30/11" amount={45} mark="س" />
             <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} mark="خ" />
@@ -820,7 +820,7 @@ function Decision75DividerGarden() {
         <div className="mds-tile-grid">
           {/* 78ب/79أ: corner="auto" — زوايا الشبكة الخارجية من موضع
               البلاطة (الفحص 50 يقيسها هندسياً) */}
-          <Tile corner="auto" label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile corner="auto" label="درج النقد" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
           <Tile corner="auto" label="الحساب البنكي" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
           <Tile corner="auto" label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
           <Tile corner="auto" label="الصندوق الرابع" value={<Money value={88000} />} valueVariant="amount-row" onPress={() => {}} />
@@ -846,7 +846,7 @@ function BoxesGridGarden() {
       <div className="lab-row lab-row--full">
         <span className="lab-label">ثلاثة صناديق + فعل «تحويل» الرابع — الفعل بلا خانة قيمة، والزوايا الأربع خارجية</span>
         <div className="mds-tile-grid">
-          <Tile label="درج الكاش" tone="start" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="درج النقد" tone="start" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
           <Tile label="الحساب البنكي" tone="start-end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
           <Tile label="المحفظة" tone="end-start" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
           <Tile label="تحويل" tone="end" valueSlot="none" leading={<TransferIcon size={20} />} trailing="بين الصناديق" onPress={() => {}} />
@@ -857,7 +857,7 @@ function BoxesGridGarden() {
         <div className="mds-tile-grid">
           <Tile
             corner="auto"
-            label="درج الكاش"
+            label="درج النقد"
             value={<Money value={412500} />}
             valueVariant="amount-row"
             landed={landedOn ? 'frequent' : false}
@@ -902,7 +902,7 @@ function PressableSurfaceGarden() {
           />
           <MetricSmall
             size="sm"
-            label="لك وعليك"
+            label="المستحقات والالتزامات"
             value="3.200"
             trailing="د"
             debt="2 متأخرة"
@@ -917,12 +917,12 @@ function PressableSurfaceGarden() {
 
 export const manageSections: DomainSection[] = [
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
-  { id: 'needs-you', name: 'يحتاجك (MICRO-R7)', content: <NeedsYouGarden /> },
+  { id: 'needs-you', name: 'يتطلب إجراءً (MICRO-R7)', content: <NeedsYouGarden /> },
   { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
   { id: 'balance-row', name: 'صف المستحق (مانج)', content: <BalanceRowGarden /> },
   { id: 'decision-75-divider', name: 'القرار 75 — الخط الداخلي بين الصفوف', content: <Decision75DividerGarden /> },
   { id: 'insight-card', name: 'بطاقة المؤشر (مانج)', content: <InsightCardGarden /> },
-  { id: 'statement', name: 'كيف حُسب ربحك (مانج)', content: <StatementGarden /> },
+  { id: 'statement', name: 'قائمة الدخل (مانج)', content: <StatementGarden /> },
   { id: 'manage-options', name: 'خيارات مانج (3.9)', content: <ManageOptionsGarden /> },
   { id: 'tiles-boxes-152', name: 'بلطات الصناديق — عقد البند 152 (الفعل بلا «—»، الزوايا الأربع، ووصل هنا)', content: <BoxesGridGarden /> },
   { id: 'surface-press-154', name: 'السطح القابل للضغط — عقد البند 154 (ج.1 «رصيدك»)', content: <PressableSurfaceGarden /> },

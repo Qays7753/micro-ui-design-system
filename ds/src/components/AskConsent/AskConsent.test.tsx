@@ -8,7 +8,7 @@ describe('AskConsent (MICRO-R8)', () => {
   it('يعرض نص السؤال حرفياً، وما لا يُرسل', () => {
     render(<AskConsent value="كيف أصوّر منتجاتي؟" onChange={f} onSend={f} onRefuse={f} />);
     expect(screen.getByText('كيف أصوّر منتجاتي؟')).toBeTruthy();
-    expect(screen.getByText('فلوسك، وطلباتك، وأسماء زبائنك')).toBeTruthy();
+    expect(screen.getByText('بياناتك المالية، وطلباتك، وأسماء زبائنك')).toBeTruthy();
   });
   it('لا يرسل إلا بالضغط، ويرسل النص وحده', () => {
     const send = vi.fn();

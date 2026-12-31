@@ -482,8 +482,8 @@ const NOTIF_DEMO_IDS = {
           context: 'ستائر صالون، 4 قطع',
           time: '1:15 م',
           actions: [
-            { id: NOTIF_DEMO_IDS.approve, text: ['كل شيء سليم'], tone: 'main' as const },
-            { id: NOTIF_DEMO_IDS.reject, text: ['فيه مشكلة'], tone: 'quiet' as const },
+            { id: NOTIF_DEMO_IDS.approve, text: ['لا توجد مشكلة'], tone: 'main' as const },
+            { id: NOTIF_DEMO_IDS.reject, text: ['توجد مشكلة'], tone: 'quiet' as const },
           ],
         },
         {
@@ -813,7 +813,7 @@ const NOTIF_DEMO_IDS = {
     { value: 'khaled', label: parties[3], caption: '0781112223' },
   ];
   const [saleParty, setSaleParty] = useState<PartyOption | undefined>(undefined);
-  // 4.17 — FundPicker: §3.5-10's data (درج الكاش 271.250 د، الحساب
+  // 4.17 — FundPicker: §3.5-10's data (درج النقد 271.250 د، الحساب
   // البنكي 327.250 د، المحفظة −3 د) for the three forms (1 / 3 / 5 funds)
   // plus the transfer pair demo (the second disables the from-fund —
   // criterion 2). The chips start UNCHOSEN (the error line demos after a
@@ -1595,7 +1595,7 @@ const NOTIF_DEMO_IDS = {
             <KeyValueList
               items={[
                 { label: 'الدفعة المقدمة', value: <Money value="10" /> },
-                { label: 'طريقة الدفع', value: 'الكاش' },
+                { label: 'طريقة الدفع', value: 'نقد' },
               ]}
             />
           </Surface>
@@ -2117,8 +2117,8 @@ const NOTIF_DEMO_IDS = {
             <BeforeAfter
               heading="بعد الحفظ"
               items={[
-                { label: 'الكاش', now: '271.250', after: '226.250' },
-                { label: 'الحساب', now: '324.250', after: '369.250' },
+                { label: 'نقد', now: '271.250', after: '226.250' },
+                { label: 'حساب', now: '324.250', after: '369.250' },
               ]}
             />
           </div>
@@ -2126,8 +2126,8 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('lab.beforeAfterBelow')}</span>
             <BeforeAfter
               heading="بعد الحفظ"
-              items={[{ label: 'الكاش', now: '3.000', after: '-4.000' }]}
-              belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
+              items={[{ label: 'نقد', now: '3.000', after: '-4.000' }]}
+              belowZeroHint="الرصيد سالب، وقد توجد عملية غير مسجّلة."
             />
           </div>
           <div className="lab-row lab-row--full" data-ds-check="before-after-idle">
@@ -2141,7 +2141,7 @@ const NOTIF_DEMO_IDS = {
             <BeforeAfter
               heading="بعد الحفظ"
               balancesHidden
-              items={[{ label: 'الكاش', now: '271.250', after: '166.250' }]}
+              items={[{ label: 'نقد', now: '271.250', after: '166.250' }]}
             />
           </div>
         </section>
@@ -3026,7 +3026,7 @@ const NOTIF_DEMO_IDS = {
               والرقم فوق البطاقة الغامقة يبقى أبيض (§2.6) — الشارة تتكلم
               ولا يتلوّن هناك رقم. */}
           <div className="lab-row lab-row--full" data-ds-check="hero-below-zero">
-            <span className="lab-label">رصيد تحت الصفر (ف11)</span>
+            <span className="lab-label">رصيد سالب (ف11)</span>
             <HeroSurface
               label="رصيدك"
               value="−3.000"
@@ -3068,7 +3068,7 @@ const NOTIF_DEMO_IDS = {
               «المؤشرات» (يُقرأ «لوحة المؤشرات») و«أدواتي» بأيقونتي
               insights وtools. اللمس حي: الزران يفتحان Toast. */}
           <div className="lab-row lab-row--full" data-ds-check="hero-headline">
-            <span className="lab-label">مبيعات اليوم — 192 بالزرين (أرقام مشروعك)</span>
+            <span className="lab-label">مبيعات اليوم — 192 بالزرين (لوحة المؤشرات)</span>
             <HeroSurface
               layout="headline"
               label="مبيعات اليوم"
@@ -3085,9 +3085,9 @@ const NOTIF_DEMO_IDS = {
               actions={[
                 {
                   label: 'الأرقام',
-                  srLabel: 'أرقام مشروعك',
+                  srLabel: 'لوحة المؤشرات',
                   icon: <InsightsIcon size={20} />,
-                  onPress: () => setToastText('فتحت أرقام مشروعك'),
+                  onPress: () => setToastText('فتحت لوحة المؤشرات'),
                 },
                 {
                   label: 'أدواتي',
@@ -3103,7 +3103,7 @@ const NOTIF_DEMO_IDS = {
               زرين: التراكوتا يأخذ مكان الزرين (65) والحشوة السفلى 20
               — البطاقتان بالارتفاع نفسه 192. */}
           <div className="lab-row lab-row--full" data-ds-check="hero-headline-balance">
-            <span className="lab-label">رصيدك — 192 بلا زرين (أرقام مشروعك)</span>
+            <span className="lab-label">رصيدك — 192 بلا زرين (لوحة المؤشرات)</span>
             <HeroSurface
               layout="headline"
               label="رصيدك"
@@ -3209,7 +3209,7 @@ const NOTIF_DEMO_IDS = {
             <div className="lab-sheet-stage" data-ds-check="sheet-choice">
               <Sheet variant="choice" label="من أي صندوق؟" onDismiss={() => setSheetSampleKey(k => k + 1)}>
                 <ObjectRow
-                  label="الكاش"
+                  label="نقد"
                   caption="صندوق"
                   value="892.750"
                   leading={<FundCashIcon size={20} />}
@@ -3222,7 +3222,7 @@ const NOTIF_DEMO_IDS = {
                   onPress={() => setChoiceFund(0)}
                 />
                 <ObjectRow
-                  label="الحساب"
+                  label="حساب"
                   caption="صندوق"
                   value="1,379.000"
                   leading={<FundWalletIcon size={20} />}
@@ -5319,7 +5319,7 @@ const NOTIF_DEMO_IDS = {
           <p className="lab-note">{t('lab.fundPickerHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.oneFund')}</span>
-            {/* ONE fund: the plain row «من: درج الكاش» (criterion 1). */}
+            {/* ONE fund: the plain row «من: درج النقد» (criterion 1). */}
             <FundPicker
               label={t('fundLab.fromFund')}
               items={[fundItems[0]]}
@@ -6287,7 +6287,7 @@ const NOTIF_DEMO_IDS = {
             <Surface data-ds-check="movement-row-78d">
               <MovementRow
                 label="أبو محمد (بقالة النور)"
-                caption="درج الكاش"
+                caption="درج النقد"
                 value="3.000"
                 direction="out"
                 time="الخميس 24/12"
@@ -6295,7 +6295,7 @@ const NOTIF_DEMO_IDS = {
               />
               <MovementRow
                 label="بيع لرنا العبادي"
-                caption="الحساب"
+                caption="حساب"
                 value="25.000"
                 direction="in"
                 onPress={() => {}}
@@ -6313,14 +6313,14 @@ const NOTIF_DEMO_IDS = {
             <Surface data-ds-check="money-longname-85">
               <MovementRow
                 label="توصيل قماش للمتعاونة — من المحفظة"
-                caption="درج الكاش"
+                caption="درج النقد"
                 value="1,472.000"
                 direction="out"
                 time="الجمعة 27/11"
                 onPress={() => {}}
               />
               <TransferRow
-                from="درج الكاش"
+                from="درج النقد"
                 to="الحساب البنكي الأردني"
                 value="275.750"
                 time="أمس 9:15 مساءً"
@@ -6440,7 +6440,7 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <div style={{ display: 'grid', gridTemplateColumns: '280px', gap: 12 }}>
-              <ObjectCard label="صندوق الكاش" value={<Money value="4,820" />} caption={t('row.sampleTime')} />
+              <ObjectCard label="صندوق النقد" value={<Money value="4,820" />} caption={t('row.sampleTime')} />
             </div>
           </div>
         </section>
@@ -7125,7 +7125,7 @@ const NOTIF_DEMO_IDS = {
               كشف «الموجود»)، ورأس الفرق الذي يتبدل بالسؤال، وقائمة الأسئلة،
               و«إنهاء» ثم نافذة النتيجة. */}
           <div className="lab-row lab-row--full" data-ds-check="manage-reconciliation">
-            <span className="lab-label">4.9 راجع فلوسك</span>
+            <span className="lab-label">4.9 مطابقة الرصيد</span>
             <Surface>
               <span className="lab-name">{t('f.cash')}</span>
               <Well>
@@ -7152,7 +7152,7 @@ const NOTIF_DEMO_IDS = {
               </span>
             </Surface>
             <Surface>
-              <ObjectRow label="درج الكاش الرئيسي؟" caption={t('row.sampleCaption')} onPress={() => setToastText(t('r.all_places'))} />
+              <ObjectRow label="درج النقد الرئيسي؟" caption={t('row.sampleCaption')} onPress={() => setToastText(t('r.all_places'))} />
               <ObjectRow label="خزنة المنزل؟" caption={t('row.sampleCaption')} onPress={() => setToastText(t('r.all_places'))} />
               <span className="lab-note">{t('r.all_places')}</span>
             </Surface>
