@@ -1,0 +1,416 @@
+diff --git a/ds/src/components/SearchField/SearchField.css b/ds/src/components/SearchField/SearchField.css
+index ddbe5b538..c7a6c4c98 100644
+--- a/ds/src/components/SearchField/SearchField.css
++++ b/ds/src/components/SearchField/SearchField.css
+@@ -111,3 +111,102 @@
+     transition: none;
+   }
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026): النتائج تحت الحقل ═══ */
++.mds-search-field-key {
++  flex: none;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  inline-size: var(--mds-size-badge);
++  block-size: var(--mds-size-badge);
++  margin-inline-end: var(--mds-space-12);
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-sm);
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-field:has(> .mds-search-results) {
++  position: relative;
++}
++
++.mds-search-results {
++  position: absolute;
++  inset-inline: 0;
++  inset-block-start: calc(100% + var(--mds-space-8));
++  z-index: var(--mds-layer-sheet);
++  box-sizing: border-box;
++  max-block-size: 70vh;
++  padding-block: var(--mds-space-8);
++  overflow: hidden auto;
++  overscroll-behavior: contain;
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-lg);
++  background-color: var(--mds-color-surface);
++  box-shadow: var(--mds-elevation-float);
++  color: var(--mds-color-text-primary);
++}
++
++/* على الهاتف: تتبع الحقل في الصفحة نفسها، فتتمرر معها. */
++.mds-search-results--inline {
++  position: static;
++  padding-block: 0;
++  max-block-size: none;
++  border: none;
++  border-radius: 0;
++  background-color: transparent;
++  box-shadow: none;
++}
++
++.mds-search-results-heading {
++  padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-4);
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-results-message {
++  padding: var(--mds-space-16);
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-result {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-12);
++  min-block-size: var(--mds-size-control-lg);
++  box-sizing: border-box;
++  padding: var(--mds-space-8) var(--mds-space-16);
++  cursor: pointer;
++}
++
++.mds-search-result:active {
++  background-color: var(--mds-role-pressed-on-surface);
++}
++
++/* السهم على هذه النتيجة: خلفية وإطار، لا خلفية وحدها. */
++.mds-search-result--active {
++  background-color: var(--mds-role-selected-bg);
++  box-shadow: inset 0 0 0 var(--mds-border-field-focus) var(--mds-role-focus-ring);
++}
++
++@media (hover: hover) and (pointer: fine) {
++  .mds-search-result:not(.mds-search-result--active):hover {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++}
++
++/* الأيقونة هادئة، والكلام أولاً. */
++.mds-search-result > svg {
++  flex: none;
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-search-result-text {
++  display: flex;
++  flex-direction: column;
++  min-inline-size: 0;
++  overflow-wrap: anywhere;
++}
++
++.mds-search-result-caption {
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/SearchField/SearchField.states.ts b/ds/src/components/SearchField/SearchField.states.ts
+index e12be05b8..132d3acb7 100644
+--- a/ds/src/components/SearchField/SearchField.states.ts
++++ b/ds/src/components/SearchField/SearchField.states.ts
+@@ -9,7 +9,6 @@ export const SearchFieldStates = [
+   'default',
+   'focused',
+   'disabled',
+-  'withText',
+-] as const;
++  'withText', 'results', 'message'] as const;
+ 
+ export type SearchFieldStateId = (typeof SearchFieldStates)[number];
+diff --git a/ds/src/components/SearchField/SearchField.test.tsx b/ds/src/components/SearchField/SearchField.test.tsx
+index 02bfbf3f8..25b6d5b47 100644
+--- a/ds/src/components/SearchField/SearchField.test.tsx
++++ b/ds/src/components/SearchField/SearchField.test.tsx
+@@ -1,4 +1,4 @@
+-import { render, fireEvent } from '@testing-library/react';
++import { render, fireEvent, screen } from '@testing-library/react';
+ import { describe, expect, it, vi } from 'vitest';
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+@@ -55,3 +55,55 @@ describe('SearchField (ADDENDUM §1.1)', () => {
+     expect(css).toContain('--mds-color-disabled-fg');
+   });
+ });
++
++describe('MICRO-ADMIN: results under the field', () => {
++  const groups = [
++    { label: 'أشخاص', items: [{ value: 'p1', label: 'سامر' }] },
++    { label: 'حجوزات', items: [{ value: 'b1', label: 'الحجز 20931' }, { value: 'b2', label: 'الحجز 20944' }] },
++  ];
++  const setup = (over = {}) => {
++    const onSelect = vi.fn();
++    const onDismiss = vi.fn();
++    render(<SearchField label="ابحث" value="209" results={{ label: 'نتائج البحث', groups, onSelect, onDismiss, ...over }} />);
++    return { input: screen.getByRole('combobox'), onSelect, onDismiss };
++  };
++  it('without results it stays a searchbox', () => {
++    render(<SearchField label="ابحث" />);
++    expect(screen.getByRole('searchbox').hasAttribute('aria-expanded')).toBe(false);
++  });
++  it('Enter takes the first; the arrows walk across the groups and wrap', () => {
++    const { input, onSelect } = setup();
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).toHaveBeenLastCalledWith('p1');
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    expect(input.getAttribute('aria-activedescendant')).toBe(screen.getAllByRole('option')[1]!.id);
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).toHaveBeenLastCalledWith('b1');
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    fireEvent.keyDown(input, { key: 'ArrowDown' });
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).toHaveBeenLastCalledWith('p1');
++  });
++  it('Escape and a press outside dismiss; a press inside does not', () => {
++    const { input, onDismiss } = setup();
++    fireEvent.pointerDown(screen.getAllByRole('option')[0]!);
++    expect(onDismiss).not.toHaveBeenCalled();
++    fireEvent.keyDown(input, { key: 'Escape' });
++    fireEvent.pointerDown(document.body);
++    expect(onDismiss).toHaveBeenCalledTimes(2);
++  });
++  it('a message stands alone, and Enter opens nothing', () => {
++    const { input, onSelect } = setup({ message: 'لا نتائج.' });
++    expect(screen.getByRole('status').textContent).toBe('لا نتائج.');
++    expect(screen.queryAllByRole('option')).toHaveLength(0);
++    fireEvent.keyDown(input, { key: 'Enter' });
++    expect(onSelect).not.toHaveBeenCalled();
++  });
++  it('inline results follow the field, never float inside it', () => {
++    setup({ placement: 'inline' });
++    const list = document.querySelector('.mds-search-results--inline')!;
++    expect(list.closest('.mds-search-field')).toBeNull();
++    expect(list.previousElementSibling!.className).toContain('mds-search-field');
++  });
++});
+diff --git a/ds/src/components/SearchField/SearchField.tsx b/ds/src/components/SearchField/SearchField.tsx
+index 5a3a31d2c..4c7701a1b 100644
+--- a/ds/src/components/SearchField/SearchField.tsx
++++ b/ds/src/components/SearchField/SearchField.tsx
+@@ -15,10 +15,11 @@
+  *   exception — no visible field label).
+  * - Motion: the clear button fades motion.quick (§1.1-5).
+  */
++import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+ import { SearchIcon, ClearIcon } from '../../icons';
+ import { usePress } from '../../lib/use-press';
+ import { t } from '../../i18n/ar';
+-import type { SearchFieldProps } from './SearchField.types';
++import type { SearchFieldProps, SearchResults } from './SearchField.types';
+ import './SearchField.css';
+ 
+ export function SearchField({
+@@ -27,6 +28,8 @@ export function SearchField({
+   value = '',
+   onChange,
+   disabled = false,
++  results,
++  shortcut,
+   className,
+   id,
+   style,
+@@ -34,6 +37,48 @@ export function SearchField({
+   ...rest
+ }: SearchFieldProps) {
+   const hasText = value.length > 0;
++  const listId = useId();
++  const rootRef = useRef<HTMLDivElement | null>(null);
++  const flat = results && !results.message ? results.groups.flatMap((g) => g.items) : [];
++  const [at, setAt] = useState(-1);
++  // The query changed: the arrows start again from the top.
++  const [query, setQuery] = useState(value);
++  if (query !== value) {
++    setQuery(value);
++    setAt(-1);
++  }
++  const active = at < flat.length ? at : -1;
++  const onDismiss = results?.onDismiss;
++  const drop = results !== undefined && results.placement !== 'inline';
++  useEffect(() => {
++    if (!drop || !onDismiss) return undefined;
++    const outside = (e: PointerEvent) => {
++      if (!rootRef.current?.contains(e.target as Node)) onDismiss();
++    };
++    document.addEventListener('pointerdown', outside);
++    return () => document.removeEventListener('pointerdown', outside);
++  }, [drop, onDismiss]);
++  useEffect(() => {
++    if (active >= 0) document.getElementById(`${listId}-${active}`)?.scrollIntoView?.({ block: 'nearest' });
++  }, [active, listId]);
++  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
++    if (!results) return;
++    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
++      if (!flat.length) return;
++      e.preventDefault();
++      const step = e.key === 'ArrowDown' ? 1 : -1;
++      setAt(active < 0 && step < 0 ? flat.length - 1 : (active + step + flat.length) % flat.length);
++    } else if (e.key === 'Enter') {
++      const hit = flat[Math.max(active, 0)];
++      if (!hit) return;
++      e.preventDefault();
++      results.onSelect(hit.value);
++    } else if (e.key === 'Escape') {
++      e.preventDefault();
++      e.stopPropagation();
++      results.onDismiss();
++    }
++  };
+   const classes = [
+     'mds-search-field',
+     disabled ? 'mds-search-field--disabled' : '',
+@@ -42,13 +87,30 @@ export function SearchField({
+     .filter(Boolean)
+     .join(' ');
+ 
+-  return (
+-    <div ref={ref} id={id} style={style} className={classes} data-ds-check="search-field" {...rest}>
++  const inline = results?.placement === 'inline';
++  const field = (
++    <div
++      ref={(node) => {
++        rootRef.current = node;
++        if (typeof ref === 'function') ref(node);
++        else if (ref) ref.current = node;
++      }}
++      id={id}
++      style={style}
++      className={classes}
++      data-ds-check="search-field"
++      {...rest}
++    >
+       <SearchIcon size={20} />
+       <input
+         type="search"
+         className="mds-search-field-input"
+-        role="searchbox"
++        role={results ? 'combobox' : 'searchbox'}
++        aria-expanded={results ? true : undefined}
++        aria-controls={results ? listId : undefined}
++        aria-autocomplete={results ? 'list' : undefined}
++        aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
++        onKeyDown={results ? onKeyDown : undefined}
+         aria-label={label}
+         placeholder={placeholder}
+         value={value}
+@@ -62,7 +124,60 @@ export function SearchField({
+             onChange?.('');
+           }}
+         />
++      ) : shortcut ? (
++        <kbd className="mds-search-field-key mds-type-label" aria-hidden="true">{shortcut}</kbd>
++      ) : null}
++      {results && !inline ? <Results id={listId} results={results} active={active} /> : null}
++    </div>
++  );
++  // Inline results follow the field in the page's own flow, so the page
++  // scrolls through all of them.
++  return inline ? (
++    <>
++      {field}
++      <Results id={listId} results={results} active={active} />
++    </>
++  ) : (
++    field
++  );
++}
++
++function Results({ id, results, active }: { id: string; results: SearchResults; active: number }) {
++  // The running place of each group's first item, so one arrow walks all.
++  const starts = results.groups.map((_, g) => results.groups.slice(0, g).reduce((n, x) => n + x.items.length, 0));
++  return (
++    <div className={results.placement === 'inline' ? 'mds-search-results mds-search-results--inline' : 'mds-search-results'}>
++      {results.message ? (
++        <div className="mds-search-results-message mds-type-body" role="status">{results.message}</div>
+       ) : null}
++      <div id={id} role="listbox" aria-label={results.label}>
++        {results.message
++          ? null
++          : results.groups.map((group, g) => (
++              <div key={group.label} role="group" aria-label={group.label}>
++                <div className="mds-search-results-heading mds-type-label" aria-hidden="true">{group.label}</div>
++                {group.items.map((item, i) => {
++                  const at = starts[g]! + i;
++                  return (
++                    <div
++                      key={item.value}
++                      id={`${id}-${at}`}
++                      role="option"
++                      aria-selected={at === active}
++                      className={at === active ? 'mds-search-result mds-search-result--active' : 'mds-search-result'}
++                      onClick={() => results.onSelect(item.value)}
++                    >
++                      {item.leading}
++                      <span className="mds-search-result-text">
++                        <span className="mds-type-body-strong">{item.label}</span>
++                        {item.caption ? <span className="mds-search-result-caption mds-type-caption">{item.caption}</span> : null}
++                      </span>
++                    </div>
++                  );
++                })}
++              </div>
++            ))}
++      </div>
+     </div>
+   );
+ }
+diff --git a/ds/src/components/SearchField/SearchField.types.ts b/ds/src/components/SearchField/SearchField.types.ts
+index 4cc3f8603..8ea27aab5 100644
+--- a/ds/src/components/SearchField/SearchField.types.ts
++++ b/ds/src/components/SearchField/SearchField.types.ts
+@@ -5,9 +5,45 @@
+  * (that is Ask), and not in lists shorter than 6 items. NO error state
+  * (§1.1-4) — a wrong query is «12 نتيجة», not a red field.
+  */
+-import type { Ref } from 'react';
++import type { ReactNode, Ref } from 'react';
++
++/** MICRO-ADMIN: one result. */
++export interface SearchResult {
++  value: string;
++  label: string;
++  caption?: string;
++  leading?: ReactNode;
++}
++
++/** MICRO-ADMIN: results of one kind («أشخاص»). An empty group is not sent. */
++export interface SearchResultGroup {
++  label: string;
++  items: readonly SearchResult[];
++}
++
++export interface SearchResults {
++  /** The list's accessible name («نتائج البحث»). */
++  label: string;
++  groups: readonly SearchResultGroup[];
++  /** One line instead of the groups: searching, nothing found, too short,
++   *  offline. */
++  message?: ReactNode;
++  /** A result was chosen: by press, or by Enter (the first one when no
++   *  arrow moved). */
++  onSelect: (value: string) => void;
++  /** Escape, or a press outside. */
++  onDismiss: () => void;
++  /** `drop` floats under the field; `inline` flows under it (the phone's
++   *  full screen). Default `drop`. */
++  placement?: 'drop' | 'inline';
++}
+ 
+ export interface SearchFieldProps {
++  /** MICRO-ADMIN: the results under the field. Omitted = closed, and the
++   *  field is exactly the one it was. The app searches; the field shows. */
++  results?: SearchResults;
++  /** The key that jumps here, drawn in the empty field («/»). */
++  shortcut?: string;
+   /** The accessible name (not rendered — the placeholder stands in, §1.1-8). */
+   label: string;
+   /** The guiding text: «ابحث في <اسم القسم>». */
+diff --git a/ds/src/components/SearchField/index.ts b/ds/src/components/SearchField/index.ts
+index f16d1a660..ace3f6f37 100644
+--- a/ds/src/components/SearchField/index.ts
++++ b/ds/src/components/SearchField/index.ts
+@@ -1,3 +1,3 @@
+ export { SearchField } from './SearchField';
+-export type { SearchFieldProps } from './SearchField.types';
++export type { SearchFieldProps, SearchResult, SearchResultGroup, SearchResults } from './SearchField.types';
+ export { SearchFieldStates, type SearchFieldStateId } from './SearchField.states';

@@ -1,0 +1,15 @@
+diff --git a/ds/src/components/ObjectRow/ObjectRow.css b/ds/src/components/ObjectRow/ObjectRow.css
+index 6a4e1b43b..659b0d337 100644
+--- a/ds/src/components/ObjectRow/ObjectRow.css
++++ b/ds/src/components/ObjectRow/ObjectRow.css
+@@ -470,3 +470,10 @@
+ .mds-object-row--share .mds-object-row-end {
+   align-self: flex-start;
+ }
++
++/* MICRO-ADMIN: مرور الفأرة، بلون الضغط نفسه. لا يصل إلى اللمس (23.2). */
++@media (hover: hover) and (pointer: fine) {
++  .mds-object-row:not(.mds-object-row--passive, .mds-object-row--current, :disabled):hover {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++}

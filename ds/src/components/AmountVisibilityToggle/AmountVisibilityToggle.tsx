@@ -21,6 +21,7 @@ export function AmountVisibilityToggle({
   onChange,
   disabled = false,
   density = 'regular',
+  tone,
   className,
   id,
   style,
@@ -33,6 +34,7 @@ export function AmountVisibilityToggle({
   const classes = [
     'mds-amount-visibility-toggle',
     density === 'large' ? 'mds-amount-visibility-toggle--large' : '',
+    tone === 'on-anchor' ? 'mds-amount-visibility-toggle--on-anchor' : '',
     className,
   ]
     .filter(Boolean)

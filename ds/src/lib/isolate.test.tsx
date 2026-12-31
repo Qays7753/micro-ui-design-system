@@ -53,7 +53,7 @@ describe('splitIsolatedRuns (R3)', () => {
 
   it('splits several runs in one string with plain text between them', () => {
     expect(splitIsolatedRuns('اليوم · التالي 4:00 م')).toEqual([
-      { text: 'اليوم · التالي ', isolated: false },
+      { text: 'اليوم\u00A0·\u00A0التالي ', isolated: false }, // C2.4: the dot glued to both sides (13.9)
       { text: '4:00', isolated: true },
       { text: ' م', isolated: false },
     ]);
@@ -88,6 +88,14 @@ describe('IsolatedText (R3)', () => {
     expect(node).toBe('بلا أرقام هنا');
   });
 
+  it('isolates a plate number (digits-hyphen-digits) as ONE LTR run — the confirmed card line (components round item 5)', () => {
+    const { container } = render(<span>{IsolatedText({ text: 'قبل تسليم الغرض، تأكد أن رقم اللوحة 13-55021.' })}</span>);
+    const bdi = container.querySelector('bdi');
+    expect(bdi?.textContent).toBe('13-55021');
+    expect(bdi?.getAttribute('dir')).toBe('ltr');
+    // and the two halves never split into two runs
+    expect(container.querySelectorAll('bdi').length).toBe(1);
+  });
   it('carries the nowrap class on the isolated run (R3: ولا تنكسر)', () => {
     const { container } = render(<span>{IsolatedText({ text: 'غداً · 07/12/2026' })}</span>);
     const bdi = container.querySelector('bdi');

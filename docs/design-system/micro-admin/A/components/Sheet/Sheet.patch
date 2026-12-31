@@ -1,0 +1,220 @@
+diff --git a/ds/src/components/Sheet/Sheet.css b/ds/src/components/Sheet/Sheet.css
+index 6824ed62f..c0178159a 100644
+--- a/ds/src/components/Sheet/Sheet.css
++++ b/ds/src/components/Sheet/Sheet.css
+@@ -524,3 +524,110 @@
+ }
+ 
+ /* ── 3. تقليل الحركة ── موجود في Sheet.css: يظهر في مكانه بلا انزلاق. */
++
++/* ═══ MICRO-ADMIN (31/12/2026): النافذة على اللابتوب. breakpoint.laptop-min
++   = 1024 على جذر 16 = 64rem. دون هذا العرض لا يتغير شيء. ═══ */
++
++/* نافذة السبب: آخر المحتوى لا يبقى تحت شريط الإرسال، بكل عرض. */
++.mds-sheet--side .mds-sheet-body:has(.mds-action-bar) {
++  padding-block-end: calc(
++    var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block) +
++    env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)
++  );
++}
++@media (min-width: 64rem) {
++  /* من الجانب: بكامل الارتفاع في نهاية الشاشة، والمحتوى بجانبها يُقرأ. */
++  .mds-sheet--side {
++    align-items: stretch;
++    justify-content: flex-end;
++  }
++
++  .mds-sheet--side .mds-sheet-scrim {
++    background-color: transparent;
++  }
++
++  .mds-sheet.mds-sheet--side .mds-sheet-panel {
++    --mds-sheet-window-exit: translateX(-100%);
++
++    box-sizing: border-box;
++    inline-size: var(--mds-size-window-width);
++    max-inline-size: 100%;
++    block-size: 100%;
++    max-block-size: none;
++    border-inline-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++    animation-name: mds-sheet-side-in;
++  }
++
++  [dir='ltr'] .mds-sheet.mds-sheet--side .mds-sheet-panel {
++    --mds-sheet-window-exit: translateX(100%);
++
++    animation-name: mds-sheet-side-in-ltr;
++  }
++
++  /* شريط الحفظ في أسفل النافذة، لا في أسفل الشاشة كلها. */
++  .mds-sheet--side .mds-action-bar {
++    position: absolute;
++  }
++
++  /* في الوسط: التأكيد. */
++  .mds-sheet--center {
++    align-items: center;
++  }
++
++  .mds-sheet.mds-sheet--center .mds-sheet-panel {
++    --mds-sheet-window-exit: translateY(var(--mds-space-8));
++
++    inline-size: var(--mds-size-window-width);
++    max-inline-size: 100%;
++    border-radius: var(--mds-radius-xl);
++    animation-name: mds-sheet-center-in;
++  }
++
++  .mds-sheet--center.mds-sheet--closing .mds-sheet-panel {
++    opacity: 0;
++    transition-property: transform, opacity;
++  }
++
++  .mds-sheet--center .mds-sheet-handle {
++    visibility: hidden;
++  }
++
++  /* الزران جنباً إلى جنب: الآمن أولاً كما هو. */
++  .mds-sheet--center .mds-sheet-buttons {
++    flex-direction: row;
++  }
++
++  .mds-sheet--center .mds-sheet-buttons .mds-button {
++    flex: 1 1 0;
++    inline-size: auto;
++  }
++}
++
++@keyframes mds-sheet-side-in {
++  from {
++    transform: translateX(-100%);
++  }
++  to {
++    transform: none;
++  }
++}
++
++@keyframes mds-sheet-side-in-ltr {
++  from {
++    transform: translateX(100%);
++  }
++  to {
++    transform: none;
++  }
++}
++
++@keyframes mds-sheet-center-in {
++  from {
++    opacity: 0;
++    transform: translateY(var(--mds-space-8));
++  }
++  to {
++    opacity: 1;
++    transform: none;
++  }
++}
+diff --git a/ds/src/components/Sheet/Sheet.states.ts b/ds/src/components/Sheet/Sheet.states.ts
+index ea4968ead..871754901 100644
+--- a/ds/src/components/Sheet/Sheet.states.ts
++++ b/ds/src/components/Sheet/Sheet.states.ts
+@@ -14,7 +14,6 @@ export const SheetStates = [
+   'dragging',
+   'pastThreshold',
+   'stacked',
+-  'fullscreen',
+-] as const;
++  'fullscreen', 'side', 'center'] as const;
+ 
+ export type SheetStateId = (typeof SheetStates)[number];
+diff --git a/ds/src/components/Sheet/Sheet.test.tsx b/ds/src/components/Sheet/Sheet.test.tsx
+index 233f24662..c12e31b40 100644
+--- a/ds/src/components/Sheet/Sheet.test.tsx
++++ b/ds/src/components/Sheet/Sheet.test.tsx
+@@ -788,3 +788,16 @@ describe('Sheet pages (A9 — السوق 2.1.12)', () => {
+     expect(pages[1]?.getAttribute('aria-hidden')).toBe('true');
+   });
+ });
++
++describe('MICRO-ADMIN: the window from 1024 up', () => {
++  it('default placement adds nothing', () => {
++    const { container } = render(<Sheet label="ورقة" onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet')!.className).toBe('mds-sheet');
++  });
++  it('side and center name themselves; the anatomy stays', () => {
++    const { container, rerender } = render(<Sheet label="السبب" size="full" placement="side" onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--size-full.mds-sheet--side')).not.toBeNull();
++    rerender(<Sheet label="السبب" variant="choice" placement="center" onDismiss={() => {}} />);
++    expect(container.querySelector('.mds-sheet--choice.mds-sheet--center')).not.toBeNull();
++  });
++});
+diff --git a/ds/src/components/Sheet/Sheet.tsx b/ds/src/components/Sheet/Sheet.tsx
+index c8c1e8dc6..403901898 100644
+--- a/ds/src/components/Sheet/Sheet.tsx
++++ b/ds/src/components/Sheet/Sheet.tsx
+@@ -154,11 +154,19 @@ if (typeof document !== 'undefined') {
+   );
+ }
+ 
++/** The exit a window names for itself (`--mds-sheet-window-exit`, set in
++ *  Sheet.css from laptop-min up). Empty = a bottom sheet. */
++function windowExit(panel: HTMLElement | null): string {
++  if (!panel) return '';
++  return getComputedStyle(panel).getPropertyValue?.('--mds-sheet-window-exit')?.trim() ?? '';
++}
++
+ export function Sheet({
+   label,
+   accessibilityLabel,
+   variant = 'detail',
+   size = 'auto',
++  placement = 'bottom',
+   children,
+   pages,
+   onPageChange,
+@@ -344,7 +352,10 @@ export function Sheet({
+       }
+       const duration = getComputedStyle(panel).transitionDuration;
+       const animated = duration && duration !== '0s' && duration !== '';
+-      panel.style.transform = 'translateY(100%)';
++      // MICRO-ADMIN: a window (side/center from laptop-min up) names its own
++      // exit in CSS; everywhere else the variable is absent and the exit is
++      // the bottom sheet's own, unchanged.
++      panel.style.transform = windowExit(panel) || 'translateY(100%)';
+       if (!animated) {
+         // prefers-reduced-motion (transition: none) or a non-CSS engine:
+         // close immediately, never orphan the exit.
+@@ -418,6 +429,8 @@ export function Sheet({
+   const dragOrigin = useRef(0);
+ 
+   const onPointerDown = (e: React.PointerEvent) => {
++    // A window has no drag-to-close: nothing rests below its edge.
++    if (windowExit(panelRef.current)) return;
+     // The drag starts from the header/handle area, or from the body only
+     // when it is scrolled to the top (23.11 scrolling-inside rule).
+     const target = e.target as HTMLElement;
+@@ -589,6 +602,8 @@ export function Sheet({
+     variant === 'choice' ? 'mds-sheet--choice' : '',
+     variant === 'full' ? 'mds-sheet--full' : '',
+     full ? 'mds-sheet--size-full' : '',
++    placement === 'side' ? 'mds-sheet--side' : '',
++    placement === 'center' ? 'mds-sheet--center' : '',
+     level === 2 ? 'mds-sheet--stacked' : '',
+     dragging ? 'mds-sheet--dragging' : '',
+     closing ? 'mds-sheet--closing' : '',
+diff --git a/ds/src/components/Sheet/Sheet.types.ts b/ds/src/components/Sheet/Sheet.types.ts
+index 4a32ccc05..8161c182d 100644
+--- a/ds/src/components/Sheet/Sheet.types.ts
++++ b/ds/src/components/Sheet/Sheet.types.ts
+@@ -55,6 +55,12 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
+    *  and returning to the opener on close. Purely additive: without it the
+    *  sheet behaves exactly as before. */
+   size?: 'auto' | 'full';
++  /** MICRO-ADMIN (31/12/2026): where the sheet opens from laptop-min (1024)
++   *  up. `side` = a full-height window at the inline end, no dimming, so the
++   *  content beside it stays readable while a reason is written; `center` =
++   *  a window in the middle (a confirmation). Below 1024 both are exactly
++   *  the sheet they were. Default `bottom`: unchanged at every width. */
++  placement?: 'bottom' | 'side' | 'center';
+   /** An extra affordance in the sheet's HEADER, beside the close at the
+    *  inline end (BATCH2-SPECS §1.14: the tier editor's delete — the
+    *  title starts at the inline start, so a start-side slot would ride

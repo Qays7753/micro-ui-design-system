@@ -1,0 +1,215 @@
+diff --git a/ds/src/components/SplitView/README.md b/ds/src/components/SplitView/README.md
+new file mode 100644
+index 000000000..b2566fb79
+--- /dev/null
++++ b/ds/src/components/SplitView/README.md
+@@ -0,0 +1,8 @@
++# SplitView
++
++الحالة: معتمد من المالك (31/12/2026)، لوحة إدارة مايكرو، الدفعة أ.
++
++قائمة بعرض `size.split-list` وبجانبها العنصر المفتوح. كل جزء يتمرر وحده. دون 1024 يظهر جزء واحد بحسب `open`.
++
++- `detailKey`: عنصر جديد يبدأ من أوله، والقائمة تبقى في مكانها.
++- `onNext` و`onPrevious`: مفتاحا `J` و`K` بمكانهما على اللوحة. ينتقلان فقط، ولا ينفذان قراراً.
+diff --git a/ds/src/components/SplitView/SplitView.css b/ds/src/components/SplitView/SplitView.css
+new file mode 100644
+index 000000000..129250628
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.css
+@@ -0,0 +1,41 @@
++/*
++ * SplitView.css — MICRO-ADMIN (31/12/2026). breakpoint.laptop-min = 1024 at
++ * the 16px root = 64rem. Every value is a token reference.
++ */
++.mds-split-view {
++  block-size: 100%;
++  min-block-size: 0;
++}
++
++.mds-split-view-list,
++.mds-split-view-detail {
++  /* ما هو مطلق الموضع في الداخل (نص القارئ) يبقى داخل الجزء. */
++  position: relative;
++  box-sizing: border-box;
++  block-size: 100%;
++  min-inline-size: 0;
++  overflow: hidden auto;
++  overscroll-behavior: contain;
++}
++
++/* الهاتف: جزء واحد في كل مرة. القائمة تبقى في مكانها تحت العنصر. */
++.mds-split-view:not(.mds-split-view--open) .mds-split-view-detail,
++.mds-split-view--open .mds-split-view-list {
++  display: none;
++}
++
++@media (min-width: 64rem) {
++  .mds-split-view {
++    display: grid;
++    grid-template-columns: var(--mds-size-split-list) minmax(0, 1fr);
++  }
++
++  .mds-split-view:not(.mds-split-view--open) .mds-split-view-detail,
++  .mds-split-view--open .mds-split-view-list {
++    display: block;
++  }
++
++  .mds-split-view-list {
++    border-inline-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  }
++}
+diff --git a/ds/src/components/SplitView/SplitView.states.ts b/ds/src/components/SplitView/SplitView.states.ts
+new file mode 100644
+index 000000000..5db1db28f
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.states.ts
+@@ -0,0 +1,4 @@
++/** SplitView.states.ts — MICRO-ADMIN: the list alone, or an item open. */
++export const SplitViewStates = ['list', 'open'] as const;
++
++export type SplitViewStateId = (typeof SplitViewStates)[number];
+diff --git a/ds/src/components/SplitView/SplitView.test.tsx b/ds/src/components/SplitView/SplitView.test.tsx
+new file mode 100644
+index 000000000..55d3144fa
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.test.tsx
+@@ -0,0 +1,41 @@
++import { fireEvent, render, screen } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
++import { SplitView } from './SplitView';
++
++const view = (over: Partial<React.ComponentProps<typeof SplitView>> = {}) => (
++  <SplitView list={<p>قائمة</p>} listLabel="القائمة" detail={<textarea aria-label="سبب" />} detailLabel="العنصر" open={false} {...over} />
++);
++
++describe('SplitView (MICRO-ADMIN)', () => {
++  it('names both sides, and `open` is the phone switch', () => {
++    const { container, rerender } = render(view());
++    expect(screen.getByRole('region', { name: 'القائمة' })).not.toBeNull();
++    expect(screen.getByRole('region', { name: 'العنصر' })).not.toBeNull();
++    expect(container.querySelector('.mds-split-view--open')).toBeNull();
++    rerender(view({ open: true }));
++    expect(container.querySelector('.mds-split-view--open')).not.toBeNull();
++  });
++
++  it('a new item starts from its top, the list stays where it was', () => {
++    const { container, rerender } = render(view({ detailKey: 'a' }));
++    const list = container.querySelector('.mds-split-view-list')!;
++    const detail = container.querySelector('.mds-split-view-detail')!;
++    list.scrollTop = 40;
++    detail.scrollTop = 90;
++    rerender(view({ detailKey: 'b' }));
++    expect(detail.scrollTop).toBe(0);
++    expect(list.scrollTop).toBe(40);
++  });
++
++  it('J and K move by the key place, and never while typing', () => {
++    const onNext = vi.fn();
++    const onPrevious = vi.fn();
++    render(view({ onNext, onPrevious }));
++    fireEvent.keyDown(document.body, { code: 'KeyJ', key: 'ت' });
++    fireEvent.keyDown(document.body, { code: 'KeyK', key: 'ن' });
++    expect(onNext).toHaveBeenCalledTimes(1);
++    expect(onPrevious).toHaveBeenCalledTimes(1);
++    fireEvent.keyDown(screen.getByLabelText('سبب'), { code: 'KeyJ', key: 'j' });
++    expect(onNext).toHaveBeenCalledTimes(1);
++  });
++});
+diff --git a/ds/src/components/SplitView/SplitView.tsx b/ds/src/components/SplitView/SplitView.tsx
+new file mode 100644
+index 000000000..6056b3feb
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.tsx
+@@ -0,0 +1,55 @@
++/**
++ * SplitView.tsx — MICRO-ADMIN: list and open item, side by side.
++ *
++ * The list keeps its scroll place while items change. The detail returns to
++ * its top with every new item, and its content is announced by its label.
++ */
++import { useEffect, useLayoutEffect, useRef } from 'react';
++import { keyPlace } from '../../lib/key-place';
++import type { SplitViewProps } from './SplitView.types';
++import './SplitView.css';
++
++export function SplitView({
++  list,
++  listLabel,
++  detail,
++  detailLabel,
++  detailKey,
++  open,
++  onNext,
++  onPrevious,
++  className,
++  ref,
++  ...rest
++}: SplitViewProps) {
++  const detailRef = useRef<HTMLElement>(null);
++
++  useLayoutEffect(() => {
++    if (detailRef.current) detailRef.current.scrollTop = 0;
++  }, [detailKey]);
++
++  useEffect(() => {
++    if (!onNext && !onPrevious) return undefined;
++    const onKey = (e: KeyboardEvent) => {
++      const place = keyPlace(e);
++      const move = place === 'KeyJ' ? onNext : place === 'KeyK' ? onPrevious : undefined;
++      if (!move) return;
++      e.preventDefault();
++      move();
++    };
++    document.addEventListener('keydown', onKey);
++    return () => document.removeEventListener('keydown', onKey);
++  }, [onNext, onPrevious]);
++
++  return (
++    <div
++      ref={ref}
++      className={['mds-split-view', open ? 'mds-split-view--open' : '', className].filter(Boolean).join(' ')}
++      data-ds-check="split-view"
++      {...rest}
++    >
++      <section className="mds-split-view-list" aria-label={listLabel}>{list}</section>
++      <section className="mds-split-view-detail" aria-label={detailLabel} ref={detailRef}>{detail}</section>
++    </div>
++  );
++}
+diff --git a/ds/src/components/SplitView/SplitView.types.ts b/ds/src/components/SplitView/SplitView.types.ts
+new file mode 100644
+index 000000000..f8e15a7b8
+--- /dev/null
++++ b/ds/src/components/SplitView/SplitView.types.ts
+@@ -0,0 +1,22 @@
++/**
++ * SplitView.types.ts — MICRO-ADMIN (31/12/2026, approved by the owner): a
++ * list, and the open item beside it. Each side scrolls alone. Below
++ * breakpoint.laptop-min (1024) one side shows at a time.
++ */
++import type { HTMLAttributes, ReactNode, Ref } from 'react';
++
++export interface SplitViewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
++  list: ReactNode;
++  listLabel: string;
++  detail: ReactNode;
++  detailLabel: string;
++  /** The open item. A new one starts from its top. */
++  detailKey?: string;
++  /** Phone: the item covers the list. The app owns «رجوع». */
++  open: boolean;
++  /** The keys at J and K (their place, on any keyboard language). They only
++   *  move between items; nothing here ever decides. */
++  onNext?: () => void;
++  onPrevious?: () => void;
++  ref?: Ref<HTMLDivElement>;
++}
+diff --git a/ds/src/components/SplitView/index.ts b/ds/src/components/SplitView/index.ts
+new file mode 100644
+index 000000000..0a7f062d2
+--- /dev/null
++++ b/ds/src/components/SplitView/index.ts
+@@ -0,0 +1,2 @@
++export { SplitView } from './SplitView';
++export type { SplitViewProps } from './SplitView.types';

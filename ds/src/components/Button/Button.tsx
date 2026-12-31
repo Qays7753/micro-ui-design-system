@@ -142,6 +142,8 @@ export function Button({
     effectiveDensity === 'large' ? 'mds-button--large' : '',
     mode === 'canvas' ? 'mds-button--on-canvas' : '',
     mode === 'focus' ? 'mds-button--on-focus' : '',
+    mode === 'on-dark' && variant === 'text' ? 'mds-button--on-dark' : '',
+    tone === 'filled' && variant === 'danger' ? 'mds-button--tone-filled' : '',
     tone === 'anchor' && variant === 'secondary' ? 'mds-button--tone-anchor' : '',
     isPressed ? 'mds-button--pressed' : '',
     sending ? 'mds-button--saving' : '',

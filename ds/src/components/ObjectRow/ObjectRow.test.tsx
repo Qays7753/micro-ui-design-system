@@ -60,7 +60,7 @@ describe('ObjectRow (BRIEF 23.4)', () => {
       <ObjectRow label={TITLE} caption={CAPTION} value="1,245.750" trailing={TIME} />,
     );
     expect(container.querySelector('.mds-object-row-title')?.textContent).toBe(TITLE);
-    expect(container.querySelector('.mds-object-row-caption')?.textContent).toBe(CAPTION);
+    expect(container.querySelector('.mds-object-row-caption')?.textContent).toBe(CAPTION.replace(' · ', '\u00A0·\u00A0')); // C2.4 (13.9): glued dot
     expect(container.querySelector('.mds-object-row-value')?.textContent).toBe('1,245.750');
     expect(container.querySelector('.mds-object-row-time')?.textContent).toBe(TIME);
     expect(ObjectRowStates).toContain('default');

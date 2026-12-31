@@ -186,7 +186,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     await switchView('list');
     expect(screen.getAllByText('1 قطعة شمعة معطرة — قارورة كونكريت').length).toBeGreaterThanOrEqual(1);
     /* جولة المكوّنات (البند 2أ): السطر الثاني بفاصلة «،» لا «·». */
-    expect(document.body.textContent ?? '').toContain('سلمى الحوراني، طلب');
+    expect(document.body.textContent ?? '').toMatch(/سلمى الحوراني،\s?طلب/);
   });
 
   test('نموذج P-60 (MICRO-R8 البند 3): «أضف وقتاً» ثم الساعات السريعة، و«وقت آخر» بساعة الهاتف، و✕ يمسح الوقت والمدة معاً', async () => {
