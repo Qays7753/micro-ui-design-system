@@ -1829,6 +1829,13 @@
         "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — موضع دائرة العدد في نموذج الجرس"
       }
     ],
+    "ds/src/components/NotificationsButton/NotificationsButton.css": [
+      {
+        "value": "5px",
+        "reason": "إزاحتا دائرة العدد عن المربع (−5px و−5px) — من «الإزاحات» المعلنة — القيمة نفسها انتقلت مع الشكل المعتمد (D9) إلى NotificationsButton",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — موضع دائرة العدد في نموذج الجرس؛ جولة الإصلاح 31/12/2026 (ROUND-FIX القسم 7، البند 7): الشكل المعتمد على NotificationsButton المستعمل، وNotificationsBell يبقى بلا استعمال"
+      }
+    ],
     "ds/src/components/NotificationsPage/NotificationsPage.css": [
       {
         "value": "1px",
