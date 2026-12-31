@@ -2731,3 +2731,9 @@
 - **الرصد:** `ds-sim-raw/outsideOverrides | ds/sim/src/sim.css: 24 < pinned 25 — lower the pin to 24` على main مدموجًا (‏914d065d5)؛ آخر من عدّل `sim.css` هو ffe9c4fbf (حذف قاعدة تُعيد تنسيق مكوّن من خارجه) ولم يُتبع بإنزال المثبّت في `tools/ds-gates/config.json`.
 - **المطلوب من الثاني:** `"outsideOverrides": 24` لملف `sim.css` في المثبّتات (الإنزال هو الإجراء الصحيح: القاعدة حُذفت فلاعودة لها).
 - **الحالة:** مفتوحة عند الثاني.
+
+### 364. `npm run lint` في ds أحمر على main بعد رفعة money-icons: ‏`react-hooks/static-components` في `MovementRow.tsx` — للثاني (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على main مدموجًا ‏f12abd3c0، والملف مطابق لـorigin/main):** `npm run lint` في ds يقع بخطأين: ‏`MovementRow.tsx:156:21` ‏`const ArrowIcon = moneyIconFor(direction === 'in' ? 'in' : 'out')` و`MovementRow.tsx:234:12` ‏`<ArrowIcon size={20} />` — «Cannot create components during render» ‏(react-hooks/static-components). الرفعة ‏a377df2e3 (ب2، ‏D2). و`ds lint` كان أخضر على الشجرة قبل الدمج.
+- **الأثر:** كل رفعة تدمج main تجعل فحص lint في ds أحمر عند كل وكيل، وAGENTS.md يشترط lint أخضر قبل كل التزام.
+- **المطلوب من الثاني:** إرجاع مكوّن معاد استعماله من `moneyIconFor` خارج التصيير (خريطة ثابتة على مستوى الوحدة: ‏`MONEY_ICONS.in` ‏/`.out` ‏— الأسماء جاهزة في `lib/money-icons.ts`)، أو تعطيل القاعدة بسطر واحد معلّل إن كان مقصودًا.
+- **الحالة:** مفتوحة عند الثاني؛ الرابع لا يعدّل الملف.
