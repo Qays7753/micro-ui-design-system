@@ -8583,19 +8583,20 @@ function ls(e, n) {
   e.style.getPropertyValue(on) !== "" && (e.style.removeProperty(on), e.style.removeProperty(En));
   const a = parseFloat(getComputedStyle(e).fontSize);
   if (!(a > 0)) return 0;
-  let r = n.natural ? n.natural(e) : e.getBoundingClientRect().width;
-  if (!(r > 0)) return 0;
-  let s = n.fixed ? n.fixed(e) : 0;
-  const i = n.unit?.(e);
-  if (i) {
-    const u = I1(i) + i.getBoundingClientRect().width;
-    r += u, s = u;
+  const r = n.measure?.(e) ?? e;
+  let s = n.natural ? n.natural(e) : r.getBoundingClientRect().width;
+  if (!(s > 0)) return 0;
+  let i = n.fixed ? n.fixed(e) : 0;
+  const o = n.unit?.(e);
+  if (o) {
+    const p = I1(o) + o.getBoundingClientRect().width;
+    s += p, i = p;
   }
-  const o = n.box?.(e), l = o ? D1(o) : O1(e, r);
-  if (!Number.isFinite(l))
+  const l = n.box?.(e), c = l ? D1(l) : O1(r, s);
+  if (!Number.isFinite(c))
     return e.style.removeProperty(on), e.style.removeProperty(En), 0;
-  const c = R1(n.ladder, e), h = E1(r, a, s, c, l, o ? "last" : "floor");
-  return z1(e, n.ladder, h, a, c), h;
+  const h = R1(n.ladder, e), u = E1(s, a, i, h, c, l ? "last" : "floor");
+  return z1(e, n.ladder, u, a, h), u;
 }
 let Ga;
 function q1(e) {
@@ -8794,6 +8795,11 @@ function Ne({
     content: C,
     ladder: H,
     enabled: l !== "inherit" && p !== "loading" && !y.missing,
+    // A host row may shrink the root below its run (`min-width: 0` on a
+    // flex item — the lab's rows do): the root's rect then says "fits"
+    // while the visual sticks out of it (money-hero at 200%: root 328,
+    // run 362). The visual is the extent that is measured.
+    measure: (R) => R.querySelector(".mds-money-visual"),
     // Everything inside the run scales with the digits except the token
     // gap between them and «د» (a fixed px token).
     fixed: (R) => {
