@@ -197,7 +197,7 @@ describe('حالات النموذج (V01-V09) على البذرة', () => {
     fireEvent.change(input, { target: { value: '900' } });
     // الحفظ متاح (لا تعطيل) والشارة تحت الصفر من BeforeAfter
     expect(screen.getByRole('button', { name: 'احفظ التعديل' }).hasAttribute('disabled')).toBe(false);
-    expect(sheet.textContent).toContain('تحت الصفر');
+    expect(sheet.textContent).toContain('سالب');
     expect(sheet.textContent).toContain('ربما نسيت تسجيل شيء دخل الكاش.');
   });
 
