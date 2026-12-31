@@ -3064,7 +3064,7 @@
   "docs/plans/design-system-batch2/closure-b/closure3-visual-regression.log": "4fd870595bb72769b0cd66c56f9bd0998766adb2e863ef4a163fbb4668d15f07",
   "docs/plans/design-system-batch2/closure-b/item6-balance-320-200.log": "3a47a92168aadd3af79d809b440e604c5f7f82c50bcd1afab9e2a890497c76c8",
   "docs/plans/design-system-batch2/progress/agent-1.md": "58612022b75a7e79ff17c1d38837d90b8f59fbbf53b30d6adc283f5d4aae33ec",
-  "docs/plans/design-system-batch2/progress/agent-2.md": "873d2d17d51bc8d3b7a4c94a87aa093f74bd8dcf7d3175d24c43be9f55fb0228",
+  "docs/plans/design-system-batch2/progress/agent-2.md": "9d888149fa9ce70f92d5693050af7f1db62b0a35b2af8291dbbf47ec626fa49a",
   "docs/plans/design-system-batch2/progress/agent-3.md": "d057c31129a3606b3b7fe04040ce3ae32cc270f581961890e809aa86d36189d2",
   "docs/plans/design-system-batch2/progress/agent-4.md": "43090c778878731e255a703331dd3e8c43918f7ea16b10cb30920efae3aeceb8",
   "docs/plans/design-system-batch2/progress/agent-5.md": "aa9230be46c0e3a0a89311f906c1946f0147f7eb34672de6c3c4c71b6564d0fe",
@@ -3378,7 +3378,11 @@
   "previews/device-lab/device-lab.js": "2917c106b7dc022209031f5bae73efc0c174c4ae3e382d712c905420aae0351b",
   "previews/device-lab/index.html": "3b4be14b0d5f49cd698b875ab8c9eb9cabd012762b14e1793133b134eef1abac",
   "previews/device-lab/standalone.html": "b11fec60b3dacdfa2ca2cd2cf8ac3438be6de401012d85232031d5483f38a1bc",
+<<<<<<< HEAD
   "previews/ds-lab/standalone.html": "a5f0a36cb77fc49c77312b0202bb9114465564b659d9585c35c792ef03033ff8",
+=======
+  "previews/ds-lab/standalone.html": "f34482347de5fca596124816504b3922d115f6b4984fa0e1b24ce436da315c42",
+>>>>>>> origin/main
   "previews/fields/README.md": "b366094211d65920382bb7921ad6f1c3cb6d4dfb894f6a02dfbb7657875eb582",
   "previews/fields/board.css": "f9db7d2ee6b7a8aa6fa047c176b944a2c89b95a39e307280cf6d3f95efc2de45",
   "previews/fields/board.js": "b259a5c1f0c4811bae810047afcce98394347e4a81243660b1bee30b7560945b",

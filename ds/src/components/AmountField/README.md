@@ -34,3 +34,11 @@ import { AmountField } from '@micro/ds';
 
 <AmountField label="المبلغ" value={amount} onChange={setAmount} />
 ```
+
+## سطر الخطأ والأيقونة (R2/19 — ROUND-FIX ب8)
+
+سطر خطأ واحد لكل الحقول: تحت الحقل، ومعه أيقونة الخطأ (‏`FieldErrorIcon` ‏16، تشريح TextArea نفسه) — يظهر مع `state="error"` و`caption`.
+
+## `mode="on-dark"` (البند 272 — ROUND-FIX ج2)
+
+الحقل فوق سطح داكن (بطاقة «كم معك الآن؟» على لون الإرساء): التسمية بلون `on-anchor` وسطر المساعدة بـ`on-anchor-secondary`؛ صندوق الحقل الأبيض وأرقامه كما هما. الافتراضي `auto`. عيّنة في المختبر «فوق سطح داكن»، والمحاكاة تستعمله في بطاقة المشروع الأول بدل قاعدة الشاشة.
