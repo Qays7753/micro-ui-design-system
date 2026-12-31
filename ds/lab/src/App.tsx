@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -258,7 +258,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
         <div className="lab-bar-stage" data-ds-check="context-bar-more">
           <ContextBar
             label="حجز 1042"
-            leading={<IconButton label="رجوع" onPress={() => {}}><BackIcon /></IconButton>}
+            leading={<IconButton label="رجوع" onPress={() => {}}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>}
             onMore={() => {}}
             trailing={<AskButton onPress={onAsk} />}
           />
@@ -1233,7 +1233,7 @@ const NOTIF_DEMO_IDS = {
                   أحالته 72ب إلى التقاعد. */}
               <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
                 <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                  <BackIcon />
+                  <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
                 </IconButton>              </ContextBar>
               <div className="lab-account-behind">
                 <Surface>
@@ -3769,13 +3769,13 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.subScreens')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><BackIcon /></IconButton>} />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.scrolled')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><BackIcon /></IconButton>} caption />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} caption />
             </div>
           </div>
         </section>
@@ -3887,7 +3887,7 @@ const NOTIF_DEMO_IDS = {
                 label={t('title.contextBar')}
                 leading={
                   <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                    <BackIcon />
+                    <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
                   </IconButton>
                 }
                 trailing={
