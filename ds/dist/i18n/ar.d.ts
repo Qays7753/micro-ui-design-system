@@ -6520,6 +6520,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "صور العرض والعارض";
     };
+    'lab.gallery.review': {
+        readonly kind: "help";
+        readonly text: "أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض";
+    };
     'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";

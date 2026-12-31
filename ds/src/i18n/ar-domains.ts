@@ -384,6 +384,7 @@ export const arDomains = {
   'sr.tierTable': { kind: 'screen-reader', text: 'شرائح السعر' },
   'lab.h.listingCard': { kind: 'title', text: 'بطاقة عرض' },
   'lab.h.gallery': { kind: 'title', text: 'صور العرض والعارض' },
+  'lab.gallery.review': { kind: 'help', text: 'أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض' },
   'lab.h.priceTierTable': { kind: 'title', text: 'جدول شرائح السعر' },
   'lab.h.supplierHeader': { kind: 'title', text: 'رأس صفحة المورد' },
   'lab.h.reportSheet': { kind: 'title', text: 'ورقة الإبلاغ' },
