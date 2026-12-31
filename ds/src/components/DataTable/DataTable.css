@@ -111,6 +111,17 @@
   z-index: var(--mds-layer-content);
 }
 
+/* R3/12 (31/12/2026): العمود المثبت يتبع زوايا البطاقة — خلفيته تغطي
+   حدّ السطح وزاويتيه من جهة البداية (يمين RTL) فبدأ الجدول مقصوصاً؛
+   خليتا الطرف في العمود تحملان استدارة السطح ناقص حدّه الشعري. */
+.mds-data-table-table tr:first-child > :first-child {
+  border-start-start-radius: calc(var(--mds-radius-lg) - var(--mds-border-hairline));
+}
+
+.mds-data-table-table tr:last-child > :first-child {
+  border-end-start-radius: calc(var(--mds-radius-lg) - var(--mds-border-hairline));
+}
+
 /* 23.16: the sticky column's END hairline (line-table) appears ONLY while
    the table is scrolled — the component owns the scroller, so the signal
    rides its own scroll state, not a prop. */
