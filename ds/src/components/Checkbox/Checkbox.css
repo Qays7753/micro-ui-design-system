@@ -7,6 +7,8 @@
    aligns with the FIRST text line, so alignment overrides to start. */
 .mds-checkbox {
   align-items: flex-start;
+  /* R2/19: سطر الخطأ يلتفّ تحت الحقل — الصف يحتضن سطراً ثانياً. */
+  flex-wrap: wrap;
 }
 
 /* The REAL checkbox is visually hidden via the shared .mds-sr-input
@@ -74,11 +76,14 @@
 
 /* The fix-it line under the row (error state). */
 .mds-checkbox-error {
+  /* R2/19 (31/12/2026): تحت الحقل — سطر كامل بعرض الصف، الأيقونة ثم
+     الكلمة كما في سطر خطأ TextField (inline-flex، فجوة 4). */
+  flex: 0 0 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-field-to-help);
   color: var(--mds-color-status-problem-fg);
-  /* 1-تونغل §1: the box→label gap is space-12 — the old --mds-space-3
-     never existed on the ladder (the addendum's «ثم 12، ثم التسمية»). */
-  margin-inline-start: var(--mds-space-12);
-  align-self: center;
 }
 
 /* Pressed: the row's pressed treatment (23.2) — surface-pressed inset. */

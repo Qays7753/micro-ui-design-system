@@ -183,4 +183,14 @@ describe('Radio reveal (MANAGE §3.8 — PLAN-MANAGE MA3.8)', () => {
     expect(bdi?.textContent).toBe('01/05/2027');
     expect(row?.textContent).toContain('الهوية — تنتهي ');
   });
+
+  it('R2/19: سطر خطأ المجموعة يحمل أيقونة المشكلة كما في TextField', () => {
+    const { container } = render(<Radio label="طريقة الدفع" items={[{ value: "cash", label: "نقد" }]} state="error" onChange={() => {}} />);
+    const error = container.querySelector('.mds-radio-error') as HTMLElement;
+    expect(error).toBeTruthy();
+    expect(error.querySelector('svg')).toBeTruthy();
+    const css = readFileSync(join(__dirname, 'Radio.css'), 'utf8');
+    expect(css).toMatch(/\.mds-radio-error\s*\{[^}]*display:\s*inline-flex/s);
+  });
 });
+
