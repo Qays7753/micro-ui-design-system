@@ -30,6 +30,11 @@ export interface SurfaceProps {
   /** List mode: vertical padding 8, inline padding 0; rows pad themselves
    *  16 (23.1(5): حين يحتوي Surface قائمة صفوف). */
   density?: 'regular' | 'list';
+  /** MICRO-PANEL-2.0 §8 (decision 6): the corner-radius step. `lg` (16,
+   *  the default) keeps the hairline `surface-edge` border. `xl` (24) is
+   *  the side panel's and the settings pages' card — radius.xl and NO
+   *  border («البطاقة: surface، واستدارة radius.xl (24)، بلا حد»). */
+  radius?: 'lg' | 'xl';
   /** ح14/ح15 (A10, the addendum §5-أ — Decision 43): the list FLIP —
    *  when an element carrying data-flip-key is inserted into or dropped
    *  from this surface, the elements AFTER it flip

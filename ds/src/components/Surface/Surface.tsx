@@ -8,6 +8,8 @@
  *   secondary/text button; the primary button never lives inside a Surface).
  * - List mode (density="list"): vertical padding 8, inline padding 0 — the
  *   rows carry their own 16 (23.1(5)).
+ * - radius="xl" (MICRO-PANEL-2.0 §8, decision 6): the side panel's and the
+ *   settings pages' card — radius.xl (24) and no border.
  * - Not interactive by itself; a pressable Surface is the app's choice and
  *   gets the 23.2 press (scale .98 + surface-pressed) through the CSS
  *   classes the lab applies. The base component stays a plain container.
@@ -28,6 +30,7 @@ export function Surface({
   trailing,
   focus = false,
   density = 'regular',
+  radius = 'lg',
   flip = false,
   onPress,
   className,
@@ -89,6 +92,7 @@ export function Surface({
     'mds-surface',
     focus ? 'mds-surface--focus' : '',
     density === 'list' ? 'mds-surface--list' : '',
+    radius === 'xl' ? 'mds-surface--radius-xl' : '',
     pressable ? 'mds-surface--pressable' : '',
     isPressed ? 'mds-surface--pressed' : '',
     className,

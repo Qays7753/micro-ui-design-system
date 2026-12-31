@@ -22,6 +22,7 @@
 | `trailing` | عنصر | إجراء الرأس — زر ثانوي/نصي واحد فقط (23.21) |
 | `focus` | `true` / `false` | سطح التركيز (ق1/ج2 من VISUAL-REVIEW-1.0): خلفية `role.surface-focus` وحد `color.surface-focus-edge` — واحد فقط في الشاشة، أعلى قسم يحتاجك/الآن، وعند الضغط `role.surface-focus-pressed` |
 | `density` | `regular` · `list` | `list`: حشوة عمودية 8 وأفقية 0، والصفوف تحمل حشوتها 16 (23.1(5)) |
+| `radius` | `lg` · `xl` | `lg` (الافتراضي): استدارة 16 مع الحد الشعري. `xl` (MICRO-PANEL-2.0 القسم 8، القرار 6): بطاقة اللسان وصفحات الإعدادات — استدارة `radius.xl` (24) **بلا حد** |
 | `children` | المحتوى | حسب جدول 23.21 |
 
 ## قاعدة اللون (VISUAL-REVIEW-1.0 ق1 — تحل محل «نحو 90% محايدة وبترولي»)
@@ -34,13 +35,13 @@
 
 ## الشكل (9.2)
 
-- حشوة 16 (هاتف) و20 (تابلت ≥ 744)، استدارة `r-lg` (24)، حد 1px `surface-edge`، **بلا ظل**.
+- حشوة 16 (هاتف) و20 (تابلت ≥ 744)، استدارة `radius.lg` (16)، حد 1px `surface-edge`، **بلا ظل**. وبـ`radius="xl"`: استدارة `radius.xl` (24) وبلا حد.
 - عرض المحتوى الأدنى 320 (23.20).
 - القابل للضغط: `scale(.98)` + `surface-pressed` عبر صنف `mds-surface--pressable` (23.2) — الحاوي الأساسي لا يضغط من تلقاء نفسه.
 
 ## حالات القائمة (9.0)
 
-`Surface.states.ts`: default، withHeader، withAction، pressed، list، focus.
+`Surface.states.ts`: default، withHeader، withAction، pressed، list، focus، radiusXl.
 
 ## مثال
 
