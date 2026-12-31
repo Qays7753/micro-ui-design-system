@@ -565,14 +565,17 @@ body {
 }
 
 /* InlineBanner stage: the sticky strip renders static inside the frame. */
-.lab-banner-stage {
+/* جولة الإصلاح (276/3): مسرح InlineBanner باسم خاص — المسرح المشترك
+   مع NotificationBanner يحمل 220 ثابتة وoverflow hidden فكان يقصّ نص
+   الشريط على خط 200% (lib-review 3). */
+.lab-inline-banner-stage {
   position: relative;
   width: 100%;
   max-width: 320px;
   margin-inline: auto;
 }
 
-.lab-banner-stage .mds-inline-banner {
+.lab-inline-banner-stage .mds-inline-banner {
   position: static;
 }
 

@@ -3602,19 +3602,28 @@ const NOTIF_DEMO_IDS = {
           <h2 className="lab-title">{t('lab.h.inlineBanner')}<span className="lab-tech">{t('title.inlineBanner')}</span></h2>
           <div className="lab-row lab-row--full" data-ds-check="inline-banner">
             <span className="lab-label">{t('badge.problem')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               <InlineBanner tone="offline" label={t('banner.offline')} />
             </div>
           </div>
-          <div className="lab-row lab-row--full">
+          {/* 276/3: size="sm" — الشريط المدمج في تدفق الصفحة (نموذج J13/J14/J15
+              في رحلة الدخول): هامش 8/12 واستدارة radius-md وحشوة 10/12
+              وأيقونة 22. */}
+          <div className="lab-row lab-row--full" data-ds-check="inline-banner-sm">
+            <span className="lab-label">{ar['lab.inlineBanner.sm'].text}</span>
+            <div className="lab-inline-banner-stage">
+              <InlineBanner size="sm" tone="done" label={t('banner.backOnline')} />
+            </div>
+          </div>
+<div className="lab-row lab-row--full">
             <span className="lab-label">{t('badge.neutral')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               <InlineBanner tone="locked" label={t('banner.permission')} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('button.reviewAndSave')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               <InlineBanner tone="info" label={t('banner.backOnline')} trailing={<Button variant="secondary" size="sm" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.reviewAndSave')}</Button>} />
             </div>
           </div>
@@ -3624,7 +3633,7 @@ const NOTIF_DEMO_IDS = {
               lab's own acknowledgment of the press). */}
           <div className="lab-row lab-row--full" data-ds-check="manage-alert-cards">
             <span className="lab-label">{t('lab.alertCards')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* العودة بعد الانقطاع — info، و«ابدأ» */}
               <InlineBanner
                 tone="info"
@@ -3633,7 +3642,7 @@ const NOTIF_DEMO_IDS = {
                 actions={[{ label: t('a.start'), onPress: () => setToastText(t('a.start')) }]}
               />
             </div>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* O-16 (مرجع التوصيل 3.3 §7.3، DIAGNOSIS #55): إيقاف حجز
                   التوصيل — نغمة المشكلة برسمها، لا ساعة الانتظار */}
               <InlineBanner
@@ -3642,7 +3651,7 @@ const NOTIF_DEMO_IDS = {
                 label="حجز التوصيل موقوف لهذا المشروع حتى إشعار آخر. اطلباتك المسجلة تبقى على حالها."
               />
             </div>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* الرصيد السالب — waiting، و«ابدأ المطابقة» */}
               <InlineBanner
                 tone="waiting"
@@ -3651,7 +3660,7 @@ const NOTIF_DEMO_IDS = {
                 actions={[{ label: t('a.start_recon'), onPress: () => setToastText(t('a.start_recon')) }]}
               />
             </div>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* تذكير المطابقة — neutral، والمبالغ داخله Money compact،
                   وزرّاه «ابدأ المطابقة» ثم «لاحقاً» */}
               <InlineBanner
