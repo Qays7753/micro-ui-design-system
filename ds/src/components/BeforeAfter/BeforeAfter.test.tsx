@@ -42,7 +42,7 @@ describe('BeforeAfter (MICRO-R3-2 4-edit-movement — القرار 89)', () => {
     );
     const row = container.querySelector('.mds-before-after-row');
     expect(row?.getAttribute('data-below')).toBe('');
-    expect(screen.getByText('تحت الصفر')).toBeTruthy();
+    expect(screen.getByText('سالب')).toBeTruthy();
     expect(screen.getByText('ربما نسيت تسجيل شيء دخل الكاش.')).toBeTruthy();
     // Money's own below-zero red carries the number («−2.000 د»).
     expect(row?.querySelector('.mds-money--below')).toBeTruthy();
@@ -62,7 +62,7 @@ describe('BeforeAfter (MICRO-R3-2 4-edit-movement — القرار 89)', () => {
 
   it('EMPTY rows render the idle line «لم تغيّر شيئاً بعد.» (§3)', () => {
     render(<BeforeAfter heading="بعد الحفظ" items={[]} />);
-    expect(screen.getByText('لم تغيّر شيئاً بعد.')).toBeTruthy();
+    expect(screen.getByText('لا توجد تغييرات بعد.')).toBeTruthy();
   });
 
   it('balancesHidden rests BOTH columns on the hidden bullets — no digit leaks (§3)', () => {

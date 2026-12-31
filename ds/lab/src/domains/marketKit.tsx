@@ -128,10 +128,17 @@ function KitContactStatesGarden() {
           <ContactBar value="079 123 4567" label="مؤسسة الخطيب للتغليف" pair="channel" />
         </div>
       </div>
+      {/* D1 (قرار المالك 31/12/2026): المكانان ثابتان دائماً، والتفضيل سطر فوق الزرين. */}
       <div className="lab-row lab-row--full">
-        <span className="lab-label">S14 واتساب هو المفضّل عند المورّد: يتبدّل المكان، لا اللون</span>
+        <span className="lab-label">يفضّل المورد واتساب: سطر فوق الزرين، و«اتصل» يمين و«واتساب» يسار كما هما</span>
         <div className="lab-sheet-stage">
           <ContactBar value="079 123 4567" label="مؤسسة الخطيب للتغليف" pair="channel" primaryChannel="whatsapp" />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">يفضّل المورد الاتصال: السطر يتغير، والزران لا يتحركان</span>
+        <div className="lab-sheet-stage">
+          <ContactBar value="079 123 4567" label="مؤسسة الخطيب للتغليف" pair="channel" primaryChannel="call" />
         </div>
       </div>
       <div className="lab-row lab-row--full">

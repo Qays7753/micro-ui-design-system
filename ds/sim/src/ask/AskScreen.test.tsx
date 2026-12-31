@@ -186,8 +186,8 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect(within(card!).getByText('كيف الطقس اليوم؟')).toBeTruthy();
     expect(within(card!).getByText('يُرسل')).toBeTruthy();
     expect(within(card!).getByText('لا يُرسل')).toBeTruthy();
-    expect(within(card!).getByText('فلوسك، وطلباتك، وأسماء زبائنك')).toBeTruthy();
-    expect(within(card!).getByText(/بعد موافقتك أرسل الأسئلة التي لا أفهمها/)).toBeTruthy();
+    expect(within(card!).getByText('بياناتك المالية، وطلباتك، وأسماء زبائنك')).toBeTruthy();
+    expect(within(card!).getByText(/بعد موافقتك، تُرسل الأسئلة التي لا يفهمها مايكرو/)).toBeTruthy();
     // لا اقتراحات مع بطاقة الإذن (كما كان مع الاستئذان القديم)
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
@@ -876,7 +876,7 @@ describe('MICRO-R8 · البند 4 — حين لا يفهم مايكرو: الإ
     expect(advice.textContent).toContain('نصيحة عامة');
     expect(advice.textContent).toContain(adviceFor('طقس'));
     /* MICRO-R8/3 library-common.patch (جولة المكوّنات — البند 6): سطر المصدر صار فوق النصية وبكلام جديد. */
-    expect(advice.textContent).toContain('كتبها المساعد الذكي لأي مشروع. لم يرَ أرقامك، وقد يخطئ.');
+    expect(advice.textContent).toContain('نصيحة عامة من المساعد الذكي. لم يطّلع على أرقامك، وقد يخطئ.');
     expect(advice.querySelector('.mds-ask-answer-first')).toBeNull();
     expect(document.querySelector('.mds-ask-computed')).toBeNull();
     expect(consentText()).toBe('granted');

@@ -69,7 +69,7 @@ describe('Money (BRIEF 8)', () => {
     render(<Money value="12.500" />);
     expect(screen.getByText(`12 ${getMoneyTexts().dinar} ${getMoneyTexts().and}500 ${getMoneyTexts().fils}`)).not.toBeNull();
     render(<Money value="-35" />);
-    expect(screen.getByText(`${getMoneyTexts().belowZero}35 ${getMoneyTexts().dinar}`)).not.toBeNull();
+    expect(screen.getByText(`${getMoneyTexts().belowZero} 35 ${getMoneyTexts().dinar}`)).not.toBeNull();
   });
 
   it('hides the visual part from the accessibility tree, with words kept aside', () => {
@@ -220,7 +220,7 @@ describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', ()
     const { container } = render(<Money value="-3" />);
     expect(container.querySelector('.mds-money--below')).not.toBeNull();
     expect(digitsOf(container)).toBe('−3.000');
-    expect(container.querySelector('.mds-visually-hidden')?.textContent).toBe('تحت الصفر بـ3 دينار');
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toBe('سالب 3 دينار');
   });
 
   it('a KNOWN ZERO renders ordinary in every case — even with a direction (§2.2)', () => {
@@ -323,9 +323,9 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
     expect(cOut.querySelector('.mds-money-integer')?.textContent).toBe('35');
     expect(cOut.querySelector('.mds-money--out')).not.toBeNull();
     expect(cOut.querySelector('.mds-money--in')).toBeNull();
-    // The screen reader says دخل/خرج (§6).
-    expect(cIn.querySelector('.mds-visually-hidden')?.textContent).toContain('دخل');
-    expect(cOut.querySelector('.mds-visually-hidden')?.textContent).toContain('خرج');
+    // The screen reader says وارد/صادر (§6; MICRO-UI-TEXTS-2026-12-31).
+    expect(cIn.querySelector('.mds-visually-hidden')?.textContent).toContain('وارد');
+    expect(cOut.querySelector('.mds-visually-hidden')?.textContent).toContain('صادر');
   });
 
   it('a negative value with a direction renders WITHOUT it (the ≥0 constraint)', () => {
@@ -348,7 +348,7 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
   it('criterion 1: the priority table — hidden > unknown > missing > value', () => {
     // unknown beats missing: value={null} unknown renders the sentence.
     const { container: cUnknown } = render(<Money value={null} unknown />);
-    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف. راجع فلوسك');
+    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف حتى المطابقة');
     expect(cUnknown.querySelector('.mds-money-missing')).toBeNull();
     // a value with unknown renders the sentence, not the number.
     const { container: cValue } = render(<Money value="45" unknown />);

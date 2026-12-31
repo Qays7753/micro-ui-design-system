@@ -114,7 +114,7 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     const input = screen.getByPlaceholderText('ابحث في السوق');
     fireEvent.change(input, { target: { value: 'كلمة غير موجودة قطعاً' } });
     await waitFor(() => {
-      expect(screen.getByText(/لا نتائج لـ«كلمة غير موجودة قطعاً» في السوق/)).toBeTruthy();
+      expect(screen.getByText(/لا توجد نتائج لـ«كلمة غير موجودة قطعاً» في السوق/)).toBeTruthy();
     });
   });
 

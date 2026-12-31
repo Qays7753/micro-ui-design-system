@@ -60,6 +60,9 @@ function StatusTrackGarden() {
 function ContactBarGarden() {
   return (
     <div>
+      {/* القسم 5 من ROUND-FIX: الزوج الافتراضي `links` قديم — بديله `pair="channel"`
+          (قسم «S14: زرّا الاتصال»). العينات أدناه تبقى كما هي بلا إصلاح. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله pair="channel" — العينات في هذا القسم بالزوج القديم links</span></div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <ContactBar value={PHONE} label="عمر الزعبي" />
       </div>
@@ -488,7 +491,7 @@ function DeliveryCompose() {
               label="سلّم عمر الزعبي الغرض إلى رنا"
               caption="الحجز 20931"
               leading={<StatusBadge tone="done" label={ar['delivery.arrived'].text} />}
-              trailing={<Button variant="secondary" size="sm" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
+              trailing={<Button variant="secondary" size="sm" onPress={() => fire('لا توجد مشكلة')}>{ar['delivery.allFine'].text}</Button>}
               onPress={() => {}}
             />
             </Surface>
