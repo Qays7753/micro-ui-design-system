@@ -54,15 +54,23 @@
 
 .mds-amount-field-input:not(.mds-number-lg) {
   font-family: var(--mds-type-amount-input-font);
-  font-size: var(--mds-type-amount-input-size);
-  line-height: var(--mds-type-amount-input-line);
+  /* ROUND-FIX A1 (lib/fit-amount): the fit writes a smaller type token on
+     the input when the digits do not fit the box by measured width; the
+     amount-input token is the fallback. */
+  font-size: var(--mds-fit-size, var(--mds-type-amount-input-size));
+  line-height: var(--mds-fit-line, var(--mds-type-amount-input-line));
   font-weight: var(--mds-type-amount-input-weight);
 }
 
 /* Outgrows amount-input: ONE step down to number-lg (23.20, ADDENDUM 2.1),
    then the field scrolls horizontally — never clipping. The drop rides the
    shared .mds-number-lg class (base.css) set by the component for
-   data-long; no typography is duplicated here (ds-dup). */
+   data-long; no typography is duplicated here (ds-dup). The same fit
+   fallback applies below that floor. */
+.mds-amount-field-input.mds-number-lg {
+  font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
+  line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
+}
 
 /* The unit «د»: fixed at the END, body-strong text-secondary (§1.3-2). */
 .mds-amount-field-unit {
