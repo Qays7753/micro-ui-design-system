@@ -12,7 +12,8 @@
  * check 21 walks (R3's letter):
  *   - a date: 23/11, 14/07/2026, 12/2026 (month/year)
  *   - a time: 10:24, 4:00
- *   - a phone: +962…, 07XXXXXXXX / 07XX XXX XXX
+ *   - a phone: 0791234567 · 079 123 4567 · 079-123-4567 · +962 79 123 4567
+ *     (every common way of writing it — see PHONE_RE below)
  *   - a plate: 13-55021 (digits-hyphen-digits — a hyphen between digits is a
  *     neutral in the bidi algorithm, so without isolation an RTL paragraph
  *     renders the two halves in opposite order: «55021-13»; measured on
@@ -32,16 +33,35 @@ export interface IsolatedRun {
 }
 
 /**
+ * A Jordanian phone number in every common way of writing it — ONE run
+ * whatever its separators (a space or a hyphen between two digit groups).
+ * Each arm fixes the digit count, so a run can never bleed into a number
+ * that follows it. The arms are tried in order, longest first.
+ *   - international: +962 79 123 4567 · +962791234567 · +962-79-123-4567 ·
+ *     00962 79 123 4567 (nine digits after the code, eight for a landline;
+ *     the lookahead stops the run at the number's last digit)
+ *   - national mobile: 079 123 4567 · 0791234567 · 079-123-4567 (ten digits)
+ *   - national landline: 06 555 5555 · 065555555 (nine digits)
+ *   - the mobile without its leading zero: 79 123 4567 · 791234567
+ */
+const PHONE_RE = [
+  '(?:\\+|00)?962[\\s-]?\\d(?:[\\s-]?\\d){7}(?:[\\s-]?\\d)?(?![\\s-]?\\d)',
+  '0[2-8][\\s-]?\\d(?:[\\s-]?\\d){7}',
+  '0[2-8](?:[\\s-]?\\d){7}',
+  '7[789](?:\\d{7}|[\\s-]?\\d{3}[\\s-]?\\d{4})',
+  '(?:\\+|00)962',
+].join('|');
+
+/**
  * Dates, times and phone numbers — the same three shapes of R3/check 21.
  * The month/year arm (12/2026) precedes the general date arm so the year
  * never splits off («12/20|26» would read broken); the general arm then
- * covers short dates (23/11) and full dates (14/07/2026). The phone arm
- * swallows the digits/spaces after a +962 prefix so the whole number
- * rides ONE isolation (the check's own pattern matches the prefix alone;
- * isolating the prefix alone would strand the rest).
+ * covers short dates (23/11) and full dates (14/07/2026).
  */
-const ISOLATED_RE =
-  /(\+962[\d\s]{6,}|\+962|07\d{2}\s?\d{3}\s?\d{3}|07\d{7}|\d{1,2}:\d{2}|\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\d{1,3}-\d{4,6})/g;
+const ISOLATED_RE = new RegExp(
+  `(${PHONE_RE}|\\d{1,2}:\\d{2}|\\d{1,2}\\/\\d{4}|\\d{1,2}\\/\\d{1,2}(?:\\/\\d{2,4})?|\\d{1,3}-\\d{4,6})`,
+  'g',
+);
 
 /**
  * C2.4 (design standard, check 13.9): « · » never starts nor ends a drawn

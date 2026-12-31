@@ -12,7 +12,8 @@
  * check 21 walks (R3's letter):
  *   - a date: 23/11, 14/07/2026, 12/2026 (month/year)
  *   - a time: 10:24, 4:00
- *   - a phone: +962…, 07XXXXXXXX / 07XX XXX XXX
+ *   - a phone: 0791234567 · 079 123 4567 · 079-123-4567 · +962 79 123 4567
+ *     (every common way of writing it — see PHONE_RE below)
  *   - a plate: 13-55021 (digits-hyphen-digits — a hyphen between digits is a
  *     neutral in the bidi algorithm, so without isolation an RTL paragraph
  *     renders the two halves in opposite order: «55021-13»; measured on
