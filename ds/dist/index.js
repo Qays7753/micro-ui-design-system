@@ -354,7 +354,7 @@ const De = {
       font: "text",
       size: 15,
       line: 24,
-      weight: 700
+      weight: 600
     },
     "notification-name-read": {
       font: "text",
@@ -542,7 +542,8 @@ const De = {
     "notification-card": 20,
     "chart-detail": 9,
     "chart-swatch": 3,
-    "money-quad-inner": 8
+    "money-quad-inner": 8,
+    "segment-rounded": 9
   },
   border: {
     hairline: 1,
@@ -603,6 +604,7 @@ const De = {
     "choice-grid-2col-max": 279,
     "filter-cell": 56,
     segmented: 48,
+    "segmented-compact": 44,
     "segment-min-width": 72,
     "context-bar": 56,
     "bar-button": 40,
@@ -25015,7 +25017,6 @@ function t5({
               /* @__PURE__ */ t(xt, { size: 16 })
             ] }) : null
           ] }) : null,
-          "/* D3 + D8 (owner, 31/12/2026; R1/9): the irreversible action is the SOLID red button (danger, filled — the ConfirmSheet's own look), and it sits BELOW «رجوع»: stacked pairs keep the primary on top except this one. The reversible card keeps primary → secondaries. */",
           /* @__PURE__ */ d("div", { className: l ? "mds-ask-draft-actions mds-ask-draft-actions--irreversible" : "mds-ask-draft-actions", children: [
             l && f ? /* @__PURE__ */ t("div", { className: "mds-ask-draft-secondaries", children: /* @__PURE__ */ t(we, { variant: "text", size: "sm", onPress: f, disabled: o === "offline", children: c("askDraft.back") }) }) : null,
             /* @__PURE__ */ t(
