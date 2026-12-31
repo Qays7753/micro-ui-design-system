@@ -48,3 +48,15 @@ describe('ChartStacked (BATCH2-SPECS §8.5)', () => {
     expect(container.querySelectorAll('.mds-chart-stacked-part').length).toBe(3);
   });
 });
+
+describe('ChartStacked — the title is never clamped (ROUND-FIX B5, R4/2)', () => {
+  it('`label` renders the answer as the head line ABOVE the chart, before the img in the document', () => {
+    // The review's picture (lib-review/4 §2): the answer title was cut
+    // after two lines on the 200% font («…أعـ…»). The chart now owns its
+    // title (lib/chart-kit ChartTitle): one block, no clamp.
+    const { container } = render(<ChartStacked label="خارج الشهر: المواد 60% والتوصيل 25%" items={MONTH_OUT} />);
+    expect(container.querySelector('.mds-chart-title')?.textContent).toBe('خارج الشهر: المواد 60% والتوصيل 25%');
+    expect(container.firstElementChild?.classList.contains('mds-chart-title')).toBe(true);
+    expect(container.querySelector('[role="img"]')?.getAttribute('aria-label')?.startsWith('خارج الشهر: المواد 60% والتوصيل 25%. ')).toBe(true);
+  });
+});
