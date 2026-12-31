@@ -61,9 +61,9 @@ describe('AskTrial (MICRO-R8)', () => {
     expect(money.textContent).not.toContain('\u2212');
     expect(money.textContent).not.toContain('-');
     expect(money.querySelector('.mds-money-value')?.textContent).toContain('0.300');
-    // اللون الأحمر يأتي من Money باتجاه loss؛ ومبلغ تحت الدينار يفقد
-    // لون الاتجاه في Money اليوم (R3/2 — صاحب Money، ROUND-FIX B4)،
-    // فاللون يُقاس هناك حين يُصلح، وهنا يُقاس الرقم بلا إشارة.
+    // اللون الأحمر من Money باتجاه loss — ومبلغ تحت الدينار يحتفظ بلونه
+    // بعد إصلاح R3/2 في Money (ffe9c4fb)
+    expect(money.className).toContain('mds-money--loss');
   });
 
   it('بلا loss: إشارة القيمة تبقى كما مرّرها المضيف (باقٍ تحت الصفر)', () => {
