@@ -17,6 +17,10 @@ export interface GalleryItem {
     value: string;
     /** The alt word (the listing's title) for the screen reader. */
     caption?: string;
+    /** MICRO-ADMIN (`review` only): added since the last published version. */
+    fresh?: boolean;
+    /** MICRO-ADMIN (`review` only): this photo is turned down. */
+    rejected?: boolean;
 }
 /** One overlay button over the bleed photo strip (market §2.1.3). */
 export interface GalleryOverlays {
@@ -64,7 +68,12 @@ export interface GalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCh
     onChange?: (value: number) => void;
     /** The rendering mode: `inline` (the strip, the default) or `viewer`
      *  (the fullscreen layer — ADDENDUM §1.2). */
-    mode?: 'inline' | 'viewer';
+    mode?: 'inline' | 'viewer' | 'review';
+    /** `review`: every photo at once in a grid. A press on a photo asks the
+     *  app to open it large (`viewer`). */
+    onOpen?: (index: number) => void;
+    /** `review`: the button under a photo turned it down or restored it. */
+    onReject?: (index: number, rejected: boolean) => void;
     /** Fires when the viewer asks to close (the X, Esc, the drag-down
      *  threshold). The app unmounts the mode — the exit motion is the
      *  honest close (و-2 item 30). */
