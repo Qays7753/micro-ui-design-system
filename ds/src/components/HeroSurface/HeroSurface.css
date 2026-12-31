@@ -106,14 +106,22 @@
    the shared .mds-number-lg (base.css) the long-number drop composes. */
 .mds-hero-value--hero {
   /* quartet shared via .mds-type-display-hero (base.css, ds-dup) */
+  /* ROUND-FIX A1 (lib/fit-amount): the fit writes a smaller type token on
+     the value when the number plus its unit do not fit the card by
+     measured width; the own quartet's token is the fallback. */
+  font-size: var(--mds-fit-size, var(--mds-type-display-hero-size));
+  line-height: var(--mds-fit-line, var(--mds-type-display-hero-line));
 }
 
 /* «1,250,000.125 د» does not fit at 40: drop to number-lg 28/36 in ONE
    step (23.8). */
 /* The long-number drop's type quartet lives in the shared .mds-number-lg
-   (base.css) — composed on the element, not duplicated here (ds-dup). */
+   (base.css) — composed on the element, not duplicated here (ds-dup). The
+   same fit fallback applies below that floor (this sheet follows base). */
 .mds-hero-value--lg {
   font-variant-numeric: tabular-nums;
+  font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
+  line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
 }
 
 /* Cents: same size, on-anchor-secondary (23.8: «1,245» أبيض و«.750» فاتح). */
@@ -322,16 +330,6 @@
   .mds-hero-source {
     transition: none;
   }
-}
-
-/* أ17 (REPORT-B's note): the fit measurer — out of the flow, invisible,
-   and never hit: it exists only to carry the hero size's own width for
-   the drop decision. */
-.mds-hero-value-measure {
-  position: absolute;
-  visibility: hidden;
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 /* ============================================================

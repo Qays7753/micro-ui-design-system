@@ -26,7 +26,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { CloseIcon, DangerIcon, ZoomInIcon, ZoomOutIcon } from '../../icons';
+import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
+import { StatusBadge } from '../StatusBadge/index';
 import type { GalleryProps } from './Gallery.types';
 import './Gallery.css';
 
@@ -52,6 +54,8 @@ export function Gallery({
   tone = 'dark',
   indent = 'default',
   onDismiss,
+  onOpen,
+  onReject,
   className,
   id,
   style,
@@ -121,6 +125,38 @@ export function Gallery({
     const next = ((current + dir) % n + n) % n;
     onChange?.(next);
   };
+
+  if (mode === 'review') {
+    // MICRO-ADMIN: the reviewer sees every photo together; each carries its
+    // number, so a written reason can name it.
+    return (
+      <div ref={ref} id={id} style={style} className={['mds-gallery-review', className].filter(Boolean).join(' ')} data-ds-check="gallery" {...rest}>
+        {items.map((item, i) => {
+          const n = i + 1;
+          return (
+            <figure key={`${item.value}-${i}`} className={item.rejected ? 'mds-gallery-review-item mds-gallery-review-item--rejected' : 'mds-gallery-review-item'}>
+              <button type="button" className="mds-gallery-review-open" aria-label={t('gallery.srOpen', { n })} onClick={() => onOpen?.(i)}>
+                <img className="mds-gallery-photo" src={item.value} alt="" />
+                {item.rejected ? (
+                  <StatusBadge tone="problem" label={t('gallery.rejected')} />
+                ) : item.fresh ? (
+                  <StatusBadge tone="info" label={t('gallery.new')} />
+                ) : null}
+              </button>
+              <figcaption className="mds-gallery-review-foot">
+                <span className="mds-gallery-review-number mds-type-label">{t('gallery.photo', { n })}</span>
+                {onReject ? (
+                  <Button variant="text" aria-label={t(item.rejected ? 'gallery.srRestore' : 'gallery.srReject', { n })} onPress={() => onReject(i, !item.rejected)}>
+                    {t(item.rejected ? 'gallery.restore' : 'gallery.reject')}
+                  </Button>
+                ) : null}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    );
+  }
 
   if (mode === 'viewer') {
     return (

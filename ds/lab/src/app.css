@@ -4,6 +4,14 @@
  * class names are lab-* so nothing collides with the mds- namespace (K4).
  */
 
+/* The lab is a HOST of the library: the page's own margins and backdrop are
+   its decision (the library's base.css styles its mds-root scope only; the
+   two view roots carry that class). */
+body {
+  margin: 0;
+  background-color: var(--mds-color-canvas);
+}
+
 .lab-page {
   min-height: 100vh;
   background-color: var(--mds-color-canvas);

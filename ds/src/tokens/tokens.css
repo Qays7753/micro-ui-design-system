@@ -362,6 +362,7 @@
   --mds-layout-list-surface-padding-block: 8px;
   --mds-layout-row-padding-inline: 16px;
   --mds-layout-row-padding-block: 12px;
+  --mds-layout-row-compact-padding-block: 10px;
   --mds-layout-row-gap: 12px;
   --mds-layout-row-line-gap: 4px;
   --mds-layout-row-divider-inset-44: 44px;
@@ -528,6 +529,7 @@
   --mds-size-row-with-mark: 72px;
   --mds-size-receipt-mark: 32px;
   --mds-size-row-plain: 56px;
+  --mds-size-row-compact: 64px;
   --mds-size-dot-signal: 6px;
   --mds-size-chart-now-point: 6px;
   --mds-size-row-text-min-width: 96px;
@@ -706,6 +708,7 @@
   --mds-size-notifications-art: 120px;
   --mds-size-page-search-end: 104px;
   --mds-size-row-circle: 40px;
+  --mds-size-row-circle-category: 36px;
   --mds-size-row-fils: 75%;
   --mds-size-sheet-short-max: 62%;
   --mds-size-frame-nav: 240px;
