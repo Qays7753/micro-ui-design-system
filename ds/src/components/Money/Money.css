@@ -4,6 +4,10 @@
  * hero = display-hero.
  */
 
+/* ROUND-FIX A1 (lib/fit-amount): every size reads the fit's two properties
+   with its own token as the fallback — the fit writes a smaller type token
+   on the root when the run does not fit its box (measured, never counted),
+   and the step-down rules below act as its floor. */
 /* :not(.mds-number-lg) — the lg size composes the shared number-lg class
    (base.css); without the guard the component sheet (loaded after base)
    would out-cascade it at equal specificity. */
@@ -12,8 +16,8 @@
   align-items: baseline;
   white-space: nowrap;
   font-family: var(--mds-type-amount-row-font);
-  font-size: var(--mds-type-amount-row-size);
-  line-height: var(--mds-type-amount-row-line);
+  font-size: var(--mds-fit-size, var(--mds-type-amount-row-size));
+  line-height: var(--mds-fit-line, var(--mds-type-amount-row-line));
   font-weight: var(--mds-type-amount-row-weight);
   color: var(--mds-color-text-primary);
   /* The digits switch to a size-tuned fallback together with the webfont, so
@@ -24,8 +28,8 @@
 
 .mds-money--lg {
   font-family: var(--mds-type-number-lg-font);
-  font-size: var(--mds-type-number-lg-size);
-  line-height: var(--mds-type-number-lg-line);
+  font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
+  line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
   font-weight: var(--mds-type-number-lg-weight);
 }
 
@@ -39,8 +43,8 @@
    winning their round (hero 40 → number-lg 28 when > 7 خانات). */
 .mds-money.mds-money--hero {
   font-family: var(--mds-type-display-hero-font);
-  font-size: var(--mds-type-display-hero-size);
-  line-height: var(--mds-type-display-hero-line);
+  font-size: var(--mds-fit-size, var(--mds-type-display-hero-size));
+  line-height: var(--mds-fit-line, var(--mds-type-display-hero-line));
   font-weight: var(--mds-type-display-hero-weight);
 }
 
@@ -226,13 +230,13 @@
    step HeroSurface's own value takes). The shrunk selectors (0,2,0) sit
    AFTER the hero compound rule above, so a long hero still steps down. */
 .mds-money--lg.mds-money--shrunk {
-  font-size: var(--mds-type-title-section-size);
-  line-height: var(--mds-type-title-section-line);
+  font-size: var(--mds-fit-size, var(--mds-type-title-section-size));
+  line-height: var(--mds-fit-line, var(--mds-type-title-section-line));
 }
 
 .mds-money--hero.mds-money--shrunk {
-  font-size: var(--mds-type-number-lg-size);
-  line-height: var(--mds-type-number-lg-line);
+  font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
+  line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
 }
 
 /* §8-1 (القرار 85) — الصفوف والبلاطات: the md amount (amount-row
@@ -242,8 +246,8 @@
    lose one step so the value never leaves its tile and never pushes
    the end column below the name (§8-2's 200% row measurement). */
 .mds-money--md.mds-money--shrunk {
-  font-size: var(--mds-type-label-strong-size);
-  line-height: var(--mds-type-label-strong-line);
+  font-size: var(--mds-fit-size, var(--mds-type-label-strong-size));
+  line-height: var(--mds-fit-line, var(--mds-type-label-strong-line));
 }
 
 /* §8-1 (القرار 85) + ف18 — الدرجة الثانية داخل بلاطات 2×2 وحدها: على
@@ -254,8 +258,8 @@
    المال خارج البلاطات لا يمسّه هذا التخصيص أبداً. */
 @media (max-width: 350px) {
   .mds-tile .mds-money--lg.mds-money--shrunk {
-    font-size: var(--mds-type-amount-row-size);
-    line-height: var(--mds-type-amount-row-line);
+    font-size: var(--mds-fit-size, var(--mds-type-amount-row-size));
+    line-height: var(--mds-fit-line, var(--mds-type-amount-row-line));
   }
 }
 

@@ -33,9 +33,13 @@
  *   alone, without the unit (owner decision 2026-11-25; و-2 item 9).
  * - A number that does not fit drops to number-lg 28/36 in ONE step
  *   (23.8) — value strings longer than 9 digit-group characters render
- *   at number-lg (the «1,250,000.125 د» case of 23.8).
+ *   at number-lg (the «1,250,000.125 د» case of 23.8). ROUND-FIX A1
+ *   (R3/1): past that step the shared fit rule (lib/fit-amount) keeps
+ *   stepping the value down the type scale until it sits in the card with
+ *   its unit — by measured width, so the 200% font never cuts a digit.
  */
 import { useLayoutEffect, useRef, useState } from 'react';
+import { FIT_LADDERS, useFitAmount } from '../../lib/fit-amount';
 import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts, t } from '../../i18n/ar';
@@ -71,59 +75,27 @@ function HeroValue({ value }: { value?: string }) {
   // example without catching «12,345,678» (8) which does fit. The hidden
   // bullets keep the value's size class (the slot never reflows).
   const long = (value ?? '').length > 9;
-  // A14's follow-up (REPORT-B, the second agent's note): at font 200% the
-  // SAME value also does not fit — the measured live case was 392px wide
-  // inside a 360 screen. 23.8's own rule decides by FIT, not by char
-  // count: the drop engages whenever the run does not fit at the hero
-  // size. The measurer is TRANSIENT: it is created inside the layout
-  // effect, read, and removed synchronously — the settled DOM never
-  // carries it, so it never joins the page's logical text (the ds-bidi
-  // scan reads per-character rects of the settled row; a persistent
-  // hidden measurer's digits concatenated with the real value's and
-  // broke the numeric run's order — measured, both engines), and the
-  // comparison runs after every render (the 100/200% key re-render
-  // included), independent of the applied class so the decision never
-  // loops.
-  const [wide, setWide] = useState(false);
+  /* ROUND-FIX A1 (R3/1): the drop is decided by the card's WIDTH through
+   * the shared fit rule (lib/fit-amount) — the run plus its unit steps down
+   * the type scale until the whole value sits in the hero on one line
+   * (measured: «1,250,000.125 د» stuck 109.7px out of a 288px card at 360
+   * on the 200% font; one step to number-lg was not enough there). The
+   * character rule above stays as the class (and the floor); the hook
+   * writes the smaller token on the value's own root, so both ح17 layers
+   * agree. jsdom has no layout and keeps the class rule alone. */
   const hostRef = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
-    // The AVAILABLE width is the amount block's own box (the visual is a
-    // shrink-to-fit inline-flex — it always wraps the content, so it can
-    // never be the fit's judge).
-    const host = hostRef.current;
-    const box = host?.closest('.mds-hero-amount') ?? host?.parentElement;
-    if (!box || !host) return;
-    // The transient measurer: the same digits at the hero size, out of
-    // the flow and invisible, attached only for the width read.
-    const m = document.createElement('span');
-    m.className = 'mds-hero-value-measure mds-hero-value mds-type-display-hero';
-    m.setAttribute('aria-hidden', 'true');
-    m.dir = 'ltr';
-    m.textContent = glyph !== null ? glyph : `${whole}${cents}`;
-    // 7c (the repair round, item 7 / font 200%): the UNIT rides the
-    // measurement — 2.2's «القيمة» is the number WITH its unit, and the
-    // drop to number-lg engages when the whole LINE does not fit at the
-    // hero size. Before, the digits alone decided: a value whose digits
-    // fit while digits+unit did not kept the huge hero size and the unit
-    // dropped alone under it (the measured live case: a 7-glyph value at
-    // 200% — 280px digits + 20px unit against a 288px box). The clone is
-    // read-only DOM: the settled tree keeps the real unit alone (the
-    // transient-measurer contract the closure round locked).
-    const unit = host.parentElement?.querySelector(':scope > .mds-hero-unit');
-    if (unit) m.appendChild(unit.cloneNode(true));
-    host.appendChild(m);
-    const doesNotFit = m.offsetWidth > box.clientWidth + 1;
-    m.remove();
-    setWide((was) => (was === doesNotFit ? was : doesNotFit));
+  useFitAmount({
+    content: hostRef,
+    ladder: FIT_LADDERS.hero,
+    unit: (el) => el.closest('.mds-hero-visual')?.querySelector(':scope > .mds-hero-unit') ?? null,
+    box: (el) => el.closest('.mds-hero-amount'),
+    enabled: !missing && !hidden,
   });
-  const dropped = long || wide;
-  const sizeClass = dropped
+  const sizeClass = long
     ? 'mds-hero-value--lg mds-number-lg'
     : 'mds-hero-value--hero mds-type-display-hero';
   return (
     <span ref={hostRef} className={`mds-hero-value ${sizeClass}`}>
-      {/* The transient measurer lives only inside the layout effect (see
-          above) — the settled DOM carries the real value alone. */}
       {/* LTR isolation like Money: the full number keeps its logical
           digit order in the RTL line (A1 — «1,245.750» never reads
           «750.1,245»). */}
