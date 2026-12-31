@@ -106,10 +106,12 @@
 }
 
 /* R2/19 (ROUND-FIX ب8): the error line carries the icon — the shared
-   anatomy (TextArea): inline-flex with the badge-icon gap. */
+   anatomy (TextArea): inline-flex with the badge-icon gap. The icon is
+   centered on the line so the caption keeps its own 20px height (the
+   field's measured anatomy: 100 without a line, 128 with it). */
 .mds-amount-field-help--error {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--mds-layout-badge-icon-gap);
 }
 
