@@ -1348,6 +1348,14 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض";
     };
+    readonly 'lab.stepList.keys': {
+        readonly kind: "help";
+        readonly text: "R3/8: خطوات التنزيل — أيقونة الطرف والفاصل بين السطور";
+    };
+    readonly 'lab.actionBar.choices': {
+        readonly kind: "help";
+        readonly text: "MICRO-ADMIN: شريط القرار — choices وplacement=\"pane\" وguardKey";
+    };
     readonly 'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";

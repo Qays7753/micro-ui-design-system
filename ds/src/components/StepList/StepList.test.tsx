@@ -34,7 +34,10 @@ describe('StepList (micro-final/2-start §11.1)', () => {
   });
 
   it('numbers the steps by list position inside the circles only', () => {
-    const { container } = render(<StepList label="خطوات" items={STEPS} />);
+    // R1/16: a passed state now shows its MARK (done ✓, now ring, next
+    // ring) — the numbered list is the stateless one (J04/J16), so the
+    // numbering contract is read on steps without a state.
+    const { container } = render(<StepList label="خطوات" items={STEPS.map(({ label }) => ({ label }))} />);
     const circles = [...container.querySelectorAll('.mds-step-list-circle')];
     expect(circles).toHaveLength(3);
     expect(circles.map((c) => c.textContent)).toEqual(['1', '2', '3']);
@@ -75,3 +78,55 @@ describe('StepList (micro-final/2-start §11.1)', () => {
     expect(screen.getByRole('list', { name: /خطوات إنشاء الحساب · 3 خطوات/ })).toBeTruthy();
   });
 });
+
+describe('StepList — جولة الإصلاح (R1/16، R3/8)', () => {
+  const STATES = [
+    { label: 'افتح المتصفح', state: 'done' as const },
+    { label: 'اكتب العنوان', state: 'now' as const },
+    { label: 'سجّل', state: 'next' as const },
+  ];
+  it('R1/16: a passed state shows its mark without `marks` — the three circles are no longer identical', () => {
+    const { container } = render(<StepList label="خطوات" items={STATES} />);
+    const circles = container.querySelectorAll('.mds-step-list-circle');
+    expect(circles.length).toBe(3);
+    for (const c of circles) expect(c.className).toContain('mds-step-list-circle--mark');
+    expect(circles[0].getAttribute('data-state')).toBe('done');
+    expect(circles[0].querySelector('svg')).not.toBeNull();
+    expect(circles[1].getAttribute('data-state')).toBe('now');
+    expect(circles[2].getAttribute('data-state')).toBe('next');
+  });
+  it('R1/16: steps without a state stay the plain numbered list (J04/J16)', () => {
+    const { container } = render(<StepList label="خطوات" items={[{ label: 'أ' }, { label: 'ب' }]} />);
+    expect(container.querySelector('.mds-step-list-circle--mark')).toBeNull();
+    expect(container.querySelector('.mds-step-list-circle')?.textContent).toBe('1');
+  });
+  it('R3/8: a trailing key rides the row end, the list takes the keys modifier, and the key is decorative', () => {
+    const { container } = render(
+      <StepList label="خطوات" items={[{ label: 'اضغط النقاط الثلاث', line: 'بجانب العنوان', trailing: <svg data-testid="k" /> }, { label: 'اختر', trailing: <svg /> }]} />,
+    );
+    expect(container.querySelector('.mds-step-list--keys')).not.toBeNull();
+    const keys = container.querySelectorAll('.mds-step-list-key');
+    expect(keys.length).toBe(2);
+    expect(keys[0].getAttribute('aria-hidden')).toBe('true');
+    expect(keys[0].querySelector('[data-testid="k"]')).not.toBeNull();
+    // the key is the LAST child of its row — after the words
+    const row = container.querySelector('.mds-step-list-item') as HTMLElement;
+    expect(row.lastElementChild?.className).toBe('mds-step-list-key');
+  });
+  it('R3/8: without a trailing there is no keys modifier and no divider', () => {
+    const { container } = render(<StepList label="خطوات" items={[{ label: 'أ' }, { label: 'ب' }]} />);
+    expect(container.querySelector('.mds-step-list--keys')).toBeNull();
+  });
+  it('R3/8: the CSS contract — the circle is twice its number font, the keys rows divide with line-table and keep the model row', () => {
+    const css = readFileSync(join(__dirname, 'StepList.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const circle = css.match(/\.mds-step-list-circle\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(circle).toMatch(/inline-size:\s*calc\(var\(--mds-type-label-strong-size\)\s*\*\s*2\)/);
+    expect(circle).toMatch(/block-size:\s*calc\(var\(--mds-type-label-strong-size\)\s*\*\s*2\)/);
+    const divider = css.match(/\.mds-step-list--keys \.mds-step-list-item\s*\+\s*\.mds-step-list-item\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(divider).toMatch(/border-block-start:\s*var\(--mds-border-hairline\)\s*solid\s*var\(--mds-color-line-table\)/);
+    const key = css.match(/\.mds-step-list-key\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(key).toMatch(/inline-size:\s*var\(--mds-size-touch-min\)/);
+    expect(key).toMatch(/background-color:\s*var\(--mds-color-status-neutral-bg\)/);
+  });
+});
+

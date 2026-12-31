@@ -7,7 +7,6 @@
 export const ConfirmSheetStates = [
   'default',
   'focused',
-  'pressed',
-] as const;
+  'pressed', 'center'] as const;
 
 export type ConfirmSheetStateId = (typeof ConfirmSheetStates)[number];

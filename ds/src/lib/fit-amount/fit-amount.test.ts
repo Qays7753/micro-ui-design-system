@@ -274,6 +274,29 @@ describe('edgesAvailable — run mode (Money in other components\' rows)', () =>
   });
 });
 
+describe('measureFit — the measured extent (`measure`)', () => {
+  it('a content box a host row shrunk (min-width: 0) is no proof of fitting: the run element is measured', () => {
+    // The sweep's case (Money hero, lab, 360/200%): the root sat in the
+    // lab row at 16..344 while its visual ran −18..344 — off the screen
+    // by 18px — and the root's own rect said "fits".
+    stubCss();
+    Object.defineProperty(document.documentElement, 'clientWidth', { value: 360, configurable: true });
+    const run = fakeEl(362, -18);
+    const root = fakeEl(328, 16);
+    const row = fakeEl(328, 16);
+    run.parentElement = root;
+    root.parentElement = row;
+    CSS_BY_ELEMENT.set(root, { fontSize: '80px' });
+    // the root's rect alone: nothing sticks out, the CSS floor stands
+    expect(measureFit(root as unknown as HTMLElement, { ladder: FIT_LADDERS.moneyHero })).toBe(0);
+    // the run's rect: one step down, written on the content element
+    const index = measureFit(root as unknown as HTMLElement, { ladder: FIT_LADDERS.moneyHero, measure: () => run as unknown as HTMLElement });
+    expect(index).toBe(1);
+    expect(root.style.getPropertyValue('--mds-fit-size')).toBe('var(--mds-type-number-lg-size)');
+    expect(run.style.getPropertyValue('--mds-fit-size')).toBe('');
+  });
+});
+
 describe('measureFit — run mode keeps a host-sized run that fits', () => {
   it('a run whose host sets 18px (a sentence\'s font: inherit) and fits carries no fit property', () => {
     stubCss();

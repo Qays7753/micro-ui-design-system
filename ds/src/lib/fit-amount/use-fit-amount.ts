@@ -54,6 +54,15 @@ export interface FitOptions {
   box?: (el: HTMLElement) => HTMLElement | null;
   /** The run's natural width when a rect cannot give it (an <input>'s text). */
   natural?: (el: HTMLElement) => number;
+  /**
+   * The element whose rect IS the run's extent when the content box can be
+   * narrower than its run: a flex item with `min-width: 0` (a host row, the
+   * lab's rows) shrinks to the row while its inner run sticks out of it.
+   * Money's root is such an item — its `.mds-money-visual` is measured
+   * instead (ROUND-FIX A1 sweep). Defaults to the content element itself;
+   * the properties are still written on the content element.
+   */
+  measure?: (el: HTMLElement) => HTMLElement | null;
   /** false while there is nothing to fit (loading, missing, hidden). */
   enabled?: boolean;
 }
@@ -151,7 +160,8 @@ export function measureFit(el: HTMLElement, o: MeasureOptions): number {
   }
   const floorSize = parseFloat(getComputedStyle(el).fontSize);
   if (!(floorSize > 0)) return 0;
-  let natural = o.natural ? o.natural(el) : el.getBoundingClientRect().width;
+  const extent = o.measure?.(el) ?? el;
+  let natural = o.natural ? o.natural(el) : extent.getBoundingClientRect().width;
   if (!(natural > 0)) return 0; // not laid out (jsdom, display: none): the CSS floor stands
   let fixed = o.fixed ? o.fixed(el) : 0;
   const unit = o.unit?.(el);
@@ -161,7 +171,7 @@ export function measureFit(el: HTMLElement, o: MeasureOptions): number {
     fixed = part;
   }
   const box = o.box?.(el);
-  const available = box ? contentWidth(box) : edgesAvailable(el, natural);
+  const available = box ? contentWidth(box) : edgesAvailable(extent, natural);
   // Nothing sticks out anywhere: the CSS alone decides — even when a host
   // sets a size of its own (a sentence's `font: inherit`) that is not on
   // the ladder, a run that fits is never touched.

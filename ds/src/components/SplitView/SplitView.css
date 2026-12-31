@@ -1,0 +1,41 @@
+/*
+ * SplitView.css — MICRO-ADMIN (31/12/2026). breakpoint.laptop-min = 1024 at
+ * the 16px root = 64rem. Every value is a token reference.
+ */
+.mds-split-view {
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.mds-split-view-list,
+.mds-split-view-detail {
+  /* ما هو مطلق الموضع في الداخل (نص القارئ) يبقى داخل الجزء. */
+  position: relative;
+  box-sizing: border-box;
+  block-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* الهاتف: جزء واحد في كل مرة. القائمة تبقى في مكانها تحت العنصر. */
+.mds-split-view:not(.mds-split-view--open) .mds-split-view-detail,
+.mds-split-view--open .mds-split-view-list {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .mds-split-view {
+    display: grid;
+    grid-template-columns: var(--mds-size-split-list) minmax(0, 1fr);
+  }
+
+  .mds-split-view:not(.mds-split-view--open) .mds-split-view-detail,
+  .mds-split-view--open .mds-split-view-list {
+    display: block;
+  }
+
+  .mds-split-view-list {
+    border-inline-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  }
+}

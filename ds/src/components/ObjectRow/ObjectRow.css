@@ -73,6 +73,22 @@
   --mds-row-divider-lead: calc(var(--mds-layout-row-divider-inset-40) + var(--mds-layout-row-gap));
 }
 
+/* R3/4 + MICRO-PANEL-2.0 §8 (جولة الإصلاح 31/12/2026): دائرة الفئة 36
+   بأيقونة Fill 20 بيضاء، بثلاث نغمات — brand-signal للمشروع،
+   وbrand-anchor للحساب، وbrand-data للتطبيق. المقاس بالبكسل من الرمز
+   فثابت على خط 200% («الصورة والدوائر والزر ثابتة»). لون الأيقونة
+   الأبيض من القاعدة .mds-row-circle (on-anchor… انظر أعلاه: surface). */
+.mds-row-circle--project,
+.mds-row-circle--account,
+.mds-row-circle--app {
+  inline-size: var(--mds-size-row-circle-category);
+  block-size: var(--mds-size-row-circle-category);
+}
+
+.mds-row-circle--project { background-color: var(--mds-color-brand-signal); }
+.mds-row-circle--account { background-color: var(--mds-color-brand-anchor); }
+.mds-row-circle--app { background-color: var(--mds-color-brand-data); }
+
 /* ── الوسط: الاسم على سطر واحد (SlideName)، والتفصيل تحته ── */
 .mds-object-row-text {
   display: flex;
@@ -503,4 +519,30 @@
   .mds-object-row:not(.mds-object-row--passive, .mds-object-row--current, :disabled):hover {
     background-color: var(--mds-role-pressed-on-surface);
   }
+}
+
+/* البند 269 (مشترك مع OrderRow): الكثافة المدمجة — صف 64 وحشوة 10،
+   وسطرا النص بلا فجوة (نموذج 6-orders O01–O03 .rw). الحشوة متغيّر
+   على الصف يسمح للمضيف بمطابقة علامة أكبر (إبهام 48: حشوة 8 =
+   (64 − 48) / 2) بقيمة من الرموز. */
+.mds-object-row--tight {
+  min-block-size: var(--mds-size-row-compact);
+  padding-block: var(--mds-object-row-tight-padding-block, var(--mds-layout-row-compact-padding-block));
+}
+
+/* بسطر واحد (لوحة الحساب §8: «الصف 64 بسطرين، و56 بسطر»). */
+.mds-object-row--tight.mds-object-row--single {
+  min-block-size: var(--mds-size-row-plain);
+}
+
+.mds-object-row--tight .mds-object-row-text {
+  row-gap: 0;
+}
+
+/* البند 362/1: الـtrailing بجانب القيمة في آخر الصف، في الوسط عمودياً
+   (لوحة الاختيار: «علامة صح في آخره» flex: none; align-self: center). */
+.mds-object-row--trailing-beside .mds-object-row-end {
+  flex-direction: row;
+  align-items: center;
+  gap: 0 var(--mds-layout-row-gap);
 }
