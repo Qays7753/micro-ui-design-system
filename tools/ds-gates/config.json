@@ -580,7 +580,10 @@
     "english",
     "arabic",
     "below",
-    "todayHint"
+    "todayHint",
+    "fresh",
+    "rejected",
+    "onReject"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1175,7 +1178,10 @@
     "below": "MoneyQuad's below-zero result flag (MoneyQuad.types.ts): the centre result is under zero so its word takes the alert tone — a boolean state, not a design value",
     "todayHint": "PeriodSwitcher's hint line under the month (micro-r7/2-09-week-and-month §ب): «اليوم {day}» in the current period and «ارجع لليوم» otherwise — the app-supplied hint words, not a design value",
     "indent": "جولة المكوّنات (الوكيل الأول، 31/12/2026): Gallery — بعد حلقات أزرار الطرف عن حافة الصورة ('default' | 'frame')؛ قيمة تركيب لا لون ولا مقاس حر",
-    "mode": " || جولة المكوّنات (الوكيل الأول، 31/12/2026): StartArt — كيف تجلس اللوحة في عمود الشاشة ('fixed' | 'shrink' | 'fill')؛ حركات تمرير محفوظة بقيم نسبية لا قيمة تصميم"
+    "mode": " || جولة المكوّنات (الوكيل الأول، 31/12/2026): StartArt — كيف تجلس اللوحة في عمود الشاشة ('fixed' | 'shrink' | 'fill')؛ حركات تمرير محفوظة بقيم نسبية لا قيمة تصميم",
+    "fresh": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): GalleryItem — علم بيانات في وضع review وحده: الصورة أُضيفت منذ آخر نشر (شارة «جديدة»)، لا قيمة تصميم",
+    "rejected": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): GalleryItem — علم حالة في وضع review وحده: الصورة مرفوضة (بهتة وشارة «مرفوضة»)، لا قيمة تصميم",
+    "onReject": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): Gallery — دالة رفض الصورة أو إعادتها في وضع review (الفهرس والحالة)، من رقعة الإدارة المعتمدة حرفياً"
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
