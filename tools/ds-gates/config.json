@@ -875,6 +875,7 @@
     "page-search-keyboard": "PageSearch.tsx يقيسه (ارتفاع لوحة المفاتيح)",
     "payment-progress-from-scale": "PaymentProgress.tsx يقيسه (مقياس شريط التقدم)",
     "payment-progress-share": "PaymentProgress.tsx يقيسه (نسبة الدفعة)",
+    "object-row-tight-padding-block": "خاصية مكوّنية محلية على ObjectRow وOrderRow (كثافة tight، البندان 346 و329): يضبطها المضيف على الصف بسطره (سطر واحد للإبهام 48: var(--mds-space-8))، وفي var() بديل — تعريفها في tokens.json يثبّتها على كل الصفوف",
   "fit-size": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه على عنصر المبلغ باسم رمز حجم أصغر حين لا يتسع المبلغ لصندوقه — قيمة ملاءمة تُقاس لا تُعرَّف",
   "fit-line": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه مع fit-size باسم رمز ارتفاع السطر المقابل"
   },
@@ -1028,7 +1029,7 @@
   },
   "condition_var_pins": {
     "_note": "ds-condition-var (جولة الإصلاح ب7، الوكيل الرابع): عدد شروط @media/@container التي فيها var() لكل ملف معروف اليوم؛ المثبّت ينزل فقط (القرار: الرمز داخل الشرط لا يُحل فلا يتحقق الشرط أبداً). المالك يصلح ملفه فينزل المثبّت إلى صفر.",
-    "ds/src/components/ReviewCard/ReviewCard.css": 1,
+    "ds/src/components/ReviewCard/ReviewCard.css": 0,
     "ds/src/components/ChoiceGrid/ChoiceGrid.css": 1
   },
   "unified_props_notes": {
