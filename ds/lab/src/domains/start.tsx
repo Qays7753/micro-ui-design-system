@@ -79,16 +79,39 @@ function StepListGarden() {
 }
 
 
+/* رسوم الخيارات من art/ كما هي (J05: صاحب مشروع، مورّد، سائق، زائر). */
+import optionProject from '../art/option-project.svg';
+import optionSupplier from '../art/option-supplier.svg';
+import optionDriver from '../art/option-driver.svg';
+import optionAsk from '../art/option-ask.svg';
+
 function StartCardGarden() {
-  const [picked, setPicked] = useState<'project' | 'driver' | null>('project');
+  /* J05: اختيار متعدد — كل بطاقة مربع اختيار مستقل (aria-pressed). */
+  const [picked, setPicked] = useState<readonly string[]>(['owner']);
+  const toggle = (id: string) =>
+    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const cards: ReadonlyArray<{ id: string; label: string; line: string; art: string; disabled?: boolean }> = [
+    { id: 'owner', label: 'أدير مشروعي', line: 'الطلبات والمالية والتوصيل.', art: optionProject },
+    { id: 'supplier', label: 'أبيع للمشاريع', line: 'أعرض موادي وخدماتي في السوق.', art: optionSupplier },
+    { id: 'driver', label: 'أوصّل الطلبات', line: 'نص طويل يلتف على سطرين كي يُرى ارتفاع البطاقة ينمو معه ولا يُقص.', art: optionDriver },
+    { id: 'visitor', label: 'أتصفّح وأسأل', line: 'أرى السوق، وأسأل مايكرو.', art: optionAsk, disabled: true },
+  ];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">choice (J05) — الأربعة، المختار صاحب مشروع</span>
-        <div style={{ display: 'grid', gap: 'var(--mds-space-12)' }}>
-          <StartCard label="صاحب مشروع" line="افتح مشروعك وادِر فلوسك" art={undefined} selected={picked === 'project'} onPress={() => setPicked('project')} />
-          <StartCard label="سائق" line="وصّل طلبات أصحاب المشاريع" art={undefined} selected={picked === 'driver'} onPress={() => setPicked('driver')} />
-          <StartCard label="مورّد" line="اعرض موادك على السوق" art={undefined} onPress={() => setPicked(null)} />
-          <StartCard label="زائر" line="تصفّح واسأل بلا حساب" art={undefined} onPress={() => setPicked(null)} />
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">choice (J05) — الأربعة برسومها؛ المختار «أدير مشروعي»، و«أتصفّح وأسأل» معطّل</span>
+        <div style={{ display: 'grid', gap: 'var(--mds-space-10)' }}>
+          {cards.map((c) => (
+            <StartCard
+              key={c.id}
+              label={c.label}
+              line={c.line}
+              art={<img src={c.art} alt="" />}
+              selected={picked.includes(c.id)}
+              disabled={c.disabled}
+              onPress={() => toggle(c.id)}
+            />
+          ))}
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">tile (J07) — سجّل أول طلب</span>
@@ -99,7 +122,6 @@ function StartCardGarden() {
     </div>
   );
 }
-
 
 function StartArtGarden() {
   const [paused, setPaused] = useState(false);
@@ -132,6 +154,21 @@ function StartArtGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">review</span>
         <StartArt scene="review" label="لوح مراجعة وساعة" paused={paused} />
+      </div>
+      {/* جولة المكوّنات: mode — كيف تجلس اللوحة في عمود شاشة قصير
+          (480 هنا): shrink يتقلص ويحدّه ارتفاع العمود، fill يأخذ ما بقي. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">mode="shrink" في عمود قصير (ارتفاعه 480)</span>
+        <div style={{ display: 'flex', flexDirection: 'column', blockSize: 'calc(var(--mds-space-12) * 40)', overflow: 'hidden', background: 'var(--mds-color-surface)' }}>
+          <StartArt scene="welcome" mode="shrink" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" paused={paused} />
+          <p style={{ margin: 0, padding: 'var(--mds-space-16)' }}>المحتوى تحت الرسم — الرسم تقلص أولًا كي يبقى الزر والنص ظاهرين.</p>
+          <Button style={{ margin: '0 var(--mds-space-24) var(--mds-space-24)' }}>الزر المثبت</Button>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">mode="fill" في العمود نفسه</span>
+        <div style={{ display: 'flex', flexDirection: 'column', blockSize: 'calc(var(--mds-space-12) * 40)', overflow: 'hidden', background: 'var(--mds-color-surface)' }}>
+          <StartArt scene="welcome" mode="fill" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" paused={paused} />
+          <p style={{ margin: 0, padding: 'var(--mds-space-16)' }}>المحتوى تحت الرسم — الرسم أخذ ما بقي من العمود.</p>
+        </div>
       </div>
       {/* MICRO-R8 (الدفعة 1، القسم 4): جزء واحد من لوحة الترحيب يملأ
           إطاره — للشاشة الفارغة داخل EmptyState. */}

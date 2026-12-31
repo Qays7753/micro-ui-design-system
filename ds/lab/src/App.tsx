@@ -830,6 +830,9 @@ const NOTIF_DEMO_IDS = {
   ];
   const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
+  /* جولة المكوّنات (31/12/2026، البند 3): عيّنة الخطأ حيّة — بلا صندوق مختار يظهر
+     سطر «اختر الصندوق»، واختيار صندوق يذهب به. */
+  const [errFund, setErrFund] = useState<string | undefined>(undefined);
   const [transferFrom] = useState<string | undefined>('cash');
   const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
   // 4.18 — PhotoUploader: §1.11-10's data (4 photos, the first the
@@ -1015,6 +1018,8 @@ const NOTIF_DEMO_IDS = {
   const [priceDemo, setPriceDemo] = useState('');
   // MICRO-R8: the «أضف مدة» line instead of the full field.
   const [quickDuration, setQuickDuration] = useState<number | undefined>(undefined);
+  // DIAGNOSIS 270: the «أضف وقتاً» quick time line beside the full field.
+  const [quickTime, setQuickTime] = useState<number | undefined>(undefined);
   // Catalog samples: the exit motion plays on dismiss, THEN the app
   // (here, the lab) removes the sheet — remounted fresh at once so the
   // sample stays for review and the press scan (23.2) keeps hitting it.
@@ -2270,6 +2275,21 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row">
             <span className="lab-label">{t('variant.danger')}</span>
             <Button variant="danger" onClick={() => setToastText(t('toast.movementDeleted'))}>{t('button.deleteMovement')}</Button>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.dangerFilled')}</span>
+            {/* DIAGNOSIS 269: tone="filled" — the danger button as the filled
+                confirm OUTSIDE ConfirmSheet (a destructive primary in a plain
+                sheet asks for it by name). */}
+            <Button variant="danger" tone="filled" data-ds-check="button-danger-filled" onClick={() => setToastText(t('toast.movementDeleted'))}>{t('button.deleteMovement')}</Button>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.onDark')}</span>
+            {/* DIAGNOSIS 269: mode="on-dark" — a text button riding a dark
+                surface (the saved notice's ink, on-dark-action). */}
+            <span className="lab-on-dark">
+              <Button variant="text" mode="on-dark" data-ds-check="button-text-on-dark" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
+            </span>
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
@@ -4360,6 +4380,11 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">MICRO-R8: الحقل الفارغ بكلام لا رقم</span>
             <AmountField label="السعر" placeholder="اكتب السعر" value={priceDemo} onChange={setPriceDemo} />
           </div>
+          {/* جولة المكوّنات (31/12/2026، البند 3): الحقل المعطّل. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.disabled')}</span>
+            <AmountField label={t('field.amount')} value="12.500" onChange={() => {}} disabled />
+          </div>
         </section>
 
         {/* ---- AmountKeypad (ADDENDUM §1.4): the pad under the field ---- */}
@@ -4453,6 +4478,11 @@ const NOTIF_DEMO_IDS = {
                 {t('button.saveMovement')}
               </Button>
             </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.disabled')}</span>
+            {/* جولة المكوّنات (31/12/2026، البند 3): المبدّل المعطّل. */}
+            <MovementTypeControl value="out" onChange={() => {}} disabled />
           </div>
         </section>
 
@@ -4555,6 +4585,17 @@ const NOTIF_DEMO_IDS = {
               >
                 {t('button.saveMovement')}
               </Button>
+              {/* DIAGNOSIS 270: the «أضف وقتاً» quick line beside the full
+                  field — empty, then a time with ✕ after a pick; its states
+                  enter the ds-states and ds-lab-live slices like
+                  DurationPicker quick. */}
+              <TimePicker
+                quick
+                label={t('field.deliveryTime')}
+                value={quickTime}
+                onChange={setQuickTime}
+                data-ds-check="time-picker-quick"
+              />
             </div>
           </div>
         </section>
@@ -5212,6 +5253,22 @@ const NOTIF_DEMO_IDS = {
             <FundPicker
               label={t('fundLab.fromFund')}
               items={manyFunds}
+              value={manyFund}
+              direction="out"
+              onChange={setManyFund}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.error')}</span>
+            {/* جولة المكوّنات (31/12/2026، البند 3): الخطأ — لا صندوق مختار وسطر
+                «اختر الصندوق»؛ والرصيد غير المعروف بلا سطر رصيد (صندوق «المحفظة»). */}
+            <FundPicker label={t('fundLab.fromFund')} items={fundItems} value={errFund} onChange={setErrFund} state={errFund === undefined ? 'error' : 'idle'} />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.missing')}</span>
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={fundItems.map((fund) => (fund.value === 'wallet' ? { ...fund, balance: undefined } : fund))}
               value={manyFund}
               direction="out"
               onChange={setManyFund}

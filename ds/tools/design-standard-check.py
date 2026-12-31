@@ -1405,6 +1405,12 @@ PROBE_JS = r"""
             anti = s.cloneNode(true);
           } catch (e) { continue; }
           anti.classList.remove(sel.slice(1));
+          /* جولة المكوّنات البند 3 (13.41 وشهاداته): مفتاح Toggle (والحوافز
+             المدفوعة بـinput:checked مثل Switch) تحمل حالتها في عنصر
+             الإدخال لا في الصنف وحده — النسخة المضادة تُفقد صنف الحالة
+             وتُلغي اختيار كل إدخال فيها، وإلا قيست الحالة بنفسها (صفر قناة)
+             وأسقطت الشهادة النظيفة. */
+          anti.querySelectorAll('input').forEach((n) => { n.checked = false; n.removeAttribute('checked'); });
           anti.style.width = '0';
           anti.style.height = '0';
           anti.style.position = 'absolute';

@@ -25,6 +25,8 @@ import { AskButton, Button, NotificationsPage, Surface, Toast } from '@micro/ds'
 import { useSim, useSimDispatch } from '../state/store';
 import { useScrollRestore } from '../motion/scrollRestore';
 import { moneyText, projectView, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { deliveryPhotoUrl } from '../delivery/parts';
+import { SIM_DRIVER_ID } from '../delivery/reducer';
 import { marketSupplierById } from '../data/marketData';
 import { mySupplierId } from './market/marketParts';
 import { askVoiceLongPress } from '../ask/voice';
@@ -53,7 +55,9 @@ function dayWord(time: string): string {
 /** الصورة: السائق والمشروع والإعلان صورته، والإدارة أيقونة (§4).
  * صاحب الطلب (صالون لمسة) صورته كطلب مخبز الأصيل في النموذج n2. */
 const PHOTOS: Record<string, string> = {
-  omar: simPhotoDataUrl(1),
+  /* أمر المالك (جولة المكوّنات، البند 2د): صورة السائق المصدر نفسه
+     الذي تعرضه «التوصيل» (ملف المحاكاة الحقيقي) — لا الرسم البديل. */
+  omar: deliveryPhotoUrl(SIM_DRIVER_ID),
   listing: simPhotoDataUrl(2),
   salon: simPhotoDataUrl(3),
 };
@@ -278,7 +282,9 @@ function MorningMessage({ line }: { line: string }) {
   const dispatch = useSimDispatch();
   return (
     <div className="sim-morning-message">
-      <Surface>
+      {/* الهامش مرة واحدة (أمر المالك، جولة المكوّنات، البند 2ب): حشوة
+          الصف (الزر) وحدها — السطح بلا حشوة جانبية. */}
+      <Surface density="list">
         <button
           type="button"
           className="sim-morning-message-button"

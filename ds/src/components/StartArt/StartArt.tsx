@@ -43,6 +43,7 @@ const isTile = (scene: string): scene is StartArtTileScene => scene in TILE_ART;
 export function StartArt({
   scene,
   label,
+  mode = 'fixed',
   space = 'default',
   paused = false,
   projectName,
@@ -55,6 +56,7 @@ export function StartArt({
     scene === 'welcome' ? 'mds-start-art--welcome' : 'mds-start-art--band',
     `mds-start-art--${scene === 'welcome' ? 'tiles' : scene}`,
     `mds-start-art--space-${space}`,
+    mode === 'fixed' ? '' : `mds-start-art--${mode}`,
     paused ? 'mds-start-art--paused' : '',
     className ?? '',
   ]

@@ -465,6 +465,42 @@
 .mds-gallery-overlay > *:disabled::before {
   background-color: var(--mds-color-disabled-bg);
 }
+/* ── tone="light" (نموذج 13-market S12): حلقة surface وأيقونة
+   brand-text؛ الضغط: الحلقة surface-pressed وتنكمش بمقدار ضغط الزر
+   مع صندوقها (بلا مربع 48 خلفها — 23.2: التغيير على الزر نفسه
+   يُقرأ في الحالة)، والمعطّل بلون disabled كما في اللون الداكن. ── */
+.mds-gallery--tone-light .mds-gallery-overlay > * {
+  color: var(--mds-color-brand-text);
+}
+
+.mds-gallery--tone-light .mds-gallery-overlay > *::before {
+  background-color: var(--mds-color-surface);
+}
+
+.mds-gallery--tone-light .mds-gallery-overlay > *:active {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-gallery--tone-light .mds-gallery-overlay > *:active::before {
+  transform: none;
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery--tone-light .mds-gallery-overlay > *:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-gallery--tone-light .mds-gallery-overlay > *:disabled::before {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+/* ── indent="frame" (نموذج S12): الحلقة 40 عند 12 من أعلى
+   الصورة ومن جانبيها — صندوق اللمس 48 يتمركز عليها فينزل نصف الفرق
+   (4) من كل جهة، فالحشوة 12−4 (كانت قاعدة في CSS المحاكي). ── */
+.mds-gallery--inset-frame .mds-gallery-overlays {
+  padding-block-start: calc(var(--mds-space-12) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  padding-inline: calc(var(--mds-space-12) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+}
 
 .mds-gallery-overlay > *:disabled:active::before {
   transform: none;

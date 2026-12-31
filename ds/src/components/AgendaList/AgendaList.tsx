@@ -18,6 +18,7 @@ import { IsolatedText } from '../../lib/isolate';
 import { CalendarIcon } from '../../icons';
 import { EmptyState } from '../EmptyState/index';
 import { ObjectRow } from '../ObjectRow/index';
+import { OrderRow } from '../OrderRow/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { Surface } from '../Surface/index';
@@ -192,7 +193,9 @@ export function AgendaList({
             </span>
           </h4>
           )}
-          <Surface>
+          {/* الهامش مرة واحدة (أمر المالك، جولة المكوّنات): حشوة الصف
+              وحدها — السطح بلا حشوة جانبية وبفواصل القائمة (density=list). */}
+          <Surface density="list">
             {day.rows.map((row) => (
               /* المطابقة مع الصورة/أ6: الوقت في نهاية السطر الأول بنفس
                  صيغة ووزن صفوف التقويم — caption ثانوي لا قيمة مالية
@@ -201,6 +204,12 @@ export function AgendaList({
                  خارجَيه، والشارة تحتها في سطر النهاية الثاني؛
                  layout="share" يبقي وقت السطر الأول فوق النص دائماً
                  (الوصف الطويل كان يُنزله سطراً — طلب 1192). */
+              row.detail ? (
+                /* أمر المالك (جولة المكوّنات): الطلب صف واحد في كل مكان —
+                   OrderRow بخصائصه كما هي (الوقت في عمود النهاية والحالة
+                   كلمة تحته، والفاصل «،» في السطر الثاني). */
+                <OrderRow key={`${row.label}-${row.time}`} {...row.detail} />
+              ) : (
               <ObjectRow
                 key={`${row.label}-${row.time}`}
                 label={row.label}
@@ -212,6 +221,7 @@ export function AgendaList({
                 onPress={row.onPress}
                 leading={mark === false ? false : row.label}
               />
+              )
             ))}
           </Surface>
         </div>

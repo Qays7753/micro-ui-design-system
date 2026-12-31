@@ -28,6 +28,7 @@ import { Money } from '../Money/index';
 import { Button } from '../Button/index';
 import { FieldErrorIcon } from '../../icons';
 import { usePress } from '../../lib/use-press';
+import { IsolatedText } from '../../lib/isolate';
 import { useExpandInPlace } from '../../motion/use-expand-in-place';
 import type { ReviewCardProps } from './ReviewCard.types';
 import './ReviewCard.css';
@@ -97,11 +98,11 @@ export function ReviewCard({
           >
             {labelEnd ? (
               <span className="mds-review-card-collapsed-label mds-review-card-collapsed-label--with-end">
-                <span className="mds-review-card-title-main">{label}</span>
+                <span className="mds-review-card-title-main">{IsolatedText({ text: label })}</span>
                 <span className="mds-review-card-title-end">{labelEnd}</span>
               </span>
             ) : (
-              <span className="mds-review-card-collapsed-label">{label}</span>
+              <span className="mds-review-card-collapsed-label">{IsolatedText({ text: label })}</span>
             )}
             <span className="mds-review-card-collapsed-result">{resultLabel}</span>
             <span className="mds-visually-hidden" aria-live="polite">
@@ -115,11 +116,11 @@ export function ReviewCard({
                 /* البندان 215/216: الاسم وحده يُقص بـ«…» بعد سطرين، والكمية
                  * («× 600») تبقى ظاهرة في نهاية العنوان — عقد labelEnd. */
                 <span className="mds-review-card-title mds-review-card-title--with-end">
-                  <span className="mds-review-card-title-main">{label}</span>
+                  <span className="mds-review-card-title-main">{IsolatedText({ text: label })}</span>
                   <span className="mds-review-card-title-end">{labelEnd}</span>
                 </span>
               ) : (
-                <span className="mds-review-card-title">{label}</span>
+                <span className="mds-review-card-title">{IsolatedText({ text: label })}</span>
               )}
               {amount ? (
                 /* البند 191: the meaning's color passes to Money — لك green

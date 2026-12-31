@@ -359,6 +359,7 @@ export function OrderRow({
         /* The shared press face rides the shared pressed class; the
            statusInline mode keeps its own above. */
         isPressed ? 'mds-object-row--pressed' : '',
+        labelLines === 2 ? 'mds-order-row--label-2' : '',
         className,
       ]
         .filter(Boolean)
@@ -384,9 +385,13 @@ export function OrderRow({
         {leading ? <span className="mds-order-row-leading">{leading}</span> : null}
         <span className="mds-object-row-text">
           {/* 06-rows §1/§2: الاسم على سطر واحد دائماً — SlideName داخل
-              عنوان الصف المشترك؛ القارئ يسمعه كاملاً (الحركة شكل لا نص). */}
-          <span className="mds-object-row-title mds-type-body-strong">
-            <SlideName>{label}</SlideName>
+              عنوان الصف المشترك؛ القارئ يسمعه كاملاً (الحركة شكل لا نص).
+              استثناء بأمر المالك (جولة المكوّنات، 31/12): labelLines={2}
+              في الشكل المشترك أيضاً — الاسم أهم من المدة فيعمود
+              النهاية، فيظهر كاملاً على سطرين إن لزم (النموذج .rw .m b
+              يلتف التفافاً حراً) بلا SlideName. */}
+          <span className={['mds-object-row-title', 'mds-type-body-strong', labelLines === 2 ? 'mds-clamp-2' : ''].filter(Boolean).join(' ')}>
+            {labelLines === 2 ? label : <SlideName>{label}</SlideName>}
           </span>
           {route ? (
             <RouteLine variant="compact" from={route.from} to={route.to} />
@@ -403,12 +408,35 @@ export function OrderRow({
                   الارتفاع (m24). الفاصل يبقى مخفياً عن القارئ (نص
                   القارئ يُركّب فوق في srText)، والأرقام تعزل bdi كما
                   دائماً (R3/فحص 21). */}
-              {caption.map((part, i) => (
-                <Fragment key={i}>
-                  {i > 0 ? <span aria-hidden="true">{t('order.captionSep')}</span> : null}
-                  {partToNode(part)}
-                </Fragment>
-              ))}
+              {caption.map((part, i) => {
+                const last = i === caption.length - 1;
+                /* C4 (الفحص 13.9 — جولة المكوّنات البند 3): الفاصلة تلحق
+                   بجزئها السابق ولا تبدأ سطراً. بعد جزء نصي يكفي رابط
+                   الكلمات U+2060 قبلها (المحركان). بعد جزء Money (سطر
+                   ذرّي inline-flex) سمح webkit بالكسر رغم الرابط وبعد
+                   U+00A0 أي محرك، فالمال وفاصلتها وحدة واحدة inline-flex
+                   بلا كسر، والفراغ العادي بعدها خارجها يبقى فرصة الكسر
+                   الوحيدة. الوحدة عنصر وحيد من صنفها في السطر فلا يدخل
+                   m24 (الأشقاء المتساوون ارتفاعاً). */
+                if (typeof part !== 'string') {
+                  if (last) return <Fragment key={i}>{partToNode(part)}</Fragment>;
+                  return (
+                    <Fragment key={i}>
+                      <span className="mds-order-row-caption-unit">
+                        {partToNode(part)}
+                        <span aria-hidden="true">{t('order.captionComma')}</span>
+                      </span>
+                      {' '}
+                    </Fragment>
+                  );
+                }
+                return (
+                  <Fragment key={i}>
+                    {partToNode(part)}
+                    {!last ? <span aria-hidden="true">{'\u2060'}{t('order.captionSep')}</span> : null}
+                  </Fragment>
+                );
+              })}
             </span>
           ) : null}
           {meta && meta.length > 0 ? (

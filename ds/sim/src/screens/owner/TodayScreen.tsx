@@ -57,7 +57,7 @@ import { QuickActionsDrawer, moneyText, projectView, useNeedsYouItems, todayNeed
 import { SearchNextHost } from '../search/SearchNext';
 import { StartHome } from '../start/StartHome';
 import type { StartHomePlace } from '../start/StartHome';
-import { FUNDS, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf, totalBalance } from '../../data';
+import { FUNDS, PROJECTS, SIM_TODAY, debtsSummary, fundBalance, orderStatusOf } from '../../data';
 import { time12, moneyBandOf } from '../../format';
 import { NOW_SECTIONS, ORDERS_NOUN } from '../../texts';
 import { arabicCount } from '../../lib/arabicCount';
@@ -67,6 +67,7 @@ import { UPCOMING_STATES } from '../../delivery/types';
 import { bookingNumber, driverNumber, resolveTimes } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
 import { FIRST, FirstBanner, FinishSection, StageEmptyCard, finishRows, firstFacts, totalFilsOrUnknown } from './firstProject';
+import { unknownOpeningLine } from './ReconSheet';
 
 /** غد اليوم المثبت — «طلبات غداً» تنظر إلى الغد وحده. */
 function tomorrowIso(today: string): string {
@@ -200,7 +201,9 @@ export function TodayScreen() {
   // وعدّ المتأخر منها («متأخر واحد» في بذرة البيانات — د2).
   const openReceivables = view.debts.filter((d) => d.side === 'forYou' && !d.settled);
   const overdueCount = openReceivables.filter((d) => d.overdue).filter((d) => !searchQuery || d.party.includes(searchQuery)).length;
-  const forYouTotal = openReceivables.reduce((s, d) => s + d.remaining, 0);
+  /* رقم واحد لكل معنى (البند 4): «لك» من debtsSummary نفسها التي تقرأها
+   * المالية — لا مجموع مكتوب باليد هنا. */
+  const forYouTotal = debtsSummary(view.debts).forYou;
   const overdueLine = overdueCount === 0
     ? 'لا متأخر'
     : pluralAr(overdueCount, { zero: 'لا متأخر', one: 'متأخر واحد', two: 'متأخران', few: 'متأخرة', many: 'متأخراً' });
@@ -233,7 +236,9 @@ export function TodayScreen() {
   // الجزء 1 («نفس النطاق للحركات والصناديق»): رصيد المشروع الحالي وحده —
   // الريف بنقده وحده (projectView)، والياسمين بصناديقه الثلاثة.
   const reminderFunds = state.project === 'reef' ? FUNDS.filter((f) => f.id === 'cash') : FUNDS;
-  const reconTotal = totalBalance(view.movements);
+  /* المصدر الواحد (fundOpeningKnown عبر totalFilsOrUnknown): رصيد غير
+   * معروف لا يُرقَّم في التذكير — جملة §7.3 نفسها مكان الرقم. */
+  const reconTotal = totalFilsOrUnknown(state);
   const reconBreakdown = reminderFunds.map((f) => `${f.name} ${moneyText(fundBalance(view.movements, f.id))}`).join(' + ');
 
   // ق2 — البلاطات حُذفت من هذه الشاشة؛ تكرارها للرصيد وعدد الطلبات كان
@@ -391,7 +396,9 @@ export function TodayScreen() {
              مال — نص r.prompt نفسه وزر يفتح «راجع فلوسك» (المدخل الثاني). */
           <Surface focus className="sim-situation-card">
             <p className="sim-situation-line">
-              رصيدك المسجَّل {moneyText(reconTotal)} ({reconBreakdown}). هل يطابق الموجود فعلاً؟
+              {reconTotal === null
+                ? unknownOpeningLine(reminderFunds.map((f) => f.id))
+                : `رصيدك المسجَّل ${moneyText(reconTotal)} (${reconBreakdown}). هل يطابق الموجود فعلاً؟`}
             </p>
             <Button
               size="sm"

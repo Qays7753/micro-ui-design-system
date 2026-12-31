@@ -22,7 +22,7 @@ describe('ObjectCard (BRIEF 4.1, 23.24)', () => {
       </ObjectCard>,
     );
     expect(container.querySelector('.mds-object-card-title')?.textContent).toBe(TITLE);
-    expect(container.querySelector('.mds-object-card-caption')?.textContent).toBe(CAPTION);
+    expect(container.querySelector('.mds-object-card-caption')?.textContent).toBe(CAPTION.replace(' · ', '\u00A0·\u00A0')); // C2.4 (13.9): glued dot
     expect(container.querySelector('.mds-object-card-value')?.textContent).toBe('1,245.750');
     expect(container.querySelector('.mds-object-card-action .mds-button')).not.toBeNull();
     expect(ObjectCardStates).toContain('withButton');

@@ -87,6 +87,7 @@ export function ConfirmSheet({
               keeps the filled red allowed only inside ConfirmSheet (9.3). */}
           <Button
             variant={destructive ? 'danger' : 'primary'}
+            tone="filled"
             className="mds-confirm-sheet-confirm"
             onPress={onPress}
           >

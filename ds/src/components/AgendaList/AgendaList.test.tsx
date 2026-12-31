@@ -33,8 +33,8 @@ describe('AgendaList (BATCH2-SPECS §3.4)', () => {
     // start: auto drew the comma 200px away from the date. One flow span:
     // one drawn line, the count right after the date it punctuates.
     const labels = [...document.querySelectorAll('.mds-agenda-list-heading > span')];
-    expect(labels.map((h) => h.textContent)).toContain('اليوم · خميس 27/11، 2');
-    expect(labels.map((h) => h.textContent)).toContain('غداً · جمعة 28/11، 2');
+    expect(labels.map((h) => h.textContent)).toContain('اليوم\u00A0·\u00A0خميس 27/11، 2'); // C2.4 (13.9): glued dot
+    expect(labels.map((h) => h.textContent)).toContain('غداً\u00A0·\u00A0جمعة 28/11، 2');
     // the count is INSIDE the flow span (never a flex sibling of it)
     expect(document.querySelectorAll('.mds-agenda-list-heading > span > .mds-agenda-list-count').length).toBe(2);
     expect(document.querySelectorAll('.mds-agenda-list-heading > .mds-agenda-list-count').length).toBe(0);
@@ -162,7 +162,7 @@ describe('AgendaList نمط 6-orders (O02 — قائمة الطلبات)', () =>
     expect(container.querySelector('.mds-agenda-list-heading--day')).toBeNull();
     expect(container.querySelector('.mds-agenda-list-heading-dot')).toBeNull();
     const labels = [...container.querySelectorAll('.mds-agenda-list-heading > span')];
-    expect(labels.map((h) => h.textContent)).toContain('اليوم · خميس 27/11، 2');
+    expect(labels.map((h) => h.textContent)).toContain('اليوم\u00A0·\u00A0خميس 27/11، 2'); // C2.4 (13.9): glued dot
   });
 
   it('labelEnd يمر إلى الصف: الاسم سطره وحده والكمية «× 600» أول السطر الثاني (البندان 215 و216 بعد MICRO-R7 القسم 5)', () => {
@@ -297,7 +297,7 @@ describe('AgendaList highlight (القرار 21 — DIAGNOSIS #108, نمط Objec
     const painted = headings[0]!.querySelector('.mds-agenda-list-hl');
     expect(painted?.textContent).toBe('اليوم');
     // the heading's text is whole (word + label + count) and the date still rides LTR isolation
-    expect(headings[0]!.textContent).toBe('اليوم · خميس 27/11، 2');
+    expect(headings[0]!.textContent).toBe('اليوم\u00A0·\u00A0خميس 27/11، 2'); // C2.4 (13.9): glued dot
     expect(headings[0]!.querySelector('bdi[dir="ltr"]')?.textContent).toBe('27/11');
     // the count is NEVER painted — only the word
     expect(headings[0]!.querySelector('.mds-agenda-list-count')?.className).not.toContain('mds-agenda-list-hl');
@@ -336,5 +336,39 @@ describe('R2-S4 (العين الجديدة): الرأس اللاصق تحت ست
     const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
     expect(css).toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-sticky\)/s);
     expect(css).not.toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-bars\)/s);
+  });
+});
+
+describe('AgendaList — detail (أمر المالك، جولة المكوّنات: الطلب صف واحد في كل مكان) والهامش مرة واحدة', () => {
+  it('الصف بـdetail يُرسم OrderRow بخصائصه، وبلا detail يبقى ObjectRow، والسطح density=list', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <AgendaList
+        mark={false}
+        headerFormat="numeric"
+        items={[
+          {
+            label: 'اليوم',
+            count: 'طلبان',
+            rows: [
+              { label: 'شمعة', time: '9:00', detail: { label: 'شمعة معطرة', caption: ['طلب 1192'], value: '9:00 ص', onPress } },
+              { label: 'قارورة', time: '10:00', onPress },
+            ],
+          },
+        ]}
+      />,
+    );
+    const surface = container.querySelector('.mds-surface')!;
+    expect(surface.classList.contains('mds-surface--list')).toBe(true);
+    const rows = [...container.querySelectorAll('[data-ds-row]')];
+    expect(rows).toHaveLength(2);
+    expect(rows[0]!.classList.contains('mds-order-row')).toBe(true);
+    expect(rows[0]!.querySelector('.mds-object-row-value')?.textContent).toContain('9:00');
+    const content = rows[0]!.querySelector('.mds-order-row-content')!;
+    fireEvent.pointerDown(content, { pointerId: 1 });
+    fireEvent.pointerUp(content, { pointerId: 1 });
+    expect(onPress).toHaveBeenCalled();
+    expect(rows[1]!.classList.contains('mds-order-row')).toBe(false);
+    expect(rows[1]!.classList.contains('mds-object-row--share')).toBe(true);
   });
 });

@@ -100,21 +100,21 @@ def open_card(pg, card: str, extra: str | None = None) -> bool:
     (بلمس البطاقات المضغوطة aria-pressed=true)، ثم بطاقة الدور
     ثم «تابع»، ومع extra خطوة تالية («ابدأ التقديم» في مسار السائق)."""
     picked_now = pg.evaluate(
-        "() => [...document.querySelectorAll(\".sim-start-card[aria-pressed='true']\")].length"
+        "() => [...document.querySelectorAll(\".mds-start-card[aria-pressed='true']\")].length"
     )
     for _ in range(picked_now):
-        card_el = pg.locator(".sim-start-card[aria-pressed='true']").first
+        card_el = pg.locator(".mds-start-card[aria-pressed='true']").first
         if not card_el.count():
             break
         card_el.tap()
         pg.wait_for_timeout(300)
-    pg.locator(".sim-start-card:has-text('" + card + "')").first.tap()
+    pg.locator(".mds-start-card:has-text('" + card + "')").first.tap()
     pg.wait_for_timeout(500)
     verify_moved = lambda: not on_screen(pg, "ماذا تريد من مايكرو")
     if not tap_text(pg, "تابع", verify=verify_moved):
         # «تابع» معطّل إن كان الاختيار قد صفّر (عودة من رجوع) —
         # نلمس البطاقة مرة أخرى ثم نحاول.
-        pg.locator(".sim-start-card:has-text('" + card + "')").first.tap()
+        pg.locator(".mds-start-card:has-text('" + card + "')").first.tap()
         pg.wait_for_timeout(500)
         if not tap_text(pg, "تابع", verify=verify_moved):
             return False
@@ -207,23 +207,23 @@ def probe_no_account(pg, w: int, h: int) -> None:
     pg.wait_for_timeout(800)
     check("ليس عندك حساب Google؟" in body(pg), "J03: شاشة «ليس عندي حساب» تفتح")
     rows = pg.evaluate(
-        "() => [...document.querySelectorAll('.sim-start-card')].map(c => (c.querySelector('.sim-start-card-title')?.textContent ?? '').trim())"
+        "() => [...document.querySelectorAll('.mds-object-row')].map(c => (c.querySelector('.mds-object-row-title')?.textContent ?? '').trim())"
     )
     check(len(rows) == 3, "J03: ثلاث بطاقات — " + str(rows))
     # الرجوع يعود للترحيب.
-    pg.locator(".sim-start-card").first.tap()
+    pg.locator(".mds-object-row").first.tap()
     pg.wait_for_timeout(700)
     check("المتابعة باستخدام Google" in body(pg), "J03: «ربما عندك حساب» يعود للترحيب")
     pg.get_by_text("ليس عندي حساب", exact=True).first.tap()
     pg.wait_for_timeout(800)
-    pg.locator(".sim-start-card:has-text('أنشئ حساباً جديداً')").first.tap()
+    pg.locator(".mds-object-row:has-text('أنشئ حساباً جديداً')").first.tap()
     pg.wait_for_timeout(800)
     check("أنشئ حساب Google" in body(pg), "J03: «أنشئ حساباً جديداً» يفتح النموذج")
     back = pg.locator('button[aria-label="رجوع"]')
     if back.count():
         back.first.tap()
         pg.wait_for_timeout(700)
-    pg.locator(".sim-start-card:has-text('نسيت كلمة السر')").first.tap()
+    pg.locator(".mds-object-row:has-text('نسيت كلمة السر')").first.tap()
     pg.wait_for_timeout(800)
     forgot = pg.evaluate(
         """() => {
