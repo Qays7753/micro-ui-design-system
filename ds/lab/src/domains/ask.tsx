@@ -1113,9 +1113,20 @@ function AskTrialGarden() {
   const cost = product.cost ?? (added ? 900 : null);
   const price = cost === null ? null : basis === 'cost' ? Math.round(cost * (1 + percent / 100)) : Math.round(cost / (1 - percent / 100));
   const value = price === null ? null : dinars(price);
+  /* البند 275 (31/12/2026): المبلغان في الجملة عبر Money نفسها — الكلمات
+     كما هي، والرقم والوحدة في عنصر Money (بوابة ds-money كانت حمراء هنا:
+     «مبلغ نصي خارج Money»). النص يبقى حرفياً «التكلفة 1.100 د، وربحك في
+     الحبة 0.330 د». */
   const line = cost === null
     ? 'لا نعرف تكلفة هذا المنتج.'
-    : `التكلفة ${dinars(cost)} د، وربحك في الحبة ${dinars(price! - cost)} د`;
+    : (
+      <>
+        {'التكلفة '}
+        <Money size="inherit" value={dinars(cost)} />
+        {'، وربحك في الحبة '}
+        <Money size="inherit" value={dinars(price! - cost)} />
+      </>
+    );
   // The loss specimen: a typed price under the cost is a loss in the unit.
   const [lossPick, setLossPick] = useState(1);
   const [lossPrice, setLossPrice] = useState('0.600');
@@ -1150,7 +1161,12 @@ function AskTrialGarden() {
             label: loss > 0 ? 'خسارة في الحبة' : 'ربحك في الحبة',
             value: dinars(loss),
             loss: loss > 0,
-            line: `التكلفة ${dinars(lossCost)} د`,
+            line: (
+              <>
+                {'التكلفة '}
+                <Money size="inherit" value={dinars(lossCost)} />
+              </>
+            ),
           }}
         />
       </div>
