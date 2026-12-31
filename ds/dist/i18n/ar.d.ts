@@ -4460,6 +4460,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "رسالة";
     };
+    readonly 'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
+    };
     readonly 'state.driverDensity': {
         readonly kind: "badge";
         readonly text: "كثافة السائق";
@@ -6659,6 +6663,14 @@ export declare const ar: {
     'lab.startCard.tiles': {
         readonly kind: "help";
         readonly text: "tile (J07) — بطاقات أول يوم برسوم النموذج";
+    };
+    'lab.stepList.lg': {
+        readonly kind: "help";
+        readonly text: "size=\"lg\" — خطوات رحلة الدخول (J04/J16)";
+    };
+    'lab.inlineBanner.sm': {
+        readonly kind: "help";
+        readonly text: "size=\"sm\" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)";
     };
     'lab.h.priceTierTable': {
         readonly kind: "title";
@@ -12103,6 +12115,10 @@ export declare const ar: {
     'state.message': {
         readonly kind: "badge";
         readonly text: "رسالة";
+    };
+    'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
     };
     'state.driverDensity': {
         readonly kind: "badge";

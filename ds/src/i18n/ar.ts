@@ -1325,6 +1325,7 @@ export const arBase = {
   'state.stretch': { kind: 'badge', text: 'بعرض الحاوية' },
   'state.results': { kind: 'badge', text: 'نتائج' },
   'state.message': { kind: 'badge', text: 'رسالة' },
+  'state.drop': { kind: 'badge', text: 'لوحة منسدلة' },
   'state.driverDensity': { kind: 'badge', text: 'كثافة السائق' },
   'state.emptySection': { kind: 'badge', text: 'فارغ' },
   'title.tile': { kind: 'title', text: 'البلاطات' },
