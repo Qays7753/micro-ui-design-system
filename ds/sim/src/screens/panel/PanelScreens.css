@@ -63,26 +63,23 @@
   font-family: inherit;
 }
 
-.sim-apanel-account-text {
+/* البند 5 (جولة المكوّنات): رأس البطاقة — زر الصورة (64 بشارة الكاميرا)
+   ثم ProjectSwitcher من المكتبة (الاسم والشرح والسهم). */
+.sim-apanel-photo {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sim-apanel-photo:disabled {
+  cursor: default;
+}
+.sim-apanel-switcher {
   flex: 1;
   min-inline-size: 0;
-}
-
-.sim-apanel-account-name {
-  display: block;
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 26px;
-  font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
-}
-
-.sim-apanel-account-sub {
-  display: block;
-  margin-block-start: 0;
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 400;
-  color: var(--mds-color-text-secondary);
+  text-align: start;
 }
 
 .sim-apanel-avatar {
@@ -115,11 +112,10 @@
   border-radius: var(--mds-radius-full);
 }
 
-.sim-apanel-account-arrow {
-  flex: none;
-  color: var(--mds-color-text-primary);
-  /* الشارّة تشير إلى نهاية الاتجاه (يسارًا في RTL) كأسهم J03. */
-  transform: scaleX(-1);
+/* الصف الحالي في قائمة المشاريع (K03): خلفية الاختيار من النموذج —
+   ObjectRow لا يلوّن صفه الحالي بعد (بند DIAGNOSIS للرابع). */
+.sim-apanel-picker .sim-apanel-picked {
+  background-color: var(--mds-color-brand-selected-bg);
 }
 
 /* ── الصفوف: 64 — أيقونة 20 عند البداية (24 من الحافة)، نص

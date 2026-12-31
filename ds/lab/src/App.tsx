@@ -3850,6 +3850,20 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">مقفول (locked)</span>
             <ProjectSwitcher label={projects[0]} caption={t('role.owner')} locked onPress={() => {}} data-ds-check="project-switcher-locked" />
           </div>
+          {/* البند 5 (جولة المكوّنات): رأس بطاقة الحساب K01/K03 — الصورة
+              الكبيرة من المضيف (leading={false}) والمبدّل بلا علامة؛
+              والمقفول داخل اللوحة (appearance="panel" locked) بلا سهم. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">رأس البطاقة K01: صورة المضيف + المبدّل بلا علامة (leading=false)</span>
+            <div className="lab-account-head-row" data-ds-check="project-switcher-no-mark" style={{ display: 'flex', alignItems: 'center', gap: 16, padding: 16 }}>
+              <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={parties[0]} />
+              <ProjectSwitcher appearance="panel" leading={false} style={{ flex: 1, minWidth: 0, textAlign: 'start' }} label={projects[0]} caption={t('role.owner')} onPress={() => setProjectOpen(true)} />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">مقفول داخل اللوحة (appearance=panel، locked): بلا سهم</span>
+            <ProjectSwitcher appearance="panel" locked label={projects[0]} caption={t('role.owner')} onPress={() => {}} data-ds-check="project-switcher-panel-locked" />
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">مفتوح القائمة (expanded)</span>
             <ProjectSwitcher label={projects[0]} caption={t('role.owner')} expanded onPress={() => {}} data-ds-check="project-switcher-expanded" />

@@ -83,7 +83,12 @@ describe('البند 1 — كل دور يرى اسمه هو في لوحة «حس
   it('المراجع: لا صفوف في بطاقة الحساب', async () => {
     await mount('k01', 'reviewer');
     const first = document.querySelector('.sim-apanel-card--first') as HTMLElement;
-    expect(within(first).queryByRole('button')).toBeNull();
+    /* البند 5 (جولة المكوّنات): رأس البطاقة صار زر الصورة + ProjectSwitcher
+       (المكتبة) — لا صف تنقل (PanelRow) للمراجع، والمبدّل مقفول. */
+    expect(first.querySelectorAll('button.sim-apanel-row')).toHaveLength(0);
+    expect(within(first).queryByText('إعدادات المشروع')).toBeNull();
+    expect(first.querySelector('.mds-project-switcher')?.textContent).toContain('يزن القضاة');
+    expect(first.querySelector('.mds-project-switcher-caret')).toBeNull();
   });
 
   it('K07: «مشاريعك» لصاحب المشروع وحده — المورد والسائق والمراجع يرون «أعمال أخرى» وحدها', async () => {
