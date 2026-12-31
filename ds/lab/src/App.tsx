@@ -4119,16 +4119,24 @@ const NOTIF_DEMO_IDS = {
 
         <section className="lab-section" id="notifications-button">
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
+          {/* R1/18 (جولة الإصلاح 31/12/2026): كان الصف «بلا نقطة» يحمل قيمة
+              غير المقروء نفسها فيظهر عليه عدد. الآن صفر حقيقة، والعدد من
+              1 إلى 9 ثم «9+» (D9). */}
           <div className="lab-row">
             <span className="lab-label">{t('state.noUnread')}</span>
-            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
+            <NotificationsButton value={0} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
-            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+            <NotificationsButton value={notifUnread || 3} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
           </div>
-          {/* §2 (دفعة 0.21.0) انتقل إلى مكوّنه الخاص NotificationsBell
-              (قسمه أدناه) — خيار count حُذف من NotificationsButton معه. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('state.unread')} · 9+</span>
+            <NotificationsButton value={12} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+          </div>
+          {/* D9 (جولة الإصلاح): الشكل المعتمد — مربع أبيض وعدد — صار على
+              NotificationsButton نفسه؛ وNotificationsBell (قسمه أدناه) يبقى
+              بلا استعمال. */}
         </section>
 
         {/* ---- AskButton (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2/§3): the Ask Micro bar tile ---- */}
