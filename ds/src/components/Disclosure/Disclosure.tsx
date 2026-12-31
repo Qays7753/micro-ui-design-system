@@ -42,7 +42,11 @@ export function Disclosure({
     .join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} data-ds-check="disclosure" {...rest}>
+    /* R3/7 (31/12/2026): صفّ في قائمة — داخل Surface density="list"
+       (بطاقة الأسئلة المعتمدة: الأسئلة في بطاقة واحدة بينها خطوط
+       شعرية) يرسم السطح الفواصل بين كل صفّين متجاورين بعلامة data-ds-row
+       (قواعد Surface نفسها)، ولا يتغير شيء خارج القائمة. */
+    <div ref={ref} id={id} style={style} className={classes} data-ds-check="disclosure" data-ds-row="" {...rest}>
       <button
         type="button"
         className="mds-disclosure-head"

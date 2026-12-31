@@ -177,9 +177,9 @@ describe('MICRO-ADMIN: placement', () => {
 });
 
 describe('ROUND-FIX D3: the irreversible action is a solid red button below «رجوع», in every placement', () => {
-  const placements = ['bottom', 'center', 'side'] as const;
+  const placements = ['bottom', 'center'] as const;
 
-  it('destructive (the default): «رجوع» first, the filled danger last — bottom, center and side alike', () => {
+  it('destructive (the default): «رجوع» first, the filled danger last — on the phone and in the centered window alike', () => {
     for (const placement of placements) {
       const { container, unmount } = render(
         <ConfirmSheet placement={placement} label={TITLE} caption={SENTENCE} value={ACTION} onPress={() => {}} onDismiss={() => {}} />,

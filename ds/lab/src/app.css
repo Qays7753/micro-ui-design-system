@@ -86,6 +86,14 @@ body {
   gap: var(--mds-space-8);
 }
 
+/* البند 272 (ج2): حديقة بلون الإرساء — لعينات «فوق سطح داكن». */
+.lab-garden--anchor {
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
 /* 4.14 — the month grid strip runs FULL-BLEED (edge to edge, its own
    layout.month-grid-margin = 0): undo the lab's screen padding so the
    strip sits exactly as a phone screen places it. */

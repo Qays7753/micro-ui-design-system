@@ -6656,6 +6656,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "MICRO-ADMIN: العمر المتجاوز (ageTone=\"problem\") والعنصر المفتوح (selected)";
     };
+    'lab.startCard.tiles': {
+        readonly kind: "help";
+        readonly text: "tile (J07) — بطاقات أول يوم برسوم النموذج";
+    };
     'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";

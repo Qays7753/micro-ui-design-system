@@ -274,8 +274,12 @@ a.mds-quick-actions-tile {
 .mds-quick-actions-drawer .mds-quick-actions-tile {
   flex: none;
   scroll-snap-align: start;
-  width: calc(
-    (100cqw - 4 * var(--mds-layout-chip-gap) - var(--mds-layout-scroll-peek-min)) / 4
+  /* R2/8 (31/12/2026): البلاطة تتسع لاسمها — العرض المحسوب أربعة في
+     الصف يبقى حده الأدنى، وعلى خط 200% تكبر البلاطة بقدر تسميتها
+     (كلمة واحدة لا تُقص ولا تركب جارتها) والدرج وحده يمتص العرض. */
+  width: max(
+    calc((100cqw - 4 * var(--mds-layout-chip-gap) - var(--mds-layout-scroll-peek-min)) / 4),
+    max-content
   );
   min-height: var(--mds-size-quick-drawer);
   padding-block: var(--mds-space-8);

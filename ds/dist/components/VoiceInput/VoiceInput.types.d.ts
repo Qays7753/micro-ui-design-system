@@ -15,6 +15,15 @@ import type { HTMLAttributes, Ref } from 'react';
  *  `cancelled` at «ألغِ» and a host stop. The boolean alone stays the
  *  whole contract for the existing hosts (the reason is optional). */
 export type VoiceInputReportReason = 'started' | 'ended' | 'cancelled';
+/** The two notes the BAR presentation paints under its own bar (the
+ *  heard-nothing line of VOICE §4 case 13, and the minute's own stop of
+ *  case 15). The INLINE presentation paints neither: the host seats the
+ *  cluster inside ITS box, and a note under the mic would eat the box
+ *  the conversation keeps for writing (MICRO-ASK-VOICE-1.0 §4 cases
+ *  9–12: a line, and the conversation stays for typing; R5/2) — so the
+ *  note rides the `ended` report to the host, which paints it in its
+ *  own line above the box (AskPanel's `mds-ask-panel-voice-notice`). */
+export type VoiceInputNote = 'silence' | 'minute';
 export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'children'> {
     /** The text that sits in the field BEFORE the recording (the review
      *  text in the bar presentation; the host's field text in the inline
@@ -42,7 +51,9 @@ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
      *  field's own place (AskPanel swaps the placeholder for it), with
      *  NO bar floor of its own — the host's box is the surface. The
      *  default bar keeps the standalone size.field bar (§1.12) and its
-     *  own review row; inline seats the review in the HOST's field. */
+     *  own review row; inline seats the review in the HOST's field and
+     *  leaves the notes (permission, unsupported, silence, minute) to the
+     *  host's line above its box (R5/2): inline renders none of them. */
     presentation?: 'bar' | 'inline';
     /** Decision 86 (§3 step 2): the host asks the recording to START
      *  WITHOUT A PRESS — the logo's long press opens the conversation
@@ -73,8 +84,12 @@ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
      *  field's place (arming or live; the host hides its placeholder and
      *  the suggestions), then the reason at each transition: `started`
      *  at the capture, `ended` at ✓ and the minute, `cancelled` at
-     *  «ألغِ» and a host stop. An idle mount reports false harmlessly. */
-    onRecordingChange?: (recording: boolean, reason?: VoiceInputReportReason) => void;
+     *  «ألغِ» and a host stop. An idle mount reports false harmlessly.
+     *  The `ended` report may carry a `note` (`silence` — nothing was
+     *  heard; `minute` — the minute stopped it): the BAR paints it under
+     *  itself, the INLINE leaves it to the host's line. A `true` report
+     *  clears it. */
+    onRecordingChange?: (recording: boolean, reason?: VoiceInputReportReason, note?: VoiceInputNote) => void;
     /** React 19 ref-as-prop on the root. */
     ref?: Ref<HTMLDivElement>;
     /** Standard pass-throughs. */

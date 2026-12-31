@@ -32,6 +32,7 @@ import { normalizeAmount } from '../../lib/normalize-amount';
 import { formatMoney } from '../../lib/format-money';
 import { getMoneyTexts } from '../../i18n/ar';
 import type { AmountFieldProps } from './AmountField.types';
+import { FieldErrorIcon } from '../../icons';
 import './AmountField.css';
 
 export function AmountField({
@@ -49,6 +50,7 @@ export function AmountField({
   useSystemKeyboard = true,
   allowZero = false,
   placeholder,
+  mode = 'auto',
   ...rest
 }: AmountFieldProps) {
   const [focused, setFocused] = useState(false);
@@ -57,6 +59,7 @@ export function AmountField({
     disabled ? 'mds-amount-field--disabled' : '',
     state === 'error' ? 'mds-amount-field--error' : '',
     draft ? 'mds-amount-field--draft' : '',
+    mode === 'on-dark' ? 'mds-amount-field--on-dark' : '',
     className,
   ]
     .filter(Boolean)
@@ -137,7 +140,12 @@ export function AmountField({
         <span className="mds-amount-field-unit">{getMoneyTexts().unit}</span>
       </div>
       {state === 'error' && caption ? (
-        <span className="mds-amount-field-help">{caption}</span>
+        /* R2/19 (ROUND-FIX ب8): ONE error line for every field — under
+           the field, with the icon (TextArea's anatomy). */
+        <span className="mds-amount-field-help mds-amount-field-help--error">
+          <FieldErrorIcon size={16} />
+          <span>{caption}</span>
+        </span>
       ) : caption ? (
         <span className="mds-amount-field-help">{caption}</span>
       ) : null}

@@ -111,7 +111,12 @@
 }
 
 .mds-ask-reply--gone {
-  animation: mds-ask-reply-exit var(--mds-motion-exit-sm) var(--mds-motion-ease-exit) forwards;
+  /* البند 256 (ds-lab-live): الرقيق الذي اختفى يصير مخفياً فعلاً بعد
+     تلاشيه (visibility) — لا يُرى ولا يُضغط ولا يُقرأ؛ الفحص يتركه
+     بصدق بدل عدّه ضغطة خاملة، والاختيار يعيد المجموعة فيُظهره من جديد. */
+  animation:
+    mds-ask-reply-exit var(--mds-motion-exit-sm) var(--mds-motion-ease-exit) forwards,
+    mds-ask-reply-hide var(--mds-motion-exit-sm) step-end forwards;
   pointer-events: none;
 }
 
@@ -121,10 +126,17 @@
   }
 }
 
+@keyframes mds-ask-reply-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
 /* BRIEF 23.14: reduced motion — the exit is an instant hide. */
 @media (prefers-reduced-motion: reduce) {
   .mds-ask-reply--gone {
     animation: none;
     opacity: 0;
+    visibility: hidden;
   }
 }

@@ -345,7 +345,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     await settle(300);
     expect(probe!.askVoice.asked).toBe(true);
     expect(probe!.toggles.voice).toBe('deny');
-    expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
+    expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'لا يملك مايكرو إذن استخدام الميكروفون. فعّله من إعدادات المتصفح.',
     );
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
@@ -369,7 +369,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     renderAskScreen([{ type: 'toggles/set', patch: { voice: 'deny' } }]);
     await settle(300);
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
-    expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
+    expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'لا يملك مايكرو إذن استخدام الميكروفون. فعّله من إعدادات المتصفح.',
     );
     const mic = screen.queryByRole('button', { name: 'ابدأ التسجيل' }) as HTMLButtonElement | null;
@@ -381,7 +381,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     renderAskScreen([{ type: 'toggles/set', patch: { voice: 'unsupported' } }]);
     await settle(300);
     expect(screen.queryByRole('button', { name: 'ابدأ التسجيل' })).toBeNull();
-    expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
+    expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'التسجيل غير متاح في هذا المتصفح. اكتب طلبك.',
     );
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
@@ -393,7 +393,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     await settle(300);
     press('أنهِ التسجيل');
     await settle(200);
-    expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
+    expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'لم يُلتقط صوت واضح. حاول مرة أخرى.',
     );
     expect(screen.getByRole('button', { name: 'ابدأ التسجيل' })).toBeTruthy();
@@ -410,7 +410,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     // المكتبة) توقفه وحده وسطر الحالة 13 يظهر
     await settle(11000);
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
-    expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
+    expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'لم يُلتقط صوت واضح. حاول مرة أخرى.',
     );
     expect(screen.getByRole('button', { name: 'ابدأ التسجيل' })).toBeTruthy();
