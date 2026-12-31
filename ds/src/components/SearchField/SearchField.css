@@ -85,19 +85,6 @@
   background: var(--mds-color-surface-pressed);
 }
 
-/* Disabled (23.2): the clear icon dims to disabled-fg and takes no press
-   feedback — the IconButton rule, on this own button (the lab's 23.2 scan
-   disables every native button and reads its style). */
-.mds-search-field-clear:disabled {
-  color: var(--mds-color-disabled-fg);
-  cursor: default;
-}
-
-.mds-search-field-clear:disabled:active,
-.mds-search-field-clear:disabled.mds-search-field-clear--pressed {
-  background: transparent;
-}
-
 @keyframes mds-search-clear-in {
   from {
     opacity: 0;
