@@ -2797,7 +2797,7 @@
 - **صاحب الملف:** الوكيل الرابع (قشرة المختبر `ds/lab/src/App.tsx`).
 - **المطلوب:** `onPress` بدل `onClick` في هذه العيّنة، ثم القياس على الشريحة نفسها.
 - **الحالة:** مفتوحة عند الوكيل الرابع (رصدها الخامس فقط هنا).
-- **الحالة (الرابع، 1/1/2027):** مغلقة على main: العيّنة صارت `onPress`. القياس على الشريحة ‏0:300 بعد الدمج في سجلّ الرابع (صف د10أ).
+- **الحالة (الرابع، 1/1/2027):** مغلقة على main: العيّنة صارت `onPress`. القياس المباشر بضغطة فأرة على الزر: الخلفية تنتقل من شفافة إلى ‏rgb(238,241,243) والصنف `mds-button--pressed` يظهر، وشريحة قسمه وحده (‏272:284) خضراء ‏3 ok. في الشريحة الطويلة ‏0:300 يبقى الزر بلا تغيير لأن عيّنة AskButton التي قبلها تفتح لوحة «اسأل» فتغطّيه، فتقع ضغطة الفحص على اللوحة لا على الزر (أثر ترتيب المسح، لا عيب في الزر).
 
 ### 385. `eslint ds/src` أحمر على main بعد a377df2e: «Cannot create components during render» في `MovementRow.tsx:187` و`BalanceRow.tsx:234` — للمنسق (رصد الوكيل الخامس، 1/1/2027)
 - **الرصد (الخامس، على الشجرة المدموجة مع main ‏8e540a12 وبعد دمج a377df2e):** `npx eslint src` داخل `ds/` يخرج بخطأين: `MovementRow.tsx 187:12` و`BalanceRow.tsx 234:12` — «Cannot create components during render». الملفان كما هما على main (‏`git diff origin/main` فارغ لهما).
@@ -2810,6 +2810,14 @@
 - **ds-sim-raw:** `ds/sim/src/sim.css: 22 < pinned 24 — lower the pin to 24` على main بعد الدمج (آخر تعديل sim.css في دمج 24e1fedeb)؛ المطلوب من حاذف القاعدتين إنزال المثبّت إلى 22.
 - **ds-dup:** `Radio.css:81` و`FundPicker.css:93` يشتركان في كتلة 5 إعلانات (‏`display: inline-flex; align-items: center; gap: …`) من رفعة الخامس 44c0ee423 (سطر خطأ Checkbox/Radio)؛ المطلوب من صاحبها فصل إحداهما (كتلة مشتركة أو صنف مختلف).
 - **الحالة:** مفتوحة عند صاحب كل تعديل.
+
+### 330. طلب رموز للرابع: خياران `previous` و`axis` في `ChartBars` وخط الفترة الماضية في `HeroSurface` (ROUND-FIX ب4، لوحة المؤشرات §4.1/§4.4) — 1/1/2027
+- **الخلفية:** المعتمد (`micro-final/4-dashboard/MICRO-DASHBOARD.html` ‏`.cl`): عمود اليوم 14، وخلفه عمود الأسبوع الماضي 26 بلون `surface-edge` (استدارة علوية 7)، وعمود أرقام المحور بعرض 30 على بعد 8 من الرسم، وثلاثة خطوط 1 بلون `line-table`. وفي البطل (§4.1): الخط الحالي أبيض 2.5 وخلفه خط الفترة الماضية باهت 1.5. اليوم `ChartBars` يعتمد على `size.bar-max-width` و`quality.bar-width-ratio` ولا رمز لهذه القيم؛ و`HeroSurface.css` يستعمل `border.signal-line` (‏2) للخط الصغير.
+- **ما ينقص في `tokens.json`:** ‏(1) `size.chart-bar: 14`؛ (2) `size.chart-bar-previous: 26`؛ (3) `size.chart-axis-width: 30`؛ (4) `size.hero-trend-stroke: 2.5`؛ (5) `size.hero-trend-previous-stroke: 1.5`. (استدارة 7 لعمود الماضي: أقرب رمز `radius.xs = 6` أو `radius.sm = 8` — يُحسم بقياس DOM على النموذج قبل التنفيذ.)
+- **تم أولاً بلا رموز:** تسميات المحور «رقم ويخفي الذي يليه» (‏R4/3) على main في رفعة ب4؛ وسطرا «دخل وخرج» في `HeroSurface` بخيار `split`. الباقي معطّل على الرموز الخمسة، وds-raw-values يمنع كتابتها خاماً في المكتبة.
+- **صاحب الملف:** الوكيل الرابع (‏`tokens.json`) ثم الثاني (الخياران وعيّنتهما واختبارهما واستعمالهما في شاشة اللوحة).
+- **الحالة:** مفتوحة عند الرابع.
+- **الحالة (الرابع، 1/1/2027):** جاهزة على main، و`tokens:check` أخضر: ‏`size.chart-bar` = 14، و`size.chart-bar-previous` = 26، و`size.chart-axis-width` = 30، و`size.hero-trend-stroke` = 2.5، و`size.hero-trend-previous-stroke` = 1.5 (‏بلا رمز قائم لأي منها بالمعنى نفسه؛ ‏1.5 موجود لستارة الحلقة غير المكتملة `size.incomplete-stroke` ومعناه آخر). متغيراتها بالأسماء نفسها تحت `--mds-size-`. على الثاني الآن الخياران وعيّنتهما.
 - **الحالة (الرابع، 1/1/2027) — ds-sim-raw:** المثبّت لـsim.css أُنزل إلى ‏21 (الرقم المقاس على الشجرة بعد الدمج؛ بلا زيادة في أي ملف)، فصارت البوابة ‏8 ok و0 فاشلة. ‏ds-dup باقٍ للخامس (‏Radio) والثاني (‏FundPicker).
 
 ### 365. `ds-measure`: ‏`checkbox #3@f200` الفجوة بين المربع والكلام ‏−10px على خط 200% (المطلوب 12) — للخامس (رصد الوكيل الرابع، 1/1/2027)
@@ -2823,6 +2831,17 @@
 - **المطلوب من الثالث:** إضافة `typed` إلى `unified_props` في `tools/ds-gates/config.json` مع ملاحظة في `unified_props_notes` (كما سُجّلت خيارات الأدمون الأخرى)، أو اسم من المعجم 23.18.
 - **الحالة:** مفتوحة عند الثالث.
 
+### 367. `ds-layout` على webkit: مركز زر أيقونة ثانوي مغطّى بزر أيقونة — عيّنتا «اعرض كقائمة» في month-grid أو tool-row — للثالث (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على main ‏8409023b3، ‏`uv run python tools/ds-gates/ds-layout.py`):** ‏`m23: 2 covered interactive centers: button.mds-icon-button.mds-icon-button--secondary center covered by button.mds-icon-button; button.mds-notification-row-open center covered by button.mds-button.mds-button--secondary` — الأول جديد والثاني معروف للخامس (البند 304). ‏chromium نظيف. الأزرار الثانوية من نوع أيقونة في المختبر على webkit: ‏«اعرض كقائمة» في ‏month-grid ‏(موضعان) و«المنتجات/اعرض كقائمة/المحفوظة/إعلاناتي» في ‏tool-row — كلها عيّنات الثالث.
+- **الدليل:** `uv run python tools/ds-gates/ds-layout.py --engine webkit` ثم تضييق الشريحة بالقسم.
+- **المطلوب من الثالث:** أن لا يغطّي زر أيقونة مركز زر آخر في العيّنتين على webkit (فجوة ‏`layout.touch-gap-min` ‏8 على الأقل بين مراكز المنطقتين).
+- **الحالة:** مفتوحة عند الثالث.
+
+### 368. `ds-motion`: ‏`.mds-disclosure-content` يتحرك تحت تفضيل تقليل الحركة — للخامس (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على main ‏8409023b3، المحركان):** `uv run python tools/ds-gates/ds-motion.py` يعطي ‏0 ok و4 فاشلة: ‏`<div .mds-disclosure-content> still animates under prefers-reduced-motion (state running, 0.2s)`. المكوّن للخامس (‏Disclosure، رقعة ‏R3/7 في ‏44c0ee423).
+- **الدليل:** `uv run python tools/ds-gates/ds-motion.py --engine chromium`.
+- **المطلوب من الخامس:** قاعدة `@media (prefers-reduced-motion: reduce)` توقف حركة فتح ‏Disclosure (‏23.14: الحركات تتوقف).
+- **الحالة:** مفتوحة عند الخامس.
 ### 309. ObjectRow بعنوان SlideName: سطر العنوان 31 لا 24 (‏inline-block على خط الأساس) — للثالث؛ وds-motion أحمر من Disclosure تحت تقليل الحركة — لصاحبه (رصد الأول، 1/1/2027)
 - **(1) ObjectRow + SlideName (للثالث):** في لوح J03 («ليس عندي حساب Google؟») بعد استبدال الأزرار الخامة بـ`ObjectRow leadingTone="neutral"` (البند 346): العنوان `span.mds-object-row-title` (‏block، line-height 24) يحمل SlideName (‏block) ونصّه `inline-block` فيصير ارتفاعه 31 (‏24 + فراغ أسفل خط الأساس 7) والصف 79 بدل 72؛ الصف ذو العنوان النصي وحده 72. المطلوب: قاعدة في ObjectRow (‏SlideName داخله بالتصميم — تعليق ObjectRow.css) تُرجع السطر إلى 24 (‏`vertical-align: top` على نصّه أو نحوه). حتى ذلك يبقى الصفان الأول والثاني في J03 أطول 7.
 - **(2) ds-motion (المحركان، على شجرة main مدموجة):** `<div .mds-disclosure-content> still animates under prefers-reduced-motion (state running, 0.2s)` — من تعديل Disclosure على main؛ لا علاقة له بمكوّنات الأول.

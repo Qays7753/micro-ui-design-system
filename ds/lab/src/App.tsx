@@ -360,6 +360,11 @@ export function App() {
   // MICRO-ADMIN A: the search field's results sample (the lab is the app).
   const [searchResultsQuery, setSearchResultsQuery] = useState('');
   const [searchResultsMessage, setSearchResultsMessage] = useState('999');
+  /* The drop-placement garden keeps its own query: an outside press closes
+     the floating panel (the component's own dismiss) without emptying the
+     field the inline gardens share. */
+  const [searchDropMessage, setSearchDropMessage] = useState('999');
+  const [searchDropOpen, setSearchDropOpen] = useState(true);
   const searchResults = [
     { value: '20931', label: 'الحجز 20931', caption: 'حجز لدى الإدارة' },
     { value: '20917', label: 'الحجز 20917', caption: 'حجز لدى الإدارة' },
@@ -3097,6 +3102,26 @@ const NOTIF_DEMO_IDS = {
               data-ds-check="hero"
             />
           </div>
+          {/* لوحة المؤشرات §4.1 (ب4): «دخل وخرج» — سطران تحت سطر الفرق،
+              الرقم ونسبة تغيّره، والنسبة بيضاء دائماً. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">دخل وخرج (لوحة المؤشرات §4.1)</span>
+            <HeroSurface
+              label="صافي ربحك هذا الشهر"
+              value="440.000"
+              trailing={t('money.unit')}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>أعلى من الشهر الماضي بـ </span>
+                  <Money size="inherit" value="60" />
+                </>
+              }
+              split={{ in: { value: '1280.000', change: hidden ? 'أعلى من الشهر الماضي' : '↑ 18% عن الشهر الماضي' }, out: { value: '840.000', change: hidden ? 'أقل من الشهر الماضي' : '↓ 9% عن الشهر الماضي' } }}
+              draft={[3.1, 4.4, 3.9, 5.2, 6.0, 5.6, 7.1]}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.longNumber')}</span>
             <HeroSurface
@@ -4694,15 +4719,22 @@ const NOTIF_DEMO_IDS = {
               <SearchField
                 data-ds-check="search-field-drop"
                 label={t('search.in', { area: t('title.movements') })}
-                value={searchResultsMessage}
-                onChange={setSearchResultsMessage}
-                results={{
-                  label: 'نتائج البحث',
-                  groups: [],
-                  message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
-                  onSelect: (v) => setToastText(v),
-                  onDismiss: () => setSearchResultsMessage(''),
+                value={searchDropMessage}
+                onChange={(v) => {
+                  setSearchDropMessage(v);
+                  setSearchDropOpen(true);
                 }}
+                results={
+                  searchDropOpen
+                    ? {
+                        label: 'نتائج البحث',
+                        groups: [],
+                        message: `لا نتائج لـ«${searchDropMessage.trim()}».`,
+                        onSelect: (v) => setToastText(v),
+                        onDismiss: () => setSearchDropOpen(false),
+                      }
+                    : undefined
+                }
               />
             </div>
           </div>
