@@ -176,7 +176,7 @@ const TRUTH_ROWS: readonly TruthRow[] = [
   },
   {
     q: 'كم رصيدي الآن؟',
-    screen: 'مشروعي الآن — بطاقة «معك الآن» (totalBalance) وسطرها «في صندوقين»',
+    screen: 'مشروعي الآن — بطاقة «الرصيد المتاح» (totalBalance) وسطرها «في صندوقين»',
     source: (s) => [totalBalance(s.movements), totalBalance(s.movements)],
   },
   {
@@ -212,7 +212,7 @@ const TRUTH_ROWS: readonly TruthRow[] = [
   },
   {
     q: 'شو المتأخر؟',
-    screen: 'مشروعي الآن — شارة «متأخر» على بطاقة «لك»، و«يحتاجك» في المالية، وقسم «المتأخرة»',
+    screen: 'مشروعي الآن — شارة «متأخر» على بطاقة «لك»، و«يتطلب إجراءً» في المالية، وقسم «المتأخرة»',
     source: (s) => [overdueOf(s.debts).reduce((t, d) => t + d.remaining, 0), ...overdueOf(s.debts).map((d) => d.remaining)],
   },
   {
@@ -251,7 +251,7 @@ function expectTruth(state: SimState) {
   if (overdue.length === 0) {
     expect(wordsOf(s15.parts)).toContain('لا متأخر لك');
   } else if (overdue.length === 1) {
-    expect(wordsOf(s15.parts)).toContain('متأخر واحد');
+    expect(wordsOf(s15.parts)).toContain('مبلغ متأخر واحد');
     expect(wordsOf(s15.parts)).toContain(overdue[0]!.party);
   } else if (overdue.length === 2) {
     expect(wordsOf(s15.parts)).toContain('متأخران');
@@ -367,7 +367,7 @@ async function press(el: Element) {
 
 /** كلمة «متأخر» كما تكتبها بطاقة «لك» (pluralAr بنفس الكلمات). */
 function overdueWordOf(n: number): string {
-  return pluralAr(n, { zero: 'لا متأخر', one: 'متأخر واحد', two: 'متأخران', few: 'متأخرة', many: 'متأخراً' });
+  return pluralAr(n, { zero: 'لا متأخر', one: 'مبلغ متأخر واحد', two: 'متأخران', few: 'متأخرة', many: 'متأخراً' });
 }
 
 describe('صدق أرقام «اسأل» · الشاشة والمحادثة يقولان الرقم نفسه', () => {
@@ -397,9 +397,9 @@ describe('صدق أرقام «اسأل» · الشاشة والمحادثة يق
       () => document.querySelector('[data-sim-screen-body="today"]') as HTMLElement,
       { timeout: 4000 },
     );
-    expect(todayBody.textContent).toContain(moneyText(total)); // بطاقة «معك الآن»
+    expect(todayBody.textContent).toContain(moneyText(total)); // بطاقة «الرصيد المتاح»
     expect(todayBody.textContent).toContain(moneyText(sales)); // بطل «مبيعات اليوم»
-    expect(todayBody.textContent).toContain(overdueWord); // شارة «متأخر واحد»
+    expect(todayBody.textContent).toContain(overdueWord); // شارة «مبلغ متأخر واحد»
     expect(todayBody.textContent).toContain(FUNDS.length === 2 ? 'في صندوقين' : 'في صناديق');
 
     // ── المالية: الصندوقان ولك وعليك ──
@@ -495,10 +495,10 @@ describe('صدق أرقام «اسأل» · بيع من المحادثة ثم ت
     );
   }
 
-  /** قيمة «معك الآن» المعروضة على الشاشة الحقيقية تحت المحادثة. */
+  /** قيمة «الرصيد المتاح» المعروضة على الشاشة الحقيقية تحت المحادثة. */
   function todayTileText(): string {
     const tiles = [...document.querySelectorAll('[data-sim-screen-body="today"] .mds-tile')];
-    const tile = tiles.find((t) => t.textContent?.includes('معك الآن'));
+    const tile = tiles.find((t) => t.textContent?.includes('الرصيد المتاح'));
     return tile?.textContent ?? '';
   }
 
@@ -525,7 +525,7 @@ describe('صدق أرقام «اسأل» · بيع من المحادثة ثم ت
       typeAndSend('سجّل بيع 25 دينار لرنا العبادي');
       await settle();
       expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-      fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+      fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
       await act(async () => {
         await vi.advanceTimersByTimeAsync(1800);
       });
@@ -784,7 +784,7 @@ describe('صدق أرقام «اسأل» · الأدوار', () => {
       }
     }
     const s9 = answerQuestion(as, 'كم ربحت هالشهر؟', NOON);
-    expect(s9).toMatchObject({ status: 'limit', text: 'لا أملك بيانات كافية لهذا السؤال.' });
+    expect(s9).toMatchObject({ status: 'limit', text: 'لا تتوفر بيانات كافية للإجابة عن هذا السؤال.' });
   });
 
   test('الزائر لا يعرف إلا س9 (P15/35: شاشته بلا «اسأل» أصلاً، والمحرك §5.3)', () => {

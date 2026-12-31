@@ -53,8 +53,20 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   min-height: var(--mds-space-24);
+  /* R4/4 (جولة الإصلاح 31/12/2026): صف الأسماء حاوية استعلام، فيُحسب
+     مقاس الاسم من عرض العمود نفسه (الصف ÷ 7) — بالطريقة المعتمدة
+     لشريط التبويبات (micro-r8/3/7). */
+  container-type: inline-size;
 }
 
+/* R4/4 (جولة الإصلاح 31/12/2026) بالطريقة المعتمدة لشريط التبويبات
+   (micro-r8/3/7): اسم اليوم يكبر مع خط الهاتف حتى يملأ عرض عموده، ثم
+   يقف، فلا ينكسر داخل الكلمة. الحد من عرض العمود نفسه (سُبع الصف،
+   بوحدة cqi من الصف الحاوي)، لا من عرض الشاشة: 5.1% من الصف = 36% من
+   العمود. أطول اسم («خميس» 64px على مقاس 24) يسع في 51.4 على 360 و45.7
+   على 320 (مقاس 18.4 و16.3). على الخط العادي (12) و150% (18) الحد أعلى
+   من المقاس فلا يتغير شيء. كان «خميس» ينكسر «خميـ/س» ويصير السطر
+   ثلاثة أسطر (72px) على 200%. */
 .mds-month-day-name {
   display: flex;
   align-items: center;
@@ -70,6 +82,10 @@
      200%. */
   overflow-wrap: anywhere;
   padding-block: var(--mds-space-4);
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  font-size: min(var(--mds-type-micro-size), 5.1cqi);
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  line-height: min(var(--mds-type-micro-line), 5.1cqi);
 }
 
 /* A week row: 7 equal columns — the cell width = the strip ÷ 7

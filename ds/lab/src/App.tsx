@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -125,6 +125,8 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'context-bar', name: t('title.contextBar') },
   { id: 'project-switcher', name: t('title.projectSwitcher') },
   { id: 'side-panel', name: t('title.sidePanel') },
+  { id: 'admin-frame', name: t('title.adminFrame') },
+  { id: 'split-view', name: t('title.splitView') },
   { id: 'notifications-button', name: t('title.notificationsButton') },
   { id: 'notifications-bell', name: t('title.notificationsBell') },
   { id: 'notification-banner', name: t('title.notificationBanner') },
@@ -322,6 +324,18 @@ export function App() {
      DELIVERY 3.3: «يتحدث كلما تغيرت المحافظات أو نوع الطلب»). */
   const [priceHint, setPriceHint] = useState(4);
   const [sheetOpen, setSheetOpen] = useState(false);
+  // MICRO-ADMIN A: the console frame's current page and the split view's
+  // phone switch (the app owns both).
+  const [adminPage, setAdminPage] = useState('queue');
+  const [splitOpen, setSplitOpen] = useState(false);
+  // MICRO-ADMIN A: the search field's results sample (the lab is the app).
+  const [searchResultsQuery, setSearchResultsQuery] = useState('');
+  const [searchResultsMessage, setSearchResultsMessage] = useState('999');
+  const searchResults = [
+    { value: '20931', label: 'الحجز 20931', caption: 'حجز لدى الإدارة' },
+    { value: '20917', label: 'الحجز 20917', caption: 'حجز لدى الإدارة' },
+    { value: 'q', label: 'ق', caption: 'مدير' },
+  ];
   // MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — opened by the
   // press in the sheet section it owns the whole window (everything else
   // goes inert, focus lands on the title, «رجوع» closes), and the stage
@@ -814,19 +828,22 @@ const NOTIF_DEMO_IDS = {
   ];
   const [saleParty, setSaleParty] = useState<PartyOption | undefined>(undefined);
   // 4.17 — FundPicker: §3.5-10's data (درج النقد 271.250 د، الحساب
-  // البنكي 327.250 د، المحفظة −3 د) for the three forms (1 / 3 / 5 funds)
-  // plus the transfer pair demo (the second disables the from-fund —
-  // criterion 2). The chips start UNCHOSEN (the error line demos after a
-  // save press) and the field form starts unchosen too.
+  // البنكي 327.250 د) for the three forms (1 / 3 / 5 funds) plus the
+  // transfer pair demo (the second disables the from-fund — criterion 2).
+  // The rows start UNCHOSEN (the error line demos after a save press) and
+  // the field form starts unchosen too. ROUND-FIX A3 (AUDIT-APPROVED §2):
+  // the cancelled «المحفظة» fund is gone (القرار 89: cash and account
+  // alone); the third row is the petty-cash box, kept below zero (−3) so
+  // the below-zero balance still has its sample.
   const fundItems: readonly FundOption[] = [
     { value: 'cash', label: funds[0].name, balance: '271.250', leading: <FundCashIcon size={16} /> },
     { value: 'bank', label: funds[1].name, balance: '327.250', leading: <FundBankIcon size={16} /> },
-    { value: 'wallet', label: 'المحفظة', balance: '-3', leading: <FundWalletIcon size={16} /> },
+    { value: 'petty', label: 'المصروف النثري', balance: '-3', leading: <FundCashIcon size={16} /> },
   ];
   const manyFunds: readonly FundOption[] = [
     ...fundItems,
     { value: 'savings', label: 'صندوق التوفير', balance: '90', leading: <FundBankIcon size={16} /> },
-    { value: 'petty', label: 'المصروف النثري', balance: '12.5', leading: <FundCashIcon size={16} /> },
+    { value: 'reserve', label: 'صندوق الاحتياط', balance: '12.5', leading: <FundBankIcon size={16} /> },
   ];
   const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
@@ -2296,6 +2313,26 @@ const NOTIF_DEMO_IDS = {
               <Button variant="text" mode="on-dark" data-ds-check="button-text-on-dark" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
             </span>
           </div>
+          {/* جولة الإصلاح ب5 (البند 272): mode="canvas" على الخطر — الخطر
+              المحدَّد لشريط تعديل الحركة (لا ممتلئاً). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.dangerOutlined')}</span>
+            <Button variant="danger" mode="canvas" data-ds-check="button-danger-outlined" onClick={() => setToastText(t('toast.movementDeleted'))}>{t('button.deleteMovement')}</Button>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 272): tone="anchor" على النصي — فوق سطح
+              الإرساء («لاحقاً» في المشروع الأول). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.onAnchor')}</span>
+            <span className="lab-on-anchor">
+              <Button variant="text" tone="anchor" data-ds-check="button-text-on-anchor" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
+            </span>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 276/1): stretch — الزر بعرض حاوينه، والأيقونة
+              بمقاس مرسل (22). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.stretch')}</span>
+            <Button variant="primary" stretch leading={<NavTodayIcon size={22} />} data-ds-check="button-stretch" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.recordMovement')}</Button>
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
             <Button loading>{t('saveState.sending')}</Button>
@@ -3248,6 +3285,17 @@ const NOTIF_DEMO_IDS = {
               </Sheet>
             </div>
           </div>
+          {/* MICRO-ADMIN A: placement="center" — from breakpoint.laptop-min
+              (1024) the sheet opens as a window in the middle
+              (size.window-width); below it, it is the bottom sheet. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.center')}</span>
+            <div className="lab-sheet-stage" data-ds-check="sheet-center">
+              <Sheet placement="center" label={t('sheet.sampleTitle')} onDismiss={() => setSheetSampleKey(k => k + 1)}>
+                <ObjectRow label={t('row.sampleTitle')} caption={t('row.sampleCaption')} value="980" onPress={() => {}} />
+              </Sheet>
+            </div>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('lab.sheetNarrow')}</span>
             {/* The overflow proof (VISUAL-REVIEW-B items 1-2): a 240px
@@ -4006,6 +4054,92 @@ const NOTIF_DEMO_IDS = {
         </section>
 
         {/* ---- NotificationsButton (BRIEF 9.1 + 23.24(2) + micro-r4/1 §2): the bell ---- */}
+        {/* ---- AdminFrame (MICRO-ADMIN A, owner-approved 31/12/2026): the console's frame ---- */}
+        <section className="lab-section" id="admin-frame">
+          <h2 className="lab-title">{t('lab.h.adminFrame')}<span className="lab-tech">{t('title.adminFrame')}</span></h2>
+          <p className="lab-note">{t('lab.adminFrameHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The approved frame verbatim (micro-admin/A/components): below
+                1024 the phone bar — the menu button with the count, the page's
+                name, the search button — and the menu opens the same
+                navigation inside SidePanel. Open this page at 1024 or wider
+                to see the fixed navigation and the top bar with the search. */}
+            <div className="lab-admin-stage">
+              <AdminFrame
+                data-ds-check="admin-frame"
+                label="إدارة مايكرو"
+                brand={<span className="lab-admin-brand">م</span>}
+                groups={[
+                  [
+                    { value: 'home', label: 'نظرة عامة', icon: <InsightsIcon /> },
+                    { value: 'queue', label: 'بانتظارك', icon: <NavTodayIcon />, count: '100+' },
+                    { value: 'people', label: 'الناس', icon: <SettingsAccountIcon /> },
+                    { value: 'projects', label: 'المشاريع', icon: <SettingsProjectIcon /> },
+                  ],
+                  [
+                    { value: 'market', label: 'السوق', icon: <NavMarketIcon /> },
+                    { value: 'delivery', label: 'التوصيل', icon: <NavDeliveryIcon /> },
+                    { value: 'money', label: 'فلوس التوصيل', icon: <NavFinanceIcon /> },
+                    { value: 'faults', label: 'الأعطال', icon: <ToolsIcon />, dot: true },
+                  ],
+                  [
+                    { value: 'log', label: 'السجل', icon: <NavOrdersIcon /> },
+                    { value: 'settings', label: 'الإعدادات', icon: <SettingsAppIcon /> },
+                  ],
+                ]}
+                value={adminPage}
+                onChange={setAdminPage}
+                title={adminPage === 'queue' ? 'بانتظارك' : adminPage === 'faults' ? 'الأعطال' : 'نظرة عامة'}
+                search={<input aria-label="ابحث في اللوحة" />}
+                onSearch={() => setToastText('ابحث في اللوحة')}
+                searchLabel="ابحث في اللوحة"
+                menuCount="100+"
+                end={<span className="lab-admin-end">ق</span>}
+              >
+                <div className="lab-admin-page">
+                  <ObjectRow label="الحجز 20931" caption="حجز لدى الإدارة: المبلغ المستلم غير صحيح" />
+                  <ObjectRow label="الحجز 20917" caption="حجز لدى الإدارة: الغرض لم يصل" />
+                </div>
+              </AdminFrame>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- SplitView (MICRO-ADMIN A): a list, and the open item beside it ---- */}
+        <section className="lab-section" id="split-view">
+          <h2 className="lab-title">{t('lab.h.splitView')}<span className="lab-tech">{t('title.splitView')}</span></h2>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* Each side scrolls alone; below 1024 one side shows at a time
+                by `open` (the app owns «رجوع»). */}
+            <div className="lab-admin-stage">
+              <SplitView
+                data-ds-check="split-view"
+                list={
+                  <div className="lab-admin-page">
+                    <ObjectRow label="الحجز 20931" caption="حجز لدى الإدارة: المبلغ المستلم غير صحيح" />
+                    <ObjectRow label="الحجز 20917" caption="حجز لدى الإدارة: الغرض لم يصل" />
+                  </div>
+                }
+                listLabel="بانتظارك"
+                detailKey={splitOpen ? 'open' : 'closed'}
+                detail={
+                  <div className="lab-admin-page">
+                    <p className="lab-name">الحجز 20931</p>
+                    <p className="lab-note">حجز لدى الإدارة: المبلغ المستلم غير صحيح</p>
+                  </div>
+                }
+                detailLabel="الحجز 20931"
+                open={splitOpen}
+              />
+            </div>
+            <Button variant="text" size="sm" data-ds-exempt="" onClick={() => setSplitOpen(!splitOpen)}>
+              {splitOpen ? 'بانتظارك' : 'الحجز 20931'}
+            </Button>
+          </div>
+        </section>
+
         <section className="lab-section" id="notifications-button">
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
           <div className="lab-row">
@@ -4145,6 +4279,26 @@ const NOTIF_DEMO_IDS = {
             <div className="lab-sheet-stage" data-ds-check="confirm-sheet">
               <ConfirmSheet
                 key={confirmSampleKey}
+                label={t('confirm.sampleTitle')}
+                caption={t('confirm.sampleSentence')}
+                value={t('button.deleteMovement')}
+                onPress={() => {
+                  setToastText(t('toast.movementDeleted'));
+                  setConfirmSampleKey(k => k + 1);
+                }}
+                onDismiss={() => setConfirmSampleKey(k => k + 1)}
+              />
+            </div>
+          </div>
+          {/* MICRO-ADMIN A: placement="center" — a window in the middle of
+              the screen from breakpoint.laptop-min (1024) up; below it the
+              sheet is exactly the bottom sheet of the default sample. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.center')}</span>
+            <div className="lab-sheet-stage" data-ds-check="confirm-sheet-center">
+              <ConfirmSheet
+                key={`center-${confirmSampleKey}`}
+                placement="center"
                 label={t('confirm.sampleTitle')}
                 caption={t('confirm.sampleSentence')}
                 value={t('button.deleteMovement')}
@@ -4382,6 +4536,72 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.disabled')}</span>
             <SearchField label={t('search.in', { area: t('title.movements') })} disabled />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.withText')}</span>
+            {/* MICRO-ADMIN A: a value typed — the clear button and the key
+                hint («/») are the approved additions. */}
+            <SearchField
+              data-ds-check="search-field-text"
+              label={t('search.in', { area: t('title.movements') })}
+              placeholder={t('search.in', { area: t('title.movements') })}
+              value={searchResultsQuery}
+              onChange={setSearchResultsQuery}
+              shortcut="/"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.results')}</span>
+            {/* MICRO-ADMIN A: the results under the field — groups of results
+                while the typed text matches one, and the one-line message
+                («لا نتائج…») when it does not. The app searches; the field
+                shows. A chosen result answers with a toast. */}
+            <SearchField
+              data-ds-check="search-field-results"
+              label={t('search.in', { area: t('title.movements') })}
+              placeholder={t('search.in', { area: t('title.movements') })}
+              value={searchResultsQuery}
+              onChange={setSearchResultsQuery}
+              results={
+                searchResultsQuery.trim()
+                  ? searchResults.some((r) => r.label.includes(searchResultsQuery.trim()))
+                    ? {
+                        label: 'نتائج البحث',
+                        groups: [
+                          {
+                            label: 'أشخاص',
+                            items: searchResults.filter((r) => r.label.includes(searchResultsQuery.trim())),
+                          },
+                        ],
+                        onSelect: (v) => setToastText(v),
+                        onDismiss: () => setSearchResultsQuery(''),
+                      }
+                    : {
+                        label: 'نتائج البحث',
+                        groups: [],
+                        message: `لا نتائج لـ«${searchResultsQuery.trim()}».`,
+                        onSelect: (v) => setToastText(v),
+                        onDismiss: () => setSearchResultsQuery(''),
+                      }
+                  : undefined
+              }
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.message')}</span>
+            <SearchField
+              data-ds-check="search-field-message"
+              label={t('search.in', { area: t('title.movements') })}
+              value={searchResultsMessage}
+              onChange={setSearchResultsMessage}
+              results={{
+                label: 'نتائج البحث',
+                groups: [],
+                message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
+                onSelect: (v) => setToastText(v),
+                onDismiss: () => setSearchResultsMessage(''),
+              }}
+            />
           </div>
         </section>
 
@@ -4951,7 +5171,10 @@ const NOTIF_DEMO_IDS = {
                   className="lab-month-full"
                   month="11/2026"
                   mode="single"
-                  cellShape="square"
+                  /* R4/4 (جولة الإصلاح 31/12/2026): شكل خلايا تقويم الطلبات
+                     المعتمد هو «بلاطات» كما في المحاكاة (OrdersScreen:
+                     cellShape="tile")، لا المربعات الرمادية القديمة. */
+                  cellShape="tile"
                   value={ordersDay}
                   today="2026-11-27"
                   items={{
@@ -5341,8 +5564,9 @@ const NOTIF_DEMO_IDS = {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.chipsFund')}</span>
-            {/* 3 funds: the scrolling chip row with the balances; the
-                save without a choice shows the error (§3.5-4). */}
+            {/* 3 funds: full-width rows — the name first and whole, the
+                balance at the end (R2/3, ROUND-FIX A3); the save without a
+                choice shows the error with its icon (§3.5-4, R2/19). */}
             <div className="lab-garden">
               <FundPicker
                 label={t('fundLab.fromFund')}
@@ -5383,7 +5607,7 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.missing')}</span>
             <FundPicker
               label={t('fundLab.fromFund')}
-              items={fundItems.map((fund) => (fund.value === 'wallet' ? { ...fund, balance: undefined } : fund))}
+              items={fundItems.map((fund) => (fund.value === 'petty' ? { ...fund, balance: undefined } : fund))}
               value={manyFund}
               direction="out"
               onChange={setManyFund}

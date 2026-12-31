@@ -150,11 +150,11 @@ describe('SearchNext والمفتاح مفتوح', () => {
     expect(searchBox().getAttribute('aria-label')).toContain('المالية');
     await press(searchBox());
     const input = document.activeElement as HTMLInputElement;
-    fireEvent.change(input, { target: { value: 'الكاش' } });
+    fireEvent.change(input, { target: { value: 'نقد' } });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
-    expect(screen.getAllByText(/الكاش/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/نقد/).length).toBeGreaterThanOrEqual(1);
     await press(screen.getByRole('button', { name: 'إلغاء' }));
     cleanup();
     window.localStorage.clear();
@@ -289,7 +289,7 @@ describe('SearchNext والمفتاح مفتوح', () => {
       expect(label).not.toMatch(/^\d+$/);
     }
     expect(document.querySelector('.sim-searchnext-group .mds-object-row')?.textContent ?? '').toMatch(/حجز/);
-    // المالية: «خالد» يجد حركاته (دينار/بيع/تحصيل) ودينه بمبلغه لا بتكرار «لك وعليك»
+    // المالية: «خالد» يجد حركاته (دينار/بيع/تحصيل) ودينه بمبلغه لا بتكرار «المستحقات والالتزامات»
     cleanup();
     window.localStorage.clear();
     await ownerTab('المالية');
@@ -301,7 +301,7 @@ describe('SearchNext والمفتاح مفتوح', () => {
     });
     const text = document.querySelector('.mds-page-search-results')?.textContent ?? '';
     expect(text).toContain('حركات');
-    expect(text).toContain('لك وعليك');
+    expect(text).toContain('المستحقات والالتزامات');
     // سطره الثاني مبلغ (لك X د) لا تكرار للمجموعة
     expect(text).toMatch(/لك [\d.]+/);
     const groupTitles = [...document.querySelectorAll('.sim-searchnext-group__title')].map((e) => e.textContent);

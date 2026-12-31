@@ -1078,7 +1078,7 @@ function baseReducer(state: SimState, action: SimAction): SimState {
         to: 'cash',
         amount: balance,
         party: null,
-        note: 'دمج الصندوقين — صار كله في الكاش',
+        note: 'دمج الصندوقين — صار كله في النقد',
         saved: true,
       };
       return {

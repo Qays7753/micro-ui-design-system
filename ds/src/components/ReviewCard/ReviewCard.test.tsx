@@ -3,6 +3,8 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ReviewCard } from './ReviewCard';
 import type { ReviewChoice } from './ReviewCard.types';
@@ -211,3 +213,15 @@ describe('ReviewCard', () => {
     expect(c.container.querySelector('.mds-money--out')).toBeNull();
   });
 });
+
+describe('ReviewCard R2/7 — the stacking condition and the words', () => {
+  it('the one-column condition is a LITERAL in rem (var() never resolves inside @container; a px bound never fires on the big font), and a label never breaks inside a word', () => {
+    const css = readFileSync(join(__dirname, 'ReviewCard.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/@container\s*\(max-width:\s*15rem\)/);
+    expect(css).not.toMatch(/@container\s*\([^)]*var\(/);
+    const label = css.match(/\.mds-review-card-button\s*>\s*\*\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(label).toMatch(/overflow-wrap:\s*break-word/);
+    expect(label).not.toMatch(/overflow-wrap:\s*anywhere/);
+  });
+});
+

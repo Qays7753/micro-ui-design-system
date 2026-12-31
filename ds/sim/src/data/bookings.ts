@@ -1326,7 +1326,7 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
         // ص11 — سطر المبلغ عند التسليم إن وُجد
         const amountLine = codSentenceOf(b);
         const closeAt = shiftIso(b.events.deliveredAt ?? now, DAY_H);
-        return card('ص11', `سجّل ${driver} التسليم ${b.events.deliveredAt ? `${dayDisplay(b.events.deliveredAt)} ${clockOf(b.events.deliveredAt)}` : '—'}.${amountLine}`, `أكّد إن كان كل شيء سليماً. إن لم تؤكد، يصير الحجز «مكتملاً» ${dayDisplay(closeAt)} ${clockOf(closeAt)}.`, { kind: 'action', label: 'كل شيء سليم' }, ['هناك مشكلة'], ['بلّغ الإدارة']);
+        return card('ص11', `سجّل ${driver} التسليم ${b.events.deliveredAt ? `${dayDisplay(b.events.deliveredAt)} ${clockOf(b.events.deliveredAt)}` : '—'}.${amountLine}`, `أكّد إن كان كل شيء سليماً. إن لم تؤكد، يصير الحجز «مكتملاً» ${dayDisplay(closeAt)} ${clockOf(closeAt)}.`, { kind: 'action', label: 'لا توجد مشكلة' }, ['هناك مشكلة'], ['بلّغ الإدارة']);
       }
       case 'withAdmin': // ص12
         return card('ص12', 'الحجز لدى الإدارة.', `${adminReasonLine(b, 'owner')} تتواصل الإدارة معكما وتغلق الحجز.`, null, [], ['بلّغ الإدارة']);
@@ -1462,7 +1462,7 @@ export const DELIVERY_TRANSITIONS: readonly DeliveryTransition[] = [
   { from: 'failed', to: 'delivered', trigger: 'نجحت المحاولة الثانية', journeys: ['ر-ص6', 'ر-س5'] },
   { from: 'failed', to: 'notDone', trigger: '«أرجعت الغرض»', journeys: ['ر-ص6', 'ر-س5'] },
   { from: 'failed', to: 'withAdmin', trigger: 'لم يتحرك أحد حتى المهلة', journeys: ['ر-ص6', 'ر-س5'] },
-  { from: 'delivered', to: 'done', trigger: '«كل شيء سليم» أو تلقائيًا بعد 24 ساعة', journeys: ['ر-ص3'] },
+  { from: 'delivered', to: 'done', trigger: '«لا توجد مشكلة» أو تلقائيًا بعد 24 ساعة', journeys: ['ر-ص3'] },
   { from: 'delivered', to: 'withAdmin', trigger: '«هناك مشكلة»', journeys: ['ر-ص3'] },
   { from: 'withAdmin', to: 'done', trigger: 'قرار الإدارة بالإغلاق مكتملًا', journeys: ['ر-أ3'] },
   { from: 'withAdmin', to: 'notDone', trigger: 'قرار الإدارة بالإغلاق غير مكتمل', journeys: ['ر-أ3'] },

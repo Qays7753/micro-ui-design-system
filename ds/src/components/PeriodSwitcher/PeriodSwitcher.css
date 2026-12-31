@@ -72,11 +72,18 @@
 }
 
 .mds-period-label-text {
-  direction: ltr;
+  /* R2/5 (جولة الإصلاح 31/12/2026): الفترة من تاريخين تُقرأ من اليمين
+     كبقية العربية: تاريخ البداية أولاً (يميناً) ثم «–» ثم تاريخ النهاية.
+     كان السطر كله من اليسار إلى اليمين فكانت النهاية أول ما يُرى.
+     كل تاريخ يبقى معزولاً بأرقامه من اليسار إلى اليمين (IsolatedText). */
+  direction: rtl;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  /* R2/5: السطر يلتف عند «–» حين لا يتّسع (خط 200%) فيظهر التاريخان
+     كاملين سطرين، بدل أن يُقص أحدهما بـ«…» (كان «27/12/2026 …»). */
+  white-space: normal;
+  overflow-wrap: anywhere;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   min-width: 0;
   /* The label swap fades (motion.fade, §1.27-5) — the key-swap remount
      replays this entry fade (the Money swap pattern). */

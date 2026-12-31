@@ -73,7 +73,7 @@ export function BookingDetailScreen() {
 
   // قرارات مباشرة (بلا ورقة) وأوراق (بمعرفاتها في SharedSheets).
   const actions: Record<string, () => void> = {
-    'كل شيء سليم': () => decision.fireAllFine(b),
+    'لا توجد مشكلة': () => decision.fireAllFine(b),
     'وصل الغرض': () =>
       b.cod
         ? dispatch({ type: 'ui/openSheet', id: `arrived:${b.id}` })

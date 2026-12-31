@@ -219,11 +219,11 @@ function isQuestionText(text: string): boolean {
   return /^(كم|شو|وشو|شوها|وين|مين|هل|كيف|ليش|متى|ايش|قديش|اديش|بكم|شكد|منيح|بدي|فيه|عند)(\s|$)/.test(t);
 }
 
-/** كلمات الأموال: كاش/درج → cash؛ حساب → account — إلا «على الحساب» (1هـ). */
+/** كلمات الأموال: كاش/درج/نقد → cash؛ حساب → account — إلا «على الحساب» (1هـ). */
 function fundOf(norm: string): string | null {
   if (/علي\s+(?:الحساب|حساب)/.test(norm)) return null; // يسأل دائماً (1هـ).
   if (/من\s+مالي\s+الشخصي|مالي\s+الشخصي/.test(norm)) return 'personal';
-  if (/كاش|درج/.test(norm)) return 'cash';
+  if (/كاش|درج|نقد/.test(norm)) return 'cash';
   if (/حساب/.test(norm)) return 'account';
   return null;
 }
@@ -231,7 +231,7 @@ function fundOf(norm: string): string | null {
 /** الطرف من «لـ X» (بيع/سداد/مصروف مدفوع لـ) أو «من X» (تحصيل)، أو
  *  بعد «سدّدلي/رجّعلي» مباشرة — يقف عند أول حد (رقم/صندوق/تاريخ). */
 function partyOf(norm: string, kind: RegKind): string | null {
-  const STOP = String.raw`\s*(?:من|بـ|ب\s|علي|كاش|درج|الحساب|في|مبارح|امس|اليوم|دينار|دنانير|\d|$)`;
+  const STOP = String.raw`\s*(?:من|بـ|ب\s|علي|كاش|درج|نقد|الحساب|في|مبارح|امس|اليوم|دينار|دنانير|\d|$)`;
   const read = (re: RegExp): string | null => {
     const m = re.exec(norm);
     const name = m?.[1]?.trim();
@@ -261,7 +261,7 @@ function noteOf(text: string): string {
     .replace(/سجّل لي|سجل لي|سجّل|سجل|اكتب لي|اكتب|دوّن|دون|ندخل|دخل|لي/g, ' ')
     .replace(/بعت|شلت|دفعت|صرفت|اشتريت|حصّلت|حصلت|قبضت|سدّدت|سددت|رجّعت|رجعت|سدّدلي|سددلي|رجّعلي|رجعلي|أودعت|اودعت|حوّلت|حولت|سحبت/g, ' ')
     .replace(/مبيعات|مصاريف|مصروف|بيع|تحصيل|سداد|سحب|إيداع|ايداع|تحويل|شراء/g, ' ')
-    .replace(/من الدرج|من الحساب|الكاش|الدرج|كاش|درج|الحساب|على الحساب|على حساب|بالدين|من الدين|من مالي الشخصي|مالي الشخصي/g, ' ')
+    .replace(/من الدرج|من الحساب|من النقد|الكاش|الدرج|النقد|كاش|درج|نقد|الحساب|على الحساب|على حساب|بالدين|من الدين|من مالي الشخصي|مالي الشخصي/g, ' ')
     .replace(/مبارح|امس|أمس|البارحة|البارح|اليوم|هلا/g, ' ')
     .replace(/يوم الأحد|يوم الاثنين|يوم الثلاثاء|يوم الأربعاء|يوم الخميس|يوم الجمعة|يوم السبت/g, ' ')
     .replace(/[،,؟?]/g, ' ')
@@ -350,7 +350,7 @@ function parseOne(chunk: string, debts: RegDebts, today: string, inherit?: RegKi
         nextWord === '' ||
         new RegExp(`^(?:${CURRENCY.slice(3, -1)})$`).test(nextWord) ||
         categoryOf(nextWord).category !== null ||
-        /^(من|ل|بـ|علي|كاش|درج|الحساب|في|مبارح|امس|اليوم)/.test(after);
+        /^(من|ل|بـ|علي|كاش|درج|نقد|الحساب|في|مبارح|امس|اليوم)/.test(after);
       if (isAmountHere) {
         if (amount === null) amount = p.fils;
       } else if (quantity === null) {

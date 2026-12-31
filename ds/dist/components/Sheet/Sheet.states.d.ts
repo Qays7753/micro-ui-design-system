@@ -8,5 +8,5 @@
  * drag axis entirely — no handle, close by «رجوع» — and adds its own
  * scrolled-header state (23.16).
  */
-export declare const SheetStates: readonly ["default", "open", "dragging", "pastThreshold", "stacked", "fullscreen"];
+export declare const SheetStates: readonly ["default", "open", "dragging", "pastThreshold", "stacked", "fullscreen", "side", "center"];
 export type SheetStateId = (typeof SheetStates)[number];

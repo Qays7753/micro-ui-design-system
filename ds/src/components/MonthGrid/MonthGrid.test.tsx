@@ -1048,3 +1048,16 @@ describe('MonthGrid — جولة المكوّنات (أمر المالك، ال�
     expect(css).toMatch(/\.mds-month-grid--bleed \{\s*margin-inline: calc\(-1 \* var\(--mds-space-2\)\);\s*\}/);
   });
 });
+
+describe('R4/4 (جولة الإصلاح 31/12/2026): أسماء الأيام لا تنكسر على خط 200%', () => {
+  it('the day name grows with the phone font until it fills its column, then stops (the approved tab-bar technique)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const block = css.match(/\n\.mds-month-day-name \{[\s\S]*?\n\}/)?.[0] ?? '';
+    const row = css.match(/\n\.mds-month-days \{[\s\S]*?\n\}/)?.[0] ?? '';
+    expect(row).toContain('container-type: inline-size');
+    expect(block).toMatch(/font-size:\s*min\(var\(--mds-type-micro-size\), 5\.1cqi\)/);
+    expect(block).toMatch(/line-height:\s*min\(var\(--mds-type-micro-line\), 5\.1cqi\)/);
+  });
+});

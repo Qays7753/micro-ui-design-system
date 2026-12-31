@@ -1,6 +1,6 @@
 /**
  * photoSheet.test.tsx — جولة المكوّنات (أمر المالك، البند 3): صفوف ورقة
- * «صورة المشروع» (K04) في اللوحة الحية تعمل: «اختر من الصور» و«صوّر الآن»
+ * «صورة المشروع» (K04) في اللوحة الحية تعمل: «اختر من الصور» و«التقط صورة»
  * تضعان صورة نموذجية وتغلقان الورقة، و«احذف الصورة» مع صورة فقط وبتأكيد،
  * فالحذف يعيد الرسم (الصورة null). قبل هذا البند كانت الصفوف الثلاثة
  * أزراراً بلا معالج.
@@ -69,7 +69,7 @@ describe('ورقة «صورة المشروع» (K04) في اللوحة الحي�
     await mount();
     expect(live.current!.ui.settingsEdits.projectLogo ?? null).toBeNull();
     expect(row('اختر من الصور')).not.toBeNull();
-    expect(row('صوّر الآن')).not.toBeNull();
+    expect(row('التقط صورة')).not.toBeNull();
     expect(row('احذف الصورة')).toBeNull();
     await click(row('اختر من الصور'));
     expect(live.current!.ui.settingsEdits.projectLogo).toMatch(/^data:image\/svg\+xml/);
@@ -78,7 +78,7 @@ describe('ورقة «صورة المشروع» (K04) في اللوحة الحي�
 
   it('مع صورة: «احذف الصورة» يفتح التأكيد، والحذف يعيد الرسم ويغلق كل شيء', async () => {
     await mount();
-    await click(row('صوّر الآن'));
+    await click(row('التقط صورة'));
     expect(live.current!.ui.settingsEdits.projectLogo).not.toBeNull();
     // أعِد فتح الورقة (كانت أُغلقت بعد الاختيار) من صفّها الحي في K08
     await reopenFromK08();
