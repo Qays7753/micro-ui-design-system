@@ -772,8 +772,8 @@
   --mds-motion-press-scale-surface: 0.98;
   --mds-motion-press-scale-button: 0.96;
   --mds-motion-press-scale-tile: 0.97;
-  --mds-motion-press-scale-collapse-bar: 0.6;
   --mds-motion-press-cancel-px: 8px;
+  --mds-motion-press-scale-collapse-bar: 0.6;
   --mds-motion-response-max-ms: 100ms;
   --mds-motion-gesture-release-slope: 4.55;
   --mds-motion-gesture-release-min: 160;

@@ -39,10 +39,10 @@ export const MOTION = {
   "press-scale": {
     "surface": 0.98,
     "button": 0.96,
-    "tile": 0.97,
-    "collapse-bar": 0.6
+    "tile": 0.97
   },
   "press-cancel-px": 8,
+  "press-scale-collapse-bar": 0.6,
   "response-max-ms": 100,
   "gesture": {
     "release-slope": 4.55,
