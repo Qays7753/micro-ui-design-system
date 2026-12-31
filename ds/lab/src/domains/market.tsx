@@ -10,9 +10,9 @@ import {
   AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ContactBar, ContextBar, DeliveryIcon,
   FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
-  MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PriceTierBuilder, PriceTierTable,
-  ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
-  SelectedIcon, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, UsedIcon,
+  MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
+  PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ResultLine, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
+  SelectedIcon, SellerLine, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, ToolRow, UsedIcon,
   CATEGORY_ART,
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
@@ -706,6 +706,82 @@ function M09Detail() {
   );
 }
 
+/* ── ROUND-FIX §9: الأشكال المعتمدة التي كانت رسومًا في المحاكي ── */
+
+/** سطر المكان (MICRO-MARKET-2.0 §1.3، S01): أداة صف السوق الأولى. */
+function PlaceLineGarden() {
+  const [city, setCity] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <PlaceLine label={city ?? t('toolRow.location')} onPress={() => setCity(city ? null : 'إربد')} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('toolRow.marketRow')} — المكان في بداية ToolRow</span>
+        <div className="lab-tool-row-stage" data-ds-check="place-line-row">
+          <ToolRow
+            aria-label={t('toolRow.marketGroup')}
+            start={<PlaceLine label={city ?? t('toolRow.location')} onPress={() => setCity(city ? null : 'إربد')} />}
+            tools={[
+              <IconButton key="add" variant="primary" label={t('toolRow.addOrder')} onPress={() => {}}><PlusIcon size={20} /></IconButton>,
+            ]}
+            end={[
+              <IconButton key="saved" variant="secondary" label={t('toolRow.saved')} onPress={() => {}}><SaveIcon size={20} weight="fill" /></IconButton>,
+            ]}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم مدينة طويل</span>
+        <PlaceLine label="مخيم الشاطئ — شمال البحر" onPress={() => {}} />
+      </div>
+    </div>
+  );
+}
+
+/** سطر البائع (MICRO-MARKET-2.0 §1.6، S03): لمن لم يعلن من قبل. */
+function SellerLineGarden() {
+  const [opened, setOpened] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <SellerLine onPress={() => setOpened((n) => n + 1)} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الضغط يفتح إضافة إعلان</span>
+        <span className="lab-tech" data-ds-check="seller-line-opens">{opened > 0 ? `فُتح ${opened}` : 'لم يُفتح'}</span>
+      </div>
+    </div>
+  );
+}
+
+/** سطر النتائج (MICRO-R7 3/10-search §2، MICRO-MARKET-2.0 §2.4). */
+function ResultLineGarden() {
+  const [sort, setSort] = useState<'الأحدث' | 'الأعلى تقييماً'>('الأحدث');
+  const [sortPresses, setSortPresses] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">العدد وحده</span>
+        <ResultLine count="12 إعلانًا" />
+      </div>
+      <div className="lab-row lab-row--full" data-ds-check="result-line-sort"><span className="lab-label">العدد مع اختيار الترتيب — يتبدل بالضغط</span>
+        <ResultLine count="12 إعلانًا" sort={sort} onSort={() => { setSort((s) => (s === 'الأحدث' ? 'الأعلى تقييماً' : 'الأحدث')); setSortPresses((n) => n + 1); }} />
+        <span className="lab-tech">{`ضغطات الترتيب ${sortPresses}`}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">جملة عدد طويلة على 320 وخط 200%</span>
+        <ResultLine count="نتيجة واحدة من قسم التغليف في إربد" sort="الأعلى تقييماً" onSort={() => {}} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')} — بطاقة تقول ماذا تفعل</span>
+        <ResultLine
+          count="لا نتائج"
+          none={{
+            heading: 'لا نتائج بهذا التحديد',
+            label: 'جرّب إزالة اختيار واحد، أو امسح الكل.',
+            trailing: <Button variant="primary" onPress={() => {}}>{t('searchFilters.clearAll')}</Button>,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
   /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
@@ -721,5 +797,9 @@ export const marketSections: DomainSection[] = [
   { id: 'categories-grid', name: t('lab.h.categoriesGrid'), content: <CategoriesGridGarden /> },
   /* القسم 6 (السوق M-09): تفاصيل الإعلان — الشريط الفرعي والمعرض واللاصق */
   { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
+  /* ROUND-FIX §9: الأشكال المعتمدة التي دخلت المكتبة */
+  { id: 'place-line', name: t('lab.h.placeLine'), content: <PlaceLineGarden /> },
+  { id: 'seller-line', name: t('lab.h.sellerLine'), content: <SellerLineGarden /> },
+  { id: 'result-line', name: t('lab.h.resultLine'), content: <ResultLineGarden /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];
