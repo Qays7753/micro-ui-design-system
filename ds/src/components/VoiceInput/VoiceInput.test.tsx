@@ -309,7 +309,7 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     expect(seen[seen.length - 1]).toBe(false);
   });
 
-  it('R5/2: the INLINE presentation paints no note inside the host box — permission, unsupported, silence and minute are the host's line (the bar keeps its own)', () => {
+  it('R5/2: the INLINE presentation paints no note inside the host box — permission, unsupported, silence and minute are the host line (the bar keeps its own)', () => {
     const { container, rerender } = render(<VoiceInput presentation="inline" permissionDenied />);
     expect(container.querySelector('.mds-voice-note')).toBeNull();
     rerender(<VoiceInput presentation="inline" supported={false} />);

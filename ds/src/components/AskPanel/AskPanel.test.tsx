@@ -763,7 +763,8 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     expect(container.querySelector('.mds-ask-panel-box .mds-voice-note')).toBeNull();
     expect(container.querySelector('.mds-voice-note')).toBeNull();
     // the line is before the box in DOM order (above it in the column)
-    expect(line!.compareDocumentPosition(container.querySelector('.mds-ask-panel-box')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const order = Array.from(container.querySelectorAll('.mds-ask-panel-voice-notice, .mds-ask-panel-box'));
+    expect(order[0]?.classList.contains('mds-ask-panel-voice-notice')).toBe(true);
     rerender(<AskPanel label="المالية" supported={false} onDismiss={() => {}} />);
     expect(line()?.getAttribute('data-voice-notice')).toBe('unsupported');
     expect(line()?.textContent).toBe(ar['voice.unsupported'].text);
