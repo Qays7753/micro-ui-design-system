@@ -16,4 +16,10 @@ export interface ReviewQueueItemProps extends Omit<ObjectRowProps, 'caption' | '
     age?: string;
     /** Not opened yet: the dot-unread at the end + «غير مقروء» in the sr name. */
     unread?: boolean;
+    /** MICRO-ADMIN: `problem` = the age passed its limit; it takes the problem
+     *  colour AND the tone icon, never the colour alone. */
+    ageTone?: 'neutral' | 'problem';
+    /** MICRO-ADMIN: the item open beside the list (`selected` of ObjectRow)
+     *  now paints brand-selected-bg here. */
+    selected?: boolean;
 }

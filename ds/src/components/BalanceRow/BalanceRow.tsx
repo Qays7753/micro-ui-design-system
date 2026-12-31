@@ -21,7 +21,7 @@
  */
 import type { ReactNode } from 'react';
 import { t } from '../../i18n/ar';
-import { ArrowDownLeftIcon, ArrowUpRightIcon } from '../../icons';
+import { moneyIconFor, debtHandMeaning } from '../../lib/money-icons';
 import { IsolatedText } from '../../lib/isolate';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
@@ -135,6 +135,10 @@ export function BalanceRow({
         : null;
   const hasTail = tail !== null && tail !== undefined && tail !== '';
   const hasCaption = caption !== undefined && caption !== null && caption !== '';
+  /* ROUND-FIX D2: a debt row is money still owed or due — the hand, from
+     the one source (lib/money-icons): «لك» hand-arrow-down, «عليك»
+     hand-arrow-up. */
+  const HandIcon = moneyIconFor(debtHandMeaning(direction ?? 'out'));
 
   return (
     <div
@@ -170,14 +174,17 @@ export function BalanceRow({
       {layout === 'row' && mark !== undefined ? <EntityMark value={mark} /> : null}
       {layout === 'row' && mark === undefined && direction !== undefined ? (
         /* 06-rows §1: the circle 40 filled in the direction's color with
-           the white arrow 20 — in ↙ green, out ↗ petrol, both FILLED now,
-           never flipped. With the amounts hidden the shape stays and
-           rests gray (--muted). */
+           the white icon 20. ROUND-FIX D2 (amending decision 85): a debt
+           row is money still OWED or DUE, so it carries the HAND —
+           hand-arrow-down for «لك» (in, green), hand-arrow-up for «عليك»
+           (out, petrol); the arrow is for money that moved (MovementRow).
+           With the amounts hidden the shape stays and rests gray
+           (--muted). The icon comes from the one source (lib/money-icons). */
         <span
           className={`mds-row-circle mds-row-circle--${amountsHidden ? 'muted' : direction}`}
           aria-hidden="true"
         >
-          {direction === 'in' ? <ArrowDownLeftIcon size={20} /> : <ArrowUpRightIcon size={20} />}
+          <HandIcon size={20} />
         </span>
       ) : null}
       <span className="mds-object-row-text">

@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import './chart-kit.css';
 /** رقم كما يصل من التطبيق. `value` للشكل وحده، و`text` هو ما يُقرأ. */
 export interface ChartNumber {
@@ -29,6 +29,18 @@ interface ChartFigureProps extends Required<ChartReaderWords> {
     shortMask?: boolean;
 }
 export declare function ChartFigure({ text, unit, missing, hidden, hiddenLabel, missingLabel, smallFils, shortMask, }: ChartFigureProps): import("react").JSX.Element;
+/**
+ * ROUND-FIX B5 (R4/2): the chart's own title — the ANSWER the chart gives
+ * («مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس») — in the approved place
+ * around the chart: the head line ABOVE it, one block, 16 before the
+ * chart. It wraps on as many lines as it needs and is never clamped
+ * (the retired ChartCard cut it after two lines on the 200% font). A
+ * string title is isolated (its digits) and read before the chart's own
+ * words; a node title owns its spans.
+ */
+export declare function ChartTitle({ label }: {
+    label: ReactNode;
+}): import("react").JSX.Element;
 /**
  * `seen`: الرسم ظهر مرة، فتبدأ حركة الدخول. و`onScreen`: ظاهر الآن،
  * فتتحرك الأمواج. بلا IntersectionObserver كلاهما صحيح من البداية.

@@ -336,6 +336,7 @@ export const tokens = {
       "line": 22,
       "weight": 600
     },
+    "money-unit-small-size": "0.6em",
     "money-fils-small-size": "68%",
     "money-fils-small-weight": "500",
     "money-fils-small-opacity": "0.9",
@@ -414,6 +415,12 @@ export const tokens = {
       "font": "display",
       "size": 30,
       "line": 40,
+      "weight": 500
+    },
+    "number-md": {
+      "font": "display",
+      "size": 20,
+      "line": 24,
       "weight": 500
     }
   },
@@ -839,7 +846,11 @@ export const tokens = {
     "start-logo-board": 144,
     "start-logo-splash": 210,
     "photo-crop-icon-small": 18,
-    "start-art-project-h": 262
+    "start-art-project-h": 262,
+    "tier-cards-stack-max": "15rem",
+    "stepper-value": 44,
+    "step-key": 44,
+    "project-camera-badge": 26
   },
   "motion": {
     "duration": {

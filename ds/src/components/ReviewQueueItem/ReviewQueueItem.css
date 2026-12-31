@@ -23,3 +23,21 @@
   background-color: var(--mds-role-dot-unread);
   flex: none;
 }
+
+/* MICRO-ADMIN: العمر تجاوز حده، والعنصر المفتوح بجانب القائمة. */
+.mds-review-queue-item-age--problem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-badge-icon-gap);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* المفتوح قرص مدوّر داخل البطاقة، والكلام يبقى على خطه. */
+.mds-review-queue-item.mds-object-row--current {
+  inline-size: calc(100% - 2 * var(--mds-space-8));
+  margin-inline: var(--mds-space-8);
+  padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-space-8));
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-role-selected-bg);
+}

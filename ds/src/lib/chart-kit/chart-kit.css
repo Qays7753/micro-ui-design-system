@@ -73,3 +73,12 @@
 .mds-chart-kit-waiting * {
   animation-play-state: paused;
 }
+
+/* ROUND-FIX B5 (R4/2): the chart's title — the head line above the chart,
+   one block with the card's 16 before the chart; it wraps freely and is
+   never clamped. */
+.mds-chart-title {
+  display: block;
+  min-inline-size: 0;
+  margin-block-end: var(--mds-space-16);
+}
