@@ -10,14 +10,14 @@ import {
   ToolRow,
   IconButton,
   SegmentedControl,
-  BackIcon,
-  ForwardIcon,
+  ArrowNextIcon,
+  ArrowPrevIcon,
   PlusIcon,
   CategoryStoreIcon,
   ViewListIcon,
   CalendarIcon,
   MapPinIcon,
-  FavoriteIcon,
+  SaveIcon,
   ListingsIcon,
   ExpandIcon,
   t,
@@ -58,11 +58,15 @@ function OrdersToolRowGarden() {
             aria-label={t('toolRow.group')}
             start={
               <>
+                {/* R1/5 وMICRO-R7 ‏2/09: «اليمين هو التالي، واليسار هو
+                    السابق، في كل مكان»، بسهم له ذيل لا يُعكس — كما في
+                    PeriodSwitcher وWeekStrip. كان العينة تعكسهما بسهام
+                    caret بلا ذيل. */}
                 <IconButton
-                  label={t('period.srMonthPrev')}
-                  onPress={() => setMonth((m) => Math.max(11, m - 1))}
+                  label={t('period.srMonthNext')}
+                  onPress={() => setMonth((m) => Math.min(12, m + 1))}
                 >
-                  <BackIcon />
+                  <ArrowNextIcon />
                 </IconButton>
                 {/* المرجع .mo: عرض أدنى 64 (رمز size.tool-row-month-min)
                     وتوسيط ولا التفاف — والنوع tool-row-month (600 بخط
@@ -74,10 +78,10 @@ function OrdersToolRowGarden() {
                   {IsolatedText({ text: monthText })}
                 </span>
                 <IconButton
-                  label={t('period.srMonthNext')}
-                  onPress={() => setMonth((m) => Math.min(12, m + 1))}
+                  label={t('period.srMonthPrev')}
+                  onPress={() => setMonth((m) => Math.max(11, m - 1))}
                 >
-                  <ForwardIcon />
+                  <ArrowPrevIcon />
                 </IconButton>
               </>
             }
@@ -136,13 +140,14 @@ function MarketToolRowGarden() {
               </button>
             }
             end={[
+              {/* D9 (جولة الإصلاح): الحفظ إشارة مرجعية، لا قلب. */}
               <IconButton
                 key="saved"
                 variant="secondary"
                 label={t('toolRow.saved')}
                 onPress={() => {}}
               >
-                <FavoriteIcon size={20} />
+                <SaveIcon size={20} weight="fill" />
               </IconButton>,
               <IconButton
                 key="ads"

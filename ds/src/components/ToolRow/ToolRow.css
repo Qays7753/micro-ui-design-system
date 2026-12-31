@@ -15,11 +15,26 @@
    its bar — the component owns the row's own layout alone. */
 .mds-tool-row {
   display: flex;
-  flex-wrap: nowrap;
+  /* R2/15 (جولة الإصلاح 31/12/2026): الصف يلتف فقط حين يكبر الخط عنه
+     (استعلام الحاوية أسفله) — على الخط العادي يتسع دائماً فلا يلتف
+     أبداً، كما كان «بلا التفاف»؛ وحين لا يتّسع كان زر التبديل يخرج من
+     الشاشة (‏-11 على 360 بخط 200%، و‏-22 على 320 بخط 150%). */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   min-height: var(--mds-size-touch-min);
   padding-block: var(--mds-space-4);
+  container-type: inline-size;
+}
+
+/* الحد بالرِم لا بالبكسل (سابقة Tile): الخط يكبر فيقرأ الصفُ العرضَ نفسه
+   أضيق. دون 13rem لا يتّسع الصف (زران 48 + الشهر + أدوات 96 + تبديل 48)،
+   فيأخذ الشهر سطره وحده وتبقى الأدوات والتبديل في سطر تحته. الرقم
+   حرفي: ‏var() لا يُحل داخل شرط @container على المحركين المدعومين. */
+@container (max-width: 13rem) {
+  .mds-tool-row-start {
+    flex: 1 0 100%;
+  }
 }
 
 /* A group of tools rides as ONE flex item. The reference's groups carry
