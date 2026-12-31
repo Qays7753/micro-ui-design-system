@@ -96,3 +96,9 @@
 52. بوابة ds-copy ترفض 10 مفاتيح: سقف الكلمات (debt.oneOverdue، market.tierMinOrder، l.kind_customer_refund، hero.stateStopped، sheet.allTitle، askDraft.offlineLine)، و«لا توجد بيانات» المحظورة (chart.empty، manage.emptyPeriod)، و«نقل» (photo.moveEarlier، photo.moveLater). المعتمد يتقدم: استثناء بالمفتاح وحده، ولا يُرفع سقف عام ولا يُحذف محظور.
 53. الاتساع على 320 و360 و390 للنصوص التي طالت: يُعدَّل المكوّن لا النص. لم يُقَس بعد. الأخطر: الشارات، وصف الأزرار، وعنوان القسم مع العدد.
 54. المحاكي يكتب 170 موضعاً على الأقل بيده بالكلمات القديمة نفسها (راجع فلوسك 17، الكاش 15، معك الآن 8، يحتاجك 7…)، فلا يتغير مع المكتبة.
+
+## مراجعة المكتبة، الدفعة 2 (31/12): docs/design-system/lib-review/2 على main
+55. يمنع التركيب: ContactBar الهاتف المقلوب (معروف)، AmountField يقص المبلغ على 200%، FundPicker يخفي اسم الصندوق على 200% ويقصه على 100%، TabBar (معروف، حله في r8/3).
+56. مهم: PeriodSwitcher الفترة من نهايتها، ReviewCard وChoiceGrid شرط الحاوية لا يعمل (تأكدت من الكود)، QuickActions، SegmentedControl، QuantityStepper، DateQuickChips، PriceTierBuilder، ProjectSwitcher، ToolRow، Button الثانوي (معروف)، FilterChips cells (معروف).
+57. بسيط: جرس واحد بدل اثنين واستعماله في الشريط، شكل معطّل واحد، سطر خطأ واحد بأيقونة، حد NameField، ContextBar القديم، وتسعة عيوب في المختبر.
+58. ينتظر المالك: ترتيب زري الاتصال وصف الأفعال. الجرس والسهم محسومان بالمعتمد.
