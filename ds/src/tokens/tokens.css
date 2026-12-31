@@ -708,6 +708,11 @@
   --mds-size-row-circle: 40px;
   --mds-size-row-fils: 75%;
   --mds-size-sheet-short-max: 62%;
+  --mds-size-frame-nav: 240px;
+  --mds-size-split-list: 360px;
+  --mds-size-window-width: 480px;
+  --mds-size-photo-tile-min: 200px;
+  --mds-size-decision-button: 160px;
   --mds-size-movement-detail-row: 44px;
   --mds-size-money-quad-cell: 104px;
   --mds-size-money-quad-cell-gap: 6px;
@@ -1037,6 +1042,7 @@
   --mds-motion-bell-swing-from-deg: 14;
   --mds-motion-start-art-welcome-cycle: 10000ms;
   --mds-motion-notification-returned: 1070ms;
+  --mds-motion-decision-guard-ms: 600ms;
   --mds-motion-page-search-guest-return: 100ms;
   --mds-motion-page-search-return: 140ms;
   --mds-motion-slide-name-hold: 1300ms;
@@ -1061,6 +1067,7 @@
   --mds-breakpoint-phone-max: 430;
   --mds-breakpoint-tablet-min: 744;
   --mds-breakpoint-content-max: 720;
+  --mds-breakpoint-laptop-min: 1024;
 
   /* Quality gates (BRIEF 27 / 29) — used from tokens.ts. */
   --mds-quality-font-layout-shift-max-px: 2;
