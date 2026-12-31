@@ -21,7 +21,7 @@
  * والمراجع فارغ حقيقة (EmptyState بسرده §7).
  */
 import { useState } from 'react';
-import { AskButton, Button, NotificationsPage, Surface, Toast } from '@micro/ds';
+import { AskButton, Button, NotificationsPage, Surface, Toast, t } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { useScrollRestore } from '../motion/scrollRestore';
 import { moneyText, projectView, simPhotoDataUrl, todayNeedsYouList } from './parts';
@@ -38,7 +38,7 @@ import type { SimNotification } from '../data';
 
 /** §7: سطر الفراغ بحسب الدور. */
 const EMPTY_BY_ROLE: Record<string, string> = {
-  owner: 'هنا تصلك ردود السائقين، وأخبار التوصيل.',
+  owner: t('notify.emptyDriver'),
   driver: 'هنا تصلك طلبات الحجز، ومواعيد الإثبات.',
   supplier: 'هنا تصلك قرارات المراجعة، وتذكيرات نشاط عروضك.',
   reviewer: 'هنا يصلك ما يحتاج قرارك في المراجعة.',
@@ -339,7 +339,7 @@ export function NotificationsScreen() {
       : 0;
   const morningBits = [
     ordersToday > 0 ? `${arabicCount(ordersToday, ORDERS_NOUN)} اليوم` : null,
-    overdue > 0 ? `فلوس لك تأخرت عند ${overdue === 1 ? 'زبون واحد' : `${overdue} زبائن`}` : null,
+    overdue > 0 ? `مستحقات متأخرة عند ${overdue === 1 ? 'زبون واحد' : `${overdue} زبائن`}` : null,
   ].filter(Boolean).join('، و');
   const showMorning = role === 'owner' && morningBits.length > 0;
 
@@ -378,9 +378,9 @@ export function NotificationsScreen() {
         groups={groups}
         state={rows.length ? 'ready' : 'empty'}
         loadingTitle="اليوم"
-        emptyTitle="لا إشعارات بعد"
+        emptyTitle={t('notify.emptyPage')}
         emptyText={EMPTY_BY_ROLE[role] ?? EMPTY_BY_ROLE.owner}
-        markAllText="اجعل الكل مقروءاً"
+        markAllText={t('notify.markAllRead')}
         newItemText="إشعار جديد"
         footer="تبقى الإشعارات 30 يوماً"
         returnedId={returnedId ?? undefined}

@@ -350,7 +350,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
     const card = nextActionCard(byId('B-20822'), 'owner');
     expect(card.id).toBe('ص11');
     expect(card.sentence).toBe('سجّل عمر الزعبي التسليم 27/11/2026 10:15 ص. واستلم 12.000 د.');
-    expect(card.primary).toEqual({ kind: 'action', label: 'كل شيء سليم' });
+    expect(card.primary).toEqual({ kind: 'action', label: 'لا توجد مشكلة' });
     expect(card.secondary).toEqual(['هناك مشكلة']);
     expect(card.explanation).toContain('يصير الحجز «مكتملاً» 28/11/2026 10:15 ص.');
   });

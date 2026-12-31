@@ -91,7 +91,7 @@ function sheetTitle(): string | null {
   );
 }
 
-/** الإجمالي المعروض: بطاقة «معك الآن» في «رصيدك» بمشروعي الآن (القرار 88
+/** الإجمالي المعروض: بطاقة «الرصيد المتاح» في «رصيدك» بمشروعي الآن (القرار 88
  *  §3/M02: البطاقتان اللتان حلّتا محل خلية «في الصناديق»)، وبطل «رصيدك»
  *  في المالية. كلاهما يرسم ذراع التبديل القديمة والجديدة معاً أثناء
  *  الحركة فتُقرأ الجديدة وحدها (.mds-value-swap-new)؛ في البطاقة
@@ -99,7 +99,7 @@ function sheetTitle(): string | null {
  *  (الوحدة خارجها فلا تدخل القراءة). */
 function totalText(): string {
   const tile = [...document.querySelectorAll('.mds-tile-grid [data-ds-check="tile"]')].find((m) =>
-    m.textContent?.includes('معك الآن'),
+    m.textContent?.includes('الرصيد المتاح'),
   );
   if (tile) {
     return tile.querySelector('.mds-tile-value .mds-value-swap-new .mds-money-value')?.textContent ?? '';
@@ -179,11 +179,11 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(sheetTitle()).toBe('تحصيل أو سداد');
       // الاتجاه مقفول على التحصيل: لا سؤال «العملية»، وخيار التحصيل ظاهر.
       expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
-      // MICRO-R8 (القسم 4، البند 5): صف «دين قديم لك» صار ظاهراً دائماً
+      // MICRO-R8 (القسم 4، البند 5): صف «مستحق سابق» صار ظاهراً دائماً
       // في «المالية» إلى جانب مربع الاختيار في النموذج — فالنص اثنان.
-      expect(screen.getAllByText('دين قديم لك').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('مستحق سابق').length).toBeGreaterThan(0);
       type(/الاسم/, 'زياد العمري');
-      const prior = screen.getByRole('checkbox', { name: /دين قديم لك/ });
+      const prior = screen.getByRole('checkbox', { name: /مستحق سابق/ });
       await press(prior);
       type(/المبلغ/, '5.000');
       await saveBar();
@@ -232,10 +232,10 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(sheetTitle()).toBe('تحصيل أو سداد');
       // الاتجاه مقفول على السداد: لا سؤال «العملية»، وخيار السداد ظاهر.
       expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
-      // MICRO-R8 (القسم 4، البند 5): صف «دين قديم عليك» ظاهر دائماً كذلك.
-      expect(screen.getAllByText('دين قديم عليك').length).toBeGreaterThan(0);
+      // MICRO-R8 (القسم 4، البند 5): صف «التزام سابق» ظاهر دائماً كذلك.
+      expect(screen.getAllByText('التزام سابق').length).toBeGreaterThan(0);
       type(/الاسم/, 'مؤسسة النور');
-      await press(screen.getByRole('checkbox', { name: /دين قديم عليك/ }));
+      await press(screen.getByRole('checkbox', { name: /التزام سابق/ }));
       type(/المبلغ/, '4.000');
       await saveBar();
       expect(totalText()).toBe('2,267.750'); // −4.000
@@ -280,8 +280,8 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
         expect(totalText()).toBe(TOTAL0); // الإجمالي كما هو
         await goFinance();
       }
-      expect(fundTile('الكاش')).toContain('847.750'); // 892.750 − 45 (بطاقة «الكاش» — القرار 88 §3/M01)
-      expect(fundTile('الحساب')).toContain('1,424.000'); // 1.379.000 + 45
+      expect(fundTile('نقد')).toContain('847.750'); // 892.750 − 45 (بطاقة «الكاش» — القرار 88 §3/M01)
+      expect(fundTile('حساب')).toContain('1,424.000'); // 1.379.000 + 45
     },
   },
 ];

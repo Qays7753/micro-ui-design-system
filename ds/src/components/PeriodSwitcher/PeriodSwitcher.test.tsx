@@ -227,6 +227,23 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     expect(crossing.spoken).toBe('29 تشرين الثاني إلى 5 كانون الأول 2026');
   });
 
+  it('R2/5 (جولة الإصلاح 31/12/2026): a range across years keeps each year beside its own date — never two years in a row', () => {
+    pinToday();
+    const week = formatPeriod({ size: 'week', start: '27/12/2026' }, 0);
+    expect(week.text).toBe('27/12/2026 – 02/01/2027');
+    expect(week.spoken).toBe('27 كانون الأول 2026 إلى 2 كانون الثاني 2027');
+    const custom = formatPeriod({ size: 'custom', start: '30/12/2026', end: '03/01/2027' }, 0);
+    expect(custom.spoken).toBe('30 كانون الأول 2026 إلى 3 كانون الثاني 2027');
+  });
+
+  it('R2/5: the visible range reads from the right (start first) and wraps at the dash instead of clipping', () => {
+    const css = readFileSync(join(__dirname, 'PeriodSwitcher.css'), 'utf8');
+    const block = css.split('\n.mds-period-label-text {')[1]?.split('}')[0] ?? '';
+    expect(block).toContain('direction: rtl');
+    expect(block).toContain('white-space: normal');
+    expect(block).not.toContain('text-overflow: ellipsis');
+  });
+
   it('stepPeriod: the custom range steps by its own length (the documented reading)', () => {
     const value: PeriodValue = { size: 'custom', start: '01/11/2026', end: '15/11/2026' };
     expect(stepPeriod(value, 0, 1)).toEqual({

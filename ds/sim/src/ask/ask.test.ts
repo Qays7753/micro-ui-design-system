@@ -125,7 +125,7 @@ describe('SA4 · س2: كم في الصناديق الآن؟', () => {
     expect(words).not.toContain('رصيده سالب');
   });
 
-  it('صندوق سالب يُسمّي جوابه (قرار المالك: اختبارات تحت الصفر ببيانات اختبار فيها صندوق سالب)', () => {
+  it('صندوق سالب يُسمّي جوابه (قرار المالك: اختبارات سالب ببيانات اختبار فيها صندوق سالب)', () => {
     // بيانات اختبار: الكاش داخل 10 وخارج 30 — رصيده −20.000 د سالب
     // فجواب «كم في الصناديق؟» يسمّيه كما كانت المحفظة تفعل.
     const synthetic = {
@@ -140,7 +140,7 @@ describe('SA4 · س2: كم في الصناديق الآن؟', () => {
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
     const words = wordParts(r.parts).join(' ');
-    expect(words).toContain('الكاش رصيده سالب');
+    expect(words).toContain('نقد رصيده سالب');
   });
 });
 
@@ -213,7 +213,7 @@ describe('SA4 · س6 / س7: the Ask drafts', () => {
       kind: 'draft',
       type: 'out',
       amount: 7_000,
-      fund: 'الكاش',
+      fund: 'نقد',
       note: 'طباعة ملصق أسعار',
     });
     expect(wordParts(r.parts).join(' ')).toContain('هذه مسودة. راجعها واحفظها');
@@ -313,7 +313,7 @@ describe('SA4 · المورد والمراجع والمشتري: س9 فقط', ()
   it.each(['supplier', 'reviewer', 'guest'])('%s asks س9 → the data limit', (role) => {
     expect(askRoleAs(S(), role as 'supplier', 'كم ربحت هالشهر؟')).toMatchObject({
       status: 'limit',
-      text: 'لا أملك بيانات كافية لهذا السؤال.',
+      text: 'لا تتوفر بيانات كافية للإجابة عن هذا السؤال.',
     });
   });
   it.each(['supplier', 'reviewer', 'guest'])('%s asks anything else → unknown with س9 available', (role) => {

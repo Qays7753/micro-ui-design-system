@@ -20,17 +20,17 @@ export const A_MONEY: Question84[] = [
       if (s.toggles?.unknownOpening === true) {
         return {
           n: 1, shape: 'numberDetail',
-          sentence: [w('لا أعرف بعد. لم تكتب كم كان في الكاش حين بدأت.')],
-          value: null, source: 'الكاش والحساب معاً',
-          list: { rows: [{ id: 'cash', label: 'الكاش', amount: null }, { id: 'account', label: 'الحساب', amount: acc }] },
-          action: { label: 'اكتب كم في الكاش', target: 'screen:finance' },
+          sentence: [w('لا أعرف بعد. لم تكتب كم كان في النقد حين بدأت.')],
+          value: null, source: 'النقد والحساب معاً',
+          list: { rows: [{ id: 'cash', label: 'نقد', amount: null }, { id: 'account', label: 'حساب', amount: acc }] },
+          action: { label: 'اكتب كم في النقد', target: 'screen:finance' },
         };
       }
       return {
         n: 1, shape: 'numberDetail',
-        sentence: [w(k === acc ? 'مثل بعضهما في الكاش والحساب.' : `أكثره في ${acc > k ? 'الحساب' : 'الكاش'}.`)],
-        value: { fils: balanceOf(v) }, source: 'الكاش والحساب معاً',
-        list: { rows: [{ label: 'الكاش', amount: k }, { label: 'الحساب', amount: acc }] },
+        sentence: [w(k === acc ? 'مثل بعضهما في النقد والحساب.' : `أكثره في ${acc > k ? 'الحساب' : 'النقد'}.`)],
+        value: { fils: balanceOf(v) }, source: 'النقد والحساب معاً',
+        list: { rows: [{ label: 'نقد', amount: k }, { label: 'حساب', amount: acc }] },
       };
     },
   },
@@ -42,9 +42,9 @@ export const A_MONEY: Question84[] = [
       const acc = fundBalance(v.movements, 'account');
       return {
         n: 2, shape: 'numberDetail',
-        sentence: [w('في الكاش '), a(k), w('، والباقي في الحساب.')],
-        value: { fils: k + acc }, source: 'الكاش والحساب معاً',
-        list: { rows: [{ label: 'الكاش', amount: k }, { label: 'الحساب', amount: acc }] },
+        sentence: [w('في النقد '), a(k), w('، والباقي في الحساب.')],
+        value: { fils: k + acc }, source: 'النقد والحساب معاً',
+        list: { rows: [{ label: 'نقد', amount: k }, { label: 'حساب', amount: acc }] },
       };
     },
   },
@@ -59,7 +59,7 @@ export const A_MONEY: Question84[] = [
         n: 3, shape: 'numberDetail',
         sentence: left >= 0 ? [w('يكفيك، ويبقى معك هذا.')] : [w('لا يكفيك. ينقصك هذا.')],
         value: { fils: Math.abs(left) }, source: `رصيدك ناقص ${due.length === 0 ? 'دفعات هذا الشهر' : PAYMENTS_COUNT(due.length)} هذا الشهر`,
-        list: { rows: [{ label: 'معك الآن', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: o.amount, direction: 'out' as const, pay: false }))] },
+        list: { rows: [{ label: 'الرصيد المتاح', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: o.amount, direction: 'out' as const, pay: false }))] },
         action: { label: 'افتح مواعيد الدفع', target: 'screen:moneyReview' },
       };
     },
@@ -164,7 +164,7 @@ export const A_MONEY: Question84[] = [
             : r.diff === 0 ? [w('كان الموجود مثل المسجّل.')]
               : [w(r.short ? 'كان الموجود أقل بـ ' : 'كان الموجود أكثر بـ '), a(r.diff), w('.')],
         value: { word: r.done === null ? 'لم تطابق بعد' : agoWord(r.done) }, source: r.done === null ? 'لم تُطابق بعد' : dateText(r.done),
-        action: { label: 'راجع فلوسك', target: 'screen:moneyReview' },
+        action: { label: 'مطابقة الرصيد', target: 'screen:moneyReview' },
       };
     },
   },
@@ -180,7 +180,7 @@ export const A_MONEY: Question84[] = [
               : [w(r.short ? 'الموجود أقل من المسجّل.' : 'الموجود أكثر من المسجّل.')],
         value: r.done === null ? null : r.diff === 0 ? { word: 'لا فرق' } : { fils: r.diff },
         source: r.done === null ? 'لم تُطابق بعد' : `الفرق منذ آخر مطابقة، ${agoWord(r.done)}`,
-        action: { label: 'راجع فلوسك', target: 'screen:moneyReview' },
+        action: { label: 'مطابقة الرصيد', target: 'screen:moneyReview' },
       };
     },
   },
@@ -199,7 +199,7 @@ export const A_MONEY: Question84[] = [
         });
       return {
         n: 10, shape: 'list',
-        sentence: rows.length === 0 ? [w('لا صندوق تحت الصفر.')] : [c(rows.length), w(' حركات. تأكد من الصندوق الذي اخترته فيها.')],
+        sentence: rows.length === 0 ? [w('لا صندوق سالب.')] : [c(rows.length), w(' حركات. تأكد من الصندوق الذي اخترته فيها.')],
         value: null, source: 'حركات خرجت من صندوق صار تحت الصفر، الأحدث أولاً',
         list: { rows },
         action: rows[0] === undefined ? undefined : { label: 'افتح الحركة', target: rows[0].id! },

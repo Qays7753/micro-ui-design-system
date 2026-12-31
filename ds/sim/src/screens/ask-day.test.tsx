@@ -166,12 +166,12 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(card.textContent).toContain('7.000');
     expect(card.textContent).toContain('طباعة'); // البند من كلام المستخدم لا نصاً ثابتاً
     expect(card.textContent).toContain('أخرى'); // النوع من سؤاله (1ح)
-    expect(card.textContent).toContain('الكاش');
+    expect(card.textContent).toContain('نقد');
     /* ك7: لا «احفظ» بعرض شاشة قديم — الزر الوحيد «تأكيد» وهو وحده
        يحفظ (لا شيء قبله). */
     expect(screen.queryByRole('button', { name: 'احفظ' })).toBeNull();
     await press(screen.getByRole('button', { name: 'تأكيد' }));
-    /* §6 (بلا الصف 5): «يحفظ…» ثم الإيصال يثبت (receipt-hold) ثم تنزل
+    /* §6 (بلا الصف 5): «جارٍ الحفظ…» ثم الإيصال يثبت (receipt-hold) ثم تنزل
        المحادثة معتمة فتسجَّل الحركة عند اكتمال الخروج ثم Toast التراجع. */
     await act(async () => {
       await vi.advanceTimersByTimeAsync(2500);
@@ -189,7 +189,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   /* أمر الجولة 3 البند 6: زر «اسأل» في شريط السائق صار شعاراً ساكناً
      (بلا ضغط ولا ضغطة طويلة) فلا مدخل للسائق إلى اسأل من شريطه —
      اختبار «السائق يسأل عن المالية: خارج صلاحياتك» حُذف لأن مشهده
-     (فتح السائق اسأل من الشريط) لم يعد موجوداً بالتصميم المعتمد. */
+     (فتح السائق اسأل من الشريط) لم يعد متاحاً بالتصميم المعتمد. */
 
   test('إخفاء المبالغ يسري على الأجوبة', async () => {
     await openAsk('Zman Greens');
