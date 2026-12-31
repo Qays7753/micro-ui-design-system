@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
+import { FIT_LADDERS } from '../../lib/fit-amount';
 import { getMoneyTexts } from '../../i18n/ar';
 import { Money } from './Money';
 import { MoneyStates } from './Money.states';
@@ -769,3 +770,17 @@ describe('Money unit="small" — the market\'s big price (276/6, ROUND-FIX B1)',
     expect(container.querySelector('.mds-money-unit')).toBeNull();
   });
 });
+
+describe('Money size="section" — the hero split amounts (ROUND-FIX B4, 4-dashboard §4.1)', () => {
+  it('rides the title-section trio and steps down its own ladder', () => {
+    const { container } = render(<Money value="1,280.000" size="section" />);
+    expect(container.querySelector('.mds-money')?.className).toContain('mds-money--section');
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.mds-money.mds-money--section {'));
+    const body = rule.slice(0, rule.indexOf('}'));
+    expect(body).toContain('font-size: var(--mds-fit-size, var(--mds-type-title-section-size))');
+    expect(body).toContain('font-weight: var(--mds-type-title-section-weight)');
+    expect(FIT_LADDERS.section[0].size).toContain('title-section');
+  });
+});
+

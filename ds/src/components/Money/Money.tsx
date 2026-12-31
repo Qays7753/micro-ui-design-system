@@ -93,7 +93,7 @@ export function Money({
     else if (ref) ref.current = node;
   }, [ref]);
   const fitLadder =
-    size === 'hero' ? FIT_LADDERS.moneyHero : size === 'title' ? FIT_LADDERS.title : size === 'lg' ? FIT_LADDERS.lg : FIT_LADDERS.md;
+    size === 'hero' ? FIT_LADDERS.moneyHero : size === 'title' ? FIT_LADDERS.title : size === 'section' ? FIT_LADDERS.section : size === 'lg' ? FIT_LADDERS.lg : FIT_LADDERS.md;
   useFitAmount({
     content: rootRef,
     ladder: fitLadder,

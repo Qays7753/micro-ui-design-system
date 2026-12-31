@@ -71,6 +71,8 @@ export const FIT_LADDERS = {
   moneyHero: [step('display-hero'), step('number-lg'), step('title-section'), step('title-card'), step('amount-row'), step('label-strong')],
   /** Money size title (title-screen 28 — the balance head's total, item 272). */
   title: [step('title-screen'), step('title-section'), step('title-card'), step('amount-row'), step('label-strong')],
+  /** Money size section (title-section) — the hero's «دخل وخرج» amounts. */
+  section: [step('title-section'), step('title-card'), step('amount-row'), step('label-strong'), step('caption-strong')],
 } as const;
 
 /** Slack in px: sub-pixel rounding on the two engines must not flip a step. */
