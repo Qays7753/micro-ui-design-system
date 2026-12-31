@@ -512,6 +512,13 @@
   font-size: var(--mds-type-title-card-size);
   line-height: var(--mds-type-title-card-line);
   font-weight: var(--mds-type-title-card-weight);
+  /* DIAGNOSIS 272 (جولة الإصلاح ج8): the form sheet's title WRAPS to a
+     second line instead of truncating — the money models' long titles
+     («حركة جديدة لورشة الياسمين…») read whole; the money screens did
+     this from their own CSS until the component owned it. */
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .mds-sheet--size-full .mds-sheet-body {

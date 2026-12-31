@@ -2046,6 +2046,16 @@ button.lab-pending:disabled {
   color: var(--mds-color-text-primary);
 }
 
+/* DIAGNOSIS 278: the sample's raw navigation buttons carry the two states
+   every pressable element owes (23.2): the press tints, the disabled dims. */
+.lab-search-nav button:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-search-nav button:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* 13-market kit (الجزء 2): صف العدّاد تحت بطاقات الشرائح — S12 حرفياً
    (.qt margin-top 8 داخل بطاقة .pc). */
 .lab-market-kit-qt {

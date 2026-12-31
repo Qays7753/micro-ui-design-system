@@ -95,8 +95,13 @@
   }
 }
 
+/* lib-review R2/18 (جولة الإصلاح ج8): ONE disabled look for the fields —
+   TextField's grey (base.css .mds-field--disabled): disabled-bg fill and
+   border, disabled-fg text. The old rule kept the white pill and only
+   dimmed the border, so a disabled search read as a working one. */
 .mds-search-field--disabled {
-  border-color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-bg);
 }
 
 .mds-search-field--disabled .mds-search-field-input,
