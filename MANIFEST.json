@@ -1,5 +1,5 @@
 {
-  "AGENTS.md": "1c23c5aa043be616bb2e5c815efd1ad80b435f54922bf69630fe98d0c3b4c7b1",
+  "AGENTS.md": "b865c46e341d530f505973d0ba7471f42270daf4c884a2868929496fa96d323f",
   "CHANGELOG.md": "8e08601bc953f85ec50fb8fe2788c8dade72acfa63cf46dad4dc5c8351910c1b",
   "DESIGN.md": "9bf64de78547131343145daa45a806e90da5d45499e17f9b77ab4a479dce9988",
   "README.md": "91a78a501f983ac3ef4fcaa1b0e07fd4a54608debe5b6a52a7a3220bcb730584",
@@ -1184,7 +1184,7 @@
   "docs/design-system/micro-r3-1/2-money-tiles/screens/M07.png": "f972a3492a2a33b3a25478671144463787a748267d4f7f7096bd38e8aa9d8f24",
   "docs/design-system/micro-r3-1/2-money-tiles/screens/M08.png": "4a67d30fde05ee27333f0a4969afb141b9c701e4b7101d50dec56f18c21130a2",
   "docs/design-system/micro-r3-1/2-money-tiles/screens/M09.png": "4187aac5b5d1f3602cca63cf26335e4cadb74ca9a51d3620da37a8758b50124f",
-  "docs/design-system/micro-r3-1/DECISIONS.md": "1c662ee9a3ab12d093e8dffbe46f3ee4c679e412e747efe5131bc0ea6e7e1810",
+  "docs/design-system/micro-r3-1/DECISIONS.md": "0de8fcd97f628c1093b2a203922da47758054c20073c41328a190ac321ef08ab",
   "docs/design-system/micro-r3-1/START-HERE.md": "7c0ccbd72eaabea96c524097f06122feca309ed61941e142a77576f05b88d6ed",
   "docs/design-system/micro-r3-2/1-orders/MICRO-ORDERS-TOOLS-1.0.md": "7952684dba1b528fe508962e7ebbdb6c70f624a5b7f040100f219d951f01289a",
   "docs/design-system/micro-r3-2/1-orders/MICRO-ORDERS-TOOLS.html": "fa2b1c54faddf72e4fac9edc8f27993a918480ae5791c54a0e174cf5bce27eea",
@@ -2941,6 +2941,7 @@
   "docs/design-system/standard-4.0-images/terracotta-4-delivery.png": "6475bc3fe0ab306edbd05f5dbec4d42f2775d7b253ce7eb9b02083a39c35ef28",
   "docs/design-system/standard-4.0-images/terracotta-5-market.png": "b81dd51db40c357f1fb49a3404f1a3b1962e46a91bebdae6941675d0af065fac",
   "docs/design-system/tokens.json": "f7f18c3b4c31a6f466c0acaeb5e4e9cc9cc3525b17de63d6c7be864e4b55747c",
+  "docs/design-system/ui-texts/MICRO-UI-TEXTS-2026-12-31.md": "2341d832b07e7e33e866270d482ed91552c87feca9e9ccfc5a57ab41bd20897c",
   "docs/plans/access-gateway-2026-11-18/auth-screen-compositions.md": "5678be40b887245628b9fb69924f43d081eead959ab5b19582858179f646eb66",
   "docs/plans/access-gateway-2026-11-18/google-only-access-gateway.md": "90aa5e13c50138c4cc0a9244c156f4923bff8c0ca85613cfec0b6234782f2de6",
   "docs/plans/component-readiness-2026-11-17/PLAN.md": "45b60646addd0a8fe0cdec38d09c27c8810fe759521071ab9bc07a96bb26d880",
