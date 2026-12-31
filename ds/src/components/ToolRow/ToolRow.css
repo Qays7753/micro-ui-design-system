@@ -27,15 +27,6 @@
   container-type: inline-size;
 }
 
-/* الحد بالرِم لا بالبكسل (سابقة Tile): الخط يكبر فيقرأ الصفُ العرضَ نفسه
-   أضيق. دون 13rem لا يتّسع الصف (زران 48 + الشهر + أدوات 96 + تبديل 48)،
-   فيأخذ الشهر سطره وحده وتبقى الأدوات والتبديل في سطر تحته. الرقم
-   حرفي: ‏var() لا يُحل داخل شرط @container على المحركين المدعومين. */
-@container (max-width: 13rem) {
-  .mds-tool-row-start {
-    flex: 1 0 100%;
-  }
-}
 
 /* A group of tools rides as ONE flex item. The reference's groups carry
    NO inner gap — the 48 boxes hold their own 4px breathing around the
@@ -71,4 +62,14 @@
   align-items: center;
   flex: 0 0 auto;
   min-width: 0;
+}
+
+/* الحد بالرِم لا بالبكسل (سابقة Tile): الخط يكبر فيقرأ الصفُ العرضَ نفسه
+   أضيق. دون 13rem لا يتّسع الصف (زران 48 + الشهر + أدوات 96 + تبديل 48)،
+   فيأخذ الشهر سطره وحده وتبقى الأدوات والتبديل في سطر تحته. الرقم
+   حرفي: ‏var() لا يُحل داخل شرط @container على المحركين المدعومين. */
+@container (max-width: 13rem) {
+  .mds-tool-row-start {
+    flex: 1 0 100%;
+  }
 }
