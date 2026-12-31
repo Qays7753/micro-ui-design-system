@@ -734,6 +734,17 @@ body .mds-sheet {
   overflow-wrap: anywhere;
 }
 
+/* MICRO-R8/3 ‏5-settings.css: ما لا يلمسه المسح — بلا لون (ليس تحذيراً). */
+.sim-wipe-keep {
+  display: grid;
+  gap: var(--mds-space-4);
+  padding-inline: var(--mds-space-16);
+}
+
+.sim-wipe-keep h3,
+.sim-wipe-keep p { margin: 0; }
+.sim-wipe-keep p { color: var(--mds-color-text-secondary); }
+
 .sim-wipe-counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));

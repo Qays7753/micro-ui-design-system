@@ -287,6 +287,11 @@ export interface UiState {
   /** القائمة الجديدة: طبقة داخلية مفتوحة فوقها (k05..k10 والمساعدة
    *  ونزّل مايكرو كطبقة) — الجسر يغلقها قبل اللوحة عند رجوع الهاتف. */
   panelPage: string | null;
+  /** MICRO-R8/3 ‏5-wipe (W17–W20): المسح نجح على السيرفر وبقي تنظيف
+   *  هذا الهاتف (النسخة القديمة فيه) — فبداية «مشروعي الآن» تعرض «بقي
+   *  تنظيف هذا الهاتف.» مع «أعد المحاولة» (W19)، وصف المسح في «إعدادات
+   *  المشروع» يصير «نظّف هذا الهاتف» (W20). يُصفَّر حين ينجح التنظيف. */
+  phoneCleanupPending: boolean;
   /** M7/ح26 — الوصل المعلّق: الحفظ يسجّله، وLandedWatcher يفعّله لحظة
    *  onClosed (ت11 الجديد: بعد onSaveShown ثم إغلاق الورقة). */
   landPending: LandState | null;
@@ -928,6 +933,7 @@ export type SimAction =
   | { type: 'ui/notifyPrefs'; patch: Partial<UiState['notifyPrefs']> } // K09: مفاتيح الإشعارات في الحالة
   | { type: 'settings/reset' } // حذف الحساب شكليًا: تصفير تحريرات القائمة
   | { type: 'ui/panelPage'; id: string | null } // القائمة الجديدة: طبقة داخلية فوقها
+  | { type: 'ui/phoneCleanupPending'; pending: boolean } // MICRO-R8/3 W17–W20: بقي تنظيف هذا الهاتف
   | { type: 'ui/accountPanel'; open: boolean } // المجموعة 3: لوحة الحساب (MAIN-SCREENS §5)
   | { type: 'settings/apply'; patch: Partial<UiState['settingsEdits']> }
   | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed
