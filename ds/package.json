@@ -40,8 +40,7 @@
   },
   "peerDependencies": {
     "react": "^19",
-    "react-dom": "^19",
-    "vaul": "^1"
+    "react-dom": "^19"
   },
   "devDependencies": {
     "@phosphor-icons/core": "^2.1.1",

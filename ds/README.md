@@ -6,17 +6,28 @@ foundations: tokens, fonts, icons, Arabic copy and shared logic. Components
 arrive in later stages (see `docs/plans/design-system-batch1/PLAN.md`).
 
 Owner's lab link (updated every commit that touches `ds/`):
-`https://raw.githack.com/Qays7753/micro-ui-design-system/design-system/previews/ds-lab/standalone.html`
+`https://raw.githack.com/Qays7753/micro-ui-design-system/main/previews/ds-lab/standalone.html`
 
 ## Install
 
-Peer dependencies: `react` and `react-dom` (`^19`), and `vaul` (`^1`) for the
-bottom sheet (from S7).
+Peer dependencies: `react` and `react-dom` (`^19`) — nothing else (the bottom
+sheet is the library's own; `vaul` is not used).
+
+`@micro/ds` lives in the `ds/` folder alone; the repository ROOT is a different
+package (the legacy `@micro/ui`), so a git install of the repo installs the
+wrong library. Until a tag is published, pack `ds` alone and install the
+tarball — the path `tools/ds-gates/ds-install.py` proves on every push (an
+empty React app, `npm install` of the tarball, `vite build`, the Button
+renders from `node_modules`):
 
 ```bash
-# from the repo (GitHub tag ds-v0.1.0 or a packed tarball)
-pnpm add @micro/ds
+git clone https://github.com/Qays7753/micro-ui-design-system.git
+cd micro-ui-design-system
+npm pack ./ds                      # → micro-ds-<version>.tgz
+npm install /absolute/path/to/micro-ds-<version>.tgz   # in your app
 ```
+
+The tarball carries `dist/`, `README.md` and `CHANGELOG.md` only.
 
 ## Use
 
@@ -30,10 +41,12 @@ const money = formatMoney('12.500', { texts: getMoneyTexts() });
 
 CSS import order (already handled inside `styles.css`): base defaults → token
 variables (`--mds-*`) → fonts (which insert the metric-matched fallbacks into
-the two font stacks) → icon rules. Tailwind 4 users additionally import
-`@micro/ds/src/tokens/tailwind-theme.css` (or copy it) so Tailwind's color /
-spacing / radius / font / text namespaces map to our tokens instead of
-Tailwind's defaults (BRIEF 0.7).
+the two font stacks) → icon rules. Tailwind 4 users point their `@theme` at
+the `--mds-*` variables so Tailwind's color / spacing / radius / font / text
+namespaces map to our tokens instead of Tailwind's defaults (BRIEF 0.7) — the
+pattern is `ds/consumer-test/src/tailwind-bridge.css`; the generated
+`ds/src/tokens/tailwind-theme.css` in the repository is the reference (the
+package ships `dist/` only).
 
 ## Change the library's texts from your app (overrideTexts)
 

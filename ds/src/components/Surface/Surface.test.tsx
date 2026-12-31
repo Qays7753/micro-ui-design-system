@@ -62,6 +62,26 @@ describe('Surface (BRIEF 9.2, 23.1(5), 23.21)', () => {
     // a pressable focus surface presses to the focus-pressed role, not surface-pressed
     expect(css).toMatch(/\.mds-surface--focus\.mds-surface--pressable:active\s*\{[^}]*--mds-role-surface-focus-pressed/);
   });
+
+  it('radius="xl" (MICRO-PANEL-2.0 §8, decision 6): the panel/settings card class — radius.xl and no border; lg by default', () => {
+    const { container } = render(<Surface radius="xl">{TITLE}</Surface>);
+    const xl = container.querySelector('.mds-surface') as HTMLElement;
+    expect(xl.classList.contains('mds-surface--radius-xl')).toBe(true);
+    expect(SurfaceStates).toContain('radiusXl');
+    // the default keeps the lg card untouched
+    const plain = render(<Surface>{TITLE}</Surface>).container.querySelector('.mds-surface') as HTMLElement;
+    expect(plain.classList.contains('mds-surface--radius-xl')).toBe(false);
+    // the approved shape is ONE row of the spec's table: «البطاقة: surface،
+    // واستدارة radius.xl (24)، بلا حد» — both halves live in the one rule
+    const css = readFileSync(join(__dirname, 'Surface.css'), 'utf8');
+    const rule = css.match(/\.mds-surface--radius-xl\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('border-radius: var(--mds-radius-xl)');
+    expect(rule).toContain('border: none');
+    // the base card is the lg + hairline pair
+    const base = css.match(/\n\.mds-surface\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(base).toContain('border-radius: var(--mds-radius-lg)');
+    expect(base).toContain('solid var(--mds-color-surface-edge)');
+  });
 });
 
 describe('Surface pressable contract (البند 154 — 75ج.1 «رصيدك»)', () => {
