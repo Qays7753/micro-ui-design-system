@@ -19,6 +19,10 @@ export interface MonthGridRange {
 /** The selection: a single date, or the range draft in range mode. */
 export type MonthGridValue = string | MonthGridRange;
 export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'children'> {
+    /** `bleed` (أمر المالك، جولة المكوّنات — البند 3): الشبكة تتجاوز
+     *  حشوة صفحة الطلبات بمقدار space-2 من كل جانب فتلتصق خلاياها
+     *  بحافة الصفحة كما في نموذج 6-orders O01. مكان قاعدة كانت في الشاشة. */
+    bleed?: boolean;
     /** The displayed month, MM/YYYY («11/2026» — the label's own month form).
      * The PARENT owns it (the DatePicker composition rides the sheet's
      * PeriodSwitcher month); the grid never steps it itself. */
