@@ -53,6 +53,12 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
      *  and returning to the opener on close. Purely additive: without it the
      *  sheet behaves exactly as before. */
     size?: 'auto' | 'full';
+    /** MICRO-ADMIN (31/12/2026): where the sheet opens from laptop-min (1024)
+     *  up. `side` = a full-height window at the inline end, no dimming, so the
+     *  content beside it stays readable while a reason is written; `center` =
+     *  a window in the middle (a confirmation). Below 1024 both are exactly
+     *  the sheet they were. Default `bottom`: unchanged at every width. */
+    placement?: 'bottom' | 'side' | 'center';
     /** An extra affordance in the sheet's HEADER, beside the close at the
      *  inline end (BATCH2-SPECS §1.14: the tier editor's delete — the
      *  title starts at the inline start, so a start-side slot would ride

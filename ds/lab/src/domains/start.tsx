@@ -5,7 +5,7 @@
  * هنا (تُبنى في المحاكاة بعد نشر 0.20.0 بأمر الجزء 3).
  */
 import { useState } from 'react';
-import { StepList, StartCard, StartArt, PhotoCrop, Surface, Button } from '@micro/ds';
+import { StepList, StartCard, StartArt, PhotoCrop, Surface, Button, ShareIcon, PlusIcon, PhoneIcon, ar } from '@micro/ds';
 import type { DomainSection } from './index';
 /* الرسومات من art/ كما هي بلا تعديل (§11.1 «تُستعمل كما هي») —
    تُستورد نصًا وتُحقن داخل عنصر الرسم. */
@@ -43,6 +43,24 @@ function StepListGarden() {
         <Surface>
           <div style={{ padding: 'var(--mds-space-16)' }}>
             <StepList label="خطوات إنشاء الحساب" items={STEPLIST_STATE_ITEMS[stepState]} />
+          </div>
+        </Surface>
+      </div>
+      {/* جولة الإصلاح (R3/8): خطوات التنزيل — نموذج design-kit/10 ‏.sp:
+          ميدالية أيقونة في طرف كل سطر (صورة الزر الذي سيُضغط) وفاصل
+          شعري بين السطور؛ البطاقة من Surface. */}
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">{ar['lab.stepList.keys'].text}</span>
+        <Surface>
+          <div style={{ padding: '0 var(--mds-space-16)' }}>
+            <StepList
+              label="خطوات التنزيل"
+              items={[
+                { label: 'اضغط النقاط الثلاث', line: 'بجانب العنوان، أسفل الشاشة', trailing: <ShareIcon size={24} /> },
+                { label: 'اختر «أضف إلى الشاشة الرئيسية»', line: 'أو «نزّل التطبيق»', trailing: <PlusIcon size={24} /> },
+                { label: 'افتح مايكرو من شاشتك الرئيسية', line: 'مثل أي تطبيق', trailing: <PhoneIcon size={24} /> },
+              ]}
+            />
           </div>
         </Surface>
       </div>

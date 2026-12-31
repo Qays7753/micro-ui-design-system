@@ -14,7 +14,6 @@ export const SheetStates = [
   'dragging',
   'pastThreshold',
   'stacked',
-  'fullscreen',
-] as const;
+  'fullscreen', 'side', 'center'] as const;
 
 export type SheetStateId = (typeof SheetStates)[number];
