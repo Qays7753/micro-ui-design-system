@@ -410,3 +410,41 @@ describe('ChartBars previous and axis (ROUND-FIX B4, 4-dashboard §4.4)', () => 
     expect(badge.querySelector('.mds-chart-bars-badge-previous')?.textContent).toContain('92');
   });
 });
+
+describe('ChartBars time direction (4-dashboard §3, ROUND-FIX د1)', () => {
+  it('the OLDEST slot sits on the LEFT and the NEWEST on the right: row-reverse on the RTL page, DOM order (the reader\'s order) unchanged, no mirror', () => {
+    const { container } = render(<ChartBars items={DAYS} />);
+    const slots = [...container.querySelectorAll('.mds-chart-bars-slot')];
+    expect(slots[0].textContent).toContain('23/11');
+    expect(slots[6].textContent).toContain('29/11');
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    expect(css).toMatch(/\.mds-chart-bars-plot\s*\{[^}]*flex-direction:\s*row-reverse/);
+    expect(css).not.toMatch(/scaleX\(-1\)/);
+  });
+
+  it('the touch reads the slot under the finger from the LEFT: the first fifth of the plot is the OLDEST bar', () => {
+    const { container } = render(<ChartBars items={DAYS} />);
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 280 }) as DOMRect;
+    fireEvent.pointerDown(plot, { clientX: 20, pointerId: 1 });
+    const slot = container.querySelector('[data-ds-scrub]') as HTMLElement;
+    expect(slot.querySelector('.mds-chart-bars-label-text')?.textContent).toBe('23/11');
+    expect(container.querySelector('.mds-chart-bars-badge')?.textContent).toContain('120');
+    fireEvent.pointerMove(plot, { clientX: 270, pointerId: 1 });
+    const last = container.querySelector('[data-ds-scrub]') as HTMLElement;
+    expect(last.querySelector('.mds-chart-bars-label-text')?.textContent).toBe('29/11');
+  });
+
+  it('the edge labels keep their page toward the INSIDE: the first slot\'s runs right (inset-inline-start) and the last slot\'s left (inset-inline-end)', () => {
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    expect(css).toMatch(/\.mds-chart-bars-slot:first-child \.mds-chart-bars-label\s*\{[^}]*inset-inline-start:\s*calc\(-1 \* 100%\)/);
+    expect(css).toMatch(/\.mds-chart-bars-slot:first-child \.mds-chart-bars-label\s*\{[^}]*justify-content:\s*flex-end/);
+    expect(css).toMatch(/\.mds-chart-bars-slot:last-child \.mds-chart-bars-label\s*\{[^}]*inset-inline-end:\s*calc\(-1 \* 100%\)/);
+    expect(css).toMatch(/\.mds-chart-bars-slot:last-child \.mds-chart-bars-label\s*\{[^}]*justify-content:\s*flex-start/);
+    // The latest rule comes BEFORE the edge rules, so an edge slot keeps its edge page.
+    const latest = css.indexOf("[data-ds-label='latest'] .mds-chart-bars-label");
+    const first = css.indexOf('.mds-chart-bars-slot:first-child .mds-chart-bars-label');
+    expect(latest).toBeGreaterThan(-1);
+    expect(latest).toBeLessThan(first);
+  });
+});
