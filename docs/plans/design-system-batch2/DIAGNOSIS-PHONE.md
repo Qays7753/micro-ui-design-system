@@ -2508,3 +2508,9 @@
 - **الدليل:** ‏`ds/src/components/SidePanel/SidePanel.test.tsx` (‏layout="list")، و`reports/c3-item3/after.json` (‏`panel_360`).
 - **الحالة:** متاح على main بعد رفعة الثالث للبند 3؛ بقية طلبات 276 كما هي عند الرابع.
 
+### 283. ds-states يعدّ أيام الأسبوع المطويّ في MonthGrid (‏`visibility: hidden` بعمد) عناصر تفاعلية بلا ضغط — 4 مخالفات على شريحة month-grid (‏544:614) على main وبعده (رصد الوكيل الثالث، جولة المكوّنات البند 4، 31/12/2026)
+- **الرصد (chromium):** ‏`ds-states --engine chromium --slice 544:582` و`583:614`: ‏`<button> «1 تشرين الثاني، أحد» shows no :active style change` و«2 تشرين الثاني، اثنين» في عيّنتَي «تقدّم ½» و«اكتساح حي» (المختبر). اليومان في الأسبوع الأول المطوي (‏`.mds-month-week--folded`)، والمكوّن يخفيه بعمد (‏MonthGrid.css: «لا شبح قابل للتركيز تحت الإصبع» — visibility: hidden). نفس المخالفات الأربع على شجرة main قبل أي تعديل من الثالث (‏`562221812`).
+- **الرأي:** ليس عيباً في المكوّن (الطيّ يخفي ما لا يُلمس) بل في جمع البوابة: عنصر `visibility: hidden` (أو داخل أسبوع مطويّ) ليس تفاعلياً فلا يُختبر ضغطه. البوابة ملك الرابع، فلم تُمسّ.
+- **الدليل:** ‏`uv run python tools/ds-gates/ds-states.py --engine chromium --slice 544:614`؛ و`scripts-local/month-vis.py` عند الثالث يبيّن `vis: hidden` لليوم 1 في العيّنتين.
+- **الحالة:** مفتوحة عند الرابع.
+
