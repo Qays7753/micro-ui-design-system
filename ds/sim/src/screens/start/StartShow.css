@@ -26,9 +26,13 @@
   border-block-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
-/* رقم الشاشة من المجموع في الوسط: تسمية ثانوية بأرقام ثابتة العرض. */
+/* رقم الشاشة من المجموع في الوسط: تسمية ثانوية بأرقام ثابتة العرض.
+   سطر واحد دائماً (فحص المنسق 31/12): من الشاشة 10 كان «10 / 18» ينكسر
+   ثلاثة أسطر عند 320 لأن زر «تخطَّ إلى السيناريوهات» يزاحمه على العرض
+   (قياس chromium: 16×60px)؛ الآن لا يلتف، والزر الطويل يلتف هو. */
 .sim-startshow-count {
   flex: 1;
+  white-space: nowrap;
   text-align: center;
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);

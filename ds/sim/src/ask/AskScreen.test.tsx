@@ -1101,3 +1101,32 @@ describe('MICRO-R8 · البند 5 — «اسأل» في المشروع الفا
   });
 });
 
+describe('البند 4 (أمر الوكيل الخامس) — سؤال المتابعة بعد جواب ربح', () => {
+  test('«وبالشهر الماضي؟» بعد «كم ربحت هالشهر؟»: جواب ربح الشهر الماضي، بلا بطاقة إذن ولا «لم أفهم»', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم ربحت هالشهر؟');
+    await settle();
+    expect(document.querySelectorAll('.sim-ask-turn').length).toBe(1);
+    typeAndSend('وبالشهر الماضي؟');
+    await settle();
+    const turns = document.querySelectorAll('.sim-ask-turn');
+    expect(turns.length).toBe(2);
+    const last = turns[1]!;
+    expect(last.textContent).toContain('الشهر الماضي.');
+    expect(last.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    expect(last.textContent).not.toContain('لم أفهم');
+    expect(last.textContent).not.toContain('عن أي شيء');
+    // المصدر اسم الشهر الماضي لا «حتى اليوم»
+    expect(last.textContent).not.toContain('حتى اليوم');
+  });
+
+  test('بلا سؤال سابق: «ومبارح؟» أول كلام → «عن أي شيء؟» بخيارات، لا بطاقة إذن', async () => {
+    renderAskScreen('owner');
+    typeAndSend('ومبارح؟');
+    await settle();
+    const fresh = document.querySelector('.sim-ask-turn')!;
+    expect(fresh.textContent).toContain('عن أي شيء؟');
+    expect(fresh.querySelector('[data-sim-ask-assistant-consent]')).toBeNull();
+    expect(fresh.querySelectorAll('[data-sim-ask-plausible] button').length).toBeGreaterThan(0);
+  });
+});

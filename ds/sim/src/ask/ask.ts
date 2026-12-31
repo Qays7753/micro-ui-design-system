@@ -9,6 +9,7 @@ import { DRIVER_FINANCE_KEYS, QUESTIONS, availableQuestions } from './answers';
 
 export { availableQuestions };
 import { findQuestion84, parts84 } from './questions84';
+import type { FollowPeriod } from './q84/shared';
 import { stageAnswer } from './stage';
 import { matchesKeys, normalizeArabic } from './normalize';
 import type { AskResult, SimStateLike } from './types';
@@ -69,14 +70,52 @@ export function nearestOptionsOf(role: AskRole, text: string): string[] {
   ];
 }
 
-/** The engine. nowMinutes = the device clock (minutes since midnight) for س4. */
-/** جواب السؤال كاملاً: المحرك، ثم عقد المشروع الفارغ أو بلا مشروع
- *  (MICRO-R8 القسم 4: لا رقم قبل أول حركة تصنعه — stage.ts). */
-export function answerQuestion(state: SimStateLike, question: string, nowMinutes: number): AskResult {
-  return stageAnswer(state, question, answerWithEngine(state, question, nowMinutes));
+/** MICRO-R8 (أمر الوكيل الخامس، البند 4): سؤال المتابعة بالفترة وحدها —
+ *  «وبالشهر الماضي؟»، «ومبارح؟»، «وهالأسبوع؟» (بواو العطف أو بلاها، وبعلامة
+ *  الاستفهام أو بلاها). يعود بالفترة، أو undefined إذا كان السؤال شيئاً آخر. */
+const PERIOD_PATTERNS: readonly [FollowPeriod, RegExp][] = [
+  ['lastMonth', /^(?:و)?(?:ب)?(?:(?:ال)?شهر(?:ال)?ماضي|قبلشهر|الشهرالليطافي)$/],
+  ['thisMonth', /^(?:و)?(?:ب)?(?:ه(?:ذا|ال)شهر|هذاالشهر)$/],
+  ['lastWeek', /^(?:و)?(?:ب)?(?:(?:ال)?اسبوع(?:ال)?ماضي|قبل(?:ال)?اسبوع)$/],
+  ['thisWeek', /^(?:و)?(?:ب)?(?:ه(?:ذا|ال)(?:ا)?سبوع)$/],
+  ['yesterday', /^(?:و)?(?:ب)?(?:مبارح|امبارح|البارحه|البارح)$/],
+  ['today', /^(?:و)?(?:ب)?(?:اليوم|النهارده)$/],
+];
+export function followUpPeriod(text: string): FollowPeriod | undefined {
+  const n = normalizeArabic(text).replace(/[؟?\s]/g, '');
+  return PERIOD_PATTERNS.find(([, re]) => re.test(n))?.[0];
 }
 
-function answerWithEngine(state: SimStateLike, question: string, nowMinutes: number): AskResult {
+/** خيارات «عن أي شيء؟»: الأسئلة المعروفة لهذه الفترة. */
+export const PERIOD_OPTIONS: Readonly<Record<FollowPeriod, readonly string[]>> = {
+  thisMonth: ['كم ربحت هالشهر؟', 'كم بعت اليوم؟ ومبارح؟'],
+  lastMonth: ['ربحي أحسن من الشهر الماضي؟', 'مبيعات تشرين الأول؟'],
+  thisWeek: ['كم بعت هالأسبوع؟', 'شو لازم أدفع هالأسبوع؟'],
+  lastWeek: ['كم بعت هالأسبوع؟', 'شو دفعاتي الثابتة كل شهر؟'],
+  today: ['كم بعت اليوم؟ ومبارح؟', 'شو عندي اليوم؟'],
+  yesterday: ['كم بعت اليوم؟ ومبارح؟', 'شو عندي اليوم؟'],
+};
+
+/** The engine. nowMinutes = the device clock (minutes since midnight) for س4. */
+/** جواب السؤال كاملاً: المحرك، ثم عقد المشروع الفارغ أو بلا مشروع
+ *  (MICRO-R8 القسم 4: لا رقم قبل أول حركة تصنعه — stage.ts).
+ *  lastQuestion: السؤال السابق الذي جاء جوابه — لسؤال المتابعة بالفترة (البند 4). */
+export function answerQuestion(state: SimStateLike, question: string, nowMinutes: number, lastQuestion?: string): AskResult {
+  return stageAnswer(state, question, answerWithEngine(state, question, nowMinutes, lastQuestion));
+}
+
+/** سؤال المتابعة على السؤال السابق: جوابه بنفس الشكل على الفترة الجديدة، أو «عن أي شيء؟». */
+function followUpAnswer(state: SimStateLike, period: FollowPeriod, lastQuestion: string | undefined): AskResult {
+  const m = lastQuestion === undefined ? undefined : findQuestion84(lastQuestion);
+  const follow = m?.q.followUp;
+  if (m !== undefined && follow !== undefined) {
+    const answer84 = follow(state, m.param, period);
+    return { status: 'answer', parts: parts84(answer84, state.amountsHidden === true), answer84 };
+  }
+  return { status: 'plausible', text: 'عن أي شيء؟', options: PERIOD_OPTIONS[period] };
+}
+
+function answerWithEngine(state: SimStateLike, question: string, nowMinutes: number, lastQuestion?: string): AskResult {
   const role = askRoleOf(state);
 
   // The driver asking about finances: خارج صلاحياتك (§5.3) — before anything else.
@@ -117,6 +156,11 @@ function answerWithEngine(state: SimStateLike, question: string, nowMinutes: num
   if (role !== 'driver' && matchesKeys(question, ['ربح'])) {
     return { status: 'limit', text: 'لا أملك بيانات كافية لهذا السؤال.' };
   }
+
+  // MICRO-R8 (البند 4): «وبالشهر الماضي؟» بعد جواب ربح أو مبيعات — على السؤال
+  // السابق، وبلا سؤال سابق (أو سؤال لا فترة له) «عن أي شيء؟» لا بطاقة الإذن.
+  const period = followUpPeriod(question);
+  if (period !== undefined) return followUpAnswer(state, period, lastQuestion);
 
   // MICRO-R8: «مبيعات الشهر الماضي؟» — الفترة وحدها ناقصة (شهر تشرين
   // الأول أم آخر 30 يوماً؟): يسأل القطعة الناقصة وحدها، ويغيّر كل خيار
