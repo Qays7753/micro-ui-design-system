@@ -108,3 +108,29 @@ describe('AmountField MANAGE (MANAGE-COMPONENTS-SPECS §3.2, PLAN-MANAGE MA3)', 
     expect(onChange).toHaveBeenLastCalledWith('0.5');
   });
 });
+
+describe('AmountField — the error line carries the icon; mode="on-dark" (ROUND-FIX ب8 R2/19 · ج2 item 272)', () => {
+  it('R2/19: the error caption is one line under the field WITH the icon (TextArea\'s anatomy)', () => {
+    const { container } = render(<AmountField label="المبلغ" value="" caption="اكتب المبلغ" state="error" onChange={() => undefined} />);
+    const help = container.querySelector('.mds-amount-field-help--error') as HTMLElement;
+    expect(help).not.toBeNull();
+    expect(help.querySelector('svg')).not.toBeNull();
+    expect(help.textContent).toContain('اكتب المبلغ');
+    const css = readFileSync(join(__dirname, 'AmountField.css'), 'utf8');
+    const block = css.slice(css.indexOf('.mds-amount-field-help--error {'));
+    expect(block.slice(0, block.indexOf('}'))).toContain('display: inline-flex');
+  });
+
+  it('an ordinary caption carries no icon', () => {
+    const { container } = render(<AmountField label="المبلغ" value="5" caption="بالدينار" onChange={() => undefined} />);
+    expect(container.querySelector('.mds-amount-field-help svg')).toBeNull();
+  });
+
+  it('mode="on-dark": the label and the help take the anchor\'s inks, the box is unchanged', () => {
+    const { container } = render(<AmountField label="كم معك الآن؟" value="120" caption="الدينار فقط" mode="on-dark" onChange={() => undefined} />);
+    expect(container.querySelector('.mds-amount-field--on-dark')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'AmountField.css'), 'utf8');
+    expect(css).toMatch(/\.mds-amount-field--on-dark \.mds-amount-field-label\s*\{[^}]*var\(--mds-color-on-anchor\)/s);
+    expect(css).toMatch(/\.mds-amount-field--on-dark \.mds-amount-field-help\s*\{[^}]*var\(--mds-color-on-anchor-secondary\)/s);
+  });
+});

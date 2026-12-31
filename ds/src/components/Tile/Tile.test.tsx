@@ -653,3 +653,14 @@ describe('Tile layout="action" (MICRO-R7 14-delivery §2 — مربّعا الت
     expect(css).toContain('.mds-tile-grid:has(.mds-tile-action-money--long)');
   });
 });
+
+describe('R3/10: the empty ghost stacks the icon above the word (F02)', () => {
+  it('the ghost main is a centred column, not a row', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const block = css.slice(css.indexOf('.mds-tile--empty .mds-tile-ghost-main {'));
+    const body = block.slice(block.indexOf('{') + 1, block.indexOf('}'));
+    expect(body).toContain('display: grid;');
+    expect(body).toContain('justify-items: center;');
+    expect(body).not.toContain('inline-flex');
+  });
+});

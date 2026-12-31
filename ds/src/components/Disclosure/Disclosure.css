@@ -93,3 +93,14 @@
     transition: none;
   }
 }
+
+/* R3/7 (31/12/2026): بطاقة الأسئلة — داخل Surface density="list" الحشوة
+   الأفقية للسطح صفر والصفوف تحمل حشوتها بنفسها؛ فمحتوى السؤال المفتوح
+   يأخذ حشوة الصف (16) من جهتيه وحشوة الصف تحته، ويجلس الإجابة تحت نص
+   السؤال لا على حافة البطاقة. الفواصل بين الأسئلة من قواعد Surface
+   نفسها (data-ds-row). */
+.mds-surface--list .mds-disclosure-content {
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block-end: var(--mds-layout-row-padding-block);
+}
+

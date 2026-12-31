@@ -14,8 +14,13 @@
 
 /* 200% / narrow sheets: when the cell would drop under 88 wide the grid
    becomes two columns (§2.2 item 6). The container query reads the GRID's
-   own width, so it holds wherever the grid lands (form column, sheet). */
-@container (max-width: var(--mds-size-choice-grid-2col-max)) {
+   own width, so it holds wherever the grid lands (form column, sheet).
+   ROUND-FIX B6 (تصحيح الدفعة 3، 1/1/2027): الشرط كان مكتوباً بـvar()
+   ولا يُحلّ داخل شرط @container — فيرفضه المتصفح ولا تنهار الشبكة
+   أبداً. القيمة الحقيقية 279px تعكس size.choice-grid-2col-max (279)
+   حرفياً (نمط ReviewCard نفسه: 15rem حرفياً)؛ إن تغيّر الرمز فليتغير
+   هذا السطر معه — والاختبار يربطهما. */
+@container (max-width: 279px) {
   .mds-choice-grid-cells {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

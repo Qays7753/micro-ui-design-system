@@ -21,7 +21,16 @@
   background-color: var(--mds-color-track);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-full);
+  /* R2/9 (31/12/2026): حين لا تتسع الأجزاء في صف واحد (أربعة خيارات على
+     خط 200% — الرابع كان يخرج من الإطار والشاشة) يلتفّ المسار إلى صفين
+     اثنين اثنين. الحاوي يقيس عرض المسار بوحدة em — أي بنسبة عرضه إلى
+     خطّه، لا بالبكسل — فالخط الكبير يقلّب الشرط نفسه: مسار 328 على خط
+     100% نحو 20em (صف واحد كما كان)، وعلى خط 200% نحو 10em (صفان). */
+  flex-wrap: wrap;
+  row-gap: var(--mds-layout-segmented-padding);
+  container-type: inline-size;
 }
+
 
 /* The segment: drawn 40 pill (size-segmented minus the 2x4 track padding),
    full radius, label typography.
@@ -158,3 +167,11 @@
 
 /* MICRO-R8: خياران أو ثلاثة، بالتساوي. */
 .mds-segmented--equal .mds-segmented-segment { flex: 1 1 0; }
+
+/* صفّان اثنان اثنان: كل جزء يأخذ نصف المسار ناقص نصف الفجوة. */
+@container (max-width: 12em) {
+  .mds-segmented-segment {
+    flex: 1 1 calc(50% - var(--mds-layout-segmented-padding));
+    max-inline-size: none;
+  }
+}

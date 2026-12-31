@@ -16,11 +16,13 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartStackedPart, ChartStackedProps } from './ChartStacked.types';
+import { ChartTitle } from '../../lib/chart-kit';
 import './ChartStacked.css';
 
 const MAX_PARTS = 4;
 
 export function ChartStacked({
+  label,
   items,
   hidden = false,
   className,
@@ -36,14 +38,18 @@ export function ChartStacked({
     .map((d) => `${d.label} ${d.percent}%`)
     .join(t('manage.arrowSr'));
 
+  const title = label === undefined || label === null ? null : <ChartTitle label={label} />;
+  const titleWords = typeof label === 'string' ? `${label}. ` : '';
   return (
+    <>
+    {title}
     <div
       ref={ref}
       id={id}
       style={style}
       className={['mds-chart-stacked', className].filter(Boolean).join(' ')}
       role="img"
-      aria-label={srName}
+      aria-label={titleWords + srName}
       data-ds-check="chart-stacked"
       {...rest}
     >
@@ -78,5 +84,6 @@ export function ChartStacked({
         ))}
       </span>
     </div>
+    </>
   );
 }

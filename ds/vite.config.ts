@@ -7,11 +7,12 @@
  * Build targets are derived from the browserslist query in package.json
  * (BRIEF section 0 / plan section 2: iOS 16.4+, Chrome 116+, Samsung 23+).
  */
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import browserslist from 'browserslist';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 
 const pkgDir = fileURLToPath(new URL('.', import.meta.url));
 
@@ -54,10 +55,28 @@ function esbuildTargetsFromBrowserslist(): string[] {
 
 const targets = esbuildTargetsFromBrowserslist();
 
+/**
+ * The Tailwind 4 theme ships WITH the package (BRIEF 0.7): the app writes
+ * `@import "@micro/ds/tailwind-theme.css";` next to `@micro/ds/styles.css`
+ * and every Tailwind colour / spacing / radius / text namespace resolves to
+ * our tokens (the generated file is var() references only). Emitted from the
+ * generated source as `dist/tailwind-theme.css`, never edited by hand.
+ */
+function shipTailwindTheme(): Plugin {
+  const theme = resolve(pkgDir, 'src/tokens/tailwind-theme.css');
+  return {
+    name: 'micro-ds-tailwind-theme',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'tailwind-theme.css', source: readFileSync(theme, 'utf8') });
+    },
+  };
+}
+
 export default defineConfig({
   // Relative asset URLs in the emitted CSS (dist/styles.css -> ./assets/...).
   base: './',
-  plugins: [react()],
+  plugins: [react(), shipTailwindTheme()],
   resolve: {
     // The library must stay self-contained: no path aliases into app code.
     alias: {},

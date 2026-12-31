@@ -336,6 +336,7 @@ export const tokens = {
       "line": 22,
       "weight": 600
     },
+    "money-unit-small-size": "0.6em",
     "money-fils-small-size": "68%",
     "money-fils-small-weight": "500",
     "money-fils-small-opacity": "0.9",
@@ -414,6 +415,12 @@ export const tokens = {
       "font": "display",
       "size": 30,
       "line": 40,
+      "weight": 500
+    },
+    "number-md": {
+      "font": "display",
+      "size": 20,
+      "line": 24,
       "weight": 500
     }
   },
@@ -521,7 +528,9 @@ export const tokens = {
     "notification-stack-shift": 10,
     "notifications-empty-top": 96,
     "page-search-clear": 58,
-    "page-search-padding": 14
+    "page-search-padding": 14,
+    "notification-skeleton-line-gap": 5,
+    "notifications-near-top": 40
   },
   "radius": {
     "2xs": 4,
@@ -810,6 +819,7 @@ export const tokens = {
     "notification-stack": 36,
     "notifications-art": 120,
     "page-search-end": 104,
+    "context-bar-loading-row-share": "60%",
     "row-circle": 40,
     "row-circle-category": 36,
     "row-fils": "75%",
@@ -839,7 +849,18 @@ export const tokens = {
     "start-logo-board": 144,
     "start-logo-splash": 210,
     "photo-crop-icon-small": 18,
-    "start-art-project-h": 262
+    "start-art-project-h": 262,
+    "tier-cards-stack-max": "15rem",
+    "stepper-value": 44,
+    "step-key": 44,
+    "project-camera-badge": 26,
+    "context-bar-loading-row-max": 240,
+    "photo-crop-scrim-spread": 999,
+    "chart-bar": 14,
+    "chart-bar-previous": 26,
+    "chart-axis-width": 30,
+    "hero-trend-stroke": 2.5,
+    "hero-trend-previous-stroke": 1.5
   },
   "motion": {
     "duration": {
@@ -872,6 +893,7 @@ export const tokens = {
       "tile": 0.97
     },
     "press-cancel-px": 8,
+    "press-scale-collapse-bar": 0.6,
     "response-max-ms": 100,
     "gesture": {
       "release-slope": 4.55,
@@ -1329,6 +1351,8 @@ export const tokens = {
     "chart-area-opacity": 0.08,
     "bar-width-ratio": 0.6,
     "photo-columns": 3,
+    "notification-row-gone-opacity": 0.55,
+    "photo-crop-control-disabled-opacity": 0.5,
     "timeline-hours": 48
   }
 } as const;

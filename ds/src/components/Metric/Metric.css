@@ -13,7 +13,7 @@
 /* The label: 14/20/500 text-secondary (23.8 item 1, on white). */
 .mds-metric-label {
   /* type trio shared via .mds-type-label (base.css, ds-dup) */
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-secondary);
 }
 

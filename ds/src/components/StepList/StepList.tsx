@@ -25,7 +25,7 @@ function stateOf(step: StepListStep): StepListStepState | null {
   return step.state ?? null;
 }
 
-export function StepList({ items, label, marks = false, tasks = false, ref, ...rest }: StepListProps) {
+export function StepList({ items, label, marks = false, tasks = false, size = 'md', ref, ...rest }: StepListProps) {
   /* R1/16: العلامات تظهر متى مُرّرت الحالة — الدوائر الثلاث كانت
    * متطابقة ولا يتغير إلا لون النص، فلا يعرف المستخدم أين وصل. */
   const showMarks = marks || (!tasks && items.some((step) => step.state !== undefined));
@@ -35,7 +35,7 @@ export function StepList({ items, label, marks = false, tasks = false, ref, ...r
   return (
     <ol
       ref={ref}
-      className={`mds-step-list${tasks ? ' mds-step-list--tasks' : ''}${keys ? ' mds-step-list--keys' : ''}`}
+      className={`mds-step-list${tasks ? ' mds-step-list--tasks' : ''}${keys ? ' mds-step-list--keys' : ''}${size === 'lg' ? ' mds-step-list--lg' : ''}`}
       aria-label={`${label} · ${t('steps-count', { n: items.length })}`}
       {...rest}
     >

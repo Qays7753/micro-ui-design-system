@@ -49,6 +49,22 @@ function StepListGarden() {
       {/* جولة الإصلاح (R3/8): خطوات التنزيل — نموذج design-kit/10 ‏.sp:
           ميدالية أيقونة في طرف كل سطر (صورة الزر الذي سيُضغط) وفاصل
           شعري بين السطور؛ البطاقة من Surface. */}
+      {/* 276/2: size="lg" — قائمة رحلة الدخول المرقّمة (J04/J16): الدائرة
+          32 بخط العرض والفجوة 14 والتسمية أعلى 4؛ وعلامات الحالات (J09)
+          تبقى 28. */}
+      <div className="lab-row lab-row--full" data-ds-check="step-list-lg"><span className="lab-label">{ar['lab.stepList.lg'].text}</span>
+        <Surface>
+          <StepList
+            size="lg"
+            label={ar['lab.stepList.lg'].text}
+            items={[
+              { label: 'افتح قائمة المتصفح', line: 'النقاط الثلاث بجانب العنوان' },
+              { label: 'اختر «أضف إلى الشاشة الرئيسية»', line: 'أو «نزّل التطبيق»' },
+              { label: 'افتح مايكرو من شاشتك الرئيسية', line: 'مثل أي تطبيق' },
+            ]}
+          />
+        </Surface>
+      </div>
       <div className="lab-row lab-row--full">
         <span className="lab-label">{ar['lab.stepList.keys'].text}</span>
         <Surface>
@@ -102,6 +118,10 @@ import optionProject from '../art/option-project.svg';
 import optionSupplier from '../art/option-supplier.svg';
 import optionDriver from '../art/option-driver.svg';
 import optionAsk from '../art/option-ask.svg';
+import tileOrder from '../art/tile-order.svg?raw';
+import tileMarket from '../art/tile-market.svg?raw';
+import tileDelivery from '../art/tile-delivery.svg?raw';
+import tileAsk from '../art/tile-ask.svg?raw';
 
 function StartCardGarden() {
   /* J05: اختيار متعدد — كل بطاقة مربع اختيار مستقل (aria-pressed). */
@@ -132,9 +152,14 @@ function StartCardGarden() {
           ))}
         </div>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">tile (J07) — سجّل أول طلب</span>
-        <div style={{ display: 'grid', gap: 'var(--mds-space-12)' }}>
-          <StartCard variant="tile" label="سجّل أول طلب" line="يظهر في التقويم بموعده." art={undefined} onPress={() => {}} />
+      {/* جولة الإصلاح (ب14): بطاقات أول يوم J07 الأربع برسوم النموذج —
+          الرسم أعلى (60) والنص أسفل، والسطر caption 13/20 كالنموذج. */}
+      <div className="lab-row lab-row--full" data-ds-check="start-card-tile"><span className="lab-label">{ar['lab.startCard.tiles'].text}</span>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--mds-space-12)' }}>
+          <StartCard variant="tile" label="سجّل أول طلب" line="يظهر في التقويم بموعده." art={<span dangerouslySetInnerHTML={{ __html: tileOrder }} />} onPress={() => {}} />
+          <StartCard variant="tile" label="ابحث عن مورّد" line="مواد وخدمات لمشروعك." art={<span dangerouslySetInnerHTML={{ __html: tileMarket }} />} onPress={() => {}} />
+          <StartCard variant="tile" label="احجز توصيلاً" line="تختار السائق وتحجز معه." art={<span dangerouslySetInnerHTML={{ __html: tileDelivery }} />} onPress={() => {}} />
+          <StartCard variant="tile" label="اسأل مايكرو" line="اكتب أو تكلّم." art={<span dangerouslySetInnerHTML={{ __html: tileAsk }} />} onPress={() => {}} />
         </div>
       </div>
     </div>

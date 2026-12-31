@@ -110,7 +110,7 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
   it('the small line is on-anchor-secondary and the ONE now point is brand-signal at size.chart-now-point (ق4, أ14)', () => {
     const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
     // the line: role.hero-sparkline (its token value resolved on-anchor-secondary)
-    const lineRule = css.match(/\.mds-hero-sparkline-line\s*\{[^}]*\}/)?.[0] ?? '';
+    const lineRule = css.match(/^\.mds-hero-sparkline-line\s*\{[^}]*\}/m)?.[0] ?? '';
     expect(lineRule).toContain('stroke: var(--mds-role-hero-sparkline)');
     // the dot: role.chart-now-point (brand-signal) — NOT the line's role
     const dotRule = css.match(/\.mds-hero-sparkline-dot\s*\{[^}]*\}/)?.[0] ?? '';
@@ -590,5 +590,63 @@ describe('HeroSurface القرار 85 (§2.6/§5/ف11)', () => {
       </AmountVisibilityProvider>,
     );
     expect(hidden.querySelector('.mds-status-badge--problem')).toBeNull();
+  });
+});
+
+describe("HeroSurface — split «دخل وخرج» (ROUND-FIX B4, design-kit/4-dashboard §4.1)", () => {
+  it("renders the period's IN and OUT under the diff line: the money texts' words, a number and a white ratio", () => {
+    const { container } = render(
+      <HeroSurface label="صافي ربحك هذا الشهر" value="440.000" split={{ in: { value: '1280.000', change: '↑ 18%' }, out: { value: '840.000', change: '↑ 9%' } }} />,
+    );
+    const root = container.querySelector('.mds-hero-surface') as HTMLElement;
+    expect(root.classList.contains('mds-hero-surface--split')).toBe(true);
+    const cells = Array.from(container.querySelectorAll('.mds-hero-split-cell'));
+    expect(cells).toHaveLength(2);
+    expect(cells[0].querySelector('.mds-hero-split-label')?.textContent).toBe(getMoneyTexts().inWord);
+    expect(cells[0].textContent).toContain('1,280.000');
+    expect(cells[0].textContent).toContain('↑ 18%');
+    expect(cells[0].querySelector('.mds-money')?.className).toContain('mds-money--section');
+    expect(cells[1].querySelector('.mds-hero-split-label')?.textContent).toBe(getMoneyTexts().outWord);
+    expect(cells[1].textContent).toContain('840.000');
+    // the ratio takes the anchor's own ink — never a status colour
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.mds-hero-split-change {'));
+    expect(rule.slice(0, rule.indexOf('}'))).toContain('color: var(--mds-color-on-anchor)');
+    expect(rule.slice(0, rule.indexOf('}'))).not.toMatch(/status|money-in|money-out/);
+    // the approved shape: two columns edge to edge, the divider in the anchor's own flash
+    const split = css.slice(css.indexOf('.mds-hero-split {'));
+    expect(split.slice(0, split.indexOf('}'))).toContain('grid-template-columns: 1fr 1fr');
+    expect(css).toContain('@container (max-width: 16rem)');
+    expect(css).toContain('solid var(--mds-color-value-flash-on-anchor)');
+  });
+
+  it('without a split nothing extra renders', () => {
+    const { container } = render(<HeroSurface label="رصيدك" value="100" />);
+    expect(container.querySelector('.mds-hero-split')).toBeNull();
+  });
+});
+
+describe('HeroSurface trend — the previous period behind the line (ROUND-FIX B4, 4-dashboard §4.1)', () => {
+  it('draws a second faint polyline behind the draft line and turns the draft white', () => {
+    const { container } = render(
+      <HeroSurface label="صافي ربحك هذا الشهر" value="440.000" draft={[3, 5, 4, 7]} trend={{ previous: [2, 3, 3, 4, null] }} />,
+    );
+    const wrap = container.querySelector('.mds-hero-sparkline') as HTMLElement;
+    expect(wrap.classList.contains('mds-hero-sparkline--trend')).toBe(true);
+    const svgs = wrap.querySelectorAll('svg');
+    expect(svgs).toHaveLength(2);
+    const previous = wrap.querySelector('.mds-hero-sparkline-previous') as SVGPolylineElement;
+    expect(previous.getAttribute('points')?.split(' ')).toHaveLength(4);
+    expect(wrap.querySelector('.mds-hero-sparkline-line')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    expect(css).toContain('stroke-width: var(--mds-size-hero-trend-previous-stroke)');
+    expect(css).toContain('stroke-width: var(--mds-size-hero-trend-stroke)');
+  });
+
+  it('without trend the sparkline is one svg as before', () => {
+    const { container } = render(<HeroSurface label="رصيدك" value="100" draft={[1, 2, 3]} />);
+    const wrap = container.querySelector('.mds-hero-sparkline') as HTMLElement;
+    expect(wrap.classList.contains('mds-hero-sparkline--trend')).toBe(false);
+    expect(wrap.querySelectorAll('svg')).toHaveLength(1);
   });
 });

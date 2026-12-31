@@ -73,6 +73,14 @@ function trailingClass(trailing: BalanceRowTrailing): string {
     : 'mds-object-row-time--neutral';
 }
 
+/* ROUND-FIX D2: a debt row is money still owed or due — the hand, from
+   the one source (lib/money-icons): «لك» hand-arrow-down, «عليك»
+   hand-arrow-up. Declared outside render (react-hooks/static-components). */
+function debtHand(dir: 'in' | 'out') {
+  const HandIcon = moneyIconFor(debtHandMeaning(dir));
+  return <HandIcon size={20} />;
+}
+
 export function BalanceRow({
   label,
   caption,
@@ -135,10 +143,6 @@ export function BalanceRow({
         : null;
   const hasTail = tail !== null && tail !== undefined && tail !== '';
   const hasCaption = caption !== undefined && caption !== null && caption !== '';
-  /* ROUND-FIX D2: a debt row is money still owed or due — the hand, from
-     the one source (lib/money-icons): «لك» hand-arrow-down, «عليك»
-     hand-arrow-up. */
-  const HandIcon = moneyIconFor(debtHandMeaning(direction ?? 'out'));
 
   return (
     <div
@@ -184,7 +188,7 @@ export function BalanceRow({
           className={`mds-row-circle mds-row-circle--${amountsHidden ? 'muted' : direction}`}
           aria-hidden="true"
         >
-          <HandIcon size={20} />
+          {debtHand(direction ?? 'out')}
         </span>
       ) : null}
       <span className="mds-object-row-text">

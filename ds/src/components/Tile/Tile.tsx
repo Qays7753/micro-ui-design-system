@@ -238,7 +238,7 @@ export function Tile({
         </>
       ) : empty ? (
         /* القرار 89 (micro-r3-2/5-funds §2 — MICRO-FUNDS-1.0): the ghost
-         * card — the icon and the word (label) on one centered row, the
+         * card — the icon above the word (label) (F02, R3/10), the
          * sub-line (trailing) under it, all inside the dashed frame; NO
          * name row, NO value slot, NO word-line reservation (the ghost
          * reads nothing — it IS the action: «أضف الحساب»/«افصل الحساب»). */

@@ -15,7 +15,7 @@
  * - 200%: the label wraps, the box stays on the first line's axis.
  * - Motion: the fill motion.quick, the check motion.check-draw.
  */
-import { SelectedIcon } from '../../icons';
+import { SelectedIcon, ToneProblemIcon } from '../../icons';
 import { t } from '../../i18n/ar';
 import type { CheckboxProps } from './Checkbox.types';
 import './Checkbox.css';
@@ -72,8 +72,14 @@ export function Checkbox({
       {/* The trailing counter (M-05): the app's ready text at the row's
           end — inside the label so the whole row stays the press zone. */}
       {count ? <span className="mds-checkbox-count mds-type-caption">{count}</span> : null}
+      {/* R2/19 (31/12/2026): سطر خطأ واحد لكل الحقول — تحت الحقل لا بجانب
+          الاسم، ومعه أيقونة المشكلة كما في TextField؛ الصف يلتفّ ليأخذ
+          السطر كاملاً (وعلى خط 200% لا يلتصق بالاسم). */}
       {state === 'error' ? (
-        <span className="mds-checkbox-error mds-type-caption">{t('checkbox.tickThis')}</span>
+        <span className="mds-checkbox-error mds-type-caption">
+          <ToneProblemIcon size={14} />
+          {t('checkbox.tickThis')}
+        </span>
       ) : null}
     </label>
   );

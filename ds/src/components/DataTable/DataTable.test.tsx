@@ -162,4 +162,11 @@ describe('DataTable القرار 85 (§2.4)', () => {
     expect(moneys[0]?.classList.contains('mds-money--in')).toBe(true);
     expect(moneys[1]?.classList.contains('mds-money--loss')).toBe(true);
   });
+
+  it('R3/12: خليتا طرف العمود المثبت تتبعان استدارة البطاقة', () => {
+    const css = readFileSync(join(__dirname, 'DataTable.css'), 'utf8');
+    expect(css).toMatch(/tr:first-child > :first-child\s*\{[^}]*border-start-start-radius:\s*calc\(var\(--mds-radius-lg\) - var\(--mds-border-hairline\)\)/s);
+    expect(css).toMatch(/tr:last-child > :first-child\s*\{[^}]*border-end-start-radius:\s*calc\(var\(--mds-radius-lg\) - var\(--mds-border-hairline\)\)/s);
+  });
 });
+

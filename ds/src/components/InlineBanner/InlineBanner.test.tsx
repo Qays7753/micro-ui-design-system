@@ -162,3 +162,34 @@ describe('InlineBanner placement + actions (MANAGE §3.6 — PLAN-MANAGE MA3.6)'
     expect(InlineBannerStates).toContain('withActions');
   });
 });
+
+describe('276/3: size="sm" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)', () => {
+  const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  it('default is md and sm rides its own class', () => {
+    const { container, rerender } = render(<InlineBanner tone="done" label="تم" />);
+    expect(container.querySelector('.mds-inline-banner')!.className).not.toContain('mds-inline-banner--sm');
+    rerender(<InlineBanner size="sm" tone="done" label="تم" />);
+    expect(container.querySelector('.mds-inline-banner')!.className).toContain('mds-inline-banner--sm');
+  });
+  it('the sm rules carry the start-journey numbers', () => {
+    const block = css.slice(css.indexOf('.mds-inline-banner--sm {'));
+    const body = block.slice(block.indexOf('{') + 1, block.indexOf('}'));
+    expect(body).toContain('margin-block: var(--mds-space-8) var(--mds-space-12);');
+    expect(body).toContain('padding-block: var(--mds-space-10);');
+    expect(body).toContain('padding-inline: var(--mds-space-12);');
+    expect(body).toContain('gap: var(--mds-space-10);');
+    expect(body).toContain('border-radius: var(--mds-radius-md);');
+    expect(css).toMatch(/\.mds-inline-banner--sm svg \{[^}]*width: var\(--mds-size-icon-22\)/);
+  });
+});
+
+describe('البند 349: leading — أيقونة مستقلة عن النغمة', () => {
+  it('replaces the tone icon when given, and leaves it otherwise', () => {
+    const { container, rerender } = render(<InlineBanner tone="locked" label="تعذّر التحديث" />);
+    const toneIcon = container.querySelector('.mds-inline-banner svg')!;
+    expect(toneIcon).toBeTruthy();
+    rerender(<InlineBanner tone="locked" label="تعذّر التحديث" leading={<svg data-testid="own" viewBox="0 0 1 1" />} />);
+    expect(container.querySelector('[data-testid="own"]')).toBeTruthy();
+    expect(container.querySelectorAll('.mds-inline-banner svg')).toHaveLength(1);
+  });
+});

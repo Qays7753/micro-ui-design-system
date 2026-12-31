@@ -18,27 +18,27 @@
 .mds-chart-kit-title {
   margin: 0;
   font-size: var(--mds-type-body-size);
-  font-weight: 600;
+  font-weight: var(--mds-type-amount-row-weight);
   line-height: var(--mds-type-body-strong-line);
 }
 
 .mds-chart-kit-number {
   font-family: var(--mds-font-display);
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
 }
 
 .mds-chart-kit-unit {
   font-family: var(--mds-font-text);
   font-size: .5em;
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   line-height: 1;
   opacity: .7;
 }
 
 .mds-chart-kit-fils {
   font-size: .68em;
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   opacity: .9;
 }
 
@@ -72,4 +72,13 @@
 /* قبل أن يصل المستخدم إلى الرسم: حركة الدخول واقفة عند بدايتها. */
 .mds-chart-kit-waiting * {
   animation-play-state: paused;
+}
+
+/* ROUND-FIX B5 (R4/2): the chart's title — the head line above the chart,
+   one block with the card's 16 before the chart; it wraps freely and is
+   never clamped. */
+.mds-chart-title {
+  display: block;
+  min-inline-size: 0;
+  margin-block-end: var(--mds-space-16);
 }

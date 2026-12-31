@@ -89,3 +89,14 @@ describe('ChartRanked القرار 85 (§2.4)', () => {
     expect(values[1]?.classList.contains('mds-money--in')).toBe(false);
   });
 });
+
+describe('ChartRanked — the title is never clamped (ROUND-FIX B5, R4/2)', () => {
+  it('`label` renders the answer as the head line ABOVE the chart, before the img in the document', () => {
+    // The review's picture (lib-review/4 §2): the answer title was cut
+    // after two lines on the 200% font («…أعـ…»). The chart now owns its
+    // title (lib/chart-kit ChartTitle): one block, no clamp.
+    const { container } = render(<ChartRanked label="أعلى 5 زبائن بالقيمة هذا الشهر" items={TOP5} />);
+    expect(container.querySelector('.mds-chart-title')?.textContent).toBe('أعلى 5 زبائن بالقيمة هذا الشهر');
+    expect(container.firstElementChild?.classList.contains('mds-chart-title')).toBe(true);
+  });
+});

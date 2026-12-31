@@ -39,8 +39,10 @@ export function InlineBanner({
   tone,
   label,
   placement = 'pinned',
+  size = 'md',
   actions,
   trailing,
+  leading,
   className,
   id,
   style,
@@ -66,13 +68,16 @@ export function InlineBanner({
     'mds-inline-banner',
     `mds-inline-banner--${tone}`,
     placement === 'inline' ? 'mds-inline-banner--inline' : '',
+    size === 'sm' ? 'mds-inline-banner--sm' : '',
     shown && shown.length > 0 ? 'mds-inline-banner--actions' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const iconNode = Icon ? <Icon /> : null;
+  /* البند 349: `leading` يضع أيقونة مستقلة عن النغمة (مثلًا أيقونة
+     الاتصال مع الزوج المحايد في «تعذّر التحديث» فوق بيانات سابقة). */
+  const iconNode = leading ?? (Icon ? <Icon /> : null);
   // R3 (check 21): the banner's label may carry a time («آخر تحديث
   // 10:42 ص») — string labels ride the shared LTR isolation.
   const textNode = (
