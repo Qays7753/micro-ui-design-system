@@ -33,16 +33,21 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
     expect(ButtonStates).toContain('danger');
   });
 
-  it('tone="anchor" rides the SECONDARY only — the draft border class, none on the filled variants (القرار 37, P6.1)', () => {
+  it('tone="anchor" rides the SECONDARY and the TEXT button — the draft border class, none on the filled variants (القرار 37, P6.1 + DIAGNOSIS 272)', () => {
     // On secondary: the class carries the treatment (border.draft in
     // brand-anchor + brand-anchor ink over the surface background).
     const anchor = render(<Button variant="secondary" tone="anchor">{LABEL}</Button>);
     expect(anchor.container.querySelector('.mds-button--secondary.mds-button--tone-anchor')).not.toBeNull();
     anchor.unmount();
-    // On the other three variants the tone is inert — the class never
-    // rides them (a filled primary next to a hero is the case the rule
-    // exists to REPLACE, so it must not appear half-styled either).
-    for (const variant of ['primary', 'text', 'danger'] as const) {
+    // On text (DIAGNOSIS 272): the ink becomes on-anchor for the first
+    // project's «لاحقاً» under the hero.
+    const text = render(<Button variant="text" tone="anchor">{LABEL}</Button>);
+    expect(text.container.querySelector('.mds-button--text.mds-button--tone-anchor')).not.toBeNull();
+    text.unmount();
+    // On the filled variants the tone is inert — the class never rides
+    // them (a filled primary next to a hero is the case the rule exists
+    // to REPLACE, so it must not appear half-styled either).
+    for (const variant of ['primary', 'danger'] as const) {
       const inert = render(<Button variant={variant} tone="anchor">{LABEL}</Button>);
       expect(inert.container.querySelector('.mds-button--tone-anchor')).toBeNull();
       inert.unmount();
@@ -455,6 +460,41 @@ describe('Button sm — the visible height IS the touch (ش1، القرار 47)'
     expect(text.container.querySelector('.mds-button--on-dark')).not.toBeNull();
     const secondary = render(<Button variant="secondary" mode="on-dark">{ar['button.back'].text}</Button>);
     expect(secondary.container.querySelector('.mds-button--on-dark')).toBeNull();
+  });
+
+  it('lib-review R1/13: a SECONDARY is visible on the canvas by itself — mode defaults to auto, the CSS reads the place', () => {
+    const { container } = render(<Button variant="secondary">{LABEL}</Button>);
+    const b = container.querySelector('.mds-button') as HTMLElement;
+    // no mode class by default: the CSS context rule decides (canvas → outlined)
+    for (const cls of ['mds-button--on-canvas', 'mds-button--on-surface', 'mds-button--on-focus', 'mds-button--tone-anchor']) {
+      expect(b.classList.contains(cls)).toBe(false);
+    }
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    // the automatic rule: outside every library container → surface + hairline
+    const auto = css.match(/\.mds-button--secondary:not\(\.mds-button--on-canvas\)[^{]*\{[^}]*\}/)?.[0] ?? '';
+    expect(auto).toContain(':not(:where(.mds-surface, .mds-sheet-panel');
+    expect(auto).toContain('background-color: var(--mds-color-surface)');
+    expect(auto).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    // an explicit mode still wins: surface forces the fill
+    const forced = render(<Button variant="secondary" mode="surface">{LABEL}</Button>);
+    expect(forced.container.querySelector('.mds-button--on-surface')).not.toBeNull();
+  });
+
+  it('DIAGNOSIS 272: mode="canvas" outlines a DANGER button; tone="anchor" inks a TEXT button on the anchor', () => {
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toMatch(/\.mds-button--danger\.mds-button--on-canvas\s*\{[^}]*border: var\(--mds-border-hairline\) solid var\(--mds-color-surface-edge\)/);
+    expect(css).toMatch(/\.mds-button--text\.mds-button--tone-anchor\s*\{[^}]*color: var\(--mds-color-on-anchor\)/);
+  });
+
+  it('DIAGNOSIS 276/1: stretch fills the container width; the icon slot keeps a caller-sized icon', () => {
+    const { container } = render(<Button variant="primary" stretch>{LABEL}</Button>);
+    expect(container.querySelector('.mds-button--stretch')).not.toBeNull();
+    const plain = render(<Button variant="primary">{LABEL}</Button>);
+    expect(plain.container.querySelector('.mds-button--stretch')).toBeNull();
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toMatch(/\.mds-button--stretch\s*\{[^}]*inline-size: 100%/);
+    // the slot sizes only an icon that carries no size of its own
+    expect(css).toMatch(/\.mds-button-icon svg:not\(\[width\]\):not\(\[height\]\)\s*\{/);
   });
 });
 

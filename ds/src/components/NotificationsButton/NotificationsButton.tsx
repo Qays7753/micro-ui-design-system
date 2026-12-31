@@ -1,15 +1,18 @@
 /**
- * NotificationsButton — the bell (BRIEF 9.1, 23.23, 23.24(2)).
+ * NotificationsButton — الجرس في الشريط العلوي (D9: «عدد على مربع أبيض»).
  *
- * The 8px `brand-anchor` unread dot with its 2px ring of the bar's own
- * background, in the corner FARTHEST from the icon's center (23.24(2));
- * the count rides the accessible name alone — the reader hears
- * «الإشعارات، 3 غير مقروءة» (the dot's unread plural).
+ * - مربع أبيض 40 داخل منطقة لمس 48، وجرس 22 (micro-r4/1-notifications §2
+ *   «الشكل: كما هو: مربع 40، وجرس 22»).
+ * - العدد: دائرة 18 ثابتة بلون `brand-anchor` ورقم أبيض، من 1 إلى 9 ثم
+ *   «9+». مقاسها بالبكسل من الرموز فلا تكبر مع الخط، ولا تصل إلى الشعار
+ *   المجاور على خط 200%.
+ * - الصفر: لا عدد، والاسم المقروء «الإشعارات» وحده.
  *
- * micro-r4/1-notifications §2 (دفعة 0.21.0) — the bell tile with the
- * count circle and the one-swing arrival — moved to its OWN component
- * `NotificationsBell` (micro-r5/2-notifications-search، القرار 91:
- * النسخ أولاً); the `count` variant was deleted from here with it.
+ * جولة الإصلاح 31/12/2026 (ROUND-FIX القسم 7، البند 7): الشكل المعتمد
+ * انتقل إلى هذا المكوّن لأنه المستعمل؛ وكانت هنا نقطة 8 بلا رقم
+ * (‏23.24(2)) والمحاكي يركّب الجرس بيده. المكوّن `NotificationsBell`
+ * (المنقول حرفياً من النموذج، بحركة وصول الإشعار) يبقى كما هو بلا
+ * استعمال.
  */
 import { usePress } from '../../lib/use-press';
 import { NotificationsIcon } from '../../icons';
@@ -18,6 +21,9 @@ import { pluralAr } from '../../i18n/plural';
 import { pluralNouns } from '../../i18n/ar';
 import type { NotificationsButtonProps } from './NotificationsButton.types';
 import './NotificationsButton.css';
+
+/** فوق هذا العدد يُكتب «9+» (micro-r4/1 §2: من 1 إلى 9، ثم «9+»). */
+const COUNT_MAX = 9;
 
 export function NotificationsButton({
   value = 0,
@@ -32,7 +38,7 @@ export function NotificationsButton({
   const { isPressed, pressProps } = usePress({ onPress });
 
   // 23.17: the count rides the name only when there IS something new;
-  // at 0 the dot hides and the name stays plain «الإشعارات».
+  // at 0 the name stays plain «الإشعارات».
   const counted = pluralAr(value, pluralNouns.unread);
   const name = label ?? (value > 0 ? t('sr.notificationsCount', { counted }) : t('sr.notifications'));
 
@@ -57,8 +63,17 @@ export function NotificationsButton({
       {...rest}
       {...pressProps}
     >
-      <NotificationsIcon />
-      {value > 0 ? <span className="mds-notifications-dot" aria-hidden="true" /> : null}
+      <span className="mds-notifications-button-tile" aria-hidden="true">
+        <NotificationsIcon size={22} className="mds-notifications-button-icon" />
+        {value > 0 ? (
+          /* البند 253 (13.20): العداد dir="ltr" لأرقامه، والصندوق المطلق
+             يحلّ inset-inline-* على اتجاهه هو، فبدايته هنا حافة اليسار —
+             موضع النموذج (زاوية المربع العليا اليسرى). */
+          <span className="mds-notifications-button-count" dir="ltr">
+            {value > COUNT_MAX ? `${COUNT_MAX}+` : value}
+          </span>
+        ) : null}
+      </span>
     </button>
   );
 }

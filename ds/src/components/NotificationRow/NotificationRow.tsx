@@ -8,6 +8,7 @@
 import { KitGlyph, NotificationMedia, Sentence, names, sentenceText } from '../../lib/notification-kit/index';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
+import { Button } from '../Button/index';
 import type { NotificationRowProps } from './NotificationRow.types';
 import './NotificationRow.css';
 
@@ -65,7 +66,11 @@ export function NotificationRow({
           {item.context ? <span className="mds-notification-row-context mds-notification-kit-context">{IsolatedText({ text: item.context })}</span> : null}
         </div>
         <span className="mds-notification-row-time" aria-hidden="true">
-          {IsolatedText({ text: item.time })}
+          {/* R1/6 (جولة الإصلاح 31/12/2026): نص الوقت كله في عنصر واحد.
+              عمود الوقت flex، فكان كل جزء من أجزاء العزل (‏«أمس»، «9:30»،
+              «ص») عنصراً مستقلاً ينزل سطراً: «أمس 9:30 ص» على ثلاثة
+              أسطر. */}
+          <span className="mds-notification-row-time-text">{IsolatedText({ text: item.time })}</span>
           <span className="mds-notification-row-dot" />
         </span>
         {item.due && !item.result ? (
@@ -84,16 +89,22 @@ export function NotificationRow({
         ) : null}
         {!item.result && actions.length > 0 ? (
           <div className="mds-notification-row-line mds-notification-row-actions">
-            {actions.map((action) => (
-              <button
+            {/* R3/9 وD8 (جولة الإصلاح 31/12/2026): زرا القرار من مكوّن
+                Button المكتبة (كانا مرسومين باليد بلون مربوط بالبترولي
+                لا باسم «الزر الأساسي»)، والترتيب: الأساسي (الموافقة)
+                يساراً والهادئ (الرفض) يميناً — «الأساسي على اليسار»
+                في كل أزواج القرار. */}
+            {[...actions].sort((a, b) => (a.tone === b.tone ? 0 : a.tone === 'main' ? 1 : -1)).map((action) => (
+              <Button
                 key={action.id}
-                type="button"
-                className={`mds-notification-row-action mds-notification-row-action--${action.tone}`}
+                size="sm"
+                variant={action.tone === 'main' ? 'primary' : 'secondary'}
+                className="mds-notification-row-action"
                 disabled={offline}
-                onClick={() => onAction?.(item.id, action.id)}
+                onPress={() => onAction?.(item.id, action.id)}
               >
                 <Sentence parts={action.text} hidden={hidden} />
-              </button>
+              </Button>
             ))}
           </div>
         ) : null}

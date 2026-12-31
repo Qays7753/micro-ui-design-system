@@ -2046,6 +2046,16 @@ button.lab-pending:disabled {
   color: var(--mds-color-text-primary);
 }
 
+/* DIAGNOSIS 278: the sample's raw navigation buttons carry the two states
+   every pressable element owes (23.2): the press tints, the disabled dims. */
+.lab-search-nav button:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-search-nav button:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* 13-market kit (الجزء 2): صف العدّاد تحت بطاقات الشرائح — S12 حرفياً
    (.qt margin-top 8 داخل بطاقة .pc). */
 .lab-market-kit-qt {
@@ -2116,4 +2126,96 @@ button.lab-pending:disabled {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--mds-space-24);
+}
+
+/* MICRO-ADMIN A: the stage of the console frame and the split view. The
+   frame is a whole page (min-block-size 100dvh); the stage shows its top
+   640 — the bar, the menu and the first rows — without changing it. */
+/* جولة الإصلاح ب5: ساحة سطح الإرساء للزر النصي فوقه (البند 272). */
+.lab-on-anchor {
+  display: inline-flex;
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-brand-anchor);
+}
+
+.lab-admin-stage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 1024px;
+  block-size: 640px;
+  overflow: hidden;
+  border-radius: var(--mds-radius-lg);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.lab-admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  padding: var(--mds-space-16);
+}
+
+.lab-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-row-circle);
+  block-size: var(--mds-size-row-circle);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+.lab-admin-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-control-sm);
+  block-size: var(--mds-size-control-sm);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* ── MICRO-PANEL-2.0 (معتمد كما هو): محتوى اللسان تركيب من ObjectRow وSurface
+   (جولة الإصلاح 31/12/2026). بطاقات بيضاء باستدارة xl على أرضية رمادية،
+   وبطاقة المشروع: الصورة 64 واسم المشروع title-card بسطرين كحد أقصى،
+   واسمك ودورك caption، والسهم ⌄ في النهاية. ── */
+.lab-panel-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.lab-panel-card {
+  padding: 0 var(--mds-space-4);
+}
+
+.lab-panel-project {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  padding: var(--mds-layout-row-compact-padding-block) var(--mds-space-12);
+}
+
+.lab-panel-project-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  min-inline-size: 0;
+}
+
+.lab-panel-project-name {
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.lab-panel-project-chevron {
+  flex: none;
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+  color: var(--mds-color-text-secondary);
 }

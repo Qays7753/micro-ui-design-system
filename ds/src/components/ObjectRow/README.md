@@ -31,6 +31,13 @@
 
 `leading` (محتوى العلامة: اسم أو أيقونة)، `tone` (توثيق العلامة)، `label` (العنوان)، `caption` (السطر الثاني)، `value` (القيمة: **المبلغ المالي عقدة `Money` بمقاس md** بإشارته ووحدته — الدفعة الثانية 1.2 — والأعداد غير المالية نص)، `trailing` (الوقت أو StatusBadge)، `onPress`، `disabled`.
 
+### خيارات جولة الإصلاح (31/12/2026)
+
+- **`leadingTone`** — `project` | `account` | `app` | `neutral`: الأيقونة الممرّرة في `leading` تُرسم داخل دائرة المكتبة بدل شقّ الأيقونة العاري. الثلاث الأولى دائرة الفئة **36** (`size.row-circle-category`) بأيقونة Fill 20 بيضاء، بنغمات `brand-signal` و`brand-anchor` و`brand-data` (MICRO-PANEL-2.0 §8، R3/4)؛ و`neutral` الدائرة **40** (`size.row-circle`) بلون `brand-selected-bg` وأيقونة `brand-anchor` (micro-r7 S01، البند 276/5). الدوائر بالبكسل فثابتة على خط 200%.
+- **`density="tight"`** — صف **64** (`size.row-compact`) بحشوة **10** (`layout.row-compact-padding-block`) وسطرَي نص بلا فجوة، و**56** بسطر واحد (`size.row-plain`): كثافة التقويم والقائمة، مشتركة مع `OrderRow` (البند 269). لتطابق علامة أكبر (إبهام 48) يضبط المضيف المتغيّر `--mds-object-row-tight-padding-block` بقيمة من الرموز (‏`var(--mds-space-8)` = (64 − 48) / 2؛ البند 276/10).
+- **`trailingBeside`** — الـ`trailing` بجانب القيمة في آخر الصف، في الوسط عمودياً: علامة ✓ الصف المختار في لوح الاختيار (البند 362/1). الافتراضي يبقيه تحت القيمة كما كان.
+- **الشرح بلا قصّ** هو سلوك المكتبة الافتراضي: `caption` يلتف (`white-space: normal`) ولا يُقصّ — بلا خيار (البند 276/5).
+
 ## حالات القائمة (9.0)
 
 `ObjectRow.states.ts`: default، oneLine، withBadge، pressed، focused، disabled.

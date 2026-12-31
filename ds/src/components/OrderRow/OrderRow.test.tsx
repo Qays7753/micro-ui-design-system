@@ -585,7 +585,7 @@ describe('OrderRow — جولة المكوّنات (أمر المالك، الب
     rerender(<OrderRow label="سلمى الحوراني" caption={['فستان سهرة']} density="tight" />);
     expect(container.querySelector('.mds-order-row.mds-order-row--tight')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
-    expect(css).toMatch(/\.mds-order-row--tight \{\s*min-block-size: calc\(var\(--mds-size-row-plain\) \+ var\(--mds-space-8\)\);\s*padding-block: var\(--mds-space-10\);\s*\}/);
+    expect(css).toMatch(/\.mds-order-row--tight \{[\s\S]*?min-block-size: var\(--mds-size-row-compact\);[\s\S]*?padding-block: var\(--mds-object-row-tight-padding-block, var\(--mds-layout-row-compact-padding-block\)\);\s*\}/);
     expect(css).toMatch(/\.mds-order-row--tight \.mds-object-row-text \{\s*gap: 0;\s*\}/);
   });
 });

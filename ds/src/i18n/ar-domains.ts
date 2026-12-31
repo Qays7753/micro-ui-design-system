@@ -385,6 +385,8 @@ export const arDomains = {
   'lab.h.listingCard': { kind: 'title', text: 'بطاقة عرض' },
   'lab.h.gallery': { kind: 'title', text: 'صور العرض والعارض' },
   'lab.gallery.review': { kind: 'help', text: 'أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض' },
+  'lab.stepList.keys': { kind: 'help', text: 'R3/8: خطوات التنزيل — أيقونة الطرف والفاصل بين السطور' },
+  'lab.actionBar.choices': { kind: 'help', text: 'MICRO-ADMIN: شريط القرار — choices وplacement="pane" وguardKey' },
   'lab.h.priceTierTable': { kind: 'title', text: 'جدول شرائح السعر' },
   'lab.h.supplierHeader': { kind: 'title', text: 'رأس صفحة المورد' },
   'lab.h.reportSheet': { kind: 'title', text: 'ورقة الإبلاغ' },

@@ -134,6 +134,23 @@ export declare const FIT_LADDERS: {
         size: string;
         line: string;
     }>];
+    /** Money size title (title-screen 28 — the balance head's total, item 272). */
+    readonly title: readonly [Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>];
 };
 /** Slack in px: sub-pixel rounding on the two engines must not flip a step. */
 export declare const FIT_SLACK = 0.5;

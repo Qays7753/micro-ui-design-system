@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { MoneyQuad } from './MoneyQuad';
@@ -149,6 +151,35 @@ describe('MoneyQuad (MICRO-R7 2/08-your-money — النقطة 8)', () => {
     expect(container.querySelector('.mds-money-quad-center')!.textContent).toBe('');
     expect(container.querySelector('.mds-money-quad-center')!.tagName).toBe('DIV');
     expect(container.textContent).not.toMatch(/\d/);
+  });
+
+  it('التحميل بلا ألوان معنى: «لك» و«عليك» لا تُلوَّنان قبل وصول الرقمين، والوسط يحتفظ بمكانه (R4/5)', () => {
+    // The review's picture (lib-review/4 §5): the approved Q11 paints all
+    // four cells plain; the library painted «لك» green and «عليك» petrol
+    // while loading, and on the 200% font the empty centre (a padded div,
+    // content-box) ran 360px wide in a 328px row.
+    const { container } = render(
+      <MoneyQuad
+        loading
+        items={[cell({ tone: 'plain' }), cell({ tone: 'plain' }), cell({ tone: 'in', label: 'لك' }), cell({ tone: 'out', label: 'عليك' })]}
+        center={{ label: 'يبقى لك', value: null, onPress: () => undefined }}
+      />,
+    );
+    const cells = Array.from(container.querySelectorAll('.mds-money-quad-cell'));
+    expect(cells).toHaveLength(4);
+    cells.forEach((c) => {
+      expect(c.className).toContain('mds-money-quad-cell--plain');
+      expect(c.className).not.toMatch(/mds-money-quad-cell--(in|out|add)\b/);
+    });
+    const css = readFileSync(join(__dirname, 'MoneyQuad.css'), 'utf8');
+    // the centre box counts its padding (the loaded centre is a button; the
+    // loading one is a div) — 100% stays the row's width on the big font
+    const centreBlock = css.slice(css.indexOf('.mds-money-quad-center {'));
+    expect(centreBlock.slice(0, centreBlock.indexOf('}'))).toContain('box-sizing: border-box');
+    // in the stacked layout the empty centre keeps the loaded centre's two lines
+    const narrow = css.slice(css.indexOf('@container (inline-size < 17rem)'));
+    expect(narrow).toContain('.mds-money-quad--loading .mds-money-quad-center {');
+    expect(narrow).toContain('min-block-size: calc(');
   });
 
   it('CSS: حالة الإخفاء من Money — القيمة المخفية «••••» (Q06 عقد المكوّن: يمرر فقط)', () => {

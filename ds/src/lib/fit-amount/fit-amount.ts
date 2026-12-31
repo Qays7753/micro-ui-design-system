@@ -41,6 +41,7 @@ export const FIT_LINE_VAR = '--mds-fit-line';
    reads every var() name from the source and must find each one whole. */
 const STEPS = {
   'display-hero': { size: 'var(--mds-type-display-hero-size)', line: 'var(--mds-type-display-hero-line)' },
+  'title-screen': { size: 'var(--mds-type-title-screen-size)', line: 'var(--mds-type-title-screen-line)' },
   'amount-input': { size: 'var(--mds-type-amount-input-size)', line: 'var(--mds-type-amount-input-line)' },
   'number-lg': { size: 'var(--mds-type-number-lg-size)', line: 'var(--mds-type-number-lg-line)' },
   'title-section': { size: 'var(--mds-type-title-section-size)', line: 'var(--mds-type-title-section-line)' },
@@ -68,6 +69,8 @@ export const FIT_LADDERS = {
   md: [step('amount-row'), step('label-strong'), step('caption-strong')],
   /** Money size hero (display-hero). */
   moneyHero: [step('display-hero'), step('number-lg'), step('title-section'), step('title-card'), step('amount-row'), step('label-strong')],
+  /** Money size title (title-screen 28 — the balance head's total, item 272). */
+  title: [step('title-screen'), step('title-section'), step('title-card'), step('amount-row'), step('label-strong')],
 } as const;
 
 /** Slack in px: sub-pixel rounding on the two engines must not flip a step. */
