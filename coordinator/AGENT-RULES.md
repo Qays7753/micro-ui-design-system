@@ -26,6 +26,7 @@
 - النص الذي فيه مبلغ أو وقت يُركّب بـ`dinarText` و`time12`. في الاختبارات: `getByText` يوحّد المسافات، و`toBe` و`toEqual` و`toContain` مقارنة حرفية تحتاج U+00A0.
 
 ## الرفع إلى main
+- إن تقدم main أثناء فحوصك فالقاعدة في `ROUND-FIX.md`، القسم 6.
 - قبله: typecheck في ds وds/sim، وlint، واختبارات ds والمحاكاة كاملة، ثم `uv run python tools/manifest-build.py`، ثم fetch ودمج origin/main، ثم إعادة بناء ds إن غيّره الدمج.
 - آخر خطوة قبل push: `git diff --stat origin/main HEAD`. إن ظهر ملف لم تعدّله أو node_modules فلا ترفع.
 - تغيير في `ds/src` أو المختبر يستلزم توليد `standalone.html`.
@@ -39,17 +40,7 @@
 في ملفات جديدة خارج `Sheets.tsx`، خلف مفتاح `false` في `featureFlags.ts`، ومعه اختبار يثبت أن لا مدخل إليها. الكلمات من `micro-r3-1/1-words`. لا دخول حقيقي ولا شبكة. ارفع كل شاشة وحدها.
 
 ## ملكية الملفات
-في جولة MICRO-R8 يتقدم عليها جدول `coordinator/ROUND-R8.md`.
-
-| الوكيل | له |
-|---|---|
-| 1 | ContextBar وMoney وSwitch وToggle وCheckbox وChoiceGrid وSegmentedControl والرسوم وchart-kit وTodayScreen والمؤشرات وparts.tsx، و**السوق** (الرئيسية و«كل الأقسام» والفلاتر) وQuickActions |
-| 2 | ObjectRow وOrderRow وSheet وStartCard وStepList وStartArt وPhotoCrop، وشاشات الدخول والقائمة والإعدادات وصفحة الطلب ونماذج البيع ومواعيد الدفع و«منتجاتي» |
-| 3 | TransferRow وFundPicker وPeriodSwitcher والمالية وSheets.tsx وdata |
-| 4 | الوقت وToolRow وFilterChips وToast والإشعارات وPageSearch و«الطلبات» والتوصيل، والكلمات، وhost-check |
-| 5 | «اسأل» وuse-press والشعار والفتح، وتفاصيل الإعلان في السوق وGallery وPriceTierTable وContactBar |
-
-مشتركة، تعديلها صغير ويُرفع فوراً: ar.ts وtokens.json وreducer.ts وsim.css وconfig.json وindex.ts وfeatureFlags.ts. عيب في مكوّن غيرك: سجّله له.
+جدول الجولة الحالية وحده: `ROUND-FIX.md`، القسم 4. عيب في مكوّن غيرك: سجّله له.
 
 ## النهاية
 إذا قاربت الميزانية على النفاد: احفظ وارفع، واكتب أين وصلت، وتوقف. إذا انتهيت فتوقف، ولا تخترع عملاً.
