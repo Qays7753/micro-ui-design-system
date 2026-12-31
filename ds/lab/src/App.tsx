@@ -2611,6 +2611,8 @@ const NOTIF_DEMO_IDS = {
         {/* ---- FilterChips (BRIEF 9.1, 23.16): 40-in-48 chips, horizontal scroll ---- */}
         <section className="lab-section" id="filter-chips">
           <h2 className="lab-title">{t('lab.h.filterChips')}<span className="lab-tech">{t('title.filterChips')}</span></h2>
+          {/* القسم 5 من ROUND-FIX: الشكلان `cells` و`links` قديمان — بديلهما SearchFilters؛ العينات تبقى بلا إصلاح. */}
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله SearchFilters — عينات cells وlinks في هذا القسم</span></div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <FilterChips
@@ -2708,6 +2710,8 @@ const NOTIF_DEMO_IDS = {
              horizontal scroll, each opens its own dropdown ---- */}
         <section className="lab-section" id="filter-cells">
           <h2 className="lab-title">{t('lab.h.filterCells')}<span className="lab-tech">{t('title.filterChips')}</span></h2>
+          {/* القسم 5 من ROUND-FIX: الشكل `layout="cells"` قديم — بديله SearchFilters؛ العينات تبقى بلا إصلاح. */}
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله SearchFilters — عينات layout="cells" في هذا القسم</span></div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <FilterChips
@@ -4848,6 +4852,24 @@ const NOTIF_DEMO_IDS = {
         {/* ---- QuantityStepper (§1.6): the integer quantity stepper ---- */}
         <section className="lab-section" id="quantity-stepper">
           <h2 className="lab-title">{t('lab.h.quantityStepper')}<span className="lab-tech">{t('title.quantityStepper')}</span></h2>
+          {/* 276/7: size="lg" — عدّاد تفاصيل الإعلان (13-market S12): الرقم
+              20/24/500 بخط العرض في خانة 44، والمجموع يرث مقاسه، و«تقريباً» caption. */}
+          <div className="lab-row lab-row--full" data-ds-check="quantity-stepper-lg">
+            <span className="lab-label">{ar['lab.quantityStepper.lg'].text}</span>
+            <div style={{ inlineSize: '100%', maxInlineSize: 360 }}>
+              <QuantityStepper
+                label="الكمية"
+                size="lg"
+                variant="face"
+                unit="د"
+                value={3}
+                min={1}
+                onChange={() => setToastText(t('toast.movementSaved'))}
+                totalLabel="المجموع تقريباً"
+                total={<Money size="inherit" value={210} />}
+              />
+            </div>
+          </div>
           <p className="lab-note">{t('lab.quantityHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('field.quantity')}</span>
@@ -6154,6 +6176,7 @@ const NOTIF_DEMO_IDS = {
         {/* ---- LockedDetails (§1.20): the visitor's locked content ---- */}
         <section className="lab-section" id="locked-details">
           <h2 className="lab-title">{t('lab.h.lockedDetails')}<span className="lab-tech">{t('title.lockedDetails')}</span></h2>
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
           <p className="lab-note">{t('lab.lockedDetailsHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>

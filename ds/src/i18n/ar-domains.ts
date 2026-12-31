@@ -391,6 +391,7 @@ export const arDomains = {
   'lab.startCard.tiles': { kind: 'help', text: 'tile (J07) — بطاقات أول يوم برسوم النموذج' },
   'lab.stepList.lg': { kind: 'help', text: 'size="lg" — خطوات رحلة الدخول (J04/J16)' },
   'lab.inlineBanner.sm': { kind: 'help', text: 'size="sm" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)' },
+  'lab.quantityStepper.lg': { kind: 'help', text: 'size="lg" — عدّاد تفاصيل الإعلان (S12)' },
   'lab.h.priceTierTable': { kind: 'title', text: 'جدول شرائح السعر' },
   'lab.h.supplierHeader': { kind: 'title', text: 'رأس صفحة المورد' },
   'lab.h.reportSheet': { kind: 'title', text: 'ورقة الإبلاغ' },
