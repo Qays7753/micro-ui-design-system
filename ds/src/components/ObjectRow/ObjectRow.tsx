@@ -63,6 +63,9 @@ function isReactElementWithPress(node: unknown): boolean {
 export function ObjectRow({
   leading,
   tone,
+  leadingTone,
+  density = 'regular',
+  trailingBeside = false,
   label,
   labelEnd,
   caption,
@@ -110,11 +113,18 @@ export function ObjectRow({
   useRowLandedEnd(landed, onLandedEnd);
   const classes = [
     'mds-object-row',
-    isIconLead(leading) ? 'mds-object-row--icon' : '',
+    isIconLead(leading) && !leadingTone ? 'mds-object-row--icon' : '',
     /* القرار 75(أ): the mark-lead variant rides its own class so the
        list divider's lead (44 + gap) can follow it in CSS — the icon
        lead already had one (--icon). */
     typeof leading === 'string' ? 'mds-object-row--mark' : '',
+    /* R3/4 + 276/5 (جولة الإصلاح 31/12/2026): صف يبدأ بدائرة ملوّنة
+       (لوحة الحساب §8) أو دائرة neutral (S01) — دائرة المكتبة
+       mds-row-circle بنغمتها، والأيقونة من `leading`. */
+    leadingTone ? 'mds-object-row--circle' : '',
+    /* البند 269: الكثافة المدمجة المشتركة مع OrderRow. */
+    density === 'tight' ? 'mds-object-row--tight' : '',
+    trailingBeside ? 'mds-object-row--trailing-beside' : '',
     isPressed ? 'mds-object-row--pressed' : '',
     landed ? 'mds-object-row--landed' : '',
     selected ? 'mds-object-row--current' : '',
@@ -143,7 +153,17 @@ export function ObjectRow({
    *  الجانبي بجانبه — لا زر داخل زر أبدًا. */
   const body = (
     <>
-      {leading === undefined || leading === false ? null : isIconLead(leading) ? (
+      {leadingTone && leading !== undefined && leading !== false ? (
+        /* R3/4: the category circle (36, three tones) or the neutral
+           circle (40) carries the leading icon; the tones live on the
+           shared .mds-row-circle classes. */
+        <span
+          className={['mds-row-circle', `mds-row-circle--${leadingTone}`].join(' ')}
+          aria-hidden="true"
+        >
+          {leading}
+        </span>
+      ) : leading === undefined || leading === false ? null : isIconLead(leading) ? (
         /* ت4 (1.7): a NON-entity row (an action, a setting) starts with its
            icon 20 in text-secondary — no 44 mark box, a row-plain height. */
         <span className="mds-object-row-icon" aria-hidden="true">{leading}</span>

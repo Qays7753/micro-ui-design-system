@@ -27,6 +27,25 @@ export interface ObjectRowProps extends RowMotionProps {
   leading?: ReactNode | false;
   /** The mark's verification tone when it carries one (23.24(4)). */
   tone?: 'done' | 'waiting';
+  /** MICRO-PANEL-2.0 §8 + R3/4 (جولة الإصلاح 31/12/2026): the leading
+   *  ICON drawn inside a tinted circle instead of the bare icon slot.
+   *  `project` / `account` / `app` — the panel's category circle 36
+   *  (`size.row-circle-category`) with a white Fill icon 20, tones
+   *  brand-signal / brand-anchor / brand-data; `neutral` — the choice
+   *  sheet's circle 40 (`size.row-circle`, brand-selected-bg with the
+   *  icon in brand-anchor; micro-r7 S01). Pass the icon as `leading`.
+   *  The circles are px tokens: fixed at font 200% (§8 «الدوائر ثابتة»). */
+  leadingTone?: 'project' | 'account' | 'app' | 'neutral';
+  /** `density="tight"` (البند 269 — مشترك مع OrderRow): صف التقويم
+   *  والقائمة — الحد الأدنى 64 (`size.row-compact`) وحشوة 10
+   *  (`layout.row-compact-padding-block`)، وسطرا النص بلا فجوة. كان
+   *  قاعدة خارجية في شاشات المحاكاة. */
+  density?: 'regular' | 'tight';
+  /** البند 362/1 (جولة الإصلاح): الـtrailing بجانب القيمة في آخر
+   *  الصف، في الوسط عمودياً — علامة ✓ الصف المختار في لوح الاختيار
+   *  (micro-r7 12-sheet-or-page component.css: «flex: none;
+   *  align-self: center»). الافتراضي يبقي الـtrailing تحت القيمة. */
+  trailingBeside?: boolean;
   /** ع5 (COMPONENTS-AUDIT-20261225): صف تدميري («سجّل الخروج»،
    * «احذف الحساب») — العنوان بلون status-problem-fg، كما كان
    * يرسم في المحاكاة عبر قواعد جانبية (نُقلت إلى المكتبة).

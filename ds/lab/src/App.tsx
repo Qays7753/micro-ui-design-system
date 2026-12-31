@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -188,7 +188,10 @@ const SECTIONS: { id: string; name: string }[] = [
   // pages; the ids split so each keeps its own navigation anchor.
   { id: 'manage-operations', name: t('title.manageCompose') },
   // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
-  ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
+  // lib-review R1/18: VoiceInput had TWO catalog sections with one id (this
+  // file's own and the ask domain's garden); the catalog keeps the one that
+  // carries the gates' data-ds-check="voice-input" sample.
+  ...domainSections.filter((sec) => sec.id !== 'voice-input').map((sec) => ({ id: sec.id, name: sec.name })),
 ];
 
 /**
@@ -859,10 +862,10 @@ const NOTIF_DEMO_IDS = {
   // capture it through the failed-state fixture... at rest here it is
   // idle, and the pulse keeps the fourth tile's own state demo.
   const [photos, setPhotos] = useState<readonly PhotoItem[]>([
-    { value: 'p1', url: 'https://picsum.photos/seed/micro-1/300/300' },
-    { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
-    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
-    { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+    { value: 'p1', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%23c96f4a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%238a5a42%27/%3E%3C/svg%3E' },
+    { value: 'p2', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%234a8a7a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%232f5a4e%27/%3E%3C/svg%3E' },
+    { value: 'p3', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%235a6a9e%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%2339466b%27/%3E%3C/svg%3E' },
+    { value: 'p4', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%239e7a5a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%23685039%27/%3E%3C/svg%3E', state: 'uploading' },
   ]);
   // أ4 — the driver's single photo (spec 3.1 §2.3.5): the resting specimen
   // rides the 4:5 portrait photo; the empty add tile + the two buttons demo
@@ -3261,6 +3264,10 @@ const NOTIF_DEMO_IDS = {
                   caption="صندوق"
                   value="892.750"
                   leading={<FundCashIcon size={20} />}
+                  /* البند 362/1 (جولة الإصلاح 31/12/2026): علامة ✓
+                     الصف المختار في آخر الصف بجانب المبلغ، في الوسط —
+                     لا تحت المبلغ. */
+                  trailingBeside
                   selected={choiceFund === 0}
                   trailing={
                     <span className="mds-sheet-check" hidden={choiceFund !== 0} aria-hidden="true">
@@ -3274,6 +3281,7 @@ const NOTIF_DEMO_IDS = {
                   caption="صندوق"
                   value="1,379.000"
                   leading={<FundWalletIcon size={20} />}
+                  trailingBeside
                   selected={choiceFund === 1}
                   trailing={
                     <span className="mds-sheet-check" hidden={choiceFund !== 1} aria-hidden="true">
@@ -6668,6 +6676,38 @@ const NOTIF_DEMO_IDS = {
                   setToastText(t('toast.movementSaved'));
                 }}
               />
+              {/* R3/4 + MICRO-PANEL-2.0 §8 (جولة الإصلاح 31/12/2026): دائرة
+                  الفئة 36 بأيقونة Fill 20 بيضاء بثلاث نغمات (project وaccount
+                  وapp)، مع الكثافة المدمجة density="tight" (64 بسطرين و56
+                  بسطر — البند 269). الدوائر بالبكسل فثابتة على خط 200%. */}
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leadingTone="project"
+                density="tight"
+                leading={<ProjectsBadgeIcon weight="fill" size={20} />}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leadingTone="account"
+                density="tight"
+                leading={<ProfileIcon weight="fill" size={20} />}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                leadingTone="app"
+                density="tight"
+                leading={<ToolsCalcIcon weight="fill" size={20} />}
+              />
+              {/* S01 (micro-r7 4/03) والبند 276/5: دائرة neutral 40 والشرح
+                  يلتف كاملاً بلا قصّ (سلوك المكتبة الافتراضي). */}
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leadingTone="neutral"
+                leading={<InstallFillIcon size={20} />}
+              />
             </Surface>
           </div>
         </section>
@@ -7621,7 +7661,7 @@ const NOTIF_DEMO_IDS = {
         ) : accountLivePanel}
         {/* ---- Domains (plan B, stage 5): one rendering block, the
              sections themselves live in ds/lab/src/domains/ ---- */}
-        {domainSections.map((sec) => (
+        {domainSections.filter((sec) => sec.id !== 'voice-input').map((sec) => (
           <section className="lab-section" id={sec.id} key={sec.id}>
             {sec.content}
           </section>
