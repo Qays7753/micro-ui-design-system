@@ -507,9 +507,21 @@ export function AskDraftCard({
             ) : null}
           </div>
         ) : null}
-        <div className="mds-ask-draft-actions">
+        /* D3 + D8 (owner, 31/12/2026; R1/9): the irreversible action is the
+           SOLID red button (danger, filled — the ConfirmSheet's own look),
+           and it sits BELOW «رجوع»: stacked pairs keep the primary on top
+           except this one. The reversible card keeps primary → secondaries. */
+        <div className={irreversible ? 'mds-ask-draft-actions mds-ask-draft-actions--irreversible' : 'mds-ask-draft-actions'}>
+          {irreversible && onCancel ? (
+            <div className="mds-ask-draft-secondaries">
+              <Button variant="text" size="sm" onPress={onCancel} disabled={state === 'offline'}>
+                {t('askDraft.back')}
+              </Button>
+            </div>
+          ) : null}
           <Button
             variant={irreversible ? 'danger' : 'primary'}
+            tone={irreversible ? 'filled' : undefined}
             size="md"
             onPress={firePrimary}
             loading={state === 'sending'}
@@ -522,14 +534,14 @@ export function AskDraftCard({
             <Button variant="text" size="sm" onPress={onCancel} className="mds-ask-draft-back">
               {t('askDraft.undoEdit')}
             </Button>
-          ) : state !== 'sending' && state !== 'unknown' ? (
+          ) : !irreversible && state !== 'sending' && state !== 'unknown' ? (
             <div className="mds-ask-draft-secondaries">
               {!irreversible && onEdit ? (
                 <Button variant="text" size="sm" onPress={onEdit} disabled={state === 'offline'}>{t('askDraft.edit')}</Button>
               ) : null}
               {onCancel ? (
                 <Button variant="text" size="sm" onPress={onCancel} disabled={state === 'offline'}>
-                  {irreversible ? t('askDraft.back') : t('askDraft.cancel')}
+                  {t('askDraft.cancel')}
                 </Button>
               ) : null}
             </div>
