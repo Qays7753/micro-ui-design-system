@@ -1027,6 +1027,10 @@
     "onMarkAllRead": "NotificationCenter variant=page's mark-all-read callback (micro-r4/1-notifications §3, القرار 90): «اجعل الكل مقروءاً» fires after the component marks its own rows — the spec's own handler name",
     "emptyHint": "NotificationCenter variant=page's empty-state role line (micro-r4/1-notifications §7/N10, القرار 90): «وسطر بحسب الدور» — the app's string, not a design value"
   },
+  "states_press_exempt_scopes": {
+    "_note": "ds-states (البند 348): أبواب مختبر (بقيمة data-ds-check) تُستثنى عناصرها من فحص الضغط 23.2، كل باب بسبب مكتوب. العيّنة المجمّدة وسط حركة عمداً لا تُفحص بالضغطة؛ الإعفاء المجرّد (data-ds-exempt بلا قيمة) يبقى مفحوصاً كما هو.",
+    "month-grid-collapse-progress": "حدائق طيّ الأسبوع في MonthGrid مجمّدة وسط الحركة عمداً (data-progress 0.5): مركز زر اليوم يقع على حدّ القصّ في اللحظة المجمّدة؛ في الحركة الحقيقية (200ms) حالة عابرة وشكل المكوّن سليم"
+  },
   "condition_var_pins": {
     "_note": "ds-condition-var (جولة الإصلاح ب7، الوكيل الرابع): عدد شروط @media/@container التي فيها var() لكل ملف معروف اليوم؛ المثبّت ينزل فقط (القرار: الرمز داخل الشرط لا يُحل فلا يتحقق الشرط أبداً). المالك يصلح ملفه فينزل المثبّت إلى صفر.",
     "ds/src/components/ReviewCard/ReviewCard.css": 0,

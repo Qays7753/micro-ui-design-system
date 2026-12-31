@@ -56,7 +56,7 @@ TARGETS = [
     ("date-label", ".mds-date-field-label", ["color"], False),
     ("time-label", ".mds-time-field-label", ["color"], False),
     ("party-label", ".mds-party-field-label", ["color"], False),
-    ("fund-chips-label", ".mds-fund-chips-label", ["color"], False),
+    ("fund-rows-label", ".mds-fund-rows-label", ["color"], False),
     ("fund-field-label", ".mds-fund-field-label", ["color"], False),
     ("debt-value-line", ".mds-debt-card-value",
      ["column-gap", "row-gap"], True),
@@ -156,7 +156,7 @@ EXPECT_AFTER = {
     "date-label": {"color": "rgb(16, 23, 25)"},                          # text-primary (البديل المقترح text-secondary مرفوض بالمواصفة)
     "time-label": {"color": "rgb(16, 23, 25)"},
     "party-label": {"color": "rgb(16, 23, 25)"},
-    "fund-chips-label": {"color": "rgb(16, 23, 25)"},
+    "fund-rows-label": {"color": "rgb(16, 23, 25)"},
     "fund-field-label": {"color": "rgb(16, 23, 25)"},
     "debt-value-line": {"column-gap": "2px", "row-gap": "2px"},          # space-2
     "movement-badge": {"margin-inline-start": "2px"},                    # space-2
