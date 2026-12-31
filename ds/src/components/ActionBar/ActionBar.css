@@ -91,26 +91,6 @@
   flex: 1 1 auto;
 }
 
-/* ROUND-FIX §9 (owner, 31/12/2026): «أزرار ActionBar في صف واحد بارتفاع
-   متساوٍ على خط 200%». The bar keeps align-items: center — the info
-   block and the informational caption stay centred — while its direct
-   buttons stretch to their flex line: a two-line label beside a one-line
-   one (measured 360/200%: «يحتاج تعديلاً» 140×96 beside «ارفض» 140×52)
-   no longer makes a ragged row, and each line of the wrapped bar aligns
-   its own buttons. At 100% every button is already size.button tall, so
-   nothing changes. */
-.mds-action-bar > .mds-button {
-  align-self: stretch;
-}
-
-/* The tools' price line (leadingContent) is taller than the button at
-   100% (a badge, a caption and Money lg): a LONE button beside it keeps
-   its own height — that row's height is the information's, not a
-   button's, and the tools' bar stays as it was. */
-.mds-action-bar:has(> .mds-action-bar-info) > .mds-button {
-  align-self: center;
-}
-
 /* ═══ MICRO-ADMIN (31/12/2026): شريط القرار ═══ */
 
 /* داخل نصف الشاشة: يثبت في أسفل الجزء الذي يتمرر، لا في أسفل الشاشة. */
