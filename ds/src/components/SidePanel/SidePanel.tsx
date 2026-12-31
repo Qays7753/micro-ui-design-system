@@ -893,7 +893,11 @@ export function SidePanel({
       />
       <div
         ref={panelRef}
-        className="mds-side-panel-panel"
+        // البند 362/2 (جولة الإصلاح 31/12/2026): النطاق (base.css، R1/4)
+        // — اللوحة تُركَّب عادة خارج حاوية mds-root التي يضعها المضيف
+        // على شاشاته، فتحمل لوحتها النطاق بنفسها كما لوح الورقة: خط
+        // المكتبة وألوان نصوصها تصل إلى المحتوى أينما ركّبه المضيف.
+        className="mds-side-panel-panel mds-root"
         tabIndex={-1}
         style={dragOffset !== 0 ? { transform: `translateX(${dragOffset}px)` } : undefined}
         onPointerDown={onPanelPointerDown}

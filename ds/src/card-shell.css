@@ -33,7 +33,7 @@
 }
 
 .mds-card-shell--pressed {
-  transform: scale(0.98);
+  transform: scale(var(--mds-motion-press-scale-surface));
   background-color: var(--mds-color-surface-pressed);
 }
 
