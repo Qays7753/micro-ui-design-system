@@ -345,7 +345,7 @@ export declare const tokens: {
             readonly font: "text";
             readonly size: 15;
             readonly line: 24;
-            readonly weight: 700;
+            readonly weight: 600;
         };
         readonly "notification-name-read": {
             readonly font: "text";
@@ -514,6 +514,7 @@ export declare const tokens: {
         readonly "chart-detail": 9;
         readonly "chart-swatch": 3;
         readonly "money-quad-inner": 8;
+        readonly "segment-rounded": 9;
     };
     readonly border: {
         readonly hairline: 1;
@@ -574,6 +575,7 @@ export declare const tokens: {
         readonly "choice-grid-2col-max": 279;
         readonly "filter-cell": 56;
         readonly segmented: 48;
+        readonly "segmented-compact": 44;
         readonly "segment-min-width": 72;
         readonly "context-bar": 56;
         readonly "bar-button": 40;
