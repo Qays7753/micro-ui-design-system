@@ -376,15 +376,9 @@ export const arDomains = {
   /* R2 §2 («غير متاح»): كلمة السعر في البطاقة غير المتاحة — بلون ثانوي
    * بلا خط السعر العريض، مثل «السعر عند التواصل» لا «—». */
   'listing.unavailablePrice': { kind: 'help', text: 'غير متاح' },
-  /* ROUND-FIX §9 (MICRO-MARKET-2.0 §1.6، S03): سطر البائع لمن لم يعلن من
-   * قبل — الكلمتان كما في المواصفة حرفيًا (المكوّنان الجديدان بأمر المالك
-   * 31/12/2026: SellerLine وPlaceLine، ومعهما ResultLine وListingHeader). */
-  'sellerLine.title': { kind: 'title', text: 'تبيع بالجملة؟' },
-  'sellerLine.body': { kind: 'help', text: 'أضف إعلانك، ويصلك أصحاب المشاريع' },
-  'lab.h.sellerLine': { kind: 'title', text: 'سطر البائع' },
+  /* ROUND-FIX §9 (أمر المالك 31/12/2026): المكوّنات الأربعة التي تدخل
+   * المكتبة من رسوم المحاكي — عناوين عيناتها في المختبر. */
   'lab.h.placeLine': { kind: 'title', text: 'سطر المكان' },
-  'lab.h.resultLine': { kind: 'title', text: 'سطر النتائج' },
-  'lab.h.listingHeader': { kind: 'title', text: 'رأس تفاصيل الإعلان' },
   'listing.remove': { kind: 'button', text: 'أزل' },
   'listing.saveOf': { kind: 'screen-reader', text: 'احفظ الإعلان، {name}' },
   'listing.verifiedWord': { kind: 'screen-reader', text: 'موثّق' },
