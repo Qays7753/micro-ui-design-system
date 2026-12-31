@@ -46,44 +46,57 @@ describe('FundPicker (ADDENDUM §3.5)', () => {
     expect((container.querySelector('.mds-fund-single') as HTMLElement).textContent).toContain('إلى:');
   });
 
-  it('criterion 1: 2-4 funds render the chip row; 5+ render the field', () => {
+  it('criterion 1: 2-4 funds render full-width rows (R2/3); 5+ render the field', () => {
     const { container } = render(<FundPicker label="من الصندوق" items={FUNDS} />);
-    expect(container.querySelectorAll('.mds-fund-chip')).toHaveLength(3);
+    expect(container.querySelectorAll('.mds-fund-row')).toHaveLength(3);
+    expect(container.querySelectorAll('.mds-fund-row[role="radio"]')).toHaveLength(3);
     expect(container.querySelector('.mds-fund-field')).toBeNull();
     cleanup();
     const { container: c2 } = render(<FundPicker label="من الصندوق" items={MANY} />);
     expect(c2.querySelector('.mds-fund-field')).not.toBeNull();
-    expect(c2.querySelectorAll('.mds-fund-chip')).toHaveLength(0);
+    expect(c2.querySelectorAll('.mds-fund-row')).toHaveLength(0);
   });
 
-  it('the chips form: a radiogroup named by the label; a chip reads the balance in words (§3.5-7)', () => {
+  it('the rows form: a radiogroup named by the label; a row reads the balance in words (§3.5-7)', () => {
     const { container } = render(<FundPicker label="من الصندوق" items={FUNDS} value="cash" />);
     const group = screen.getByRole('radiogroup', { name: 'من الصندوق' });
     expect(group).not.toBeNull();
-    // the first chip: «درج الكاش، الرصيد 271 دينار و250 فلس»
+    // the first row: «درج الكاش، الرصيد 271 دينار و250 فلس»
     const cash = container.querySelector('[role="radio"]') as HTMLElement;
     expect(cash.getAttribute('aria-label')).toBe('درج الكاش، الرصيد 271 دينار و250 فلس');
     expect(cash.getAttribute('aria-checked')).toBe('true');
   });
 
-  it('a chip press reports its fund; the selection is single (§3.5-2)', () => {
+  it('a row press reports its fund; the selection is single (§3.5-2)', () => {
     const onChange = vi.fn();
     render(<FundPicker label="من الصندوق" items={FUNDS} onChange={onChange} />);
     press(screen.getByRole('radio', { name: 'الحساب البنكي، الرصيد 327 دينار و250 فلس' }));
     expect(onChange).toHaveBeenCalledWith('bank');
   });
 
-  it('criterion 3: the chip caps at the token and the name truncates before the balance', () => {
-    const { container } = render(<FundPicker label="من الصندوق" items={FUNDS} />);
-    const chip = container.querySelector('.mds-fund-chip') as HTMLElement;
-    const name = chip.querySelector('.mds-fund-chip-name') as HTMLElement;
-    expect(getComputedStyle(chip).maxWidth).not.toBe('');
-    expect(name.className).toContain('mds-fund-chip-name');
-    // the name span carries the ellipsis contract (overflow hidden)
-    expect(name.textContent).toBe('درج الكاش');
+  it('criterion 3 (R2/3): the whole name comes first and the balance sits at the end of the row — nothing truncates', () => {
+    // The review's measurement on the chip row (R2/3): on the 200% font
+    // the fund's name vanished and only an icon and an amount stayed; on
+    // 100% the second name was cut and its balance ran off the screen.
+    const { container } = render(<FundPicker label="من الصندوق" items={FUNDS} value="cash" />);
+    const rows = Array.from(container.querySelectorAll('.mds-fund-row'));
+    expect(rows.map((row) => row.querySelector('.mds-object-row-title')?.textContent)).toEqual(['درج الكاش', 'الحساب البنكي', 'المحفظة']);
+    rows.forEach((row) => {
+      // the name is the row's plain label — no truncating span of its own
+      expect(row.querySelector('[class*="fund-chip"]')).toBeNull();
+      // the balance is the row's end value, after the text in the DOM
+      const end = row.querySelector('.mds-object-row-end') as HTMLElement;
+      expect(end).not.toBeNull();
+      expect(end.querySelector('.mds-money')).not.toBeNull();
+    });
+    expect(rows[0].querySelector('.mds-object-row-end')?.textContent).toContain('271');
+    // the chosen row carries the check and the current mark
+    expect(rows[0].querySelector('.mds-fund-row-selected')).not.toBeNull();
+    expect(rows[0].getAttribute('aria-current')).toBe('true');
+    expect(rows[1].getAttribute('aria-current')).toBeNull();
   });
 
-  it('criterion 2: a disabled transfer chip cannot be chosen and carries the reason (§3.5-2)', () => {
+  it('criterion 2: a disabled transfer row cannot be chosen and carries the reason (§3.5-2)', () => {
     const onChange = vi.fn();
     const transferItems = FUNDS.map((fund) => (
       fund.value === 'cash' ? { ...fund, disabled: true } : fund

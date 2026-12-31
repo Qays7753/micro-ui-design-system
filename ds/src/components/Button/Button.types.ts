@@ -16,15 +16,24 @@ export type ButtonSize = Extract<Size, 'md' | 'sm'>;
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress'> {
   /** Visual weight: primary · secondary · text · danger (23.18). */
-  /** WHERE the button rides (1.7 ت3 + VISUAL-REVIEW-1.0 ق1/ج2, unit أ14):
-   *  `surface` (default — on a white surface/card); `canvas` — a SECONDARY
-   *  on the canvas floor takes the surface background + a hairline
-   *  surface-edge border, because brand-selected-bg is 1.02:1 against
-   *  canvas and reads as nothing; `focus` — a SECONDARY on the FOCUS
-   *  surface (Surface focus, role.surface-focus) takes the same surface
-   *  background + surface-edge border treatment (ج2: «الزر الثانوي يصير
-   *  خلفية surface + حد surface-edge، كما في ت3»). */
-  mode?: 'surface' | 'canvas' | 'focus' | 'on-dark';
+  /** WHERE the button rides (1.7 ت3 + VISUAL-REVIEW-1.0 ق1/ج2, unit أ14).
+   *  `auto` (the default, lib-review R1/13): a SECONDARY reads its place
+   *  from the library's own containers — on a white library surface
+   *  (Surface, a sheet panel, a card, an action bar…) it keeps the
+   *  brand-selected-bg fill; anywhere else (the canvas floor, a sheet
+   *  body) it takes the surface background + a hairline surface-edge
+   *  border, because brand-selected-bg is 1.02:1 against canvas and read
+   *  as no button at all. `surface` — force the fill on a hand-drawn white
+   *  container of the app; `canvas` — force the outlined look; `focus` —
+   *  a SECONDARY on the FOCUS surface (Surface focus, role.surface-focus)
+   *  takes the surface background + surface-edge border treatment
+   *  (ج2: «الزر الثانوي يصير خلفية surface + حد surface-edge، كما في ت3»). */
+  mode?: 'auto' | 'surface' | 'canvas' | 'focus' | 'on-dark';
+  /** DIAGNOSIS 276/1 (جولة الإصلاح ب5): the button fills its container's
+   *  width — the journey screens' pinned bottom button. Off by default: a
+   *  button is as wide as its content (the ActionBar and the Sheet reserve
+   *  full width by themselves). */
+  stretch?: boolean;
   variant?: ButtonVariant;
   /**
    * القرار 37 (P6.1): `tone="anchor"` — a SECONDARY riding a hero screen.

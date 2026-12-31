@@ -107,3 +107,12 @@ describe('MICRO-ADMIN: results under the field', () => {
     expect(list.previousElementSibling!.className).toContain('mds-search-field');
   });
 });
+
+describe('SearchField disabled (lib-review R2/18 — one disabled look for the fields)', () => {
+  it('the disabled pill takes the grey pair of TextField (disabled-bg fill and border), not a dimmed white pill', () => {
+    const css = readFileSync(join(__dirname, 'SearchField.css'), 'utf8');
+    const rule = css.match(/\.mds-search-field--disabled\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('background-color: var(--mds-color-disabled-bg)');
+    expect(rule).toContain('border-color: var(--mds-color-disabled-bg)');
+  });
+});

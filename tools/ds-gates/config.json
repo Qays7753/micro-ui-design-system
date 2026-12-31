@@ -596,7 +596,8 @@
     "detailLabel",
     "detailKey",
     "onPrevious",
-    "shortcut"
+    "shortcut",
+    "stretch"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1027,6 +1028,7 @@
     "ds/src/components/ChoiceGrid/ChoiceGrid.css": 1
   },
   "unified_props_notes": {
+    "stretch": "Button's fill-the-container-width flag (DIAGNOSIS 276/1 — the journey screens' pinned bottom button); off by default",
     "shortcut": "SearchField's key hint drawn in the empty field («/») — MICRO-ADMIN A, owner-approved 31/12/2026; a data string, not a design value",
     "dot": "AdminFrameItem's 'something new without a number' flag (MICRO-ADMIN A, owner-approved 31/12/2026) — a data flag, not a design value",
     "brand": "AdminFrame's mark-and-words node at the top of the navigation (MICRO-ADMIN A) — a content node the app supplies",

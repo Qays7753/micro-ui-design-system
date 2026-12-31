@@ -23,7 +23,10 @@
   width: 100%;
   min-height: var(--mds-size-field);
   border-radius: var(--mds-radius-md);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  /* lib-review R2/19 (جولة الإصلاح ج8): one border for every field — the
+     TextField pair (border.field in color.border-field); the hairline
+     surface-edge pair was lighter than the other fields. */
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
   background-color: var(--mds-color-surface);
   padding-inline: var(--mds-layout-row-padding-inline);
   font-family: var(--mds-type-body-font);
