@@ -1,0 +1,63 @@
+diff --git a/ds/src/components/AskAnswer/AskAnswer.css b/ds/src/components/AskAnswer/AskAnswer.css
+index 932de3a8b..c54f088ad 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.css
++++ b/ds/src/components/AskAnswer/AskAnswer.css
+@@ -99,8 +99,11 @@
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--mds-space-8);
++  /* ASK-2 (تعديل الدفعة 1): مكان واحد في كل جواب، نهاية آخر سطر. بدايته
++     لـ«كيف حُسب؟»، فلا يتنقل النسخ حين يظهر الزر أو يغيب. */
++  justify-content: flex-end;
+   margin-block-start: calc(-1 * var(--mds-space-8));
+-  margin-inline-start: calc(-1 * (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
++  margin-inline-end: calc(-1 * (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
+ }
+ 
+ /* K2.4 (74هـ): the suggestion chips under the answer — secondary sm
+@@ -148,6 +151,13 @@
+   flex-basis: 100%;
+ }
+ 
++/* الهامش السالب يوسّع الصف، فتقف الأيقونة على الحافة نفسها كما في
++   سطر «كيف حُسب؟». */
++.mds-ask-answer--mark > .mds-ask-actions {
++  flex: none;
++  inline-size: calc(100% + (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
++}
++
+ /* MICRO-R8: ما يكمل الجملة، بعرض المحادثة كله. */
+ .mds-ask-answer-detail {
+   display: flex;
+@@ -259,7 +269,7 @@
+ 
+ .mds-ask-answer-foot > .mds-ask-actions {
+   margin-block-start: 0;
+-  margin-inline: auto calc(-1 * (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
++  margin-inline-start: auto;
+ }
+ 
+ .mds-ask-answer--mark > .mds-ask-answer-foot,
+diff --git a/ds/src/components/AskAnswer/AskAnswer.test.tsx b/ds/src/components/AskAnswer/AskAnswer.test.tsx
+index 38feb8be3..2f965e801 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.test.tsx
++++ b/ds/src/components/AskAnswer/AskAnswer.test.tsx
+@@ -190,3 +190,18 @@ describe('AskAnswer — الشرح والرأي (ASK-2)', () => {
+     expect(container.querySelectorAll('button').length).toBe(2);
+   });
+ });
++
++describe('AskAnswer — مكان النسخ (تعديل الدفعة 1)', () => {
++  it('نهاية آخر سطر في كل جواب، مع «كيف حُسب؟» وبدونه ومع الشرح', () => {
++    const css = readFileSync(join(__dirname, 'AskAnswer.css'), 'utf8');
++    expect(css).toMatch(/\.mds-ask-actions\s*\{[^}]*justify-content:\s*flex-end/s);
++    expect(css).toMatch(/\.mds-ask-answer-foot > \.mds-ask-actions\s*\{[^}]*margin-inline-start:\s*auto/s);
++    const actions = [{ label: 'انسخ', onPress: () => {} }];
++    for (const extra of [{}, { basis: <span>كيف</span> }, { basis: <span>كيف</span>, explanation: { state: 'ready' as const, children: 'السبب' } }]) {
++      const { container, unmount } = render(<AskAnswer actions={actions} {...extra}>الرقم</AskAnswer>);
++      const all = [...container.querySelectorAll('.mds-ask-answer *')];
++      expect(all.slice(all.indexOf(container.querySelector('.mds-ask-actions')!) + 1).every((e) => e.closest('.mds-ask-actions'))).toBe(true);
++      unmount();
++    }
++  });
++});

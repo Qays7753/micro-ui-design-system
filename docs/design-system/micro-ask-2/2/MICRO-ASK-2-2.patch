@@ -1,0 +1,1285 @@
+diff --git a/ds/lab/src/domains/ask.tsx b/ds/lab/src/domains/ask.tsx
+index 077f4452c..cab7fb9c5 100644
+--- a/ds/lab/src/domains/ask.tsx
++++ b/ds/lab/src/domains/ask.tsx
+@@ -14,6 +14,7 @@ import {
+   AskPanel, AskPoints, AskReplies, AskSection, AskTrial, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+   NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, Well, ar, t,
+ } from '@micro/ds';
++import type { AskConsentProps } from '@micro/ds';
+ import type { DomainSection } from './index';
+ import { usePressLog, PressLog } from '../press-log';
+ 
+@@ -70,6 +71,16 @@ function AskUserMessageGarden() {
+   );
+ }
+ 
++/** ASK-2 (البند 17): رقم قديم في محادثة سابقة، و«احسبه الآن» يأتي بالجديد. */
++function StaleAnswer() {
++  const [fresh, setFresh] = useState(false);
++  return fresh ? (
++    <AskAnswer>ربحك هذا الشهر حتى الآن <Money value="254.750" />.</AskAnswer>
++  ) : (
++    <AskAnswer stale={{ time: '12/12/2026، 4:20\u00a0م', onPress: () => setFresh(true) }}>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</AskAnswer>
++  );
++}
++
+ function AskAnswerGarden() {
+   // The retry returns the answer (the honest state pair).
+   const [mode, setMode] = useState<'idle' | 'error'>('error');
+@@ -113,6 +124,9 @@ function AskAnswerGarden() {
+           <p>لتحسين إضاءة صور منتجاتك، ضعها قرب نافذة في النهار واستخدم خلفية بلون واحد.</p>
+         </AskAnswer>
+       </div>
++      <div className="lab-row lab-row--full"><span className="lab-label">جواب من يوم سابق</span>
++        <StaleAnswer />
++      </div>
+     </div>
+   );
+ }
+@@ -214,6 +228,13 @@ function AskReckoningGarden() {
+   );
+ }
+ 
++const REMEMBERED = [
++  ['المحل مغلق يوم الجمعة', '12/12/2026'],
++  ['أحسب أجرة عملي 3 دنانير في الساعة', '03/12/2026'],
++  ['لا أبيع بالدين لزبون جديد', '28/11/2026'],
++  ['موسم الأعراس عندي من أيار إلى أيلول', '20/11/2026'],
++] as const;
++
+ function AskPointsGarden() {
+   const [log, setLog] = useState('');
+   return (
+@@ -229,6 +250,8 @@ function AskPointsGarden() {
+           { label: 'ارفع سعر «توزيعة العرس» قليلاً', caption: 'السبب: تكلفتها زادت، وسعرها لم يتغير.', action: { label: 'تجربة السعر', onPress: () => setLog('فُتحت تجربة السعر') } },
+           { label: 'أوقف الإعلان الأسبوع القادم', caption: 'السبب: لم تزد المبيعات معه.' },
+         ]} />
++        <span className="lab-label">ما يتذكّره المساعد</span>
++        <AskPoints label="ما يتذكّره المساعد" layout="list" items={REMEMBERED.map(([label, since]) => ({ label, caption: `منذ ${since}`, action: { label: 'حذف', onPress: () => setLog(`حُذف: ${label}`) } }))} />
+         {log ? <span className="lab-label">{log}</span> : null}
+       </div>
+     </div>
+@@ -265,6 +288,13 @@ function AskLimitGarden() {
+       <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.limitData'].text}</span>
+         <AskLimit label={ar['ask.limitData'].text} />
+       </div>
++      <div className="lab-row lab-row--full"><span className="lab-label">بقي 3، ثم 1</span>
++        <AskLimit count={3} />
++        <AskLimit count={1} />
++      </div>
++      <div className="lab-row lab-row--full"><span className="lab-label">انتهى الحد اليومي</span>
++        <AskLimit count={0} time={'غداً الساعة 12:00\u00a0ص'} />
++      </div>
+     </div>
+   );
+ }
+@@ -507,6 +537,24 @@ function AskPanelGarden() {
+           />
+         </div>
+       </div>
++      <div className="lab-row lab-row--full"><span className="lab-label">أهم شيء اليوم فوق الأمثلة</span>
++        <div className="lab-sheet-stage">
++          <AskPanel
++            key={'notice-' + listKey}
++            label="Zman Greens"
++            caption="من: مشروعي الآن"
++            empty
++            welcome="كيف أساعدك اليوم؟"
++            notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => setSent('فُتحت الدفعة') }}
++            suggestionsLayout="list"
++            suggestions={[{ text: 'كم ربحت هذا الشهر؟', icon: 'chart' }, { text: 'سجّل مصروف 12 ديناراً للتغليف', icon: 'note' }, { text: 'كيف أزيد ربحي؟', icon: 'advice' }]}
++            onAllSuggestions={() => setSent(ar['ask.allQuestions'].text)}
++            onSuggestion={(s) => setSent(s)}
++            onSend={(v) => setSent(v)}
++            onDismiss={() => setListKey((k) => k + 1)}
++          />
++        </div>
++      </div>
+       {sent ? <div className="lab-row lab-row--full"><span className="lab-label">{sent}</span></div> : null}
+       <PressLog text={panelSuggLog} />
+     </div>
+@@ -1022,6 +1070,17 @@ function AskDraftCardGarden() {
+         />
+       </div>
+       <PressLog text={cardLog} />
++      <div className="lab-row lab-row--full"><span className="lab-label">عملية مثلها مسجّلة</span>
++        <AskDraftCard
++          title="تسجيل مصروف"
++          value={12}
++          rows={rows}
++          previous={{ label: 'تغليف، من النقد،', time: 'اليوم 10:15\u00a0ص', value: <Money value="12.000" />, onPress: () => cardPress('فُتحت العملية السابقة') }}
++          onPress={() => cardPress('سجّل عملية ثانية')}
++          onEdit={() => cardPress('تعديل')}
++          onCancel={() => cardPress('إلغاء')}
++        />
++      </div>
+     </div>
+   );
+ }
+@@ -1280,6 +1339,16 @@ function AskTrialGarden() {
+ /** MICRO-R8 (الدفعة 2، القسم 3): بطاقة إذن المساعد الذكي — «عدّل» يفتح
+  *  النص، و«أرسل السؤال» و«لا ترسل» يظهران نتيجتهما على الصفحة. وحالة
+  *  «يُرسل الآن» بمفتاحها (لا زر معطَّل دائماً في المختبر). */
++/** ASK-2 (الدفعة 2): البطاقات الثلاث الجديدة. */
++const CONSENT_CARDS: (Pick<AskConsentProps, 'variant' | 'value' | 'state' | 'returned' | 'voice'> & { label: string })[] = [
++  { label: 'إذن المساعد الذكي', variant: 'assistant' },
++  { label: 'وافق سابقاً، والصوت يُرسل', variant: 'assistant', returned: true, voice: true },
++  { label: 'هل أتذكّر هذا؟', variant: 'remember', value: 'المحل مغلق يوم الجمعة' },
++  { label: 'تذكّر', variant: 'remember', value: 'المحل مغلق يوم الجمعة', state: 'done' },
++  { label: 'إرسال السؤال للتحسين', variant: 'improve', value: 'كم زائراً شاهد حسابي؟' },
++  { label: 'لم يُرسل', variant: 'improve', value: 'كم زائراً شاهد حسابي؟', state: 'failed' },
++];
++
+ function AskConsentGarden() {
+   const [value, setValue] = useState('كيف أصوّر منتجاتي؟');
+   const [outcome, setOutcome] = useState<string | null>(null);
+@@ -1310,6 +1379,11 @@ function AskConsentGarden() {
+           </Button>
+         </div>
+       </div>
++      {CONSENT_CARDS.map(({ label, ...card }) => (
++        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
++          <AskConsent {...card} onSend={() => consentPress(`${label}: موافقة`)} onRefuse={() => consentPress(`${label}: رفض`)} onUndo={card.state === 'done' ? () => consentPress(`${label}: تراجع`) : undefined} />
++        </div>
++      ))}
+       <PressLog text={consentLog} />
+     </div>
+   );
+diff --git a/ds/src/components/AskAnswer/AskAnswer.css b/ds/src/components/AskAnswer/AskAnswer.css
+index c54f088ad..9ad2ede5a 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.css
++++ b/ds/src/components/AskAnswer/AskAnswer.css
+@@ -262,8 +262,7 @@
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+-  justify-content: space-between;
+-  gap: var(--mds-space-8);
++  gap: var(--mds-space-8) var(--mds-space-24);
+   margin-block-start: calc(-1 * var(--mds-space-12));
+ }
+ 
+@@ -339,3 +338,11 @@
+ [data-ds-motion-reduced='true'] .mds-ask-answer-explain-body {
+   animation: none;
+ }
++
++/* جواب قديم: وقته أول ما يُقرأ، بوزن أثقل من سطر الرأي. */
++.mds-ask-answer-stale {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--mds-space-8);
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/AskAnswer/AskAnswer.test.tsx b/ds/src/components/AskAnswer/AskAnswer.test.tsx
+index 2f965e801..16ad79d20 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.test.tsx
++++ b/ds/src/components/AskAnswer/AskAnswer.test.tsx
+@@ -205,3 +205,23 @@ describe('AskAnswer — مكان النسخ (تعديل الدفعة 1)', () =>
+     }
+   });
+ });
++
++describe('AskAnswer — جواب قديم، وانتهاء الحد (ASK-2، الدفعة 2)', () => {
++  it('الرقم القديم: وقته فوق الجملة، و«احسبه الآن»', () => {
++    const again = vi.fn();
++    const { container } = render(<AskAnswer stale={{ time: '12/12/2026، 4:20 م', onPress: again }}>ربحك</AskAnswer>);
++    expect(container.textContent?.indexOf('حُسب في')).toBeLessThan(container.textContent?.indexOf('ربحك') ?? -1);
++    fireEvent.click(screen.getByRole('button', { name: 'احسبه الآن' }));
++    expect(again).toHaveBeenCalled();
++  });
++  it('الرأي القديم: «كُتب في» و«اسأل من جديد»', () => {
++    const { container } = render(<AskAnswer variant="opinion" stale={{ time: '12/12/2026', onPress: () => {} }}>رأي</AskAnswer>);
++    expect(container.textContent).toContain('كُتب في');
++    expect(screen.getByRole('button', { name: 'اسأل من جديد' })).toBeTruthy();
++  });
++  it('انتهى الحد: AskLimit مكان الشرح، والرقم يبقى', () => {
++    const { container } = render(<AskAnswer explanation={{ state: 'unavailable', children: <span>انتهت أجوبة اليوم</span> }}>ربحك 254</AskAnswer>);
++    expect(container.textContent).toContain('ربحك 254');
++    expect(container.textContent).toContain('انتهت أجوبة اليوم');
++  });
++});
+diff --git a/ds/src/components/AskAnswer/AskAnswer.tsx b/ds/src/components/AskAnswer/AskAnswer.tsx
+index 36df86825..bce7785e6 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.tsx
++++ b/ds/src/components/AskAnswer/AskAnswer.tsx
+@@ -18,7 +18,8 @@
+  */
+ import { useEffect, useId, useState } from 'react';
+ import { t } from '../../i18n/ar';
+-import { AskSymbolIcon, AdviceIcon } from '../../icons';
++import { AskSymbolIcon, AdviceIcon, ClockIcon } from '../../icons';
++import { IsolatedText } from '../../lib/isolate';
+ import { AskThinking } from '../AskThinking/index';
+ import { getToken } from '../../tokens/tokens';
+ import { Button } from '../Button/index';
+@@ -55,7 +56,8 @@ function Explain({ state, children, caption, action, onRetry }: AskAnswerExplain
+           <div className="mds-ask-answer-explain-body">{children}</div>
+         </>
+       ) : null}
+-      {state === 'failed' || state === 'unavailable' ? (
++      {state === 'unavailable' && children ? children : null}
++      {state === 'failed' || (state === 'unavailable' && !children) ? (
+         <span className="mds-ask-answer-explain-note">
+           <span className="mds-type-caption">{caption ?? (state === 'failed' ? t('ask.explainFailed') : null)}</span>
+           {button ? (
+@@ -79,6 +81,7 @@ export function AskAnswer({
+   detail,
+   variant = 'data',
+   basis,
++  stale,
+   explanation,
+   working = false,
+   onRetry,
+@@ -144,6 +147,12 @@ export function AskAnswer({
+           </span>
+           )}
+           <span id={liveId} className="mds-ask-answer-body">
++            {stale ? (
++              <span className="mds-ask-answer-stale mds-type-label-strong">
++                <ClockIcon size={20} />
++                <span><IsolatedText text={t(variant === 'opinion' ? 'ask.staleOpinion' : 'ask.staleNumber', { time: stale.time })} /></span>
++              </span>
++            ) : null}
+             {variant === 'opinion' ? <OpinionLine text={t('ask.opinion')} /> : null}
+             {children}
+           </span>
+@@ -168,9 +177,14 @@ export function AskAnswer({
+         </>
+       )}
+     
+-      {state === 'idle' && basis && !explanation ? (
++      {state === 'idle' && ((basis && !explanation) || stale?.onPress) ? (
+         <div className="mds-ask-answer-foot">
+-          {basis}
++          {explanation ? null : basis}
++          {stale?.onPress ? (
++            <button type="button" className="mds-ask-answer-explain-link mds-type-label-strong" onClick={stale.onPress}>
++              {t(variant === 'opinion' ? 'ask.askAgain' : 'ask.reckonNow')}
++            </button>
++          ) : null}
+           {actionsRow}
+         </div>
+       ) : actionsRow}
+diff --git a/ds/src/components/AskAnswer/AskAnswer.types.ts b/ds/src/components/AskAnswer/AskAnswer.types.ts
+index c26806979..f11c183e5 100644
+--- a/ds/src/components/AskAnswer/AskAnswer.types.ts
++++ b/ds/src/components/AskAnswer/AskAnswer.types.ts
+@@ -55,6 +55,10 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
+    *  `AskComputedResult display="link"`. يقف مع زر النسخ في سطر واحد، ومع
+    *  `explanation` يقف تحت الرقم وفوق الشرح. */
+   basis?: ReactNode;
++  /** ASK-2 (البند 13): جواب من محادثة سابقة. وقته فوق الجملة، فيُقرأ قبل
++   *  الرقم، ومعه زر يسأل السؤال نفسه من جديد. `time` يصل منسّقاً
++   *  («12/12/2026، 4:20 م»). لجواب فيه رقم أو رأي، لا لكل جواب. */
++  stale?: { time: string; onPress?: () => void };
+   /** ASK-2 (البند 2): شرح المساعد الذكي تحت جواب مايكرو. الجواب يظهر
+    *  فوراً وكاملاً، والشرح يصل بعده في مكانه بلا إزاحة لما فوقه. */
+   explanation?: AskAnswerExplain;
+@@ -74,7 +78,8 @@ export interface AskAnswerExplain {
+   /** `working` يُعَدّ · `ready` وصل · `failed` لم يصل أو مُنع · `unavailable`
+    *  لن يُطلب الآن (انتهى الحد، أو لا إذن، أو لا إنترنت). */
+   state: 'working' | 'ready' | 'failed' | 'unavailable';
+-  /** نص الشرح، ومعه `AskPoints` عند السبب والاستشارة والأفكار. */
++  /** نص الشرح، ومعه `AskPoints` عند السبب والاستشارة والأفكار. ومع
++   *  `unavailable` يحل محل السطر: `AskLimit` حين ينتهي الحد. */
+   children?: ReactNode;
+   /** سطر الحالة: `working` («جارٍ إعداد الرأي…» للاستشارة)، أو `failed`، أو
+    *  `unavailable`. الافتراضي للأوليين من نصوص المكتبة. */
+diff --git a/ds/src/components/AskAnswer/README.md b/ds/src/components/AskAnswer/README.md
+index 61f8851a8..0da3be8a8 100644
+--- a/ds/src/components/AskAnswer/README.md
++++ b/ds/src/components/AskAnswer/README.md
+@@ -14,3 +14,8 @@
+ ## A6 (K2.4): الاقتراحات
+ 
+ - **`suggestions`† و`onSuggestion`†**: رقائق تحت الجواب — `Button secondary sm` بتعبئة `brand-signal-tint` ونص `text-primary` بلا حد (القرار 17)، الصف ينكسر ب`layout.chip-gap`. تظهر تحت آخر جواب فقط (ترتيبها شأن المضيف)، والضغط يرسل نصها رسالة من المستخدم ولا يكتبه في الحقل.
++
++## `stale` (ASK-2، البند 17)
++
++جواب من يوم سابق فيه رقم أو رأي: وقته فوق الجملة، وزر «احسبه الآن» أو
++«اسأل من جديد».
+diff --git a/ds/src/components/AskConsent/AskConsent.css b/ds/src/components/AskConsent/AskConsent.css
+index a55b5f9a3..b352bb5fc 100644
+--- a/ds/src/components/AskConsent/AskConsent.css
++++ b/ds/src/components/AskConsent/AskConsent.css
+@@ -58,3 +58,47 @@
+ 
+ .mds-ask-consent-actions > :first-child { flex: 3 1 10rem; }
+ .mds-ask-consent-actions > :last-child { flex: 2 1 6rem; }
++
++/* ---- ASK-2 ---- */
++
++.mds-ask-consent-title,
++.mds-ask-consent-returned,
++.mds-ask-consent-failed {
++  margin: 0;
++}
++
++.mds-ask-consent-list {
++  display: grid;
++  gap: var(--mds-space-8);
++  margin: 0;
++  /* النص تحت كلمة «يُرسل»، لا تحت أيقونتها. */
++  padding: 0;
++  padding-inline-start: var(--mds-space-20);
++  list-style: none;
++}
++
++.mds-ask-consent-list > li {
++  display: grid;
++}
++
++.mds-ask-consent-failed {
++  display: flex;
++  align-items: baseline;
++  gap: var(--mds-space-8);
++  color: var(--mds-color-status-problem-fg);
++}
++
++/* تم: سطر واحد مكان البطاقة. */
++.mds-ask-consent-done {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 0 var(--mds-space-8);
++  min-block-size: var(--mds-size-touch-min);
++  color: var(--mds-color-text-primary);
++}
++
++.mds-ask-consent-done > .mds-ask-consent-text {
++  flex: 1 1 50%;
++  font-weight: var(--mds-type-body-weight);
++}
+diff --git a/ds/src/components/AskConsent/AskConsent.test.tsx b/ds/src/components/AskConsent/AskConsent.test.tsx
+index 5eb698173..e4c7215dc 100644
+--- a/ds/src/components/AskConsent/AskConsent.test.tsx
++++ b/ds/src/components/AskConsent/AskConsent.test.tsx
+@@ -46,3 +46,54 @@ describe('AskConsent (MICRO-R8)', () => {
+   });
+ });
+ 
++describe('AskConsent (ASK-2، الدفعة 2)', () => {
++  const button = (name: string) => screen.getByRole('button', { name });
++
++  it('إذن المساعد: يذكر الملاحظات والأسماء والهواتف، ولا نص يُعدّل', () => {
++    const agree = vi.fn();
++    render(<AskConsent variant="assistant" onSend={agree} onRefuse={f} />);
++    expect(screen.getByText('ملاحظاتك، حين يحتاجها السؤال')).toBeTruthy();
++    expect(screen.getByText('قد يبقى فيها ما كتبته بنفسك، مثل اسم غير مسجّل.')).toBeTruthy();
++    expect(screen.getByText('أسماء الزبائن والموردين المسجّلة')).toBeTruthy();
++    expect(screen.getByText('أرقام الهواتف')).toBeTruthy();
++    expect(screen.queryByRole('button', { name: 'عدّل' })).toBeNull();
++    expect(agree).not.toHaveBeenCalled();
++    fireEvent.click(button('أوافق'));
++    expect(agree).toHaveBeenCalledTimes(1);
++  });
++  it('من وافق سابقاً يُقال له لماذا نسأله ثانية، وسطر الصوت حين يلزم فقط', () => {
++    const { rerender } = render(<AskConsent variant="assistant" onSend={f} onRefuse={f} />);
++    expect(screen.queryByText(/وافقت سابقاً/)).toBeNull();
++    expect(screen.queryByText(/تسجيلك الصوتي/)).toBeNull();
++    rerender(<AskConsent variant="assistant" returned voice onSend={f} onRefuse={f} />);
++    expect(screen.getByText(/وافقت سابقاً/)).toBeTruthy();
++    expect(screen.getByText(/تسجيلك الصوتي/)).toBeTruthy();
++  });
++  it('التذكّر: يقول إنه قد يُرسل، ثم سطر واحد مع «تراجع»', () => {
++    const undo = vi.fn();
++    const save = vi.fn();
++    const props = { variant: 'remember' as const, value: 'المحل مغلق يوم الجمعة', onChange: f, onSend: save, onRefuse: f };
++    const { rerender } = render(<AskConsent {...props} />);
++    expect(screen.getByText(/قد يُرسل مع أسئلتك/)).toBeTruthy();
++    fireEvent.click(button('نعم'));
++    expect(save).toHaveBeenCalledWith('المحل مغلق يوم الجمعة');
++    rerender(<AskConsent {...props} state="done" onUndo={undo} />);
++    expect(screen.getByRole('status').textContent).toContain('سأتذكّر هذا');
++    expect(screen.queryByRole('button', { name: 'نعم' })).toBeNull();
++    fireEvent.click(button('تراجع'));
++    expect(undo).toHaveBeenCalled();
++  });
++  it('التحسين: النص حرفياً، وما يُرسل هو ما يظهر', () => {
++    const send = vi.fn();
++    const { container } = render(<AskConsent variant="improve" value="كم زائراً شاهد حسابي؟" onChange={f} onSend={send} onRefuse={f} />);
++    const shown = container.querySelector('q')?.textContent;
++    fireEvent.click(button('أرسل النص'));
++    expect(send).toHaveBeenCalledWith(shown);
++  });
++  it('الفشل: يُقال، ويبقى النص، والزر «أعد المحاولة»', () => {
++    render(<AskConsent variant="improve" state="failed" value="سؤال" onChange={f} onSend={f} onRefuse={f} />);
++    expect(screen.getByRole('alert').textContent).toContain('لم يُرسل شيء');
++    expect(screen.getByText('سؤال')).toBeTruthy();
++    expect(button('أعد المحاولة')).toBeTruthy();
++  });
++});
+diff --git a/ds/src/components/AskConsent/AskConsent.tsx b/ds/src/components/AskConsent/AskConsent.tsx
+index d157e7d12..eed4889e5 100644
+--- a/ds/src/components/AskConsent/AskConsent.tsx
++++ b/ds/src/components/AskConsent/AskConsent.tsx
+@@ -1,61 +1,128 @@
+-/** AskConsent.tsx — MICRO-R8، القسم 3. انظر AskConsent.types.ts. */
++/** AskConsent.tsx — MICRO-R8، القسم 3، وASK-2 (الدفعة 2). انظر AskConsent.types.ts. */
+ import { useState } from 'react';
+ import { t } from '../../i18n/ar';
+-import { ClearIcon, CheckSelectIcon } from '../../icons';
++import { ClearIcon, CheckSelectIcon, ToneProblemIcon } from '../../icons';
+ import { Button } from '../Button/index';
+ import { TextField } from '../TextField/index';
+ import type { AskConsentProps } from './AskConsent.types';
+ import './AskConsent.css';
+ 
+-export function AskConsent({ value, onChange, onSend, onRefuse, busy = false, className, ref, ...rest }: AskConsentProps) {
++/** بند في «يُرسل» أو «لا يُرسل»: ما هو، ثم ما يحدث له. */
++function Item({ label, caption }: { label: string; caption?: string }) {
++  return (
++    <li>
++      <span>{label}</span>
++      {caption ? <span className="mds-ask-consent-note mds-type-caption">{caption}</span> : null}
++    </li>
++  );
++}
++
++export function AskConsent({
++  variant = 'question', value = '', onChange, onSend, onRefuse, busy = false,
++  state = 'idle', onUndo, returned = false, voice = false, className, ref, ...rest
++}: AskConsentProps) {
+   const [editing, setEditing] = useState(false);
+   const text = value.trim();
++  const assistant = variant === 'assistant';
++  const words = {
++    question: { title: undefined, note: t('ask.consent.note'), send: t('ask.consent.send'), refuse: t('ask.consent.refuse'), done: '', failed: '' },
++    assistant: { title: t('ask.assistant.title'), note: t('ask.assistant.note'), send: t('ask.assistant.agree'), refuse: t('ask.assistant.refuse'), done: '', failed: '' },
++    remember: { title: t('ask.remember.title'), note: t('ask.remember.note'), send: t('ask.remember.yes'), refuse: t('ask.remember.no'), done: t('ask.remember.done'), failed: t('ask.remember.failed') },
++    improve: { title: t('ask.improve.title'), note: t('ask.improve.note'), send: t('ask.improve.send'), refuse: t('ask.improve.cancel'), done: t('ask.improve.done'), failed: t('ask.improve.failed') },
++  }[variant];
++
++  if (state === 'done' && words.done) {
++    return (
++      <div ref={ref} role="status" className={['mds-ask-consent-done', className].filter(Boolean).join(' ')} data-ds-check="ask-consent" {...rest}>
++        <CheckSelectIcon size={16} className="mds-ask-consent-yes" />
++        <span className="mds-ask-consent-text">{words.done}</span>
++        {onUndo ? <Button variant="text" size="sm" onPress={onUndo}>{t('askDraft.undo')}</Button> : null}
++      </div>
++    );
++  }
++
++  const quote = editing ? (
++    <TextField label={t(variant === 'remember' ? 'ask.remember.field' : variant === 'improve' ? 'ask.improve.field' : 'ask.consent.sent')} value={value} onChange={(v) => onChange?.(v)} />
++  ) : (
++    <span className="mds-ask-consent-row">
++      <q className="mds-ask-consent-text">{value}</q>
++      {onChange ? (
++        <Button variant="text" size="sm" disabled={busy} onPress={() => setEditing(true)}>
++          {t('ask.consent.edit')}
++        </Button>
++      ) : null}
++    </span>
++  );
++  const head = (kind: 'yes' | 'no') => (
++    <span className="mds-ask-consent-head mds-type-label-strong">
++      {kind === 'yes' ? <CheckSelectIcon size={16} className="mds-ask-consent-yes" /> : <ClearIcon size={16} className="mds-ask-consent-no" />}
++      {t(kind === 'yes' ? 'ask.consent.sent' : 'ask.consent.kept')}
++    </span>
++  );
++
+   return (
+     <div
+       ref={ref}
+       role="group"
+-      aria-label={t('ask.consent.send')}
++      aria-label={words.title ?? words.send}
+       className={['mds-ask-consent', className].filter(Boolean).join(' ')}
+       data-ds-check="ask-consent"
+       {...rest}
+     >
+-      <div className="mds-ask-consent-part">
+-        {editing ? null : (
+-        <span className="mds-ask-consent-head mds-type-label-strong">
+-          <CheckSelectIcon size={16} className="mds-ask-consent-yes" />
+-          {t('ask.consent.sent')}
+-        </span>
+-        )}
+-        {editing ? (
+-          <TextField label={t('ask.consent.sent')} value={value} onChange={onChange} />
+-        ) : (
+-          <span className="mds-ask-consent-row">
+-            <q className="mds-ask-consent-text">{value}</q>
+-            <Button variant="text" size="sm" disabled={busy} onPress={() => setEditing(true)}>
+-              {t('ask.consent.edit')}
+-            </Button>
+-          </span>
+-        )}
+-      </div>
+-      <div className="mds-ask-consent-part">
+-        <span className="mds-ask-consent-head mds-type-label-strong">
+-          <ClearIcon size={16} className="mds-ask-consent-no" />
+-          {t('ask.consent.kept')}
+-        </span>
+-        <span>{t('ask.consent.keptWhat')}</span>
+-      </div>
+-      <p className="mds-ask-consent-note mds-type-caption">{t('ask.consent.note')}</p>
+-      <p className="mds-ask-consent-note mds-type-caption">{t('ask.consent.once')}</p>
++      {words.title ? <h3 className="mds-ask-consent-title mds-type-body-strong">{words.title}</h3> : null}
++      {assistant ? (
++        <>
++          {returned ? <p className="mds-ask-consent-returned">{t('ask.assistant.returned')}</p> : null}
++          <div className="mds-ask-consent-part">
++            {head('yes')}
++            <ul className="mds-ask-consent-list">
++              <Item label={t('ask.assistant.sentQuestion')} />
++              <Item label={t('ask.assistant.sentNumbers')} />
++              <Item label={t('ask.assistant.sentNotes')} caption={t('ask.assistant.sentNotesLine')} />
++              <Item label={t('ask.assistant.sentMemory')} />
++              {voice ? <Item label={t('ask.assistant.sentVoice')} /> : null}
++            </ul>
++          </div>
++          <div className="mds-ask-consent-part">
++            {head('no')}
++            <ul className="mds-ask-consent-list">
++              <Item label={t('ask.assistant.keptNames')} caption={t('ask.assistant.keptNamesLine')} />
++              <Item label={t('ask.assistant.keptPhones')} caption={t('ask.assistant.keptPhonesLine')} />
++            </ul>
++          </div>
++        </>
++      ) : variant === 'question' ? (
++        <>
++          <div className="mds-ask-consent-part">
++            {editing ? null : head('yes')}
++            {quote}
++          </div>
++          <div className="mds-ask-consent-part">
++            {head('no')}
++            <span>{t('ask.consent.keptWhat')}</span>
++          </div>
++        </>
++      ) : (
++        <div className="mds-ask-consent-part">{quote}</div>
++      )}
++      <p className="mds-ask-consent-note mds-type-caption">{words.note}</p>
++      {variant === 'question' ? <p className="mds-ask-consent-note mds-type-caption">{t('ask.consent.once')}</p> : null}
++      {state === 'failed' && words.failed ? (
++        <p className="mds-ask-consent-failed" role="alert">
++          <ToneProblemIcon size={14} />
++          {words.failed}
++        </p>
++      ) : null}
+       {/* D8 (owner, 31/12/2026; R5/5): decision pairs keep the primary on
+           the LEFT. The DOM keeps the primary first (it reads first, and it
+           is the top line when the pair stacks); the CSS row-reverse seats
+           the first child on the end side — left in RTL. */}
+       <div className="mds-ask-consent-actions">
+-        <Button disabled={!text} loading={busy} onPress={() => onSend(text)}>
+-          {t('ask.consent.send')}
++        <Button disabled={!assistant && !text} loading={busy} onPress={() => onSend(text)}>
++          {state === 'failed' ? t('ask.retry') : words.send}
+         </Button>
+         <Button variant="secondary" disabled={busy} onPress={onRefuse}>
+-          {t('ask.consent.refuse')}
++          {words.refuse}
+         </Button>
+       </div>
+     </div>
+diff --git a/ds/src/components/AskConsent/AskConsent.types.ts b/ds/src/components/AskConsent/AskConsent.types.ts
+index 390e587a2..8b53849c6 100644
+--- a/ds/src/components/AskConsent/AskConsent.types.ts
++++ b/ds/src/components/AskConsent/AskConsent.types.ts
+@@ -1,19 +1,34 @@
+ /**
+- * AskConsent.types.ts — إذن إرسال سؤال إلى المساعد الذكي (MICRO-R8، القسم 3).
+- * يُري المستخدم ما يُرسل حرفياً، وما لا يُرسل. لا يرسل بنفسه: التطبيق يرسل.
++ * AskConsent.types.ts — بطاقة «اسأل» التي تسأل قبل أن يخرج شيء أو يُحفظ شيء.
++ *
++ * MICRO-R8، القسم 3: إذن إرسال سؤال واحد (`question`).
++ * ASK-2 (الدفعة 2): إذن المساعد الذكي (`assistant`)، و«هل أتذكّر هذا؟»
++ * (`remember`)، و«أرسل السؤال لتحسين مايكرو» (`improve`). الشكل واحد: ماذا
++ * سيُرسل أو يُحفظ حرفياً، ثم سطر يشرح، ثم زران.
++ * شكل فقط: لا ترسل ولا تحفظ. التطبيق يفعل، ويرجع بـ`state`.
+  */
+ import type { HTMLAttributes, Ref } from 'react';
+ 
+ export interface AskConsentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> {
+-  /** نص السؤال كما كتبه المستخدم. */
+-  value: string;
+-  /** المستخدم عدّل السؤال قبل إرساله. */
+-  onChange: (value: string) => void;
+-  /** «أرسل السؤال»: موافقة تبقى حتى يوقفها المستخدم. يصل النص بعد حذف الفراغ من طرفيه. */
++  /** `question` القديم، ويُحذف حين تنتقل المحاكاة إلى `assistant`. */
++  variant?: 'question' | 'assistant' | 'remember' | 'improve';
++  /** النص الذي سيُرسل أو يُحفظ، حرفياً. لا يُستعمل مع `assistant`. */
++  value?: string;
++  /** المستخدم عدّل النص. بلا هذا الفعل لا يظهر «عدّل». */
++  onChange?: (value: string) => void;
++  /** الموافقة. يصل النص بعد حذف الفراغ من طرفيه. */
+   onSend: (value: string) => void;
+-  /** «لا ترسل». */
++  /** الرفض. */
+   onRefuse: () => void;
+-  /** يُرسل الآن: الزران لا يعملان. */
++  /** يُرسل أو يُحفظ الآن: الزران لا يعملان. */
+   busy?: boolean;
++  /** مع `remember` و`improve`: `failed` لم يكتمل، و`done` تم، فتصير البطاقة سطراً. */
++  state?: 'idle' | 'failed' | 'done';
++  /** مع `remember` بعد `done`: «تراجع». */
++  onUndo?: () => void;
++  /** مع `assistant`: وافق سابقاً على إرسال أقل، فيُقال له لماذا نسأله ثانية. */
++  returned?: boolean;
++  /** مع `assistant`: خدمة تحويل الصوت خارج الهاتف، فالتسجيل يُرسل أيضاً. */
++  voice?: boolean;
+   ref?: Ref<HTMLDivElement>;
+ }
+diff --git a/ds/src/components/AskConsent/README.md b/ds/src/components/AskConsent/README.md
+index 63498e7dd..9d3461fbb 100644
+--- a/ds/src/components/AskConsent/README.md
++++ b/ds/src/components/AskConsent/README.md
+@@ -42,3 +42,18 @@ import { AskConsent } from '@micro/ds';
+   busy={sending}
+ />
+ ```
++
++## ASK-2 (الدفعة 2): ثلاث بطاقات بالشكل نفسه
++
++| `variant` | متى | ما يظهر |
++|---|---|---|
++| `assistant` | أول سؤال يحتاج المساعد الذكي | ما يُرسل وما لا يُرسل. `returned` لمن وافق على إرسال أقل. `voice` إن كان الصوت يُحوَّل خارج الهاتف |
++| `remember` | قال المستخدم معلومة دائمة | النص، و«قد يُرسل مع أسئلتك». `state="done"` سطر واحد مع `onUndo` |
++| `improve` | ضغط «أرسل السؤال لتحسين مايكرو» | النص الذي سيُرسل حرفياً، ويُعدّل قبل الإرسال |
++
++`question` (الافتراضي) هو الشكل القديم. يُحذف بعد انتقال المحاكاة إلى `assistant`.
++
++```tsx
++<AskConsent variant="assistant" returned={agreedToOldTerms} onSend={agree} onRefuse={refuse} busy={saving} />
++<AskConsent variant="remember" value={text} onChange={setText} state={state} onSend={save} onRefuse={skip} onUndo={remove} />
++```
+diff --git a/ds/src/components/AskDraftCard/AskDraftCard.css b/ds/src/components/AskDraftCard/AskDraftCard.css
+index 2f7c17742..f41b14349 100644
+--- a/ds/src/components/AskDraftCard/AskDraftCard.css
++++ b/ds/src/components/AskDraftCard/AskDraftCard.css
+@@ -473,3 +473,39 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
+     animation: none;
+   }
+ }
++
++/* ---- ASK-2 (6ج): عملية مثلها مسجّلة ---- */
++.mds-ask-draft-previous {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-8);
++  inline-size: 100%;
++  min-block-size: var(--mds-size-row-plain);
++  box-sizing: border-box;
++  margin: 0;
++  padding: var(--mds-space-12);
++  border: none;
++  border-radius: var(--mds-radius-md);
++  background-color: var(--mds-color-status-waiting-bg);
++  color: var(--mds-color-status-waiting-fg);
++  text-align: start;
++  -webkit-tap-highlight-color: transparent;
++}
++
++.mds-ask-draft-previous > svg {
++  flex: none;
++}
++
++.mds-ask-draft-previous-words {
++  display: grid;
++  flex: 1 1 auto;
++  min-inline-size: 0;
++}
++
++.mds-ask-draft-previous-line {
++  color: var(--mds-color-text-primary);
++}
++
++.mds-ask-draft-previous:active:not(:disabled) {
++  background-color: var(--mds-color-surface-pressed);
++}
+diff --git a/ds/src/components/AskDraftCard/AskDraftCard.test.tsx b/ds/src/components/AskDraftCard/AskDraftCard.test.tsx
+index 86796d8be..5181ec574 100644
+--- a/ds/src/components/AskDraftCard/AskDraftCard.test.tsx
++++ b/ds/src/components/AskDraftCard/AskDraftCard.test.tsx
+@@ -328,3 +328,21 @@ describe('AskDraftCard — ASK-2', () => {
+     expect(container.textContent).not.toMatch(/[a-z]{3,}|\/\*/i);
+   });
+ });
++
++describe('AskDraftCard — عملية مثلها مسجّلة (ASK-2، 6ج)', () => {
++  const card = (state: 'pending' | 'saved', open = vi.fn()) => (
++    <AskDraftCard title="تسجيل مصروف" value="12.000" direction="out" state={state} previous={{ label: 'تغليف، من النقد،', time: 'اليوم 10:15 ص', onPress: open }} onPress={() => {}} onEdit={() => {}} onCancel={() => {}} />
++  );
++  it('يظهر السطر ويُفتح، والزر «سجّل عملية ثانية» بدل «تأكيد»', () => {
++    const open = vi.fn();
++    render(card('pending', open));
++    fireEvent.click(screen.getByRole('button', { name: /سجّلت عملية مثلها/ }));
++    expect(open).toHaveBeenCalled();
++    expect(screen.getByRole('button', { name: 'سجّل عملية ثانية' })).toBeTruthy();
++    expect(screen.queryByRole('button', { name: 'تأكيد' })).toBeNull();
++  });
++  it('بعد الحفظ يختفي', () => {
++    const { container } = render(card('saved'));
++    expect(container.textContent).not.toContain('سجّلت عملية مثلها');
++  });
++});
+diff --git a/ds/src/components/AskDraftCard/AskDraftCard.tsx b/ds/src/components/AskDraftCard/AskDraftCard.tsx
+index 61baf679d..8360a8a93 100644
+--- a/ds/src/components/AskDraftCard/AskDraftCard.tsx
++++ b/ds/src/components/AskDraftCard/AskDraftCard.tsx
+@@ -130,6 +130,7 @@ export function AskDraftCard({
+   onEdit,
+   onCancel,
+   onUndo,
++  previous,
+   className,
+   id,
+   style,
+@@ -181,6 +182,8 @@ export function AskDraftCard({
+     primaryLabel = t('ask.retry');
+   } else if (hasMissing) {
+     primaryLabel = t('askDraft.completeMissing');
++  } else if (previous && state === 'pending') {
++    primaryLabel = t('askDraft.recordSecond');
+   } else if (items) {
+     primaryLabel = t('askDraft.confirmAll').replace('{count}', String(items.length));
+   } else if (irreversible) {
+@@ -496,6 +499,19 @@ export function AskDraftCard({
+             {t('askDraft.offlineLine')}
+           </p>
+         ) : null}
++        {/* ASK-2 (6ج): المسجّلة قبلها، وتُضغط لفتحها. */}
++        {previous && state === 'pending' ? (
++          <button type="button" className="mds-ask-draft-previous" onClick={previous.onPress} disabled={!previous.onPress}>
++            <HistoryIcon size={20} />
++            <span className="mds-ask-draft-previous-words">
++              <span className="mds-type-body-strong"><IsolatedText text={t('askDraft.previous', { time: previous.time })} /></span>
++              <span className="mds-ask-draft-previous-line mds-type-caption">
++                <IsolatedText text={previous.label} /> {previous.value}
++              </span>
++            </span>
++            {previous.onPress ? <ForwardIcon size={16} /> : null}
++          </button>
++        ) : null}
+         {list.length ? (
+           <div className="mds-ask-draft-rows">
+             {rowNodes(visible)}
+diff --git a/ds/src/components/AskDraftCard/AskDraftCard.types.ts b/ds/src/components/AskDraftCard/AskDraftCard.types.ts
+index b6afcc2b9..6e748209c 100644
+--- a/ds/src/components/AskDraftCard/AskDraftCard.types.ts
++++ b/ds/src/components/AskDraftCard/AskDraftCard.types.ts
+@@ -114,6 +114,10 @@ export interface AskDraftCardProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
+    *  prominent amount rides it (the AmountField's normalized value);
+    *  absent everywhere else. */
+   onChange?: (value: string) => void;
++  /** ASK-2 (البند 6ج): عملية مثلها مسجّلة. تظهر فوق الصفوف وتُضغط لفتحها،
++   *  ويصير زر التأكيد «سجّل عملية ثانية». في `pending` وحدها. التطبيق يقرر
++   *  ما هو المكرر، ويمرر وقتها منسّقاً («اليوم 10:15 ص»). */
++  previous?: { label: string; time: string; value?: ReactNode; onPress?: () => void };
+   /** The primary action's press — «تأكيد» (or its state's own words), or
+    *  ConfirmSheet's confirm for `irreversible`; on a RECEIPT the body's
+    *  press opens the underlying motion (the app's). Two quick presses =
+diff --git a/ds/src/components/AskDraftCard/README.md b/ds/src/components/AskDraftCard/README.md
+index aa0dadbc5..a9886f779 100644
+--- a/ds/src/components/AskDraftCard/README.md
++++ b/ds/src/components/AskDraftCard/README.md
+@@ -83,3 +83,8 @@ import { AskDraftCard, Money, OpExpenseIcon } from '@micro/ds';
+   onCancel={cancel}
+ />
+ ```
++
++## `previous` (ASK-2، البند 6ج)
++
++عملية مثلها مسجّلة: سطر يُضغط لفتحها، والزر «سجّل عملية ثانية». التطبيق
++يقرر ما هو المكرر.
+diff --git a/ds/src/components/AskLimit/AskLimit.css b/ds/src/components/AskLimit/AskLimit.css
+index 9233f14c0..78151b5b0 100644
+--- a/ds/src/components/AskLimit/AskLimit.css
++++ b/ds/src/components/AskLimit/AskLimit.css
+@@ -34,3 +34,10 @@
+     animation: none;
+   }
+ }
++
++/* ---- ASK-2 ---- */
++
++/* انتهى الحد: متى يعود، ثم ما بقي يعمل. كل جملة في سطرها. */
++.mds-ask-limit-line {
++  display: block;
++}
+diff --git a/ds/src/components/AskLimit/AskLimit.states.ts b/ds/src/components/AskLimit/AskLimit.states.ts
+index 256b0f718..965b44499 100644
+--- a/ds/src/components/AskLimit/AskLimit.states.ts
++++ b/ds/src/components/AskLimit/AskLimit.states.ts
+@@ -1,7 +1,7 @@
+ /**
+  * AskLimit.states.ts — the component's axis (BATCH2-SPECS §7.8): the two
+- * sentences (permissions / no data).
++ * sentences (permissions / no data), and ASK-2's daily count (left / over).
+  */
+-export const AskLimitStates = ['permission', 'data'] as const;
++export const AskLimitStates = ['permission', 'data', 'left', 'over'] as const;
+ 
+ export type AskLimitStateId = (typeof AskLimitStates)[number];
+diff --git a/ds/src/components/AskLimit/AskLimit.test.tsx b/ds/src/components/AskLimit/AskLimit.test.tsx
+index 25861e159..3e600ded3 100644
+--- a/ds/src/components/AskLimit/AskLimit.test.tsx
++++ b/ds/src/components/AskLimit/AskLimit.test.tsx
+@@ -28,3 +28,22 @@ describe('AskLimit (BATCH2-SPECS §7.8)', () => {
+     );
+   });
+ });
++
++describe('AskLimit (ASK-2، البند 11)', () => {
++  it('أكثر من 3: لا يُرسم شيء', () => {
++    const { container } = render(<AskLimit count={4} />);
++    expect(container.firstChild).toBeNull();
++  });
++  it.each([[3, 'بقي لك اليوم 3 أجوبة'], [2, 'جوابان'], [1, 'جواب واحد']])('بقي %i', (count, words) => {
++    const { container } = render(<AskLimit count={count} time="غداً" />);
++    expect(container.textContent).toContain(words);
++    expect(container.textContent).not.toContain('تعود');
++  });
++  it('0: انتهت، ومتى تعود، وما بقي يعمل', () => {
++    render(<AskLimit count={0} time="غداً الساعة 12:00 ص" />);
++    const said = screen.getByRole('status').getAttribute('aria-label');
++    expect(said).toContain('انتهت أجوبة المساعد الذكي لليوم.');
++    expect(said).toContain('تعود غداً الساعة 12:00 ص.');
++    expect(said).toContain('الأرقام والبحث والتسجيل تعمل الآن كالمعتاد.');
++  });
++});
+diff --git a/ds/src/components/AskLimit/AskLimit.tsx b/ds/src/components/AskLimit/AskLimit.tsx
+index ff4f58591..5fc7e69ce 100644
+--- a/ds/src/components/AskLimit/AskLimit.tsx
++++ b/ds/src/components/AskLimit/AskLimit.tsx
+@@ -7,17 +7,33 @@
+  */
+ import { t } from '../../i18n/ar';
+ import { InfoIcon } from '../../icons';
++import { IsolatedText } from '../../lib/isolate';
+ import type { AskLimitProps } from './AskLimit.types';
+ import './AskLimit.css';
+ 
++/** القرار 6: العدد الباقي يظهر حين تبقى 3. */
++const SHOW_FROM = 3;
++
+ export function AskLimit({
+-  label,
++  label = '',
++  count,
++  time,
+   className,
+   id,
+   style,
+   ref,
+   ...rest
+ }: AskLimitProps) {
++  if (count !== undefined && count > SHOW_FROM) return null;
++  const left = count !== undefined && count > 0;
++  const text =
++    count === undefined ? label
++    : count <= 0 ? t('ask.limit.over')
++    : count === 1 ? t('ask.limit.one')
++    : count === 2 ? t('ask.limit.two')
++    : t('ask.limit.few', { count });
++  const back = count !== undefined && !left && time ? t('ask.limit.back', { time }) : undefined;
++  const works = count !== undefined && !left ? t('ask.limit.works') : undefined;
+   return (
+     <div
+       ref={ref}
+@@ -27,14 +43,18 @@ export function AskLimit({
+         .filter(Boolean)
+         .join(' ')}
+       role="status"
+-      aria-label={`${t('ask.microPrefix')} ${label}`}
++      aria-label={`${t('ask.microPrefix')} ${[text, back, works].filter(Boolean).join(' ')}`}
+       data-ds-check="ask-limit"
+       {...rest}
+     >
+       <span className="mds-ask-limit-icon" aria-hidden="true">
+         <InfoIcon size={20} />
+       </span>
+-      <span className="mds-ask-limit-text mds-type-body">{label}</span>
++      <span className={`mds-ask-limit-text ${left ? 'mds-type-caption' : 'mds-type-body'}`}>
++        {text}
++        {back ? <span className="mds-ask-limit-line"><IsolatedText text={back} /></span> : null}
++        {works ? <span className="mds-ask-limit-line">{works}</span> : null}
++      </span>
+     </div>
+   );
+ }
+diff --git a/ds/src/components/AskLimit/AskLimit.types.ts b/ds/src/components/AskLimit/AskLimit.types.ts
+index 971bd3dea..15a6cb3df 100644
+--- a/ds/src/components/AskLimit/AskLimit.types.ts
++++ b/ds/src/components/AskLimit/AskLimit.types.ts
+@@ -7,8 +7,14 @@ export interface AskLimitProps extends HTMLAttributes<HTMLDivElement> {
+   /* `tone` حُذف (بند 211): قيمته الوحيدة «neutral» لم يكن لها صنف ولا أثر —
+      قالب الصنف الميت mds-ask-limit--${state} أزاله الحارس في 2ad8729cb،
+      ولا مستعمل له في المختبر ولا المحاكاة. */
+-  /** The sentence — one of the two spec words arrives from the app. */
+-  label: string;
++  /** The sentence — one of the two spec words arrives from the app. مع
++   *  `count` لا يُمرَّر: الجملة من نصوص المكتبة. */
++  label?: string;
++  /** ASK-2 (البند 11): أجوبة المساعد الذكي الباقية اليوم. 3 فأقل: سطر
++   *  صغير. 0: انتهت، ومتى تعود، وما بقي يعمل. أكثر من 3: لا يُرسم شيء. */
++  count?: number;
++  /** متى تعود («غداً، الساعة 12:00 ص»). مع `count={0}`. */
++  time?: string;
+   /** React 19 ref-as-prop on the root element. */
+   ref?: Ref<HTMLDivElement>;
+ }
+diff --git a/ds/src/components/AskLimit/README.md b/ds/src/components/AskLimit/README.md
+index 5a32a929d..ca86aaab8 100644
+--- a/ds/src/components/AskLimit/README.md
++++ b/ds/src/components/AskLimit/README.md
+@@ -3,3 +3,12 @@
+ الحالة: مسودة
+ 
+ صفه في جدول تغطية المكوّنات (الجزء 20 من `docs/design-system/DESIGN-STANDARD-4.0.md`، الصف 12).
++
++## ASK-2: الحد اليومي
++
++`count` = أجوبة المساعد الذكي الباقية اليوم. أكثر من 3: لا شيء. من 3 إلى 1:
++سطر صغير تحت الجواب. 0: انتهت، ومتى تعود (`time`)، وما بقي يعمل.
++
++```tsx
++<AskAnswer explanation={{ state: 'unavailable', children: <AskLimit count={0} time="غداً الساعة 12:00 ص" /> }}>…</AskAnswer>
++```
+diff --git a/ds/src/components/AskPanel/AskPanel.css b/ds/src/components/AskPanel/AskPanel.css
+index 621903427..999df4c4b 100644
+--- a/ds/src/components/AskPanel/AskPanel.css
++++ b/ds/src/components/AskPanel/AskPanel.css
+@@ -849,3 +849,50 @@
+ .mds-ask-panel-field::-webkit-scrollbar {
+   display: none;
+ }
++
++/* مع السطر يضيق المكان، فلا يُرفع الشعار: كان يقف فوق سطر الاتصال. */
++.mds-ask-panel-conversation--noticed .mds-ask-panel-welcome {
++  translate: none;
++}
++
++/* ASK-2 (البند 9): أهم شيء اليوم. سطح ملوّن بهدوء، يفصله عن الأمثلة التي
++   تحته. النص ينكسر ولا يُقص. */
++.mds-ask-panel-notice {
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-8);
++  inline-size: 100%;
++  min-block-size: var(--mds-size-row-plain);
++  box-sizing: border-box;
++  margin: 0;
++  margin-block-end: var(--mds-space-8);
++  padding: var(--mds-space-12);
++  border: none;
++  border-radius: var(--mds-radius-md);
++  text-align: start;
++  cursor: pointer;
++  -webkit-tap-highlight-color: transparent;
++}
++
++.mds-ask-panel-notice--waiting {
++  background-color: var(--mds-color-status-waiting-bg);
++  color: var(--mds-color-status-waiting-fg);
++}
++
++.mds-ask-panel-notice--neutral {
++  background-color: var(--mds-color-brand-selected-bg);
++  color: var(--mds-color-brand-text);
++}
++
++.mds-ask-panel-notice > svg {
++  flex: none;
++}
++
++.mds-ask-panel-notice-label {
++  flex: 1 1 auto;
++  min-inline-size: 0;
++}
++
++.mds-ask-panel-notice:active {
++  background-color: var(--mds-color-surface-pressed);
++}
+diff --git a/ds/src/components/AskPanel/AskPanel.test.tsx b/ds/src/components/AskPanel/AskPanel.test.tsx
+index 2a22418f1..f934f70a2 100644
+--- a/ds/src/components/AskPanel/AskPanel.test.tsx
++++ b/ds/src/components/AskPanel/AskPanel.test.tsx
+@@ -790,3 +790,17 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
+     expect(line()).toBeNull();
+   });
+ });
++
++describe('AskPanel — أهم شيء اليوم (ASK-2، البند 9)', () => {
++  it('فوق الأمثلة، ويُضغط، ويغيب مع الكتابة', () => {
++    const open = vi.fn();
++    const { container } = render(<AskPanel label="المالية" notice={{ label: 'دفعة فات موعدها منذ يومين', tone: 'waiting', onPress: open }} suggestions={['كم ربحت؟']} suggestionsLayout="list" onDismiss={() => {}} />);
++    const line = screen.getByRole('button', { name: /دفعة فات موعدها/ });
++    const first = container.querySelector('.mds-ask-suggestion') as HTMLElement;
++    expect(line.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
++    fireEvent.click(line);
++    expect(open).toHaveBeenCalled();
++    fireEvent.change(container.querySelector('textarea, input') as HTMLElement, { target: { value: 'كم' } });
++    expect(screen.queryByRole('button', { name: /دفعة فات موعدها/ })).toBeNull();
++  });
++});
+diff --git a/ds/src/components/AskPanel/AskPanel.tsx b/ds/src/components/AskPanel/AskPanel.tsx
+index 3ff8e542f..b3df40a51 100644
+--- a/ds/src/components/AskPanel/AskPanel.tsx
++++ b/ds/src/components/AskPanel/AskPanel.tsx
+@@ -28,8 +28,9 @@
+ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+ import { getMoneyTexts, t } from '../../i18n/ar';
+ import { formatMoney } from '../../lib/format-money';
++import { IsolatedText } from '../../lib/isolate';
+ import { normalizeAmount } from '../../lib/normalize-amount';
+-import { CalendarIcon, ChartIcon, CloseIcon, DebtIcon, ExpandIcon, FundCashIcon, HistoryIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
++import { AdviceIcon, CalendarIcon, ChartIcon, ClockIcon, CloseIcon, DebtIcon, ExpandIcon, ForwardIcon, FundCashIcon, HistoryIcon, InfoIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
+ import { motionReduced } from '../../motion/motion-level';
+ import { useVisualViewport } from '../../lib/use-visual-viewport';
+ import { getToken, tokens } from '../../tokens/tokens';
+@@ -73,6 +74,7 @@ export function AskPanel({
+   suggestions,
+   suggestionsLayout = 'row',
+   onAllSuggestions,
++  notice,
+   match,
+   placeholder,
+   inputMode = 'text',
+@@ -593,6 +595,7 @@ export function AskPanel({
+             /* R4-9 (العين الجديدة): the empty conversation distributes its
+              * welcome — never a bottom-glued first impression. */
+             empty ? 'mds-ask-panel-conversation--empty' : '',
++            empty && notice ? 'mds-ask-panel-conversation--noticed' : '',
+           ]
+             .filter(Boolean)
+             .join(' ')}
+@@ -651,6 +654,18 @@ export function AskPanel({
+         >
+           {/* DECISIONS.md treatment 2: the suggestions HIDE while a
+               recording runs. */}
++          {/* ASK-2 (البند 9): أهم شيء اليوم، فوق الأمثلة. */}
++          {notice && !voiceLive && text === '' ? (
++            <button
++              type="button"
++              className={`mds-ask-panel-notice mds-ask-panel-notice--${notice.tone ?? 'neutral'}`}
++              onClick={notice.onPress}
++            >
++              {notice.tone === 'waiting' ? <ClockIcon size={20} /> : <InfoIcon size={20} />}
++              <span className="mds-ask-panel-notice-label mds-type-body-strong"><IsolatedText text={notice.label} /></span>
++              <ForwardIcon size={16} />
++            </button>
++          ) : null}
+           {suggestions && suggestions.length && !voiceLive ? (
+             /* 79د (MICRO-POLISH-R2 §6): صف واحد يتحرك أفقياً فوق كبسولة
+                الكتابة بـ space.12، بلا شريط تمرير (ف1)، مع قطعة ظاهرة
+@@ -677,6 +692,8 @@ export function AskPanel({
+                     <FundCashIcon size={16} />
+                   ) : typeof s === 'object' && s.icon === 'note' ? (
+                     <NoteIcon size={16} />
++                  ) : typeof s === 'object' && s.icon === 'advice' ? (
++                    <AdviceIcon size={16} />
+                   ) : null;
+                 return (
+                   <button
+diff --git a/ds/src/components/AskPanel/AskPanel.types.ts b/ds/src/components/AskPanel/AskPanel.types.ts
+index caf882549..8efcfd82e 100644
+--- a/ds/src/components/AskPanel/AskPanel.types.ts
++++ b/ds/src/components/AskPanel/AskPanel.types.ts
+@@ -63,7 +63,11 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
+    *  Post-answer suggestions stay with their AskAnswer (74هـ) — this
+    *  slot serves the empty greeting and the answer-follow-ups alike.
+    *  DECISIONS.md treatment 2: they HIDE while a recording runs. */
+-  suggestions?: (string | { text: string; line?: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' })[];
++  suggestions?: (string | { text: string; line?: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' | 'advice' })[];
++  /** ASK-2 (البند 9): أهم شيء اليوم، سطر واحد فوق الأمثلة في البداية. ضغطه
++   *  يفتح أمره. لا شيء مهم: لا يُمرَّر. يغيب أثناء الكتابة والتسجيل.
++   *  `waiting` لما فات موعده، والباقي `neutral`. */
++  notice?: { label: string; tone?: 'waiting' | 'neutral'; onPress: () => void };
+   /** MICRO-R8: ما كتبه المستخدم. يظهر بلون مختلف داخل القائمة العمودية. */
+   match?: string;
+   /** MICRO-R8: `list` = كل اقتراح في سطر كامل، تحت بعض، بلا قص. للبداية ولأثناء الكتابة. الافتراضي `row`. */
+diff --git a/ds/src/components/AskPanel/README.md b/ds/src/components/AskPanel/README.md
+index f235a774d..f0c8fff38 100644
+--- a/ds/src/components/AskPanel/README.md
++++ b/ds/src/components/AskPanel/README.md
+@@ -55,3 +55,7 @@
+   وبعد ✓ على **زر الإرسال** لا في الحقل.
+ - **الاقتراحات تختفي أثناء التسجيل** (المعالجة 2): الصف يغيب ما دام
+   التسجيل يعمل ويعود بسكونه.
++
++## `notice` (ASK-2، البند 9)
++
++أهم شيء اليوم، سطر واحد فوق الأمثلة. لا شيء مهم: لا يُمرَّر.
+diff --git a/ds/src/components/AskPoints/AskPoints.css b/ds/src/components/AskPoints/AskPoints.css
+index 3359258e2..c51c95171 100644
+--- a/ds/src/components/AskPoints/AskPoints.css
++++ b/ds/src/components/AskPoints/AskPoints.css
+@@ -63,3 +63,27 @@
+   background-color: var(--mds-color-surface-pressed);
+   color: var(--mds-color-brand-anchor-pressed);
+ }
++
++/* ASK-2 (البند 16): الجملة ووقتها في البداية، والزر في النهاية. */
++.mds-ask-points--list > .mds-ask-point {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  gap: 0 var(--mds-space-12);
++  padding-block: var(--mds-space-12);
++}
++
++.mds-ask-points--list > .mds-ask-point:first-child {
++  border-block-start: none;
++}
++
++.mds-ask-points--list .mds-ask-point-action {
++  grid-area: 1 / 2 / span 2;
++  align-self: center;
++  min-inline-size: var(--mds-size-touch-min);
++  text-align: center;
++}
++
++.mds-ask-points--list .mds-ask-point-caption {
++  font-size: var(--mds-type-caption-size);
++  line-height: var(--mds-type-caption-line);
++}
+diff --git a/ds/src/components/AskPoints/AskPoints.states.ts b/ds/src/components/AskPoints/AskPoints.states.ts
+index 55f1aa6bf..6101d3698 100644
+--- a/ds/src/components/AskPoints/AskPoints.states.ts
++++ b/ds/src/components/AskPoints/AskPoints.states.ts
+@@ -1,4 +1,4 @@
+-/** AskPoints.states.ts — محور المكوّن: سبب برقم، وفكرة بزر. */
+-export const AskPointsStates = ['reason', 'idea'] as const;
++/** AskPoints.states.ts — محور المكوّن: سبب برقم، وفكرة بزر، وقائمة ما يتذكّره المساعد. */
++export const AskPointsStates = ['reason', 'idea', 'list'] as const;
+ 
+ export type AskPointsStateId = (typeof AskPointsStates)[number];
+diff --git a/ds/src/components/AskPoints/AskPoints.test.tsx b/ds/src/components/AskPoints/AskPoints.test.tsx
+index fcf21cdbb..54eae9e36 100644
+--- a/ds/src/components/AskPoints/AskPoints.test.tsx
++++ b/ds/src/components/AskPoints/AskPoints.test.tsx
+@@ -41,3 +41,12 @@ describe('AskPoints (ASK-2، البند 3)', () => {
+     expect(container.firstChild).toBeNull();
+   });
+ });
++
++describe('AskPoints — layout="list" (ASK-2، البند 16)', () => {
++  it('كل السطور تظهر، ولكل «حذف» اسم سطره لقارئ الشاشة', () => {
++    const items = ['أ', 'ب', 'ج', 'د', 'هـ'].map((label) => ({ label, action: { label: 'حذف', onPress: () => {} } }));
++    render(<AskPoints label="ما يتذكّره المساعد" layout="list" items={items} />);
++    expect(screen.getAllByRole('listitem')).toHaveLength(5);
++    expect(screen.getByRole('button', { name: /حذف\s+هـ/ })).toBeTruthy();
++  });
++});
+diff --git a/ds/src/components/AskPoints/AskPoints.tsx b/ds/src/components/AskPoints/AskPoints.tsx
+index cabe70652..630b4602c 100644
+--- a/ds/src/components/AskPoints/AskPoints.tsx
++++ b/ds/src/components/AskPoints/AskPoints.tsx
+@@ -13,17 +13,17 @@ import './AskPoints.css';
+ /** ASK-2، النوعان 6 و10: نقطتان أو ثلاث. */
+ const MAX_POINTS = 3;
+ 
+-export function AskPoints({ label, items, className, ref, ...rest }: AskPointsProps) {
++export function AskPoints({ label, items, layout = 'points', className, ref, ...rest }: AskPointsProps) {
+   if (items.length === 0) return null;
+   return (
+     <ul
+       ref={ref}
+-      className={['mds-ask-points', className].filter(Boolean).join(' ')}
++      className={['mds-ask-points', layout === 'list' ? 'mds-ask-points--list' : '', className].filter(Boolean).join(' ')}
+       aria-label={label}
+       data-ds-check="ask-points"
+       {...rest}
+     >
+-      {items.slice(0, MAX_POINTS).map((point) => (
++      {(layout === 'list' ? items : items.slice(0, MAX_POINTS)).map((point) => (
+         <li key={point.label} className="mds-ask-point">
+           <span className="mds-ask-point-head">
+             <span className="mds-ask-point-label mds-type-body-strong"><IsolatedText text={point.label} /></span>
+@@ -33,6 +33,7 @@ export function AskPoints({ label, items, className, ref, ...rest }: AskPointsPr
+           {point.action ? (
+             <button type="button" className="mds-ask-point-action mds-type-label-strong" onClick={point.action.onPress}>
+               {point.action.label}
++              {layout === 'list' ? <>{' '}<span className="mds-visually-hidden">{point.label}</span></> : null}
+             </button>
+           ) : null}
+         </li>
+diff --git a/ds/src/components/AskPoints/AskPoints.types.ts b/ds/src/components/AskPoints/AskPoints.types.ts
+index 9cc8f32a2..ba38fbc90 100644
+--- a/ds/src/components/AskPoints/AskPoints.types.ts
++++ b/ds/src/components/AskPoints/AskPoints.types.ts
+@@ -18,8 +18,11 @@ export interface AskPoint {
+ export interface AskPointsProps extends Omit<HTMLAttributes<HTMLUListElement>, 'children'> {
+   /** اسم القائمة لقارئ الشاشة («أسباب النقص»). */
+   label: string;
+-  /** من نقطتين إلى ثلاث، الأهم أولاً. ما زاد عن ثلاث لا يُرسم. */
++  /** من نقطتين إلى ثلاث، الأهم أولاً. ما زاد عن ثلاث لا يُرسم، إلا مع `list`. */
+   items: readonly AskPoint[];
++  /** ASK-2 (البند 16): `list` لـ«ما يتذكّره المساعد»: بلا حد للعدد، والزر
++   *  في نهاية السطر. الافتراضي `points`. */
++  layout?: 'points' | 'list';
+   /** React 19 ref-as-prop on the root element. */
+   ref?: Ref<HTMLUListElement>;
+ }
+diff --git a/ds/src/components/AskPoints/README.md b/ds/src/components/AskPoints/README.md
+index 9b7d32b22..352274317 100644
+--- a/ds/src/components/AskPoints/README.md
++++ b/ds/src/components/AskPoints/README.md
+@@ -4,3 +4,8 @@
+ 
+ نقاط السبب والاستشارة والأفكار (ASK-2، البند 3).
+ الخصائص في `AskPoints.types.ts`. التصميم: `MICRO-ASK-2-1`.
++
++## `layout="list"` (ASK-2، البند 16)
++
++قائمة «ما يتذكّره المساعد»: بلا حد للعدد، والزر في نهاية السطر. حذف سطر
++واحد يتبعه Toast مع «تراجع»، و«حذف الكل» يسأل قبله. كلاهما من التطبيق.
+diff --git a/ds/src/i18n/ar-domains.ts b/ds/src/i18n/ar-domains.ts
+index ddafa6236..21722523c 100644
+--- a/ds/src/i18n/ar-domains.ts
++++ b/ds/src/i18n/ar-domains.ts
+@@ -495,6 +495,48 @@ export const arDomains = {
+   'ask.showAll': { kind: 'button', text: 'عرض الكل' },
+   'ask.mayMiss': { kind: 'title', text: 'ما قد ينقص' },
+   'ask.navStatus': { kind: 'screen-reader', text: '{label}، {status}' },
++  // ASK-2 (الدفعة 2): الإذن، والحد، والوقت، والتذكّر، والتحسين.
++  'ask.assistant.title': { kind: 'title', text: 'إذن المساعد الذكي' },
++  'ask.assistant.returned': { kind: 'sentence', text: 'وافقت سابقاً على إرسال السؤال وحده. صارت أرقام مشروعك تُرسل معه، فنطلب إذنك من جديد.' },
++  'ask.assistant.sentQuestion': { kind: 'help', text: 'سؤالك' },
++  'ask.assistant.sentNumbers': { kind: 'help', text: 'ما يحتاجه السؤال من أرقام مشروعك وطلباتك' },
++  'ask.assistant.sentNotes': { kind: 'help', text: 'ملاحظاتك، حين يحتاجها السؤال' },
++  'ask.assistant.sentNotesLine': { kind: 'sentence', text: 'قد يبقى فيها ما كتبته بنفسك، مثل اسم غير مسجّل.' },
++  'ask.assistant.sentMemory': { kind: 'help', text: 'ما طلبت من المساعد أن يتذكّره' },
++  'ask.assistant.sentVoice': { kind: 'help', text: 'تسجيلك الصوتي، ليصير نصاً' },
++  'ask.assistant.keptNames': { kind: 'help', text: 'أسماء الزبائن والموردين المسجّلة' },
++  'ask.assistant.keptNamesLine': { kind: 'help', text: 'يُرسل رمز بدل كل اسم، مثل «زبون 1».' },
++  'ask.assistant.keptPhones': { kind: 'help', text: 'أرقام الهواتف' },
++  'ask.assistant.keptPhonesLine': { kind: 'help', text: 'تُحذف قبل الإرسال.' },
++  'ask.assistant.note': { kind: 'sentence', text: 'المساعد الذكي خدمة خارج مايكرو. توقفه متى شئت من «الخصوصية».' },
++  'ask.assistant.agree': { kind: 'button', text: 'أوافق' },
++  'ask.assistant.refuse': { kind: 'button', text: 'لا أوافق' },
++  'ask.remember.title': { kind: 'title', text: 'هل أتذكّر هذا؟' },
++  'ask.remember.note': { kind: 'sentence', text: 'قد يُرسل مع أسئلتك إلى المساعد الذكي. تحذفه متى شئت من الإعدادات.' },
++  'ask.remember.field': { kind: 'title', text: 'ما سأتذكّره' },
++  'ask.remember.yes': { kind: 'button', text: 'نعم' },
++  'ask.remember.no': { kind: 'button', text: 'لا' },
++  'ask.remember.done': { kind: 'success', text: 'سأتذكّر هذا' },
++  'ask.remember.failed': { kind: 'error', text: 'تعذّر الحفظ. حاول مرة أخرى.' },
++  'ask.improve.title': { kind: 'sentence', text: 'أرسل السؤال لتحسين مايكرو' },
++  'ask.improve.note': { kind: 'sentence', text: 'يُرسل هذا النص وحده. احذف منه أي اسم أو رقم لا تريد إرساله.' },
++  'ask.improve.field': { kind: 'title', text: 'النص الذي سيُرسل' },
++  'ask.improve.send': { kind: 'button', text: 'أرسل النص' },
++  'ask.improve.cancel': { kind: 'button', text: 'لا ترسل' },
++  'ask.improve.done': { kind: 'success', text: 'أُرسل السؤال، شكراً لك' },
++  'ask.improve.failed': { kind: 'error', text: 'تعذّر الإرسال. لم يُرسل شيء.' },
++  'ask.limit.one': { kind: 'help', text: 'بقي لك اليوم جواب واحد من المساعد الذكي.' },
++  'ask.limit.two': { kind: 'help', text: 'بقي لك اليوم جوابان من المساعد الذكي.' },
++  'ask.limit.few': { kind: 'help', text: 'بقي لك اليوم {count} أجوبة من المساعد الذكي.' },
++  'ask.limit.over': { kind: 'help', text: 'انتهت أجوبة المساعد الذكي لليوم.' },
++  'ask.limit.back': { kind: 'help', text: 'تعود {time}.' },
++  'ask.limit.works': { kind: 'help', text: 'الأرقام والبحث والتسجيل تعمل الآن كالمعتاد.' },
++  'ask.staleNumber': { kind: 'help', text: 'حُسب في {time}' },
++  'ask.staleOpinion': { kind: 'help', text: 'كُتب في {time}' },
++  'ask.reckonNow': { kind: 'button', text: 'احسبه الآن' },
++  'ask.askAgain': { kind: 'button', text: 'اسأل من جديد' },
++  'askDraft.previous': { kind: 'help', text: 'سجّلت عملية مثلها {time}' },
++  'askDraft.recordSecond': { kind: 'button', text: 'سجّل عملية ثانية' },
+   'ask.fullTable': { kind: 'button', text: 'الجدول كاملاً' },
+   'ask.gone': { kind: 'help', text: 'لم يعد متاحاً' },
+   'ask.limitPermission': { kind: 'help', text: 'هذا خارج صلاحياتك في هذا المشروع.' },
