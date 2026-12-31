@@ -41,10 +41,10 @@ describe('formatMoney', () => {
     expect(below.sign.charCodeAt(0)).toBe(0x2212);
   });
 
-  it('renders negative values negative without a direction — «تحت الصفر بـ» (§6, ف19)', () => {
+  it('renders negative values negative without a direction — «سالب 35 دينار» (§6; MICRO-UI-TEXTS-2026-12-31)', () => {
     const result = formatMoney('-35', { texts: getMoneyTexts() });
     expect(result.display).toBe('−35.000 د');
-    expect(result.aria).toBe('تحت الصفر بـ35 دينار');
+    expect(result.aria).toBe('سالب 35 دينار');
     // A direction renders the MAGNITUDE — the raw sign is consumed at the
     // primitive level; the Money component guards the negative+direction
     // input itself (renders it below-zero and warns in development).
@@ -60,7 +60,7 @@ describe('formatMoney', () => {
     expect(result.sign).toBe('−'); // U+2212 — لم يعد يسقط
     expect(result.sign.charCodeAt(0)).toBe(0x2212);
     expect(result.display).toBe('−1,069.750 د');
-    expect(result.aria).toBe('تحت الصفر بـ1069 دينار و750 فلس');
+    expect(result.aria).toBe('سالب 1069 دينار و750 فلس');
     // كلا حاملي السالبية (ASCII '-' والطرح الحقيقية '−') يوصلان النتيجة نفسها.
     expect(formatMoney('−35.000', { texts: getMoneyTexts() }).display).toBe(
       formatMoney('-35.000', { texts: getMoneyTexts() }).display,
@@ -97,13 +97,13 @@ describe('formatMoney', () => {
     }
   });
 
-  it('produces full-word screen-reader sentences (§6: دخل/خرج/تحويل; loss reads bare)', () => {
-    expect(formatMoney('-35', { texts: getMoneyTexts() }).aria).toBe('تحت الصفر بـ35 دينار');
+  it('produces full-word screen-reader sentences (§6: وارد/صادر/تحويل; loss reads bare)', () => {
+    expect(formatMoney('-35', { texts: getMoneyTexts() }).aria).toBe('سالب 35 دينار');
     expect(formatMoney('12.500', { texts: getMoneyTexts() }).aria).toBe('12 دينار و500 فلس');
     expect(formatMoney('12450.125', { texts: getMoneyTexts() }).aria).toBe('12450 دينار و125 فلس');
     expect(formatMoney(45, { debt: 'forYou', texts: getMoneyTexts() }).aria).toBe('لك 45 دينار');
-    expect(formatMoney(12.5, { direction: 'in', texts: getMoneyTexts() }).aria).toBe('دخل 12 دينار و500 فلس');
-    expect(formatMoney(3, { direction: 'out', texts: getMoneyTexts() }).aria).toBe('خرج 3 دينار');
+    expect(formatMoney(12.5, { direction: 'in', texts: getMoneyTexts() }).aria).toBe('وارد 12 دينار و500 فلس');
+    expect(formatMoney(3, { direction: 'out', texts: getMoneyTexts() }).aria).toBe('صادر 3 دينار');
     expect(formatMoney(20, { direction: 'transfer', texts: getMoneyTexts() }).aria).toBe('تحويل 20 دينار');
     // توضيح 1: the loss reads its bare amount — the adjacent label carries it.
     expect(formatMoney(140, { direction: 'loss', texts: getMoneyTexts() }).aria).toBe('140 دينار');

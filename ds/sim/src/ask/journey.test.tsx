@@ -210,7 +210,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     typeAndSend('سجّل مصروف');
     await settle();
     expect(screen.getByText('كم دفعت؟')).toBeTruthy();
-    expect(screen.getByLabelText('اكتب المبلغ')).toBeTruthy();
+    expect(screen.getByLabelText('أدخل المبلغ')).toBeTruthy();
     // ك3: لا اقتراحات في الصفحة ما دام سؤال ينتظر
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
     // ك7: لم يُحفظ شيء بعد
@@ -351,7 +351,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
       await vi.advanceTimersByTimeAsync(1000);
     });
     // ك12: سطر المشكلة بلا اهتزاز، والبطاقة باقية والمحادثة مفتوحة
-    expect(screen.getByText('لم يكتمل الحفظ. لم يتغير شيء في أرقامك.')).toBeTruthy();
+    expect(screen.getByText('لم يكتمل الحفظ، ولم تتغير أرقامك.')).toBeTruthy();
     expect(document.querySelector('[data-ds-check="ask-draft-card"]')).not.toBeNull();
     expect(savedCount()).toBe(before);
     expect(screen.getByRole('button', { name: 'أعد المحاولة' })).toBeTruthy();
@@ -408,10 +408,10 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     typeAndSend('كم في الصناديق الآن؟');
     await settle();
     // البطاقة صارت إيصال «لم يُحفظ. ينتظر تأكيدك» والسؤال ذهب للمحرك
-    expect(screen.getByText('لم يُحفظ. ينتظر تأكيدك')).toBeTruthy();
+    expect(screen.getByText('لم يُحفظ، بانتظار تأكيدك')).toBeTruthy();
     expect(screen.getByText('في الصناديق')).toBeTruthy();
     expect(savedCount()).toBe(before); // الرحلة لا تحفظ شيئاً
-    fireEvent.click(screen.getByRole('button', { name: 'افتحها' }));
+    fireEvent.click(screen.getByRole('button', { name: 'فتح' }));
     // «افتحها»: البطاقة تنتظر كما كانت بأزرارها
     expect(screen.getByRole('button', { name: 'تأكيد' })).toBeTruthy();
     const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
@@ -426,7 +426,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     const before = savedCount();
     await walkToCard();
     fireEvent.click(screen.getByRole('button', { name: 'إلغاء' }));
-    expect(screen.getByText('أُلغي. لم يُحفظ شيء')).toBeTruthy();
+    expect(screen.getByText('أُلغيت العملية، ولم يُحفظ شيء')).toBeTruthy();
     expect(savedCount()).toBe(before);
     // بلا بطاقة تنتظر: النص الإرشادي عاد عادياً
     expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).placeholder).toBe(

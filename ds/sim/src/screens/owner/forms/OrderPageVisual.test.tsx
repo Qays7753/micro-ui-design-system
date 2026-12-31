@@ -17,7 +17,12 @@ describe('P-21 الفحص البصري البرمجي (النقاط الثمان
     expect(panel?.querySelectorAll('.mds-status-badge').length).toBe(1);
     // (4) PaymentProgress واحد ولا سطر «المدفوع …» نصيًا
     expect(panel?.querySelectorAll('[data-ds-check="payment-progress"]').length).toBe(1);
-    expect(text).not.toMatch(/المدفوع \d/);
+    // The component's own «المدفوع …» line is the one place the words may
+    // appear (MICRO-UI-TEXTS-2026-12-31: payment.paid reads «المدفوع»); no
+    // hand-drawn copy of it outside the component.
+    const progress = panel?.querySelector('[data-ds-check="payment-progress"]');
+    const outsideProgress = progress ? text.replace(progress.textContent ?? '', '') : text;
+    expect(outsideProgress).not.toMatch(/المدفوع \d/);
     // (3) زر متتبّع واحد
     const tracker = [...(panel?.querySelectorAll('button') ?? [])].filter((b) => (b.textContent ?? '').includes('متتبّع'));
     expect(tracker.length).toBe(1);

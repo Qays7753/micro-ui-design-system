@@ -34,12 +34,12 @@ function MovementRowGarden() {
           المبلغ. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('movement.in')}</span>
         <Surface>
-          <MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" onPress={press} />
+          <MovementRow label="خالد الزعبي" caption="بيع، نقد" value="12.500" direction="in" time="27/11" onPress={press} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('movement.out')}</span>
         <Surface>
-          <MovementRow label="مواصلات، توصيل طلبات للزرقاء والرصيفة" caption="الكاش" value={3} direction="out" time="27/11" onPress={press} />
+          <MovementRow label="مواصلات، توصيل طلبات للزرقاء والرصيفة" caption="نقد" value={3} direction="out" time="27/11" onPress={press} />
         </Surface>
       </div>
       {/* الاسم الطويل يمشي: ما اتسع سكن وما طال خفّ طرفه ومشى (06-rows
@@ -53,14 +53,14 @@ function MovementRowGarden() {
           الثاني «الكاش، 27/11» (06-rows §1 — R04). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeUnsaved'].text}</span>
         <Surface>
-          <MovementRow label="رول طباعة UV DTF" caption="الكاش" value={7} direction="out" draft time="27/11" onPress={press} />
+          <MovementRow label="رول طباعة UV DTF" caption="نقد" value={7} direction="out" draft time="27/11" onPress={press} />
         </Surface>
       </div>
       {/* الملغاة: دائرة رمادية ومبلغ مشطوب وكلمة «ملغاة» تحت المبلغ
           (06-rows §1 — R04). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeCancelled'].text}</span>
         <Surface>
-          <MovementRow label="خيوط وأزرار" caption="الكاش" value={7} direction="out" cancelled time="25/11" onPress={press} />
+          <MovementRow label="خيوط وأزرار" caption="نقد" value={7} direction="out" cancelled time="25/11" onPress={press} />
         </Surface>
       </div>
       {/* شارة المشكلة صارت كلمة تحت المبلغ (06-rows §1): «صارت تحت
@@ -79,7 +79,7 @@ function MovementRowGarden() {
       {/* المبلغ الأقل من دينار بحجم واحد (06-rows §3). */}
       <div className="lab-row lab-row--full"><span className="lab-label">مبلغ أقل من دينار بحجم واحد</span>
         <Surface>
-          <MovementRow label="مواصلات" caption="الكاش" value="0.450" direction="out" onPress={press} />
+          <MovementRow label="مواصلات" caption="نقد" value="0.450" direction="out" onPress={press} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
@@ -87,19 +87,19 @@ function MovementRowGarden() {
       </div>
       {/* جولة المكوّنات (31/12/2026، البند 3): الخطأ والتعطيل والمبلغ المفقود «—» لا صفر. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
-        <Surface><MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" state="error" onPress={press} /></Surface>
+        <Surface><MovementRow label="خالد الزعبي" caption="بيع، نقد" value="12.500" direction="in" time="27/11" state="error" onPress={press} /></Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.rowDisabled')}</span>
-        <Surface><MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" disabled onPress={press} /></Surface>
+        <Surface><MovementRow label="خالد الزعبي" caption="بيع، نقد" value="12.500" direction="in" time="27/11" disabled onPress={press} /></Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.missing')}</span>
-        <Surface><MovementRow label="رول طباعة UV DTF" caption="الكاش" value={null} direction="out" time="27/11" onPress={press} /></Surface>
+        <Surface><MovementRow label="رول طباعة UV DTF" caption="نقد" value={null} direction="out" time="27/11" onPress={press} /></Surface>
       </div>
       {/* المبالغ مخفية: الدائرة تبقى شكلاً وترتاح رمادياً (06-rows R09). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.hidden')}</span>
         <AmountVisibilityProvider hidden>
           <Surface>
-            <MovementRow label="خالد الزعبي" caption="بيع، الكاش" value="12.500" direction="in" time="27/11" onPress={press} />
+            <MovementRow label="خالد الزعبي" caption="بيع، نقد" value="12.500" direction="in" time="27/11" onPress={press} />
           </Surface>
         </AmountVisibilityProvider>
       </div>
@@ -134,7 +134,7 @@ function TransferRowGarden() {
           (06-rows §1). */}
       <div className="lab-row lab-row--full"><span className="lab-label">مسار طويل يمشي (06-rows)</span>
         <Surface>
-          <TransferRow from="درج الكاش الرئيسي في الفرع الأول بوسط البلد" to="الحساب البنكي" value="45.750" time="26/11" onPress={() => setPressed(pressed + 1)} />
+          <TransferRow from="درج النقد الرئيسي في الفرع الأول بوسط البلد" to="الحساب البنكي" value="45.750" time="26/11" onPress={() => setPressed(pressed + 1)} />
         </Surface>
       </div>
       {/* المبالغ الكبيرة: سبع خانات بفلس صغير (R06/R13). */}
@@ -415,14 +415,14 @@ function MoneyQuadGarden() {
       />
     </div>
   );
-  const cash: MoneyQuadCell = { label: 'الكاش', icon: <FundCashIcon size={20} />, value: '892.750', tone: 'plain', onPress: () => fire('الكاش') };
-  const account: MoneyQuadCell = { label: 'الحساب', icon: <FundBankIcon size={20} />, value: '1,379.000', tone: 'plain', onPress: () => fire('الحساب') };
+  const cash: MoneyQuadCell = { label: 'نقد', icon: <FundCashIcon size={20} />, value: '892.750', tone: 'plain', onPress: () => fire('نقد') };
+  const account: MoneyQuadCell = { label: 'حساب', icon: <FundBankIcon size={20} />, value: '1,379.000', tone: 'plain', onPress: () => fire('حساب') };
   const forYou: MoneyQuadCell = { label: 'لك', icon: <ArrowDownLeftIcon size={20} />, value: '257.500', tone: 'in', onPress: () => fire('لك') };
   const against: MoneyQuadCell = { label: 'عليك', icon: <ArrowUpRightIcon size={20} />, value: '1,472.000', tone: 'out', onPress: () => fire('عليك') };
   return (
     <div>
       {quadOf('يبقى لك — الأربع معروفة (Q01)', [cash, account, forYou, against], { label: 'يبقى لك', value: '1,057.250' })}
-      {quadOf('ينقصك — تحت الصفر (Q02)', [cash, account, forYou, against], { label: 'ينقصك', value: '414.500', below: true })}
+      {quadOf('ينقصك — رصيد سالب (Q02)', [cash, account, forYou, against], { label: 'ينقصك', value: '414.500', below: true })}
       {quadOf('سبع خانات — المربع يبقى مربعاً (Q03)', [
         { ...cash, value: '1,892,750.250' },
         { ...account, value: '2,379,000.000' },

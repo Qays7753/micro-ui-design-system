@@ -20,6 +20,7 @@
 | ب6د | ConfirmSheet: رقعة الأدمون | todo | | |
 | ب6ه | SearchField: رقعة الأدمون | todo | | |
 | ب6و | المكوّنان الجديدان في القائمة المغلقة (الموجز) وفي المختبر | todo | | |
+| أ1ج | البند 343: رموز الدائرة 36 والصف المدمج 64 وحشوته 10 في `tokens.json` (طلب الثالث) | on main | `8423ad865` + دمج `8c1b548eb` | `size.row-circle-category` 36، و`size.row-compact` 64، و`layout.row-compact-padding-block` 10، والمولّدات خضراء |
 | ب7 | بوابة: `var()` داخل شرط `@container` أو `@media` | todo | | |
 | ب7ب | بوابة: أيقونة مرسومة تحت خلفية زرها | todo | | |
 | ج8 | SearchField: شكل معطّل واحد (R2/18) | todo | | |

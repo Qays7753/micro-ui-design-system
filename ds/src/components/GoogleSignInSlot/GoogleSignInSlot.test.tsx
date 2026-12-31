@@ -60,7 +60,7 @@ describe('GoogleSignInSlot (BATCH2-SPECS §1.25)', () => {
     const line = container.querySelector('.mds-google-slot-error');
     expect(line).not.toBeNull();
     expect(line?.getAttribute('role')).toBe('alert');
-    expect(line?.textContent).toContain('لم يتم الدخول. حاول مرة أخرى.');
+    expect(line?.textContent).toContain('تعذّر تسجيل الدخول. حاول مرة أخرى.');
     expect(container.querySelector('.mds-google-slot-error svg')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'GoogleSignInSlot.css'), 'utf8');
     expect(css).toContain('margin-top: var(--mds-layout-field-to-help)');
