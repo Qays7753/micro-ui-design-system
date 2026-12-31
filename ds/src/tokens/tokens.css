@@ -337,6 +337,10 @@
   --mds-type-movement-detail-amount-size: 1.875rem;
   --mds-type-movement-detail-amount-line: 2.5rem;
   --mds-type-movement-detail-amount-weight: 500;
+  --mds-type-number-md-font: var(--mds-font-display);
+  --mds-type-number-md-size: 1.25rem;
+  --mds-type-number-md-line: 1.5rem;
+  --mds-type-number-md-weight: 500;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
@@ -735,6 +739,10 @@
   --mds-size-start-logo-splash: 210px;
   --mds-size-photo-crop-icon-small: 18px;
   --mds-size-start-art-project-h: 262px;
+  --mds-size-tier-cards-stack-max: 15rem;
+  --mds-size-stepper-value: 44px;
+  --mds-size-step-key: 44px;
+  --mds-size-project-camera-badge: 26px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
