@@ -87,13 +87,27 @@
 }
 
 .mds-review-card-button > * {
-  overflow-wrap: anywhere;
+  /* R2/7: a word never breaks inside itself — the label wraps between
+     words, and only a single word wider than its whole line may break. */
+  overflow-wrap: break-word;
 }
 
 /* 200%: a label past two lines turns the row into one full-width
-   column with 8 between (§2.9 item 6). */
-@container (max-width: var(--mds-size-review-card-1col-max)) {
-  .mds-review-card-buttons {
+   column with 8 between (§2.9 item 6). R2/7 (جولة الإصلاح): the
+   condition carried var(--mds-size-review-card-1col-max) and var()
+   does NOT resolve inside an @container condition on the supported
+   engines (Tile's own note) — so the stacking never fired and «تم
+   التسليم» broke inside the word at 200%. Measured (lab, 360): the
+   buttons' container is 294px wide at 100% AND at 200% — a pixel
+   threshold (the token's 239px) never fires on the big font, which is
+   the case §2.9 item 6 names. The boundary is therefore written in rem
+   (Tile's 13rem precedent): 294px is 18.4rem at 100% (one row) and
+   9.2rem at 200% (one column); 15rem turns the column on from ~127%. */
+@container (max-width: 15rem) {
+  /* The two-button rule below outweighs the plain selector, so it is
+     named here too — two long labels stack exactly like three. */
+  .mds-review-card-buttons,
+  .mds-review-card-buttons:has(> :nth-child(2)):not(:has(> :nth-child(3))) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
