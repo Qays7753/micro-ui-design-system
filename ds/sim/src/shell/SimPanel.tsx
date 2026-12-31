@@ -162,7 +162,7 @@ export function SimPanel({
                 مطابقة تُتم تحسب الافتتاحي وينطفئ المفتاح بعدها. (آخر
                 المقطع: لا يزيح مفتاحًا قائمًا عن موضعه في الجولات.) */}
             <Toggle
-              label="افتتاحي غير معروف (الكاش)"
+              label="افتتاحي غير معروف (النقد)"
               selected={toggles.unknownOpening}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { unknownOpening: v } })}
             />

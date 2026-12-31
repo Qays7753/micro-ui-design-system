@@ -83,17 +83,17 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect(hd.textContent).toContain('13 طلبًا');
   });
 
-  test('ج3/أ5: ضغط يوم آخر — ذلك اليوم مصدراً وحيداً، وزر «ارجع لليوم» يعيد', async () => {
+  test('ج3/أ5: ضغط يوم آخر — ذلك اليوم مصدراً وحيداً، وزر «العودة إلى اليوم» يعيد', async () => {
     mount();
     // 29/11: طلب خالد واحد
     const day29 = document.querySelector('button[data-day="29/11/2026"]') as HTMLElement;
     await press(day29);
     expect(stateRef?.selectedDate).toBe('2026-11-29');
-    // العنوان: «الأحد 29/11» + «طلب واحد» + زر «ارجع لليوم» (لا شارة متأخرة)
+    // العنوان: «الأحد 29/11» + «طلب واحد» + زر «العودة إلى اليوم» (لا شارة متأخرة)
     const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
     expect(hd.textContent).toContain('29/11');
     expect(hd.textContent).toContain('طلب واحد');
-    const back = screen.getByRole('button', { name: 'ارجع لليوم' }) as HTMLElement;
+    const back = screen.getByRole('button', { name: 'العودة إلى اليوم' }) as HTMLElement;
     expect(back).toBeTruthy();
     // الصف: خالد الزعبي والوقت في نهاية سطره الأول (أ6) — الخارج من يوم
     // اليوم يلفح ثم يسقط (ح15 — سقوط الاحتياطي بعد مهلة الأداة)
@@ -103,7 +103,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     const rows = document.querySelectorAll('.mds-order-row');
     expect(rows[0]!.textContent).toContain('خالد الزعبي');
     expect(rows[0]!.textContent).toContain('12:00 م');
-    // «ارجع لليوم» يعيد إلى اليوم (ج3: يبقى على وضعه)
+    // «العودة إلى اليوم» يعيد إلى اليوم (ج3: يبقى على وضعه)
     await press(back);
     expect(stateRef?.selectedDate).toBe('2026-11-27');
   });

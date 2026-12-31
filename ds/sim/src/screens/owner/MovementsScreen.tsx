@@ -28,8 +28,8 @@ import type { Movement } from '../../data/types';
 import { SimEdgeBack } from '../../motion/edgeBack';
 
 const TYPE_FILTERS: readonly ChipOption[] = [
-  { value: 'in', label: 'داخل' },
-  { value: 'out', label: 'خارج' },
+  { value: 'in', label: 'وارد' },
+  { value: 'out', label: 'صادر' },
   { value: 'transfer', label: 'تحويل' },
 ];
 
@@ -195,7 +195,7 @@ export function MovementsScreen() {
                     cancelled={m.cancelled}
                     badge={
                       crossed.has(m.id) && !amountsHidden
-                        ? { label: 'صارت تحت الصفر', tone: 'problem' }
+                        ? { label: 'رصيد سالب', tone: 'problem' }
                         : undefined
                     }
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
