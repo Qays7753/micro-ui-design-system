@@ -45,3 +45,29 @@ describe('NotificationRow', () => {
     expect(screen.getByText('وافقت. تأكد الحجز.')).toBeTruthy();
   });
 });
+
+describe('جولة الإصلاح 31/12/2026 (NotificationRow)', () => {
+  it('R1/6: نص الوقت كله في عنصر واحد — «أمس 9:30 ص» لا ينكسر ثلاثة أسطر', () => {
+    const { container } = render(
+      <NotificationRow item={{ ...item, time: 'أمس 9:30 ص' }} onOpen={vi.fn()} />,
+    );
+    const timeText = container.querySelector('.mds-notification-row-time-text');
+    expect(timeText?.textContent).toBe('أمس 9:30 ص');
+    // the time column has exactly two children: the one text element and the dot
+    expect(container.querySelector('.mds-notification-row-time')?.children.length).toBe(2);
+  });
+
+  it('R3/9 وD8: زرا القرار من Button، والهادئ (الرفض) أولاً على اليمين والأساسي (الموافقة) بعده على اليسار', () => {
+    const { container } = render(<NotificationRow item={item} onOpen={vi.fn()} />);
+    const actions = Array.from(container.querySelectorAll('.mds-notification-row-actions .mds-notification-row-action'));
+    expect(actions.length).toBe(2);
+    expect(actions.every((a) => a.classList.contains('mds-button'))).toBe(true);
+    expect(actions[0]?.textContent).toBe('ارفض');
+    expect(actions[0]?.className).toContain('mds-button--secondary');
+    expect(actions[1]?.textContent).toContain('وافق بـ');
+    expect(actions[1]?.className).toContain('mds-button--primary');
+    expect(actions[1]?.className).not.toContain('mds-button--secondary');
+    // the hand-drawn tones are gone
+    expect(container.querySelector('.mds-notification-row-action--main, .mds-notification-row-action--quiet')).toBeNull();
+  });
+});

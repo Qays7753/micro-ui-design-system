@@ -6572,6 +6572,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض";
     };
+    'lab.stepList.keys': {
+        readonly kind: "help";
+        readonly text: "R3/8: خطوات التنزيل — أيقونة الطرف والفاصل بين السطور";
+    };
     'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";
