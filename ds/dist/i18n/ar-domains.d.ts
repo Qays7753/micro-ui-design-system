@@ -1360,6 +1360,10 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "MICRO-ADMIN: العمر المتجاوز (ageTone=\"problem\") والعنصر المفتوح (selected)";
     };
+    readonly 'lab.startCard.tiles': {
+        readonly kind: "help";
+        readonly text: "tile (J07) — بطاقات أول يوم برسوم النموذج";
+    };
     readonly 'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";
