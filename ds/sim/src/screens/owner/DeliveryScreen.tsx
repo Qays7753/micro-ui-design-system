@@ -548,7 +548,7 @@ function MyBookings({ needs }: { needs: ReturnType<typeof needsDecisionRows> }) 
         <Section label="مضى يومها">
           {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface.
               وفاصل المكتبة بين الصفوف المتلاصقة (بند 2 من الجزء 1). */}
-          <Surface>
+          <Surface density="list">
             {past.map((b) => (
               <BookingRowView
                 key={b.id}

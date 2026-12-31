@@ -115,7 +115,7 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
    *  (clamped) instead of the 06-rows one walking line — the
    *  statusInline listing title carries its own words. Ignored outside
    *  the statusInline mode (06-rows §1: the name is ONE line always). */
-  labelLines?: 1 | 2;
+  labelLines?: 1 | 2; // وفي الشكل المشترك كذلك (أمر المالك 31/12)
   /** MARKET 2.1.9 (B3): the EntityMark at the row's START — `lg` (64)
    *  with the listing's cover photo in `src` and radius.entity-64 (the
    *  cover leads the row; ق2's «no EntityMark» applies only when this

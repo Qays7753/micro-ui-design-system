@@ -148,7 +148,7 @@ describe('الخط الرفيع بين الصفوف — القرار 78ج (كل 
     expect(dividerCss()).toContain('var(--mds-row-divider-lead, 0px)');
   });
 
-  it('AgendaList («القادمة»): the rows ride ObjectRow inside a PLAIN Surface — the divider reaches them without density="list"', () => {
+  it('AgendaList («القادمة»): the rows ride ObjectRow inside a density="list" Surface (padding once — owner, components round item 2) — the divider reaches them', () => {
     const { container } = render(
       <AgendaList
         items={[
@@ -162,10 +162,12 @@ describe('الخط الرفيع بين الصفوف — القرار 78ج (كل 
         ]}
       />,
     );
-    // the rows are ObjectRow markers — consecutive inside the plain
-    // Surface, so the shared rule (not the Surface-list rule) draws
+    // The rows are ObjectRow markers, consecutive inside the Surface.
+    // جولة المكوّنات (أمر المالك، البند 2ب): الهامش مرة واحدة — حشوة
+    // الصف وحدها، فالسطح density="list" (بلا حشوة جانبية) لا سطحاً
+    // عادياً يضيف 16 ثانية؛ والفاصل يصل الصفوف كما كان.
     const rows = [...container.querySelectorAll('[data-ds-row]')];
     expect(rows).toHaveLength(2);
-    expect(container.querySelector('.mds-surface--list')).toBeNull();
+    expect(container.querySelector('.mds-surface--list')).not.toBeNull();
   });
 });
