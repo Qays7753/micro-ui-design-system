@@ -933,6 +933,8 @@ const NOTIF_DEMO_IDS = {
   // 4.24 — Disclosure: the lab garden's own open state (the press rides
   // the real onChange).
   const [disclosureOpen, setDisclosureOpen] = useState(false);
+  // R3/7: بطاقة الأسئلة (الوكيل الخامس) — السؤال المفتوح في عيّنة القائمة.
+  const [helpOpen, setHelpOpen] = useState(1);
 
   // 4.26 — LinkedObjects: the §3.6-10 pair (طلب 1175 ↔ توصيل ت1، ودين سلمى)
   // rides both forms; the chip press opens the lab's mini detail sheet, and
@@ -4747,6 +4749,14 @@ const NOTIF_DEMO_IDS = {
             <AmountField label="السعر" placeholder="اكتب السعر" value={priceDemo} onChange={setPriceDemo} />
           </div>
           {/* جولة المكوّنات (31/12/2026، البند 3): الحقل المعطّل. */}
+          {/* البند 272 (ج2): الحقل فوق سطح الإرساء الداكن — التسمية وسطر
+              المساعدة بحبر الإرساء، وصندوق الحقل أبيض كما هو. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">فوق سطح داكن (mode="on-dark")</span>
+            <div className="lab-garden lab-garden--anchor">
+              <AmountField label="كم معك الآن؟" value={amountDemo} onChange={setAmountDemo} mode="on-dark" caption="الدينار فقط، بلا فلس" />
+            </div>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.disabled')}</span>
             <AmountField label={t('field.amount')} value="12.500" onChange={() => {}} disabled />
@@ -5945,6 +5955,20 @@ const NOTIF_DEMO_IDS = {
                 <p className="lab-note">وصل عرض سعر جديد من عمر الزعبي.</p>
                 <p className="lab-note">ثمّت مهلة التسليم إلى غدًا.</p>
               </Disclosure>
+            </div>
+          </div>
+          {/* R3/7 (الوكيل الخامس، 31/12/2026): بطاقة الأسئلة — الأسئلة في
+              Surface density="list" واحدة بينها خطوط شعرية من قواعد السطح. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">بطاقة الأسئلة — Surface density=list</span>
+            <div style={{ maxWidth: '328px', width: '100%' }}>
+              <Surface density="list">
+                {['كيف أسجّل بيعاً؟', 'زرون لم يدفع بعد، ماذا أفعل؟', 'ما معي ولا يساوي ما في مايكرو'].map((q, i) => (
+                  <Disclosure key={q} label={q} selected={helpOpen === i} onChange={() => setHelpOpen(helpOpen === i ? -1 : i)}>
+                    <p className="lab-note">اضغط «راجع فلوسك» ثم اختر الحركة، وستُعدَّل ما ملك وما عليك.</p>
+                  </Disclosure>
+                ))}
+              </Surface>
             </div>
           </div>
         </section>

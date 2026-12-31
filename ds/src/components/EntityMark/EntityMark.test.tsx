@@ -182,4 +182,16 @@ describe('EntityMark (BRIEF 23.5, 23.24(4))', () => {
     expect(EntityMarkStates).toContain('withImage');
     expect(EntityMarkStates).not.toContain('withImageRule');
   });
+
+  it('R3/11: الحرف ثابت مع مربعه — نسبة من المربع (cqi) لا رمز rem يكبر مع الخط', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    const root = css.split('.mds-entity-mark {')[1]?.split('\n}')[0] ?? '';
+    expect(root).toMatch(/container-type:\s*size/);
+    for (const size of ['sm', 'md', 'lg']) {
+      const block = css.split(`.mds-entity-mark--${size} .mds-entity-mark-initial {`)[1]?.split('}')[0] ?? '';
+      expect(block).toMatch(/font-size:\s*[\d.]+cqi/);
+      expect(block).not.toContain('rem');
+    }
+  });
 });
+

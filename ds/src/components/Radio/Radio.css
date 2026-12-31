@@ -82,6 +82,10 @@
 }
 
 .mds-radio-error {
+  /* R2/19: الأيقونة ثم الكلمة في سطر واحد (inline-flex، فجوة 4) كما في TextField. */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
   color: var(--mds-color-status-problem-fg);
   margin-block-start: var(--mds-layout-field-to-help);
 }

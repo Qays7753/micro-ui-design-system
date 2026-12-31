@@ -115,24 +115,28 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  and the minute, cancelled at «ألغِ» and a host stop). On `ended`
      *  the panel moves the focus to its SEND button — never the field
      *  (VOICE §6: the field's focus would open the keyboard). */
-    onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled') => void;
+    onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled', note?: 'silence' | 'minute') => void;
     /** Decision 86 §4 case 11: the browser has no speech recognition — the
      *  host reports it and the mic never renders in the box (VoiceInput's
-     *  own `supported=false`: no button, and its «التسجيل غير متاح…» note
-     *  under it, the same seat as the permission line). Default true. */
+     *  own `supported=false`: no button). Its «التسجيل غير متاح في هذا
+     *  المتصفح…» line shows ABOVE the box, in the panel's one semantic
+     *  line (R5/2) — the box stays whole for writing. Default true. */
     supported?: boolean;
     /** Decision 86 §4 case 10: the permission was denied now or before —
      *  forwarded to the box's VoiceInput: the mic dims (it cannot record)
-     *  and its existing voice.permission line shows. The conversation
-     *  stays for writing. */
+     *  and the voice.permission line shows ABOVE the box, in the panel's
+     *  one semantic line (R5/2). The conversation stays for writing. */
     permissionDenied?: boolean;
     /** Decision 86 §4-9/§5: ONE line ABOVE the writing box, semantic (the
-     *  library owns its words from the dictionary): `hint` — the
-     *  once-in-a-lifetime hint «المرة القادمة: اضغط مطولاً…» (§5: the
-     *  host owns the shown-once flag — the library never stores; it
-     *  paints while true and the host's first-touch hide flips it off);
-     *  `press` — case 9's standing line «اضغط الميكروفون للتسجيل.»
-     *  (granted, but the browser never auto-starts). Absent: no line. */
+     *  library owns its words from the dictionary): the permission and
+     *  unsupported lines first (cases 10–11), then the silence and minute
+     *  notes of the box's VoiceInput (cases 13–15), then the host's choice:
+     *  `hint` — the once-in-a-lifetime hint «المرة القادمة: اضغط
+     *  مطولاً…» (§5: the host owns the shown-once flag — the library never
+     *  stores; it paints while true and the host's first-touch hide flips
+     *  it off); `press` — case 9's standing line «اضغط الميكروفون
+     *  للتسجيل.» (granted, but the browser never auto-starts). Absent: no
+     *  host line. Nothing of these renders inside the box (R5/2). */
     voiceNotice?: 'hint' | 'press';
     /** Reports the field's text as it changes. */
     onChange?: (value: string) => void;
