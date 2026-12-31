@@ -293,11 +293,9 @@
   fill: var(--mds-role-sparkline-endpoint);
 }
 
-/* RTL (the system's first direction): the series mirrors so the LATEST
-   value — the endpoint dot — sits at the reading end, same as the hero. */
-:root[dir='rtl'] .mds-tile-sparkline svg {
-  transform: scaleX(-1);
-}
+/* 4-dashboard §3 (ROUND-FIX د1, agent 2 for this rule alone): the RTL
+   mirror is REMOVED — time runs left to right in every Micro chart, so the
+   svg's own order (oldest left, the endpoint dot right) stands. */
 
 /* Press: scale(.98) — no background change, no ripple (23.9, 23.2). */
 .mds-tile:active,

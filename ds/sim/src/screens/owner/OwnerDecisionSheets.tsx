@@ -169,7 +169,7 @@ export function NoShowSheet({ bookingId, onDismiss }: { bookingId: string; onDis
           سيصير الحجز «لم يكتمل»، ويصل {driverName} إشعار ويمكنه الاعتراض.
         </p>
         {/* الاتصال أولًا — الرسالة 13.4.1. */}
-        <ContactBar value={driver?.phone ?? ''} label={driverName} showNumber />
+        <ContactBar value={driver?.phone ?? ''} label={driverName} showNumber pair="links" />
         <div className="sim-sheet__actions">
           <Button
             variant="danger"
