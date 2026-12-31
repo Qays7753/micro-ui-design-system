@@ -57,7 +57,10 @@ function NeedsYouGarden() {
               id: nyId(2),
               icon: <RetryIcon size={20} />,
               tone: 'waiting',
-              sentence: <>أعد حفظ حركة <Money value={45} /></>,
+              /* R3 (ج4): العيّنة القديمة كرّرت المبلغ في الجملة وفي
+                 الطرف — المعتمد (N01) جملة بلا مبلغ والمبلغ في طرف
+                 الصف مع «لم يُحفظ». */
+              sentence: 'أعد حفظ: رول طباعة UV DTF',
               reason: 'لم تُحفظ بعد',
               value: <Money value={45} />,
               status: 'لم يُحفظ',
@@ -304,6 +307,7 @@ function OrderRowGarden() {
 function LedgerRowGarden() {
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Surface>
           <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
@@ -430,6 +434,7 @@ function InsightCardGarden() {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <InsightCard
           title="صافي الربح"
