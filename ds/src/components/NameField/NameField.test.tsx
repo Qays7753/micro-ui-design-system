@@ -1,6 +1,8 @@
 /**
  * NameField tests — MANAGE-COMPONENTS-SPECS §2.3 item 9.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -98,5 +100,14 @@ describe('NameField', () => {
     fireEvent.focus(screen.getByRole('combobox'));
     expect(container.querySelector('.mds-name-field-list')).toBeNull();
     expect(screen.getByRole('alert').textContent).toContain('الاسم مطلوب');
+  });
+});
+
+describe('NameField border (lib-review R2/19 — one border for every field)', () => {
+  it("the input's border is the TextField pair, not the lighter hairline", () => {
+    const css = readFileSync(join(__dirname, 'NameField.css'), 'utf8');
+    const rule = css.match(/\.mds-name-field-input\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('border: var(--mds-border-field) solid var(--mds-color-border-field)');
+    expect(rule).not.toContain('solid var(--mds-color-surface-edge)');
   });
 });

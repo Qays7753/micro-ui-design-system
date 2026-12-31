@@ -19,7 +19,9 @@
   pointer-events: none;
 }
 
-.mds-notification-row button {
+/* إعادة الضبط لزر الصف وحده؛ زرا القرار من Button يحملان خطهما
+   (‏label-strong) وأحكامهما، فلا يرثان خط الصف. */
+.mds-notification-row button:not(.mds-button) {
   box-sizing: border-box;
   margin: 0;
   border: 0;
@@ -69,7 +71,7 @@
 }
 
 .mds-notification-row-text b {
-  font-weight: 600;
+  font-weight: var(--mds-type-label-strong-weight);
 }
 
 .mds-notification-row-text bdi {
@@ -77,7 +79,7 @@
 }
 
 .mds-notification-row--unread .mds-notification-row-text {
-  font-weight: 500;
+  font-weight: var(--mds-type-body-strong-weight);
 }
 
 .mds-notification-row--unread .mds-notification-row-text b {
@@ -135,7 +137,7 @@
   background-color: var(--mds-color-status-waiting-bg);
   color: var(--mds-color-status-waiting-fg);
   font-size: var(--mds-type-caption-size);
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   line-height: var(--mds-type-caption-line);
 }
 
@@ -152,51 +154,31 @@
   margin-block-start: var(--mds-layout-notification-actions-gap);
 }
 
+/* R3/9 (جولة الإصلاح 31/12/2026): الزران من مكوّن Button (‏size="sm"؛
+   primary للموافقة وsecondary للرفض) — الشكل والضغط والتعطيل من هناك.
+   هنا يبقى موضع الزر في الصف وحده: فوق زر الصف (‏pointer-events)، ومنطقة
+   لمس أطول 4 من كل جهة كما في النموذج (الشكل 40 واللمس 48). */
 .mds-notification-row .mds-notification-row-action {
   position: relative;
-  min-block-size: var(--mds-size-notification-action);
-  padding: 0 var(--mds-space-16);
-  border-radius: var(--mds-radius-md);
-  font-size: var(--mds-type-label-strong-size);
-  font-weight: 600;
-  line-height: var(--mds-type-label-strong-line);
   pointer-events: auto;
   white-space: nowrap;
+  /* المقاس المدمج المعتمد لتصميم الإشعارات (‏40، حشوة 16، بلا حد أدنى
+     للعرض): أصغر مقاس في Button هو 48×96 (ش1)، وبه يتراكب الزران في
+     عمود الصف (‏206 بدل 148) ويقع مركز الصف على زر الرفض. الشكل والضغط
+     والتعطيل من Button، والهندسة المدمجة من هنا. */
+  min-block-size: var(--mds-size-notification-action);
+  min-inline-size: 0;
+  block-size: var(--mds-size-notification-action);
+  padding-inline: var(--mds-space-16);
+  /* الزران جنباً إلى جنب كما في التصميم: ينبسطان قليلاً حين يضيق
+     السطر بدل أن يتراكبا. */
+  flex: 0 1 auto;
 }
 
-/* الشكل 40، واللمس 48. */
 .mds-notification-row-action::after {
   content: '';
   position: absolute;
-  inset: -4px 0;
-}
-
-.mds-notification-row .mds-notification-row-action--main {
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
-}
-
-/* جولة عيوب الإشعارات 27/12 — الكسور والوحدة على الزر الداكن: هذا الزر
-   ليس .mds-button بل سطح الصف الخاص، فقاعدة §5 عند Money (الكسور
-   text-secondary للرقم العادي #5B666C) تركتها رمادية فوق الداكن
-   #0E3E46 فلا تُقرأ. كما فُعل مع .mds-button في ملف Money نفسه:
-   الكسر والوحدة بلون نص الزر كله (on-anchor). المحدِّدات (0,4,0)
-   هنا تغلب قاعدة Money (0,2,0) أياً كان ترتيب الملفين. */
-.mds-notification-row .mds-notification-row-action--main .mds-money,
-.mds-notification-row .mds-notification-row-action--main .mds-money .mds-money-fraction,
-.mds-notification-row .mds-notification-row-action--main .mds-money .mds-money-unit {
-  color: inherit;
-}
-
-.mds-notification-row .mds-notification-row-action--quiet {
-  background-color: var(--mds-color-status-neutral-bg);
-  color: var(--mds-color-text-primary);
-}
-
-.mds-notification-row .mds-notification-row-action:disabled {
-  background-color: var(--mds-color-status-neutral-bg);
-  color: var(--mds-color-text-secondary);
-  cursor: default;
+  inset: calc(-1 * var(--mds-space-4)) 0;
 }
 
 .mds-notification-row-result {
@@ -206,7 +188,7 @@
   margin-block-start: var(--mds-space-8);
   color: var(--mds-color-status-done-fg);
   font-size: var(--mds-type-label-size);
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   line-height: var(--mds-type-notification-row-line);
 }
 
@@ -258,16 +240,8 @@
 
 /* عيب مُثبت بالقياس أُصلح (القرار 91: «وعيب مثبت بالقياس يُصلح ويُكتب»):
    زرا القرار ساكنا اللمس في النموذج (لا :active لهما) — بوابة ds-states
-   23.2. الضغط بنمط أزرار المكتبة: الرئيسي كـprimary إلى
-   brand-anchor-pressed، والهادئ كـsecondary إلى brand-selected-pressed.
-   السكون كما في النموذج تماماً. */
-.mds-notification-row .mds-notification-row-action--main:active {
-  background-color: var(--mds-color-brand-anchor-pressed);
-}
-
-.mds-notification-row .mds-notification-row-action--quiet:active {
-  background-color: var(--mds-color-brand-selected-pressed);
-}
+   23.2. الضغط الآن من مكوّن Button نفسه (R3/9): primary إلى
+   brand-anchor-pressed، وsecondary إلى brand-selected-pressed. */
 
 /* سطر السياق: قيمه المشتركة في notification-kit.css على الصنف
    المشترك mds-notification-kit-context (نُقلت من هنا — قاعدة ds-dup)،

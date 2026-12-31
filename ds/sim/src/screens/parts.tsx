@@ -26,10 +26,10 @@ import {
   FundBankIcon,
   FundCashIcon,
   IconButton,
+  NotificationsButton,
   Money,
   MenuIcon,
   NoteIcon,
-  NotificationsIcon,
   HandArrowDownIcon,
   HandArrowUpIcon,
   OpCollectPayIcon,
@@ -356,58 +356,25 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 {barAction.icon}
               </IconButton>
             ) : null}
-            {variant === 'main' ? (
-              /* MAIN-SCREENS 1.2.2: الجرس على البلاطة الثانوية (ج2) مع
-                 نقطة غير المقروء على زاوية البلاطة العليا عند البداية. */
-              <IconButton
-                variant="secondary"
+            {variant === 'main' || !isGuest ? (
+              /* جولة الإصلاح 31/12/2026 (ROUND-FIX القسم 7، البند 7): الجرس
+                 من مكوّن المكتبة NotificationsButton بشكل D9 — مربع أبيض 40
+                 داخل لمس 48 وعدد من 1 إلى 9 ثم «9+» — في الموضع والمقاس
+                 نفسيهما اللذين كانا هنا (كان يُركَّب يدوياً من IconButton
+                 بشارة التبويبات التي تكبر مع الخط). MAIN-SCREENS 1.2.2: الجرس
+                 على البلاطة الثانوية (ج2). الزائر بلا جرس في فرعه (البند 127
+                 — قرار 35). أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح يفتح
+                 الجرس الصفحة الكاملة؛ وإلا يبقى على ورقة NotificationCenter. */
+              <NotificationsButton
+                value={unread}
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
                 onPress={() =>
-                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
-                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
                   NOTIFY_ORDERS_NEXT_READY
                     ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
                     : dispatch({ type: 'ui/openSheet', id: 'notifications' })
                 }
-              >
-                <NotificationsIcon />
-                {/* R2-B10: لغة شارات واحدة — الجرس بشارة عددية بنمط شارة
-                    التبويبات نفسه (كانت نقطة بلا عدد بينما التبويبات تحمل
-                    الأعداد). نقطة «واجهة أخرى» على زر القائمة فوق تبقى
-                    نقطة فهي بلا عدد حقاً. */}
-                {unread ? (
-                  <span className="mds-tab-badge" aria-hidden="true">
-                    <span className="mds-tab-badge-text">{unread}</span>
-                  </span>
-                ) : null}
-              </IconButton>
-            ) : isGuest ? null : (
-              <IconButton
-                variant="secondary"
-                label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-                onPress={() =>
-                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
-                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
-                  NOTIFY_ORDERS_NEXT_READY
-                    ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
-                    : dispatch({ type: 'ui/openSheet', id: 'notifications' })
-                }
-              >
-                {/* الجرس في الشاشات الفرعية بمربعه الأبيض (أمر المنسق
-                    27/12 الجزء 3: «طابق النموذج» — جرس النماذج واحد
-                    بمربع أبيض 40 داخل لمس 48، والرئيسية كذلك): البلاطة
-                    الثانوية نفسها في الفرعين فالجرس واحد في كل
-                    المحاكاة — لا الجرس المكشوف (NotificationsButton)
-                    الذي كان هنا والذي يخالف نموذج الجرس. الزائر بلا
-                    جرس في فرعه (البند 127 — قرار 35). */}
-                <NotificationsIcon />
-                {unread ? (
-                  <span className="mds-tab-badge" aria-hidden="true">
-                    <span className="mds-tab-badge-text">{unread}</span>
-                  </span>
-                ) : null}
-              </IconButton>
-            )}
+              />
+            ) : null}
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
                 الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
                 data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4).

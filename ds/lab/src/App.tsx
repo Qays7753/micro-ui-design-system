@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, ar, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, ar, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -188,7 +188,10 @@ const SECTIONS: { id: string; name: string }[] = [
   // pages; the ids split so each keeps its own navigation anchor.
   { id: 'manage-operations', name: t('title.manageCompose') },
   // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
-  ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
+  // lib-review R1/18: VoiceInput had TWO catalog sections with one id (this
+  // file's own and the ask domain's garden); the catalog keeps the one that
+  // carries the gates' data-ds-check="voice-input" sample.
+  ...domainSections.filter((sec) => sec.id !== 'voice-input').map((sec) => ({ id: sec.id, name: sec.name })),
 ];
 
 /**
@@ -854,19 +857,22 @@ const NOTIF_DEMO_IDS = {
   ];
   const [saleParty, setSaleParty] = useState<PartyOption | undefined>(undefined);
   // 4.17 — FundPicker: §3.5-10's data (درج النقد 271.250 د، الحساب
-  // البنكي 327.250 د، المحفظة −3 د) for the three forms (1 / 3 / 5 funds)
-  // plus the transfer pair demo (the second disables the from-fund —
-  // criterion 2). The chips start UNCHOSEN (the error line demos after a
-  // save press) and the field form starts unchosen too.
+  // البنكي 327.250 د) for the three forms (1 / 3 / 5 funds) plus the
+  // transfer pair demo (the second disables the from-fund — criterion 2).
+  // The rows start UNCHOSEN (the error line demos after a save press) and
+  // the field form starts unchosen too. ROUND-FIX A3 (AUDIT-APPROVED §2):
+  // the cancelled «المحفظة» fund is gone (القرار 89: cash and account
+  // alone); the third row is the petty-cash box, kept below zero (−3) so
+  // the below-zero balance still has its sample.
   const fundItems: readonly FundOption[] = [
     { value: 'cash', label: funds[0].name, balance: '271.250', leading: <FundCashIcon size={16} /> },
     { value: 'bank', label: funds[1].name, balance: '327.250', leading: <FundBankIcon size={16} /> },
-    { value: 'wallet', label: 'المحفظة', balance: '-3', leading: <FundWalletIcon size={16} /> },
+    { value: 'petty', label: 'المصروف النثري', balance: '-3', leading: <FundCashIcon size={16} /> },
   ];
   const manyFunds: readonly FundOption[] = [
     ...fundItems,
     { value: 'savings', label: 'صندوق التوفير', balance: '90', leading: <FundBankIcon size={16} /> },
-    { value: 'petty', label: 'المصروف النثري', balance: '12.5', leading: <FundCashIcon size={16} /> },
+    { value: 'reserve', label: 'صندوق الاحتياط', balance: '12.5', leading: <FundBankIcon size={16} /> },
   ];
   const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
@@ -882,10 +888,10 @@ const NOTIF_DEMO_IDS = {
   // capture it through the failed-state fixture... at rest here it is
   // idle, and the pulse keeps the fourth tile's own state demo.
   const [photos, setPhotos] = useState<readonly PhotoItem[]>([
-    { value: 'p1', url: 'https://picsum.photos/seed/micro-1/300/300' },
-    { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
-    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
-    { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+    { value: 'p1', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%23c96f4a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%238a5a42%27/%3E%3C/svg%3E' },
+    { value: 'p2', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%234a8a7a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%232f5a4e%27/%3E%3C/svg%3E' },
+    { value: 'p3', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%235a6a9e%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%2339466b%27/%3E%3C/svg%3E' },
+    { value: 'p4', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%239e7a5a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%23685039%27/%3E%3C/svg%3E', state: 'uploading' },
   ]);
   // أ4 — the driver's single photo (spec 3.1 §2.3.5): the resting specimen
   // rides the 4:5 portrait photo; the empty add tile + the two buttons demo
@@ -2336,6 +2342,26 @@ const NOTIF_DEMO_IDS = {
               <Button variant="text" mode="on-dark" data-ds-check="button-text-on-dark" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
             </span>
           </div>
+          {/* جولة الإصلاح ب5 (البند 272): mode="canvas" على الخطر — الخطر
+              المحدَّد لشريط تعديل الحركة (لا ممتلئاً). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.dangerOutlined')}</span>
+            <Button variant="danger" mode="canvas" data-ds-check="button-danger-outlined" onClick={() => setToastText(t('toast.movementDeleted'))}>{t('button.deleteMovement')}</Button>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 272): tone="anchor" على النصي — فوق سطح
+              الإرساء («لاحقاً» في المشروع الأول). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.onAnchor')}</span>
+            <span className="lab-on-anchor">
+              <Button variant="text" tone="anchor" data-ds-check="button-text-on-anchor" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
+            </span>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 276/1): stretch — الزر بعرض حاوينه، والأيقونة
+              بمقاس مرسل (22). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.stretch')}</span>
+            <Button variant="primary" stretch leading={<NavTodayIcon size={22} />} data-ds-check="button-stretch" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.recordMovement')}</Button>
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
             <Button loading>{t('saveState.sending')}</Button>
@@ -3264,6 +3290,10 @@ const NOTIF_DEMO_IDS = {
                   caption="صندوق"
                   value="892.750"
                   leading={<FundCashIcon size={20} />}
+                  /* البند 362/1 (جولة الإصلاح 31/12/2026): علامة ✓
+                     الصف المختار في آخر الصف بجانب المبلغ، في الوسط —
+                     لا تحت المبلغ. */
+                  trailingBeside
                   selected={choiceFund === 0}
                   trailing={
                     <span className="mds-sheet-check" hidden={choiceFund !== 0} aria-hidden="true">
@@ -3277,6 +3307,7 @@ const NOTIF_DEMO_IDS = {
                   caption="صندوق"
                   value="1,379.000"
                   leading={<FundWalletIcon size={20} />}
+                  trailingBeside
                   selected={choiceFund === 1}
                   trailing={
                     <span className="mds-sheet-check" hidden={choiceFund !== 1} aria-hidden="true">
@@ -4151,16 +4182,24 @@ const NOTIF_DEMO_IDS = {
 
         <section className="lab-section" id="notifications-button">
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
+          {/* R1/18 (جولة الإصلاح 31/12/2026): كان الصف «بلا نقطة» يحمل قيمة
+              غير المقروء نفسها فيظهر عليه عدد. الآن صفر حقيقة، والعدد من
+              1 إلى 9 ثم «9+» (D9). */}
           <div className="lab-row">
             <span className="lab-label">{t('state.noUnread')}</span>
-            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
+            <NotificationsButton value={0} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
-            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+            <NotificationsButton value={notifUnread || 3} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
           </div>
-          {/* §2 (دفعة 0.21.0) انتقل إلى مكوّنه الخاص NotificationsBell
-              (قسمه أدناه) — خيار count حُذف من NotificationsButton معه. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('state.unread')} · 9+</span>
+            <NotificationsButton value={12} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+          </div>
+          {/* D9 (جولة الإصلاح): الشكل المعتمد — مربع أبيض وعدد — صار على
+              NotificationsButton نفسه؛ وNotificationsBell (قسمه أدناه) يبقى
+              بلا استعمال. */}
         </section>
 
         {/* ---- AskButton (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2/§3): the Ask Micro bar tile ---- */}
@@ -5573,8 +5612,9 @@ const NOTIF_DEMO_IDS = {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.chipsFund')}</span>
-            {/* 3 funds: the scrolling chip row with the balances; the
-                save without a choice shows the error (§3.5-4). */}
+            {/* 3 funds: full-width rows — the name first and whole, the
+                balance at the end (R2/3, ROUND-FIX A3); the save without a
+                choice shows the error with its icon (§3.5-4, R2/19). */}
             <div className="lab-garden">
               <FundPicker
                 label={t('fundLab.fromFund')}
@@ -5615,7 +5655,7 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.missing')}</span>
             <FundPicker
               label={t('fundLab.fromFund')}
-              items={fundItems.map((fund) => (fund.value === 'wallet' ? { ...fund, balance: undefined } : fund))}
+              items={fundItems.map((fund) => (fund.value === 'petty' ? { ...fund, balance: undefined } : fund))}
               value={manyFund}
               direction="out"
               onChange={setManyFund}
@@ -6668,6 +6708,38 @@ const NOTIF_DEMO_IDS = {
                   setToastText(t('toast.movementSaved'));
                 }}
               />
+              {/* R3/4 + MICRO-PANEL-2.0 §8 (جولة الإصلاح 31/12/2026): دائرة
+                  الفئة 36 بأيقونة Fill 20 بيضاء بثلاث نغمات (project وaccount
+                  وapp)، مع الكثافة المدمجة density="tight" (64 بسطرين و56
+                  بسطر — البند 269). الدوائر بالبكسل فثابتة على خط 200%. */}
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leadingTone="project"
+                density="tight"
+                leading={<ProjectsBadgeIcon weight="fill" size={20} />}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leadingTone="account"
+                density="tight"
+                leading={<ProfileIcon weight="fill" size={20} />}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                leadingTone="app"
+                density="tight"
+                leading={<ToolsCalcIcon weight="fill" size={20} />}
+              />
+              {/* S01 (micro-r7 4/03) والبند 276/5: دائرة neutral 40 والشرح
+                  يلتف كاملاً بلا قصّ (سلوك المكتبة الافتراضي). */}
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leadingTone="neutral"
+                leading={<InstallFillIcon size={20} />}
+              />
             </Surface>
           </div>
         </section>
@@ -7621,7 +7693,7 @@ const NOTIF_DEMO_IDS = {
         ) : accountLivePanel}
         {/* ---- Domains (plan B, stage 5): one rendering block, the
              sections themselves live in ds/lab/src/domains/ ---- */}
-        {domainSections.map((sec) => (
+        {domainSections.filter((sec) => sec.id !== 'voice-input').map((sec) => (
           <section className="lab-section" id={sec.id} key={sec.id}>
             {sec.content}
           </section>

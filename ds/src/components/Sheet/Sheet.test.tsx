@@ -811,3 +811,12 @@ describe('MICRO-ADMIN: the window from 1024 up', () => {
     expect(container.querySelector('.mds-sheet--choice.mds-sheet--center')).not.toBeNull();
   });
 });
+
+describe('Sheet full title (DIAGNOSIS 272 — long titles wrap)', () => {
+  it('the full sheet\'s title wraps instead of truncating', () => {
+    const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
+    const rule = css.match(/\.mds-sheet--size-full \.mds-sheet-title-full\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('white-space: normal');
+    expect(rule).toContain('overflow: visible');
+  });
+});

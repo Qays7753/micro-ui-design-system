@@ -597,7 +597,8 @@
     "detailLabel",
     "detailKey",
     "onPrevious",
-    "shortcut"
+    "shortcut",
+    "stretch"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1029,6 +1030,7 @@
   },
   "unified_props_notes": {
     "guardKey": "ActionBar's item id under decision (MICRO-ADMIN A, owner-approved 31/12/2026): when it changes every press is ignored for motion.decision-guard-ms — a data string, not a design value",
+    "stretch": "Button's fill-the-container-width flag (DIAGNOSIS 276/1 — the journey screens' pinned bottom button); off by default",
     "shortcut": "SearchField's key hint drawn in the empty field («/») — MICRO-ADMIN A, owner-approved 31/12/2026; a data string, not a design value",
     "dot": "AdminFrameItem's 'something new without a number' flag (MICRO-ADMIN A, owner-approved 31/12/2026) — a data flag, not a design value",
     "brand": "AdminFrame's mark-and-words node at the top of the navigation (MICRO-ADMIN A) — a content node the app supplies",
@@ -1829,6 +1831,13 @@
         "value": "5px",
         "reason": "إزاحتا دائرة العدد عن المربع (−5px و−5px) — من «الإزاحات» المعلنة",
         "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — موضع دائرة العدد في نموذج الجرس"
+      }
+    ],
+    "ds/src/components/NotificationsButton/NotificationsButton.css": [
+      {
+        "value": "5px",
+        "reason": "إزاحتا دائرة العدد عن المربع (−5px و−5px) — من «الإزاحات» المعلنة — القيمة نفسها انتقلت مع الشكل المعتمد (D9) إلى NotificationsButton",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — موضع دائرة العدد في نموذج الجرس؛ جولة الإصلاح 31/12/2026 (ROUND-FIX القسم 7، البند 7): الشكل المعتمد على NotificationsButton المستعمل، وNotificationsBell يبقى بلا استعمال"
       }
     ],
     "ds/src/components/NotificationsPage/NotificationsPage.css": [
