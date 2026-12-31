@@ -64,3 +64,5 @@ export * from './components/LedgerRow';
 export * from './components/BalanceRow';
 export * from './components/InsightCard';
 export * from './components/Statement';
+export * from './components/AdminFrame';
+export * from './components/SplitView';

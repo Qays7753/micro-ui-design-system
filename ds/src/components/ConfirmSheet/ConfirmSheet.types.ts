@@ -40,6 +40,9 @@ export interface ConfirmSheetProps {
    *  default «رجوع» (t('button.back')) — every existing confirm stays
    *  word-identical. */
   dismissLabel?: string;
+  /** MICRO-ADMIN: `center` = a window in the middle from 1024 up. Below it,
+   *  and by default, the sheet is unchanged. */
+  placement?: 'bottom' | 'center';
   /** Fires when the destructive button is pressed. */
   onPress: () => void;
   /** Fires when «رجوع» (or dismissal: scrim/Escape) is chosen. */

@@ -154,11 +154,19 @@ if (typeof document !== 'undefined') {
   );
 }
 
+/** The exit a window names for itself (`--mds-sheet-window-exit`, set in
+ *  Sheet.css from laptop-min up). Empty = a bottom sheet. */
+function windowExit(panel: HTMLElement | null): string {
+  if (!panel) return '';
+  return getComputedStyle(panel).getPropertyValue?.('--mds-sheet-window-exit')?.trim() ?? '';
+}
+
 export function Sheet({
   label,
   accessibilityLabel,
   variant = 'detail',
   size = 'auto',
+  placement = 'bottom',
   children,
   pages,
   onPageChange,
@@ -344,7 +352,10 @@ export function Sheet({
       }
       const duration = getComputedStyle(panel).transitionDuration;
       const animated = duration && duration !== '0s' && duration !== '';
-      panel.style.transform = 'translateY(100%)';
+      // MICRO-ADMIN: a window (side/center from laptop-min up) names its own
+      // exit in CSS; everywhere else the variable is absent and the exit is
+      // the bottom sheet's own, unchanged.
+      panel.style.transform = windowExit(panel) || 'translateY(100%)';
       if (!animated) {
         // prefers-reduced-motion (transition: none) or a non-CSS engine:
         // close immediately, never orphan the exit.
@@ -418,6 +429,8 @@ export function Sheet({
   const dragOrigin = useRef(0);
 
   const onPointerDown = (e: React.PointerEvent) => {
+    // A window has no drag-to-close: nothing rests below its edge.
+    if (windowExit(panelRef.current)) return;
     // The drag starts from the header/handle area, or from the body only
     // when it is scrolled to the top (23.11 scrolling-inside rule).
     const target = e.target as HTMLElement;
@@ -584,16 +597,13 @@ export function Sheet({
     quietMsRef.current = Number.isNaN(v) ? 0 : raw.includes('ms') ? v : v * 1000;
   }, []);
 
-  // The scope (base.css, lib-review R1/4): a sheet is mounted OUTSIDE the
-  // host's mds-root container as a rule, so it carries the scope itself —
-  // the reading type, the text colour and the control defaults reach its
-  // content wherever the host renders it.
   const classes = [
     'mds-sheet',
-    'mds-root',
     variant === 'choice' ? 'mds-sheet--choice' : '',
     variant === 'full' ? 'mds-sheet--full' : '',
     full ? 'mds-sheet--size-full' : '',
+    placement === 'side' ? 'mds-sheet--side' : '',
+    placement === 'center' ? 'mds-sheet--center' : '',
     level === 2 ? 'mds-sheet--stacked' : '',
     dragging ? 'mds-sheet--dragging' : '',
     closing ? 'mds-sheet--closing' : '',
@@ -679,7 +689,11 @@ export function Sheet({
       />
       <div
         ref={panelRef}
-        className="mds-sheet-panel"
+        // The scope (base.css, lib-review R1/4): a sheet is mounted OUTSIDE
+        // the host's mds-root container as a rule, so its PANEL carries the
+        // scope itself — the reading type, the text colour and the control
+        // defaults reach the content wherever the host renders the sheet.
+        className="mds-sheet-panel mds-root"
         tabIndex={-1}
         style={dragY ? { transform: `translateY(${dragY}px)` } : undefined}
       >
