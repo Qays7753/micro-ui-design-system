@@ -129,7 +129,7 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
     parts: [
       { component: 'PageHeader', note: '«الحركات» + زر رجوع ← المالية' },
       { component: 'SearchField', note: 'بحث الحركات' },
-      { component: 'FilterChips', note: 'داخل / خارج / تحويل' },
+      { component: 'FilterChips', note: 'وارد / صادر / تحويل' },
       { component: 'Section ×المدة', note: 'أقسام زمنية بعناوين مثبتة مع المجاميع' },
       { component: 'MovementRow', note: 'كل الحركات المحفوظة' },
       { component: 'TransferRow', note: 'التحويلات' },

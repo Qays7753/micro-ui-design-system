@@ -122,7 +122,7 @@ function PhotoSheet({ label, hasPhoto, onPick, onRemove, onDismiss }: {
             <ObjectRow label="احذف الصورة" caption="إزالة الصورة الحالية" onPress={() => setConfirmRemove(true)} />
           ) : null}
         </Surface>
-        <p className="sim-form-help">المحاكاة بلا كاميرا — «صوّر الآن» في التطبيق الحقيقي.</p>
+        <p className="sim-form-help">المحاكاة بلا كاميرا — «التقط صورة» في التطبيق الحقيقي.</p>
       </div>
     </Sheet>
   );

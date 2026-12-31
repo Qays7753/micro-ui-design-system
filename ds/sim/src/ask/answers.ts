@@ -531,7 +531,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       ];
       return [
         { kind: 'answer', inline },
-        { kind: 'computed', fils: out.total, source: `${movementsWord(out.count)} «خارج» من ${dmy(WEEK_START)} إلى ${dmy(WEEK_END)}` },
+        { kind: 'computed', fils: out.total, source: `${movementsWord(out.count)} «صادر» من ${dmy(WEEK_START)} إلى ${dmy(WEEK_END)}` },
       ];
     },
   },

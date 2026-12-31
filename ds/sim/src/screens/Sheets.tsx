@@ -616,7 +616,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
               />
             </>
           ) : (
-            <p className="sim-form-help">التزامك للمورد — سجّل سدادك من الأزرار السريعة ← خارج.</p>
+            <p className="sim-form-help">التزامك للمورد — سجّل سدادك من الأزرار السريعة ← صادر.</p>
           )}
         </SheetBody>
       </ObjectSheet>
