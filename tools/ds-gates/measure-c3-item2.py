@@ -43,7 +43,7 @@ def main():
     env['VITE_MONEY_NEXT'] = '1'
     dev = subprocess.Popen(['npm', 'run', 'dev', '--', '--port', str(PORT), '--strictPort'],
                            cwd=str(ROOT / 'ds' / 'sim'), env=env,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     out = {}
     try:
       try:
@@ -168,7 +168,12 @@ def main():
             save(out)
             raise
     finally:
-        dev.terminate()
+        # المجموعة كلها (npm ← vite): إن تُرك vite يتيماً بقي المنفذ مفتوحاً
+        # فاتصل القياس التالي بخادم الشجرة السابقة وحسبها «قبل» وهي «بعد».
+        try:
+            os.killpg(os.getpgid(dev.pid), 15)
+        except Exception:  # noqa: BLE001
+            dev.terminate()
         try:
             dev.wait(timeout=10)
         except Exception:  # noqa: BLE001

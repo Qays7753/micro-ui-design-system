@@ -1,0 +1,56 @@
+{
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "check": "1-rows-present",
+      "ok": true,
+      "detail": [
+        "صوّر الآن",
+        "اختر من الصور"
+      ]
+    },
+    {
+      "check": "2-no-delete-without-photo",
+      "ok": true,
+      "detail": [
+        "صوّر الآن",
+        "اختر من الصور"
+      ]
+    },
+    {
+      "check": "3-sheet-closed-after-pick",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "4-delete-row-with-photo (الصورة وُضعت)",
+      "ok": true,
+      "detail": [
+        "صوّر الآن",
+        "اختر من الصور",
+        "احذف الصورة"
+      ]
+    },
+    {
+      "check": "5-confirm-shown",
+      "ok": true,
+      "detail": "احذف الصورة؟ستُحذف الصورة من هذا الجهاز.رجوعاحذف الصورة"
+    },
+    {
+      "check": "6-confirm-gone",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "7-photo-back-to-drawing",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "8-no-overflow",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

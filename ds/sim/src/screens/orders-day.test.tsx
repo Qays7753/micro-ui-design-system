@@ -596,9 +596,22 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     const css = readFileSync(join(__dirname, '../sim.css'), 'utf8');
     // (1) حجز الشريط يصفر داخل مضيف البحث
     expect(css).toMatch(/\.sim-screen--searchnext \.sim-ordcal \{\s*--sim-ordcal-bar-h: 0px;\s*\}/);
-    // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً
-    expect(css).toMatch(/\.sim-ordcal \.mds-agenda-list \{[^}]*isolation: isolate;/s);
-    // (3) على 320: فجوة المبدّل صفر — السطر واحد كما في O03
-    expect(css).toMatch(/@media \(max-width: 359px\) \{\s*\.sim-ordcal-tools \.mds-period-switcher \{\s*gap: 0px;\s*\}\s*\}/);
+    // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً —
+    //     جولة المكوّنات (أمر المالك، البند 3): العقد صار خيار `tight`
+    //     في المكوّن نفسه (AgendaList.css) والشاشة تستعمله؛ لا قاعدة
+    //     خارجية في sim.css تغيّر الأجندة بعد اليوم.
+    const agendaCss = readFileSync(join(__dirname, '../../../src/components/AgendaList/AgendaList.css'), 'utf8');
+    expect(agendaCss).toMatch(/\.mds-agenda-list--tight \{[^}]*isolation: isolate;/s);
+    expect(agendaCss).toMatch(/\.mds-agenda-list--tight \.mds-agenda-list-group \{\s*gap: 0;/);
+    // (3) على 320: السطر واحد كما في O03 — الشريط وحيد الحجم في المكوّن
+    //     نفسه بلا فجوة أصلاً (mds-period-switcher--bar، MICRO-R7 §ب)؛
+    //     قاعدة sim.css القديمة كانت ميتة بعده (القياس قبل/بعد: 48
+    //     وسطر واحد على 320 بلا قاعدة)، فحُذفت بلا خيار.
+    const periodCss = readFileSync(join(__dirname, '../../../src/components/PeriodSwitcher/PeriodSwitcher.css'), 'utf8');
+    expect(periodCss).toMatch(/\.mds-period-switcher--bar \{\s*gap: 0;\s*\}/);
+    // والشاشة تطلب خيار الأجندة لا قاعدة من خارجها
+    const screen = readFileSync(join(__dirname, 'owner/OrdersScreen.tsx'), 'utf8');
+    expect(screen).toMatch(/<AgendaList\s+tight\s/);
+    expect(css).not.toMatch(/\.sim-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);
   });
 });

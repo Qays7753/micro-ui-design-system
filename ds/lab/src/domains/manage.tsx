@@ -256,6 +256,30 @@ function OrderRowGarden() {
           />
         </Surface>
       </div>
+      {/* جولة المكوّنات (أمر المالك، البند 3): `density="tight"` — صف
+          التقويم/القائمة في «الطلبات» (64، حشوة 10، سطرا النص بلا فجوة)
+          مع الاسم على سطرين؛ وتحته الصف المعتاد للمقارنة. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">جولة المكوّنات — density="tight" مع labelLines=2 (والمعتاد تحته)</span>
+        <Surface density="list">
+          <OrderRow
+            label="جلسة قياس لفستان سهرة بطرازة خاصة"
+            labelLines={2}
+            density="tight"
+            caption={['سلمى الحوراني', 'طلب 1210']}
+            value="11:00 ص"
+            extraStatus={{ label: '45 دقيقة', tone: 'neutral' }}
+            status={{ label: 'مؤكد', tone: 'waiting' }}
+            onPress={() => setDone((d) => [...d, 'tight'])}
+            data-ds-check="order-row-tight"
+          />
+          <OrderRow
+            label="فستان سهرة، بتالة كتف"
+            caption={['سلمى الحوراني', 'طلب 1175']}
+            value="4:00 م"
+            onPress={() => setDone((d) => [...d, 'regular'])}
+          />
+        </Surface>
+      </div>
       {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join(' ، ')}</span></div> : null}
     </div>
   );

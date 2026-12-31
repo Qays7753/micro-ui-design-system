@@ -577,3 +577,15 @@ describe('OrderRow — labelLines={2} في الشكل المشترك (أمر ا�
     expect(container.querySelector('.mds-order-row--label-2')).toBeNull();
   });
 });
+
+describe('OrderRow — جولة المكوّنات (أمر المالك، البند 3): خيار الكثافة', () => {
+  it('density="tight": الصف 64 وحشوة 10 وسطرا النص بلا فجوة — في CSS المكوّن، والصنف على الجذر', () => {
+    const { container, rerender } = render(<OrderRow label="سلمى الحوراني" caption={['فستان سهرة']} />);
+    expect(container.querySelector('.mds-order-row--tight')).toBeNull();
+    rerender(<OrderRow label="سلمى الحوراني" caption={['فستان سهرة']} density="tight" />);
+    expect(container.querySelector('.mds-order-row.mds-order-row--tight')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-order-row--tight \{\s*min-block-size: calc\(var\(--mds-size-row-plain\) \+ var\(--mds-space-8\)\);\s*padding-block: var\(--mds-space-10\);\s*\}/);
+    expect(css).toMatch(/\.mds-order-row--tight \.mds-object-row-text \{\s*gap: 0;\s*\}/);
+  });
+});

@@ -751,3 +751,11 @@
     (var(--mds-size-weekstrip-cell-56) - var(--mds-month-row-h)) * var(--mds-month-progress)
   );
 }
+
+/* `bleed` (أمر المالك، جولة المكوّنات — البند 3؛ نموذج 6-orders O01):
+   الشبكة تتجاوز حشوة الصفحة (space-2) من كل جانب فتصل خلاياها بحافة
+   الصفحة. كان قاعدة خارجية في شاشة الطلبات (.sim-ordcal-cal
+   .mds-month-grid). */
+.mds-month-grid--bleed {
+  margin-inline: calc(-1 * var(--mds-space-2));
+}

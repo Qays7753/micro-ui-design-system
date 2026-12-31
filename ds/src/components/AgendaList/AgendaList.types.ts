@@ -60,6 +60,10 @@ export interface AgendaDay {
 export interface AgendaListProps extends HTMLAttributes<HTMLDivElement> {
   /** The days, in order; empty days must not be passed (ق1). */
   items: readonly AgendaDay[];
+  /** `tight` (أمر المالك، جولة المكوّنات — البند 3): المجموعات متراصة
+   *  بلا فجوة بينها ولا بين العنوان والسطح (نموذج 6-orders O02)، مع سياق
+   *  رسم معزول. مكان قاعدة كانت في شاشة الطلبات. */
+  tight?: boolean;
   /** MANAGE 3.11 (ن-خ26): legacy («اليوم · خميس 27/11», the current
    *  behavior — the default) · numeric («27/11/2026», with «اليوم · »
    *  before today's; NO weekday names). The app composes the labels. */

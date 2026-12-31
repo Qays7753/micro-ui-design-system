@@ -125,3 +125,10 @@
   outline-offset: var(--mds-border-focus-ring-offset);
   border-radius: var(--mds-radius-sm);
 }
+
+/* `naturalWidth` (أمر المالك، جولة المكوّنات — البند 3): الحقل بعرض
+   محتواه حين يقف بجانب حقل آخر في سطر واحد. كان قاعدة خارجية في نموذج
+   البيع (.sim-order-time > .mds-time-field). */
+.mds-time-field--natural-width {
+  inline-size: auto;
+}

@@ -209,3 +209,10 @@
 .mds-side-panel-body::-webkit-scrollbar {
   display: none;
 }
+
+/* `layout="list"` (أمر المالك، جولة المكوّنات — البند 3؛ نموذج 3-panel
+   K01): الجسم بلا حشوة — البطاقات والصفوف تحمل حشوتها (16 من حافة
+   اللوحة) فلا يتضاعف الهامش. كان قاعدة خارجية في شاشة القائمة. */
+.mds-side-panel-body--list {
+  padding: 0;
+}

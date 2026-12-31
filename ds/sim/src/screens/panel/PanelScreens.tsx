@@ -272,6 +272,15 @@ function K01Body({
    *  يغلق الطبقة بالرجوع قبل اللوحة، والعودة تعيد القائمة في موضعها. */
   const projectsOpen = initial === 'k03';
   const [photoOpen, setPhotoOpen] = useState(initial === 'k04');
+  /** حذف الصورة بتأكيد (MICRO-PANEL-2.0 §2): الورقة تتبدل بورقة التأكيد. */
+  const [photoDelete, setPhotoDelete] = useState(false);
+  const hasProjectPhoto = Boolean(ui.settingsEdits.projectLogo ?? photos?.project);
+  /** صورة نموذجية للمحاكاة (بلا كاميرا ولا معرض): تُحفظ وتظهر في كل مكان
+   *  وتُغلق الورقة — كما كان زر «اختر صورة من جهازك» يفعل. */
+  const pickSamplePhoto = (seed: number) => {
+    dispatch({ type: 'settings/apply', patch: { projectLogo: simPhotoDataUrl(seed) } });
+    setPhotoOpen(false);
+  };
   /* البند 3 (أمر الجولة 4) ثم MICRO-R8 §5: ورقة «امسح بيانات المشروع» —
      تفتح من K08 وتحملها K01Body فوق الطبقات (نمط ورقة الصورة). */
   const [freshOpen, setFreshOpen] = useState(false);
@@ -323,7 +332,7 @@ function K01Body({
           if (t.classList.contains('mds-side-panel-body')) scrollRef.current = t.scrollTop;
         }}
       >
-      <SidePanel open={open ?? true} title="حسابي" onDismiss={closePanel} className="sim-kpanel">
+      <SidePanel open={open ?? true} title="حسابي" onDismiss={closePanel} layout="list" className="sim-kpanel">
         <div className="sim-apanel-pad">
 
           {/* بطاقة الحساب — ثم K03: قائمة التبديل بدل إعدادات المشروع. */}
@@ -661,8 +670,26 @@ function K01Body({
       ) : null}
       {/* K04: ورقة «صورة المشروع» فوق القائمة — من المكتبة (Sheet).
           خارج الصفحات الفرعية: تفتح وحدها في القياس (‎?panel=k04)
-          وفوق K08 في الحي، وتُغلق بلمس الستارة فتعمل القائمة بعدها. */}
-      {photoOpen ? (
+          وفوق K08 في الحي، وتُغلق بلمس الستارة فتعمل القائمة بعدها.
+          جولة المكوّنات (أمر المالك، البند 3): الصفوف الثلاثة تعمل —
+          «صوّر الآن» و«اختر من الصور» تضعان صورة نموذجية (المحاكاة بلا
+          كاميرا ولا معرض) وتغلقان الورقة، و«احذف الصورة» مع صورة فقط
+          وبتأكيد (MICRO-PANEL-2.0 §2)، فيعود الرسم. الكلمات نفسها
+          التي في ورقة الصورة القديمة (SettingsScreens). */}
+      {photoDelete ? (
+        <ConfirmSheet
+          label="احذف الصورة؟"
+          caption="ستُحذف الصورة من هذا الجهاز."
+          value="احذف الصورة"
+          destructive
+          onPress={() => {
+            dispatch({ type: 'settings/apply', patch: { projectLogo: null } });
+            setPhotoDelete(false);
+            setPhotoOpen(false);
+          }}
+          onDismiss={() => setPhotoDelete(false)}
+        />
+      ) : photoOpen ? (
       <Sheet label="صورة المشروع" onDismiss={() => setPhotoOpen(false)}>
         <div className="sim-apanel-photo-head">
           <span className="sim-apanel-photo-img" aria-hidden="true">
@@ -678,7 +705,11 @@ function K01Body({
           </div>
         </div>
         <div className="sim-apanel-photo-card">
-          <button type="button" className="sim-apanel-row sim-apanel-row--f56">
+          <button
+            type="button"
+            className="sim-apanel-row sim-apanel-row--f56"
+            onClick={() => pickSamplePhoto(3)}
+          >
             <span className="sim-apanel-photo-ic" aria-hidden="true">
               <CameraIcon size={24} />
             </span>
@@ -686,7 +717,11 @@ function K01Body({
               <span className="sim-apanel-row-title">صوّر الآن</span>
             </span>
           </button>
-          <button type="button" className="sim-apanel-row sim-apanel-row--f56">
+          <button
+            type="button"
+            className="sim-apanel-row sim-apanel-row--f56"
+            onClick={() => pickSamplePhoto(7)}
+          >
             <span className="sim-apanel-photo-ic" aria-hidden="true">
               <ImagePickerIcon size={24} />
             </span>
@@ -694,41 +729,21 @@ function K01Body({
               <span className="sim-apanel-row-title">اختر من الصور</span>
             </span>
           </button>
-          <button type="button" className="sim-apanel-row sim-apanel-row--f56 sim-apanel-row-danger">
-            <span className="sim-apanel-photo-ic" aria-hidden="true">
-              <TrashIcon size={24} />
-            </span>
-            <span className="sim-apanel-row-text">
-              <span className="sim-apanel-row-title">احذف الصورة</span>
-            </span>
-          </button>
-                <div className="sim-apanel-photo-actions">
-          <button
-            type="button"
-            className="sim-ppage-textbtn sim-ppage-textbtn--primary"
-            onClick={() => {
-              /* المحاكاة: بلا كاميرا — اختيار صورة ببذرة ثابتة كما في
-                 الشاشة الحية، وتُحفظ وتظهر في كل مكان. */
-              dispatch({ type: 'settings/apply', patch: { projectLogo: simPhotoDataUrl(7) } });
-              setPhotoOpen(false);
-            }}
-          >
-            اختر صورة من جهازك
-          </button>
-          {ui.settingsEdits.projectLogo ?? photos?.project ? (
+          {hasProjectPhoto ? (
             <button
               type="button"
-              className="sim-ppage-textbtn sim-apanel-row-danger"
-              onClick={() => {
-                dispatch({ type: 'settings/apply', patch: { projectLogo: null } });
-                setPhotoOpen(false);
-              }}
+              className="sim-apanel-row sim-apanel-row--f56 sim-apanel-row-danger"
+              onClick={() => setPhotoDelete(true)}
             >
-              احذف الصورة
+              <span className="sim-apanel-photo-ic" aria-hidden="true">
+                <TrashIcon size={24} />
+              </span>
+              <span className="sim-apanel-row-text">
+                <span className="sim-apanel-row-title">احذف الصورة</span>
+              </span>
             </button>
           ) : null}
         </div>
-</div>
       </Sheet>
       ) : null}
       {/* البند 3 (أمر الجولة 4) ثم MICRO-R8 §5: ورقة «امسح بيانات المشروع» —

@@ -1657,10 +1657,6 @@ button.sim-later--tap {
   pointer-events: auto;
 }
 
-.sim-ordcal-cal .mds-month-grid {
-  margin-inline: calc(-1 * var(--mds-space-2));
-}
-
 /* أ1-6/ب3-5 — منطقة اليوم: الفراغ 8 فوق العنوان يختفي عند تثبيته
    (العنوان يلتصق تحت الطيّ: أسماء + صف واحد + مقبض — ب3-3)، والمنطقة
    لها ارتفاع أدنى = الشاشة − الثابت فوقها − شريط التبويبات، حتى
@@ -1712,25 +1708,13 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-/* أ5 — «N متأخرة» في نهاية سطر اليوم: رابط يفتح القائمة على
-   المتأخرة، لمسه 48. */
-.sim-ordcal-late {
-  margin-inline-start: auto;
-  min-block-size: var(--mds-size-touch-min);
-  padding-inline: var(--mds-space-8);
-  border: none;
-  background: none;
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  color: var(--mds-color-brand-text);
-  cursor: pointer;
-}
-
-/* أ5 — «ارجع لليوم» زر نصي، لمسه 48. */
+/* أ5 — «N متأخرة» و«ارجع لليوم» في نهاية سطر اليوم: زرّان نصيان من
+   المكتبة (جولة المكوّنات — البند 3: «متأخرة» صار Button text sm،
+   14/600 بلون brand-text كما في نموذج 6-orders .lk، ولمسه 48 من
+   المكوّن نفسه) — الصنفان هنا لموضعهما وحده (في طرف السطر). */
+.sim-ordcal-late,
 .sim-ordcal-back {
   margin-inline-start: auto;
-  min-block-size: var(--mds-size-touch-min);
 }
 
 /* أ6 — قائمة اليوم: البطاقة على هامش الجسم (16) وبين الصفين حد
@@ -1773,20 +1757,6 @@ button.sim-later--tap {
   line-height: var(--mds-type-caption-line);
 }
 
-/* ══ قائمة الطلبات (O02، أمر المنسق 27/12) ═══════════════════════════
-   المجموعات متراصة كما في النموذج (.pd بلا فجوات: بطاقة فعنوان 48
-   فبطاقة) — فجوات الأجندة العامة تُصفّر في هذه الشاشة وحدها، والعنوان
-   الجديد (48/18-600) من المكوّن (heading--day).
-   الجزء 2 (أمر المالك 27/12 — القائمة مع البحث): عزل بسياق رسم يضع
-   القائمة وعناوينها المثبتة تحت صف الأدوات دائماً — العنوان (z=sticky
-   نفسه) يأتي بعد الصف في DOM فيرسم فوقه وهما يتطابقان حين يمرّ تحته
-   في التمرير؛ بالعزل يظل الصف فوقه (العزل لا يمس التثبيت — سياق
-   الرسم وحده). */
-.sim-ordcal .mds-agenda-list {
-  gap: 0;
-  isolation: isolate;
-}
-
 /* الجزء 2 (أمر المالك 27/12 — القائمة مع البحث): داخل صفحة البحث
    (SearchNextHost خلف SEARCH_NEXT_READY) لا شريط سياق داخل حاوية
    التمرير — شريط PageSearch فوقها خارجها — فحجز الشريط في مواضع
@@ -1797,43 +1767,6 @@ button.sim-later--tap {
 .sim-screen--searchnext .sim-ordcal {
   --sim-ordcal-bar-h: 0px;
 }
-
-/* الجزء 3 (أمر المالك 27/12 — شريط 320): على 320 يلتف الصف إلى
-   سطرين. النموذج O03 ‏(.tr) بلا فجوات أصلاً — المجموعتان يفرّقهما
-   space-between — فحجمة الأزرار الخمسة (48×5=240) مع «11/2026» (54)
-   تتسع في العرض المتاح (320−16 حشوة = 304: 294) متى صفرت الفجوات
-   وحدها (فجوة المكوّن 4×5=20 هي كل الفارق)، فالصف سطر واحد 56 كما
-   في O03، واللمس 48 فوق الحد الأدنى 44. فوق 320 تبقى فجوة المكوّن
-   (المقاس 360 معتمد بفجوته). */
-@media (max-width: 359px) {
-  .sim-ordcal-tools .mds-period-switcher {
-    gap: 0px;
-  }
-}
-
-
-.sim-ordcal .mds-agenda-list-group {
-  gap: 0;
-}
-
-/* الصف 64 (O01–O03، .rw): 10+24+20+10 — الحشوة 10 لا 12، والحد الأدنى
-   64 لا 72. صف الشارة أطول: 20+4+24=48 في بلوغ 68 كما في النموذج.
-   سطرا النص يُرصفان بلا فجوة (النموذج .m: b فوق small مباشرة) — الصفر
-   على عمود النص وحده؛ فجوة عمود النهاية (وقت فوق شارة) تبقى 4 كما في
-   النموذج (.e gap:4). يشمل صفوف التقويم (OrderRow) وصفوف القائمة
-   (ObjectRow) معاً — النموذج واحد (.rw في O01 وO02 وO03). السياق
-   وحده؛ سلّم الصفوف في بقية الشاشات كما هو. */
-.sim-ordcal .mds-order-row,
-.sim-ordcal .mds-agenda-list .mds-object-row {
-  min-block-size: 64px;
-  padding-block: 10px;
-}
-
-.sim-ordcal .mds-order-row-content > .mds-order-row-text,
-.sim-ordcal .mds-agenda-list .mds-object-row > .mds-object-row-text {
-  gap: 0px;
-}
-
 
 /* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
 
@@ -3839,16 +3772,12 @@ button.sim-later--tap {
   color: var(--mds-color-on-dark);
 }
 
-/* مقعد الأفعال يملك on-dark كما يمتلكه مقعد التوست (Toast.css:
-   .mds-toast-action button بلون on-dark-action). */
+/* مقعد الأفعال: تخطيط وحده — لون الزر فوق الخلفية الداكنة من
+   المكتبة نفسها (Button mode="on-dark"، DIAGNOSIS 269). */
 .sim-saved-notice__actions {
   display: inline-flex;
   flex: 0 0 auto;
   gap: var(--mds-space-4);
-}
-
-.sim-saved-notice__actions .mds-button {
-  color: var(--mds-color-on-dark-action);
 }
 
 .sim-saved-notice--closing {
@@ -4540,9 +4469,3 @@ button.sim-later--tap {
   column-gap: var(--mds-space-24);
 }
 
-/* حقلا المكتبة بعرض 100% افتراضياً وتُحقن أنماطهما بعد sim.css —
-   خصوصية أعلى تُبقيهما بحجم محتواهما داخل السطر (كما في النموذج). */
-.sim-order-time > .mds-time-field,
-.sim-order-time > .mds-duration-field {
-  inline-size: auto;
-}

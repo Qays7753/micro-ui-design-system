@@ -154,6 +154,34 @@ function AgendaListGarden() {
           ]}
         />
       </div>
+      {/* جولة المكوّنات (أمر المالك، البند 3): `tight` — المجموعات متراصة
+          بلا فجوة بينها ولا بين العنوان والسطح (نموذج 6-orders O02). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">جولة المكوّنات — tight (مجموعات متراصة)</span>
+        <AgendaList
+          tight
+          mark={false}
+          headerFormat="numeric"
+          items={[
+            { label: 'اليوم', rows: [{ label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص', onPress: () => setOpen('سلمى') }] },
+            { label: 'غداً', rows: [{ label: 'رنا العبادي', caption: 'فستان خطوبة', time: '10:00 ص', onPress: () => setOpen('رنا') }] },
+          ]}
+          data-ds-check="agenda-list-tight"
+        />
+      </div>
+      {/* جولة المكوّنات (أمر المالك، البند 3): `tight` — المجموعات متراصة
+          بلا فجوة بينها ولا بين العنوان والسطح (نموذج 6-orders O02). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">جولة المكوّنات — tight (مجموعات متراصة)</span>
+        <AgendaList
+          tight
+          mark={false}
+          headerFormat="numeric"
+          items={[
+            { label: 'اليوم', rows: [{ label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص', onPress: () => setOpen('سلمى') }] },
+            { label: 'غداً', rows: [{ label: 'رنا العبادي', caption: 'فستان خطوبة', time: '10:00 ص', onPress: () => setOpen('رنا') }] },
+          ]}
+          data-ds-check="agenda-list-tight"
+        />
+      </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.opened')}: {opened} ({presses})</span></div>
     </div>
   );

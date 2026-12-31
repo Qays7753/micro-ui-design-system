@@ -38,6 +38,10 @@ export interface TimePickerProps {
   /** Standard pass-throughs. */
   className?: string;
   id?: string;
+  /** `naturalWidth` (أمر المالك، جولة المكوّنات — البند 3): الحقل بعرض
+   *  محتواه لا 100% — حين يقف بجانب حقل آخر في سطر واحد (الوقت والمدة
+   *  في نموذج البيع). مكان قاعدة كانت في شاشة الطلبات. */
+  naturalWidth?: boolean;
   style?: React.CSSProperties;
   /** Arbitrary data attributes ride the root (the gates' data-ds-check). */
   [key: `data-${string}`]: string | number | boolean | undefined;

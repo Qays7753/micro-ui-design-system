@@ -14,15 +14,6 @@
   z-index: calc(var(--mds-layer-sheet, 40) + 1);
 }
 
-/* ── لوحة المكتبة (SidePanel، MICRO-R7 1/13 §2): الرأس من المكوّن
-   نفسه («حسابي» و✕ ثابتان وخط عند أول تمرير)، والتمرير في
-   mds-side-panel-body وحده. تركيب القائمة يحمل بطاقاته بنفسه
-   عند 16 من حافة اللوحة (النموذج K01) — فحشو الجسم المدمج
-   يُصفَّر هنا وحده، وقيم المحتوى كما قِيست بلا تغيير. */
-.sim-kpanel .mds-side-panel-body {
-  padding: 0;
-}
-
 /* ── المحتوى: بلا حشوة جانبية — البطاقات تنزاح 16 والبطاقة
    302 عند 72، وعناوين الأقسام من حافة اللوحة عند 72 (النموذج
    K01: h2 عند x=72 بعرض 302) ──────────────────────────────── */
@@ -703,15 +694,6 @@
   font-weight: 600;
 }
 
-/* زر ورقة الصورة (K04) — أزرار تأكيدات الحساب صارت ConfirmSheet
-   من المكتبة (12 §2) فلا قواعد أزرار نصية هنا بعدُ. */
-.sim-apanel-photo-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-12);
-  padding: var(--mds-space-12) var(--mds-space-16);
-}
-
 /* أوراق الجسم (ورقة صورة المشروع K04 وتأكيدات الحساب) فوق الطبقات
    الداخلية (sim-ppage z 41): الطبقة تبقى خلفها والورقة تُرى وتُلمس. */
 body .mds-sheet {
@@ -771,11 +753,6 @@ body .mds-sheet {
   font-size: var(--mds-type-number-lg-size);
   font-weight: var(--mds-type-number-lg-weight);
   line-height: var(--mds-type-number-lg-line);
-}
-
-.sim-wipe .mds-button.sim-danger-fill {
-  background-color: var(--mds-color-status-problem-fg);
-  color: var(--mds-color-on-anchor);
 }
 
 /* ── MICRO-R8 §5 (النموذج 5-settings.css): قواعد «الدخول والأمان»

@@ -372,3 +372,16 @@ describe('AgendaList — detail (أمر المالك، جولة المكوّنا
     expect(rows[1]!.classList.contains('mds-object-row--share')).toBe(true);
   });
 });
+
+describe('AgendaList — جولة المكوّنات (أمر المالك، البند 3): خيار المسافات', () => {
+  it('tight: المجموعات متراصة وسياق رسم معزول — صنف على الجذر وقاعدة في CSS المكوّن', () => {
+    const items = [{ label: 'اليوم', rows: [{ label: 'سلمى الحوراني', caption: 'فستان سهرة', time: '4:00 م' }] }];
+    const { container, rerender } = render(<AgendaList items={items} />);
+    expect(container.querySelector('.mds-agenda-list--tight')).toBeNull();
+    rerender(<AgendaList items={items} tight />);
+    expect(container.querySelector('.mds-agenda-list.mds-agenda-list--tight')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list--tight \{\s*gap: 0;\s*isolation: isolate;\s*\}/);
+    expect(css).toMatch(/\.mds-agenda-list--tight \.mds-agenda-list-group \{\s*gap: 0;\s*\}/);
+  });
+});

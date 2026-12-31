@@ -139,6 +139,7 @@ export function MonthGrid({
   foldRef,
   onToggle,
   onChange,
+  bleed = false,
   className,
   id,
   style,
@@ -364,6 +365,7 @@ export function MonthGrid({
     collapsible ? 'mds-month-grid--collapsible' : '',
     drawnCollapsed ? 'mds-month-grid--collapsed' : '',
     collapsing ? 'mds-month-grid--collapsing' : '',
+    bleed ? 'mds-month-grid--bleed' : '',
     className,
   ]
     .filter(Boolean)
