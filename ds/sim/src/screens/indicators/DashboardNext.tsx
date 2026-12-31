@@ -50,8 +50,7 @@ import {
   Sheet,
   Surface,
   pluralAr,
-  useAmountVisibility,
-} from '@micro/ds';
+  useAmountVisibility, t } from '@micro/ds';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { FUNDS, SIM_TODAY, orderPaid, orderStatusOf, totalBalance } from '../../data';
@@ -585,7 +584,7 @@ export function DashboardNextScreen() {
           few: 'طلبات سُلّمت ولم تُدفع',
           many: 'طلباً سُلّم ولم يُدفع',
         }),
-        sub: `بقي لك ${hidden ? '•••• د' : dinarText(moneyText(unpaidLeft))}`,
+        sub: `المتبقي لك ${hidden ? '•••• د' : dinarText(moneyText(unpaidLeft))}`,
         onPress: () =>
           dispatch({
             type: 'ui/openSheet',
@@ -668,7 +667,7 @@ export function DashboardNextScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="indicatorsNext">
-      <ContextBarShell variant="sub" title="أرقام مشروعك" backTo={prevName} />
+      <ContextBarShell variant="sub" title="لوحة المؤشرات" backTo={prevName} />
       <div className="sim-screen__body">
         <div className="sim-dash">
           {newUser ? (
@@ -676,12 +675,12 @@ export function DashboardNextScreen() {
               {/* D04: فرغ المشروع الجديد ثم «مالك» — بلا فترة ولا بطل. */}
               <section className="sim-dash-card sim-dash-empty">
                 <ChartIcon size={32} />
-                <b>سجّل أول عملية بيع، وستظهر أرقامك هنا</b>
+                <b>{t('c.empty')}</b>
                 <Button onPress={() => dispatch({ type: 'ui/openSheet', id: 'saleOrder' })}>سجّل بيعاً</Button>
               </section>
               <ChartQuad
                 title="مالك"
-                center={{ label: 'معك الآن', value: cash, text: moneyText(cash), unit: 'د' }}
+                center={{ label: 'الرصيد المتاح', value: cash, text: moneyText(cash), unit: 'د' }}
                 items={[
                   { id: 'for-you', name: 'لك', color: 'var(--mds-role-money-in)', value: h.receivables, text: moneyText(h.receivables), unit: 'د' },
                   { id: 'against-you', name: 'عليك', color: 'var(--mds-role-money-out)', value: h.owed.total, text: moneyText(h.owed.total), unit: 'د' },
@@ -825,7 +824,7 @@ export function DashboardNextScreen() {
               {needs.length > 0 ? (
                 <section className="sim-dash-card">
                   <div className="sim-dash-head sim-dash-head--tight">
-                    <h2 className="sim-dash-title">يحتاجك</h2>
+                    <h2 className="sim-dash-title">{t('title.needsYou')}</h2>
                   </div>
                   {needs.map((row) => (
                     <button key={row.key} type="button" className="sim-dash-needs-row" onClick={row.onPress}>
@@ -844,7 +843,7 @@ export function DashboardNextScreen() {
               <ChartQuad
                 title="مالك"
                 hidden={hidden}
-                center={{ label: 'معك الآن', value: cash, text: moneyText(cash), unit: 'د' }}
+                center={{ label: 'الرصيد المتاح', value: cash, text: moneyText(cash), unit: 'د' }}
                 items={[
                   { id: 'for-you', name: 'لك', color: 'var(--mds-role-money-in)', value: h.receivables, text: moneyText(h.receivables), unit: 'د' },
                   { id: 'against-you', name: 'عليك', color: 'var(--mds-role-money-out)', value: h.owed.total, text: moneyText(h.owed.total), unit: 'د' },
@@ -979,7 +978,7 @@ export function DashboardNextScreen() {
                       fils: c.amount,
                     }));
                     if (rest.length > 0) {
-                      rows.push({ cat: null, name: 'غير ذلك', fils: rest.reduce((s, c) => s + c.amount, 0) });
+                      rows.push({ cat: null, name: 'أخرى', fils: rest.reduce((s, c) => s + c.amount, 0) });
                     }
                     const percents = largestRemainderPercents(
                       rows.map((r) => r.fils),
@@ -1077,7 +1076,7 @@ export function DashboardNextScreen() {
                 <div className="sim-dash-link-rows">
                   <ObjectRow
                     leading={false}
-                    label="كيف حُسب ربحك"
+                    label={t('rep.income')}
                     trailing={<ForwardIcon size={16} />}
                     onPress={() => dispatch({ type: 'ui/navigate', screen: 'incomeList', kind: 'forward' })}
                   />
@@ -1085,7 +1084,7 @@ export function DashboardNextScreen() {
                   <ObjectRow leading={false} label="الأكثر ربحاً" trailing={<ForwardIcon size={16} />} onPress={() => setSheet('profit')} />
                   <ObjectRow
                     leading={false}
-                    label="ما لك وما عليك"
+                    label={t('rep.position')}
                     trailing={<ForwardIcon size={16} />}
                     onPress={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
                   />

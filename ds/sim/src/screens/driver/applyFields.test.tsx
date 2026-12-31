@@ -52,7 +52,7 @@ describe('الجزء 3 — تقديم السائق بحقول المكتبة', (
     type(screen.getByLabelText('الاسم بالعربية'), 'سامي الخطيب');
     type(screen.getByLabelText('الهاتف'), '0790000000');
     type(screen.getByLabelText('الرقم الوطني'), '9123456781');
-    await press(screen.getByText('صوّر الآن'));
+    await press(screen.getByText('التقط صورة'));
     await press(screen.getByText('التالي'));
     // 2: السيارة
     await press(screen.getAllByRole('radio')[0]!);
@@ -89,7 +89,7 @@ describe('الجزء 3 — تقديم السائق بحقول المكتبة', (
   test('روابط الخطوات النصية أزرار Button text/sm (لا صنف خام)', async () => {
     await startApply();
     // الخطوة 1: زرا الصورة
-    const shot = screen.getByText('صوّر الآن').closest('button')!;
+    const shot = screen.getByText('التقط صورة').closest('button')!;
     expect(shot.className).toContain('mds-button--text');
     expect(shot.className).toContain('mds-button--sm');
     expect(document.querySelectorAll('.sim-apply-link').length).toBe(0);
@@ -97,7 +97,7 @@ describe('الجزء 3 — تقديم السائق بحقول المكتبة', (
     type(screen.getByLabelText('الاسم بالعربية'), 'سامي الخطيب');
     type(screen.getByLabelText('الهاتف'), '0790000000');
     type(screen.getByLabelText('الرقم الوطني'), '9123456781');
-    await press(screen.getByText('صوّر الآن'));
+    await press(screen.getByText('التقط صورة'));
     await press(screen.getByText('التالي'));
     await press(screen.getAllByRole('radio')[0]!);
     type(screen.getByLabelText('رقم اللوحة'), '12-34567');

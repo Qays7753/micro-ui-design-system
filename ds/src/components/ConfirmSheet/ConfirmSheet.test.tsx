@@ -166,3 +166,12 @@ describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284, MICRO-R7 12 §2)', () => {
     expect((bare.container.querySelector('.mds-confirm-sheet-back') as HTMLElement).textContent).toBe(BACK);
   });
 });
+
+describe('MICRO-ADMIN: placement', () => {
+  it('passes `center` to its sheet, and nothing by default', () => {
+    const { container, rerender } = render(<ConfirmSheet label="تتركه؟" caption="ن" value="اتركه" onPress={() => {}} onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-sheet--center')).toBeNull();
+    rerender(<ConfirmSheet placement="center" label="تتركه؟" caption="ن" value="اتركه" onPress={() => {}} onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-sheet--center')).not.toBeNull();
+  });
+});

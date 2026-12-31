@@ -102,7 +102,7 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     await clickEl(screen.getAllByText(/قماش ساتان/)[0]!);
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     await press(screen.getByText('أبقِ الإعلان'));
-    expect(screen.getByText('لا بلاغات.')).toBeTruthy();
+    expect(screen.getByText('لا توجد بلاغات.')).toBeTruthy();
   });
 
   test('ر6.3: يزن معتمد بعد رؤية حقوله ووثائقه الثلاث — من A-01 إلى A-03', async () => {

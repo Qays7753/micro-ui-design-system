@@ -1,13 +1,13 @@
 /**
  * جولة المستخدم — the orders day works end to end: creating the ر3.1 order
  * with its exact values (سلمى الحوراني، 45، غدًا 28/11، 4:00 م)، delivering
- * 1175 from its sheet (ر3.3)، approving the «يحتاج مراجعة» order 1203، the
+ * 1175 from its sheet (ر3.3)، approving the «يتطلب مراجعة» order 1203، the
  * honest blocked-save help, and the time parsing. Real UI throughout.
  *
  * المجموعة 2 (MAIN-SCREENS-1.1 §4): الطلبات طريقتا عرض لنفس الشاشة —
  * التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته) والقائمة أجندة
  * من اليوم فصاعدًا؛ بلا رقاقات فلتر (أزيلت بقرار المواصفة 4.3 —
- * اختباراها القديمان رحلا معها)، واختيار الأيام من الشبكة أو من الأجندة.
+ * اختباراها القديمان رحلا معها)، واختيار الأيام من الشبكة أو من المواعيد.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -403,7 +403,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     if (confirmYes) {
       await press(confirmYes);
     }
-    // الورقة أُغلقت، وصف الأجندة يحمل شارة الحالة الجديدة
+    // الورقة أُغلقت، وصف المواعيد يحمل شارة الحالة الجديدة
     // (الطلب يظل يومه حتى يُحصَّل)
     expect(screen.getAllByText('مُسلّم – بانتظار الدفع').length).toBeGreaterThanOrEqual(1);
     // التاريخ نفسه يظل تحت يومه في الشبكة
@@ -434,17 +434,17 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     // انتظار جاهزية الشاشة بعد انتقال التبويب (بطلها أول عنوانها).
     // القرار 81أ: جاهزية «الطلبات» كلمة «اليوم» في عنوانها الجديد.
     await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
-    // الأجندة من اليوم فصاعدًا تحمل طلبات الريف
+    // المواعيد من اليوم فصاعدًا تحمل طلبات الريف
     await switchView('list');
     const body = document.body.textContent ?? '';
-    expect(body).toContain('2041'); // مؤكد بتاريخ 28/11 ← في يومه من الأجندة
+    expect(body).toContain('2041'); // مؤكد بتاريخ 28/11 ← في يومه من المواعيد
     expect(body).not.toContain('1175'); // عزل المشروعين
     // 2042 مسودة بلا موعد (بيانات ناقصة) — لا يوم لها فلا مكان لها في
-    // التقويم ولا الأجندة (§4: الشبكة بالتواريخ) — بيتها «يحتاجك» في
+    // التقويم ولا المواعيد (§4: الشبكة بالتواريخ) — بيتها «يتطلب إجراءً» في
     // «مشروعي الآن» حيث تنتظر استكمال بياناتها.
     const todayTab = screen.getAllByRole('tab').find((b) => b.textContent === 'مشروعي الآن')!;
     await press(todayTab);
-    await screen.findByText('يحتاجك');
+    await screen.findByText('يتطلب إجراءً');
     expect(document.body.textContent ?? '').toContain('2042');
   });
 });
@@ -495,7 +495,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // مواضع الأزرار قبل التبديل — MICRO-R7 (2/09 §ب، قرار المالك
     // «اليمين هو التالي»): «التالي» أولاً على اليمين و«السابق» آخره،
     // ووسط الشريط زر الرجوع لليوم (onToday إلى backToToday — srNow
-    // «{label}، ارجع لليوم» كما النموذج).
+    // «{label}، العودة إلى اليوم» كما النموذج).
     const posBefore = [...document.querySelectorAll('.sim-ordcal-tools button')]
       .map((b) => b.getAttribute('aria-label'));
     expect(posBefore).toEqual(['الشهر التالي', '11/2026، العودة إلى اليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
@@ -587,7 +587,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
    * (1) داخل صفحة البحث لا شريط سياق داخل حاوية التمرير فحجزه في
    *     مواضع التثبيت يصفر — وإلا دُفع صف الأدوات لأسفل ورسم عنوان
    *     «اليوم» فوقه فاختفى الشريط كله.
-   * (2) قائمة الأجندة بسياق رسم معزول — عنوانها المثبّت (z=sticky
+   * (2) قائمة المواعيد بسياق رسم معزول — عنوانها المثبّت (z=sticky
    *     نفسه لصف الأدوات، وبعده في DOM) يمرّ تحت الصف أثناء التمرير
    *     فلا يرسم فوقه.
    * (3) على 320 لا يلتف صف الأدوات (O03 سطر واحد 56): فجوة المبدّل
@@ -599,7 +599,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً —
     //     جولة المكوّنات (أمر المالك، البند 3): العقد صار خيار `tight`
     //     في المكوّن نفسه (AgendaList.css) والشاشة تستعمله؛ لا قاعدة
-    //     خارجية في sim.css تغيّر الأجندة بعد اليوم.
+    //     خارجية في sim.css تغيّر المواعيد بعد اليوم.
     const agendaCss = readFileSync(join(__dirname, '../../../src/components/AgendaList/AgendaList.css'), 'utf8');
     expect(agendaCss).toMatch(/\.mds-agenda-list--tight \{[^}]*isolation: isolate;/s);
     expect(agendaCss).toMatch(/\.mds-agenda-list--tight \.mds-agenda-list-group \{\s*gap: 0;/);
@@ -609,7 +609,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     //     وسطر واحد على 320 بلا قاعدة)، فحُذفت بلا خيار.
     const periodCss = readFileSync(join(__dirname, '../../../src/components/PeriodSwitcher/PeriodSwitcher.css'), 'utf8');
     expect(periodCss).toMatch(/\.mds-period-switcher--bar \{\s*gap: 0;\s*\}/);
-    // والشاشة تطلب خيار الأجندة لا قاعدة من خارجها
+    // والشاشة تطلب خيار المواعيد لا قاعدة من خارجها
     const screen = readFileSync(join(__dirname, 'owner/OrdersScreen.tsx'), 'utf8');
     expect(screen).toMatch(/<AgendaList\s+tight\s/);
     expect(css).not.toMatch(/\.sim-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);

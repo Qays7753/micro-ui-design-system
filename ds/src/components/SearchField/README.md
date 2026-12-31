@@ -17,9 +17,11 @@
 
 `label` (اسم الوصول)، `placeholder` («ابحث في <اسم القسم>»)، `value`، `onChange`، `disabled`.
 
+**MICRO-ADMIN أ:** `results` (نتائج البحث تحت الحقل: `label` و`groups` من `SearchResultGroup`، أو `message` سطر واحد بدل المجموعات — «لا نتائج»، و`onSelect` و`onDismiss`، و`placement` ‏`drop` الافتراضي أو `inline` للشاشة الكاملة؛ بلا `results` الحقل كما كان تماماً)، و`shortcut` (حرف مفتاح الانتقال إلى الحقل يُرسم في الحقل الفارغ، مثل «/»). التطبيق يبحث؛ الحقل يعرض.
+
 ## حالات القائمة (9.0 + §1.1)
 
-`SearchField.states.ts`: default، focused، disabled، withText.
+`SearchField.states.ts`: default، focused، disabled، withText، results، message.
 
 ## مثال
 

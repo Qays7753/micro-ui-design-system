@@ -28,7 +28,11 @@ describe('QuantityStepper (BATCH2-SPECS §1.6)', () => {
     const group = container.querySelector('.mds-quantity-stepper') as HTMLElement;
     expect(group.getAttribute('dir')).toBe('ltr');
     const order = Array.from(group.children).map((el) => el.tagName.toLowerCase());
-    expect(order).toEqual(['button', 'input', 'button']);
+    // R2/10: the field rides the value box (an RTL island for the field and
+    // its unit) — still the middle child between the two buttons.
+    expect(order).toEqual(['button', 'span', 'button']);
+    expect(group.children[1].className).toContain('mds-quantity-stepper-valuebox');
+    expect(group.querySelector('input')?.closest('.mds-quantity-stepper-valuebox')).not.toBeNull();
     // criterion 1: with dir=ltr the DOM order IS the visual order —
     // «+» (the LAST child) sits visually to the right of «−» (the first).
     expect(group.querySelector('button')).toBe(screen.getByRole('button', { name: ar['quantity.decrease'].text }));
@@ -245,3 +249,31 @@ describe('QuantityStepper variant="face" + total (13-market S12)', () => {
     expect(screen.getByTestId('total').textContent).toBe('34000 د');
   });
 });
+
+describe('QuantityStepper R2/10 — the value and its unit, and the total, read in Arabic direction', () => {
+  it('the integer field and its unit sit in ONE value box (the box carries the Arabic direction)', () => {
+    const { container } = render(<QuantityStepper value={3} unit="كغ" onChange={() => {}} label="الكمية" min={0} />);
+    const box = container.querySelector('.mds-quantity-stepper-valuebox') as HTMLElement;
+    expect(box).not.toBeNull();
+    // the number first, the unit after it — inside the box the reading is RTL
+    expect(box.children[0].className).toContain('mds-quantity-stepper-input');
+    expect(box.children[1].textContent).toBe('كغ');
+  });
+  it('the fractional value box keeps the same order', () => {
+    const { container } = render(<QuantityStepper value={2.5} step={0.5} fractional unit="كغ" onChange={() => {}} label="الكمية" min={0} />);
+    const box = container.querySelector('.mds-quantity-stepper-valuebox') as HTMLElement;
+    expect(box.children[0].className).toContain('mds-quantity-stepper-value');
+    expect(box.children[1].textContent).toBe('كغ');
+  });
+  it('the CSS contract: valuebox and total are RTL islands inside the LTR group; the total keeps the model placement', () => {
+    const css = readFileSync(join(__dirname, 'QuantityStepper.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const box = css.match(/\.mds-quantity-stepper-valuebox\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(box).toMatch(/direction:\s*rtl/);
+    const total = css.match(/\.mds-quantity-stepper-total\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(total).toMatch(/direction:\s*rtl/);
+    expect(total).toMatch(/margin-inline-start:\s*auto/);
+    expect(total).toMatch(/text-align:\s*end/);
+    expect(total).not.toMatch(/margin-inline-end:\s*auto/);
+  });
+});
+

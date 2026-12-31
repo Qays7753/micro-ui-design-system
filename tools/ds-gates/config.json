@@ -583,7 +583,20 @@
     "todayHint",
     "fresh",
     "rejected",
-    "onReject"
+    "onReject",
+    "dot",
+    "brand",
+    "back",
+    "onSearch",
+    "searchLabel",
+    "banner",
+    "menuCount",
+    "list",
+    "listLabel",
+    "detailLabel",
+    "detailKey",
+    "onPrevious",
+    "shortcut"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1008,7 +1021,25 @@
     "onMarkAllRead": "NotificationCenter variant=page's mark-all-read callback (micro-r4/1-notifications §3, القرار 90): «اجعل الكل مقروءاً» fires after the component marks its own rows — the spec's own handler name",
     "emptyHint": "NotificationCenter variant=page's empty-state role line (micro-r4/1-notifications §7/N10, القرار 90): «وسطر بحسب الدور» — the app's string, not a design value"
   },
+  "condition_var_pins": {
+    "_note": "ds-condition-var (جولة الإصلاح ب7، الوكيل الرابع): عدد شروط @media/@container التي فيها var() لكل ملف معروف اليوم؛ المثبّت ينزل فقط (القرار: الرمز داخل الشرط لا يُحل فلا يتحقق الشرط أبداً). المالك يصلح ملفه فينزل المثبّت إلى صفر.",
+    "ds/src/components/ReviewCard/ReviewCard.css": 1,
+    "ds/src/components/ChoiceGrid/ChoiceGrid.css": 1
+  },
   "unified_props_notes": {
+    "shortcut": "SearchField's key hint drawn in the empty field («/») — MICRO-ADMIN A, owner-approved 31/12/2026; a data string, not a design value",
+    "dot": "AdminFrameItem's 'something new without a number' flag (MICRO-ADMIN A, owner-approved 31/12/2026) — a data flag, not a design value",
+    "brand": "AdminFrame's mark-and-words node at the top of the navigation (MICRO-ADMIN A) — a content node the app supplies",
+    "back": "AdminFrame's phone back entry while one item is open ({label,onPress} — MICRO-ADMIN A)",
+    "onSearch": "AdminFrame's 'opens the search on the phone' handler (MICRO-ADMIN A)",
+    "searchLabel": "AdminFrame's search button accessible name (MICRO-ADMIN A)",
+    "banner": "AdminFrame's line across the top of every page (offline) — a content node (MICRO-ADMIN A)",
+    "menuCount": "AdminFrame's count told on the phone's menu button, ready to read («7», «100+») (MICRO-ADMIN A)",
+    "list": "SplitView's list side node (MICRO-ADMIN A) — content the app supplies",
+    "listLabel": "SplitView's list region accessible name (MICRO-ADMIN A)",
+    "detailLabel": "SplitView's open-item region accessible name (MICRO-ADMIN A)",
+    "detailKey": "SplitView's open-item key — a new key starts the detail from its top (MICRO-ADMIN A)",
+    "onPrevious": "SplitView's K-key handler (its place on the board) — moves to the previous item only (MICRO-ADMIN A)",
     "radius": "Surface's corner-radius pick (lg | xl) — MICRO-PANEL-2.0 §8 «المكوّنات»: خيار استدارة xl (radius.xl 24, no border) for the side panel and settings cards; a named token step, never a free value (الوكيل الرابع، جولة الإصلاح 31/12/2026)",
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
     "message": "ContactBar's prefilled WhatsApp text (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",

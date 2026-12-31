@@ -140,12 +140,28 @@
 
 /* §8.2: the negative's written value — INSIDE the bar zone under the
    zero line's bar (m21: never below the plot into the label row). */
+/* R4/1 (جولة الإصلاح أ2): the value is wider than its slot, so it rests
+   over the NEIGHBOURS' bars at the zero line — and the neighbour slot,
+   later in the DOM, painted over it: at 100% «د» vanished under the next
+   bar, at 200% a whole digit did («35.000» read «3 000»). The value now
+   paints above every bar (layer.sticky — the FundPicker chip content's
+   precedent for content lifted over its neighbours; layer.content is 0 and
+   the later slots' fading barzones paint in DOM order at that level) and
+   carries the surface behind its digits, so it reads whole over any bar it
+   meets. Nothing in the geometry moves. */
 .mds-chart-bars-negative-value {
   position: absolute;
   inset-block-end: var(--mds-size-chart-label-height);
   inset-inline: 0;
   text-align: center;
   color: var(--mds-color-text-secondary);
+  z-index: var(--mds-layer-sticky);
+}
+
+.mds-chart-bars-negative-value .mds-money {
+  padding-inline: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
 }
 
 /* The zero line at its real position (inline style). */

@@ -1,0 +1,2 @@
+/* fixture: a var() inside a media condition */
+@media (max-width: var(--mds-size-x)) { .a { color: red; } }

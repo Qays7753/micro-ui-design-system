@@ -80,6 +80,7 @@ def build_gates(quick, out, skip_visual):
         ("ds-browsers", PY + ["tools/ds-gates/ds-browsers.py"]),
         ("ds-consumer", PY + ["tools/ds-gates/ds-consumer.py"]),
         ("ds-install", PY + ["tools/ds-gates/ds-install.py"]),
+        ("ds-condition-var", PY + ["tools/ds-gates/ds-condition-var.py"]),
         ("ds-lowend", PY + ["tools/ds-gates/ds-lowend.py"]),
     ]
     if quick:
@@ -125,6 +126,8 @@ def build_gates(quick, out, skip_visual):
         # mount. This one opens both views on both engines and walks every
         # section, failing on the first page error or unpainted section.
         ("ds-lab-open", PY + ["tools/ds-gates/ds-lab-open.py"]),
+        # جولة الإصلاح ب7 (الوكيل الرابع): أيقونة تحت خلفية زرها — العيب نفسه في Gallery وDateQuickChips.
+        ("ds-icon-layer", PY + ["tools/ds-gates/ds-icon-layer.py"]),
         ("ds-font-shift", PY + ["tools/ds-gates/ds-font-shift.py"]),
         ("ds-tabular", PY + ["tools/ds-gates/ds-tabular.py"]),
         ("ds-bidi", PY + ["tools/ds-gates/ds-bidi.py"]),
