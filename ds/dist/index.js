@@ -25015,7 +25015,6 @@ function t5({
               /* @__PURE__ */ t(xt, { size: 16 })
             ] }) : null
           ] }) : null,
-          "/* D3 + D8 (owner, 31/12/2026; R1/9): the irreversible action is the SOLID red button (danger, filled — the ConfirmSheet's own look), and it sits BELOW «رجوع»: stacked pairs keep the primary on top except this one. The reversible card keeps primary → secondaries. */",
           /* @__PURE__ */ d("div", { className: l ? "mds-ask-draft-actions mds-ask-draft-actions--irreversible" : "mds-ask-draft-actions", children: [
             l && f ? /* @__PURE__ */ t("div", { className: "mds-ask-draft-secondaries", children: /* @__PURE__ */ t(we, { variant: "text", size: "sm", onPress: f, disabled: o === "offline", children: c("askDraft.back") }) }) : null,
             /* @__PURE__ */ t(
