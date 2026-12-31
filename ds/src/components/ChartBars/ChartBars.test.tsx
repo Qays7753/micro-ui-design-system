@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ar } from '../../i18n/ar';
+import { ar, t } from '../../i18n/ar';
 import { ChartBars } from './ChartBars';
 
 const DAYS = [
@@ -321,5 +321,92 @@ describe('ChartBars — the title is never clamped (ROUND-FIX B5, R4/2)', () => 
     const plain = render(<ChartBars items={DAYS} />);
     expect(plain.container.querySelector('.mds-chart-title')).toBeNull();
     expect(plain.container.firstElementChild?.getAttribute('role')).toBe('img');
+  });
+});
+
+describe('ChartBars axis labels — a number shows and the next hides (ROUND-FIX B4, R4/3)', () => {
+  it('a label wider than its slot but narrower than two shows every other one, the first and the latest kept', () => {
+    const textW = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
+    const slotW = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, get: () => 60 });
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => 42 });
+    try {
+      const { container } = render(
+        <ChartBars items={[10, 20, 30, 40, 50, 60, 70].map((v, i) => ({ label: `2${i}/11`, value: v }))} />,
+      );
+      const all = Array.from(container.querySelectorAll('.mds-chart-bars-label-text'));
+      // shown: the first (even like the latest 6), 2, 4 and the latest; 1, 3, 5 hide
+      const shown = all.filter((t) => !t.classList.contains('mds-chart-bars-label-text--off')).map((t) => t.textContent);
+      expect(shown).toEqual(['20/11', '22/11', '24/11', '26/11']);
+      // the hidden ones keep their text in the DOM (still measurable)
+      expect(all.filter((t) => t.classList.contains('mds-chart-bars-label-text--off')).map((t) => t.textContent)).toEqual(['21/11', '23/11', '25/11']);
+      expect(container.querySelector('.mds-chart-bars')?.className).toContain('mds-chart-bars--labels-alternate');
+    } finally {
+      if (textW) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', textW);
+      if (slotW) Object.defineProperty(HTMLElement.prototype, 'clientWidth', slotW);
+    }
+  });
+
+  it('in the alternate mode the visible label may run over its hidden neighbour (never clipped)', () => {
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.mds-chart-bars--labels-alternate .mds-chart-bars-label-text'));
+    const body = rule.slice(0, rule.indexOf('}'));
+    expect(rule).toContain(':not(.mds-chart-bars-label-text--off)');
+    expect(body).toContain('max-inline-size: none');
+    expect(body).toContain('overflow: visible');
+    const off = css.slice(css.indexOf('.mds-chart-bars-label-text--off {'));
+    expect(off.slice(0, off.indexOf('}'))).toContain('visibility: hidden');
+  });
+});
+
+
+describe('ChartBars previous and axis (ROUND-FIX B4, 4-dashboard §4.4)', () => {
+  const days = [
+    { label: 'سبت', value: 85 },
+    { label: 'أحد', value: 120 },
+    { label: 'إثنين', value: 64 },
+  ];
+  const previous = [92, 88, null];
+
+  it('previous draws a wider bar behind each day (none for a null), the legend names both periods, the reader hears the previous value', () => {
+    const { container } = render(<ChartBars items={days} previous={previous} />);
+    const root = container.querySelector('.mds-chart-bars') as HTMLElement;
+    expect(root.classList.contains('mds-chart-bars--previous')).toBe(true);
+    const behind = container.querySelectorAll('.mds-chart-bars-previous');
+    expect(behind).toHaveLength(2);
+    const texts = Array.from(container.querySelectorAll('.mds-chart-bars-legend-text')).map((t) => t.textContent);
+    expect(texts).toEqual([t('chart.thisPeriod'), t('chart.previousPeriod')]);
+    expect(root.getAttribute('aria-label')).toContain('والفترة الماضية 92');
+    expect(root.getAttribute('aria-label')).not.toContain('والفترة الماضية null');
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.mds-chart-bars-previous {'));
+    expect(rule.slice(0, rule.indexOf('}'))).toContain('inline-size: var(--mds-size-chart-bar-previous)');
+    expect(rule.slice(0, rule.indexOf('}'))).toContain('background-color: var(--mds-color-surface-edge)');
+    const bar = css.slice(css.indexOf('.mds-chart-bars--previous .mds-chart-bars-bar {'));
+    expect(bar.slice(0, bar.indexOf('}'))).toContain('inline-size: var(--mds-size-chart-bar)');
+  });
+
+  it('axis numbers the base, the honest half and a rounded top above the tallest bar of both periods; three lines; none under a loss', () => {
+    const { container, rerender } = render(<ChartBars items={days} previous={previous} axis />);
+    const numbers = Array.from(container.querySelectorAll('.mds-chart-bars-axis-number')).map((n) => n.textContent ?? '');
+    expect(numbers[0]).toContain('200');
+    expect(numbers[1]).toContain('100');
+    expect(numbers[2]).toContain('0');
+    expect(container.querySelectorAll('.mds-chart-bars-grid')).toHaveLength(3);
+    expect(container.querySelector('.mds-chart-bars-plot')?.className).toContain('mds-chart-bars-plot--axis');
+    expect(container.querySelector('.mds-chart-bars-axis')?.getAttribute('aria-hidden')).toBe('true');
+    rerender(<ChartBars items={[...days, { label: 'ثلاثاء', value: -35 }]} axis />);
+    expect(container.querySelector('.mds-chart-bars-axis')).toBeNull();
+    expect(container.querySelectorAll('.mds-chart-bars-grid')).toHaveLength(0);
+  });
+
+  it('the touch badge carries the previous value under the value', () => {
+    const { container } = render(<ChartBars items={days} previous={previous} />);
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 300 }) as DOMRect;
+    // RTL: the first slot (previous 92) sits at the inline start — the right
+    fireEvent.pointerDown(plot, { clientX: 50, pointerId: 1 });
+    const badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
+    expect(badge.querySelector('.mds-chart-bars-badge-previous')?.textContent).toContain('92');
   });
 });

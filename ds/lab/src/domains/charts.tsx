@@ -106,6 +106,7 @@ const MONTHS_PROFIT = [
 function ChartCardGarden() {
   return (
     <div>
+      <p className="lab-note">قديم، بديله Surface وعنوان الرسم من الرسم نفسه (label على ChartBars وChartStacked وChartRanked) — بانتظار قرار المالك بالحذف (القسم 5).</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <ChartCard label={<>مبيعات ثلاثة أيام: <Money value="700" /></>} caption="مبيعات الأيام">
           <ChartBars items={DAYS.slice(0, 3)} />
@@ -159,6 +160,27 @@ function ChartBarsGarden() {
           />
         </Surface>
       </div>
+      {/* لوحة المؤشرات §4.4 (ROUND-FIX ب4): عمود الفترة الماضية خلف عمود
+          اليوم (26 بـsurface-edge خلف 14)، ومحور بثلاثة خطوط وأرقامه في
+          عمود عند النهاية — الأعلى مدوّر فوق أطول عمود. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">الأسبوع الماضي والمحور (لوحة المؤشرات §4.4)</span>
+        <Surface>
+          <ChartBars
+            label={<>مبيعات آخر 7 أيام: <Money value="816" /></>}
+            items={[
+              { label: 'سبت', value: 85 },
+              { label: 'أحد', value: 120 },
+              { label: 'إثنين', value: 64 },
+              { label: 'ثلاثاء', value: 142 },
+              { label: 'أربعاء', value: 98 },
+              { label: 'خميس', value: 176 },
+              { label: 'اليوم', value: 131 },
+            ]}
+            previous={[92, 88, 104, 96, 120, 130, 98]}
+            axis
+          />
+        </Surface>
+      </div>
       {/* MICRO-R8 (الدفعة 1): العمود الذي يجيب السؤال («أحسن شهر») بلون
           brand-anchor — والباقي بلون السلسلة. */}
       <div className="lab-row lab-row--full" data-ds-check="chart-bars-best"><span className="lab-label">MICRO-R8: العمود الذي يجيب السؤال (أحسن شهر)</span>
@@ -199,7 +221,8 @@ function ChartRankedGarden() {
 function ChartLineGarden() {
   const [log, press] = usePressLog();
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+    <div className="lab-row lab-row--full">
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p><span className="lab-label">{t('state.normal')}</span>
       <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => press('اسأل عن هذا')}>
         <ChartLine items={YEAR} />
       </ChartCard>
@@ -221,7 +244,8 @@ function ChartStackedGarden() {
 function ChartCompareGarden() {
   const [log, press] = usePressLog();
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+    <div className="lab-row lab-row--full">
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p><span className="lab-label">{t('state.normal')}</span>
       <ChartCard label="هذا الأسبوع أعلى من الماضي في 6 من 7 أيام" caption="مقارنة الأسبوعين" onPress={() => press('اسأل عن هذا')}>
         <ChartCompare items={TWO_WEEKS} />
       </ChartCard>
@@ -238,10 +262,12 @@ function ChartCompareGarden() {
 const quadText = (v: number | null): string =>
   v === null ? '' : v.toLocaleString('en-US').replace('-', '−');
 
-const quadColor = (name: string) => `var(--mds-color-${name})`;
+const quadColor = (name: string) => (name.startsWith('role-') ? `var(--mds-${name})` : `var(--mds-color-${name})`);
 
 const QUAD_NAMES_MONEY = ['لك', 'عليك', 'مصروف يومي', 'الطلب الواحد'];
-const QUAD_COLORS_MONEY = ['brand-logo', 'brand-signal', 'on-anchor-secondary', 'brand-data'];
+/* chart-quad-colors (R4، ج4): «لك» أخضر role.money-in و«عليك» بترولي
+   role.money-out دائماً، وألوان اللوجو لكل شيء آخر. */
+const QUAD_COLORS_MONEY = ['role-money-in', 'role-money-out', 'on-anchor-secondary', 'brand-data'];
 const QUAD_NAMES_ORDERS = ['قادمة', 'متأخرة', 'بانتظار الدفع', 'مكتملة'];
 const QUAD_COLORS_ORDERS = ['brand-logo', 'brand-signal', 'brand-data', 'on-anchor-secondary'];
 

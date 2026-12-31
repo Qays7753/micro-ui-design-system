@@ -5,6 +5,7 @@
 import { Button } from '../Button/index';
 import { ForwardIcon } from '../../icons';
 import { SlideName } from '../SlideName/index';
+import { IsolatedText } from '../../lib/isolate';
 import type { NeedsYouProps } from './NeedsYou.types';
 import './NeedsYou.css';
 
@@ -28,7 +29,12 @@ export function NeedsYou({ items, className, ref, ...rest }: NeedsYouProps) {
         <div className="mds-needs-you-text">
           <h3 className="mds-needs-you-sentence mds-type-title-card">{first.sentence}</h3>
           {first.reason ? (
-            <p className={`mds-needs-you-reason${first.urgent ? ' mds-needs-you-reason--urgent' : ''}`}>{first.reason}</p>
+            /* البند 300 (check 21): a STRING reason isolates its date/time runs
+               («ينتهي اليوم 8:27 م»، «6:00») like every ObjectRow caption; a
+               NODE reason passes through untouched (the host's own markup). */
+            <p className={`mds-needs-you-reason${first.urgent ? ' mds-needs-you-reason--urgent' : ''}`}>
+              {typeof first.reason === 'string' ? IsolatedText({ text: first.reason }) : first.reason}
+            </p>
           ) : null}
         </div>
         <Button variant="primary" className="mds-needs-you-action" onPress={first.action.onPress}>
@@ -44,7 +50,11 @@ export function NeedsYou({ items, className, ref, ...rest }: NeedsYouProps) {
             <span className="mds-object-row-title mds-type-body-strong">
               <SlideName>{item.sentence}</SlideName>
             </span>
-            {item.reason ? <span className="mds-object-row-caption mds-type-caption">{item.reason}</span> : null}
+            {item.reason ? (
+              <span className="mds-object-row-caption mds-type-caption">
+                {typeof item.reason === 'string' ? IsolatedText({ text: item.reason }) : item.reason}
+              </span>
+            ) : null}
           </span>
           {item.value !== undefined ? (
             <span className="mds-object-row-end">

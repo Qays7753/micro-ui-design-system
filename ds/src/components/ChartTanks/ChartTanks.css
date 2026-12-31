@@ -44,7 +44,7 @@
 
 .mds-chart-tanks-box {
   position: relative;
-  left: 2px; /* نصف الحافة: المكعب مع حافته في الوسط. */
+  left: var(--mds-space-2); /* نصف الحافة: المكعب مع حافته في الوسط. */
   display: block;
   inline-size: var(--mds-size-control-lg);
   block-size: var(--mds-size-chart-tank-height);
@@ -90,7 +90,7 @@
 .mds-chart-tanks-wave {
   position: absolute;
   left: 0;
-  inset-block-end: calc(100% - 1px);
+  inset-block-end: calc(100% - var(--mds-border-hairline));
   display: block;
   inline-size: 200%;
   block-size: var(--mds-size-chart-tank-wave);
@@ -117,7 +117,7 @@
 .mds-chart-tanks-name {
   display: block;
   font-size: var(--mds-type-label-strong-size);
-  font-weight: 600;
+  font-weight: var(--mds-type-amount-row-weight);
   line-height: var(--mds-type-label-strong-line);
 }
 

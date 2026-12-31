@@ -100,7 +100,7 @@
   inline-size: 100%;
   min-block-size: var(--mds-size-touch-min);
   padding: var(--mds-space-4) var(--mds-space-16);
-  border-block-start: 1px solid var(--mds-color-line-table);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
   text-align: start;
 }
 
@@ -124,7 +124,7 @@
 
 .mds-chart-ring-name {
   flex: 1;
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
 }
 
 .mds-chart-ring-change {
@@ -132,7 +132,7 @@
   align-items: center;
   gap: var(--mds-layout-chart-change-gap);
   font-size: var(--mds-type-caption-size);
-  font-weight: 600;
+  font-weight: var(--mds-type-amount-row-weight);
   line-height: var(--mds-type-caption-line);
   white-space: nowrap;
 }

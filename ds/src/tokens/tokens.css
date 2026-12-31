@@ -446,6 +446,8 @@
   --mds-layout-notifications-empty-top: 96px;
   --mds-layout-page-search-clear: 58px;
   --mds-layout-page-search-padding: 14px;
+  --mds-layout-notification-skeleton-line-gap: 5px;
+  --mds-layout-notifications-near-top: 40px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -712,6 +714,7 @@
   --mds-size-notification-stack: 36px;
   --mds-size-notifications-art: 120px;
   --mds-size-page-search-end: 104px;
+  --mds-size-context-bar-loading-row-share: 60%;
   --mds-size-row-circle: 40px;
   --mds-size-row-circle-category: 36px;
   --mds-size-row-fils: 75%;
@@ -744,6 +747,13 @@
   --mds-size-stepper-value: 44px;
   --mds-size-step-key: 44px;
   --mds-size-project-camera-badge: 26px;
+  --mds-size-context-bar-loading-row-max: 240px;
+  --mds-size-photo-crop-scrim-spread: 999px;
+  --mds-size-chart-bar: 14px;
+  --mds-size-chart-bar-previous: 26px;
+  --mds-size-chart-axis-width: 30px;
+  --mds-size-hero-trend-stroke: 2.5px;
+  --mds-size-hero-trend-previous-stroke: 1.5px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -768,6 +778,7 @@
   --mds-motion-press-scale-button: 0.96;
   --mds-motion-press-scale-tile: 0.97;
   --mds-motion-press-cancel-px: 8px;
+  --mds-motion-press-scale-collapse-bar: 0.6;
   --mds-motion-response-max-ms: 100ms;
   --mds-motion-gesture-release-slope: 4.55;
   --mds-motion-gesture-release-min: 160;
@@ -1125,5 +1136,7 @@
   --mds-quality-chart-area-opacity: 0.08;
   --mds-quality-bar-width-ratio: 0.6;
   --mds-quality-photo-columns: 3;
+  --mds-quality-notification-row-gone-opacity: 0.55;
+  --mds-quality-photo-crop-control-disabled-opacity: 0.5;
   --mds-quality-timeline-hours: 48;
 }

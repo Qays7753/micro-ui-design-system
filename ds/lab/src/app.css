@@ -86,6 +86,14 @@ body {
   gap: var(--mds-space-8);
 }
 
+/* القسم 5 من ROUND-FIX: سطر «قديم» / «غير مستعمل» فوق عيّنة مكوّن
+   ينتظر قرار المالك. */
+.lab-note {
+  margin: 0 0 var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+  font: var(--mds-type-caption-weight) var(--mds-type-caption-size) / var(--mds-type-caption-line) var(--mds-type-caption-font);
+}
+
 /* البند 272 (ج2): حديقة بلون الإرساء — لعينات «فوق سطح داكن». */
 .lab-garden--anchor {
   padding: var(--mds-space-16);
@@ -499,6 +507,17 @@ body {
    layer.bars) would swallow every gate press below it on the long lab
    page, so the specimen renders INLINE; the real fixed/keyboard
    behavior rides in apps (the stage makes it static like the sheets). */
+/* البند 304 (m21): the admin window's floating results panel (SearchField
+   `results`, the default `drop` placement) is shown in the phone catalog
+   only inside a stage that reserves the panel's height — the catalog page
+   flows, so a floating panel outside a stage covered the next section's
+   heading. The phone-page form rides `placement="inline"` in the rows above
+   it. The height is in rem so it doubles with the catalog's 200% font. */
+.lab-drop-stage {
+  position: relative;
+  min-block-size: 18rem;
+}
+
 .lab-bar-stage {
   position: relative;
   width: 100%;
@@ -573,14 +592,17 @@ body {
 }
 
 /* InlineBanner stage: the sticky strip renders static inside the frame. */
-.lab-banner-stage {
+/* جولة الإصلاح (276/3): مسرح InlineBanner باسم خاص — المسرح المشترك
+   مع NotificationBanner يحمل 220 ثابتة وoverflow hidden فكان يقصّ نص
+   الشريط على خط 200% (lib-review 3). */
+.lab-inline-banner-stage {
   position: relative;
   width: 100%;
   max-width: 320px;
   margin-inline: auto;
 }
 
-.lab-banner-stage .mds-inline-banner {
+.lab-inline-banner-stage .mds-inline-banner {
   position: static;
 }
 

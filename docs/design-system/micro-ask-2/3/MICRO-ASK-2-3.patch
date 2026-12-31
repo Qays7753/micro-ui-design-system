@@ -1,0 +1,1061 @@
+diff --git a/ds/lab/src/domains/ask.tsx b/ds/lab/src/domains/ask.tsx
+index cab7fb9c5..50af2c0e3 100644
+--- a/ds/lab/src/domains/ask.tsx
++++ b/ds/lab/src/domains/ask.tsx
+@@ -14,7 +14,7 @@ import {
+   AskPanel, AskPoints, AskReplies, AskSection, AskTrial, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+   NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, Well, ar, t,
+ } from '@micro/ds';
+-import type { AskConsentProps } from '@micro/ds';
++import type { AskConsentProps, AskPanelProps } from '@micro/ds';
+ import type { DomainSection } from './index';
+ import { usePressLog, PressLog } from '../press-log';
+ 
+@@ -293,7 +293,7 @@ function AskLimitGarden() {
+         <AskLimit count={1} />
+       </div>
+       <div className="lab-row lab-row--full"><span className="lab-label">انتهى الحد اليومي</span>
+-        <AskLimit count={0} time={'غداً الساعة 12:00\u00a0ص'} />
++        <AskLimit count={0} time="بعد منتصف الليل" />
+       </div>
+     </div>
+   );
+@@ -1133,6 +1133,41 @@ function AskRepliesGarden() {
+  * مضيف المحاكاة يجهّز (recording) ثم يلتقط (capture) ثم يطعم الكلام
+  * (transcript) — و«ألغِ» داخل المربع يلغي وحده. أمثلة القرار 83:
+  * المنتج أولاً («طباعة ملصقات») لا أسماء الأشخاص. */
++/** ASK-2-3: تطبيق صغير يحاكي التحويل بعد ✓. */
++function LateVoicePanel() {
++  const [end, setEnd] = useState<'text' | 'failed' | 'offline'>('text');
++  const [voice, setVoice] = useState<AskPanelProps['voice']>({ state: 'heard' });
++  const [transcript, setTranscript] = useState('');
++  const [key, setKey] = useState(0);
++  const convert = (result: 'text' | 'failed' | 'offline') => {
++    setVoice({ state: 'working' });
++    window.setTimeout(() => (result === 'text' ? setTranscript('كم ربحت هذا الشهر؟') : setVoice({ state: result, time: '0:12' })), 1500);
++  };
++  const clear = () => { setVoice({ state: 'heard' }); setTranscript(''); };
++  return (
++    <div className="lab-voice-host">
++      <div className="lab-voice-host-controls">
++        {([['text', 'يصل النص'], ['failed', 'يتعذّر'], ['offline', 'ينقطع الإنترنت']] as const).map(([value, label]) => (
++          <Button key={value} size="sm" variant={end === value ? 'primary' : 'secondary'} onPress={() => setEnd(value)}>{label}</Button>
++        ))}
++      </div>
++      <div className="lab-sheet-stage">
++        <AskPanel
++          key={key}
++          label="Zman Greens"
++          voice={voice ? { ...voice, onRetry: () => convert('text'), onRemove: clear } : undefined}
++          transcript={transcript}
++          onRecordingChange={(on, reason, note) => {
++            if (on && reason === 'ended') convert(end);
++            else if (!on && reason && note !== 'saved') clear();
++          }}
++          onDismiss={() => { clear(); setKey((k) => k + 1); }}
++        />
++      </div>
++    </div>
++  );
++}
++
+ function AskPanelOptionsGarden() {
+   const [amountKey, setAmountKey] = useState(0);
+   const [amountSent, setAmountSent] = useState<string | null>(null);
+@@ -1251,6 +1286,18 @@ function AskPanelOptionsGarden() {
+           </div>
+         </div>
+       </div>
++      <div className="lab-row lab-row--full"><span className="lab-label">النص يصل بعد ✓: اختر ما يحدث، ثم سجّل</span>
++        <LateVoicePanel />
++      </div>
++      <div className="lab-row lab-row--full"><span className="lab-label">تسجيل لم يصبح نصاً: تعذّر، وانقطع الإنترنت، وبقي من قبل</span>
++        <div className="lab-voice-lines">
++          {(['failed', 'offline', 'saved'] as const).map((state) => (
++            <div key={state} className="lab-sheet-stage">
++              <AskPanel label="Zman Greens" state={state === 'offline' ? 'offline' : 'idle'} voice={{ state, time: '0:12', onRetry: () => {}, onRemove: () => {} }} onDismiss={() => {}} />
++            </div>
++          ))}
++        </div>
++      </div>
+     </div>
+   );
+ }
+@@ -1340,11 +1387,13 @@ function AskTrialGarden() {
+  *  النص، و«أرسل السؤال» و«لا ترسل» يظهران نتيجتهما على الصفحة. وحالة
+  *  «يُرسل الآن» بمفتاحها (لا زر معطَّل دائماً في المختبر). */
+ /** ASK-2 (الدفعة 2): البطاقات الثلاث الجديدة. */
+-const CONSENT_CARDS: (Pick<AskConsentProps, 'variant' | 'value' | 'state' | 'returned' | 'voice'> & { label: string })[] = [
++const CONSENT_CARDS: (Pick<AskConsentProps, 'variant' | 'value' | 'state' | 'returned' | 'projectName' | 'onOpen'> & { label: string })[] = [
+   { label: 'إذن المساعد الذكي', variant: 'assistant' },
+-  { label: 'وافق سابقاً، والصوت يُرسل', variant: 'assistant', returned: true, voice: true },
++  { label: 'وافق سابقاً', variant: 'assistant', returned: true },
+   { label: 'هل أتذكّر هذا؟', variant: 'remember', value: 'المحل مغلق يوم الجمعة' },
+   { label: 'تذكّر', variant: 'remember', value: 'المحل مغلق يوم الجمعة', state: 'done' },
++  { label: 'لأي مشروع يُحفظ', variant: 'remember', value: 'المحل مغلق يوم الجمعة', projectName: 'Zman Greens' },
++  { label: 'القائمة ممتلئة', variant: 'remember', value: 'المحل مغلق يوم الجمعة', state: 'full' },
+   { label: 'إرسال السؤال للتحسين', variant: 'improve', value: 'كم زائراً شاهد حسابي؟' },
+   { label: 'لم يُرسل', variant: 'improve', value: 'كم زائراً شاهد حسابي؟', state: 'failed' },
+ ];
+@@ -1381,7 +1430,7 @@ function AskConsentGarden() {
+       </div>
+       {CONSENT_CARDS.map(({ label, ...card }) => (
+         <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+-          <AskConsent {...card} onSend={() => consentPress(`${label}: موافقة`)} onRefuse={() => consentPress(`${label}: رفض`)} onUndo={card.state === 'done' ? () => consentPress(`${label}: تراجع`) : undefined} />
++          <AskConsent {...card} onSend={() => consentPress(`${label}: موافقة`)} onRefuse={() => consentPress(`${label}: رفض`)} onOpen={() => consentPress(`${label}: فُتحت القائمة`)} onUndo={card.state === 'done' ? () => consentPress(`${label}: تراجع`) : undefined} />
+         </div>
+       ))}
+       <PressLog text={consentLog} />
+diff --git a/ds/src/components/AskConsent/AskConsent.css b/ds/src/components/AskConsent/AskConsent.css
+index b352bb5fc..47cbeb879 100644
+--- a/ds/src/components/AskConsent/AskConsent.css
++++ b/ds/src/components/AskConsent/AskConsent.css
+@@ -63,6 +63,7 @@
+ 
+ .mds-ask-consent-title,
+ .mds-ask-consent-returned,
++.mds-ask-consent-project,
+ .mds-ask-consent-failed {
+   margin: 0;
+ }
+diff --git a/ds/src/components/AskConsent/AskConsent.test.tsx b/ds/src/components/AskConsent/AskConsent.test.tsx
+index e4c7215dc..8a194f03f 100644
+--- a/ds/src/components/AskConsent/AskConsent.test.tsx
++++ b/ds/src/components/AskConsent/AskConsent.test.tsx
+@@ -61,11 +61,11 @@ describe('AskConsent (ASK-2، الدفعة 2)', () => {
+     fireEvent.click(button('أوافق'));
+     expect(agree).toHaveBeenCalledTimes(1);
+   });
+-  it('من وافق سابقاً يُقال له لماذا نسأله ثانية، وسطر الصوت حين يلزم فقط', () => {
++  it('من وافق سابقاً يُقال له لماذا نسأله ثانية، وسطر الصوت دائماً', () => {
+     const { rerender } = render(<AskConsent variant="assistant" onSend={f} onRefuse={f} />);
+     expect(screen.queryByText(/وافقت سابقاً/)).toBeNull();
+-    expect(screen.queryByText(/تسجيلك الصوتي/)).toBeNull();
+-    rerender(<AskConsent variant="assistant" returned voice onSend={f} onRefuse={f} />);
++    expect(screen.getByText(/تسجيلك الصوتي/)).toBeTruthy();
++    rerender(<AskConsent variant="assistant" returned onSend={f} onRefuse={f} />);
+     expect(screen.getByText(/وافقت سابقاً/)).toBeTruthy();
+     expect(screen.getByText(/تسجيلك الصوتي/)).toBeTruthy();
+   });
+@@ -96,4 +96,19 @@ describe('AskConsent (ASK-2، الدفعة 2)', () => {
+     expect(screen.getByText('سؤال')).toBeTruthy();
+     expect(button('أعد المحاولة')).toBeTruthy();
+   });
++  it('القائمة ممتلئة: لا «نعم»، والزر يفتح القائمة ولا يحفظ', () => {
++    const open = vi.fn();
++    const save = vi.fn();
++    render(<AskConsent variant="remember" state="full" max={30} value="المحل مغلق يوم الجمعة" onChange={f} onOpen={open} onSend={save} onRefuse={f} />);
++    expect(screen.getByText(/30 معلومة/)).toBeTruthy();
++    expect(screen.queryByRole('button', { name: 'نعم' })).toBeNull();
++    expect(screen.queryByRole('button', { name: 'عدّل' })).toBeNull();
++    fireEvent.click(button('افتح القائمة'));
++    expect(open).toHaveBeenCalled();
++    expect(save).not.toHaveBeenCalled();
++  });
++  it('أكثر من مشروع: يقول لأي مشروع يُحفظ', () => {
++    const { container } = render(<AskConsent variant="remember" projectName="Zman Greens" value="س" onSend={f} onRefuse={f} />);
++    expect(container.textContent).toContain('يُحفظ لمشروع Zman Greens وحده.');
++  });
+ });
+diff --git a/ds/src/components/AskConsent/AskConsent.tsx b/ds/src/components/AskConsent/AskConsent.tsx
+index eed4889e5..5bc362e4f 100644
+--- a/ds/src/components/AskConsent/AskConsent.tsx
++++ b/ds/src/components/AskConsent/AskConsent.tsx
+@@ -3,6 +3,7 @@ import { useState } from 'react';
+ import { t } from '../../i18n/ar';
+ import { ClearIcon, CheckSelectIcon, ToneProblemIcon } from '../../icons';
+ import { Button } from '../Button/index';
++import { IsolatedText } from '../../lib/isolate';
+ import { TextField } from '../TextField/index';
+ import type { AskConsentProps } from './AskConsent.types';
+ import './AskConsent.css';
+@@ -19,15 +20,16 @@ function Item({ label, caption }: { label: string; caption?: string }) {
+ 
+ export function AskConsent({
+   variant = 'question', value = '', onChange, onSend, onRefuse, busy = false,
+-  state = 'idle', onUndo, returned = false, voice = false, className, ref, ...rest
++  state = 'idle', onUndo, returned = false, max = 30, onOpen, projectName, className, ref, ...rest
+ }: AskConsentProps) {
+   const [editing, setEditing] = useState(false);
+   const text = value.trim();
+   const assistant = variant === 'assistant';
++  const full = variant === 'remember' && state === 'full';
+   const words = {
+     question: { title: undefined, note: t('ask.consent.note'), send: t('ask.consent.send'), refuse: t('ask.consent.refuse'), done: '', failed: '' },
+     assistant: { title: t('ask.assistant.title'), note: t('ask.assistant.note'), send: t('ask.assistant.agree'), refuse: t('ask.assistant.refuse'), done: '', failed: '' },
+-    remember: { title: t('ask.remember.title'), note: t('ask.remember.note'), send: t('ask.remember.yes'), refuse: t('ask.remember.no'), done: t('ask.remember.done'), failed: t('ask.remember.failed') },
++    remember: { title: t(full ? 'ask.remember.fullTitle' : 'ask.remember.title'), note: full ? t('ask.remember.full', { count: max }) : t('ask.remember.note'), send: t(full ? 'ask.remember.open' : 'ask.remember.yes'), refuse: t('ask.remember.no'), done: t('ask.remember.done'), failed: t('ask.remember.failed') },
+     improve: { title: t('ask.improve.title'), note: t('ask.improve.note'), send: t('ask.improve.send'), refuse: t('ask.improve.cancel'), done: t('ask.improve.done'), failed: t('ask.improve.failed') },
+   }[variant];
+ 
+@@ -46,7 +48,7 @@ export function AskConsent({
+   ) : (
+     <span className="mds-ask-consent-row">
+       <q className="mds-ask-consent-text">{value}</q>
+-      {onChange ? (
++      {onChange && !full ? (
+         <Button variant="text" size="sm" disabled={busy} onPress={() => setEditing(true)}>
+           {t('ask.consent.edit')}
+         </Button>
+@@ -80,7 +82,7 @@ export function AskConsent({
+               <Item label={t('ask.assistant.sentNumbers')} />
+               <Item label={t('ask.assistant.sentNotes')} caption={t('ask.assistant.sentNotesLine')} />
+               <Item label={t('ask.assistant.sentMemory')} />
+-              {voice ? <Item label={t('ask.assistant.sentVoice')} /> : null}
++              <Item label={t('ask.assistant.sentVoice')} />
+             </ul>
+           </div>
+           <div className="mds-ask-consent-part">
+@@ -105,7 +107,10 @@ export function AskConsent({
+       ) : (
+         <div className="mds-ask-consent-part">{quote}</div>
+       )}
+-      <p className="mds-ask-consent-note mds-type-caption">{words.note}</p>
++      {variant === 'remember' && projectName ? (
++        <p className="mds-ask-consent-project"><IsolatedText text={t('ask.remember.project', { name: projectName })} /></p>
++      ) : null}
++      <p className={full ? 'mds-ask-consent-project' : 'mds-ask-consent-note mds-type-caption'}>{words.note}</p>
+       {variant === 'question' ? <p className="mds-ask-consent-note mds-type-caption">{t('ask.consent.once')}</p> : null}
+       {state === 'failed' && words.failed ? (
+         <p className="mds-ask-consent-failed" role="alert">
+@@ -118,7 +123,7 @@ export function AskConsent({
+           is the top line when the pair stacks); the CSS row-reverse seats
+           the first child on the end side — left in RTL. */}
+       <div className="mds-ask-consent-actions">
+-        <Button disabled={!assistant && !text} loading={busy} onPress={() => onSend(text)}>
++        <Button disabled={!assistant && !text} loading={busy} onPress={() => (full ? onOpen?.() : onSend(text))}>
+           {state === 'failed' ? t('ask.retry') : words.send}
+         </Button>
+         <Button variant="secondary" disabled={busy} onPress={onRefuse}>
+diff --git a/ds/src/components/AskConsent/AskConsent.types.ts b/ds/src/components/AskConsent/AskConsent.types.ts
+index 8b53849c6..6b3399b12 100644
+--- a/ds/src/components/AskConsent/AskConsent.types.ts
++++ b/ds/src/components/AskConsent/AskConsent.types.ts
+@@ -22,13 +22,18 @@ export interface AskConsentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'c
+   onRefuse: () => void;
+   /** يُرسل أو يُحفظ الآن: الزران لا يعملان. */
+   busy?: boolean;
+-  /** مع `remember` و`improve`: `failed` لم يكتمل، و`done` تم، فتصير البطاقة سطراً. */
+-  state?: 'idle' | 'failed' | 'done';
++  /** مع `remember` و`improve`: `failed` لم يكتمل، و`done` تم، فتصير البطاقة
++   *  سطراً. و`full` مع `remember`: القائمة وصلت إلى `max`، فالزر يفتحها. */
++  state?: 'idle' | 'failed' | 'done' | 'full';
++  /** مع `full`: أكبر عدد يتذكّره المساعد لكل مشروع. */
++  max?: number;
++  /** مع `full`: يفتح «ما يتذكّره المساعد» للمشروع نفسه. */
++  onOpen?: () => void;
++  /** مع `remember`: لمن عنده أكثر من مشروع. يقول لأي مشروع يُحفظ. */
++  projectName?: string;
+   /** مع `remember` بعد `done`: «تراجع». */
+   onUndo?: () => void;
+   /** مع `assistant`: وافق سابقاً على إرسال أقل، فيُقال له لماذا نسأله ثانية. */
+   returned?: boolean;
+-  /** مع `assistant`: خدمة تحويل الصوت خارج الهاتف، فالتسجيل يُرسل أيضاً. */
+-  voice?: boolean;
+   ref?: Ref<HTMLDivElement>;
+ }
+diff --git a/ds/src/components/AskConsent/README.md b/ds/src/components/AskConsent/README.md
+index 9d3461fbb..f0cf052cc 100644
+--- a/ds/src/components/AskConsent/README.md
++++ b/ds/src/components/AskConsent/README.md
+@@ -47,7 +47,7 @@ import { AskConsent } from '@micro/ds';
+ 
+ | `variant` | متى | ما يظهر |
+ |---|---|---|
+-| `assistant` | أول سؤال يحتاج المساعد الذكي | ما يُرسل وما لا يُرسل. `returned` لمن وافق على إرسال أقل. `voice` إن كان الصوت يُحوَّل خارج الهاتف |
++| `assistant` | أول سؤال يحتاج المساعد الذكي | ما يُرسل وما لا يُرسل. `returned` لمن وافق على إرسال أقل. سطر الصوت يظهر دائماً |
+ | `remember` | قال المستخدم معلومة دائمة | النص، و«قد يُرسل مع أسئلتك». `state="done"` سطر واحد مع `onUndo` |
+ | `improve` | ضغط «أرسل السؤال لتحسين مايكرو» | النص الذي سيُرسل حرفياً، ويُعدّل قبل الإرسال |
+ 
+@@ -57,3 +57,8 @@ import { AskConsent } from '@micro/ds';
+ <AskConsent variant="assistant" returned={agreedToOldTerms} onSend={agree} onRefuse={refuse} busy={saving} />
+ <AskConsent variant="remember" value={text} onChange={setText} state={state} onSend={save} onRefuse={skip} onUndo={remove} />
+ ```
++
++## ASK-2-3
++
++- `state="full"` مع `remember`: القائمة وصلت إلى `max` (30). الزر `onOpen` يفتحها. بعد الحذف يرجع `idle`.
++- `projectName` مع `remember`: لمن عنده أكثر من مشروع.
+diff --git a/ds/src/components/AskLimit/README.md b/ds/src/components/AskLimit/README.md
+index ca86aaab8..952d93106 100644
+--- a/ds/src/components/AskLimit/README.md
++++ b/ds/src/components/AskLimit/README.md
+@@ -10,5 +10,5 @@
+ سطر صغير تحت الجواب. 0: انتهت، ومتى تعود (`time`)، وما بقي يعمل.
+ 
+ ```tsx
+-<AskAnswer explanation={{ state: 'unavailable', children: <AskLimit count={0} time="غداً الساعة 12:00 ص" /> }}>…</AskAnswer>
++<AskAnswer explanation={{ state: 'unavailable', children: <AskLimit count={0} time="بعد منتصف الليل" /> }}>…</AskAnswer>
+ ```
+diff --git a/ds/src/components/AskPanel/AskPanel.css b/ds/src/components/AskPanel/AskPanel.css
+index 999df4c4b..07a153a68 100644
+--- a/ds/src/components/AskPanel/AskPanel.css
++++ b/ds/src/components/AskPanel/AskPanel.css
+@@ -855,6 +855,17 @@
+   translate: none;
+ }
+ 
++/* ASK-2-3: الشعار لا يلامس شريط الاتصال، مهما ضاق المكان. */
++.mds-ask-panel-conversation--empty > .mds-inline-banner + .mds-ask-panel-welcome {
++  padding-block-start: var(--mds-space-24);
++  translate: none;
++}
++
++/* ASK-2-3: تسجيل لم يصبح نصاً، فوق مربع الكتابة. */
++.mds-ask-panel-saved.mds-inline-banner {
++  margin-block-end: var(--mds-space-12);
++}
++
+ /* ASK-2 (البند 9): أهم شيء اليوم. سطح ملوّن بهدوء، يفصله عن الأمثلة التي
+    تحته. النص ينكسر ولا يُقص. */
+ .mds-ask-panel-notice {
+@@ -896,3 +907,9 @@
+ .mds-ask-panel-notice:active {
+   background-color: var(--mds-color-surface-pressed);
+ }
++
++/* الأيقونة بجانب السطر دائماً، ولو انكسر على سطرين. */
++.mds-ask-panel-saved,
++.mds-ask-panel-saved .mds-inline-banner-row {
++  flex-wrap: nowrap;
++}
+diff --git a/ds/src/components/AskPanel/AskPanel.test.tsx b/ds/src/components/AskPanel/AskPanel.test.tsx
+index f934f70a2..39b1e3e92 100644
+--- a/ds/src/components/AskPanel/AskPanel.test.tsx
++++ b/ds/src/components/AskPanel/AskPanel.test.tsx
+@@ -1,5 +1,6 @@
+-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
++import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+ import { createRef } from 'react';
++import type React from 'react';
+ import { describe, expect, it, vi } from 'vitest';
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+@@ -804,3 +805,126 @@ describe('AskPanel — أهم شيء اليوم (ASK-2، البند 9)', () => {
+     expect(screen.queryByRole('button', { name: /دفعة فات موعدها/ })).toBeNull();
+   });
+ });
++
++describe('AskPanel — النص يصل بعد ✓ (ASK-2-3)', () => {
++  type Voice = NonNullable<React.ComponentProps<typeof AskPanel>['voice']>;
++  const cb = () => ({ onRecordingChange: vi.fn(), onChange: vi.fn(), onRetry: vi.fn(), onRemove: vi.fn() });
++  const ui = (c: ReturnType<typeof cb>, state?: Voice['state'], more: Partial<React.ComponentProps<typeof AskPanel>> = {}) => (
++    <AskPanel label="Zman Greens" onDismiss={() => {}} onRecordingChange={c.onRecordingChange} onChange={c.onChange}
++      voice={state ? { state, time: '0:12', onRetry: c.onRetry, onRemove: c.onRemove } : undefined} {...more} />
++  );
++  const button = (key: 'voice.start' | 'voice.stop' | 'voice.cancel') => screen.getByRole('button', { name: ar[key].text });
++  const flush = () => act(async () => { await Promise.resolve(); });
++
++  it('✓ تنتظر ولا تقول «لم يُلتقط صوت»، ثم يصل النص إلى الحقل ولا يُرسل', async () => {
++    const c = cb();
++    const onSend = vi.fn();
++    const { rerender, container } = render(ui(c, 'heard', { onSend }));
++    press(button('voice.start'));
++    press(button('voice.stop'));
++    expect(c.onRecordingChange).toHaveBeenLastCalledWith(true, 'ended', undefined);
++    expect(container.textContent).toContain(ar['voice.converting'].text);
++    expect(container.textContent).not.toContain(ar['voice.heardNothing'].text);
++    rerender(ui(c, 'working', { onSend }));
++    rerender(ui(c, 'working', { onSend, transcript: 'كم ربحت' }));
++    await flush();
++    expect(c.onChange).toHaveBeenLastCalledWith('كم ربحت');
++    expect(c.onChange).toHaveBeenCalledTimes(1);
++    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', undefined);
++    expect(onSend).not.toHaveBeenCalled();
++  });
++  it('«ألغِ» أثناء الانتظار: لا نص، والحقل كما كان', async () => {
++    const c = cb();
++    const { rerender, container } = render(ui(c, 'heard'));
++    press(button('voice.start'));
++    press(button('voice.stop'));
++    rerender(ui(c, 'working'));
++    press(button('voice.cancel'));
++    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'cancelled', undefined);
++    rerender(ui(c, 'working', { transcript: 'وصل متأخراً' }));
++    await flush();
++    expect(c.onChange).not.toHaveBeenCalled();
++    expect(container.textContent).not.toContain(ar['voice.converting'].text);
++  });
++  it('الفشل: التسجيل باقٍ، والمربع للكتابة، والمحاولة الثانية تضيف النص بعد المكتوب', async () => {
++    const c = cb();
++    const { rerender, container } = render(ui(c, 'heard'));
++    press(button('voice.start'));
++    press(button('voice.stop'));
++    rerender(ui(c, 'working'));
++    rerender(ui(c, 'failed'));
++    await flush();
++    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'saved');
++    expect(screen.getByText(ar['voice.convertFailed'].text)).toBeTruthy();
++    expect((button('voice.start') as HTMLButtonElement).disabled).toBe(true);
++    fireEvent.change(container.querySelector('textarea') as HTMLElement, { target: { value: 'مرحباً' } });
++    press(screen.getByRole('button', { name: ar['ask.retry'].text }));
++    expect(c.onRetry).toHaveBeenCalled();
++    rerender(ui(c, 'working'));
++    await flush();
++    expect(container.textContent).toContain(ar['voice.converting'].text);
++    rerender(ui(c, 'working', { transcript: 'كم ربحت' }));
++    await flush();
++    expect(c.onChange).toHaveBeenLastCalledWith('مرحباً كم ربحت');
++  });
++  it('انتهى التحويل بلا نص: سطر الصمت', async () => {
++    const c = cb();
++    const { rerender } = render(ui(c, 'heard'));
++    press(button('voice.start'));
++    press(button('voice.stop'));
++    rerender(ui(c, 'working'));
++    rerender(ui(c));
++    await flush();
++    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'silence');
++    expect(screen.getByText(ar['voice.heardNothing'].text)).toBeTruthy();
++  });
++  it('خرج من التطبيق أثناء التسجيل: يتوقف، ويبقى التسجيل مع زرّيه', async () => {
++    const c = cb();
++    const { rerender } = render(ui(c, 'heard'));
++    press(button('voice.start'));
++    rerender(ui(c, 'saved'));
++    await flush();
++    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'saved');
++    press(screen.getByRole('button', { name: ar['voice.remove'].text }));
++    expect(c.onRemove).toHaveBeenCalled();
++    expect(screen.getByRole('button', { name: ar['voice.convert'].text })).toBeTruthy();
++  });
++  it('انقطع الإنترنت أثناء التسجيل: يكمل، و✓ تعمل، ثم يُحفظ بلا زر تحويل', async () => {
++    const c = cb();
++    const { rerender } = render(ui(c, 'heard'));
++    press(button('voice.start'));
++    rerender(ui(c, 'heard', { state: 'offline' }));
++    await flush();
++    expect((button('voice.stop') as HTMLButtonElement).disabled).toBe(false);
++    press(button('voice.stop'));
++    rerender(ui(c, 'offline', { state: 'offline' }));
++    await flush();
++    expect(screen.getByText(/محفوظ على هاتفك، ومدته/)).toBeTruthy();
++    expect(screen.queryByRole('button', { name: ar['voice.convert'].text })).toBeNull();
++  });
++  it('10 ثوانٍ: كلام مسموع لا يتوقف، والصمت يتوقف كما كان', () => {
++    vi.useFakeTimers();
++    const c = cb();
++    const a = render(ui(c, 'heard'));
++    press(button('voice.start'));
++    act(() => { vi.advanceTimersByTime(15000); });
++    expect(button('voice.stop')).toBeTruthy();
++    a.unmount();
++    render(ui(c, 'silent'));
++    press(button('voice.start'));
++    for (let i = 0; i < 12; i += 1) act(() => { vi.advanceTimersByTime(1000); });
++    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'silence');
++    vi.useRealTimers();
++  });
++  it('نقرة «أعد المحاولة» لا تقع على السؤال الذي صار مكانها', () => {
++    const c = cb();
++    const onSuggestion = vi.fn();
++    render(ui(c, 'failed', { suggestions: ['كم ربحت؟'], onSuggestion }));
++    const retry = screen.getByRole('button', { name: ar['ask.retry'].text });
++    fireEvent.pointerDown(retry, { button: 0, pointerType: 'touch', pointerId: 1 });
++    fireEvent.pointerUp(retry, { button: 0, pointerType: 'touch', pointerId: 1 });
++    fireEvent.click(screen.getByRole('button', { name: 'كم ربحت؟' }), { detail: 1 });
++    expect(c.onRetry).toHaveBeenCalledTimes(1);
++    expect(onSuggestion).not.toHaveBeenCalled();
++  });
++});
+diff --git a/ds/src/components/AskPanel/AskPanel.tsx b/ds/src/components/AskPanel/AskPanel.tsx
+index b3df40a51..8eb944532 100644
+--- a/ds/src/components/AskPanel/AskPanel.tsx
++++ b/ds/src/components/AskPanel/AskPanel.tsx
+@@ -29,8 +29,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+ import { getMoneyTexts, t } from '../../i18n/ar';
+ import { formatMoney } from '../../lib/format-money';
+ import { IsolatedText } from '../../lib/isolate';
++import { ignoreOwnClick } from '../../lib/ignore-own-click';
+ import { normalizeAmount } from '../../lib/normalize-amount';
+-import { AdviceIcon, CalendarIcon, ChartIcon, ClockIcon, CloseIcon, DebtIcon, ExpandIcon, ForwardIcon, FundCashIcon, HistoryIcon, InfoIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
++import { AdviceIcon, CalendarIcon, ChartIcon, ClockIcon, CloseIcon, DebtIcon, ExpandIcon, ForwardIcon, FundCashIcon, HistoryIcon, InfoIcon, KeyboardIcon, MicIcon, NoteIcon, OrderIcon, SendIcon, StopIcon, TasksIcon } from '../../icons';
+ import { motionReduced } from '../../motion/motion-level';
+ import { useVisualViewport } from '../../lib/use-visual-viewport';
+ import { getToken, tokens } from '../../tokens/tokens';
+@@ -89,6 +90,7 @@ export function AskPanel({
+   supported = true,
+   permissionDenied = false,
+   voiceNotice,
++  voice,
+   onSuggestion,
+   onHistory,
+   onStop,
+@@ -382,9 +384,32 @@ export function AskPanel({
+     else if (reason === 'ended' || reason === 'cancelled') setVoiceNote(note);
+     onRecordingChange?.(on, reason, note);
+     if (!on && reason === 'ended') {
+-      requestAnimationFrame(() => sendRef.current?.focus());
++      requestAnimationFrame(() => (note === 'saved' ? writingRef.current?.querySelector<HTMLElement>('.mds-ask-panel-saved button') : sendRef.current)?.focus());
+     }
+   };
++  /* ASK-2-3: تسجيل لم يصبح نصاً. يبقى فوق المربع حتى يُحوَّل أو يُحذف. */
++  const kept = voice && (voice.state === 'failed' || voice.state === 'offline' || voice.state === 'saved') ? voice : undefined;
++  const voiceStage = kept ? 'saved' : (voice?.state as 'silent' | 'heard' | 'working' | undefined);
++  const keptBanner = kept ? (
++    <InlineBanner
++      placement="inline"
++      className="mds-ask-panel-saved"
++      tone={kept.state === 'failed' ? 'problem' : 'neutral'}
++      leading={kept.state === 'failed' ? undefined : <MicIcon size={20} />}
++      label={
++        kept.state === 'failed' ? t('voice.convertFailed')
++        : t(kept.state === 'offline' ? 'voice.savedOffline' : 'voice.savedLine', { time: kept.time ?? '' })
++      }
++      actions={
++        kept.state === 'offline'
++          ? undefined
++          : [
++              { label: t(kept.state === 'failed' ? 'ask.retry' : 'voice.convert'), onPress: () => { ignoreOwnClick(); kept.onRetry?.(); } },
++              { label: t('voice.remove'), onPress: () => { ignoreOwnClick(); kept.onRemove?.(); } },
++            ]
++      }
++    />
++  ) : null;
+   const voiceLine: { kind: 'permission' | 'unsupported' | 'silence' | 'minute' | 'hint' | 'press'; text: string } | null =
+     permissionDenied
+       ? { kind: 'permission', text: t('voice.permission') }
+@@ -655,7 +680,7 @@ export function AskPanel({
+           {/* DECISIONS.md treatment 2: the suggestions HIDE while a
+               recording runs. */}
+           {/* ASK-2 (البند 9): أهم شيء اليوم، فوق الأمثلة. */}
+-          {notice && !voiceLive && text === '' ? (
++          {notice && !voiceLive && !kept && text === '' ? (
+             <button
+               type="button"
+               className={`mds-ask-panel-notice mds-ask-panel-notice--${notice.tone ?? 'neutral'}`}
+@@ -694,6 +719,10 @@ export function AskPanel({
+                     <NoteIcon size={16} />
+                   ) : typeof s === 'object' && s.icon === 'advice' ? (
+                     <AdviceIcon size={16} />
++                  ) : typeof s === 'object' && s.icon === 'product' ? (
++                    <OrderIcon size={16} />
++                  ) : typeof s === 'object' && s.icon === 'tasks' ? (
++                    <TasksIcon size={16} />
+                   ) : null;
+                 return (
+                   <button
+@@ -725,7 +754,8 @@ export function AskPanel({
+               the once-in-a-lifetime hint (the host owns the flag; the
+               library paints while true) or case 9's «اضغط الميكروفون…».
+               Nothing of these renders inside the box. */}
+-          {voiceLine ? (
++          {keptBanner}
++          {voiceLine && !kept ? (
+             <p className="mds-ask-panel-voice-notice mds-type-caption" data-voice-notice={voiceLine.kind}>
+               {voiceLine.text}
+             </p>
+@@ -777,18 +807,19 @@ export function AskPanel({
+                      the branch conditions never swap it out from under a
+                      live session (the same slot, the same type, the same
+                      props: React keeps the instance). */}
+-                  {voiceLive || recording ? (
++                  {voiceLive || recording || voiceStage === 'working' ? (
+                     <VoiceInput
+                       presentation="inline"
+                       value=""
+                       recording={recording}
+                       capture={capture}
+                       transcript={transcript}
++                      stage={voiceStage}
+                       supported={supported}
+                       permissionDenied={permissionDenied}
+                       onChange={(v) => setAmount(normalizeAmount(v))}
+                       onRecordingChange={handleRecordingChange}
+-                      disabled={state === 'offline'}
++                      disabled={state === 'offline' || kept !== undefined}
+                     />
+                   ) : amountReady ? (
+                     <IconButton
+@@ -806,11 +837,12 @@ export function AskPanel({
+                         presentation="inline"
+                         value=""
+                         transcript={transcript}
++                      stage={voiceStage}
+                         supported={supported}
+                         permissionDenied={permissionDenied}
+                         onChange={(v) => setAmount(normalizeAmount(v))}
+                         onRecordingChange={handleRecordingChange}
+-                        disabled={state === 'offline'}
++                        disabled={state === 'offline' || kept !== undefined}
+                       />
+                       <IconButton
+                         label={t('ask.backToWriting')}
+@@ -849,15 +881,16 @@ export function AskPanel({
+                    * recording alive while Micro answers, and ✓ returns the
+                    * stop button after), the mic while the field is empty,
+                    * and the send alone once it has words. */}
+-                  {voiceLive || recording ? (
++                  {voiceLive || recording || voiceStage === 'working' ? (
+                     <VoiceInput
+                       presentation="inline"
+                       value={text}
+                       onChange={set}
+-                      disabled={state === 'offline'}
++                      disabled={state === 'offline' || kept !== undefined}
+                       recording={recording}
+                       capture={capture}
+                       transcript={transcript}
++                      stage={voiceStage}
+                       supported={supported}
+                       permissionDenied={permissionDenied}
+                       onRecordingChange={handleRecordingChange}
+@@ -875,10 +908,11 @@ export function AskPanel({
+                       presentation="inline"
+                       value={text}
+                       onChange={set}
+-                      disabled={state === 'offline'}
++                      disabled={state === 'offline' || kept !== undefined}
+                       recording={recording}
+                       capture={capture}
+                       transcript={transcript}
++                      stage={voiceStage}
+                       supported={supported}
+                       permissionDenied={permissionDenied}
+                       onRecordingChange={handleRecordingChange}
+diff --git a/ds/src/components/AskPanel/AskPanel.types.ts b/ds/src/components/AskPanel/AskPanel.types.ts
+index 8efcfd82e..0b4b0d26e 100644
+--- a/ds/src/components/AskPanel/AskPanel.types.ts
++++ b/ds/src/components/AskPanel/AskPanel.types.ts
+@@ -63,7 +63,7 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
+    *  Post-answer suggestions stay with their AskAnswer (74هـ) — this
+    *  slot serves the empty greeting and the answer-follow-ups alike.
+    *  DECISIONS.md treatment 2: they HIDE while a recording runs. */
+-  suggestions?: (string | { text: string; line?: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' | 'advice' })[];
++  suggestions?: (string | { text: string; line?: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' | 'advice' | 'product' | 'tasks' })[];
+   /** ASK-2 (البند 9): أهم شيء اليوم، سطر واحد فوق الأمثلة في البداية. ضغطه
+    *  يفتح أمره. لا شيء مهم: لا يُمرَّر. يغيب أثناء الكتابة والتسجيل.
+    *  `waiting` لما فات موعده، والباقي `neutral`. */
+@@ -116,7 +116,19 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
+    *  and the minute, cancelled at «ألغِ» and a host stop). On `ended`
+    *  the panel moves the focus to its SEND button — never the field
+    *  (VOICE §6: the field's focus would open the keyboard). */
+-  onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled', note?: 'silence' | 'minute') => void;
++  onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled', note?: 'silence' | 'minute' | 'saved') => void;
++  /** ASK-2-3: النص يصل بعد ✓. التطبيق يبلّغ أين وصل التسجيل:
++   *  `silent` و`heard` و`working` كما في `VoiceInput.stage`.
++   *  `failed` تعذّر التحويل · `offline` انقطع الإنترنت · `saved` تسجيل بقي
++   *  من قبل، والآن يمكن تحويله. الثلاثة شريط فوق مربع الكتابة، والمربع يبقى
++   *  للكتابة، والميكروفون ينتظر حتى يُحوَّل التسجيل أو يُحذف.
++   *  `time` مدة التسجيل («0:12»). `onRetry` يحوّله، و`onRemove` يحذفه. */
++  voice?: {
++    state: 'silent' | 'heard' | 'working' | 'failed' | 'offline' | 'saved';
++    time?: string;
++    onRetry?: () => void;
++    onRemove?: () => void;
++  };
+   /** Decision 86 §4 case 11: the browser has no speech recognition — the
+    *  host reports it and the mic never renders in the box (VoiceInput's
+    *  own `supported=false`: no button). Its «التسجيل غير متاح في هذا
+diff --git a/ds/src/components/AskPanel/README.md b/ds/src/components/AskPanel/README.md
+index f0c8fff38..9870322b1 100644
+--- a/ds/src/components/AskPanel/README.md
++++ b/ds/src/components/AskPanel/README.md
+@@ -59,3 +59,13 @@
+ ## `notice` (ASK-2، البند 9)
+ 
+ أهم شيء اليوم، سطر واحد فوق الأمثلة. لا شيء مهم: لا يُمرَّر.
++
++## `voice` (ASK-2-3)
++
++النص يصل بعد ✓. `silent` و`heard` و`working` كما في `VoiceInput.stage`.
++و`failed` و`offline` و`saved` شريط فوق مربع الكتابة (`InlineBanner`)، والمربع
++يبقى للكتابة، والميكروفون ينتظر حتى يُحوَّل التسجيل أو يُحذف.
++
++```tsx
++<AskPanel voice={{ state: 'failed', time: '0:12', onRetry: convertAgain, onRemove: deleteRecording }} … />
++```
+diff --git a/ds/src/components/VoiceInput/README.md b/ds/src/components/VoiceInput/README.md
+index 14d027a18..5c33424f5 100644
+--- a/ds/src/components/VoiceInput/README.md
++++ b/ds/src/components/VoiceInput/README.md
+@@ -73,3 +73,20 @@ import { VoiceInput } from '@micro/ds';
+   onRecordingChange={(on, reason, note) => hostReports(on, reason, note)}
+ />
+ ```
++
++## النص يصل بعد ✓: `stage` (ASK-2-3)
++
++بلا `stage` يبقى كل شيء كما كان: النص يصل أثناء الكلام.
++
++| `stage` | متى | ما يظهر |
++|---|---|---|
++| `silent` | يسجّل، ولم يُسمع كلام | الموجة. وبعد 10 ثوانٍ يتوقف |
++| `heard` | سُمع كلام | الموجة. و✓ تبدأ الانتظار |
++| `working` | يتحوّل إلى نص | «ألغِ»، والعلامة التي تفكر، وسطر الانتظار |
++| `saved` | توقف ولم يصبح نصاً | ينتهي الصف، والتطبيق يحتفظ بالتسجيل |
++
++- عند ✓ يصل `(true, 'ended')`: أغلق الميكروفون وابدأ التحويل، ومرّر `working`.
++- وصل النص: مرّره في `transcript`. يصل `(false, 'ended')`، فأزل النص و`stage`.
++- انتهى التحويل بلا كلام: أزل `stage`، فيصل `(false, 'ended', 'silence')`.
++- «ألغِ» يصل `(false, 'cancelled')`: أوقف التحويل واحذف التسجيل.
++- انقطاع الإنترنت لا يوقف التسجيل، لأنه على الهاتف.
+diff --git a/ds/src/components/VoiceInput/VoiceInput.css b/ds/src/components/VoiceInput/VoiceInput.css
+index 8ec7018e9..75a56e8c0 100644
+--- a/ds/src/components/VoiceInput/VoiceInput.css
++++ b/ds/src/components/VoiceInput/VoiceInput.css
+@@ -181,6 +181,18 @@
+   color: var(--mds-color-disabled-fg);
+ }
+ 
++/* ASK-2-3: انتظار النص بعد ✓. السطر ينكسر ولا يُقص. */
++.mds-voice-converting-mark {
++  display: inline-flex;
++  flex: none;
++}
++
++.mds-voice-converting {
++  flex: 1 1 auto;
++  min-inline-size: 0;
++  color: var(--mds-color-text-secondary);
++}
++
+ /* BRIEF 23.14: reduced motion — the bars rest mid-length, the word says
+    «يسجّل». */
+ @media (prefers-reduced-motion: reduce) {
+diff --git a/ds/src/components/VoiceInput/VoiceInput.states.ts b/ds/src/components/VoiceInput/VoiceInput.states.ts
+index 45c252e94..15ee662ac 100644
+--- a/ds/src/components/VoiceInput/VoiceInput.states.ts
++++ b/ds/src/components/VoiceInput/VoiceInput.states.ts
+@@ -13,6 +13,8 @@ export const VoiceInputStates = [
+   'silence-stopped',
+   'review',
+   'heard-nothing',
++  'converting',
++  'saved',
+   'permission-denied',
+   'unsupported',
+   'disabled',
+diff --git a/ds/src/components/VoiceInput/VoiceInput.tsx b/ds/src/components/VoiceInput/VoiceInput.tsx
+index fa60831c6..f490432b6 100644
+--- a/ds/src/components/VoiceInput/VoiceInput.tsx
++++ b/ds/src/components/VoiceInput/VoiceInput.tsx
+@@ -52,9 +52,12 @@
+  */
+ import { useEffect, useRef, useState } from 'react';
+ import { t } from '../../i18n/ar';
++import { getToken } from '../../tokens/tokens';
+ import { CloseIcon, MicIcon, RecordingDoneIcon } from '../../icons';
++import { ignoreOwnClick } from '../../lib/ignore-own-click';
+ import { Button } from '../Button/index';
+ import { IconButton } from '../IconButton/index';
++import { MicroLogo } from '../MicroLogo/index';
+ import { TextArea } from '../TextArea/index';
+ import type { VoiceInputNote, VoiceInputProps } from './VoiceInput.types';
+ import './VoiceInput.css';
+@@ -67,6 +70,22 @@ const WARNING_SECONDS = 50;
+ const SILENCE_SECONDS = 10;
+ const BAR_LEVELS: readonly number[] = [0.4, 0.7, 1, 0.6, 0.35];
+ 
++/** ASK-2-3: انتظار النص بعد ✓. علامة مايكرو التي تفكر، وسطر يتبدّل حين
++ *  يطول الانتظار (المدة نفسها في AskThinking). */
++function Converting() {
++  const [late, setLate] = useState(false);
++  useEffect(() => {
++    const id = window.setTimeout(() => setLate(true), getToken('motion.brand.think.caption-after'));
++    return () => window.clearTimeout(id);
++  }, []);
++  return (
++    <>
++      <span className="mds-voice-converting-mark" aria-hidden="true"><MicroLogo size={24} motion="think" /></span>
++      <span className="mds-voice-converting mds-type-body">{t(late ? 'voice.convertingLate' : 'voice.converting')}</span>
++    </>
++  );
++}
++
+ export function VoiceInput({
+   value,
+   state = 'idle',
+@@ -78,6 +97,7 @@ export function VoiceInput({
+   recording,
+   capture,
+   transcript,
++  stage,
+   onRecordingChange,
+   className,
+   id,
+@@ -114,13 +134,20 @@ export function VoiceInput({
+    * or the host's request is live; the wave runs the moment the press
+    * captured or the host reported the capture (step 4). */
+   const requestActive = recording === true && !consumed;
+-  const clusterOn = pressed !== 'off' || requestActive;
+-  const live = pressed === 'live' || (requestActive && capture === true);
++  /* ASK-2-3: بعد ✓ والنص لم يصل. `waiting` من ✓ نفسها، و`settled` يمنع
++   * أن يعود الانتظار بعد أن انتهى والتطبيق لم يزل `stage`. */
++  const [waiting, setWaiting] = useState<'off' | 'done' | 'minute'>('off');
++  const [settled, setSettled] = useState(false);
++  const converting = !settled && (stage === 'working' || (waiting !== 'off' && stage !== 'saved'));
++  const clusterOn = pressed !== 'off' || (requestActive && !converting) || converting;
++  const live = !converting && (pressed === 'live' || (requestActive && capture === true));
+   const speech = (transcript ?? '').trim();
++  /* التسجيل على الهاتف لا يحتاج اتصالاً: انقطاعه لا يعطّل ✓ ولا «ألغِ». */
++  const dead = disabled && !(stage !== undefined && clusterOn);
+ 
+   const classes = [
+     'mds-voice-input',
+-    disabled ? 'mds-voice-input--disabled' : '',
++    dead ? 'mds-voice-input--disabled' : '',
+     presentation === 'inline' ? 'mds-voice-input--inline' : '',
+     clusterOn ? 'mds-voice-input--recording' : '',
+     className,
+@@ -145,6 +172,60 @@ export function VoiceInput({
+     return () => window.clearTimeout(reset);
+   }, [clusterOn]);
+ 
++  useEffect(() => {
++    if (stage !== 'working') return undefined;
++    return () => {
++      setSettled(false);
++    };
++  }, [stage]);
++
++  /** The composed review text (VOICE §4 case 3: the speech joins the
++   *  field's text with a space; the speech alone when it is empty — the
++   *  amount mode's fill rides the same channel). */
++  const compose = (): string => {
++    const original = value ?? '';
++    return original === '' ? speech : `${original} ${speech}`;
++  };
++
++  /* ASK-2-3: كيف ينتهي الانتظار، أو التسجيل الذي أوقفه التطبيق. نص: إلى
++   * الحقل. `saved`: يبقى عند التطبيق. زالت `stage` بلا نص: لم يُسمع كلام. */
++  const lastStage = useRef(stage);
++  const open = useRef(false);
++  useEffect(() => {
++    const left = stage === undefined && (lastStage.current === 'working' || waiting !== 'off');
++    lastStage.current = stage;
++    if (clusterOn) open.current = true;
++    if (!open.current) return;
++    const result =
++      stage === 'saved' ? 'saved'
++      : (converting || left) && speech !== '' ? 'text'
++      : left && !settled ? 'silence'
++      : undefined;
++    if (result === undefined) {
++      if (!clusterOn) open.current = false;
++      return;
++    }
++    open.current = false;
++    endReported.current = true;
++    const minute = waiting === 'minute';
++    queueMicrotask(() => {
++      setPressed('off');
++      setConsumed(true);
++      setWaiting('off');
++      setSettled(stage === 'working');
++      setSeconds(0);
++      setHeard(result !== 'silence');
++      if (result === 'text') {
++        const composed = compose();
++        onChange?.(composed);
++        setEndedAnnouncement(t('voice.reviewAnnouncement').replace('{text}', composed));
++        if (presentation === 'bar') requestAnimationFrame(() => sendRef.current?.focus());
++      }
++      onRecordingChange?.(false, 'ended', result === 'text' ? (minute ? 'minute' : undefined) : result);
++    });
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++  }, [stage, speech, converting, clusterOn]);
++
+   /* The cluster's rise and fall: the rise reports the visual state (no
+    * reason — the `started` report waits for the capture, step 4) and the
+    * ARMING cluster's only control («ألغِ») takes the focus (the field is
+@@ -204,20 +285,21 @@ export function VoiceInput({
+     return () => window.clearInterval(timer);
+   }, [live]);
+ 
+-  /** The composed review text (VOICE §4 case 3: the speech joins the
+-   *  field's text with a space; the speech alone when it is empty — the
+-   *  amount mode's fill rides the same channel). */
+-  const compose = (): string => {
+-    const original = value ?? '';
+-    return original === '' ? speech : `${original} ${speech}`;
+-  };
+-
+   /** ✓ — the recording ends with the text placed for REVIEW (never sent):
+    * the composed text rides onChange, the polite line reads it then
+    * «راجع النص قبل الإرسال.», and the focus moves to the send button
+    * (the bar's own; the inline host listens to the `ended` report).
+    * Nothing heard: the state-13 line and the mic back (case 13). */
+   const finish = (atMinute = false): void => {
++    if (stage === 'heard' && speech === '') {
++      setPressed('off');
++      setConsumed(true);
++      setSettled(false);
++      setWaiting(atMinute ? 'minute' : 'done');
++      onRecordingChange?.(true, 'ended');
++      requestAnimationFrame(() => cancelRef.current?.focus());
++      return;
++    }
+     setPressed('off');
+     setConsumed(true);
+     setSeconds(0);
+@@ -249,7 +331,7 @@ export function VoiceInput({
+       const stop = window.setTimeout(() => finish(true), 0);
+       return () => window.clearTimeout(stop);
+     }
+-    if (seconds >= SILENCE_SECONDS && speech === '') {
++    if (seconds >= SILENCE_SECONDS && speech === '' && stage !== 'heard') {
+       const stop = window.setTimeout(() => {
+         setPressed('off');
+         setConsumed(true);
+@@ -262,7 +344,7 @@ export function VoiceInput({
+     }
+     return undefined;
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+-  }, [seconds, live, speech]);
++  }, [seconds, live, speech, stage]);
+ 
+   /* VOICE §4 case 17 (and 16's spirit — the mic DIED): the host disabled
+    * the input mid-session — a live cluster with dead buttons can never
+@@ -274,7 +356,7 @@ export function VoiceInput({
+   useEffect(() => {
+     const rose = disabled && !wasDisabled.current;
+     wasDisabled.current = disabled;
+-    if (!rose || !live || requestActive) return undefined;
++    if (!rose || !live || requestActive || stage !== undefined) return undefined;
+     const stop = window.setTimeout(() => {
+       setPressed('off');
+       setConsumed(true);
+@@ -289,6 +371,10 @@ export function VoiceInput({
+   /** «ألغِ» — the recording dies alone: nothing is composed, the field's
+    *  text is untouched, the report says `cancelled`. */
+   const cancel = (): void => {
++    ignoreOwnClick();
++    setWaiting('off');
++    setSettled(stage === 'working');
++    open.current = false;
+     setPressed('off');
+     setConsumed(true);
+     setSeconds(0);
+@@ -309,7 +395,7 @@ export function VoiceInput({
+   const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+   const pastWarning = seconds >= WARNING_SECONDS;
+   const liveWord = speech !== '' ? transcript : t('voice.recordingWord');
+-  const statusLabel = live ? t('voice.recording') : t('voice.moment');
++  const statusLabel = converting ? t('voice.converting') : live ? t('voice.recording') : t('voice.moment');
+   const announcement = live ? t('voice.started') : clusterOn ? '' : endedAnnouncement;
+ 
+   /** The shared recording cluster (§3.2): «ألغِ» at the start, the wave +
+@@ -321,7 +407,7 @@ export function VoiceInput({
+         ref={cancelRef}
+         label={t('voice.cancel')}
+         onPress={cancel}
+-        disabled={disabled}
++        disabled={dead}
+         className="mds-voice-cancel"
+       >
+         <CloseIcon size={24} />
+@@ -343,6 +429,8 @@ export function VoiceInput({
+               {pastWarning ? ` ${t('voice.tenLeft')}` : ''}
+             </span>
+           </>
++        ) : converting ? (
++          <Converting />
+         ) : (
+           <span className="mds-voice-live mds-type-body" aria-hidden="true">{t('voice.moment')}</span>
+         )}
+@@ -352,7 +440,7 @@ export function VoiceInput({
+           ref={finishRef}
+           label={t('voice.stop')}
+           onPress={() => finish(false)}
+-          disabled={disabled}
++          disabled={dead}
+           className="mds-voice-finish"
+         >
+           <RecordingDoneIcon size={24} />
+diff --git a/ds/src/components/VoiceInput/VoiceInput.types.ts b/ds/src/components/VoiceInput/VoiceInput.types.ts
+index ecaf4c2b2..2c5d74440 100644
+--- a/ds/src/components/VoiceInput/VoiceInput.types.ts
++++ b/ds/src/components/VoiceInput/VoiceInput.types.ts
+@@ -24,8 +24,10 @@ export type VoiceInputReportReason = 'started' | 'ended' | 'cancelled';
+  *  the conversation keeps for writing (MICRO-ASK-VOICE-1.0 §4 cases
+  *  9–12: a line, and the conversation stays for typing; R5/2) — so the
+  *  note rides the `ended` report to the host, which paints it in its
+- *  own line above the box (AskPanel's `mds-ask-panel-voice-notice`). */
+-export type VoiceInputNote = 'silence' | 'minute';
++ *  own line above the box (AskPanel's `mds-ask-panel-voice-notice`).
++ *  `saved` (ASK-2-3): the recording did not become text, and the host
++ *  keeps it. */
++export type VoiceInputNote = 'silence' | 'minute' | 'saved';
+ 
+ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'children'> {
+   /** The text that sits in the field BEFORE the recording (the review
+@@ -82,6 +84,15 @@ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
+    *  also cancels the 10-second silence guard (case 14: a stray press
+    *  never leaves the microphone open). */
+   transcript?: string;
++  /** ASK-2-3: النص يصل بعد ✓ لا أثناء الكلام. بلا هذه الخاصية يبقى
++   *  السلوك كما كان. التطبيق يبلّغ أين وصل التسجيل:
++   *  `silent` يسجّل ولم يُسمع كلام بعد · `heard` سُمع كلام، فلا يتوقف بعد
++   *  10 ثوانٍ، و✓ تبدأ الانتظار · `working` يتحوّل إلى نص الآن (بعد ✓، أو
++   *  بإعادة المحاولة) · `saved` توقف ولم يصبح نصاً، والتطبيق يحتفظ به.
++   *  حين يصل النص يمرره في `transcript`. وإن انتهى التحويل بلا نص يزيل
++   *  الخاصية، فيظهر «لم يُلتقط صوت واضح».
++   *  عند ✓ يصل البلاغ `(true, 'ended')`: أغلق الميكروفون وابدأ التحويل. */
++  stage?: 'silent' | 'heard' | 'working' | 'saved';
+   /** Decision 74(هـ) + VOICE §7: reports the recording's visual state
+    *  and the three reports — `true` the moment the cluster takes the
+    *  field's place (arming or live; the host hides its placeholder and
+diff --git a/ds/src/i18n/ar-domains.ts b/ds/src/i18n/ar-domains.ts
+index 168199c3d..b1142f069 100644
+--- a/ds/src/i18n/ar-domains.ts
++++ b/ds/src/i18n/ar-domains.ts
+@@ -514,6 +514,10 @@ export const arDomains = {
+   'ask.assistant.refuse': { kind: 'button', text: 'لا أوافق' },
+   'ask.remember.title': { kind: 'title', text: 'هل أتذكّر هذا؟' },
+   'ask.remember.note': { kind: 'sentence', text: 'قد يُرسل مع أسئلتك إلى المساعد الذكي. تحذفه متى شئت من الإعدادات.' },
++  'ask.remember.project': { kind: 'sentence', text: 'يُحفظ لمشروع {name} وحده.' },
++  'ask.remember.fullTitle': { kind: 'title', text: 'القائمة ممتلئة' },
++  'ask.remember.full': { kind: 'sentence', text: 'يتذكّر المساعد {count} معلومة لكل مشروع. احذف واحدة لتحفظ هذه.' },
++  'ask.remember.open': { kind: 'button', text: 'افتح القائمة' },
+   'ask.remember.field': { kind: 'title', text: 'ما سأتذكّره' },
+   'ask.remember.yes': { kind: 'button', text: 'نعم' },
+   'ask.remember.no': { kind: 'button', text: 'لا' },
+diff --git a/ds/src/i18n/ar.ts b/ds/src/i18n/ar.ts
+index 875b9eae8..66074dd3e 100644
+--- a/ds/src/i18n/ar.ts
++++ b/ds/src/i18n/ar.ts
+@@ -503,6 +503,14 @@ export const arBase = {
+   // «ألغِ» داخل المربع (3.2): يحذف التسجيل وحده — لا محادثة ولا بطاقة
+   // ولا نصاً كان مكتوباً — ويُعالَج كإلغاء في تقارير بدأ/انتهى/أُلغي.
+   'voice.cancel': { kind: 'button', text: 'ألغِ التسجيل' },
++  // ASK-2-3: النص يصل بعد ✓. الانتظار، ثم التسجيل الذي لم يصبح نصاً.
++  'voice.converting': { kind: 'help', text: 'جارٍ تحويل الصوت إلى نص…' },
++  'voice.convertingLate': { kind: 'help', text: 'ما زال التحويل جارياً…' },
++  'voice.convertFailed': { kind: 'error', text: 'تعذّر تحويل تسجيلك إلى نص. التسجيل محفوظ على هاتفك.' },
++  'voice.savedOffline': { kind: 'sentence', text: 'تسجيلك محفوظ على هاتفك، ومدته {time}. حوّله إلى نص حين يعود الإنترنت.' },
++  'voice.savedLine': { kind: 'sentence', text: 'لديك تسجيل لم يصبح نصاً، مدته {time}.' },
++  'voice.convert': { kind: 'button', text: 'حوّله إلى نص' },
++  'voice.remove': { kind: 'button', text: 'احذف التسجيل' },
+   'title.voiceInput': { kind: 'title', text: 'الإدخال الصوتي' },
+   // R6 (micro-r6، القرار 93): صفحة حركة الشعار في المختبر — كل كلماتها
+   // من هنا. «اللحظة بالميلي ثانية» صيغة صفحة التجربة نفسها.
+diff --git a/ds/src/lib/ignore-own-click.ts b/ds/src/lib/ignore-own-click.ts
+new file mode 100644
+index 000000000..ef1a04374
+--- /dev/null
++++ b/ds/src/lib/ignore-own-click.ts
+@@ -0,0 +1,23 @@
++/**
++ * ignore-own-click.ts — ASK-2-3. الضغطة تعمل عند رفع الإصبع، فإن اختفى
++ * زرها وقعت نقرتها نفسها على ما صار مكانه: سؤال يُرسل وحده، أو حقل يفتح
++ * لوحة المفاتيح. يُستدعى قبل فعل كهذا، فتُهمل تلك النقرة وحدها.
++ */
++
++/** المدة التي يعدّها `usePress` نقرة الضغطة نفسها. */
++const OWN_CLICK_MS = 100;
++
++export function ignoreOwnClick(): void {
++  const stop = (event: MouseEvent) => {
++    // نقرة لوحة المفاتيح وقارئ الشاشة (detail 0) ضغطة جديدة، فلا تُهمل.
++    if (event.detail === 0) return;
++    event.preventDefault();
++    event.stopPropagation();
++  };
++  window.addEventListener('mousedown', stop, true);
++  window.addEventListener('click', stop, true);
++  window.setTimeout(() => {
++    window.removeEventListener('mousedown', stop, true);
++    window.removeEventListener('click', stop, true);
++  }, OWN_CLICK_MS);
++}

@@ -327,6 +327,7 @@ function PriceTierTableGarden() {
 function SupplierHeaderGarden() {
   return (
     <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['quote.approved'].text}</span>
         <SupplierHeader label="مخبز الأصيل للجملة" caption="إربد · شارع الجامعة" items={12} approved />
       </div>
@@ -343,6 +344,7 @@ function SupplierHeaderGarden() {
 function ListingStatusBadgeGarden() {
   return (
     <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.reviewPending'].text}</span>
         <ListingStatusBadge tone="waiting" />
       </div>
