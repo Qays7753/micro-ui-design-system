@@ -2155,6 +2155,12 @@ const NOTIF_DEMO_IDS = {
             <Money value="12.500" direction="in" unit="none" data-ds-check="money-unit-none" />
             <Money value="3.250" direction="out" unit="none" />
           </div>
+          {/* 276/6 (ROUND-FIX ب1): «د» أصغر في سعر السوق الكبير */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.moneyUnitSmall')}</span>
+            <Money value="120" size="lg" unit="small" />
+            <Money value="1,250.750" size="lg" unit="small" />
+          </div>
         </section>
 
         {/* ---- BeforeAfter (MICRO-R3-2 4-edit-movement §3 — القرار 89):
@@ -3101,7 +3107,13 @@ const NOTIF_DEMO_IDS = {
               label="صافي ربحك هذا الشهر"
               value="440.000"
               trailing={t('money.unit')}
-              direction={<><DeltaUpIcon /><span>{hidden ? 'أعلى من الشهر الماضي' : 'أعلى من الشهر الماضي بـ 60 د'}</span></>}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>أعلى من الشهر الماضي بـ </span>
+                  <Money size="inherit" value="60" />
+                </>
+              }
               split={{ in: { value: '1280.000', change: hidden ? 'أعلى من الشهر الماضي' : '↑ 18% عن الشهر الماضي' }, out: { value: '840.000', change: hidden ? 'أقل من الشهر الماضي' : '↓ 9% عن الشهر الماضي' } }}
               draft={[3.1, 4.4, 3.9, 5.2, 6.0, 5.6, 7.1]}
               onChange={(visible) => setHidden(!visible)}
@@ -4295,7 +4307,7 @@ const NOTIF_DEMO_IDS = {
             <Button
               variant="text"
               size="sm"
-              onClick={() => setAskLabelShown((v) => !v)}
+              onPress={() => setAskLabelShown((v) => !v)}
               data-ds-exempt=""
             >
               {askLabelShown ? t('ask.foldAfterOpen') : t('ask.showLabelAgain')}
@@ -4662,6 +4674,7 @@ const NOTIF_DEMO_IDS = {
                         ],
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                     : {
                         label: 'نتائج البحث',
@@ -4669,6 +4682,7 @@ const NOTIF_DEMO_IDS = {
                         message: `لا نتائج لـ«${searchResultsQuery.trim()}».`,
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                   : undefined
               }
@@ -4687,8 +4701,32 @@ const NOTIF_DEMO_IDS = {
                 message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
                 onSelect: (v) => setToastText(v),
                 onDismiss: () => setSearchResultsMessage(''),
+                placement: 'inline',
               }}
             />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.drop')}</span>
+            {/* البند 304 (m21): the phone page shows the results IN the page
+                flow (the two rows above). The admin window's floating panel
+                (the default `drop`) is shown here only inside a stage that
+                reserves its height, so the catalog's next section is never
+                covered. */}
+            <div className="lab-drop-stage">
+              <SearchField
+                data-ds-check="search-field-drop"
+                label={t('search.in', { area: t('title.movements') })}
+                value={searchResultsMessage}
+                onChange={setSearchResultsMessage}
+                results={{
+                  label: 'نتائج البحث',
+                  groups: [],
+                  message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
+                  onSelect: (v) => setToastText(v),
+                  onDismiss: () => setSearchResultsMessage(''),
+                }}
+              />
+            </div>
           </div>
         </section>
 
@@ -5122,7 +5160,7 @@ const NOTIF_DEMO_IDS = {
             />
             {/* قانون المختبر: الأسبوع المطوي مرئي — سطر يتبع حالة الطي
                 فكل ضغطة سهم أو وسط تغيّره (الشهر قد لا يتغير داخل الشهر). */}
-            <span className="lab-tech">{`الأسبوع المطوي: ${barFoldFrom}`}</span>
+            <span className="lab-tech">الأسبوع المطوي: {IsolatedText({ text: barFoldFrom })}</span>
           </div>
           {/* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): placement="card" —
               رأس بطاقة سطران (العنوان والسطر التحتاني) والسهمان في
@@ -5209,7 +5247,7 @@ const NOTIF_DEMO_IDS = {
           {/* البند 4 (جولة المكوّنات): أيام معطّلة بعد الحد الأقصى —
               المربعات بعد max بلا لمس ولا تغيير. */}
           <div className="lab-row lab-row--full">
-            <span className="lab-label">أيام معطّلة بعد الحد الأقصى (max=15/11/2026)</span>
+            <span className="lab-label">أيام معطّلة بعد الحد الأقصى (max={IsolatedText({ text: '15/11/2026' })})</span>
             <MonthGrid
               className="lab-month-full"
               month="11/2026"

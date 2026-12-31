@@ -210,6 +210,12 @@
   color: inherit;
 }
 
+/* 276/6 (ROUND-FIX ب1): the market's big price draws «د» smaller —
+   type.money-unit-small-size (DIAGNOSIS 327). */
+.mds-money--unit-small .mds-money-unit {
+  font-size: var(--mds-type-money-unit-small-size);
+}
+
 /* §5: the unit «د» — text-secondary, weight 400, NEVER colored; on the
    hero it takes the anchor's own secondary. */
 .mds-money-unit {

@@ -2092,6 +2092,10 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
     };
+    readonly 'lab.moneyUnitSmall': {
+        readonly kind: "help";
+        readonly text: "«د» أصغر — سعر السوق الكبير";
+    };
     readonly 'lab.periodCardRow': {
         readonly kind: "help";
         readonly text: "رأس البطاقة — الأسبوع الحالي";
@@ -4459,6 +4463,10 @@ export declare const arBase: {
     readonly 'state.message': {
         readonly kind: "badge";
         readonly text: "رسالة";
+    };
+    readonly 'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
     };
     readonly 'state.driverDensity': {
         readonly kind: "badge";
@@ -9828,6 +9836,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
     };
+    'lab.moneyUnitSmall': {
+        readonly kind: "help";
+        readonly text: "«د» أصغر — سعر السوق الكبير";
+    };
     'lab.periodCardRow': {
         readonly kind: "help";
         readonly text: "رأس البطاقة — الأسبوع الحالي";
@@ -12111,6 +12123,10 @@ export declare const ar: {
     'state.message': {
         readonly kind: "badge";
         readonly text: "رسالة";
+    };
+    'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
     };
     'state.driverDensity': {
         readonly kind: "badge";

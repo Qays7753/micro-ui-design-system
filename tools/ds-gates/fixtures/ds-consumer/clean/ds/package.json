@@ -10,7 +10,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./tailwind-theme.css": "./dist/tailwind-theme.css"
   },
   "peerDependencies": {
     "react": "^19",

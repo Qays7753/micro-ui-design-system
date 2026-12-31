@@ -44,7 +44,7 @@ describe('StatusBadge (BRIEF 23.6)', () => {
     expect(svg!.querySelector('path')!.getAttribute('d')).toContain('M224,128');
   });
 
-  it('caps the width at 160 and truncates the word with «…» (23.20)', () => {
+  it('caps the width at 160 (23.20); past two wrapped lines the word takes «…»', () => {
     const { container } = render(<StatusBadge tone="neutral" />);
     const badge = container.querySelector('.mds-status-badge')!;
     expect(badge.className).toContain('mds-status-badge');
@@ -111,6 +111,32 @@ describe('StatusBadge icon (MANAGE §3.7 — PLAN-MANAGE MA3.7)', () => {
     // the cap stays: a long word still clips at 160 (23.20)
     expect(rootBlock).toContain('max-width: var(--mds-size-badge-max-width)');
     expect(rootBlock).toContain('overflow: hidden');
+  });
+
+  it('DIAGNOSIS 380 (D10/D11): the approved words stay whole on the 200% font — the word wraps between its words up to two lines, and a row squeezes the badge only down to its longest word', () => {
+    // The defect (lab, 200% font): one nowrap line under the fixed 160 cap
+    // cut «مبلغ متأخر واحد» (153px of text) into 142px with «…», and a
+    // long title beside the badge shrank «غير مكتمل» to a 62px label.
+    // The text is the owner's (D11): the component gives way, not the word.
+    const css = readFileSync(join(__dirname, 'StatusBadge.css'), 'utf8');
+    const rootBlock = css.split('.mds-status-badge {')[1]?.split('}')[0] ?? '';
+    const labelBlock = css.split('.mds-status-badge-label {')[1]?.split('}')[0] ?? '';
+    // the flex row may shrink the badge only to its longest word
+    expect(rootBlock).toContain('min-width: min-content');
+    // the word wraps between its words, two lines at most, never «…» on line one
+    expect(labelBlock).toContain('white-space: normal');
+    expect(labelBlock).toContain('-webkit-line-clamp: 2');
+    expect(labelBlock).not.toContain('white-space: nowrap');
+    expect(labelBlock).not.toContain('text-overflow: ellipsis');
+    // a word never breaks inside itself
+    expect(labelBlock).toContain('overflow-wrap: break-word');
+    // the two approved words of the item ride the label whole — never shortened
+    for (const key of ['debt.oneOverdue', 'askDraft.badgeMissing'] as const) {
+      const { unmount } = render(<StatusBadge tone="waiting" label={ar[key].text} />);
+      const label = document.querySelector('.mds-status-badge-label');
+      expect(label?.textContent).toBe(ar[key].text);
+      unmount();
+    }
   });
 });
 

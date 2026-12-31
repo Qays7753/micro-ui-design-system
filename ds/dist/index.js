@@ -520,7 +520,9 @@ const De = {
     "notification-stack-shift": 10,
     "notifications-empty-top": 96,
     "page-search-clear": 58,
-    "page-search-padding": 14
+    "page-search-padding": 14,
+    "notification-skeleton-line-gap": 5,
+    "notifications-near-top": 40
   },
   radius: {
     "2xs": 4,
@@ -809,6 +811,7 @@ const De = {
     "notification-stack": 36,
     "notifications-art": 120,
     "page-search-end": 104,
+    "context-bar-loading-row-share": "60%",
     "row-circle": 40,
     "row-circle-category": 36,
     "row-fils": "75%",
@@ -842,7 +845,9 @@ const De = {
     "tier-cards-stack-max": "15rem",
     "stepper-value": 44,
     "step-key": 44,
-    "project-camera-badge": 26
+    "project-camera-badge": 26,
+    "context-bar-loading-row-max": 240,
+    "photo-crop-scrim-spread": 999
   },
   motion: {
     duration: {
@@ -875,6 +880,7 @@ const De = {
       tile: 0.97
     },
     "press-cancel-px": 8,
+    "press-scale-collapse-bar": 0.6,
     "response-max-ms": 100,
     gesture: {
       "release-slope": 4.55,
@@ -1332,6 +1338,8 @@ const De = {
     "chart-area-opacity": 0.08,
     "bar-width-ratio": 0.6,
     "photo-columns": 3,
+    "notification-row-gone-opacity": 0.55,
+    "photo-crop-control-disabled-opacity": 0.5,
     "timeline-hours": 48
   }
 };
@@ -2667,6 +2675,7 @@ const Qo = {
   "lab.moneyTitle": { kind: "badge", text: "مقاس العنوان" },
   "lab.money85Circles": { kind: "badge", text: "الدوائر الثلاث" },
   "lab.moneyUnitNone": { kind: "help", text: "بلا «د» — رأس اليوم" },
+  "lab.moneyUnitSmall": { kind: "help", text: "«د» أصغر — سعر السوق الكبير" },
   // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.
   "lab.periodCardRow": { kind: "help", text: "رأس البطاقة — الأسبوع الحالي" },
   "lab.periodCardFarRow": { kind: "help", text: "رأس البطاقة — قبل أسبوعين" },
@@ -3306,6 +3315,7 @@ const Qo = {
   "state.stretch": { kind: "badge", text: "بعرض الحاوية" },
   "state.results": { kind: "badge", text: "نتائج" },
   "state.message": { kind: "badge", text: "رسالة" },
+  "state.drop": { kind: "badge", text: "لوحة منسدلة" },
   "state.driverDensity": { kind: "badge", text: "كثافة السائق" },
   "state.emptySection": { kind: "badge", text: "فارغ" },
   "title.tile": { kind: "title", text: "البلاطات" },
@@ -8865,6 +8875,9 @@ function Ne({
      * CSS owns the 68%/500/0.9 and the one-color rest (§5's ordinary
      * text-secondary steps aside; «جزء من المبلغ»). */
     h === "small" ? "mds-money--fils-small" : "",
+    /* 276/6 (السوق، ROUND-FIX ب1): the unit «د» at 0.6em of the amount
+       (the market's big price) — type.money-unit-small-size. */
+    c === "small" ? "mds-money--unit-small" : "",
     /* §8-1: the step-down rides EVERY size now — md 16→14 (label-strong)
        joins lg 28→22 and hero 40→28: «1,472.000 د» never leaves its tile
        nor drops below the name (the §8-2 200% row measurement). */
@@ -13474,7 +13487,7 @@ function Oa({
       ref: p,
       id: h,
       style: u,
-      className: ["mds-confirm-sheet", c].filter(Boolean).join(" "),
+      className: ["mds-confirm-sheet", r ? "mds-confirm-sheet--destructive" : "", c].filter(Boolean).join(" "),
       ...f,
       children: /* @__PURE__ */ d(
         _e,
