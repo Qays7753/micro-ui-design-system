@@ -120,11 +120,8 @@
 }
 
 /* كسر السعر بحجم الدينار نفسه (لونٌ وحده ثانوي) — أصلاً هكذا في
- * Money. وحدة «د» تصغر 0.6em كما في النموذج حرفياً (.dpr .nm .u) —
- * خيار ناقص في Money (بند DIAGNOSIS للرابع). */
-.kit-price .mds-money-unit {
-  font-size: 0.6em;
-}
+ * Money. وحدة «د» أصغر (0.6em كما في النموذج .dpr .nm .u) من خيار
+ * Money ‏unit="small" (ROUND-FIX ب1، DIAGNOSIS 327) — بلا قاعدة خارجية. */
 
 .kit-price-prefix,
 .kit-price-unit {
@@ -187,24 +184,6 @@
 
 /* بطاقات الشرائح: بلا هامش فوقها أصلاً في المكوّن، وسعرها 17/24/500
    بخيار size="sm" — المقاسات داخل البطاقة من المكوّن لا من هنا. */
-
-.kit-pc .mds-quantity-stepper-input {
-  font-size: 20px;
-  width: 44px;
-  flex: 0 0 auto;
-  font-weight: 500;
-}
-
-.kit-pc .mds-quantity-stepper-total-value .mds-money {
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 500;
-}
-
-.kit-pc .mds-quantity-stepper-total small {
-  font-size: 13px;
-  line-height: 20px;
-}
 
 /* ── صف المورّد (.rw/.av) ── */
 .kit-rw {

@@ -1,0 +1,146 @@
+/*
+ * AskComputedResult.css — BATCH2-SPECS §7.5. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The Surface with the surface-edge border (on the panel's white
+   background): the metric then 8 then the source link. */
+/* MICRO-ASK-CHAT-1.0 §2.3 (0.20.0): «خط شعري فوقه وتحته، بلا بطاقة» —
+   hairlines above and below (line-table), padding-block space.12; the
+   number and «كيف حُسبت؟» share ONE row (the link at the END side),
+   the context caption stays under. */
+.mds-ask-computed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  border-block: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  padding-block: var(--mds-space-12);
+}
+
+/* §2.3: the number at the start, the source link at the end — one
+   reading row between the hairlines. */
+.mds-ask-computed-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+}
+
+/* 79 (§6): الرقم أولًا بلا صندوق (ف7) — type.number-lg في text-primary،
+   والسياق caption في text-secondary تحته. */
+/* القرار 85 §2.6/§8: the «اسأل» result's number takes the meaning's
+   color through the role tokens; omitted keeps the ordinary ink.
+   البند 197 (DIAGNOSIS): القاعدة الأساس قبل المعدّلات — بعدها كانت
+   تلغيها (خصوصية واحدة والترتيب يحكم) فتبقى ألوان المعنى ميتة. */
+/* ع5 (التصليح 0.20.0): عنقود المبلغ كما في Money — الأرقام داخل العزل
+   والوحدة أخت خارج العزل بفجوة الوحدة الرمزية نفسها (BRIEF 8)؛
+   الرقم يحمل mds-number-lg (الصنف الحقيقي للنوع number-lg مع الأرقام
+   المتساوية العرض — إذ «mds-type-number-lg» لم يكن له تعريف في
+   المكتبة فرسم الرقم بـ16 الموروث بدل 28) والوحدة ترث مقاس العنقود
+   وتستبدل عائلة خط المبالغ كوحدة Money نفسها. */
+.mds-ask-computed-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
+  color: var(--mds-color-text-primary);
+}
+
+/* ع5: نمط وحدة Money (§5 من ملفه) — text-secondary ووزن 400 وعائلة
+   سطر المبالغ؛ لا تلوّن أبدًا حتى بلون المعنى. */
+.mds-ask-computed-unit {
+  font-family: var(--mds-type-amount-row-font);
+  color: var(--mds-color-text-secondary);
+  font-weight: 400;
+}
+
+.mds-ask-computed-value--in {
+  color: var(--mds-role-money-in);
+}
+
+.mds-ask-computed-value--out {
+  color: var(--mds-role-money-out);
+}
+
+.mds-ask-computed-value--transfer {
+  color: var(--mds-role-money-transfer);
+}
+
+.mds-ask-computed-value--loss {
+  color: var(--mds-role-money-below);
+}
+
+/* MICRO-R8: كلمة الحالة مكان الرقم. خط النص، لا خط الأرقام. */
+.mds-ask-computed-word {
+  font-family: var(--mds-type-title-screen-font);
+  font-size: var(--mds-type-title-screen-size);
+  font-weight: var(--mds-type-title-screen-weight);
+  line-height: var(--mds-type-title-screen-line);
+}
+
+.mds-ask-computed-context {
+  color: var(--mds-color-text-secondary);
+}
+
+/* 79 (§6، ف21): «كيف حُسبت؟» زر نصي بلون brand-text بلا خط تحته —
+   العنصر كله يُضغط. §2.3: على سطر الرقم نفسه في النهاية — لمس 48
+   بحشوة سفلية مع هامش معاكس فلا يزحف السطر (م3 نفسها). */
+.mds-ask-computed-link {
+  display: inline-grid;
+  justify-self: end;
+  border: none;
+  background: transparent;
+  padding-block: var(--mds-space-12);
+  margin-block: calc(-1 * var(--mds-space-12) + var(--mds-space-8)) calc(-1 * var(--mds-space-12));
+  padding-inline: 0;
+  /* النموذج (.lnk height:48): لمس الرابط 48 كاملاً — الحشوة وحدها 44. */
+  min-block-size: var(--mds-size-touch-min);
+  /* ف21/النموذج (.lnk): label-strong 14/600 — بلا اختزال الخط
+     الشامل (كان يلغي صنف النوع كله فسقط الرابط إلى جسم 16/400). */
+  cursor: pointer;
+  color: var(--mds-color-brand-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-computed-link:active {
+  /* 23.2 (الجنس المحال من جولة 117): الضغط يغيّر الخلفية/الشكل —
+     قناة اللون وحدها (#0E3E46→#0A2F35) لا تلتقطها الأداة؛ تعبئة
+     surface-pressed تصل قناة الخلفية كأزرار المكتبة كلها. */
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-ask-computed-link:disabled {
+  color: var(--mds-color-disabled-fg);
+  text-decoration: none;
+  cursor: default;
+}
+
+.mds-ask-computed-link:disabled:active {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The way line inside the source sheet. */
+.mds-ask-computed-way {
+  color: var(--mds-color-text-secondary);
+}
+
+/* ---- ASK-2 ---- */
+
+/* `link`: الزر وحده تحت الجملة. لمسه 48 كاملاً، بلا خطين. */
+.mds-ask-computed-only-link {
+  display: flex;
+}
+
+.mds-ask-computed-only-link > .mds-ask-computed-link {
+  align-items: center;
+  margin-block: 0;
+}
+
+/* رأس الورقة: أي رقم هذا، وكم، ومن أي فترة. */
+.mds-ask-computed-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}

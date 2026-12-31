@@ -34,7 +34,7 @@ import type { DataState } from '../../lib/types';
  * display family — the balance head's total («مبالغ عند السائقين»), a
  * size the sim used to force from its screen CSS.
  */
-export type MoneySize = 'md' | 'lg' | 'hero' | 'title' | 'inherit';
+export type MoneySize = 'md' | 'lg' | 'hero' | 'title' | 'section' | 'inherit';
 
 /**
  * Money data states (BRIEF 8: a missing value shows «—», a loading one the
@@ -111,8 +111,10 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
    *  — and it drops it in every visual state (the hidden bullets render
    *  «••••» alone). The reader keeps the full words WITH the currency
    *  from formatMoney (23.17 — the visual drop is not a reader drop);
-   *  the missing «—» never carried a unit anyway (§3.1). */
-  unit?: 'shown' | 'none';
+   *  the missing «—» never carried a unit anyway (§3.1). 'small' keeps
+   *  the unit and draws it at type.money-unit-small-size (0.6em of the
+   *  amount) — the market's big price alone (276/6, DIAGNOSIS 327). */
+  unit?: 'shown' | 'none' | 'small';
   /** Whole dinars (لوحة المؤشرات، micro-final/4-dashboard): an amount
    *  whose fils are exactly zero renders WITHOUT its decimal part —
    *  «1.379 د» not «1.379.000 د»; an amount WITH fils keeps its three
