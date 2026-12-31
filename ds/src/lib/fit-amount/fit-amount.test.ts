@@ -55,9 +55,18 @@ describe('pickFitStep', () => {
     expect(HERO_200[index]).toBe(36);
   });
 
-  it('when nothing fits the last eligible step is chosen (the smallest readable size)', () => {
+  it('inside its own box, when nothing fits the last eligible step is chosen (as readable as the box allows)', () => {
     expect(pickFitStep(400, 80, 24, HERO_200, 10)).toBe(5);
     expect(pickFitStep(400, 44, 24, HERO_200, 10)).toBe(5);
+  });
+
+  it('inside another component\'s row, when nothing fits the CSS floor stands — the box is the defect, not the amount', () => {
+    // the needs-you row at 320/100% (probe a1): 66px of «45.000 د» in a row
+    // that overflows by 34px whatever the amount does
+    expect(pickFitStep(66, 16, 4, [16, 14, 13], 32, 'floor')).toBe(0);
+    expect(pickFitStep(66, 16, 4, [16, 14, 13], 32, 'last')).toBe(2);
+    // and when a step does fit, the run mode picks it like the box mode
+    expect(pickFitStep(66, 16, 4, [16, 14, 13], 60, 'floor')).toBe(1);
   });
 
   it('the fixed unit is not scaled with the digits', () => {
@@ -203,12 +212,15 @@ describe('measureFit — box mode (Metric, HeroSurface, AmountField)', () => {
 describe('edgesAvailable — run mode (Money in other components\' rows)', () => {
   const viewport = (width: number) => Object.defineProperty(document.documentElement, 'clientWidth', { value: width, configurable: true });
 
-  it('a run inside its parent, its clipping ancestor and the viewport fits (Infinity)', () => {
+  it('a run inside its clipping ancestor and the viewport fits (Infinity)', () => {
     stubCss();
     viewport(360);
     const run = fakeEl(143, 200); // 200..343 inside 360
-    const parent = fakeEl(160, 200);
-    run.parentElement = parent;
+    const row = fakeEl(160, 200);
+    const card = fakeEl(360, 0);
+    CSS_BY_ELEMENT.set(card, { overflowX: 'hidden' });
+    run.parentElement = row;
+    row.parentElement = card;
     expect(edgesAvailable(run as unknown as HTMLElement, 143)).toBe(Infinity);
   });
 
@@ -224,21 +236,30 @@ describe('edgesAvailable — run mode (Money in other components\' rows)', () =>
     expect(edgesAvailable(run as unknown as HTMLElement, 124)).toBe(47);
   });
 
-  it('the parent\'s content edges count even when nothing clips (the amount left its tile)', () => {
+  it('beyond the viewport alone (no cutting box): the viewport edge is the limit', () => {
     stubCss();
     viewport(360);
-    const run = fakeEl(120, 250); // 250..370
-    const parent = fakeEl(100, 250);
-    CSS_BY_ELEMENT.set(parent, { paddingRight: '10px' });
+    const run = fakeEl(120, 300); // 300..420
+    const parent = fakeEl(200, 220); // visible overflow: no edge of its own
     run.parentElement = parent;
-    // sticks 10px past the parent's content edge (340) → 120 − 30 = 90
-    expect(edgesAvailable(run as unknown as HTMLElement, 120)).toBe(90);
+    expect(edgesAvailable(run as unknown as HTMLElement, 120)).toBe(60);
   });
 
-  it('a scroller (overflow-x: auto) is not a clipping ancestor — its chips are meant to scroll', () => {
+  it('a visible-overflow parent is no edge — a price resting in the card\'s padding is whole (listing prices at 320)', () => {
+    stubCss();
+    viewport(320);
+    const run = fakeEl(96, 206); // 206..302, 10px past its column
+    const price = fakeEl(114, 178); // 178..292, overflow visible
+    const body = fakeEl(122, 178);
+    run.parentElement = price;
+    price.parentElement = body;
+    expect(edgesAvailable(run as unknown as HTMLElement, 96)).toBe(Infinity);
+  });
+
+  it('a scroller (overflow-x: auto) owns its run — its chips are meant to scroll', () => {
     stubCss();
     viewport(360);
-    const run = fakeEl(120, 300);
+    const run = fakeEl(120, 300); // 300..420, past the viewport
     const scroller = fakeEl(200, 160);
     CSS_BY_ELEMENT.set(scroller, { overflowX: 'auto' });
     run.parentElement = scroller;

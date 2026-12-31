@@ -80,11 +80,15 @@ function unitGap(unit: HTMLElement): number {
   return parent ? parseFloat(getComputedStyle(parent).columnGap) || 0 : 0;
 }
 
-/** A box's content edges (padding excluded) in viewport px. */
+/**
+ * A box's visible edges in viewport px: the padding box (the border taken
+ * out). Overflow is cut at the padding edge, and a run that rests inside a
+ * parent's padding is visible and whole — it is no overflow.
+ */
 function edges(el: HTMLElement): { left: number; right: number } {
   const r = el.getBoundingClientRect();
   const cs = getComputedStyle(el);
-  return { left: r.left + (parseFloat(cs.paddingLeft) || 0), right: r.right - (parseFloat(cs.paddingRight) || 0) };
+  return { left: r.left + (parseFloat(cs.borderLeftWidth) || 0), right: r.right - (parseFloat(cs.borderRightWidth) || 0) };
 }
 
 /**
@@ -98,36 +102,31 @@ export function edgesAvailable(el: HTMLElement, natural: number): number {
   // Fully off-screen (a closed side panel, an off-canvas page): nothing to decide.
   if (r.right <= 0 || r.left >= vw) return Infinity;
   const parent = el.parentElement;
-  let over = 0;
-  // A SCROLLER (chips, a week strip) is meant to carry content past its
-  // edge: a run inside one answers to nothing — not its parent, not the
-  // scroller, not the viewport.
-  let scrolled = false;
+  // Up to the nearest box that cuts or scrolls horizontally. A SCROLLER
+  // (chips, a week strip, a card list) is meant to carry content past its
+  // edge: a run inside one answers to nothing — not the scroller, not the
+  // viewport. A visible-overflow parent is no edge either: an amount that
+  // rests in a neighbour's padding is visible and whole, so only a box
+  // that really cuts counts.
   let box = parent;
-  if (parent) {
-    const po = getComputedStyle(parent).overflowX;
-    if (po === 'auto' || po === 'scroll') scrolled = true;
-    else {
-      const p = edges(parent);
-      over = Math.max(r.right - p.right, p.left - r.left);
-    }
-  }
-  // Up to the nearest box that cuts or scrolls horizontally.
+  let cut = false;
   while (box && box !== document.body) {
     const ox = getComputedStyle(box).overflowX;
     if (ox === 'hidden' || ox === 'clip') {
-      const c = edges(box);
-      over = Math.max(over, r.right - c.right, c.left - r.left);
+      cut = true;
       break;
     }
-    if (ox === 'auto' || ox === 'scroll') {
-      scrolled = true;
-      break;
-    }
+    if (ox === 'auto' || ox === 'scroll') return Infinity;
     box = box.parentElement;
   }
-  // The viewport is the edge the user sees — unless a scroller owns the run.
-  if (!scrolled) over = Math.max(over, r.right - vw, -r.left);
+  // The nearest cutting box's padding edge, else the viewport the user sees.
+  let over: number;
+  if (cut && box) {
+    const c = edges(box);
+    over = Math.max(r.right - c.right, c.left - r.left);
+  } else {
+    over = Math.max(r.right - vw, -r.left);
+  }
   return over <= FIT_SLACK ? Infinity : natural - over;
 }
 
@@ -164,7 +163,7 @@ export function measureFit(el: HTMLElement, o: MeasureOptions): number {
   const box = o.box?.(el);
   const available = box ? contentWidth(box) : edgesAvailable(el, natural);
   const sizes = ladderPx(o.ladder, el);
-  const index = pickFitStep(natural, floorSize, fixed, sizes, available);
+  const index = pickFitStep(natural, floorSize, fixed, sizes, available, box ? 'last' : 'floor');
   applyFit(el, o.ladder, index, floorSize, sizes);
   return index;
 }
@@ -192,7 +191,9 @@ export function inputTextWidth(el: HTMLElement): number {
   if (!ctx) return (el as HTMLInputElement).scrollWidth;
   const cs = getComputedStyle(el);
   ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  return ctx.measureText(value).width;
+  // The input's own box is reported in whole pixels (clientWidth); a text
+  // width rounded UP can never read as fitting by a fraction.
+  return Math.ceil(ctx.measureText(value).width);
 }
 
 // ——— the shared re-measure: one subscription per mounted fit, one probe ———

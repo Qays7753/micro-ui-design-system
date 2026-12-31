@@ -73,8 +73,14 @@ export const FIT_SLACK = 0.5;
  *                       number's size (the unit «د» and the gaps), in px
  * @param sizes          each ladder step's font size in px, largest first
  * @param available      the width in px the run may take
+ * @param fallback       'last' (a run inside its own fixed box — a card, a
+ *                       field): when nothing fits, the smallest step, as
+ *                       readable as the box allows. 'floor' (a run inside
+ *                       another component's row): when nothing fits, the box
+ *                       is the defect, not the amount — it keeps the CSS
+ *                       size instead of shrinking for nothing.
  * @returns the index of the largest step that fits and is not above the
- *          measured (CSS floor) size; the last eligible step when none fits.
+ *          measured (CSS floor) size.
  */
 export function pickFitStep(
   measuredWidth: number,
@@ -82,18 +88,21 @@ export function pickFitStep(
   fixed: number,
   sizes: readonly number[],
   available: number,
+  fallback: 'last' | 'floor' = 'last',
 ): number {
   // The scaling part in em: (width − fixed) / size.
   const em = measuredSize > 0 ? Math.max(0, (measuredWidth - fixed) / measuredSize) : 0;
   const fixedPx = Math.max(0, Math.min(fixed, measuredWidth));
+  let first = -1;
   let last = 0;
   for (let i = 0; i < sizes.length; i += 1) {
     const s = sizes[i];
     if (!(s > 0) || s > measuredSize + FIT_SLACK) continue; // never above the CSS floor
+    if (first === -1) first = i;
     last = i;
     if (em * s + fixedPx <= available + FIT_SLACK) return i;
   }
-  return last;
+  return fallback === 'floor' && first !== -1 ? first : last;
 }
 
 /**
