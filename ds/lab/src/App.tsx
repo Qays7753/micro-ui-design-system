@@ -6221,6 +6221,27 @@ const NOTIF_DEMO_IDS = {
               />
             </Surface>
           </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">الصف الحالي (‏284 — K03) · وصفف بعلامة 64 وسطر واحد (‏280)</span>
+            <Surface>
+              {/* 284 (MICRO-PANEL-2.0 §2): الصف الحالي بخلفية brand-selected-bg
+                  وعلامة ✓ من المضيف؛ والضغط عليه بلون الضغط المختار. */}
+              <ObjectRow
+                label={projects[0] ?? t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={projects[0] ?? t('row.sampleTitle')} />}
+                trailing={<SelectedIcon />}
+                selected
+                onPress={() => setObjectOpen(true)}
+              />
+              {/* 280: علامة 64 وسطر واحد — النص في وسط ارتفاع العلامة. */}
+              <ObjectRow
+                label={t('account.settingsProject')}
+                leading={<EntityMark size="lg" value={projects[0] ?? t('row.sampleTitle')} />}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
           {/* القرار 78(ج) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
               الخط الشعري بين الصفوف في كل قوائم المكتبة — لا في
               Surface density="list" وحده. حديقة القياس قائمة عارية بلا
