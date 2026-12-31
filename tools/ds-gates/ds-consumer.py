@@ -20,7 +20,10 @@ from pathlib import Path
 from common import CONFIG, Gate, gate_main, browser_session, DEFAULT_CONTEXT
 
 REQUIRED_PEERS = {"react": "^19", "react-dom": "^19"}
-EXPECTED_EXPORTS = {".", "./styles.css"}
+EXPECTED_EXPORTS = {".", "./styles.css", "./tailwind-theme.css"}
+# The Tailwind 4 theme ships in dist with its own export (ROUND-FIX, the
+# owner's option أ of the Tailwind table): the app imports it by name.
+CSS_EXPORTS = {"./styles.css": "./dist/styles.css", "./tailwind-theme.css": "./dist/tailwind-theme.css"}
 
 
 def run(gate: Gate, target, args):
@@ -49,6 +52,9 @@ def run(gate: Gate, target, args):
             problems.append(f"exports '{key}' has no types condition")
     if "./styles.css" not in keys:
         problems.append("exports is missing './styles.css' (the CSS entry)")
+    for key, target_file in CSS_EXPORTS.items():
+        if exports.get(key) != target_file:
+            problems.append(f"exports {key!r} must map to {target_file!r}, got {exports.get(key)!r}")
 
     # ---- peer dependencies ----
     peers = pkg.get("peerDependencies") or {}
