@@ -542,3 +542,53 @@ describe('جولة الإصلاح 31/12/2026 (ObjectRow)', () => {
     );
   });
 });
+
+describe('R3/4 + 276/5 + 269 + 362/1 (جولة الإصلاح 31/12/2026): خيارات الصف المشترك', () => {
+  it('leadingTone: الأيقونة داخل دائرة المكتبة بنغمتها (project/account/app 36، neutral 40)', () => {
+    const { container } = render(<ObjectRow label="ورشة" leadingTone="project" leading={<span data-testid="ic" />} />);
+    const circle = container.querySelector('.mds-object-row-circle, .mds-row-circle') as HTMLElement;
+    expect(circle).not.toBeNull();
+    expect(circle.className).toContain('mds-row-circle--project');
+    expect(circle.getAttribute('aria-hidden')).toBe('true');
+    expect(circle.querySelector('[data-testid="ic"]')).not.toBeNull();
+    // not the bare icon-row pattern any more: the circle leads like a mark
+    expect(container.querySelector('.mds-object-row--icon')).toBeNull();
+    expect(container.querySelector('.mds-object-row--circle')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-row-circle--project,\s*\.mds-row-circle--account,\s*\.mds-row-circle--app \{[^}]*inline-size: var\(--mds-size-row-circle-category\);/);
+    expect(css).toContain('.mds-row-circle--project { background-color: var(--mds-color-brand-signal); }');
+    expect(css).toContain('.mds-row-circle--account { background-color: var(--mds-color-brand-anchor); }');
+    expect(css).toContain('.mds-row-circle--app { background-color: var(--mds-color-brand-data); }');
+  });
+
+  it('leadingTone="neutral": الدائرة 40 بلون brand-selected-bg (S01)، والشرح يلتف بلا قصّ بلا خيار', () => {
+    const { container } = render(<ObjectRow label="ورشة" caption="شرح" leadingTone="neutral" leading={<span />} />);
+    expect(container.querySelector('.mds-row-circle--neutral')).not.toBeNull();
+    const caption = container.querySelector('.mds-object-row-caption') as HTMLElement;
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const block = css.split('\n.mds-object-row-caption {')[1]?.split('\n}')[0] ?? '';
+    expect(block).toContain('white-space: normal');
+    expect(block).not.toContain('text-overflow: ellipsis');
+    expect(caption.textContent).toBe('شرح');
+  });
+
+  it('density="tight": الصف 64 وحشوة 10 وسطرا النص بلا فجوة، وبسطر واحد 56 — برمزَي الكثافة (البند 269)', () => {
+    const { container } = render(<ObjectRow label="ورشة" caption="شرح" density="tight" />);
+    expect(container.querySelector('.mds-object-row--tight')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row--tight \{[\s\S]*?min-block-size: var\(--mds-size-row-compact\);[\s\S]*?padding-block: var\(--mds-object-row-tight-padding-block, var\(--mds-layout-row-compact-padding-block\)\);/);
+    expect(css).toMatch(/\.mds-object-row--tight \.mds-object-row-text \{\s*row-gap: 0;/);
+    expect(css).toMatch(/\.mds-object-row--tight\.mds-object-row--single \{\s*min-block-size: var\(--mds-size-row-plain\);/);
+    expect(readFileSync(join(__dirname, '..', 'OrderRow', 'OrderRow.css'), 'utf8')).toMatch(/\.mds-order-row--tight \{[\s\S]*?min-block-size: var\(--mds-size-row-compact\);/);
+  });
+
+  it('trailingBeside: الـtrailing بجانب القيمة في آخر الصف، لا تحتها (البند 362/1)', () => {
+    const { container } = render(
+      <ObjectRow label="نقد" value="892.750" trailing={<span data-testid="check">✓</span>} trailingBeside />,
+    );
+    expect(container.querySelector('.mds-object-row--trailing-beside')).not.toBeNull();
+    expect(container.querySelector('[data-testid="check"]')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row--trailing-beside \.mds-object-row-end \{\s*flex-direction: row;\s*align-items: center;/);
+  });
+});
