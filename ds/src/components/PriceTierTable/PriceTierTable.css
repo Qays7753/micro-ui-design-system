@@ -112,10 +112,33 @@
    and unit — turns surface, exactly the model's .ti.on. */
 .mds-price-tier-cards {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  /* 13-market S12/S13 (the kit): the model's .ts — three equal columns,
+     gap-8. More than three tiers wrap to a second row (MICRO-MARKET §3.2
+     item 3: «الشرائح في صف، حتى ثلاث. الرابعة فأكثر تنزل إلى صف ثانٍ»).
+     R5/1 (جولة الإصلاح أ3): the old grid forced ONE row (auto-flow
+     column) and on the 200% font the third card left the screen (x from
+     ‎-26 to ‎-156 on 360). Now the grid is its own query container (the
+     Tile/ChoiceGrid pattern): when its width is under the fit boundary
+     the cards stack under each other. 15rem is the measured boundary —
+     a card's content (the widest «من {n} {unit}» and the price) is
+     ~71px at 100% and needs a third of 320 at 130%: 18rem × 100/130 =
+     13.8rem; at 125% on 360 (16.4rem) three still fit. NOTE (engine,
+     Tile's own note): var() does not resolve inside @container
+     conditions, so the threshold is the LITERAL; the token requested for
+     it is size.tier-cards-stack-max (DIAGNOSIS 301). */
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--mds-space-8);
   margin: 0;
+  container-type: inline-size;
+}
+
+/* The query is asked from INSIDE the container (an element cannot query
+   itself — the Tile pattern): under the boundary every card takes the
+   whole row, so the cards stack and each keeps its full line. */
+@container (max-width: 15rem) {
+  .mds-price-tier-card {
+    grid-column: 1 / -1;
+  }
 }
 
 .mds-price-tier-card {

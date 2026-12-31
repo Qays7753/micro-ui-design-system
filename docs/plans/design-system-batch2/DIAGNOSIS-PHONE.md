@@ -2568,3 +2568,21 @@
 - **حتى وصولها:** تبقى قواعد الشاشات (sim.css ‏1826–1833، وPanelScreens.css) كما هي ولا يتغير الشكل.
 - **الحالة:** مفتوحة عند الرابع.
 - **الحالة (الرابع، 31/12/2026):** الرموز الثلاثة في `tokens.json` ومولّداتها (`npm run tokens` و`tokens:check` أخضر): `size.row-circle-category` = 36، و`size.row-compact` = 64، و`layout.row-compact-padding-block` = 10؛ بمتغيراتها `--mds-size-row-circle-category` و`--mds-size-row-compact` و`--mds-layout-row-compact-padding-block`. الاسم باقٍ للاقتراح إن أراد المالك غيره.
+
+### 300. قيم بلا عزل في المختبر والمحاكاة — جرد الوكيل الأول بعد إصلاح `isolate.tsx` (جولة الإصلاح أ1، 31/12/2026)
+- **الرصد (الأول، chromium، 360، خط 100%، المختبر catalog على بناء فيه 0b1e0e8a74fe):** مسح كل عقدة نص ظاهرة فيها هاتف أو تاريخ أو وقت أو لوحة (أشكال `isolate.tsx` كلها) وليس فوقها `<bdi>` ولا `dir="ltr"`: 18 عقدة في ثمانية مواضع، وكلها في مكوّنات ليست للأول:
+  1. `p.mds-needs-you-reason--urgent` «6:00» (المختبر، `@needs-you`) و«ينتهي اليوم 8:27 م» (المحاكاة، شاشة «اليوم» — الفحص 13.21 في `design-standard-check --mode sim`) — `NeedsYou` (الثاني).
+  2. `span.mds-ask-draft-row-value` «23/12/2026» ×10 و«22/12/2026» و«28/12/2026»، و`span.mds-ask-draft-row-caption` «28/12» ×2 — `AskDraftCard` (الخامس؛ البند 274 يذكر القيم وحدها ولا يذكر `caption`).
+  3. `span.mds-ask-reply-label` «31/12» (`@ask-replies`) — `AskReplies` (الخامس).
+  4. `span.lab-label` «15/11/2026» — نص تسمية في المختبر (الرابع).
+  5. `span.mds-type-body-strong` «اللوحة 23-4567» في `delivery-compose` — النص `delivery.plateLabel` في `ar-domains.ts` يُعرض خاماً بلا `IsolatedText` (النصوص: الخامس؛ الصفحة المركبة: الرابع).
+- **ما أُصلح في هذا الجانب:** أسطر `ContactBar` الخمسة («079 123 4567» كان يُقرأ «4567 123 079») — 0b1e0e8a74fe؛ وبعده 0 موضع في مكوّنات الأول.
+- **الدليل:** مسح Playwright بتعابير `isolate.tsx` نفسها على المختبر (chromium) و`uv run python ds/tools/design-standard-check.py --mode sim --roles owner supplier reviewer guest --engine chromium --fonts 100` (13.21 وحدها في needs-you).
+- **المطلوب:** كل مالك يمرّر قيمته عبر `IsolatedText` من `ds/src/lib/isolate.tsx` (أو `dir="ltr"` على القيمة) ثم يعيد القياس على 13.21.
+- **الحالة:** مفتوحة عند الثاني (1) والخامس (2 و3 و5) والرابع (4 و5).
+
+### 301. طلب رمز للرابع: حدّ تكديس بطاقات الشرائح في `PriceTierTable` (جولة الإصلاح أ3، 31/12/2026)
+- **الخلفية:** إصلاح R5/1 (‏88f5c59e1) جعل شبكة `variant="cards"` حاوية استعلام، وتحت الحدّ تأخذ كل بطاقة الصف كله. الحدّ مكتوب حرفياً `15rem` داخل `@container (max-width: 15rem)` — لأن `var()` لا يُحلّ داخل شرط `@container` على المحركين (ملاحظة Tile نفسها)، وهو النمط المقبول في `VALUES.csv` («شرط عرض… CSS لا يقبل رمزاً هنا»).
+- **ما ينقص في `tokens.json`:** رمز يوثّق القيمة باسم، كالسابقة `size.tile-grid-stack-max = 13rem` لـTile. الاسم المقترح من معجم 23.18: `size.tier-cards-stack-max = 15rem`.
+- **المطلوب (الرابع، ملف `tokens.json` و`npm run tokens`):** الرمز بقيمته؛ وبعده يكتب الأول قيمة الرمز في تعليق القاعدة في `PriceTierTable.css` وفي README المكوّن (الحرفي يبقى في الشرط).
+- **الحالة:** مفتوحة عند الرابع؛ الشكل يعمل على main بالحرفي.

@@ -265,6 +265,7 @@ export function QuickProjectScreen() {
   const dispatch = useSimDispatch();
   return (
     <StartProjectName
+      screenBody="quickProject"
       onBack={() => dispatch({ type: 'ui/back' })}
       onCreate={(name) => {
         dispatch({ type: 'project/quickCreate', name, field: 'عام' });
