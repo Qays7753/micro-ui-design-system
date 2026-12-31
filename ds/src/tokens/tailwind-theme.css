@@ -97,6 +97,16 @@
   --color-photo-crop-scrim: var(--mds-color-photo-crop-scrim);
   --color-google-border: var(--mds-color-google-border);
   --color-google-fg: var(--mds-color-google-fg);
+  --color-probe-a5-canvas: var(--mds-color-probe-a5-canvas);
+  --color-probe-a5-surface: var(--mds-color-probe-a5-surface);
+  --color-probe-a5-well: var(--mds-color-probe-a5-well);
+  --color-probe-a5-onanchor: var(--mds-color-probe-a5-onanchor);
+  --color-probe-a5-entitybg: var(--mds-color-probe-a5-entitybg);
+  --color-probe-a5-ondark: var(--mds-color-probe-a5-ondark);
+  --color-probe-a5-anchor: var(--mds-color-probe-a5-anchor);
+  --color-probe-a5-primary: var(--mds-color-probe-a5-primary);
+  --color-probe-a5-hero: var(--mds-color-probe-a5-hero);
+  --color-probe-a5-chosen: var(--mds-color-probe-a5-chosen);
 
   --spacing-2: var(--mds-space-2);
   --spacing-4: var(--mds-space-4);
