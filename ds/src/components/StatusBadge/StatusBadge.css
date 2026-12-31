@@ -17,13 +17,6 @@
      container (the row contexts are unchanged: max-content IS the
      natural width there); the 160 cap still clips a long word (23.20). */
   width: max-content;
-  /* DIAGNOSIS 380 (owner decisions D10/D11): a flex row may squeeze the
-     badge only down to its LONGEST WORD — never below the word it shows.
-     overflow: hidden zeroes the flex item's automatic minimum, so a long
-     title beside the badge used to shrink it to «…» on the big font
-     (measured in the lab at 200%: «غير مكتمل» 97px of text in a 62px
-     label). The word wraps inside; the row gives way. */
-  min-width: min-content;
   padding-inline: var(--mds-layout-badge-padding);
   border-radius: var(--mds-radius-xs);
   /* The 160 cap clips (23.20) — a long word must not push the page wider. */
@@ -56,23 +49,14 @@
   }
 }
 
-/* DIAGNOSIS 380 (D10/D11 — every approved word fully readable on the
-   200% font; change the component, never the text): the word WRAPS
-   between its words, up to two lines, and only then takes «…» (23.20's
-   cap still clips a word too long for two lines). Before, one nowrap
-   line under the fixed 160 cap cut «مبلغ متأخر واحد» (153px of text on
-   360 at 200%) with «…». A word never breaks inside itself. Type is the
-   micro row of the appendix (12/16/600) — BRIEF 23.6. min-width: 0 lets
-   the label shrink inside the cap. */
+/* The word truncates with «…» past the 160 cap (23.20); type is the micro
+   row of the appendix (12/16/600) — BRIEF 23.6. min-width: 0 lets the
+   nowrap word shrink to the available space instead of overflowing. */
 .mds-status-badge-label {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
   min-width: 0;
   overflow: hidden;
-  white-space: normal;
-  overflow-wrap: break-word;
-  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--mds-type-micro-font);
   font-size: var(--mds-type-micro-size);
   line-height: var(--mds-type-micro-line);

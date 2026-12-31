@@ -101,7 +101,7 @@
   justify-content: center;
   block-size: var(--mds-size-chart-quad-name);
   font-size: var(--mds-type-label-size);
-  font-weight: var(--mds-type-label-weight);
+  font-weight: 500;
   line-height: var(--mds-type-label-line);
   white-space: nowrap;
 }

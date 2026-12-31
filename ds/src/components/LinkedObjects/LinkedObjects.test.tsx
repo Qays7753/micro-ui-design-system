@@ -186,27 +186,6 @@ describe('LinkedObjects (BATCH2-SPECS-ADDENDUM §3.6)', () => {
     expect(container.querySelector('.mds-money')).not.toBeNull();
   });
 
-  it('DIAGNOSIS 325 (D10): the chip never clips an amount — no fixed cap, the words wrap, no «…»', () => {
-    // The defect (lab, 360): the 200 cap with a nowrap «…» label cut
-    // «حركة · تحصيل 35.000 د» (144px of label in 138px) at 100%, and by
-    // 86px at 200%. The label is the host's (D11): the chip gives way.
-    const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
-    const chip = css.split('.mds-linked-chip {')[1]?.split('}')[0] ?? '';
-    const label = css.split('.mds-linked-chip-label {')[1]?.split('}')[0] ?? '';
-    expect(chip).not.toContain('size-chip-max-width');
-    expect(chip).toContain('max-width: 100%');
-    expect(label).toContain('white-space: normal');
-    expect(label).not.toContain('text-overflow: ellipsis');
-    expect(label).not.toContain('white-space: nowrap');
-    // the amount node rides the chip whole, after its title
-    const { container } = render(<LinkedObjects items={LINKED} />);
-    const chipLabel = container.querySelector('.mds-linked-chip-label .mds-money');
-    expect(chipLabel).not.toBeNull();
-    const labelText = chipLabel?.closest('.mds-linked-chip-label')?.textContent ?? '';
-    expect(labelText).toContain('دين · لك');
-    expect(labelText).toContain('45');
-  });
-
   it('a new link appears with duration.sm; reduced motion stops it (§3.6-5, 23.14, A8/F5.6)', () => {
     const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
     expect(css).toContain('mds-linked-fade');

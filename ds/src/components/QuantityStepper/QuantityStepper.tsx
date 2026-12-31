@@ -50,7 +50,6 @@ export function QuantityStepper({
   unit,
   disabled = false,
   variant = 'round',
-  size = 'md',
   total,
   totalLabel,
   className,
@@ -149,7 +148,6 @@ export function QuantityStepper({
     'mds-quantity-stepper',
     disabled ? 'mds-quantity-stepper--disabled' : '',
     total !== undefined ? 'mds-quantity-stepper--with-total' : '',
-    size === 'lg' ? 'mds-quantity-stepper--lg' : '',
     className,
   ]
     .filter(Boolean)

@@ -49,22 +49,6 @@ function StepListGarden() {
       {/* جولة الإصلاح (R3/8): خطوات التنزيل — نموذج design-kit/10 ‏.sp:
           ميدالية أيقونة في طرف كل سطر (صورة الزر الذي سيُضغط) وفاصل
           شعري بين السطور؛ البطاقة من Surface. */}
-      {/* 276/2: size="lg" — قائمة رحلة الدخول المرقّمة (J04/J16): الدائرة
-          32 بخط العرض والفجوة 14 والتسمية أعلى 4؛ وعلامات الحالات (J09)
-          تبقى 28. */}
-      <div className="lab-row lab-row--full" data-ds-check="step-list-lg"><span className="lab-label">{ar['lab.stepList.lg'].text}</span>
-        <Surface>
-          <StepList
-            size="lg"
-            label={ar['lab.stepList.lg'].text}
-            items={[
-              { label: 'افتح قائمة المتصفح', line: 'النقاط الثلاث بجانب العنوان' },
-              { label: 'اختر «أضف إلى الشاشة الرئيسية»', line: 'أو «نزّل التطبيق»' },
-              { label: 'افتح مايكرو من شاشتك الرئيسية', line: 'مثل أي تطبيق' },
-            ]}
-          />
-        </Surface>
-      </div>
       <div className="lab-row lab-row--full">
         <span className="lab-label">{ar['lab.stepList.keys'].text}</span>
         <Surface>

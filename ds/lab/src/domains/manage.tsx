@@ -57,10 +57,7 @@ function NeedsYouGarden() {
               id: nyId(2),
               icon: <RetryIcon size={20} />,
               tone: 'waiting',
-              /* R3 (ج4): العيّنة القديمة كرّرت المبلغ في الجملة وفي
-                 الطرف — المعتمد (N01) جملة بلا مبلغ والمبلغ في طرف
-                 الصف مع «لم يُحفظ». */
-              sentence: 'أعد حفظ: رول طباعة UV DTF',
+              sentence: <>أعد حفظ حركة <Money value={45} /></>,
               reason: 'لم تُحفظ بعد',
               value: <Money value={45} />,
               status: 'لم يُحفظ',
@@ -307,7 +304,6 @@ function OrderRowGarden() {
 function LedgerRowGarden() {
   return (
     <div>
-      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Surface>
           <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
@@ -434,7 +430,6 @@ function InsightCardGarden() {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <div>
-      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <InsightCard
           title="صافي الربح"
@@ -499,24 +494,6 @@ function StatementGarden() {
           },
         ]}
       />
-      {/* «كيف حُسبت» (R7 2/08 §4 Q12–Q15، ROUND-FIX ب7): ورقة «فلوسك» —
-          صفوف الحساب للقراءة، كل صف بعمليته قبل الاسم (leading). */}
-      <Surface>
-        <Statement
-          items={[
-            {
-              rows: [
-                { mode: 'item', label: 'نقد', leading: '', amount: { value: '42.000' } },
-                { mode: 'item', label: 'حساب', leading: '+', amount: { value: '12.500' } },
-                { mode: 'item', label: 'لك', leading: '+', amount: { value: '5.000', direction: 'in' } },
-                { mode: 'item', label: 'عليك', leading: '−', amount: { value: '3.000', direction: 'out' } },
-                { mode: 'item', label: 'رصيد مجهول', leading: '+', amount: { value: null } },
-                { mode: 'subtotal', label: 'يبقى لك', leading: '=', amount: { value: '56.500' } },
-              ],
-            },
-          ]}
-        />
-      </Surface>
     </div>
   );
 }

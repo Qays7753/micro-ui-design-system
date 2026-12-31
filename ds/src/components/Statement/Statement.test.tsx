@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { Statement } from './Statement';
@@ -144,39 +143,5 @@ describe('Statement القرار 85 (§2.4)', () => {
     expect(moneys[1]?.classList.contains('mds-money--out')).toBe(true);
     expect(moneys[2]?.classList.contains('mds-money--loss')).toBe(true);
     expect(moneys[3]?.classList.contains('mds-money--in')).toBe(false);
-  });
-});
-
-describe('Statement leading — «كيف حُسبت» operation signs (R7 2/08 §4 Q12–Q15, ROUND-FIX B7)', () => {
-  const sheet: StatementSection = {
-    rows: [
-      { mode: 'item', label: 'نقد', leading: '', amount: { value: '42.000' } },
-      { mode: 'item', label: 'حساب', leading: '+', amount: { value: '10.000' } },
-      { mode: 'item', label: 'لك', leading: '+', amount: { value: '5.000', direction: 'in' } },
-      { mode: 'item', label: 'عليك', leading: '−', amount: { value: '3.000', direction: 'out' } },
-      { mode: 'subtotal', label: 'يبقى لك', leading: '=', amount: { value: '54.000' } },
-    ],
-  };
-
-  it('each sign leads its name in a slot the reader does not hear; the row reads name then amount', () => {
-    const { container } = render(<Statement items={[sheet]} />);
-    const signs = Array.from(container.querySelectorAll('.mds-statement-row-leading'));
-    expect(signs.map((s) => s.textContent)).toEqual(['', '+', '+', '−', '=']);
-    expect(signs.every((s) => s.getAttribute('aria-hidden') === 'true')).toBe(true);
-    const rows = Array.from(container.querySelectorAll('.mds-statement-row'));
-    expect(rows[1].querySelector('.mds-statement-row-label')?.textContent).toBe('+حساب');
-    // the reader text keeps the name and the amount only
-    expect(screen.getAllByText('حساب')).toHaveLength(1);
-    expect(signs[4].closest('.mds-statement-row')?.className).toContain('mds-statement-row--subtotal');
-    const css = readFileSync(join(__dirname, 'Statement.css'), 'utf8');
-    const rule = css.slice(css.indexOf('.mds-statement-row-leading {'));
-    const body = rule.slice(0, rule.indexOf('}'));
-    expect(body).toContain('inline-size: var(--mds-space-20)');
-    expect(body).toContain('color: var(--mds-color-text-secondary)');
-  });
-
-  it('a row without leading renders no slot', () => {
-    const { container } = render(<Statement items={[{ rows: [{ mode: 'item', label: 'نقد', amount: { value: 1 } }] }]} />);
-    expect(container.querySelector('.mds-statement-row-leading')).toBeNull();
   });
 });

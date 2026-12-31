@@ -37,12 +37,8 @@ import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { AmountVisibilityProvider, useAmountVisibility } from '../../lib/amount-visibility';
-import type { MoneyInput } from '../../lib/format-money';
-import type { BeforeAfterProps, BeforeAfterRow, BeforeAfterText } from './BeforeAfter.types';
+import type { BeforeAfterProps, BeforeAfterRow } from './BeforeAfter.types';
 import './BeforeAfter.css';
-
-const isText = (side: BeforeAfterRow['now']): side is BeforeAfterText =>
-  typeof side === 'object' && side !== null;
 
 export function BeforeAfter({
   heading,
@@ -63,7 +59,7 @@ export function BeforeAfter({
   // on (the same bullets everywhere a balance shows).
   const balancesAreHidden = balancesHidden || contextHidden;
   const idle = items.length === 0;
-  const anyBelow = state === 'idle' && !balancesAreHidden && items.some((r) => !isText(r.after) && (Number(r.after) || 0) < 0);
+  const anyBelow = state === 'idle' && !balancesAreHidden && items.some((r) => (Number(r.after) || 0) < 0);
 
   return (
     <dl
@@ -87,7 +83,7 @@ export function BeforeAfter({
         /* §3: «لم تغيّر شيئاً بعد.» — the idle line under the heading. */
         <dd className="mds-before-after-idle mds-type-body">{t('beforeAfter.idle' as ArKey)}</dd>
       ) : (
-        <dd className={items.some((r) => isText(r.now) || isText(r.after)) ? 'mds-before-after-rows mds-before-after-rows--text' : 'mds-before-after-rows'}>
+        <dd className="mds-before-after-rows">
           {/* §3: الأرصدة وحدها تخفى — عمودا الآن وبعد يرقدان على نقاط
               Money المخفية بمزوّد الإخفاء نفسه (قواعد 23.22 واحدة)،
               ويعملان أيضاً حين يكون إخفاء التطبيق العام مشتعلاً من
@@ -114,28 +110,6 @@ export function BeforeAfter({
 
 /** One effect row: name at the start, now → arrow → after at the end. */
 function EffectRow({ row, hidden }: { row: BeforeAfterRow; hidden: boolean }) {
-  // MICRO-ADMIN: words sit one above the other, each named — a long
-  // sentence never squeezes beside its own replacement.
-  if (isText(row.now) || isText(row.after)) {
-    const words = (side: BeforeAfterRow['now']) => (isText(side) ? side.text : String(side ?? ''));
-    return (
-      <div className="mds-before-after-row mds-before-after-row--text">
-        <dt className="mds-before-after-name mds-type-label">{row.label}</dt>
-        <dd className="mds-before-after-side mds-before-after-side--was">
-          <span className="mds-before-after-word mds-type-caption">{t('beforeAfter.was' as ArKey)}</span>
-          <span className="mds-type-body">{words(row.now)}</span>
-        </dd>
-        <dd className="mds-before-after-side">
-          <span className="mds-before-after-word mds-type-caption">{t('beforeAfter.now' as ArKey)}</span>
-          <span className="mds-type-body-strong">{words(row.after)}</span>
-        </dd>
-      </div>
-    );
-  }
-  return <MoneyRow label={row.label} now={row.now} after={row.after} hidden={hidden} />;
-}
-
-function MoneyRow({ hidden, ...row }: { label: string; now: MoneyInput; after: MoneyInput; hidden: boolean }) {
   const afterNum = Number(row.after);
   const below = !hidden && Number.isFinite(afterNum) && afterNum < 0;
   return (
@@ -145,10 +119,7 @@ function MoneyRow({ hidden, ...row }: { label: string; now: MoneyInput; after: M
         {/* §3: NOW — 15 caption, text-secondary (Money muted carries the
             rest color; the hidden bullets come from the wrapping provider). */}
         <Money value={row.now} muted size="md" className="mds-before-after-now" />
-        {/* R3/6 (ROUND-FIX ب6): the arrow sits WITH the second number —
-            inside the after group — so on the 200% font both drop to the
-            next line together and the arrow is never left alone at the
-            end of the first line. */}
+        <BecomesIcon size={16} className="mds-before-after-arrow" />
         {/* §3: AFTER — 18/600 (Money md 16/600: the spec's 18 is not on
             Money's own ladder — it jumps 16→28, and 28 overflows the
             row at 320×200% measured 49px, breaking ف18 «no cut amount»;
@@ -157,7 +128,6 @@ function MoneyRow({ hidden, ...row }: { label: string; now: MoneyInput; after: M
             Below zero renders red (Money's own «−») with the «تحت الصفر»
             badge beside it (V04). */}
         <span className="mds-before-after-after">
-          <BecomesIcon size={16} className="mds-before-after-arrow" />
           <Money value={row.after} size="md" className="mds-before-after-after-money" />
           {below ? <StatusBadge tone="problem" label={t('beforeAfter.belowZero' as ArKey)} /> : null}
         </span>

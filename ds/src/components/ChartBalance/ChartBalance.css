@@ -4,7 +4,7 @@
  */
 .mds-chart-kit-card.mds-chart-balance {
   padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-16);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border: 1px solid var(--mds-color-surface-edge);
 }
 
 /* ── MICRO-R7 (2/09-week-and-month §أ): رأس الميزان — نسخ حرفي من
@@ -147,7 +147,7 @@
 
 .mds-chart-balance-difference,
 .mds-chart-balance-amount {
-  font-weight: var(--mds-type-amount-row-weight);
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -181,7 +181,7 @@
 }
 
 .mds-chart-balance-side + .mds-chart-balance-side {
-  border-inline-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  border-inline-start: 1px solid var(--mds-color-line-table);
 }
 
 .mds-chart-balance-name {
@@ -227,7 +227,7 @@
   margin-inline-start: var(--mds-space-4);
   color: var(--mds-color-text-secondary);
   font-size: var(--mds-type-caption-size);
-  font-weight: var(--mds-type-body-weight);
+  font-weight: 400;
   opacity: 1;
 }
 
@@ -249,7 +249,7 @@
 
   .mds-chart-balance-side + .mds-chart-balance-side {
     padding-block-start: var(--mds-space-12);
-    border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+    border-block-start: 1px solid var(--mds-color-line-table);
     border-inline-start: 0;
   }
 }

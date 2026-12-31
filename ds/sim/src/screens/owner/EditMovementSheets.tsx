@@ -364,7 +364,7 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
       ) : null}
       {/* V05 (.act): الزران بعرضين متساويين في الشريط السفلي الأبيض —
           «رجوع» الثانوي على الأرضية البيضاء يأخذ حده تلقائياً (ت3). */}
-      <div className="sim-edit-act sim-edit-act--confirm">
+      <div className="sim-edit-act">
         <Button variant="secondary" mode="canvas" onPress={onDismiss}>رجوع</Button>
         <Button
           variant="danger"

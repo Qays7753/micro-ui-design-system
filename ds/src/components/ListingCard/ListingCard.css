@@ -20,7 +20,7 @@
 }
 
 .mds-listing-card:active {
-  transform: scale(var(--mds-motion-press-scale-surface));
+  transform: scale(0.98);
   background-color: var(--mds-color-surface-pressed);
 }
 
@@ -186,13 +186,8 @@
 /* The amount-row price: number + unit on one baseline (23.5). */
 .mds-listing-card-price {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--mds-space-4);
-  /* البند 324 (R2): على خط 200% لا يتسع الرقم والوحدة في عرض البطاقة
-     فكانت الوحدة تخرج من يسارها (−19px)؛ الآن تنزل الوحدة سطرًا تحت
-     الرقم وفي اتجاه القراءة، ولا يخرج شيء من البطاقة. */
-  min-inline-size: 0;
   color: var(--mds-color-text-primary);
   font-family: var(--mds-type-number-lg-font);
   font-variant-numeric: tabular-nums;
@@ -495,19 +490,16 @@
 /* The stale hint: ToneWaiting 14, 4, then the caption. */
 .mds-listing-card-stale {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--mds-space-4);
   color: var(--mds-color-text-secondary);
-  /* R5/7: الجملة سطران على الأكثر — كانت سطرًا واحدًا بـ«…» فظهرت
-     «قد لا يكون مـ» على خط 200% ولا يفهم الزبون التنبيه. الأيقونة
-     تصعد إلى السطر الأول (فرق سطرين ناقص 14 على 2). */
-  white-space: normal;
+  white-space: nowrap;
   overflow: hidden;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
 }
+
 .mds-listing-card-stale-icon {
   flex-shrink: 0;
-  margin-block-start: calc((var(--mds-type-caption-line) - var(--mds-size-icon-14)) / 2);
 }
 
 /* The notice badge under the price. */

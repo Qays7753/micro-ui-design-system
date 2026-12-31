@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
-import { FIT_LADDERS } from '../../lib/fit-amount';
 import { getMoneyTexts } from '../../i18n/ar';
 import { Money } from './Money';
 import { MoneyStates } from './Money.states';
@@ -746,41 +745,7 @@ describe('Money — under one dinar keeps its colour; size="title" (ROUND-FIX B4
 
   it('the unit takes its regular weight from a token (VALUES.csv Money.css 203)', () => {
     const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
-    const unit = css.slice(css.indexOf('\n.mds-money-unit {'));
+    const unit = css.slice(css.indexOf('.mds-money-unit {'));
     expect(unit.slice(0, unit.indexOf('}'))).toContain('font-weight: var(--mds-type-body-weight)');
   });
 });
-
-describe('Money unit="small" — the market\'s big price (276/6, ROUND-FIX B1)', () => {
-  it('keeps the unit and draws it at type.money-unit-small-size', () => {
-    const { container } = render(<Money value="120" size="lg" unit="small" />);
-    const root = container.querySelector('.mds-money') as HTMLElement;
-    expect(root.classList.contains('mds-money--unit-small')).toBe(true);
-    expect(container.querySelector('.mds-money-unit')?.textContent).toBe(getMoneyTexts().unit);
-    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
-    const rule = css.slice(css.indexOf('.mds-money--unit-small .mds-money-unit {'));
-    expect(rule.slice(0, rule.indexOf('}'))).toContain('font-size: var(--mds-type-money-unit-small-size)');
-  });
-
-  it('the default and "none" carry no small-unit class', () => {
-    const { container, rerender } = render(<Money value="120" />);
-    expect(container.querySelector('.mds-money--unit-small')).toBeNull();
-    rerender(<Money value="120" unit="none" />);
-    expect(container.querySelector('.mds-money--unit-small')).toBeNull();
-    expect(container.querySelector('.mds-money-unit')).toBeNull();
-  });
-});
-
-describe('Money size="section" — the hero split amounts (ROUND-FIX B4, 4-dashboard §4.1)', () => {
-  it('rides the title-section trio and steps down its own ladder', () => {
-    const { container } = render(<Money value="1,280.000" size="section" />);
-    expect(container.querySelector('.mds-money')?.className).toContain('mds-money--section');
-    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
-    const rule = css.slice(css.indexOf('.mds-money.mds-money--section {'));
-    const body = rule.slice(0, rule.indexOf('}'));
-    expect(body).toContain('font-size: var(--mds-fit-size, var(--mds-type-title-section-size))');
-    expect(body).toContain('font-weight: var(--mds-type-title-section-weight)');
-    expect(FIT_LADDERS.section[0].size).toContain('title-section');
-  });
-});
-

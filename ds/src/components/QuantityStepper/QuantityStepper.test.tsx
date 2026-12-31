@@ -277,19 +277,3 @@ describe('QuantityStepper R2/10 — the value and its unit, and the total, read 
   });
 });
 
-
-describe('276/7: size="lg" — عدّاد تفاصيل الإعلان (13-market S12)', () => {
-  it('default is md and lg rides its own class; the number is number-md in a 44 box', () => {
-    const css = readFileSync(join(__dirname, 'QuantityStepper.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    const { container, rerender } = render(<QuantityStepper label="الكمية" value={1} onChange={() => {}} />);
-    expect(container.querySelector('.mds-quantity-stepper')!.className).not.toContain('mds-quantity-stepper--lg');
-    rerender(<QuantityStepper label="الكمية" value={1} size="lg" onChange={() => {}} />);
-    expect(container.querySelector('.mds-quantity-stepper')!.className).toContain('mds-quantity-stepper--lg');
-    const block = css.slice(css.indexOf('.mds-quantity-stepper--lg .mds-quantity-stepper-input {'));
-    const body = block.slice(block.indexOf('{') + 1, block.indexOf('}'));
-    expect(body).toContain('inline-size: var(--mds-size-stepper-value);');
-    expect(body).toContain('font-size: var(--mds-type-number-md-size);');
-    expect(body).toContain('font-weight: var(--mds-type-number-md-weight);');
-    expect(css).toContain('.mds-quantity-stepper--lg .mds-quantity-stepper-total-value {');
-  });
-});

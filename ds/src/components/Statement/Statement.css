@@ -61,16 +61,6 @@
   flex: 1 1 auto;
 }
 
-/* «كيف حُسبت» (R7 2/08 §4، ROUND-FIX ب7): the operation sign before the
-   name — a fixed slot the width of a word, text-secondary, never read. */
-.mds-statement-row-leading {
-  display: inline-block;
-  flex: none;
-  inline-size: var(--mds-space-20);
-  text-align: center;
-  color: var(--mds-color-text-secondary);
-}
-
 /* The amount: END-aligned on the money edge, alone 50% max (200%). */
 .mds-statement-row-amount {
   flex: none;

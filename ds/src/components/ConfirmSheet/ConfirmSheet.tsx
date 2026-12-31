@@ -55,13 +55,7 @@ export function ConfirmSheet({
       ref={ref}
       id={id}
       style={style}
-      /* ROUND-FIX D3: the destructive shape names itself — its button
-         pair stays stacked in EVERY placement (ConfirmSheet.css keeps
-         Sheet's centered side-by-side pair for the non-destructive
-         confirmation only). */
-      className={['mds-confirm-sheet', destructive ? 'mds-confirm-sheet--destructive' : '', className]
-        .filter(Boolean)
-        .join(' ')}
+      className={['mds-confirm-sheet', className].filter(Boolean).join(' ')}
       {...rest}
     >
       <Sheet

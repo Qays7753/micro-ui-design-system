@@ -7,47 +7,20 @@
  * the numbers. Every value rides a token by name; no raw hex/px/ms
  * (ds-raw-values).
  */
-/* R3/6 (ROUND-FIX ب6): the CARD is the component's own shape — the model's
-   .sf/.ct/.cr (MICRO-R3-2 4-edit-movement V05): the heading «بعد الحفظ»
-   OUTSIDE the card (label-strong, text-secondary, 8 before the card),
-   the rows inside a white card with a hairline surface-edge, radius-lg
-   and a 4/16 padding, a line-table hairline between two rows, and the
-   arrow grouped with the SECOND number so it drops with it on the 200%
-   font (never alone at a line's end). The screen rules that used to draw
-   this card from the simulator are gone. */
 .mds-before-after {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-8);
+  gap: var(--mds-layout-row-gap);
 }
 
 .mds-before-after-heading {
-  margin-block-start: var(--mds-space-16);
-  color: var(--mds-color-text-secondary);
-}
-
-.mds-before-after-rows {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  min-inline-size: 0;
-  inline-size: 100%;
-  padding: var(--mds-space-4) var(--mds-space-16);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-lg);
-  background-color: var(--mds-color-surface);
-}
-
-.mds-before-after-row + .mds-before-after-row {
-  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  color: var(--mds-color-text-primary);
 }
 
 /* The row (§3): «الاسم يميناً والقيمة يساراً» — the name holds the row's
    start and the values hold its end; at tight widths the name keeps its
    own line and the values take the rest (the pair never overlaps). */
 .mds-before-after-row {
-  padding-block: var(--mds-space-4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -84,13 +57,9 @@
 .mds-before-after-after {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--mds-space-8);
   min-width: 0;
-  /* R3/6 (was wrap before this round): the arrow and the second number
-     are ONE unit — on the 200% font they drop to the next line together,
-     never the arrow alone. */
-  flex-wrap: nowrap;
-  white-space: nowrap;
 }
 
 /* §3: the idle line and V04's hint — the sentence shapes. */
@@ -108,32 +77,4 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
-}
-
-/* MICRO-ADMIN: قائمة فيها كلام: مسافة بين الصفوف، وتبدأ من أول السطر. */
-.mds-before-after-rows--text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-16);
-  margin: 0;
-}
-
-/* MICRO-ADMIN: صف من كلام: الاسم، ثم «كان»، ثم «صار»، تحت بعضها. */
-.mds-before-after-row--text {
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--mds-space-4);
-}
-
-.mds-before-after-side {
-  display: grid;
-  grid-template-columns: var(--mds-size-touch-min) minmax(0, 1fr);
-  align-items: baseline;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.mds-before-after-side--was,
-.mds-before-after-word {
-  color: var(--mds-color-text-secondary);
 }

@@ -9,6 +9,7 @@ export const BeforeAfterStates = [
   'idle',
   'belowZero',
   'hiddenBalances',
-  'loading', 'text'] as const;
+  'loading',
+] as const;
 
 export type BeforeAfterStateId = (typeof BeforeAfterStates)[number];

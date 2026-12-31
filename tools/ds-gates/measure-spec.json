@@ -207,11 +207,9 @@
     },
     {
       "id": "movement-type-control",
-      "selector": "[role='radiogroup']",
       "height": {
         "token": "size.segmented"
-      },
-      "_note": "DIAGNOSIS 341/320 (the owner's answer, 31/12): the ROOT is 48 = size.segmented; the segments inside are the shared 40 pill (mds-segmented-segment, SegmentedControl's own) and carry the same data-ds-check — so the spec measures the root only (selector), never the parts"
+      }
     },
     {
       "id": "quantity-stepper",
@@ -270,13 +268,10 @@
         "any_px": [
           56,
           76,
-          84,
-          196,
-          218,
-          220
+          84
         ]
       },
-      "_note": "addendum §3.5: the ONE-fund plain row at size.row-plain (criterion 1's first form) | أ15 follow-up: the #1 garden (76) carries the caption line under the chips row — a legit state. (84 = the longer caption garden) | DIAGNOSIS 341/320 (R2/3, the owner's answer 31/12): the 2–4-fund gardens are full-width ObjectRows now — 20 (label) + 8 (gap) + 56 per one-line row: three rows 196; with the error line 220 (+24); with one wrapped row (the balance under the name) 218 (+22). 84 stays the 5+ field garden. Any other height is still a violation"
+      "_note": "addendum §3.5: the ONE-fund plain row at size.row-plain (criterion 1's first form) | أ15 follow-up: the #1 garden (76) carries the caption line under the chips row — a legit state. (84 = the longer caption garden)"
     },
     {
       "id": "photo-uploader",

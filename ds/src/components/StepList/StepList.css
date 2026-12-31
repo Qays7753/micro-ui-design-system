@@ -69,10 +69,10 @@
 
 .mds-step-list-label {
   /* النموذج (J04/J09): محاذاة أعلى (padding-top 2/4 من الدائرة)
-   * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود؛ الأسفل 14
-   * (space.14 — VALUES.csv). */
+   * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود. قيمة 14
+   * من النموذج (لا رمز مسافة لها) — إعفاء موثق في raw_values. */
   align-self: flex-start;
-  padding-block: var(--mds-space-2) var(--mds-space-14);
+  padding-block: var(--mds-space-2) 14px;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
@@ -202,9 +202,8 @@
 .mds-step-list-key {
   display: grid;
   place-items: center;
-  /* 44 كما النموذج (‏size.step-key — وصل من الرابع، البند 302). */
-  inline-size: var(--mds-size-step-key);
-  block-size: var(--mds-size-step-key);
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
   margin-inline-start: auto;
   border-radius: var(--mds-radius-md);
   background-color: var(--mds-color-status-neutral-bg);
@@ -215,23 +214,3 @@
   block-size: var(--mds-size-icon-24);
 }
 
-/* ── 276/2: size="lg" — قائمة رحلة الدخول المرقّمة (نموذج J04/J16) ──
-   كانت قواعد في StartFlow.css تعيد تنسيق المكوّن من خارجه؛ صارت خيارًا
-   يعيد القيم نفسها: الدائرة المرقّمة 32 (size.circle-step) ورقمها
-   بنصفها بخط العرض، والفجوة 14 (‏12 + 2)، والتسمية أعلى 4 بلا أسفل،
-   والعنوان والسطر بخط العرض. علامات الحالات (J09) تبقى 28. */
-.mds-step-list--lg .mds-step-list-item {
-  gap: 0 calc(var(--mds-space-12) + var(--mds-space-2));
-}
-.mds-step-list--lg .mds-step-list-circle:not(.mds-step-list-circle--mark) {
-  inline-size: var(--mds-size-circle-step);
-  block-size: var(--mds-size-circle-step);
-  font-size: calc(var(--mds-size-circle-step) / 2);
-}
-.mds-step-list--lg .mds-step-list-item:not(:has(.mds-step-list-circle--mark)) .mds-step-list-label {
-  padding-block: var(--mds-space-4) 0;
-}
-.mds-step-list--lg .mds-step-list-heading,
-.mds-step-list--lg .mds-step-list-line {
-  font-family: var(--mds-font-display);
-}

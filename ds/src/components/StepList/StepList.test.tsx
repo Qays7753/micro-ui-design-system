@@ -125,34 +125,8 @@ describe('StepList — جولة الإصلاح (R1/16، R3/8)', () => {
     const divider = css.match(/\.mds-step-list--keys \.mds-step-list-item\s*\+\s*\.mds-step-list-item\s*\{([^}]*)\}/)?.[1] ?? '';
     expect(divider).toMatch(/border-block-start:\s*var\(--mds-border-hairline\)\s*solid\s*var\(--mds-color-line-table\)/);
     const key = css.match(/\.mds-step-list-key\s*\{([^}]*)\}/)?.[1] ?? '';
-    expect(key).toMatch(/inline-size:\s*var\(--mds-size-step-key\)/);
+    expect(key).toMatch(/inline-size:\s*var\(--mds-size-touch-min\)/);
     expect(key).toMatch(/background-color:\s*var\(--mds-color-status-neutral-bg\)/);
   });
 });
 
-
-describe('276/2: size="lg" — قائمة رحلة الدخول المرقّمة (J04/J16)', () => {
-  const css = readFileSync(join(__dirname, 'StepList.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  it('default is md and lg rides its own class', () => {
-    const items = [{ label: 'أ' }, { label: 'ب' }];
-    const { container, rerender } = render(<StepList label="خطوات" items={items} />);
-    expect(container.querySelector('.mds-step-list')!.className).toBe('mds-step-list');
-    rerender(<StepList label="خطوات" size="lg" items={items} />);
-    expect(container.querySelector('.mds-step-list')!.className).toContain('mds-step-list--lg');
-  });
-  it('the lg rules carry the start-journey numbers and the marks stay 28', () => {
-    const block = css.slice(css.indexOf('.mds-step-list--lg .mds-step-list-item {'));
-    expect(block).toContain('inline-size: var(--mds-size-circle-step);');
-    expect(block).toContain('font-size: calc(var(--mds-size-circle-step) / 2);');
-    expect(block).toContain('padding-block: var(--mds-space-4) 0;');
-    expect(block).toContain('.mds-step-list-item:not(:has(.mds-step-list-circle--mark)) .mds-step-list-label');
-    expect(block).toContain('font-family: var(--mds-font-display);');
-    expect(block).toContain('.mds-step-list-circle:not(.mds-step-list-circle--mark)');
-  });
-  it('the key tile is the model 44 (size.step-key)', () => {
-    const key = css.slice(css.indexOf('.mds-step-list-key {'));
-    const body = key.slice(key.indexOf('{') + 1, key.indexOf('}'));
-    expect(body).toContain('inline-size: var(--mds-size-step-key);');
-    expect(body).toContain('block-size: var(--mds-size-step-key);');
-  });
-});

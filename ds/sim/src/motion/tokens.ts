@@ -42,7 +42,6 @@ export const MOTION = {
     "tile": 0.97
   },
   "press-cancel-px": 8,
-  "press-scale-collapse-bar": 0.6,
   "response-max-ms": 100,
   "gesture": {
     "release-slope": 4.55,

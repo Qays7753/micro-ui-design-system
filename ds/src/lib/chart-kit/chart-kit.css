@@ -18,27 +18,27 @@
 .mds-chart-kit-title {
   margin: 0;
   font-size: var(--mds-type-body-size);
-  font-weight: var(--mds-type-amount-row-weight);
+  font-weight: 600;
   line-height: var(--mds-type-body-strong-line);
 }
 
 .mds-chart-kit-number {
   font-family: var(--mds-font-display);
   font-variant-numeric: tabular-nums;
-  font-weight: var(--mds-type-label-weight);
+  font-weight: 500;
 }
 
 .mds-chart-kit-unit {
   font-family: var(--mds-font-text);
   font-size: .5em;
-  font-weight: var(--mds-type-label-weight);
+  font-weight: 500;
   line-height: 1;
   opacity: .7;
 }
 
 .mds-chart-kit-fils {
   font-size: .68em;
-  font-weight: var(--mds-type-label-weight);
+  font-weight: 500;
   opacity: .9;
 }
 

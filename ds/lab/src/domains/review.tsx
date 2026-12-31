@@ -77,7 +77,6 @@ function DecisionCardGarden() {
   const [decided, setDecided] = useState<string | null>(null);
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <div className="lab-sheet-stage">
           {/* The reject trigger (the bar's text action) remounts the

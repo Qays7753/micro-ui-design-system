@@ -33,12 +33,6 @@ export interface StepListProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
     /** The list's name for screen readers («خطوات إنشاء الحساب»). */
     label: string;
     marks?: boolean;
-    /** 276/2: `md` (الافتراضي — الدائرة 28 والفجوة 12 وخط النص) · `lg` —
-     *  قائمة شاشات رحلة الدخول المرقّمة (نموذج J04/J16): الدائرة
-     *  `size.circle-step` (32) ورقمها بخط العرض، والفجوة 14، والتسمية
-     *  أعلى 4 بلا أسفل، والعنوان والسطر بخط العرض. العلامات (الحالات)
-     *  تبقى 28 في الحجمين. */
-    size?: 'md' | 'lg';
     /** MICRO-R8: خطوات تُعمل في مكانها: المكتملة ✓ خضراء، والحالية رقم ممتلئ ومعها فعلها، والقادمة رقم بإطار. */
     tasks?: boolean;
     /** React 19 ref-as-prop on the root element. */

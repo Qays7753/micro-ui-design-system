@@ -27,17 +27,6 @@ export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
     label?: ReactNode;
     /** The bars, 2–12 (more is the app's aggregation — 8.1 item 2). */
     items: readonly ChartBarItem[];
-    /** 4-dashboard §4.4 (ROUND-FIX ب4): the PREVIOUS period's value behind
-     *  each bar — one entry per item (a `null` draws no bar). Positive
-     *  values only; drawn wider (size.chart-bar-previous 26) in
-     *  surface-edge behind the day's bar (size.chart-bar 14). */
-    previous?: readonly (number | null)[];
-    /** 4-dashboard §4.4 (ROUND-FIX ب4): the axis — three light lines (the
-     *  base, the middle, the top) with their numbers in a column at the
-     *  inline end (size.chart-axis-width). The top is a rounded figure at
-     *  or above the tallest bar of both periods, so the bars never reach
-     *  it. Not drawn while a value is below zero (its numbers would lie). */
-    axis?: boolean;
     /** §8.0 «الأحدث»: the LATEST point's index — the APP designates it (a
      *  week chart marks TODAY, which is not always the last slot: the
      *  owner's phone review, 18/12 — the terracotta must sit above

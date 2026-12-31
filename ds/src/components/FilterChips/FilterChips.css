@@ -436,7 +436,7 @@
    text holds its place (the model: padding 8→7 when .op). */
 .mds-filter-cell--open {
   border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
-  padding-inline: calc(var(--mds-layout-filter-cell-padding) - var(--mds-border-hairline));
+  padding-inline: calc(var(--mds-layout-filter-cell-padding) - 1px);
 }
 
 /* K1.2's narrow case — the model's ≤339 media (13-market styles.css):
@@ -455,7 +455,7 @@
   }
 
   .mds-filter-cell--open {
-    padding-inline: calc(6px - var(--mds-border-hairline));
+    padding-inline: calc(6px - 1px);
   }
 
   .mds-filter-cell-value {
@@ -608,7 +608,7 @@
     opacity: 0;
     /* 0.96 → 1 from the cell's corner (1ج); reduced motion below
        keeps opacity only. */
-    transform: scale(var(--mds-motion-press-scale-button));
+    transform: scale(0.96);
   }
   to {
     opacity: 1;

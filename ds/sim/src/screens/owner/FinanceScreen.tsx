@@ -37,7 +37,6 @@ import {
   Button,
   Section,
   Sheet,
-  Statement,
   Surface,
   TransferRow, t } from '@micro/ds';
 import { useState } from 'react';
@@ -203,12 +202,19 @@ export function FinanceScreen() {
         : 'يبقى لك';
   const [explainOpen, setExplainOpen] = useState(false);
   const [addAsk, setAddAsk] = useState(false);
-  /* لوح الوسط (§4 Q12–Q15): صفوف للقراءة بعملياتها المعزولة عن القارئ —
-     من المكتبة (Statement بخيار leading لكل عملية، ROUND-FIX ب7). */
-  const explainAmount = (fils: number | null, tone?: 'in' | 'out') => ({
-    value: fils === null ? null : filsToMoneyString(fils),
-    direction: tone,
-  });
+  /* لوح الوسط (§4 Q12–Q15): صفوف للقراءة بعملياتها المعزولة عن القارئ. */
+  const explainRow = (op: '' | '+' | '−' | '=', label: string, value: React.ReactNode, sum = false) => (
+    <div className={sum ? 'sim-money-explain-row sim-money-explain-row--sum' : 'sim-money-explain-row'} key={label}>
+      <span>
+        <span className="sim-money-explain-op" aria-hidden="true">{op}</span>
+        {label}
+      </span>
+      <b>{value}</b>
+    </div>
+  );
+  const explainMoney = (fils: number | null, tone?: 'in' | 'out') => (
+    <Money size="inherit" fils="small" value={fils === null ? null : filsToMoneyString(fils)} direction={tone} />
+  );
 
   // The period's movements (this week), up to 5 rows — خلف المفتاح القديم
   // فقط: مع بطاقة الميزان (MONEY_NEXT_READY) تعرض الشاشة آخر خمس
@@ -639,24 +645,15 @@ export function FinanceScreen() {
           </p>
           {/* §4: «الصفوف داخله للقراءة لا تُضغط» — صف بسيط لكل سطر
               الحساب بعمليته المعزولة عن القارئ (Q12). */}
-          <Statement
-            items={[
-              {
-                rows: [
-                  { mode: 'item', label: 'نقد', leading: '', amount: explainAmount(cashFils) },
-                  {
-                    mode: 'item',
-                    label: 'حساب',
-                    leading: '+',
-                    amount: merged || accountMissing ? explainAmount(null) : explainAmount(accountUnknown ? null : accountFils),
-                  },
-                  { mode: 'item', label: 'لك', leading: '+', amount: explainAmount(summary.forYou, 'in') },
-                  { mode: 'item', label: 'عليك', leading: '−', amount: explainAmount(summary.againstYou, 'out') },
-                  { mode: 'subtotal', label: centerWord, leading: '=', amount: explainAmount(centerUnknown ? null : resultFils) },
-                ],
-              },
-            ]}
-          />
+          <div className="sim-money-explain">
+            {explainRow('', 'نقد', explainMoney(cashFils))}
+            {merged || accountMissing
+              ? explainRow('+', 'حساب', explainMoney(null))
+              : explainRow('+', 'حساب', explainMoney(accountUnknown ? null : accountFils))}
+            {explainRow('+', 'لك', explainMoney(summary.forYou, 'in'))}
+            {explainRow('−', 'عليك', explainMoney(summary.againstYou, 'out'))}
+            {explainRow('=', centerWord, explainMoney(centerUnknown ? null : resultFils), true)}
+          </div>
           {centerUnknown ? (
             <div className="sim-install-act--white">
               <Button variant="primary" onPress={() => { setExplainOpen(false); setAddAsk(true); }}>

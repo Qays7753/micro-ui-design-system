@@ -158,19 +158,3 @@
   display: flex;
   gap: var(--mds-space-8);
 }
-
-/* ── 276/3: size="sm" — الشريط المدمج في تدفق الصفحة (نموذج J13/J14/J15
-   في micro-final/2-start: margin 8/12، وحشوة 9/12، واستدارة radius-md،
-   والفجوة 10 وأيقونة 22). كانت قواعد في StartFlow.css تعيد تنسيق
-   المكوّن من خارجه؛ 9 ليست على السلم فأقرب قيمة space-10. */
-.mds-inline-banner--sm {
-  margin-block: var(--mds-space-8) var(--mds-space-12);
-  padding-block: var(--mds-space-10);
-  padding-inline: var(--mds-space-12);
-  gap: var(--mds-space-10);
-  border-radius: var(--mds-radius-md);
-}
-.mds-inline-banner--sm svg {
-  width: var(--mds-size-icon-22);
-  height: var(--mds-size-icon-22);
-}

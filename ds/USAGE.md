@@ -61,21 +61,10 @@ import '@micro/ds/styles.css'; // أو اعتمد على استيراد الـCS
   (كما يفعل كل تطبيق يثبّت الأوراق في جذر الشاشة).
 
 ترتيب الـCSS جاهز داخل `styles.css`: الأساسيات ← متغيرات الرموز (`--mds-*`)
-← الخطوط ← قواعد الأيقونات.
-
-**Tailwind 4:** الحزمة تشحن جدولها الخاص `@micro/ds/tailwind-theme.css` (في
-`dist/`، مولَّد من `tokens.json` ولا يحمل إلا إشارات `var()` إلى `--mds-*`).
-استورده مرة واحدة في CSS تطبيقك بعد Tailwind، فتقرأ كل أداة لون أو مسافة أو
-استدارة أو خط من رموزنا بدل افتراضيات Tailwind (الموجز 0.7):
-
-```css
-@import 'tailwindcss';
-@import '@micro/ds/tailwind-theme.css';
-```
-
-فمثلاً `bg-canvas` تُحسب بقيمة `color.canvas` بالضبط، و`text-brand-text`
-بقيمة `color.brand-text`. بوابة `ds-install` تبني تطبيق Tailwind فارغاً بالحزمة
-المثبّتة وتقيس الاثنين على المحركين.
+← الخطوط ← قواعد الأيقونات. مستخدمو Tailwind 4 يربطون مساحات Tailwind
+برموزنا بجدول `@theme` يشير إلى متغيرات `--mds-*` (النموذج في
+`ds/consumer-test/src/tailwind-bridge.css`)؛ وملف
+`ds/src/tokens/tailwind-theme.css` في المستودع مرجع له ولا يُشحن في الحزمة.
 وتحميل الخطوط الثلاثة (preload) مسؤولية التطبيق — التفاصيل في `README.md`.
 
 ## 3. تغيير نص من نصوص المكتبة

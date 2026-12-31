@@ -198,41 +198,11 @@
   justify-content: flex-end;
 }
 
-/* R4/3: the LATEST takes the same second page toward the inside even when
- * it is not the last slot (a series that still has days ahead of it). */
-.mds-chart-bars-slot[data-ds-label='latest'] .mds-chart-bars-label {
-  inset-inline-start: calc(-1 * 100%);
-  justify-content: flex-end;
-}
-
 .mds-chart-bars-label-text {
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
   max-inline-size: 100%;
   overflow: hidden;
-}
-
-/* R4/3 (ROUND-FIX ب4): في وضع «رقم ويخفي الذي يليه» التسمية الظاهرة
- * متمركزة على عمودها وتجوز إلى خانة جارتها المخفاة بقدر ما تحتاج (حتى
- * خانتين) — لا تُقصّ، ولا تلتقي بجارتها الظاهرة لأن بينهما خانة فارغة
- * (المسافة بينهما لا تقل عن 4). */
-.mds-chart-bars--labels-alternate .mds-chart-bars-label-text:not(.mds-chart-bars-label-text--off) {
-  max-inline-size: none;
-  overflow: visible;
-}
-
-/* وفيه أيضاً الأولى والأخيرة متمركتان على خانتهما كبقية الظاهرة — صفحة
- * خ3 الملاصقة للإطار تدفع نصّهما نحو الجار الظاهر التالي فيلتقيان؛
- * والمجاوزة (نصف خانة على أكثر تقدير) تقع في حشوة البطاقة لا خارجها. */
-.mds-chart-bars--labels-alternate .mds-chart-bars-slot .mds-chart-bars-label {
-  inset-inline: 0;
-  justify-content: center;
-}
-
-/* R4/3: a hidden label keeps its text in the DOM, invisible (the widest
- * text decides the mode, so the hidden ones must stay measurable). */
-.mds-chart-bars-label-text--off {
-  visibility: hidden;
 }
 
 /* MANAGE 3.12: the incomplete legend — a stroked square 12 + 4 + the
@@ -274,86 +244,3 @@
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
 }
-
-/* 4-dashboard §4.4 (ROUND-FIX ب4): عمود الفترة الماضية خلف عمود اليوم —
- * أعرض (26) بلون surface-edge على القاعدة نفسها، وعمود اليوم (14)
- * متمركز فوقه. */
-.mds-chart-bars--previous .mds-chart-bars-bar {
-  inline-size: var(--mds-size-chart-bar);
-  max-inline-size: none;
-  align-self: center;
-}
-
-.mds-chart-bars-previous {
-  position: absolute;
-  inset-inline: 0;
-  margin-inline: auto;
-  inline-size: var(--mds-size-chart-bar-previous);
-  border-radius: var(--mds-radius-xs) var(--mds-radius-xs) 0 0;
-  background-color: var(--mds-color-surface-edge);
-}
-
-/* المحور: ثلاثة خطوط خفيفة بلون line-table، وعمود الأرقام عند نهاية
- * الرسم (30 + 8) فوق ارتفاع الأعمدة وحده؛ كل رقم متمركز على خطه. */
-.mds-chart-bars-grid {
-  position: absolute;
-  inset-inline: 0;
-  block-size: 0;
-  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
-}
-
-.mds-chart-bars-plot--axis {
-  padding-inline-end: calc(var(--mds-size-chart-axis-width) + var(--mds-space-8));
-}
-
-.mds-chart-bars-axis {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: 0;
-  inline-size: var(--mds-size-chart-axis-width);
-  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
-  color: var(--mds-color-text-secondary);
-}
-
-/* كل رقم ملتصق بحافة العمود الخارجية (يسار الرسم) ويمتد نحو الرسم
- * بقدر ما يحتاج — على خط 200% تكبر الأرقام فتدخل فراغ آخر خانة لا
- * عمودها، ولا تخرج من البطاقة. */
-.mds-chart-bars-axis-number {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-inline-start: auto;
-  inline-size: max-content;
-  inset-block-start: 0;
-  transform: translateY(-50%);
-  text-align: end;
-  white-space: nowrap;
-}
-
-.mds-chart-bars-axis-number:nth-child(2) {
-  inset-block-start: 50%;
-}
-
-.mds-chart-bars-axis-number:nth-child(3) {
-  inset-block-start: 100%;
-}
-
-/* مفتاح الفترتين: عيّنة السلسلة بلونها، وعيّنة الماضي بـsurface-edge. */
-.mds-chart-bars-legend-swatch--series {
-  border: 0;
-  border-radius: var(--mds-radius-2xs);
-  background-color: var(--mds-role-chart-series);
-}
-
-.mds-chart-bars-legend-swatch--previous {
-  border: 0;
-  border-radius: var(--mds-radius-2xs);
-  background-color: var(--mds-color-surface-edge);
-  margin-inline-start: var(--mds-space-12);
-}
-
-/* الشارة: سطر «الماضي N» تحت قيمة اليوم. */
-.mds-chart-bars-badge-previous {
-  display: block;
-  color: var(--mds-color-handle);
-}
-

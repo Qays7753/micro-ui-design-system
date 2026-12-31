@@ -151,26 +151,3 @@ describe('NeedsYou (MICRO-R7، النقطة 5)', () => {
     expect(values[1]!.textContent).toContain('1,375.500');
   });
 });
-
-describe('NeedsYou reason isolation (DIAGNOSIS 300 item 1, check 21)', () => {
-  it('a string reason isolates its time run in an LTR bdi; a node reason passes through untouched', () => {
-    const { container } = render(
-      <NeedsYou
-        items={[
-          item(1, { reason: 'ينتهي اليوم 8:27 م' }),
-          item(2, { reason: <em>6:00</em> }),
-          item(3),
-        ]}
-      />,
-    );
-    const reasons = Array.from(container.querySelectorAll('.mds-needs-you-reason, .mds-object-row-caption'));
-    const first = reasons.find((r) => r.classList.contains('mds-needs-you-reason')) as HTMLElement;
-    const bdi = first.querySelector('bdi') as HTMLElement;
-    expect(bdi.getAttribute('dir')).toBe('ltr');
-    expect(bdi.textContent).toBe('8:27');
-    expect(first.textContent).toBe('ينتهي اليوم 8:27 م');
-    const second = reasons.find((r) => r.querySelector('em')) as HTMLElement;
-    expect(second.querySelector('bdi')).toBeNull();
-    expect(second.innerHTML).toContain('<em>6:00</em>');
-  });
-});

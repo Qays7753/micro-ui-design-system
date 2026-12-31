@@ -86,27 +86,6 @@ BASE_JS = """
 }
 """
 
-VIEW_TOGGLE_FILTER = "  .filter(el => !el.closest('[data-ds-exempt~=\"view-toggle\"]'))"
-
-
-def elements_js():
-    """BASE_JS with the configured press-exemption scopes rendered in.
-
-    `states_press_exempt_scopes` in config.json maps a lab `data-ds-check`
-    id to its reason. Every interactive element INSIDE a marked garden is
-    left out of the 23.2 press scan — a frozen-motion specimen (MonthGrid's
-    collapse gardens, DIAGNOSIS 348) is parked mid-animation on purpose, so
-    a day button's centre can sit on the clip edge; the real motion passes
-    in 200ms. A scope is registered by id with its reason, never bare:
-    a bare data-ds-exempt="" stays scanned (the exempt-scope fixture)."""
-    scopes = CONFIG.get("states_press_exempt_scopes") or {}
-    if not scopes:
-        return BASE_JS
-    selector = ",".join(f'[data-ds-check="{cid}"]' for cid in scopes)
-    return BASE_JS.replace(VIEW_TOGGLE_FILTER,
-                           VIEW_TOGGLE_FILTER + f"\n  .filter(el => !el.closest('{selector}'))", 1)
-
-
 # Re-resolve a probe: by tag first, by stable path when the tagged node
 # was replaced (honest remount mid-scan — same assertion, fresh node).
 RESOLVE_JS = """
@@ -502,7 +481,7 @@ def run(gate: Gate, target, args):
                     page.goto(url, wait_until="load", timeout=20000)
                     wait_lab_ready(page)
                     page.wait_for_timeout(150)
-                    elements = page.evaluate(elements_js())
+                    elements = page.evaluate(BASE_JS)
                     n_elements = len(elements)
                     # --slice: a diagnosis window over the collected list —
                     # the gate says so in its verdict, never silently.

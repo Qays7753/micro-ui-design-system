@@ -122,19 +122,13 @@ function StatementLine({ row }: { row: StatementRow }) {
         role="rowheader"
       >
         {isTotal ? <span className="mds-visually-hidden">{t('manage.srTotal')}</span> : null}
-        {/* «كيف حُسبت» (ROUND-FIX ب7): the operation sign leads the name in
-            its own slot, a decoration the reader does not hear (Q12). */}
-        {row.leading !== undefined && row.leading !== null ? (
-          <span className="mds-statement-row-leading" aria-hidden="true">{row.leading}</span>
-        ) : null}
         {row.label}
       </span>
       <span className="mds-statement-row-amount mds-type-amount-row" role="cell">
         {row.amount?.unknown ? (
           <span className="mds-statement-unknown mds-type-caption">{t('manage.unknownBalance')}</span>
         ) : (
-          /* a `null` value is MISSING («—»), never zero (BRIEF §8). */
-          <Money value={row.amount?.value === undefined ? 0 : row.amount.value} direction={row.amount?.direction} />
+          <Money value={row.amount?.value ?? 0} direction={row.amount?.direction} />
         )}
       </span>
     </span>

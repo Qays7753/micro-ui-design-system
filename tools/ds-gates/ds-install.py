@@ -37,8 +37,6 @@ from pathlib import Path
 
 from common import CONFIG, Gate, gate_main, browser_session, DEFAULT_CONTEXT
 
-TAILWIND_VERSION = "4.3.3"
-
 APP_PKG = {
     "name": "micro-ds-empty-app",
     "private": True,
@@ -66,9 +64,6 @@ function App() {
       <h1 id="app-title">تطبيق فارغ</h1>
       <button id="foreign-button" type="button">زر التطبيق</button>
       <p id="foreign-p">فقرة عادية من التطبيق، ليس من المكتبة.</p>
-      {/* Tailwind 4 utilities named by the shipped theme: bg-canvas and
-          text-brand-text must compute to the library's tokens. */}
-      <p id="tailwind-probe" className="bg-canvas text-brand-text">عنصر من تطبيق Tailwind</p>
       <div className="mds-root">
         <Button data-ds-check="installed-button" onPress={() => setN(n + 1)}>{t('button.all')}</Button>
         <output data-ds-check="installed-count">{n}</output>
@@ -85,24 +80,14 @@ function App() {
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 """
 # The host's own rule — the library must not override it.
-# The library build's CSS — the documented Tailwind 4 usage (ds/README.md):
-# the shipped theme is imported from the app's OWN css, right after Tailwind,
-# so Tailwind inlines it and its @theme names the utilities.
-APP_CSS = """@import 'tailwindcss';
-@import '@micro/ds/tailwind-theme.css';
-#foreign-button { color: rgb(1, 2, 3); background-color: rgb(4, 5, 6); font-family: serif; }
-#foreign-p { color: rgb(7, 8, 9); font-family: serif; }
-"""
-# The control build carries Tailwind too (like for like) but never the theme.
-CONTROL_CSS = """@import 'tailwindcss';
-#foreign-button { color: rgb(1, 2, 3); background-color: rgb(4, 5, 6); font-family: serif; }
+APP_CSS = """#foreign-button { color: rgb(1, 2, 3); background-color: rgb(4, 5, 6); font-family: serif; }
 #foreign-p { color: rgb(7, 8, 9); font-family: serif; }
 """
 # The control build: the SAME page without the library. The foreign elements
 # and the page itself must compute exactly as they do with it installed.
 CONTROL_MAIN = """import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import './control.css';
+import './app.css';
 
 function Control() {
   const [n, setN] = useState(0);
@@ -133,11 +118,10 @@ FOREIGN_JS = """() => {
            p: pick(document.getElementById('foreign-p')) };
 }
 """
-VITE_CONFIG = """import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
+VITE_CONFIG = """import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   build: { rollupOptions: { input: { main: 'index.html', control: 'control.html' } } },
 });
 """
@@ -169,15 +153,12 @@ def run(gate: Gate, target, args):
         stray = sorted(top - {"dist", "README.md", "CHANGELOG.md"})
         has_dist = any(n == "package/dist/index.js" for n in names)
         has_css = any(n == "package/dist/styles.css" for n in names)
-        has_theme = any(n == "package/dist/tailwind-theme.css" for n in names)
-        if stray or not has_dist or not has_css or not has_theme:
+        if stray or not has_dist or not has_css:
             gate.fail("ds-install/pack",
                       f"{tgz.name}: unexpected entries {stray[:6]} or missing dist entries "
-                      f"(index.js={has_dist}, styles.css={has_css}, tailwind-theme.css={has_theme})")
+                      f"(index.js={has_dist}, styles.css={has_css})")
             return
-        gate.ok("ds-install/pack",
-                f"{tgz.name}: {len(names)} files, all under dist/, README.md, CHANGELOG.md "
-                "(index.js, styles.css, tailwind-theme.css)")
+        gate.ok("ds-install/pack", f"{tgz.name}: {len(names)} files, all under dist/, README.md, CHANGELOG.md")
 
         # --prove runs on the mini fixtures (tools/ds-gates/fixtures/ds-install):
         # they carry a ds/ folder only, so the pack check is the half that can
@@ -201,9 +182,6 @@ def run(gate: Gate, target, args):
         app_pkg["devDependencies"] = {
             "vite": dev.get("vite", "7.3.7"),
             "@vitejs/plugin-react": dev.get("@vitejs/plugin-react", "5.2.0"),
-            # Tailwind 4 as the Micro app uses it (the simulator's versions)
-            "tailwindcss": TAILWIND_VERSION,
-            "@tailwindcss/vite": TAILWIND_VERSION,
         }
         (app / "package.json").write_text(json.dumps(app_pkg, indent=2), encoding="utf-8")
         (app / "index.html").write_text(APP_INDEX, encoding="utf-8")
@@ -212,7 +190,6 @@ def run(gate: Gate, target, args):
         (app / "src" / "main.tsx").write_text(APP_MAIN, encoding="utf-8")
         (app / "src" / "control.tsx").write_text(CONTROL_MAIN, encoding="utf-8")
         (app / "src" / "app.css").write_text(APP_CSS, encoding="utf-8")
-        (app / "src" / "control.css").write_text(CONTROL_CSS, encoding="utf-8")
 
         install = sh(["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts"], app, 900)
         installed = app / "node_modules" / "@micro" / "ds" / "dist" / "index.js"
@@ -266,32 +243,6 @@ def run(gate: Gate, target, args):
                         gate.ok(f"ds-install/render/{engine}",
                                 f"installed Button renders with class mds-button and font {expect}")
                     page.close()
-
-                # ---- tailwind: the shipped theme makes Tailwind utilities read our tokens ----
-                with browser_session(engine) as s_tw:
-                    pg = s_tw.page(**DEFAULT_CONTEXT)
-                    pg.goto(server.url("index.html"), wait_until="load", timeout=20000)
-                    pg.wait_for_selector("#tailwind-probe", timeout=5000)
-                    tw = pg.evaluate(
-                        """() => { const probe = document.querySelector('#tailwind-probe');
-                            const ref = document.createElement('i'); ref.style.display = 'block';
-                            ref.style.backgroundColor = 'var(--mds-color-canvas)';
-                            ref.style.color = 'var(--mds-color-brand-text)';
-                            probe.parentElement.appendChild(ref);
-                            const a = getComputedStyle(probe), b = getComputedStyle(ref);
-                            const out = { bg: a.backgroundColor, refBg: b.backgroundColor,
-                                          color: a.color, refColor: b.color };
-                            ref.remove(); return out; }""")
-                    pg.close()
-                if (not tw["refBg"] or "rgba(0, 0, 0, 0)" == tw["refBg"]
-                        or tw["bg"] != tw["refBg"] or tw["color"] != tw["refColor"]):
-                    gate.fail(f"ds-install/tailwind/{engine}",
-                              f"Tailwind bg-canvas/text-brand-text computed {tw['bg']} / {tw['color']} "
-                              f"but the tokens are {tw['refBg']} / {tw['refColor']}")
-                else:
-                    gate.ok(f"ds-install/tailwind/{engine}",
-                            f"bg-canvas -> {tw['bg']} and text-brand-text -> {tw['color']} "
-                            "through the shipped tailwind-theme.css")
 
                 # ---- foreign: the host's own elements, with and without the library ----
                 def styles_of(url, wait_sel):

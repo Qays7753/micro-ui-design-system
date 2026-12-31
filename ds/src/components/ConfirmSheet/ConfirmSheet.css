@@ -13,22 +13,4 @@
 
 /* DIAGNOSIS 269: the filled danger look moved INTO Button (tone="filled",
    Button.css) so a host can ask for it by name; the confirm here passes
-   the tone. The only rule styled here is the D3 stack at the end. */
-
-/* ROUND-FIX §2, decision D3: «Irreversible action: solid red button below
-   «رجوع», everywhere». Sheet's centered admin window puts the choice
-   pair SIDE BY SIDE (the MICRO-ADMIN patch: «الزران جنباً إلى جنب»), so
-   there the red action sat beside «رجوع». The destructive confirm keeps
-   the stack in the centered window too — «رجوع» above, the filled red
-   below, as on the phone. The non-destructive confirmation
-   (destructive={false}, a binding «وافق») is not an irreversible action:
-   it keeps the window's side-by-side pair. Specificity (0,3,0) outranks
-   Sheet's (0,2,0) rule whatever the source order of the two files. */
-.mds-confirm-sheet--destructive .mds-sheet--center .mds-sheet-buttons {
-  flex-direction: column;
-}
-
-.mds-confirm-sheet--destructive .mds-sheet--center .mds-sheet-buttons .mds-button {
-  flex: none;
-  inline-size: 100%;
-}
+   the tone. Nothing else is styled in this file. */

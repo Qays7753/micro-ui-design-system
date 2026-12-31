@@ -171,7 +171,7 @@ def main():
             check('explain-sum-word', ('يبقى لك' in sheet_txt or 'ينقصك' in sheet_txt))
             # صفوف اللوح للقراءة لا تُضغط (روابط/أزرار داخلها؟)
             check('explain-rows-not-buttons',
-                  page.locator('.mds-sheet--choice .mds-statement-row button, .mds-sheet--choice .mds-statement-row a').count() == 0)
+                  page.locator('.mds-sheet--choice .sim-money-explain-row button, .mds-sheet--choice .sim-money-explain-row a').count() == 0)
             tap(page.locator('.mds-sheet button[aria-label="أغلق"]').first)
             page.wait_for_timeout(500)
             # «الكل» يحتاجك: يظهر فقط إن كان في القائمة أكثر من ثلاثة
