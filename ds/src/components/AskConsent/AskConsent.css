@@ -46,8 +46,12 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* D8 (31/12/2026; R5/5): the primary sits on the LEFT. The DOM keeps it
+   first; row-reverse seats the first child on the end side (left in RTL).
+   When the pair stacks, the first child still takes the top line. */
 .mds-ask-consent-actions {
   display: flex;
+  flex-direction: row-reverse;
   flex-wrap: wrap;
   gap: var(--mds-space-8);
 }
