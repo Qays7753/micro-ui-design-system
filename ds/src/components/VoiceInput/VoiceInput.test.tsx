@@ -308,4 +308,26 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     press(screen.getByRole('button', { name: ar['voice.stop'].text }));
     expect(seen[seen.length - 1]).toBe(false);
   });
+
+  it('R5/2: the INLINE presentation paints no note inside the host box — permission, unsupported, silence and minute are the host's line (the bar keeps its own)', () => {
+    const { container, rerender } = render(<VoiceInput presentation="inline" permissionDenied />);
+    expect(container.querySelector('.mds-voice-note')).toBeNull();
+    rerender(<VoiceInput presentation="inline" supported={false} />);
+    expect(container.querySelector('.mds-voice-note')).toBeNull();
+    rerender(<VoiceInput presentation="bar" permissionDenied />);
+    expect(container.querySelector('.mds-voice-note')?.textContent).toBe(ar['voice.permission'].text);
+    rerender(<VoiceInput presentation="bar" supported={false} />);
+    expect(container.querySelector('.mds-voice-note')?.textContent).toBe(ar['voice.unsupported'].text);
+  });
+
+  it('R5/2: inline ✓ with nothing heard reports the silence note to the host (the bar shows its own line)', () => {
+    const seen: Array<[boolean, string | undefined, string | undefined]> = [];
+    const { container } = render(
+      <VoiceInput presentation="inline" value={undefined} onRecordingChange={(r, reason, note) => seen.push([r, reason, note])} />,
+    );
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    press(screen.getByRole('button', { name: ar['voice.stop'].text }));
+    expect(seen[seen.length - 1]).toEqual([false, 'ended', 'silence']);
+    expect(container.querySelector('.mds-voice-note')).toBeNull();
+  });
 });

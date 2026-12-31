@@ -754,4 +754,38 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     const field = document.querySelector('.mds-ask-panel-field') as HTMLTextAreaElement;
     expect(field.value).toBe('دفعت سبعة دنانير مواصلات');
   });
+
+  it('R5/2: the permission and unsupported lines sit ABOVE the box in the one semantic line — nothing inside the box', () => {
+    const { container, rerender } = render(<AskPanel label="المالية" permissionDenied onDismiss={() => {}} />);
+    const line = () => container.querySelector('.mds-ask-panel-voice-notice');
+    expect(line()?.getAttribute('data-voice-notice')).toBe('permission');
+    expect(line()?.textContent).toBe(ar['voice.permission'].text);
+    expect(container.querySelector('.mds-ask-panel-box .mds-voice-note')).toBeNull();
+    expect(container.querySelector('.mds-voice-note')).toBeNull();
+    // the line is before the box in DOM order (above it in the column)
+    expect(line!.compareDocumentPosition(container.querySelector('.mds-ask-panel-box')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    rerender(<AskPanel label="المالية" supported={false} onDismiss={() => {}} />);
+    expect(line()?.getAttribute('data-voice-notice')).toBe('unsupported');
+    expect(line()?.textContent).toBe(ar['voice.unsupported'].text);
+    expect(container.querySelector('.mds-voice-note')).toBeNull();
+    // the permission line outranks the host's standing hint
+    rerender(<AskPanel label="المالية" permissionDenied voiceNotice="hint" onDismiss={() => {}} />);
+    expect(line()?.getAttribute('data-voice-notice')).toBe('permission');
+    rerender(<AskPanel label="المالية" voiceNotice="hint" onDismiss={() => {}} />);
+    expect(line()?.getAttribute('data-voice-notice')).toBe('hint');
+    expect(line()?.textContent).toBe(ar['ask.voiceHint'].text);
+  });
+
+  it('R5/2: a session that ended with nothing heard puts the silence line above the box; a new session clears it', () => {
+    const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} />);
+    const line = () => container.querySelector('.mds-ask-panel-voice-notice');
+    expect(line()).toBeNull();
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    press(screen.getByRole('button', { name: ar['voice.stop'].text }));
+    expect(line()?.getAttribute('data-voice-notice')).toBe('silence');
+    expect(line()?.textContent).toBe(ar['voice.heardNothing'].text);
+    expect(container.querySelector('.mds-voice-note')).toBeNull();
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    expect(line()).toBeNull();
+  });
 });
