@@ -97,16 +97,6 @@
   --color-photo-crop-scrim: var(--mds-color-photo-crop-scrim);
   --color-google-border: var(--mds-color-google-border);
   --color-google-fg: var(--mds-color-google-fg);
-  --color-probe-a5-canvas: var(--mds-color-probe-a5-canvas);
-  --color-probe-a5-surface: var(--mds-color-probe-a5-surface);
-  --color-probe-a5-well: var(--mds-color-probe-a5-well);
-  --color-probe-a5-onanchor: var(--mds-color-probe-a5-onanchor);
-  --color-probe-a5-entitybg: var(--mds-color-probe-a5-entitybg);
-  --color-probe-a5-ondark: var(--mds-color-probe-a5-ondark);
-  --color-probe-a5-anchor: var(--mds-color-probe-a5-anchor);
-  --color-probe-a5-primary: var(--mds-color-probe-a5-primary);
-  --color-probe-a5-hero: var(--mds-color-probe-a5-hero);
-  --color-probe-a5-chosen: var(--mds-color-probe-a5-chosen);
 
   --spacing-2: var(--mds-space-2);
   --spacing-4: var(--mds-space-4);
@@ -141,7 +131,6 @@
   --radius-chart-detail: var(--mds-radius-chart-detail);
   --radius-chart-swatch: var(--mds-radius-chart-swatch);
   --radius-money-quad-inner: var(--mds-radius-money-quad-inner);
-  --radius-segment-rounded: var(--mds-radius-segment-rounded);
 
   --font-display: var(--mds-font-display);
   --font-text: var(--mds-font-text);
@@ -149,9 +138,6 @@
   --text-display-hero: var(--mds-type-display-hero-size);
   --text-display-hero--line-height: var(--mds-type-display-hero-line);
   --text-display-hero--font-weight: var(--mds-type-display-hero-weight);
-  --text-display-profit: var(--mds-type-display-profit-size);
-  --text-display-profit--line-height: var(--mds-type-display-profit-line);
-  --text-display-profit--font-weight: var(--mds-type-display-profit-weight);
   --text-amount-input: var(--mds-type-amount-input-size);
   --text-amount-input--line-height: var(--mds-type-amount-input-line);
   --text-amount-input--font-weight: var(--mds-type-amount-input-weight);

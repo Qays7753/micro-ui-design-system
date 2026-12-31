@@ -11,11 +11,11 @@
  */
 export const tokens = {
   "color": {
-    "canvas": "#FF0001",
-    "surface": "#FF0002",
+    "canvas": "#E8ECEF",
+    "surface": "#FFFFFF",
     "surface-edge": "#D5DCE0",
     "surface-focus-edge": "#B5CFD4",
-    "surface-well": "#FF0003",
+    "surface-well": "#E8ECEF",
     "surface-pressed": "#EEF1F3",
     "track": "#DDE2E6",
     "text-primary": "#101719",
@@ -23,7 +23,7 @@ export const tokens = {
     "border-field": "#8A959B",
     "line-table": "#E3E7EA",
     "scrim": "rgb(16 23 25 / 40%)",
-    "brand-anchor": "#FF0007",
+    "brand-anchor": "#0E3E46",
     "brand-anchor-pressed": "#0A2F35",
     "brand-logo": "#164D59",
     "brand-text": "#0B6A75",
@@ -33,7 +33,7 @@ export const tokens = {
     "brand-signal": "#D97757",
     "brand-signal-text": "#AF4928",
     "brand-signal-tint": "#F6DDD5",
-    "on-anchor": "#FF0004",
+    "on-anchor": "#FFFFFF",
     "on-anchor-secondary": "#A8C4C9",
     "money-out": "#1A5A66",
     "money-transfer": "#B85B19",
@@ -51,12 +51,12 @@ export const tokens = {
     "disabled-fg": "#8A959B",
     "skeleton": "#E9EDEF",
     "entity-bg": "#EAEEF1",
-    "entity-bg-canvas": "#FF0005",
+    "entity-bg-canvas": "#FFFFFF",
     "entity-fg": "#3A464C",
     "entity-image-edge": "rgb(16 23 25 / 6%)",
     "handle": "#C9D0D4",
     "toast-bg": "#101719",
-    "on-dark": "#FF0006",
+    "on-dark": "#FFFFFF",
     "on-dark-action": "#8CCFD6",
     "value-flash-on-anchor": "rgb(255 255 255 / 14%)",
     "art-bell-spark": "#E9B55F",
@@ -96,17 +96,7 @@ export const tokens = {
     "art-sky": "#E6EEF0",
     "photo-crop-scrim": "rgb(14 62 70 / 78%)",
     "google-border": "#747775",
-    "google-fg": "#1F1F1F",
-    "probe-a5-canvas": "#FF0001",
-    "probe-a5-surface": "#FF0002",
-    "probe-a5-well": "#FF0003",
-    "probe-a5-onanchor": "#FF0004",
-    "probe-a5-entitybg": "#FF0005",
-    "probe-a5-ondark": "#FF0006",
-    "probe-a5-anchor": "#FF0007",
-    "probe-a5-primary": "#FF0008",
-    "probe-a5-hero": "#FF0009",
-    "probe-a5-chosen": "#FF000A"
+    "google-fg": "#1F1F1F"
   },
   "role": {
     "focus-ring": "brand-text",
@@ -144,13 +134,13 @@ export const tokens = {
     "error": "status-problem-fg",
     "hero-action-bg": "value-flash-on-anchor",
     "hero-divider": "value-flash-on-anchor",
-    "primary-bg": "probe-a5-primary",
+    "primary-bg": "brand-anchor",
     "primary-pressed": "brand-anchor-pressed",
     "primary-ink": "on-anchor",
-    "hero-bg": "probe-a5-hero",
+    "hero-bg": "brand-anchor",
     "hero-pressed": "brand-anchor-pressed",
     "hero-ink": "on-anchor",
-    "chosen-bg": "probe-a5-chosen",
+    "chosen-bg": "brand-anchor",
     "chosen-pressed": "brand-anchor-pressed",
     "chosen-ink": "on-anchor"
   },
@@ -184,12 +174,6 @@ export const tokens = {
       "font": "display",
       "size": 40,
       "line": 48,
-      "weight": 500
-    },
-    "display-profit": {
-      "font": "display",
-      "size": 44,
-      "line": 52,
       "weight": 500
     },
     "amount-input": {
@@ -378,7 +362,7 @@ export const tokens = {
       "font": "text",
       "size": 15,
       "line": 24,
-      "weight": 600
+      "weight": 700
     },
     "notification-name-read": {
       "font": "text",
@@ -566,8 +550,7 @@ export const tokens = {
     "notification-card": 20,
     "chart-detail": 9,
     "chart-swatch": 3,
-    "money-quad-inner": 8,
-    "segment-rounded": 9
+    "money-quad-inner": 8
   },
   "border": {
     "hairline": 1,
@@ -628,7 +611,6 @@ export const tokens = {
     "choice-grid-2col-max": 279,
     "filter-cell": 56,
     "segmented": 48,
-    "segmented-compact": 44,
     "segment-min-width": 72,
     "context-bar": 56,
     "bar-button": 40,
@@ -878,12 +860,7 @@ export const tokens = {
     "chart-bar-previous": 26,
     "chart-axis-width": 30,
     "hero-trend-stroke": 2.5,
-    "hero-trend-previous-stroke": 1.5,
-    "hero-profit-height": 132,
-    "hero-profit-pad": 14,
-    "hero-profit-dot": 12,
-    "hero-profit-dot-ring": 3,
-    "hero-profit-key": 16
+    "hero-trend-previous-stroke": 1.5
   },
   "motion": {
     "duration": {
