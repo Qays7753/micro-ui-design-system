@@ -603,9 +603,9 @@ function M09Detail() {
                 variant="icon"
                 items={[
                   { label: 'الموقع', icon: <MapPinIcon size={20} />, value: 'خلدا، عمان' },
-                  { label: 'أقل طلب', icon: <MinOrderIcon size={20} />, value: 'أقل طلب: 10 كراتين' },
+                  { label: 'الحد الأدنى للطلب', icon: <MinOrderIcon size={20} />, value: 'الحد الأدنى للطلب: 10 كراتين' },
                   { label: 'التوفر', icon: <AvailabilityIcon size={20} />, value: 'متوفر' },
-                  { label: 'التوصيل', icon: <DeliveryIcon size={20} />, value: 'يوصّل إلى: عمان، الزرقاء' },
+                  { label: 'التوصيل', icon: <DeliveryIcon size={20} />, value: 'توصيل متاح إلى: عمان، الزرقاء' },
                 ]}
               />
             </Surface>

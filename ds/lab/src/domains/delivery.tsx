@@ -488,7 +488,7 @@ function DeliveryCompose() {
               label="سلّم عمر الزعبي الغرض إلى رنا"
               caption="الحجز 20931"
               leading={<StatusBadge tone="done" label={ar['delivery.arrived'].text} />}
-              trailing={<Button variant="secondary" size="sm" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
+              trailing={<Button variant="secondary" size="sm" onPress={() => fire('لا توجد مشكلة')}>{ar['delivery.allFine'].text}</Button>}
               onPress={() => {}}
             />
             </Surface>
