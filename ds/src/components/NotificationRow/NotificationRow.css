@@ -19,7 +19,9 @@
   pointer-events: none;
 }
 
-.mds-notification-row button {
+/* إعادة الضبط لزر الصف وحده؛ زرا القرار من Button يحملان خطهما
+   (‏label-strong) وأحكامهما، فلا يرثان خط الصف. */
+.mds-notification-row button:not(.mds-button) {
   box-sizing: border-box;
   margin: 0;
   border: 0;
@@ -160,6 +162,17 @@
   position: relative;
   pointer-events: auto;
   white-space: nowrap;
+  /* المقاس المدمج المعتمد لتصميم الإشعارات (‏40، حشوة 16، بلا حد أدنى
+     للعرض): أصغر مقاس في Button هو 48×96 (ش1)، وبه يتراكب الزران في
+     عمود الصف (‏206 بدل 148) ويقع مركز الصف على زر الرفض. الشكل والضغط
+     والتعطيل من Button، والهندسة المدمجة من هنا. */
+  min-block-size: var(--mds-size-notification-action);
+  min-inline-size: 0;
+  block-size: var(--mds-size-notification-action);
+  padding-inline: var(--mds-space-16);
+  /* الزران جنباً إلى جنب كما في التصميم: ينبسطان قليلاً حين يضيق
+     السطر بدل أن يتراكبا. */
+  flex: 0 1 auto;
 }
 
 .mds-notification-row-action::after {

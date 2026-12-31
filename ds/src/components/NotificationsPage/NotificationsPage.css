@@ -205,10 +205,15 @@
 }
 
 .mds-notifications-page-notice-action {
-  /* R1 (جولة الإصلاح 31/12/2026): الشكل من Button (‏primary، sm)؛ هنا
-     موضع الزر في التنبيه وحده. */
+  /* R1 (جولة الإصلاح 31/12/2026): الشكل من Button (‏primary)؛ هنا موضع
+     الزر في التنبيه وهندسته المدمجة (‏40، حشوة 16، بلا حد أدنى للعرض)
+     كما في صف الإشعار. */
   position: relative;
   margin: var(--mds-layout-notification-actions-gap) 0 0;
+  min-block-size: var(--mds-size-notification-action);
+  min-inline-size: 0;
+  block-size: var(--mds-size-notification-action);
+  padding-inline: var(--mds-space-16);
 }
 
 .mds-notifications-page-notice-action::after,
