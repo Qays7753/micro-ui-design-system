@@ -49,9 +49,14 @@ export interface HeroSurfaceAction {
 export interface HeroSplitSide {
   /** The period's amount (hidden amounts render «••••» through Money). */
   value: MoneyInput;
-  /** The change ratio as the app writes it («↑ 12%», «مثل الفترة الماضية»). */
+  /** 4-dashboard §5.2 (ROUND-FIX د2): whole dinars, no cents («890 د»,
+   *  not «890.000 د») — the dashboard's own shape, formatMoney `whole`. */
+  whole?: boolean;
   /** The change ratio — the app's node (an arrow icon and «17%», or
-   *  words). Always on-anchor here (no green or red inside the surface). */
+   *  words), drawn BESIDE the number at the row's end (4-dashboard §4.1:
+   *  «دخل وخرج: رقم ونسبة التغيّر»). Always on-anchor here (no green or
+   *  red inside the surface); hidden amounts drop it (D02: «تختفي نسب
+   *  التغيّر»). */
   change?: ReactNode;
 }
 
@@ -105,13 +110,23 @@ export interface HeroSurfaceProps {
    *  anchor's own flash, size.hero-trend-previous-stroke 1.5); with it the
    *  draft line turns white (on-anchor, size.hero-trend-stroke 2.5) and
    *  keeps its «now» point. The two lines share ONE vertical scale, so
-   *  the comparison is honest. Hidden amounts draw neither line (23.22). */
-  trend?: { previous: readonly (number | null)[] };
+   *  the comparison is honest. Hidden amounts draw neither line (23.22).
+   *  4-dashboard §4.1 (ROUND-FIX د2): in the profit card (`split`) the
+   *  previous line takes the approved strength (on-anchor-secondary at 55%,
+   *  size.hero-trend-previous-stroke 1.5) and STAYS when amounts are hidden
+   *  (D02: the charts keep their shapes); `label` names it in the key under
+   *  the line («الشهر الماضي»). */
+  trend?: { previous: readonly (number | null)[]; label?: string };
   /** لوحة المؤشرات §2.1/§2.4 — مقياس خط التراكوتا العمودي: 'period'
    *  (الافتراضي: من أدنى قيمة في الفترة إلى أعلاها — «رصيدك» §2.4)
    *  أو 'zero' (من الصفر: «قاعدة المقارنة الصادقة» في «مبيعات اليوم»
    *  §2.1 — فيوم بلا مبيعات يلامس القاعدة). */
   draftScale?: SparkBaseline;
+  /** 4-dashboard §4.1 (ROUND-FIX د2): the period's START date («1 آذار»),
+   *  written at the LEFT end of the row under the profit line (`split`):
+   *  «تحته: بداية الفترة يساراً، و«اليوم» يميناً، ومفتاح الفترة الماضية
+   *  بينهما». Omitted = the row shows «اليوم» and the key alone. */
+  start?: string;
   /** ج5 (MAIN-SCREENS §2.2's states): true while the number is loading —
    *  the SAME surface with a skeleton for the value (size.skeleton-hero)
    *  and for one line (the caption skeleton), the real value hidden from
