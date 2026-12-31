@@ -69,7 +69,7 @@ describe('Money (BRIEF 8)', () => {
     render(<Money value="12.500" />);
     expect(screen.getByText(`12 ${getMoneyTexts().dinar} ${getMoneyTexts().and}500 ${getMoneyTexts().fils}`)).not.toBeNull();
     render(<Money value="-35" />);
-    expect(screen.getByText(`${getMoneyTexts().belowZero}35 ${getMoneyTexts().dinar}`)).not.toBeNull();
+    expect(screen.getByText(`${getMoneyTexts().belowZero} 35 ${getMoneyTexts().dinar}`)).not.toBeNull();
   });
 
   it('hides the visual part from the accessibility tree, with words kept aside', () => {
@@ -220,7 +220,7 @@ describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', ()
     const { container } = render(<Money value="-3" />);
     expect(container.querySelector('.mds-money--below')).not.toBeNull();
     expect(digitsOf(container)).toBe('−3.000');
-    expect(container.querySelector('.mds-visually-hidden')?.textContent).toBe('تحت الصفر بـ3 دينار');
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toBe('سالب 3 دينار');
   });
 
   it('a KNOWN ZERO renders ordinary in every case — even with a direction (§2.2)', () => {
@@ -323,9 +323,9 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
     expect(cOut.querySelector('.mds-money-integer')?.textContent).toBe('35');
     expect(cOut.querySelector('.mds-money--out')).not.toBeNull();
     expect(cOut.querySelector('.mds-money--in')).toBeNull();
-    // The screen reader says دخل/خرج (§6).
-    expect(cIn.querySelector('.mds-visually-hidden')?.textContent).toContain('دخل');
-    expect(cOut.querySelector('.mds-visually-hidden')?.textContent).toContain('خرج');
+    // The screen reader says وارد/صادر (§6; MICRO-UI-TEXTS-2026-12-31).
+    expect(cIn.querySelector('.mds-visually-hidden')?.textContent).toContain('وارد');
+    expect(cOut.querySelector('.mds-visually-hidden')?.textContent).toContain('صادر');
   });
 
   it('a negative value with a direction renders WITHOUT it (the ≥0 constraint)', () => {
@@ -348,7 +348,7 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
   it('criterion 1: the priority table — hidden > unknown > missing > value', () => {
     // unknown beats missing: value={null} unknown renders the sentence.
     const { container: cUnknown } = render(<Money value={null} unknown />);
-    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف. راجع فلوسك');
+    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف حتى المطابقة');
     expect(cUnknown.querySelector('.mds-money-missing')).toBeNull();
     // a value with unknown renders the sentence, not the number.
     const { container: cValue } = render(<Money value="45" unknown />);
@@ -580,5 +580,91 @@ describe('Money — القرار 88 (بطاقات المال §6: fils="small" �
     // the ladder sizes still shrink as before (§8-1 untouched)
     const lg = render(<Money size="lg" value="112,472.000" />).container;
     expect(lg.querySelector('.mds-money--shrunk')).not.toBeNull();
+  });
+});
+
+describe('Money — the shared fit rule (ROUND-FIX A1, R1/2 · R2/2 · R3/1)', () => {
+  // jsdom has no layout: the rects below stand for a measured case (probe
+  // a1, 2026-12-31): on the 200% font an md run of «45.000 د» in a needs-you
+  // row was 124px wide; here it sticks 12px out of a 320px line, so one
+  // step (label-strong, 108.5px) brings it back whole.
+  const realCss = window.getComputedStyle.bind(window);
+  const TOKENS: Record<string, string> = {
+    '--mds-type-amount-row-size': '1rem',
+    '--mds-type-label-strong-size': '0.875rem',
+    '--mds-type-caption-strong-size': '0.8125rem',
+    '--mds-type-number-lg-size': '1.75rem',
+    '--mds-type-title-section-size': '1.375rem',
+    '--mds-type-title-card-size': '1.125rem',
+  };
+  const stubLayout = (root: HTMLElement, width: number, left: number, font: string) => {
+    const parent = root.parentElement;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      // the run itself, its row (the full 320 line) and nothing else
+      const box = this === root
+        ? { left, right: left + width, width }
+        : this === parent ? { left: 0, right: 320, width: 320 } : { left: 0, right: 0, width: 0 };
+      return { ...box, height: 24, top: 0, bottom: 24, x: box.left, y: 0 } as DOMRect;
+    });
+    const copy = (real: CSSStyleDeclaration, fontSize: string, tokens: boolean): CSSStyleDeclaration => ({
+      fontSize,
+      paddingLeft: real.paddingLeft,
+      paddingRight: real.paddingRight,
+      borderLeftWidth: real.borderLeftWidth,
+      borderRightWidth: real.borderRightWidth,
+      overflowX: real.overflowX,
+      marginInlineStart: real.marginInlineStart,
+      columnGap: real.columnGap,
+      getPropertyValue: (name: string) => (tokens ? TOKENS[name] : undefined) ?? real.getPropertyValue(name),
+    } as unknown as CSSStyleDeclaration);
+    vi.stubGlobal('getComputedStyle', (el: Element) => {
+      const real = realCss(el);
+      if (el === root) return copy(real, font, true);
+      if (el === document.documentElement) return copy(real, '32px', false);
+      return real;
+    });
+    Object.defineProperty(document.documentElement, 'clientWidth', { value: 320, configurable: true });
+  };
+  const settle = () => {
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+  };
+
+  it('an md run that sticks out of its box steps down to the next token (label-strong) as token names', () => {
+    const { container } = render(<Money value="45000" />);
+    const root = container.querySelector('.mds-money') as HTMLElement;
+    stubLayout(root, 124, -12, '32px');
+    settle();
+    expect(root.style.getPropertyValue('--mds-fit-size')).toBe('var(--mds-type-label-strong-size)');
+    expect(root.style.getPropertyValue('--mds-fit-line')).toBe('var(--mds-type-label-strong-line)');
+    // the digits are all there and unchanged
+    expect(root.querySelector('.mds-money-integer')?.textContent).toBe('45,000');
+  });
+
+  it('a run that fits keeps no fit property — the CSS alone decides its size', () => {
+    const { container } = render(<Money value="45000" />);
+    const root = container.querySelector('.mds-money') as HTMLElement;
+    stubLayout(root, 124, 100, '32px');
+    settle();
+    expect(root.style.getPropertyValue('--mds-fit-size')).toBe('');
+  });
+
+  it('the step-down floor holds: a «shrunk» lg run measured at its floor keeps it', () => {
+    const { container } = render(<Money value="1472000" size="lg" />);
+    const root = container.querySelector('.mds-money') as HTMLElement;
+    expect(root.classList.contains('mds-money--shrunk')).toBe(true);
+    // measured at the shrunk floor (title-section 22px at 100%) in a wide box
+    stubLayout(root, 100, 100, '22px');
+    settle();
+    expect(root.style.getPropertyValue('--mds-fit-size')).toBe('');
+  });
+
+  it('size="inherit" is exempt — the tile band owns its fit (القرار 88 §6)', () => {
+    const { container } = render(<Money value="1892750.250" size="inherit" />);
+    const root = container.querySelector('.mds-money') as HTMLElement;
+    stubLayout(root, 400, -100, '20.736px');
+    settle();
+    expect(root.style.getPropertyValue('--mds-fit-size')).toBe('');
   });
 });

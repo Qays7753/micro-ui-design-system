@@ -584,8 +584,13 @@ export function Sheet({
     quietMsRef.current = Number.isNaN(v) ? 0 : raw.includes('ms') ? v : v * 1000;
   }, []);
 
+  // The scope (base.css, lib-review R1/4): a sheet is mounted OUTSIDE the
+  // host's mds-root container as a rule, so it carries the scope itself —
+  // the reading type, the text colour and the control defaults reach its
+  // content wherever the host renders it.
   const classes = [
     'mds-sheet',
+    'mds-root',
     variant === 'choice' ? 'mds-sheet--choice' : '',
     variant === 'full' ? 'mds-sheet--full' : '',
     full ? 'mds-sheet--size-full' : '',

@@ -24,7 +24,7 @@ describe('ErrorState (BATCH2-SPECS §1.21)', () => {
   it('the default sentence comes from the dictionary (§1.21-8)', () => {
     const { container } = render(<ErrorState />);
     expect(container.querySelector('.mds-error-sentence')?.textContent).toBe(
-      'لم تُحمَّل الصفحة. الاتصال انقطع.',
+      'تعذّر تحميل الصفحة. انقطع الاتصال بالإنترنت.',
     );
   });
 

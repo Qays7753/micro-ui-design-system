@@ -104,7 +104,7 @@ describe('MovementRow (BATCH2-SPECS §2.1 + MICRO-R7 06-rows)', () => {
     // the reader leads with the badge word: «لم يُحفظ، خرج 7 دنانير» (§6)
     const label = document.querySelector('.mds-movement-row')?.getAttribute('aria-label') ?? '';
     expect(label.startsWith(ar['movement.badgeUnsaved'].text)).toBe(true);
-    expect(label).toContain('خرج 7');
+    expect(label).toContain('صادر 7');
   });
 
   it('hidden amounts render «•••• د» with no sign (§2.1 item 6)', () => {
@@ -196,15 +196,15 @@ describe('MovementRow (BATCH2-SPECS §2.1 + MICRO-R7 06-rows)', () => {
     expect(container.querySelector('.mds-money--fils-small')).toBeNull();
   });
 
-  it('the screen-reader label leads with the amount in words — «خرج 35 دينار» once (القرار 85 §6/ف19)', () => {
+  it('the screen-reader label leads with the amount in words — «صادر 35 دينار» once (القرار 85 §6/ف19)', () => {
     render(
       <MovementRow label="أبو محمد" caption="درج الكاش" value={35} direction="out" time="10:42 صباحاً" />,
     );
     const row = screen.getByRole('button');
     const label = row.getAttribute('aria-label') ?? '';
-    expect(label.startsWith('خرج 35')).toBe(true);
+    expect(label.startsWith('صادر 35')).toBe(true);
     // ف19: the direction is read ONCE — no second direction word
-    expect(label.split('خرج').length - 1).toBe(1);
+    expect(label.split('صادر').length - 1).toBe(1);
   });
 
   it('the press fires onPress and the long-press opens the action menu (§2.1 item 4)', () => {
@@ -272,7 +272,7 @@ describe('MovementRow — القرار 78(د) (بعد مراجعة 0.17.5 على
       <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش" value="3000" direction="out" time="الخميس 24/12" />,
     );
     const label = container.querySelector('.mds-movement-row')?.getAttribute('aria-label') ?? '';
-    expect(label.startsWith('خرج 3000')).toBe(true);
+    expect(label.startsWith('صادر 3000')).toBe(true);
     expect(label).toContain('أبو محمد (بقالة النور)');
     expect(label).toContain('درج الكاش');
     expect(label).toContain('24/12');

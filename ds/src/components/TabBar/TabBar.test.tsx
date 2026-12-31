@@ -152,3 +152,13 @@ describe('TabBar (K7, Decision 49)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('TabBar على خط كبير (MICRO-R8-3)', () => {
+  it('مقاس الكلمة محدود بعرض التبويب، فلا تنكسر', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const css = readFileSync(join(__dirname, 'TabBar.css'), 'utf8');
+    const label = css.match(/\n\.mds-tab-label \{[^}]*\}/s)?.[0] ?? '';
+    expect(label).toMatch(/font-size:\s*min\(var\(--mds-type-tab-label-size\), 26\.5cqi\)/);
+  });
+});

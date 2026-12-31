@@ -455,7 +455,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // المقبض زر المكتبة الحقيقي (ج5) — أسماؤه من قائمة نصوص المكتبة
     const handle = document.querySelector('[data-ds-check="month-grid-collapse"]') as HTMLElement;
     expect(handle.tagName).toBe('BUTTON');
-    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    expect(handle.getAttribute('aria-label')).toBe('عرض الأسبوع');
     expect(handle.getAttribute('aria-expanded')).toBe('true');
     // لا صنف مطوي ثنائي بعد اليوم (ج1: المطوي من التمرير لا متغير مستقل)
     expect(document.querySelector('.mds-month-grid--collapsed')).toBeNull();
@@ -498,7 +498,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // «{label}، ارجع لليوم» كما النموذج).
     const posBefore = [...document.querySelectorAll('.sim-ordcal-tools button')]
       .map((b) => b.getAttribute('aria-label'));
-    expect(posBefore).toEqual(['الشهر التالي', '11/2026، ارجع لليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
+    expect(posBefore).toEqual(['الشهر التالي', '11/2026، العودة إلى اليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
     await switchView('list');
     // نفس الصف ما زال في مكانه (لا صف يتيم ولا أزرار نصية)
     expect(document.querySelector('.sim-ordcal-tools')).toBe(toolsRow());
@@ -507,7 +507,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // والزر الأخير وحده بدل أيقونته وعنوانه
     const posAfter = [...document.querySelectorAll('.sim-ordcal-tools button')]
       .map((b) => b.getAttribute('aria-label'));
-    expect(posAfter).toEqual(['الشهر التالي', '11/2026، ارجع لليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كتقويم']);
+    expect(posAfter).toEqual(['الشهر التالي', '11/2026، العودة إلى اليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كتقويم']);
     const toggle = screen.getByRole('button', { name: 'اعرض كتقويم' });
     expect(toggle.closest('.mds-period-switcher')).toBeTruthy();
   });

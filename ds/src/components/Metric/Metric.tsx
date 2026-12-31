@@ -22,7 +22,13 @@
  * - ح17 (the addendum §5-ب, A10/Decision 43): a real value change after the
  *   first paint swaps the old number out and the new one in through
  *   useValueSwap — the display value only, never the label or the diff.
+ * - ROUND-FIX A1 (R1/2): the value plus its unit never leave the Metric's
+ *   box — the shared fit rule (lib/fit-amount) steps the display-hero run
+ *   down the type scale by MEASURED width (on the 200% font «1,245.750 د»
+ *   stuck 97.8px out of a 294px box at 360; it now reads whole).
  */
+import { useRef } from 'react';
+import { FIT_LADDERS, useFitAmount } from '../../lib/fit-amount';
 import { getMoneyTexts } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
@@ -73,6 +79,18 @@ export function Metric({
   });
   const classes = ['mds-metric', className].filter(Boolean).join(' ');
 
+  /* A1: the string value's run (both ح17 layers live inside it) fits the
+   * Metric's own box together with the unit; the node value (a Money)
+   * carries its own fit. */
+  const valueRef = useRef<HTMLSpanElement>(null);
+  useFitAmount({
+    content: valueRef,
+    ladder: FIT_LADDERS.hero,
+    unit: (el) => el.parentElement?.querySelector(':scope > .mds-metric-unit') ?? null,
+    box: (el) => el.closest('.mds-metric'),
+    enabled: !hidden && !loading && !valueIsNode,
+  });
+
   return (
     <div ref={ref} id={id} style={style} className={classes} data-ds-check="metric" {...rest}>
       <span className="mds-metric-label mds-type-label">{label}</span>
@@ -109,6 +127,7 @@ export function Metric({
         ) : (
           <>
             <span
+              ref={valueRef}
               className={[
                 'mds-metric-value mds-metric-value--hero',
                 size === 'sm' ? 'mds-number-lg' : 'mds-type-display-hero',

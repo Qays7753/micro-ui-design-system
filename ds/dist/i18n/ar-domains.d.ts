@@ -18,7 +18,7 @@ export declare const arDomains: {
     };
     readonly 'fund.cashDrawer': {
         readonly kind: "badge";
-        readonly text: "درج الكاش";
+        readonly text: "درج النقد";
     };
     readonly 'fund.bankAccount': {
         readonly kind: "badge";
@@ -58,7 +58,7 @@ export declare const arDomains: {
     };
     readonly 'balance.withYouNow': {
         readonly kind: "badge";
-        readonly text: "معك الآن";
+        readonly text: "الرصيد المتاح";
     };
     readonly 'balance.inFundsCounted': {
         readonly kind: "caption";
@@ -66,19 +66,19 @@ export declare const arDomains: {
     };
     readonly 'debt.oneOverdue': {
         readonly kind: "badge";
-        readonly text: "متأخر واحد";
+        readonly text: "مبلغ متأخر واحد";
     };
     readonly 'metric.weekIn': {
         readonly kind: "title";
-        readonly text: "الداخل هذا الأسبوع";
+        readonly text: "الوارد هذا الأسبوع";
     };
     readonly 'payment.paid': {
         readonly kind: "badge";
-        readonly text: "دُفع";
+        readonly text: "المدفوع";
     };
     readonly 'payment.remaining': {
         readonly kind: "badge";
-        readonly text: "بقي";
+        readonly text: "المتبقي";
     };
     readonly 'sr.listSeparator': {
         readonly kind: "screen-reader";
@@ -98,7 +98,7 @@ export declare const arDomains: {
     };
     readonly 'sr.fundHasDraft': {
         readonly kind: "screen-reader";
-        readonly text: "فيه مسودة";
+        readonly text: "يتضمن مسودة";
     };
     readonly 'sr.debtProgress': {
         readonly kind: "screen-reader";
@@ -138,7 +138,7 @@ export declare const arDomains: {
     };
     readonly 'movement.badgeBelowZero': {
         readonly kind: "badge";
-        readonly text: "صارت تحت الصفر";
+        readonly text: "رصيد سالب";
     };
     readonly 'movement.wasAmount': {
         readonly kind: "screen-reader";
@@ -258,11 +258,11 @@ export declare const arDomains: {
     };
     readonly 'agenda.emptyDay': {
         readonly kind: "empty";
-        readonly text: "مواعيد هذا اليوم تظهر هنا.";
+        readonly text: "لا توجد مواعيد في هذا اليوم.";
     };
     readonly 'agenda.emptyAll': {
         readonly kind: "empty";
-        readonly text: "لا عناصر في هذه الفترة.";
+        readonly text: "لا توجد مواعيد في هذه الفترة.";
     };
     readonly 'slot.morning': {
         readonly kind: "title";
@@ -274,7 +274,7 @@ export declare const arDomains: {
     };
     readonly 'slot.empty': {
         readonly kind: "empty";
-        readonly text: "لا أوقات متاحة في هذا اليوم.";
+        readonly text: "لا توجد أوقات متاحة في هذا اليوم.";
     };
     readonly 'minute.one': {
         readonly kind: "badge";
@@ -478,7 +478,7 @@ export declare const arDomains: {
     };
     readonly 'contact.copied': {
         readonly kind: "help";
-        readonly text: "انتهى النسخ";
+        readonly text: "تم النسخ";
     };
     readonly 'contact.callSheetTitle': {
         readonly kind: "title";
@@ -538,7 +538,7 @@ export declare const arDomains: {
     };
     readonly 'contact.numberError': {
         readonly kind: "error";
-        readonly text: "تعذّر الوصول للرقم. حاول مرة أخرى.";
+        readonly text: "تعذّر عرض الرقم. حاول مرة أخرى.";
     };
     readonly 'contact.copiedSr': {
         readonly kind: "screen-reader";
@@ -551,6 +551,14 @@ export declare const arDomains: {
     readonly 'contact.a9Primary': {
         readonly kind: "help";
         readonly text: "A9: القناة الممتلئة أولاً";
+    };
+    readonly 'contact.prefersWhatsapp': {
+        readonly kind: "help";
+        readonly text: "يفضّل المورد واتساب";
+    };
+    readonly 'contact.prefersCall': {
+        readonly kind: "help";
+        readonly text: "يفضّل المورد الاتصال";
     };
     readonly 'contact.a9Status': {
         readonly kind: "help";
@@ -566,7 +574,7 @@ export declare const arDomains: {
     };
     readonly 'order.attentionSr': {
         readonly kind: "screen-reader";
-        readonly text: "مطلوب منك";
+        readonly text: "يتطلب إجراءً منك";
     };
     readonly 'order.routeArrow': {
         readonly kind: "screen-reader";
@@ -830,7 +838,7 @@ export declare const arDomains: {
     };
     readonly 'evidence.codeError': {
         readonly kind: "error";
-        readonly text: "الرمز غير صحيح. اسأل المستلم مرة أخرى.";
+        readonly text: "الرمز غير صحيح. تحقق منه مع المستلم.";
     };
     readonly 'evidence.entered': {
         readonly kind: "help";
@@ -862,11 +870,11 @@ export declare const arDomains: {
     };
     readonly 'job.cannotDeliver': {
         readonly kind: "button";
-        readonly text: "لم أستطع التسليم";
+        readonly text: "تعذّر التسليم";
     };
     readonly 'job.sendToOwner': {
         readonly kind: "button";
-        readonly text: "أرسل للمالك";
+        readonly text: "أرسل إلى المالك";
     };
     readonly 'job.slideDelivered': {
         readonly kind: "button";
@@ -918,7 +926,7 @@ export declare const arDomains: {
     };
     readonly 'state.decided': {
         readonly kind: "badge";
-        readonly text: "بعد القرار";
+        readonly text: "تم القرار";
     };
     readonly 'state.awaitingOwner': {
         readonly kind: "badge";
@@ -998,7 +1006,7 @@ export declare const arDomains: {
     };
     readonly 'delivery.allFine': {
         readonly kind: "button";
-        readonly text: "كل شيء سليم";
+        readonly text: "لا توجد مشكلة";
     };
     readonly 'delivery.upcoming': {
         readonly kind: "title";
@@ -1166,7 +1174,7 @@ export declare const arDomains: {
     };
     readonly 'gallery.loadFailed': {
         readonly kind: "error";
-        readonly text: "لم تُحمَّل الصورة.";
+        readonly text: "تعذّر تحميل الصورة.";
     };
     readonly 'report.title': {
         readonly kind: "title";
@@ -1254,15 +1262,15 @@ export declare const arDomains: {
     };
     readonly 'editor.nameRequired': {
         readonly kind: "error";
-        readonly text: "اكتب اسم العرض.";
+        readonly text: "أدخل اسم العرض.";
     };
     readonly 'editor.unitRequired': {
         readonly kind: "error";
-        readonly text: "اكتب العبوة.";
+        readonly text: "أدخل العبوة.";
     };
     readonly 'editor.priceRequired': {
         readonly kind: "error";
-        readonly text: "اكتب السعر.";
+        readonly text: "أدخل السعر.";
     };
     readonly 'editor.photoRequired': {
         readonly kind: "error";
@@ -1318,7 +1326,7 @@ export declare const arDomains: {
     };
     readonly 'listing.deliversWord': {
         readonly kind: "screen-reader";
-        readonly text: "يوصّل";
+        readonly text: "توصيل متاح";
     };
     readonly 'sr.galleryRegion': {
         readonly kind: "screen-reader";
@@ -1335,6 +1343,10 @@ export declare const arDomains: {
     readonly 'lab.h.gallery': {
         readonly kind: "title";
         readonly text: "صور العرض والعارض";
+    };
+    readonly 'lab.gallery.review': {
+        readonly kind: "help";
+        readonly text: "أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض";
     };
     readonly 'lab.h.priceTierTable': {
         readonly kind: "title";
@@ -1394,7 +1406,7 @@ export declare const arDomains: {
     };
     readonly 'market.tierMinOrder': {
         readonly kind: "badge";
-        readonly text: "أقل طلب";
+        readonly text: "الحد الأدنى للطلب";
     };
     readonly 'market.tierCount': {
         readonly kind: "badge";
@@ -1462,7 +1474,7 @@ export declare const arDomains: {
     };
     readonly 'market.showLess': {
         readonly kind: "button";
-        readonly text: "اعرض أقل";
+        readonly text: "عرض أقل";
     };
     readonly 'market.saveToggled': {
         readonly kind: "screen-reader";
@@ -1490,11 +1502,11 @@ export declare const arDomains: {
     };
     readonly 'review.emptyQueue': {
         readonly kind: "empty";
-        readonly text: "لا شيء ينتظر المراجعة.";
+        readonly text: "لا توجد عناصر بانتظار المراجعة.";
     };
     readonly 'review.emptyReports': {
         readonly kind: "empty";
-        readonly text: "لا بلاغات.";
+        readonly text: "لا توجد بلاغات.";
     };
     readonly 'review.beforeApprove': {
         readonly kind: "title";
@@ -1510,7 +1522,7 @@ export declare const arDomains: {
     };
     readonly 'review.tickAllFirst': {
         readonly kind: "help";
-        readonly text: "أشّر على كل البنود أولاً.";
+        readonly text: "حدّد جميع البنود أولاً.";
     };
     readonly 'review.decisionReason': {
         readonly kind: "badge";
@@ -1574,7 +1586,7 @@ export declare const arDomains: {
     };
     readonly 'sr.reviewItems': {
         readonly kind: "screen-reader";
-        readonly text: "{count} بنود، أُشّر على {ticked}";
+        readonly text: "{count} بنود، حُدّد منها {ticked}";
     };
     readonly 'lab.h.reviewQueueItem': {
         readonly kind: "title";
@@ -1646,7 +1658,7 @@ export declare const arDomains: {
     };
     readonly 'ask.gone': {
         readonly kind: "help";
-        readonly text: "لم يعد موجوداً";
+        readonly text: "لم يعد متاحاً";
     };
     readonly 'ask.limitPermission': {
         readonly kind: "help";
@@ -1654,7 +1666,7 @@ export declare const arDomains: {
     };
     readonly 'ask.limitData': {
         readonly kind: "help";
-        readonly text: "لا أملك بيانات كافية لهذا السؤال.";
+        readonly text: "لا تتوفر بيانات كافية للإجابة عن هذا السؤال.";
     };
     readonly 'ask.recordVoice': {
         readonly kind: "screen-reader";
@@ -1682,11 +1694,11 @@ export declare const arDomains: {
     };
     readonly 'ask.thinkingStill': {
         readonly kind: "help";
-        readonly text: "ما زلت أبحث…";
+        readonly text: "ما زال البحث جارياً…";
     };
     readonly 'ask.jumpLatest': {
         readonly kind: "screen-reader";
-        readonly text: "اذهب إلى آخر المحادثة";
+        readonly text: "الانتقال إلى آخر المحادثة";
     };
     readonly 'ask.hintNormal': {
         readonly kind: "placeholder";
@@ -1702,7 +1714,7 @@ export declare const arDomains: {
     };
     readonly 'ask.amountEntry': {
         readonly kind: "screen-reader";
-        readonly text: "اكتب المبلغ";
+        readonly text: "أدخل المبلغ";
     };
     readonly 'ask.amountPlaceholder': {
         readonly kind: "placeholder";
@@ -1734,11 +1746,11 @@ export declare const arDomains: {
     };
     readonly 'askDraft.badgeSaved': {
         readonly kind: "badge";
-        readonly text: "خُفظ";
+        readonly text: "حُفظ";
     };
     readonly 'askDraft.badgeMissing': {
         readonly kind: "badge";
-        readonly text: "ناقص";
+        readonly text: "غير مكتمل";
     };
     readonly 'askDraft.badgeEditing': {
         readonly kind: "badge";
@@ -1746,7 +1758,7 @@ export declare const arDomains: {
     };
     readonly 'askDraft.badgeUnknown': {
         readonly kind: "badge";
-        readonly text: "لم نتأكد";
+        readonly text: "غير مؤكد";
     };
     readonly 'askDraft.badgeNotDone': {
         readonly kind: "badge";
@@ -1762,7 +1774,7 @@ export declare const arDomains: {
     };
     readonly 'askDraft.completeMissing': {
         readonly kind: "button";
-        readonly text: "أكمل الناقص";
+        readonly text: "أكمل البيانات";
     };
     readonly 'askDraft.done': {
         readonly kind: "button";
@@ -1770,7 +1782,7 @@ export declare const arDomains: {
     };
     readonly 'askDraft.saving': {
         readonly kind: "button";
-        readonly text: "يحفظ…";
+        readonly text: "جارٍ الحفظ…";
     };
     readonly 'askDraft.retryRest': {
         readonly kind: "button";
@@ -1782,11 +1794,11 @@ export declare const arDomains: {
     };
     readonly 'askDraft.prepare': {
         readonly kind: "button";
-        readonly text: "جهّزها";
+        readonly text: "تجهيز";
     };
     readonly 'askDraft.open': {
         readonly kind: "button";
-        readonly text: "افتحها";
+        readonly text: "فتح";
     };
     readonly 'askDraft.undo': {
         readonly kind: "button";
@@ -1802,7 +1814,7 @@ export declare const arDomains: {
     };
     readonly 'askDraft.back': {
         readonly kind: "button";
-        readonly text: "لا، ارجع";
+        readonly text: "رجوع";
     };
     readonly 'askDraft.undoEdit': {
         readonly kind: "button";
@@ -1818,11 +1830,11 @@ export declare const arDomains: {
     };
     readonly 'askDraft.allThings': {
         readonly kind: "button";
-        readonly text: "كل الأشياء ({count})";
+        readonly text: "كل العناصر ({count})";
     };
     readonly 'askDraft.confirmIt': {
         readonly kind: "help";
-        readonly text: "تأكّد منه";
+        readonly text: "يتطلب التحقق";
     };
     readonly 'askDraft.warningIrreversible': {
         readonly kind: "help";
@@ -1830,15 +1842,15 @@ export declare const arDomains: {
     };
     readonly 'askDraft.unknownLine': {
         readonly kind: "help";
-        readonly text: "انقطع الاتصال. نتحقق هل حُفظت.";
+        readonly text: "انقطع الاتصال. جارٍ التحقق من حفظ العملية.";
     };
     readonly 'askDraft.offlineLine': {
         readonly kind: "help";
-        readonly text: "لا يوجد إنترنت. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
+        readonly text: "لا يوجد اتصال بالإنترنت. ستبقى البطاقة هنا لتؤكدها بعد عودته.";
     };
     readonly 'askDraft.failedLine': {
         readonly kind: "error";
-        readonly text: "لم يكتمل الحفظ. لم يتغير شيء في أرقامك.";
+        readonly text: "لم يكتمل الحفظ، ولم تتغير أرقامك.";
     };
     readonly 'askDraft.receiptSaved': {
         readonly kind: "help";
@@ -1846,19 +1858,19 @@ export declare const arDomains: {
     };
     readonly 'askDraft.receiptCancelled': {
         readonly kind: "help";
-        readonly text: "أُلغي. لم يُحفظ شيء";
+        readonly text: "أُلغيت العملية، ولم يُحفظ شيء";
     };
     readonly 'askDraft.receiptUndone': {
         readonly kind: "help";
-        readonly text: "تراجعت عنه";
+        readonly text: "تم التراجع";
     };
     readonly 'askDraft.receiptHeld': {
         readonly kind: "help";
-        readonly text: "لم يُحفظ. ينتظر تأكيدك";
+        readonly text: "لم يُحفظ، بانتظار تأكيدك";
     };
     readonly 'askDraft.receiptExpired': {
         readonly kind: "help";
-        readonly text: "لم يُؤكَّد في وقته";
+        readonly text: "انتهت مهلة التأكيد";
     };
     readonly 'ask.stopAnswer': {
         readonly kind: "button";
@@ -1878,7 +1890,7 @@ export declare const arDomains: {
     };
     readonly 'ask.offline': {
         readonly kind: "error";
-        readonly text: "الاتصال انقطع.";
+        readonly text: "انقطع الاتصال بالإنترنت.";
     };
     readonly 'ask.thinkingSr': {
         readonly kind: "screen-reader";
@@ -1950,11 +1962,11 @@ export declare const arDomains: {
     };
     readonly 'chart.chart': {
         readonly kind: "screen-reader";
-        readonly text: "رسم";
+        readonly text: "رسم بياني";
     };
     readonly 'chart.empty': {
         readonly kind: "empty";
-        readonly text: "لا بيانات لهذه الفترة.";
+        readonly text: "لا توجد بيانات لهذه الفترة.";
     };
     readonly 'chart.thisWeek': {
         readonly kind: "badge";
@@ -1966,7 +1978,7 @@ export declare const arDomains: {
     };
     readonly 'chart.other': {
         readonly kind: "badge";
-        readonly text: "غير ذلك";
+        readonly text: "أخرى";
     };
     readonly 'chart.all': {
         readonly kind: "button";
@@ -1974,11 +1986,11 @@ export declare const arDomains: {
     };
     readonly 'chart.incomplete': {
         readonly kind: "help";
-        readonly text: "تسجيلك ناقص";
+        readonly text: "بيانات غير مكتملة";
     };
     readonly 'chart.incompleteSr': {
         readonly kind: "screen-reader";
-        readonly text: "تسجيلك ناقص";
+        readonly text: "بيانات غير مكتملة";
     };
     readonly 'lab.h.chartCard': {
         readonly kind: "title";
@@ -2034,7 +2046,7 @@ export declare const arDomains: {
     };
     readonly 'manage.emptyPeriod': {
         readonly kind: "empty";
-        readonly text: "لا بيانات لهذه الفترة.";
+        readonly text: "لا توجد بيانات لهذه الفترة.";
     };
     readonly 'manage.srTotal': {
         readonly kind: "screen-reader";
@@ -2050,7 +2062,7 @@ export declare const arDomains: {
     };
     readonly 'manage.srHasOrders': {
         readonly kind: "screen-reader";
-        readonly text: "فيه طلبات";
+        readonly text: "يتضمن طلبات";
     };
     readonly 'manage.srPrevWeek': {
         readonly kind: "screen-reader";
@@ -2386,7 +2398,7 @@ export declare const arDomains: {
     };
     readonly 'manage.shortRemaining': {
         readonly kind: "help";
-        readonly text: "بقي {amount}";
+        readonly text: "المتبقي {amount}";
     };
     readonly 'manage.fDate': {
         readonly kind: "help";
