@@ -16,11 +16,18 @@
  * - If the digits outgrow amount-input: one step down to number-lg
  *   (23.20, ADDENDUM 2.1), then the field scrolls horizontally — never
  *   clipping (ق6: «1,250,000.125» fits at 320 unfclipped).
+ * - ROUND-FIX A1 (R2/2): the step-down is decided by the field's WIDTH,
+ *   not by counting characters — the shared fit rule (lib/fit-amount)
+ *   steps the typed digits down the type scale until the whole amount
+ *   sits in the box with its «د» (on the 200% font «1,245.750» hid its
+ *   last digit behind a 183px scroll at 360). The 13-character rule stays
+ *   as the floor; past the last step the field still scrolls, never clips.
  * - error: the problem border + the solution caption («اكتب المبلغ
  *   بالأرقام» / «اكتب مبلغاً أكبر من صفر», §1.3-4); draft leaves the field
  *   unchanged (the badge rides SaveState).
  */
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { FIT_LADDERS, inputTextWidth, useFitAmount } from '../../lib/fit-amount';
 import { normalizeAmount } from '../../lib/normalize-amount';
 import { formatMoney } from '../../lib/format-money';
 import { getMoneyTexts } from '../../i18n/ar';
@@ -72,6 +79,23 @@ export function AmountField({
   // allowZero=false (the default, ن-خ16) a zero-only value is refused
   // the same way — the app's error state carries the wording
   // («اكتب مبلغاً أكبر من صفر», §1.3-4).
+  /* A1: the input's text (scrollWidth is its natural width) fits the field
+   * box beside the fixed unit; the caller's ref rides the same node. */
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const setInput = useCallback((node: HTMLInputElement | null) => {
+    inputRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  }, [ref]);
+  useFitAmount({
+    content: inputRef,
+    ladder: FIT_LADDERS.input,
+    unit: (el) => el.parentElement?.querySelector(':scope > .mds-amount-field-unit') ?? null,
+    box: (el) => el.closest('.mds-amount-field-box'),
+    natural: inputTextWidth,
+    enabled: !disabled,
+  });
+
   const isZeroOnly = (normalized: string): boolean => {
     if (normalized === '' || !/^[0.]+$/.test(normalized)) return false;
     return !allowZero;
@@ -88,7 +112,7 @@ export function AmountField({
       <span className="mds-amount-field-label mds-type-label">{label}</span>
       <div className="mds-amount-field-box">
         <input
-          ref={ref}
+          ref={setInput}
           className={[
             'mds-amount-field-input',
             // ADDENDUM 2.1: past 13 characters the type drops in ONE step to

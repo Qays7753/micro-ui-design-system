@@ -29,6 +29,7 @@ export function StartProjectName({
   onCreate,
   onNameChange,
   emptyArtName,
+  screenBody,
 }: {
   /** صورة العرض (StartFlow): بلا كتابة ولا تركيز تلقائي. */
   present?: boolean;
@@ -45,6 +46,9 @@ export function StartProjectName({
    *  اسماً على الصندوق. بلا قيمة (التطبيق) يبقى الصندوق بلا اسم حتى
    *  يُكتب الاسم. */
   emptyArtName?: string;
+  /** التطبيق وحده (شاشة quickProject): اسم الشاشة على جذر القشرة
+   *  (data-sim-screen-body) — البند 271. الرحلة لا تمرره. */
+  screenBody?: string;
 }) {
   const [name, setName] = useState('');
   const [creating, setCreating] = useState(false);
@@ -58,6 +62,7 @@ export function StartProjectName({
     <StartShell
       onExit={onBack}
       screen="projectName"
+      screenBody={screenBody}
       back={<BackButton onBack={onBack} />}
       art={
         <StartArt

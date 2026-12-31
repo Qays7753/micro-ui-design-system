@@ -102,6 +102,7 @@ export function StartShell({
   terms = false,
   bare = false,
   screen,
+  screenBody,
   children,
 }: {
   onExit: () => void;
@@ -114,6 +115,10 @@ export function StartShell({
   /** معرّف الشاشة (J0x) — يستهدفه CSS لقيم النموذج الخاصة
    *  (فجوات StepList في J04/J16/J09). */
   screen?: string;
+  /** البند 271: حين تُعرض القشرة شاشةً من شاشات الموجّه (quickProject)
+   *  يحمل جذرها data-sim-screen-body مثل كل شاشة — فتجدها أدوات
+   *  المحاكاة والاختبارات باسمها. شاشات الرحلة (J0x) لا تمرره. */
+  screenBody?: string;
   back?: React.ReactNode;
   fixed?: React.ReactNode;
   /** الرسم من الحافة إلى الحافة من أعلى الشاشة — خارج هامش
@@ -136,6 +141,7 @@ export function StartShell({
         .join(' ')}
       data-sim-role-screen="start"
       data-start-screen={screen}
+      data-sim-screen-body={screenBody}
     >
       {back}
       {art}

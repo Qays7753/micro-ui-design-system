@@ -580,7 +580,10 @@
     "english",
     "arabic",
     "below",
-    "todayHint"
+    "todayHint",
+    "fresh",
+    "rejected",
+    "onReject"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -853,7 +856,9 @@
     "page-search-prefix": "PageSearch.tsx يقيسه",
     "page-search-keyboard": "PageSearch.tsx يقيسه (ارتفاع لوحة المفاتيح)",
     "payment-progress-from-scale": "PaymentProgress.tsx يقيسه (مقياس شريط التقدم)",
-    "payment-progress-share": "PaymentProgress.tsx يقيسه (نسبة الدفعة)"
+    "payment-progress-share": "PaymentProgress.tsx يقيسه (نسبة الدفعة)",
+  "fit-size": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه على عنصر المبلغ باسم رمز حجم أصغر حين لا يتسع المبلغ لصندوقه — قيمة ملاءمة تُقاس لا تُعرَّف",
+  "fit-line": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه مع fit-size باسم رمز ارتفاع السطر المقابل"
   },
   "registry_exceptions": {
     "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens || the eight *-compose ids and manage-options are DOMAIN ASSEMBLY pages (REPORT-B's compose sections) and the MA3 options demo — each maps to the page's primary component the way REPORT-B documented for finance-compose (FundCard) and orders-compose (OrderCard) || manage-operations: MA5's manage composition page (PLAN-MANAGE §4.1–4.12, renamed from manage-compose at the big merge so both pages keep their own anchor) — mapped to its primary component (the form Sheet) || action-row: B1's action-row page (DESIGN-STANDARD-ROLLOUT-1 §2.3, P6.1) is a HOST-composed pattern of two Button sm (no component of its own) — mapped to Button like text-override || market-card: A9's market-form ListingCard garden (السوق 2.1.1) — the same component as listing-card, its market options wing || market-tier-builder: A9's from-model PriceTierBuilder wing (السوق 2.1.11) — the range model keeps its own batch-1 section (price-tier-builder) || the 79 round: filter-cells (the cells layout wing of the chips page — FilterChips), ask-decision-74/75 (the two decision gardens — AskAnswer/AskPanel), decision-75-divider (75أ rows — Surface), tiles-boxes-152 (البند 152 — Tile), surface-press-154 (البند 154 — Surface), m09-detail (the listing detail page — ListingCard) || delivery-compose remapped to DriverCard: its old primary DeliveryRequestCard left the library at the 76ب compose merges — the delivery page's signature component is the driver directory's DriverCard",
@@ -1173,7 +1178,10 @@
     "below": "MoneyQuad's below-zero result flag (MoneyQuad.types.ts): the centre result is under zero so its word takes the alert tone — a boolean state, not a design value",
     "todayHint": "PeriodSwitcher's hint line under the month (micro-r7/2-09-week-and-month §ب): «اليوم {day}» in the current period and «ارجع لليوم» otherwise — the app-supplied hint words, not a design value",
     "indent": "جولة المكوّنات (الوكيل الأول، 31/12/2026): Gallery — بعد حلقات أزرار الطرف عن حافة الصورة ('default' | 'frame')؛ قيمة تركيب لا لون ولا مقاس حر",
-    "mode": " || جولة المكوّنات (الوكيل الأول، 31/12/2026): StartArt — كيف تجلس اللوحة في عمود الشاشة ('fixed' | 'shrink' | 'fill')؛ حركات تمرير محفوظة بقيم نسبية لا قيمة تصميم"
+    "mode": " || جولة المكوّنات (الوكيل الأول، 31/12/2026): StartArt — كيف تجلس اللوحة في عمود الشاشة ('fixed' | 'shrink' | 'fill')؛ حركات تمرير محفوظة بقيم نسبية لا قيمة تصميم",
+    "fresh": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): GalleryItem — علم بيانات في وضع review وحده: الصورة أُضيفت منذ آخر نشر (شارة «جديدة»)، لا قيمة تصميم",
+    "rejected": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): GalleryItem — علم حالة في وضع review وحده: الصورة مرفوضة (بهتة وشارة «مرفوضة»)، لا قيمة تصميم",
+    "onReject": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): Gallery — دالة رفض الصورة أو إعادتها في وضع review (الفهرس والحالة)، من رقعة الإدارة المعتمدة حرفياً"
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
