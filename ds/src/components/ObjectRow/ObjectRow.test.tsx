@@ -546,7 +546,7 @@ describe('جولة الإصلاح 31/12/2026 (ObjectRow)', () => {
 describe('R3/4 + 276/5 + 269 + 362/1 (جولة الإصلاح 31/12/2026): خيارات الصف المشترك', () => {
   it('leadingTone: الأيقونة داخل دائرة المكتبة بنغمتها (project/account/app 36، neutral 40)', () => {
     const { container } = render(<ObjectRow label="ورشة" leadingTone="project" leading={<span data-testid="ic" />} />);
-    const circle = container.querySelector('.mds-object-row-circle, .mds-row-circle') as HTMLElement;
+    const circle = container.querySelector('.mds-row-circle') as HTMLElement;
     expect(circle).not.toBeNull();
     expect(circle.className).toContain('mds-row-circle--project');
     expect(circle.getAttribute('aria-hidden')).toBe('true');
