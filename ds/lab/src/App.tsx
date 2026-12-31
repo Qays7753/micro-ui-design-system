@@ -828,19 +828,22 @@ const NOTIF_DEMO_IDS = {
   ];
   const [saleParty, setSaleParty] = useState<PartyOption | undefined>(undefined);
   // 4.17 — FundPicker: §3.5-10's data (درج النقد 271.250 د، الحساب
-  // البنكي 327.250 د، المحفظة −3 د) for the three forms (1 / 3 / 5 funds)
-  // plus the transfer pair demo (the second disables the from-fund —
-  // criterion 2). The chips start UNCHOSEN (the error line demos after a
-  // save press) and the field form starts unchosen too.
+  // البنكي 327.250 د) for the three forms (1 / 3 / 5 funds) plus the
+  // transfer pair demo (the second disables the from-fund — criterion 2).
+  // The rows start UNCHOSEN (the error line demos after a save press) and
+  // the field form starts unchosen too. ROUND-FIX A3 (AUDIT-APPROVED §2):
+  // the cancelled «المحفظة» fund is gone (القرار 89: cash and account
+  // alone); the third row is the petty-cash box, kept below zero (−3) so
+  // the below-zero balance still has its sample.
   const fundItems: readonly FundOption[] = [
     { value: 'cash', label: funds[0].name, balance: '271.250', leading: <FundCashIcon size={16} /> },
     { value: 'bank', label: funds[1].name, balance: '327.250', leading: <FundBankIcon size={16} /> },
-    { value: 'wallet', label: 'المحفظة', balance: '-3', leading: <FundWalletIcon size={16} /> },
+    { value: 'petty', label: 'المصروف النثري', balance: '-3', leading: <FundCashIcon size={16} /> },
   ];
   const manyFunds: readonly FundOption[] = [
     ...fundItems,
     { value: 'savings', label: 'صندوق التوفير', balance: '90', leading: <FundBankIcon size={16} /> },
-    { value: 'petty', label: 'المصروف النثري', balance: '12.5', leading: <FundCashIcon size={16} /> },
+    { value: 'reserve', label: 'صندوق الاحتياط', balance: '12.5', leading: <FundBankIcon size={16} /> },
   ];
   const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
@@ -2309,6 +2312,26 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-on-dark">
               <Button variant="text" mode="on-dark" data-ds-check="button-text-on-dark" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
             </span>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 272): mode="canvas" على الخطر — الخطر
+              المحدَّد لشريط تعديل الحركة (لا ممتلئاً). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.dangerOutlined')}</span>
+            <Button variant="danger" mode="canvas" data-ds-check="button-danger-outlined" onClick={() => setToastText(t('toast.movementDeleted'))}>{t('button.deleteMovement')}</Button>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 272): tone="anchor" على النصي — فوق سطح
+              الإرساء («لاحقاً» في المشروع الأول). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('variant.onAnchor')}</span>
+            <span className="lab-on-anchor">
+              <Button variant="text" tone="anchor" data-ds-check="button-text-on-anchor" onClick={() => setToastText(t('button.back'))}>{t('button.back')}</Button>
+            </span>
+          </div>
+          {/* جولة الإصلاح ب5 (البند 276/1): stretch — الزر بعرض حاوينه، والأيقونة
+              بمقاس مرسل (22). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.stretch')}</span>
+            <Button variant="primary" stretch leading={<NavTodayIcon size={22} />} data-ds-check="button-stretch" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.recordMovement')}</Button>
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
@@ -5549,8 +5572,9 @@ const NOTIF_DEMO_IDS = {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.chipsFund')}</span>
-            {/* 3 funds: the scrolling chip row with the balances; the
-                save without a choice shows the error (§3.5-4). */}
+            {/* 3 funds: full-width rows — the name first and whole, the
+                balance at the end (R2/3, ROUND-FIX A3); the save without a
+                choice shows the error with its icon (§3.5-4, R2/19). */}
             <div className="lab-garden">
               <FundPicker
                 label={t('fundLab.fromFund')}
@@ -5591,7 +5615,7 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.missing')}</span>
             <FundPicker
               label={t('fundLab.fromFund')}
-              items={fundItems.map((fund) => (fund.value === 'wallet' ? { ...fund, balance: undefined } : fund))}
+              items={fundItems.map((fund) => (fund.value === 'petty' ? { ...fund, balance: undefined } : fund))}
               value={manyFund}
               direction="out"
               onChange={setManyFund}

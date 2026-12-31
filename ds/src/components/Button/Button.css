@@ -89,6 +89,26 @@
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
+/* lib-review R1/13 (جولة الإصلاح ب5): a SECONDARY is visible on the canvas
+   BY ITSELF. The default (mode="auto") reads the button's place from the
+   library's own white containers: inside one, the fill above stays; outside
+   every one of them the button takes the canvas treatment — the surface
+   background + a hairline surface-edge border — with no option to remember.
+   An explicit mode (canvas · focus · on-surface · tone-anchor) always wins.
+   The container list below is the library's white (or tinted) containers as
+   of 31/12/2026 — a NEW container that paints its own background joins it
+   (scripts outside the repo sweep the lab's secondary buttons by host). */
+.mds-button--secondary:not(.mds-button--on-canvas):not(.mds-button--on-focus):not(.mds-button--on-surface):not(.mds-button--tone-anchor):not(:where(.mds-surface, .mds-sheet-panel, .mds-sheet-page, .mds-object-card, .mds-card-shell, .mds-tile, .mds-side-panel, .mds-action-bar, .mds-tab-bar, .mds-contact-bar--sticky, .mds-inline-banner, .mds-ask-consent, .mds-error) *) {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* …and it presses and hovers to surface-pressed like the canvas one. */
+.mds-button--secondary:not(.mds-button--on-canvas):not(.mds-button--on-focus):not(.mds-button--on-surface):not(.mds-button--tone-anchor):not(:where(.mds-surface, .mds-sheet-panel, .mds-sheet-page, .mds-object-card, .mds-card-shell, .mds-tile, .mds-side-panel, .mds-action-bar, .mds-tab-bar, .mds-contact-bar--sticky, .mds-inline-banner, .mds-ask-consent, .mds-error) *):active,
+.mds-button--secondary:not(.mds-button--on-canvas):not(.mds-button--on-focus):not(.mds-button--on-surface):not(.mds-button--tone-anchor):not(:where(.mds-surface, .mds-sheet-panel, .mds-sheet-page, .mds-object-card, .mds-card-shell, .mds-tile, .mds-side-panel, .mds-action-bar, .mds-tab-bar, .mds-contact-bar--sticky, .mds-inline-banner, .mds-ask-consent, .mds-error) *)[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
 /* أ14 (VISUAL-REVIEW-1.0 ق1/ج2): a SECONDARY on the FOCUS surface (Surface
    focus, role.surface-focus = brand-selected-bg) takes the SAME treatment
    as ت3 — the surface background + a hairline surface-edge border —
@@ -102,6 +122,14 @@
 .mds-button--text {
   background-color: transparent;
   color: var(--mds-color-brand-text);
+}
+
+/* DIAGNOSIS 272 (جولة الإصلاح ب5): tone="anchor" on TEXT — a text button on
+   the brand-anchor surface (the first project's «لاحقاً» under the hero):
+   brand-text has no contrast there, so the ink is on-anchor. Press, hover
+   and disabled keep the text button's own treatment. */
+.mds-button--text.mds-button--tone-anchor {
+  color: var(--mds-color-on-anchor);
 }
 
 /* DIAGNOSIS 269: mode="on-dark" on TEXT — riding a dark surface (a saved
@@ -128,6 +156,21 @@
 .mds-button--danger {
   background-color: transparent;
   color: var(--mds-color-status-problem-fg);
+}
+
+/* DIAGNOSIS 272 (جولة الإصلاح ب5): mode="canvas" on DANGER — the OUTLINED
+   danger of the edit action bar (micro-r3-2/4-edit-movement .act): surface
+   background, hairline surface-edge border, problem ink. Presses to
+   surface-pressed like the canvas secondary. The filled danger stays the
+   confirm sheet's (tone="filled", below). */
+.mds-button--danger.mds-button--on-canvas {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.mds-button--danger.mds-button--on-canvas:active,
+.mds-button--danger.mds-button--on-canvas[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
 }
 
 /* DIAGNOSIS 269: tone="filled" on DANGER — the filled confirm look that
@@ -207,6 +250,10 @@
     background-color: var(--mds-color-brand-selected-pressed);
   }
 
+  .mds-button--secondary:not(.mds-button--on-canvas):not(.mds-button--on-focus):not(.mds-button--on-surface):not(.mds-button--tone-anchor):not(:where(.mds-surface, .mds-sheet-panel, .mds-sheet-page, .mds-object-card, .mds-card-shell, .mds-tile, .mds-side-panel, .mds-action-bar, .mds-tab-bar, .mds-contact-bar--sticky, .mds-inline-banner, .mds-ask-consent, .mds-error) *):hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+
   .mds-button--text:hover,
   .mds-button--danger:hover {
     background-color: var(--mds-color-surface-pressed);
@@ -237,13 +284,25 @@
   cursor: default;
 }
 
+/* DIAGNOSIS 276/1 (جولة الإصلاح ب5): stretch — the button fills its
+   container's width (the journey screens' pinned bottom button). The
+   ActionBar and the Sheet reserve full width by themselves; everywhere
+   else a button is as wide as its content unless it stretches. */
+.mds-button--stretch {
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
 /* ---- Icon slot: one icon max, 20, start or end (23.3). ---- */
 .mds-button-icon {
   display: inline-flex;
   flex-shrink: 0;
 }
 
-.mds-button-icon svg {
+/* The slot sizes an icon that carries no size of its own to the 20 token;
+   an icon the caller sized (size={22} — the journey models J04/J09/J16)
+   keeps its size (DIAGNOSIS 276/1). */
+.mds-button-icon svg:not([width]):not([height]) {
   width: var(--mds-size-icon-20);
   height: var(--mds-size-icon-20);
 }
