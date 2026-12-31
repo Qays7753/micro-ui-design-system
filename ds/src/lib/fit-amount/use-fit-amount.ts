@@ -182,7 +182,12 @@ let textCanvas: CanvasRenderingContext2D | null | undefined;
 export function inputTextWidth(el: HTMLElement): number {
   const value = (el as HTMLInputElement).value ?? '';
   if (value === '') return 0;
-  if (textCanvas === undefined) textCanvas = document.createElement('canvas').getContext('2d');
+  // jsdom has no canvas (no 2d context type): the scroll width stands in.
+  if (textCanvas === undefined) {
+    textCanvas = typeof CanvasRenderingContext2D === 'undefined'
+      ? null
+      : document.createElement('canvas').getContext('2d');
+  }
   const ctx = textCanvas;
   if (!ctx) return (el as HTMLInputElement).scrollWidth;
   const cs = getComputedStyle(el);

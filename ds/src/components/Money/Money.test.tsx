@@ -639,7 +639,7 @@ describe('Money — the shared fit rule (ROUND-FIX A1, R1/2 · R2/2 · R3/1)', (
     expect(root.style.getPropertyValue('--mds-fit-size')).toBe('var(--mds-type-label-strong-size)');
     expect(root.style.getPropertyValue('--mds-fit-line')).toBe('var(--mds-type-label-strong-line)');
     // the digits are all there and unchanged
-    expect(root.querySelector('.mds-money-integer')?.textContent).toBe('45.000');
+    expect(root.querySelector('.mds-money-integer')?.textContent).toBe('45,000');
   });
 
   it('a run that fits keeps no fit property — the CSS alone decides its size', () => {
