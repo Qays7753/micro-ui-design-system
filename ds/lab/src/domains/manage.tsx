@@ -280,6 +280,22 @@ function OrderRowGarden() {
           />
         </Surface>
       </div>
+      {/* البند 4 (جولة المكوّنات): مبالغ مخفية — المبلغ في الوصف ••••
+          والوقت والحالة كما هما؛ واسم طويل يمشي بطرافه الخفيف. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مبالغ مخفية واسم طويل</span>
+        <AmountVisibilityProvider hidden>
+          <Surface>
+            <OrderRow
+              label="ستائر صالون قماش ثقيل بثلاث طبقات وبطانة عازلة للضوء — 4 قطع"
+              caption={['أم أحمد', { label: 'المدفوع', money: 60 }, 'طلب 1160']}
+              value="20/11"
+              status={{ label: 'متأخر', tone: 'problem' }}
+              onPress={() => setDone((d) => [...d, 'مخفي'])}
+              data-ds-check="order-row-hidden"
+            />
+          </Surface>
+        </AmountVisibilityProvider>
+      </div>
       {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join(' ، ')}</span></div> : null}
     </div>
   );
