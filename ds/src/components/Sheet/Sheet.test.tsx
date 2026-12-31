@@ -61,8 +61,8 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
         <p>body</p>
       </Sheet>,
     );
-    const root = container.querySelector('.mds-sheet') as HTMLElement;
-    expect(root.classList.contains('mds-root')).toBe(true);
+    const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
+    expect(panel.classList.contains('mds-root')).toBe(true);
   });
 
   it('entry motion lives in the package (ح05 — the host-check proof)', () => {
@@ -796,5 +796,18 @@ describe('Sheet pages (A9 — السوق 2.1.12)', () => {
     const pages = [...container.querySelectorAll('.mds-sheet-page')];
     expect(pages[0]?.getAttribute('aria-hidden')).toBe(null);
     expect(pages[1]?.getAttribute('aria-hidden')).toBe('true');
+  });
+});
+
+describe('MICRO-ADMIN: the window from 1024 up', () => {
+  it('default placement adds nothing', () => {
+    const { container } = render(<Sheet label="ورقة" onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-sheet')!.className).toBe('mds-sheet');
+  });
+  it('side and center name themselves; the anatomy stays', () => {
+    const { container, rerender } = render(<Sheet label="السبب" size="full" placement="side" onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-sheet--size-full.mds-sheet--side')).not.toBeNull();
+    rerender(<Sheet label="السبب" variant="choice" placement="center" onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-sheet--choice.mds-sheet--center')).not.toBeNull();
   });
 });

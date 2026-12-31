@@ -33,6 +33,7 @@ export function ConfirmSheet({
   value,
   destructive = true,
   dismissLabel,
+  placement = 'bottom',
   onPress,
   onDismiss,
   className,
@@ -63,6 +64,7 @@ export function ConfirmSheet({
            question IS the sheet's header title (rendered once, #41), the
            body carries the sentence and the stacked button pair. */
         variant="choice"
+        placement={placement}
         onDismiss={onDismiss}
         className="mds-confirm-sheet__sheet"
         role="alertdialog"

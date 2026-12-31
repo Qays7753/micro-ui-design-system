@@ -2117,3 +2117,46 @@ button.lab-pending:disabled {
   flex-wrap: wrap;
   column-gap: var(--mds-space-24);
 }
+
+/* MICRO-ADMIN A: the stage of the console frame and the split view. The
+   frame is a whole page (min-block-size 100dvh); the stage shows its top
+   640 — the bar, the menu and the first rows — without changing it. */
+.lab-admin-stage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 1024px;
+  block-size: 640px;
+  overflow: hidden;
+  border-radius: var(--mds-radius-lg);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.lab-admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  padding: var(--mds-space-16);
+}
+
+.lab-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-row-circle);
+  block-size: var(--mds-size-row-circle);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+.lab-admin-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-control-sm);
+  block-size: var(--mds-size-control-sm);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
