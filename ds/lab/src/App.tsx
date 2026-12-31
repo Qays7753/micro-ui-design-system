@@ -6926,6 +6926,23 @@ const NOTIF_DEMO_IDS = {
                 leadingTone="neutral"
                 leading={<InstallFillIcon size={20} />}
               />
+              {/* البند 309: صف J03 («ليس عندك حساب Google؟») بالتركيب نفسه —
+                  دائرة neutral والعنوان SlideName وسطر شرح. سطر العنوان
+                  24 كالصف النصي، لا 31. */}
+              <ObjectRow
+                label={<SlideName>إن كنت تستعمل Gmail أو YouTube، فعندك حساب</SlideName>}
+                caption="جرّب حساب هاتفك"
+                leadingTone="neutral"
+                leading={<InstallFillIcon size={20} />}
+                data-ds-check="object-row-slide-name"
+              />
+              <ObjectRow
+                label={<SlideName>جرّب حساب هاتفك</SlideName>}
+                caption="إن كنت تستعمل Gmail أو YouTube، فعندك حساب"
+                leadingTone="neutral"
+                leading={<InstallFillIcon size={20} />}
+                data-ds-check="object-row-slide-name"
+              />
             </Surface>
           </div>
         </section>
