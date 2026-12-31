@@ -2,7 +2,7 @@
 /**
  * @micro/ds — library build.
  *
- * JS + CSS come out of `dist/`: index.js (ESM, react/react-dom/vaul external)
+ * JS + CSS come out of `dist/`: index.js (ESM, react/react-dom external)
  * and styles.css (single file, fonts emitted as woff2 assets).
  * Build targets are derived from the browserslist query in package.json
  * (BRIEF section 0 / plan section 2: iOS 16.4+, Chrome 116+, Samsung 23+).
@@ -74,7 +74,7 @@ export default defineConfig({
       cssFileName: 'styles',
     },
     rollupOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^vaul($|\/)/],
+      external: [/^react($|\/)/, /^react-dom($|\/)/],
       output: {
         // Keep a single flat entry: dist/index.js + dist/styles.css.
         entryFileNames: 'index.js',
