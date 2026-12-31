@@ -204,15 +204,15 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
       {/* V02 (شكل النموذج data-ed): المبلغ، ثم «من أين؟» مفتاح المكتبة،
           ثم «متى؟» صندوق بحد — والحقول بإيقاع النموذج (فرق حقل 12). */}
       <div className="sim-edit-fields">
-        <AmountField label="المبلغ" value={amount} onChange={setAmount} state={amountValid ? 'idle' : 'error'} caption={amountValid ? undefined : 'اكتب مبلغاً أكبر من صفر'} />
+        <AmountField label="المبلغ" value={amount} onChange={setAmount} state={amountValid ? 'idle' : 'error'} caption={amountValid ? undefined : 'أدخل مبلغاً أكبر من صفر'} />
         {movement.type !== 'transfer' ? (
           /* V02 (.sg في النموذج): المفتاح نصفان متساويان — track أرضية
              بشعية 4 وحشيّة، والجزء المختار أبيض بوزن 600، وارتفاع
              الجزء 44. (خ8 في المكتبة تجعل الخانات بعرض محتواها — عقد
              المكتبة المفتوح لا يغطي هذا المفتاح، فهو تركيب الشاشة.) */
           <div className="sim-edit-field">
-            <small>من أين؟</small>
-            <div className="sim-edit-seg" role="radiogroup" aria-label="من أين؟">
+            <small>جهة الانطلاق</small>
+            <div className="sim-edit-seg" role="radiogroup" aria-label="جهة الانطلاق">
               {(['cash', 'account'] as const).map((f) => (
                 <button
                   key={f}
@@ -336,7 +336,7 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
       <Surface density="list">
         <MovementRow
           label={movement.note || MOVEMENT_OP_WORDS[movement.op]}
-          caption={`${movement.type === 'in' ? 'داخل' : movement.type === 'out' ? 'خارج' : 'تحويل'} · ${FUND_CARD_NAME[(movement.fund ?? movement.from) as FundId] ?? ''}`}
+          caption={`${movement.type === 'in' ? 'وارد' : movement.type === 'out' ? 'صادر' : 'تحويل'} · ${FUND_CARD_NAME[(movement.fund ?? movement.from) as FundId] ?? ''}`}
           value={fmt(movement.amount)}
           direction={movement.type === 'out' ? 'out' : 'in'}
         />
@@ -492,6 +492,6 @@ export function editBlockerOf(
 
 /** أسماء البطاقات (النموذج V02: «الكاش» و«الحساب» — أسماء بطاقات
  *  «فلوسك» نفسها، لا أسماء الجرد «الكاش»). */
-export const FUND_CARD_NAME: Record<FundId, string> = { cash: 'الكاش', account: 'الحساب' };
+export const FUND_CARD_NAME: Record<FundId, string> = { cash: 'نقد', account: 'حساب' };
 
 

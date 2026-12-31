@@ -35,8 +35,8 @@ export const OTHER_PARTIES = {
  *  مجموع الحركات: الكاش 892_750 د، والحساب 1_379_000 د،
  *  والإجمالي 2_271_750 د. */
 export const FUNDS: readonly Fund[] = [
-  { id: 'cash', name: 'الكاش', kind: 'fund-cash' },
-  { id: 'account', name: 'الحساب', kind: 'fund-account' },
+  { id: 'cash', name: 'نقد', kind: 'fund-cash' },
+  { id: 'account', name: 'حساب', kind: 'fund-account' },
 ];
 
 /** §5.2.3 الحركات (Zman Greens) — الحرفية كما في الجدول، وورد مانج لكل صف.

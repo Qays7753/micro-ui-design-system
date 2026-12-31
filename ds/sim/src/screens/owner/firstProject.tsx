@@ -435,7 +435,7 @@ export function PriorDebtRow({ side }: { side: 'forYou' | 'againstYou' }) {
   const dispatch = useSimDispatch();
   return (
     <ObjectRow
-      label={side === 'forYou' ? 'دين قديم لك' : 'دين قديم عليك'}
+      label={side === 'forYou' ? 'مستحق سابق' : 'التزام سابق'}
       caption="قبل استعمال مايكرو"
       onPress={() =>
         dispatch({ type: 'ui/openSheet', id: side === 'forYou' ? 'priorDebt:collect' : 'priorDebt:pay' })

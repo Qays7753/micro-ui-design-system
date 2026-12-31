@@ -33,8 +33,7 @@ import {
   Radio,
   Sheet,
   Surface,
-  Well,
-} from '@micro/ds';
+  Well, t } from '@micro/ds';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../data';
 import type { FundId, Movement } from '../../data/types';
 import { moneyNode, moneyText, projectView } from '../parts';
@@ -83,7 +82,7 @@ function questionSheet(kind: ReconQuestionKind, fund: FundId, amount: number): s
  *  المطابقة وتذكير «مشروعي الآن» من مصدر واحد. */
 export function unknownOpeningLine(funds: readonly FundId[]): string {
   const names = funds.map((id) => FUNDS.find((f) => f.id === id)?.name ?? '');
-  return `رصيد ${names.join(' و')} المسجَّل غير معروف. راجع فلوسك. أدخل الموجود في الصناديق.`;
+  return `رصيد ${names.join(' و')} المسجَّل غير معروف حتى المطابقة. أدخل الموجود في الصناديق.`;
 }
 
 /** نص الحقل ← فلس (بلا إدخال = NaN → يعالجه المستدعي). */
@@ -183,8 +182,8 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     const lines = session.resultLines ?? [];
     return (
       <ConfirmSheet
-        label="راجع فلوسك"
-        caption={lines.length > 0 ? `فلوسك مطابقة. ${lines.join(' ')}` : 'فلوسك مطابقة'}
+        label={t('op.reconcile')}
+        caption={lines.length > 0 ? `الرصيد مطابق. ${lines.join(' ')}` : 'الرصيد مطابق'}
         value="حسناً"
         destructive={false}
         onPress={() => {
@@ -202,7 +201,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   // ── P-51 — اقتراح التحويل (فرقان متعاكسان). ────────────────────────
   if (session && session.step === 51 && proposal) {
     return (
-      <Sheet label="راجع فلوسك" variant="choice" onDismiss={leave}>
+      <Sheet label="مطابقة الرصيد" variant="choice" onDismiss={leave}>
         <div className="sim-sheet__body">
           <p>
             هل حوّلت {moneyNode(proposal.amount)} من {FUNDS.find((f) => f.id === proposal.from)!.name} إلى{' '}
@@ -233,8 +232,8 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
       // انتهت الفروق كلها قبل «إنهاء»: النتيجة مباشرة.
       return (
         <ConfirmSheet
-          label="راجع فلوسك"
-          caption="فلوسك مطابقة"
+          label={t('op.reconcile')}
+          caption={t('d.recon_done')}
           value="حسناً"
           destructive={false}
           onPress={() => {
@@ -251,7 +250,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     const questions = questionsFor(current.diff, hasOpenPayables);
     const absDiff = Math.abs(current.diff);
     return (
-      <Sheet label="راجع فلوسك" variant="choice" onDismiss={leave}>
+      <Sheet label="مطابقة الرصيد" variant="choice" onDismiss={leave}>
         <div className="sim-sheet__body sim-recon-questions">
           {/* رأس الفرق اللاصق (§4.9-2): يتبدل المبلغ بعد كل سؤال (ح17). */}
           <Surface className="sim-recon-diff-head">
@@ -272,7 +271,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
             ))}
           </Surface>
           {/* سطر التذكير — مش سؤال ولا زر (r.all_places). */}
-          <p className="sim-form-help">هل راجعت كل أماكن المال؟</p>
+          <p className="sim-form-help">{t('r.all_places')}</p>
           {/* إنهاء: Q19 لكل صندوق بفرقه المتبقي ← P-53. */}
           <ActionBar
             label="إنهاء"
@@ -324,7 +323,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     return choice[fund] === 'match';
   });
   return (
-    <Sheet label="راجع فلوسك" size="full" onDismiss={askLeave}>
+    <Sheet label="مطابقة الرصيد" size="full" onDismiss={askLeave}>
       <div className="sim-sheet__body">
         {/* لاحقًا (d.recon_later): خروج بلا حفظ — أعلى الصفحة دائمًا. */}
         <Button variant="text" onPress={leave}>
@@ -355,7 +354,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
                 />
               ) : (
                 <Radio
-                  label="راجع فلوسك"
+                  label={t('op.reconcile')}
                   items={[
                     { value: 'match', label: 'مطابق' },
                     {
