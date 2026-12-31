@@ -353,7 +353,8 @@ export function WipeProjectSheet({
                     <span className="mds-type-label">لا يوجد تراجع بعد هذا الزر.</span>
                   )}
                   <Button
-                    className="sim-danger-fill"
+                    variant="danger"
+                    tone="filled"
                     onPress={doErase}
                     loading={erasing}
                     saveState={erased ? 'saved' : wipeFailed ? 'failed' : 'idle'}

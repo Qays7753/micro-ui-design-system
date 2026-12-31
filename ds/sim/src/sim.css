@@ -1708,19 +1708,13 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-/* أ5 — «N متأخرة» في نهاية سطر اليوم: رابط يفتح القائمة على
-   المتأخرة، لمسه 48. */
+/* أ5 — «N متأخرة» في نهاية سطر اليوم: رابط يفتح القائمة على المتأخرة.
+   جولة المكوّنات (البند 3): زر نصي من المكتبة (Button text sm: 14/600
+   بلون brand-text كما في نموذج 6-orders .lk) — الصنف هنا لموضعه وحده
+   (في طرف السطر) ولمسه 48. */
 .sim-ordcal-late {
   margin-inline-start: auto;
   min-block-size: var(--mds-size-touch-min);
-  padding-inline: var(--mds-space-8);
-  border: none;
-  background: none;
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  color: var(--mds-color-brand-text);
-  cursor: pointer;
 }
 
 /* أ5 — «ارجع لليوم» زر نصي، لمسه 48. */
@@ -3784,16 +3778,12 @@ button.sim-later--tap {
   color: var(--mds-color-on-dark);
 }
 
-/* مقعد الأفعال يملك on-dark كما يمتلكه مقعد التوست (Toast.css:
-   .mds-toast-action button بلون on-dark-action). */
+/* مقعد الأفعال: تخطيط وحده — لون الزر فوق الخلفية الداكنة من
+   المكتبة نفسها (Button mode="on-dark"، DIAGNOSIS 269). */
 .sim-saved-notice__actions {
   display: inline-flex;
   flex: 0 0 auto;
   gap: var(--mds-space-4);
-}
-
-.sim-saved-notice__actions .mds-button {
-  color: var(--mds-color-on-dark-action);
 }
 
 .sim-saved-notice--closing {

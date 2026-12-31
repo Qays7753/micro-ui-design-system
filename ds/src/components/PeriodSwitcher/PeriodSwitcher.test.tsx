@@ -494,16 +494,3 @@ describe('PeriodSwitcher MICRO-R7 one-size bar (2/09-week-and-month §ب)', () =
     }
   });
 });
-
-describe('PeriodSwitcher — جولة المكوّنات (أمر المالك، البند 3): خيار الضيق', () => {
-  it('tight: الفجوة تسقط تحت 360 وحدها — صنف على الجذر وقاعدة وسطية في CSS المكوّن', () => {
-    const { container, rerender } = render(<PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} />);
-    expect(container.querySelector('.mds-period-switcher--tight')).toBeNull();
-    rerender(<PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} tight />);
-    expect(container.querySelector('.mds-period-switcher.mds-period-switcher--tight')).not.toBeNull();
-    const css = readFileSync(join(__dirname, 'PeriodSwitcher.css'), 'utf8');
-    // the rule lives ONLY inside the under-360 media query: 360 and up keep the component gap
-    expect(css).toMatch(/@media \(max-width: 359px\) \{\s*\.mds-period-switcher--tight \{\s*gap: 0;\s*\}\s*\}/);
-    expect(css).not.toMatch(/\n\.mds-period-switcher--tight \{/);
-  });
-});

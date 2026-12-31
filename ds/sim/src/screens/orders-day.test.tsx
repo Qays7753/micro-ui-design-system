@@ -603,13 +603,14 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     const agendaCss = readFileSync(join(__dirname, '../../../src/components/AgendaList/AgendaList.css'), 'utf8');
     expect(agendaCss).toMatch(/\.mds-agenda-list--tight \{[^}]*isolation: isolate;/s);
     expect(agendaCss).toMatch(/\.mds-agenda-list--tight \.mds-agenda-list-group \{\s*gap: 0;/);
-    // (3) على 320: فجوة المبدّل صفر — السطر واحد كما في O03 — خيار
-    //     `tight` في PeriodSwitcher.css (دون 360 وحدها).
+    // (3) على 320: السطر واحد كما في O03 — الشريط وحيد الحجم في المكوّن
+    //     نفسه بلا فجوة أصلاً (mds-period-switcher--bar، MICRO-R7 §ب)؛
+    //     قاعدة sim.css القديمة كانت ميتة بعده (القياس قبل/بعد: 48
+    //     وسطر واحد على 320 بلا قاعدة)، فحُذفت بلا خيار.
     const periodCss = readFileSync(join(__dirname, '../../../src/components/PeriodSwitcher/PeriodSwitcher.css'), 'utf8');
-    expect(periodCss).toMatch(/@media \(max-width: 359px\) \{\s*\.mds-period-switcher--tight \{\s*gap: 0;\s*\}\s*\}/);
-    // والشاشة تطلب الخيارين لا قاعدة من خارجهما
+    expect(periodCss).toMatch(/\.mds-period-switcher--bar \{\s*gap: 0;\s*\}/);
+    // والشاشة تطلب خيار الأجندة لا قاعدة من خارجها
     const screen = readFileSync(join(__dirname, 'owner/OrdersScreen.tsx'), 'utf8');
-    expect(screen).toMatch(/<PeriodSwitcher\s+tight\s/);
     expect(screen).toMatch(/<AgendaList\s+tight\s/);
     expect(css).not.toMatch(/\.sim-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);
   });

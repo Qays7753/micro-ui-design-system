@@ -294,7 +294,12 @@ describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» ب�
     expect(screen.getByText('كتبت اسم المشروع')).toBeTruthy();
     expect(screen.getByText('لا يوجد تراجع بعد هذا الزر.')).toBeTruthy();
     const red = screen.getByRole('button', { name: 'امسح بيانات المشروع' });
-    expect(red.classList.contains('sim-danger-fill')).toBe(true);
+    /* جولة المكوّنات (البند 3): الزر الأحمر الممتلئ من المكتبة —
+       Button variant="danger" tone="filled" (DIAGNOSIS 269) — لا صنف
+       شاشة يلوّنه من خارجه. */
+    expect(red.classList.contains('mds-button--danger')).toBe(true);
+    expect(red.classList.contains('mds-button--tone-filled')).toBe(true);
+    expect(red.classList.contains('sim-danger-fill')).toBe(false);
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(document.querySelector('[aria-current="step"]')!.textContent).toContain('امسح');
   });

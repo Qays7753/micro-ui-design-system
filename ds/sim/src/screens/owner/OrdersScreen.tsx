@@ -531,7 +531,6 @@ export function OrdersScreen() {
             يسمّي السهمان الأسبوع (ج5 — weekArrows بخطوة ±7). */}
         <div className="sim-ordcal-tools" ref={toolsRef}>
           <PeriodSwitcher
-            tight
             value={{ size: 'month', start: `01/${selected.slice(5, 7)}/${selected.slice(0, 4)}` }}
             items={['month']}
             weekStart={0}
@@ -647,9 +646,9 @@ export function OrdersScreen() {
                 </span>
                 {isToday ? (
                   lateCount ? (
-                    <button type="button" className="sim-ordcal-late" onClick={openLateList}>
+                    <Button variant="text" size="sm" className="sim-ordcal-late" onPress={openLateList}>
                       {lateCount} متأخرة
-                    </button>
+                    </Button>
                   ) : null
                 ) : (
                   <Button variant="text" className="sim-ordcal-back" onPress={backToToday}>

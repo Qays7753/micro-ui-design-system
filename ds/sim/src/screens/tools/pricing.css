@@ -65,38 +65,6 @@
 }
 
 /* صف «عند الحاجة» (5.5): زر صف كامل بلا طابقته — نمط ObjectRow. */
-.sim-pricing__demand {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-2);
-  inline-size: 100%;
-  min-height: var(--mds-size-touch-min);
-  padding: var(--mds-space-12) var(--mds-space-16);
-  background: none;
-  border: 0;
-  border-block-end: 1px solid var(--mds-color-surface-edge);
-  text-align: start;
-  cursor: pointer;
-}
-
-.sim-pricing__demand:last-of-type {
-  border-block-end: 0;
-}
-
-.sim-pricing__demand-name {
-  font-family: var(--mds-type-body-strong-font);
-  font-size: var(--mds-type-body-strong-size);
-  line-height: var(--mds-type-body-strong-line);
-  color: var(--mds-color-text-primary);
-}
-
-.sim-pricing__demand-hint {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
 /* أسطر الإيرادات والمصاريف الأخرى (تصحيح المنسّق: أكثر من سطر). */
 .sim-pricing__lines {
   display: flex;

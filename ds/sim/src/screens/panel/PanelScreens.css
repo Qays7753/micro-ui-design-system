@@ -764,11 +764,6 @@ body .mds-sheet {
   line-height: var(--mds-type-number-lg-line);
 }
 
-.sim-wipe .mds-button.sim-danger-fill {
-  background-color: var(--mds-color-status-problem-fg);
-  color: var(--mds-color-on-anchor);
-}
-
 /* ── MICRO-R8 §5 (النموذج 5-settings.css): قواعد «الدخول والأمان»
    محصورة بجذر الصفحة — قواعد الصفحات الأخرى كما هي. ───────────── */
 /* جملة «أنت تبقى داخلاً» داخل قسم الأجهزة — قاعدة النموذج وحدها؛
