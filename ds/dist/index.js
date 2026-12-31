@@ -433,6 +433,7 @@ const Ee = {
     "list-surface-padding-block": 8,
     "row-padding-inline": 16,
     "row-padding-block": 12,
+    "row-compact-padding-block": 10,
     "row-gap": 12,
     "row-line-gap": 4,
     "row-divider-inset": [
@@ -601,6 +602,7 @@ const Ee = {
     "row-with-mark": 72,
     "receipt-mark": 32,
     "row-plain": 56,
+    "row-compact": 64,
     "dot-signal": 6,
     "chart-now-point": 6,
     "row-text-min-width": 96,
@@ -801,6 +803,7 @@ const Ee = {
     "notifications-art": 120,
     "page-search-end": 104,
     "row-circle": 40,
+    "row-circle-category": 36,
     "row-fils": "75%",
     "sheet-short-max": "62%",
     "frame-nav": 240,
@@ -12549,7 +12552,9 @@ const y4 = [
   "pressed",
   "landed",
   "focused",
-  "disabled"
+  "disabled",
+  /* 284 (K03): الصف الحالي لمجموعته بخلفية brand-selected-bg. */
+  "current"
 ];
 function ce({
   variant: e,
