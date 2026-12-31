@@ -399,6 +399,12 @@ export declare const tokens: {
             readonly line: 40;
             readonly weight: 500;
         };
+        readonly "number-md": {
+            readonly font: "display";
+            readonly size: 20;
+            readonly line: 24;
+            readonly weight: 500;
+        };
     };
     readonly space: readonly [2, 4, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 56, 100];
     readonly layout: {
@@ -771,6 +777,10 @@ export declare const tokens: {
         readonly "start-logo-splash": 210;
         readonly "photo-crop-icon-small": 18;
         readonly "start-art-project-h": 262;
+        readonly "tier-cards-stack-max": "15rem";
+        readonly "stepper-value": 44;
+        readonly "step-key": 44;
+        readonly "project-camera-badge": 26;
     };
     readonly motion: {
         readonly duration: {
