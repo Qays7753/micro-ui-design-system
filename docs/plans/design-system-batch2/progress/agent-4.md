@@ -41,7 +41,7 @@
 
 | # | البند | الحالة | commit | ما تغيّر |
 |---|---|---|---|---|
-| د1 | رموز ينتظرها الآخرون: البنود 301 و302 و347 (‏`tokens.json` و`npm run tokens`) | doing | | |
+| د1 | رموز ينتظرها الآخرون: البنود 301 و302 و347 (‏`tokens.json` و`npm run tokens`) | on main | (هذه الرفعة) | خمسة رموز ومتغيراتها، و`tokens:check` أخضر: ‏`size.tier-cards-stack-max` = 15rem (وثّق حرفيّي 301 وReviewCard في 302 بقيمة واحدة)، و`type.number-md` = ‏20/24/500 بخط display، و`size.stepper-value` = 44، و`size.step-key` = 44 (بالبكسل لا 1.5rem)، و`size.project-camera-badge` = 26. أُبلِغ الأول والثالث في بنودهم. المجموعتان قبل الرفعة خضراوان: ds ‏2280/2280 والمحاكاة ‏1686/1686 |
 | د2 | بوابتان حمراوان: ‏`ds-condition-var` (مثبّت ReviewCard من 1 إلى 0، البند 344) و`ds-sim-raw` (‏outsideOverrides لـsim.css من 25 إلى 24) | todo | | |
 | د3 | StatusBadge: «غير مكتمل» و«مبلغ متأخر واحد» مقروءان كاملين على خط 200% (البند 380) | todo | | |
 | د4 | LinkedObjects: الرقاقة لا تقصّ مبلغاً أبداً (البند 325) | todo | | |
