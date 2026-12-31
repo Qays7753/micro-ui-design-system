@@ -6,23 +6,29 @@
  * أزراراً بلا معالج.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useEffect } from 'react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { PanelScreen } from './PanelScreens';
 
 afterEach(cleanup);
 
-let live: ReturnType<typeof useSim> | null = null;
-let dispatchLive: ReturnType<typeof useSimDispatch> | null = null;
+/* صندوقان للقراءة من الاختبار (لا إعادة إسناد لمتغير خارج المكوّن). */
+const live: { current: ReturnType<typeof useSim> | null } = { current: null };
+const dispatchLive: { current: ReturnType<typeof useSimDispatch> | null } = { current: null };
 function StateProbe() {
-  live = useSim();
-  dispatchLive = useSimDispatch();
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  useEffect(() => {
+    live.current = state;
+    dispatchLive.current = dispatch;
+  }, [state, dispatch]);
   return null;
 }
 /** يعيد فتح ورقة الصورة من صفها الحي: صفحة K08 ثم زر «غيّر الصورة». */
 async function reopenFromK08() {
   await act(async () => {
-    dispatchLive!({ type: 'ui/panelPage', id: 'k08' });
+    dispatchLive.current!({ type: 'ui/panelPage', id: 'k08' });
     await new Promise((r) => setTimeout(r, 100));
   });
   const btn = [...document.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'غيّر الصورة');
@@ -61,28 +67,28 @@ const confirmButton = () =>
 describe('ورقة «صورة المشروع» (K04) في اللوحة الحية — الصفوف تعمل', () => {
   it('بلا صورة: لا صف «احذف الصورة»؛ «اختر من الصور» يضع صورة نموذجية ويغلق الورقة', async () => {
     await mount();
-    expect(live!.ui.settingsEdits.projectLogo ?? null).toBeNull();
+    expect(live.current!.ui.settingsEdits.projectLogo ?? null).toBeNull();
     expect(row('اختر من الصور')).not.toBeNull();
     expect(row('صوّر الآن')).not.toBeNull();
     expect(row('احذف الصورة')).toBeNull();
     await click(row('اختر من الصور'));
-    expect(live!.ui.settingsEdits.projectLogo).toMatch(/^data:image\/svg\+xml/);
+    expect(live.current!.ui.settingsEdits.projectLogo).toMatch(/^data:image\/svg\+xml/);
     expect(photoSheet()).toBeNull();
   });
 
   it('مع صورة: «احذف الصورة» يفتح التأكيد، والحذف يعيد الرسم ويغلق كل شيء', async () => {
     await mount();
     await click(row('صوّر الآن'));
-    expect(live!.ui.settingsEdits.projectLogo).not.toBeNull();
+    expect(live.current!.ui.settingsEdits.projectLogo).not.toBeNull();
     // أعِد فتح الورقة (كانت أُغلقت بعد الاختيار) من صفّها الحي في K08
     await reopenFromK08();
     expect(row('احذف الصورة')).not.toBeNull();
     await click(row('احذف الصورة'));
     // ورقة التأكيد بكلمات ورقة الصورة القديمة نفسها
       expect(confirmSheet()).not.toBeNull();
-    expect(live!.ui.settingsEdits.projectLogo).not.toBeNull();
+    expect(live.current!.ui.settingsEdits.projectLogo).not.toBeNull();
     await click(confirmButton());
-    expect(live!.ui.settingsEdits.projectLogo ?? null).toBeNull();
+    expect(live.current!.ui.settingsEdits.projectLogo ?? null).toBeNull();
     expect(confirmSheet()).toBeNull();
     expect(photoSheet()).toBeNull();
   });
@@ -94,7 +100,7 @@ describe('ورقة «صورة المشروع» (K04) في اللوحة الحي�
     await click(row('احذف الصورة'));
     const cancel = [...(confirmSheet()?.querySelectorAll('button') ?? [])].find((b) => !['احذف الصورة'].includes((b.textContent ?? '').trim()));
     await click(cancel ?? null);
-    expect(live!.ui.settingsEdits.projectLogo).not.toBeNull();
+    expect(live.current!.ui.settingsEdits.projectLogo).not.toBeNull();
     expect(row('اختر من الصور')).not.toBeNull();
   });
 });

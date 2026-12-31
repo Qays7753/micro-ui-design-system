@@ -19,7 +19,8 @@ import {
   incomeBetween,
   orderStatusOf,
 } from '../data';
-import { answerQuestion, askRoleOf, availableQuestions, nearestQuestions } from './ask';
+import { answerQuestion, askRoleOf, availableQuestions, followUpPeriod, nearestQuestions } from './ask';
+import { monthLabel } from './q84/shared';
 import type { AskInlinePart, AskPart, AskResult } from './types';
 
 const S = () => initialState();
@@ -464,5 +465,56 @@ describe('بند 4 · لا يجيب سؤال غير سؤاله — واضح وم
     // اليوم/شو/كم وحدها: بلا كلمة موضوع فلا أقرب
     expect(nearestQuestions('owner', 'شو اليوم؟')).toEqual([]);
     expect(nearestQuestions('owner', 'كم كم؟')).toEqual([]);
+  });
+});
+
+describe('البند 4 (أمر الوكيل الخامس) — سؤال المتابعة بالفترة «وبالشهر الماضي؟»', () => {
+  const owner = (): SimState => ({ ...S(), role: 'owner' }) as SimState;
+  const text84 = (r: AskResult): string => (r.status === 'answer' && r.answer84 !== undefined ? r.answer84.sentence.map((p) => ('text' in p ? p.text : '')).join('') : '');
+  const prevMonthStart = (): string => { const x = new Date(`${SIM_TODAY.slice(0, 8)}01T00:00:00Z`); x.setUTCDate(0); return x.toISOString().slice(0, 10); };
+
+  it('followUpPeriod: الفترة وحدها (بواو العطف أو بلاها، وبعلامة الاستفهام أو بلاها)؛ وسؤال كامل ليس متابعة', () => {
+    expect(followUpPeriod('وبالشهر الماضي؟')).toBe('lastMonth');
+    expect(followUpPeriod('بشهر الماضي')).toBe('lastMonth');
+    expect(followUpPeriod('ومبارح؟')).toBe('yesterday');
+    expect(followUpPeriod('وهالأسبوع؟')).toBe('thisWeek');
+    expect(followUpPeriod('وبالأسبوع الماضي؟')).toBe('lastWeek');
+    expect(followUpPeriod('والشهر هذا؟')).toBeUndefined();
+    expect(followUpPeriod('كم ربحت الشهر الماضي؟')).toBeUndefined();
+    expect(followUpPeriod('وبس؟')).toBeUndefined();
+    expect(followUpPeriod('')).toBeUndefined();
+  });
+
+  it('بلا سؤال سابق: «عن أي شيء؟» بخيارات معروفة — لا بطاقة إذن', () => {
+    const r = answerQuestion(owner(), 'وبالشهر الماضي؟', 0);
+    expect(r.status).toBe('plausible');
+    expect(r.status === 'plausible' ? r.text : '').toBe('عن أي شيء؟');
+    expect(r.status === 'plausible' ? r.options.length : 0).toBeGreaterThan(0);
+  });
+
+  it('بعد جواب ربح: الربح على الشهر الماضي، ومصدره اسم الشهر', () => {
+    const s = owner();
+    const r = answerQuestion(s, 'وبالشهر الماضي؟', 0, 'كم ربحت هالشهر؟');
+    expect(r.status).toBe('answer');
+    if (r.status !== 'answer' || r.answer84 === undefined) throw new Error('لا جواب 84');
+    expect(r.answer84.n).toBe(11);
+    expect(r.answer84.source).toBe(monthLabel(prevMonthStart()));
+    expect(text84(r)).toMatch(/^(ربحت|خسرت) الشهر الماضي\.$/);
+    // قيمة الشهر الماضي من الحساب نفسه، ولا تساوي قيمة هذا الشهر (الشهر لم ينتهِ)
+    const thisMonth = answerQuestion(s, 'كم ربحت هالشهر؟', 0);
+    if (thisMonth.status !== 'answer' || thisMonth.answer84 === undefined) throw new Error('لا جواب 84');
+    expect((r.answer84.value as { fils: number }).fils).not.toBe((thisMonth.answer84.value as { fils: number }).fils);
+  });
+
+  it('بعد جواب مبيعات الأسبوع: «ومبارح؟» بيع مبارح؛ وبعد سؤال بلا فترة «عن أي شيء؟»', () => {
+    const s = owner();
+    const sales = answerQuestion(s, 'ومبارح؟', 0, 'كم بعت هالأسبوع؟');
+    expect(sales.status).toBe('answer');
+    if (sales.status !== 'answer' || sales.answer84 === undefined) throw new Error('لا جواب 84');
+    expect(sales.answer84.n).toBe(22);
+    expect(sales.answer84.source).toContain('مبارح');
+    const none = answerQuestion(s, 'وبالشهر الماضي؟', 0, 'مين أحصّل منه أول؟');
+    expect(none.status).toBe('plausible');
+    expect(none.status === 'plausible' ? none.text : '').toBe('عن أي شيء؟');
   });
 });

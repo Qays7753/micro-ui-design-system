@@ -3,7 +3,7 @@
  */
 import { SIM_TODAY } from '../../data';
 import type { Question84 } from './shared';
-import { THIS_WEEK, addDays, c, ctx, daySales, inRange, monthLabel, ordersCount, salesRowsOf, saved, sumOf, viewOf, w } from './shared';
+import { PERIOD_NAME, THIS_WEEK, addDays, c, ctx, daySales, inRange, monthLabel, ordersCount, periodRange84, salesRowsOf, ordersPart, saved, sumOf, viewOf, w } from './shared';
 
 // 505: أسماء الأيام كما في التصميم (بلا أداة التعريف)
 const DAY_NAMES = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
@@ -25,6 +25,19 @@ export const C_SALES: Question84[] = [
   },
   {
     n: 22, question: 'كم بعت هالأسبوع؟', keys: ['بعت', 'الاسبوع'], shape: 'numberDetail',
+    // البند 4: «وبالأسبوع الماضي؟»، «ومبارح؟»… — البيع على الفترة الجديدة
+    followUp: (s, _param, period) => {
+      const rows = salesRowsOf(viewOf(s), periodRange84(ctx(s), period));
+      const direct = rows.filter((m) => m.op === 'sale');
+      const delivered = rows.filter((m) => m.op !== 'sale');
+      const total = sumOf(direct) + sumOf(delivered);
+      return {
+        n: 22, shape: 'numberDetail',
+        sentence: [c(rows.length), w(' حركات.')],
+        value: total === 0 ? null : { fils: total }, source: `بيع مباشر وطلبات مسلّمة ${period === 'thisWeek' ? 'هذا الأسبوع' : PERIOD_NAME[period]}`,
+        list: { rows: [{ label: 'بيع مباشر', amount: sumOf(direct) }, { label: 'طلبات مسلّمة', amount: sumOf(delivered) }] },
+      };
+    },
     build: (s) => {
       const rows = salesRowsOf(viewOf(s), THIS_WEEK);
       const direct = rows.filter((m) => m.op === 'sale');
@@ -92,6 +105,13 @@ export const C_SALES: Question84[] = [
   },
   {
     n: 26, question: 'كم طلب سلمت هالشهر؟', keys: ['سلمت', 'هالشهر'], shape: 'number',
+    // البند 4: «وبالشهر الماضي؟» — العدد على الفترة الجديدة
+    followUp: (s, _param, period) => {
+      const x = ctx(s);
+      const r = periodRange84(x, period);
+      const count = saved(x.v).filter((m) => m.op === 'deliver' && m.type === 'in' && inRange(m.date, r)).length;
+      return { n: 26, shape: 'number', sentence: [...ordersPart(count), w(period === 'thisMonth' ? ' سلمتها هذا الشهر.' : ` سلمتها ${PERIOD_NAME[period]}.`)], value: { word: ordersCount(count) }, source: `الطلبات المسلّمة ${period === 'thisMonth' ? 'هذا الشهر' : PERIOD_NAME[period]}` };
+    },
     build: (s) => {
       const x = ctx(s);
       const delivered = saved(x.v).filter((m) => m.op === 'deliver' && m.type === 'in');

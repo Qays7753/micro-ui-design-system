@@ -4643,9 +4643,9 @@ const NOTIF_DEMO_IDS = {
               {/* جولة المكوّنات (أمر المالك، البند 3): `naturalWidth` —
                   الحقلان بعرض محتواهما في سطر واحد (نموذج البيع). */}
               <div className="lab-natural-pair" data-ds-check="natural-width-pair">
-                <TimePicker quick naturalWidth label={t('field.deliveryTime')} value={quickTime} onChange={setQuickTime} />
+                <TimePicker quick naturalWidth label={t('field.deliveryTime')} value={quickTime} onChange={setQuickTime} data-ds-check="time-picker-quick-natural" />
                 {quickTime !== undefined ? (
-                  <DurationPicker quick naturalWidth label={t('field.duration')} value={quickDuration} onChange={setQuickDuration} />
+                  <DurationPicker quick naturalWidth label={t('field.duration')} value={quickDuration} onChange={setQuickDuration} data-ds-check="duration-picker-quick-natural" />
                 ) : null}
               </div>
             </div>
