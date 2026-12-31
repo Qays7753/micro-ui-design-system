@@ -1,0 +1,225 @@
+/*
+ * AdminFrame.css — MICRO-ADMIN (31/12/2026). breakpoint.laptop-min = 1024
+ * at the 16px root = 64rem. Every value is a token reference.
+ */
+.mds-admin-frame {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-block-size: 100dvh;
+  background-color: var(--mds-color-canvas);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-admin-frame--pane {
+  block-size: 100dvh;
+}
+
+/* لوحة المفاتيح: أول ضغطة Tab تتجاوز القائمة. */
+.mds-admin-frame-skip {
+  position: fixed;
+  inset-block-start: var(--mds-space-8);
+  inset-inline-start: var(--mds-space-8);
+  z-index: var(--mds-layer-toast);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-admin-frame-skip:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mds-admin-frame-side,
+.mds-admin-frame-search,
+.mds-admin-frame-end {
+  display: none;
+}
+
+/* ── الشريط ── */
+.mds-admin-frame-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--mds-layer-bars);
+  box-sizing: border-box;
+  min-block-size: calc(var(--mds-size-context-bar) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--mds-space-8) 0;
+  background-color: var(--mds-color-canvas);
+}
+
+.mds-admin-frame-phone {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  min-block-size: var(--mds-size-context-bar);
+}
+
+.mds-admin-frame-title {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.mds-admin-frame-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.mds-admin-frame-menu .mds-admin-frame-count {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  pointer-events: none;
+}
+
+.mds-admin-frame-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  min-inline-size: var(--mds-size-icon-20);
+  min-block-size: var(--mds-size-icon-20);
+  padding-inline: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-color-on-anchor);
+  font-variant-numeric: tabular-nums;
+}
+
+.mds-admin-frame-main {
+  min-inline-size: 0;
+  outline: none;
+}
+
+.mds-admin-frame--pane .mds-admin-frame-main {
+  grid-row: 3;
+  min-block-size: 0;
+}
+
+/* ── القائمة ── */
+.mds-admin-nav-group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mds-admin-nav-group + .mds-admin-nav-group {
+  margin-block-start: var(--mds-space-24);
+}
+
+.mds-admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--mds-size-touch-min);
+  padding: var(--mds-space-8) var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: transparent;
+  color: var(--mds-color-text-secondary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mds-admin-nav-item > svg {
+  flex: none;
+}
+
+.mds-admin-nav-label {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-admin-nav-item:active {
+  background-color: var(--mds-role-pressed-on-canvas);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-admin-nav-item:not(.mds-admin-nav-item--current):hover {
+    background-color: var(--mds-role-pressed-on-canvas);
+  }
+}
+
+.mds-admin-nav-item--current {
+  background-color: var(--mds-color-surface);
+  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
+  color: var(--mds-role-selected-ink);
+}
+
+.mds-admin-nav-dot {
+  flex: none;
+  inline-size: var(--mds-size-dot-unread);
+  block-size: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-status-problem-fg);
+}
+
+.mds-admin-frame-panel-end {
+  margin-block-start: var(--mds-space-24);
+}
+
+/* ── اللابتوب ── */
+@media (min-width: 64rem) {
+  .mds-admin-frame {
+    grid-template-columns: var(--mds-size-frame-nav) minmax(0, 1fr);
+  }
+
+  .mds-admin-frame-phone {
+    display: none;
+  }
+
+  .mds-admin-frame-side {
+    position: sticky;
+    inset-block-start: 0;
+    grid-row: 1 / -1;
+    display: block;
+    box-sizing: border-box;
+    block-size: 100dvh;
+    padding: var(--mds-space-12);
+    overflow: hidden auto;
+    border-inline-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  }
+
+  .mds-admin-frame-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--mds-space-12);
+    min-block-size: var(--mds-size-control-lg);
+    margin-block-end: var(--mds-space-12);
+    padding-inline: var(--mds-space-12);
+  }
+
+  .mds-admin-frame-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--mds-space-16);
+    min-block-size: 0;
+    padding: var(--mds-space-12) var(--mds-space-24);
+    border-block-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  }
+
+  .mds-admin-frame-search {
+    display: block;
+    flex: 0 1 var(--mds-size-sheet-tablet-width);
+  }
+
+  .mds-admin-frame-end {
+    display: flex;
+    align-items: center;
+    gap: var(--mds-space-8);
+    margin-inline-start: auto;
+  }
+
+  .mds-admin-frame-main,
+  .mds-admin-frame-banner,
+  .mds-admin-frame-bar {
+    grid-column: 2;
+  }
+}
