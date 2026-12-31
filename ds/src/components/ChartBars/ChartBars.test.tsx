@@ -288,3 +288,21 @@ describe('ChartBars القرار 85 (§2.7/§8)', () => {
     expect(src).toContain("direction={d.value < 0 ? 'loss' : 'in'}");
   });
 });
+
+describe('ChartBars — the written loss value is never covered (ROUND-FIX A2, R4/1)', () => {
+  // The measured defect (probe-a2-loss, both engines, 360/320 × 100%/200%):
+  // «35.000 د» is wider than its slot, rests over the neighbours' bars at
+  // the zero line, and the later slot painted over it — 3 of 6 sample
+  // points (the digit ends and «د») were under a bar at 100%, 4 at 200%.
+  // The fix is CSS (a stacking layer above the bars + the surface behind
+  // the digits); jsdom cannot paint, so the contract is locked at the
+  // source and the behavioural proof rides probe-a2-loss.py.
+  it('the loss value sits on layer.sticky above the bars and carries the surface behind its digits', () => {
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.mds-chart-bars-negative-value {'));
+    const block = rule.slice(0, rule.indexOf('}'));
+    expect(block).toContain('z-index: var(--mds-layer-sticky)');
+    const pill = css.slice(css.indexOf('.mds-chart-bars-negative-value .mds-money {'));
+    expect(pill.slice(0, pill.indexOf('}'))).toContain('background-color: var(--mds-color-surface)');
+  });
+});
