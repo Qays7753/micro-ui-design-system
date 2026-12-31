@@ -95,9 +95,12 @@ describe('البند 127 — الشريط الفرعي للزائر (القرا�
       .getAllByRole('button', { name: /الإشعارات/ })
       .find((b) => b.closest('.mds-context-bar'));
     expect(bell).toBeTruthy();
-    // الجرس بمربعه الأبيض (طابق النموذج — المنسق 27/12): البلاطة 40 داخل
-    // لمس 48، نفس جرس الشاشة الرئيسية.
-    expect(bell!.querySelector('.mds-icon-button-tile')).toBeTruthy();
+    // الجرس بمربعه الأبيض (طابق النموذج — المنسق 27/12): المربع 40 داخل
+    // لمس 48، نفس جرس الشاشة الرئيسية. جولة الإصلاح 31/12 (ROUND-FIX
+    // القسم 7، البند 7): الجرس من مكوّن NotificationsButton (D9) — المربع
+    // صنفه الخاص لا بلاطة IconButton.
+    expect(bell!.classList.contains('mds-notifications-button')).toBe(true);
+    expect(bell!.querySelector('.mds-notifications-button-tile')).toBeTruthy();
     expect(document.querySelector('.mds-ask-button')).toBeTruthy();
     expect(document.querySelector('.sim-ask-anchor')).toBeTruthy();
   });
