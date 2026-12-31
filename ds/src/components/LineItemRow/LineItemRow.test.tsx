@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LineItemRow } from './LineItemRow';
+import { t } from '../../i18n/ar';
 
 function Harness(props: {
   locked?: boolean;
@@ -87,5 +88,17 @@ describe('LineItemRow', () => {
   it('the error line renders under the row', () => {
     render(<Harness error="الكمية غير صالحة." />);
     expect(screen.getByRole('alert').textContent).toContain('الكمية غير صالحة');
+  });
+});
+
+describe('R2/18 (جولة الإصلاح 31/12/2026): المعطّل لا يكرر اسم الصنف', () => {
+  it('سطر الكمية في الصف المقفل يذكر الكمية والقراءة فقط بلا إعادة الاسم', () => {
+    render(<Harness locked />);
+    const label = (document.querySelector('.mds-line-item-row-label') as HTMLElement).textContent as string;
+    const qty = document.querySelector('.mds-line-item-row-qtytext') as HTMLElement;
+    expect(label).toBeTruthy();
+    expect(qty.textContent).toContain(t('lineItem.quantity'));
+    expect(qty.textContent).toContain(t('sr.read_only'));
+    expect(qty.textContent).not.toContain(label!);
   });
 });

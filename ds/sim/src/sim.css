@@ -4211,12 +4211,6 @@ button.sim-later--tap {
   -webkit-line-clamp: 2;
 }
 
-/* على خط كبير: البطاقات تطول، ولا يُقص كلامها. */
-.sim-first .sim-start-j07-tile {
-  block-size: auto;
-  min-block-size: 172px;
-}
-
 @container (inline-size < 18rem) {
   .sim-first .sim-start-j07-tiles { grid-template-columns: minmax(0, 1fr); }
 }
@@ -4244,8 +4238,8 @@ button.sim-later--tap {
   gap: var(--mds-space-12);
 }
 
-/* الاسم فوق الحقل على لون غامق. */
-.sim-first-money .mds-amount-field-label { color: var(--mds-color-on-anchor); }
+/* الاسم فوق الحقل على لون غامق: من المكوّن نفسه (AmountField mode="on-dark"
+   — البند 272)؛ قاعدة الشاشة حُذفت. */
 
 /* فعل ثانٍ هادئ: يتخطى السؤال، ويظهر «—». */
 .sim-first-later {
@@ -4258,8 +4252,7 @@ button.sim-later--tap {
 
 .sim-first-later:active { color: var(--mds-color-on-anchor-secondary); }
 
-/* الحقل يأخذ عرض البطاقة. الرقم الطويل يصغر داخله، ولا يخرج. */
-.sim-first-money .mds-amount-field { min-inline-size: 0; }
+/* الحقل يأخذ عرض البطاقة (min-inline-size: 0 من المكوّن نفسه). */
 
 /* داخل «مشروعي الآن» الهوامش من الشاشة نفسها (16) — جسم شاشة البداية
    يأتي بهوامش 20 في رحلة الدخول فتُصفَّر هنا (H01: 16/328 كالنموذج). */

@@ -61,9 +61,13 @@ export function AskAnswer({
       ) : (
         <>
           {variant === 'advice' ? (
-            <span className="mds-ask-answer-kind mds-type-label-strong">
-              <AdviceIcon size={20} />
-              {t('ask.advice')}
+            <span className="mds-ask-answer-head">
+              <span className="mds-ask-answer-kind mds-type-label-strong">
+                <AdviceIcon size={20} />
+                {t('ask.advice')}
+              </span>
+              {/* MICRO-R8-3: المصدر قبل النصيحة، فيُقرأ أولاً. */}
+              <span className="mds-ask-answer-source mds-type-caption">{t('ask.adviceSource')}</span>
             </span>
           ) : (
           <span className="mds-ask-answer-first">
@@ -80,9 +84,6 @@ export function AskAnswer({
           <span id={liveId} className="mds-ask-answer-body">
             {children}
           </span>
-          {variant === 'advice' ? (
-            <span className="mds-ask-answer-source mds-type-caption">{t('ask.adviceSource')}</span>
-          ) : null}
           {detail && state !== 'loading' ? <div className="mds-ask-answer-detail">{detail}</div> : null}
           {state === 'error' ? (
             <span className="mds-error-row">

@@ -53,6 +53,7 @@ import {
 import type { Debt, Movement, Order } from '../data';
 import type { AskPart, AskResult } from './types';
 import answersSource from './answers.ts?raw';
+import { daySalesOf as figuresDaySalesOf } from '../indicators/figures';
 
 /** جذر المستودع من cwd (سكربتات الفحوص تعمل من ds/sim): أول أبٍ فيه
  *  أدوات المستودع — فلا يتأثر الجدول بموضع تشغيل الفاحص. */
@@ -116,11 +117,15 @@ const overdueOrdersOf = (orders: readonly Order[]) => orders.filter((o) => order
 /** مشروعي الآن «اليوم» وشاشة الطلبات: المجدولة المستحقة اليوم وحدها. */
 const todayScheduledOf = (orders: readonly Order[]) =>
   orders.filter((o) => orderStatusOf(o) === 'scheduled' && o.dueDate === SIM_TODAY);
-/** بطل «مبيعات اليوم»: حركات «بيع» اليوم المسجّلة وحدها. */
-const daySalesOf = (movements: readonly Movement[]) =>
-  movements
-    .filter((m) => m.saved && m.date === SIM_TODAY && m.type === 'in' && m.op === 'sale')
-    .reduce((t, m) => t + m.amount, 0);
+/** بطل «مبيعات اليوم»: الدالة الواحدة في indicators/figures (B8 —
+ *  البيع المسلَّم حركة «تسليم» بثمنه كاملاً)؛ كان هنا نسخة تحسب «بيع»
+ *  وحده فخالف الجواب البطاقة. */
+const daySalesOf = (movements: readonly Movement[]) => figuresDaySalesOf(movements, SIM_TODAY);
+const yesterdayIsoOf = (iso: string): string => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+};
 const weekDaysTotalsOf = (movements: readonly Movement[]) =>
   [0, 1, 2, 3, 4, 5, 6].map((i) => {
     const d = new Date(`${WEEK_START}T00:00:00Z`);
@@ -684,7 +689,9 @@ describe('صدق أرقام «اسأل» · لا احتياط ولا تسريب 
       for (const f of forbidden) expect(conv, `${f} ظهر في الجواب المخفي`).not.toContain(f);
       // النسبة سقطت من مبيعات اليوم كما تسقط من البطل (لا يُعرف هامش الربح)
       expect(conv).toContain('مبيعات اليوم');
-      expect(conv).toContain('أعلى من أمس');
+      // B8: علاقة اليوم بأمس من الدالة الواحدة نفسها التي يقولها البطل
+      const todayIsUp = figuresDaySalesOf(state.movements, SIM_TODAY) >= figuresDaySalesOf(state.movements, yesterdayIsoOf(SIM_TODAY));
+      expect(conv).toContain(todayIsUp ? 'أعلى من أمس' : 'أدنى من أمس');
       expect(conv).not.toContain('%');
       // ولا في أي aria/عنوان على الصفحة (قارئ الشاشة)
       for (const el of document.querySelectorAll('[aria-label], [title]')) {

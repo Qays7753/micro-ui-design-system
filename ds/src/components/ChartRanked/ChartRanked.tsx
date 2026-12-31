@@ -16,11 +16,13 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartRankedItem, ChartRankedProps } from './ChartRanked.types';
+import { ChartTitle } from '../../lib/chart-kit';
 import './ChartRanked.css';
 
 const MAX_ITEMS = 5;
 
 export function ChartRanked({
+  label,
   items,
   hidden = false,
   onPress,
@@ -40,14 +42,18 @@ export function ChartRanked({
     .map((d) => [d.label, hidden ? '' : String(d.value)].filter(Boolean).join(t('sr.listSeparator')))
     .join(t('sr.listSeparator'));
 
+  const title = label === undefined || label === null ? null : <ChartTitle label={label} />;
+  const titleWords = typeof label === 'string' ? `${label}. ` : '';
   return (
+    <>
+    {title}
     <div
       ref={ref}
       id={id}
       style={style}
       className={['mds-chart-ranked', className].filter(Boolean).join(' ')}
       role="img"
-      aria-label={srName}
+      aria-label={titleWords + srName}
       data-ds-check="chart-ranked"
       {...rest}
     >
@@ -82,5 +88,6 @@ export function ChartRanked({
         </button>
       ) : null}
     </div>
+    </>
   );
 }

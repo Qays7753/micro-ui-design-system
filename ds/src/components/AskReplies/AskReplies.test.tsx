@@ -28,6 +28,15 @@ describe('AskReplies (MICRO-ASK-CHAT-1.0 §4.1, القرار 84)', () => {
     expect(screen.getByRole('group', { name: ar['askReplies.group'].text })).not.toBeNull();
   });
 
+  it('البند 300(3): تسمية الخيار تاريخ («31/12») تُعزل كقيمة في bdi(dir=ltr)؛ والكلمة العربية تبقى نصاً', () => {
+    const { container } = render(<AskReplies options={['31/12', 'الحساب']} onPress={() => {}} />);
+    const labels = [...container.querySelectorAll('.mds-ask-reply-label')];
+    const dateLabel = labels.find((l) => l.textContent === '31/12') as HTMLElement;
+    expect(dateLabel.querySelector('bdi[dir="ltr"]')?.textContent).toBe('31/12');
+    const wordLabel = labels.find((l) => l.textContent === 'الحساب') as HTMLElement;
+    expect(wordLabel.querySelector('bdi')).toBeNull();
+  });
+
   it('§4.1 LONG: one longer option — or ANY caption — takes the whole group to the list shape', () => {
     const { container, rerender } = render(
       <AskReplies

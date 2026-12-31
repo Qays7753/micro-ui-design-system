@@ -56,7 +56,7 @@ import { CloseIcon, MicIcon, RecordingDoneIcon } from '../../icons';
 import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
 import { TextArea } from '../TextArea/index';
-import type { VoiceInputProps } from './VoiceInput.types';
+import type { VoiceInputNote, VoiceInputProps } from './VoiceInput.types';
 import './VoiceInput.css';
 
 /** ADDENDUM §2.13: 60s max, 50s warning (م-ر18). */
@@ -222,6 +222,7 @@ export function VoiceInput({
     setConsumed(true);
     setSeconds(0);
     if (atMinute) setEndedNote(t('voice.endedAtMinute'));
+    const note: VoiceInputNote | undefined = speech === '' ? 'silence' : atMinute ? 'minute' : undefined;
     if (speech === '') {
       setHeard(false);
     } else {
@@ -234,7 +235,7 @@ export function VoiceInput({
       }
     }
     endReported.current = true;
-    onRecordingChange?.(false, 'ended');
+    onRecordingChange?.(false, 'ended', note);
   };
 
   /* The thresholds: the minute's own stop (case 15 — like ✓, the text
@@ -255,7 +256,7 @@ export function VoiceInput({
         setSeconds(0);
         setHeard(false);
         endReported.current = true;
-        onRecordingChange?.(false, 'ended');
+        onRecordingChange?.(false, 'ended', 'silence');
       }, 0);
       return () => window.clearTimeout(stop);
     }
@@ -398,12 +399,21 @@ export function VoiceInput({
           ) : null}
         </div>
       )}
-      {!heard ? <span className="mds-voice-note mds-type-caption">{t('voice.heardNothing')}</span> : null}
-      {endedNote ? <span className="mds-voice-note mds-type-caption">{endedNote}</span> : null}
-      {permissionDenied ? <span className="mds-voice-note mds-type-caption">{t('voice.permission')}</span> : null}
-      {/* VOICE §4 حالة 11: المتصفح لا يدعم — لا زر أصلاً (supported=false)
-          وهذا السطر يقول لماذا المحادثة للكتابة. */}
-      {!supported ? <span className="mds-voice-note mds-type-caption">{t('voice.unsupported')}</span> : null}
+      {/* The notes are the BAR's own. The INLINE cluster sits inside the
+          host's writing box — a note under the mic would eat the box
+          (R5/2), so inline renders none: permission and unsupported are
+          the host's own props, and silence/minute ride the `ended`
+          report's `note` to the host's line above the box. */}
+      {presentation === 'bar' ? (
+        <>
+          {!heard ? <span className="mds-voice-note mds-type-caption">{t('voice.heardNothing')}</span> : null}
+          {endedNote ? <span className="mds-voice-note mds-type-caption">{endedNote}</span> : null}
+          {permissionDenied ? <span className="mds-voice-note mds-type-caption">{t('voice.permission')}</span> : null}
+          {/* VOICE §4 حالة 11: المتصفح لا يدعم — لا زر أصلاً (supported=false)
+              وهذا السطر يقول لماذا المحادثة للكتابة. */}
+          {!supported ? <span className="mds-voice-note mds-type-caption">{t('voice.unsupported')}</span> : null}
+        </>
+      ) : null}
       <span className="mds-visually-hidden" aria-live="polite">{announcement}</span>
     </div>
   );
