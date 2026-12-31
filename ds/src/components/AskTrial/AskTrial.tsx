@@ -3,7 +3,9 @@
  * اختيار الشيء، ثم الرقم الذي يتغير، ثم طريقة الحساب، ثم النتيجة. لا زر
  * حفظ فيه: التجربة لا تُحفظ.
  */
+import { useRef } from 'react';
 import { ChevronDownIcon } from '../../icons';
+import { FIT_LADDERS, useFitAmount } from '../../lib/fit-amount';
 import { AmountField } from '../AmountField/index';
 import { Button } from '../Button/index';
 import { Money } from '../Money/index';
@@ -21,6 +23,24 @@ function magnitudeOf(value: string): string {
 }
 
 export function AskTrial({ label, pick, input, basis, result, action, className, ref, ...rest }: AskTrialProps) {
+  /* D10 (ROUND-FIX §9, agent 5 task 2): the result number never leaves the
+   * screen at 320 and 200%. Money `size="inherit"` never fits by itself — the
+   * host owns the size — so the trial applies the shared fit rule (lib/
+   * fit-amount) on the result with Money's own terms: the visual is the
+   * extent, the unit gap is the fixed part, and the ladder starts at the
+   * result's own number-lg token. Measured before, on 320 at 200%: «1,250.000»
+   * ran to −24 at 56px; after: title-section, inside the viewport. */
+  const resultRef = useRef<HTMLSpanElement | null>(null);
+  useFitAmount({
+    content: resultRef,
+    ladder: FIT_LADDERS.lg,
+    enabled: result.value !== null,
+    measure: (el) => el.querySelector<HTMLElement>('.mds-money-visual'),
+    fixed: (el) => {
+      const visual = el.querySelector<HTMLElement>('.mds-money-visual');
+      return visual ? parseFloat(getComputedStyle(visual).columnGap) || 0 : 0;
+    },
+  });
   return (
     <div
       {...rest}
@@ -60,7 +80,7 @@ export function AskTrial({ label, pick, input, basis, result, action, className,
               direction renders the magnitude unsigned and red. The minus is
               only for a balance below zero (a host that passes no `loss`
               keeps the value's own sign). */}
-          <Money size="inherit" value={result.loss && result.value !== null ? magnitudeOf(result.value) : result.value} direction={result.loss ? 'loss' : undefined} />
+          <Money size="inherit" ref={resultRef} value={result.loss && result.value !== null ? magnitudeOf(result.value) : result.value} direction={result.loss ? 'loss' : undefined} />
         </span>
         {result.line ? <p className="mds-ask-trial-result-line mds-type-label">{result.line}</p> : null}
       </div>
