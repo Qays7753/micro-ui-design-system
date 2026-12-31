@@ -85,6 +85,7 @@ export function PeriodSwitcher({
   todayHint,
   trailing,
   placement = 'inline',
+  tight = false,
   cardTitle,
   cardSubtitle,
   onChange,
@@ -135,7 +136,7 @@ export function PeriodSwitcher({
   const showJump =
     placement === 'inline' && !hideJump && jumpTarget !== undefined && !isSamePeriod(normalized, jumpTarget);
 
-  const classes = ['mds-period-switcher', placement === 'card' ? 'mds-period-switcher--card' : '', className]
+  const classes = ['mds-period-switcher', placement === 'card' ? 'mds-period-switcher--card' : '', tight ? 'mds-period-switcher--tight' : '', className]
     .filter(Boolean)
     .join(' ');
 

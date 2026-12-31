@@ -596,3 +596,15 @@ describe('SidePanel exit orphan guard (ds-states, the repair round)', () => {
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('SidePanel — جولة المكوّنات (أمر المالك، البند 3): خيار التخطيط', () => {
+  it('layout="list": جسم اللوحة بلا حشوة — الصنف على الجسم وقاعدة في CSS المكوّن', async () => {
+    const { container, rerender, findByTestId } = host(<SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}} data-testid="panel" />);
+    await findByTestId('panel');
+    expect(container.querySelector('.mds-side-panel-body--list')).toBeNull();
+    rerender(<div style={{ direction: 'rtl' }}><SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}} layout="list" /></div>);
+    expect(container.querySelector('.mds-side-panel-body.mds-side-panel-body--list')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-side-panel-body--list \{\s*padding: 0;\s*\}/);
+  });
+});

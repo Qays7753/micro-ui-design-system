@@ -323,7 +323,7 @@ function K01Body({
           if (t.classList.contains('mds-side-panel-body')) scrollRef.current = t.scrollTop;
         }}
       >
-      <SidePanel open={open ?? true} title="حسابي" onDismiss={closePanel} className="sim-kpanel">
+      <SidePanel open={open ?? true} title="حسابي" onDismiss={closePanel} layout="list" className="sim-kpanel">
         <div className="sim-apanel-pad">
 
           {/* بطاقة الحساب — ثم K03: قائمة التبديل بدل إعدادات المشروع. */}

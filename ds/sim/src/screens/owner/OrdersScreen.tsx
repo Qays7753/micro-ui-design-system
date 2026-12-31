@@ -371,6 +371,7 @@ export function OrdersScreen() {
     return {
       label: orderTitleBase(o),
       labelLines: 2,
+      density: 'tight',
       caption: [orderTitleEnd(o), o.customer, `طلب ${o.id}`].filter((p): p is string => Boolean(p)),
       value: endValue ?? (o.time ? (time12(o.time) ?? 'بلا وقت') : 'بلا وقت'),
       ...(o.durationMinutes && !endValue ? { extraStatus: { label: formatDuration(o.durationMinutes), tone: 'neutral' as const } } : {}),
@@ -530,6 +531,7 @@ export function OrdersScreen() {
             يسمّي السهمان الأسبوع (ج5 — weekArrows بخطوة ±7). */}
         <div className="sim-ordcal-tools" ref={toolsRef}>
           <PeriodSwitcher
+            tight
             value={{ size: 'month', start: `01/${selected.slice(5, 7)}/${selected.slice(0, 4)}` }}
             items={['month']}
             weekStart={0}
@@ -588,6 +590,7 @@ export function OrdersScreen() {
                 (م9 — لا Date داخل المكوّن). */}
             <div className="sim-ordcal-cal">
               <MonthGrid
+                bleed
                 month={`${selected.slice(5, 7)}/${selected.slice(0, 4)}`}
                 mode="single"
                 cellShape="tile"
@@ -709,6 +712,7 @@ export function OrdersScreen() {
              «متأخرة» أول المجموعات (overdueDay) ثم الأيام من اليوم،
              بمجموعات متراصة كما في النموذج (بلا قسم مثبّت فوقها). */
           <AgendaList
+            tight
             mark={false}
             items={overdueDay ? [overdueDay, ...agendaDays] : agendaDays}
             initialDate={SIM_TODAY}
