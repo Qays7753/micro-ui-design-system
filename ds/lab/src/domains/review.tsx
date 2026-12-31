@@ -17,7 +17,8 @@ import { PageHeader } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
 
-const FLOUR = 'https://picsum.photos/seed/flour/288/216';
+// lib-review R1/18: the lab works from file:// with no network — an inline SVG stands in for the photo.
+const FLOUR = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 216%27%3E%3Crect width=%27288%27 height=%27216%27 fill=%27%23c9b48a%27/%3E%3Ccircle cx=%27144%27 cy=%2779%27 r=%2741%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 216h288V142c-48-21-96-21-144-10s-96-15-144-10z%27 fill=%27%238a7a52%27/%3E%3C/svg%3E';
 const TIERS = [
   { value: 't1', from: 1, to: 10, price: 2.5 },
   { value: 't2', from: 11, to: 50, price: 2.25 },

@@ -188,7 +188,10 @@ const SECTIONS: { id: string; name: string }[] = [
   // pages; the ids split so each keeps its own navigation anchor.
   { id: 'manage-operations', name: t('title.manageCompose') },
   // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
-  ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
+  // lib-review R1/18: VoiceInput had TWO catalog sections with one id (this
+  // file's own and the ask domain's garden); the catalog keeps the one that
+  // carries the gates' data-ds-check="voice-input" sample.
+  ...domainSections.filter((sec) => sec.id !== 'voice-input').map((sec) => ({ id: sec.id, name: sec.name })),
 ];
 
 /**
@@ -859,10 +862,10 @@ const NOTIF_DEMO_IDS = {
   // capture it through the failed-state fixture... at rest here it is
   // idle, and the pulse keeps the fourth tile's own state demo.
   const [photos, setPhotos] = useState<readonly PhotoItem[]>([
-    { value: 'p1', url: 'https://picsum.photos/seed/micro-1/300/300' },
-    { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
-    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
-    { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+    { value: 'p1', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%23c96f4a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%238a5a42%27/%3E%3C/svg%3E' },
+    { value: 'p2', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%234a8a7a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%232f5a4e%27/%3E%3C/svg%3E' },
+    { value: 'p3', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%235a6a9e%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%2339466b%27/%3E%3C/svg%3E' },
+    { value: 'p4', url: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%239e7a5a%27/%3E%3Ccircle cx=%27150%27 cy=%27112%27 r=%2756%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 300h300V198c-50-30-100-30-150-15s-100-22-150-15z%27 fill=%27%23685039%27/%3E%3C/svg%3E', state: 'uploading' },
   ]);
   // أ4 — the driver's single photo (spec 3.1 §2.3.5): the resting specimen
   // rides the 4:5 portrait photo; the empty add tile + the two buttons demo
@@ -4144,7 +4147,7 @@ const NOTIF_DEMO_IDS = {
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
           <div className="lab-row">
             <span className="lab-label">{t('state.noUnread')}</span>
-            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
+            <NotificationsButton value={0} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
@@ -7613,7 +7616,7 @@ const NOTIF_DEMO_IDS = {
         ) : accountLivePanel}
         {/* ---- Domains (plan B, stage 5): one rendering block, the
              sections themselves live in ds/lab/src/domains/ ---- */}
-        {domainSections.map((sec) => (
+        {domainSections.filter((sec) => sec.id !== 'voice-input').map((sec) => (
           <section className="lab-section" id={sec.id} key={sec.id}>
             {sec.content}
           </section>

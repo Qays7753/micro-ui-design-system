@@ -19,8 +19,9 @@ import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
 
-const FLOUR = 'https://picsum.photos/seed/flour/288/216';
-const SATIN = 'https://picsum.photos/seed/satin/288/216';
+// lib-review R1/18: the lab works from file:// with no network — inline SVGs stand in for the photos.
+const FLOUR = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 216%27%3E%3Crect width=%27288%27 height=%27216%27 fill=%27%23c9b48a%27/%3E%3Ccircle cx=%27144%27 cy=%2779%27 r=%2741%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 216h288V142c-48-21-96-21-144-10s-96-15-144-10z%27 fill=%27%238a7a52%27/%3E%3C/svg%3E';
+const SATIN = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 216%27%3E%3Crect width=%27288%27 height=%27216%27 fill=%27%238a9ec9%27/%3E%3Ccircle cx=%27144%27 cy=%2779%27 r=%2741%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 216h288V142c-48-21-96-21-144-10s-96-15-144-10z%27 fill=%27%234a5a8a%27/%3E%3C/svg%3E';
 /* MARKET 2.0 §1.4.1 (القرار 91): عينات مربعات الأقسام المرسومة — الرسمة
  * من CATEGORY_ART كما هي (الأسماء المختصرة عينات المختبر من جدول 3.7،
  * حتى 12 حرفاً — سطر واحد داخل المربع على 390 و360 و320، وإثباتها
@@ -138,7 +139,7 @@ function MarketCardGarden() {
   const [savePresses, setSavePresses] = useState(0);
   const [removed, setRemoved] = useState(0);
   const [miniSaved, setMiniSaved] = useState(false);
-  const BOX = 'https://picsum.photos/seed/box/288/288';
+  const BOX = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 288%27%3E%3Crect width=%27288%27 height=%27288%27 fill=%27%23c9c9c9%27/%3E%3Ccircle cx=%27144%27 cy=%27106%27 r=%2754%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 288h288V190c-48-28-96-28-144-14s-96-20-144-14z%27 fill=%27%238a8a8a%27/%3E%3C/svg%3E';
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('market.marketCard')} ({savePresses})</span>
