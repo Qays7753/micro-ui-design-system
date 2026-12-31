@@ -2178,3 +2178,44 @@ button.lab-pending:disabled {
   background-color: var(--mds-color-brand-selected-bg);
   color: var(--mds-color-brand-anchor);
 }
+
+/* ── MICRO-PANEL-2.0 (معتمد كما هو): محتوى اللسان تركيب من ObjectRow وSurface
+   (جولة الإصلاح 31/12/2026). بطاقات بيضاء باستدارة xl على أرضية رمادية،
+   وبطاقة المشروع: الصورة 64 واسم المشروع title-card بسطرين كحد أقصى،
+   واسمك ودورك caption، والسهم ⌄ في النهاية. ── */
+.lab-panel-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.lab-panel-card {
+  padding: 0 var(--mds-space-4);
+}
+
+.lab-panel-project {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  padding: var(--mds-layout-row-compact-padding-block) var(--mds-space-12);
+}
+
+.lab-panel-project-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  min-inline-size: 0;
+}
+
+.lab-panel-project-name {
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.lab-panel-project-chevron {
+  flex: none;
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+  color: var(--mds-color-text-secondary);
+}

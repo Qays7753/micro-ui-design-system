@@ -680,6 +680,8 @@
       "إلغاء"
     ],
     "brief_verbatim_overrides": {
+    "panel.install": "MICRO-PANEL-2.0 §4 (معتمد من المالك كما هو، القرار 87) verbatim «ثبّت مايكرو على هاتفك» (4 words); the badge word ceiling yields to the approved panel spec for this key only — الوكيل الثالث، جولة الإصلاح 31/12/2026",
+    "panel.signInSecurityLine": "MICRO-PANEL-2.0 §3 (معتمد من المالك كما هو، القرار 87) verbatim «حساب Google، وحذف الحساب»; the spec mandates the wording so 24.3's lexicon yields for this key only — الوكيل الثالث، جولة الإصلاح 31/12/2026",
       "saveState.draft": "BRIEF 11 [مؤكد] mandates the badge text «مسودة · لم تُحفظ» verbatim (3 words); plan 8-و preamble: «إن تعارض أي حد مع الموجز، الموجز يغلب». Word-count ceiling waived for this key only; banned-phrase/lexicon checks still apply.",
       "avail.unavailable": "BATCH2-SPECS-ADDENDUM §2.5 table verbatim «غير متوفر مؤقتاً» (owner-closed question 6); the badge word ceiling yields to the addendum as it does for saveState.draft",
       "report.offTopic": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «خارج النطاق المسموح» (owner-closed question 9)",
