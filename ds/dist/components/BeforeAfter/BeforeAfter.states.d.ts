@@ -4,5 +4,5 @@
  * the below-zero crossing (V04), and the hidden-balances view (§3 —
  * the balances alone stay «••••» while the edited amount shows).
  */
-export declare const BeforeAfterStates: readonly ["changes", "idle", "belowZero", "hiddenBalances", "loading"];
+export declare const BeforeAfterStates: readonly ["changes", "idle", "belowZero", "hiddenBalances", "loading", "text"];
 export type BeforeAfterStateId = (typeof BeforeAfterStates)[number];
