@@ -749,6 +749,11 @@
   --mds-size-project-camera-badge: 26px;
   --mds-size-context-bar-loading-row-max: 240px;
   --mds-size-photo-crop-scrim-spread: 999px;
+  --mds-size-chart-bar: 14px;
+  --mds-size-chart-bar-previous: 26px;
+  --mds-size-chart-axis-width: 30px;
+  --mds-size-hero-trend-stroke: 2.5px;
+  --mds-size-hero-trend-previous-stroke: 1.5px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
