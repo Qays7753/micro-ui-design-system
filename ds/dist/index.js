@@ -21820,7 +21820,7 @@ function vp({
   disabled: f = !1,
   numberLine: v = "top",
   onBeforeOpen: b,
-  pair: k = "links",
+  pair: k = "channel",
   offline: N = !1,
   className: A,
   id: x,
