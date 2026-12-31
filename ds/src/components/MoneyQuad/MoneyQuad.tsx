@@ -30,9 +30,12 @@ function CenterButton({
 
 /** Q11 (component.css بالنموذج): سطرا الهيكل في كل قطعة — التسمية
  *  والرقم — بلا ألوان معنى قبل وصول الأرقام. */
-function SkeletonCell({ tone = 'plain' }: { tone?: MoneyQuadCell['tone'] }) {
+/* R4/5 (ROUND-FIX ج1): the approved loading state (MICRO-R7 Q11) paints
+   every cell `plain` — no green and no petrol before the numbers arrive;
+   the tone was painted here before the amount it describes existed. */
+function SkeletonCell() {
   return (
-    <div className={`mds-money-quad-cell mds-money-quad-cell--${tone}`}>
+    <div className="mds-money-quad-cell mds-money-quad-cell--plain">
       <span className="mds-skeleton mds-skeleton--caption" />
       <span className="mds-skeleton mds-skeleton--body" />
     </div>
@@ -91,7 +94,7 @@ export function MoneyQuad({ items, center, below = false, loading = false, class
     >
       <div className={`mds-money-quad-grid mds-money-quad-grid--step-${stepOf(items.map((i) => i.value))}`}>
         {loading
-          ? items.map((item, i) => <SkeletonCell key={i} tone={item.tone} />)
+          ? items.map((item, i) => <SkeletonCell key={i} />)
           : items.map((item) => <Cell key={item.label} {...item} />)}
         {loading ? (
           /* الوسط ساكن فارغ — أرضية track من CSS التحميل، لا زر بلا فعل. */
