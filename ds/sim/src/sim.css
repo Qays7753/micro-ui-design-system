@@ -3182,18 +3182,8 @@ button.sim-later--tap {
   font-weight: 600;
 }
 
-/* V02/V04 (.sf.cg في النموذج): صفوف «بعد الحفظ» داخل بطاقة بيضاء —
-   العنوان فوقها خارجها (.ct) */
-.sim-edit-after .mds-before-after-heading {
-  margin-block-start: var(--mds-space-16);
-}
-
-.sim-edit-after .mds-before-after-rows {
-  background: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-lg);
-  padding: var(--mds-space-4) var(--mds-space-16);
-}
+/* V02/V04 (.sf.cg/.ct في النموذج): بطاقة «بعد الحفظ» وعنوانها صارا شكل
+   المكوّن نفسه (R3/6 — BeforeAfter)؛ قاعدتا الشاشة حُذفتا. */
 
 /* V01/V02/V05 (.act في النموذج): الشريط السفلي الأبيض — فاصل شعري
    فوقه وعرض كامل (يخرج من حشوة جسم الورقة) ويثبت أسفلها، والزران
@@ -3214,10 +3204,20 @@ button.sim-later--tap {
 }
 
 /* §2: «ألغِ الحركة» بحد ونص أحمر — زر المكتبة danger (شفاف بلا حد
-   أصلاً) يأخذ هنا أرضية بيضاء وحداً بشعرة الحافة (تركيب المحاكاة). */
-.sim-edit-act .mds-button--danger {
+   أصلاً) يأخذ هنا أرضية بيضاء وحداً بشعرة الحافة (تركيب المحاكاة) —
+   في الشريط العادي وحده (ورقة الحركة: الزر يفتح ورقة التأكيد). */
+.sim-edit-act:not(.sim-edit-act--confirm) .mds-button--danger {
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* D3 (قرار المالك 31/12/2026 — تشريح ConfirmSheet): الفعل الذي لا
+   رجعة فيه زر أحمر ممتلئ تحت «رجوع»، في كل مكان — ورقتا إلغاء الحركة
+   وتعديلها: «رجوع» فوق بعرض كامل، ثم «ألغِ الحركة» الحمراء الممتلئة
+   تحته (زر المكتبة danger بشكله). */
+.sim-edit-act--confirm {
+  grid-auto-flow: row;
+  gap: var(--mds-space-12);
 }
 
 /* ═══ الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY) — أنماط صفحة الثالث ═══ */

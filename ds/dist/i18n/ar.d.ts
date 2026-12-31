@@ -6664,6 +6664,14 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "tile (J07) — بطاقات أول يوم برسوم النموذج";
     };
+    'lab.stepList.lg': {
+        readonly kind: "help";
+        readonly text: "size=\"lg\" — خطوات رحلة الدخول (J04/J16)";
+    };
+    'lab.inlineBanner.sm': {
+        readonly kind: "help";
+        readonly text: "size=\"sm\" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)";
+    };
     'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";

@@ -55,7 +55,6 @@ APP_INDEX = """<!doctype html>
 APP_MAIN = """import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@micro/ds/styles.css';
-import '@micro/ds/tailwind-theme.css';
 import { Button, Sheet, t } from '@micro/ds';
 import './app.css';
 
@@ -86,7 +85,16 @@ function App() {
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 """
 # The host's own rule — the library must not override it.
+# The library build's CSS — the documented Tailwind 4 usage (ds/README.md):
+# the shipped theme is imported from the app's OWN css, right after Tailwind,
+# so Tailwind inlines it and its @theme names the utilities.
 APP_CSS = """@import 'tailwindcss';
+@import '@micro/ds/tailwind-theme.css';
+#foreign-button { color: rgb(1, 2, 3); background-color: rgb(4, 5, 6); font-family: serif; }
+#foreign-p { color: rgb(7, 8, 9); font-family: serif; }
+"""
+# The control build carries Tailwind too (like for like) but never the theme.
+CONTROL_CSS = """@import 'tailwindcss';
 #foreign-button { color: rgb(1, 2, 3); background-color: rgb(4, 5, 6); font-family: serif; }
 #foreign-p { color: rgb(7, 8, 9); font-family: serif; }
 """
@@ -94,7 +102,7 @@ APP_CSS = """@import 'tailwindcss';
 # and the page itself must compute exactly as they do with it installed.
 CONTROL_MAIN = """import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import './app.css';
+import './control.css';
 
 function Control() {
   const [n, setN] = useState(0);
@@ -204,6 +212,7 @@ def run(gate: Gate, target, args):
         (app / "src" / "main.tsx").write_text(APP_MAIN, encoding="utf-8")
         (app / "src" / "control.tsx").write_text(CONTROL_MAIN, encoding="utf-8")
         (app / "src" / "app.css").write_text(APP_CSS, encoding="utf-8")
+        (app / "src" / "control.css").write_text(CONTROL_CSS, encoding="utf-8")
 
         install = sh(["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts"], app, 900)
         installed = app / "node_modules" / "@micro" / "ds" / "dist" / "index.js"

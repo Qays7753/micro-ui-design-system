@@ -56,6 +56,11 @@ export interface InlineBannerProps {
    *  ActivityLog text / ObjectRow label precedent; a string stays a
    *  string for every other banner). */
   label: string | ReactNode;
+  /** 276/2 (نموذج J13/J14/J15 في micro-final/2-start): `md` (الافتراضي —
+   *  حشوة الشريط 12/16 وأيقونة 20) · `sm` — الشريط المدمج في تدفق الصفحة:
+   *  هامش 8 فوق و12 تحت، واستدارة radius-md، وحشوة 10/12، وأيقونة 22،
+   *  والفجوة 10. موضعه (pinned/inline) كما يمرره المضيف. */
+  size?: 'md' | 'sm';
   /** MANAGE §3.6 (ن-خ21): `pinned` (default) is the current behavior —
    *  sticky at the top of the content (517); `inline` makes the banner a
    *  SURFACE in the page flow (the alert cards of «مشروعي الآن»): never

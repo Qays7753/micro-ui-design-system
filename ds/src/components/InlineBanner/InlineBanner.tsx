@@ -39,6 +39,7 @@ export function InlineBanner({
   tone,
   label,
   placement = 'pinned',
+  size = 'md',
   actions,
   trailing,
   className,
@@ -66,6 +67,7 @@ export function InlineBanner({
     'mds-inline-banner',
     `mds-inline-banner--${tone}`,
     placement === 'inline' ? 'mds-inline-banner--inline' : '',
+    size === 'sm' ? 'mds-inline-banner--sm' : '',
     shown && shown.length > 0 ? 'mds-inline-banner--actions' : '',
     className,
   ]
