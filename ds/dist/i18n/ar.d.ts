@@ -2080,6 +2080,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "رقم طويل";
     };
+    readonly 'lab.moneyTitle': {
+        readonly kind: "badge";
+        readonly text: "مقاس العنوان";
+    };
     readonly 'lab.money85Circles': {
         readonly kind: "badge";
         readonly text: "الدوائر الثلاث";
@@ -9723,6 +9727,10 @@ export declare const ar: {
     'lab.money85Long': {
         readonly kind: "badge";
         readonly text: "رقم طويل";
+    };
+    'lab.moneyTitle': {
+        readonly kind: "badge";
+        readonly text: "مقاس العنوان";
     };
     'lab.money85Circles': {
         readonly kind: "badge";
