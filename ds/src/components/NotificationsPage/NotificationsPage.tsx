@@ -10,6 +10,7 @@ import { KitGlyph, names } from '../../lib/notification-kit/index';
 import { NotificationRow } from '../NotificationRow/index';
 import bellArt from './art/bell-empty.svg?raw';
 import type { NotificationsPageProps } from './NotificationsPage.types';
+import { Button } from '../Button/index';
 import './NotificationsPage.css';
 
 /** تحت هذا التمرير يُعدّ المستخدم في أعلى القائمة. */
@@ -110,13 +111,17 @@ export function NotificationsPage({
               <p className="mds-notifications-page-notice-title">{notice.title}</p>
               <p className="mds-notifications-page-notice-text">{notice.text}</p>
               {notice.actionText ? (
-                <button
-                  type="button"
+                /* R1 (جولة الإصلاح 31/12/2026): زر تنبيه الإشعار من مكوّن
+                   Button (‏primary) — كان مرسوماً باليد بلون مربوط
+                   بالبترولي لا باسم «الزر الأساسي». الصنف يبقى لموضعه. */
+                <Button
+                  size="sm"
+                  variant="primary"
                   className="mds-notifications-page-notice-action"
-                  onClick={() => onNoticeAction?.(notice.id)}
+                  onPress={() => onNoticeAction?.(notice.id)}
                 >
                   {notice.actionText}
-                </button>
+                </Button>
               ) : null}
             </div>
           </div>

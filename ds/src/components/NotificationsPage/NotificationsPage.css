@@ -56,7 +56,7 @@
   box-sizing: border-box;
   inline-size: var(--mds-size-control-xs);
   block-size: var(--mds-size-control-xs);
-  border: 1px solid var(--mds-color-surface-edge);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-md);
   background-color: var(--mds-color-surface);
 }
@@ -73,7 +73,7 @@
   margin: 0;
   padding-inline: var(--mds-space-4);
   font-size: var(--mds-type-number-17-size);
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   line-height: var(--mds-type-body-strong-line);
 }
 
@@ -114,7 +114,7 @@
   margin: 0;
   color: var(--mds-color-entity-fg);
   font-size: var(--mds-type-notification-line-size);
-  font-weight: 600;
+  font-weight: var(--mds-type-label-strong-weight);
   line-height: var(--mds-type-notification-row-line);
 }
 
@@ -129,7 +129,7 @@
   color: var(--mds-color-brand-text);
   font: inherit;
   font-size: var(--mds-type-label-strong-size);
-  font-weight: 600;
+  font-weight: var(--mds-type-label-strong-weight);
 }
 
 .mds-notifications-page-mark::after {
@@ -142,7 +142,7 @@
   margin: 0 0 var(--mds-space-8);
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--mds-color-surface-edge);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-notification-card);
   background-color: var(--mds-color-surface);
   list-style: none;
@@ -164,7 +164,7 @@
   gap: var(--mds-space-12);
   margin: var(--mds-space-4) 0 var(--mds-space-8);
   padding: var(--mds-layout-notification-row-padding) var(--mds-space-16);
-  border: 1px solid var(--mds-color-surface-edge);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-notification-card);
   background-color: var(--mds-color-surface);
 }
@@ -194,7 +194,7 @@
 
 .mds-notifications-page-notice-title {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--mds-type-label-strong-weight);
 }
 
 .mds-notifications-page-notice-text {
@@ -205,36 +205,17 @@
 }
 
 .mds-notifications-page-notice-action {
+  /* R1 (جولة الإصلاح 31/12/2026): الشكل من Button (‏primary، sm)؛ هنا
+     موضع الزر في التنبيه وحده. */
   position: relative;
-  min-block-size: var(--mds-size-notification-action);
   margin: var(--mds-layout-notification-actions-gap) 0 0;
-  padding: 0 var(--mds-space-16);
-  border: 0;
-  border-radius: var(--mds-radius-md);
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
-  font: inherit;
-  font-size: var(--mds-type-label-strong-size);
-  font-weight: 600;
 }
 
 .mds-notifications-page-notice-action::after,
 .mds-notifications-page-new::after {
   content: '';
   position: absolute;
-  inset: -4px 0;
-}
-
-/* جولة عيوب الإشعارات 27/12 — الكسور والوحدة على الزر الداكن: هذا الزر
-   ليس .mds-button بل سطح page-notice-action الخاص (brand-anchor داكن)،
-   فقاعدة أزرار Money (الكسور text-secondary للرقم العادي) تركتها رمادية
-   #5B666C فوق الداكن #0E3E46 فلا تُقرأ. كما فُعل مع .mds-button في ملف
-   Money نفسه: السياق هنا سطح الزر هذا — الكسر والوحدة بلون نص الزر كله
-   (on-anchor)، والمحدِّدات (0,3,0) بعد قاعدة §5 عند Money تغلبها. */
-.mds-notifications-page-notice-action .mds-money,
-.mds-notifications-page-notice-action .mds-money .mds-money-fraction,
-.mds-notifications-page-notice-action .mds-money .mds-money-unit {
-  color: inherit;
+  inset: calc(-1 * var(--mds-space-4)) 0;
 }
 
 /* ── الهيكل ── */
@@ -293,7 +274,7 @@
 .mds-notifications-page-empty-title {
   margin: var(--mds-space-12) 0 0;
   font-size: var(--mds-type-title-card-size);
-  font-weight: 600;
+  font-weight: var(--mds-type-label-strong-weight);
   line-height: var(--mds-type-notifications-empty-line);
 }
 
@@ -315,11 +296,14 @@
   padding: 0 var(--mds-space-16);
   border: 0;
   border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  /* R1 (جولة الإصلاح 31/12/2026): لون الزر الأساسي بالاسم (role.primary)،
+     لا بالبترولي مباشرة — إن تغيّر لون الزر الأساسي تغيّر معه. الشكل
+     (حبة عائمة) من التصميم المعتمد ولا يتغير. */
+  background-color: var(--mds-role-primary-bg);
+  color: var(--mds-role-primary-ink);
   font: inherit;
   font-size: var(--mds-type-label-strong-size);
-  font-weight: 600;
+  font-weight: var(--mds-type-label-strong-weight);
   transform: translateX(-50%);
   white-space: nowrap;
 }
