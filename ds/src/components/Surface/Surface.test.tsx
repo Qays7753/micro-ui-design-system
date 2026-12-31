@@ -140,7 +140,8 @@ describe('Surface pressable contract (البند 154 — 75ج.1 «رصيدك»)'
     expect(pressable).toContain('cursor: pointer');
     expect(pressable).toContain('transform var(--mds-motion-duration-press)');
     const pressed = css.match(/\.mds-surface--pressable:active,\s*\.mds-surface--pressable\.mds-surface--pressed\s*\{[^}]*\}/)?.[0] ?? '';
-    expect(pressed).toContain('transform: scale(0.98)');
+    // VALUES.csv (lib-review 1): the press scale rides its token, never a raw 0.98
+    expect(pressed).toContain('transform: scale(var(--mds-motion-press-scale-surface))');
     expect(pressed).toContain('var(--mds-role-pressed-on-surface)');
     const ring = css.match(/\.mds-surface--pressable:focus-visible\s*\{[^}]*\}/)?.[0] ?? '';
     expect(ring).toContain('var(--mds-role-focus-ring)');
