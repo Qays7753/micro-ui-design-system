@@ -2814,3 +2814,8 @@
 - **الدليل:** `uv run python tools/ds-gates/ds-measure.py --engine chromium`.
 - **المطلوب من الخامس:** عيّنة سطر الخطأ تتسع على خط 200% (الصف يلتفّ أو المربع يبقى بجانب الكلام بفجوة ‏12) بلا تغيير في المواصفة.
 - **الحالة:** مفتوحة عند الخامس.
+
+### 366. بوابة `ds-props` حمراء على main بخاصية `typed` في DatePicker خارج معجم 23.18 — للثالث (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على الشجرة المدموجة مع main ‏8596fc472):** `uv run python tools/ds-gates/ds-props.py` يعطي ‏1 ok و4 فاشلة: ‏`ds/src/components/DatePicker/DatePicker.types.ts:26 prop 'typed' is outside the unified 23.18 vocabulary` مع خاصيتَي ObjectRow ‏`leadingTone` و`trailingBeside` (البند 303 مفتوح للثالث). الخاصية من رقعة لوحة الإدارة للثالث (‏7c5aadf66: التاريخ المكتوب ‏DD/MM/YYYY).
+- **المطلوب من الثالث:** إضافة `typed` إلى `unified_props` في `tools/ds-gates/config.json` مع ملاحظة في `unified_props_notes` (كما سُجّلت خيارات الأدمون الأخرى)، أو اسم من المعجم 23.18.
+- **الحالة:** مفتوحة عند الثالث.
