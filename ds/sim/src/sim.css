@@ -4211,12 +4211,6 @@ button.sim-later--tap {
   -webkit-line-clamp: 2;
 }
 
-/* على خط كبير: البطاقات تطول، ولا يُقص كلامها. */
-.sim-first .sim-start-j07-tile {
-  block-size: auto;
-  min-block-size: 172px;
-}
-
 @container (inline-size < 18rem) {
   .sim-first .sim-start-j07-tiles { grid-template-columns: minmax(0, 1fr); }
 }

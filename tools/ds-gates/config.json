@@ -3138,7 +3138,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/start/StartHome.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3291,7 +3291,7 @@
       "rawButtons": 0,
       "outsideOverrides": 17,
       "colorValues": 1,
-      "rawPx": 89
+      "rawPx": 85
     },
     "ds/sim/src/screens/start/StartShow.css": {
       "rawButtons": 0,
@@ -3313,9 +3313,9 @@
     },
     "ds/sim/src/sim.css": {
       "rawButtons": 0,
-      "outsideOverrides": 25,
+      "outsideOverrides": 24,
       "colorValues": 0,
-      "rawPx": 105
+      "rawPx": 104
     },
     "ds/sim/src/tailwind-bridge.css": {
       "rawButtons": 0,

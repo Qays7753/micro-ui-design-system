@@ -2727,4 +2727,9 @@
 ### 306. بوابة `ds-sim-raw` حمراء على main بعد رفعة Money (‏ffe9c4fbf): ‏`sim.css` فيها 24 قاعدة خارجية والمثبّت 25 — للثاني (رصد الوكيل الأول قبل رفع ب11، 1/1/2027)
 - **الرصد:** `ds-sim-raw/outsideOverrides | ds/sim/src/sim.css: 24 < pinned 25 — lower the pin to 24` على main مدموجًا (‏914d065d5)؛ آخر من عدّل `sim.css` هو ffe9c4fbf (حذف قاعدة تُعيد تنسيق مكوّن من خارجه) ولم يُتبع بإنزال المثبّت في `tools/ds-gates/config.json`.
 - **المطلوب من الثاني:** `"outsideOverrides": 24` لملف `sim.css` في المثبّتات (الإنزال هو الإجراء الصحيح: القاعدة حُذفت فلاعودة لها).
+- **الحالة:** مغلقة (الأول، رفعة ب14): حُذفت معها قاعدة `.sim-first .sim-start-j07-tile` فصار المثبّت 24 (وأُنزل rawPx إلى 104).
+
+### 307. `ds lint` أحمر على main بعد رفعة money-icons (‏a377df2e3): ‏`MovementRow.tsx:234` مكوّن يُنشأ أثناء الرسم — للثاني (رصد الوكيل الأول قبل رفع ب14، 1/1/2027)
+- **الرصد:** `npm run lint` في ds: `MovementRow/MovementRow.tsx 234:12 error Cannot create components during render` (‏`<ArrowIcon size={20} />` حيث ArrowIcon يُنشأ داخل الرسم من `lib/money-icons`). على main نفسه؛ لا علاقة له بمكوّنات الأول.
+- **المطلوب من الثاني:** تعريف المكوّن خارج الرسم (ثابت على مستوى الوحدة) أو تمرير عقدة جاهزة.
 - **الحالة:** مفتوحة عند الثاني.
