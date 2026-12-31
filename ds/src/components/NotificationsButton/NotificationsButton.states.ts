@@ -1,18 +1,16 @@
 /**
- * NotificationsButton.states.ts — applicable states from BRIEF 9.0 +
- * 23.24(2).
+ * NotificationsButton.states.ts — الحالات الواجبة (الموجز 9.0 + D9).
  *
- * The bell at rest, pressed, focused, with and without the unread dot.
- * micro-r4/1 §2's count states (countVariant وcountNinePlus
- * وswingOnArrival) moved to the `NotificationsBell` component
- * (micro-r5/2-notifications-search، القرار 91) — deleted from here
- * with the variant itself.
+ * الجرس ساكناً، مضغوطاً، وحلقة الوصول؛ وبلا عدد، وبعدد من 1 إلى 9،
+ * وبعدد فوق التسعة («9+»).
  */
 export const NotificationsButtonStates = [
   'default',
   'pressed',
   'focused',
-  'unreadDot',
+  'noCount',
+  'count',
+  'countNinePlus',
 ] as const;
 
 export type NotificationsButtonStateId = (typeof NotificationsButtonStates)[number];
