@@ -369,3 +369,15 @@
   inline-size: 100%;
   max-inline-size: none;
 }
+
+/* `density="tight"` (أمر المالك، جولة المكوّنات — البند 3؛ نموذج
+   6-orders O01–O03 .rw): الصف 64 (56 + 8) وحشوة 10، وسطرا النص بلا
+   فجوة — «b فوق small مباشمة». كان قاعدة خارجية في شاشة الطلبات
+   (.sim-ordcal .mds-order-row). */
+.mds-order-row--tight {
+  min-block-size: calc(var(--mds-size-row-plain) + var(--mds-space-8));
+  padding-block: var(--mds-space-10);
+}
+.mds-order-row--tight .mds-object-row-text {
+  gap: 0;
+}

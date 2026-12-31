@@ -77,6 +77,10 @@ function WeekStripGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
         <WeekStrip className="mds-week-strip--contained" items={WEEK} state="loading" />
       </div>
+      {/* البند 4 (جولة المكوّنات): الخطأ — الحالة الرابعة للبيانات. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <WeekStrip className="mds-week-strip--contained" items={WEEK} state="error" data-ds-check="week-strip-error" />
+      </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.selected')}: {picked} ({presses})</span></div>
     </div>
   );
@@ -152,6 +156,36 @@ function AgendaListGarden() {
               ],
             },
           ]}
+        />
+      </div>
+      {/* جولة المكوّنات (أمر المالك، البند 3): `tight` — المجموعات متراصة
+          بلا فجوة بينها ولا بين العنوان والسطح (نموذج 6-orders O02). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">جولة المكوّنات — tight (مجموعات متراصة)</span>
+        <AgendaList
+          tight
+          mark={false}
+          headerFormat="numeric"
+          items={[
+            { label: 'اليوم', rows: [{ label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص', onPress: () => setOpen('سلمى') }] },
+            { label: 'غداً', rows: [{ label: 'رنا العبادي', caption: 'فستان خطوبة', time: '10:00 ص', onPress: () => setOpen('رنا') }] },
+          ]}
+          data-ds-check="agenda-list-tight"
+        />
+      </div>
+      {/* البند 4 (جولة المكوّنات): نص طويل — الاسم يمشي بطرافه الخفيف
+          والشرح يلتف عند الضيق وخط 200%. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">نص طويل</span>
+        <AgendaList
+          items={[
+            {
+              label: 'اليوم · الجمعة 27/11',
+              rows: [
+                { label: 'أبو محمد (بقالة النور للمواد الغذائية والتمور)', caption: 'مرايل عمل قماشية بتطريز يدوي × 6 والباقي بعد أسبوع', time: '—', onPress: () => setOpen('أبو محمد') },
+                { label: 'سلمى الحوراني', caption: 'جلسة قياس لفستان سهرة بطرازة خاصة وبطانة حريرية وتطريز يدوي على الأكمام', time: '11:00 ص', onPress: () => setOpen('سلمى') },
+              ],
+            },
+          ]}
+          data-ds-check="agenda-list-long"
         />
       </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.opened')}: {opened} ({presses})</span></div>

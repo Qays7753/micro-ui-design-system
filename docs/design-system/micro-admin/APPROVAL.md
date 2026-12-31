@@ -17,3 +17,5 @@
 - `A/` معتمدة باختلافاتها الثلاثة ونصوصها. **يُركَّب منها `A/components` وحده:** `AdminFrame` و`SplitView` الجديدان، وخيارات `Sheet` و`ConfirmSheet` و`ActionBar` و`ReviewQueueItem` و`SearchField` و`BeforeAfter` و`Gallery` و`TextArea` و`DatePicker` و`ObjectRow`، ورموز `VALUES.md`.
 - **الصفحات (`1-frame` إلى `9-person` و`screens-source`) مرجع لمايكرو، ولا تُبنى هنا.** حالات التوصيل فيها (`4-driver` و`5-booking`) مؤجلة.
 - الدفعة ب مكوّنات فقط: `RecordTable`، وخيارا `MetricSmall`. أي مكوّن غيرهما بإذن المالك أولاً.
+
+- **قرار المالك 31/12/2026:** زر «أوقف الحساب» أحمر ممتلئ، لا بلون الزر الأساسي.

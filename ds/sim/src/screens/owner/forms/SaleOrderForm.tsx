@@ -599,6 +599,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
               <div className="sim-order-time">
                 <TimePicker
                   quick
+                  naturalWidth
                   label="أي ساعة؟"
                   value={timeMinutes}
                   onChange={(v) => {
@@ -607,7 +608,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
                   }}
                 />
                 {timeMinutes !== undefined ? (
-                  <DurationPicker quick label="المدة" value={durationMinutes} onChange={setDurationMinutes} />
+                  <DurationPicker quick naturalWidth label="المدة" value={durationMinutes} onChange={setDurationMinutes} />
                 ) : null}
               </div>
             ) : editOrder?.time ? (

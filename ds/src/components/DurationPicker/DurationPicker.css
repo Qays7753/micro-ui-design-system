@@ -66,3 +66,10 @@
   color: var(--mds-color-text-secondary);
   margin-block-start: var(--mds-space-8);
 }
+
+/* `naturalWidth` (أمر المالك، جولة المكوّنات — البند 3): الحقل بعرض
+   محتواه إلى جانب حقل الوقت في سطر واحد. كان قاعدة خارجية في نموذج
+   البيع (.sim-order-time > .mds-duration-field). */
+.mds-duration-field--natural-width {
+  inline-size: auto;
+}

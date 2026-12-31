@@ -27,6 +27,11 @@ export interface ProjectSwitcherProps {
   /** True when only one project and one role exist: no caret (9.1) —
    *  unless target="panel" (the account panel always opens). */
   locked?: boolean;
+  /** `leading={false}` (أمر المالك، جولة المكوّنات — البند 5): بلا علامة
+   *  داخل الزر — حين يركّب المضيف صورة 64 بشارة الكاميرا بجانبه بنفسه
+   *  (رأس بطاقة الحساب K01/K03 في micro-final 3-panel: الصورة فعلها
+   *  مستقل — ورقة الصورة — والاسم فعل المبدّل). */
+  leading?: false;
   /** ACCOUNT-PANEL §ج (أ16): `project` (default) — the mark carries the
    *  PROJECT's identity, exactly the current behavior; `person` — the
    *  mark carries the PERSON's: their photo through `src`, or their

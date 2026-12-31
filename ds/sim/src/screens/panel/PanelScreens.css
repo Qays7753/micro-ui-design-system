@@ -14,15 +14,6 @@
   z-index: calc(var(--mds-layer-sheet, 40) + 1);
 }
 
-/* ── لوحة المكتبة (SidePanel، MICRO-R7 1/13 §2): الرأس من المكوّن
-   نفسه («حسابي» و✕ ثابتان وخط عند أول تمرير)، والتمرير في
-   mds-side-panel-body وحده. تركيب القائمة يحمل بطاقاته بنفسه
-   عند 16 من حافة اللوحة (النموذج K01) — فحشو الجسم المدمج
-   يُصفَّر هنا وحده، وقيم المحتوى كما قِيست بلا تغيير. */
-.sim-kpanel .mds-side-panel-body {
-  padding: 0;
-}
-
 /* ── المحتوى: بلا حشوة جانبية — البطاقات تنزاح 16 والبطاقة
    302 عند 72، وعناوين الأقسام من حافة اللوحة عند 72 (النموذج
    K01: h2 عند x=72 بعرض 302) ──────────────────────────────── */
@@ -72,26 +63,23 @@
   font-family: inherit;
 }
 
-.sim-apanel-account-text {
+/* البند 5 (جولة المكوّنات): رأس البطاقة — زر الصورة (64 بشارة الكاميرا)
+   ثم ProjectSwitcher من المكتبة (الاسم والشرح والسهم). */
+.sim-apanel-photo {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sim-apanel-photo:disabled {
+  cursor: default;
+}
+.sim-apanel-switcher {
   flex: 1;
   min-inline-size: 0;
-}
-
-.sim-apanel-account-name {
-  display: block;
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 26px;
-  font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
-}
-
-.sim-apanel-account-sub {
-  display: block;
-  margin-block-start: 0;
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 400;
-  color: var(--mds-color-text-secondary);
+  text-align: start;
 }
 
 .sim-apanel-avatar {
@@ -124,11 +112,10 @@
   border-radius: var(--mds-radius-full);
 }
 
-.sim-apanel-account-arrow {
-  flex: none;
-  color: var(--mds-color-text-primary);
-  /* الشارّة تشير إلى نهاية الاتجاه (يسارًا في RTL) كأسهم J03. */
-  transform: scaleX(-1);
+/* الصف الحالي في قائمة المشاريع (K03): خلفية الاختيار من النموذج —
+   ObjectRow لا يلوّن صفه الحالي بعد (بند DIAGNOSIS للرابع). */
+.sim-apanel-picker .sim-apanel-picked {
+  background-color: var(--mds-color-brand-selected-bg);
 }
 
 /* ── الصفوف: 64 — أيقونة 20 عند البداية (24 من الحافة)، نص
@@ -703,15 +690,6 @@
   font-weight: 600;
 }
 
-/* زر ورقة الصورة (K04) — أزرار تأكيدات الحساب صارت ConfirmSheet
-   من المكتبة (12 §2) فلا قواعد أزرار نصية هنا بعدُ. */
-.sim-apanel-photo-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-12);
-  padding: var(--mds-space-12) var(--mds-space-16);
-}
-
 /* أوراق الجسم (ورقة صورة المشروع K04 وتأكيدات الحساب) فوق الطبقات
    الداخلية (sim-ppage z 41): الطبقة تبقى خلفها والورقة تُرى وتُلمس. */
 body .mds-sheet {
@@ -756,6 +734,17 @@ body .mds-sheet {
   overflow-wrap: anywhere;
 }
 
+/* MICRO-R8/3 ‏5-settings.css: ما لا يلمسه المسح — بلا لون (ليس تحذيراً). */
+.sim-wipe-keep {
+  display: grid;
+  gap: var(--mds-space-4);
+  padding-inline: var(--mds-space-16);
+}
+
+.sim-wipe-keep h3,
+.sim-wipe-keep p { margin: 0; }
+.sim-wipe-keep p { color: var(--mds-color-text-secondary); }
+
 .sim-wipe-counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
@@ -771,11 +760,6 @@ body .mds-sheet {
   font-size: var(--mds-type-number-lg-size);
   font-weight: var(--mds-type-number-lg-weight);
   line-height: var(--mds-type-number-lg-line);
-}
-
-.sim-wipe .mds-button.sim-danger-fill {
-  background-color: var(--mds-color-status-problem-fg);
-  color: var(--mds-color-on-anchor);
 }
 
 /* ── MICRO-R8 §5 (النموذج 5-settings.css): قواعد «الدخول والأمان»

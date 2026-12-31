@@ -1037,3 +1037,14 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
     expect(section).not.toMatch(/\b\d+px\b/);
   });
 });
+
+describe('MonthGrid — جولة المكوّنات (أمر المالك، البند 3): خيار الحافة', () => {
+  it('bleed: الشبكة تخرج space-2 من كل جانب — صنف على الجذر وقاعدة في CSS المكوّن', () => {
+    const { container, rerender } = render(<MonthGrid month="11/2026" mode="view" />);
+    expect(container.querySelector('.mds-month-grid--bleed')).toBeNull();
+    rerender(<MonthGrid month="11/2026" mode="view" bleed />);
+    expect(container.querySelector('.mds-month-grid.mds-month-grid--bleed')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/\.mds-month-grid--bleed \{\s*margin-inline: calc\(-1 \* var\(--mds-space-2\)\);\s*\}/);
+  });
+});

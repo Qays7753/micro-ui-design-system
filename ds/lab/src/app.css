@@ -2098,3 +2098,14 @@ button.lab-pending:disabled {
   border-radius: var(--mds-radius-sm);
   background-color: var(--mds-color-brand-anchor);
 }
+
+/* جولة المكوّنات (أمر المالك، البند 3): مضيفان لعيّنتَي الخيارات —
+   صفحة محشوّة تحيط بالشبكة (bleed)، وسطر واحد للحقلين (naturalWidth). */
+.lab-bleed-host {
+  padding-inline: var(--mds-layout-row-padding-inline);
+}
+.lab-natural-pair {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--mds-space-24);
+}

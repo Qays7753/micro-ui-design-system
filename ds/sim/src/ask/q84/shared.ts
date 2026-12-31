@@ -128,6 +128,9 @@ export interface Question84 {
   shape: Shape84;
   /** param: الاسم/المنتج/النوع الذي يسأل عنه السؤال ([اسم] أو [منتج]). */
   build: (s: SimStateLike, param?: string) => Answer84;
+  /** سؤال متابعة بالفترة بعد هذا السؤال («وبالشهر الماضي؟»): الجواب نفسه على
+   *  الفترة الجديدة. إن غاب فالسؤال لا فترة له ويُسأل «عن أي شيء؟». */
+  followUp?: (s: SimStateLike, param: string | undefined, period: FollowPeriod) => Answer84;
 }
 
 export { w, a, c, d };
@@ -331,6 +334,33 @@ export function duePayments(s: SimStateLike, v: View): Due84[] {
   }));
   return [...fromSchedules, ...fromDebts].sort((x, y) => x.dueOn.localeCompare(y.dueOn));
 }
+/** الفترات التي يُفهم عليها سؤال المتابعة («وبالشهر الماضي؟»، «ومبارح؟»). */
+export type FollowPeriod = 'thisMonth' | 'lastMonth' | 'thisWeek' | 'lastWeek' | 'today' | 'yesterday';
+
+export const PERIOD_NAME: Readonly<Record<FollowPeriod, string>> = {
+  thisMonth: 'هذا الشهر', lastMonth: 'الشهر الماضي', thisWeek: 'هذا الأسبوع', lastWeek: 'الأسبوع الماضي', today: 'اليوم', yesterday: 'مبارح',
+};
+
+/** نافذة الفترة من التاريخ المثبت نفسه. */
+export function periodRange84(x: Ctx, p: FollowPeriod): PeriodRange {
+  switch (p) {
+    case 'thisMonth': return x.month;
+    case 'lastMonth': return x.prev;
+    case 'thisWeek': return THIS_WEEK;
+    case 'lastWeek': return PREV_WEEK;
+    case 'today': return { start: SIM_TODAY, end: SIM_TODAY };
+    case 'yesterday': { const y = addDays(SIM_TODAY, -1); return { start: y, end: y }; }
+  }
+}
+
+/** المصدر: الفترة كاسمها، والشهر باسمه («تشرين الأول»)، وهذا الشهر «حتى اليوم». */
+export function rangeLabel84(x: Ctx, p: FollowPeriod): string {
+  if (p === 'thisMonth') return `${monthLabel(x.month.start)} حتى اليوم`;
+  if (p === 'lastMonth') return monthLabel(x.prev.start);
+  if (p === 'thisWeek') return 'هذا الأسبوع حتى اليوم';
+  return PERIOD_NAME[p];
+}
+
 /** صف دفعة مستحقة: المتأخرة عمرها «منذ N يوماً» (لا تاريخ 1/10)، والقادمة
  *  يومها كلمة (اليوم / غداً / الخميس). */
 export const dueRow = (o: Due84): Row84 => {

@@ -1070,6 +1070,9 @@ const NOTIF_DEMO_IDS = {
   /* MICRO-R7 13 (أمر الجولة): قائمة طويلة (دليل التمرير تحت الرأس الثابت)
      وإطار الشاشة القصيرة 360×640 — مفتاحا عرض في حديقة اللوحة. */
   const [accountLongList, setAccountLongList] = useState(false);
+  /* جولة المكوّنات (أمر المالك، البند 3): layout="list" — الجسم بلا حشوة
+     والمحتوى يحمل حشوته (K01). */
+  const [accountListLayout, setAccountListLayout] = useState(false);
   const [accountShortFrame, setAccountShortFrame] = useState(false);
   /* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip's own states — the
      month-mode period, the selected day, and the calendar/list view the
@@ -1205,6 +1208,7 @@ const NOTIF_DEMO_IDS = {
                 {/* MICRO-R7 13 (أمر الجولة): قائمة طويلة تُمرَّر تحت الرأس
                     الثابت — وعروض 360×640 (الشاشة القصيرة). */}
                 <Button variant="text" className={accountLongList ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountLongList(v => !v)}>قائمة طويلة</Button>
+                <Button variant="text" className={accountListLayout ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountListLayout(v => !v)} data-ds-check="side-panel-layout-list">layout=list</Button>
                 <Button variant="text" className={accountShortFrame ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountShortFrame(v => !v)}>360×640</Button>
                 <Button variant="text" onClick={() => setAccountPhoto((v) => !v)}>{t('account.state.noPhoto')}</Button>
                 {/* ج3: the other-interface dot's own toggle (§1.2). */}
@@ -1340,6 +1344,7 @@ const NOTIF_DEMO_IDS = {
       }}
       open={accountOpen}
       title="حسابي"
+      layout={accountListLayout ? 'list' : 'default'}
       onDismiss={() => setAccountOpen(false)}
     >
       {accountPanelChildren}
@@ -3578,6 +3583,14 @@ const NOTIF_DEMO_IDS = {
               <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
             </div>
           </div>
+          {/* البند 4 (جولة المكوّنات): نص طويل — يلتف على سطرين عند خط
+              200% بلا قصّ (رسالتان من القاموس نفسه). */}
+          <div className="lab-row lab-row--full" data-ds-check="toast-long">
+            <span className="lab-label">نص طويل (يلتف عند خط 200%)</span>
+            <div className="lab-toast-stage">
+              <Toast label={`${t('toast.quoteAccepted')} ${t('toast.movementSaved')} ${t('toast.quoteAccepted')}`} onDismiss={() => {}} />
+            </div>
+          </div>
           {/* §6 (دفعة 0.21.0) انتقل إلى مكوّنه الخاص NotificationBanner
               (قسمه أدناه) — خيار top حُذف من Toast معه. */}
         </section>
@@ -3829,6 +3842,40 @@ const NOTIF_DEMO_IDS = {
                 </div>
               ) : null}
             </div>
+          </div>
+          {/* البند 4 (جولة المكوّنات): مقفول (بلا سهم ولا فتح)، مفتوح
+              القائمة (السهم 180°)، واسم وطويل الشرح — الحالات التي تملكها
+              خصائص المكوّن. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">مقفول (locked)</span>
+            <ProjectSwitcher label={projects[0]} caption={t('role.owner')} locked onPress={() => {}} data-ds-check="project-switcher-locked" />
+          </div>
+          {/* البند 5 (جولة المكوّنات): رأس بطاقة الحساب K01/K03 — الصورة
+              الكبيرة من المضيف (leading={false}) والمبدّل بلا علامة؛
+              والمقفول داخل اللوحة (appearance="panel" locked) بلا سهم. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">رأس البطاقة K01: صورة المضيف + المبدّل بلا علامة (leading=false)</span>
+            <div className="lab-account-head-row" data-ds-check="project-switcher-no-mark" style={{ display: 'flex', alignItems: 'center', gap: 16, padding: 16 }}>
+              <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={parties[0]} />
+              <ProjectSwitcher appearance="panel" leading={false} style={{ flex: 1, minWidth: 0, textAlign: 'start' }} label={projects[0]} caption={t('role.owner')} onPress={() => setProjectOpen(true)} />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">مقفول داخل اللوحة (appearance=panel، locked): بلا سهم</span>
+            <ProjectSwitcher appearance="panel" locked label={projects[0]} caption={t('role.owner')} onPress={() => {}} data-ds-check="project-switcher-panel-locked" />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">مفتوح القائمة (expanded)</span>
+            <ProjectSwitcher label={projects[0]} caption={t('role.owner')} expanded onPress={() => {}} data-ds-check="project-switcher-expanded" />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">اسم طويل وشرح طويل (خط 200% يلفّ)</span>
+            <ProjectSwitcher
+              label={`${projects[0]} — ${projects[1] ?? projects[0]}`}
+              caption={`${t('role.owner')} ${t('role.driver')} ${t('role.supplier')}`}
+              onPress={() => {}}
+              data-ds-check="project-switcher-long"
+            />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.default')}</span>
@@ -4596,6 +4643,24 @@ const NOTIF_DEMO_IDS = {
                 onChange={setQuickTime}
                 data-ds-check="time-picker-quick"
               />
+              {/* البند 4 (جولة المكوّنات): خطأ ومعطّل — الحالتان اللتان
+                  تملكهما خصائص المكوّن (state وdisabled). */}
+              <div className="lab-natural-pair" data-ds-check="time-picker-states">
+                <TimePicker
+                  label={t('field.deliveryTime')}
+                  value={deliveryTime}
+                  state="error"
+                  onChange={() => {}}
+                  data-ds-check="time-picker-error"
+                />
+                <TimePicker
+                  label={t('field.deliveryTime')}
+                  value={960}
+                  disabled
+                  onChange={() => {}}
+                  data-ds-check="time-picker-disabled"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -4635,6 +4700,19 @@ const NOTIF_DEMO_IDS = {
                 value={quickDuration}
                 onChange={setQuickDuration}
               />
+              {/* البند 4 (جولة المكوّنات): معطّل، ومدى يُعطّل الرقائق خارجه. */}
+              <div className="lab-natural-pair" data-ds-check="duration-picker-states">
+                <DurationPicker label={t('field.duration')} value={45} disabled onChange={() => {}} data-ds-check="duration-picker-disabled" />
+                <DurationPicker label={t('field.duration')} value={45} min={15} max={120} onChange={() => {}} data-ds-check="duration-picker-range" />
+              </div>
+              {/* جولة المكوّنات (أمر المالك، البند 3): `naturalWidth` —
+                  الحقلان بعرض محتواهما في سطر واحد (نموذج البيع). */}
+              <div className="lab-natural-pair" data-ds-check="natural-width-pair">
+                <TimePicker quick naturalWidth label={t('field.deliveryTime')} value={quickTime} onChange={setQuickTime} data-ds-check="time-picker-quick-natural" />
+                {quickTime !== undefined ? (
+                  <DurationPicker quick naturalWidth label={t('field.duration')} value={quickDuration} onChange={setQuickDuration} data-ds-check="duration-picker-quick-natural" />
+                ) : null}
+              </div>
             </div>
           </div>
         </section>
@@ -4675,6 +4753,8 @@ const NOTIF_DEMO_IDS = {
                 the MICRO-R7 §ب card): the middle is NOT a button and no
                 size sheet; the arrows switch months. */}
             <PeriodSwitcher value={monthOnlyPeriod} onChange={setMonthOnlyPeriod} items={['month']} />
+            {/* البند 4 (جولة المكوّنات): عند الحد الأقصى — «التالي» معطّل. */}
+            <PeriodSwitcher value={{ size: 'month', start: '01/12/2027' }} max="31/12/2027" items={['month']} today="27/11/2026" data-ds-check="period-switcher-max" />
           </div>
           {/* MICRO-R7 (2/09-week-and-month §ب): الشريط الحي — M01 الشهر
               الحالي (الوسط زر «اليوم 27» والضغط يرجع إليه، والسهمان
@@ -4789,6 +4869,30 @@ const NOTIF_DEMO_IDS = {
               value={monthRange}
               today="2026-11-27"
               onChange={(next) => setMonthRange(typeof next === 'object' ? next : undefined)}
+            />
+          </div>
+          {/* جولة المكوّنات (أمر المالك، البند 3): `bleed` — الشبكة تخرج
+              space-2 من كل جانب داخل صفحة ذات حشوة (كانت قاعدة خارجية في
+              شاشة الطلبات). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">جولة المكوّنات — bleed (حافة space-2 داخل صفحة محشوّة)</span>
+            <div className="lab-bleed-host">
+              <MonthGrid bleed month="11/2026" mode="view" today="2026-11-27" data-ds-check="month-grid-bleed" />
+            </div>
+          </div>
+          {/* البند 4 (جولة المكوّنات): أيام معطّلة بعد الحد الأقصى —
+              المربعات بعد max بلا لمس ولا تغيير. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">أيام معطّلة بعد الحد الأقصى (max=15/11/2026)</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              value="12/11/2026"
+              max="15/11/2026"
+              today="2026-11-27"
+              onChange={() => {}}
+              data-ds-check="month-grid-max"
             />
           </div>
           <div className="lab-row lab-row--full">

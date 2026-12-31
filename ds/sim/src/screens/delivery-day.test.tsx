@@ -282,9 +282,11 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     // (القسم 5 — الكمية في السطر الثاني): الكمية «× 150» أول سطر
     // الوصف (.mds-object-row-quantity) لا داخل نص الاسم نفسه.
     const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت/))
-      .find((el) => (el.closest('button')?.textContent ?? '').includes('طلب 1192')
-        && (el.closest('.mds-object-row')?.querySelector('.mds-object-row-quantity')?.textContent ?? '').includes('× 150'))!;
-    await press(row);
+      /* جولة المكوّنات (البند 2أ): الصف OrderRow — الضغط على عموده
+         الداخلي، والكمية أول أجزاء السطر الثاني (caption). */
+      .find((el) => (el.closest('.mds-order-row-content')?.textContent ?? '').includes('طلب 1192')
+        && (el.closest('.mds-object-row')?.querySelector('.mds-object-row-caption')?.textContent ?? '').includes('× 150'))!;
+    await press(row.closest('.mds-order-row-content') ?? row);
     await press(screen.getByText('احجز توصيلاً'));
     await press(screen.getByRole('button', { name: 'كل السائقين' }));
     // الدليل بوضع الاختيار: لافتة تسمي الطلب، وفلترا «من/إلى» من الطلب
@@ -465,9 +467,10 @@ describe('S-توصيل — O-06 وO-16', () => {
     await act(async () => { await new Promise((r) => setTimeout(r, 250)); });
     await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
+    /* الصف OrderRow (جولة المكوّنات، البند 2أ): الضغط على عموده الداخلي. */
     const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت/))
-      .find((el) => (el.closest('button')?.textContent ?? '').includes('طلب 1192'))!;
-    await press(row);
+      .find((el) => (el.closest('.mds-order-row-content')?.textContent ?? '').includes('طلب 1192'))!;
+    await press(row.closest('.mds-order-row-content') ?? row);
     await press(screen.getByText('احجز توصيلاً'));
     await press(screen.getByRole('button', { name: 'كل السائقين' }));
     expect(screen.getByText('أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع.')).toBeTruthy();
