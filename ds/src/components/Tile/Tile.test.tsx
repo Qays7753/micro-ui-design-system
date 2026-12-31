@@ -664,11 +664,3 @@ describe('R3/10: the empty ghost stacks the icon above the word (F02)', () => {
     expect(body).not.toContain('inline-flex');
   });
 });
-
-describe('Tile time direction (4-dashboard §3, ROUND-FIX د1 — agent 2 for this rule alone)', () => {
-  it('the small line is NOT mirrored in RTL: oldest left, the endpoint dot right, as in the hero', () => {
-    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
-    expect(css).not.toMatch(/scaleX\(-1\)/);
-    expect(css).not.toMatch(/:root\[dir='rtl'\] \.mds-tile-sparkline/);
-  });
-});

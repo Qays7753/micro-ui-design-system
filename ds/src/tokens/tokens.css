@@ -298,7 +298,7 @@
   --mds-type-notification-name-font: var(--mds-font-text);
   --mds-type-notification-name-size: 0.9375rem;
   --mds-type-notification-name-line: 1.5rem;
-  --mds-type-notification-name-weight: 600;
+  --mds-type-notification-name-weight: 700;
   --mds-type-notification-name-read-font: var(--mds-font-text);
   --mds-type-notification-name-read-size: 0.9375rem;
   --mds-type-notification-name-read-line: 1.5rem;
@@ -468,7 +468,6 @@
   --mds-radius-chart-detail: 9px;
   --mds-radius-chart-swatch: 3px;
   --mds-radius-money-quad-inner: 8px;
-  --mds-radius-segment-rounded: 9px;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -529,7 +528,6 @@
   --mds-size-choice-grid-2col-max: 279px;
   --mds-size-filter-cell: 56px;
   --mds-size-segmented: 48px;
-  --mds-size-segmented-compact: 44px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
   --mds-size-bar-button: 40px;
