@@ -261,4 +261,7 @@
   --text-movement-detail-amount: var(--mds-type-movement-detail-amount-size);
   --text-movement-detail-amount--line-height: var(--mds-type-movement-detail-amount-line);
   --text-movement-detail-amount--font-weight: var(--mds-type-movement-detail-amount-weight);
+  --text-number-md: var(--mds-type-number-md-size);
+  --text-number-md--line-height: var(--mds-type-number-md-line);
+  --text-number-md--font-weight: var(--mds-type-number-md-weight);
 }

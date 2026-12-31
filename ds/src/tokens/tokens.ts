@@ -415,6 +415,12 @@ export const tokens = {
       "size": 30,
       "line": 40,
       "weight": 500
+    },
+    "number-md": {
+      "font": "display",
+      "size": 20,
+      "line": 24,
+      "weight": 500
     }
   },
   "space": [
@@ -839,7 +845,11 @@ export const tokens = {
     "start-logo-board": 144,
     "start-logo-splash": 210,
     "photo-crop-icon-small": 18,
-    "start-art-project-h": 262
+    "start-art-project-h": 262,
+    "tier-cards-stack-max": "15rem",
+    "stepper-value": 44,
+    "step-key": 44,
+    "project-camera-badge": 26
   },
   "motion": {
     "duration": {
