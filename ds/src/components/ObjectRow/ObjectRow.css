@@ -254,10 +254,15 @@
    تبقى الصورة محاذاة لأول سطر النص لا متوسطة مع المجموع —
    align-items: flex-start لهذه الحالة وحدها، فترى العين الصورة
    بجانب الكلام دائمًا والشارة أسفل. */
-.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(.mds-object-row--single):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
   flex-wrap: wrap;
   align-items: flex-start;
 }
+
+/* البند 280 (جولة الإصلاح 31/12/2026): صف بعلامة صورة 64 وبسطر واحد
+   (صفّا الشعار في صفحات الحساب) — النص في وسط ارتفاع العلامة. قاعدة
+   ج1-3 أعلاه تخص الصف ذا السطرين فقط (الشارة تنزل وحدها تحت النص)،
+   فصارت تستثني الصف الواحدي (--single) الذي يتوسط نصه أصلاً. */
 
 /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
    بلون المشكلة، كما كان يرسم في المحاكاة (سجّل الخروج/احذف
@@ -477,4 +482,25 @@
    السطرين خلافاً للصورة. */
 .mds-object-row--share .mds-object-row-end {
   align-self: flex-start;
+}
+
+/* البند 284 (MICRO-PANEL-2.0 §2، K03 — جولة الإصلاح 31/12/2026): الصف
+   الحالي لمجموعته بخلفية brand-selected-bg على الصف كله (بلا استدارة
+   ولا حشوة عائمة)، وعلامة ✓ من المضيف كما كانت. الضغط عليه بلون
+   الضغط المختار نفسه، وهندسة الإبراز العائمة (أعلاه) باقية. */
+.mds-object-row--current {
+  background-color: var(--mds-role-selected-bg);
+}
+
+.mds-object-row--current:not(.mds-object-row--passive):active,
+.mds-object-row--current:not(.mds-object-row--passive)[data-pressed],
+.mds-object-row--current:not(.mds-object-row--passive).mds-object-row--pressed {
+  background-color: var(--mds-role-selected-pressed);
+}
+
+/* MICRO-ADMIN: مرور الفأرة، بلون الضغط نفسه. لا يصل إلى اللمس (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-object-row:not(.mds-object-row--passive, .mds-object-row--current, :disabled):hover {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
 }

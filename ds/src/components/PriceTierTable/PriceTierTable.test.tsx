@@ -132,4 +132,17 @@ describe('PriceTierTable variant="cards" (13-market S12)', () => {
     rerender(<PriceTierTable items={TIERS} size="sm" />);
     expect(container.querySelector('.mds-price-tier-cards')).toBeNull();
   });
+  it('R5/1: the cards grid wraps — three per row, and under the fit boundary every card takes the whole row (the third card left the screen at 200%)', () => {
+    const css = readFileSync(join(__dirname, 'PriceTierTable.css'), 'utf8');
+    const rule = css.match(/\.mds-price-tier-cards\s*\{([^}]*)\}/)?.[1] ?? '';
+    // the model's three columns, and the grid is its own query container
+    expect(rule).toMatch(/grid-template-columns:\s*repeat\(3,\s*1fr\)/);
+    expect(rule).toMatch(/container-type:\s*inline-size/);
+    // the old single forced row is gone
+    expect(rule).not.toMatch(/grid-auto-flow:\s*column/);
+    expect(rule).not.toMatch(/grid-auto-columns/);
+    // under the boundary the cards stack: the query is asked from inside (a literal rem — var() does not resolve there)
+    const stack = css.match(/@container\s*\(max-width:\s*15rem\)\s*\{\s*\.mds-price-tier-card\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(stack).toMatch(/grid-column:\s*1\s*\/\s*-1/);
+  });
 });

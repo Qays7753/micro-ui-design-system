@@ -4336,6 +4336,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "سطح التركيز";
     };
+    readonly 'state.radiusXl': {
+        readonly kind: "badge";
+        readonly text: "استدارة أكبر";
+    };
     readonly 'state.driverDensity': {
         readonly kind: "badge";
         readonly text: "كثافة السائق";
@@ -11827,6 +11831,10 @@ export declare const ar: {
     'state.focusSurface': {
         readonly kind: "badge";
         readonly text: "سطح التركيز";
+    };
+    'state.radiusXl': {
+        readonly kind: "badge";
+        readonly text: "استدارة أكبر";
     };
     'state.driverDensity': {
         readonly kind: "badge";
