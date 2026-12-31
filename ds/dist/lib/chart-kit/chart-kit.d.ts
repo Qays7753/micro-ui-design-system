@@ -42,6 +42,19 @@ export declare function ChartTitle({ label }: {
     label: ReactNode;
 }): import("react").JSX.Element;
 /**
+ * ROUND-FIX B4 (R4/3): how many axis labels a chart shows when its text
+ * is wider than one slot — «أظهر رقماً ويخفي الذي يليه حين لا يتسع
+ * المكان»: `alternate` (every other label) while the text fits in TWO
+ * slots, then `ends` (the first and the latest only) when it does not.
+ * A text that fits its slot shows `all`.
+ */
+export declare function labelModeFor(textWidth: number, slotWidth: number): 'all' | 'alternate' | 'ends';
+/** Whether the axis label at `index` is hidden in a label mode. In
+ *  `alternate` the count starts from the LATEST backwards (the latest
+ *  always shows, the one before it hides, and so on), so two shown labels
+ *  are never neighbours; in `ends` the first and the latest stay. */
+export declare function labelHidden(mode: 'all' | 'alternate' | 'ends', index: number, latest: number): boolean;
+/**
  * `seen`: الرسم ظهر مرة، فتبدأ حركة الدخول. و`onScreen`: ظاهر الآن،
  * فتتحرك الأمواج. بلا IntersectionObserver كلاهما صحيح من البداية.
  */
