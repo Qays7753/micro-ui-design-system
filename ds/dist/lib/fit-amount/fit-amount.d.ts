@@ -151,6 +151,23 @@ export declare const FIT_LADDERS: {
         size: string;
         line: string;
     }>];
+    /** Money size section (title-section) — the hero's «دخل وخرج» amounts. */
+    readonly section: readonly [Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>];
 };
 /** Slack in px: sub-pixel rounding on the two engines must not flip a step. */
 export declare const FIT_SLACK = 0.5;

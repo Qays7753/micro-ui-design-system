@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 /**
  * BeforeAfter.test.tsx — the edit's effect table (MICRO-R3-2
  * 4-edit-movement §1/§3/§7 — القرار 89): the row's shape (name · now →
@@ -100,5 +102,39 @@ describe('BeforeAfter (MICRO-R3-2 4-edit-movement — القرار 89)', () => {
     expect(container.querySelector('.mds-skeleton')).toBeTruthy();
     expect(container.querySelector('.mds-before-after-row')).toBeNull();
     expect(container.getAttribute('aria-busy') ?? container.querySelector('dl')?.getAttribute('aria-busy')).toBe('true');
+  });
+});
+
+describe('MICRO-ADMIN: words', () => {
+  it('names both sides, and money rows beside it stay money', () => {
+    const { container } = render(<BeforeAfter heading="ما تغيّر" items={[{ label: 'السعر', now: '1', after: '2' }, { label: 'العنوان', now: { text: 'كراتين' }, after: { text: 'كراتين شحن' } }]} />);
+    expect(container.querySelector('.mds-before-after-row--text')!.textContent).toBe('العنوانكانكراتينصاركراتين شحن');
+    expect(container.querySelectorAll('.mds-money').length).toBeGreaterThanOrEqual(2);
+    expect(container.querySelector('[data-below]')).toBeNull();
+  });
+});
+
+describe("BeforeAfter — the card is the component's own shape (ROUND-FIX ب6, R3/6)", () => {
+  it('the rows are a card (surface, hairline surface-edge, radius-lg, 4/16) with a line between rows; the heading sits outside it', () => {
+    const css = readFileSync(join(__dirname, 'BeforeAfter.css'), 'utf8');
+    const rows = css.slice(css.indexOf('.mds-before-after-rows {'));
+    const block = rows.slice(0, rows.indexOf('}'));
+    expect(block).toContain('background-color: var(--mds-color-surface)');
+    expect(block).toContain('var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    expect(block).toContain('border-radius: var(--mds-radius-lg)');
+    expect(block).toContain('padding: var(--mds-space-4) var(--mds-space-16)');
+    expect(css).toMatch(/\.mds-before-after-row \+ \.mds-before-after-row\s*\{[^}]*line-table/s);
+    const { container } = render(<BeforeAfter heading="بعد الحفظ" items={[{ label: 'الكاش', now: '271.250', after: '264.250' }, { label: 'الحساب', now: '327.250', after: '320.250' }]} />);
+    const heading = container.querySelector('.mds-before-after-heading') as HTMLElement;
+    const card = container.querySelector('.mds-before-after-rows') as HTMLElement;
+    expect(card.contains(heading)).toBe(false);
+    expect(container.querySelectorAll('.mds-before-after-row')).toHaveLength(2);
+  });
+
+  it('the arrow sits WITH the second number — inside the after group — so it drops with it on the 200% font', () => {
+    const { container } = render(<BeforeAfter heading="بعد الحفظ" items={[{ label: 'الكاش', now: '271.250', after: '264.250' }]} />);
+    const after = container.querySelector('.mds-before-after-after') as HTMLElement;
+    expect(after.querySelector('.mds-before-after-arrow')).not.toBeNull();
+    expect(after.querySelector('.mds-money.mds-before-after-after-money')).not.toBeNull();
   });
 });

@@ -733,32 +733,14 @@
   z-index: 2;
 }
 
-/* ── StepList في شاشات الرحلة (نموذج J04/J09/J16) ────── */
+/* ── StepList في شاشات الرحلة (نموذج J04/J09/J16) ──────
+   الدائرة 32 والفجوة 14 وحشوة التسمية وخط العرض صارت خيار
+   size="lg" على المكوّن (276/2)؛ بقيت هنا مسافات الصفحة وحدها. */
 
-/* ul: فوقه 20 من السطر. العناصر بلا هوامش — الفجوة من gap الـol
-   وفق كل شاشة: J04 = 22، J16 = 20، J09 = متلاصقة 60 (النموذج). */
+/* ul: فوقه 20 من السطر — مسافة الصفحة. الفجوة من gap الـol وفق كل
+   شاشة: J04 = 22، J16 = 20، J09 = متلاصقة 60 (النموذج). */
 .sim-start .mds-step-list {
   margin-block-start: var(--mds-space-20);
-}
-
-/* فجوة عمود العلامات 14 (النموذج J04/J09/J16). */
-.sim-start .mds-step-list-item {
-  gap: 14px;
-}
-
-/* الدوائر المرقّمة 32 برمز size.circle-step — أكبر من دائرة
-   الحالة 28 المعتمدة في MANAGE، والفرق داخل شاشات الرحلة
-   وحدها. العلامات (J09) تبقى 28 من المكتبة. */
-.sim-start .mds-step-list-circle:not(.mds-step-list-circle--mark) {
-  inline-size: var(--mds-size-circle-step);
-  block-size: var(--mds-size-circle-step);
-  font-size: calc(var(--mds-size-circle-step) / 2);
-}
-
-/* تسمية الخطوة: النموذج J04/J16 (مرقّمة) أعلى 4 بلا أسفل. */
-.sim-start[data-start-screen='createAccount'] .mds-step-list-label,
-.sim-start[data-start-screen='browser'] .mds-step-list-label {
-  padding-block: var(--mds-space-4) 0;
 }
 
 .sim-start[data-start-screen='createAccount'] .mds-step-list {
@@ -773,23 +755,12 @@
   gap: 0;
 }
 
-/* ── InlineBanner في شاشات الترحيب (J13/J14/J15): النموذج —
-   margin 8 أعلى 12 أسفل، واستدارة radius-md (12). ──────── */
-.sim-start .mds-inline-banner {
-  margin-block: 8px 12px;
-  border-radius: var(--mds-radius-md);
-  /* النموذج J13: الشريط 40 = نص 20 وحشوه 10. */
-  padding-block: 10px;
-}
-
 /* عناوين وأرقام شاشات الرحلة بخط Rubik (النموذج — العناوين
    وأسطر الأرقام). */
 .sim-start-title,
 .sim-start-title-welcome,
 .sim-start-sub,
 .sim-start-time,
-.mds-step-list-heading,
-.mds-step-list-line,
 .sim-start-card-line {
   font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
 }
@@ -907,17 +878,6 @@
   text-align: center;
   color: var(--mds-color-brand-text);
   font-size: var(--mds-type-body-strong-size);
-}
-
-/* ── MICRO-R7 4/03 لوح «ليس عندي حساب Google؟» (component.css
-   كما هو — الشرح يظهر كاملاً ولا يُقص، والإطار على الخانة لا على
-   زر Google). قاعدة اللوح المشتركة ‎.mds-sheet--choice
-   ‎.mds-object-row ‎{flex:none}‎ في Sheet.css بالمكتبة لأنها
-   تنفع كل لوح فيه شرح طويل (4/03 README §2). ── */
-.sim-no-google .mds-object-row-caption {
-  overflow: visible;
-  white-space: normal;
-  text-overflow: clip;
 }
 
 /* «وصل هنا» على زر Google: إطار يبقى حتى أول لمسة. الإطار حول الخانة، لا على زر Google. */

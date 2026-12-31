@@ -1364,6 +1364,18 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "tile (J07) — بطاقات أول يوم برسوم النموذج";
     };
+    readonly 'lab.stepList.lg': {
+        readonly kind: "help";
+        readonly text: "size=\"lg\" — خطوات رحلة الدخول (J04/J16)";
+    };
+    readonly 'lab.inlineBanner.sm': {
+        readonly kind: "help";
+        readonly text: "size=\"sm\" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)";
+    };
+    readonly 'lab.quantityStepper.lg': {
+        readonly kind: "help";
+        readonly text: "size=\"lg\" — عدّاد تفاصيل الإعلان (S12)";
+    };
     readonly 'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";
@@ -2003,6 +2015,22 @@ export declare const arDomains: {
     readonly 'chart.incomplete': {
         readonly kind: "help";
         readonly text: "بيانات غير مكتملة";
+    };
+    readonly 'chart.previousPeriod': {
+        readonly kind: "help";
+        readonly text: "الفترة الماضية";
+    };
+    readonly 'chart.thisPeriod': {
+        readonly kind: "help";
+        readonly text: "هذه الفترة";
+    };
+    readonly 'chart.previousShort': {
+        readonly kind: "help";
+        readonly text: "الماضي";
+    };
+    readonly 'chart.srPrevious': {
+        readonly kind: "screen-reader";
+        readonly text: "والفترة الماضية {value}";
     };
     readonly 'chart.incompleteSr': {
         readonly kind: "screen-reader";

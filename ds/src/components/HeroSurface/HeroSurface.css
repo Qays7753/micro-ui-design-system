@@ -50,7 +50,7 @@
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-on-anchor-secondary);
 }
 
@@ -185,6 +185,71 @@
   color: var(--mds-color-on-anchor-secondary);
 }
 
+/* ROUND-FIX B4 (design-kit/4-dashboard §4.1): «دخل وخرج» — the split
+   under the diff line: two lines, each the word (on-anchor-secondary),
+   the number (Money, white on the anchor) and the change ratio (white —
+   no green, no red inside the hero). */
+/* 4-dashboard §4.1 (ROUND-FIX ب4): «دخل وخرج» — صفّان في عمودين تحت سطر
+   الفرق، من حافة إلى حافة (حشوة السطح تُردّ)، خط شعري فوقهما وبينهما
+   بلون الفاصل على الارتكاز (value-flash-on-anchor). في كل عمود: الكلمة
+   (caption، on-anchor-secondary) ثم المبلغ ونسبة تغيّره على خط الأساس؛
+   النسبة on-anchor دائماً — لا أخضر ولا أحمر داخل السطح. */
+.mds-hero-surface--split {
+  container-type: inline-size;
+}
+
+.mds-hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block-start: var(--mds-space-12);
+  margin-inline: calc(-1 * var(--mds-layout-hero-padding-phone));
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-value-flash-on-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-hero-split-cell {
+  min-inline-size: 0;
+  padding: var(--mds-space-12) var(--mds-layout-hero-padding-phone) var(--mds-space-14);
+}
+
+.mds-hero-split-cell + .mds-hero-split-cell {
+  border-inline-start: var(--mds-border-hairline) solid var(--mds-color-value-flash-on-anchor);
+}
+
+.mds-hero-split-label {
+  display: block;
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-hero-split-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mds-space-4) var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-hero-split-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-badge-icon-gap);
+  color: var(--mds-color-on-anchor);
+}
+
+/* عمودان لا يتسعان (320، وكل خط 200%: الحاوية 16rem = 256 على 100%
+   و512 على 200%) فيصير العمودان سطرين، والفاصل بينهما فوق الثاني. */
+@container (max-width: 16rem) {
+  .mds-hero-split {
+    grid-template-columns: 1fr;
+  }
+
+  .mds-hero-split-cell + .mds-hero-split-cell {
+    border-inline-start: 0;
+    border-block-start: var(--mds-border-hairline) solid var(--mds-color-value-flash-on-anchor);
+  }
+}
+
 /* The « · » between the diff and the source (ت2.3 + §2.2.3 ج5) — the
    same quiet caption 13/20/400 as the line's own text, a separator not
    a word (ds-copy separator tokens, no dictionary entry). */
@@ -292,6 +357,37 @@
 .mds-hero-sparkline svg {
   display: block;
   overflow: visible;
+}
+
+/* 4-dashboard §4.1 (ROUND-FIX ب4): `trend` — the previous period's line
+   lies behind the period's in the same box, continuous and faint (the
+   anchor's own flash), and the period's line turns white at the trend
+   stroke; its «now» point stays brand-signal. */
+.mds-hero-sparkline--trend {
+  position: relative;
+}
+
+.mds-hero-sparkline--trend > svg + svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.mds-hero-sparkline-previous {
+  fill: none;
+  stroke: var(--mds-color-value-flash-on-anchor);
+  stroke-width: var(--mds-size-hero-trend-previous-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mds-hero-sparkline-previous-end {
+  stroke: transparent;
+}
+
+.mds-hero-sparkline--trend .mds-hero-sparkline-line {
+  stroke: var(--mds-color-on-anchor);
+  stroke-width: var(--mds-size-hero-trend-stroke);
 }
 
 .mds-hero-sparkline-line {
