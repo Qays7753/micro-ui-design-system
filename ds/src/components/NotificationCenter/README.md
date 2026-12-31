@@ -1,5 +1,7 @@
 # NotificationCenter — مركز الإشعارات (BATCH2-SPECS §1.23)
 
+> **غير مستعمل في الشاشات المعتمدة — بديله `NotificationsPage`** (micro-r5/2-notifications-search، القرار 91). يبقى بلا حذف حتى قرار المالك في الأرشفة (ROUND-FIX القسم 5).
+
 الحالة: مسودة
 
 الورقة التي يفتحها زر الجرس (`NotificationsButton`) — وليست سجل كائن
