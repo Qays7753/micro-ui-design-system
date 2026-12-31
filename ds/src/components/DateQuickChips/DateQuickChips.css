@@ -40,6 +40,27 @@
   color: inherit;
 }
 
+/* R2/11 (جولة الإصلاح 31/12/2026): أيقونة التقويم فوق خلفية الحبة.
+   الحبة ترسم خلفيتها طبقة ‎::after متموضعة تُرسم بعد المحتوى الساكن
+   (FilterChips)، وFilterChips يرفع تسميته و‎✓ وحدهما؛ فكانت أيقونة
+   التقويم هنا تحتها: مكانها فارغ. نفس رفع FundPicker لع3: الرمز نفسه. */
+.mds-date-quick-chip-icon {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* R2/11: حبة «تاريخ آخر» تتسع للتاريخ كاملاً — سقف 200 خاص برقائق
+   FilterChips المتمررة (23.20)، وهذا الصف يلتف (§1.8-6) فلا مبرر
+   للقصّ. على خط 200% كان «14/07/2026» يظهر «14/07/20…». */
+.mds-date-quick-chip.mds-date-quick-chip--other {
+  max-inline-size: none;
+}
+
+.mds-date-quick-chip--other .mds-filter-chip-label {
+  overflow: visible;
+  text-overflow: clip;
+}
+
 /* The custom date reads with tabular figures inside the chip's own label
    typography (ج7) — the same LTR direction isolation AmountField's digit
    line uses (no unicode-bidi: the browserslist target only partially

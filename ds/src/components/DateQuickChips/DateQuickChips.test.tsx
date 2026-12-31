@@ -120,3 +120,17 @@ describe('DateQuickChips (BATCH2-SPECS §1.8)', () => {
     expect(screen.getByText(ar['dateQuick.choose'].text)).not.toBeNull();
   });
 });
+
+describe('R2/11 (جولة الإصلاح 31/12/2026): أيقونة التقويم فوق خلفية الحبة، والتاريخ كامل على خط 200%', () => {
+  it('the calendar icon is lifted above the drawn pill, and the date chip is not capped at 200', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const css = readFileSync(join(__dirname, 'DateQuickChips.css'), 'utf8');
+    const iconBlocks = css.split('\n.mds-date-quick-chip-icon {');
+    const icon = (iconBlocks[iconBlocks.length - 1] ?? '').split('}')[0];
+    expect(icon).toContain('position: relative');
+    expect(icon).toContain('z-index: var(--mds-layer-sticky)');
+    const other = css.split('\n.mds-date-quick-chip.mds-date-quick-chip--other {')[1]?.split('}')[0] ?? '';
+    expect(other).toContain('max-inline-size: none');
+  });
+});
