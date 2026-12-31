@@ -177,7 +177,7 @@ describe('هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساس�
     const cellText = cells!.textContent ?? '';
     expect(cellText).toContain('التوصيل');
     expect(cellText).toContain('كاش');
-    expect(cellText).toContain('أقل طلب');
+    expect(cellText).toContain('الحد الأدنى للطلب');
     // والصفوف الطويلة (الموقع وساعات التواصل) قائمة عمود واحد بعدها.
     const dealingSurface = cells!.closest('.mds-surface')!;
     const longList = [...dealingSurface.querySelectorAll('dl')].find((dl) => !dl.className.includes('cols-2'));

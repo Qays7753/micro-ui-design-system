@@ -15,7 +15,7 @@ import type * as Clock from '../clock';
    البند 5ج): SIM_OPENED_AT كان Date.now() حقيقياً وقت تحميل الوحدة،
    فبين 21:00 و22:00 UTC كان انتهاء العرض (ساعتان بعد الفتح) يقع قبل
    منتصف الليل بينما الساعة المزيفة (+3س) بعده (اليوم التالي)، فيسقط
-   «ينتهي اليوم» عن العرض فيغادر صدارة «يحتاجك» ويفشل الاختبار — ساعة
+   «ينتهي اليوم» عن العرض فيغادر صدارة «يتطلب إجراءً» ويفشل الاختبار — ساعة
    واحدة كل يوم. هنا فتحٌ معلوم: يوم بيانات المحاكاة (SIM_TODAY
    2026-11-27) الساعة 10:00 UTC، فتنتهي الساعتان بعد الفتح ظهراً
    (12:00) والساعة المزيفة (13:00) بعدها في اليوم نفسه — أياً كانت ساعة
@@ -126,10 +126,10 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     expect(screen.getAllByRole('button').some((b) => (b.textContent ?? '').includes('وافق بـ'))).toBe(false);
   });
 
-  test('ما يُحسم هنا يختفي من «يحتاجك» أيضاً — بلا تحديث للصفحة', async () => {
+  test('ما يُحسم هنا يختفي من «يتطلب إجراءً» أيضاً — بلا تحديث للصفحة', async () => {
     /* تثبيت الساعة عند ثلاث ساعات بعد فتح المحاكاة المعلوم (الوحدة
      * أعلاه): انتهاء العرض (ساعتان بعد الفتح) يقع يومها دائماً فيكون
-     * العرض أول «يحتاجك» — أياً كانت ساعة تشغيل الاختبار. Date وحدها
+     * العرض أول «يتطلب إجراءً» — أياً كانت ساعة تشغيل الاختبار. Date وحدها
      * مزيفة فالمؤقتات الحية كما هي. */
     vi.useFakeTimers({ toFake: ['Date'], now: SIM_OPENED_AT + 3 * 60 * 60 * 1000 });
     render(
@@ -138,7 +138,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    // «يحتاجك» على الشاشة الرئيسية (MICRO-R7 05): بطاقة «ردّ على عرض
+    // «يتطلب إجراءً» على الشاشة الرئيسية (MICRO-R7 05): بطاقة «ردّ على عرض
     // عمر الزعبي» — أول القائمة (ينتهي اليوم) فجملتها الكاملة في
     // الكبيرة ومعها مبلغها.
     const needsText = () => document.querySelector('[data-section-kind="needs-you"]')?.textContent ?? '';
@@ -146,7 +146,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     await press(screen.getByRole('button', { name: 'الإشعارات، 4 غير مقروءة' }));
     await press(approveButton());
     expect(screen.getByText('وافقت على السعر.')).toBeTruthy();
-    // الرجوع إلى الشاشة الرئيسية: بطاقة السعر سقطت من «يحتاجك» —
+    // الرجوع إلى الشاشة الرئيسية: بطاقة السعر سقطت من «يتطلب إجراءً» —
     // القرار في الحالة نفسها التي تقرأها القائمة والصفحة معاً.
     await press(screen.getByRole('button', { name: 'رجوع' }));
     await act(async () => {
@@ -237,7 +237,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     );
     await press(screen.getByText('مراجعة المنصة'));
     await press(screen.getByRole('button', { name: 'الإشعارات' }));
-    expect(screen.getByText('لا إشعارات بعد')).toBeTruthy();
+    expect(screen.getByText('لا توجد إشعارات')).toBeTruthy();
     expect(screen.getByText('هنا يصلك ما يحتاج قرارك في المراجعة.')).toBeTruthy();
   });
 
@@ -260,7 +260,7 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     expect(ordersToday).toBeGreaterThan(0);
     const line = document.querySelector('.sim-morning-message-line')?.textContent ?? '';
     expect(line).toContain(`${arabicCount(ordersToday, ORDERS_NOUN)} اليوم`);
-    expect(line).toContain('فلوس لك تأخرت');
+    expect(line).toContain('مستحقات متأخرة');
     // الضغط يفتح «مشروعي الآن» (الشاشة الرئيسية للمالك)
     await press(screen.getByText('يومك في Zman Greens'));
     await act(async () => {

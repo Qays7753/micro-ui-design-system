@@ -84,7 +84,7 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    type(/أقل طلب/, '2');
+    type(/الحد الأدنى للطلب/, '2');
     type(/سعر الطقم/, '4.2');
     fireEvent.click(screen.getAllByText('متوفر')[0]!.closest('label')!);
     await press(screen.getByRole('button', { name: 'التالي' }));
@@ -169,7 +169,7 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    type(/أقل طلب/, '2');
+    type(/الحد الأدنى للطلب/, '2');
     type(/سعر الطقم/, '4.2');
     fireEvent.click(screen.getAllByText('متوفر')[0]!.closest('label')!);
     await press(screen.getByRole('button', { name: 'التالي' }));

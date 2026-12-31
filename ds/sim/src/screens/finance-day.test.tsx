@@ -17,7 +17,7 @@ import type * as Clock from '../clock';
    البند 5ج): SIM_OPENED_AT كان Date.now() حقيقياً وقت تحميل الوحدة،
    فبين 21:00 و22:00 UTC كان انتهاء العرض (ساعتان بعد الفتح) يقع قبل
    منتصف الليل بينما الساعة المزيفة (+3س) بعده (اليوم التالي)، فيسقط
-   «ينتهي اليوم» عن العرض فيغادر صدارة «يحتاجك» ويفشل الاختبار — ساعة
+   «ينتهي اليوم» عن العرض فيغادر صدارة «يتطلب إجراءً» ويفشل الاختبار — ساعة
    واحدة كل يوم. هنا فتحٌ معلوم: يوم بيانات المحاكاة (SIM_TODAY
    2026-11-27) الساعة 10:00 UTC، فتنتهي الساعتان بعد الفتح ظهراً
    (12:00) والساعة المزيفة (13:00) بعدها في اليوم نفسه — أياً كانت ساعة
@@ -106,13 +106,13 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     fireEvent.change(priceField, { target: { value: '145.750' } });
     await press(screen.getByRole('button', { name: 'حفظ' }));
     // اليوم: بيع مباشر — «حصّلت المبلغ كاملاً» (الافتراضي) من الحساب
-    const fundChips = screen.getAllByRole('radio').filter((r) => /الحساب/.test(r.textContent ?? ''));
+    const fundChips = screen.getAllByRole('radio').filter((r) => /حساب/.test(r.textContent ?? ''));
     await press(fundChips[fundChips.length - 1]!);
     await press(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
     // رصيد الحساب 327.250 + 145.750 = 473.000 — بلطة Tile
     const bankCell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
-      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الحساب');
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'حساب');
     expect(bankCell?.textContent).toContain('1,524.750'); // 1.379.000 + 145.750
   });
 
@@ -125,13 +125,13 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحويل');
-    // الافتراضي من النقد (الكاش) إلى الحساب — اكتب المبلغ واحفظ.
+    // الافتراضي من النقد (الكاش) إلى الحساب — أدخل المبلغ واحفظ.
     type(/المبلغ/, '45');
     const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     await press(save);
     await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
     const bankCell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
-      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الحساب');
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'حساب');
     expect(bankCell?.textContent).toContain('1,424.000'); // 1.379.000 + 45
   });
 
@@ -144,9 +144,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '45');
     // الصندوقان نفسهما (الافتراضيان مختلفان — اجعل «إلى» كـ«من»)
-    await pickFund(/^الكاش/, 1);
+    await pickFund(/^نقد/, 1);
     expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
-    await pickFund(/^الحساب/, 1);
+    await pickFund(/^حساب/, 1);
     expect(screen.queryByText('من وإلى لا يكونان الصندوق نفسه.')).toBeNull();
   });
 
@@ -174,7 +174,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
       .closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '35');
-    await pickFund(/^الكاش/);
+    await pickFund(/^نقد/);
     await press(save);
     // المتبقي 152.500 د ظاهر في صف الدين
     expect(screen.getAllByText(/^152$/).length).toBeGreaterThanOrEqual(1);
@@ -185,7 +185,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // بطاقة «الكاش» (القرار 88 §3/M01: الاسم على البطاقة، والاسم الكامل
     // «الكاش» يبقى للبيانات) — الضغط يفتح ورقة الصندوق.
     const cashCard = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
-      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الكاش')!;
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'نقد')!;
     await press(cashCard);
     // ورقة الصندوق تحمل رصيده (القسم خلفها بلطات Tile الحقيقية بلا سطر رصيد)
     expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(1);
@@ -202,7 +202,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('حفظ المسودة من ورقتها يرفعها للحركات (س6)', async () => {
     await ownerFinance();
-    // MICRO-R7 (2/05): مسودة «يحتاجك» عنصر NeedsYou — صفّه (onClick من
+    // MICRO-R7 (2/05): مسودة «يتطلب إجراءً» عنصر NeedsYou — صفّه (onClick من
     // المكوّن) يفتح ورقتها؛ النقرة الصريحة كما بلاطة الدرج.
     const draftRow = [...document.querySelectorAll('.mds-needs-you [data-ds-row], .mds-needs-you button')].find((el) =>
       el.textContent?.includes('رول طباعة UV DTF — تجربة'),
@@ -215,7 +215,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
     // رصيد الكاش بعد الخصم في قطعة MoneyQuad (MICRO-R7 2/08)
     const cashCell2 = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
-      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'الكاش');
+      .find((el) => el.querySelector('.mds-money-quad-name')?.textContent === 'نقد');
     expect(cashCell2?.textContent).toContain('885.750');
   });
 
@@ -237,9 +237,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(quadCss).toMatch(/container-type:\s*inline-size/s);
   });
 
-  test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {
+  test('بطاقات «يتطلب إجراءً» في اليوم تفتح ورقة الكائن (§5.1)', async () => {
     /* تثبيت الساعة عند ثلاث ساعات بعد الفتح المعلوم (الوحدة أعلاه):
-     * انتهاء العرض (ساعتان بعد الفتح) يومها دائماً فيكون أول «يحتاجك»
+     * انتهاء العرض (ساعتان بعد الفتح) يومها دائماً فيكون أول «يتطلب إجراءً»
      * (وزره «اعرض السعر») — أياً كانت ساعة التشغيل. Date وحدها مزيفة
      * فالمؤقتات الحية كما هي. */
     vi.useFakeTimers({ toFake: ['Date'], now: SIM_OPENED_AT + 3 * 60 * 60 * 1000 });
@@ -249,7 +249,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
       </SimProvider>,
     );
     await press(screen.getByText('Zman Greens'));
-    /* MICRO-R7 (05 §4): بطاقة «يحتاجك» الواحدة NeedsYou — أول القائمة
+    /* MICRO-R7 (05 §4): بطاقة «يتطلب إجراءً» الواحدة NeedsYou — أول القائمة
      * غالباً العرض (ينتهي اليوم) فيكون الكبيرة وزره «اعرض السعر» يفتح
      * صفحة التوصيلة، وإن نزل صفاً فضغط الصف يفتح الشيء نفسه — أياً كان
      * موقعه بحسب الساعة، الاثنان يفتحان ورقة ت1. */

@@ -29,8 +29,8 @@ import { dateDisplay } from '../../../format';
 import { fieldToFils, filsToField, FormBody } from './shared';
 
 const WORDS = {
-  collect: { title: 'دين قديم لك', caption: 'فلوس لك عند شخص قبل استعمال مايكرو.', save: 'احفظ الدين' },
-  pay: { title: 'دين قديم عليك', caption: 'فلوس عليك لشخص قبل استعمال مايكرو.', save: 'احفظ الدين' },
+  collect: { title: 'مستحق سابق', caption: 'فلوس لك عند شخص قبل استعمال مايكرو.', save: 'احفظ الدين' },
+  pay: { title: 'التزام سابق', caption: 'فلوس عليك لشخص قبل استعمال مايكرو.', save: 'احفظ الدين' },
 } as const;
 
 export function PriorDebtForm({

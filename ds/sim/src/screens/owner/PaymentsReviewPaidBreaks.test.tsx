@@ -1,6 +1,6 @@
 /**
  * PaymentsReviewPaidBreaks.test.tsx — أمر 24/12 (ج1): أجوبة الدفعات في
- * «راجع فلوسك» عبر الشاشة — إصلاح عطل البند 188 (markPaid بمعرّف حركة
+ * «مطابقة الرصيد» عبر الشاشة — إصلاح عطل البند 188 (markPaid بمعرّف حركة
  * مخترع: الدفعات تُغلق والرصيد لا يتحرك). المفتاح مطفأ في main (أمر
  * المنسق — يُقلب مع 0.20.0 وحدها)؛ هذا الملف يشغّله في جهازه وحده:
  *
@@ -181,7 +181,7 @@ describe('أمر 24/12 ج1 — أجوبة الدفعات عبر الشاشة (ا
     // التصنيف ومصدر الدفع ثم «حفظ» — فعل واحد بالنموذج القائم نفسه.
     press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'كهرباء ومياه')!);
     await settle(120);
-    press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'الكاش')!);
+    press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'نقد')!);
     await settle(120);
     press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'حفظ')!);
     await settle(600);

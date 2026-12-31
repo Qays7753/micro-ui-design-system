@@ -1,9 +1,9 @@
 /**
- * dashboardNext.test.tsx — رحلة «أرقام مشروعك» القادمة خلف المفتاح
+ * dashboardNext.test.tsx — رحلة «لوحة المؤشرات» القادمة خلف المفتاح
  * (design-kit/4-dashboard — أمر المالك 27/12/2026): المفتاح يُفتح داخل
  * هذا الملف وحده (vi.mock) فلا أثر له على main. D01 اللوحة الكاملة
  * بأرقامها من بذرة المحاكاة، والمقارنة مع «المالية» للفترة نفسها
- * («معك الآن» = بطل «المالية»، و«لك» و«عليك» = بطاقتيها)، وD02
+ * («الرصيد المتاح» = بطل «المالية»، و«لك» و«عليك» = بطاقتيها)، وD02
  * المبالغ مخفية (‎?dash=hidden والتبديل حي)، وD03 شهر فيه خسارة
  * (‎?dash=loss — حزيران 2026 من البذرة)، وD04 مشروع جديد بلا حركات
  * (‎?dash=new)، وD05 بعد الضغط (يوم، وبند، وإنجاز)، والرجوع يعيد إلى
@@ -56,7 +56,7 @@ function renderApp() {
 async function openDashboardFromToday() {
   renderApp();
   await press(screen.getByText('Zman Greens'));
-  await press(screen.getByRole('button', { name: 'أرقام مشروعك' }));
+  await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
   await act(async () => {
     await new Promise((r) => setTimeout(r, 200));
   });
@@ -110,7 +110,7 @@ const salesWeek = last7.reduce(
 );
 const salesAvgText = moneyText(Math.round(salesWeek / 7 / 1000) * 1000);
 
-describe('«أرقام مشروعك» القادمة خلف المفتاح', () => {
+describe('«لوحة المؤشرات» القادمة خلف المفتاح', () => {
   test('زر «المؤشرات» في «مشروعي الآن» يفتحها، والرجوع يعيد إلى الشاشة نفسها', async () => {
     await openDashboardFromToday();
     expect(screen.getByText('ربحك هذا الشهر')).toBeTruthy();
@@ -139,14 +139,14 @@ describe('«أرقام مشروعك» القادمة خلف المفتاح', () 
       moneyText(month.netSales),
     );
 
-    // مالك: معك الآن = مجموع الصناديق، و«لك» و«عليك» من الخطوط المفتوحة.
-    expect(cellOf('معك الآن')).toContain(cashText);
+    // مالك: الرصيد المتاح = مجموع الصناديق، و«لك» و«عليك» من الخطوط المفتوحة.
+    expect(cellOf('الرصيد المتاح')).toContain(cashText);
     expect(cellOf('لك')).toContain(forYouText);
     expect(cellOf('عليك')).toContain(againstYouText);
     expect(cellOf('مصروف يومي')).toContain('17');
     expect(cellOf('الطلب الواحد')).toContain('238');
 
-    // يحتاجك: أقرب دفعة، والطلبات المسلّمة بلا دفع، وأكثر مصروف زاد.
+    // يتطلب إجراءً: أقرب دفعة، والطلبات المسلّمة بلا دفع، وأكثر مصروف زاد.
     expect(screen.getByText('دفعة عليك بعد 4 أيام')).toBeTruthy();
     expect(screen.getByText(/45.000 د لإيجار المحل/)).toBeTruthy();
     expect(screen.getByText('طلب واحد سُلّم ولم يُدفع')).toBeTruthy();
@@ -177,15 +177,15 @@ describe('«أرقام مشروعك» القادمة خلف المفتاح', () 
     expect(screen.getByText('حصّلت')).toBeTruthy();
 
     // التفاصيل: المداخل الأربعة.
-    expect(screen.getByText('كيف حُسب ربحك')).toBeTruthy();
+    expect(screen.getByText('قائمة الدخل')).toBeTruthy();
     expect(screen.getByText('الأكثر مبيعاً')).toBeTruthy();
     expect(screen.getByText('الأكثر ربحاً')).toBeTruthy();
-    expect(screen.getByText('ما لك وما عليك')).toBeTruthy();
+    expect(screen.getByText('المركز المالي')).toBeTruthy();
   }, 45000);
 
-  test('المقارنة مع «المالية»: «معك الآن» = بطلها، و«لك» و«عليك» = بطاقتيها — وربح الشهر = قائمة الدخل', async () => {
+  test('المقارنة مع «المالية»: «الرصيد المتاح» = بطلها، و«لك» و«عليك» = بطاقتيها — وربح الشهر = قائمة الدخل', async () => {
     await openDashboardFromToday();
-    const dashCash = cellOf('معك الآن');
+    const dashCash = cellOf('الرصيد المتاح');
     const dashForYou = cellOf('لك');
     const dashAgainst = cellOf('عليك');
     const dashProfit = document.querySelector('.sim-dash-hero-big')?.textContent ?? '';
@@ -213,18 +213,18 @@ describe('«أرقام مشروعك» القادمة خلف المفتاح', () 
     expect(dashForYou).toContain(forYouText);
     expect(dashAgainst).toContain(againstYouText);
 
-    // «كيف حُسب ربحك» (قائمة الدخل): صافي الربح = رقم البطل.
+    // «قائمة الدخل» (قائمة الدخل): صافي الربح = رقم البطل.
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'مشروعي الآن')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
-    await press(screen.getByRole('button', { name: 'أرقام مشروعك' }));
+    await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
     expect(document.querySelector('.sim-dash-hero-big')?.textContent).toContain(moneyText(month.netProfit));
     expect(dashProfit).toContain(moneyText(month.netProfit));
-    await press(screen.getByText('كيف حُسب ربحك'));
+    await press(screen.getByText('قائمة الدخل'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
@@ -239,13 +239,13 @@ describe('«أرقام مشروعك» القادمة خلف المفتاح', () 
 
     // البطل والبطاقات: «••••» مكان كل مبلغ.
     expect(document.querySelector('.sim-dash-hero-big')?.textContent).toContain('••••');
-    expect(cellOf('معك الآن')).toContain('••••');
+    expect(cellOf('الرصيد المتاح')).toContain('••••');
     expect(cellOf('لك')).toContain('••••');
     expect(document.querySelector('.sim-dash-sales-total')?.textContent).toContain('••••');
     // محور المبيعات بلا أرقام، والمعدل غائب.
     expect(document.querySelector('.sim-dash-bars-axis')?.children.length).toBe(0);
     expect(screen.queryByText(/في اليوم/)).toBeNull();
-    // سطور «يحتاجك»: مبالغها نقاط، والنسبة سقطت من «زاد».
+    // سطور «يتطلب إجراءً»: مبالغها نقاط، والنسبة سقطت من «زاد».
     expect(screen.getByText(/•••• د لإيجار المحل/)).toBeTruthy();
     expect(screen.getByText(/بقي لك •••• د/)).toBeTruthy();
     expect(screen.getByText('المواد والتغليف زاد')).toBeTruthy();
@@ -270,16 +270,16 @@ describe('«أرقام مشروعك» القادمة خلف المفتاح', () 
     expect(screen.getByText('خسارتك هذا الشهر')).toBeTruthy();
     expect(document.querySelector('.sim-dash-hero-big')?.textContent).toContain('95.000');
     expect(screen.getByText('مصاريفك أكبر من مبيعاتك')).toBeTruthy();
-    // أول سطر «يحتاجك»: الخسارة بالنقطة الحمراء.
+    // أول سطر «يتطلب إجراءً»: الخسارة بالنقطة الحمراء.
     expect(screen.getByText('خسرت هذا الشهر')).toBeTruthy();
     expect(screen.getByText(/95.000 د، والمصاريف هي السبب/)).toBeTruthy();
     expect(document.querySelector('.sim-dash-needs-dot--problem')).not.toBeNull();
     // خط الصفر مرسوم: أربعة مسارات في الرسم (الصفر والمساحة والسابق والحالي).
     expect(document.querySelectorAll('.sim-dash-hero-chart svg path').length).toBe(4);
     // لا دفعة قادمة في تلك اللحظة (مواعيد البذرة تبدأ في تشرين الأول) —
-    // سطر الخسارة وحده في «يحتاجك».
+    // سطر الخسارة وحده في «يتطلب إجراءً».
     expect(screen.queryByText(/دفعة عليك/)).toBeNull();
-    // لا ديون بعد في تلك اللحظة: لك وعليك صفرا البذرة، والطلب الواحد «—».
+    // لا ديون بعد في تلك اللحظة: المستحقات والالتزامات صفرا البذرة، والطلب الواحد «—».
     expect(cellOf('لك')).toContain('0.000');
     expect(cellOf('عليك')).toContain('0.000');
     expect(cellOf('الطلب الواحد')).toContain('—');
@@ -288,12 +288,12 @@ describe('«أرقام مشروعك» القادمة خلف المفتاح', () 
   test('D04 (‎?dash=new): مشروع جديد بلا حركات — الفرغ ثم «مالك»', async () => {
     await openByMeasure('?dash=new');
 
-    expect(screen.getByText('سجّل أول عملية بيع، وستظهر أرقامك هنا')).toBeTruthy();
+    expect(screen.getByText('سجّل أول عملية بيع، وستظهر مؤشراتك هنا')).toBeTruthy();
     // بلا فترة ولا بطل: الشبكة الظاهرة للفترة غائبة، وزر البيع يفتح ورقته.
     expect(screen.queryByText('الأسبوع')).toBeNull();
     expect(screen.queryByText('ربحك هذا الشهر')).toBeNull();
-    // معك الآن = مجموع حركتي الافتتاح من البذرة.
-    expect(cellOf('معك الآن')).toContain(moneyText(2864500 + 3014750));
+    // الرصيد المتاح = مجموع حركتي الافتتاح من البذرة.
+    expect(cellOf('الرصيد المتاح')).toContain(moneyText(2864500 + 3014750));
     expect(cellOf('لك')).toContain('0.000');
     expect(cellOf('عليك')).toContain('0.000');
     expect(cellOf('مصروف يومي')).toContain('0');

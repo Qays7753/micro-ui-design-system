@@ -25,6 +25,10 @@ export interface StepListStep {
   line?: string;
   /** MICRO-R8: ما يُفعل في هذه الخطوة (زر أو حقل). يظهر تحتها وهي `now` فقط. */
   content?: ReactNode;
+  /** جولة الإصلاح (R3/8 — design-kit/10-help-photo-install ‏.sp): صورة الزر
+   *  الذي سيضغطه المستخدم في هذه الخطوة، أيقونة 24 على ميدالية 44 في طرف
+   *  السطر. حين تحمله أي خطوة صار بين السطور فاصل شعري (النموذج نفسه). */
+  trailing?: ReactNode;
   /** `done` | `now` | `next` — defaults to `next`. */
   state?: StepListStepState;
 }

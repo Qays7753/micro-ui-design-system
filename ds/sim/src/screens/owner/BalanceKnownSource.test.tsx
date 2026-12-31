@@ -68,7 +68,7 @@ describe('معرفة الرصيد من مصدر واحد — fundOpeningKnown ي
       dispatch!({ type: 'toggles/set', patch: { unknownOpening: true } });
     });
     await settle();
-    expect(has('رصيد الكاش المسجَّل غير معروف. راجع فلوسك. أدخل الموجود في الصناديق.')).toBe(true);
+    expect(has('رصيد النقد المسجَّل غير معروف حتى المطابقة. أدخل الموجود في الصناديق.')).toBe(true);
     // الكاش غير معروف: لا رقم له في الورقة — والحساب معروف برقمه.
     expect(has(balanceOf('cash'))).toBe(false);
     expect(has(balanceOf('account'))).toBe(true);

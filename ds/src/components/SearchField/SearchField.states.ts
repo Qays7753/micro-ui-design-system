@@ -9,7 +9,6 @@ export const SearchFieldStates = [
   'default',
   'focused',
   'disabled',
-  'withText',
-] as const;
+  'withText', 'results', 'message'] as const;
 
 export type SearchFieldStateId = (typeof SearchFieldStates)[number];

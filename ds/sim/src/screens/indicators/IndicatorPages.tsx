@@ -14,8 +14,7 @@ import {
   Statement,
   Surface,
   type StatementRow,
-  type StatementSection,
-} from '@micro/ds';
+  type StatementSection, t } from '@micro/ds';
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { FUNDS, SIM_TODAY } from '../../data';
@@ -58,7 +57,7 @@ function useFiguresInput(): FiguresInput {
 function backNameOf(state: ReturnType<typeof useSim>): string {
   return (
     SCREEN_NAMES[(state.ui.prevScreen ?? 'indicators') as keyof typeof SCREEN_NAMES]
-    ?? 'أرقام مشروعك'
+    ?? 'لوحة المؤشرات'
   );
 }
 
@@ -97,7 +96,7 @@ export function IncomeListScreen() {
     ...(f.keptPrepayments > 0
       ? [{ mode: 'item', label: 'دفعات محتفَظ بها', amount: { value: moneyText(f.keptPrepayments), direction: 'in' } } as StatementRow]
       : []),
-    { mode: 'item', label: 'المرجّع والخصم', amount: { value: moneyText(Math.abs(f.returnsAndDiscounts)), direction: 'out' } },
+    { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: moneyText(Math.abs(f.returnsAndDiscounts)), direction: 'out' } },
     { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: moneyText(f.netSales), direction: 'in' } },
     { mode: 'item', label: 'المصاريف', amount: { value: moneyText(f.expenses), direction: 'out' } },
     ...byCat.map(
@@ -130,19 +129,19 @@ export function IncomeListScreen() {
   }
 
   const sections: StatementSection[] = empty
-    ? [{ rows: [{ mode: 'note', label: 'لا شيء مسجّل في هذه الفترة' }] }]
+    ? [{ rows: [{ mode: 'note', label: 'لا توجد بيانات لهذه الفترة' }] }]
     : [{ title: periodTitleOf(state.dashboardPeriod, SIM_TODAY), rows }];
 
   return (
     <div className="sim-screen" data-sim-screen-body="incomeList">
-      <ContextBarShell variant="sub" title="كيف حُسب ربحك" backTo={backNameOf(state)} />
+      <ContextBarShell variant="sub" title="قائمة الدخل" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         {/* البند 17: «بيانات غير مكتملة» تظهر هنا أيضاً — السطر نفسه من
             §3.4 في سطح فوق القائمة (أولاً، لأنه يغيّر الثقة بالرقم). */}
         {f.incomplete ? (
           <Surface className="sim-indicator-note">
             <ClockIcon size={14} />
-            <span>تسجيلك ناقص</span>
+            <span>{t('l.incomplete')}</span>
           </Surface>
         ) : null}
         <Statement items={sections} state={empty ? 'empty' : 'idle'} />
@@ -197,7 +196,7 @@ export function FinancialPositionScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="financialPosition">
-      <ContextBarShell variant="sub" title="ما لك وما عليك" backTo={backNameOf(state)} />
+      <ContextBarShell variant="sub" title="المركز المالي" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         <p className="mds-type-caption sim-position-caption">حتى اليوم.</p>
         <Statement
@@ -209,7 +208,7 @@ export function FinancialPositionScreen() {
               rows: [
                 {
                   mode: 'total',
-                  label: 'قيمة مشروعك',
+                  label: t('rep.networth'),
                   /* القرار 85 §2.4: موجب أخضر؛ وتحت الصفر يرسمه Money
                      نفسه «−» أحمر (بلا اتجاه)، وف6 يكفيه بالعلامة هنا؛
                      كلمة «ينقصك» في جملة اللوحة. */
@@ -227,7 +226,7 @@ export function FinancialPositionScreen() {
         <Surface density="list">
           <ObjectRow
             leading={false}
-            label="من أين جاءت قيمة مشروعك"
+            label={t('rep.sources')}
             trailing={<ForwardIcon size={16} />}
             onPress={() => dispatch({ type: 'ui/navigate', screen: 'netWorthSources', kind: 'forward' })}
           />
@@ -249,7 +248,7 @@ export function NetWorthSourcesScreen() {
     // رصيد افتتاحي غير معروف: هو وصافي القيمة «غير معروف حتى المطابقة».
     rows.push(
       { mode: 'item', label: 'الرصيد الافتتاحي', amount: { value: 0, unknown: true } },
-      { mode: 'total', label: 'قيمة مشروعك', amount: { value: 0, unknown: true } },
+      { mode: 'total', label: 'صافي قيمة المشروع', amount: { value: 0, unknown: true } },
     );
   } else {
     /* القرار 85 §2.4: الرصيد الافتتاحي عادي، والإيداعات أخضر، والسحوبات
@@ -273,7 +272,7 @@ export function NetWorthSourcesScreen() {
     // المعيار 25: الرقم الأخير = رقم «المركز المالي» ورقم اللوحة دائماً.
     rows.push({
       mode: 'total',
-      label: 'قيمة مشروعك',
+      label: t('rep.networth'),
       amount: {
         value: moneyText(nw.netWorth ?? 0),
         direction: (nw.netWorth ?? 0) > 0 ? 'in' : undefined,
@@ -282,7 +281,7 @@ export function NetWorthSourcesScreen() {
   }
   return (
     <div className="sim-screen" data-sim-screen-body="netWorthSources">
-      <ContextBarShell variant="sub" title="من أين جاءت قيمة مشروعك" backTo={backNameOf(state)} />
+      <ContextBarShell variant="sub" title="مصادر صافي القيمة" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         <Statement items={[{ rows }]} />
       </div>

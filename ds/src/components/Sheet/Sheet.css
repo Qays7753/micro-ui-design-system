@@ -524,3 +524,110 @@
 }
 
 /* ── 3. تقليل الحركة ── موجود في Sheet.css: يظهر في مكانه بلا انزلاق. */
+
+/* ═══ MICRO-ADMIN (31/12/2026): النافذة على اللابتوب. breakpoint.laptop-min
+   = 1024 على جذر 16 = 64rem. دون هذا العرض لا يتغير شيء. ═══ */
+
+/* نافذة السبب: آخر المحتوى لا يبقى تحت شريط الإرسال، بكل عرض. */
+.mds-sheet--side .mds-sheet-body:has(.mds-action-bar) {
+  padding-block-end: calc(
+    var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block) +
+    env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)
+  );
+}
+@media (min-width: 64rem) {
+  /* من الجانب: بكامل الارتفاع في نهاية الشاشة، والمحتوى بجانبها يُقرأ. */
+  .mds-sheet--side {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  .mds-sheet--side .mds-sheet-scrim {
+    background-color: transparent;
+  }
+
+  .mds-sheet.mds-sheet--side .mds-sheet-panel {
+    --mds-sheet-window-exit: translateX(-100%);
+
+    box-sizing: border-box;
+    inline-size: var(--mds-size-window-width);
+    max-inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+    border-inline-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+    animation-name: mds-sheet-side-in;
+  }
+
+  [dir='ltr'] .mds-sheet.mds-sheet--side .mds-sheet-panel {
+    --mds-sheet-window-exit: translateX(100%);
+
+    animation-name: mds-sheet-side-in-ltr;
+  }
+
+  /* شريط الحفظ في أسفل النافذة، لا في أسفل الشاشة كلها. */
+  .mds-sheet--side .mds-action-bar {
+    position: absolute;
+  }
+
+  /* في الوسط: التأكيد. */
+  .mds-sheet--center {
+    align-items: center;
+  }
+
+  .mds-sheet.mds-sheet--center .mds-sheet-panel {
+    --mds-sheet-window-exit: translateY(var(--mds-space-8));
+
+    inline-size: var(--mds-size-window-width);
+    max-inline-size: 100%;
+    border-radius: var(--mds-radius-xl);
+    animation-name: mds-sheet-center-in;
+  }
+
+  .mds-sheet--center.mds-sheet--closing .mds-sheet-panel {
+    opacity: 0;
+    transition-property: transform, opacity;
+  }
+
+  .mds-sheet--center .mds-sheet-handle {
+    visibility: hidden;
+  }
+
+  /* الزران جنباً إلى جنب: الآمن أولاً كما هو. */
+  .mds-sheet--center .mds-sheet-buttons {
+    flex-direction: row;
+  }
+
+  .mds-sheet--center .mds-sheet-buttons .mds-button {
+    flex: 1 1 0;
+    inline-size: auto;
+  }
+}
+
+@keyframes mds-sheet-side-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes mds-sheet-side-in-ltr {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes mds-sheet-center-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mds-space-8));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

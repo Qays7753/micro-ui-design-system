@@ -64,7 +64,7 @@ describe('الأداة 3 «كم أحتاج أن أبيع؟» — معيار 38',
   test('المصاريف 0 وبلا هدف ⇒ 0 وحدة (نتيجة صحيحة)، والسعر 0 مرفوض', () => {
     const { result } = computeSalesQuantity({ price: 10_000, unitCost: 6_000, expenses: 0, target: null })!;
     expect(result!.units).toBe(0);
-    expect(salesQuantityErrors({ price: 0, unitCost: 6_000, expenses: 0, target: null }).price).toBe('اكتب مبلغاً أكبر من صفر.');
+    expect(salesQuantityErrors({ price: 0, unitCost: 6_000, expenses: 0, target: null }).price).toBe('أدخل مبلغاً أكبر من صفر.');
   });
 
   test('معيار 39: سعر 6 وتكلفة 6 ⇒ لا عدد بل الحالة، ولا رقم في مكان النتيجة', () => {

@@ -2,7 +2,7 @@
  * R4-36 — ساعات التواصل في محرر الإعلان (S-05 الخطوة 3): تحليل رقمي
  * بالدقائق يقبل «9:00 ص إلى 5:00 م» (كانت مقارنة معجمية ترفض أطول نطاق
  * عمل طبيعي)، ويرفض الصيغة غير الرقمية برسالة واضحة. R4-40 — ورقة
- * «التحديث السريع» بقواعد المحرر نفسها: أقل طلب 3 بمضاعف 10 لا يُحفظ.
+ * «التحديث السريع» بقواعد المحرر نفسها: الحد الأدنى للطلب 3 بمضاعف 10 لا يُحفظ.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
@@ -97,7 +97,7 @@ describe('R4-36 — ساعات التواصل بتحليل رقمي في الم�
 });
 
 describe('R4-40 — التحديث السريع بقواعد المحرر نفسها', () => {
-  test('أقل طلب 3 بمضاعف 5 لا يُحفظ — والرسالة نفسها — و10 يُحفظ', async () => {
+  test('الحد الأدنى للطلب 3 بمضاعف 5 لا يُحفظ — والرسالة نفسها — و10 يُحفظ', async () => {
     await openOwnListingDetails();
     await press(screen.getAllByText('تحديث سريع').find((b) => b.closest('button'))!);
     await waitFor(() => {
@@ -106,14 +106,14 @@ describe('R4-40 — التحديث السريع بقواعد المحرر نفس
     // البداية: قيم الإعلان سليمة فالحفظ مفعّل.
     const saveBtn = () => screen.getByText('احفظ').closest('button')!;
     expect((saveBtn() as HTMLButtonElement).disabled).toBe(false);
-    // أقل طلب 3 ليس من مضاعفات 5 — رسالة المحرر نفسها والحفظ معطّل.
-    const minInput = screen.getByLabelText('أقل طلب');
+    // الحد الأدنى للطلب 3 ليس من مضاعفات 5 — رسالة المحرر نفسها والحفظ معطّل.
+    const minInput = screen.getByLabelText('الحد الأدنى للطلب');
     fireEvent.change(minInput, { target: { value: '3' } });
     await waitFor(() => {
-      expect(screen.getAllByText('أقل طلب يجب أن يكون من مضاعفات 5.').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('الحد الأدنى للطلب يجب أن يكون من مضاعفات 5.').length).toBeGreaterThan(0);
     });
     expect((saveBtn() as HTMLButtonElement).disabled).toBe(true);
-    // قيمة سالبة أو صفر: رسالة أقل طلب نفسها.
+    // قيمة سالبة أو صفر: رسالة الحد الأدنى للطلب نفسها.
     fireEvent.change(minInput, { target: { value: '0' } });
     await waitFor(() => {
       expect(screen.getAllByText('اكتب أقل كمية تقبلها.').length).toBeGreaterThan(0);

@@ -29,8 +29,7 @@ import {
   Button,
   AmountField,
   Sheet,
-  BackIcon,
-} from '@micro/ds';
+  BackIcon, t } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { SimEdgeBack } from '../../motion/edgeBack';
@@ -71,7 +70,7 @@ export function FundsScreen() {
         <div className="sim-screen__body">
           {/* F01: «معك الآن» والمجموع 30 — وF07: «غير معروف» بلا أرقام */}
           <div className="sim-funds-total">
-            <small>معك الآن</small>
+            <small>{t('balance.withYouNow')}</small>
             {accountUnknown || !totalKnown ? (
               <span className="sim-funds-unknown">غير معروف</span>
             ) : (
@@ -84,7 +83,7 @@ export function FundsScreen() {
               align="center"
               corner="none"
               amountBand={band}
-              label="الكاش"
+              label="نقد"
               leading={<FundCashIcon />}
               value={
                 <Money
@@ -122,7 +121,7 @@ export function FundsScreen() {
                 align="center"
                 corner="none"
                 amountBand={band}
-                label="الحساب"
+                label="حساب"
                 leading={<FundBankIcon />}
                 /* F07: «غير معروف» بلا أرقام، وسطره «اكتب رصيدك» يفتح
                     ورقة كتابة الرصيد */
@@ -151,7 +150,7 @@ export function FundsScreen() {
             {accountMissing ? (
               /* F02: «راجع فلوسك» وحدها — لا تحويل ولا دمج بصندوق واحد */
               <ObjectRow
-                label="راجع فلوسك"
+                label={t('op.reconcile')}
                 caption="عدّ ما معك وقارنه"
                 leading={<FundsReviewIcon size={22} />}
                 trailing={<BackIcon size={16} />}
@@ -168,7 +167,7 @@ export function FundsScreen() {
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
                 />
                 <ObjectRow
-                  label="راجع فلوسك"
+                  label={t('op.reconcile')}
                   caption="عدّ ما معك وقارنه"
                   leading={<FundsReviewIcon size={22} />}
                   trailing={<BackIcon size={16} />}
@@ -176,7 +175,7 @@ export function FundsScreen() {
                 />
                 <ObjectRow
                   label="ادمج الصندوقين"
-                  caption="راجع فلوسك أولاً"
+                  caption="مطابقة الرصيد أولاً"
                   leading={<FundsMergeIcon size={22} />}
                   trailing={<BackIcon size={16} />}
                   onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
@@ -191,7 +190,7 @@ export function FundsScreen() {
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
                 />
                 <ObjectRow
-                  label="راجع فلوسك"
+                  label={t('op.reconcile')}
                   caption="عدّ ما معك وقارنه"
                   leading={<FundsReviewIcon size={22} />}
                   trailing={<BackIcon size={16} />}
@@ -199,7 +198,7 @@ export function FundsScreen() {
                 />
                 <ObjectRow
                   label="ادمج الصندوقين"
-                  caption="يصير كله في الكاش"
+                  caption="يصير كله في النقد"
                   leading={<FundsMergeIcon size={22} />}
                   trailing={<BackIcon size={16} />}
                   onPress={() => setMergeAsk(true)}
@@ -207,7 +206,7 @@ export function FundsScreen() {
               </>
             ) : (
               <ObjectRow
-                label="راجع فلوسك"
+                label={t('op.reconcile')}
                 caption="عدّ ما معك وقارنه"
                 leading={<FundsReviewIcon size={22} />}
                 trailing={<BackIcon size={16} />}
@@ -244,9 +243,9 @@ function MergeConfirmSheet({ cash, account, onDismiss }: { cash: number; account
        variant="choice". */
     <Sheet label="تدمج الصندوقين؟" variant="choice" onDismiss={onDismiss}>
       <div className="sim-funds-merge">
-        <MergeBox label="الكاش" amount={cash} icon={<FundCashIcon />} />
+        <MergeBox label="نقد" amount={cash} icon={<FundCashIcon />} />
         <b>+</b>
-        <MergeBox label="الحساب" amount={account} icon={<FundBankIcon />} />
+        <MergeBox label="حساب" amount={account} icon={<FundBankIcon />} />
       </div>
       {/* السهم من ملف النموذج نفسه (F04 .dn) — رسم لا حرف */}
       <div className="sim-funds-merge-down" aria-hidden="true">
@@ -255,7 +254,7 @@ function MergeConfirmSheet({ cash, account, onDismiss }: { cash: number; account
         </svg>
       </div>
       <div className="sim-funds-merge sim-funds-merge--one">
-        <MergeBox label="الكاش" amount={total} icon={<FundCashIcon />} />
+        <MergeBox label="نقد" amount={total} icon={<FundCashIcon />} />
       </div>
       <p className="sim-funds-hint">مجموع فلوسك لا يتغير. تفصلهما متى شئت.</p>
       <div className="sim-sheet__actions">
@@ -309,7 +308,7 @@ function SplitSheet({ total, onDismiss }: { total: number; onDismiss: () => void
       />
       <div className="sim-sheet__gap" />
       <div className="sim-funds-split">
-        <SplitBox label="يبقى في الكاش" amount={shown === null ? null : total - shown} icon={<FundCashIcon />} />
+        <SplitBox label="يبقى في النقد" amount={shown === null ? null : total - shown} icon={<FundCashIcon />} />
         <SplitBox label="في الحساب" amount={shown} icon={<FundBankIcon />} />
       </div>
       <div className="sim-sheet__gap" />
