@@ -94,7 +94,7 @@ export function MoneyQuad({ items, center, below = false, loading = false, class
     >
       <div className={`mds-money-quad-grid mds-money-quad-grid--step-${stepOf(items.map((i) => i.value))}`}>
         {loading
-          ? items.map((item, i) => <SkeletonCell key={i} />)
+          ? items.map((_item, i) => <SkeletonCell key={i} />)
           : items.map((item) => <Cell key={item.label} {...item} />)}
         {loading ? (
           /* الوسط ساكن فارغ — أرضية track من CSS التحميل، لا زر بلا فعل. */
