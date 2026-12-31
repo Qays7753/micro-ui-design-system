@@ -230,6 +230,7 @@
     "gone",
     "grid",
     "groups",
+    "guardKey",
     "guestBar",
     "header",
     "headerActions",
@@ -1027,6 +1028,7 @@
     "ds/src/components/ChoiceGrid/ChoiceGrid.css": 1
   },
   "unified_props_notes": {
+    "guardKey": "ActionBar's item id under decision (MICRO-ADMIN A, owner-approved 31/12/2026): when it changes every press is ignored for motion.decision-guard-ms — a data string, not a design value",
     "shortcut": "SearchField's key hint drawn in the empty field («/») — MICRO-ADMIN A, owner-approved 31/12/2026; a data string, not a design value",
     "dot": "AdminFrameItem's 'something new without a number' flag (MICRO-ADMIN A, owner-approved 31/12/2026) — a data flag, not a design value",
     "brand": "AdminFrame's mark-and-words node at the top of the navigation (MICRO-ADMIN A) — a content node the app supplies",
@@ -3262,7 +3264,7 @@
     },
     "ds/sim/src/screens/market/market.css": {
       "rawButtons": 0,
-      "outsideOverrides": 2,
+      "outsideOverrides": 1,
       "colorValues": 0,
       "rawPx": 1
     },

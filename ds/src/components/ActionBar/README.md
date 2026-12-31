@@ -26,7 +26,7 @@
 
 ## حالات القائمة (9.0)
 
-`ActionBar.states.ts`: default، pressed، focused، disabled، loading، contentMore، scrolledToEnd، keyboardOpen.
+`ActionBar.states.ts`: default، pressed، focused، disabled، loading، contentMore، scrolledToEnd، keyboardOpen، choices، pane.
 
 ## مثال
 
@@ -39,5 +39,22 @@ import { ActionBar, t } from '@micro/ds';
   onPress={save}
   onRetry={recordPayment}
   leading={contentHasMore}
+/>
+```
+
+## جولة الإصلاح (31/12/2026) — MICRO-ADMIN
+
+- **`choices`** (MICRO-ADMIN أ، معتمد 31/12/2026): قرارات أخرى بجانب الأساسي (ولا واحد أو اثنان؛ `[]` = شريط بقرار واحد). كل قرار `{ label, onPress, tone?, disabled? }`، و`tone="problem"` يكتب كلمته بلون المشكلة. على الهاتف تأخذ الصف كله تحت الأساسي الذي بعرض الشريط؛ ومن 1024 تجتمع في صف واحد والأساسي آخره. صفحتها: «اقبل» و«يحتاج تعديلاً» و«ارفض».
+- **`placement`**: `screen` (الافتراضي: يثبت أسفل الشاشة) · `pane` (يثبت أسفل الجزء الذي يتمرر في نصف الشاشة المقسومة، ولا يتبع لوحة المفاتيح).
+- **`guardKey`**: رقم العنصر المعروض. حين يتغير تُهمَل كل ضغطة مدة `motion.decision-guard-ms`، فلا تُقرَّر ضغطة مزدوجة عنصرًا آخر.
+- **`state`** (276/8): `idle` (الافتراضي: الشرح بمظهر الزر النصي كما كان) · `empty` — في شريط «لا نتيجة» يصبح `caption` سطر السبب فوق زر الإصلاح: الصف كله، بلون النص الثانوي، بحجم label، متمركز (‏`micro-r7/3/10-search` ‏`.mds-filter-none` حرفيًا). عيّنته في المختبر: «شريط القرار».
+
+```tsx
+<ActionBar
+  label="اقبل"
+  placement="pane"
+  guardKey={item.id}
+  onPress={accept}
+  choices={[{ label: 'يحتاج تعديلاً', onPress: requestEdit }, { label: 'ارفض', tone: 'problem', onPress: reject }]}
 />
 ```

@@ -784,16 +784,6 @@
   padding-block-end: var(--mds-space-16);
 }
 
-/* MICRO-R7 (3/10 §4.8 وسطر «لا نتيجة» في SearchFilters.css): سطر السبب
-   فوق زر الإصلاح في شريط ActionBar — ثانوي متمركز بحجم label. */
-.sim-next-allfilters .mds-action-bar-caption {
-  flex-basis: 100%;
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-label-size);
-  line-height: var(--mds-type-label-line);
-  text-align: center;
-}
-
 /* ── الجولة 4 (4/04-guest): صفحة الزائر الجديدة — من component.css ── */
 
 /* بطاقة الدعوة: غامقة كبطاقات الأرقام في التطبيق. */
