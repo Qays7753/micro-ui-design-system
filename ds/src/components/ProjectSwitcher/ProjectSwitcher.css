@@ -74,9 +74,16 @@
  * renames it motion.duration.xs).
  * ========================================================== */
 .mds-project-switcher--panel .mds-project-switcher-name {
-  /* title-card's own clamp: one line then «…» (the header never
-     wraps — the panel's width is the column's). */
-  display: block;
+  /* R2/14 (جولة الإصلاح 31/12/2026) وMICRO-PANEL-2.0 §2: اسم المشروع
+     في رأس اللسان title-card وبسطرين كحد أقصى. كان سطراً واحداً بـ«…»،
+     فعلى خط 200% ظهر «ورشة الياسمين لـ…» (327 بكسل في 264). الآن يلتف
+     سطرين ثم يُقص؛ على الخط العادي يبقى سطراً واحداً كما كان. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: hidden;
 }
 
 .mds-project-switcher-caret {

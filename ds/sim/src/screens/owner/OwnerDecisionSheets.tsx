@@ -571,7 +571,7 @@ export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
         : ['أي محافظة', ...GOVERNORATES];
     const current = picking === 'from' ? from : picking === 'to' ? to : day;
     return (
-      <Sheet label={picking === 'from' ? 'من أين؟' : picking === 'to' ? 'إلى أين؟' : 'أي يوم؟'} variant="choice" onDismiss={() => setPicking(null)}>
+      <Sheet label={picking === 'from' ? 'جهة الانطلاق' : picking === 'to' ? 'الوجهة' : 'أي يوم؟'} variant="choice" onDismiss={() => setPicking(null)}>
         <div className="sim-sheet__body">
           <div className="sim-rows">
             {options.map((o) => {

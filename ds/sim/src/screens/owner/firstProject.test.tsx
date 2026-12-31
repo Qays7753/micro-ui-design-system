@@ -99,7 +99,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     // الجرس بلا رقم (الإشعارات المزروعة ليست لمشروع جديد).
     expect(screen.queryByRole('button', { name: /غير مقروءة/ })).toBeNull();
     // بطاقة «كم معك الآن؟» في آخر البداية.
-    expect(screen.getByText('اكتب المبلغ متى شئت.')).toBeTruthy();
+    expect(screen.getByText('أدخل المبلغ متى شئت.')).toBeTruthy();
   });
 
   it('F01 — المالية في المشروع الفارغ: بطاقة «كم معك الآن؟» مكان «رصيدك 0.000»، «ابدأ» معطأ، وزرا «بيع» و«مصروف» بلا درج', async () => {
@@ -112,15 +112,15 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(screen.getByRole('button', { name: 'لاحقاً' })).toBeTruthy();
     expect(document.querySelectorAll('.mds-quick-actions-chip').length).toBe(2);
     expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
-    expect(rowTitles()).not.toContain('دين قديم لك');
+    expect(rowTitles()).not.toContain('مستحق سابق');
     expect(sectionTitles()).not.toContain('الحركات');
   });
 
   it('F02/F04 — «ابدأ» بعد مبلغين: «رصيدك 370.000 د» و«في صندوقين» و«رصيدك في» 120.000 و250.000 — ولا قسم «الحركات» (الافتتاح مال لا عمل)', async () => {
     await mount(EMPTY());
     await goTab('المالية');
-    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '120.000' } });
-    fireEvent.change(screen.getByLabelText('الحساب'), { target: { value: '250.000' } });
+    fireEvent.change(screen.getByLabelText('نقد'), { target: { value: '120.000' } });
+    fireEvent.change(screen.getByLabelText('حساب'), { target: { value: '250.000' } });
     const start = screen.getByRole('button', { name: 'ابدأ' });
     expect(start.hasAttribute('disabled')).toBe(false);
     await press(start);
@@ -129,7 +129,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(heroValue()).toBe('370.000');
     expect(document.querySelector('.mds-hero-source')?.textContent).toBe('في صندوقين');
     expect(sectionTitles()).toContain('رصيدك في');
-    expect(rowTitles()).toEqual(expect.arrayContaining(['الكاش', 'الحساب']));
+    expect(rowTitles()).toEqual(expect.arrayContaining(['نقد', 'حساب']));
     expect(document.querySelector('[data-section-kind="history"]')).toBeNull();
     expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
   });
@@ -149,10 +149,10 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
   it('F03 — فشل الحفظ: «لم يُحفظ. أعد المحاولة.» وما كتبه باقٍ في مكانه، والبطاقة لا تُغلق', async () => {
     await mount({ ...EMPTY(), toggles: { ...EMPTY().toggles, saveError: true } });
     await goTab('المالية');
-    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '120.000' } });
+    fireEvent.change(screen.getByLabelText('نقد'), { target: { value: '120.000' } });
     await press(screen.getByRole('button', { name: 'ابدأ' }));
     expect(screen.getByText('لم يُحفظ. أعد المحاولة.')).toBeTruthy();
-    expect((screen.getByLabelText('الكاش') as HTMLInputElement).value).toBe('120.000');
+    expect((screen.getByLabelText('نقد') as HTMLInputElement).value).toBe('120.000');
     expect(screen.getByRole('heading', { name: 'كم معك الآن؟' })).toBeTruthy();
     expect(document.querySelector('.mds-hero-surface')).toBeNull();
   });
@@ -160,8 +160,8 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
   it('F07 — صفر حقيقي: كتب صفراً في الصندوقين فالصفر جوابه (لا «—»)، والحقل الفارغ يبقى «—»', async () => {
     await mount(EMPTY());
     await goTab('المالية');
-    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '0' } });
-    fireEvent.change(screen.getByLabelText('الحساب'), { target: { value: '0' } });
+    fireEvent.change(screen.getByLabelText('نقد'), { target: { value: '0' } });
+    fireEvent.change(screen.getByLabelText('حساب'), { target: { value: '0' } });
     await press(screen.getByRole('button', { name: 'ابدأ' }));
     expect(heroValue()).toBe('0.000');
     const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent ?? '');
@@ -173,7 +173,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
   it('الفارغ يبقى «—»: كتب الكاش صفراً وترك الحساب — الكاش 0.000 والحساب «—» والمجموع «—»', async () => {
     await mount(EMPTY());
     await goTab('المالية');
-    fireEvent.change(screen.getByLabelText('الكاش'), { target: { value: '0' } });
+    fireEvent.change(screen.getByLabelText('نقد'), { target: { value: '0' } });
     await press(screen.getByRole('button', { name: 'ابدأ' }));
     expect(heroValue()).toBe('—');
     const amounts = [...document.querySelectorAll('#finance-funds .mds-object-row-value')].map((e) => e.textContent?.replace(/\s/g, ''));
@@ -229,7 +229,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(hasSaleOrExpense(prepaid)).toBe(false);
   });
 
-  it('F06 — «لاحقاً» ثم بيعاً: «رصيدك — اكتب كم معك» لا 25.000 من الحركة وحدها، والدرج، و«الحركات» بصف البيع وصفّا «دين قديم لك/عليك»', async () => {
+  it('F06 — «لاحقاً» ثم بيعاً: «رصيدك — اكتب كم معك» لا 25.000 من الحركة وحدها، والدرج، و«الحركات» بصف البيع وصفّا «مستحق سابق/عليك»', async () => {
     await mount(run(EMPTY(), { type: 'project/openingSkip' }, SALE));
     await goTab('المالية');
     expect(heroValue()).toBe('—');
@@ -238,7 +238,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(sectionTitles()).toContain('الحركات');
     expect(document.querySelector('[data-section-kind="history"] .mds-object-row-title')?.textContent).toContain('رنا العبادي');
     expect(sectionTitles()).not.toContain('رصيدك في');
-    expect(rowTitles()).toEqual(expect.arrayContaining(['دين قديم لك', 'دين قديم عليك']));
+    expect(rowTitles()).toEqual(expect.arrayContaining(['مستحق سابق', 'التزام سابق']));
     expect(sectionTitles()).not.toContain('فلوسك');
   });
 
@@ -277,14 +277,14 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(section.querySelector('.mds-object-row-title')?.textContent).toMatch(/^إلى /);
   });
 
-  it('السيناريو العادي كما كان: النسبة عن أمس في بطاقة مبيعات اليوم، وصفّا «دين قديم لك/عليك» ظاهران في المالية مع الديون', async () => {
+  it('السيناريو العادي كما كان: النسبة عن أمس في بطاقة مبيعات اليوم، وصفّا «مستحق سابق/عليك» ظاهران في المالية مع الديون', async () => {
     await mount(initialState());
     expect(document.querySelector('.mds-hero-headline-name')?.textContent).toBe('مبيعات اليوم');
     expect(document.querySelector('.sim-hero-delta')).toBeTruthy();
     expect(sectionTitles()).toEqual(expect.arrayContaining(['رصيدك', 'طلبات اليوم', 'التوصيل']));
     await goTab('المالية');
     expect(sectionTitles()).toEqual(expect.arrayContaining(['فلوسك', 'مين عليه لك', 'لمين عليك', 'الحركات']));
-    expect(rowTitles()).toEqual(expect.arrayContaining(['دين قديم لك', 'دين قديم عليك']));
+    expect(rowTitles()).toEqual(expect.arrayContaining(['مستحق سابق', 'التزام سابق']));
   });
 
   it('N01–N04 — بلا مشروع: بطاقة المشروع في الأربعة بلا رقم ولا شاشة بداية، وزر «أنشئ مشروعك» يفتح شاشة الاسم وبعدها المشروع فارغ باسمه', async () => {
@@ -462,7 +462,7 @@ describe('MICRO-R8 البند 1 — أول بيع يظهر في «مبيعات �
     const cancelled = run(withDeposit, { type: 'order/cancelSale', id: withDeposit.orders[withDeposit.orders.length - 1]!.id, kept: 12000, refund: { mode: 'later' } });
     expect(cancelled.movements.some((m) => m.op === 'cancelSale' && m.type === 'in')).toBe(true);
     // المبيعات من الدالة الواحدة: لا بيع هنا — والعربون المحتفَظ إيراد
-    // في صافي المبيعات وحده (أرقام مشروعك).
+    // في صافي المبيعات وحده (لوحة المؤشرات).
     const { periodFigures, periodRange } = await import('../../indicators');
     const f = periodFigures({ movements: cancelled.movements, debts: cancelled.debts, orders: cancelled.orders, funds: FUNDS, today: '2026-11-27' }, periodRange('month', '2026-11-27', '2026-11-01'), { unknownOpening: false });
     expect(f.sales).toBe(0);
@@ -472,7 +472,7 @@ describe('MICRO-R8 البند 1 — أول بيع يظهر في «مبيعات �
     expect(document.querySelector('.mds-hero-headline-name')).toBeNull();
   });
 
-  it('مرتجع على مُسلَّم: البيع يبقى مرة واحدة بسعره (المرتجع في «المرجّع والخصم» لا في البطاقة)', async () => {
+  it('مرتجع على مُسلَّم: البيع يبقى مرة واحدة بسعره (المرتجع في «المرتجعات والخصومات» لا في البطاقة)', async () => {
     const s = run(EMPTY(), saveDelivered(25000));
     const id = s.orders[s.orders.length - 1]!.id;
     const returned = run(s, { type: 'order/return', id, amount: 10000, refund: { mode: 'later' } });

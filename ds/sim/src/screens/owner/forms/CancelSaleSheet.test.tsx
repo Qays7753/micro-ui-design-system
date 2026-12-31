@@ -1,6 +1,6 @@
 /**
  * CancelSaleSheet.test.tsx — كاسر نافذة إلغاء الطلب P-73 (Q15):
- * «كم المبلغ الذي ستحتفظ به؟» ثم «رددته الآن» أو «لاحقاً».
+ * «كم المبلغ الذي ستحتفظ به؟» ثم «تم الرد الآن» أو «لاحقاً».
  * المرجع: ux-final P-73 والرحلة 3.11 (دفعة 20، احتفاظ 12، رد 8 الآن ←
  * الإيراد +12 والصندوق −8)، وspec-final OP-CANCEL-SALE، والشكل
  * MANAGE 4.3. لا دفعات = لا أسئلة: تأكيد مباشر بلا قيد (13.5).
@@ -84,7 +84,7 @@ describe('P-73 — نافذة إلغاء الطلب', () => {
     // الافتراضي: كامل الدفعة 20.000 معبّى
     expect((screen.getByLabelText(/كم المبلغ الذي ستحتفظ به/) as HTMLInputElement).value).toContain('20');
     // f.refund_now حرفياً
-    expect(screen.getByRole('button', { name: 'رددته الآن' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تم الرد الآن' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'لاحقاً' })).toBeTruthy();
   });
 
@@ -97,9 +97,9 @@ describe('P-73 — نافذة إلغاء الطلب', () => {
     await act(async () => {
       fireEvent.change(field, { target: { value: '12' } });
     });
-    // اختر «رددته الآن» ثم «تأكيد» — الضغط خارج act ثم الانتظار
+    // اختر «تم الرد الآن» ثم «تأكيد» — الضغط خارج act ثم الانتظار
     // (نمط probe: usePress يكتمل بين pointerUp ومعالجة الحالة).
-    press(screen.getByRole('button', { name: 'رددته الآن' }));
+    press(screen.getByRole('button', { name: 'تم الرد الآن' }));
     press(screen.getByRole('button', { name: 'تأكيد' }));
     await act(async () => {
       await Promise.resolve();

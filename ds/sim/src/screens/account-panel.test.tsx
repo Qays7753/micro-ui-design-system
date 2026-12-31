@@ -56,10 +56,10 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     expect(document.querySelector('.mds-side-panel')).toBeNull();
   });
 
-  test('علامة المالك تفتح ورقة الصورة (صوّر الآن/اختر من الهاتف/احذف الصورة)، والسائق لا ورقة رفع له — تحريرها في D-16 (خطة 1.3)', async () => {
+  test('علامة المالك تفتح ورقة الصورة (التقط صورة/اختر من الهاتف/احذف الصورة)، والسائق لا ورقة رفع له — تحريرها في D-16 (خطة 1.3)', async () => {
     await ownerPanel();
     await press(document.querySelector('.sim-account-mark')!);
-    expect(screen.getByText('صوّر الآن')).toBeTruthy();
+    expect(screen.getByText('التقط صورة')).toBeTruthy();
     expect(screen.getByText('اختر من الصور')).toBeTruthy();
     // بلا صورة محفوظة: لا صف حذف
     expect(screen.queryByText('احذف الصورة')).toBeNull();
@@ -83,7 +83,7 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('سجّل الخروج');
     await press(document.querySelector('.sim-account-mark')!);
-    expect(screen.queryByText('صوّر الآن')).toBeNull();
+    expect(screen.queryByText('التقط صورة')).toBeNull();
   });
 
   test('سجّل الخروج يعيد شاشة الأدوار والبيانات تبقى (غيّر الدور يعيدها)', async () => {

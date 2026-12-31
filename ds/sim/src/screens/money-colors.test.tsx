@@ -2,12 +2,12 @@
  * القرار 85 (MICRO-MONEY-3.0) في شاشات الوكيل الثالث — جولة 0.20.0:
  * «الحركات» أولاً: رأس اليوم «دخل» و«خرج» مجموعين منفصلين بلا صافٍ
  * (ف13: صفوف اليوم المحفوظة وحدها — لا تحويل ولا مسودة)، والمسودة صفّ
- * بين صفوف يومها بشارة «لم يُحفظ» (§2.1)، وشارة «صارت تحت الصفر» على
+ * بين صفوف يومها بشارة «لم يُحفظ» (§2.1)، وشارة «رصيد سالب» على
  * الحركة التي عبرت الصفر وحدها (§2.1)، ومع الإخفاء يختفي المجموعان
  * والشارة (§6/ف17). قرار المالك 24/12/2026 (حذف المحفظة): بذرة
- * المحاكاة لم يبق فيها صندوق يعبر الصفر، واختبارات «تحت الصفر» لا
+ * المحاكاة لم يبق فيها صندوق يعبر الصفر، واختبارات «سالب» لا
  * تُحذف ولا تضعف — فكل اختبار يحتاجها يزرع حركة اختبار على درج
- * الكاش تنزله تحت الصفر (plantBelowZero) بصندوق سالب حقيقي.
+ * الكاش تنزله سالب (plantBelowZero) بصندوق سالب حقيقي.
  * كل شيء عبر الواجهة الحقيقية (render + press) — النمط القائم.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -40,8 +40,8 @@ async function settleTransition() {
   });
 }
 
-/** زرع حركة اختبار تنزل الكاش تحت الصفر (قرار المالك: بيانات
- *  اختبار فيها صندوق سالب لاختبارات «تحت الصفر» — البذرة بعد حذف
+/** زرع حركة اختبار تنزل الكاش سالب (قرار المالك: بيانات
+ *  اختبار فيها صندوق سالب لاختبارات «سالب» — البذرة بعد حذف
  *  المحفظة بلا صندوق سالب). حركة خارج 350.000 د يوم 28/11 (بعد آخر
  *  حركة الكاش) تجعل رصيدَه النهائي −78.750 د، والشارة على صفها وحده.
  *  تُكتب في localStorage قبل render — النمط القائم في أسفل الملف. */
@@ -78,7 +78,7 @@ async function enterMovements() {
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
   await press(tab);
   await settleTransition();
-  // MICRO-R7 (2/05): «الكل» الأول صار «الكل» بطاقة «يحتاجك» (قسمها فوق
+  // MICRO-R7 (2/05): «الكل» الأول صار «الكل» بطاقة «يتطلب إجراءً» (قسمها فوق
   // الحركات) — رابط الحركات هو «الكل» قسم الحركات نفسه.
   const movementsAll = [...document.querySelectorAll('[data-section-kind="history"]')]
     .flatMap((sec) => Array.from(sec.querySelectorAll('button, [role="button"]')))
@@ -89,7 +89,7 @@ async function enterMovements() {
 }
 
 describe('القرار 85 — الحركات (§2.1)', () => {
-  test('رأس اليوم «دخل» و«خرج» مجموعين منفصلين بلا صافٍ (ف13): محفوظات اليوم وحدها — لا مسودة ولا تحويل — والمسودة صفّها بشارة «لم يُحفظ»، و«صارت تحت الصفر» على حركة العبور وحدها', async () => {
+  test('رأس اليوم «دخل» و«خرج» مجموعين منفصلين بلا صافٍ (ف13): محفوظات اليوم وحدها — لا مسودة ولا تحويل — والمسودة صفّها بشارة «لم يُحفظ»، و«رصيد سالب» على حركة العبور وحدها', async () => {
     plantBelowZero();
     const body = await enterMovements();
     expect(body).toBeTruthy();
@@ -125,7 +125,7 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     expect(draftRow.textContent).toContain('لم يُحفظ');
     expect(draftRow.className).toContain('mds-movement-row--out');
 
-    // «صارت تحت الصفر» على حركة العبور وحدها (§2.1): بيانات الاختبار
+    // «رصيد سالب» على حركة العبور وحدها (§2.1): بيانات الاختبار
     // المزروعة أنزلت الكاش 271.250 ← −78.750 (قرار المالك: حُذفت
     // المحفظة فلا صندوق سالب في البذرة — والحركة المزروعة تبقي الاختبار
     // قوياً) — شارة مشكلة واحدة في يومها على صفها وحده.
@@ -135,21 +135,21 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     // MICRO-R7 (06-rows §1): الحالة كلمة تحت المبلغ — كلمة المشكلة
     // بلونها في خانة الذيل، لا شارة في السطر الثاني.
     const crossed = [...day28Group.querySelectorAll('.mds-object-row-time--problem')].filter(
-      (b) => b.textContent === 'صارت تحت الصفر',
+      (b) => b.textContent === 'رصيد سالب',
     );
     expect(crossed.length).toBe(1);
     const rowCrossed = crossed[0]!.closest('.mds-movement-row')!;
     expect(rowCrossed.textContent).toContain('اختبار: عبور الصفر');
-    // الصف نفسه بترولي كغيره (§2.1: المصروف الذي أنزل الصندوق تحت الصفر
+    // الصف نفسه بترولي كغيره (§2.1: المصروف الذي أنزل الصندوق سالب
     // بترولي كغيره — المشكلة في الكلمة لا في اللون)
     expect(rowCrossed.className).toContain('mds-movement-row--out');
     // وحده في الجسم كله: يوم 22 (ح9 التوصيل على الحساب) لا كلمة فيه —
     // الحساب لا يعبر الصفر (قرار المالك: ح8/ح9 صارتا فيه).
     const day22 = head22.closest('.sim-mov-group')!;
-    expect([...day22.querySelectorAll('.mds-object-row-time--problem')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
+    expect([...day22.querySelectorAll('.mds-object-row-time--problem')].every((b) => b.textContent !== 'رصيد سالب')).toBe(true);
   });
 
-  test('§6/ف17: مع إخفاء المبالغ يختفي مجموعا رأس اليوم كلياً ويبقى التاريخ، وتختفي شارة «صارت تحت الصفر»', async () => {
+  test('§6/ف17: مع إخفاء المبالغ يختفي مجموعا رأس اليوم كلياً ويبقى التاريخ، وتختفي شارة «رصيد سالب»', async () => {
     plantBelowZero();
     render(
       <SimProvider>
@@ -178,7 +178,7 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
-    // MICRO-R7 (2/05): «الكل» يحتاجك فوق «الكل» الحركات — رابط الحركات
+    // MICRO-R7 (2/05): «الكل» يتطلب إجراءً فوق «الكل» الحركات — رابط الحركات
     // من قسم الحركات نفسه.
     const movementsAll = [...document.querySelectorAll('[data-section-kind="history"]')]
       .flatMap((sec) => Array.from(sec.querySelectorAll('button, [role="button"]')))
@@ -197,9 +197,9 @@ describe('القرار 85 — الحركات (§2.1)', () => {
       expect(h.querySelector('.sim-mov-head__date')).toBeTruthy();
     }
     // وكلمة العبور التي كانت على حركة العبور تختفي (لا يُعرف صندوق
-    // تحت الصفر — ف17). قبل فحص اختفائها نثبت وجودها في الحالة نفسها:
+    // سالب — ف17). قبل فحص اختفائها نثبت وجودها في الحالة نفسها:
     // الكلمة أصلًا ظاهرة قبل الإخفاء (الزرع أنزل الكاش −78.750).
-    expect([...body!.querySelectorAll('.mds-object-row-time--problem')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
+    expect([...body!.querySelectorAll('.mds-object-row-time--problem')].every((b) => b.textContent !== 'رصيد سالب')).toBe(true);
     // والدليل العكسي: نفس الحالة بلا إخفاء تحمل الكلمة (الرسم المضاد —
     // يثبت أن الاختبار فحص اختفاءها لا غيابها من الأصل)
     window.localStorage.clear();
@@ -221,12 +221,12 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     await press((movementsAll2 ?? screen.getAllByText('الكل')[0]!) as HTMLElement);
     await settleTransition();
     const body2 = document.querySelector('[data-sim-screen-body="movements"]');
-    expect([...body2!.querySelectorAll('.mds-object-row-time--problem')].some((b) => b.textContent === 'صارت تحت الصفر')).toBe(true);
+    expect([...body2!.querySelectorAll('.mds-object-row-time--problem')].some((b) => b.textContent === 'رصيد سالب')).toBe(true);
   });
 });
 
 describe('القرار 85 — المالية (§2.2/§2.3)', () => {
-  test('بلاطتا «لك» و«عليك» بلون معناهما، وصفوف الديون بدائرتها، وبلاطة الصندوق تحت الصفر بإشارتها الحقيقية (قرار المالك: لا صف محفظة)، والمسودة بشارة «لم يُحفظ»', async () => {
+  test('بلاطتا «لك» و«عليك» بلون معناهما، وصفوف الديون بدائرتها، وبلاطة الصندوق سالب بإشارتها الحقيقية (قرار المالك: لا صف محفظة)، والمسودة بشارة «لم يُحفظ»', async () => {
     plantBelowZero();
     render(
       <SimProvider>
@@ -263,22 +263,22 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     // قرار المالك 24/12/2026: صندوقان فقط — لا صف محفظة تحت الشبكة،
     // وبلاطتا الصندوقين الكاش والحساب (لا ثالثة لهما).
     expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
-    const cashTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش');
-    const accountTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الحساب');
+    const cashTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'نقد');
+    const accountTile = quadCells.find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'حساب');
     expect(cashTile).toBeTruthy();
     expect(accountTile).toBeTruthy();
-    // §2.2 + MICRO-R7 ر6: الصندوق تحت الصفر — رصيد الكاش بإشارته
-    // الحقيقية «−» بلون المشكلة من Money نفسها؛ وشارة «تحت الصفر»
-    // حُذفت من القطعة (تظهر في «يحتاجك» — NeedsYou صف الصندوق السالب).
+    // §2.2 + MICRO-R7 ر6: الصندوق سالب — رصيد الكاش بإشارته
+    // الحقيقية «−» بلون المشكلة من Money نفسها؛ وشارة «سالب»
+    // حُذفت من القطعة (تظهر في «يتطلب إجراءً» — NeedsYou صف الصندوق السالب).
     expect(cashTile!.querySelector('.mds-money--below')).toBeTruthy();
     expect(cashTile!.textContent).toContain('−57.250');
-    // الشارة المرئية حُذفت من القطعة — وكلمة القارئ «تحت الصفر» في
+    // الشارة المرئية حُذفت من القطعة — وكلمة القارئ «سالب» في
     // Money نفسه تبقى (قراءة صادقة لا شارة مرسومة).
     expect(quadCells.every((t) => t.querySelector('.mds-status-badge') === null)).toBe(true);
 
-    // §2.1 + MICRO-R7 (2/05): المسودة عنصر «يحتاجك» NeedsYou — جملتها
+    // §2.1 + MICRO-R7 (2/05): المسودة عنصر «يتطلب إجراءً» NeedsYou — جملتها
     // «أعد حفظ: …» وحالتها «لم يُحفظ». قائمة المال أربعة عناصر فلا يظهر
-    // المسودة في الثلاثة الأولى — يظهر في ورقة «كل ما يحتاجك».
+    // المسودة في الثلاثة الأولى — يظهر في ورقة «كل ما يتطلب إجراءً».
     const needsAll = [...body!.querySelectorAll('[data-section-kind="needs-you"] button, [data-section-kind="needs-you"] [role="button"]')]
       .find((b) => b.textContent?.trim() === 'الكل');
     expect(needsAll).toBeTruthy();
@@ -301,7 +301,7 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     });
   });
 
-  test('§6/ف17: مع الإخفاء يخفى رصيد الصندوق تحت الصفر «•••• د» بلا إشارة ولا يُعرف سالبه (قرار المالك: لا محفظة)', async () => {
+  test('§6/ف17: مع الإخفاء يخفى رصيد الصندوق سالب «•••• د» بلا إشارة ولا يُعرف سالبه (قرار المالك: لا محفظة)', async () => {
     plantBelowZero();
     render(
       <SimProvider>
@@ -332,14 +332,14 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     // قرار المالك: لا صف محفظة — البطاقتان وحدهما (الكاش والحساب).
     expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
     const cashCell = [...body!.querySelectorAll('[data-ds-check="money-quad"] .mds-money-quad-cell')]
-      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش');
+      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'نقد');
     expect(cashCell).toBeTruthy();
-    // §6: كل مبلغ «•••• د» بلا إشارة — ولا يُعرف صندوق تحت الصفر (ف17):
+    // §6: كل مبلغ «•••• د» بلا إشارة — ولا يُعرف صندوق سالب (ف17):
     // رصيد الكاش (−78.750 في بيانات الاختبار) مخفي بلا «−» ولا شارة
     // (MICRO-R7 ر6: الشارة حُذفت من القطعة أصلاً).
     expect(cashCell!.textContent).toContain('••••');
     expect(cashCell!.textContent).not.toContain('−');
-    expect([...body!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
+    expect([...body!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'سالب')).toBe(true);
   });
 });
 
@@ -414,7 +414,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect(mark.querySelector('.mds-entity-mark')).toBeNull();
     // المبلغ الكبير أخضر (داخل) والقيمة في صف «النوع» بلونه كذلك (ف4)
     expect(sheet.querySelector('.mds-object-header-meta .mds-money--in')).toBeTruthy();
-    expect([...sheet.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.startsWith('مصروف أو شراء · داخل'))?.querySelector('.mds-money--in') ?? [...sheet.querySelectorAll('.mds-object-row')].find((r) => (r.textContent ?? '').includes('داخل'))?.querySelector('.mds-money--in')).toBeTruthy();
+    expect([...sheet.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.startsWith('مصروف أو شراء · وارد'))?.querySelector('.mds-money--in') ?? [...sheet.querySelectorAll('.mds-object-row')].find((r) => (r.textContent ?? '').includes('وارد'))?.querySelector('.mds-money--in')).toBeTruthy();
   });
 
   test('ورقة الصندوق (§2.1/§2.2) وف10: حركاتها صفوف بألوانها وشارة العبور، وإيداع بعده يعيد الكاش فوق الصفر فتزول الشارة والحمرة (قرار المالك: لا محفظة — الصندوق السالب من بيانات الاختبار)', async () => {
@@ -430,22 +430,22 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
-    // الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−57.250» حمراء
-    // وشارة «تحت الصفر» (الورقة من بطاقة «الكاش» — لا صف محفظة بعد اليوم)
+    // الكاش سالب ببيانات الاختبار: رأس الورقة «−57.250» حمراء
+    // وشارة «سالب» (الورقة من بطاقة «الكاش» — لا صف محفظة بعد اليوم)
     // MICRO-R7 (2/08): الورقة من قطعة «الكاش» في MoneyQuad (كانت البلاطة).
     const cashCell = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
-      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش')!;
+      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'نقد')!;
     await press(cashCell);
     const sheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
     expect(sheet.querySelector('.mds-object-header-meta .mds-money--below')).toBeTruthy();
-    expect([...sheet.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'تحت الصفر')).toBeTruthy();
+    expect([...sheet.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'سالب')).toBeTruthy();
     // §2.1: حركات الصندوق صفوف MovementRow — وحركة العبور بشارتها وحدها
     const movRows = [...sheet.querySelectorAll('.mds-movement-row')];
     expect(movRows.length).toBeGreaterThanOrEqual(2);
     // MICRO-R7 (06-rows §1): الحالة كلمة تحت المبلغ — كلمة المشكلة في
     // خانة الذيل، لا شارة.
     const crossed = movRows.filter((r) =>
-      [...r.querySelectorAll('.mds-object-row-time--problem')].some((b) => b.textContent === 'صارت تحت الصفر'),
+      [...r.querySelectorAll('.mds-object-row-time--problem')].some((b) => b.textContent === 'رصيد سالب'),
     );
     expect(crossed.length).toBe(1);
     expect(crossed[0]!.textContent).toContain('اختبار: عبور الصفر');
@@ -462,14 +462,14 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     });
     const amount = screen.getByLabelText(/المبلغ/) as HTMLInputElement;
     fireEvent.change(amount, { target: { value: '100' } });
-    await press(sheetButtons(/^الكاش/)[0]!);
+    await press(sheetButtons(/^نقد/)[0]!);
     const save = [...document.querySelectorAll('.mds-sheet .mds-action-bar button')].at(-1)!;
     await press(save);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 900));
     });
     const cashAfter = [...document.querySelectorAll('#finance-funds .mds-money-quad-cell')]
-      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'الكاش')!;
+      .find((t) => t.querySelector('.mds-money-quad-name')?.textContent === 'نقد')!;
     expect(cashAfter.querySelector('.mds-money--below')).toBeNull();
     expect(cashAfter.textContent).toContain('42.750');
     // وفي «الحركات»: شارة العبور زالت (رجع الصندوق — §2.1)
@@ -479,7 +479,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     await press((movementsAll3 ?? screen.getAllByText('الكل')[0]!) as HTMLElement);
     await settleTransition();
     const movBody = document.querySelector('[data-sim-screen-body="movements"]')!;
-    expect([...movBody.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
+    expect([...movBody.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'رصيد سالب')).toBe(true);
     // ورأس يوم 22/11: الخرج بترولي كما هو (23.000) — الكاش صار عادياً
     const head22 = [...movBody.querySelectorAll('.sim-mov-head')].find((h) => h.textContent?.includes('22/11/2026'))!;
     expect(head22.querySelector('.mds-money--out')?.textContent).toContain('23.000');
@@ -498,8 +498,8 @@ describe('القرار 85 — مبالغ السائقين وراجع فلوسك 
     await press(tab);
     await settleTransition();
     // MICRO-R7 (14-delivery §3): مربع المبالغ — Tile layout=action
-    // (aria-label «مبالغ عند السائقين») — أزرار onClick أصيلة (لا pointer).
-    fireEvent.click(screen.getByRole('button', { name: 'مبالغ عند السائقين' }));
+    // (aria-label «مبالغ لدى السائقين») — أزرار onClick أصيلة (لا pointer).
+    fireEvent.click(screen.getByRole('button', { name: 'مبالغ لدى السائقين' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
@@ -540,7 +540,7 @@ describe('القرار 85 — مبالغ السائقين وراجع فلوسك 
     }
   });
 
-  test('«راجع فلوسك» (§2.3): ورقة «حُصِّل أو سُدِّد» تحمل المبلغ بمعنى جهته — لك أخضر', async () => {
+  test('«مطابقة الرصيد» (§2.3): ورقة «حُصِّل أو سُدِّد» تحمل المبلغ بمعنى جهته — لك أخضر', async () => {
     // بذرة غياب 20 يوماً — النمط القائم في MoneyReviewScreen.test
     const { MoneyReviewScreen } = await import('./owner/MoneyReviewScreen');
     const { initialState } = await import('../state/initial');

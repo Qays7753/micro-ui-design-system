@@ -400,7 +400,7 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
     fireEvent.click(screen.getByText('أخرى'));
     await settle();
     expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800); // نبضة الجواب 200 + التفكير 1200
     });
@@ -620,10 +620,10 @@ describe('بند 5 — أشكال الأجوبة في الشاشة (أمر ال�
     await settle();
     typeAndSend('كيف وضعي المالي؟');
     await settle();
-    // MICRO-R8 (ملخص): أسطر تفتح شاشاتها — «معك الآن …» ينقل إلى المالية
+    // MICRO-R8 (ملخص): أسطر تفتح شاشاتها — «الرصيد المتاح …» ينقل إلى المالية
     expect(document.querySelector('[data-sim-a84-shape="summary"]')).not.toBeNull();
     expect(screen.queryByText('وضعك المالي بخمس نقاط:')).toBeNull();
-    const row = screen.getByText(/معك الآن/);
+    const row = screen.getByText(/الرصيد المتاح/);
     fireEvent.pointerDown(row, { pointerId: 1 });
     fireEvent.pointerUp(row, { pointerId: 1 });
     await act(async () => {

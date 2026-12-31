@@ -39,16 +39,18 @@ describe('ToolRow (MICRO-ORDERS-TOOLS-1.0 §1 + MICRO-MARKET-2.0 §1.3)', () => 
     expect(ToolRowStates).toContain('default');
   });
 
-  it('keeps the row on ONE line: no scroll, no wrap ever (design-kit/6-orders)', () => {
+  it('keeps the row on ONE line at the normal font: no scroll box ever (design-kit/6-orders)', () => {
     const css = readFileSync(join(__dirname, 'ToolRow.css'), 'utf8');
     // The row's own touch floor (48) with its 4px block padding = 56
     expect(css).toContain('min-height: var(--mds-size-touch-min)');
     expect(css).toContain('padding-block: var(--mds-space-4)');
-    // ONE line always — the whole row fits on 320 (the coordinator's
-    // ruling on the lab defect): no wrapping, NEVER a scroll box
-    expect(css).toContain('flex-wrap: nowrap');
-    expect(css).not.toContain('flex-wrap: wrap');
+    // ONE line at the normal font — the whole row fits on 320 (the
+    // coordinator's ruling on the lab defect) — and NEVER a scroll box.
+    // R2/15 (جولة الإصلاح 31/12/2026): the only wrap is the rem threshold
+    // (the font outgrew the row): the month group takes its own line then.
     expect(css).not.toContain('overflow-x: auto');
+    expect(css).not.toMatch(/\.mds-tool-row-group \{[^}]*flex-wrap: wrap/);
+    expect(css).not.toMatch(/\.mds-tool-row-start \{[^}]*flex-wrap: wrap/);
   });
 
   it('the end group hugs the row end edge (التبديل آخر اليسار)', () => {
@@ -81,5 +83,17 @@ describe('ToolRow (MICRO-ORDERS-TOOLS-1.0 §1 + MICRO-MARKET-2.0 §1.3)', () => 
     expect(row.id).toBe('orders-tools');
     expect(row.className).toContain('extra');
     expect(row.getAttribute('aria-label')).toBe('أدوات');
+  });
+});
+
+describe('R2/15 (جولة الإصلاح 31/12/2026): الصف يلتف حين يكبر الخط عنه فلا يخرج زر التبديل من الشاشة', () => {
+  it('the row wraps only under the rem threshold, and the month group then takes its own line', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const css = readFileSync(join(__dirname, 'ToolRow.css'), 'utf8');
+    const row = css.split('\n.mds-tool-row {')[1]?.split('}')[0] ?? '';
+    expect(row).toContain('flex-wrap: wrap');
+    expect(row).toContain('container-type: inline-size');
+    expect(css).toMatch(/@container \(max-width: 13rem\) \{\s*\.mds-tool-row-start \{\s*flex: 1 0 100%;/);
   });
 });

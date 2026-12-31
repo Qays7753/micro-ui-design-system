@@ -95,7 +95,7 @@ async function fillAndSave(sheet: HTMLElement, amount: string, category: string)
   if (catBtn) press(catBtn);
   // مصدر الدفع: «الكاش» (صندوق النقد — سيناريو المنسق «نقدًا»)
   const cashBtn = [...sheet.querySelectorAll('button')].find(
-    (b) => (b.textContent ?? '').trim() === 'الكاش',
+    (b) => (b.textContent ?? '').trim() === 'نقد',
   );
   if (cashBtn) press(cashBtn);
   await settle(120);

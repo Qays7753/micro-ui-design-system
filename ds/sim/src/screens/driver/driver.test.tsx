@@ -139,7 +139,7 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
       await new Promise((r) => setTimeout(r, 120));
     });
     // الحالة انعكست في ملفي نفسها، والشريط المثبت أول محتوى «الطلبات» (9.0).
-    expect(screen.getByText('أوقفت الاستقبال')).toBeTruthy();
+    expect(screen.getByText('استقبال الطلبات متوقف')).toBeTruthy();
     await openTab('الطلبات');
     expect(screen.getByText('أوقفت استقبال الطلبات، فلا تظهر في الدليل.')).toBeTruthy();
     await press(screen.getByText('استأنف الاستقبال'));
