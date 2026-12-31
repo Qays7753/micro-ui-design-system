@@ -1,8 +1,8 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ar } from '../../i18n/ar';
+import { ar, pluralNouns } from '../../i18n/ar';
 import { Button } from '../Button/index';
 import { ResultLine } from './ResultLine';
 import { ResultLineStates } from './ResultLine.states';
@@ -25,7 +25,8 @@ describe('ResultLine (MICRO-R7 3/10-search §2, MICRO-MARKET-2.0 §2.4)', () => 
   it('«لا نتائج» is a count like any other — the app words it', () => {
     render(<ResultLine count="لا نتائج" />);
     expect(document.querySelector('.mds-result-line b')!.textContent).toBe('لا نتائج');
-    expect(ar.results.zero).toBe('لا نتائج');
+    // the dictionary's own zero form for results is the word the app passes
+    expect(pluralNouns.results.zero).toBe('لا نتائج');
   });
 
   it('with a sort: the choice rides the row\'s end with its chevron, and its press routes once', () => {
