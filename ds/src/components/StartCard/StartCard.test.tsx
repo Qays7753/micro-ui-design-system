@@ -102,3 +102,14 @@ describe('StartCard (micro-final/2-start §11.1)', () => {
     expect(box?.querySelector('img')).not.toBeNull();
   });
 });
+
+describe('جولة الإصلاح (ب14): بطاقة J07 كما النموذج', () => {
+  const css = readFileSync(join(__dirname, 'StartCard.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  it('the tile line is the model caption (13/20, normal weight), not the choice label', () => {
+    const block = css.slice(css.indexOf('.mds-start-card--tile .mds-start-card-line {'));
+    const body = block.slice(block.indexOf('{') + 1, block.indexOf('}'));
+    expect(body).toContain('font-size: var(--mds-type-caption-size);');
+    expect(body).toContain('line-height: var(--mds-type-caption-line);');
+    expect(body).toContain('font-weight: var(--mds-type-caption-weight);');
+  });
+});

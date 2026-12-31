@@ -15,7 +15,7 @@ import {
   DebtSummary, FundCard, HeroSurface, Money, MoneyQuad, MovementRow, NotificationsButton, PageHeader,
   PaymentProgress, ProjectSwitcher, Section, Surface, TabBar, TabBarTab, TransferRow,
   ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon,
-  ArrowDownLeftIcon, ArrowUpRightIcon, FundBankIcon, FundCashIcon } from '@micro/ds';
+  HandArrowDownIcon, HandArrowUpIcon, FundBankIcon, FundCashIcon } from '@micro/ds';
 import type { MoneyQuadCell } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
@@ -186,6 +186,7 @@ function FundCardGarden() {
   const [fundPresses, setFundPresses] = useState(0);
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.fundTypes')}</span>
         <div className="mds-fund-card-list">
           <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
@@ -212,6 +213,7 @@ function DebtCardGarden() {
   const [paid, setPaid] = useState(35);
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.forYou'].text}</span>
         <DebtCard
           label="سلمى الحوراني"
@@ -259,6 +261,7 @@ function DebtCardGarden() {
 function DebtSummaryGarden() {
   return (
     <div>
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <DebtSummary forYou={{ value: '57.500', counted: 'من زبونين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
       </div>
@@ -417,8 +420,8 @@ function MoneyQuadGarden() {
   );
   const cash: MoneyQuadCell = { label: 'نقد', icon: <FundCashIcon size={20} />, value: '892.750', tone: 'plain', onPress: () => fire('نقد') };
   const account: MoneyQuadCell = { label: 'حساب', icon: <FundBankIcon size={20} />, value: '1,379.000', tone: 'plain', onPress: () => fire('حساب') };
-  const forYou: MoneyQuadCell = { label: 'لك', icon: <ArrowDownLeftIcon size={20} />, value: '257.500', tone: 'in', onPress: () => fire('لك') };
-  const against: MoneyQuadCell = { label: 'عليك', icon: <ArrowUpRightIcon size={20} />, value: '1,472.000', tone: 'out', onPress: () => fire('عليك') };
+  const forYou: MoneyQuadCell = { label: 'لك', icon: <HandArrowDownIcon size={20} />, value: '257.500', tone: 'in', onPress: () => fire('لك') };
+  const against: MoneyQuadCell = { label: 'عليك', icon: <HandArrowUpIcon size={20} />, value: '1,472.000', tone: 'out', onPress: () => fire('عليك') };
   return (
     <div>
       {quadOf('يبقى لك — الأربع معروفة (Q01)', [cash, account, forYou, against], { label: 'يبقى لك', value: '1,057.250' })}

@@ -103,6 +103,7 @@
     "after",
     "againstYou",
     "age",
+    "ageTone",
     "ageDays",
     "align",
     "all",
@@ -681,6 +682,8 @@
       "إلغاء"
     ],
     "brief_verbatim_overrides": {
+    "panel.install": "MICRO-PANEL-2.0 §4 (معتمد من المالك كما هو، القرار 87) verbatim «ثبّت مايكرو على هاتفك» (4 words); the badge word ceiling yields to the approved panel spec for this key only — الوكيل الثالث، جولة الإصلاح 31/12/2026",
+    "panel.signInSecurityLine": "MICRO-PANEL-2.0 §3 (معتمد من المالك كما هو، القرار 87) verbatim «حساب Google، وحذف الحساب»; the spec mandates the wording so 24.3's lexicon yields for this key only — الوكيل الثالث، جولة الإصلاح 31/12/2026",
       "saveState.draft": "BRIEF 11 [مؤكد] mandates the badge text «مسودة · لم تُحفظ» verbatim (3 words); plan 8-و preamble: «إن تعارض أي حد مع الموجز، الموجز يغلب». Word-count ceiling waived for this key only; banned-phrase/lexicon checks still apply.",
       "avail.unavailable": "BATCH2-SPECS-ADDENDUM §2.5 table verbatim «غير متوفر مؤقتاً» (owner-closed question 6); the badge word ceiling yields to the addendum as it does for saveState.draft",
       "report.offTopic": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «خارج النطاق المسموح» (owner-closed question 9)",
@@ -872,6 +875,7 @@
     "page-search-keyboard": "PageSearch.tsx يقيسه (ارتفاع لوحة المفاتيح)",
     "payment-progress-from-scale": "PaymentProgress.tsx يقيسه (مقياس شريط التقدم)",
     "payment-progress-share": "PaymentProgress.tsx يقيسه (نسبة الدفعة)",
+    "object-row-tight-padding-block": "خاصية مكوّنية محلية على ObjectRow وOrderRow (كثافة tight، البندان 346 و329): يضبطها المضيف على الصف بسطره (سطر واحد للإبهام 48: var(--mds-space-8))، وفي var() بديل — تعريفها في tokens.json يثبّتها على كل الصفوف",
   "fit-size": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه على عنصر المبلغ باسم رمز حجم أصغر حين لا يتسع المبلغ لصندوقه — قيمة ملاءمة تُقاس لا تُعرَّف",
   "fit-line": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه مع fit-size باسم رمز ارتفاع السطر المقابل"
   },
@@ -1023,12 +1027,18 @@
     "onMarkAllRead": "NotificationCenter variant=page's mark-all-read callback (micro-r4/1-notifications §3, القرار 90): «اجعل الكل مقروءاً» fires after the component marks its own rows — the spec's own handler name",
     "emptyHint": "NotificationCenter variant=page's empty-state role line (micro-r4/1-notifications §7/N10, القرار 90): «وسطر بحسب الدور» — the app's string, not a design value"
   },
+  "states_press_exempt_scopes": {
+    "_note": "ds-states (البند 348): أبواب مختبر (بقيمة data-ds-check) تُستثنى عناصرها من فحص الضغط 23.2، كل باب بسبب مكتوب. العيّنة المجمّدة وسط حركة عمداً لا تُفحص بالضغطة؛ الإعفاء المجرّد (data-ds-exempt بلا قيمة) يبقى مفحوصاً كما هو.",
+    "month-grid-collapse-progress": "حدائق طيّ الأسبوع في MonthGrid مجمّدة وسط الحركة عمداً (data-progress 0.5): مركز زر اليوم يقع على حدّ القصّ في اللحظة المجمّدة؛ في الحركة الحقيقية (200ms) حالة عابرة وشكل المكوّن سليم",
+    "month-grid-collapse-sweep": "حديقة «اكتساح حي» في MonthGrid مجمّدة وسط حركة الاكتساح عمداً (البند 348 نفسه): مركز زر اليوم على حدّ القصّ في اللحظة المجمّدة؛ حالة عابرة في الحركة الحقيقية"
+  },
   "condition_var_pins": {
     "_note": "ds-condition-var (جولة الإصلاح ب7، الوكيل الرابع): عدد شروط @media/@container التي فيها var() لكل ملف معروف اليوم؛ المثبّت ينزل فقط (القرار: الرمز داخل الشرط لا يُحل فلا يتحقق الشرط أبداً). المالك يصلح ملفه فينزل المثبّت إلى صفر.",
-    "ds/src/components/ReviewCard/ReviewCard.css": 1,
-    "ds/src/components/ChoiceGrid/ChoiceGrid.css": 1
+    "ds/src/components/ReviewCard/ReviewCard.css": 0,
+    "ds/src/components/ChoiceGrid/ChoiceGrid.css": 0
   },
   "unified_props_notes": {
+    "ageTone": "ReviewQueueItem's age colour (MICRO-ADMIN A, owner-approved 31/12/2026): neutral (default) or problem — the late age carries the problem colour and its icon; a tone value from 23.18, not a design value",
     "guardKey": "ActionBar's item id under decision (MICRO-ADMIN A, owner-approved 31/12/2026): when it changes every press is ignored for motion.decision-guard-ms — a data string, not a design value",
     "stretch": "Button's fill-the-container-width flag (DIAGNOSIS 276/1 — the journey screens' pinned bottom button); off by default",
     "shortcut": "SearchField's key hint drawn in the empty field («/») — MICRO-ADMIN A, owner-approved 31/12/2026; a data string, not a design value",
@@ -1969,7 +1979,15 @@
         "reason": "قناع شفافية لا لون (بند DIAGNOSIS 236 وأمر المنسق 29/12): تدرجات mask-image في SlideName تستخدم #000 كتوقف ألفا كاملة — القناع يقرأ الشفافية وحدها فالقيمة لا تُرسم لوناً في الصفحة، ورمز لون مكافئ يبقى بلا معنى وظيفياً",
         "refs": "DIAGNOSIS-PHONE.md البند 236 (رصد الرابع) وأمر المنسق 29/12 «#000 في mask-image قناع شفافية لا لون» — micro-r7/1/06-rows مرجع SlideName: الأسطر 24 و25 و29 و30 و34 و35 أزواج مسبقة وغير مسبقة لتدرجات قناع المشي"
       }
+    ],
+    "ds/src/components/ChoiceGrid/ChoiceGrid.css": [
+      {
+        "value": "279px",
+        "reason": "شرط عمودين ChoiceGrid: خلية تحت 88 — الرمز size.choice-grid-2col-max (279) حرفياً لأن var() لا يُحلّ داخل شرط @container (ROUND-FIX B6، تصحيح الدفعة 3؛ كان الشرط مكتوباً بvar() فرفضه المتصفح ولم تنهار الشبكة أبداً)",
+        "refs": "micro-r5/1-components/README.md §5 («أرقام شروط @media و@container لا تقبل رمزاً») — القرار 91؛ ROUND-FIX B6 (1/1/2027)"
+      }
     ]
+
   },
   "_sim_raw_note": "جولة المكوّنات البند 2 (ds-sim-raw.py): أدوات المحاكي مستثناة بالاسم من عدّ الرسم الخام — ليست من التصميم (ROUND-COMPONENTS.md «الاستثناء»). ما عداها من ds/sim/src له سطر في sim_raw_pins، والرقم ينزل ولا يزيد.",
   "sim_raw_exempt_files": {
@@ -3128,13 +3146,13 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/start/StartFlow.tsx": {
-      "rawButtons": 9,
+      "rawButtons": 6,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
     },
     "ds/sim/src/screens/start/StartHome.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3267,9 +3285,9 @@
     },
     "ds/sim/src/screens/market/MarketDetailKit.css": {
       "rawButtons": 0,
-      "outsideOverrides": 6,
+      "outsideOverrides": 3,
       "colorValues": 0,
-      "rawPx": 78
+      "rawPx": 72
     },
     "ds/sim/src/screens/market/market.css": {
       "rawButtons": 0,
@@ -3285,9 +3303,9 @@
     },
     "ds/sim/src/screens/start/StartFlow.css": {
       "rawButtons": 0,
-      "outsideOverrides": 17,
+      "outsideOverrides": 11,
       "colorValues": 1,
-      "rawPx": 89
+      "rawPx": 81
     },
     "ds/sim/src/screens/start/StartShow.css": {
       "rawButtons": 0,
@@ -3309,9 +3327,9 @@
     },
     "ds/sim/src/sim.css": {
       "rawButtons": 0,
-      "outsideOverrides": 25,
+      "outsideOverrides": 21,
       "colorValues": 0,
-      "rawPx": 105
+      "rawPx": 104
     },
     "ds/sim/src/tailwind-bridge.css": {
       "rawButtons": 0,

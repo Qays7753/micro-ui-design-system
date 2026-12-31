@@ -50,7 +50,7 @@
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
-  font-weight: 500;
+  font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-on-anchor-secondary);
 }
 
@@ -183,6 +183,40 @@
   width: var(--mds-size-icon-14);
   height: var(--mds-size-icon-14);
   color: var(--mds-color-on-anchor-secondary);
+}
+
+/* ROUND-FIX B4 (design-kit/4-dashboard §4.1): «دخل وخرج» — the split
+   under the diff line: two lines, each the word (on-anchor-secondary),
+   the number (Money, white on the anchor) and the change ratio (white —
+   no green, no red inside the hero). */
+.mds-hero-split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-hero-split-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+}
+
+.mds-hero-split-label {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-hero-split-change {
+  color: var(--mds-color-on-anchor);
 }
 
 /* The « · » between the diff and the source (ت2.3 + §2.2.3 ج5) — the

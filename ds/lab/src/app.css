@@ -86,6 +86,22 @@ body {
   gap: var(--mds-space-8);
 }
 
+/* القسم 5 من ROUND-FIX: سطر «قديم» / «غير مستعمل» فوق عيّنة مكوّن
+   ينتظر قرار المالك. */
+.lab-note {
+  margin: 0 0 var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+  font: var(--mds-type-caption-weight) var(--mds-type-caption-size) / var(--mds-type-caption-line) var(--mds-type-caption-font);
+}
+
+/* البند 272 (ج2): حديقة بلون الإرساء — لعينات «فوق سطح داكن». */
+.lab-garden--anchor {
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
 /* 4.14 — the month grid strip runs FULL-BLEED (edge to edge, its own
    layout.month-grid-margin = 0): undo the lab's screen padding so the
    strip sits exactly as a phone screen places it. */
@@ -491,6 +507,17 @@ body {
    layer.bars) would swallow every gate press below it on the long lab
    page, so the specimen renders INLINE; the real fixed/keyboard
    behavior rides in apps (the stage makes it static like the sheets). */
+/* البند 304 (m21): the admin window's floating results panel (SearchField
+   `results`, the default `drop` placement) is shown in the phone catalog
+   only inside a stage that reserves the panel's height — the catalog page
+   flows, so a floating panel outside a stage covered the next section's
+   heading. The phone-page form rides `placement="inline"` in the rows above
+   it. The height is in rem so it doubles with the catalog's 200% font. */
+.lab-drop-stage {
+  position: relative;
+  min-block-size: 18rem;
+}
+
 .lab-bar-stage {
   position: relative;
   width: 100%;
@@ -565,14 +592,17 @@ body {
 }
 
 /* InlineBanner stage: the sticky strip renders static inside the frame. */
-.lab-banner-stage {
+/* جولة الإصلاح (276/3): مسرح InlineBanner باسم خاص — المسرح المشترك
+   مع NotificationBanner يحمل 220 ثابتة وoverflow hidden فكان يقصّ نص
+   الشريط على خط 200% (lib-review 3). */
+.lab-inline-banner-stage {
   position: relative;
   width: 100%;
   max-width: 320px;
   margin-inline: auto;
 }
 
-.lab-banner-stage .mds-inline-banner {
+.lab-inline-banner-stage .mds-inline-banner {
   position: static;
 }
 
@@ -2177,4 +2207,45 @@ button.lab-pending:disabled {
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-brand-selected-bg);
   color: var(--mds-color-brand-anchor);
+}
+
+/* ── MICRO-PANEL-2.0 (معتمد كما هو): محتوى اللسان تركيب من ObjectRow وSurface
+   (جولة الإصلاح 31/12/2026). بطاقات بيضاء باستدارة xl على أرضية رمادية،
+   وبطاقة المشروع: الصورة 64 واسم المشروع title-card بسطرين كحد أقصى،
+   واسمك ودورك caption، والسهم ⌄ في النهاية. ── */
+.lab-panel-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.lab-panel-card {
+  padding: 0 var(--mds-space-4);
+}
+
+.lab-panel-project {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  padding: var(--mds-layout-row-compact-padding-block) var(--mds-space-12);
+}
+
+.lab-panel-project-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  min-inline-size: 0;
+}
+
+.lab-panel-project-name {
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.lab-panel-project-chevron {
+  flex: none;
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+  color: var(--mds-color-text-secondary);
 }

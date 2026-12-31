@@ -28,6 +28,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
+import { ChartTitle, labelHidden, labelModeFor } from '../../lib/chart-kit';
 import './ChartBars.css';
 
 /** The slot's share of the plot height, as a percentage string. */
@@ -38,6 +39,7 @@ function barHeight(value: number, min: number, max: number): string {
 }
 
 export function ChartBars({
+  label,
   items,
   latest: latestProp,
   best,
@@ -50,7 +52,7 @@ export function ChartBars({
 }: ChartBarsProps) {
   const plot = useRef<HTMLDivElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
-  const [labelMode, setLabelMode] = useState<'all' | 'ends'>('all');
+  const [labelMode, setLabelMode] = useState<'all' | 'alternate' | 'ends'>('all');
   // The 8.0 re-check, callable from the touch path too («والباقي عند اللمس»).
   const recheckLabels = useRef<() => void>(() => {});
 
@@ -89,20 +91,24 @@ export function ChartBars({
       const live = plot.current;
       if (!live) return;
       const liveSlots = live.querySelectorAll<HTMLElement>('.mds-chart-bars-label');
-      // Measure the FIRST slot: it keeps its text in both modes — in ends
-      // mode the middle slots empty out, and measuring one of them could
-      // never restore 'all' when the zoom returns (the one-way trap this
-      // state sat in). The slots share one width, so slot[0] answers for
-      // the row.
       const slot = liveSlots[0];
-      const text = slot?.querySelector<HTMLElement>('.mds-chart-bars-label-text');
-      if (!slot || !text) return;
+      if (!slot) return;
       /* خ3: الصفحة الإضافية للأولى والأخيرة صارت أوسع من خانتها، فقياس
          الاتساع يبقى على خانة الأصل (parentElement) — النص يتسع في
          خانته أم لا، لا في صندوقه الموسع. */
       const slotBox = slot.parentElement as HTMLElement | null;
       if (!slotBox) return;
-      setLabelMode(text.scrollWidth > slotBox.clientWidth + 1 ? 'ends' : 'all');
+      /* R4/3 (ROUND-FIX ب4): the WIDEST text decides (the months 10, 11
+         and 12 are wider than 1–9 — measuring the first slot alone left
+         them piled on each other at 200%); every text stays in the DOM
+         (the hidden ones invisible, still measurable) so the widest is
+         never lost behind the mode it caused. */
+      const widest = Array.from(live.querySelectorAll<HTMLElement>('.mds-chart-bars-label-text')).reduce(
+        (w, text) => Math.max(w, text.scrollWidth),
+        0,
+      );
+      if (!widest) return;
+      setLabelMode(labelModeFor(widest, slotBox.clientWidth));
     };
     recheckLabels.current = check;
     check();
@@ -142,14 +148,20 @@ export function ChartBars({
     )
     .join(t('sr.listSeparator'));
 
+  const title = label === undefined || label === null ? null : <ChartTitle label={label} />;
+  const titleWords = typeof label === 'string' ? `${label}. ` : '';
   return (
+    <>
+    {title}
     <div
       ref={ref}
       id={id}
       style={style}
-      className={['mds-chart-bars', className].filter(Boolean).join(' ')}
+      className={['mds-chart-bars', labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : '', className]
+        .filter(Boolean)
+        .join(' ')}
       role="img"
-      aria-label={srName}
+      aria-label={titleWords + srName}
       data-ds-check="chart-bars"
       {...rest}
     >
@@ -174,7 +186,12 @@ export function ChartBars({
           </span>
         ) : null}
         {items.map((d: ChartBarItem, i) => (
-          <span key={d.label} className="mds-chart-bars-slot" data-ds-scrub={scrub === i || undefined}>
+          <span
+            key={d.label}
+            className="mds-chart-bars-slot"
+            data-ds-scrub={scrub === i || undefined}
+            data-ds-label={i === 0 ? 'first' : i === latest ? 'latest' : undefined}
+          >
             {d.value < 0 ? (
               /* §8.2: the negative bar hangs FROM the zero line downward —
                  its zone starts at the zero line (insetBlockStart =
@@ -252,14 +269,18 @@ export function ChartBars({
               </span>
             ) : null}
             <span className="mds-chart-bars-label">
-              {labelMode === 'ends' && i !== 0 && i !== latest ? null : (
-                <span className="mds-chart-bars-label-text mds-type-caption">
-                  {/* R3 (check 21): the axis date («23/11») isolated LTR.
-                      البند 5 من 1.2: القصير تحت المحور، والكامل لقارئ
-                      الشاشة (srName أعلاه) ولشارة اللمس. */}
-                  {IsolatedText({ text: d.shortLabel ?? d.label })}
-                </span>
-              )}
+              {/* R4/3: a hidden label keeps its text in the DOM (invisible,
+                  still measurable — the widest text decides the mode). */}
+              <span
+                className={['mds-chart-bars-label-text mds-type-caption', labelHidden(labelMode, i, latest) ? 'mds-chart-bars-label-text--off' : '']
+                  .filter(Boolean)
+                  .join(' ')}
+              >
+                {/* R3 (check 21): the axis date («23/11») isolated LTR.
+                    البند 5 من 1.2: القصير تحت المحور، والكامل لقارئ
+                    الشاشة (srName أعلاه) ولشارة اللمس. */}
+                {IsolatedText({ text: d.shortLabel ?? d.label })}
+              </span>
             </span>
           </span>
         ))}
@@ -271,5 +292,6 @@ export function ChartBars({
         </span>
       ) : null}
     </div>
+    </>
   );
 }

@@ -319,6 +319,7 @@ export declare const tokens: {
             readonly line: 22;
             readonly weight: 600;
         };
+        readonly "money-unit-small-size": "0.6em";
         readonly "money-fils-small-size": "68%";
         readonly "money-fils-small-weight": "500";
         readonly "money-fils-small-opacity": "0.9";
@@ -397,6 +398,12 @@ export declare const tokens: {
             readonly font: "display";
             readonly size: 30;
             readonly line: 40;
+            readonly weight: 500;
+        };
+        readonly "number-md": {
+            readonly font: "display";
+            readonly size: 20;
+            readonly line: 24;
             readonly weight: 500;
         };
     };
@@ -485,6 +492,8 @@ export declare const tokens: {
         readonly "notifications-empty-top": 96;
         readonly "page-search-clear": 58;
         readonly "page-search-padding": 14;
+        readonly "notification-skeleton-line-gap": 5;
+        readonly "notifications-near-top": 40;
     };
     readonly radius: {
         readonly "2xs": 4;
@@ -741,6 +750,7 @@ export declare const tokens: {
         readonly "notification-stack": 36;
         readonly "notifications-art": 120;
         readonly "page-search-end": 104;
+        readonly "context-bar-loading-row-share": "60%";
         readonly "row-circle": 40;
         readonly "row-circle-category": 36;
         readonly "row-fils": "75%";
@@ -771,6 +781,17 @@ export declare const tokens: {
         readonly "start-logo-splash": 210;
         readonly "photo-crop-icon-small": 18;
         readonly "start-art-project-h": 262;
+        readonly "tier-cards-stack-max": "15rem";
+        readonly "stepper-value": 44;
+        readonly "step-key": 44;
+        readonly "project-camera-badge": 26;
+        readonly "context-bar-loading-row-max": 240;
+        readonly "photo-crop-scrim-spread": 999;
+        readonly "chart-bar": 14;
+        readonly "chart-bar-previous": 26;
+        readonly "chart-axis-width": 30;
+        readonly "hero-trend-stroke": 2.5;
+        readonly "hero-trend-previous-stroke": 1.5;
     };
     readonly motion: {
         readonly duration: {
@@ -803,6 +824,7 @@ export declare const tokens: {
             readonly tile: 0.97;
         };
         readonly "press-cancel-px": 8;
+        readonly "press-scale-collapse-bar": 0.6;
         readonly "response-max-ms": 100;
         readonly gesture: {
             readonly "release-slope": 4.55;
@@ -1251,6 +1273,8 @@ export declare const tokens: {
         readonly "chart-area-opacity": 0.08;
         readonly "bar-width-ratio": 0.6;
         readonly "photo-columns": 3;
+        readonly "notification-row-gone-opacity": 0.55;
+        readonly "photo-crop-control-disabled-opacity": 0.5;
         readonly "timeline-hours": 48;
     };
 };

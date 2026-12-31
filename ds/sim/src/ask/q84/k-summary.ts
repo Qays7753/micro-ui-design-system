@@ -40,9 +40,9 @@ export const K_SUMMARY: Question84[] = [
           summary: {
             lines: [
               { label: 'الرصيد المتاح', amount: null, icon: 'wallet', target: 'screen:finance' },
-              { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'in', target: 'screen:moneyReview' },
-              { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'out', target: 'screen:finance' },
-              { label: 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
+              { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'owed-in', target: 'screen:moneyReview' },
+              { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'owed-out', target: 'screen:finance' },
+              { label: x.now.netProfit < 0 ? 'خسارة هذا الشهر' : 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
             ],
           },
           action: { label: 'اكتب كم معك', target: 'screen:finance' },
@@ -50,9 +50,9 @@ export const K_SUMMARY: Question84[] = [
       }
       const lines: Line[] = [
         { label: 'الرصيد المتاح', amount: total, icon: 'wallet', target: 'screen:finance' },
-        { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'in', target: 'screen:moneyReview' },
-        { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'out', target: 'screen:finance' },
-        { label: 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
+        { label: 'لك عند الناس', amount: ds.forYou, direction: 'in', icon: 'owed-in', target: 'screen:moneyReview' },
+        { label: 'عليك', amount: ds.againstYou, direction: 'out', icon: 'owed-out', target: 'screen:finance' },
+        { label: x.now.netProfit < 0 ? 'خسارة هذا الشهر' : 'ربح هذا الشهر', amount: x.now.netProfit, direction: x.now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
       ];
       if (late.length > 0) lines.push({ label: 'فات موعدها', amount: null, text: PAYMENTS_COUNT(late.length), late: true, icon: 'clock', target: 'screen:moneyReview' });
       return {
@@ -134,7 +134,7 @@ export const K_SUMMARY: Question84[] = [
           lines: [
             { label: 'المبيعات', amount: now.netSales, direction: 'in', icon: 'in', target: 'screen:finance' },
             { label: 'المصاريف', amount: now.expenses, direction: 'out', icon: 'out', target: 'screen:finance' },
-            { label: 'الربح', amount: now.netProfit, direction: now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
+            { label: now.netProfit < 0 ? 'الخسارة' : 'الربح', amount: now.netProfit, direction: now.netProfit < 0 ? 'loss' : undefined, icon: 'chart', target: 'screen:indicators' },
           ],
         },
       };

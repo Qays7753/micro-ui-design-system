@@ -15,6 +15,7 @@
  *   the row's pieces after, «،» between.
  */
 import { t } from '../../i18n/ar';
+import { ToneProblemIcon } from '../../icons';
 import { ObjectRow } from '../ObjectRow/index';
 import type { ReviewQueueItemProps } from './ReviewQueueItem.types';
 import './ReviewQueueItem.css';
@@ -24,6 +25,7 @@ export function ReviewQueueItem({
   caption,
   age,
   unread = false,
+  ageTone = 'neutral',
   leading,
   landed,
   onLandedEnd,
@@ -53,7 +55,17 @@ export function ReviewQueueItem({
       leading={leading}
       trailing={
         <span className="mds-review-queue-item-end">
-          {age ? <span className="mds-review-queue-item-age mds-type-caption">{t('review.sinceAgo', { duration: age })}</span> : null}
+          {age ? (
+            <span
+              className={[
+                'mds-review-queue-item-age mds-type-caption',
+                ageTone === 'problem' ? 'mds-review-queue-item-age--problem' : '',
+              ].filter(Boolean).join(' ')}
+            >
+              {ageTone === 'problem' ? <ToneProblemIcon size={16} /> : null}
+              {t('review.sinceAgo', { duration: age })}
+            </span>
+          ) : null}
           {unread ? <span className="mds-review-queue-item-dot" aria-hidden="true" /> : null}
         </span>
       }

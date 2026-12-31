@@ -2336,13 +2336,6 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-.mds-balance-head .mds-balance-total .mds-money.mds-money {
-  font-family: var(--mds-font-display);
-  font-size: var(--mds-type-title-screen-size);
-  font-weight: var(--mds-type-title-screen-weight);
-  line-height: var(--mds-type-title-screen-line);
-}
-
 /* ── MICRO-R7 (10-search §2): سطر النتائج والشبكة وبطاقة «لا نتيجة» —
    من component.css حرفياً ومكانها sim.css (يستعملها السائقون والسوق). ── */
 .mds-result-line {
@@ -3189,18 +3182,8 @@ button.sim-later--tap {
   font-weight: 600;
 }
 
-/* V02/V04 (.sf.cg في النموذج): صفوف «بعد الحفظ» داخل بطاقة بيضاء —
-   العنوان فوقها خارجها (.ct) */
-.sim-edit-after .mds-before-after-heading {
-  margin-block-start: var(--mds-space-16);
-}
-
-.sim-edit-after .mds-before-after-rows {
-  background: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-lg);
-  padding: var(--mds-space-4) var(--mds-space-16);
-}
+/* V02/V04 (.sf.cg/.ct في النموذج): بطاقة «بعد الحفظ» وعنوانها صارا شكل
+   المكوّن نفسه (R3/6 — BeforeAfter)؛ قاعدتا الشاشة حُذفتا. */
 
 /* V01/V02/V05 (.act في النموذج): الشريط السفلي الأبيض — فاصل شعري
    فوقه وعرض كامل (يخرج من حشوة جسم الورقة) ويثبت أسفلها، والزران
@@ -3221,10 +3204,20 @@ button.sim-later--tap {
 }
 
 /* §2: «ألغِ الحركة» بحد ونص أحمر — زر المكتبة danger (شفاف بلا حد
-   أصلاً) يأخذ هنا أرضية بيضاء وحداً بشعرة الحافة (تركيب المحاكاة). */
-.sim-edit-act .mds-button--danger {
+   أصلاً) يأخذ هنا أرضية بيضاء وحداً بشعرة الحافة (تركيب المحاكاة) —
+   في الشريط العادي وحده (ورقة الحركة: الزر يفتح ورقة التأكيد). */
+.sim-edit-act:not(.sim-edit-act--confirm) .mds-button--danger {
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* D3 (قرار المالك 31/12/2026 — تشريح ConfirmSheet): الفعل الذي لا
+   رجعة فيه زر أحمر ممتلئ تحت «رجوع»، في كل مكان — ورقتا إلغاء الحركة
+   وتعديلها: «رجوع» فوق بعرض كامل، ثم «ألغِ الحركة» الحمراء الممتلئة
+   تحته (زر المكتبة danger بشكله). */
+.sim-edit-act--confirm {
+  grid-auto-flow: row;
+  gap: var(--mds-space-12);
 }
 
 /* ═══ الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY) — أنماط صفحة الثالث ═══ */
@@ -4218,12 +4211,6 @@ button.sim-later--tap {
   -webkit-line-clamp: 2;
 }
 
-/* على خط كبير: البطاقات تطول، ولا يُقص كلامها. */
-.sim-first .sim-start-j07-tile {
-  block-size: auto;
-  min-block-size: 172px;
-}
-
 @container (inline-size < 18rem) {
   .sim-first .sim-start-j07-tiles { grid-template-columns: minmax(0, 1fr); }
 }
@@ -4251,8 +4238,8 @@ button.sim-later--tap {
   gap: var(--mds-space-12);
 }
 
-/* الاسم فوق الحقل على لون غامق. */
-.sim-first-money .mds-amount-field-label { color: var(--mds-color-on-anchor); }
+/* الاسم فوق الحقل على لون غامق: من المكوّن نفسه (AmountField mode="on-dark"
+   — البند 272)؛ قاعدة الشاشة حُذفت. */
 
 /* فعل ثانٍ هادئ: يتخطى السؤال، ويظهر «—». */
 .sim-first-later {
@@ -4265,8 +4252,7 @@ button.sim-later--tap {
 
 .sim-first-later:active { color: var(--mds-color-on-anchor-secondary); }
 
-/* الحقل يأخذ عرض البطاقة. الرقم الطويل يصغر داخله، ولا يخرج. */
-.sim-first-money .mds-amount-field { min-inline-size: 0; }
+/* الحقل يأخذ عرض البطاقة (min-inline-size: 0 من المكوّن نفسه). */
 
 /* داخل «مشروعي الآن» الهوامش من الشاشة نفسها (16) — جسم شاشة البداية
    يأتي بهوامش 20 في رحلة الدخول فتُصفَّر هنا (H01: 16/328 كالنموذج). */

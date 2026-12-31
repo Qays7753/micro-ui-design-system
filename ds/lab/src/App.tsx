@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, ar, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -258,7 +258,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
         <div className="lab-bar-stage" data-ds-check="context-bar-more">
           <ContextBar
             label="حجز 1042"
-            leading={<IconButton label="رجوع" onPress={() => {}}><BackIcon /></IconButton>}
+            leading={<IconButton label="رجوع" onPress={() => {}}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>}
             onMore={() => {}}
             trailing={<AskButton onPress={onAsk} />}
           />
@@ -360,6 +360,11 @@ export function App() {
   // MICRO-ADMIN A: the search field's results sample (the lab is the app).
   const [searchResultsQuery, setSearchResultsQuery] = useState('');
   const [searchResultsMessage, setSearchResultsMessage] = useState('999');
+  /* The drop-placement garden keeps its own query: an outside press closes
+     the floating panel (the component's own dismiss) without emptying the
+     field the inline gardens share. */
+  const [searchDropMessage, setSearchDropMessage] = useState('999');
+  const [searchDropOpen, setSearchDropOpen] = useState(true);
   const searchResults = [
     { value: '20931', label: 'الحجز 20931', caption: 'حجز لدى الإدارة' },
     { value: '20917', label: 'الحجز 20917', caption: 'حجز لدى الإدارة' },
@@ -843,6 +848,7 @@ const NOTIF_DEMO_IDS = {
   // an empty garden whose pick demos the field's own sheet; the error
   // line shows when a save happens with nothing chosen (§3.4-4).
   const [dueDate, setDueDate] = useState<string | undefined>('30/11/2026');
+  const [typedDate, setTypedDate] = useState<string | undefined>(undefined);
   const [dueDateError, setDueDateError] = useState(false);
   // 4.16 — PartyPicker: §1.10-10's data (the four parties) with phone
   // second lines and a debt line (Money at the end — hidden amounts
@@ -932,6 +938,8 @@ const NOTIF_DEMO_IDS = {
   // 4.24 — Disclosure: the lab garden's own open state (the press rides
   // the real onChange).
   const [disclosureOpen, setDisclosureOpen] = useState(false);
+  // R3/7: بطاقة الأسئلة (الوكيل الخامس) — السؤال المفتوح في عيّنة القائمة.
+  const [helpOpen, setHelpOpen] = useState(1);
 
   // 4.26 — LinkedObjects: the §3.6-10 pair (طلب 1175 ↔ توصيل ت1، ودين سلمى)
   // rides both forms; the chip press opens the lab's mini detail sheet, and
@@ -1232,7 +1240,7 @@ const NOTIF_DEMO_IDS = {
                   أحالته 72ب إلى التقاعد. */}
               <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
                 <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                  <BackIcon />
+                  <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
                 </IconButton>              </ContextBar>
               <div className="lab-account-behind">
                 <Surface>
@@ -2141,6 +2149,9 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('lab.money85Long')}</span>
             <Money value="1472000" size="lg" data-ds-check="money-shrunk" />
             <Money value="10697500" size="hero" data-ds-check="money-hero-shrunk" />
+            {/* البند 272 (ب4): مقاس العنوان 28/36/600 لمجموع رأس المبالغ. */}
+            <span className="lab-label">{t('lab.moneyTitle')}</span>
+            <Money value="275.750" size="title" data-ds-check="money-title" />
           </div>
           {/* البند 191: unit="none" — رأس اليوم في «الحركات»: مجموع دخل
               وخرج بلا «د» (القارئ يسمع الدينار كاملاً من formatMoney). */}
@@ -2605,6 +2616,8 @@ const NOTIF_DEMO_IDS = {
         {/* ---- FilterChips (BRIEF 9.1, 23.16): 40-in-48 chips, horizontal scroll ---- */}
         <section className="lab-section" id="filter-chips">
           <h2 className="lab-title">{t('lab.h.filterChips')}<span className="lab-tech">{t('title.filterChips')}</span></h2>
+          {/* القسم 5 من ROUND-FIX: الشكلان `cells` و`links` قديمان — بديلهما SearchFilters؛ العينات تبقى بلا إصلاح. */}
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله SearchFilters — عينات cells وlinks في هذا القسم</span></div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <FilterChips
@@ -2702,6 +2715,8 @@ const NOTIF_DEMO_IDS = {
              horizontal scroll, each opens its own dropdown ---- */}
         <section className="lab-section" id="filter-cells">
           <h2 className="lab-title">{t('lab.h.filterCells')}<span className="lab-tech">{t('title.filterChips')}</span></h2>
+          {/* القسم 5 من ROUND-FIX: الشكل `layout="cells"` قديم — بديله SearchFilters؛ العينات تبقى بلا إصلاح. */}
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله SearchFilters — عينات layout="cells" في هذا القسم</span></div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <FilterChips
@@ -3085,6 +3100,26 @@ const NOTIF_DEMO_IDS = {
               onDismiss={() => setSourceOpen(true)}
               onChange={(visible) => setHidden(!visible)}
               data-ds-check="hero"
+            />
+          </div>
+          {/* لوحة المؤشرات §4.1 (ب4): «دخل وخرج» — سطران تحت سطر الفرق،
+              الرقم ونسبة تغيّره، والنسبة بيضاء دائماً. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">دخل وخرج (لوحة المؤشرات §4.1)</span>
+            <HeroSurface
+              label="صافي ربحك هذا الشهر"
+              value="440.000"
+              trailing={t('money.unit')}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>أعلى من الشهر الماضي بـ </span>
+                  <Money size="inherit" value="60" />
+                </>
+              }
+              split={{ in: { value: '1280.000', change: hidden ? 'أعلى من الشهر الماضي' : '↑ 18% عن الشهر الماضي' }, out: { value: '840.000', change: hidden ? 'أقل من الشهر الماضي' : '↓ 9% عن الشهر الماضي' } }}
+              draft={[3.1, 4.4, 3.9, 5.2, 6.0, 5.6, 7.1]}
+              onChange={(visible) => setHidden(!visible)}
             />
           </div>
           <div className="lab-row lab-row--full">
@@ -3598,19 +3633,28 @@ const NOTIF_DEMO_IDS = {
           <h2 className="lab-title">{t('lab.h.inlineBanner')}<span className="lab-tech">{t('title.inlineBanner')}</span></h2>
           <div className="lab-row lab-row--full" data-ds-check="inline-banner">
             <span className="lab-label">{t('badge.problem')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               <InlineBanner tone="offline" label={t('banner.offline')} />
             </div>
           </div>
-          <div className="lab-row lab-row--full">
+          {/* 276/3: size="sm" — الشريط المدمج في تدفق الصفحة (نموذج J13/J14/J15
+              في رحلة الدخول): هامش 8/12 واستدارة radius-md وحشوة 10/12
+              وأيقونة 22. */}
+          <div className="lab-row lab-row--full" data-ds-check="inline-banner-sm">
+            <span className="lab-label">{ar['lab.inlineBanner.sm'].text}</span>
+            <div className="lab-inline-banner-stage">
+              <InlineBanner size="sm" tone="done" label={t('banner.backOnline')} />
+            </div>
+          </div>
+<div className="lab-row lab-row--full">
             <span className="lab-label">{t('badge.neutral')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               <InlineBanner tone="locked" label={t('banner.permission')} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('button.reviewAndSave')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               <InlineBanner tone="info" label={t('banner.backOnline')} trailing={<Button variant="secondary" size="sm" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.reviewAndSave')}</Button>} />
             </div>
           </div>
@@ -3620,7 +3664,7 @@ const NOTIF_DEMO_IDS = {
               lab's own acknowledgment of the press). */}
           <div className="lab-row lab-row--full" data-ds-check="manage-alert-cards">
             <span className="lab-label">{t('lab.alertCards')}</span>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* العودة بعد الانقطاع — info، و«ابدأ» */}
               <InlineBanner
                 tone="info"
@@ -3629,7 +3673,7 @@ const NOTIF_DEMO_IDS = {
                 actions={[{ label: t('a.start'), onPress: () => setToastText(t('a.start')) }]}
               />
             </div>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* O-16 (مرجع التوصيل 3.3 §7.3، DIAGNOSIS #55): إيقاف حجز
                   التوصيل — نغمة المشكلة برسمها، لا ساعة الانتظار */}
               <InlineBanner
@@ -3638,7 +3682,7 @@ const NOTIF_DEMO_IDS = {
                 label="حجز التوصيل موقوف لهذا المشروع حتى إشعار آخر. اطلباتك المسجلة تبقى على حالها."
               />
             </div>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* الرصيد السالب — waiting، و«ابدأ المطابقة» */}
               <InlineBanner
                 tone="waiting"
@@ -3647,7 +3691,7 @@ const NOTIF_DEMO_IDS = {
                 actions={[{ label: t('a.start_recon'), onPress: () => setToastText(t('a.start_recon')) }]}
               />
             </div>
-            <div className="lab-banner-stage">
+            <div className="lab-inline-banner-stage">
               {/* تذكير المطابقة — neutral، والمبالغ داخله Money compact،
                   وزرّاه «ابدأ المطابقة» ثم «لاحقاً» */}
               <InlineBanner
@@ -3768,13 +3812,13 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.subScreens')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><BackIcon /></IconButton>} />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.scrolled')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><BackIcon /></IconButton>} caption />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} caption />
             </div>
           </div>
         </section>
@@ -3886,7 +3930,7 @@ const NOTIF_DEMO_IDS = {
                 label={t('title.contextBar')}
                 leading={
                   <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                    <BackIcon />
+                    <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
                   </IconButton>
                 }
                 trailing={
@@ -4037,57 +4081,67 @@ const NOTIF_DEMO_IDS = {
               {/* MICRO-R7 13 §2: the specimen rides the component's own
                   fixed head («حسابي») like the live panel — بلا نسختين. */}
               <SidePanel open presentation title="حسابي" onDismiss={() => undefined}>
-                <div className="lab-account-head">
-                  <div className="lab-account-head-row">
-                    <span className="lab-account-mark lab-account-mark--static">
-                      <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={parties[0]} />
-                      <span className="lab-account-camera" aria-hidden="true">
-                        <CameraIcon />
+                {/* MICRO-PANEL-2.0 (معتمد كما هو؛ جولة الإصلاح 31/12/2026،
+                    ROUND-FIX القسم 7 البند 3): محتوى اللسان تركيب من
+                    ObjectRow وSurface بلا مكوّن جديد — بطاقة المشروع
+                    (صورة 64 واسم بسطرين واسمك ودورك)، ثم صفّاها، ثم
+                    مجموعات بيضاء باستدارة xl على أرضية رمادية، ودائرة
+                    ملوّنة لكل فئة (project/account/app)، والسطر الشارح
+                    تحت كل فئة، والكثافة المدمجة (64 بسطرين و56 بسطر). */}
+                <div className="lab-panel-groups">
+                  <Surface radius="xl" className="lab-panel-card">
+                    <div className="lab-panel-project">
+                      <span className="lab-account-mark lab-account-mark--static">
+                        <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={projects[0]} />
+                        <span className="lab-account-camera" aria-hidden="true">
+                          <CameraIcon />
+                        </span>
                       </span>
-                    </span>
-                  </div>
-                  <h2 className="mds-type-title-card lab-account-name" tabIndex={-1}>
-                    {parties[0]}
-                  </h2>
-                  <div className="mds-type-body lab-account-line">{projects[0]}</div>
-                  <div className="mds-type-caption lab-account-role">{t('role.owner')}</div>
-                </div>
-                <Section label={t('account.myProjects')}>
-                  <Surface>
-                    {projects.slice(0, 2).map((name, i) => (
-                      <ObjectRow
-                        key={name}
-                        label={name}
-                        caption={t('role.owner')}
-                        leading={<EntityMark size="md" value={name} />}
-                        trailing={i === 0 ? <SelectedIcon size={16} /> : undefined}
-                      />
-                    ))}
+                      <span className="lab-panel-project-text">
+                        <span className="mds-type-title-card lab-panel-project-name">{projects[0]}</span>
+                        <span className="mds-type-caption">{parties[0]}، {t('role.owner')}</span>
+                      </span>
+                      <ChevronDownIcon className="lab-panel-project-chevron" />
+                    </div>
+                    <ObjectRow
+                      label={t('account.settingsProject')}
+                      density="tight"
+                      leadingTone="project"
+                      leading={<ProjectsBadgeIcon weight="fill" size={20} />}
+                    />
+                    <ObjectRow
+                      label={t('panel.tools')}
+                      density="tight"
+                      leadingTone="project"
+                      leading={<ProjectsBadgeIcon weight="fill" size={20} />}
+                    />
                   </Surface>
-                </Section>
-                <Surface>
-                  <ObjectRow
-                    label={t('button.hideAmounts')}
-                    caption={t('account.hideAmountsHint')}
-                    leading={<AmountsHiddenIcon size={20} />}
-                    trailing={<Toggle label={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
-                  />
-                  <ObjectRow
-                    label={t('account.notifications')}
-                    leading={<NotificationsIcon size={20} />}
-                    trailing={<span className="mds-type-caption lab-account-notif-on">{t('account.notificationsOn')}</span>}
-                  />
-                </Surface>
-                <Surface>
-                  <ObjectRow label={t('account.settingsProject')} caption={projects[0]} leading={<SettingsProjectIcon />} />
-                  <ObjectRow label={t('account.settingsApp')} leading={<SettingsAppIcon />} />
-                  <ObjectRow label={t('account.settingsAccount')} leading={<SettingsAccountIcon />} />
-                </Surface>
-                <Surface>
-                  <ObjectRow label={t('account.help')} leading={<HelpIcon />} />
-                  <ObjectRow label={t('account.signOut')} leading={<SignOutIcon />} />
-                </Surface>
-                <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+                  <Surface radius="xl" className="lab-panel-card">
+                    <ObjectRow label={t('panel.myInfo')} caption={t('panel.myInfoLine')} density="tight" leadingTone="account" leading={<ProfileIcon weight="fill" size={20} />} />
+                    <ObjectRow label={t('panel.myProjectsRoles')} caption={t('panel.myProjectsRolesLine')} density="tight" leadingTone="account" leading={<UserPlusIcon size={20} />} />
+                    <ObjectRow label={t('panel.signInSecurity')} caption={t('panel.signInSecurityLine')} density="tight" leadingTone="account" leading={<SafetyShieldIcon size={20} />} />
+                  </Surface>
+                  <Surface radius="xl" className="lab-panel-card">
+                    <ObjectRow
+                      label={t('button.hideAmounts')}
+                      caption={hidden ? t('panel.amountsHiddenNow') : t('panel.amountsShownNow')}
+                      density="tight"
+                      layout="share"
+                      leadingTone="app"
+                      leading={<AmountsHiddenIcon size={20} />}
+                      trailing={<Switch switchLabel={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
+                    />
+                    <ObjectRow label={t('account.notifications')} caption={t('panel.notificationsLine')} density="tight" leadingTone="app" leading={<NotifyFillIcon size={20} />} trailing={<span className="mds-type-caption">{t('panel.notificationsWorks')}</span>} />
+                    <ObjectRow label={t('panel.install')} caption={t('panel.installLine')} density="tight" leadingTone="app" leading={<DeviceIcon size={20} />} />
+                    <ObjectRow label={t('account.help')} caption={t('panel.helpLine')} density="tight" leadingTone="app" leading={<HelpFillIcon size={20} />} />
+                    <ObjectRow label={t('panel.about')} caption={t('panel.aboutLine')} density="tight" leadingTone="app" leading={<InfoIcon size={20} />} />
+                  </Surface>
+                  <Surface radius="xl" className="lab-panel-card">
+                    <ObjectRow label={t('panel.switchAccount')} density="tight" leadingTone="account" leading={<UserSwitchIcon size={20} />} />
+                    <ObjectRow label={t('account.signOut')} density="tight" danger leading={<SignOutIcon size={20} />} />
+                  </Surface>
+                  <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+                </div>
               </SidePanel>
             </div>
           </div>
@@ -4256,7 +4310,7 @@ const NOTIF_DEMO_IDS = {
             <Button
               variant="text"
               size="sm"
-              onClick={() => setAskLabelShown((v) => !v)}
+              onPress={() => setAskLabelShown((v) => !v)}
               data-ds-exempt=""
             >
               {askLabelShown ? t('ask.foldAfterOpen') : t('ask.showLabelAgain')}
@@ -4623,6 +4677,7 @@ const NOTIF_DEMO_IDS = {
                         ],
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                     : {
                         label: 'نتائج البحث',
@@ -4630,6 +4685,7 @@ const NOTIF_DEMO_IDS = {
                         message: `لا نتائج لـ«${searchResultsQuery.trim()}».`,
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                   : undefined
               }
@@ -4648,8 +4704,39 @@ const NOTIF_DEMO_IDS = {
                 message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
                 onSelect: (v) => setToastText(v),
                 onDismiss: () => setSearchResultsMessage(''),
+                placement: 'inline',
               }}
             />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.drop')}</span>
+            {/* البند 304 (m21): the phone page shows the results IN the page
+                flow (the two rows above). The admin window's floating panel
+                (the default `drop`) is shown here only inside a stage that
+                reserves its height, so the catalog's next section is never
+                covered. */}
+            <div className="lab-drop-stage">
+              <SearchField
+                data-ds-check="search-field-drop"
+                label={t('search.in', { area: t('title.movements') })}
+                value={searchDropMessage}
+                onChange={(v) => {
+                  setSearchDropMessage(v);
+                  setSearchDropOpen(true);
+                }}
+                results={
+                  searchDropOpen
+                    ? {
+                        label: 'نتائج البحث',
+                        groups: [],
+                        message: `لا نتائج لـ«${searchDropMessage.trim()}».`,
+                        onSelect: (v) => setToastText(v),
+                        onDismiss: () => setSearchDropOpen(false),
+                      }
+                    : undefined
+                }
+              />
+            </div>
           </div>
         </section>
 
@@ -4707,6 +4794,14 @@ const NOTIF_DEMO_IDS = {
             <AmountField label="السعر" placeholder="اكتب السعر" value={priceDemo} onChange={setPriceDemo} />
           </div>
           {/* جولة المكوّنات (31/12/2026، البند 3): الحقل المعطّل. */}
+          {/* البند 272 (ج2): الحقل فوق سطح الإرساء الداكن — التسمية وسطر
+              المساعدة بحبر الإرساء، وصندوق الحقل أبيض كما هو. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">فوق سطح داكن (mode="on-dark")</span>
+            <div className="lab-garden lab-garden--anchor">
+              <AmountField label="كم معك الآن؟" value={amountDemo} onChange={setAmountDemo} mode="on-dark" caption="الدينار فقط، بلا فلس" />
+            </div>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.disabled')}</span>
             <AmountField label={t('field.amount')} value="12.500" onChange={() => {}} disabled />
@@ -4815,6 +4910,24 @@ const NOTIF_DEMO_IDS = {
         {/* ---- QuantityStepper (§1.6): the integer quantity stepper ---- */}
         <section className="lab-section" id="quantity-stepper">
           <h2 className="lab-title">{t('lab.h.quantityStepper')}<span className="lab-tech">{t('title.quantityStepper')}</span></h2>
+          {/* 276/7: size="lg" — عدّاد تفاصيل الإعلان (13-market S12): الرقم
+              20/24/500 بخط العرض في خانة 44، والمجموع يرث مقاسه، و«تقريباً» caption. */}
+          <div className="lab-row lab-row--full" data-ds-check="quantity-stepper-lg">
+            <span className="lab-label">{ar['lab.quantityStepper.lg'].text}</span>
+            <div style={{ inlineSize: '100%', maxInlineSize: 360 }}>
+              <QuantityStepper
+                label="الكمية"
+                size="lg"
+                variant="face"
+                unit="د"
+                value={3}
+                min={1}
+                onChange={() => setToastText(t('toast.movementSaved'))}
+                totalLabel="المجموع تقريباً"
+                total={<Money size="inherit" value={210} />}
+              />
+            </div>
+          </div>
           <p className="lab-note">{t('lab.quantityHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('field.quantity')}</span>
@@ -5075,7 +5188,7 @@ const NOTIF_DEMO_IDS = {
             />
             {/* قانون المختبر: الأسبوع المطوي مرئي — سطر يتبع حالة الطي
                 فكل ضغطة سهم أو وسط تغيّره (الشهر قد لا يتغير داخل الشهر). */}
-            <span className="lab-tech">{`الأسبوع المطوي: ${barFoldFrom}`}</span>
+            <span className="lab-tech">الأسبوع المطوي: {IsolatedText({ text: barFoldFrom })}</span>
           </div>
           {/* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): placement="card" —
               رأس بطاقة سطران (العنوان والسطر التحتاني) والسهمان في
@@ -5162,7 +5275,7 @@ const NOTIF_DEMO_IDS = {
           {/* البند 4 (جولة المكوّنات): أيام معطّلة بعد الحد الأقصى —
               المربعات بعد max بلا لمس ولا تغيير. */}
           <div className="lab-row lab-row--full">
-            <span className="lab-label">أيام معطّلة بعد الحد الأقصى (max=15/11/2026)</span>
+            <span className="lab-label">أيام معطّلة بعد الحد الأقصى (max={IsolatedText({ text: '15/11/2026' })})</span>
             <MonthGrid
               className="lab-month-full"
               month="11/2026"
@@ -5560,6 +5673,18 @@ const NOTIF_DEMO_IDS = {
               onChange={(next) => setDueDate(next)}
             />
           </div>
+          {/* MICRO-ADMIN (أ): التاريخ المكتوب — DD/MM/YYYY والشرطات تكتب
+              نفسها، والتقويم بضغطة واحدة. للحروف البعيدة (وثيقة تنتهي
+              بعد خمس سنوات). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')} · typed</span>
+            <DatePicker
+              typed
+              label={t('field.dueDate')}
+              value={typedDate}
+              onChange={setTypedDate}
+            />
+          </div>
         </section>
 
         {/* ---- PartyPicker (§1.10): the form's party chooser ---- */}
@@ -5895,6 +6020,20 @@ const NOTIF_DEMO_IDS = {
               </Disclosure>
             </div>
           </div>
+          {/* R3/7 (الوكيل الخامس، 31/12/2026): بطاقة الأسئلة — الأسئلة في
+              Surface density="list" واحدة بينها خطوط شعرية من قواعد السطح. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">بطاقة الأسئلة — Surface density=list</span>
+            <div style={{ maxWidth: '328px', width: '100%' }}>
+              <Surface density="list">
+                {['كيف أسجّل بيعاً؟', 'زرون لم يدفع بعد، ماذا أفعل؟', 'ما معي ولا يساوي ما في مايكرو'].map((q, i) => (
+                  <Disclosure key={q} label={q} selected={helpOpen === i} onChange={() => setHelpOpen(helpOpen === i ? -1 : i)}>
+                    <p className="lab-note">اضغط «راجع فلوسك» ثم اختر الحركة، وستُعدَّل ما ملك وما عليك.</p>
+                  </Disclosure>
+                ))}
+              </Surface>
+            </div>
+          </div>
         </section>
 
         {/* ---- ActivityLog (§1.18): the object event log ---- */}
@@ -6095,6 +6234,7 @@ const NOTIF_DEMO_IDS = {
         {/* ---- LockedDetails (§1.20): the visitor's locked content ---- */}
         <section className="lab-section" id="locked-details">
           <h2 className="lab-title">{t('lab.h.lockedDetails')}<span className="lab-tech">{t('title.lockedDetails')}</span></h2>
+          <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
           <p className="lab-note">{t('lab.lockedDetailsHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
@@ -6118,6 +6258,8 @@ const NOTIF_DEMO_IDS = {
 
         {/* ---- NotificationCenter (§1.23 + micro-r4/1): the notifications sheet + the page ---- */}
         <section className="lab-section" id="notification-center">
+          {/* ROUND-FIX القسم 5: مكوّن غير مستعمل — بديله NotificationsPage. */}
+          <p className="lab-note">غير مستعمل في الشاشات المعتمدة — بديله <code>NotificationsPage</code>.</p>
           <h2 className="lab-title">{t('lab.h.notificationCenter')}<span className="lab-tech">{t('title.notificationCenter')}</span></h2>
           <p className="lab-note">{t('lab.notificationCenterHint')}</p>
           <div className="lab-row lab-row--full">

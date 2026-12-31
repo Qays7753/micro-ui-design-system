@@ -306,3 +306,56 @@ describe('ChartBars — the written loss value is never covered (ROUND-FIX A2, R
     expect(pill.slice(0, pill.indexOf('}'))).toContain('background-color: var(--mds-color-surface)');
   });
 });
+
+describe('ChartBars — the title is never clamped (ROUND-FIX B5, R4/2)', () => {
+  it('`label` renders the answer as the head line ABOVE the chart, before the img in the document', () => {
+    // The review's picture (lib-review/4 §2): the answer title was cut
+    // after two lines on the 200% font («…أعـ…»). The chart now owns its
+    // title (lib/chart-kit ChartTitle): one block, no clamp.
+    const { container } = render(<ChartBars label="مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس" items={DAYS} />);
+    expect(container.querySelector('.mds-chart-title')?.textContent).toBe('مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس');
+    expect(container.querySelector('[role="img"]')?.getAttribute('aria-label')?.startsWith('مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس. ')).toBe(true);
+    // the title comes BEFORE the chart in the document
+    expect(container.firstElementChild?.classList.contains('mds-chart-title')).toBe(true);
+    // without a label nothing precedes the chart and its words are unchanged
+    const plain = render(<ChartBars items={DAYS} />);
+    expect(plain.container.querySelector('.mds-chart-title')).toBeNull();
+    expect(plain.container.firstElementChild?.getAttribute('role')).toBe('img');
+  });
+});
+
+describe('ChartBars axis labels — a number shows and the next hides (ROUND-FIX B4, R4/3)', () => {
+  it('a label wider than its slot but narrower than two shows every other one, the first and the latest kept', () => {
+    const textW = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
+    const slotW = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, get: () => 60 });
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => 42 });
+    try {
+      const { container } = render(
+        <ChartBars items={[10, 20, 30, 40, 50, 60, 70].map((v, i) => ({ label: `2${i}/11`, value: v }))} />,
+      );
+      const all = Array.from(container.querySelectorAll('.mds-chart-bars-label-text'));
+      // shown: the first (even like the latest 6), 2, 4 and the latest; 1, 3, 5 hide
+      const shown = all.filter((t) => !t.classList.contains('mds-chart-bars-label-text--off')).map((t) => t.textContent);
+      expect(shown).toEqual(['20/11', '22/11', '24/11', '26/11']);
+      // the hidden ones keep their text in the DOM (still measurable)
+      expect(all.filter((t) => t.classList.contains('mds-chart-bars-label-text--off')).map((t) => t.textContent)).toEqual(['21/11', '23/11', '25/11']);
+      expect(container.querySelector('.mds-chart-bars')?.className).toContain('mds-chart-bars--labels-alternate');
+    } finally {
+      if (textW) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', textW);
+      if (slotW) Object.defineProperty(HTMLElement.prototype, 'clientWidth', slotW);
+    }
+  });
+
+  it('in the alternate mode the visible label may run over its hidden neighbour (never clipped)', () => {
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.mds-chart-bars--labels-alternate .mds-chart-bars-label-text'));
+    const body = rule.slice(0, rule.indexOf('}'));
+    expect(rule).toContain(':not(.mds-chart-bars-label-text--off)');
+    expect(body).toContain('max-inline-size: none');
+    expect(body).toContain('overflow: visible');
+    const off = css.slice(css.indexOf('.mds-chart-bars-label-text--off {'));
+    expect(off.slice(0, off.indexOf('}'))).toContain('visibility: hidden');
+  });
+});
+

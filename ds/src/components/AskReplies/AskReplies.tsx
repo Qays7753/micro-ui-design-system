@@ -23,6 +23,7 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import type { AskRepliesOption, AskRepliesProps } from './AskReplies.types';
+import { IsolatedText } from '../../lib/isolate';
 import './AskReplies.css';
 
 /** §4.1: the SHORT shape's character ceiling — an option longer than
@@ -98,7 +99,8 @@ export function AskReplies({
             disabled={chosen !== null}
           >
             <span className="mds-ask-reply-words">
-              <span className="mds-ask-reply-label mds-type-body-strong">{option.label}</span>
+              {/* البند 300(3): التسمية قد تكون تاريخاً («31/12») — معزولة كقيمة. */}
+              <span className="mds-ask-reply-label mds-type-body-strong"><IsolatedText text={option.label} /></span>
               {!short && option.caption ? (
                 <span className="mds-ask-reply-caption mds-type-caption">{option.caption}</span>
               ) : null}

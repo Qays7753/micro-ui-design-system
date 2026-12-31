@@ -37,7 +37,7 @@ import { getMoneyTexts, t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
-import { ArrowDownLeftIcon, ArrowUpRightIcon } from '../../icons';
+import { moneyIconFor } from '../../lib/money-icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
@@ -72,6 +72,15 @@ function filsOf(value: MoneyInput): 'default' | 'small' {
  *  weight with no color change. */
 function statusClass(tone: Tone): string {
   return tone === 'waiting' || tone === 'problem' ? `mds-object-row-time--${tone}` : 'mds-object-row-time--neutral';
+}
+
+
+/* ROUND-FIX D2: a movement is money that MOVED — the arrow, from the one
+   source (lib/money-icons): in ↙, out ↗. Declared outside render
+   (react-hooks/static-components). */
+function movedArrow(dir: 'in' | 'out' | undefined) {
+  const ArrowIcon = moneyIconFor(dir === 'in' ? 'in' : 'out');
+  return <ArrowIcon size={20} />;
 }
 
 export function MovementRow({
@@ -228,7 +237,7 @@ export function MovementRow({
           className={`mds-row-circle mds-row-circle--${cancelled || hiddenForReader ? 'muted' : direction}`}
           aria-hidden="true"
         >
-          {direction === 'in' ? <ArrowDownLeftIcon size={20} /> : <ArrowUpRightIcon size={20} />}
+          {movedArrow(direction)}
         </span>
       )}
       <span className="mds-object-row-text">

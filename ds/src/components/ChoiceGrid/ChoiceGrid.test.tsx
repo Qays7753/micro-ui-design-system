@@ -3,6 +3,8 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChoiceGrid } from './ChoiceGrid';
 import type { ChoiceGridItem, ChoiceGridProps } from './ChoiceGrid.types';
@@ -82,4 +84,16 @@ describe('ChoiceGrid', () => {
     // visible text is shadowed by aria-label, so the caption rides it)
     expect(screen.getByRole('radio', { name: 'غاز — أنبوبة واحدة تكفي' })).toBeTruthy();
   });
+
+  it('B6: شرط عمودين حقيقي في @container (لا var()) ويساوي رمز size.choice-grid-2col-max', () => {
+    const css = readFileSync(join(__dirname, 'ChoiceGrid.css'), 'utf8');
+    const cond = css.match(/@container \(max-width: ([^)]+)\)/)?.[1] ?? '';
+    expect(cond).not.toContain('var(');
+    expect(cond).toBe('279px');
+    // مربوط بالرمز: إن تغيّر الرمز سقط هذا الاختبار
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    const token = tokens.match(/--mds-size-choice-grid-2col-max:\s*(\d+)px/)?.[1];
+    expect(token).toBe('279');
+  });
 });
+

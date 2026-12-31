@@ -106,6 +106,7 @@ const MONTHS_PROFIT = [
 function ChartCardGarden() {
   return (
     <div>
+      <p className="lab-note">قديم، بديله Surface وعنوان الرسم من الرسم نفسه (label على ChartBars وChartStacked وChartRanked) — بانتظار قرار المالك بالحذف (القسم 5).</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <ChartCard label={<>مبيعات ثلاثة أيام: <Money value="700" /></>} caption="مبيعات الأيام">
           <ChartBars items={DAYS.slice(0, 3)} />
@@ -131,21 +132,25 @@ function ChartCardGarden() {
 }
 
 function ChartBarsGarden() {
-  // البند 256: أزرار «اسأل عن هذا» على البطاقات كانت بلا فعل — الضغطة تُكتب في سطر النتيجة.
-  const [log, press] = usePressLog();
+  // البند 256 (أزرار «اسأل عن هذا» بلا فعل) صار في عيّنة ChartCard وحدها:
+  // عناوين هذه العيّنة من الرسم نفسه (label) بلا زر سؤال.
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <ChartCard label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} caption="مبيعات الأسبوع" onPress={() => press('اسأل عن هذا')}>
-          <ChartBars items={DAYS} />
-        </ChartCard>
+        {/* R4/2 (ROUND-FIX ب5): العنوان هو الجواب ومكانه فوق الرسم من
+            المكوّن نفسه (label) — يلتف بقدر ما يحتاج ولا يُقصّ؛ وبطاقة
+            Surface حولهما. */}
+        <Surface>
+          <ChartBars label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} items={DAYS} />
+        </Surface>
       </div>
       {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
           يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
           لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
       <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (لوحة المؤشرات)</span>
-        <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => press('اسأل عن هذا')}>
+        <Surface>
           <ChartBars
+            label={<>ربح 12 شهراً: <Money value="1,900" /></>}
             items={Array.from({ length: 12 }, (_, i) => ({
               label: `${i + 1}/2026`,
               shortLabel: String(i + 1),
@@ -153,26 +158,25 @@ function ChartBarsGarden() {
             }))}
             latest={11}
           />
-        </ChartCard>
+        </Surface>
       </div>
       {/* MICRO-R8 (الدفعة 1): العمود الذي يجيب السؤال («أحسن شهر») بلون
           brand-anchor — والباقي بلون السلسلة. */}
       <div className="lab-row lab-row--full" data-ds-check="chart-bars-best"><span className="lab-label">MICRO-R8: العمود الذي يجيب السؤال (أحسن شهر)</span>
-        <ChartCard label={<>أحسن شهر ربحاً: آب <Money value="615" /></>} caption="ربح شهراً بشهر" onPress={() => press('اسأل عن هذا')}>
-          <ChartBars items={MONTHS_PROFIT} best={7} />
-        </ChartCard>
+        <Surface>
+          <ChartBars label={<>أحسن شهر ربحاً: آب <Money value="615" /></>} items={MONTHS_PROFIT} best={7} />
+        </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.h.chartNegative'].text}</span>
-        <ChartCard label="صافي 6 أسابيع: أسبوع خاسر واحد" caption="صافي الأسابيع" onPress={() => press('اسأل عن هذا')}>
-          <ChartBars items={NET_WEEKS} />
-        </ChartCard>
+        <Surface>
+          <ChartBars label="صافي 6 أسابيع: أسبوع خاسر واحد" items={NET_WEEKS} />
+        </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['chart.incomplete'].text}</span>
-        <ChartCard label="مبيعات الأسبوع (بيانات 25/11 غير مكتملة)" caption="مبيعات الأسبوع" onPress={() => press('اسأل عن هذا')}>
-          <ChartBars items={INCOMPLETE_DAYS} />
-        </ChartCard>
+        <Surface>
+          <ChartBars label="مبيعات الأسبوع (بيانات 25/11 غير مكتملة)" items={INCOMPLETE_DAYS} />
+        </Surface>
       </div>
-      <PressLog text={log} />
     </div>
   );
 }
@@ -182,12 +186,12 @@ function ChartRankedGarden() {
   const [log, press] = usePressLog();
   return (
     <div className="lab-row lab-row--full" data-ds-check="chart-ranked-all"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="أعلى 5 زبائن بالقيمة هذا الشهر" caption="أعلى الزبائن" onPress={() => press('اسأل عن هذا')}>
-        <ChartRanked items={TOP5} onPress={() => press('الكل')} />
-      </ChartCard>
-      <ChartCard label="أعلى الزبائن هذا الشهر" caption="أعلى الزبائن" onPress={() => press('اسأل عن هذا')}>
-        <ChartRanked items={TOP7} onPress={() => press('الكل')} />
-      </ChartCard>
+      <Surface>
+        <ChartRanked label="أعلى 5 زبائن بالقيمة هذا الشهر" items={TOP5} onPress={() => press('الكل')} />
+      </Surface>
+      <Surface>
+        <ChartRanked label="أعلى الزبائن هذا الشهر" items={TOP7} onPress={() => press('الكل')} />
+      </Surface>
       <PressLog text={log} />
     </div>
   );
@@ -196,7 +200,8 @@ function ChartRankedGarden() {
 function ChartLineGarden() {
   const [log, press] = usePressLog();
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+    <div className="lab-row lab-row--full">
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p><span className="lab-label">{t('state.normal')}</span>
       <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => press('اسأل عن هذا')}>
         <ChartLine items={YEAR} />
       </ChartCard>
@@ -206,13 +211,11 @@ function ChartLineGarden() {
 }
 
 function ChartStackedGarden() {
-  const [log, press] = usePressLog();
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="خارج الشهر: المواد 60% والتوصيل 25%" caption="توزيع الخارج" onPress={() => press('اسأل عن هذا')}>
-        <ChartStacked items={MONTH_OUT} />
-      </ChartCard>
-      <PressLog text={log} />
+      <Surface>
+        <ChartStacked label="خارج الشهر: المواد 60% والتوصيل 25%" items={MONTH_OUT} />
+      </Surface>
     </div>
   );
 }
@@ -220,7 +223,8 @@ function ChartStackedGarden() {
 function ChartCompareGarden() {
   const [log, press] = usePressLog();
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+    <div className="lab-row lab-row--full">
+      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p><span className="lab-label">{t('state.normal')}</span>
       <ChartCard label="هذا الأسبوع أعلى من الماضي في 6 من 7 أيام" caption="مقارنة الأسبوعين" onPress={() => press('اسأل عن هذا')}>
         <ChartCompare items={TWO_WEEKS} />
       </ChartCard>
@@ -237,10 +241,12 @@ function ChartCompareGarden() {
 const quadText = (v: number | null): string =>
   v === null ? '' : v.toLocaleString('en-US').replace('-', '−');
 
-const quadColor = (name: string) => `var(--mds-color-${name})`;
+const quadColor = (name: string) => (name.startsWith('role-') ? `var(--mds-${name})` : `var(--mds-color-${name})`);
 
 const QUAD_NAMES_MONEY = ['لك', 'عليك', 'مصروف يومي', 'الطلب الواحد'];
-const QUAD_COLORS_MONEY = ['brand-logo', 'brand-signal', 'on-anchor-secondary', 'brand-data'];
+/* chart-quad-colors (R4، ج4): «لك» أخضر role.money-in و«عليك» بترولي
+   role.money-out دائماً، وألوان اللوجو لكل شيء آخر. */
+const QUAD_COLORS_MONEY = ['role-money-in', 'role-money-out', 'on-anchor-secondary', 'brand-data'];
 const QUAD_NAMES_ORDERS = ['قادمة', 'متأخرة', 'بانتظار الدفع', 'مكتملة'];
 const QUAD_COLORS_ORDERS = ['brand-logo', 'brand-signal', 'brand-data', 'on-anchor-secondary'];
 
@@ -571,9 +577,9 @@ function ChartsCompose() {
       />
       <div role="status"><span className="lab-label">{heroHidden ? 'المبالغ مخفية من البطل' : 'مبالغ البطل ظاهرة'}</span></div>
       {/* the provider closes before this screen's end */}
-      <ChartCard label="مبيعات الأسبوع تحت البطل" caption="مبيعات الأسبوع">
+      <Surface label="مبيعات الأسبوع تحت البطل">
         <ChartBars items={DAYS} />
-      </ChartCard>
+      </Surface>
       <Surface label="توزيع الخارج">
         <ChartStacked items={MONTH_OUT} />
       </Surface>

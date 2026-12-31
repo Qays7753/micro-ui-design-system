@@ -33,6 +33,19 @@ describe('QuickActions', () => {
     expect(chip.className).toContain('mds-quick-actions-chip');
   });
 
+  it('R2/8: اسم الرقاقة ينزل سطراً ثانياً لا «…» (mds-clamp-2)، وبلاطة الدرج تتسع لاسمها', () => {
+    const items: QuickActionItem[] = [{ value: 'collect', label: 'تحصيل أو سداد' }];
+    const { container } = render(<QuickActions items={items} />);
+    const chipLabel = container.querySelector('.mds-quick-actions-chip-label') as HTMLElement;
+    expect(chipLabel.className).toContain('mds-clamp-2');
+    expect(chipLabel.className).not.toContain('mds-truncate');
+    const css = readFileSync(join(__dirname, 'QuickActions.css'), 'utf8');
+    expect(css).toMatch(/\.mds-quick-actions-drawer \.mds-quick-actions-tile\s*\{[^}]*width:\s*max\(/s);
+    expect(css).toMatch(/\.mds-quick-actions-drawer \.mds-quick-actions-tile\s*\{[^}]*max-content/s);
+    // صف القائمة: الاسم الكامل يلتفّ (overflow-wrap) لا يُقص
+    expect(css).toMatch(/\.mds-quick-actions-row-label\s*\{[^}]*overflow-wrap:\s*anywhere/s);
+  });
+
   it('row press reports the value; a disabled chip presses nothing', () => {
     const onPress = vi.fn();
     render(<QuickActions items={ITEMS} onPress={onPress} />);

@@ -47,6 +47,12 @@
 
 .mds-date-line-row--disabled {
   color: var(--mds-color-disabled-fg);
+  /* R2/18 (جولة الإصلاح 31/12/2026): «كتلة بلا زوايا» — الشكل الرمادي
+     الواحد لكل الحقول المعطّلة (TextField: disabled-bg بتاستدارة md).
+     الحدّ الشعري بلون الخلفية نفسها كما في .mds-field--disabled. */
+  background-color: var(--mds-color-disabled-bg);
+  border: var(--mds-border-field) solid var(--mds-color-disabled-bg);
+  border-radius: var(--mds-radius-md);
 }
 
 .mds-date-line-row--disabled .mds-date-line-icon,
@@ -64,6 +70,8 @@
 
 /* The native :disabled half — the attribute may arrive without the class. */
 .mds-date-line-row:disabled {
-  color: var(--mds-color-disabled-fg);
   background-color: var(--mds-color-disabled-bg);
+  border: var(--mds-border-field) solid var(--mds-color-disabled-bg);
+  border-radius: var(--mds-radius-md);
+  color: var(--mds-color-disabled-fg);
 }

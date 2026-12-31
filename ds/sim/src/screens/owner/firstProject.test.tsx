@@ -85,7 +85,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(document.querySelector('[data-sim-screen-body="today"] .sim-first')).toBeTruthy();
     expect(screen.getByText('من أين تحب أن تبدأ؟')).toBeTruthy();
     expect(document.querySelector('.sim-first .sim-start-title')?.textContent).toBe('Zman Greens');
-    expect([...document.querySelectorAll('.sim-first .sim-start-j07-tile-title')].map((e) => e.textContent)).toEqual([
+    expect([...document.querySelectorAll('.sim-first .mds-start-card-label')].map((e) => e.textContent)).toEqual([
       'سجّل أول طلب',
       'ابحث عن مورّد',
       'احجز توصيلاً',

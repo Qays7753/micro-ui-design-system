@@ -85,7 +85,9 @@ export function LineItemRow({
         <div className="mds-line-item-row-line2">
           {locked ? (
             <span className="mds-line-item-row-qtytext mds-type-body">
-              {[label, `${t('lineItem.quantity')} ${srQuantity}`, t('sr.read_only')]
+              {/* R2/18 (جولة الإصلاح 31/12/2026): «المعطّل يكرر اسم الصنف» —
+                  الاسم في السطر الأول فوقه، فلا يعاد في سطر الكمية. */}
+              {[`${t('lineItem.quantity')} ${srQuantity}`, t('sr.read_only')]
                 .filter(Boolean)
                 .join(t('sr.listSeparator'))}
             </span>

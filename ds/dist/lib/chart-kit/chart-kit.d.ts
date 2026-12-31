@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import './chart-kit.css';
 /** رقم كما يصل من التطبيق. `value` للشكل وحده، و`text` هو ما يُقرأ. */
 export interface ChartNumber {
@@ -29,6 +29,31 @@ interface ChartFigureProps extends Required<ChartReaderWords> {
     shortMask?: boolean;
 }
 export declare function ChartFigure({ text, unit, missing, hidden, hiddenLabel, missingLabel, smallFils, shortMask, }: ChartFigureProps): import("react").JSX.Element;
+/**
+ * ROUND-FIX B5 (R4/2): the chart's own title — the ANSWER the chart gives
+ * («مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس») — in the approved place
+ * around the chart: the head line ABOVE it, one block, 16 before the
+ * chart. It wraps on as many lines as it needs and is never clamped
+ * (the retired ChartCard cut it after two lines on the 200% font). A
+ * string title is isolated (its digits) and read before the chart's own
+ * words; a node title owns its spans.
+ */
+export declare function ChartTitle({ label }: {
+    label: ReactNode;
+}): import("react").JSX.Element;
+/**
+ * ROUND-FIX B4 (R4/3): how many axis labels a chart shows when its text
+ * is wider than one slot — «أظهر رقماً ويخفي الذي يليه حين لا يتسع
+ * المكان»: `alternate` (every other label) while the text fits in TWO
+ * slots, then `ends` (the first and the latest only) when it does not.
+ * A text that fits its slot shows `all`.
+ */
+export declare function labelModeFor(textWidth: number, slotWidth: number): 'all' | 'alternate' | 'ends';
+/** Whether the axis label at `index` is hidden in a label mode. In
+ *  `alternate` the count starts from the LATEST backwards (the latest
+ *  always shows, the one before it hides, and so on), so two shown labels
+ *  are never neighbours; in `ends` the first and the latest stay. */
+export declare function labelHidden(mode: 'all' | 'alternate' | 'ends', index: number, latest: number): boolean;
 /**
  * `seen`: الرسم ظهر مرة، فتبدأ حركة الدخول. و`onScreen`: ظاهر الآن،
  * فتتحرك الأمواج. بلا IntersectionObserver كلاهما صحيح من البداية.

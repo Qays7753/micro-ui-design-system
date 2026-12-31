@@ -592,3 +592,28 @@ describe('HeroSurface القرار 85 (§2.6/§5/ف11)', () => {
     expect(hidden.querySelector('.mds-status-badge--problem')).toBeNull();
   });
 });
+
+describe("HeroSurface — split «دخل وخرج» (ROUND-FIX B4, design-kit/4-dashboard §4.1)", () => {
+  it("renders the period's IN and OUT under the diff line: the money texts' words, a number and a white ratio", () => {
+    const { container } = render(
+      <HeroSurface label="صافي ربحك هذا الشهر" value="440.000" split={{ in: { value: '1280.000', change: '↑ 18%' }, out: { value: '840.000', change: '↑ 9%' } }} />,
+    );
+    const lines = Array.from(container.querySelectorAll('.mds-hero-split-line'));
+    expect(lines).toHaveLength(2);
+    expect(lines[0].textContent).toContain(getMoneyTexts().inWord);
+    expect(lines[0].textContent).toContain('1,280.000');
+    expect(lines[0].textContent).toContain('↑ 18%');
+    expect(lines[1].textContent).toContain(getMoneyTexts().outWord);
+    expect(lines[1].textContent).toContain('840.000');
+    // the ratio takes the anchor's own ink — never a status colour
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.mds-hero-split-change {'));
+    expect(rule.slice(0, rule.indexOf('}'))).toContain('color: var(--mds-color-on-anchor)');
+    expect(rule.slice(0, rule.indexOf('}'))).not.toMatch(/status|money-in|money-out/);
+  });
+
+  it('without a split nothing extra renders', () => {
+    const { container } = render(<HeroSurface label="رصيدك" value="100" />);
+    expect(container.querySelector('.mds-hero-split')).toBeNull();
+  });
+});

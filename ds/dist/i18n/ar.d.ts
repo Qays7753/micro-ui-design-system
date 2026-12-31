@@ -2080,6 +2080,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "رقم طويل";
     };
+    readonly 'lab.moneyTitle': {
+        readonly kind: "badge";
+        readonly text: "مقاس العنوان";
+    };
     readonly 'lab.money85Circles': {
         readonly kind: "badge";
         readonly text: "الدوائر الثلاث";
@@ -3912,6 +3916,74 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "دور شخصي (سائق)";
     };
+    readonly 'panel.tools': {
+        readonly kind: "badge";
+        readonly text: "أدواتي";
+    };
+    readonly 'panel.myInfo': {
+        readonly kind: "badge";
+        readonly text: "معلوماتي";
+    };
+    readonly 'panel.myInfoLine': {
+        readonly kind: "help";
+        readonly text: "الاسم، ورقم الهاتف، وصورتك";
+    };
+    readonly 'panel.myProjectsRoles': {
+        readonly kind: "badge";
+        readonly text: "مشاريعي وأدواري";
+    };
+    readonly 'panel.myProjectsRolesLine': {
+        readonly kind: "help";
+        readonly text: "مشروع جديد، ومورّد، وسائق";
+    };
+    readonly 'panel.signInSecurity': {
+        readonly kind: "badge";
+        readonly text: "الدخول والأمان";
+    };
+    readonly 'panel.signInSecurityLine': {
+        readonly kind: "help";
+        readonly text: "حساب Google، وحذف الحساب";
+    };
+    readonly 'panel.amountsShownNow': {
+        readonly kind: "help";
+        readonly text: "المبالغ ظاهرة الآن";
+    };
+    readonly 'panel.amountsHiddenNow': {
+        readonly kind: "help";
+        readonly text: "المبالغ مخفية الآن";
+    };
+    readonly 'panel.notificationsLine': {
+        readonly kind: "help";
+        readonly text: "الطلبات، والمالية، والتوصيل";
+    };
+    readonly 'panel.notificationsWorks': {
+        readonly kind: "badge";
+        readonly text: "تعمل";
+    };
+    readonly 'panel.install': {
+        readonly kind: "badge";
+        readonly text: "ثبّت مايكرو على هاتفك";
+    };
+    readonly 'panel.installLine': {
+        readonly kind: "help";
+        readonly text: "ليفتح مثل أي تطبيق";
+    };
+    readonly 'panel.helpLine': {
+        readonly kind: "help";
+        readonly text: "أسئلة شائعة، وتواصل معنا";
+    };
+    readonly 'panel.about': {
+        readonly kind: "badge";
+        readonly text: "حول مايكرو";
+    };
+    readonly 'panel.aboutLine': {
+        readonly kind: "help";
+        readonly text: "الإصدار، والشروط، والخصوصية";
+    };
+    readonly 'panel.switchAccount': {
+        readonly kind: "badge";
+        readonly text: "بدّل الحساب";
+    };
     readonly 'hero.stateLabel': {
         readonly kind: "badge";
         readonly text: "الحالة";
@@ -4387,6 +4459,10 @@ export declare const arBase: {
     readonly 'state.message': {
         readonly kind: "badge";
         readonly text: "رسالة";
+    };
+    readonly 'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
     };
     readonly 'state.driverDensity': {
         readonly kind: "badge";
@@ -6575,6 +6651,26 @@ export declare const ar: {
     'lab.stepList.keys': {
         readonly kind: "help";
         readonly text: "R3/8: خطوات التنزيل — أيقونة الطرف والفاصل بين السطور";
+    };
+    'lab.actionBar.choices': {
+        readonly kind: "help";
+        readonly text: "MICRO-ADMIN: شريط القرار — choices وplacement=\"pane\" وguardKey";
+    };
+    'lab.reviewQueueItem.admin': {
+        readonly kind: "help";
+        readonly text: "MICRO-ADMIN: العمر المتجاوز (ageTone=\"problem\") والعنصر المفتوح (selected)";
+    };
+    'lab.startCard.tiles': {
+        readonly kind: "help";
+        readonly text: "tile (J07) — بطاقات أول يوم برسوم النموذج";
+    };
+    'lab.stepList.lg': {
+        readonly kind: "help";
+        readonly text: "size=\"lg\" — خطوات رحلة الدخول (J04/J16)";
+    };
+    'lab.inlineBanner.sm': {
+        readonly kind: "help";
+        readonly text: "size=\"sm\" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)";
     };
     'lab.h.priceTierTable': {
         readonly kind: "title";
@@ -9724,6 +9820,10 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "رقم طويل";
     };
+    'lab.moneyTitle': {
+        readonly kind: "badge";
+        readonly text: "مقاس العنوان";
+    };
     'lab.money85Circles': {
         readonly kind: "badge";
         readonly text: "الدوائر الثلاث";
@@ -11472,6 +11572,74 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "دور شخصي (سائق)";
     };
+    'panel.tools': {
+        readonly kind: "badge";
+        readonly text: "أدواتي";
+    };
+    'panel.myInfo': {
+        readonly kind: "badge";
+        readonly text: "معلوماتي";
+    };
+    'panel.myInfoLine': {
+        readonly kind: "help";
+        readonly text: "الاسم، ورقم الهاتف، وصورتك";
+    };
+    'panel.myProjectsRoles': {
+        readonly kind: "badge";
+        readonly text: "مشاريعي وأدواري";
+    };
+    'panel.myProjectsRolesLine': {
+        readonly kind: "help";
+        readonly text: "مشروع جديد، ومورّد، وسائق";
+    };
+    'panel.signInSecurity': {
+        readonly kind: "badge";
+        readonly text: "الدخول والأمان";
+    };
+    'panel.signInSecurityLine': {
+        readonly kind: "help";
+        readonly text: "حساب Google، وحذف الحساب";
+    };
+    'panel.amountsShownNow': {
+        readonly kind: "help";
+        readonly text: "المبالغ ظاهرة الآن";
+    };
+    'panel.amountsHiddenNow': {
+        readonly kind: "help";
+        readonly text: "المبالغ مخفية الآن";
+    };
+    'panel.notificationsLine': {
+        readonly kind: "help";
+        readonly text: "الطلبات، والمالية، والتوصيل";
+    };
+    'panel.notificationsWorks': {
+        readonly kind: "badge";
+        readonly text: "تعمل";
+    };
+    'panel.install': {
+        readonly kind: "badge";
+        readonly text: "ثبّت مايكرو على هاتفك";
+    };
+    'panel.installLine': {
+        readonly kind: "help";
+        readonly text: "ليفتح مثل أي تطبيق";
+    };
+    'panel.helpLine': {
+        readonly kind: "help";
+        readonly text: "أسئلة شائعة، وتواصل معنا";
+    };
+    'panel.about': {
+        readonly kind: "badge";
+        readonly text: "حول مايكرو";
+    };
+    'panel.aboutLine': {
+        readonly kind: "help";
+        readonly text: "الإصدار، والشروط، والخصوصية";
+    };
+    'panel.switchAccount': {
+        readonly kind: "badge";
+        readonly text: "بدّل الحساب";
+    };
     'hero.stateLabel': {
         readonly kind: "badge";
         readonly text: "الحالة";
@@ -11947,6 +12115,10 @@ export declare const ar: {
     'state.message': {
         readonly kind: "badge";
         readonly text: "رسالة";
+    };
+    'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
     };
     'state.driverDensity': {
         readonly kind: "badge";
