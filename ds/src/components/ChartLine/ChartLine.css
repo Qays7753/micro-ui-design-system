@@ -70,7 +70,8 @@
   z-index: var(--mds-layer-content);
 }
 
-/* The x labels: four at most, from the latest (the start side). */
+/* The x labels: up to four, centred on their points; the oldest hugs the
+   LEFT edge and the newest the right (4-dashboard §3, د1). */
 .mds-chart-line-labels {
   position: absolute;
   inset-inline: 0;
@@ -87,9 +88,9 @@
 
 /* Edge labels align INSIDE the plot (VISUAL-REVIEW-B item 4): the
    centered translate pushed half of the first/last label past the
-   section edge (-42px measured). The start label's start edge and the
-   end label's end edge sit flush with the plot; the middles keep the
-   centering. */
+   section edge (-42px measured). The OLDEST label's left edge and the
+   NEWEST label's right edge sit flush with the plot (د1: oldest left,
+   newest right); the middles keep the centering. */
 .mds-chart-line-label--start,
 .mds-chart-line-label--end {
   transform: none;
