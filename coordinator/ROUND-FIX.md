@@ -208,9 +208,8 @@ Then report in Arabic, short, in this order:
 5. ينتظر المالك: problem, two options, recommendation.
 6. Last commit on `main` per `git ls-remote`, and the last save.
 
-## 9. Second pass: agents 1, 3, 4 and 5 (2026-12-31)
-Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section replaces their lists in section 7. Agent 2 is still on its first pass: do not touch its files.
-
+## 9. Second pass: all five agents (2026-12-31)
+Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section replaces their lists in section 7. 
 **This pass is about components (owner, 2026-12-31).** The work is in `ds/src` and its lab samples. The simulator (`ds/sim`) is touched in three cases only: a component's API changed and the simulator must still build and look the same; a screen rule or a hand-drawn part is replaced by the component that now covers it, with no visible change; or an item below names a simulator file. Everything else about the simulator is in section 10 and is not started now.
 
 **Decisions**
@@ -240,6 +239,15 @@ Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section re
 3. Silent presses on «احفظ الإعلان» and the gallery arrows (382). Tile debt icons (328). The market filters crash the check on the guest role (345, part 2): find whether the fault is in the component or the probe.
 4. Re-check every component you own at 320 and 200%, with long text and a 7-digit amount. Fix what fails.
 
+**Agent 2**
+The reference for tasks 1 to 4 is `docs/design-system/micro-final/4-dashboard/MICRO-DASHBOARD-2.0.md` (it decides), with the pictures in its `screens` folder. Texts come from the approved texts file, which is newer.
+1. Time direction (its section 3): oldest on the left, newest on the right, in every chart that shows time: ChartBars, ChartLine, ChartCompare, ChartBalance and the HeroSurface line. The ban on flipping ended when 0.20.0 was published. Do the small line in `Tile.css` too: agent 1's ownership is waived for that rule only. Calendars and progress bars do not flip. The simulator's existing charts flip with it: that is the one visible change allowed there.
+2. HeroSurface draws the approved profit card (4.1, D01 to D03, D06): the 44 number, one comparison line, the large area line with the previous period behind it, the start date, «اليوم» and the key under it, then in and out at the bottom with each change beside its number. Today's sample has a small line and a different order. The previous line is barely visible: match the approved strength. You may add the one missing colour token yourself.
+3. ChartBars (4.4, D05): the grid line crosses out the axis numbers; bar widths and colours; the day badge on press.
+4. One lab sample that draws the whole approved dashboard, D01 to D06, from library components alone, compared with the pictures by measurement. The needs-you rows with a dot are an option on `NeedsYou` (281), not on ObjectRow. Check ChartQuad, ChartRing and ChartTanks against 4.3, 4.5 and 4.6 in the same sample.
+5. The «ألغِ الحركة» sheet: ConfirmSheet shows the movement row and the «بعد الإلغاء» table, as in V05 of `docs/design-system/micro-r3-2/4-edit-movement`, with the solid red button below «رجوع» (D3). If ConfirmSheet cannot hold them, file it for agent 4.
+6. Re-check every component you own at 320 and 200%, with long text and a 7-digit amount. Fix what fails.
+
 **Agent 3**
 1. Gates red because of your components: `ds-props` (303, 366), `ds-measure` (305), `ds-layout` on webkit (367).
 2. ObjectRow with a SlideName title is 31 high instead of 24 (309). Re-check 284, 362 and 363.
@@ -268,6 +276,7 @@ Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section re
 
 ## 10. Next phase: the simulator (not now, nobody starts it)
 - «اسأل مايكرو»: the simulator answers with the new library components, for all 17 kinds, special cases and failures, then items 1, 6ب, 7, 8, 12 and 18 of `ASK-2.md` section 4. This comes first.
+- The dashboard page uses the library parts instead of `sim-dash-*`. «ما عليك» shows two numbers (273): follow the Micro app's money rule, then one number everywhere, with advance payments on their own line.
 - Account panel and pages K04 to K10 use the library rows (`sim-apanel-*`, `sim-ppage-*`, `PanelRow`, `SubRow`).
 - Bell count per D9. A supplier who opens the panel sees «Zman Greens» instead of «مخبز الأصيل للجملة».
 - A guest with no account sees a saved listing. «إعلانك» on another supplier's listings (`isMine` in `MarketDetailKit.tsx`). «إعلاناتي» 12 in the bar and 4 above the button. «مكنسة قهوة» instead of «ماكينة قهوة».
