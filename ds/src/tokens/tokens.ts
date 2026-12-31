@@ -336,6 +336,7 @@ export const tokens = {
       "line": 22,
       "weight": 600
     },
+    "money-unit-small-size": "0.6em",
     "money-fils-small-size": "68%",
     "money-fils-small-weight": "500",
     "money-fils-small-opacity": "0.9",
