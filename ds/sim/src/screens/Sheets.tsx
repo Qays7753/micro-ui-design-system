@@ -951,7 +951,7 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
           caption={listing.governorate}
           items={supplierListings.length}
         />
-        <ContactBar value="" label={listing.supplier} market locked={locked} />
+        <ContactBar value="" label={listing.supplier} market locked={locked} pair="links" />
         {ownApproved ? (
           <ObjectRow
             label="عدّل الإعلان"

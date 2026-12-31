@@ -120,6 +120,7 @@ export function DriverBookingScreen() {
               showNumber={false}
               message={waMessage}
               density="large"
+              pair="links"
             />
           }
         />
