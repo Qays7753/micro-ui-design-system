@@ -220,8 +220,14 @@ describe('AskDraftCard (MICRO-ASK-CHAT-1.0 §5, القرار 84)', () => {
     expect(screen.getByText(ar['askDraft.warningIrreversible'].text)).not.toBeNull();
     const primary = container.querySelector('.mds-ask-draft-primary') as HTMLElement;
     expect(primary.textContent).toBe('ألغِ الطلب');
-    // «لا، ارجع» replaces «إلغاء», and «تعديل» is hidden
-    expect(screen.getByRole('button', { name: ar['askDraft.back'].text })).not.toBeNull();
+    // D3 + R1/9 (31/12/2026): the irreversible action is the SOLID red button
+    // (danger, filled), and it sits BELOW «رجوع»
+    expect(primary.classList.contains('mds-button--danger')).toBe(true);
+    expect(primary.classList.contains('mds-button--tone-filled')).toBe(true);
+    const back = screen.getByRole('button', { name: ar['askDraft.back'].text });
+    expect(back.compareDocumentPosition(primary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // «رجوع» replaces «إلغاء», and «تعديل» is hidden
+    expect(screen.queryByRole('button', { name: ar['askDraft.cancel'].text })).toBeNull();
     expect(screen.queryByRole('button', { name: ar['askDraft.edit'].text })).toBeNull();
     // the press opens ConfirmSheet first — the confirm there is the only call
     press(primary);
@@ -232,6 +238,22 @@ describe('AskDraftCard (MICRO-ASK-CHAT-1.0 §5, القرار 84)', () => {
     expect(sheetConfirm).not.toBeNull();
     press(sheetConfirm);
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('R5/3 + item 274: a string row value rides IsolatedText (a date is one unbreakable LTR run), and the rows and the header wrap', () => {
+    const { container } = render(
+      <AskDraftCard title="تسجيل مصروف" value={7} rows={[{ label: 'التاريخ', value: '23/12/2026' }, { label: 'البند', value: 'طباعة' }]} onPress={() => {}} />,
+    );
+    const values = container.querySelectorAll('.mds-ask-draft-row-value');
+    const date = values[0]!.querySelector('bdi.mds-isolated-value');
+    expect(date?.getAttribute('dir')).toBe('ltr');
+    expect(date?.textContent).toBe('23/12/2026');
+    // a plain word stays plain text — no wrapper
+    expect(values[1]!.querySelector('bdi')).toBeNull();
+    expect(values[1]!.textContent).toBe('طباعة');
+    const css = readFileSync(join(__dirname, 'AskDraftCard.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-draft-row\s*\{[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.mds-ask-draft-header\s*\{[^}]*flex-wrap:\s*wrap/);
   });
 
   it('§5.6 items: «تأكيد الكل ({count})» says the count, the first five show when eight, and the partial save paints its rows', () => {
