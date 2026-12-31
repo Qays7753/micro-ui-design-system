@@ -506,11 +506,8 @@
   overflow-wrap: anywhere;
 }
 .mds-listing-card-stale-icon {
-  margin-block-start: calc((var(--mds-type-caption-line) - var(--mds-size-icon-14)) / 2);
-}
-
-.mds-listing-card-stale-icon {
   flex-shrink: 0;
+  margin-block-start: calc((var(--mds-type-caption-line) - var(--mds-size-icon-14)) / 2);
 }
 
 /* The notice badge under the price. */
