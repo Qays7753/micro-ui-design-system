@@ -25,7 +25,7 @@ import {
   FilterBar, FilterGroup, FilterRow, Sheet,
   Toggle, TextField, ActionBar,
   DriverIcon, NavDeliveryIcon, DebtIcon, FavoriteIcon,
-  ar, t,
+  ar, t, IsolatedText,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
@@ -585,8 +585,9 @@ function DeliveryCompose() {
                 leading={false}
                 trailing={<ContactBar value={PHONE} label="عمر الزعبي" showNumber message={ar['delivery.waMessage'].text} />}
               />
-              {/* the driver's plate block (post-confirm states). */}
-              <span className="mds-type-body-strong">{ar['delivery.plateLabel'].text}</span>
+              {/* the driver's plate block (post-confirm states). DIAGNOSIS
+                  300 (5): the plate's digits ride the shared LTR isolation. */}
+              <span className="mds-type-body-strong">{IsolatedText({ text: ar['delivery.plateLabel'].text })}</span>
               <span className="mds-type-caption">{ar['delivery.plateHint'].text}</span>
             </Surface>
           </Section>

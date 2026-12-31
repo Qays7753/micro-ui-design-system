@@ -520,7 +520,9 @@ const De = {
     "notification-stack-shift": 10,
     "notifications-empty-top": 96,
     "page-search-clear": 58,
-    "page-search-padding": 14
+    "page-search-padding": 14,
+    "notification-skeleton-line-gap": 5,
+    "notifications-near-top": 40
   },
   radius: {
     "2xs": 4,
@@ -809,6 +811,7 @@ const De = {
     "notification-stack": 36,
     "notifications-art": 120,
     "page-search-end": 104,
+    "context-bar-loading-row-share": "60%",
     "row-circle": 40,
     "row-circle-category": 36,
     "row-fils": "75%",
@@ -842,7 +845,9 @@ const De = {
     "tier-cards-stack-max": "15rem",
     "stepper-value": 44,
     "step-key": 44,
-    "project-camera-badge": 26
+    "project-camera-badge": 26,
+    "context-bar-loading-row-max": 240,
+    "photo-crop-scrim-spread": 999
   },
   motion: {
     duration: {
@@ -875,6 +880,7 @@ const De = {
       tile: 0.97
     },
     "press-cancel-px": 8,
+    "press-scale-collapse-bar": 0.6,
     "response-max-ms": 100,
     gesture: {
       "release-slope": 4.55,
@@ -1332,6 +1338,8 @@ const De = {
     "chart-area-opacity": 0.08,
     "bar-width-ratio": 0.6,
     "photo-columns": 3,
+    "notification-row-gone-opacity": 0.55,
+    "photo-crop-control-disabled-opacity": 0.5,
     "timeline-hours": 48
   }
 };
@@ -3306,6 +3314,7 @@ const Qo = {
   "state.stretch": { kind: "badge", text: "بعرض الحاوية" },
   "state.results": { kind: "badge", text: "نتائج" },
   "state.message": { kind: "badge", text: "رسالة" },
+  "state.drop": { kind: "badge", text: "لوحة منسدلة" },
   "state.driverDensity": { kind: "badge", text: "كثافة السائق" },
   "state.emptySection": { kind: "badge", text: "فارغ" },
   "title.tile": { kind: "title", text: "البلاطات" },
@@ -13474,7 +13483,7 @@ function Oa({
       ref: p,
       id: h,
       style: u,
-      className: ["mds-confirm-sheet", c].filter(Boolean).join(" "),
+      className: ["mds-confirm-sheet", r ? "mds-confirm-sheet--destructive" : "", c].filter(Boolean).join(" "),
       ...f,
       children: /* @__PURE__ */ d(
         _e,

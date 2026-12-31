@@ -4460,6 +4460,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "رسالة";
     };
+    readonly 'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
+    };
     readonly 'state.driverDensity': {
         readonly kind: "badge";
         readonly text: "كثافة السائق";
@@ -12111,6 +12115,10 @@ export declare const ar: {
     'state.message': {
         readonly kind: "badge";
         readonly text: "رسالة";
+    };
+    'state.drop': {
+        readonly kind: "badge";
+        readonly text: "لوحة منسدلة";
     };
     'state.driverDensity': {
         readonly kind: "badge";

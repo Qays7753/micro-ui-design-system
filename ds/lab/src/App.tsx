@@ -4301,7 +4301,7 @@ const NOTIF_DEMO_IDS = {
             <Button
               variant="text"
               size="sm"
-              onClick={() => setAskLabelShown((v) => !v)}
+              onPress={() => setAskLabelShown((v) => !v)}
               data-ds-exempt=""
             >
               {askLabelShown ? t('ask.foldAfterOpen') : t('ask.showLabelAgain')}
@@ -4668,6 +4668,7 @@ const NOTIF_DEMO_IDS = {
                         ],
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                     : {
                         label: 'نتائج البحث',
@@ -4675,6 +4676,7 @@ const NOTIF_DEMO_IDS = {
                         message: `لا نتائج لـ«${searchResultsQuery.trim()}».`,
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                   : undefined
               }
@@ -4693,8 +4695,32 @@ const NOTIF_DEMO_IDS = {
                 message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
                 onSelect: (v) => setToastText(v),
                 onDismiss: () => setSearchResultsMessage(''),
+                placement: 'inline',
               }}
             />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.drop')}</span>
+            {/* البند 304 (m21): the phone page shows the results IN the page
+                flow (the two rows above). The admin window's floating panel
+                (the default `drop`) is shown here only inside a stage that
+                reserves its height, so the catalog's next section is never
+                covered. */}
+            <div className="lab-drop-stage">
+              <SearchField
+                data-ds-check="search-field-drop"
+                label={t('search.in', { area: t('title.movements') })}
+                value={searchResultsMessage}
+                onChange={setSearchResultsMessage}
+                results={{
+                  label: 'نتائج البحث',
+                  groups: [],
+                  message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
+                  onSelect: (v) => setToastText(v),
+                  onDismiss: () => setSearchResultsMessage(''),
+                }}
+              />
+            </div>
           </div>
         </section>
 
@@ -5128,7 +5154,7 @@ const NOTIF_DEMO_IDS = {
             />
             {/* قانون المختبر: الأسبوع المطوي مرئي — سطر يتبع حالة الطي
                 فكل ضغطة سهم أو وسط تغيّره (الشهر قد لا يتغير داخل الشهر). */}
-            <span className="lab-tech">{`الأسبوع المطوي: ${barFoldFrom}`}</span>
+            <span className="lab-tech">الأسبوع المطوي: {IsolatedText({ text: barFoldFrom })}</span>
           </div>
           {/* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): placement="card" —
               رأس بطاقة سطران (العنوان والسطر التحتاني) والسهمان في
@@ -5215,7 +5241,7 @@ const NOTIF_DEMO_IDS = {
           {/* البند 4 (جولة المكوّنات): أيام معطّلة بعد الحد الأقصى —
               المربعات بعد max بلا لمس ولا تغيير. */}
           <div className="lab-row lab-row--full">
-            <span className="lab-label">أيام معطّلة بعد الحد الأقصى (max=15/11/2026)</span>
+            <span className="lab-label">أيام معطّلة بعد الحد الأقصى (max={IsolatedText({ text: '15/11/2026' })})</span>
             <MonthGrid
               className="lab-month-full"
               month="11/2026"

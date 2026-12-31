@@ -11,6 +11,10 @@ Expected values come from a spec file the future builder (S3+) extends:
   fixtures: <target>/measure-spec.json (used automatically when present)
 Spec entry:  {"id": "icon-button", "width": {"token": "size.touch-min"},
                "height": {"token": "size.touch-min"}}            — token ref
+              {"id": "movement-type-control", "selector": "[role='radiogroup']",
+               "height": {"token": "size.segmented"}}            — an optional CSS
+              `selector` narrows the measured set to the marked elements that
+              match it (the root, when a component marks its parts too)
               {"id": "row-two-lines", "height": {"px": 72}}     — fixed number
               {"id": "entity-mark-md", "center": {"child":
                ".mds-entity-mark-initial"}}                      — centering:
@@ -134,6 +138,18 @@ def load_spec(target, args_spec, view="catalog"):
     return {"checks": views[view]}, spec_path
 
 
+def check_selector(cid, entry):
+    """`[data-ds-check="id"]`, narrowed by the entry's optional CSS `selector`.
+
+    A component may mark its PARTS with its own id (MovementTypeControl
+    marks every segment `movement-type-control` as well as the radiogroup
+    root); a spec that describes the ROOT then adds `"selector"` so only
+    the matching elements are measured (DIAGNOSIS 320/341)."""
+    base = f'[data-ds-check="{cid}"]'
+    extra = entry.get("selector")
+    return f'{base}{extra}' if extra else base
+
+
 def expected_value(spec_value, tokens):
     if "token" in spec_value:
         return float(token_by_path(tokens, spec_value["token"]))
@@ -192,7 +208,7 @@ def run(gate: Gate, target, args):
                     for entry in gap_entries:
                         cid = entry["id"]
                         gspec = entry["gap"]
-                        handle = page.query_selector_all(f'[data-ds-check="{cid}"]')
+                        handle = page.query_selector_all(check_selector(cid, entry))
                         if not handle:
                             problems.append(f"[{cid}] no element with data-ds-check=\"{cid}\" on the page")
                             continue
@@ -230,7 +246,7 @@ def run(gate: Gate, target, args):
                         if "gap" in entry:
                             continue
                         cid = entry["id"]
-                        handle = page.query_selector_all(f'[data-ds-check="{cid}"]')
+                        handle = page.query_selector_all(check_selector(cid, entry))
                         if not handle:
                             problems.append(f"[{cid}] no element with data-ds-check=\"{cid}\" on the page")
                             continue

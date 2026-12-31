@@ -41,12 +41,22 @@ const money = formatMoney('12.500', { texts: getMoneyTexts() });
 
 CSS import order (already handled inside `styles.css`): base defaults → token
 variables (`--mds-*`) → fonts (which insert the metric-matched fallbacks into
-the two font stacks) → icon rules. Tailwind 4 users point their `@theme` at
-the `--mds-*` variables so Tailwind's color / spacing / radius / font / text
-namespaces map to our tokens instead of Tailwind's defaults (BRIEF 0.7) — the
-pattern is `ds/consumer-test/src/tailwind-bridge.css`; the generated
-`ds/src/tokens/tailwind-theme.css` in the repository is the reference (the
-package ships `dist/` only).
+the two font stacks) → icon rules.
+
+**Tailwind 4:** the package ships its own theme — `@micro/ds/tailwind-theme.css`
+(in `dist/`, generated from `tokens.json`, nothing but `var()` references into
+`--mds-*`). Import it once in the app's CSS after Tailwind, so every Tailwind
+colour / spacing / radius / font / text utility reads our tokens instead of
+Tailwind's defaults (BRIEF 0.7):
+
+```css
+@import 'tailwindcss';
+@import '@micro/ds/tailwind-theme.css';
+```
+
+`bg-canvas` then computes exactly `color.canvas`, `text-brand-text` exactly
+`color.brand-text`, and so on. The `ds-install` gate builds an empty Tailwind
+app with the installed package and measures both on Chromium and WebKit.
 
 ## Change the library's texts from your app (overrideTexts)
 
