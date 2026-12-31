@@ -52,7 +52,10 @@ import { occurrencesOf, overdueDebtPayments } from '../state/paymentSchedule';
 import { moneyText } from '../screens/parts';
 import { profitCause } from './q84/b-profit';
 import { dayWord } from './q84/shared';
-import { periodFigures, type FiguresInput } from '../indicators/figures';
+// B8 (ROUND-FIX): مبيعات اليوم من الدالة الواحدة في indicators/figures —
+// النسخة الخاصة هنا كانت تحسب «بيع» وحده، فخالف جواب «اسأل» بطاقة اليوم
+// (التسليمات والاسترجاعات داخل الدالة الواحدة).
+import { daySalesOf, periodFigures, type FiguresInput } from '../indicators/figures';
 import { periodRange } from '../indicators/periods';
 import { unresolvedAbsenceGap } from '../state/review';
 import type { AskCell, AskInlinePart, AskPart, AskQuestionRow, SimStateLike } from './types';
@@ -122,15 +125,6 @@ function viewOf(s: SimStateLike): {
     orders: s.orders.filter((o) => o.project === 'yasmine'),
     debts: s.debts,
   };
-}
-
-/** مبيعات اليوم الحية كما في بطل «مشروعي الآن» (MAIN-SCREENS 2.3):
- *  حركات «بيع» المسجّلة اليوم وحدها — الدفعات المقدمة والتحصيلات
- *  والتسليمات ليست مبيعات اليوم. */
-function daySalesOf(movements: readonly Movement[], iso: string): number {
-  return movements
-    .filter((m) => m.saved && m.date === iso && m.type === 'in' && m.op === 'sale')
-    .reduce((t, m) => t + m.amount, 0);
 }
 
 /** Party-count grammar (DIAGNOSIS 219 — القناة المستقلة): زبون واحد /
