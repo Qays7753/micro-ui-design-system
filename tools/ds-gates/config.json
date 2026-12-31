@@ -875,6 +875,7 @@
     "page-search-keyboard": "PageSearch.tsx يقيسه (ارتفاع لوحة المفاتيح)",
     "payment-progress-from-scale": "PaymentProgress.tsx يقيسه (مقياس شريط التقدم)",
     "payment-progress-share": "PaymentProgress.tsx يقيسه (نسبة الدفعة)",
+    "object-row-tight-padding-block": "خاصية مكوّنية محلية على ObjectRow وOrderRow (كثافة tight، البندان 346 و329): يضبطها المضيف على الصف بسطره (سطر واحد للإبهام 48: var(--mds-space-8))، وفي var() بديل — تعريفها في tokens.json يثبّتها على كل الصفوف",
   "fit-size": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه على عنصر المبلغ باسم رمز حجم أصغر حين لا يتسع المبلغ لصندوقه — قيمة ملاءمة تُقاس لا تُعرَّف",
   "fit-line": "use-fit-amount.ts (الوكيل الثاني، جولة الإصلاح أ1) يضبطه مع fit-size باسم رمز ارتفاع السطر المقابل"
   },
@@ -1028,7 +1029,7 @@
   },
   "condition_var_pins": {
     "_note": "ds-condition-var (جولة الإصلاح ب7، الوكيل الرابع): عدد شروط @media/@container التي فيها var() لكل ملف معروف اليوم؛ المثبّت ينزل فقط (القرار: الرمز داخل الشرط لا يُحل فلا يتحقق الشرط أبداً). المالك يصلح ملفه فينزل المثبّت إلى صفر.",
-    "ds/src/components/ReviewCard/ReviewCard.css": 1,
+    "ds/src/components/ReviewCard/ReviewCard.css": 0,
     "ds/src/components/ChoiceGrid/ChoiceGrid.css": 1
   },
   "unified_props_notes": {
@@ -1973,7 +1974,15 @@
         "reason": "قناع شفافية لا لون (بند DIAGNOSIS 236 وأمر المنسق 29/12): تدرجات mask-image في SlideName تستخدم #000 كتوقف ألفا كاملة — القناع يقرأ الشفافية وحدها فالقيمة لا تُرسم لوناً في الصفحة، ورمز لون مكافئ يبقى بلا معنى وظيفياً",
         "refs": "DIAGNOSIS-PHONE.md البند 236 (رصد الرابع) وأمر المنسق 29/12 «#000 في mask-image قناع شفافية لا لون» — micro-r7/1/06-rows مرجع SlideName: الأسطر 24 و25 و29 و30 و34 و35 أزواج مسبقة وغير مسبقة لتدرجات قناع المشي"
       }
+    ],
+    "ds/src/components/ChoiceGrid/ChoiceGrid.css": [
+      {
+        "value": "279px",
+        "reason": "شرط عمودين ChoiceGrid: خلية تحت 88 — الرمز size.choice-grid-2col-max (279) حرفياً لأن var() لا يُحلّ داخل شرط @container (ROUND-FIX B6، تصحيح الدفعة 3؛ كان الشرط مكتوباً بvar() فرفضه المتصفح ولم تنهار الشبكة أبداً)",
+        "refs": "micro-r5/1-components/README.md §5 («أرقام شروط @media و@container لا تقبل رمزاً») — القرار 91؛ ROUND-FIX B6 (1/1/2027)"
+      }
     ]
+
   },
   "_sim_raw_note": "جولة المكوّنات البند 2 (ds-sim-raw.py): أدوات المحاكي مستثناة بالاسم من عدّ الرسم الخام — ليست من التصميم (ROUND-COMPONENTS.md «الاستثناء»). ما عداها من ds/sim/src له سطر في sim_raw_pins، والرقم ينزل ولا يزيد.",
   "sim_raw_exempt_files": {
@@ -3138,7 +3147,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/start/StartHome.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0
@@ -3291,7 +3300,7 @@
       "rawButtons": 0,
       "outsideOverrides": 17,
       "colorValues": 1,
-      "rawPx": 89
+      "rawPx": 85
     },
     "ds/sim/src/screens/start/StartShow.css": {
       "rawButtons": 0,
@@ -3313,9 +3322,9 @@
     },
     "ds/sim/src/sim.css": {
       "rawButtons": 0,
-      "outsideOverrides": 25,
+      "outsideOverrides": 24,
       "colorValues": 0,
-      "rawPx": 105
+      "rawPx": 104
     },
     "ds/sim/src/tailwind-bridge.css": {
       "rawButtons": 0,

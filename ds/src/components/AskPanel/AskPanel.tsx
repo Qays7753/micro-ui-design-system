@@ -40,7 +40,7 @@ import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
 import { Sheet } from '../Sheet/index';
 import { VoiceInput } from '../VoiceInput/index';
-import type { VoiceInputReportReason } from '../VoiceInput/index';
+import type { VoiceInputNote, VoiceInputReportReason } from '../VoiceInput/index';
 import { MicroLogo } from '../MicroLogo/index';
 import type { MicroLogoSymbolMotion } from '../../lib/micro-logo';
 // MICRO-R6/القرار 93: the landing logo is the MicroLogo itself (the
@@ -367,13 +367,36 @@ export function AskPanel({
    * `ended` (✓ or the minute) the focus moves to the SEND button, never
    * the field (the field's focus opens the keyboard by itself). */
   const sendRef = useRef<HTMLButtonElement | null>(null);
-  const handleRecordingChange = (on: boolean, reason?: VoiceInputReportReason) => {
+  /* R5/2 (MICRO-ASK-VOICE-1.0 §4 cases 10–14): the box's VoiceInput is
+     inline and paints NO note of its own — the permission, unsupported,
+     silence and minute lines live in the ONE semantic line above the box
+     (the same seat as the hint and «اضغط الميكروفون للتسجيل»), and the
+     box stays whole for writing. The note rides the `ended` report; a
+     new session (`true`) clears it. */
+  const [voiceNote, setVoiceNote] = useState<VoiceInputNote | undefined>(undefined);
+  const handleRecordingChange = (on: boolean, reason?: VoiceInputReportReason, note?: VoiceInputNote) => {
     setVoiceLive(on);
-    onRecordingChange?.(on, reason);
+    if (on) setVoiceNote(undefined);
+    else if (reason === 'ended' || reason === 'cancelled') setVoiceNote(note);
+    onRecordingChange?.(on, reason, note);
     if (!on && reason === 'ended') {
       requestAnimationFrame(() => sendRef.current?.focus());
     }
   };
+  const voiceLine: { kind: 'permission' | 'unsupported' | 'silence' | 'minute' | 'hint' | 'press'; text: string } | null =
+    permissionDenied
+      ? { kind: 'permission', text: t('voice.permission') }
+      : !supported
+        ? { kind: 'unsupported', text: t('voice.unsupported') }
+        : voiceNote === 'silence'
+          ? { kind: 'silence', text: t('voice.heardNothing') }
+          : voiceNote === 'minute'
+            ? { kind: 'minute', text: t('voice.endedAtMinute') }
+            : voiceNotice === 'hint'
+              ? { kind: 'hint', text: t('ask.voiceHint') }
+              : voiceNotice === 'press'
+                ? { kind: 'press', text: t('voice.pressToRecord') }
+                : null;
 
   /* §4.2: the keypad's key lands in the RAW amount (normalizeAmount's
    * discipline — the fourth fraction digit refused, leading zeros
@@ -679,14 +702,15 @@ export function AskPanel({
               ) : null}
             </div>
           ) : null}
-          {/* Decision 86 §4-9/§5: ONE semantic line ABOVE the box — the
-              once-in-a-lifetime hint (the host owns the flag; the library
-              paints while true) or case 9's «اضغط الميكروفون…». The
-              permission/unsupported lines stay VoiceInput's own (in the
-              box, under the mic). */}
-          {voiceNotice ? (
-            <p className="mds-ask-panel-voice-notice mds-type-caption" data-voice-notice={voiceNotice}>
-              {voiceNotice === 'hint' ? t('ask.voiceHint') : t('voice.pressToRecord')}
+          {/* Decision 86 §4-9/§5 + R5/2: ONE semantic line ABOVE the box —
+              the permission (case 10) and unsupported (case 11) lines
+              first, then the silence (13/14) and minute (15) notes, then
+              the once-in-a-lifetime hint (the host owns the flag; the
+              library paints while true) or case 9's «اضغط الميكروفون…».
+              Nothing of these renders inside the box. */}
+          {voiceLine ? (
+            <p className="mds-ask-panel-voice-notice mds-type-caption" data-voice-notice={voiceLine.kind}>
+              {voiceLine.text}
             </p>
           ) : null}
           <div className="mds-ask-panel-box" data-ask-recording={voiceLive || undefined}>

@@ -48,6 +48,7 @@
    end (§5.1). */
 .mds-ask-draft-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--mds-layout-button-icon-gap);
 }
@@ -127,8 +128,13 @@
   flex-direction: column;
 }
 
+/* R5/3 (31/12/2026): the row WRAPS — a value that does not fit beside its
+   name (a date on 200%, a long name) drops UNDER the name instead of
+   breaking inside the number («23/12/202|6»); the value itself never
+   breaks inside an isolated run (IsolatedText, item 274). */
 .mds-ask-draft-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--mds-space-8);
   padding-block: var(--mds-space-8);
@@ -200,8 +206,8 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
 }
 
 .mds-ask-draft-row-value {
-  flex: 0 1 auto;
-  max-inline-size: 60%;
+  flex: 0 0 auto;
+  max-inline-size: 100%;
   overflow-wrap: anywhere;
   color: var(--mds-color-text-primary);
   text-align: end;

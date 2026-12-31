@@ -41,7 +41,7 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
    *  decorative — its screen-reader name is the app's. */
   mark?: ReactNode;
   /** MICRO-R8: `advice` = جواب المساعد الذكي. إطار وعنوان «نصيحة عامة»
-   *  وسطر مصدره، بلا شعار مايكرو. لا يأخذ `mark` ولا `detail`.
+   *  وسطر مصدره فوق النص، بلا شعار مايكرو. لا يأخذ `mark` ولا `detail`.
    *  (اسم الخاصية `variant` لا `kind`: 23.18 يمنع اسم `kind`، ونوع الشيء
    *  عند الموجز `variant` — الشكل نفسه لا يتغير.) */
   variant?: 'data' | 'advice';

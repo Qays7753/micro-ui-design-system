@@ -112,3 +112,14 @@ describe('AskAnswer A6 (K2.4)', () => {
     expect(css).toMatch(/\[data-ds-motion-reduced='true'\] \.mds-ask-suggestions\s*\{[^}]*animation:\s*none/s);
   });
 });
+
+describe('AskAnswer advice (MICRO-R8-3)', () => {
+  it('سطر المصدر يُقرأ قبل النصيحة، وبلا شعار مايكرو', () => {
+    const { container } = render(<AskAnswer variant="advice">قارن بين الجديد والمستعمل.</AskAnswer>);
+    const text = container.textContent ?? '';
+    const source = ar['ask.adviceSource'].text;
+    expect(text.indexOf(source)).toBeGreaterThan(-1);
+    expect(text.indexOf(source)).toBeLessThan(text.indexOf('قارن'));
+    expect(container.querySelector('.mds-ask-answer-symbol')).toBeNull();
+  });
+});

@@ -18,10 +18,10 @@ describe('StartHome — الشاشة كاملة كما كانت في StartFlow',
     const { container } = render(<StartHome projectName="Zman Greens" onEnter={() => undefined} />);
     expect(container.querySelector('h1')?.textContent).toBe('Zman Greens');
     expect(screen.getByText(START_TEXTS.firstOpen.line)).toBeTruthy();
-    const tiles = container.querySelectorAll('.sim-start-j07-tile');
+    const tiles = container.querySelectorAll('.mds-start-card--tile');
     expect(tiles).toHaveLength(4);
     /* رسوم البطاقات من ملفات النموذج (svg inline) — لا حروف مكانها. */
-    tiles.forEach((t) => expect(t.querySelector('.sim-start-j07-tile-art svg')).toBeTruthy());
+    tiles.forEach((t) => expect(t.querySelector('.mds-start-card-art--tile svg')).toBeTruthy());
     expect(screen.getByText(START_TEXTS.firstOpen.amountTitle)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.firstOpen.amountAction)).toBeTruthy();
     /* الشريط الزخرفي والتبويبات كما في النموذج. */
@@ -60,7 +60,7 @@ describe('StartHome — الشاشة كاملة كما كانت في StartFlow',
     // DIAGNOSIS 259: داخل «مشروعي الآن» الاسم h2 (الصفحة تحمل h1 الشريط).
     expect(container.querySelector('h2.sim-start-title')?.textContent).toBe('Zman Greens');
     expect(container.querySelector('h1')).toBeNull();
-    expect(container.querySelectorAll('.sim-start-j07-tile')).toHaveLength(4);
+    expect(container.querySelectorAll('.mds-start-card--tile')).toHaveLength(4);
     expect(screen.getByText(START_TEXTS.firstOpen.amountTitle)).toBeTruthy();
     expect(container.querySelector('.sim-start-j07-bar')).toBeNull();
     expect(container.querySelector('.mds-tab-bar')).toBeNull();

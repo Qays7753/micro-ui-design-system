@@ -70,8 +70,12 @@ export interface Due84 {
   id: string;
 }
 
-/** أيقونة سطر الملخص — من مكتبة الأيقونات (Phosphor) بالاسم الدلالي. */
-export type Icon84 = 'wallet' | 'in' | 'out' | 'chart' | 'clock' | 'order' | 'debt' | 'product' | 'note' | 'tasks';
+/** أيقونة سطر الملخص — من مكتبة الأيقونات (Phosphor) بالاسم الدلالي.
+ *  D2 (قرار المالك 31/12/2026، يعدّل القرار 85): السهم لمال تحرّك فعلاً،
+ *  واليد لمال ما زال مستحقاً — `owed-in` (يد بسهم لأسفل) لـ«لك»،
+ *  و`owed-out` (يد بسهم لأعلى) لـ«عليك»؛ و`debt` (تحصيل دين) صارت
+ *  اليد بسهم لأسفل بدل يد العملات. */
+export type Icon84 = 'wallet' | 'in' | 'out' | 'owed-in' | 'owed-out' | 'chart' | 'clock' | 'order' | 'debt' | 'product' | 'note' | 'tasks';
 
 export interface Answer84 {
   n: number;
