@@ -7,7 +7,7 @@ executed against ds/consumer-test).
 Checks ds/package.json as the consumer's package manager sees it:
   - exports exposes exactly '.' and './styles.css', '.' with types + import
   - every JS entry in exports has a types entry
-  - peerDependencies are exactly react ^19, react-dom ^19, vaul ^1 (D7: zero
+  - peerDependencies are exactly react ^19, react-dom ^19 (D7: zero
     other runtime dependencies; an empty "dependencies" section)
   - sideEffects lists CSS only
   - "files" ships dist
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from common import CONFIG, Gate, gate_main, browser_session, DEFAULT_CONTEXT
 
-REQUIRED_PEERS = {"react": "^19", "react-dom": "^19", "vaul": "^1"}
+REQUIRED_PEERS = {"react": "^19", "react-dom": "^19"}
 EXPECTED_EXPORTS = {".", "./styles.css"}
 
 
@@ -82,7 +82,8 @@ def run(gate: Gate, target, args):
             gate.fail("ds-consumer/problem", p)
     else:
         gate.ok("ds-consumer/package",
-                "exports ./ ./styles.css with types, peers react/react-dom/vaul only, sideEffects CSS only, files include dist")
+                "exports ./ ./styles.css with types, peers " + "/".join(REQUIRED_PEERS)
+                + " only, sideEffects CSS only, files include dist")
 
     run_consumer_checks(gate, Path(target))
 
