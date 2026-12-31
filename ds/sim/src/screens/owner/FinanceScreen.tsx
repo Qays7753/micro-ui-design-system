@@ -38,8 +38,7 @@ import {
   Section,
   Sheet,
   Surface,
-  TransferRow,
-} from '@micro/ds';
+  TransferRow, t } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { PAYMENTS_REVIEW_READY, MONEY_NEXT_READY } from '../../state/featureFlags';
@@ -100,7 +99,7 @@ function debtCaption(d: Debt, amountsHidden: boolean): string {
   return [
     DEBT_KIND_WORDS[d.kind],
     debtAgeWord(d.since),
-    partial ? `دُفع ${moneyText(d.paid)} من ${dinarText(moneyText(d.total))}` : null,
+    partial ? `المدفوع ${moneyText(d.paid)} من ${dinarText(moneyText(d.total))}` : null,
     d.overdue ? 'متأخر' : null,
   ]
     .filter(Boolean)
@@ -433,8 +432,8 @@ export function FinanceScreen() {
             onPress: () => dispatch({ type: 'ui/navigate', screen: 'paymentSchedules', kind: 'forward' }),
           },
           {
-            label: 'راجع فلوسك',
-            srLabel: 'راجع فلوسك',
+            label: t('op.reconcile'),
+            srLabel: t('op.reconcile'),
             icon: <MoneyReviewIcon size={20} />,
             onPress: () => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' }),
           },
@@ -506,7 +505,7 @@ export function FinanceScreen() {
            إطار Surface focus حولها، و«الكل» يفتح أشياء المال وحدها
            (needsYouAll:finance) لا كل ما يحتاجك. */
         <Section
-          label="يحتاجك"
+          label={t('title.needsYou')}
           caption={financeNeeds.length || undefined}
           data-section-kind="needs-you"
           onPress={financeNeeds.length > 3 ? () => dispatch({ type: 'ui/openSheet', id: 'needsYouAll:finance' }) : undefined}
@@ -620,7 +619,7 @@ export function FinanceScreen() {
                     20.000 ← −3.000)، وتختفي مع الإخفاء (§6). */
                 badge={
                   crossed.has(m.id) && !amountsHidden
-                    ? { label: 'صارت تحت الصفر', tone: 'problem' }
+                    ? { label: 'رصيد سالب', tone: 'problem' }
                     : undefined
                 }
                 {...openedMark(`object:${m.id}`)}

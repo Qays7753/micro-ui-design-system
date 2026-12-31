@@ -12,7 +12,7 @@
  * كاملة منذ S4 (AskScreen في ../ask تركّب في الموزع أدناه على المسار
  * نفسه) — والورقة القديمة AskSheet حُذفت في جولة الثالث (بلا مستهلك).
  */
-import { ActionBar, AmountField, BackIcon, KeyValueList, ConfirmSheet, FilterChips, AmountKeypad, Button, ContactBar, DateQuickChips, DebtCard, EmptyState, ChoiceGrid, DateLine, EntityMark, FundCard, FundPicker, Gallery, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, MovementRow, MovementTypeControl, OrderCard, PartyPicker, NotificationCenter, NextActionCard, ObjectRow, ObjectSheet, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, PhotoUploader, PriceTierTable, QuickActions, ReportSheet, ReviewCard, StatusBadge, SaveState, SegmentedControl, Sheet, SupplierHeader, Surface, TextArea, TextField, TimePicker, TransferRow,  } from '@micro/ds';
+import { ActionBar, AmountField, BackIcon, KeyValueList, ConfirmSheet, FilterChips, AmountKeypad, Button, ContactBar, DateQuickChips, DebtCard, EmptyState, ChoiceGrid, DateLine, EntityMark, FundCard, FundPicker, Gallery, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, MovementRow, MovementTypeControl, OrderCard, PartyPicker, NotificationCenter, NextActionCard, ObjectRow, ObjectSheet, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, PhotoUploader, PriceTierTable, QuickActions, ReportSheet, ReviewCard, StatusBadge, SaveState, SegmentedControl, Sheet, SupplierHeader, Surface, TextArea, TextField, TimePicker, TransferRow, t } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
@@ -197,7 +197,7 @@ export function NeedsYouAllSheet({ onDismiss, finance }: { onDismiss: () => void
    *  يحتاجك كما كان. */
   const needs = finance ? financeNeedsYou(state) : todayNeedsYouList(state);
   return (
-    <Sheet label={finance ? 'كل ما يحتاجك من المال' : 'كل ما يحتاجك'} onDismiss={onDismiss}>
+    <Sheet label={finance ? 'كل ما يتطلب إجراءً من المال' : 'كل ما يتطلب إجراءً'} onDismiss={onDismiss}>
       <SheetBody>
         <div className="sim-cards">
           {needs.map((item: ReturnType<typeof todayNeedsYouList>[number]) => (
@@ -288,7 +288,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
       badge={
         item.kind === 'incomplete' ? (
-          <StatusBadge tone="waiting" label="تسجيلك ناقص" />
+          <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
         ) : (
           <StatusBadge tone="waiting" label="مُسلّم – بانتظار الدفع" />
         )
@@ -499,7 +499,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     const isDraft = sticky.draft;
     // C2.4/البند 104 (الفحص 9): فاصلا سطر النوع ملحومان بما حولهما nbsp
     // (فشل movements f200: «مصروف أو شراء ·» ينهي سطراً و«·» يبدأ آخر).
-    const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${movement.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.fund)?.name}`;
+    const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${movement.type === 'in' ? t('movement.in') : t('movement.out')}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.fund)?.name}`;
     /* القرار 85 §3/§8: الدائرة بدل القلم — قلم المسودة كان لكل حركة ولو
        لم تكن مسودة. الدائرة 28 (size.icon-movement) هي العلامة الوحيدة
        التي يحملها مبلغ: ممتلئة خضراء للداخل، مفرّغة بترولية للخارج،
@@ -726,7 +726,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
         value={<Money size="lg" value={moneyText(fundBalance(state.movements, fund.id))} />}
         trailing={
           belowZero ? (
-            <StatusBadge tone="problem" label="تحت الصفر" />
+            <StatusBadge tone="problem" label="سالب" />
           ) : draft ? (
             <StatusBadge tone="waiting" label="مسودة" />
           ) : undefined
@@ -738,7 +738,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             <ObjectRow
               label="الرصيد الآن"
               value={<Money value={moneyText(fundBalance(state.movements, fund.id))} />}
-              trailing={belowZero ? <StatusBadge tone="problem" label="تحت الصفر" /> : undefined}
+              trailing={belowZero ? <StatusBadge tone="problem" label="سالب" /> : undefined}
             />
             {/* §2.1: مسودة الصندوق صفّها MovementRow — دائرة اتجاهها
                 ولونه وشارة «لم يُحفظ» (كانت ObjectRow بقلم وكلمة
@@ -778,7 +778,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
                   time={dateDisplay(m.date) ?? undefined}
                   badge={
                     crossed.has(m.id) && !state.amountsHidden
-                      ? { label: 'صارت تحت الصفر', tone: 'problem' }
+                      ? { label: 'رصيد سالب', tone: 'problem' }
                       : undefined
                   }
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
@@ -1018,7 +1018,7 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
       <SheetBody>
         {draft ? (
           <ReviewCard
-            label={`مسودة ${draft.type === 'in' ? 'داخل' : draft.type === 'out' ? 'خارج' : 'تحويل'} · ${draft.note || 'بلا وصف'}`}
+            label={`مسودة ${draft.type === 'in' ? t('movement.in') : draft.type === 'out' ? t('movement.out') : 'تحويل'} · ${draft.note || 'بلا وصف'}`}
             caption="حركة لم تُحفظ — لا تدخل في أي رصيد"
             amount={{ value: filsToMoneyString(draft.amount) }}
             choices={[
@@ -1222,7 +1222,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
               : !form.type
                 ? 'اختر النوع.'
                 : !amountOk
-                  ? 'اكتب المبلغ.'
+                  ? 'أدخل المبلغ.'
                   : form.type === 'transfer'
                     ? 'اختر من وإلى.'
                     : 'اختر الصندوق.'}
@@ -1429,7 +1429,7 @@ function DriverCompleteForm({ deliveryId }: { deliveryId: string }) {
       />
       {!photo ? <p className="sim-form-help">أضف صورة الإثبات أولاً.</p> : null}
       <Button variant="text" onPress={() => dispatch({ type: 'ui/openSheet', id: `issue:${deliveryId}` })}>
-        لم أستطع التسليم
+        {t('job.cannotDeliver')}
       </Button>
     </>
   );
@@ -1454,13 +1454,13 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
   ];
   const ok = reason.trim() !== '' && action !== null;
   return (
-    <Sheet label="لم أستطع التسليم" size="full" onDismiss={askClose}>
+    <Sheet label="تعذّر التسليم" size="full" onDismiss={askClose}>
       <SheetBody>
         <TextArea label="السبب" value={reason} onChange={setReason} placeholder="مثال: المستلم لا يرد" />
         <p className="sim-form-help">الإجراء المقترح (صفوف اختيار):</p>
         <SegmentedControl leading={ACTIONS} value={action ?? ''} onChange={(v) => setAction(v)} label="الإجراء المقترح" />
         <ActionBar
-          label="أرسل للمالك"
+          label={t('job.sendToOwner')}
           disabled={!ok}
           onPress={() => {
             if (!ok || !action) return;

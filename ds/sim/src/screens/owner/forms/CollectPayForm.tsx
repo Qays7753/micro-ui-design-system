@@ -210,7 +210,7 @@ export function CollectPayForm({
         />
         {partyRemaining > 0 ? <p className="sim-form-help">بقي {moneyText(partyRemaining)} د</p> : null}
         <Checkbox
-          label={direction === 'collect' ? 'دين قديم لك' : 'دين قديم عليك'}
+          label={direction === 'collect' ? 'مستحق سابق' : 'التزام سابق'}
           caption="لا يؤثر على ربح الفترة"
           selected={prior}
           onChange={setPrior}

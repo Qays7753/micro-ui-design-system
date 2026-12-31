@@ -29,8 +29,7 @@ import {
   Button,
   AmountField,
   Sheet,
-  BackIcon,
-} from '@micro/ds';
+  BackIcon, t } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { SimEdgeBack } from '../../motion/edgeBack';
@@ -71,7 +70,7 @@ export function FundsScreen() {
         <div className="sim-screen__body">
           {/* F01: «معك الآن» والمجموع 30 — وF07: «غير معروف» بلا أرقام */}
           <div className="sim-funds-total">
-            <small>معك الآن</small>
+            <small>{t('balance.withYouNow')}</small>
             {accountUnknown || !totalKnown ? (
               <span className="sim-funds-unknown">غير معروف</span>
             ) : (
@@ -151,7 +150,7 @@ export function FundsScreen() {
             {accountMissing ? (
               /* F02: «راجع فلوسك» وحدها — لا تحويل ولا دمج بصندوق واحد */
               <ObjectRow
-                label="راجع فلوسك"
+                label={t('op.reconcile')}
                 caption="عدّ ما معك وقارنه"
                 leading={<FundsReviewIcon size={22} />}
                 trailing={<BackIcon size={16} />}
@@ -168,7 +167,7 @@ export function FundsScreen() {
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
                 />
                 <ObjectRow
-                  label="راجع فلوسك"
+                  label={t('op.reconcile')}
                   caption="عدّ ما معك وقارنه"
                   leading={<FundsReviewIcon size={22} />}
                   trailing={<BackIcon size={16} />}
@@ -176,7 +175,7 @@ export function FundsScreen() {
                 />
                 <ObjectRow
                   label="ادمج الصندوقين"
-                  caption="راجع فلوسك أولاً"
+                  caption="مطابقة الرصيد أولاً"
                   leading={<FundsMergeIcon size={22} />}
                   trailing={<BackIcon size={16} />}
                   onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
@@ -191,7 +190,7 @@ export function FundsScreen() {
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
                 />
                 <ObjectRow
-                  label="راجع فلوسك"
+                  label={t('op.reconcile')}
                   caption="عدّ ما معك وقارنه"
                   leading={<FundsReviewIcon size={22} />}
                   trailing={<BackIcon size={16} />}
@@ -207,7 +206,7 @@ export function FundsScreen() {
               </>
             ) : (
               <ObjectRow
-                label="راجع فلوسك"
+                label={t('op.reconcile')}
                 caption="عدّ ما معك وقارنه"
                 leading={<FundsReviewIcon size={22} />}
                 trailing={<BackIcon size={16} />}
