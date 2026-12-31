@@ -2142,6 +2142,9 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('lab.money85Long')}</span>
             <Money value="1472000" size="lg" data-ds-check="money-shrunk" />
             <Money value="10697500" size="hero" data-ds-check="money-hero-shrunk" />
+            {/* البند 272 (ب4): مقاس العنوان 28/36/600 لمجموع رأس المبالغ. */}
+            <span className="lab-label">{t('lab.moneyTitle')}</span>
+            <Money value="275.750" size="title" data-ds-check="money-title" />
           </div>
           {/* البند 191: unit="none" — رأس اليوم في «الحركات»: مجموع دخل
               وخرج بلا «د» (القارئ يسمع الدينار كاملاً من formatMoney). */}

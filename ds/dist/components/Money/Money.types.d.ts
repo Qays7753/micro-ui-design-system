@@ -29,8 +29,11 @@ import type { DataState } from '../../lib/types';
  * family, size, line and weight all come from the host slot (the money
  * TILE's band container sets them); the money tiles' six band sizes are
  * host CSS, so the size ladder here stays three trios + the escape.
+ * ROUND-FIX B4 (item 272): `title` = title-screen 28/36/600 with the
+ * display family — the balance head's total («مبالغ عند السائقين»), a
+ * size the sim used to force from its screen CSS.
  */
-export type MoneySize = 'md' | 'lg' | 'hero' | 'inherit';
+export type MoneySize = 'md' | 'lg' | 'hero' | 'title' | 'inherit';
 /**
  * Money data states (BRIEF 8: a missing value shows «—», a loading one the
  * gray skeleton — never a zero). `error`/`empty` do not apply to a bare
@@ -84,8 +87,10 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
      *  line never carries the MANAGE sentence. */
     unknown?: boolean | 'short';
     /** md (default) = amount-row; lg = number-lg with digit tracking
-     *  (BRIEF 5.3); hero = display-hero 40 («اسأل» card §5.1); inherit =
-     *  the host slot's own trio (القرار 88 §6 — the money tiles' band).
+     *  (BRIEF 5.3); hero = display-hero 40 («اسأل» card §5.1); title =
+     *  title-screen 28/36/600 display (the balance head's total, item
+     *  272); inherit = the host slot's own trio (القرار 88 §6 — the money
+     *  tiles' band).
      *  §8 fix 1: a number above 7 خانات shrinks ONE step (lg → 22, hero →
      *  28) and never leaves its tile. */
     size?: MoneySize;

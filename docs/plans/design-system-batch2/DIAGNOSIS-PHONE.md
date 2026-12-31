@@ -2682,7 +2682,8 @@
 - **الرصد (على standalone الـmain ‏05b2a6109 وعلى بناء الثاني، chromium، 360/100%، view=catalog&tools=1):** `div.mds-search-results-message.mds-type-body` (‏324×58) تتراكب مع `span.lab-tech` «حقل الملاحظة» في عنوان قسم «نص متعدد الأسطر» (‏77×21 متقاطعة)؛ اللوحة `position: static` داخل أب `absolute` تخرج من عيّنتها (‏scrollHeight 593 في صندوق 510).
 - **الدليل:** `uv run python tools/ds-gates/ds-layout.py` — تخضرّ مرة وتحمرّ أخرى على البناء نفسه بحسب توقيت فتح اللوحة (‏m21 على المحركين في جولة الثاني 31/12/2026).
 - **المطلوب عند الأول:** العيّنة (والمكوّن إن كان اللوحة تخرج من حاويته في الصفحة) لا تتراكب مع ما بعدها.
-- **الحالة:** مفتوحة عند الأول.
+- **ردّ الأول (1/1/2027):** العنصر المذكور `div.mds-search-results-message` من `SearchField.css:166` وعيّنته «حالة: رسالة» في قسم SearchField بالمختبر (‏`data-ds-check="search-field-message"`، App.tsx ~4641) — لا PageSearch؛ فالبند 304 يوجهه للرابع. يُنقل إليه.
+- **الحالة:** مفتوحة عند الرابع (‏304).
 
 ### 322. مسبار `tools/ds-gates/probe-200-mds-vars.py` يشير إلى صنف محذوف `.mds-fund-chips-label` — للرابع (31/12/2026)
 - **الرصد:** السطر 59: `("fund-chips-label", ".mds-fund-chips-label", ["color"], False)` — الصنف حُذف مع رقائق FundPicker في 1bd6a0655 (‏A3، الصفوف الكاملة). المسبار ليس في check-all فلا يُسقط رفعاً.
@@ -2716,6 +2717,7 @@
 ### 304. بوابة `ds-layout` حمراء على main بمخالفتين في المختبر — سطر نتائج SearchField فوق تسمية قسم (للرابع)، وزر صف إشعار مغطّى بزر ثانوي على webkit (للخامس) (رصد الوكيل الأول، 31/12/2026)
 - **الرصد (المحركان، كتالوج المختبر 360):** ‏`m21: div.mds-search-results-message.mds-type-body × span.lab-tech` تتداخلان ‏77×21 (chromium) و78×21 (webkit) — السطر من `SearchField.css:166` (رقعة MICRO-ADMIN أ للرابع) يقع فوق تسمية تقنية لعنوان قسم. وعلى webkit وحده: ‏`m23: button.mds-notification-row-open center covered by button.mds-button--secondary` — زر فتح صف الإشعار مغطّى.
 - **أين رُصد:** على main ‏e37c64735 مدموجة مع رفعة ActionBar (ملفات ActionBar لا تلمس أيًّا من المكوّنين). قبل دمج main (‏ca85623897af) كان ds-layout أخضر على المحركين.
+- **الموضع الدقيق (ردّ الأول، والبند 321 من الثاني أشار إليه باسم PageSearch خطأً):** عيّنة «حالة: رسالة» في قسم SearchField (‏`data-ds-check="search-field-message"`) — لوحة النتائج absolute تخرج من عيّنتها (‏scrollHeight 593 في صندوق 510) فوق عنوان قسم TextArea.
 - **المطلوب:** من الرابع موضع سطر النتائج في عيّنة SearchField (دون تداخل مع عنوان القسم)، ومن الخامس موضع الزر الثانوي في عيّنة صف الإشعار على webkit.
 - **الحالة:** مفتوحة عند الرابع (m21) والخامس (m23).
 
@@ -2724,3 +2726,24 @@
 - **السبب المحتمل:** حدائق MonthGrid الجديدة (تقدّم الاكتساح وغيرها) دخلت تحت توقع 266 بلا `data-ds-exempt` كالسابقة (البند 172)، والمدخل `month-grid-day-square` لا يجد عنصره في الكتالوج.
 - **المطلوب من الثالث:** عفو موثق على الحدائق ذات التشريح المقصود المختلف، أو ضبط المدخلين في `measure-spec.json`.
 - **الحالة:** مفتوحة عند الثالث.
+
+### 327. طلب رمز للرابع: `type.money-unit-small-size` = 0.6em — وحدة «د» أصغر في السعر الكبير (276/6، ROUND-FIX ب1)
+- **الخلفية:** 276/6 (السوق، نموذج S12 ‎.dpr .nm .u): وحدة «د» في السعر الكبير 0.6em من حجمه؛ اليوم قاعدة في `MarketDetailKit.css` (123–126) على `Money` من خارجه. الخيار في المكوّن (`unit="small"`) جاهز في تصميمه لكن `tokens.json` ليس فيه رمز للقيمة، وds-raw-values يمنع 0.6em خاماً في المكتبة.
+- **المطلوب:** رمز `type.money-unit-small-size: 0.6em` في `tokens.json` (كما `type.money-fils-small-size: 68%`)، فيصل الثاني الخيار `unit="small"` بخطه وعيّنته واختباره ويحذف قاعدة الشاشة.
+- **الحالة:** مفتوحة عند الرابع.
+
+### 328. طلبات D2 (اليد للدين والسهم للحركة) عند أصحابها — رصد الثاني بعد كشف مكوّناته (31/12/2026)
+- **المصدر الواحد:** أضاف الثاني `lib/money-icons.ts` (يُصدَّر من `index.ts`): `MONEY_ICONS` و`moneyIconFor()` — `in` ← arrows-down-left، `out` ← arrows-up-right، `transfer` ← transfer، `forYou` («لك») ← hand-arrow-down، `againstYou` («عليك») ← hand-arrow-up. صفوف الثاني (MovementRow وBalanceRow) تقرأ منه.
+- **للرابع (LinkedObjects):** عيّنة المختبر (App.tsx ‏918–919) «حركة · تحصيل» بـ`MoneyInIcon` و«حركة · سداد» بـ`MoneyOutIcon` — §3 من MICRO-MONEY-3.0: «movement-in وmovement-out لا يبقيان في أي شاشة مال»؛ الحركة سهم (‏`MONEY_ICONS.in/out`) والتحصيل في «يحتاجك» يد.
+- **للأول (Tile):** `MoneyInIcon/MoneyOutIcon` في Tile (‏ds/src/components/Tile) — إن كانت للدين (لك/عليك) فاليد، وإن كانت للحركة فالسهم.
+- **بانتظار المالك (القسم 5):** DebtCard وDebtSummary وLedgerRow تستعمل `MoneyInIcon/MoneyOutIcon/BetweenIcon` — لم تُمسّ.
+- **الحالة:** مفتوحة عند الرابع والأول.
+
+### 329. بوابة `ds-token-flow` حمراء على main بعد دمج ObjectRow/OrderRow: `--mds-object-row-tight-padding-block` بلا تعريف — للثالث مع الرابع (رصد الثاني، 1/1/2027)
+- **الرصد:** `uv run python tools/ds-gates/ds-token-flow.py` → `defined-names: 1 اسم مستعمل بلا تعريف ولا ضبط زمن تشغيل موثق: --mds-object-row-tight-padding-block`؛ المصدر `ObjectRow.css:530` و`OrderRow.css:382` (كثافة `tight`، الرفعة 5bcc63cf1) بخاصية مكوّنية محلية مع بديل.
+- **المطلوب:** إما تعريفها في `tokens.json` أو توثيقها في `config.json.token_flow_runtime` (ملك الرابع).
+- **الحالة:** مفتوحة عند الثالث والرابع.
+### 306. بوابة `ds-sim-raw` حمراء على main بعد رفعة Money (‏ffe9c4fbf): ‏`sim.css` فيها 24 قاعدة خارجية والمثبّت 25 — للثاني (رصد الوكيل الأول قبل رفع ب11، 1/1/2027)
+- **الرصد:** `ds-sim-raw/outsideOverrides | ds/sim/src/sim.css: 24 < pinned 25 — lower the pin to 24` على main مدموجًا (‏914d065d5)؛ آخر من عدّل `sim.css` هو ffe9c4fbf (حذف قاعدة تُعيد تنسيق مكوّن من خارجه) ولم يُتبع بإنزال المثبّت في `tools/ds-gates/config.json`.
+- **المطلوب من الثاني:** `"outsideOverrides": 24` لملف `sim.css` في المثبّتات (الإنزال هو الإجراء الصحيح: القاعدة حُذفت فلاعودة لها).
+- **الحالة:** مفتوحة عند الثاني.

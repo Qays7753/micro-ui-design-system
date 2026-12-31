@@ -92,7 +92,8 @@ export function Money({
     if (typeof ref === 'function') ref(node);
     else if (ref) ref.current = node;
   }, [ref]);
-  const fitLadder = size === 'hero' ? FIT_LADDERS.moneyHero : size === 'lg' ? FIT_LADDERS.lg : FIT_LADDERS.md;
+  const fitLadder =
+    size === 'hero' ? FIT_LADDERS.moneyHero : size === 'title' ? FIT_LADDERS.title : size === 'lg' ? FIT_LADDERS.lg : FIT_LADDERS.md;
   useFitAmount({
     content: rootRef,
     ladder: fitLadder,
@@ -114,8 +115,12 @@ export function Money({
     ? formatMoney(value, { debt: srDebt, hidden, whole, texts: getMoneyTexts() }).aria
     : result.aria;
   // §2.2: a KNOWN zero renders ordinary in every case («صفر معروف عادي،
-  // في كل مكان») — the direction classes never paint a zero.
-  const zero = !result.missing && !result.hidden && result.sign === '' && result.int === '0';
+  // في كل مكان») — the direction classes never paint a zero. R3/2
+  // (ROUND-FIX B4): zero means dinars AND fils together — «0.450» is an
+  // amount under one dinar and keeps its direction colour (it used to
+  // read as zero because its dinars part starts with 0).
+  const zero =
+    !result.missing && !result.hidden && result.sign === '' && result.int === '0' && /^\.?0*$/.test(result.frac);
   // §8 fix 1: a number above 7 خانات (the displayed integer with its
   // separators + the fils) shrinks ONE step so it never leaves its tile —
   // lg 28 → 22, hero 40 → 28 (the hidden bullets and «—» never shrink).
