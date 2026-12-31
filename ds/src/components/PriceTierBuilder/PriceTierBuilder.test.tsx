@@ -524,3 +524,13 @@ describe('PriceTierBuilder market options (A9 — السوق 2.1.11)', () => {
     expect(container.textContent).not.toContain(t('tier.firstFromCaption'));
   });
 });
+
+describe('PriceTierBuilder R2/13 — the range text may take two lines before it truncates', () => {
+  it('the CSS contract: a two-line clamp instead of one forced line', () => {
+    const css = readFileSync(join(__dirname, 'PriceTierBuilder.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rule = css.match(/\.mds-price-tier-row-text\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(rule).toMatch(/-webkit-line-clamp:\s*2/);
+    expect(rule).not.toMatch(/white-space:\s*nowrap/);
+  });
+});
+

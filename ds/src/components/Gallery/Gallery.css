@@ -579,3 +579,10 @@
 .mds-gallery-review-number {
   color: var(--mds-color-text-secondary);
 }
+
+/* جولة الإصلاح (ب5): زر فتح الصورة في وضع review بلا حالة ضغط في رقعة
+   الإدارة — والمعيار 23.2 يطلب تغييرًا عند الضغط على كل عنصر تفاعلي
+   (ds-states على webkit). تبديل الخلفية فقط، بلا تصغير — نمط المكتبة. */
+.mds-gallery-review-open:active {
+  background-color: var(--mds-color-surface-pressed);
+}

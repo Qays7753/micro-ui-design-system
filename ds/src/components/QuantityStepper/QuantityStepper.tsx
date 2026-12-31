@@ -193,7 +193,11 @@ export function QuantityStepper({
           {unit ? <span className="mds-quantity-stepper-unit mds-type-body">{unit}</span> : null}
         </span>
       ) : (
-        <>
+        /* R2/10 (جولة الإصلاح): the integer field and its unit share the
+         * SAME value box as the fractional pair — an RTL island inside the
+         * LTR group, so the unit follows the number in Arabic reading
+         * («2 كغ», «2.5 كغ») as every amount in Micro does. */
+        <span className="mds-quantity-stepper-valuebox">
           <input
             type="text"
             className="mds-quantity-stepper-input mds-type-amount-row"
@@ -224,7 +228,7 @@ export function QuantityStepper({
             }}
           />
           {unit ? <span className="mds-quantity-stepper-unit mds-type-body">{unit}</span> : null}
-        </>
+        </span>
       )}
       <StepButton
         icon={<PlusIcon size={20} />}
