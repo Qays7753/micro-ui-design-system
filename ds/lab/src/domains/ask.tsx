@@ -1057,7 +1057,7 @@ function AskPanelOptionsGarden() {
           «اضغط الميكروفون» في عدم البدء، والرفض (زر مكتوم + سطر
           voice.permission)، وعدم الدعم (لا زر أصلاً + سطر «التسجيل غير
           متاح»). أربعة عينات قابلة للقياس على البناء. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">سطور الصوت (86): التلميح وعدم البدء والرفض وعدم الدعم</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">سطور الصوت (86، R5/2): التلميح وعدم البدء والرفض وعدم الدعم — كلها فوق المربع، والمربع للكتابة</span>
         <div className="lab-voice-lines">
           <div className="lab-sheet-stage">
             <AskPanel
