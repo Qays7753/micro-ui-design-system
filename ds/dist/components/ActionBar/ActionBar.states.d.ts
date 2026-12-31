@@ -6,5 +6,5 @@
  * interaction states, and the keyboard pin (27.4, approximated here,
  * real keyboards are the owner's device check).
  */
-export declare const ActionBarStates: readonly ["default", "pressed", "focused", "disabled", "loading", "contentMore", "scrolledToEnd", "keyboardOpen"];
+export declare const ActionBarStates: readonly ["default", "pressed", "focused", "disabled", "loading", "contentMore", "scrolledToEnd", "keyboardOpen", "choices", "pane"];
 export type ActionBarStateId = (typeof ActionBarStates)[number];

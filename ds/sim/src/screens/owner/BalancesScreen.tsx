@@ -173,7 +173,7 @@ export function BalancesScreen() {
         <Surface className="mds-balance-head">
           <p className="mds-type-label">المجموع</p>
           <span className="mds-balance-total">
-            <Money size="lg" value={moneyText(total)} direction="in" srDebt="forYou" />
+            <Money size="title" value={moneyText(total)} direction="in" srDebt="forYou" />
           </span>
           <div className="mds-balance-facts">
             <span>

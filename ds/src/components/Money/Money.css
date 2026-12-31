@@ -48,6 +48,17 @@
   font-weight: var(--mds-type-display-hero-weight);
 }
 
+/* ROUND-FIX B4 (item 272): `title` = type.title-screen 28/36/600 with the
+   display family — the balance head's total. The compound selector
+   out-cascades the base rule like the hero one; the fit properties and
+   the §8-1 shrunk step below apply on top (title 28 → title-section 22). */
+.mds-money.mds-money--title {
+  font-family: var(--mds-type-title-screen-font);
+  font-size: var(--mds-fit-size, var(--mds-type-title-screen-size));
+  line-height: var(--mds-fit-line, var(--mds-type-title-screen-line));
+  font-weight: var(--mds-type-title-screen-weight);
+}
+
 /* القرار 88 (بطاقات المال §6): `inherit` carries NO trio of its own —
  * family, size, line and weight all come from the host slot that sets
  * them (the money TILE's band container). The compound selector (0,2,0,
@@ -204,7 +215,8 @@
 .mds-money-unit {
   font-family: var(--mds-type-amount-row-font);
   color: var(--mds-color-text-secondary);
-  font-weight: 400;
+  /* VALUES.csv (Money.css 203): the regular weight by its token. */
+  font-weight: var(--mds-type-body-weight);
 }
 
 .mds-hero-surface .mds-money-unit {
@@ -220,7 +232,8 @@
 /* Digit tracking only from 28 up (BRIEF 5.3): lg renders number-lg 28,
    and hero the display-hero 40 («اسأل» card §5.1). */
 .mds-money--lg .mds-money-value,
-.mds-money--hero .mds-money-value {
+.mds-money--hero .mds-money-value,
+.mds-money--title .mds-money-value {
   letter-spacing: var(--mds-font-digit-tracking);
 }
 
@@ -237,6 +250,11 @@
 .mds-money--hero.mds-money--shrunk {
   font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
   line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
+}
+
+.mds-money--title.mds-money--shrunk {
+  font-size: var(--mds-fit-size, var(--mds-type-title-section-size));
+  line-height: var(--mds-fit-line, var(--mds-type-title-section-line));
 }
 
 /* §8-1 (القرار 85) — الصفوف والبلاطات: the md amount (amount-row
