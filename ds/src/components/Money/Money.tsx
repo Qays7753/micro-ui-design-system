@@ -20,7 +20,8 @@
  *   never a count-up; the new width owns the layout from the first frame.
  * - No raw values: fonts, sizes, gaps and colors all come from tokens.css.
  */
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import { FIT_LADDERS, useFitAmount } from '../../lib/fit-amount';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { formatMoney, type MoneyDirection, type MoneyInput, type MoneyResult } from '../../lib/format-money';
@@ -52,6 +53,7 @@ export function Money({
   const { hidden: contextHidden } = useAmountVisibility();
   const hidden = contextHidden && value !== null && value !== undefined;
 
+
   // The ≥ 0 constraint (القرار 85 keeps it): a negative value with a
   // direction renders BELOW-ZERO red without it and warns in development.
   const negativeInput =
@@ -75,6 +77,33 @@ export function Money({
     effectiveDirection !== 'none' ? effectiveDirection : undefined;
 
   const result = formatMoney(value, { direction: dirForFormat, debt, hidden, whole, texts: getMoneyTexts() });
+
+  /* ROUND-FIX A1 (R1/2, R2/2, R3/1 — D10: every amount fully readable at
+   * 360 and 200%): the shared fit rule (lib/fit-amount). The root is the
+   * run; its own box decides in other components' rows (parent edges, the
+   * nearest clipping ancestor, the viewport). The CSS floor is the §8-1
+   * step-down below (more than 7 خانات → one step): the fit only goes
+   * further down, never back up. The inherit size is exempt like the
+   * step-down — the tile's band owns its fit (القرار 88 §6). The root also
+   * carries the caller's ref (React 19 ref-as-prop), so both are served. */
+  const rootRef = useRef<HTMLSpanElement | null>(null);
+  const setRoot = useCallback((node: HTMLSpanElement | null) => {
+    rootRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  }, [ref]);
+  const fitLadder = size === 'hero' ? FIT_LADDERS.moneyHero : size === 'lg' ? FIT_LADDERS.lg : FIT_LADDERS.md;
+  useFitAmount({
+    content: rootRef,
+    ladder: fitLadder,
+    enabled: size !== 'inherit' && state !== 'loading' && !result.missing,
+    // Everything inside the run scales with the digits except the token
+    // gap between them and «د» (a fixed px token).
+    fixed: (el) => {
+      const visual = el.querySelector<HTMLElement>('.mds-money-visual');
+      return visual ? parseFloat(getComputedStyle(visual).columnGap) || 0 : 0;
+    },
+  });
   // §6 (القرار 85): the reader may carry the debt word the visual omits.
   const srAria = srDebt
     ? formatMoney(value, { debt: srDebt, hidden, whole, texts: getMoneyTexts() }).aria
@@ -145,7 +174,7 @@ export function Money({
   if (state === 'loading') {
     // BRIEF 8: a loading amount is a skeleton, never a zero. Busy, silent.
     return (
-      <span ref={ref} id={id} style={style} className={classes} aria-busy="true" data-ds-check="money" {...rest}>
+      <span ref={setRoot} id={id} style={style} className={classes} aria-busy="true" data-ds-check="money" {...rest}>
         <span className="mds-money-skeleton" aria-hidden="true" />
       </span>
     );
@@ -165,7 +194,7 @@ export function Money({
   };
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} data-ds-check="money" {...rest}>
+    <span ref={setRoot} id={id} style={style} className={classes} data-ds-check="money" {...rest}>
       {/* key remounts the visual part on every shown/hidden swap so the
           quick cross-fade of 23.22 replays (outgoing fades, incoming draws) —
           and a value swap rides the SAME container (mds-value-swap). */}

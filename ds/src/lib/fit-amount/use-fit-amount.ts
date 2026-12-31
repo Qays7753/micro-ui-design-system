@@ -1,0 +1,251 @@
+/**
+ * useFitAmount — the measuring half of the shared fit rule (fit-amount.ts).
+ *
+ * Mounts nothing visible and adds no prop: a component hands over the
+ * element whose digits must fit and the ladder of type tokens, and the hook
+ * keeps `--mds-fit-size` / `--mds-fit-line` on that element — token names,
+ * never a raw value — at the largest step that fits.
+ *
+ * When it measures (every case that can change a width):
+ * - after every render of the component (a useLayoutEffect without deps —
+ *   the new value is in the DOM before paint, so the first paint already
+ *   carries the right size and nothing flashes);
+ * - when the box or the run resizes (a ResizeObserver on both);
+ * - when the web fonts finish loading (the fallback face is wider);
+ * - when the root font size changes — the user's large-font setting on a
+ *   real phone re-renders nothing, so a shared hidden 1rem probe watched
+ *   by one ResizeObserver tells every mounted fit to measure again;
+ * - when the window resizes.
+ *
+ * How it measures: always at the CSS FLOOR size (the component's own
+ * step-down rules decide it — the fit clears its two properties first, so
+ * the decision is a pure function of the layout and cannot oscillate).
+ * jsdom has no layout: every rect is 0 and the hook leaves the CSS alone.
+ *
+ * The options are read on every measure from the render that ran last; a
+ * component that changes its ladder between renders remounts the element.
+ */
+import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { FIT_LINE_VAR, FIT_SIZE_VAR, FIT_SLACK, ladderPx, pickFitStep, type FitStep } from './fit-amount';
+
+export interface FitOptions {
+  /** The element whose digits must fit; its font size carries the fit. */
+  content: RefObject<HTMLElement | null>;
+  /** The ladder of type-token steps, largest first (FIT_LADDERS). */
+  ladder: readonly FitStep[];
+  /**
+   * A sibling that keeps its own size whatever the step — the unit «د» set
+   * beside the run (Metric, HeroSurface, AmountField). Its width and the
+   * token gap before it (the unit's inline-start margin, or the parent's
+   * column gap) are the fixed part of the line.
+   */
+  unit?: (el: HTMLElement) => HTMLElement | null;
+  /**
+   * The fixed part in px when everything is INSIDE the run (Money: the gap
+   * between the digits and its own «د»). Used when `unit` is not given.
+   */
+  fixed?: (el: HTMLElement) => number;
+  /**
+   * The box whose content width the line may fill (a card, a field box).
+   * Omitted for a run that lives in other components' rows (Money): its
+   * own edges then decide — against its parent and the nearest clipping
+   * ancestor or the viewport.
+   */
+  box?: (el: HTMLElement) => HTMLElement | null;
+  /** The run's natural width when a rect cannot give it (an <input>'s text). */
+  natural?: (el: HTMLElement) => number;
+  /** false while there is nothing to fit (loading, missing, hidden). */
+  enabled?: boolean;
+}
+
+type MeasureOptions = Omit<FitOptions, 'content' | 'enabled'>;
+
+function contentWidth(box: HTMLElement): number {
+  const r = box.getBoundingClientRect();
+  const cs = getComputedStyle(box);
+  return (
+    r.width -
+    (parseFloat(cs.paddingLeft) || 0) -
+    (parseFloat(cs.paddingRight) || 0) -
+    (parseFloat(cs.borderLeftWidth) || 0) -
+    (parseFloat(cs.borderRightWidth) || 0)
+  );
+}
+
+/** The token gap before the unit: its own inline-start margin, else the parent's column gap. */
+function unitGap(unit: HTMLElement): number {
+  const own = parseFloat(getComputedStyle(unit).marginInlineStart) || 0;
+  if (own > 0) return own;
+  const parent = unit.parentElement;
+  return parent ? parseFloat(getComputedStyle(parent).columnGap) || 0 : 0;
+}
+
+/** A box's content edges (padding excluded) in viewport px. */
+function edges(el: HTMLElement): { left: number; right: number } {
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  return { left: r.left + (parseFloat(cs.paddingLeft) || 0), right: r.right - (parseFloat(cs.paddingRight) || 0) };
+}
+
+/**
+ * The width a run may take when no box is given: its own width minus
+ * whatever sticks out of its parent, of the nearest clipping ancestor and
+ * of the viewport. A run that overflows nothing fits (Infinity).
+ */
+export function edgesAvailable(el: HTMLElement, natural: number): number {
+  const r = el.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  // Fully off-screen (a closed side panel, an off-canvas page): nothing to decide.
+  if (r.right <= 0 || r.left >= vw) return Infinity;
+  let over = Math.max(r.right - vw, -r.left);
+  const parent = el.parentElement;
+  if (parent) {
+    const p = edges(parent);
+    over = Math.max(over, r.right - p.right, p.left - r.left);
+  }
+  let clip = parent;
+  while (clip && clip !== document.body) {
+    const ox = getComputedStyle(clip).overflowX;
+    if (ox === 'hidden' || ox === 'clip') break;
+    clip = clip.parentElement;
+  }
+  if (clip && clip !== document.body) {
+    const c = edges(clip);
+    over = Math.max(over, r.right - c.right, c.left - r.left);
+  }
+  return over <= FIT_SLACK ? Infinity : natural - over;
+}
+
+/** Write (or clear) the two properties for a ladder step. */
+export function applyFit(el: HTMLElement, ladder: readonly FitStep[], index: number, floorSize: number, sizes: readonly number[]): void {
+  const s = sizes[index];
+  // The CSS floor already gives this size: leave the component's rules alone.
+  if (!Number.isFinite(s) || !(s < floorSize - FIT_SLACK)) {
+    el.style.removeProperty(FIT_SIZE_VAR);
+    el.style.removeProperty(FIT_LINE_VAR);
+    return;
+  }
+  el.style.setProperty(FIT_SIZE_VAR, ladder[index].size);
+  el.style.setProperty(FIT_LINE_VAR, ladder[index].line);
+}
+
+/** Measure once at the CSS floor size and apply the fitting step. */
+export function measureFit(el: HTMLElement, o: MeasureOptions): number {
+  if (el.style.getPropertyValue(FIT_SIZE_VAR) !== '') {
+    el.style.removeProperty(FIT_SIZE_VAR);
+    el.style.removeProperty(FIT_LINE_VAR);
+  }
+  const floorSize = parseFloat(getComputedStyle(el).fontSize);
+  if (!(floorSize > 0)) return 0;
+  let natural = o.natural ? o.natural(el) : el.getBoundingClientRect().width;
+  if (!(natural > 0)) return 0; // not laid out (jsdom, display: none): the CSS floor stands
+  let fixed = o.fixed ? o.fixed(el) : 0;
+  const unit = o.unit?.(el);
+  if (unit) {
+    const part = unitGap(unit) + unit.getBoundingClientRect().width;
+    natural += part;
+    fixed = part;
+  }
+  const box = o.box?.(el);
+  const available = box ? contentWidth(box) : edgesAvailable(el, natural);
+  const sizes = ladderPx(o.ladder, el);
+  const index = pickFitStep(natural, floorSize, fixed, sizes, available);
+  applyFit(el, o.ladder, index, floorSize, sizes);
+  return index;
+}
+
+let textCanvas: CanvasRenderingContext2D | null | undefined;
+
+/**
+ * The natural width of an <input>'s text — the one run a rect cannot give
+ * (the input's box is fixed; its text scrolls inside it). Measured on a
+ * canvas with the input's own computed font: exact whether the text fits
+ * or not, so the decision is the same in both states. Letter-spacing is
+ * not part of a canvas measure; the digit tracking is negative, so the
+ * real run is a hair narrower than this — the fit errs on the safe side.
+ */
+export function inputTextWidth(el: HTMLElement): number {
+  const value = (el as HTMLInputElement).value ?? '';
+  if (value === '') return 0;
+  if (textCanvas === undefined) textCanvas = document.createElement('canvas').getContext('2d');
+  const ctx = textCanvas;
+  if (!ctx) return (el as HTMLInputElement).scrollWidth;
+  const cs = getComputedStyle(el);
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  return ctx.measureText(value).width;
+}
+
+// ——— the shared re-measure: one subscription per mounted fit, one probe ———
+const mounted = new Set<() => void>();
+let sharedArmed = false;
+
+function flush(): void {
+  mounted.forEach((fn) => fn());
+}
+
+function armShared(): void {
+  if (sharedArmed || typeof document === 'undefined') return;
+  sharedArmed = true;
+  const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
+  fonts?.ready?.then(flush).catch(() => {});
+  fonts?.addEventListener?.('loadingdone', flush);
+  if (typeof ResizeObserver !== 'undefined') {
+    // The root-font probe: a hidden 1rem square, so a root font-size change
+    // (the phone's large-font setting) resizes it and every fit re-measures.
+    const probe = document.createElement('span');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.setAttribute('data-mds-fit-probe', '');
+    probe.style.position = 'absolute';
+    probe.style.inlineSize = '1rem';
+    probe.style.blockSize = '1rem';
+    probe.style.visibility = 'hidden';
+    probe.style.pointerEvents = 'none';
+    document.body.appendChild(probe);
+    new ResizeObserver(flush).observe(probe);
+  }
+  window.addEventListener('resize', flush);
+}
+
+type Observed = { node: HTMLElement; ro?: ResizeObserver; measure: () => void };
+
+export function useFitAmount(options: FitOptions): void {
+  // The observed node and its observer, kept across renders and rewired
+  // only when the component mounts another element (loading ↔ value).
+  const observed = useRef<Observed | null>(null);
+  const disconnect = () => {
+    const current = observed.current;
+    if (!current) return;
+    current.ro?.disconnect();
+    mounted.delete(current.measure);
+    observed.current = null;
+  };
+
+  useLayoutEffect(() => {
+    const node = options.content.current;
+    if (!node) return;
+    if (options.enabled === false) {
+      disconnect();
+      node.style.removeProperty(FIT_SIZE_VAR);
+      node.style.removeProperty(FIT_LINE_VAR);
+      return;
+    }
+    if (!observed.current || observed.current.node !== node) {
+      disconnect();
+      const measure = () => {
+        if (node.isConnected) measureFit(node, options);
+      };
+      mounted.add(measure);
+      armShared();
+      let ro: ResizeObserver | undefined;
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(measure);
+        ro.observe(node);
+        const unit = options.unit?.(node);
+        if (unit) ro.observe(unit);
+      }
+      observed.current = { node, ro, measure };
+    }
+    measureFit(node, options);
+  });
+  useLayoutEffect(() => disconnect, []);
+}

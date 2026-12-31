@@ -36,10 +36,23 @@
   color: var(--mds-color-text-primary);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--mds-font-digit-tracking);
+  /* ROUND-FIX A1 (lib/fit-amount): the fit writes a smaller type token on
+     the run when the value plus its unit do not fit the Metric's box
+     (measured width — the 200% font case of R1/2); the own token is the
+     fallback, so an amount that fits never changes. */
+  font-size: var(--mds-fit-size, var(--mds-type-display-hero-size));
+  line-height: var(--mds-fit-line, var(--mds-type-display-hero-line));
 }
 
 .mds-metric-value--hero {
   /* quartet shared via .mds-type-display-hero (base.css, ds-dup) */
+}
+
+/* size="sm": the number-lg quartet (0,1,0 in base.css) with the same fit
+   fallback — the compound selector keeps the small size its own. */
+.mds-metric-value.mds-number-lg {
+  font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
+  line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
 }
 
 /* Cents: same size, text-secondary on white (23.8). */
