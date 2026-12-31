@@ -1708,19 +1708,13 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-/* أ5 — «N متأخرة» في نهاية سطر اليوم: رابط يفتح القائمة على المتأخرة.
-   جولة المكوّنات (البند 3): زر نصي من المكتبة (Button text sm: 14/600
-   بلون brand-text كما في نموذج 6-orders .lk) — الصنف هنا لموضعه وحده
-   (في طرف السطر) ولمسه 48. */
-.sim-ordcal-late {
-  margin-inline-start: auto;
-  min-block-size: var(--mds-size-touch-min);
-}
-
-/* أ5 — «ارجع لليوم» زر نصي، لمسه 48. */
+/* أ5 — «N متأخرة» و«ارجع لليوم» في نهاية سطر اليوم: زرّان نصيان من
+   المكتبة (جولة المكوّنات — البند 3: «متأخرة» صار Button text sm،
+   14/600 بلون brand-text كما في نموذج 6-orders .lk، ولمسه 48 من
+   المكوّن نفسه) — الصنفان هنا لموضعهما وحده (في طرف السطر). */
+.sim-ordcal-late,
 .sim-ordcal-back {
   margin-inline-start: auto;
-  min-block-size: var(--mds-size-touch-min);
 }
 
 /* أ6 — قائمة اليوم: البطاقة على هامش الجسم (16) وبين الصفين حد

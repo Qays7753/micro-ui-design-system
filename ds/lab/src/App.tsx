@@ -1070,6 +1070,9 @@ const NOTIF_DEMO_IDS = {
   /* MICRO-R7 13 (أمر الجولة): قائمة طويلة (دليل التمرير تحت الرأس الثابت)
      وإطار الشاشة القصيرة 360×640 — مفتاحا عرض في حديقة اللوحة. */
   const [accountLongList, setAccountLongList] = useState(false);
+  /* جولة المكوّنات (أمر المالك، البند 3): layout="list" — الجسم بلا حشوة
+     والمحتوى يحمل حشوته (K01). */
+  const [accountListLayout, setAccountListLayout] = useState(false);
   const [accountShortFrame, setAccountShortFrame] = useState(false);
   /* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip's own states — the
      month-mode period, the selected day, and the calendar/list view the
@@ -1205,6 +1208,7 @@ const NOTIF_DEMO_IDS = {
                 {/* MICRO-R7 13 (أمر الجولة): قائمة طويلة تُمرَّر تحت الرأس
                     الثابت — وعروض 360×640 (الشاشة القصيرة). */}
                 <Button variant="text" className={accountLongList ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountLongList(v => !v)}>قائمة طويلة</Button>
+                <Button variant="text" className={accountListLayout ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountListLayout(v => !v)} data-ds-check="side-panel-layout-list">layout=list</Button>
                 <Button variant="text" className={accountShortFrame ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setAccountShortFrame(v => !v)}>360×640</Button>
                 <Button variant="text" onClick={() => setAccountPhoto((v) => !v)}>{t('account.state.noPhoto')}</Button>
                 {/* ج3: the other-interface dot's own toggle (§1.2). */}
@@ -1340,6 +1344,7 @@ const NOTIF_DEMO_IDS = {
       }}
       open={accountOpen}
       title="حسابي"
+      layout={accountListLayout ? 'list' : 'default'}
       onDismiss={() => setAccountOpen(false)}
     >
       {accountPanelChildren}
@@ -4635,6 +4640,14 @@ const NOTIF_DEMO_IDS = {
                 value={quickDuration}
                 onChange={setQuickDuration}
               />
+              {/* جولة المكوّنات (أمر المالك، البند 3): `naturalWidth` —
+                  الحقلان بعرض محتواهما في سطر واحد (نموذج البيع). */}
+              <div className="lab-natural-pair" data-ds-check="natural-width-pair">
+                <TimePicker quick naturalWidth label={t('field.deliveryTime')} value={quickTime} onChange={setQuickTime} />
+                {quickTime !== undefined ? (
+                  <DurationPicker quick naturalWidth label={t('field.duration')} value={quickDuration} onChange={setQuickDuration} />
+                ) : null}
+              </div>
             </div>
           </div>
         </section>
@@ -4790,6 +4803,15 @@ const NOTIF_DEMO_IDS = {
               today="2026-11-27"
               onChange={(next) => setMonthRange(typeof next === 'object' ? next : undefined)}
             />
+          </div>
+          {/* جولة المكوّنات (أمر المالك، البند 3): `bleed` — الشبكة تخرج
+              space-2 من كل جانب داخل صفحة ذات حشوة (كانت قاعدة خارجية في
+              شاشة الطلبات). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">جولة المكوّنات — bleed (حافة space-2 داخل صفحة محشوّة)</span>
+            <div className="lab-bleed-host">
+              <MonthGrid bleed month="11/2026" mode="view" today="2026-11-27" data-ds-check="month-grid-bleed" />
+            </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.modeView')}</span>

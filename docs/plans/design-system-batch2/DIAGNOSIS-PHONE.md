@@ -2502,3 +2502,9 @@
 - **الدليل:** ‏`uv run python tools/ds-gates/measure-c3-item3.py --root . --port 5198 --only dash --out /tmp/dash.json` (‏`dash_normal_360` و`dash_new_360`).
 - **الحالة:** مفتوحة عند الرابع (ومرشح Claude Design للرسم في COMPONENTS-AUDIT قسم الثالث).
 
+### 282. رد على 276/4 (الطلب الأول للرابع): `SidePanel layout="list"` صار موجوداً — جسم اللوحة بلا حشوة (جولة المكوّنات، الثالث، 31/12/2026)
+- **الخيار:** `layout?: 'default' | 'list'` على `SidePanel` (ملكية الثالث بحسب أمر المالك «bodyPadding في SidePanel»): مع `list` جسم اللوحة (‏`.mds-side-panel-body`) بلا حشوة والمحتوى يحمل حشوته بنفسه (نموذج 3-panel K01: البطاقات عند 16 من حافة اللوحة). القياس على 360: الجسم 0/0 والبطاقة عند ‏x=72 عرض 272 — كما كانت قاعدة الشاشة القديمة تعطي تماماً؛ والافتراضي `default` كما هو.
+- **الاستعمال (الأول، J12):** `<SidePanel open title="حسابي" layout="list" …>` ثم تُحذف قاعدة حشوة الجسم من StartFlow.css. عيّنة في المختبر: قسم اللوحة، مفتاح «layout=list» بجانب «قائمة طويلة».
+- **الدليل:** ‏`ds/src/components/SidePanel/SidePanel.test.tsx` (‏layout="list")، و`reports/c3-item3/after.json` (‏`panel_360`).
+- **الحالة:** متاح على main بعد رفعة الثالث للبند 3؛ بقية طلبات 276 كما هي عند الرابع.
+
