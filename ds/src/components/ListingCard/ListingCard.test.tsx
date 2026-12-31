@@ -504,3 +504,19 @@ describe('R2 §2 — بطاقة إعلان السوق: سعر أولاً وثل�
     expect(reduced).toMatch(/transition:\s*none/);
   });
 });
+
+describe('جولة الإصلاح (ج19): R5/7 والبند 324', () => {
+  const css = readFileSync(join(__dirname, 'ListingCard.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  it('R5/7: the stale sentence wraps (two lines), never one clipped line', () => {
+    const block = css.slice(css.indexOf('.mds-listing-card-stale {'));
+    const body = block.slice(block.indexOf('{') + 1, block.indexOf('}'));
+    expect(body).toContain('white-space: normal;');
+    expect(body).not.toContain('nowrap');
+    expect(body).not.toContain('text-overflow: ellipsis');
+  });
+  it('324: the price row wraps the unit under the number instead of overflowing the card', () => {
+    const block = css.slice(css.indexOf('.mds-listing-card-price {'));
+    const body = block.slice(block.indexOf('{') + 1, block.indexOf('}'));
+    expect(body).toContain('flex-wrap: wrap;');
+  });
+});
