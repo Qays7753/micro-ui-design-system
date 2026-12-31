@@ -364,9 +364,9 @@ export function StartFlow({
           <LogoLockup />
           <WelcomeTitle text={START_TEXTS.welcome.title} />
           {screen === 'cancelled' ? (
-            <InlineBanner tone="neutral" label={START_TEXTS.cancelled.banner} />
+            <InlineBanner size="sm" tone="neutral" label={START_TEXTS.cancelled.banner} />
           ) : (
-            <InlineBanner tone="offline" label={START_TEXTS.offline.banner} />
+            <InlineBanner size="sm" tone="offline" label={START_TEXTS.offline.banner} />
           )}
           {/* J15: الزر معطل والرابطان معطلان؛ J14: محاولة جديدة. */}
           {screen === 'cancelled' ? (
@@ -442,7 +442,9 @@ export function StartFlow({
         >
           <h1 className="sim-start-title">{START_TEXTS.browser.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.browser.line}</p>
-          <StepList label="خطوات فتح مايكرو" items={START_TEXTS.browser.steps} />
+          {/* 276/2: مقاس رحلة الدخول (دائرة 32 وفجوة 14 وخط العرض) خيار
+              على المكوّن — كانت قواعد في StartFlow.css. */}
+          <StepList size="lg" label="خطوات فتح مايكرو" items={START_TEXTS.browser.steps} />
         </StartShell>
       )}
 
@@ -555,6 +557,7 @@ export function StartFlow({
           <p className="sim-start-sub">{START_TEXTS.createAccount.line}</p>
           {/* النموذج J04: سطر ثانٍ تحت كل خطوة (line في StepList). */}
           <StepList
+            size="lg"
             label={START_TEXTS.createAccount.title}
             items={START_TEXTS.createAccount.steps}
           />
@@ -644,6 +647,7 @@ export function StartFlow({
           {/* النموذج J09: علامات لا أرقام — ✓ خضراء ثم
            * نقطة تراكوتا ثم دائرة فارغة. */}
           <StepList
+            size="lg"
             marks
             label={START_TEXTS.driverWait.title}
             items={START_TEXTS.driverWait.steps}
@@ -774,7 +778,7 @@ export function StartFlow({
           <LogoLockup />
           <WelcomeTitle text={START_TEXTS.signedOut.title} />
           {/* النموذج J13: الشريط أخضر نغمة done. */}
-          <InlineBanner tone="done" label={START_TEXTS.signedOut.banner} />
+          <InlineBanner size="sm" tone="done" label={START_TEXTS.signedOut.banner} />
           <GoogleSlotSim onPress={() => setScreen('waiting')} />
           <TextLinks
             items={[
