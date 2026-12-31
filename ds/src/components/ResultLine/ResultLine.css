@@ -1,0 +1,64 @@
+/*
+ * ResultLine.css — the result count with the sort choice, and the «لا نتائج»
+ * card (MICRO-R7 3/10-search §2 `component.css`, verbatim; MICRO-MARKET-2.0
+ * §2.4). The package's own words: «مكانهما CSS الشاشة، ويستعملهما السائقون
+ * والسوق» — ROUND-FIX §9 moves the shapes into the library. Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* ── سطر النتائج: العدد بوزن الزر، ثم الترتيب في الطرف؛ الصف 48 ── */
+.mds-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-touch-min);
+}
+
+.mds-result-line b {
+  font-weight: var(--mds-type-button-weight);
+}
+
+/* اختيار الترتيب: كلمته بلون brand-text بوزن الزر، وسهم 16 قبله. */
+.mds-result-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-badge-icon-gap);
+  min-block-size: var(--mds-size-touch-min);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-brand-text);
+  font: inherit;
+  font-weight: var(--mds-type-button-weight);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The press — the text Button's own pressed look (surface-pressed), so the
+   choice answers a touch like every library button (23.2). */
+.mds-result-sort--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ── لا نتيجة: بطاقة تقول ماذا تفعل ── */
+.mds-result-none {
+  display: grid;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-20) var(--mds-space-16) var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  text-align: center;
+}
+
+.mds-result-none p {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* العنوان بلا هامش، ومع «امسح الكل» والخط الكبير ينكسر ولا يُقص. */
+.mds-result-none h2 {
+  margin: 0;
+  white-space: normal;
+}

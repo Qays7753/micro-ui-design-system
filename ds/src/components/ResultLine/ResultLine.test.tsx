@@ -1,0 +1,92 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ar } from '../../i18n/ar';
+import { Button } from '../Button/index';
+import { ResultLine } from './ResultLine';
+import { ResultLineStates } from './ResultLine.states';
+
+afterEach(cleanup);
+
+describe('ResultLine (MICRO-R7 3/10-search §2, MICRO-MARKET-2.0 §2.4)', () => {
+  it('the count alone: one status row with the app\'s sentence, no sort choice', () => {
+    const { container } = render(<ResultLine count="5 إعلانات" />);
+    const row = container.querySelector('.mds-result-line') as HTMLElement;
+    expect(row.getAttribute('role')).toBe('status');
+    expect(row.getAttribute('aria-live')).toBe('polite');
+    expect(row.querySelector('b')!.textContent).toBe('5 إعلانات');
+    expect(row.querySelector('.mds-result-sort')).toBeNull();
+    // no card when nothing was passed
+    expect(container.querySelector('.mds-result-none')).toBeNull();
+    expect(ResultLineStates).toContain('none');
+  });
+
+  it('«لا نتائج» is a count like any other — the app words it', () => {
+    render(<ResultLine count="لا نتائج" />);
+    expect(document.querySelector('.mds-result-line b')!.textContent).toBe('لا نتائج');
+    expect(ar.results.zero).toBe('لا نتائج');
+  });
+
+  it('with a sort: the choice rides the row\'s end with its chevron, and its press routes once', () => {
+    const onSort = vi.fn();
+    const { container } = render(<ResultLine count="5 إعلانات" sort="الأحدث" onSort={onSort} />);
+    const sort = container.querySelector('button.mds-result-sort') as HTMLElement;
+    expect(sort).not.toBeNull();
+    expect(sort.textContent).toBe('الأحدث');
+    expect(sort.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
+    // the choice follows the count in the row
+    expect(row(container).lastElementChild).toBe(sort);
+    fireEvent.pointerDown(sort, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect(sort.className).toContain('mds-result-sort--pressed');
+    fireEvent.pointerUp(sort, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect(onSort).toHaveBeenCalledTimes(1);
+    fireEvent.click(sort, { detail: 0 });
+    expect(onSort).toHaveBeenCalledTimes(2);
+  });
+
+  it('the «لا نتائج» card: the title, the sentence and ONE action — the row\'s next sibling', () => {
+    const clear = vi.fn();
+    const { container } = render(
+      <ResultLine
+        count="لا نتائج"
+        none={{ heading: 'لا سائق بهذا التحديد', label: 'السبب: التقييم.', trailing: <Button variant="primary" onPress={clear}>{ar['searchFilters.clearAll'].text}</Button> }}
+      />,
+    );
+    const card = container.querySelector('.mds-result-none') as HTMLElement;
+    expect(card).not.toBeNull();
+    expect(card.querySelector('h2')!.textContent).toBe('لا سائق بهذا التحديد');
+    expect(card.querySelector('p')!.textContent).toBe('السبب: التقييم.');
+    expect(card.querySelectorAll('button')).toHaveLength(1);
+    expect(card.querySelector('button')!.textContent).toBe('امسح الكل');
+    // the card sits right after the row — the order the screens drew
+    expect(card.previousElementSibling!.className).toBe('mds-result-line');
+    fireEvent.click(card.querySelector('button')!);
+    expect(clear).toHaveBeenCalledTimes(1);
+  });
+
+  it('the card without a sentence has no empty line', () => {
+    const { container } = render(<ResultLine count="لا نتائج" none={{ heading: 'لا نتائج' }} />);
+    expect(container.querySelector('.mds-result-none p')).toBeNull();
+  });
+
+  it('the approved shapes ride the package CSS verbatim, bound to tokens (10-search component.css)', () => {
+    const css = readFileSync(join(__dirname, 'ResultLine.css'), 'utf8');
+    const line = css.split('.mds-result-line {')[1]?.split('}')[0] ?? '';
+    expect(line).toContain('justify-content: space-between');
+    expect(line).toContain('min-block-size: var(--mds-size-touch-min)');
+    const sort = css.split('.mds-result-sort {')[1]?.split('}')[0] ?? '';
+    expect(sort).toContain('color: var(--mds-color-brand-text)');
+    expect(sort).toContain('font-weight: var(--mds-type-button-weight)');
+    expect(sort).toContain('gap: var(--mds-layout-badge-icon-gap)');
+    const none = css.split('.mds-result-none {')[1]?.split('}')[0] ?? '';
+    expect(none).toContain('padding: var(--mds-space-20) var(--mds-space-16) var(--mds-space-16)');
+    expect(none).toContain('border-radius: var(--mds-radius-lg)');
+    expect(none).toContain('text-align: center');
+    expect(css).toContain('background-color: var(--mds-color-surface-pressed)');
+  });
+});
+
+function row(container: HTMLElement): HTMLElement {
+  return container.querySelector('.mds-result-line') as HTMLElement;
+}
