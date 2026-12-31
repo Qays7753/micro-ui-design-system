@@ -37,7 +37,7 @@ import { getMoneyTexts, t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
-import { ArrowDownLeftIcon, ArrowUpRightIcon } from '../../icons';
+import { moneyIconFor } from '../../lib/money-icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
@@ -151,6 +151,9 @@ export function MovementRow({
   const dateInCaption = statusWord && time ? time : null;
   const captionLine = [caption, dateInCaption].filter(Boolean).join(t('movement.captionSep')) || null;
 
+  /* ROUND-FIX D2: a movement is money that MOVED — the arrow, from the
+     one source (lib/money-icons): in ↙, out ↗. */
+  const ArrowIcon = moneyIconFor(direction === 'in' ? 'in' : 'out');
   const classes = [
     'mds-movement-row',
     'mds-object-row',
@@ -228,7 +231,7 @@ export function MovementRow({
           className={`mds-row-circle mds-row-circle--${cancelled || hiddenForReader ? 'muted' : direction}`}
           aria-hidden="true"
         >
-          {direction === 'in' ? <ArrowDownLeftIcon size={20} /> : <ArrowUpRightIcon size={20} />}
+          <ArrowIcon size={20} />
         </span>
       )}
       <span className="mds-object-row-text">

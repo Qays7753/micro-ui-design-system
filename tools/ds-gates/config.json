@@ -103,6 +103,7 @@
     "after",
     "againstYou",
     "age",
+    "ageTone",
     "ageDays",
     "align",
     "all",
@@ -1031,6 +1032,7 @@
     "ds/src/components/ChoiceGrid/ChoiceGrid.css": 1
   },
   "unified_props_notes": {
+    "ageTone": "ReviewQueueItem's age colour (MICRO-ADMIN A, owner-approved 31/12/2026): neutral (default) or problem — the late age carries the problem colour and its icon; a tone value from 23.18, not a design value",
     "guardKey": "ActionBar's item id under decision (MICRO-ADMIN A, owner-approved 31/12/2026): when it changes every press is ignored for motion.decision-guard-ms — a data string, not a design value",
     "stretch": "Button's fill-the-container-width flag (DIAGNOSIS 276/1 — the journey screens' pinned bottom button); off by default",
     "shortcut": "SearchField's key hint drawn in the empty field («/») — MICRO-ADMIN A, owner-approved 31/12/2026; a data string, not a design value",
