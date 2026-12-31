@@ -59,6 +59,11 @@ BASE_JS = """
   };
   return Array.from(document.querySelectorAll('button, [role="button"]'))
   .filter(el => el.offsetParent !== null)
+  // DIAGNOSIS 283: an element the component hides with visibility:hidden
+  // (MonthGrid's folded first week — «لا شبح قابل للتركيز تحت الإصبع»)
+  // takes no press and no focus: it is not interactive, so the 23.2 scan
+  // does not count it. display:none is already out through offsetParent.
+  .filter(el => getComputedStyle(el).visibility !== 'hidden')
   // Lab chrome that swaps catalog/compose views unmounts the probed
   // DOM mid-scan; such view toggles are outside the 23.2 scope. The
   // exemption is SCOPED to the view-toggle token: a bare
