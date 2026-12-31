@@ -60,6 +60,16 @@
 | د10د | البند 330: رموز لخيارَي `previous` و`axis` في ChartBars وخط الفترة الماضية في HeroSurface (للثاني) | on main | (هذه الرفعة) | خمسة رموز: ‏`size.chart-bar` ‏14، و`size.chart-bar-previous` ‏26، و`size.chart-axis-width` ‏30، و`size.hero-trend-stroke` ‏2.5، و`size.hero-trend-previous-stroke` ‏1.5؛ `tokens:check` واختبار الرموز وtypecheck خضراء. أُبلغ الثاني في بنده |
 | د10 | قبل الانتهاء: إعادة قراءة DIAGNOSIS للبنود الجديدة لي، ثم تشغيل كل بوابات ds مرة وذكر كل حمراء بصاحبها | on main | (هذه الرفعة) | البنود الجديدة التي وصلتني (‏327 و329 و330 و348 و351 و384 و306/308) كلها مغلقة أعلاه. البوابات على main ‏8409023b3: الخضراء ‏26 — ds-raw-values وds-sim-raw وds-condition-var وds-banned وds-structure وds-imports وds-copy وds-browsers وds-consumer وds-lowend وds-standalone-mode وds-lab-fresh وds-a11y وds-hidden-amounts وds-font-shift وds-tabular وds-money وds-compose وds-registry وds-bidi وds-small-screen وds-signal وds-token-flow وds-icon-layer وds-lab-open وds-install (‏11 ok). الحمراء ‏5: ds-props (الثالث: البندان 303 و366)، ds-dup (الخامس Radio والثاني FundPicker: البند 308)، ds-measure (الثالث month-grid: 305؛ والخامس Checkbox: 365)، ds-layout webkit (الخامس ‏m23: 304؛ والثالث: 367)، ds-motion (الخامس Disclosure: 368). وds-states وds-lab-live بشرائح فقط (الفحص الكامل لم يكتمل في الميزانية): شرائح sections التي عدّلتها خضراء محركين، وشريحة ‏0:300 على chromium فيها أثرا ترتيب مسح في المختبر (البند 384 وزر «امسح البحث» يزول بضغطته نفسها) |
 
+## التمريرة الثانية — المكوّنات (1/1/2027): القسم 9 «الوكيل الرابع»
+
+| # | البند | الحالة | commit | ما تغيّر |
+|---|---|---|---|---|
+| ه1 | رمزا البند 383 (‏`radius.segment-rounded` = 9 و`size.segmented-compact` = 44) ووزن `type.notification-name` = 600، وحدها | todo | | |
+| ه2 | معرض مكوّنات المختبر: صفحة واحدة من الرئيسية تعرض كل مكوّن حالي مرّة، مجموعًا بالنوع، أسماء عربية بسيطة وبلا كلمة تقنية، تعيد استعمال العيّنات القائمة، بلا «قديم» ولا «غير مستعمل» ولا توصيل، على ملف مستقل | todo | | |
+| ه3 | المسح الكامل لـ`ds-states` و`ds-lab-live` بشرائح على المحركين، مع تسجيل كل شريحة تكتمل هنا، وتأكيد كل فشل باليد قبل تسجيله لصاحبه | todo | | |
+| ه4 | تنظيف DIAGNOSIS: البنود المُصلحة التي ما زال آخر سطر حالة فيها «مفتوحة» — التحقق من كل واحد على main ثم كتابة الحالة النهائية آخر البند | todo | | |
+| ه5 | البنود المفتوحة لي: 269 و276 و281 و284 و328 و345 (الجزء 1) إن بقي فيها شيء؛ والبند 268: المكوّن الذي يسبّب تحذير React | todo | | |
+
 ## أسئلة للمالك (لا توقف العمل)
 
 (تُجمع هنا وتُذكر في التقرير)
