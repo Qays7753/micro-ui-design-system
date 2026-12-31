@@ -66,9 +66,9 @@ export const edgeCases = {
   loadingAmount: undefined as string | undefined,
 } as const;
 
-/** Fund types with their mark icons (BRIEF 66: درج الكاش، الحساب البنكي، المحفظة). */
+/** Fund types with their mark icons (BRIEF 66: درج النقد، الحساب البنكي، المحفظة). */
 export const funds: readonly { name: string; icon: 'cash' | 'bank' | 'wallet' }[] = [
-  { name: 'درج الكاش', icon: 'cash' },
+  { name: 'درج النقد', icon: 'cash' },
   { name: 'الحساب البنكي', icon: 'bank' },
   { name: 'المحفظة', icon: 'wallet' },
 ];

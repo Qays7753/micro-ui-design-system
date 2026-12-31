@@ -103,8 +103,8 @@ describe('FundPicker (ADDENDUM §3.5)', () => {
     expect(wallet.textContent).toContain('3');
     // §2.2: any balance below zero is red — Money paints it (no direction needed)
     expect(wallet.querySelector('.mds-money--below')).not.toBeNull();
-    // the aria words (§6): «تحت الصفر بـ3 دنانير» — ف19: never «سالب»
-    expect(wallet.getAttribute('aria-label')).toContain('تحت الصفر بـ3');
+    // the aria words (§6): «سالب 3 دنانير» — MICRO-UI-TEXTS-2026-12-31
+    expect(wallet.getAttribute('aria-label')).toContain('سالب 3');
   });
 
   it('the 5+ field opens the sheet with row-plain rows; picking closes it (§3.5-2)', () => {

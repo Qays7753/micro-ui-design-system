@@ -409,6 +409,7 @@ export declare const tokens: {
         readonly "list-surface-padding-block": 8;
         readonly "row-padding-inline": 16;
         readonly "row-padding-block": 12;
+        readonly "row-compact-padding-block": 10;
         readonly "row-gap": 12;
         readonly "row-line-gap": 4;
         readonly "row-divider-inset": readonly [44, 40, 28, 20];
@@ -572,6 +573,7 @@ export declare const tokens: {
         readonly "row-with-mark": 72;
         readonly "receipt-mark": 32;
         readonly "row-plain": 56;
+        readonly "row-compact": 64;
         readonly "dot-signal": 6;
         readonly "chart-now-point": 6;
         readonly "row-text-min-width": 96;
@@ -740,6 +742,7 @@ export declare const tokens: {
         readonly "notifications-art": 120;
         readonly "page-search-end": 104;
         readonly "row-circle": 40;
+        readonly "row-circle-category": 36;
         readonly "row-fils": "75%";
         readonly "sheet-short-max": "62%";
         readonly "frame-nav": 240;

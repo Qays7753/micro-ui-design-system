@@ -79,6 +79,7 @@ def build_gates(quick, out, skip_visual):
         ("ds-copy", PY + ["tools/ds-gates/ds-copy.py"]),
         ("ds-browsers", PY + ["tools/ds-gates/ds-browsers.py"]),
         ("ds-consumer", PY + ["tools/ds-gates/ds-consumer.py"]),
+        ("ds-install", PY + ["tools/ds-gates/ds-install.py"]),
         ("ds-lowend", PY + ["tools/ds-gates/ds-lowend.py"]),
     ]
     if quick:
