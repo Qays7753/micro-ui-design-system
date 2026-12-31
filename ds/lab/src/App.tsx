@@ -4272,7 +4272,7 @@ const NOTIF_DEMO_IDS = {
             <Button
               variant="text"
               size="sm"
-              onClick={() => setAskLabelShown((v) => !v)}
+              onPress={() => setAskLabelShown((v) => !v)}
               data-ds-exempt=""
             >
               {askLabelShown ? t('ask.foldAfterOpen') : t('ask.showLabelAgain')}
