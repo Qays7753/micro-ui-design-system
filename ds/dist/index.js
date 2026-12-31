@@ -2675,6 +2675,7 @@ const Qo = {
   "lab.moneyTitle": { kind: "badge", text: "مقاس العنوان" },
   "lab.money85Circles": { kind: "badge", text: "الدوائر الثلاث" },
   "lab.moneyUnitNone": { kind: "help", text: "بلا «د» — رأس اليوم" },
+  "lab.moneyUnitSmall": { kind: "help", text: "«د» أصغر — سعر السوق الكبير" },
   // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.
   "lab.periodCardRow": { kind: "help", text: "رأس البطاقة — الأسبوع الحالي" },
   "lab.periodCardFarRow": { kind: "help", text: "رأس البطاقة — قبل أسبوعين" },
@@ -8874,6 +8875,9 @@ function Ne({
      * CSS owns the 68%/500/0.9 and the one-color rest (§5's ordinary
      * text-secondary steps aside; «جزء من المبلغ»). */
     h === "small" ? "mds-money--fils-small" : "",
+    /* 276/6 (السوق، ROUND-FIX ب1): the unit «د» at 0.6em of the amount
+       (the market's big price) — type.money-unit-small-size. */
+    c === "small" ? "mds-money--unit-small" : "",
     /* §8-1: the step-down rides EVERY size now — md 16→14 (label-strong)
        joins lg 28→22 and hero 40→28: «1,472.000 د» never leaves its tile
        nor drops below the name (the §8-2 200% row measurement). */
@@ -26771,11 +26775,15 @@ function M8({ row: e }) {
             role: "rowheader",
             children: [
               n ? /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: m("manage.srTotal") }) : null,
+              e.leading !== void 0 && e.leading !== null ? /* @__PURE__ */ t("span", { className: "mds-statement-row-leading", "aria-hidden": "true", children: e.leading }) : null,
               e.label
             ]
           }
         ),
-        /* @__PURE__ */ t("span", { className: "mds-statement-row-amount mds-type-amount-row", role: "cell", children: e.amount?.unknown ? /* @__PURE__ */ t("span", { className: "mds-statement-unknown mds-type-caption", children: m("manage.unknownBalance") }) : /* @__PURE__ */ t(Ne, { value: e.amount?.value ?? 0, direction: e.amount?.direction }) })
+        /* @__PURE__ */ t("span", { className: "mds-statement-row-amount mds-type-amount-row", role: "cell", children: e.amount?.unknown ? /* @__PURE__ */ t("span", { className: "mds-statement-unknown mds-type-caption", children: m("manage.unknownBalance") }) : (
+          /* a `null` value is MISSING («—»), never zero (BRIEF §8). */
+          /* @__PURE__ */ t(Ne, { value: e.amount?.value === void 0 ? 0 : e.amount.value, direction: e.amount?.direction })
+        ) })
       ]
     }
   );

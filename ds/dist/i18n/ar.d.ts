@@ -2092,6 +2092,10 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
     };
+    readonly 'lab.moneyUnitSmall': {
+        readonly kind: "help";
+        readonly text: "«د» أصغر — سعر السوق الكبير";
+    };
     readonly 'lab.periodCardRow': {
         readonly kind: "help";
         readonly text: "رأس البطاقة — الأسبوع الحالي";
@@ -9831,6 +9835,10 @@ export declare const ar: {
     'lab.moneyUnitNone': {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
+    };
+    'lab.moneyUnitSmall': {
+        readonly kind: "help";
+        readonly text: "«د» أصغر — سعر السوق الكبير";
     };
     'lab.periodCardRow': {
         readonly kind: "help";
