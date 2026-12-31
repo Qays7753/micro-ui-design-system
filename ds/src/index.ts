@@ -54,6 +54,7 @@ export * from './lib/format-time';
 export * from './lib/format-duration';
 export * from './lib/format-period';
 export * from './lib/normalize-amount';
+export * from './lib/money-icons';
 export * from './components/StatusBadge';
 export * from './components/EntityMark';
 export * from './components/Button';

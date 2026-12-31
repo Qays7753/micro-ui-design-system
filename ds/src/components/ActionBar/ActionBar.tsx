@@ -16,6 +16,8 @@
  *   ActionBar lives inside the sheet's own stacking context (23.15),
  *   which out-stacks layer.bars automatically.
  */
+import { useEffect, useRef } from 'react';
+import { getToken } from '../../tokens/tokens';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
 import { Button } from '../Button/index';
 import type { ActionBarProps } from './ActionBar.types';
@@ -35,6 +37,9 @@ export function ActionBar({
   leadingContent,
   leading = true,
   trailing,
+  choices,
+  placement = 'screen',
+  guardKey,
   className,
   id,
   style,
@@ -46,17 +51,36 @@ export function ActionBar({
   // bar's bottom pins to it instead of the layout viewport bottom.
   const viewport = useVisualViewport();
 
+  // MICRO-ADMIN: the guard after an item change (see guardKey).
+  const guardUntil = useRef(0);
+  const lastKey = useRef(guardKey);
+  useEffect(() => {
+    if (lastKey.current === guardKey) return;
+    lastKey.current = guardKey;
+    guardUntil.current = performance.now() + getToken('motion.decision-guard-ms');
+  }, [guardKey]);
+  const guarded = (press: () => void) => () => {
+    if (performance.now() < guardUntil.current) return;
+    press();
+  };
+
   // Keyboard covering the layout viewport: pin to the visible bottom.
   // The inset needs no raw fallback: env() evaluates to 0 where no
   // safe-area applies (see ActionBar.css note).
   const keyboardPin =
-    viewport.keyboardHeight > 0
+    placement === 'screen' && viewport.keyboardHeight > 0
       ? {
           bottom: `calc(${viewport.keyboardHeight}px + env(safe-area-inset-bottom))`,
         }
       : undefined;
 
-  const classes = ['mds-action-bar', leading ? 'mds-action-bar--more' : '', className]
+  const classes = [
+    'mds-action-bar',
+    leading ? 'mds-action-bar--more' : '',
+    placement === 'pane' ? 'mds-action-bar--pane' : '',
+    choices ? 'mds-action-bar--choices' : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -98,7 +122,7 @@ export function ActionBar({
            hero of that bar, not «احفظ الحساب». Default primary keeps
            every existing bar untouched. */
         variant={emphasis === 'secondary' ? 'secondary' : 'primary'}
-        onPress={onPress}
+        onPress={guardKey === undefined ? onPress : guarded(onPress)}
         loading={loading}
         saveState={saveState}
         onSaveShown={onSaveShown}
@@ -109,6 +133,17 @@ export function ActionBar({
       >
         {label}
       </Button>
+      {choices?.map((choice) => (
+        <Button
+          key={choice.label}
+          variant={choice.tone === 'problem' ? 'danger' : 'secondary'}
+          disabled={choice.disabled || loading}
+          onPress={guardKey === undefined ? choice.onPress : guarded(choice.onPress)}
+          className="mds-action-bar-choice"
+        >
+          {choice.label}
+        </Button>
+      ))}
     </div>
   );
 }
