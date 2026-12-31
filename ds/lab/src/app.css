@@ -2121,6 +2121,14 @@ button.lab-pending:disabled {
 /* MICRO-ADMIN A: the stage of the console frame and the split view. The
    frame is a whole page (min-block-size 100dvh); the stage shows its top
    640 — the bar, the menu and the first rows — without changing it. */
+/* جولة الإصلاح ب5: ساحة سطح الإرساء للزر النصي فوقه (البند 272). */
+.lab-on-anchor {
+  display: inline-flex;
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-brand-anchor);
+}
+
 .lab-admin-stage {
   position: relative;
   inline-size: 100%;
