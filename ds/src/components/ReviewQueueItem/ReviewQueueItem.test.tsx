@@ -53,3 +53,16 @@ describe('ReviewQueueItem (BATCH2-SPECS §6.1)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('MICRO-ADMIN: late, and open beside the list', () => {
+  it('the late age carries an icon with its colour', () => {
+    const { container } = render(<ReviewQueueItem label="الحجز" caption="حجز" age="يوم" ageTone="problem" selected onPress={() => {}} />);
+    expect(container.querySelector('.mds-review-queue-item-age--problem svg')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row--current')!.getAttribute('aria-current')).toBe('true');
+  });
+  it('is plain by default', () => {
+    const { container } = render(<ReviewQueueItem label="الحجز" caption="حجز" age="يوم" />);
+    expect(container.querySelector('.mds-review-queue-item-age')!.className).toBe('mds-review-queue-item-age mds-type-caption');
+    expect(container.querySelector('svg')).toBeNull();
+  });
+});
