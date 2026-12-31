@@ -415,13 +415,13 @@ describe('S3 — نتيجة البحث تفتح الشيء نفسه (أمر ال
     expect((screen.getByPlaceholderText('ابحث في المالية') as HTMLInputElement).value).toBe('زريعة');
     expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
     // الصندوق: ورقة الكاش (رصيده وحركاته)
-    fireEvent.change(screen.getByPlaceholderText('ابحث في المالية'), { target: { value: 'الكاش' } });
+    fireEvent.change(screen.getByPlaceholderText('ابحث في المالية'), { target: { value: 'نقد' } });
     await waitFor(() => {
       expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBeGreaterThan(0);
     });
     await press(await resultRow('صندوق'));
     await waitFor(() => {
-      expect(document.querySelector('.mds-sheet')!.getAttribute('aria-label')).toBe('الكاش');
+      expect(document.querySelector('.mds-sheet')!.getAttribute('aria-label')).toBe('نقد');
     });
     await press(document.querySelector('.mds-sheet [aria-label="أغلق"]')!);
     // الدين: د6 لأم جهاد وحدها
@@ -462,10 +462,10 @@ describe('S3 — نتيجة البحث تفتح الشيء نفسه (أمر ال
     });
   });
 
-  it('«مشروعي الآن»: نتيجة يحتاجك تفتح ورقة الكائن نفسه، ونتيجة طلب اليوم ورقة طلبه', async () => {
+  it('«مشروعي الآن»: نتيجة يتطلب إجراءً تفتح ورقة الكائن نفسه، ونتيجة طلب اليوم ورقة طلبه', async () => {
     await enterOwner();
     await typeLive('ابحث في مشروعي الآن', 'سلمى الحوراني');
-    // عنصر يحتاجك (الدين المتأخر للطلب 1172 المسلّم غير المدفوع) — فتحه
+    // عنصر يتطلب إجراءً (الدين المتأخر للطلب 1172 المسلّم غير المدفوع) — فتحه
     // ورقة الكائن (الدين د1: سلمى الحوراني) كما صفّه في البطاقة
     await press(await resultRow('حصّل'));
     await waitFor(() => {

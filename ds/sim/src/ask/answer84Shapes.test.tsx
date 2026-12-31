@@ -363,7 +363,7 @@ describe('البند 2 — الحالات الخاصة من الصور (102، 20
     expect(buttons(root)).toEqual(['اكتبكمفيالكاش']);
     const summary = build('كيف وضعي المالي؟', s);
     expect(summary.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا أعرف كم معك، فلم تكتب رصيدك الأول.');
-    expect(summary.summary!.lines.map((l) => l.label)).toEqual(['معك الآن', 'لك عند الناس', 'عليك', 'ربح هذا الشهر']);
+    expect(summary.summary!.lines.map((l) => l.label)).toEqual(['الرصيد المتاح', 'لك عند الناس', 'عليك', 'ربح هذا الشهر']);
     expect(summary.action!.label).toBe('اكتب كم معك');
   });
 

@@ -93,16 +93,16 @@ describe('قبول المواصفة §8 — زرع 100 و60', () => {
 });
 
 describe('الشاشة على البذرة الحقيقية (F01/F05/F06)', () => {
-  it('F01: معك الآن 2.271.750، وبطاقتا الكاش والحساب برصيديهما، والأفعال الثلاثة', () => {
+  it('F01: الرصيد المتاح 2.271.750، وبطاقتا الكاش والحساب برصيديهما، والأفعال الثلاثة', () => {
     seed({});
     mount();
-    expect(screen.getByText('معك الآن')).toBeTruthy();
+    expect(screen.getByText('الرصيد المتاح')).toBeTruthy();
     expect(pageText()).toContain('2,271');
     expect(pageText()).toContain('271.750');
-    expect(screen.getByText('الكاش')).toBeTruthy();
-    expect(screen.getByText('الحساب')).toBeTruthy();
+    expect(screen.getByText('نقد')).toBeTruthy();
+    expect(screen.getByText('حساب')).toBeTruthy();
     expect(screen.getByText('حوّل بينهما')).toBeTruthy();
-    expect(screen.getByText('راجع فلوسك')).toBeTruthy();
+    expect(screen.getByText('مطابقة الرصيد')).toBeTruthy();
     expect(screen.getByText('ادمج الصندوقين')).toBeTruthy();
     expect(screen.getByText('يصير كله في الكاش')).toBeTruthy();
     expect(screen.getByText('عدّ ما معك وقارنه')).toBeTruthy();
@@ -113,8 +113,8 @@ describe('الشاشة على البذرة الحقيقية (F01/F05/F06)', () =
     mount();
     await press(screen.getByText('ادمج الصندوقين'));
     const sheet = screen.getByRole('dialog', { name: 'تدمج الصندوقين؟' });
-    expect(sheet.textContent).toContain('الكاش');
-    expect(sheet.textContent).toContain('الحساب');
+    expect(sheet.textContent).toContain('نقد');
+    expect(sheet.textContent).toContain('حساب');
     expect(sheet.textContent).toContain('مجموع فلوسك لا يتغير. تفصلهما متى شئت.');
     expect(screen.getByRole('button', { name: 'رجوع' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'ادمجهما' })).toBeTruthy();

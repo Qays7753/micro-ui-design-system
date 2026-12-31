@@ -93,7 +93,7 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     await openByQuickAction('تحصيل'); // البلاطة: تحصيل (السطر الواحد R4-14)
     await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحصيل أو سداد'));
     expect(screen.getByText('الاسم')).toBeTruthy();
-    expect(screen.getByText('دين قديم لك')).toBeTruthy();
+    expect(screen.getByText('مستحق سابق')).toBeTruthy();
   });
 
   it('«مصروف أو شراء» يفتح نموذج P-64 بتصنيفه وتوصيله وخيارات دفعه', async () => {
@@ -130,10 +130,10 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     // قرار المالك 24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في
     //  البذرة) — الصندوق السالب يُحرَس ببيانات اختبار: تحويل مزروع 950 د
     //  من الكاش يجعله سالباً والإجمالي كما هو (النمط القائم — القرار 92:
-    //  رصيد الكاش 892.750 فالزرع 950 د يبقيه تحت الصفر).
+    //  رصيد الكاش 892.750 فالزرع 950 د يبقيه سالب).
     // MICRO-R7 (05 §3): بطاقة الموقف حُذفت — الصندوق السالب صف «راجع
-    //  الكاش، صار تحت الصفر» داخل «يحتاجك» وزره «راجع الكاش» يفتح شاشة
-    //  «راجع فلوسك»، و«ابدأ» في «عدّ فلوسك» فيها يفتح ورقة المطابقة.
+    //  الكاش، صار سالب» داخل «يتطلب إجراءً» وزره «راجع الكاش» يفتح شاشة
+    //  «مطابقة الرصيد»، و«ابدأ» في «عدّ فلوسك» فيها يفتح ورقة المطابقة.
     const base = (await import('../../../state/initial')).initialState();
     const { DATA_VERSION } = await import('../../../state/storage');
     window.localStorage.setItem(
@@ -148,25 +148,25 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     await enterOwner();
     // الصف السالب في المعروض دائماً (بين أكبر مبلغين أياً كان موضع العرض
     // الذي تنتهي ساعته) — وزر «راجع الكاش» في الكبيرة وحدها (جدول 05 §4)،
-    // فمدخل «راجع فلوسك» من زر المالية (رحلة حقيقية مستقرة عن الساعة).
+    // فمدخل «مطابقة الرصيد» من زر المالية (رحلة حقيقية مستقرة عن الساعة).
     const needs = document.querySelector('[data-section-kind="needs-you"]')!;
-    expect(needs.textContent).toContain('راجع الكاش، صار تحت الصفر');
+    expect(needs.textContent).toContain('راجع الكاش، صار سالب');
     await press(screen.getAllByText('المالية')[0]!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
-    await press(screen.getByRole('button', { name: 'راجع فلوسك' }));
+    await press(screen.getByRole('button', { name: 'مطابقة الرصيد' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
-    // شاشة «راجع فلوسك»: «ابدأ» في «عدّ فلوسك» آخرها يفتح ورقة المطابقة.
+    // شاشة «مطابقة الرصيد»: «ابدأ» في «عدّ فلوسك» آخرها يفتح ورقة المطابقة.
     const countStart = document.querySelector('[data-review-step="count"] button');
     expect(countStart).toBeTruthy();
     await press(countStart as HTMLElement);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('راجع فلوسك'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('مطابقة الرصيد'));
     // «المسجَّل» سطر لكل صندوق فعّال (صندوقان — قرار المالك: لا محفظة).
     expect(screen.getAllByText('المسجَّل').length).toBe(2);
     expect(screen.getAllByText('مطابق').length).toBe(2); // راديو لكل صندوق معروف
@@ -199,13 +199,13 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
   it('البند 1: «تحصيل أو سداد» يفتح و«الحساب» مختار — آخر صندوق استُخدم (ح20 من الحساب)', async () => {
     await openByQuickAction('تحصيل');
     await waitFor(() => expect(document.querySelector('.mds-sheet-title, .mds-sheet-title-full')?.textContent).toBe('تحصيل أو سداد'));
-    expect(pressedFundIn('الصندوق')).toBe('الحساب');
+    expect(pressedFundIn('الصندوق')).toBe('حساب');
   });
 
   it('البند 1: «إيداع أو سحب شخصي» يفتح و«الحساب» مختار — آخر صندوق استُخدم', async () => {
     await openByNewOperation('إيداع أو سحب شخصي');
     await waitFor(() => expect(topSheetTitle()).toBe('إيداع أو سحب شخصي'));
-    expect(pressedFundIn('الصندوق')).toBe('الحساب');
+    expect(pressedFundIn('الصندوق')).toBe('حساب');
   });
 
   it('جدول حقول P-63: اسم له خطوط مفتوحة ← المبلغ يُعبّى بكامل المتبقي (سلمى الحوراني 187.500 د)', async () => {
@@ -237,7 +237,7 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     expect(bar).not.toBeNull();
     expect(bar?.querySelector('button')?.textContent).toBe('حفظ');
     // مصدر الدفع C-03: «الحساب» مختار (آخر صندوق) — يظهر مع «مدفوع بالكامل».
-    expect(pressedFundIn('مصدر الدفع')).toBe('الحساب');
+    expect(pressedFundIn('مصدر الدفع')).toBe('حساب');
   });
 
   it('P-66 «تحويل»: مختاران برصيد كل صندوق، وزر «حفظ» في الشريط، والتبديل يقلب الصندوقين', async () => {
@@ -260,15 +260,15 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     const selectedIn = (root: Element | null | undefined) =>
       root?.querySelector('[role="radio"][aria-checked="true"]')?.textContent ?? '';
     // الافتراضي: من الكاش (رصيده 892.750) إلى الحساب (رصيده 1.379.000).
-    expect(selectedIn(pickers[0])).toContain('الكاش');
+    expect(selectedIn(pickers[0])).toContain('نقد');
     expect(selectedIn(pickers[0])).toMatch(/892/);
-    expect(selectedIn(pickers[1])).toContain('الحساب');
+    expect(selectedIn(pickers[1])).toContain('حساب');
     expect(selectedIn(pickers[1])).toMatch(/1,379/); // رصيد الحساب 1.379.000
     expect(document.querySelector('.mds-sheet .mds-action-bar button')?.textContent).toBe('حفظ');
     // زر التبديل يقلب الصندوقين فورًا (زر المكتبة يعمل باللمس لا click).
     await press(screen.getByRole('button', { name: 'تبديل الصندوقين' }));
     const flipped = document.querySelectorAll('.mds-fund-picker');
-    expect(selectedIn(flipped[0])).toContain('الحساب');
-    expect(selectedIn(flipped[1])).toContain('الكاش');
+    expect(selectedIn(flipped[0])).toContain('حساب');
+    expect(selectedIn(flipped[1])).toContain('نقد');
   });
 });

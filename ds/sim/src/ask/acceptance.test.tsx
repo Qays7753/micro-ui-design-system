@@ -4,7 +4,7 @@
  * للجمل كلها يفحص النوع والمبلغ والاسم والصندوق والتاريخ، لا أن بطاقة
  * ظهرت» — النوع من عنوان البطاقة، والمبلغ من قيمتها، والصندوق وصفوفها،
  * والحفظ يتحقق في الحركات نفسها (فحص البند 1: لا مبلغ ولا نوع خاطئ
- * يصل إلى البطاقة بلا سؤال أو «تأكّد منه»).
+ * يصل إلى البطاقة بلا سؤال أو «يتطلب التحقق»).
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -100,7 +100,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     expect(card.textContent).toContain('تسجيل بيع');
     expect(card.textContent).toContain('5.000');
     expect(card.textContent).toContain('كيكة');
-    expect(card.textContent).toContain('الكاش');
+    expect(card.textContent).toContain('نقد');
   });
 
   test('«مبيعات 5» وحدها: «هل تقصد تسجيل بيع بـ5.000 د؟» — نعم تدخل الرحلة', async () => {
@@ -112,7 +112,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     await settle();
     // المبلغ معروف (5) فالناقص الوحيد الصندوق (1ح: سؤال واحد كل مرة)
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -133,22 +133,22 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
     expect(card.textContent).toContain('رنا');
     expect(card.textContent).toContain('25.000');
-    expect(card.textContent).toContain('الحساب');
+    expect(card.textContent).toContain('حساب');
   });
 
-  test('«دفعت خمس دنانير غاز»: المبلغ بالكلمات، والنوع غاز مع «تأكّد منه»', async () => {
+  test('«دفعت خمس دنانير غاز»: المبلغ بالكلمات، والنوع غاز مع «يتطلب التحقق»', async () => {
     renderAskScreen();
     typeAndSend('دفعت خمس دنانير غاز');
     await settle();
     // المبلغ كلمة: خمس دنانير = 5.000 — النوع من الوصف (غاز) فلا سؤاله
     expect(screen.getByText(/من أين دفعتها/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
     const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
     expect(card.textContent).toContain('5.000');
-    // 1ح: النوع من الوصف — «تأكّد منه» (uncertain) بجانب غاز
+    // 1ح: النوع من الوصف — «يتطلب التحقق» (uncertain) بجانب غاز
     expect(card.textContent).toContain('غاز');
     expect(card.textContent).toContain('يتطلب التحقق');
   });
@@ -158,7 +158,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     typeAndSend('دفعت 3 كهرباء مبارح');
     await settle();
     expect(screen.getByText(/من أين دفعتها/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -174,7 +174,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     await settle();
     // أبو محمد له دين «لك» والصيغة صريحة (تحصيل) → الصندوق ناقصه الوحيد
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -202,7 +202,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     fireEvent.click(screen.getByRole('button', { name: 'دين' }));
     await settle();
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -219,7 +219,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     expect(screen.getByText(/هاتان عمليتان/)).toBeTruthy();
     // الأولى: كهرباء (نوعها من كلامه) — سؤال الصندوق الوحيد
     expect(screen.getByText(/من أين دفعتها/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -234,7 +234,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     expect(savedCount()).toBe(before + 1);
     expect(screen.getAllByText(/والثانية/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/من أين دفعتها/).length).toBe(2); // سؤالا العمليتين
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -267,7 +267,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
   });
 });
 
-describe('حرز البطاقة (البند 1: لا مبلغ ولا نوع خاطئ يصل بلا سؤال أو «تأكّد منه»)', () => {
+describe('حرز البطاقة (البند 1: لا مبلغ ولا نوع خاطئ يصل بلا سؤال أو «يتطلب التحقق»)', () => {
   test('«بعت 3 كيكات»: الكمية 3 والمبلغ يُسأل — لا مبلغ مخترع', async () => {
     renderAskScreen();
     typeAndSend('بعت 3 كيكات');
@@ -304,7 +304,7 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     typeAndSend('سجّل تحصيل 30 من أبو محمد');
     await settle();
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -332,7 +332,7 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     const before = savedCount();
     typeAndSend('سجّل تحصيل 100 من أبو محمد');
     await settle();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -375,9 +375,9 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     expect(saved).toBeGreaterThan(0); // البذرة نفسها
   });
 
-  test('الصندوق تحت الصفر: تحذير في البطاقة لا يمنع الحفظ', async () => {
+  test('الصندوق سالب: تحذير في البطاقة لا يمنع الحفظ', async () => {
     renderAskScreen();
-    // الكاش 892.750 — مصروف 893.000 يجعله تحت الصفر بـ250 فلس
+    // الكاش 892.750 — مصروف 893.000 يجعله سالب250 فلس
     await act(async () => {
       simDispatch?.({
         type: 'movement/save',
@@ -386,13 +386,13 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     });
     typeAndSend('صرفت 3 كهرباء');
     await settle();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
     const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
     expect(card.textContent).toContain('تنبيه');
-    expect(card.textContent).toContain('تحت الصفر');
+    expect(card.textContent).toContain('سالب');
     // التحذير لا يمنع (بند 2): التأكيد يعمل ويحفظ
     const before = savedCount();
     fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
@@ -413,7 +413,7 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     fireEvent.click(screen.getByRole('button', { name: 'أم جهاد' }));
     await settle();
     expect(screen.getByText(/من أين دفعتها/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -441,7 +441,7 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     renderAskScreen();
     typeAndSend('سجّل تحصيل 20 من أبو محمد');
     await settle();
-    fireEvent.click(screen.getByRole('button', { name: 'الكاش' }));
+    fireEvent.click(screen.getByRole('button', { name: 'نقد' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });

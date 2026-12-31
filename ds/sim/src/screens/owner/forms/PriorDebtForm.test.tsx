@@ -41,7 +41,7 @@ async function press(el: Element) {
   });
 }
 
-describe('البند 9 — شاشة «دين قديم لك»', () => {
+describe('البند 9 — شاشة «مستحق سابق»', () => {
   it('الاسم إجباري: «أدخل الاسم» عند الحقل بعد المحاولة، وبلا اسم لا يُحفظ شيء', async () => {
     let probe: SimState | null = null;
     function StateProbe() {
@@ -96,9 +96,9 @@ describe('البند 9 — شاشة «دين قديم لك»', () => {
       await new Promise((r) => setTimeout(r, 300));
     });
     /* القسم الفارغ يعرض مدخله. */
-    const entry = screen.getByText('دين قديم لك');
+    const entry = screen.getByText('مستحق سابق');
     await press(entry);
-    expect(screen.getByRole('dialog', { name: 'دين قديم لك' })).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'مستحق سابق' })).toBeTruthy();
     /* ✕ فوق كتابة غير محفوظة يسأل أولاً. */
     const name = screen.getByLabelText('الاسم') as HTMLInputElement;
     fireEvent.change(name, { target: { value: 'س' } });
@@ -126,7 +126,7 @@ describe('البند 9 — reducer: خط سابق مفتوح وتصحيحه', ()
     /* التراجع يرفع الخط كأنه لم يكن. */
     const undone = reducer(saved, { type: 'savedNotice/undo' });
     expect(undone.debts).toEqual(before.debts);
-    /* الجهة الأخرى: «دين قديم عليك». */
+    /* الجهة الأخرى: «التزام سابق». */
     const pay = reducer(before, {
       type: 'form/priorDebt',
       input: { direction: 'pay', party: 'مخبز الأمانة', amount: 30_000, since: '2026-11-01' },

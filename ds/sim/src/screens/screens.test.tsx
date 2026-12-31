@@ -58,11 +58,11 @@ async function enterOwner() {
 }
 
 /** زرع تحويل اختباري كبير (900 د) من الكاش إلى الحساب يجعل رصيد
- *  الكاش −7.250 د (تحت الصفر) دون مسّ الإجمالي 2.271.750 د — قرار المالك
+ *  الكاش −7.250 د (سالب) دون مسّ الإجمالي 2.271.750 د — قرار المالك
  *  24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في البذرة) واختبارات
- *  «تحت الصفر» لا تُضعف فتُعطى بيانات اختبار بصندوق سالب. النمط القائم:
+ *  «سالب» لا تُضعف فتُعطى بيانات اختبار بصندوق سالب. النمط القائم:
  *  كتابة الحالة في localStorage قبل render. (القرار 92: الرصيد الجديد
- *  892.750 فالتحويل 900 د يبقيه تحت الصفر.) */
+ *  892.750 فالتحويل 900 د يبقيه سالب.) */
 function plantNegativeCash() {
   const base = initialState();
   const transfer = {
@@ -111,9 +111,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(laterParts()).toEqual([]);
   });
 
-  test('مشروعي الآن (MAIN-SCREENS-1.1 + MICRO-R7 05/07): بطل مبيعات اليوم والدرج، و«يحتاجك» بطاقة NeedsYou الواحدة (كل شيء في مكان واحد)، ثم «رصيدك»، ثم «طلبات اليوم» و«طلبات غداً» قسماً لكل يوم', async () => {
+  test('مشروعي الآن (MAIN-SCREENS-1.1 + MICRO-R7 05/07): بطل مبيعات اليوم والدرج، و«يتطلب إجراءً» بطاقة NeedsYou الواحدة (كل شيء في مكان واحد)، ثم «رصيدك»، ثم «طلبات اليوم» و«طلبات غداً» قسماً لكل يوم', async () => {
     // الزرع قبل render (قرار المالك: بيانات اختبار بصندوق سالب — الصندوق
-    // السالب صار صف «راجع الكاش…» داخل «يحتاجك» (MICRO-R7 05 §3) بعد أن
+    // السالب صار صف «راجع الكاش…» داخل «يتطلب إجراءً» (MICRO-R7 05 §3) بعد أن
     // كانت بطاقة موقف مستقلة).
     plantNegativeCash();
     await enterOwner();
@@ -134,25 +134,25 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('تحويل')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull();
     expect(screen.queryByText('إيداع وسحب')).toBeNull();
-    // القرار 88 (بطاقات المال §3/M02): «رصيدك» بطاقتان — «معك الآن»
-    // و«لك» وشارة «متأخر واحد».
+    // القرار 88 (بطاقات المال §3/M02): «رصيدك» بطاقتان — «الرصيد المتاح»
+    // و«لك» وشارة «مبلغ متأخر واحد».
     expect(screen.getAllByText(/^2,271$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\.750$/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('معك الآن')).toBeTruthy();
+    expect(screen.getByText('الرصيد المتاح')).toBeTruthy();
     expect(screen.getByText('في صندوقين')).toBeTruthy();
-    expect(screen.getByText('متأخر واحد')).toBeTruthy();
+    expect(screen.getByText('مبلغ متأخر واحد')).toBeTruthy();
     const balanceTiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile--center')];
     expect(balanceTiles.length).toBe(2);
-    const withYouNowTile = balanceTiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'معك الآن')!;
+    const withYouNowTile = balanceTiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الرصيد المتاح')!;
     const forYouTile88 = balanceTiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'لك')!;
     expect(withYouNowTile.querySelector('.mds-tile-money-circle')).toBeNull();
     expect(withYouNowTile.querySelector('.mds-tile-header-icon svg')).toBeTruthy();
     expect(forYouTile88.querySelector('.mds-tile-money-circle--in')).toBeTruthy();
-    expect(forYouTile88.querySelector('.mds-tile-line .mds-status-badge')?.textContent).toBe('متأخر واحد');
+    expect(forYouTile88.querySelector('.mds-tile-line .mds-status-badge')?.textContent).toBe('مبلغ متأخر واحد');
     // MICRO-R7 (05 §3): بطاقة الموقف حُذفت — الصندوق السالب صف داخل
-    // «يحتاجك»: «راجع الكاش، صار تحت الصفر» وسببه (جدول 05 §4).
-    expect(screen.queryByText('رصيدك تحت الصفر. ربما نسيت تسجيل شيء.')).toBeNull();
-    expect(screen.queryByText('ابدأ المراجعة')).toBeNull();
+    // «يتطلب إجراءً»: «راجع الكاش، صار سالب» وسببه (جدول 05 §4).
+    expect(screen.queryByText('الرصيد سالب، وقد توجد عملية غير مسجّلة.')).toBeNull();
+    expect(screen.queryByText('ابدأ المطابقة')).toBeNull();
     // (السالب المزروع −7.250 يصير رابعاً أو ثالثاً بحسب موضع العرض —
     //  موضعه في قائمة الاختبار الآخر للسيلكتور.)
     // MICRO-R7 (05 §2): بطاقة NeedsYou الواحدة — الأول كبيراً ثم صفّان
@@ -179,7 +179,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.queryByText(/طلب 1203/)).toBeNull();
     // العدد الكلي في العنوان (N01)، و«الكل» فوق الثلاثة.
     expect(needsSection.querySelector('.mds-section-header')?.textContent).toContain('6');
-    // ف-ت4: الترتيب — «يحتاجك» ثم «رصيدك» ثم «طلبات اليوم» ثم «طلبات
+    // ف-ت4: الترتيب — «يتطلب إجراءً» ثم «رصيدك» ثم «طلبات اليوم» ثم «طلبات
     // غداً» (07 §4: مكانهما بعد «رصيدك»).
     const body = document.querySelector('[data-sim-screen-body="today"]')!;
     const kinds = [...body.querySelectorAll('[data-section-kind]')].map((el) => el.getAttribute('data-section-kind') ?? '');
@@ -187,15 +187,15 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const seq = kinds.filter((k) => k in rank).map((k) => rank[k]!);
     expect(seq).toEqual([...seq].sort((a, b) => a - b)); // ف-ت4
     // أقسام مانج الثلاثة القديمة حُذفت (05 §3): لا «المتأخرة» ولا
-    // «فلوس لك تأخرت» — كلها داخل البطاقة الواحدة.
+    // «مستحقات متأخرة» — كلها داخل البطاقة الواحدة.
     expect(screen.queryByText('طلبات متأخرة')).toBeNull();
-    expect(screen.queryByText('فلوس لك تأخرت')).toBeNull();
+    expect(screen.queryByText('مستحقات متأخرة')).toBeNull();
     // MICRO-R7 (07): قسمان بعنوانيهما وعددهما — العدد عدد اليوم كله
     // (13 طلبًا اليوم تظهر 3 منها، وطلبان غداً).
     expect(screen.getByText('طلبات اليوم')).toBeTruthy();
     expect(screen.getByText('طلبات غداً')).toBeTruthy();
     const sections = [...body.querySelectorAll('.mds-section-header')].map((h) => h.textContent ?? '');
-    const needsIdx = sections.findIndex((l) => l.includes('يحتاجك'));
+    const needsIdx = sections.findIndex((l) => l.includes('يتطلب إجراءً'));
     const balanceIdx = sections.findIndex((l) => l.includes('رصيدك'));
     const todayIdx = sections.findIndex((l) => l.includes('طلبات اليوم'));
     const tomorrowIdx = sections.findIndex((l) => l.includes('طلبات غداً'));
@@ -218,7 +218,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // «الكل» في اليوم فوق الثلاثة (13 > 3) وفي غداً لا (طلبان).
     expect(todaySectionEl!.querySelector('.mds-section-header')?.textContent).toContain('الكل');
     expect(tomorrowSectionEl!.querySelector('.mds-section-header')?.textContent).not.toContain('الكل');
-    // «الكل» الأول (ترتيب الشاشة) هو «الكل» يحتاجك — ورقة «كل ما يحتاجك»
+    // «الكل» الأول (ترتيب الشاشة) هو «الكل» يتطلب إجراءً — ورقة «كل ما يتطلب إجراءً»
     // ببطاقاتها الحقيقية: 1172 بOrderCard وشارة «مُسلّم – بانتظار الدفع».
     await press(screen.getAllByText('الكل')[0]!);
     expect(screen.getAllByText(/طلب 1172/).length).toBeGreaterThanOrEqual(1);
@@ -239,7 +239,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('رصيدك')).toBeTruthy();
     expect(screen.getByText(/في صندوقين/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
-    // MICRO-R7 (2/05): المسودة صارت عنصر «يحتاجك» — NeedsYou بجملتها
+    // MICRO-R7 (2/05): المسودة صارت عنصر «يتطلب إجراءً» — NeedsYou بجملتها
     // («أعد حفظ: …») وحالتها «لم يُحفظ» (كانت MovementRow مستقلة).
     const draftNeed = [...document.querySelectorAll('.mds-needs-you')].find((el) =>
       el.textContent?.includes('رول طباعة UV DTF — تجربة'),
@@ -264,20 +264,20 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const cells = [...quad.querySelectorAll('.mds-money-quad-cell')];
     expect(cells.length).toBe(4);
     expect(cells.map((el) => el.querySelector('.mds-money-quad-name')?.textContent))
-      .toEqual(['الكاش', 'الحساب', 'لك', 'عليك']);
+      .toEqual(['نقد', 'حساب', 'لك', 'عليك']);
     expect(cells[0]!.className).toContain('mds-money-quad-cell--plain');
     expect(cells[1]!.className).toContain('mds-money-quad-cell--plain');
     expect(cells[2]!.className).toContain('mds-money-quad-cell--in');
     expect(cells[3]!.className).toContain('mds-money-quad-cell--out');
-    // §3: الوسط = الكاش + الحساب + لك − عليك بالفلس — بذرة المالك:
+    // §3: الوسط = نقد + حساب + لك − عليك بالفلس — بذرة المالك:
     // 892.750 + 1,379.000 + 257.500 − 1,472.000 = 1,057.250 (Q01).
     const center = quad.querySelector('.mds-money-quad-center')!;
     expect(center.textContent).toContain('يبقى لك');
     expect(center.textContent).toContain('1,057');
-    // ر6 من «يختلف عن المعتمد»: كلمتا «حركة لم تُحفظ» و«تحت الصفر»
-    // حُذفتا من القطعة — المسودة والصندوق السالب في «يحتاجك» (NeedsYou).
+    // ر6 من «يختلف عن المعتمد»: كلمتا «حركة لم تُحفظ» و«سالب»
+    // حُذفتا من القطعة — المسودة والصندوق السالب في «يتطلب إجراءً» (NeedsYou).
     expect(quad.textContent).not.toContain('حركة لم تُحفظ');
-    expect(quad.textContent).not.toContain('تحت الصفر');
+    expect(quad.textContent).not.toContain('سالب');
     expect(cells.filter((el) => el.querySelector('.mds-money--fils-small')).length).toBe(4);
     expect(quad.textContent?.includes('تحويل')).toBe(false);
     // §4: القطع الأربع تُضغط كلها (الكاش والحساب ورقتا الصندوق، و«لك»
@@ -285,9 +285,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('.sim-funds-wallet')).toBeNull();
     expect(cells[2]!.tagName).toBe('BUTTON');
     expect(cells[3]!.tagName).toBe('BUTTON');
-    // ف13: لا عنوان متكرر — قسم «لك وعليك» المستقل حُذف، والقائمتان
+    // ف13: لا عنوان متكرر — قسم «المستحقات والالتزامات» المستقل حُذف، والقائمتان
     // «مين عليه لك» و«لمين عليك» تفتحان من مربعيهما.
-    expect(screen.queryByRole('heading', { level: 2, name: 'لك وعليك' })).toBeNull();
+    expect(screen.queryByRole('heading', { level: 2, name: 'المستحقات والالتزامات' })).toBeNull();
     expect(screen.getByRole('heading', { level: 2, name: 'مين عليه لك' })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: 'لمين عليك' })).toBeTruthy();
     const forYouRows = document.querySelectorAll('#finance-for-you .mds-balance-row');
@@ -372,7 +372,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(forYouTile.textContent).not.toContain('أشخاص');
     expect(againstTile.textContent).not.toContain('أشخاص');
     // ف3: المجموعان مرة واحدة في الشاشة — لا خلايا P3 تحملهما ثانيةً
-    // (قسم «لك وعليك» حُذف).
+    // (قسم «المستحقات والالتزامات» حُذف).
     expect(document.querySelectorAll('.sim-p3-cells').length).toBe(0);
     // ف2 يمتد للشاشة كلها: صفوف الحركات بالخانات الثلاث دائماً — أول
     // صف في الأسبوع الظاهر مبلغه 45.000 د لا «45 د».
@@ -471,7 +471,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(screen.getByRole('button', { name: 'اعرض كقائمة' }));
     await settleTransition();
     expect(document.querySelector('.mds-agenda-list, [data-ds-check="agenda-list"]')).toBeTruthy();
-    // أيام الأجندة من اليوم (27) فصاعدًا — عناوين O02 (أمر 27/12):
+    // أيام المواعيد من اليوم (27) فصاعدًا — عناوين O02 (أمر 27/12):
     // «اليوم» بلا تاريخ ثم «غداً» بلا تاريخ فاليوم والتاريخ بلا سنة.
     // التاريخ معزول LTR (R3) فيُطابق النص الكامل للعنوان لا عقد النص
     // المباشرة وحدها.
@@ -499,13 +499,13 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByRole('button', { name: 'احجز توصيلاً' })).toBeTruthy();
     // المربع الغامق معطل عند الإيقاف فقط — هنا يعمل ويفتح «السائقون».
     expect((screen.getByRole('button', { name: 'احجز توصيلاً' }) as HTMLButtonElement).disabled).toBe(false);
-    expect(screen.getByRole('button', { name: 'مبالغ عند السائقين' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
     expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     expect(screen.getByText('القادمة')).toBeTruthy();
     expect(screen.getByText('المنتهية')).toBeTruthy();
-    // MICRO-R7 (10-search): الدليل شاشة فرعية — شريط «حدّد بحثك» وسطر
+    // MICRO-R7 (10-search): الدليل شاشة فرعية — شريط «تصفية النتائج» وسطر
     // النتيجة وشبكة DriverCard الحقيقية. القرار 73د (R2-A11): بطاقة
     // «قدّم كسائق» حُذفت من الدليل وتبقى في لوحة الحساب وحدها.
     // مربع «احجز توصيلاً» يعمل بالنقر (14 §1: المربعان).
@@ -513,7 +513,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });
-    expect(screen.getByRole('button', { name: /حدّد بحثك/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /تصفية النتائج/ })).toBeTruthy();
     expect(screen.getByText('8 سائقين')).toBeTruthy();
     // القرار 76: ثماني بطاقات مستقبِلين (الموقوف والجديد خارجا الدليل).
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(8);
