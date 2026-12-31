@@ -124,10 +124,12 @@ function HeroSparkline({
   values,
   fill = false,
   baseline,
+  previous,
 }: {
   values: readonly number[];
   fill?: boolean;
   baseline?: SparkBaseline;
+  previous?: readonly number[];
 }) {
   const { hidden } = useAmountVisibility();
   // «يبقى بلا قيم» (23.22 + 1.7 ت10): hidden amounts keep the 32-high
@@ -157,20 +159,43 @@ function HeroSparkline({
     ro.observe(el);
     return () => ro.disconnect();
   }, [fill]);
+  // 4-dashboard §4.1 (ROUND-FIX ب4): the previous period's line behind the
+  // period's — ONE scale for both (the min and max of everything drawn).
+  const height = fill ? liveHeight : tokens.size['hero-sparkline-height'];
+  const hasPrevious = previous !== undefined && previous.length > 0;
+  const all = hasPrevious ? [...values, ...previous] : values;
+  const scale = hasPrevious
+    ? { min: baseline === 'zero' ? 0 : Math.min(...all), max: Math.max(...all) }
+    : undefined;
   return (
     <span
       ref={span}
       className={
-        'mds-hero-sparkline' + (fill ? ' mds-hero-headline-spark' : '')
+        'mds-hero-sparkline' +
+        (fill ? ' mds-hero-headline-spark' : '') +
+        (hasPrevious ? ' mds-hero-sparkline--trend' : '')
       }
       aria-hidden="true"
     >
+      {hasPrevious ? (
+        <SparklineSvg
+          values={previous}
+          hidden={hidden}
+          height={height}
+          fullWidth
+          baseline={baseline}
+          scale={scale}
+          lineClassName="mds-hero-sparkline-previous"
+          dotClassName="mds-hero-sparkline-previous-end"
+        />
+      ) : null}
       <SparklineSvg
         values={values}
         hidden={hidden}
-        height={fill ? liveHeight : tokens.size['hero-sparkline-height']}
+        height={height}
         fullWidth
         baseline={baseline}
+        scale={scale}
         lineClassName="mds-hero-sparkline-line"
         dotClassName="mds-hero-sparkline-dot"
         dotSize={tokens.size['chart-now-point']}

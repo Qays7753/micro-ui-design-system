@@ -28,7 +28,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
-import { ChartTitle, labelHidden, labelModeFor } from '../../lib/chart-kit';
+import { ChartTitle, axisCeiling, labelHidden, labelModeFor } from '../../lib/chart-kit';
 import './ChartBars.css';
 
 /** The slot's share of the plot height, as a percentage string. */
@@ -43,6 +43,8 @@ export function ChartBars({
   items,
   latest: latestProp,
   best,
+  previous,
+  axis = false,
   hidden = false,
   className,
   id,
@@ -59,6 +61,15 @@ export function ChartBars({
   const values = items.map((d) => d.value);
   const min = Math.min(0, ...values);
   const max = Math.max(0, ...values);
+  /* 4-dashboard §4.4 (ROUND-FIX ب4): with the previous period or the axis,
+     the scale takes the previous bars too, and the axis tops it with a
+     rounded figure (axisCeiling) so the tallest bar stays under the line. */
+  const prevValues = (previous ?? []).map((v) => (typeof v === 'number' && v > 0 ? v : 0));
+  const showPrevious = previous !== undefined;
+  const showAxis = axis && !items.some((d) => d.value < 0);
+  const top = showAxis
+    ? axisCeiling(Math.max(max, ...prevValues, 0))
+    : Math.max(max, ...prevValues);
   const span = Math.max(max - min, 1);
   // The zero line's real offset from the plot's top (§8.2).
   const zeroOffset = min < 0 ? `${((max - 0) / span) * 100}%` : '100%';
@@ -141,8 +152,13 @@ export function ChartBars({
      الشاشة — الأسماء وحدها (والعلامة الدالة على النقص إن وُجدت).
      الأرقام قِيَم مالية، ومن يعرفها يعرف هامش الربح (البند 14). */
   const srName = items
-    .map((d) =>
-      [d.label, hidden ? '' : String(d.value), d.incomplete ? t('chart.incompleteSr') : '']
+    .map((d, i) =>
+      [
+        d.label,
+        hidden ? '' : String(d.value),
+        showPrevious && prevValues[i] > 0 && !hidden ? t('chart.srPrevious', { value: String(prevValues[i]) }) : '',
+        d.incomplete ? t('chart.incompleteSr') : '',
+      ]
         .filter(Boolean)
         .join(t('sr.listSeparator')),
     )
@@ -157,7 +173,12 @@ export function ChartBars({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-chart-bars', labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : '', className]
+      className={[
+          'mds-chart-bars',
+          labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : '',
+          showPrevious ? 'mds-chart-bars--previous' : '',
+          className,
+        ]
         .filter(Boolean)
         .join(' ')}
       role="img"
@@ -167,7 +188,7 @@ export function ChartBars({
     >
       <div
         ref={plot}
-        className="mds-chart-bars-plot"
+        className={'mds-chart-bars-plot' + (showAxis ? ' mds-chart-bars-plot--axis' : '')}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture?.(e.pointerId);
           scrubFrom(e.clientX);
@@ -178,11 +199,26 @@ export function ChartBars({
         onPointerUp={() => setScrub(null)}
         onPointerCancel={() => setScrub(null)}
       >
+        {/* 4-dashboard §4.4 (ROUND-FIX ب4): عمود أرقام المحور عند نهاية
+            الرسم — الأعلى المدوّر ونصفه والصفر — فوق ارتفاع الأعمدة وحده. */}
+        {showAxis ? (
+          <span className="mds-chart-bars-axis" aria-hidden="true">
+            {[top, top / 2, 0].map((v) => (
+              <span key={v} className="mds-chart-bars-axis-number mds-type-caption">
+                <Money value={v} whole unit="none" size="inherit" />
+              </span>
+            ))}
+          </span>
+        ) : null}
         {/* خ2: خط الصفر داخل غلاف منطقة الرسم وحدها (ارتفاع الأعمدة
             بلا حزام التسميات) فلا ينزل عن قاعدتها. */}
-        {anyNegative ? (
+        {anyNegative || showAxis ? (
           <span className="mds-chart-bars-area" aria-hidden="true">
-            <span className="mds-chart-bars-zero" style={{ insetBlockStart: zeroOffset }} />
+            {anyNegative ? <span className="mds-chart-bars-zero" style={{ insetBlockStart: zeroOffset }} /> : null}
+            {/* 4-dashboard §4.4: المحور — ثلاثة خطوط خفيفة: القاعدة والنصف والأعلى. */}
+            {showAxis
+              ? ['0%', '50%', '100%'].map((at) => <span key={at} className="mds-chart-bars-grid" style={{ insetBlockStart: at }} />)
+              : null}
           </span>
         ) : null}
         {items.map((d: ChartBarItem, i) => (
@@ -212,7 +248,7 @@ export function ChartBars({
                   ]
                     .filter(Boolean)
                     .join(' ')}
-                  style={{ blockSize: barHeight(d.value, min, max), insetBlockStart: zeroOffset }}
+                  style={{ blockSize: barHeight(d.value, min, top), insetBlockStart: zeroOffset }}
                 />
               </span>
             ) : (
@@ -222,6 +258,17 @@ export function ChartBars({
                  old code passed zeroOffset itself, which lifted the bars
                  (73%) above the line (27%) by the whole positive area. */
               <span className="mds-chart-bars-barzone">
+                {/* 4-dashboard §4.4 (ROUND-FIX ب4): عمود الفترة الماضية خلف
+                    عمود اليوم — أعرض بلون surface-edge، على القاعدة نفسها. */}
+                {showPrevious && prevValues[i] > 0 ? (
+                  <span
+                    className="mds-chart-bars-previous"
+                    style={{
+                      blockSize: barHeight(prevValues[i], min, top),
+                      insetBlockEnd: anyNegative ? `calc(100% - ${zeroOffset})` : '0%',
+                    }}
+                  />
+                ) : null}
                 <span
                   className={[
                     'mds-chart-bars-bar',
@@ -233,7 +280,7 @@ export function ChartBars({
                     .filter(Boolean)
                     .join(' ')}
                   style={{
-                    blockSize: barHeight(d.value, min, max),
+                    blockSize: barHeight(d.value, min, top),
                     insetBlockEnd: anyNegative ? `calc(100% - ${zeroOffset})` : '0%',
                   }}
                 />
@@ -252,6 +299,12 @@ export function ChartBars({
                     the §2.4 table with NO sign — a loss bar reads red
                     (the label beside it names it), a profit bar green. */}
                 <Money value={Math.abs(d.value)} direction={d.value < 0 ? 'loss' : 'in'} size="md" />
+                {/* 4-dashboard §4.4: الشارة تعرض الماضي تحت قيمة اليوم. */}
+                {showPrevious && prevValues[i] > 0 ? (
+                  <span className="mds-chart-bars-badge-previous mds-type-caption">
+                    {t('chart.previousShort')} <Money value={prevValues[i]} size="inherit" />
+                  </span>
+                ) : null}
               </span>
             ) : null}
             {/* خ4 (لوحة §3.8) + البند 6 من 1.2: القيمة المكتوبة من
@@ -289,6 +342,16 @@ export function ChartBars({
         <span className="mds-chart-bars-legend">
           <span className="mds-chart-bars-legend-swatch" aria-hidden="true" />
           <span className="mds-chart-bars-legend-text mds-type-caption">{t('chart.incomplete')}</span>
+        </span>
+      ) : null}
+      {/* 4-dashboard §4.4: مفتاح الفترتين — هذه الأيام بلون السلسلة،
+          والفترة الماضية بـsurface-edge. */}
+      {showPrevious ? (
+        <span className="mds-chart-bars-legend">
+          <span className="mds-chart-bars-legend-swatch mds-chart-bars-legend-swatch--series" aria-hidden="true" />
+          <span className="mds-chart-bars-legend-text mds-type-caption">{t('chart.thisPeriod')}</span>
+          <span className="mds-chart-bars-legend-swatch mds-chart-bars-legend-swatch--previous" aria-hidden="true" />
+          <span className="mds-chart-bars-legend-text mds-type-caption">{t('chart.previousPeriod')}</span>
         </span>
       ) : null}
     </div>

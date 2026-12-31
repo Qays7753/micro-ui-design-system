@@ -110,7 +110,7 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
   it('the small line is on-anchor-secondary and the ONE now point is brand-signal at size.chart-now-point (ق4, أ14)', () => {
     const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
     // the line: role.hero-sparkline (its token value resolved on-anchor-secondary)
-    const lineRule = css.match(/\.mds-hero-sparkline-line\s*\{[^}]*\}/)?.[0] ?? '';
+    const lineRule = css.match(/^\.mds-hero-sparkline-line\s*\{[^}]*\}/m)?.[0] ?? '';
     expect(lineRule).toContain('stroke: var(--mds-role-hero-sparkline)');
     // the dot: role.chart-now-point (brand-signal) — NOT the line's role
     const dotRule = css.match(/\.mds-hero-sparkline-dot\s*\{[^}]*\}/)?.[0] ?? '';
@@ -628,7 +628,7 @@ describe("HeroSurface — split «دخل وخرج» (ROUND-FIX B4, design-kit/4-
 
 describe('HeroSurface trend — the previous period behind the line (ROUND-FIX B4, 4-dashboard §4.1)', () => {
   it('draws a second faint polyline behind the draft line and turns the draft white', () => {
-    const { container, rerender } = render(
+    const { container } = render(
       <HeroSurface label="صافي ربحك هذا الشهر" value="440.000" draft={[3, 5, 4, 7]} trend={{ previous: [2, 3, 3, 4, null] }} />,
     );
     const wrap = container.querySelector('.mds-hero-sparkline') as HTMLElement;
