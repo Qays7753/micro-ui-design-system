@@ -238,13 +238,13 @@ export function formatPeriod(
     // (فلا يُقرأ نطاق سنة كاملة بلا سنة)، والمنطوق باقٍ بإيجازه.
     return {
       text: `${formatDateParts(start)} – ${formatDateParts(end)}`,
-      spoken: `${spokenDayMonth(start)} ${t('period.spokenTo')} ${spokenSide(end, start)}`,
+      spoken: spokenRange(start, end),
     };
   }
   if (normalized.size === 'custom') {
     return {
       text: `${formatDateParts(start)} – ${formatDateParts(end)}`,
-      spoken: `${spokenDayMonth(start)} ${t('period.spokenTo')} ${spokenSide(end, start)}`,
+      spoken: spokenRange(start, end),
     };
   }
   const isToday = epochDays(start) === epochDays(today);
@@ -254,11 +254,21 @@ export function formatPeriod(
   };
 }
 
-/** The closing side of a spoken range — its own month, and the year (also
- * the start's year when the two years differ). */
+/** The spoken range «27 كانون الأول 2026 إلى 2 كانون الثاني 2027». R2/5:
+ * a range that crosses years names the start's year beside the start date
+ * (the closing side names its own), never two years in a row at the end. */
+function spokenRange(start: SimpleDate, end: SimpleDate): string {
+  const from = end.year !== start.year ? `${spokenDayMonth(start)} ${start.year}` : spokenDayMonth(start);
+  return `${from} ${t('period.spokenTo')} ${spokenSide(end, start)}`;
+}
+
+/** The closing side of a spoken range — its own month, and the year. R2/5
+ * (جولة الإصلاح 31/12/2026): when the two years differ the START keeps its
+ * own year beside its date (spokenRange puts it there), so the closing side
+ * no longer appends it — the reader used to hear «2 كانون الثاني 2027 2026». */
 function spokenSide(end: SimpleDate, start: SimpleDate): string {
   if (end.year !== start.year) {
-    return `${spokenDayMonth(end)} ${end.year} ${start.year}`;
+    return `${spokenDayMonth(end)} ${end.year}`;
   }
   if (end.month !== start.month) {
     return `${spokenDayMonth(end)} ${end.year}`;
