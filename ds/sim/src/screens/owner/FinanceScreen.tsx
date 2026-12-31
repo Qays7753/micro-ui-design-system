@@ -18,13 +18,13 @@
  * وشارة «صارت تحت الصفر» على حركة عبور الصفر (§2.1).
  */
 import {
-  ArrowDownLeftIcon,
-  ArrowUpRightIcon,
   BalanceRow,
   DeltaDownIcon,
   DeltaUpIcon,
   FundBankIcon,
   FundCashIcon,
+  HandArrowDownIcon,
+  HandArrowUpIcon,
   HeroSurface,
   MoneyReviewIcon,
   PaymentDatesIcon,
@@ -307,7 +307,8 @@ export function FinanceScreen() {
                   },
             {
               label: 'لك',
-              icon: <ArrowDownLeftIcon size={20} />,
+              // D2: money still owed or due carries the hand, not the arrow
+              icon: <HandArrowDownIcon size={20} />,
               value: filsToMoneyString(summary.forYou),
               tone: 'in',
               /* §4: تنزل الصفحة إلى «مين عليه لك»؛ وصفراً ليست زراً —
@@ -319,7 +320,7 @@ export function FinanceScreen() {
             },
             {
               label: 'عليك',
-              icon: <ArrowUpRightIcon size={20} />,
+              icon: <HandArrowUpIcon size={20} />,
               value: filsToMoneyString(summary.againstYou),
               tone: 'out',
               onPress:
