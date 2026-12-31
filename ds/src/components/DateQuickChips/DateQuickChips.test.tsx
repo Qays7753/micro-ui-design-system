@@ -130,7 +130,7 @@ describe('R2/11 (جولة الإصلاح 31/12/2026): أيقونة التقوي�
     const icon = (iconBlocks[iconBlocks.length - 1] ?? '').split('}')[0];
     expect(icon).toContain('position: relative');
     expect(icon).toContain('z-index: var(--mds-layer-sticky)');
-    const other = css.split('\n.mds-date-quick-chip--other {')[1]?.split('}')[0] ?? '';
+    const other = css.split('\n.mds-date-quick-chip.mds-date-quick-chip--other {')[1]?.split('}')[0] ?? '';
     expect(other).toContain('max-inline-size: none');
   });
 });

@@ -52,7 +52,7 @@
 /* R2/11: حبة «تاريخ آخر» تتسع للتاريخ كاملاً — سقف 200 خاص برقائق
    FilterChips المتمررة (23.20)، وهذا الصف يلتف (§1.8-6) فلا مبرر
    للقصّ. على خط 200% كان «14/07/2026» يظهر «14/07/20…». */
-.mds-date-quick-chip--other {
+.mds-date-quick-chip.mds-date-quick-chip--other {
   max-inline-size: none;
 }
 

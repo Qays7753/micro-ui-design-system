@@ -140,7 +140,7 @@ function MarketToolRowGarden() {
               </button>
             }
             end={[
-              {/* D9 (جولة الإصلاح): الحفظ إشارة مرجعية، لا قلب. */}
+              // D9 (جولة الإصلاح): الحفظ إشارة مرجعية، لا قلب.
               <IconButton
                 key="saved"
                 variant="secondary"
