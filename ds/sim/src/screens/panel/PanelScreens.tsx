@@ -736,6 +736,7 @@ function K01Body({
           خطوة فيها يوقف المسح ولا يمسح شيئاً. */}
       {freshOpen ? (
         <WipeProjectSheet
+          variant={ui.phoneCleanupPending ? 'cleanup' : undefined}
           onDismiss={() => setFreshOpen(false)}
           /* بعد نجاح المسح (MICRO-R8 §5): يُغلق اللوح والصفحة والقائمة،
            * وتُفتح «مشروعي الآن» — بشاشة البداية التي يبنيها الثاني للمشروع
@@ -1489,12 +1490,24 @@ function K08({
           بالأحمر، يفتح ورقة المسح الكاملة (size=full). */}
       <div className="sim-ppage-gap" />
       <Surface density="list">
-        <ObjectRow
-          leading={<TrashIcon size={24} />}
-          label={<span className="sim-danger">امسح بيانات المشروع</span>}
-          caption="المشروع واسمه يبقيان."
-          onPress={onOpenFresh}
-        />
+        {ui.phoneCleanupPending ? (
+          /* MICRO-R8/3 ‏W20: أُغلق اللوح قبل تنظيف الهاتف — صف «نظّف هذا
+             الهاتف» يحل محل صف المسح، ويفتح الورقة على الخطوة 4. */
+          <ObjectRow
+            leading={<TrashIcon size={24} />}
+            label="نظّف هذا الهاتف"
+            caption="مُسحت بيانات المشروع، وبقيت نسخة قديمة هنا."
+            onPress={onOpenFresh}
+            data-ds-check="wipe-cleanup-row"
+          />
+        ) : (
+          <ObjectRow
+            leading={<TrashIcon size={24} />}
+            label={<span className="sim-danger">امسح بيانات المشروع</span>}
+            caption="المشروع واسمه يبقيان."
+            onPress={onOpenFresh}
+          />
+        )}
       </Surface>
     </SubPage>
   );
@@ -1517,6 +1530,12 @@ const SCREENS: Record<string, () => React.ReactElement> = {
   k08: () => <K08 onBack={() => undefined} onOpenPhoto={() => undefined} onOpenFresh={() => undefined} />,
   /* قياس ورقة «امسح بيانات المشروع» وحدها (W02–W10). */
   wipe: () => <WipeProjectSheet onDismiss={() => undefined} onWiped={() => undefined} />,
+  /* MICRO-R8/3 ‏5-wipe: حالات القياس الجديدة — W15 (نسخة قديمة)، W17
+     (بقي تنظيف هذا الهاتف)، W21 (انقطع الاتصال)، W10 (رفض السيرفر). */
+  'wipe-old': () => <WipeProjectSheet variant="versionOld" onDismiss={() => undefined} onWiped={() => undefined} />,
+  'wipe-cleanup': () => <WipeProjectSheet variant="cleanup" onDismiss={() => undefined} onWiped={() => undefined} />,
+  'wipe-interrupted': () => <WipeProjectSheet variant="interrupted" onDismiss={() => undefined} onWiped={() => undefined} />,
+  'wipe-refused': () => <WipeProjectSheet variant="refused" onDismiss={() => undefined} onWiped={() => undefined} />,
   'wipe-long': () => <WipeProjectSheet onDismiss={() => undefined} onWiped={() => undefined} measureName="مشغل أم محمد للتوزيعات والهدايا والتغليف" />,
   k09: () => <K09 onBack={() => undefined} />,
   k10: () => <K10 onBack={() => undefined} />,

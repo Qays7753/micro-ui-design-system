@@ -875,7 +875,8 @@ describe('MICRO-R8 · البند 4 — حين لا يفهم مايكرو: الإ
     expect(advice).not.toBeNull();
     expect(advice.textContent).toContain('نصيحة عامة');
     expect(advice.textContent).toContain(adviceFor('طقس'));
-    expect(advice.textContent).toContain('لا يعرف شيئاً عن مشروعك، وقد يخطئ');
+    /* MICRO-R8/3 library-common.patch (جولة المكوّنات — البند 6): سطر المصدر صار فوق النصية وبكلام جديد. */
+    expect(advice.textContent).toContain('كتبها المساعد الذكي لأي مشروع. لم يرَ أرقامك، وقد يخطئ.');
     expect(advice.querySelector('.mds-ask-answer-first')).toBeNull();
     expect(document.querySelector('.mds-ask-computed')).toBeNull();
     expect(consentText()).toBe('granted');

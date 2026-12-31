@@ -1233,10 +1233,11 @@ export const arBase = {
   'filter.allFilters': { kind: 'title', text: 'كل الفلاتر' },
   /* M-08 §2.2.3: فعل إزالة رقاقة المختار — اسم الوصول لكل رقاقة مطبقة. */
   'filter.remove': { kind: 'button', text: 'أزل' },
+  'filterChips.more': { kind: 'button', text: 'أظهر المزيد' },
   'ask.suggestions': { kind: 'title', text: 'اقتراحات' },
   'ask.allQuestions': { kind: 'title', text: 'كل الأسئلة' },
   'ask.advice': { kind: 'title', text: 'نصيحة عامة' },
-  'ask.adviceSource': { kind: 'help', text: 'من المساعد الذكي. لا يعرف شيئاً عن مشروعك، وقد يخطئ.' },
+  'ask.adviceSource': { kind: 'help', text: 'كتبها المساعد الذكي لأي مشروع. لم يرَ أرقامك، وقد يخطئ.' },
   'ask.consent.sent': { kind: 'title', text: 'يُرسل' },
   'ask.consent.kept': { kind: 'title', text: 'لا يُرسل' },
   'ask.consent.keptWhat': { kind: 'help', text: 'فلوسك، وطلباتك، وأسماء زبائنك' },
