@@ -96,7 +96,7 @@ describe('LinkedObjects (BATCH2-SPECS-ADDENDUM §3.6)', () => {
     expect(container.querySelectorAll('.mds-linked-row').length).toBe(0);
     const button = container.querySelector('button.mds-button');
     expect(button).not.toBeNull();
-    expect(button?.textContent).toContain('اربط كائناً');
+    expect(button?.textContent).toContain('إضافة ارتباط');
   });
 
   it('the link button is secondary with the link icon and NO «+» (§3.6-2, criterion 1)', () => {
@@ -168,7 +168,7 @@ describe('LinkedObjects (BATCH2-SPECS-ADDENDUM §3.6)', () => {
       fireEvent.pointerUp(row, { pointerId: 1, clientX: 10, clientY: 10 });
       const menuRow = container.querySelector('.mds-linked-menu-row');
       expect(menuRow).not.toBeNull();
-      expect(menuRow?.textContent).toBe('افصل الربط');
+      expect(menuRow?.textContent).toBe('إلغاء الارتباط');
       const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
       expect(css).toContain('color: var(--mds-color-status-problem-fg)');
       fireEvent.click(menuRow!);

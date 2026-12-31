@@ -311,7 +311,7 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     rerender(<ContextBar label="المالية" search={search} searchState="empty" query="فستان" />);
     // the empty sentence names the SEARCHED text — the live draft the user typed
     fireEvent.change(container.querySelector('.mds-context-bar-input') as HTMLInputElement, { target: { value: 'فستان' } });
-    expect(container.textContent).toContain('لا نتائج لـ«فستان» في المالية.');
+    expect(container.textContent).toContain('لا توجد نتائج لـ«فستان» في المالية.');
     expect(container.textContent).toContain('جرّب كلمة أقصر أو تحقق من الإملاء.');
     rerender(<ContextBar label="المالية" search={search} searchState="error" />);
     expect(container.textContent).toContain('تعذّر البحث.');

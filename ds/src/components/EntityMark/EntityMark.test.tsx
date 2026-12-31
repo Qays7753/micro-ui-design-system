@@ -7,10 +7,11 @@ import { EntityMark } from './EntityMark';
 import { EntityMarkStates } from './EntityMark.states';
 
 // Test names are composed from dictionary words (no Arabic literals here —
-// ds-copy): «تحويل» starts with ت like the first word of the two-word name,
-// «عليك» with ع — exactly what 23.5 requires. (القرار 85 ف19 repealed
-// «سالب» from the dictionary — the letter logic only needs A word.)
-const SINGLE = ar['sr.transfer'].text;
+// ds-copy): «سجّل حركة» starts with س like the first word of the two-word
+// name («سالب تمّ» — MICRO-UI-TEXTS-2026-12-31 gives money.badgeBelowZero
+// «سالب»), «عليك» with ع — exactly what 23.5 requires: the letter logic
+// only needs A word.
+const SINGLE = ar['button.recordMovement'].text;
 const TWO_WORDS = `${ar['money.badgeBelowZero'].text} ${ar['badge.done'].text}`;
 const PERSON = ar['money.againstYou'].text;
 

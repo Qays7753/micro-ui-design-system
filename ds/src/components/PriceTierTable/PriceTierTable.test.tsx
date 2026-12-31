@@ -133,7 +133,8 @@ describe('PriceTierTable variant="cards" (13-market S12)', () => {
     expect(container.querySelector('.mds-price-tier-cards')).toBeNull();
   });
   it('R5/1: the cards grid wraps — three per row, and under the fit boundary every card takes the whole row (the third card left the screen at 200%)', () => {
-    const css = readFileSync(join(__dirname, 'PriceTierTable.css'), 'utf8');
+    // comments stripped first — the rule's own comment quotes «{n}»
+    const css = readFileSync(join(__dirname, 'PriceTierTable.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const rule = css.match(/\.mds-price-tier-cards\s*\{([^}]*)\}/)?.[1] ?? '';
     // the model's three columns, and the grid is its own query container
     expect(rule).toMatch(/grid-template-columns:\s*repeat\(3,\s*1fr\)/);
