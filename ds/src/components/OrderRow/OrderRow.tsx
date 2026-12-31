@@ -69,6 +69,7 @@ export function OrderRow({
   status,
   statusInline = false,
   labelLines = 1,
+  density = 'regular',
   leading,
   meta,
   more,
@@ -360,6 +361,7 @@ export function OrderRow({
            statusInline mode keeps its own above. */
         isPressed ? 'mds-object-row--pressed' : '',
         labelLines === 2 ? 'mds-order-row--label-2' : '',
+        density === 'tight' ? 'mds-order-row--tight' : '',
         className,
       ]
         .filter(Boolean)

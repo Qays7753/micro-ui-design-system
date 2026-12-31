@@ -371,6 +371,7 @@ export function OrdersScreen() {
     return {
       label: orderTitleBase(o),
       labelLines: 2,
+      density: 'tight',
       caption: [orderTitleEnd(o), o.customer, `طلب ${o.id}`].filter((p): p is string => Boolean(p)),
       value: endValue ?? (o.time ? (time12(o.time) ?? 'بلا وقت') : 'بلا وقت'),
       ...(o.durationMinutes && !endValue ? { extraStatus: { label: formatDuration(o.durationMinutes), tone: 'neutral' as const } } : {}),
@@ -588,6 +589,7 @@ export function OrdersScreen() {
                 (م9 — لا Date داخل المكوّن). */}
             <div className="sim-ordcal-cal">
               <MonthGrid
+                bleed
                 month={`${selected.slice(5, 7)}/${selected.slice(0, 4)}`}
                 mode="single"
                 cellShape="tile"
@@ -644,9 +646,9 @@ export function OrdersScreen() {
                 </span>
                 {isToday ? (
                   lateCount ? (
-                    <button type="button" className="sim-ordcal-late" onClick={openLateList}>
+                    <Button variant="text" size="sm" className="sim-ordcal-late" onPress={openLateList}>
                       {lateCount} متأخرة
-                    </button>
+                    </Button>
                   ) : null
                 ) : (
                   <Button variant="text" className="sim-ordcal-back" onPress={backToToday}>
@@ -709,6 +711,7 @@ export function OrdersScreen() {
              «متأخرة» أول المجموعات (overdueDay) ثم الأيام من اليوم،
              بمجموعات متراصة كما في النموذج (بلا قسم مثبّت فوقها). */
           <AgendaList
+            tight
             mark={false}
             items={overdueDay ? [overdueDay, ...agendaDays] : agendaDays}
             initialDate={SIM_TODAY}

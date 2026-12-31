@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
@@ -96,5 +98,16 @@ describe('DurationPicker (BATCH2-SPECS-ADDENDUM §3.3)', () => {
     expect(formatDuration(240)).toBe('4 ساعات');
     expect(formatDuration(150)).toBe('ساعتان ونصف');
     expect(formatDuration(75)).toBe('ساعة و15 دقيقة');
+  });
+});
+
+describe('DurationPicker — جولة المكوّنات (أمر المالك، البند 3): خيار العرض الطبيعي', () => {
+  it('naturalWidth: الحقل بعرض محتواه — صنف على الجذر وقاعدة في CSS المكوّن', () => {
+    const { container, rerender } = render(<DurationPicker label="المدة" value={45} />);
+    expect(container.querySelector('.mds-duration-field--natural-width')).toBeNull();
+    rerender(<DurationPicker label="المدة" value={45} naturalWidth />);
+    expect(container.querySelector('.mds-duration-field.mds-duration-field--natural-width')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'DurationPicker.css'), 'utf8');
+    expect(css).toMatch(/\.mds-duration-field--natural-width \{\s*inline-size: auto;\s*\}/);
   });
 });

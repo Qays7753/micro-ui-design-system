@@ -116,6 +116,11 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
    *  statusInline listing title carries its own words. Ignored outside
    *  the statusInline mode (06-rows §1: the name is ONE line always). */
   labelLines?: 1 | 2; // وفي الشكل المشترك كذلك (أمر المالك 31/12)
+  /** `density="tight"` (أمر المالك، جولة المكوّنات — البند 3): صف
+   *  التقويم والقائمة في «الطلبات» — الحد الأدنى 64 وحشوة 10 (لا 72
+   *  و12)، وسطرا النص بلا فجوة بينهما (نموذج 6-orders O01–O03 .rw).
+   *  مكان قاعدة كانت في شاشة الطلبات. */
+  density?: 'regular' | 'tight';
   /** MARKET 2.1.9 (B3): the EntityMark at the row's START — `lg` (64)
    *  with the listing's cover photo in `src` and radius.entity-64 (the
    *  cover leads the row; ق2's «no EntityMark» applies only when this
