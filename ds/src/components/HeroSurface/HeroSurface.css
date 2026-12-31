@@ -411,10 +411,12 @@
   stroke: var(--mds-role-chart-now-point);
 }
 
-/* 4-dashboard §3 (ROUND-FIX د1): the RTL mirror that put the latest value
-   at the reading end is REMOVED — time runs left to right in every Micro
-   chart, so the svg's own order (oldest left, the «now» dot right) stands
-   in both directions. */
+/* RTL (the system's first direction): the series mirrors so the LATEST
+   value — the endpoint dot — sits at the reading end; time flows with the
+   reading direction. Geometric mirror only, the dot stays a circle. */
+:root[dir='rtl'] .mds-hero-sparkline svg {
+  transform: scaleX(-1);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .mds-hero-visual {

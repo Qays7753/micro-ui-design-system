@@ -650,30 +650,3 @@ describe('HeroSurface trend — the previous period behind the line (ROUND-FIX B
     expect(wrap.querySelectorAll('svg')).toHaveLength(1);
   });
 });
-
-describe('HeroSurface time direction (4-dashboard §3, ROUND-FIX د1)', () => {
-  it('the small line is NOT mirrored in RTL: the svg\'s own order (oldest left, the «now» dot right) stands in both directions', () => {
-    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
-    expect(css).not.toMatch(/scaleX\(-1\)/);
-    expect(css).not.toMatch(/:root\[dir='rtl'\] \.mds-hero-sparkline/);
-  });
-
-  it('the polyline runs left to right: the FIRST value is the leftmost point and the «now» dot sits at the LAST value, on the right', () => {
-    const { container } = render(
-      <AmountVisibilityProvider>
-        <HeroSurface label="رصيدك" value="5" trailing="د" draft={[9.1, 8.4, 9.6, 8.8, 10.1]} onChange={() => {}} />
-      </AmountVisibilityProvider>,
-    );
-    const points = (container.querySelector('.mds-hero-sparkline-line') as SVGPolylineElement)
-      .getAttribute('points')!
-      .split(' ')
-      .map((p) => p.split(',').map(Number));
-    const xs = points.map((p) => p[0]);
-    xs.forEach((x, i) => { if (i) expect(x).toBeGreaterThan(xs[i - 1]); });
-    const dot = container.querySelector('.mds-hero-sparkline-dot') as SVGPathElement;
-    const m = /M ([\d.]+) ([\d.]+)/.exec(dot.getAttribute('d')!)!;
-    // The dot is on the LAST point (the right end), at its height.
-    expect(Number(m[1])).toBe(xs[xs.length - 1]);
-    expect(Number(m[2])).toBeCloseTo(points[points.length - 1][1], 2);
-  });
-});
