@@ -66,7 +66,7 @@ async function deliverAndPartCollect() {
 }
 
 describe('P-74 — نافذة المرتجع', () => {
-  test('رحلة 3.12: مرتجع 80 مع «رددته الآن» ← متبقٍ 0 ورد 10 من الصندوق', async () => {
+  test('رحلة 3.12: مرتجع 80 مع «تم الرد الآن» ← متبقٍ 0 ورد 10 من الصندوق', async () => {
     const { orderId, getState } = await deliverAndPartCollect();
     const before = getState();
     // خط المتبقي على الطلب = 70 (سُلّم 100 وحُصّل 30)
@@ -87,7 +87,7 @@ describe('P-74 — نافذة المرتجع', () => {
     await act(async () => {
       fireEvent.change(field, { target: { value: '80' } });
     });
-    press(screen.getByRole('button', { name: 'رددته الآن' }));
+    press(screen.getByRole('button', { name: 'تم الرد الآن' }));
     press(screen.getByRole('button', { name: 'تأكيد' }));
     await act(async () => {
       await Promise.resolve();
@@ -121,7 +121,7 @@ describe('P-74 — نافذة المرتجع', () => {
     await act(async () => {
       fireEvent.change(field, { target: { value: '120' } }); // أكبر من إيراد 100
     });
-    press(screen.getByRole('button', { name: 'رددته الآن' }));
+    press(screen.getByRole('button', { name: 'تم الرد الآن' }));
     press(screen.getByRole('button', { name: 'تأكيد' }));
     await act(async () => {
       await Promise.resolve();

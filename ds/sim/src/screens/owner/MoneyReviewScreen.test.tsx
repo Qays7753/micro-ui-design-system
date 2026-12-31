@@ -1,5 +1,5 @@
 /**
- * اختبارات «راجع فلوسك» (الجزء 3 — القرار 81ج): منطق MICRO-PAYMENTS-
+ * اختبارات «مطابقة الرصيد» (الجزء 3 — القرار 81ج): منطق MICRO-PAYMENTS-
  * REVIEW-LOGIC-1.1 §3/§4 — الخطوات تظهر بحسب ما هو مفتوح، والديون بعد
  * 14 يوماً فقط، وكل جواب يُحفظ فوراً بعمليته (L15)، ولا سؤال تقديري
  * بعد الانقطاع (L16). مدخلان: بطاقة العودة أعلى «مشروعي الآن» (تخفي
@@ -136,7 +136,7 @@ describe('L15 — خروج بعد الخطوة 1 ثم رجوع: الخطوة 1 �
     );
     await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
-    // بطاقة العودة أعلى «مشروعي الآن» — «ابدأ» يفتح «راجع فلوسك».
+    // بطاقة العودة أعلى «مشروعي الآن» — «ابدأ» يفتح «مطابقة الرصيد».
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
     // الخطوة 1: بطاقة الطلب المتأخر — «ما زال قائماً» (بطاقة الطلب نفسها؛
@@ -255,7 +255,7 @@ describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها 
     expect(savedState().movements.length).toBe(base.movements.length);
     // أعد الفتح واختر «الحساب» ثم «تأكيد».
     await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
-    await press(screen.getByText('الحساب'));
+    await press(screen.getByText('حساب'));
     await press(screen.getByText('تأكيد'));
     // البطاقة تبقى منطوية بجوابها والعدد ثابت (ق2 — كان ينزل من 7 إلى 6).
     expect(document.querySelectorAll('.mds-review-card').length).toBe(before);
@@ -327,8 +327,8 @@ describe('المشروعان — نطاق المشروع الحالي وحده (
     await waitFor(() => expect(screen.getByText(/رصيدك المسجَّل/)).toBeTruthy());
     const line = screen.getByText(/رصيدك المسجَّل/).textContent ?? '';
     expect(line).toContain('170.000');
-    expect(line).toContain('الكاش');
-    expect(line).not.toContain('الحساب');
+    expect(line).toContain('نقد');
+    expect(line).not.toContain('حساب');
     expect(line).not.toContain('المحفظة');
   });
 });
@@ -346,7 +346,7 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
     expect(screen.getByText(/مرّ 20 يوماً على آخر تسجيل. لنبدأ من وضعك الحالي./)).toBeTruthy();
     // التذكير الأسبوعي مخفي عند ظهور البطاقة.
     expect(screen.queryByText(/هل يطابق الموجود فعلاً/)).toBeNull();
-    // «ابدأ» يفتح «راجع فلوسك» (شاشة مستقلة برجوع).
+    // «ابدأ» يفتح «مطابقة الرصيد» (شاشة مستقلة برجوع).
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
     await press(screen.getByRole('button', { name: /رجوع إلى/ }));
@@ -367,7 +367,7 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
     await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     expect(screen.getByText(/رصيدك المسجَّل .+ هل يطابق الموجود فعلاً/)).toBeTruthy();
-    await press(screen.getByText('راجع فلوسك'));
+    await press(screen.getByText('مطابقة الرصيد'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
   });
 
@@ -391,19 +391,19 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
       .map((r) => r.closest('label')?.querySelector('input') ?? r);
     for (const m of matches) await press(m);
     await press(screen.getByText('التالي'));
-    await waitFor(() => expect(screen.getByText('فلوسك مطابقة')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('الرصيد مطابق')).toBeTruthy());
     await press(screen.getByText('حسناً'));
     // البطاقة من «مشروعي الآن» وجملة الانقطاع من الشاشة — كلاهما بعد
     // إكمال المراجعة (تبقى حتى إكمال الخطوات ثم تختفي).
     await waitFor(() => expect(screen.queryByText(/لنبدأ من وضعك الحالي/)).toBeNull());
     // وخطوة العدّ في الشاشة صارت «تم» بنتيجتها.
     expect(screen.getByText('تمّ')).toBeTruthy();
-    expect(screen.getByText('فلوسك مطابقة.')).toBeTruthy();
+    expect(screen.getByText('الرصيد مطابق.')).toBeTruthy();
   });
 });
 
 /* ══════════════════════════════════════════════════════════════════════
- * الجزء 2 (جولة 0.19.1) — أعطال «راجع فلوسك» السبعة: المبالغ بالفلس
+ * الجزء 2 (جولة 0.19.1) — أعطال «مطابقة الرصيد» السبعة: المبالغ بالفلس
  * الخام (×1000)، ثبات البطاقات والعدد و«تمّ»، «تراجع» بنمط Toast،
  * الصندوق والمبلغ وفق P-14/§7.2، صفحة الطلب لطلب بلا سعر أو ملغى عليه
  * دفعة، الشكل (الرأس على الخلفية والعدد بجانب الاسم)، والمنتج أولاً
@@ -466,7 +466,7 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
     await press(screen.getByRole('button', { name: 'لن أدفعه هذه المرة' }));
     // الديون السبعة: أولها «حُصِّل أو سُدِّد» (بورقة الصندوق) والباقي «ما زال قائماً».
     await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
-    await press(screen.getByText('الحساب'));
+    await press(screen.getByText('حساب'));
     await press(screen.getByText('تأكيد'));
     let guard = 0;
     let stillOpenBtn = [...document.querySelectorAll('.mds-review-card-buttons button')].find(
@@ -522,7 +522,7 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
       .map((r) => r.closest('label')?.querySelector('input') ?? r);
     for (const m of matches) await press(m);
     await press(screen.getByText('التالي'));
-    await waitFor(() => expect(screen.getByText('فلوسك مطابقة')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('الرصيد مطابق')).toBeTruthy());
     await press(screen.getByText('حسناً'));
     // مراجعة جديدة نظيفة (§3.4): الأجوبة مُسحت — الطلب عاد بلا جواب
     // (ما زال فات موعده) والديون كذلك، والجلسة الجديدة تبدأ من الصفر
@@ -552,7 +552,7 @@ describe('ق3 — «تراجع» بنمط Toast بعد كل جواب يسجل ع
       </SimProvider>,
     );
     await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
-    await press(screen.getByText('الحساب'));
+    await press(screen.getByText('حساب'));
     await press(screen.getByText('تأكيد'));
     await waitFor(() => expect(screen.getByText('تراجع')).toBeTruthy());
     // العملية سُجلت: حركة واحدة والدين مسدد.

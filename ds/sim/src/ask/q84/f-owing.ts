@@ -109,7 +109,7 @@ export const F_OWING: Question84[] = [
         n: 48, shape: 'numberDetail',
         sentence: left >= 0 ? [w('نعم، ويبقى معك هذا.')] : [w('لا. ينقصك هذا.')],
         value: { fils: Math.abs(left) }, source: 'رصيدك ناقص دفعات هذا الشهر',
-        list: { rows: [{ label: 'معك الآن', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: o.amount, direction: 'out' as const, pay: false }))] },
+        list: { rows: [{ label: 'الرصيد المتاح', amount: total }, ...due.map((o) => ({ ...dueRow(o), amount: o.amount, direction: 'out' as const, pay: false }))] },
         action: { label: 'افتح مواعيد الدفع', target: 'screen:moneyReview' },
       };
     },

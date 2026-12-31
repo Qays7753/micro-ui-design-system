@@ -92,7 +92,7 @@ export interface SalesQuantityResult {
 export function salesQuantityErrors(input: SalesQuantityInput): Partial<Record<'price' | 'unitCost' | 'expenses', string>> {
   const errors: Partial<Record<'price' | 'unitCost' | 'expenses', string>> = {};
   if (input.price == null) errors.price = 'أدخل المبلغ. اكتب 0 إن لم يوجد.';
-  else if (input.price <= 0) errors.price = 'اكتب مبلغاً أكبر من صفر.';
+  else if (input.price <= 0) errors.price = 'أدخل مبلغاً أكبر من صفر.';
   if (input.unitCost == null) errors.unitCost = 'أدخل المبلغ. اكتب 0 إن لم يوجد.';
   if (input.expenses == null) errors.expenses = 'أدخل المبلغ. اكتب 0 إن لم يوجد.';
   return errors;
