@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { formatPeriod } from '../../lib/format-period';
 import { DatePicker } from './DatePicker';
+import { readDate, writeDate } from './typed-date';
 import { MonthSheet } from './MonthSheet';
 
 afterEach(() => {
@@ -195,3 +198,41 @@ function visibleText(root: HTMLElement): string {
   }
   return out;
 }
+
+describe('R2/19 (جولة الإصلاح 31/12/2026): سطر الخطأ تحت الحقل ومعه الأيقونة', () => {
+  it('خطأ الحقل يحمل النمط المشترك mds-field-error-row وأيقونة الخطأ', () => {
+    const tsx = readFileSync(join(__dirname, 'DatePicker.tsx'), 'utf8');
+    expect(tsx).toContain('mds-date-field-error mds-field-error-row');
+    expect(tsx).toContain('<FieldErrorIcon size={16} weight="bold" />');
+    expect(tsx).toContain('mds-type-caption-strong');
+  });
+});
+
+describe('MICRO-ADMIN: the typed date', () => {
+  it('writes the slashes and reads Arabic digits; deleting never fights back', () => {
+    expect(writeDate('31', '3')).toBe('31/');
+    expect(writeDate('31122029')).toBe('31/12/2029');
+    expect(writeDate('\u0663\u0661\u0661\u0662\u0662\u0660\u0662\u0669')).toBe('31/12/2029');
+    expect(writeDate('31', '31/')).toBe('31');
+  });
+  it('refuses a day that does not exist, and honours both ends', () => {
+    expect(readDate('31/02/2030')).toBe('format');
+    expect(readDate('29/02/2028')).toBe('ok');
+    expect(readDate('30/12/2026', '31/12/2026')).toBe('before');
+    expect(readDate('31/12/2026', '31/12/2026')).toBe('ok');
+    expect(readDate('01/01/2050', undefined, '01/01/2040')).toBe('after');
+  });
+  it('reports a whole date only, and names the mistake after leaving', () => {
+    const onChange = vi.fn();
+    render(<DatePicker typed label="تاريخ الانتهاء" onChange={onChange} />);
+    const input = screen.getByRole('textbox', { name: 'تاريخ الانتهاء' });
+    fireEvent.change(input, { target: { value: '3112' } });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.queryByText(/اكتب التاريخ هكذا/)).toBeNull();
+    fireEvent.blur(input);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    fireEvent.change(input, { target: { value: '31122029' } });
+    expect(onChange).toHaveBeenLastCalledWith('31/12/2029');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+  });
+});

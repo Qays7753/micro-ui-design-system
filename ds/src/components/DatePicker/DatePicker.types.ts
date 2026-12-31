@@ -23,6 +23,10 @@ export interface DatePickerProps extends Omit<HTMLAttributes<HTMLSpanElement>, '
   /** An OPTIONAL field carries the clear button when it has a value
    *  (§3.4-2 — the lesson rule 67 «اختياري» mark is the host's own). */
   optional?: boolean;
+  /** MICRO-ADMIN: the date is typed (DD/MM/YYYY; the slashes write
+   *  themselves), and the calendar stays one press away. For far dates — a
+   *  document that ends in five years. Default false: the field as it was. */
+  typed?: boolean;
   /** Disables the field (23.2). */
   disabled?: boolean;
   /** idle · error — the error looks like TextField's (§3.4-4). */

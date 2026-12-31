@@ -24,7 +24,7 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { ClockIcon } from '../../icons';
-import { ClearIcon, PlusIcon } from '../../icons';
+import { ClearIcon, PlusIcon, FieldErrorIcon } from '../../icons';
 import { formatTimeValue } from '../../lib/format-time';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
@@ -126,7 +126,12 @@ export function TimePicker({
         onClearValue={() => onChange?.(undefined)}
       />
       {state === 'error' ? (
-        <span className="mds-time-field-error mds-type-caption">{t('timePicker.choose')}</span>
+        /* R2/19 (جولة الإصلاح 31/12/2026): سطر الخطأ الواحد لكل الحقول —
+           تحت الحقل ومعه الأيقونة (النمط المشترك mds-field-error-row). */
+        <span className="mds-time-field-error mds-field-error-row" role="alert">
+          <FieldErrorIcon size={16} weight="bold" />
+          <span className="mds-type-caption-strong">{t('timePicker.choose')}</span>
+        </span>
       ) : null}
       {open ? (
         <TimeSheet

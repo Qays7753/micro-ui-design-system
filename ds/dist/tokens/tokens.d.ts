@@ -319,6 +319,7 @@ export declare const tokens: {
             readonly line: 22;
             readonly weight: 600;
         };
+        readonly "money-unit-small-size": "0.6em";
         readonly "money-fils-small-size": "68%";
         readonly "money-fils-small-weight": "500";
         readonly "money-fils-small-opacity": "0.9";
@@ -397,6 +398,12 @@ export declare const tokens: {
             readonly font: "display";
             readonly size: 30;
             readonly line: 40;
+            readonly weight: 500;
+        };
+        readonly "number-md": {
+            readonly font: "display";
+            readonly size: 20;
+            readonly line: 24;
             readonly weight: 500;
         };
     };
@@ -771,6 +778,10 @@ export declare const tokens: {
         readonly "start-logo-splash": 210;
         readonly "photo-crop-icon-small": 18;
         readonly "start-art-project-h": 262;
+        readonly "tier-cards-stack-max": "15rem";
+        readonly "stepper-value": 44;
+        readonly "step-key": 44;
+        readonly "project-camera-badge": 26;
     };
     readonly motion: {
         readonly duration: {

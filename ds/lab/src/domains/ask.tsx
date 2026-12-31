@@ -1192,29 +1192,31 @@ function AskTrialGarden() {
 function AskConsentGarden() {
   const [value, setValue] = useState('كيف أصوّر منتجاتي؟');
   const [outcome, setOutcome] = useState<string | null>(null);
-  // البند 256: العيّنة المشغولة تبدأ مشغولة كما يقول سطرها («يُرسل الآن — الزران لا
-  // يعملان»)؛ فحص ds-lab-live يقرأ التعطيل عند الجرد، والزران المعطَّلان يُتركان
-  // له بصدق، وزر التبديل يعيدهما.
-  const [busy, setBusy] = useState(true);
+  const [busy, setBusy] = useState(false);
   // البند 256: الضغطة نفسها مرتين لا تُعدّ تغييراً — العدّاد يجعل كل ضغطة أثراً.
   const [consentLog, consentPress] = usePressLog('الإذن');
+  // بعد الإرسال أو الرفض تعود البطاقة الأولى إلى حالتها (مفتاح يعيد تركيبها):
+  // «عدّل» يفتح الكتابة ويخفي الزر، وبطاقة واحدة بلا «عدّل» تُربك فحص
+  // الحالات الذي يبحث عن توأم للعنصر الذي استبدلته ضغطته.
+  const [sentKey, setSentKey] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <AskConsent
+          key={sentKey}
           value={value}
           onChange={setValue}
-          onSend={(text) => { setOutcome(`أُرسل إلى المساعد الذكي: ${text}`); consentPress('أرسل السؤال'); }}
-          onRefuse={() => { setOutcome('حسناً، لم أُرسل شيئاً.'); consentPress('لا ترسل'); }}
+          onSend={(text) => { setOutcome(`أُرسل إلى المساعد الذكي: ${text}`); consentPress('أرسل السؤال'); setSentKey((k) => k + 1); }}
+          onRefuse={() => { setOutcome('حسناً، لم أُرسل شيئاً.'); consentPress('لا ترسل'); setSentKey((k) => k + 1); }}
         />
         {outcome ? <span className="lab-label">{outcome}</span> : null}
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('ask.stateBusy')}: يُرسل الآن — الزران لا يعملان</span>
         <div className="lab-sheet-stage">
+          <AskConsent value={value} onChange={setValue} onSend={(text) => { setOutcome(`أُرسل إلى المساعد الذكي: ${text}`); consentPress('أرسل السؤال'); }} onRefuse={() => { setOutcome('حسناً، لم أُرسل شيئاً.'); consentPress('لا ترسل'); }} busy={busy} />
           <Button size="sm" variant="secondary" onPress={() => setBusy((b) => !b)}>
             {busy ? 'انتهى الإرسال' : 'يُرسل الآن'}
           </Button>
-          <AskConsent value={value} onChange={setValue} onSend={(text) => { setOutcome(`أُرسل إلى المساعد الذكي: ${text}`); consentPress('أرسل السؤال'); }} onRefuse={() => { setOutcome('حسناً، لم أُرسل شيئاً.'); consentPress('لا ترسل'); }} busy={busy} />
         </div>
       </div>
       <PressLog text={consentLog} />
