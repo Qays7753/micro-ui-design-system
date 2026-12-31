@@ -46,6 +46,10 @@ export function AskConsent({ value, onChange, onSend, onRefuse, busy = false, cl
       </div>
       <p className="mds-ask-consent-note mds-type-caption">{t('ask.consent.note')}</p>
       <p className="mds-ask-consent-note mds-type-caption">{t('ask.consent.once')}</p>
+      {/* D8 (owner, 31/12/2026; R5/5): decision pairs keep the primary on
+          the LEFT. The DOM keeps the primary first (it reads first, and it
+          is the top line when the pair stacks); the CSS row-reverse seats
+          the first child on the end side — left in RTL. */}
       <div className="mds-ask-consent-actions">
         <Button disabled={!text} loading={busy} onPress={() => onSend(text)}>
           {t('ask.consent.send')}

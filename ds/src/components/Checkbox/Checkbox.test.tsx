@@ -105,4 +105,19 @@ describe('Checkbox in manage forms (MANAGE §3.14)', () => {
     // no toggle switch anywhere in the form
     expect(container.querySelector('.mds-toggle')).toBeNull();
   });
+
+  it('R2/19: سطر الخطأ تحت الحقل لا بجانب الاسم، ومعه أيقونة المشكلة', () => {
+    const { container } = render(<Checkbox label="أوافق على الشروط" state="error" onChange={() => {}} />);
+    const row = container.querySelector('.mds-checkbox') as HTMLElement;
+    const error = row.querySelector('.mds-checkbox-error') as HTMLElement;
+    expect(error).toBeTruthy();
+    expect(error.querySelector('svg')).toBeTruthy();
+    // آخر ولد في الصف — بعد الاسم — والصف يلتفّ والسطر بعرضه كامل
+    expect(row.lastElementChild).toBe(error);
+    const css = readFileSync(join(__dirname, 'Checkbox.css'), 'utf8');
+    expect(css).toMatch(/\.mds-checkbox\s*\{[^}]*flex-wrap:\s*wrap/s);
+    expect(css).toMatch(/\.mds-checkbox-error\s*\{[^}]*flex:\s*0 0 100%/s);
+    expect(css).toMatch(/\.mds-checkbox-error\s*\{[^}]*display:\s*inline-flex/s);
+  });
 });
+

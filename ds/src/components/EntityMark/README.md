@@ -53,3 +53,11 @@ import { EntityMark, FundBankIcon } from '@micro/ds';
 <EntityMark size="md" value="عمر الزعبي" tone="done" />
 <EntityMark size="md" value="عمر الزعبي" src="https://…/omar.jpg" />
 ```
+
+## الحرف مع مربعه على خط 200% (R3/11، 31/12/2026)
+
+- المربع بأحجامه الثابتة (‏sm 32 · md 44 · lg 64) والحرف نسبة من عرضه
+  (‏`cqi`: 14/32 و18/44 و26/64 — قيم `type.entity-initial-size-by-mark-*`
+  نفسها عند الخط المعتاد)، فلا يكبر مع الخط ويملأ المربع: مقاس على 360 —
+  قبل: على 200% الحرف sm ‏28 داخل 32؛ بعد: 14/18/26 على 100% و200% سواء.
+

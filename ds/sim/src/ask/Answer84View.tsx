@@ -22,7 +22,7 @@
  * التي فيها مبلغ تسقط من العارض أعلاه).
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import { AskComputedResult, AskTrial, Button, ChartBars, ChartRanked, ChartStacked, ArrowDownLeftIcon, ArrowUpRightIcon, ChartIcon, ClockIcon, DebtIcon, FundWalletIcon, Money, NoteIcon, ObjectRow, OrderIcon, TrayInboxIcon, SegmentedControl, Surface, TasksIcon, Well, AskReplies } from '@micro/ds';
+import { AskComputedResult, AskTrial, Button, ChartBars, ChartRanked, ChartStacked, ChartIcon, ClockIcon, FundWalletIcon, Money, NoteIcon, moneyIconFor, type MoneyIconMeaning, ObjectRow, OrderIcon, TrayInboxIcon, SegmentedControl, Surface, TasksIcon, Well, AskReplies } from '@micro/ds';
 import { PRODUCTS, productUnitCost } from '../data';
 import { moneyText } from '../screens/parts';
 import type { Answer84, Dir84, Icon84, Row84 } from './q84/shared';
@@ -49,14 +49,24 @@ const navigable = (target: string | undefined): target is string =>
   target !== undefined && target !== '' && !target.startsWith('line:') && !target.includes(':');
 
 /** أيقونة سطر الملخص — من مكتبة الأيقونات، 20 كما في الصور (801، 805، 807). */
+const moneyIcon = (meaning: MoneyIconMeaning): ReactNode => {
+  const Icon = moneyIconFor(meaning);
+  return <Icon size={20} />;
+};
+
 const ICON84: Readonly<Record<Icon84, ReactNode>> = {
   wallet: <FundWalletIcon size={20} />,
-  in: <ArrowDownLeftIcon size={20} />,
-  out: <ArrowUpRightIcon size={20} />,
+  // D2 من المصدر الواحد للمكتبة (lib/money-icons، a377df2e): السهم للمتحرك
+  // واليد للمستحق — لا أيقونة مال تُختار هنا بجوار المصدر الواحد.
+  in: moneyIcon('in'),
+  out: moneyIcon('out'),
+  'owed-in': moneyIcon('forYou'),
+  'owed-out': moneyIcon('againstYou'),
   chart: <ChartIcon size={20} />,
   clock: <ClockIcon size={20} />,
   order: <OrderIcon size={20} />,
-  debt: <DebtIcon size={20} />,
+  // D2: تحصيل دين (لم يتحرّك بعد) — اليد بسهم لأسفل بدل يد العملات
+  debt: moneyIcon('forYou'),
   product: <TrayInboxIcon size={20} />,
   note: <NoteIcon size={20} />,
   tasks: <TasksIcon size={20} />,
@@ -65,6 +75,10 @@ const ICON84: Readonly<Record<Icon84, ReactNode>> = {
 function moneyNode(fils: number, direction?: Dir84): ReactNode {
   // الفلس صغير كما في كل صفوف الصور (mds-money--fils-small)؛ والسالب وحده
   // يحمل إشارته وحمرته (القرار 85) — «عليك» يمرّ موجباً بلون الخارج.
+  // D4 (قرار المالك 31/12/2026): الخسارة كلمة «خسارة» ورقم بلا إشارة —
+  // Money يرفض سالفاً مع اتجاه (القرار 85: القيمة ≥ 0)، فتُمرَّر قيمته
+  // المطلقة باتجاه loss. الإشارة «−» لباقٍ تحت الصفر بلا `loss` فقط.
+  if (direction === 'loss') return <Money value={moneyText(Math.abs(fils))} direction="loss" fils="small" />;
   return <Money value={moneyText(fils)} direction={direction} fils="small" />;
 }
 
@@ -198,7 +212,9 @@ function Trial({ kind, hidden, onOpen }: { kind: 'markup' | 'margin'; hidden: bo
         pick={{ label: 'المكوّن', value: component.name, onPress: () => setComponentIndex((i) => (i + 1) % Math.max(components.length, 1)) }}
         input={{ kind: 'amount', label: 'سعره الجديد', value: priceText, onChange: setPriceText }}
         result={{
-          label: 'يصير ربحك',
+          // D4 (قرار المالك 31/12/2026): الخسارة كلمة «خسارتك» (MICRO-MONEY-3.0
+          // §1: «ربحك ← خسارتك») ورقم بلا إشارة — المكوّن يسقط الإشارة وحده.
+          label: profit !== null && profit < 0 ? 'خسارتك' : 'يصير ربحك',
           value: hidden || profit === null ? null : moneyText(profit),
           loss: profit !== null && profit < 0,
           line: (

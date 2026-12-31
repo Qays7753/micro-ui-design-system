@@ -185,4 +185,15 @@ describe('SegmentedControl touch + one-line contracts (the closure round)', () =
     const trackBlock = css.split('.mds-segmented {')[1]?.split('\n}')[0] ?? '';
     expect(trackBlock).toContain('justify-content: space-between');
   });
+
+  it('R2/9: المسار يلتفّ إلى صفين حين لا تتسع الأجزاء — شرطه بوحدة em فيقياس نسبة العرض إلى الخط', () => {
+    const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
+    const trackBlock = css.split('.mds-segmented {')[1]?.split('\n}')[0] ?? '';
+    expect(trackBlock).toMatch(/flex-wrap:\s*wrap/);
+    expect(trackBlock).toMatch(/container-type:\s*inline-size/);
+    // الصفّان اثنان اثنين: نصف المسار لكل جزء، والشرط بوحدة em لا ببكسل ثابت
+    expect(css).toMatch(/@container \(max-width: 12em\)\s*\{\s*\.mds-segmented-segment\s*\{[^}]*flex: 1 1 calc\(50% - var\(--mds-layout-segmented-padding\)\)/s);
+    expect(css).not.toMatch(/@container \([^)]*px/);
+  });
 });
+
