@@ -381,6 +381,7 @@ export function FirstMoneyCard({ onDone }: { onDone: () => void }) {
             setCashRaw(v);
             setFailed(false);
           }}
+          mode="on-dark"
           allowZero
           state={cashRaw.trim() !== '' && cash === null ? 'error' : 'idle'}
         />

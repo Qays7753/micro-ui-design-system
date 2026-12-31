@@ -23,6 +23,13 @@ export interface AmountFieldProps {
     disabled?: boolean;
     /** idle | error — «اكتب المبلغ بالأرقام» / «اكتب مبلغاً أكبر من صفر». */
     state?: AmountFieldState;
+    /** ROUND-FIX ج2 (item 272): `on-dark` — the field rides a DARK surface
+     *  (the first-project card «كم معك الآن؟» on brand-anchor): the label
+     *  and the help line take the anchor's own inks (on-anchor /
+     *  on-anchor-secondary); the white field box and its digits are
+     *  unchanged. `auto` (the default) is the ordinary look. The name
+     *  follows Button's `mode` (the same word for "where it rides"). */
+    mode?: 'auto' | 'on-dark';
     /** True (default): the device keyboard shows (inputmode="decimal").
      * False: inputmode="none" — the app shows its AmountKeypad under the
      * field, so the DEVICE board never appears (ADDENDUM §1.4-5, م-خ2); the

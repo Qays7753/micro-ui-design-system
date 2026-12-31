@@ -8,6 +8,7 @@
   flex-direction: column;
   gap: var(--mds-layout-label-to-field);
   inline-size: 100%;
+  min-inline-size: 0;
 }
 
 /* The label weight and color on top of the shared .mds-type-label trio
@@ -102,6 +103,24 @@
 
 .mds-amount-field--error .mds-amount-field-help {
   color: var(--mds-color-status-problem-fg);
+}
+
+/* R2/19 (ROUND-FIX ب8): the error line carries the icon — the shared
+   anatomy (TextArea): inline-flex with the badge-icon gap. */
+.mds-amount-field-help--error {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-badge-icon-gap);
+}
+
+/* ROUND-FIX ج2 (item 272): on a dark surface the label and the help line
+   take the anchor's own inks; the white box and its digits are unchanged. */
+.mds-amount-field--on-dark .mds-amount-field-label {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-amount-field--on-dark .mds-amount-field-help {
+  color: var(--mds-color-on-anchor-secondary);
 }
 
 .mds-amount-field--disabled .mds-amount-field-box {
