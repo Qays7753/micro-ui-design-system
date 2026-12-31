@@ -198,11 +198,41 @@
   justify-content: flex-end;
 }
 
+/* R4/3: the LATEST takes the same second page toward the inside even when
+ * it is not the last slot (a series that still has days ahead of it). */
+.mds-chart-bars-slot[data-ds-label='latest'] .mds-chart-bars-label {
+  inset-inline-start: calc(-1 * 100%);
+  justify-content: flex-end;
+}
+
 .mds-chart-bars-label-text {
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
   max-inline-size: 100%;
   overflow: hidden;
+}
+
+/* R4/3 (ROUND-FIX ب4): في وضع «رقم ويخفي الذي يليه» التسمية الظاهرة
+ * متمركزة على عمودها وتجوز إلى خانة جارتها المخفاة بقدر ما تحتاج (حتى
+ * خانتين) — لا تُقصّ، ولا تلتقي بجارتها الظاهرة لأن بينهما خانة فارغة
+ * (المسافة بينهما لا تقل عن 4). */
+.mds-chart-bars--labels-alternate .mds-chart-bars-label-text:not(.mds-chart-bars-label-text--off) {
+  max-inline-size: none;
+  overflow: visible;
+}
+
+/* وفيه أيضاً الأولى والأخيرة متمركتان على خانتهما كبقية الظاهرة — صفحة
+ * خ3 الملاصقة للإطار تدفع نصّهما نحو الجار الظاهر التالي فيلتقيان؛
+ * والمجاوزة (نصف خانة على أكثر تقدير) تقع في حشوة البطاقة لا خارجها. */
+.mds-chart-bars--labels-alternate .mds-chart-bars-slot .mds-chart-bars-label {
+  inset-inline: 0;
+  justify-content: center;
+}
+
+/* R4/3: a hidden label keeps its text in the DOM, invisible (the widest
+ * text decides the mode, so the hidden ones must stay measurable). */
+.mds-chart-bars-label-text--off {
+  visibility: hidden;
 }
 
 /* MANAGE 3.12: the incomplete legend — a stroked square 12 + 4 + the

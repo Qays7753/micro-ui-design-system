@@ -47,6 +47,7 @@ import { tokens } from '../../tokens/tokens';
 import { SparklineSvg, type SparkBaseline } from '../../lib/sparkline';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import { AmountVisibilityToggle } from '../AmountVisibilityToggle/index';
+import { Money } from '../Money/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { Skeleton } from '../Skeleton/index';
 import type { HeroSurfaceAction, HeroSurfaceProps } from './HeroSurface.types';
@@ -208,6 +209,7 @@ export function HeroSurface({
   loading = false,
   trailing,
   direction,
+  split,
   debt,
   draft,
   draftScale,
@@ -553,6 +555,21 @@ export function HeroSurface({
                   </span>
                 ) : null}
               </p>
+              {split ? (
+                /* ROUND-FIX B4 (design-kit/4-dashboard §4.1): «دخل وخرج» —
+                   the period's IN and OUT under the diff line, each a
+                   number and its change ratio; the ratio is always white
+                   here. Money carries the hidden bullets. */
+                <div className="mds-hero-split">
+                  {(['in', 'out'] as const).map((side) => (
+                    <p className="mds-hero-split-line" key={side}>
+                      <span className="mds-hero-split-label">{side === 'in' ? getMoneyTexts().inWord : getMoneyTexts().outWord}</span>
+                      <Money size="inherit" value={split[side].value} />
+                      <span className="mds-hero-split-change">{split[side].change}</span>
+                    </p>
+                  ))}
+                </div>
+              ) : null}
               {direction || debt ? (
                 /* 1.7 ت2.3 + §2.2.3 (ج5): ONE line — the diff (caption 13/20/400
                 on-anchor-secondary), then « · », then the source link

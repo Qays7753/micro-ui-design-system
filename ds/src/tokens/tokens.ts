@@ -855,7 +855,12 @@ export const tokens = {
     "step-key": 44,
     "project-camera-badge": 26,
     "context-bar-loading-row-max": 240,
-    "photo-crop-scrim-spread": 999
+    "photo-crop-scrim-spread": 999,
+    "chart-bar": 14,
+    "chart-bar-previous": 26,
+    "chart-axis-width": 30,
+    "hero-trend-stroke": 2.5,
+    "hero-trend-previous-stroke": 1.5
   },
   "motion": {
     "duration": {

@@ -787,6 +787,11 @@ export declare const tokens: {
         readonly "project-camera-badge": 26;
         readonly "context-bar-loading-row-max": 240;
         readonly "photo-crop-scrim-spread": 999;
+        readonly "chart-bar": 14;
+        readonly "chart-bar-previous": 26;
+        readonly "chart-axis-width": 30;
+        readonly "hero-trend-stroke": 2.5;
+        readonly "hero-trend-previous-stroke": 1.5;
     };
     readonly motion: {
         readonly duration: {
