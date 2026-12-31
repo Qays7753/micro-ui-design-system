@@ -17,11 +17,18 @@
 | `AdminFrame`، `SplitView` (جديدان) | `micro-admin/A/components`. راجعهما في الدفعة 5 |
 | تعديلات `ActionBar`، `BeforeAfter`، `ConfirmSheet`، `DatePicker`، `Gallery`، `ObjectRow`، `ReviewQueueItem`، `SearchField`، `Sheet`، `TextArea` | `micro-admin/A/components` |
 | تسعة أشكال في المحاكاة وليست في المكتبة (القائمة الجانبية، وأرقام مشروعك، وتفاصيل الإعلان…) | `coordinator/AUDIT-APPROVED.md`، القسم 1 |
+| `HeroSurface`: خطان ودخل وخرج (`trend` و`split`) | `design-kit/4-dashboard`، والشرح `micro-final/4-dashboard/MICRO-DASHBOARD-2.0.md` |
+| `ChartBars`: الأسبوع السابق والمحور (`previous` و`axis`) | نفسه |
+| `Surface`: استدارة `xl`، و`ObjectRow`: أيقونة في دائرة ملونة بثلاث نغمات | `design-kit/3-panel`، والشرح `micro-final/3-panel/MICRO-PANEL-2.0.md`، قسم «المكوّنات» |
+| سطر عدد النتائج مع الترتيب، وحالة «لا نتائج» | `micro-r7/3/10-search` |
+| سطر اليوم الهادئ («لا طلبات اليوم») | `micro-r7/2/07-today-tomorrow` |
 | 174 نصاً | `ui-texts/MICRO-UI-TEXTS-2026-12-31.md` |
 
 `micro-r8/3/8-quick-filters` ملغى: لا يُراجع ولا يُركَّب.
 
-**«اسأل مايكرو»:** مكوّنات `micro-r8/1` و`micro-r8/2` مركّبة في المكتبة. لكن عينات `ask-panel` و`ask-panel-options` في المختبر برأس قديم («المالية · ورشة الياسمين · مالك»). الصحيح: اسم المشروع، وتحته «من: …»، والشعار بجانب الجملة لا فوقها. انظر `micro-r8/1/1-answers/images/201.png`.
+هذه القائمة من مقارنة ملفات كل حزم التصميم المعتمدة (`design-kit`، و`micro-final`، و`micro-r3` إلى `micro-r8`، و`micro-admin/A`) بكود المكتبة: الخيارات والأنماط والرموز. **لم تُقارَن الحركة ولا السلوك آلياً.** إن وجدت معتمداً آخر لم يُركَّب، في أي مكوّن، فحالته «لم يُركَّب بعد»: راجعه من صوره وأضفه إلى قائمة في آخر تقريرك.
+
+**مثال على عينة قديمة، «اسأل مايكرو»:** مكوّنات `micro-r8/1` و`micro-r8/2` مركّبة في المكتبة. لكن عينات `ask-panel` و`ask-panel-options` في المختبر برأس قديم («المالية · ورشة الياسمين · مالك»). الصحيح: اسم المشروع، وتحته «من: …»، والشعار بجانب الجملة لا فوقها. انظر `micro-r8/1/1-answers/images/201.png`.
 
 ## 1. لا تراجعها إطلاقاً (13)
 | المكوّن | السبب |
