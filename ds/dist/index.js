@@ -9917,6 +9917,7 @@ function Re({
   }, []);
   const J = [
     "mds-sheet",
+    "mds-root",
     a === "choice" ? "mds-sheet--choice" : "",
     a === "full" ? "mds-sheet--full" : "",
     y ? "mds-sheet--size-full" : "",

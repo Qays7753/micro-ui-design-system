@@ -55,6 +55,16 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(SheetStates).toContain('open');
   });
 
+  it('carries the library scope on its root — a sheet mounted outside the host container keeps the library type (lib-review R1/4)', () => {
+    const { container } = render(
+      <Sheet label={TITLE} onDismiss={() => {}}>
+        <p>body</p>
+      </Sheet>,
+    );
+    const root = container.querySelector('.mds-sheet') as HTMLElement;
+    expect(root.classList.contains('mds-root')).toBe(true);
+  });
+
   it('entry motion lives in the package (ح05 — the host-check proof)', () => {
     // النقل (الجزء 2): دخول الورقة وخروجها ودرجاتهما المقصّرة في Sheet.css
     // نفسها — التطبيق الفارغ يرى الحركة نفسها التي تراها المحاكاة، بلا
