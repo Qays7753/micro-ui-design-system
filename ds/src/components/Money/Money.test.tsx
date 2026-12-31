@@ -246,7 +246,9 @@ describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', ()
     expect(css).toMatch(/\.mds-money \.mds-money-fraction\s*\{[^}]*--mds-color-text-secondary/s);
     expect(css).toMatch(/\.mds-money--out \.mds-money-fraction,[^}]*color: inherit/s);
     // the unit «د» is never colored: text-secondary, weight 400 (§5)
-    expect(css).toMatch(/\.mds-money-unit\s*\{[^}]*font-weight: 400/s);
+    // VALUES.csv (Money.css 203): the regular weight by its token (body-weight = 400 in tokens.css)
+    expect(css).toMatch(/\.mds-money-unit\s*\{[^}]*font-weight: var\(--mds-type-body-weight\)/s);
+    expect(readFileSync(join(__dirname, '..', '..', 'tokens', 'tokens.css'), 'utf8')).toMatch(/--mds-type-body-weight: 400;/);
   });
 
   it('§8 fix 1: a number above 7 خانات shrinks ONE step — 1,472.000 at lg', () => {
@@ -597,6 +599,7 @@ describe('Money — the shared fit rule (ROUND-FIX A1, R1/2 · R2/2 · R3/1)', (
     '--mds-type-title-section-size': '1.375rem',
     '--mds-type-title-card-size': '1.125rem',
     '--mds-type-display-hero-size': '2.5rem',
+    '--mds-type-title-screen-size': '1.75rem',
   };
   // `rootBox` stands for a host row that shrank the root below its run
   // (`min-width: 0` on a flex item): the root's own rect then differs from
@@ -688,11 +691,61 @@ describe('Money — the shared fit rule (ROUND-FIX A1, R1/2 · R2/2 · R3/1)', (
     expect(root.querySelector('.mds-money-integer')?.textContent).toBe('275');
   });
 
+  it('size="title" fits on its own ladder: title-screen 56px at 200% over a 360px line steps to title-section', () => {
+    const { container } = render(<Money value="1,379.000" size="title" />);
+    const root = container.querySelector('.mds-money') as HTMLElement;
+    stubLayout(root, 362, -1, '56px', undefined, 360);
+    settle();
+    expect(root.style.getPropertyValue('--mds-fit-size')).toBe('var(--mds-type-title-section-size)');
+  });
+
   it('size="inherit" is exempt — the tile band owns its fit (القرار 88 §6)', () => {
     const { container } = render(<Money value="1892750.250" size="inherit" />);
     const root = container.querySelector('.mds-money') as HTMLElement;
     stubLayout(root, 400, -100, '20.736px');
     settle();
     expect(root.style.getPropertyValue('--mds-fit-size')).toBe('');
+  });
+});
+
+describe('Money — under one dinar keeps its colour; size="title" (ROUND-FIX B4: R3/2 · item 272)', () => {
+  it('R3/2: «0.450» is an amount, not a zero — it takes its direction colour like any other', () => {
+    // The review's picture (lib-review/3 §2): 0.450 rendered black and grey
+    // because every amount whose dinars part starts with 0 counted as zero.
+    const under = render(<Money value="0.450" direction="in" />);
+    expect(under.container.querySelector('.mds-money--in')).not.toBeNull();
+    expect(digitsOf(under.container)).toBe('0.450');
+    under.unmount();
+    const underOut = render(<Money value="0.450" direction="out" />);
+    expect(underOut.container.querySelector('.mds-money--out')).not.toBeNull();
+    underOut.unmount();
+  });
+
+  it('a KNOWN zero stays ordinary: «0.000», «0» and a whole «0» take no direction colour', () => {
+    for (const props of [{ value: '0.000' as const }, { value: '0' as const }, { value: '0' as const, whole: true }]) {
+      const { container } = render(<Money {...props} direction="in" />);
+      expect(container.querySelector('.mds-money--in')).toBeNull();
+      expect(container.querySelector('.mds-money--out')).toBeNull();
+    }
+  });
+
+  it('size="title" renders the title-screen trio class and the §8-1 step-down class for a long number', () => {
+    const { container } = render(<Money value="1379000" size="title" />);
+    const root = container.querySelector('.mds-money') as HTMLElement;
+    expect(root.classList.contains('mds-money--title')).toBe(true);
+    expect(root.classList.contains('mds-number-lg')).toBe(false);
+    expect(root.classList.contains('mds-money--shrunk')).toBe(true);
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const title = css.slice(css.indexOf('.mds-money.mds-money--title {'));
+    expect(title.slice(0, title.indexOf('}'))).toContain('var(--mds-type-title-screen-size)');
+    expect(title.slice(0, title.indexOf('}'))).toContain('var(--mds-type-title-screen-weight)');
+    const shrunk = css.slice(css.indexOf('.mds-money--title.mds-money--shrunk {'));
+    expect(shrunk.slice(0, shrunk.indexOf('}'))).toContain('var(--mds-type-title-section-size)');
+  });
+
+  it('the unit takes its regular weight from a token (VALUES.csv Money.css 203)', () => {
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const unit = css.slice(css.indexOf('.mds-money-unit {'));
+    expect(unit.slice(0, unit.indexOf('}'))).toContain('font-weight: var(--mds-type-body-weight)');
   });
 });

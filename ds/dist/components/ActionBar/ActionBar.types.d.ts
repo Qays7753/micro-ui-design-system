@@ -15,7 +15,27 @@
  * stacking context. Free design-value props banned (23.18).
  */
 import type { ReactNode, Ref } from 'react';
+/** MICRO-ADMIN: one more decision beside the primary («ارفض»). */
+export interface ActionBarChoice {
+    label: string;
+    onPress: () => void;
+    /** `problem` writes the label in the problem colour. */
+    tone?: 'neutral' | 'problem';
+    disabled?: boolean;
+}
 export interface ActionBarProps {
+    /** MICRO-ADMIN: the other decisions (none, one or two; `[]` = a decision
+     *  bar with a single decision). On the phone they share
+     *  a row UNDER the full-width primary; from 1024 up all of them share one
+     *  row and the primary ends it. Omitted = the bar as it was. */
+    choices?: readonly ActionBarChoice[];
+    /** `pane` = the bar rests at the bottom of its own scrolling pane, not of
+     *  the screen (half of a split screen). Default `screen`, unchanged. */
+    placement?: 'screen' | 'pane';
+    /** The id of the item under decision. When it changes, every press is
+     *  ignored for motion.decision-guard-ms: a double press on one item can
+     *  never decide the next one. */
+    guardKey?: string;
     /** The primary action's label (the ONE primary button). */
     label: string;
     /** Fires when the primary button is pressed. */

@@ -87,6 +87,7 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -190,6 +191,15 @@
 
   .mds-money-quad-center .mds-money-value { flex-direction: row; align-items: baseline; }
   .mds-money-quad-center .mds-money-unit { display: inline; }
+
+  /* R4/5: the EMPTY loading centre keeps the loaded centre's place — its
+     two lines (the word at label-line and the amount at title-card-line)
+     plus the row padding — instead of a bare padded box. */
+  .mds-money-quad--loading .mds-money-quad-center {
+    min-block-size: calc(
+      2 * var(--mds-space-12) + var(--mds-type-label-line) + var(--mds-type-title-card-line)
+    );
+  }
 }
 /*
  * 08 — حالتان حول MoneyQuad. تُضافان إلى آخر MoneyQuad.css.

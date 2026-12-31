@@ -90,3 +90,38 @@
 .mds-action-bar-primary {
   flex: 1 1 auto;
 }
+
+/* ═══ MICRO-ADMIN (31/12/2026): شريط القرار ═══ */
+
+/* داخل نصف الشاشة: يثبت في أسفل الجزء الذي يتمرر، لا في أسفل الشاشة. */
+.mds-action-bar--pane {
+  position: sticky;
+  inset-block-end: 0;
+}
+
+/* ثلاثة قرارات على الهاتف: الأساسي بعرض الشريط، والباقي صف تحته. */
+.mds-action-bar--choices .mds-action-bar-primary {
+  flex: 1 1 100%;
+}
+
+.mds-action-bar-choice {
+  flex: 1 1 0;
+}
+
+/* اللابتوب: صف واحد. الأساسي آخره، فيبقى في مكان واحد لكل الأنواع. */
+@media (min-width: 64rem) {
+  .mds-action-bar--choices {
+    flex-wrap: nowrap;
+  }
+
+  .mds-action-bar--choices .mds-action-bar-primary {
+    flex: 0 1 auto;
+    order: 1;
+    min-inline-size: var(--mds-size-decision-button);
+    margin-inline-start: auto;
+  }
+
+  .mds-action-bar-choice {
+    flex: 0 1 auto;
+  }
+}
