@@ -3808,9 +3808,29 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "اللوحة الجانبية";
     };
+    readonly 'title.adminFrame': {
+        readonly kind: "title";
+        readonly text: "الإطار";
+    };
+    readonly 'title.splitView': {
+        readonly kind: "title";
+        readonly text: "القائمة والعنصر";
+    };
     readonly 'lab.h.sidePanel': {
         readonly kind: "title";
         readonly text: "لوحة الحساب الجانبية";
+    };
+    readonly 'lab.h.adminFrame': {
+        readonly kind: "title";
+        readonly text: "إطار لوحة الإدارة";
+    };
+    readonly 'lab.h.splitView': {
+        readonly kind: "title";
+        readonly text: "العرض المقسوم";
+    };
+    readonly 'lab.adminFrameHint': {
+        readonly kind: "sentence";
+        readonly text: "على الهاتف: زر القائمة واسم الصفحة وزر البحث. ومن 1024: القائمة الثابتة والشريط العلوي.";
     };
     readonly 'account.myProjects': {
         readonly kind: "title";
@@ -4339,6 +4359,22 @@ export declare const arBase: {
     readonly 'state.radiusXl': {
         readonly kind: "badge";
         readonly text: "استدارة أكبر";
+    };
+    readonly 'state.withText': {
+        readonly kind: "badge";
+        readonly text: "بنص";
+    };
+    readonly 'state.center': {
+        readonly kind: "badge";
+        readonly text: "نافذة";
+    };
+    readonly 'state.results': {
+        readonly kind: "badge";
+        readonly text: "نتائج";
+    };
+    readonly 'state.message': {
+        readonly kind: "badge";
+        readonly text: "رسالة";
     };
     readonly 'state.driverDensity': {
         readonly kind: "badge";
@@ -11316,9 +11352,29 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "اللوحة الجانبية";
     };
+    'title.adminFrame': {
+        readonly kind: "title";
+        readonly text: "الإطار";
+    };
+    'title.splitView': {
+        readonly kind: "title";
+        readonly text: "القائمة والعنصر";
+    };
     'lab.h.sidePanel': {
         readonly kind: "title";
         readonly text: "لوحة الحساب الجانبية";
+    };
+    'lab.h.adminFrame': {
+        readonly kind: "title";
+        readonly text: "إطار لوحة الإدارة";
+    };
+    'lab.h.splitView': {
+        readonly kind: "title";
+        readonly text: "العرض المقسوم";
+    };
+    'lab.adminFrameHint': {
+        readonly kind: "sentence";
+        readonly text: "على الهاتف: زر القائمة واسم الصفحة وزر البحث. ومن 1024: القائمة الثابتة والشريط العلوي.";
     };
     'account.myProjects': {
         readonly kind: "title";
@@ -11847,6 +11903,22 @@ export declare const ar: {
     'state.radiusXl': {
         readonly kind: "badge";
         readonly text: "استدارة أكبر";
+    };
+    'state.withText': {
+        readonly kind: "badge";
+        readonly text: "بنص";
+    };
+    'state.center': {
+        readonly kind: "badge";
+        readonly text: "نافذة";
+    };
+    'state.results': {
+        readonly kind: "badge";
+        readonly text: "نتائج";
+    };
+    'state.message': {
+        readonly kind: "badge";
+        readonly text: "رسالة";
     };
     'state.driverDensity': {
         readonly kind: "badge";
