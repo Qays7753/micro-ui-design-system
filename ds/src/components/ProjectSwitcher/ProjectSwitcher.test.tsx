@@ -150,3 +150,20 @@ describe('ProjectSwitcher K4 — the panel header form (DESIGN-STANDARD-4.0 K4, 
     expect(sheet).toContain('@media (prefers-reduced-motion: reduce)');
   });
 });
+
+describe('ProjectSwitcher — جولة المكوّنات (أمر المالك، البند 5): رأس بطاقة الحساب K01/K03', () => {
+  it('leading={false}: no mark inside the button (the host draws the 64 photo beside it)', () => {
+    const { container } = render(<ProjectSwitcher appearance="panel" leading={false} label="Zman Greens" caption="مها الفايز، مالك" onPress={() => {}} />);
+    expect(container.querySelector('.mds-project-switcher-mark')).toBeNull();
+    expect(container.querySelector('.mds-project-switcher--no-mark')).not.toBeNull();
+    expect(container.querySelector('.mds-project-switcher-name')?.textContent).toBe('Zman Greens');
+  });
+  it('locked inside the panel form: no caret (nothing opens under the header); target="panel" without the form keeps its caret', () => {
+    const { container, rerender } = render(<ProjectSwitcher appearance="panel" locked label="Zman Greens" onPress={() => {}} />);
+    expect(container.querySelector('.mds-project-switcher-caret')).toBeNull();
+    rerender(<ProjectSwitcher target="panel" locked label="Zman Greens" onPress={() => {}} />);
+    expect(container.querySelector('.mds-project-switcher-caret')).not.toBeNull();
+    rerender(<ProjectSwitcher appearance="panel" label="Zman Greens" expanded onPress={() => {}} />);
+    expect(container.querySelector('.mds-project-switcher-caret--open')).not.toBeNull();
+  });
+});

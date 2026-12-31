@@ -2514,3 +2514,9 @@
 - **الدليل:** ‏`uv run python tools/ds-gates/ds-states.py --engine chromium --slice 544:614`؛ و`scripts-local/month-vis.py` عند الثالث يبيّن `vis: hidden` لليوم 1 في العيّنتين.
 - **الحالة:** مفتوحة عند الرابع.
 
+### 284. ObjectRow ‏`selected` لا يلوّن الصف الحالي — قائمة المشاريع K03 تحتاج خلفية brand-selected-bg (رصد الوكيل الثالث، جولة المكوّنات البند 5، 31/12/2026)
+- **الجرد:** نموذج micro-final 3-panel ‏K03 يرسم المشروع الحالي بخلفية `brand-selected-bg` وعلامة ✓؛ وObjectRow بخاصية `selected` يضع ‏`aria-current="true"` والصنف ‏`mds-object-row--current` بلا أي قاعدة لون في ObjectRow.css (عقد ACCOUNT-PANEL-1.0 القديم: «العلامة ✓ من المضيف»). فبقيت في الشاشة قاعدة واحدة مؤقتة: ‏`.sim-apanel-picker .sim-apanel-picked { background-color: var(--mds-color-brand-selected-bg) }` (PanelScreens.css).
+- **المطلوب (الرابع):** قاعدة في ObjectRow.css للصف الحالي (‏`selected` → خلفية brand-selected-bg، والضغط عليها كما هو) إن اعتمد Claude Design شكل K03؛ بعدها تُحذف قاعدة الشاشة والصنف المؤقت.
+- **الدليل:** ‏`reports/c3-item5/switch.json` (‏`k01_header`)، و`tools/ds-gates/probe-c3-project-switch.py`.
+- **الحالة:** مفتوحة عند الرابع؛ الشكل على الشاشة مطابق للنموذج بالقاعدة المؤقتة.
+
