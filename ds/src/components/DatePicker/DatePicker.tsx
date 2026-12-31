@@ -19,7 +19,7 @@
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
-import { CalendarIcon, ClearIcon } from '../../icons';
+import { CalendarIcon, ClearIcon, FieldErrorIcon } from '../../icons';
 import { formatPeriod } from '../../lib/format-period';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
@@ -73,7 +73,12 @@ export function DatePicker({
         onClearValue={() => onChange?.(undefined)}
       />
       {state === 'error' ? (
-        <span className="mds-date-field-error mds-type-caption">{t('dateQuick.choose')}</span>
+        /* R2/19 (جولة الإصلاح 31/12/2026): سطر الخطأ الواحد لكل الحقول —
+           تحت الحقل ومعه الأيقونة (النمط المشترك mds-field-error-row). */
+        <span className="mds-date-field-error mds-field-error-row" role="alert">
+          <FieldErrorIcon size={16} weight="bold" />
+          <span className="mds-type-caption-strong">{t('dateQuick.choose')}</span>
+        </span>
       ) : null}
       {open ? (
         <MonthSheet

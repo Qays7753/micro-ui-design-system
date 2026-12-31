@@ -57,7 +57,5 @@
 
 /* The save-time error line under the field (§3.4-4 — the shared choose
    error with DateQuickChips' own, §1.8-4). */
-.mds-date-field-error {
-  color: var(--mds-color-status-problem-fg);
-  margin-block-start: var(--mds-layout-field-to-help);
-}
+/* The shared mds-field-error-row (base.css) owns the line (R2/19); the
+   class stays as the component's marker. */
