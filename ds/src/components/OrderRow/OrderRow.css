@@ -375,8 +375,11 @@
    فجوة — «b فوق small مباشمة». كان قاعدة خارجية في شاشة الطلبات
    (.sim-ordcal .mds-order-row). */
 .mds-order-row--tight {
-  min-block-size: calc(var(--mds-size-row-plain) + var(--mds-space-8));
-  padding-block: var(--mds-space-10);
+  /* جولة الإصلاح 31/12/2026 (البند 269، الرمزان من الرابع): القيم
+     نفسها (64 و10) بأسمائها — size.row-compact و
+     layout.row-compact-padding-block — مشتركة مع ObjectRow. */
+  min-block-size: var(--mds-size-row-compact);
+  padding-block: var(--mds-object-row-tight-padding-block, var(--mds-layout-row-compact-padding-block));
 }
 .mds-order-row--tight .mds-object-row-text {
   gap: 0;
