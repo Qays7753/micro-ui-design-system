@@ -3101,7 +3101,13 @@ const NOTIF_DEMO_IDS = {
               label="صافي ربحك هذا الشهر"
               value="440.000"
               trailing={t('money.unit')}
-              direction={<><DeltaUpIcon /><span>{hidden ? 'أعلى من الشهر الماضي' : 'أعلى من الشهر الماضي بـ 60 د'}</span></>}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>أعلى من الشهر الماضي بـ </span>
+                  <Money size="inherit" value="60" />
+                </>
+              }
               split={{ in: { value: '1280.000', change: hidden ? 'أعلى من الشهر الماضي' : '↑ 18% عن الشهر الماضي' }, out: { value: '840.000', change: hidden ? 'أقل من الشهر الماضي' : '↓ 9% عن الشهر الماضي' } }}
               draft={[3.1, 4.4, 3.9, 5.2, 6.0, 5.6, 7.1]}
               onChange={(visible) => setHidden(!visible)}
