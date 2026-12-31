@@ -17,6 +17,13 @@ body {
   overflow-x: clip;
 }
 
+/* The simulator is a HOST of the library: the page's own margins and
+   backdrop are its decision (the library's base.css styles its scope only). */
+body {
+  margin: 0;
+  background-color: var(--mds-color-canvas);
+}
+
 .sim-app {
   min-height: 100dvh;
   background-color: var(--mds-color-canvas);
