@@ -12,6 +12,14 @@ import { SegmentedControl } from '../SegmentedControl/index';
 import type { AskTrialProps } from './AskTrial.types';
 import './AskTrial.css';
 
+/** D4: the magnitude of a formatted amount — its leading sign dropped
+ *  (U+2212, the hyphen or the plus). Money refuses a signed value with a
+ *  direction (decision 85: the value must be ≥ 0), so the loss's number
+ *  reaches it unsigned. */
+function magnitudeOf(value: string): string {
+  return value.trim().replace(/^[\u2212+\-]\s*/, '');
+}
+
 export function AskTrial({ label, pick, input, basis, result, action, className, ref, ...rest }: AskTrialProps) {
   return (
     <div
@@ -47,7 +55,12 @@ export function AskTrial({ label, pick, input, basis, result, action, className,
       <div className={`mds-ask-trial-result${result.loss ? ' mds-ask-trial-result--loss' : ''}`} role="status">
         <span className="mds-ask-trial-result-label mds-type-label">{result.label}</span>
         <span className="mds-ask-trial-result-value">
-          <Money size="inherit" value={result.value} />
+          {/* D4 (owner, 31/12/2026): a loss is the WORD «خسارة» (the host's
+              `label`) plus the number WITHOUT a minus — Money's `loss`
+              direction renders the magnitude unsigned and red. The minus is
+              only for a balance below zero (a host that passes no `loss`
+              keeps the value's own sign). */}
+          <Money size="inherit" value={result.loss && result.value !== null ? magnitudeOf(result.value) : result.value} direction={result.loss ? 'loss' : undefined} />
         </span>
         {result.line ? <p className="mds-ask-trial-result-line mds-type-label">{result.line}</p> : null}
       </div>

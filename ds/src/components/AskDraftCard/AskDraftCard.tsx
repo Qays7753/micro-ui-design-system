@@ -407,7 +407,7 @@ export function AskDraftCard({
           <span className="mds-ask-draft-row-words">
             <span className="mds-ask-draft-row-label">{row.label}</span>
             {isItem && (row as AskDraftItem).caption ? (
-              <span className="mds-ask-draft-row-caption mds-type-caption">{(row as AskDraftItem).caption}</span>
+              <span className="mds-ask-draft-row-caption mds-type-caption"><IsolatedText text={(row as AskDraftItem).caption ?? ''} /></span>
             ) : null}
             {uncertain && row.value ? (
               <span className="mds-ask-draft-row-uncertain-note">

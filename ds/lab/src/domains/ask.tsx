@@ -228,6 +228,8 @@ function AskPanelGarden() {
   const [thinkBusy, setThinkBusy] = useState(true);
   const [pulseKey, setPulseKey] = useState(0);
   const [pulseBusy, setPulseBusy] = useState(true);
+  // البند 256: اقتراحات الترحيب والاقتراحات بعد الجواب تترك أثراً مرئياً.
+  const [panelSuggLog, panelPress] = usePressLog('اقتراح');
   // MICRO-R8: the vertical-list specimen — its own typed word and key.
   const [listKey, setListKey] = useState(0);
   const [listTyping, setListTyping] = useState('دين');
@@ -323,7 +325,7 @@ function AskPanelGarden() {
             empty
             welcome="كيف أساعدك اليوم؟"
             suggestions={['شو عندي اليوم؟', 'كم دخل هذا الأسبوع؟', 'مين عليه دين لي؟', 'كم في الصناديق الآن؟']}
-            onSuggestion={() => {}}
+            onSuggestion={(q) => { setSent(q); panelPress(q); }}
             onDismiss={() => setWelcomeKey((k) => k + 1)}
           />
         </div>
@@ -415,6 +417,7 @@ function AskPanelGarden() {
         </div>
       </div>
       {sent ? <div className="lab-row lab-row--full"><span className="lab-label">{sent}</span></div> : null}
+      <PressLog text={panelSuggLog} />
     </div>
   );
 }
@@ -464,6 +467,7 @@ function AskDecision74Garden() {
   // answer visibly GROWS in its reserved place (the frozen-scroll
   // contract the probe measures); the send rides the panel's real
   // onSend.
+  const [sugg74Log, sugg74Press] = usePressLog('اقتراح بعد الجواب');
   const [turns74, setTurns74] = useState<Array<{ q: string; full: string; shown: number }>>([
     { q: 'كم بعت هذا الأسبوع؟', full: 'بعت هذا الأسبوع 1,280 ديناراً من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها.', shown: 99 },
     { q: 'وكم الخارج؟', full: 'الخارج طبيعي تماماً، والصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية.', shown: 99 },
@@ -566,7 +570,7 @@ function AskDecision74Garden() {
               return (
                 <div key={`${turn.q}-${i}`}>
                   <AskUserMessage label={turn.q} />
-                  <AskAnswer actions={actions74} suggestions={sugg74} onSuggestion={() => {}}>
+                  <AskAnswer actions={actions74} suggestions={sugg74} onSuggestion={(q) => sugg74Press(q)}>
                     <p>{turn.full.split(' ').slice(0, turn.shown === 99 ? undefined : turn.shown).join(' ')}</p>
                   </AskAnswer>
                 </div>
@@ -595,7 +599,7 @@ function AskDecision74Garden() {
             <AskAnswer
               actions={[{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]}
               suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
-              onSuggestion={() => {}}
+              onSuggestion={(q) => sugg74Press(q)}
             >
               <p>الخميس بفارق واضح.</p>
             </AskAnswer>
@@ -617,6 +621,7 @@ function AskDecision74Garden() {
           </AskPanel>
         </div>
       </div>
+      <PressLog text={sugg74Log} />
     </div>
   );
 }
@@ -743,6 +748,9 @@ function VoiceInputGarden() {
  * تراجع عنه شكلاً (القرار 6: ConfirmSheet قبل النداء). أمثلة القرار 83:
  * «فستان سهرة» و«طباعة ملصقات» لا أسماء الأشخاص. */
 function AskDraftCardGarden() {
+  // البند 256 (قانون المختبر: كل ضغطة تترك أثراً) — إيصالات البطاقة وأزرارها
+  // كانت بلا فعل في المختبر؛ آخر ضغطة تُكتب في سطر تحت العيّنة.
+  const [cardLog, cardPress] = usePressLog('البطاقة');
   const rows = [
     { label: 'البند', value: 'طباعة ملصقات' },
     { label: 'الصندوق', value: 'درج النقد' },
@@ -759,7 +767,7 @@ function AskDraftCardGarden() {
           icon={<OpExpenseIcon size={20} />}
           value={7}
           rows={rows}
-          onPress={() => { }}
+          onPress={() => cardPress('تأكيد / فتح الحركة')}
           onEdit={() => { }}
           onCancel={() => { }}
         />
@@ -774,7 +782,7 @@ function AskDraftCardGarden() {
             { label: 'الصندوق', state: 'missing', onPress: () => setFund(fund === 'درج النقد' ? 'حساب' : 'درج النقد') },
             { label: 'التاريخ', value: '22/12/2026', state: 'uncertain' },
           ]}
-          onPress={() => { }}
+          onPress={() => cardPress('تأكيد / فتح الحركة')}
         />
         <span className="lab-label">الصندوق المختار: {fund}</span>
       </div>
@@ -786,16 +794,16 @@ function AskDraftCardGarden() {
           rows={rows}
           state="editing"
           onChange={setDraftValue}
-          onPress={() => { }}
+          onPress={() => cardPress('تأكيد / فتح الحركة')}
           onCancel={() => { }}
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">قيد الحفظ · فشلت · نتيجة غير معروفة · بلا اتصال</span>
         <div className="lab-voice-host">
-          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="sending" onPress={() => { }} />
-          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="failed" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
-          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="unknown" onPress={() => { }} />
-          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="offline" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="sending" onPress={() => cardPress('تأكيد / فتح الحركة')} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="failed" onPress={() => cardPress('تأكيد / فتح الحركة')} onEdit={() => { }} onCancel={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="unknown" onPress={() => cardPress('تأكيد / فتح الحركة')} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="offline" onPress={() => cardPress('تأكيد / فتح الحركة')} onEdit={() => { }} onCancel={() => { }} />
         </div>
       </div>
       {/* القرار 85 (§2.6/§8): البطاقة والإيصال يأخذان لون المعنى — داخل
@@ -813,7 +821,7 @@ function AskDraftCardGarden() {
               { label: 'الصندوق', value: 'حساب' },
               { label: 'التاريخ', value: '23/12/2026' },
             ]}
-            onPress={() => { }}
+            onPress={() => cardPress('تأكيد / فتح الحركة')}
             onEdit={() => { }}
             onCancel={() => { }}
           />
@@ -823,7 +831,7 @@ function AskDraftCardGarden() {
             value={7}
             direction="out"
             rows={rows}
-            onPress={() => { }}
+            onPress={() => cardPress('تأكيد / فتح الحركة')}
             onEdit={() => { }}
             onCancel={() => { }}
           />
@@ -837,7 +845,7 @@ function AskDraftCardGarden() {
               { label: 'إلى', value: 'حساب' },
               { label: 'التاريخ', value: '23/12/2026' },
             ]}
-            onPress={() => { }}
+            onPress={() => cardPress('تأكيد / فتح الحركة')}
             onEdit={() => { }}
             onCancel={() => { }}
           />
@@ -848,7 +856,7 @@ function AskDraftCardGarden() {
               value={7}
               direction="out"
               rows={rows}
-              onPress={() => { }}
+              onPress={() => cardPress('تأكيد / فتح الحركة')}
               onEdit={() => { }}
               onCancel={() => { }}
             />
@@ -858,7 +866,7 @@ function AskDraftCardGarden() {
               direction="in"
               state="saved"
               note="حساب"
-              onPress={() => { }}
+              onPress={() => cardPress('تأكيد / فتح الحركة')}
               onUndo={() => { }}
             />
           </AmountVisibilityProvider>
@@ -872,16 +880,16 @@ function AskDraftCardGarden() {
             state={savedCard}
             note="درج النقد"
             onUndo={() => setSavedCard('pending')}
-            onPress={() => { }}
+            onPress={() => cardPress('تأكيد / فتح الحركة')}
           />
           {/* #79 (ds-states): the save simulation stays MOUNTED after its
            * own press (disabled while the receipt shows) — the specimen
            * measures the button, «تراجع» loops the demo honestly. */}
           <Button variant="text" onPress={() => setSavedCard('saved')} disabled={savedCard === 'saved'}>احفظها (محاكاة)</Button>
-          <AskDraftCard title="تسجيل مصروف" value={7} state="cancelled" onPress={() => { }} />
-          <AskDraftCard title="تسجيل مصروف" value={7} state="undone" onPress={() => { }} />
-          <AskDraftCard title="تسجيل مصروف" value={7} state="held" onPress={() => { }} />
-          <AskDraftCard title="تسجيل مصروف" value={7} state="expired" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="cancelled" onPress={() => cardPress('تأكيد / فتح الحركة')} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="undone" onPress={() => cardPress('تأكيد / فتح الحركة')} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="held" onPress={() => cardPress('تأكيد / فتح الحركة')} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="expired" onPress={() => cardPress('تأكيد / فتح الحركة')} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">عدة أفعال (§5.6) — حفظ جزئي و«تأكيد الكل» يقول العدد</span>
@@ -893,7 +901,7 @@ function AskDraftCardGarden() {
               { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} /> },
               { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'حساب · اليوم', value: <Money value={25} /> },
             ]}
-            onPress={() => { }}
+            onPress={() => cardPress('تأكيد / فتح الحركة')}
           />
           <AskDraftCard
             title="حُفظ 2 من 3"
@@ -902,7 +910,7 @@ function AskDraftCardGarden() {
               { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} />, state: 'failed' },
               { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'حساب · اليوم', value: <Money value={25} />, state: 'saved' },
             ]}
-            onPress={() => { }}
+            onPress={() => cardPress('تأكيد / فتح الحركة')}
           />
         </div>
       </div>
@@ -918,10 +926,11 @@ function AskDraftCardGarden() {
             { label: 'دفعت لك', value: <Money value={20} /> },
             { label: 'سترجع لها', value: <Money value={20} /> },
           ]}
-          onPress={() => { }}
+          onPress={() => cardPress('تأكيد / فتح الحركة')}
           onCancel={() => { }}
         />
       </div>
+      <PressLog text={cardLog} />
     </div>
   );
 }
@@ -934,10 +943,12 @@ function AskRepliesGarden() {
   const [spentShort, setSpentShort] = useState(0);
   const [spentLong, setSpentLong] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
+  // البند 256: كل ضغطة تترك أثراً — الرقيقان الأولان كانا يضبطان اختياراً لا يُعرض.
+  const [repliesLog, repliesPress] = usePressLog('الردود');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">قصير: كلها بلا وصف ولا تزيد على 16 حرفاً</span>
-        <AskReplies key={spentShort} options={['درج النقد', 'حساب', 'المخزنة']} onPress={setChosen} />
+        <AskReplies key={spentShort} options={['درج النقد', 'حساب', 'المخزنة']} onPress={(o) => { setChosen(o); repliesPress(o); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">طويل: وصف لخيار واحد يكفي لتحويل المجموعة كلها</span>
         <AskReplies
@@ -949,18 +960,19 @@ function AskRepliesGarden() {
             { label: 'تفصيل بنطال', caption: <>طلب 1168 · المتبقي <Money value={5} /></> },
             { label: 'دفعة عامة، بلا طلب', caption: 'تقضي من كل ما عليك' },
           ]}
-          onPress={setChosen}
+          onPress={(o) => { setChosen(o); repliesPress(o); }}
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">لحظة الاختيار — المختار يعلّم والبقية تختفي</span>
         <div className="lab-voice-host">
-          <AskReplies options={['غداً', 'الخميس 31/12', 'تاريخ آخر']} onPress={setChosen} />
+          <AskReplies options={['غداً', 'الخميس 31/12', 'تاريخ آخر']} onPress={(o) => { setChosen(o); repliesPress(o); }} />
           <Button variant="text" onPress={() => { setSpentShort((k) => k + 1); setSpentLong((k) => k + 1); }}>
             أعد مجموعة محايدة
           </Button>
           {chosen ? <span className="lab-label">اختير: {chosen}</span> : null}
         </div>
       </div>
+      <PressLog text={repliesLog} />
     </div>
   );
 }
@@ -1180,15 +1192,20 @@ function AskTrialGarden() {
 function AskConsentGarden() {
   const [value, setValue] = useState('كيف أصوّر منتجاتي؟');
   const [outcome, setOutcome] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  // البند 256: العيّنة المشغولة تبدأ مشغولة كما يقول سطرها («يُرسل الآن — الزران لا
+  // يعملان»)؛ فحص ds-lab-live يقرأ التعطيل عند الجرد، والزران المعطَّلان يُتركان
+  // له بصدق، وزر التبديل يعيدهما.
+  const [busy, setBusy] = useState(true);
+  // البند 256: الضغطة نفسها مرتين لا تُعدّ تغييراً — العدّاد يجعل كل ضغطة أثراً.
+  const [consentLog, consentPress] = usePressLog('الإذن');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <AskConsent
           value={value}
           onChange={setValue}
-          onSend={(text) => setOutcome(`أُرسل إلى المساعد الذكي: ${text}`)}
-          onRefuse={() => setOutcome('حسناً، لم أُرسل شيئاً.')}
+          onSend={(text) => { setOutcome(`أُرسل إلى المساعد الذكي: ${text}`); consentPress('أرسل السؤال'); }}
+          onRefuse={() => { setOutcome('حسناً، لم أُرسل شيئاً.'); consentPress('لا ترسل'); }}
         />
         {outcome ? <span className="lab-label">{outcome}</span> : null}
       </div>
@@ -1197,9 +1214,10 @@ function AskConsentGarden() {
           <Button size="sm" variant="secondary" onPress={() => setBusy((b) => !b)}>
             {busy ? 'انتهى الإرسال' : 'يُرسل الآن'}
           </Button>
-          <AskConsent value={value} onChange={setValue} onSend={(text) => setOutcome(`أُرسل إلى المساعد الذكي: ${text}`)} onRefuse={() => setOutcome('حسناً، لم أُرسل شيئاً.')} busy={busy} />
+          <AskConsent value={value} onChange={setValue} onSend={(text) => { setOutcome(`أُرسل إلى المساعد الذكي: ${text}`); consentPress('أرسل السؤال'); }} onRefuse={() => { setOutcome('حسناً، لم أُرسل شيئاً.'); consentPress('لا ترسل'); }} busy={busy} />
         </div>
       </div>
+      <PressLog text={consentLog} />
     </div>
   );
 }

@@ -256,6 +256,15 @@ describe('AskDraftCard (MICRO-ASK-CHAT-1.0 §5, القرار 84)', () => {
     expect(css).toMatch(/\.mds-ask-draft-header\s*\{[^}]*flex-wrap:\s*wrap/);
   });
 
+  it('البند 300(2): شرح الصف («28/12») معزول كقيمة — لا ينقلب ولا ينكسر', () => {
+    const { container } = render(
+      <AskDraftCard title="3 أشياء للتأكيد" items={[{ icon: <OpExpenseIcon size={20} />, label: 'فعل', caption: '28/12', value: <Money value={45} /> }]} onPress={() => {}} />,
+    );
+    const caption = container.querySelector('.mds-ask-draft-row-caption') as HTMLElement;
+    expect(caption.textContent).toBe('28/12');
+    expect(caption.querySelector('bdi[dir="ltr"]')?.textContent).toBe('28/12');
+  });
+
   it('§5.6 items: «تأكيد الكل ({count})» says the count, the first five show when eight, and the partial save paints its rows', () => {
     const onPress = vi.fn();
     const items = Array.from({ length: 8 }, (_, i) => ({

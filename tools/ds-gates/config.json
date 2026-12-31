@@ -1927,7 +1927,15 @@
         "reason": "قناع شفافية لا لون (بند DIAGNOSIS 236 وأمر المنسق 29/12): تدرجات mask-image في SlideName تستخدم #000 كتوقف ألفا كاملة — القناع يقرأ الشفافية وحدها فالقيمة لا تُرسم لوناً في الصفحة، ورمز لون مكافئ يبقى بلا معنى وظيفياً",
         "refs": "DIAGNOSIS-PHONE.md البند 236 (رصد الرابع) وأمر المنسق 29/12 «#000 في mask-image قناع شفافية لا لون» — micro-r7/1/06-rows مرجع SlideName: الأسطر 24 و25 و29 و30 و34 و35 أزواج مسبقة وغير مسبقة لتدرجات قناع المشي"
       }
+    ],
+    "ds/src/components/ChoiceGrid/ChoiceGrid.css": [
+      {
+        "value": "279px",
+        "reason": "شرط عمودين ChoiceGrid: خلية تحت 88 — الرمز size.choice-grid-2col-max (279) حرفياً لأن var() لا يُحلّ داخل شرط @container (ROUND-FIX B6، تصحيح الدفعة 3؛ كان الشرط مكتوباً بvar() فرفضه المتصفح ولم تنهار الشبكة أبداً)",
+        "refs": "micro-r5/1-components/README.md §5 («أرقام شروط @media و@container لا تقبل رمزاً») — القرار 91؛ ROUND-FIX B6 (1/1/2027)"
+      }
     ]
+
   },
   "_sim_raw_note": "جولة المكوّنات البند 2 (ds-sim-raw.py): أدوات المحاكي مستثناة بالاسم من عدّ الرسم الخام — ليست من التصميم (ROUND-COMPONENTS.md «الاستثناء»). ما عداها من ds/sim/src له سطر في sim_raw_pins، والرقم ينزل ولا يزيد.",
   "sim_raw_exempt_files": {
