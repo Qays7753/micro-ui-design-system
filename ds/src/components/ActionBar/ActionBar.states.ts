@@ -14,7 +14,6 @@ export const ActionBarStates = [
   'loading',
   'contentMore',
   'scrolledToEnd',
-  'keyboardOpen',
-] as const;
+  'keyboardOpen', 'choices', 'pane'] as const;
 
 export type ActionBarStateId = (typeof ActionBarStates)[number];

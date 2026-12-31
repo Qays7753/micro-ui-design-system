@@ -519,7 +519,10 @@ function NextAllFiltersBody({ draft, setDraft, onApply }: { draft: FiltersDraft;
       </FilterGroup>
       <ActionBar
         label={noneAction ? noneAction.label : MK.results.viewN(count)}
-        caption={noneAction?.caption}
+        /* 276/8: سطر السبب فوق زر الإصلاح — تركيب المكتبة نفسه (SearchFilters
+           ‏.mds-filter-none في خانة leadingContent، MICRO-R7 3/10) بدل
+           caption وقاعدة market.css التي كانت تعيد تنسيقه من الخارج. */
+        leadingContent={noneAction ? <p className="mds-filter-none">{noneAction.caption}</p> : undefined}
         onPress={() => {
           if (noneAction) {
             noneAction.apply();

@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -286,6 +286,32 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
             trailing={<AskButton onPress={onAsk} />}
           />
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** MICRO-ADMIN A: the decision bar specimen — three decisions, each
+ *  firing its own; the accepted presses are counted in the label. */
+function AdminDecisionBarRow() {
+  const [accepted, setAccepted] = useState(0);
+  const [rejected, setRejected] = useState(0);
+  const [edited, setEdited] = useState(0);
+  return (
+    <div className="lab-row lab-row--full" data-ds-check="action-bar-choices">
+      <span className="lab-label">{ar['lab.actionBar.choices'].text} (اقبل {accepted} · تعديل {edited} · رفض {rejected})</span>
+      <div className="lab-bar-stage">
+        <ActionBar
+          label="اقبل"
+          placement="pane"
+          guardKey={`item-${accepted + rejected + edited}`}
+          onPress={() => setAccepted((n) => n + 1)}
+          choices={[
+            { label: 'يحتاج تعديلاً', onPress: () => setEdited((n) => n + 1) },
+            { label: 'ارفض', tone: 'problem', onPress: () => setRejected((n) => n + 1) },
+          ]}
+          leading
+        />
       </div>
     </div>
   );
@@ -3500,6 +3526,12 @@ const NOTIF_DEMO_IDS = {
               />
             </div>
           </div>
+          {/* MICRO-ADMIN (A، معتمد 31/12/2026): شريط القرار — `choices`
+              قرارات أخرى بجانب الأساسي (على الهاتف صف تحت الأساسي بعرضه
+              كله)، و`placement="pane"` يثبّته أسفل الجزء الذي يتمرر، و`guardKey`
+              يهمل كل ضغطة motion.decision-guard-ms بعد تغيّر العنصر. عدّاد
+              القبول يظهر أن كل زر يطلق فعلَه وحده. */}
+          <AdminDecisionBarRow />
         </section>
 
 
@@ -4008,57 +4040,67 @@ const NOTIF_DEMO_IDS = {
               {/* MICRO-R7 13 §2: the specimen rides the component's own
                   fixed head («حسابي») like the live panel — بلا نسختين. */}
               <SidePanel open presentation title="حسابي" onDismiss={() => undefined}>
-                <div className="lab-account-head">
-                  <div className="lab-account-head-row">
-                    <span className="lab-account-mark lab-account-mark--static">
-                      <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={parties[0]} />
-                      <span className="lab-account-camera" aria-hidden="true">
-                        <CameraIcon />
+                {/* MICRO-PANEL-2.0 (معتمد كما هو؛ جولة الإصلاح 31/12/2026،
+                    ROUND-FIX القسم 7 البند 3): محتوى اللسان تركيب من
+                    ObjectRow وSurface بلا مكوّن جديد — بطاقة المشروع
+                    (صورة 64 واسم بسطرين واسمك ودورك)، ثم صفّاها، ثم
+                    مجموعات بيضاء باستدارة xl على أرضية رمادية، ودائرة
+                    ملوّنة لكل فئة (project/account/app)، والسطر الشارح
+                    تحت كل فئة، والكثافة المدمجة (64 بسطرين و56 بسطر). */}
+                <div className="lab-panel-groups">
+                  <Surface radius="xl" className="lab-panel-card">
+                    <div className="lab-panel-project">
+                      <span className="lab-account-mark lab-account-mark--static">
+                        <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={projects[0]} />
+                        <span className="lab-account-camera" aria-hidden="true">
+                          <CameraIcon />
+                        </span>
                       </span>
-                    </span>
-                  </div>
-                  <h2 className="mds-type-title-card lab-account-name" tabIndex={-1}>
-                    {parties[0]}
-                  </h2>
-                  <div className="mds-type-body lab-account-line">{projects[0]}</div>
-                  <div className="mds-type-caption lab-account-role">{t('role.owner')}</div>
-                </div>
-                <Section label={t('account.myProjects')}>
-                  <Surface>
-                    {projects.slice(0, 2).map((name, i) => (
-                      <ObjectRow
-                        key={name}
-                        label={name}
-                        caption={t('role.owner')}
-                        leading={<EntityMark size="md" value={name} />}
-                        trailing={i === 0 ? <SelectedIcon size={16} /> : undefined}
-                      />
-                    ))}
+                      <span className="lab-panel-project-text">
+                        <span className="mds-type-title-card lab-panel-project-name">{projects[0]}</span>
+                        <span className="mds-type-caption">{parties[0]}، {t('role.owner')}</span>
+                      </span>
+                      <ChevronDownIcon className="lab-panel-project-chevron" />
+                    </div>
+                    <ObjectRow
+                      label={t('account.settingsProject')}
+                      density="tight"
+                      leadingTone="project"
+                      leading={<ProjectsBadgeIcon weight="fill" size={20} />}
+                    />
+                    <ObjectRow
+                      label={t('panel.tools')}
+                      density="tight"
+                      leadingTone="project"
+                      leading={<ProjectsBadgeIcon weight="fill" size={20} />}
+                    />
                   </Surface>
-                </Section>
-                <Surface>
-                  <ObjectRow
-                    label={t('button.hideAmounts')}
-                    caption={t('account.hideAmountsHint')}
-                    leading={<AmountsHiddenIcon size={20} />}
-                    trailing={<Toggle label={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
-                  />
-                  <ObjectRow
-                    label={t('account.notifications')}
-                    leading={<NotificationsIcon size={20} />}
-                    trailing={<span className="mds-type-caption lab-account-notif-on">{t('account.notificationsOn')}</span>}
-                  />
-                </Surface>
-                <Surface>
-                  <ObjectRow label={t('account.settingsProject')} caption={projects[0]} leading={<SettingsProjectIcon />} />
-                  <ObjectRow label={t('account.settingsApp')} leading={<SettingsAppIcon />} />
-                  <ObjectRow label={t('account.settingsAccount')} leading={<SettingsAccountIcon />} />
-                </Surface>
-                <Surface>
-                  <ObjectRow label={t('account.help')} leading={<HelpIcon />} />
-                  <ObjectRow label={t('account.signOut')} leading={<SignOutIcon />} />
-                </Surface>
-                <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+                  <Surface radius="xl" className="lab-panel-card">
+                    <ObjectRow label={t('panel.myInfo')} caption={t('panel.myInfoLine')} density="tight" leadingTone="account" leading={<ProfileIcon weight="fill" size={20} />} />
+                    <ObjectRow label={t('panel.myProjectsRoles')} caption={t('panel.myProjectsRolesLine')} density="tight" leadingTone="account" leading={<UserPlusIcon size={20} />} />
+                    <ObjectRow label={t('panel.signInSecurity')} caption={t('panel.signInSecurityLine')} density="tight" leadingTone="account" leading={<SafetyShieldIcon size={20} />} />
+                  </Surface>
+                  <Surface radius="xl" className="lab-panel-card">
+                    <ObjectRow
+                      label={t('button.hideAmounts')}
+                      caption={hidden ? t('panel.amountsHiddenNow') : t('panel.amountsShownNow')}
+                      density="tight"
+                      layout="share"
+                      leadingTone="app"
+                      leading={<AmountsHiddenIcon size={20} />}
+                      trailing={<Switch switchLabel={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
+                    />
+                    <ObjectRow label={t('account.notifications')} caption={t('panel.notificationsLine')} density="tight" leadingTone="app" leading={<NotifyFillIcon size={20} />} trailing={<span className="mds-type-caption">{t('panel.notificationsWorks')}</span>} />
+                    <ObjectRow label={t('panel.install')} caption={t('panel.installLine')} density="tight" leadingTone="app" leading={<DeviceIcon size={20} />} />
+                    <ObjectRow label={t('account.help')} caption={t('panel.helpLine')} density="tight" leadingTone="app" leading={<HelpFillIcon size={20} />} />
+                    <ObjectRow label={t('panel.about')} caption={t('panel.aboutLine')} density="tight" leadingTone="app" leading={<InfoIcon size={20} />} />
+                  </Surface>
+                  <Surface radius="xl" className="lab-panel-card">
+                    <ObjectRow label={t('panel.switchAccount')} density="tight" leadingTone="account" leading={<UserSwitchIcon size={20} />} />
+                    <ObjectRow label={t('account.signOut')} density="tight" danger leading={<SignOutIcon size={20} />} />
+                  </Surface>
+                  <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+                </div>
               </SidePanel>
             </div>
           </div>

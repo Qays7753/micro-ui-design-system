@@ -1,4 +1,4 @@
-import { render, fireEvent, cleanup } from '@testing-library/react';
+import { render, fireEvent, cleanup, screen } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -166,3 +166,36 @@ describe('ActionBar (BRIEF 9.2, 23.16, 27.3/27.4)', () => {
     expect(action.className).toContain('mds-button--primary');
   });
 });
+
+describe('MICRO-ADMIN: the decision bar', () => {
+  const tap = (el: Element) => fireEvent.click(el, { detail: 0 });
+  it('without the new props the bar is the one it was', () => {
+    const { container } = render(<ActionBar label="احفظ" onPress={() => {}} />);
+    expect(container.querySelector('.mds-action-bar')!.className).toBe('mds-action-bar mds-action-bar--more');
+    expect(container.querySelectorAll('button')).toHaveLength(1);
+  });
+  it('shows up to three decisions, and each fires its own', () => {
+    const accept = vi.fn();
+    const edit = vi.fn();
+    const reject = vi.fn();
+    render(<ActionBar placement="pane" label="اقبل" onPress={accept} choices={[{ label: 'يحتاج تعديلاً', onPress: edit }, { label: 'ارفض', tone: 'problem', onPress: reject }]} />);
+    tap(screen.getByRole('button', { name: 'ارفض' }));
+    expect([accept, edit, reject].map((f) => f.mock.calls.length)).toEqual([0, 0, 1]);
+  });
+  it('ignores a press right after the item changed, then answers', () => {
+    const accept = vi.fn();
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    const { rerender } = render(<ActionBar label="اقبل" onPress={accept} guardKey="a" />);
+    tap(screen.getByRole('button'));
+    expect(accept).toHaveBeenCalledTimes(1);
+    rerender(<ActionBar label="اقبل" onPress={accept} guardKey="b" />);
+    clock.mockReturnValue(1500);
+    tap(screen.getByRole('button'));
+    expect(accept).toHaveBeenCalledTimes(1);
+    clock.mockReturnValue(1700);
+    tap(screen.getByRole('button'));
+    expect(accept).toHaveBeenCalledTimes(2);
+    clock.mockRestore();
+  });
+});
+
