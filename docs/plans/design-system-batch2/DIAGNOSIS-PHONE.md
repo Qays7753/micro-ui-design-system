@@ -2820,3 +2820,15 @@
 - **الرصد (الرابع، على الشجرة المدموجة مع main ‏8596fc472):** `uv run python tools/ds-gates/ds-props.py` يعطي ‏1 ok و4 فاشلة: ‏`ds/src/components/DatePicker/DatePicker.types.ts:26 prop 'typed' is outside the unified 23.18 vocabulary` مع خاصيتَي ObjectRow ‏`leadingTone` و`trailingBeside` (البند 303 مفتوح للثالث). الخاصية من رقعة لوحة الإدارة للثالث (‏7c5aadf66: التاريخ المكتوب ‏DD/MM/YYYY).
 - **المطلوب من الثالث:** إضافة `typed` إلى `unified_props` في `tools/ds-gates/config.json` مع ملاحظة في `unified_props_notes` (كما سُجّلت خيارات الأدمون الأخرى)، أو اسم من المعجم 23.18.
 - **الحالة:** مفتوحة عند الثالث.
+
+### 367. `ds-layout` على webkit: مركز زر أيقونة ثانوي مغطّى بزر أيقونة — عيّنتا «اعرض كقائمة» في month-grid أو tool-row — للثالث (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على main ‏8409023b3، ‏`uv run python tools/ds-gates/ds-layout.py`):** ‏`m23: 2 covered interactive centers: button.mds-icon-button.mds-icon-button--secondary center covered by button.mds-icon-button; button.mds-notification-row-open center covered by button.mds-button.mds-button--secondary` — الأول جديد والثاني معروف للخامس (البند 304). ‏chromium نظيف. الأزرار الثانوية من نوع أيقونة في المختبر على webkit: ‏«اعرض كقائمة» في ‏month-grid ‏(موضعان) و«المنتجات/اعرض كقائمة/المحفوظة/إعلاناتي» في ‏tool-row — كلها عيّنات الثالث.
+- **الدليل:** `uv run python tools/ds-gates/ds-layout.py --engine webkit` ثم تضييق الشريحة بالقسم.
+- **المطلوب من الثالث:** أن لا يغطّي زر أيقونة مركز زر آخر في العيّنتين على webkit (فجوة ‏`layout.touch-gap-min` ‏8 على الأقل بين مراكز المنطقتين).
+- **الحالة:** مفتوحة عند الثالث.
+
+### 368. `ds-motion`: ‏`.mds-disclosure-content` يتحرك تحت تفضيل تقليل الحركة — للخامس (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على main ‏8409023b3، المحركان):** `uv run python tools/ds-gates/ds-motion.py` يعطي ‏0 ok و4 فاشلة: ‏`<div .mds-disclosure-content> still animates under prefers-reduced-motion (state running, 0.2s)`. المكوّن للخامس (‏Disclosure، رقعة ‏R3/7 في ‏44c0ee423).
+- **الدليل:** `uv run python tools/ds-gates/ds-motion.py --engine chromium`.
+- **المطلوب من الخامس:** قاعدة `@media (prefers-reduced-motion: reduce)` توقف حركة فتح ‏Disclosure (‏23.14: الحركات تتوقف).
+- **الحالة:** مفتوحة عند الخامس.
