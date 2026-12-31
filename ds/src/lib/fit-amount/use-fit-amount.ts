@@ -97,22 +97,37 @@ export function edgesAvailable(el: HTMLElement, natural: number): number {
   const vw = document.documentElement.clientWidth;
   // Fully off-screen (a closed side panel, an off-canvas page): nothing to decide.
   if (r.right <= 0 || r.left >= vw) return Infinity;
-  let over = Math.max(r.right - vw, -r.left);
   const parent = el.parentElement;
+  let over = 0;
+  // A SCROLLER (chips, a week strip) is meant to carry content past its
+  // edge: a run inside one answers to nothing — not its parent, not the
+  // scroller, not the viewport.
+  let scrolled = false;
+  let box = parent;
   if (parent) {
-    const p = edges(parent);
-    over = Math.max(over, r.right - p.right, p.left - r.left);
+    const po = getComputedStyle(parent).overflowX;
+    if (po === 'auto' || po === 'scroll') scrolled = true;
+    else {
+      const p = edges(parent);
+      over = Math.max(r.right - p.right, p.left - r.left);
+    }
   }
-  let clip = parent;
-  while (clip && clip !== document.body) {
-    const ox = getComputedStyle(clip).overflowX;
-    if (ox === 'hidden' || ox === 'clip') break;
-    clip = clip.parentElement;
+  // Up to the nearest box that cuts or scrolls horizontally.
+  while (box && box !== document.body) {
+    const ox = getComputedStyle(box).overflowX;
+    if (ox === 'hidden' || ox === 'clip') {
+      const c = edges(box);
+      over = Math.max(over, r.right - c.right, c.left - r.left);
+      break;
+    }
+    if (ox === 'auto' || ox === 'scroll') {
+      scrolled = true;
+      break;
+    }
+    box = box.parentElement;
   }
-  if (clip && clip !== document.body) {
-    const c = edges(clip);
-    over = Math.max(over, r.right - c.right, c.left - r.left);
-  }
+  // The viewport is the edge the user sees — unless a scroller owns the run.
+  if (!scrolled) over = Math.max(over, r.right - vw, -r.left);
   return over <= FIT_SLACK ? Infinity : natural - over;
 }
 

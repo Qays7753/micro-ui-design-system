@@ -342,11 +342,16 @@ describe('HeroSurface 200% unit ride (the repair round, item 7c)', () => {
   // the number WITH its unit: the drop to number-lg now engages when
   // the whole LINE does not fit. The behavioral proof rides
   // probe-hero-unit-200.py on both engines; these lock the contract.
-  it('the measurer reads the unit beside the digits (the source contract)', () => {
+  // ROUND-FIX A1: the one-step measurer became the shared fit rule
+  // (lib/fit-amount — measured WIDTH down the type scale, R3/1); the unit
+  // still rides every measurement, now through the hook's unit resolver.
+  it('the fit reads the unit beside the digits (the source contract)', () => {
     const source = readFileSync(join(__dirname, 'HeroSurface.tsx'), 'utf8');
-    const effect = source.slice(source.indexOf('useLayoutEffect(() => {'));
-    expect(effect.slice(0, 2400)).toContain("querySelector(':scope > .mds-hero-unit')");
-    expect(effect.slice(0, 2400)).toContain('unit.cloneNode(true)');
+    const fit = source.slice(source.indexOf('useFitAmount({'));
+    expect(fit.slice(0, 600)).toContain("querySelector(':scope > .mds-hero-unit')");
+    expect(fit.slice(0, 600)).toContain('FIT_LADDERS.hero');
+    expect(fit.slice(0, 600)).toContain("closest('.mds-hero-amount')");
+    expect(source).not.toContain('mds-hero-value-measure');
   });
 
   it('the settled DOM never carries the measurer NOR a cloned unit — the real unit stays the visual\'s own child', () => {
