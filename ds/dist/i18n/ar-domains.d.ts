@@ -1364,6 +1364,14 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "tile (J07) — بطاقات أول يوم برسوم النموذج";
     };
+    readonly 'lab.stepList.lg': {
+        readonly kind: "help";
+        readonly text: "size=\"lg\" — خطوات رحلة الدخول (J04/J16)";
+    };
+    readonly 'lab.inlineBanner.sm': {
+        readonly kind: "help";
+        readonly text: "size=\"sm\" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)";
+    };
     readonly 'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";

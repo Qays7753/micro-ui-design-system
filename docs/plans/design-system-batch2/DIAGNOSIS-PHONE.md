@@ -2803,6 +2803,11 @@
 - **المطلوب:** إخراج العنصر من المصفوفة (نصوص aria وحدها في المصفوفة، وMoney في الJSX)، ثم `npm run lint` داخل `ds/` أخضر.
 - **الحالة:** مفتوحة عند المنسق (رصدها الخامس فقط هنا).
 
+### 308. بوابتان حمراوان على main قبل رفع StepList/InlineBanner (‏2b96b8a8e): مثبّت ds-sim-raw لملف sim.css (24 لا 25)، وتكرار CSS بين Radio وFundPicker (ds-dup) — لصاحبَي آخر تعديل (رصد الأول، 1/1/2027)
+- **ds-sim-raw:** `ds/sim/src/sim.css: 22 < pinned 24 — lower the pin to 24` على main بعد الدمج (آخر تعديل sim.css في دمج 24e1fedeb)؛ المطلوب من حاذف القاعدتين إنزال المثبّت إلى 22.
+- **ds-dup:** `Radio.css:81` و`FundPicker.css:93` يشتركان في كتلة 5 إعلانات (‏`display: inline-flex; align-items: center; gap: …`) من رفعة الخامس 44c0ee423 (سطر خطأ Checkbox/Radio)؛ المطلوب من صاحبها فصل إحداهما (كتلة مشتركة أو صنف مختلف).
+- **الحالة:** مفتوحة عند صاحب كل تعديل.
+
 ### 365. `ds-measure`: ‏`checkbox #3@f200` الفجوة بين المربع والكلام ‏−10px على خط 200% (المطلوب 12) — للخامس (رصد الوكيل الرابع، 1/1/2027)
 - **الرصد (الرابع، على الشجرة المدموجة مع main ‏3a420a62b، المحركان):** `uv run python tools/ds-gates/ds-measure.py` يعطي ‏`[checkbox #3@f200] gap -10.00px != 12px (tolerance ±0.5px, {'from': '.mds-checkbox-box', 'to': '.mds-checkbox-text', 'px': 12})`. العيّنة الثالثة هي عيّنة سطر الخطأ الذي أضافه الخامس في ‏C9 (الرقعة ‏44c0ee423): على خط 200% يخرج المربع والكلام عن الخانة فتلتقيان بالسالب.
 - **الدليل:** `uv run python tools/ds-gates/ds-measure.py --engine chromium`.
