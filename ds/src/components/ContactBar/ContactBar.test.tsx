@@ -216,15 +216,59 @@ describe('ContactBar pair="channel" + offline (13-market S14)', () => {
     expect(container.querySelector('.mds-contact-bar--channel')).not.toBeNull();
   });
 
-  it('primaryChannel swaps the PLACES alone, not the colors (S14 «يتبدل المكان، لا اللون»)', () => {
-    const { container } = render(<ContactBar value="079 123 4567" label={NAME} pair="channel" primaryChannel="whatsapp" />);
-    const row = container.querySelector('.mds-contact-bar-row');
-    const first = row?.children[0] as HTMLElement;
-    expect(first.className).toContain('mds-contact-bar-channel-whatsapp');
-    const links = row?.querySelectorAll('.mds-contact-bar-link');
-    expect(links?.length).toBe(2);
-    // the colors ride the channel classes, never the primary/secondary swap
-    expect(first.className).not.toContain('mds-button--primary');
+  it('D1: the channel pair never swaps — «اتصل» first (the right in RTL) whatever the preference; the preference is one line above (S14 «يتبدل المكان» superseded 31/12/2026)', () => {
+    for (const primaryChannel of ['whatsapp', 'call'] as const) {
+      const { container } = render(<ContactBar value="079 123 4567" label={NAME} pair="channel" primaryChannel={primaryChannel} />);
+      const row = container.querySelector('.mds-contact-bar-row') as HTMLElement;
+      const [first, second] = [row.children[0] as HTMLElement, row.children[1] as HTMLElement];
+      expect(first.textContent).toBe(ar['contact.call'].text);
+      expect(first.className).toContain('mds-contact-bar-channel-call');
+      expect(second.textContent).toBe(ar['contact.whatsapp'].text);
+      expect(second.className).toContain('mds-contact-bar-channel-whatsapp');
+      // the colors ride the channel classes, never the primary/secondary swap
+      expect(first.className).not.toContain('mds-button--primary');
+      expect(second.className).not.toContain('mds-button--primary');
+      // the preference line: the owner's literal text, directly above the pair
+      const line = container.querySelector('.mds-contact-bar-preference') as HTMLElement;
+      expect(line.textContent).toBe(ar[primaryChannel === 'whatsapp' ? 'contact.prefersWhatsapp' : 'contact.prefersCall'].text);
+      expect(line.textContent).toBe(primaryChannel === 'whatsapp' ? 'يفضّل المورد واتساب' : 'يفضّل المورد الاتصال');
+      expect(line.nextElementSibling).toBe(row);
+      expect(line.className).toContain('mds-type-caption');
+    }
+  });
+
+  it('D1: without a preference the channel pair has no line, and the links pair keeps its old swap', () => {
+    const plain = render(<ContactBar value="079 123 4567" label={NAME} pair="channel" />);
+    expect(plain.container.querySelector('.mds-contact-bar-preference')).toBeNull();
+    const links = render(<ContactBar value="079 123 4567" label={NAME} pair="links" primaryChannel="whatsapp" />);
+    // the OLD variant (labelled قديم): unchanged — the preferred button is first, no line
+    expect(links.container.querySelector('.mds-contact-bar-preference')).toBeNull();
+    const row = links.container.querySelector('.mds-contact-bar-row') as HTMLElement;
+    expect((row.children[0] as HTMLElement).textContent).toBe(ar['contact.whatsapp'].text);
+  });
+
+  it('D1: the preference line rides under the status line and above the pair, and with status both show', () => {
+    const { container } = render(
+      <ContactBar value="079 123 4567" label={NAME} pair="channel" primaryChannel="call" status={{ text: 'خارج ساعات التواصل' }} />,
+    );
+    const bar = container.querySelector('.mds-contact-bar') as HTMLElement;
+    const order = Array.from(bar.children).map((c) => c.className.split(' ')[0]);
+    expect(order.indexOf('mds-contact-bar-status')).toBeLessThan(order.indexOf('mds-contact-bar-preference'));
+    expect(order.indexOf('mds-contact-bar-preference')).toBeLessThan(order.indexOf('mds-contact-bar-row'));
+  });
+
+  it('R5/6: the buttons are anchors but never underlined — the CSS contract', () => {
+    const css = readFileSync(join(__dirname, 'ContactBar.css'), 'utf8');
+    expect(css).toMatch(/\.mds-contact-bar-link\s*\{[^}]*text-decoration:\s*none;/);
+  });
+
+  it('R2/1: the bottom number line rides the shared isolation too (bdi dir=ltr, nowrap) — never splits at 200%', () => {
+    const { container } = render(<ContactBar value="079 123 4567" label="أ" showNumber numberLine="bottom" />);
+    const bottom = container.querySelector('.mds-contact-bar-number--bottom') as HTMLElement;
+    const bdi = bottom.querySelector('bdi.mds-isolated-value') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.getAttribute('dir')).toBe('ltr');
+    expect(bdi.textContent).toBe('079 123 4567');
   });
 
   it('offline: both buttons sit neutral with NO href — the links never open (S14 بلا إنترنت)', () => {
