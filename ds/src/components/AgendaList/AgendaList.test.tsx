@@ -338,3 +338,50 @@ describe('R2-S4 (العين الجديدة): الرأس اللاصق تحت ست
     expect(css).not.toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-bars\)/s);
   });
 });
+
+describe('AgendaList — detail (أمر المالك، جولة المكوّنات: الطلب صف واحد في كل مكان) والهامش مرة واحدة', () => {
+  it('الصف بـdetail يُرسم OrderRow بخصائصه، وبلا detail يبقى ObjectRow، والسطح density=list', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <AgendaList
+        mark={false}
+        headerFormat="numeric"
+        items={[
+          {
+            label: 'اليوم',
+            count: 'طلبان',
+            rows: [
+              { label: 'شمعة', time: '9:00', detail: { label: 'شمعة معطرة', caption: ['طلب 1192'], value: '9:00 ص', onPress } },
+              { label: 'قارورة', time: '10:00', onPress },
+            ],
+          },
+        ]}
+      />,
+    );
+    const surface = container.querySelector('.mds-surface')!;
+    expect(surface.classList.contains('mds-surface--list')).toBe(true);
+    const rows = [...container.querySelectorAll('[data-ds-row]')];
+    expect(rows).toHaveLength(2);
+    expect(rows[0]!.classList.contains('mds-order-row')).toBe(true);
+    expect(rows[0]!.querySelector('.mds-object-row-value')?.textContent).toContain('9:00');
+    const content = rows[0]!.querySelector('.mds-order-row-content')!;
+    fireEvent.pointerDown(content, { pointerId: 1 });
+    fireEvent.pointerUp(content, { pointerId: 1 });
+    expect(onPress).toHaveBeenCalled();
+    expect(rows[1]!.classList.contains('mds-order-row')).toBe(false);
+    expect(rows[1]!.classList.contains('mds-object-row--share')).toBe(true);
+  });
+});
+
+describe('AgendaList — جولة المكوّنات (أمر المالك، البند 3): خيار المسافات', () => {
+  it('tight: المجموعات متراصة وسياق رسم معزول — صنف على الجذر وقاعدة في CSS المكوّن', () => {
+    const items = [{ label: 'اليوم', rows: [{ label: 'سلمى الحوراني', caption: 'فستان سهرة', time: '4:00 م' }] }];
+    const { container, rerender } = render(<AgendaList items={items} />);
+    expect(container.querySelector('.mds-agenda-list--tight')).toBeNull();
+    rerender(<AgendaList items={items} tight />);
+    expect(container.querySelector('.mds-agenda-list.mds-agenda-list--tight')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list--tight \{\s*gap: 0;\s*isolation: isolate;\s*\}/);
+    expect(css).toMatch(/\.mds-agenda-list--tight \.mds-agenda-list-group \{\s*gap: 0;\s*\}/);
+  });
+});

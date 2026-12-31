@@ -33,6 +33,7 @@ export function ProjectSwitcher({
   src,
   target = 'sheet',
   appearance = 'default',
+  leading,
   expanded,
   onPress,
   className,
@@ -50,6 +51,7 @@ export function ProjectSwitcher({
   const classes = [
     'mds-project-switcher',
     panel ? 'mds-project-switcher--panel' : '',
+    leading === false ? 'mds-project-switcher--no-mark' : '',
     isPressed ? 'mds-project-switcher--pressed' : '',
     className,
   ]
@@ -58,7 +60,11 @@ export function ProjectSwitcher({
 
   // The default appearance keeps 9.1's caret rule (target="panel" keeps
   // it always — ب1).
-  const showCaret = target === 'panel' || panel ? true : !locked;
+  /* `locked` داخل شكل اللوحة (appearance="panel"، رأس بطاقة الحساب K01):
+   * لا قائمة مشاريع تُفتح تحت الرأس فلا سهم — عقد target="panel" (السهم
+   * دائماً لأن اللوحة تُفتح) يبقى لمدخل اللوحة خارجها كما هو (ب1/ب8).
+   * جولة المكوّنات — البند 5. */
+  const showCaret = panel && locked ? false : target === 'panel' || panel ? true : !locked;
 
 
   return (
@@ -74,14 +80,16 @@ export function ProjectSwitcher({
       {...rest}
       {...pressProps}
     >
-      <span className="mds-project-switcher-mark">
-        <EntityMark
-          size="sm"
-          variant="canvas"
-          value={label}
-          src={subject === 'person' ? src : undefined}
-        />
-      </span>
+      {leading === false ? null : (
+        <span className="mds-project-switcher-mark">
+          <EntityMark
+            size="sm"
+            variant="canvas"
+            value={label}
+            src={subject === 'person' ? src : undefined}
+          />
+        </span>
+      )}
       <span className="mds-project-switcher-text">
         <span
           className={[

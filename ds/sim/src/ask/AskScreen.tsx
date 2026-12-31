@@ -246,6 +246,16 @@ export function __resetAskSession() {
   __resetAskJourney();
 }
 
+/** آخر سؤال جاء جوابه في المحادثة المفتوحة (البند 4: سؤال المتابعة بالفترة
+ *  «وبالشهر الماضي؟» يُفهم عليه) — الدورة المعلّقة (بلا جواب) تُتخطى. */
+export function lastAnsweredQuestion(): string | undefined {
+  for (let i = session.open.length - 1; i >= 0; i--) {
+    const t = session.open[i]!;
+    if (t.result !== null && !t.stopped && t.result.status === 'answer') return t.question;
+  }
+  return undefined;
+}
+
 /** الجلسة الحالية من خارج المكوّنات — مؤقتات الرحلة تقرأ الأحدث دائماً
  *  لا لقطة الرسم الذي وُلدت فيه (المتغير المحلي في المكوّن يظلله اسم
  *  الجلسة في الوحدة). */

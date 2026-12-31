@@ -25,12 +25,14 @@ import { AskButton, Button, NotificationsPage, Surface, Toast } from '@micro/ds'
 import { useSim, useSimDispatch } from '../state/store';
 import { useScrollRestore } from '../motion/scrollRestore';
 import { moneyText, projectView, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { deliveryPhotoUrl } from '../delivery/parts';
+import { SIM_DRIVER_ID } from '../delivery/reducer';
 import { marketSupplierById } from '../data/marketData';
 import { mySupplierId } from './market/marketParts';
 import { askVoiceLongPress } from '../ask/voice';
 import { arabicCount } from '../lib/arabicCount';
 import { ORDERS_NOUN } from '../texts';
-import { SIM_TODAY } from '../data';
+import { SIM_TODAY, PROJECTS } from '../data';
 import type { NotificationData } from '@micro/ds';
 import type { SimNotification } from '../data';
 
@@ -53,7 +55,9 @@ function dayWord(time: string): string {
 /** الصورة: السائق والمشروع والإعلان صورته، والإدارة أيقونة (§4).
  * صاحب الطلب (صالون لمسة) صورته كطلب مخبز الأصيل في النموذج n2. */
 const PHOTOS: Record<string, string> = {
-  omar: simPhotoDataUrl(1),
+  /* أمر المالك (جولة المكوّنات، البند 2د): صورة السائق المصدر نفسه
+     الذي تعرضه «التوصيل» (ملف المحاكاة الحقيقي) — لا الرسم البديل. */
+  omar: deliveryPhotoUrl(SIM_DRIVER_ID),
   listing: simPhotoDataUrl(2),
   salon: simPhotoDataUrl(3),
 };
@@ -274,17 +278,19 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
 /** §9: «رسالة الصباح» — رسالة واحدة، على الهاتف 8:00 ص، في يوم فيه شيء.
  * لا تدخل قائمة الإشعارات ولا تزيد عدد الجرس؛ الضغط يفتح «مشروعي
  * الآن». الشكل حرفياً من مثال المواصفة، بأرقام الحالة الحقيقية. */
-function MorningMessage({ line }: { line: string }) {
+function MorningMessage({ line, projectName }: { line: string; projectName: string }) {
   const dispatch = useSimDispatch();
   return (
     <div className="sim-morning-message">
-      <Surface>
+      {/* الهامش مرة واحدة (أمر المالك، جولة المكوّنات، البند 2ب): حشوة
+          الصف (الزر) وحدها — السطح بلا حشوة جانبية. */}
+      <Surface density="list">
         <button
           type="button"
           className="sim-morning-message-button"
           onClick={() => dispatch({ type: 'ui/navigate', screen: 'today', kind: 'forward' })}
         >
-          <span className="sim-morning-message-title">يومك في Zman Greens</span>
+          <span className="sim-morning-message-title">يومك في {projectName}</span>
           <span className="sim-morning-message-line">{line}</span>
         </button>
       </Surface>
@@ -379,7 +385,13 @@ export function NotificationsScreen() {
         footer="تبقى الإشعارات 30 يوماً"
         returnedId={returnedId ?? undefined}
         hidden={state.amountsHidden === true}
-        above={showMorning ? <MorningMessage line={morningBits} /> : null}
+        above={showMorning ? (
+          <MorningMessage
+            line={morningBits}
+            /* اسم المشروع المفتوح (البند 5 — جولة المكوّنات): كان ثابتاً «Zman Greens». */
+            projectName={PROJECTS.find((pr) => pr.id === state.project)?.name ?? PROJECTS[0]!.name}
+          />
+        ) : null}
         onBack={() => dispatch({ type: 'ui/back' })}
         onOpen={(id) => {
           const notif = rows.find((x) => x.row.id === id);

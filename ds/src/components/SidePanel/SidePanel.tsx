@@ -112,6 +112,7 @@ export function SidePanel({
   labelledBy,
   title,
   closeLabel,
+  layout = 'default',
   children,
   className,
   id,
@@ -839,7 +840,11 @@ export function SidePanel({
   /* The scroll lives in the BODY alone (13 §2: «التمرير انتقل من
      mds-side-panel-panel إلى mds-side-panel-body») — every host's content
      rides it, with or without the head. */
-  const body = <div ref={bodyRef} className="mds-side-panel-body">{children}</div>;
+  const body = (
+    <div ref={bodyRef} className={layout === 'list' ? 'mds-side-panel-body mds-side-panel-body--list' : 'mds-side-panel-body'}>
+      {children}
+    </div>
+  );
 
   return (
     <div

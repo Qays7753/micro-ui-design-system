@@ -1,0 +1,400 @@
+{
+  "360x740": {
+    "calendar_row": {
+      "classes": "mds-order-row mds-object-row mds-order-row--label-2",
+      "h": 92,
+      "padBlock": "10px",
+      "minH": "64px",
+      "textGap": "4px",
+      "padInline": "16px"
+    },
+    "orders": {
+      "grid": {
+        "marginInline": "-2px",
+        "left": 18,
+        "right": 346,
+        "cls": "mds-month-grid mds-month-grid--single mds-month-grid--tile"
+      },
+      "period": {
+        "h": 48,
+        "gap": "0px",
+        "cls": "mds-period-switcher mds-period-switcher--bar",
+        "left": 16,
+        "right": 344,
+        "wrap": false
+      },
+      "agenda": null,
+      "groupGap": null,
+      "late": null
+    },
+    "list_row": {
+      "classes": "mds-order-row mds-object-row mds-order-row--label-2",
+      "h": 92,
+      "padBlock": "10px",
+      "minH": "64px",
+      "textGap": "4px",
+      "padInline": "16px"
+    },
+    "list_orders": {
+      "grid": null,
+      "period": {
+        "h": 48,
+        "gap": "0px",
+        "cls": "mds-period-switcher mds-period-switcher--bar",
+        "left": 16,
+        "right": 344,
+        "wrap": false
+      },
+      "agenda": {
+        "gap": "0px",
+        "isolation": "isolate",
+        "cls": "mds-agenda-list mds-agenda-list--numeric"
+      },
+      "groupGap": "0px",
+      "late": null
+    },
+    "time": {
+      "line": {
+        "h": 48,
+        "w": 328
+      },
+      "time": {
+        "w": 134,
+        "inlineSize": "134px",
+        "cls": "mds-time-field",
+        "innerW": 86,
+        "left": 210
+      },
+      "duration": {
+        "w": 94,
+        "inlineSize": "94px",
+        "cls": "mds-duration-field",
+        "innerW": 94,
+        "left": 92
+      }
+    },
+    "late": {
+      "error": "Locator.scroll_into_view_if_needed: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"حفظ\", exact=True).last\n"
+    }
+  },
+  "320x568": {
+    "calendar_row": {
+      "classes": "mds-order-row mds-object-row mds-order-row--label-2",
+      "h": 112,
+      "padBlock": "10px",
+      "minH": "64px",
+      "textGap": "4px",
+      "padInline": "16px"
+    },
+    "orders": {
+      "grid": {
+        "marginInline": "-2px",
+        "left": 18,
+        "right": 306,
+        "cls": "mds-month-grid mds-month-grid--single mds-month-grid--tile"
+      },
+      "period": {
+        "h": 48,
+        "gap": "0px",
+        "cls": "mds-period-switcher mds-period-switcher--bar",
+        "left": 16,
+        "right": 304,
+        "wrap": false
+      },
+      "agenda": null,
+      "groupGap": null,
+      "late": null
+    },
+    "list_row": {
+      "classes": "mds-order-row mds-object-row mds-order-row--label-2",
+      "h": 112,
+      "padBlock": "10px",
+      "minH": "64px",
+      "textGap": "4px",
+      "padInline": "16px"
+    },
+    "list_orders": {
+      "grid": null,
+      "period": {
+        "h": 48,
+        "gap": "0px",
+        "cls": "mds-period-switcher mds-period-switcher--bar",
+        "left": 16,
+        "right": 304,
+        "wrap": false
+      },
+      "agenda": {
+        "gap": "0px",
+        "isolation": "isolate",
+        "cls": "mds-agenda-list mds-agenda-list--numeric"
+      },
+      "groupGap": "0px",
+      "late": null
+    },
+    "time": {
+      "line": {
+        "h": 48,
+        "w": 288
+      },
+      "time": {
+        "w": 134,
+        "inlineSize": "134px",
+        "cls": "mds-time-field",
+        "innerW": 86,
+        "left": 170
+      },
+      "duration": {
+        "w": 94,
+        "inlineSize": "94px",
+        "cls": "mds-duration-field",
+        "innerW": 94,
+        "left": 52
+      }
+    },
+    "late": {
+      "error": "Locator.scroll_into_view_if_needed: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"حفظ\", exact=True).last\n"
+    }
+  },
+  "panel_360": {
+    "pad": "0px/0px",
+    "cls": "mds-side-panel-body",
+    "cardX": 72,
+    "panelX": 0,
+    "cardW": 272
+  },
+  "settings_logo_360": null,
+  "settings_error": "'int' object has no attribute 'scroll_into_view_if_needed'",
+  "pricing_360": {
+    "surfacePad": "16px",
+    "surfaceX": 16,
+    "surfaceW": 328,
+    "rows": [
+      {
+        "h": 71,
+        "pad": "16px/12px",
+        "nameX": 49,
+        "nameFont": "16px/400",
+        "hintFont": "13px/400",
+        "border": "1px rgb(213, 220, 224)",
+        "cls": "sim-pricing__demand",
+        "text": "وقت العملغير مُدخل"
+      },
+      {
+        "h": 71,
+        "pad": "16px/12px",
+        "nameX": 49,
+        "nameFont": "16px/400",
+        "hintFont": "13px/400",
+        "border": "1px rgb(213, 220, 224)",
+        "cls": "sim-pricing__demand",
+        "text": "تكاليف على الحساب كلهتوصيل، وت"
+      },
+      {
+        "h": 49,
+        "pad": "16px/12px",
+        "nameX": 49,
+        "nameFont": "16px/400",
+        "hintFont": null,
+        "border": "1px rgb(213, 220, 224)",
+        "cls": "sim-pricing__demand",
+        "text": "إيرادات أخرى"
+      },
+      {
+        "h": 71,
+        "pad": "16px/12px",
+        "nameX": 49,
+        "nameFont": "16px/400",
+        "hintFont": "13px/400",
+        "border": "1px rgb(213, 220, 224)",
+        "cls": "sim-pricing__demand",
+        "text": "تجربة السعرخصم أو عمولة"
+      },
+      {
+        "h": 48,
+        "pad": "16px/12px",
+        "nameX": 49,
+        "nameFont": "16px/400",
+        "hintFont": null,
+        "border": "0px rgb(16, 23, 25)",
+        "cls": "sim-pricing__demand",
+        "text": "عنوان الحساب"
+      }
+    ]
+  },
+  "dash_new_360": {
+    "needs": [],
+    "links": [],
+    "empty": {
+      "tag": "BUTTON",
+      "cls": "sim-dash-empty-btn",
+      "h": 52,
+      "w": 119,
+      "x": 121,
+      "y": 172,
+      "pad": "28px/0px",
+      "gap": "normal",
+      "font": "16px/600",
+      "lead": null,
+      "textX": null,
+      "bg": "rgb(14, 62, 70)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "12px",
+      "border": "0px rgb(255, 255, 255)",
+      "text": "سجّل بيعاً"
+    },
+    "chartDays": 0,
+    "chartPlot": null
+  },
+  "dash_normal_360": {
+    "needs": [
+      {
+        "tag": "BUTTON",
+        "cls": "sim-dash-needs-row",
+        "h": 60,
+        "w": 296,
+        "x": 32,
+        "y": 549,
+        "pad": "0px/0px",
+        "gap": "12px",
+        "font": "16px/600",
+        "lead": "8@320",
+        "textX": "60-308",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(16, 23, 25)",
+        "radius": "0px",
+        "border": "0px rgb(16, 23, 25)",
+        "text": "دفعة عليك بعد 4 أيام45.0"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "sim-dash-needs-row",
+        "h": 60,
+        "w": 296,
+        "x": 32,
+        "y": 609,
+        "pad": "0px/0px",
+        "gap": "12px",
+        "font": "16px/600",
+        "lead": "8@320",
+        "textX": "60-308",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(16, 23, 25)",
+        "radius": "0px",
+        "border": "1px rgb(227, 231, 234)",
+        "text": "طلب واحد سُلّم ولم يُدفع"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "sim-dash-needs-row",
+        "h": 60,
+        "w": 296,
+        "x": 32,
+        "y": 669,
+        "pad": "0px/0px",
+        "gap": "12px",
+        "font": "16px/600",
+        "lead": "8@320",
+        "textX": "60-308",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(16, 23, 25)",
+        "radius": "0px",
+        "border": "1px rgb(227, 231, 234)",
+        "text": "المواد والتغليف زاد 46%أ"
+      }
+    ],
+    "links": [
+      {
+        "tag": "BUTTON",
+        "cls": "sim-dash-link",
+        "h": 52,
+        "w": 296,
+        "x": 32,
+        "y": 2501,
+        "pad": "0px/0px",
+        "gap": "normal",
+        "font": "16px/400",
+        "lead": null,
+        "textX": null,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(16, 23, 25)",
+        "radius": "0px",
+        "border": "0px rgb(16, 23, 25)",
+        "text": "كيف حُسب ربحك"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "sim-dash-link",
+        "h": 52,
+        "w": 296,
+        "x": 32,
+        "y": 2553,
+        "pad": "0px/0px",
+        "gap": "normal",
+        "font": "16px/400",
+        "lead": null,
+        "textX": null,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(16, 23, 25)",
+        "radius": "0px",
+        "border": "1px rgb(227, 231, 234)",
+        "text": "الأكثر مبيعاً"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "sim-dash-link",
+        "h": 52,
+        "w": 296,
+        "x": 32,
+        "y": 2605,
+        "pad": "0px/0px",
+        "gap": "normal",
+        "font": "16px/400",
+        "lead": null,
+        "textX": null,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(16, 23, 25)",
+        "radius": "0px",
+        "border": "1px rgb(227, 231, 234)",
+        "text": "الأكثر ربحاً"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "sim-dash-link",
+        "h": 52,
+        "w": 296,
+        "x": 32,
+        "y": 2657,
+        "pad": "0px/0px",
+        "gap": "normal",
+        "font": "16px/400",
+        "lead": null,
+        "textX": null,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(16, 23, 25)",
+        "radius": "0px",
+        "border": "1px rgb(227, 231, 234)",
+        "text": "ما لك وما عليك"
+      }
+    ],
+    "empty": null,
+    "chartDays": 7,
+    "chartPlot": {
+      "tag": "DIV",
+      "cls": "sim-dash-bars-plot",
+      "h": 168,
+      "w": 258,
+      "x": 70,
+      "y": 1209,
+      "pad": "0px/0px",
+      "gap": "normal",
+      "font": "16px/400",
+      "lead": null,
+      "textX": null,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(16, 23, 25)",
+      "radius": "0px",
+      "border": "0px rgb(16, 23, 25)",
+      "text": "80.000 دالماضي 450.0000."
+    }
+  }
+}

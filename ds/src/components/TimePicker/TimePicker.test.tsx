@@ -173,3 +173,14 @@ describe('TimePicker quick (MICRO-R8)', () => {
     expect(onChange).toHaveBeenCalledWith(555);
   });
 });
+
+describe('TimePicker — جولة المكوّنات (أمر المالك، البند 3): خيار العرض الطبيعي', () => {
+  it('naturalWidth: الحقل بعرض محتواه — صنف على الجذر وقاعدة في CSS المكوّن', () => {
+    const { container, rerender } = render(<TimePicker label="وقت التسليم" value={960} />);
+    expect(container.querySelector('.mds-time-field--natural-width')).toBeNull();
+    rerender(<TimePicker label="وقت التسليم" value={960} naturalWidth />);
+    expect(container.querySelector('.mds-time-field.mds-time-field--natural-width')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'TimePicker.css'), 'utf8');
+    expect(css).toMatch(/\.mds-time-field--natural-width \{\s*inline-size: auto;\s*\}/);
+  });
+});

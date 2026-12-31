@@ -185,7 +185,8 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     // ثم رقم الطلب. البحث يجده باسم العميل كما كان.
     await switchView('list');
     expect(screen.getAllByText('1 قطعة شمعة معطرة — قارورة كونكريت').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/سلمى الحوراني · طلب/).length).toBeGreaterThanOrEqual(1);
+    /* جولة المكوّنات (البند 2أ): السطر الثاني بفاصلة «،» لا «·». */
+    expect(document.body.textContent ?? '').toMatch(/سلمى الحوراني،\s?طلب/);
   });
 
   test('نموذج P-60 (MICRO-R8 البند 3): «أضف وقتاً» ثم الساعات السريعة، و«وقت آخر» بساعة الهاتف، و✕ يمسح الوقت والمدة معاً', async () => {
@@ -273,8 +274,9 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     )!;
     expect(row.textContent).toContain('4:00\u00A0م');
     expect(row.textContent).toContain('45 دقيقة');
-    // صفحة الطلب: سطرا الوقت والمدة في قسم التواريخ.
-    await press(row);
+    // صفحة الطلب: سطرا الوقت والمدة في قسم التواريخ. الصف OrderRow في
+    // القائمة والتقويم: ضغطه على محتواه (معالجات الضغط على العمود الداخلي).
+    await press(row.querySelector('.mds-order-row-content') ?? row);
     await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     const sheet = [...document.querySelectorAll('.mds-sheet')].pop()!;
     const rows = [...sheet.querySelectorAll('.mds-object-row')];
@@ -304,7 +306,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const savedRow = [...document.querySelectorAll('[data-ds-row]')].find((r) =>
       (r.textContent ?? '').includes('تقصير عباءة'),
     )!;
-    await press(savedRow);
+    await press(savedRow.querySelector('.mds-order-row-content') ?? savedRow);
     await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     await press([...document.querySelectorAll('.mds-sheet')].pop()!.querySelector('button[aria-label="إجراءات"]')!);
     await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
@@ -574,7 +576,8 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     const row600 = [...document.querySelectorAll('.mds-object-row')]
       .find((r) => (r.textContent ?? '').includes('600'));
     expect(row600).toBeTruthy();
-    expect(row600!.querySelector('.mds-object-row-quantity')?.textContent).toContain('× 600');
+    /* OrderRow (البند 2أ): الكمية أول أجزاء السطر الثاني (caption). */
+    expect(row600!.querySelector('.mds-object-row-caption')?.textContent).toContain('× 600');
   });
 
   /* أمر المالك 27/12 الجزء 2 (القائمة مع البحث) والجزء 3 (شريط 320) —
@@ -593,9 +596,22 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     const css = readFileSync(join(__dirname, '../sim.css'), 'utf8');
     // (1) حجز الشريط يصفر داخل مضيف البحث
     expect(css).toMatch(/\.sim-screen--searchnext \.sim-ordcal \{\s*--sim-ordcal-bar-h: 0px;\s*\}/);
-    // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً
-    expect(css).toMatch(/\.sim-ordcal \.mds-agenda-list \{[^}]*isolation: isolate;/s);
-    // (3) على 320: فجوة المبدّل صفر — السطر واحد كما في O03
-    expect(css).toMatch(/@media \(max-width: 359px\) \{\s*\.sim-ordcal-tools \.mds-period-switcher \{\s*gap: 0px;\s*\}\s*\}/);
+    // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً —
+    //     جولة المكوّنات (أمر المالك، البند 3): العقد صار خيار `tight`
+    //     في المكوّن نفسه (AgendaList.css) والشاشة تستعمله؛ لا قاعدة
+    //     خارجية في sim.css تغيّر الأجندة بعد اليوم.
+    const agendaCss = readFileSync(join(__dirname, '../../../src/components/AgendaList/AgendaList.css'), 'utf8');
+    expect(agendaCss).toMatch(/\.mds-agenda-list--tight \{[^}]*isolation: isolate;/s);
+    expect(agendaCss).toMatch(/\.mds-agenda-list--tight \.mds-agenda-list-group \{\s*gap: 0;/);
+    // (3) على 320: السطر واحد كما في O03 — الشريط وحيد الحجم في المكوّن
+    //     نفسه بلا فجوة أصلاً (mds-period-switcher--bar، MICRO-R7 §ب)؛
+    //     قاعدة sim.css القديمة كانت ميتة بعده (القياس قبل/بعد: 48
+    //     وسطر واحد على 320 بلا قاعدة)، فحُذفت بلا خيار.
+    const periodCss = readFileSync(join(__dirname, '../../../src/components/PeriodSwitcher/PeriodSwitcher.css'), 'utf8');
+    expect(periodCss).toMatch(/\.mds-period-switcher--bar \{\s*gap: 0;\s*\}/);
+    // والشاشة تطلب خيار الأجندة لا قاعدة من خارجها
+    const screen = readFileSync(join(__dirname, 'owner/OrdersScreen.tsx'), 'utf8');
+    expect(screen).toMatch(/<AgendaList\s+tight\s/);
+    expect(css).not.toMatch(/\.sim-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);
   });
 });

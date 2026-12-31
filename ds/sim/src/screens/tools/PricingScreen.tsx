@@ -297,7 +297,7 @@ export function PricingScreen() {
 
         {/* «عند الحاجة» (5.5). */}
         <Section label="عند الحاجة">
-          <Surface>
+          <Surface density="list">
             <DemandRow label="وقت العمل" hint={live.workTime.minutes != null
               ? `${live.workTime.minutes} دقيقة${live.workTime.certainty ? ` · ${live.workTime.certainty === 'confirmed' ? 'مؤكد' : 'تقديري'}` : ''}`
               : 'غير مُدخل'}
@@ -513,11 +513,17 @@ export function PricingScreen() {
   );
 }
 
+/** صف «عند الحاجة» — ObjectRow بلا علامة كما في MICRO-TOOLS-1.0 (Surface
+ *  density="list" من ObjectRow leading={false}): الاسم، وتحته التلميح،
+ *  والضغط يعيد إلى سؤاله. كان زراً خاماً بقواعد شاشة (جولة المكوّنات). */
 function DemandRow({ label, hint, onPress }: { label: string; hint?: string; onPress: () => void }) {
   return (
-    <button type="button" className="sim-pricing__demand" onClick={onPress} data-sim-demand={label}>
-      <span className="sim-pricing__demand-name">{label}</span>
-      {hint ? <span className="sim-pricing__demand-hint">{hint}</span> : null}
-    </button>
+    <ObjectRow
+      leading={false}
+      label={label}
+      {...(hint ? { caption: hint } : {})}
+      onPress={onPress}
+      data-sim-demand={label}
+    />
   );
 }
