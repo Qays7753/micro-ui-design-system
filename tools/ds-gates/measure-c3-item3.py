@@ -132,6 +132,27 @@ ROW_BY_LABEL_JS = """(label) => {
            textColor: text ? getComputedStyle(text).color : null, text: text ? text.textContent : null };
 }"""
 
+DASH_JS = """() => {
+  const q = (s) => [...document.querySelectorAll(s)];
+  const one = (el) => { if (!el) return null; const cs = getComputedStyle(el); const b = el.getBoundingClientRect();
+    const t = el.querySelector('b, .mds-object-row-title, .mds-button-label');
+    const lead = el.querySelector('.sim-dash-needs-dot, .mds-object-row-icon');
+    return { tag: el.tagName, cls: el.className.slice(0, 70), h: Math.round(b.height), w: Math.round(b.width), x: Math.round(b.left), y: Math.round(b.top),
+             pad: cs.paddingInlineStart + '/' + cs.paddingBlockStart, gap: cs.gap,
+             font: t ? getComputedStyle(t).fontSize + '/' + getComputedStyle(t).fontWeight : cs.fontSize + '/' + cs.fontWeight,
+             lead: lead ? Math.round(lead.getBoundingClientRect().width) + '@' + Math.round(lead.getBoundingClientRect().left) : null,
+             textX: t ? Math.round(t.getBoundingClientRect().left) + '-' + Math.round(t.getBoundingClientRect().right) : null,
+             bg: cs.backgroundColor, color: cs.color, radius: cs.borderRadius, border: cs.borderBlockStartWidth + ' ' + cs.borderBlockStartColor,
+             text: (el.textContent || '').slice(0, 24) }; };
+  return {
+    needs: q('.sim-dash-needs-row, .sim-dash-card .mds-object-row').slice(0, 3).map(one),
+    links: q('.sim-dash-link, .sim-dash-links .mds-object-row').map(one),
+    empty: one(document.querySelector('.sim-dash-empty-btn, .sim-dash-empty .mds-button')),
+    chartDays: q('.sim-dash-day').length,
+    chartPlot: one(document.querySelector('.sim-dash-bars-plot')),
+  };
+}"""
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -139,6 +160,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--port', type=int, required=True)
     ap.add_argument('--closed', action='store_true', help='المفاتيح مطفأة: صفوف الإعدادات القديمة (SettingsScreens)')
+    ap.add_argument('--only', choices=['all', 'dash'], default='all', help='dash: لوحة المؤشرات وحدها')
     args = ap.parse_args()
     root = Path(args.root) if args.root else Path(__file__).resolve().parents[2]
     env = dict(os.environ)
@@ -160,7 +182,7 @@ def main():
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            for vw, vh in (() if args.closed else ((360, 740), (320, 568))):
+            for vw, vh in (() if (args.closed or args.only == 'dash') else ((360, 740), (320, 568))):
                 ctx = browser.new_context(viewport={'width': vw, 'height': vh}, device_scale_factor=1,
                                           has_touch=True, is_mobile=True)
                 page = ctx.new_page()
@@ -194,50 +216,66 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     o['late'] = {'error': str(e)[:200]}
                 ctx.close()
-            # لوحة «حسابي» على 360
-            ctx = browser.new_context(viewport={'width': 360, 'height': 740}, device_scale_factor=1,
-                                      has_touch=True, is_mobile=True)
-            page = ctx.new_page()
-            page.goto(f'http://localhost:{args.port}/', wait_until='networkidle')
-            page.evaluate('() => localStorage.clear()')
-            page.reload(wait_until='networkidle')
-            tap(page, page.get_by_text('Zman Greens', exact=True).first, 1200)
-            tap(page, page.get_by_role('button', name='القائمة').first, 1000)
-            out['panel_360'] = page.evaluate(PANEL_JS)
-            # الإعدادات (المفاتيح مطفأة: صفوف SettingsScreens — الشعار والصورة)
-            try:
-                tap(page, page.locator('[role=dialog] button, .mds-side-panel button', has_text='إعدادات المشروع').first, 1300)
-                page.wait_for_timeout(600)
-                out['settings_logo_360'] = page.evaluate(ROW_BY_LABEL_JS, 'غيّر شعار المشروع')
-                back = page.get_by_role('button', name='رجوع').first
-                if back.count():
-                    tap(back, 1000)
-                    page.wait_for_timeout(500)
-                else:
-                    tap(page, page.get_by_role('button', name='القائمة').first, 1200)
-                tap(page, page.locator('[role=dialog] button, .mds-side-panel button', has_text='معلوماتي').first, 1300)
-                page.wait_for_timeout(600)
-                out['settings_photo_360'] = page.evaluate(ROW_BY_LABEL_JS, 'غيّر الصورة') or page.evaluate(ROW_BY_LABEL_JS, 'أضف صورة')
-            except Exception as e:  # noqa: BLE001
-                out['settings_error'] = str(e)[:200]
-            ctx.close()
-            # أدواتي ← التكلفة والسعر: صفوف «عند الحاجة»
-            ctx = browser.new_context(viewport={'width': 360, 'height': 740}, device_scale_factor=1,
-                                      has_touch=True, is_mobile=True)
-            page = ctx.new_page()
-            page.goto(f'http://localhost:{args.port}/', wait_until='networkidle')
-            page.evaluate('() => localStorage.clear()')
-            page.reload(wait_until='networkidle')
-            tap(page, page.get_by_text('Zman Greens', exact=True).first, 1200)
-            try:
+            if args.only != 'dash':
+                # لوحة «حسابي» على 360
+                ctx = browser.new_context(viewport={'width': 360, 'height': 740}, device_scale_factor=1,
+                                          has_touch=True, is_mobile=True)
+                page = ctx.new_page()
+                page.goto(f'http://localhost:{args.port}/', wait_until='networkidle')
+                page.evaluate('() => localStorage.clear()')
+                page.reload(wait_until='networkidle')
+                tap(page, page.get_by_text('Zman Greens', exact=True).first, 1200)
                 tap(page, page.get_by_role('button', name='القائمة').first, 1000)
-                tap(page, page.locator('.mds-side-panel button', has_text='أدواتي').first, 1200)
-                tap(page, page.get_by_role('button', name=re.compile('التكلفة والسعر')).first, 1200)
-                page.wait_for_timeout(500)
-                out['pricing_360'] = page.evaluate(PRICING_JS)
-            except Exception as e:  # noqa: BLE001
-                out['pricing_error'] = str(e)[:200]
-            ctx.close()
+                out['panel_360'] = page.evaluate(PANEL_JS)
+                # الإعدادات (المفاتيح مطفأة: صفوف SettingsScreens — الشعار والصورة)
+                try:
+                    tap(page, page.locator('[role=dialog] button, .mds-side-panel button', has_text='إعدادات المشروع').first, 1300)
+                    page.wait_for_timeout(600)
+                    out['settings_logo_360'] = page.evaluate(ROW_BY_LABEL_JS, 'غيّر شعار المشروع')
+                    back = page.get_by_role('button', name='رجوع').first
+                    if back.count():
+                        tap(back, 1000)
+                        page.wait_for_timeout(500)
+                    else:
+                        tap(page, page.get_by_role('button', name='القائمة').first, 1200)
+                    tap(page, page.locator('[role=dialog] button, .mds-side-panel button', has_text='معلوماتي').first, 1300)
+                    page.wait_for_timeout(600)
+                    out['settings_photo_360'] = page.evaluate(ROW_BY_LABEL_JS, 'غيّر الصورة') or page.evaluate(ROW_BY_LABEL_JS, 'أضف صورة')
+                except Exception as e:  # noqa: BLE001
+                    out['settings_error'] = str(e)[:200]
+                ctx.close()
+                # أدواتي ← التكلفة والسعر: صفوف «عند الحاجة»
+                ctx = browser.new_context(viewport={'width': 360, 'height': 740}, device_scale_factor=1,
+                                          has_touch=True, is_mobile=True)
+                page = ctx.new_page()
+                page.goto(f'http://localhost:{args.port}/', wait_until='networkidle')
+                page.evaluate('() => localStorage.clear()')
+                page.reload(wait_until='networkidle')
+                tap(page, page.get_by_text('Zman Greens', exact=True).first, 1200)
+                try:
+                    tap(page, page.get_by_role('button', name='القائمة').first, 1000)
+                    tap(page, page.locator('.mds-side-panel button', has_text='أدواتي').first, 1200)
+                    tap(page, page.get_by_role('button', name=re.compile('التكلفة والسعر')).first, 1200)
+                    page.wait_for_timeout(500)
+                    out['pricing_360'] = page.evaluate(PRICING_JS)
+                except Exception as e:  # noqa: BLE001
+                    out['pricing_error'] = str(e)[:200]
+                ctx.close()
+            # لوحة المؤشرات: ‎?dash=new (الزر) ثم ‎?dash=normal (الصفوف)
+            for mode in (('new', 'normal') if not args.closed else ()):
+                ctx = browser.new_context(viewport={'width': 360, 'height': 740}, device_scale_factor=1,
+                                          has_touch=True, is_mobile=True)
+                page = ctx.new_page()
+                page.goto(f'http://localhost:{args.port}/?dash={mode}', wait_until='networkidle')
+                page.evaluate('() => localStorage.clear()')
+                page.reload(wait_until='networkidle')
+                try:
+                    # ‎?dash=… يدخل اللوحة بلا دخول (state.role === null) — لا صف دخول
+                    page.wait_for_timeout(1200)
+                    out[f'dash_{mode}_360'] = page.evaluate(DASH_JS)
+                except Exception as e:  # noqa: BLE001
+                    out[f'dash_{mode}_error'] = str(e)[:200]
+                ctx.close()
             browser.close()
     except Exception as e:  # noqa: BLE001
         out['error'] = str(e)[:400]

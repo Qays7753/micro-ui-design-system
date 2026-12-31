@@ -694,15 +694,6 @@
   font-weight: 600;
 }
 
-/* زر ورقة الصورة (K04) — أزرار تأكيدات الحساب صارت ConfirmSheet
-   من المكتبة (12 §2) فلا قواعد أزرار نصية هنا بعدُ. */
-.sim-apanel-photo-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-12);
-  padding: var(--mds-space-12) var(--mds-space-16);
-}
-
 /* أوراق الجسم (ورقة صورة المشروع K04 وتأكيدات الحساب) فوق الطبقات
    الداخلية (sim-ppage z 41): الطبقة تبقى خلفها والورقة تُرى وتُلمس. */
 body .mds-sheet {
