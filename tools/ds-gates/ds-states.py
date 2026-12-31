@@ -69,7 +69,7 @@ BASE_JS = """
   // exemption is SCOPED to the view-toggle token: a bare
   // data-ds-exempt="" (a size exemption for ds-small-screen) must NOT
   // exclude a button from the press scan (23.2 applies to everything).
-  .filter(el => !el.closest('[data-ds-exempt~="view-toggle"]')){scope_filter}
+  .filter(el => !el.closest('[data-ds-exempt~="view-toggle"]'))
   .map((el, i) => {
     el.setAttribute('data-ds-state-probe', i);
     const r = el.getBoundingClientRect();
@@ -86,6 +86,9 @@ BASE_JS = """
 }
 """
 
+VIEW_TOGGLE_FILTER = "  .filter(el => !el.closest('[data-ds-exempt~=\"view-toggle\"]'))"
+
+
 def elements_js():
     """BASE_JS with the configured press-exemption scopes rendered in.
 
@@ -98,9 +101,10 @@ def elements_js():
     a bare data-ds-exempt="" stays scanned (the exempt-scope fixture)."""
     scopes = CONFIG.get("states_press_exempt_scopes") or {}
     if not scopes:
-        return BASE_JS.replace("{scope_filter}", "")
+        return BASE_JS
     selector = ",".join(f'[data-ds-check="{cid}"]' for cid in scopes)
-    return BASE_JS.replace("{scope_filter}", f"\n  .filter(el => !el.closest('{selector}'))")
+    return BASE_JS.replace(VIEW_TOGGLE_FILTER,
+                           VIEW_TOGGLE_FILTER + f"\n  .filter(el => !el.closest('{selector}'))", 1)
 
 
 # Re-resolve a probe: by tag first, by stable path when the tagged node
