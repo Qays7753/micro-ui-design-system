@@ -28,7 +28,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
-import { ChartTitle } from '../../lib/chart-kit';
+import { ChartTitle, labelHidden, labelModeFor } from '../../lib/chart-kit';
 import './ChartBars.css';
 
 /** The slot's share of the plot height, as a percentage string. */
@@ -52,7 +52,7 @@ export function ChartBars({
 }: ChartBarsProps) {
   const plot = useRef<HTMLDivElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
-  const [labelMode, setLabelMode] = useState<'all' | 'ends'>('all');
+  const [labelMode, setLabelMode] = useState<'all' | 'alternate' | 'ends'>('all');
   // The 8.0 re-check, callable from the touch path too («والباقي عند اللمس»).
   const recheckLabels = useRef<() => void>(() => {});
 
@@ -104,7 +104,9 @@ export function ChartBars({
          خانته أم لا، لا في صندوقه الموسع. */
       const slotBox = slot.parentElement as HTMLElement | null;
       if (!slotBox) return;
-      setLabelMode(text.scrollWidth > slotBox.clientWidth + 1 ? 'ends' : 'all');
+      /* R4/3 (ROUND-FIX ب4): a number shows and the next hides while the
+         text fits two slots; only the ends stay when it fits neither. */
+      setLabelMode(labelModeFor(text.scrollWidth, slotBox.clientWidth));
     };
     recheckLabels.current = check;
     check();
@@ -258,7 +260,7 @@ export function ChartBars({
               </span>
             ) : null}
             <span className="mds-chart-bars-label">
-              {labelMode === 'ends' && i !== 0 && i !== latest ? null : (
+              {labelHidden(labelMode, i, latest) ? null : (
                 <span className="mds-chart-bars-label-text mds-type-caption">
                   {/* R3 (check 21): the axis date («23/11») isolated LTR.
                       البند 5 من 1.2: القصير تحت المحور، والكامل لقارئ
