@@ -7320,6 +7320,22 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "بيانات غير مكتملة";
     };
+    'chart.previousPeriod': {
+        readonly kind: "help";
+        readonly text: "الفترة الماضية";
+    };
+    'chart.thisPeriod': {
+        readonly kind: "help";
+        readonly text: "هذه الفترة";
+    };
+    'chart.previousShort': {
+        readonly kind: "help";
+        readonly text: "الماضي";
+    };
+    'chart.srPrevious': {
+        readonly kind: "screen-reader";
+        readonly text: "والفترة الماضية {value}";
+    };
     'chart.incompleteSr': {
         readonly kind: "screen-reader";
         readonly text: "بيانات غير مكتملة";

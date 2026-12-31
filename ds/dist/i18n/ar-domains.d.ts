@@ -2016,6 +2016,22 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "بيانات غير مكتملة";
     };
+    readonly 'chart.previousPeriod': {
+        readonly kind: "help";
+        readonly text: "الفترة الماضية";
+    };
+    readonly 'chart.thisPeriod': {
+        readonly kind: "help";
+        readonly text: "هذه الفترة";
+    };
+    readonly 'chart.previousShort': {
+        readonly kind: "help";
+        readonly text: "الماضي";
+    };
+    readonly 'chart.srPrevious': {
+        readonly kind: "screen-reader";
+        readonly text: "والفترة الماضية {value}";
+    };
     readonly 'chart.incompleteSr': {
         readonly kind: "screen-reader";
         readonly text: "بيانات غير مكتملة";
