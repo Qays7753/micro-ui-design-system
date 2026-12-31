@@ -22,7 +22,7 @@
 | `Surface`: استدارة `xl`، و`ObjectRow`: أيقونة في دائرة ملونة بثلاث نغمات | `design-kit/3-panel`، والشرح `micro-final/3-panel/MICRO-PANEL-2.0.md`، قسم «المكوّنات» |
 | سطر عدد النتائج مع الترتيب، وحالة «لا نتائج» | `micro-r7/3/10-search` |
 | سطر اليوم الهادئ («لا طلبات اليوم») | `micro-r7/2/07-today-tomorrow` |
-| 174 نصاً | `ui-texts/MICRO-UI-TEXTS-2026-12-31.md` |
+| 177 نصاً | `ui-texts/MICRO-UI-TEXTS-2026-12-31.md` |
 
 `micro-r8/3/8-quick-filters` ملغى: لا يُراجع ولا يُركَّب.
 
