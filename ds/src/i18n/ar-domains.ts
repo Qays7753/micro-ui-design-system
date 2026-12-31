@@ -388,6 +388,7 @@ export const arDomains = {
   'lab.stepList.keys': { kind: 'help', text: 'R3/8: خطوات التنزيل — أيقونة الطرف والفاصل بين السطور' },
   'lab.actionBar.choices': { kind: 'help', text: 'MICRO-ADMIN: شريط القرار — choices وplacement="pane" وguardKey' },
   'lab.reviewQueueItem.admin': { kind: 'help', text: 'MICRO-ADMIN: العمر المتجاوز (ageTone="problem") والعنصر المفتوح (selected)' },
+  'lab.startCard.tiles': { kind: 'help', text: 'tile (J07) — بطاقات أول يوم برسوم النموذج' },
   'lab.h.priceTierTable': { kind: 'title', text: 'جدول شرائح السعر' },
   'lab.h.supplierHeader': { kind: 'title', text: 'رأس صفحة المورد' },
   'lab.h.reportSheet': { kind: 'title', text: 'ورقة الإبلاغ' },

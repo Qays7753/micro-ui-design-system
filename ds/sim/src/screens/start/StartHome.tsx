@@ -30,7 +30,7 @@ import {
   NotificationsIcon,
   TabBar,
   TabBarTab,
-} from '@micro/ds';
+ StartCard } from '@micro/ds';
 import './StartFlow.css';
 import { START_TEXTS } from './startTexts';
 import { StartShell } from './StartShell';
@@ -78,25 +78,17 @@ export function StartHome({
           اختيار — كل واحدة تفتح مكانها في المحاكاة. */}
       <div className="sim-start-j07-tiles">
         {START_TEXTS.firstOpen.tiles.map((t) => (
-          <button
+          /* جولة الإصلاح (ب14): بطاقة أول يوم بمكوّن المكتبة StartCard
+             ‏variant="tile" (الرسم أعلى بحجمه والنص أسفل) بدل الزر المرسوم
+             باليد — الشبكة وفجوة الصفحة كما هيما. */
+          <StartCard
             key={t.label}
-            type="button"
-            className="sim-start-j07-tile"
-            onClick={() => onEnter(t.at)}
-          >
-            {/* رسوم البطاقة من ملفات النموذج (60px) —
-                لا emoji. */}
-            <span
-              className="sim-start-j07-tile-art"
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: TILE_ART[t.at] }}
-            />
-            {/* عنوان البطاقة في سطر واحد ثم سطرها. */}
-            <span>
-              <span className="sim-start-j07-tile-title">{t.label}</span>
-              <span className="sim-start-card-line">{t.line}</span>
-            </span>
-          </button>
+            variant="tile"
+            label={t.label}
+            line={t.line}
+            art={<span dangerouslySetInnerHTML={{ __html: TILE_ART[t.at] }} />}
+            onPress={() => onEnter(t.at)}
+          />
         ))}
       </div>
       {/* بطاقة «كم معك الآن؟» مع زر «اكتبه». */}

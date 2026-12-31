@@ -377,45 +377,6 @@
   margin-block-start: var(--mds-space-20);
 }
 
-.sim-start-j07-tile {
-  box-sizing: border-box;
-  block-size: 172px;
-  padding: var(--mds-space-16);
-  border-radius: var(--mds-radius-lg, 16px);
-  border: 1px solid var(--mds-color-surface-edge);
-  background: var(--mds-color-surface);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: start;
-  cursor: pointer;
-}
-
-.sim-start-j07-tile-art {
-  block-size: 60px;
-  display: flex;
-  align-items: center;
-}
-
-.sim-start-j07-tile-art svg {
-  display: block;
-  max-inline-size: 100%;
-}
-
-.sim-start-j07-tile-title {
-  display: block;
-  font-weight: 600;
-  font-size: var(--mds-type-title-card-size);
-  line-height: var(--mds-type-title-card-line);
-}
-
-/* سطر البطاقة في J07: النموذج caption 13/400 (لا 14/500). */
-.sim-start-j07-tile .sim-start-card-line {
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  font-weight: 400;
-}
-
 /* بطاقة «كم معك الآن؟» بيضاء (النموذج: h 70 وفوقها 16). */
 .sim-start-j07-amount {
   display: flex;
