@@ -116,6 +116,15 @@
   display: inline-flex;
   align-items: baseline;
   gap: var(--mds-layout-amount-unit-gap);
+  /* As the group's flex item the box may shrink (its own minimum is the
+     field's 48 floor, not the input's intrinsic width) — the group's
+     max-inline-size then keeps the whole stepper inside its container. */
+  min-width: 0;
+  /* R2/10 (جولة الإصلاح): the group is an LTR island for the stepper
+     buttons, but the value and its unit read in Arabic — the number
+     first (right), the unit after it (left) — like every amount in
+     Micro («2.5 كغ», Money's «1,472 د»). */
+  direction: rtl;
 }
 
 /* §3.3 ن-خ17: the fractional value button — the number's own type, the
@@ -189,11 +198,20 @@
 .mds-quantity-stepper-total {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  /* stretch (the model's default) + text-align end: the label and the
+     amount share the block's end edge (left) — align-items flex-start
+     would flip to the right under RTL. */
   gap: var(--mds-space-2);
-  margin-inline-end: auto;
+  /* R2/10 (جولة الإصلاح): «المجموع تقريباً» and its amount read in
+     Arabic — «د» after the number on its left, never on its right. With
+     the block in RTL, the model's own .to rule applies verbatim
+     (13-market .qt .to: margin-inline-start auto, text-align end,
+     padding-inline-end 4): the block still lands on the group's LEFT
+     edge (the RTL screen's end side), its text aligned to that edge. */
+  direction: rtl;
+  margin-inline-start: auto;
   padding-inline-end: var(--mds-space-4);
-  text-align: start;
+  text-align: end;
   color: var(--mds-color-text-secondary);
 }
 
