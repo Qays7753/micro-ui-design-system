@@ -100,7 +100,7 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(titleBlock).not.toContain('text-overflow: ellipsis');
   });
 
-  it('DIAGNOSIS-PHONE #2 + C2.2 (البند 104): the end keeps its content width and DROPS BELOW the text when the row cannot hold both — nothing truncates, the money value keeps nowrap', () => {
+  it('DIAGNOSIS-PHONE #2 + C2.2 (البند 104) + R1/12: the end keeps its content width and DROPS BELOW the text when the row cannot hold both — the money value keeps nowrap, and an end line longer than the whole row wraps instead of pushing the value off-screen', () => {
     // The library decision recorded in the diagnosis: long REAL text in
     // the end column would re-overflow 320 screens again — the trailing
     // secondary line joins the caption\'s own wrap story, while the VALUE
@@ -115,19 +115,25 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     // check 9\'s separator units could never fit.
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
     const timeBlock = css.split('.mds-object-row-time {')[1]?.split('}')[0] ?? '';
-    /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك — سطر الوقت
-       واحد (nowrap)، وإن ضاق الصف نزل عموده كله تحت الاسم
-       (flex-wrap على الصف) فلا قصّ ولا لفّ عنده. */
-    expect(timeBlock).toContain('white-space: nowrap');
-    expect(timeBlock).not.toContain('overflow-wrap: anywhere');
+    /* MICRO-R7 (06-rows §1): النهاية لا تُقص ولا تتحرك. R1/12 (جولة
+       الإصلاح 31/12/2026): «سطر الوقت واحد» كان nowrap مطلقاً، فسطر
+       نهاية أطول من الصف كله وسّع عمود النهاية (579px على 360/200%)
+       فخرج المبلغ من الشاشة كله (‏-268 إلى ‏-116). العقد الآن: الوقت
+       سطر واحد ما دام يتّسع (العمود بعرض محتواه بلا التفاف)، وسقف
+       العمود 100% من الصف، وما جاوز الصف يلتف داخل عموده. */
+    expect(timeBlock).toContain('white-space: normal');
+    expect(timeBlock).not.toContain('white-space: nowrap');
+    expect(timeBlock).toContain('overflow-wrap: anywhere');
     const valueBlock = css.split('.mds-object-row-value {')[1]?.split('}')[0] ?? '';
     expect(valueBlock).toContain('white-space: nowrap');
     const endBlock = css.split('.mds-object-row-end {')[1]?.split('}')[0] ?? '';
     /* MICRO-R7 (ما يُحذف): سقف النصف (max-inline-size: 50%) حُذف —
        عمود النهاية بعرض محتواه (flex: none) وأرضيته سطر القيمة
        (min-content)، والصف يلفّه تحت النص حين لا يتّسعان — لا قص
-       أبداً. */
+       أبداً. R1/12: سقف الصف كله (100%) يحل محل سقف النصف — لا يمنع
+       المبلغ ولا يقصه، ويمنع وحده السطر الأطول من الصف أن يخرج به. */
     expect(endBlock).toContain('flex: none');
+    expect(endBlock).toContain('max-inline-size: 100%');
     expect(endBlock).not.toContain('max-inline-size: 50%');
     const rowBlock = css.split('.mds-object-row {')[1]?.split('}')[0] ?? '';
     expect(rowBlock).toContain('flex-wrap: wrap');

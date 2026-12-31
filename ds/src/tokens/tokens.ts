@@ -811,6 +811,11 @@ export const tokens = {
     "row-circle": 40,
     "row-fils": "75%",
     "sheet-short-max": "62%",
+    "frame-nav": 240,
+    "split-list": 360,
+    "window-width": 480,
+    "photo-tile-min": 200,
+    "decision-button": 160,
     "movement-detail-row": 44,
     "money-quad": {
       "cell": 104,
@@ -1238,6 +1243,7 @@ export const tokens = {
     },
     "start-art-welcome-cycle": 10000,
     "notification-returned": 1070,
+    "decision-guard-ms": 600,
     "page-search-guest-return": 100,
     "page-search-return": 140,
     "slide-name": {
@@ -1265,7 +1271,8 @@ export const tokens = {
     "phone-min": 360,
     "phone-max": 430,
     "tablet-min": 744,
-    "content-max": 720
+    "content-max": 720,
+    "laptop-min": 1024
   },
   "quality": {
     "font-layout-shift-max-px": 2,

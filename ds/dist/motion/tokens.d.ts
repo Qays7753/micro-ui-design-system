@@ -409,6 +409,7 @@ export declare const MOTION: {
     };
     readonly "start-art-welcome-cycle": 10000;
     readonly "notification-returned": 1070;
+    readonly "decision-guard-ms": 600;
     readonly "page-search-guest-return": 100;
     readonly "page-search-return": 140;
     readonly "slide-name": {

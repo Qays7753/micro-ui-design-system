@@ -416,6 +416,7 @@ export const MOTION = {
   },
   "start-art-welcome-cycle": 10000,
   "notification-returned": 1070,
+  "decision-guard-ms": 600,
   "page-search-guest-return": 100,
   "page-search-return": 140,
   "slide-name": {
