@@ -282,3 +282,13 @@
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
 }
+
+/* 320 (أمر المالك، جولة المكوّنات — البند 3؛ نموذج 6-orders O03 .tr):
+   على 320 يلتف الصف إلى سطرين، فتُصفَّر فجوة المكوّن (4×5) وتتسع الأزرار
+   الخمسة (48×5) و«11/2026» في العرض المتاح (304) فيبقى الصف سطراً واحداً
+   56 كما في النموذج، واللمس 48. كان قاعدة خارجية في شاشة الطلبات. */
+@media (max-width: 359px) {
+  .mds-period-switcher {
+    gap: 0;
+  }
+}

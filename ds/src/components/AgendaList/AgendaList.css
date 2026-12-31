@@ -139,3 +139,15 @@
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
 }
+
+/* `tight` (أمر المالك، جولة المكوّنات — البند 3؛ نموذج 6-orders O02):
+   المجموعات متراصة بلا فجوة بينها ولا بين العنوان والسطح، وسياق رسم
+   معزول يبقي عناوين الأيام المثبتة تحت صف الأدوات. كان قاعدة في شاشة
+   الطلبات (.sim-ordcal .mds-agenda-list). */
+.mds-agenda-list--tight {
+  gap: 0;
+  isolation: isolate;
+}
+.mds-agenda-list--tight .mds-agenda-list-group {
+  gap: 0;
+}

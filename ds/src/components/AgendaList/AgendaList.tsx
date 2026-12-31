@@ -32,6 +32,7 @@ export function AgendaList({
   initialDate,
   onReachStart,
   mark = true,
+  tight = false,
   highlight,
   state = 'idle',
   className,
@@ -124,7 +125,7 @@ export function AgendaList({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-agenda-list', headerFormat === 'numeric' ? 'mds-agenda-list--numeric' : '', className]
+      className={['mds-agenda-list', headerFormat === 'numeric' ? 'mds-agenda-list--numeric' : '', tight ? 'mds-agenda-list--tight' : '', className]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="agenda-list"

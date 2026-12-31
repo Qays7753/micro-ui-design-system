@@ -48,6 +48,7 @@ export function DurationPicker({
   id,
   style,
   ref,
+  naturalWidth = false,
   ...rest
 }: DurationPickerProps) {
   const [open, setOpen] = useState(false);
@@ -57,6 +58,7 @@ export function DurationPicker({
   const classes = [
     'mds-duration-field',
     disabled ? 'mds-duration-field--disabled' : '',
+    naturalWidth ? 'mds-duration-field--natural-width' : '',
     className,
   ]
     .filter(Boolean)
