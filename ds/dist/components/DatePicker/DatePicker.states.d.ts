@@ -6,5 +6,5 @@
  * open with its month grid, the month stepped, days disabled at the
  * bounds, the error line, and disabled.
  */
-export declare const DatePickerStates: readonly ["default", "empty", "chosen", "optional-clear", "sheet-open", "month-stepped", "day-disabled", "error", "disabled"];
+export declare const DatePickerStates: readonly ["default", "empty", "chosen", "optional-clear", "sheet-open", "month-stepped", "day-disabled", "error", "disabled", "typed"];
 export type DatePickerStateId = (typeof DatePickerStates)[number];

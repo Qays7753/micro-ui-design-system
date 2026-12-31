@@ -28,6 +28,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
+import { ChartTitle } from '../../lib/chart-kit';
 import './ChartBars.css';
 
 /** The slot's share of the plot height, as a percentage string. */
@@ -38,6 +39,7 @@ function barHeight(value: number, min: number, max: number): string {
 }
 
 export function ChartBars({
+  label,
   items,
   latest: latestProp,
   best,
@@ -142,14 +144,18 @@ export function ChartBars({
     )
     .join(t('sr.listSeparator'));
 
+  const title = label === undefined || label === null ? null : <ChartTitle label={label} />;
+  const titleWords = typeof label === 'string' ? `${label}. ` : '';
   return (
+    <>
+    {title}
     <div
       ref={ref}
       id={id}
       style={style}
       className={['mds-chart-bars', className].filter(Boolean).join(' ')}
       role="img"
-      aria-label={srName}
+      aria-label={titleWords + srName}
       data-ds-check="chart-bars"
       {...rest}
     >
@@ -271,5 +277,6 @@ export function ChartBars({
         </span>
       ) : null}
     </div>
+    </>
   );
 }
