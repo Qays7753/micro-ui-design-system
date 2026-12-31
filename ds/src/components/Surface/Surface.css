@@ -151,7 +151,7 @@
 .mds-surface--pressable:active,
 .mds-surface--pressable.mds-surface--pressed {
   background-color: var(--mds-role-pressed-on-surface);
-  transform: scale(0.98);
+  transform: scale(var(--mds-motion-press-scale-surface));
 }
 
 /* البند 154 (check 22): the pressable surface reaches the keyboard and
