@@ -4723,6 +4723,14 @@ const NOTIF_DEMO_IDS = {
             <AmountField label="السعر" placeholder="اكتب السعر" value={priceDemo} onChange={setPriceDemo} />
           </div>
           {/* جولة المكوّنات (31/12/2026، البند 3): الحقل المعطّل. */}
+          {/* البند 272 (ج2): الحقل فوق سطح الإرساء الداكن — التسمية وسطر
+              المساعدة بحبر الإرساء، وصندوق الحقل أبيض كما هو. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">فوق سطح داكن (mode="on-dark")</span>
+            <div className="lab-garden lab-garden--anchor">
+              <AmountField label="كم معك الآن؟" value={amountDemo} onChange={setAmountDemo} mode="on-dark" caption="الدينار فقط، بلا فلس" />
+            </div>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.disabled')}</span>
             <AmountField label={t('field.amount')} value="12.500" onChange={() => {}} disabled />

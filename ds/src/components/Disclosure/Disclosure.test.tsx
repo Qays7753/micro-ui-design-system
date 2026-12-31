@@ -96,7 +96,10 @@ describe('Disclosure (BATCH2-SPECS §1.26)', () => {
 
   it('the content carries NO padding of its own — it rides its container (§1.26-2)', () => {
     const css = readFileSync(join(__dirname, 'Disclosure.css'), 'utf8');
-    const block = css.slice(css.indexOf('.mds-disclosure-content'));
+    // القاعدة الافتراضية وحدها (حتى قوسها) — استثناء بطاقة الأسئلة (R3/7)
+    // قاعدة سياقية مستقلة داخل Surface density=list مشروحة في README.
+    const start = css.indexOf('.mds-disclosure-content');
+    const block = css.slice(start, css.indexOf('}', start));
     expect(block).not.toContain('padding');
   });
 
