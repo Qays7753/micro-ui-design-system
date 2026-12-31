@@ -9632,17 +9632,10 @@ function Qr({
     N.current = C, typeof u == "function" ? u(C) : u && (u.current = C);
   }, [u]);
   Va({
-<<<<<<< HEAD
-    content: w,
-    ladder: Wt.input,
-    unit: (y) => y.parentElement?.querySelector(":scope > .mds-amount-field-unit") ?? null,
-    box: (y) => y.closest(".mds-amount-field-box"),
-=======
     content: N,
-    ladder: qt.input,
+    ladder: Wt.input,
     unit: (C) => C.parentElement?.querySelector(":scope > .mds-amount-field-unit") ?? null,
     box: (C) => C.closest(".mds-amount-field-box"),
->>>>>>> origin/main
     natural: nm,
     enabled: !s
   });
@@ -12196,13 +12189,8 @@ function ag({
           "aria-label": w ? m("timePicker.srName", { label: e, time: w.spoken }) : void 0,
           ...A.pressProps,
           children: [
-<<<<<<< HEAD
-            N ? /* @__PURE__ */ t(Kt, { size: 20 }) : /* @__PURE__ */ t(hn, { size: 20 }),
-            /* @__PURE__ */ t("span", { children: N ? oe({ text: N.text }) : m("timePicker.add") })
-=======
-            w ? /* @__PURE__ */ t(Xt, { size: 20 }) : /* @__PURE__ */ t(hn, { size: 20 }),
+            w ? /* @__PURE__ */ t(Kt, { size: 20 }) : /* @__PURE__ */ t(hn, { size: 20 }),
             /* @__PURE__ */ t("span", { children: w ? oe({ text: w.text }) : m("timePicker.add") })
->>>>>>> origin/main
           ]
         }
       ),
@@ -13052,13 +13040,8 @@ function Ht({
       "aria-current": p ? "true" : void 0,
       "data-ds-check": "object-row",
       "data-ds-row": "",
-<<<<<<< HEAD
-      ...At({ id: k, landed: b, presence: N }),
-      onAnimationEnd: Jt(M),
-=======
       ...At({ id: k, landed: b, presence: w }),
-      onAnimationEnd: Kt(A),
->>>>>>> origin/main
+      onAnimationEnd: Jt(A),
       ...C,
       children: [
         _,
@@ -16254,13 +16237,8 @@ function po(e, n, a, r, s) {
     return { x: He(e.x, n.x, Qe(h)), y: He(e.y, n.y, Qe(Math.pow(h, i.climb))), k: He(e.k, n.k, Qe(h)) };
   }, l = o(a);
   return [1, 2, 3, 0].forEach((c, h) => {
-<<<<<<< HEAD
-    const u = o(a - h * i.followMs), p = (N, M) => Dt((N - M) / l.k * i.spreadRatio, -i.spread, i.spread), f = p(u.x + lt * u.k, l.x + lt * l.k), g = p(u.y + lt * u.k, l.y + lt * l.k), [v, b] = [[f, g], [g, -f], [-f, -g], [-g, f]][c], x = s.pieces[c];
+    const u = o(a - h * i.followMs), p = (w, A) => Dt((w - A) / l.k * i.spreadRatio, -i.spread, i.spread), f = p(u.x + lt * u.k, l.x + lt * l.k), g = p(u.y + lt * u.k, l.y + lt * l.k), [v, b] = [[f, g], [g, -f], [-f, -g], [-g, f]][c], x = s.pieces[c];
     x.dx += v, x.dy += b, x.dy += i.land * un(ke(a, r + h * i.landStepMs - i.landLeadMs, i.landLeadMs + i.landTailMs));
-=======
-    const u = o(a - h * i.followMs), p = (w, A) => Rt((w - A) / l.k * i.spreadRatio, -i.spread, i.spread), f = p(u.x + lt * u.k, l.x + lt * l.k), g = p(u.y + lt * u.k, l.y + lt * l.k), [v, b] = [[f, g], [g, -f], [-f, -g], [-g, f]][c], x = s.pieces[c];
-    x.dx += v, x.dy += b, x.dy += i.land * mn(ke(a, r + h * i.landStepMs - i.landLeadMs, i.landLeadMs + i.landTailMs));
->>>>>>> origin/main
   }), l;
 }
 const fo = (e) => e + 3 * de.travel.landStepMs + de.travel.landTailMs;
@@ -16725,13 +16703,8 @@ function Lh(e, n) {
         const N = (k) => `${k.toFixed(2)}px`;
         e.style.clipPath = `polygon(${N(-v)} ${N(-v)}, ${N(g + v)} ${N(-v)}, ${N(g + v)} ${N(w)}, ${N(b)} ${N(w)}, ${N(b)} ${N(x)}, ${N(-v)} ${N(x)})`;
       }
-<<<<<<< HEAD
-      const M = u ? Gt(ke(o, h, a.hopShowMs)) * (1 - Mr(ke(o, a.nextAtMs + a.nextMs + a.leaveAtMs, a.leaveMs))) : Gt(ke(o, a.showAtMs, a.showMs)) * (1 - Mr(c === void 0 ? ke(o, a.firstAtMs + a.firstMs + a.leaveAtMs, a.leaveMs) : ke(o, a.firstAtMs + a.firstMs, a.hopMs))), w = He(p.right + a.overshootStart, p.left - a.overshootEnd, f);
-      n.style.opacity = M > 0 ? "1" : "0", n.style.transform = `translate(${w}px, ${(p.top + p.bottom) / 2}px) translate(-50%, -50%) scaleY(${Dt(M)})`;
-=======
-      const A = u ? Yt(ke(o, h, a.hopShowMs)) * (1 - Mr(ke(o, a.nextAtMs + a.nextMs + a.leaveAtMs, a.leaveMs))) : Yt(ke(o, a.showAtMs, a.showMs)) * (1 - Mr(c === void 0 ? ke(o, a.firstAtMs + a.firstMs + a.leaveAtMs, a.leaveMs) : ke(o, a.firstAtMs + a.firstMs, a.hopMs))), y = He(p.right + a.overshootStart, p.left - a.overshootEnd, f);
-      n.style.opacity = A > 0 ? "1" : "0", n.style.transform = `translate(${y}px, ${(p.top + p.bottom) / 2}px) translate(-50%, -50%) scaleY(${Rt(A)})`;
->>>>>>> origin/main
+      const A = u ? Gt(ke(o, h, a.hopShowMs)) * (1 - Mr(ke(o, a.nextAtMs + a.nextMs + a.leaveAtMs, a.leaveMs))) : Gt(ke(o, a.showAtMs, a.showMs)) * (1 - Mr(c === void 0 ? ke(o, a.firstAtMs + a.firstMs + a.leaveAtMs, a.leaveMs) : ke(o, a.firstAtMs + a.firstMs, a.hopMs))), y = He(p.right + a.overshootStart, p.left - a.overshootEnd, f);
+      n.style.opacity = A > 0 ? "1" : "0", n.style.transform = `translate(${y}px, ${(p.top + p.bottom) / 2}px) translate(-50%, -50%) scaleY(${Dt(A)})`;
     }
   };
 }
@@ -18733,11 +18706,7 @@ function cb({
     k ? "" : "mds-object-card--passive",
     v
   ].filter(Boolean).join(" ");
-<<<<<<< HEAD
-  return /* @__PURE__ */ d("div", { ref: N, id: b, style: x, className: ["mds-object-card-wrap", g ? "mds-object-card-wrap--disabled" : "", v].filter(Boolean).join(" "), "data-ds-check": "object-card", ...At({ id: b, landed: h, presence: p }), onAnimationEnd: Jt(f), ...M, children: [
-=======
-  return /* @__PURE__ */ d("div", { ref: w, id: b, style: x, className: ["mds-object-card-wrap", g ? "mds-object-card-wrap--disabled" : "", v].filter(Boolean).join(" "), "data-ds-check": "object-card", ...At({ id: b, landed: h, presence: p }), onAnimationEnd: Kt(f), ...A, children: [
->>>>>>> origin/main
+  return /* @__PURE__ */ d("div", { ref: w, id: b, style: x, className: ["mds-object-card-wrap", g ? "mds-object-card-wrap--disabled" : "", v].filter(Boolean).join(" "), "data-ds-check": "object-card", ...At({ id: b, landed: h, presence: p }), onAnimationEnd: Jt(f), ...A, children: [
     /* @__PURE__ */ d(
       M,
       {
@@ -18966,13 +18935,8 @@ function S2({
         pe();
         return;
       }
-<<<<<<< HEAD
-      const Wn = String(dt).split(",");
-      let en = 0;
-=======
       const Wn = String(ct).split(",");
-      let Jt = 0;
->>>>>>> origin/main
+      let en = 0;
       for (const Mt of Wn) {
         const It = parseFloat(Mt);
         Number.isNaN(It) || (en = Math.max(en, Mt.includes("ms") ? It : It * 1e3));
@@ -19677,11 +19641,7 @@ function wb({
   };
   return /* @__PURE__ */ d("section", { ...P, ref: S, className: fn("mds-notifications-page", C), "aria-labelledby": B, children: [
     /* @__PURE__ */ d("header", { className: "mds-notifications-page-bar", children: [
-<<<<<<< HEAD
-      /* @__PURE__ */ t("button", { type: "button", className: "mds-notifications-page-back", "aria-label": n, onClick: M, children: /* @__PURE__ */ t("span", { className: "mds-notifications-page-tile", children: /* @__PURE__ */ t(Xt, { name: "arrow-right", className: "mds-notifications-page-back-icon" }) }) }),
-=======
-      /* @__PURE__ */ t("button", { type: "button", className: "mds-notifications-page-back", "aria-label": n, onClick: A, children: /* @__PURE__ */ t("span", { className: "mds-notifications-page-tile", children: /* @__PURE__ */ t(Gt, { name: "arrow-right", className: "mds-notifications-page-back-icon" }) }) }),
->>>>>>> origin/main
+      /* @__PURE__ */ t("button", { type: "button", className: "mds-notifications-page-back", "aria-label": n, onClick: A, children: /* @__PURE__ */ t("span", { className: "mds-notifications-page-tile", children: /* @__PURE__ */ t(Xt, { name: "arrow-right", className: "mds-notifications-page-back-icon" }) }) }),
       /* @__PURE__ */ t("h1", { id: B, className: "mds-notifications-page-title", children: e }),
       a
     ] }),
@@ -20847,13 +20807,8 @@ function Db({
       "data-ds-check": "movement-row",
       "data-ds-row": "",
       ...C,
-<<<<<<< HEAD
-      ...At({ id: w, landed: p, presence: g }),
-      onAnimationEnd: Jt(v),
-=======
       ...At({ id: y, landed: p, presence: g }),
-      onAnimationEnd: Kt(v),
->>>>>>> origin/main
+      onAnimationEnd: Jt(v),
       ...H,
       children: [
         s !== void 0 ? (
@@ -20975,13 +20930,8 @@ function _b({
       "data-ds-row": "",
       ...N,
       ...At({ id: b, landed: c, presence: u }),
-<<<<<<< HEAD
       onAnimationEnd: Jt(p),
-      ...M,
-=======
-      onAnimationEnd: Kt(p),
       ...A,
->>>>>>> origin/main
       children: [
         s !== void 0 ? (
           /* A7 (`mark`†): the party's real entity mark when the host opts in. */
@@ -21243,13 +21193,8 @@ function Qb({
       className: T,
       "aria-label": B,
       "data-ds-check": "debt-card",
-<<<<<<< HEAD
-      ...At({ id: N, landed: f, presence: v }),
-      onAnimationEnd: Jt(b),
-=======
       ...At({ id: w, landed: f, presence: v }),
-      onAnimationEnd: Kt(b),
->>>>>>> origin/main
+      onAnimationEnd: Jt(b),
       ...C,
       ...N,
       children: [
@@ -21469,13 +21414,8 @@ function Xb({
       "aria-label": M,
       "data-ds-check": "order-card",
       ...At({ id: b, landed: u, presence: f }),
-<<<<<<< HEAD
       onAnimationEnd: Jt(g),
-      disabled: A || void 0,
-=======
-      onAnimationEnd: Kt(g),
       disabled: N || void 0,
->>>>>>> origin/main
       ...H,
       ...A,
       children: [
@@ -21707,17 +21647,10 @@ function t3({
                                m24 passes because siblings in one horizontal
                                band are same-duration only when the app says so
                                — mixed heights here are the data, not the row. */
-<<<<<<< HEAD
-                            top: f(A) - f(b.start),
-                            insetInlineStart: `${M * x}%`,
-                            width: `calc(${x}% - ${M === 0 ? 0 : 4}px)`,
-                            height: Math.max((k - A) * (sn / 60), 32)
-=======
                             top: f(N) - f(b.start),
                             insetInlineStart: `${A * x}%`,
                             width: `calc(${x}% - ${A === 0 ? 0 : 4}px)`,
-                            height: Math.max((k - N) * (rn / 60), 32)
->>>>>>> origin/main
+                            height: Math.max((k - N) * (sn / 60), 32)
                           },
                           onClick: () => y.onPress?.(),
                           children: [
@@ -24098,29 +24031,16 @@ function $3({
   const Oe = v ? b ? "listen" : "arm" : ie ? "none" : "start", xe = $(null), Te = () => {
     const z = xe.current;
     if (z?.classList.contains("mds-ask-panel-suggestions--list") || !z || z.scrollWidth <= z.clientWidth + 1) return;
-<<<<<<< HEAD
-    const Ne = De.layout["scroll-peek-min"], Ge = De.layout["chip-gap"], Xe = z.getBoundingClientRect(), vt = getComputedStyle(z).direction === "rtl", Qn = [...z.querySelectorAll(":scope > .mds-ask-suggestion")].map((ct) => ct.getBoundingClientRect()), tn = Qn.filter((ct) => vt ? ct.left < Xe.left - 1 && ct.right > Xe.left : ct.right > Xe.right + 1 && ct.left < Xe.right)[0];
+    const Ne = De.layout["scroll-peek-min"], Ge = De.layout["chip-gap"], Xe = z.getBoundingClientRect(), vt = getComputedStyle(z).direction === "rtl", Qn = [...z.querySelectorAll(":scope > .mds-ask-suggestion")].map((mt) => mt.getBoundingClientRect()), tn = Qn.filter((mt) => vt ? mt.left < Xe.left - 1 && mt.right > Xe.left : mt.right > Xe.right + 1 && mt.left < Xe.right)[0];
     if (tn) {
-      const ct = vt ? tn.right - Xe.left : Xe.right - tn.left;
-      if (ct >= Ne - 0.5) return;
-      const nn = Math.ceil(Ne - ct), Un = () => {
+      const mt = vt ? tn.right - Xe.left : Xe.right - tn.left;
+      if (mt >= Ne - 0.5) return;
+      const nn = Math.ceil(Ne - mt), Un = () => {
         z.scrollLeft = z.scrollLeft + (vt ? -nn : nn);
       };
       Un(), requestAnimationFrame(() => requestAnimationFrame(Un));
     } else {
-      const ct = Qn.filter((Yn) => Yn.left >= Xe.left && Yn.right <= Xe.right), nn = ct[ct.length - 1], Un = nn ? vt ? nn.left - Xe.left : Xe.right - nn.right : 0, os = Math.ceil(Math.min(Ne + Un, Ne + Ge));
-=======
-    const Ne = De.layout["scroll-peek-min"], Ge = De.layout["chip-gap"], Xe = z.getBoundingClientRect(), vt = getComputedStyle(z).direction === "rtl", Qn = [...z.querySelectorAll(":scope > .mds-ask-suggestion")].map((mt) => mt.getBoundingClientRect()), en = Qn.filter((mt) => vt ? mt.left < Xe.left - 1 && mt.right > Xe.left : mt.right > Xe.right + 1 && mt.left < Xe.right)[0];
-    if (en) {
-      const mt = vt ? en.right - Xe.left : Xe.right - en.left;
-      if (mt >= Ne - 0.5) return;
-      const tn = Math.ceil(Ne - mt), Un = () => {
-        z.scrollLeft = z.scrollLeft + (vt ? -tn : tn);
-      };
-      Un(), requestAnimationFrame(() => requestAnimationFrame(Un));
-    } else {
-      const mt = Qn.filter((Yn) => Yn.left >= Xe.left && Yn.right <= Xe.right), tn = mt[mt.length - 1], Un = tn ? vt ? tn.left - Xe.left : Xe.right - tn.right : 0, os = Math.ceil(Math.min(Ne + Un, Ne + Ge));
->>>>>>> origin/main
+      const mt = Qn.filter((Yn) => Yn.left >= Xe.left && Yn.right <= Xe.right), nn = mt[mt.length - 1], Un = nn ? vt ? nn.left - Xe.left : Xe.right - nn.right : 0, os = Math.ceil(Math.min(Ne + Un, Ne + Ge));
       z.scrollLeft = z.scrollLeft + (vt ? -os : os);
     }
   };
@@ -24171,15 +24091,9 @@ function $3({
   }, []);
   const ct = (z) => {
     Ze.current = z, te(z), T?.(z);
-<<<<<<< HEAD
   }, qn = $(null), [Wn, en] = V(void 0), Mt = (z, Ne, Ge) => {
-    fe(z), z ? en(void 0) : (Ne === "ended" || Ne === "cancelled") && en(Ge), A?.(z, Ne, Ge), !z && Ne === "ended" && requestAnimationFrame(() => qn.current?.focus());
-  }, It = H ? { kind: "permission", text: m("voice.permission") } : k ? Wn === "silence" ? { kind: "silence", text: m("voice.heardNothing") } : Wn === "minute" ? { kind: "minute", text: m("voice.endedAtMinute") } : y === "hint" ? { kind: "hint", text: m("ask.voiceHint") } : y === "press" ? { kind: "press", text: m("voice.pressToRecord") } : null : { kind: "unsupported", text: m("voice.unsupported") }, Fo = (z) => {
-=======
-  }, qn = $(null), [Wn, Jt] = V(void 0), Mt = (z, Ne, Ge) => {
-    fe(z), z ? Jt(void 0) : (Ne === "ended" || Ne === "cancelled") && Jt(Ge), N?.(z, Ne, Ge), !z && Ne === "ended" && requestAnimationFrame(() => qn.current?.focus());
-  }, Dt = H ? { kind: "permission", text: m("voice.permission") } : k ? Wn === "silence" ? { kind: "silence", text: m("voice.heardNothing") } : Wn === "minute" ? { kind: "minute", text: m("voice.endedAtMinute") } : M === "hint" ? { kind: "hint", text: m("ask.voiceHint") } : M === "press" ? { kind: "press", text: m("voice.pressToRecord") } : null : { kind: "unsupported", text: m("voice.unsupported") }, Fo = (z) => {
->>>>>>> origin/main
+    fe(z), z ? en(void 0) : (Ne === "ended" || Ne === "cancelled") && en(Ge), N?.(z, Ne, Ge), !z && Ne === "ended" && requestAnimationFrame(() => qn.current?.focus());
+  }, It = H ? { kind: "permission", text: m("voice.permission") } : k ? Wn === "silence" ? { kind: "silence", text: m("voice.heardNothing") } : Wn === "minute" ? { kind: "minute", text: m("voice.endedAtMinute") } : M === "hint" ? { kind: "hint", text: m("ask.voiceHint") } : M === "press" ? { kind: "press", text: m("voice.pressToRecord") } : null : { kind: "unsupported", text: m("voice.unsupported") }, Fo = (z) => {
     O((Ne) => z === "backspace" ? Ne.slice(0, -1) : z === "." ? Ne.includes(".") ? Ne : Ne === "" ? "0." : `${Ne}.` : Hn(Ne + z));
   }, rs = U && Number(Y) > 0, Eo = () => {
     if (!rs || r === "offline") return;
@@ -25494,11 +25408,7 @@ function i5({
 }) {
   const l = $(null), [c, h] = V(null);
   if (e.length < 12) return null;
-<<<<<<< HEAD
-  const u = e.map((y) => y.value), p = e.length, f = Math.min(...u), g = Math.max(...u), v = Math.max(g - f, 1), b = (y) => yn - ln - y / (p - 1) * (yn - 2 * ln), x = (y) => ln + (1 - (y - f) / v) * (ma - 2 * ln), N = e.map((y, C) => `${b(C).toFixed(2)},${x(y.value).toFixed(2)}`).join(" "), M = `M ${b(p - 1).toFixed(2)},${(ma - ln).toFixed(2)} L ${e.map((y, C) => `${b(C).toFixed(2)},${x(y.value).toFixed(2)}`).join(" L ")} L ${b(0).toFixed(2)},${(ma - ln).toFixed(2)} Z`, w = Math.round((p - 1) / 2), A = (p > 7 ? [p - 1, w, 0] : [p - 1, p - 1 - Math.round((p - 1) / 3), p - 1 - Math.round(2 * (p - 1) / 3), 0]).filter((y) => y >= 0 && y < p).filter((y, C, S) => S.indexOf(y) === C), k = (y) => {
-=======
-  const u = e.map((M) => M.value), p = e.length, f = Math.min(...u), g = Math.max(...u), v = Math.max(g - f, 1), b = (M) => yn - on - M / (p - 1) * (yn - 2 * on), x = (M) => on + (1 - (M - f) / v) * (ma - 2 * on), w = e.map((M, C) => `${b(C).toFixed(2)},${x(M.value).toFixed(2)}`).join(" "), A = `M ${b(p - 1).toFixed(2)},${(ma - on).toFixed(2)} L ${e.map((M, C) => `${b(C).toFixed(2)},${x(M.value).toFixed(2)}`).join(" L ")} L ${b(0).toFixed(2)},${(ma - on).toFixed(2)} Z`, y = Math.round((p - 1) / 2), N = (p > 7 ? [p - 1, y, 0] : [p - 1, p - 1 - Math.round((p - 1) / 3), p - 1 - Math.round(2 * (p - 1) / 3), 0]).filter((M) => M >= 0 && M < p).filter((M, C, S) => S.indexOf(M) === C), k = (M) => {
->>>>>>> origin/main
+  const u = e.map((M) => M.value), p = e.length, f = Math.min(...u), g = Math.max(...u), v = Math.max(g - f, 1), b = (M) => yn - ln - M / (p - 1) * (yn - 2 * ln), x = (M) => ln + (1 - (M - f) / v) * (ma - 2 * ln), w = e.map((M, C) => `${b(C).toFixed(2)},${x(M.value).toFixed(2)}`).join(" "), A = `M ${b(p - 1).toFixed(2)},${(ma - ln).toFixed(2)} L ${e.map((M, C) => `${b(C).toFixed(2)},${x(M.value).toFixed(2)}`).join(" L ")} L ${b(0).toFixed(2)},${(ma - ln).toFixed(2)} Z`, y = Math.round((p - 1) / 2), N = (p > 7 ? [p - 1, y, 0] : [p - 1, p - 1 - Math.round((p - 1) / 3), p - 1 - Math.round(2 * (p - 1) / 3), 0]).filter((M) => M >= 0 && M < p).filter((M, C, S) => S.indexOf(M) === C), k = (M) => {
     const C = l.current;
     if (!C) return;
     const S = C.getBoundingClientRect(), P = 1 - (M - S.left) / S.width, B = Math.min(p - 1, Math.max(0, Math.round(P * (p - 1))));
