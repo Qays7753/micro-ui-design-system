@@ -360,6 +360,11 @@ export function App() {
   // MICRO-ADMIN A: the search field's results sample (the lab is the app).
   const [searchResultsQuery, setSearchResultsQuery] = useState('');
   const [searchResultsMessage, setSearchResultsMessage] = useState('999');
+  /* The drop-placement garden keeps its own query: an outside press closes
+     the floating panel (the component's own dismiss) without emptying the
+     field the inline gardens share. */
+  const [searchDropMessage, setSearchDropMessage] = useState('999');
+  const [searchDropOpen, setSearchDropOpen] = useState(true);
   const searchResults = [
     { value: '20931', label: 'الحجز 20931', caption: 'حجز لدى الإدارة' },
     { value: '20917', label: 'الحجز 20917', caption: 'حجز لدى الإدارة' },
@@ -4690,15 +4695,22 @@ const NOTIF_DEMO_IDS = {
               <SearchField
                 data-ds-check="search-field-drop"
                 label={t('search.in', { area: t('title.movements') })}
-                value={searchResultsMessage}
-                onChange={setSearchResultsMessage}
-                results={{
-                  label: 'نتائج البحث',
-                  groups: [],
-                  message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
-                  onSelect: (v) => setToastText(v),
-                  onDismiss: () => setSearchResultsMessage(''),
+                value={searchDropMessage}
+                onChange={(v) => {
+                  setSearchDropMessage(v);
+                  setSearchDropOpen(true);
                 }}
+                results={
+                  searchDropOpen
+                    ? {
+                        label: 'نتائج البحث',
+                        groups: [],
+                        message: `لا نتائج لـ«${searchDropMessage.trim()}».`,
+                        onSelect: (v) => setToastText(v),
+                        onDismiss: () => setSearchDropOpen(false),
+                      }
+                    : undefined
+                }
               />
             </div>
           </div>
