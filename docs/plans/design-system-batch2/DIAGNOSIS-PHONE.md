@@ -2639,3 +2639,20 @@
 - **الرصد:** `uv run python tools/ds-gates/ds-states.py --slice 350:643 --engine chromium` بعد إغلاق البند 283: مخالفتان `<button> «8 تشرين الثاني، أحد» shows no :active style change` في قسم `month-grid` — اليوم ذو العلامة الممتلئة (تقدّم ½ واكتساح حي) في الشكل `plain`. webKit يجتاز الشريحة نفسها.
 - **صاحب الملف:** الوكيل الثالث (`ds/src/components/MonthGrid`).
 - **الحالة:** مفتوحة عند الثالث.
+
+### 303. بوابة `ds-props` حمراء على main: خاصيتا `ObjectRow` الجديدتان `leadingTone` و`trailingBeside` خارج معجم 23.18 — للثالث (رصد الوكيل الأول قبل رفع ب10، 31/12/2026)
+- **الرصد:** على شجرة main ‏e37c64735 مدموجة مع رفعة ActionBar (لا تلمس ObjectRow): `ds-props/unified | 2 props outside the 23.18 vocabulary` — `ds/src/components/ObjectRow/ObjectRow.types.ts:30 leadingTone` و`:44 trailingBeside`؛ و`unified_props` في `tools/ds-gates/config.json` على main لا تحمل الاسمين (‏0 مطابقة).
+- **المطلوب من الثالث (صاحب ObjectRow):** إضافة الاسمين إلى `unified_props` وملاحظة لكل واحد في `unified_props_notes` (كما سُجّلت `density`)؛ أو اسم من المعجم إن رأى المالك.
+- **الحالة:** مفتوحة عند الثالث.
+
+### 304. بوابة `ds-layout` حمراء على main بمخالفتين في المختبر — سطر نتائج SearchField فوق تسمية قسم (للرابع)، وزر صف إشعار مغطّى بزر ثانوي على webkit (للخامس) (رصد الوكيل الأول، 31/12/2026)
+- **الرصد (المحركان، كتالوج المختبر 360):** ‏`m21: div.mds-search-results-message.mds-type-body × span.lab-tech` تتداخلان ‏77×21 (chromium) و78×21 (webkit) — السطر من `SearchField.css:166` (رقعة MICRO-ADMIN أ للرابع) يقع فوق تسمية تقنية لعنوان قسم. وعلى webkit وحده: ‏`m23: button.mds-notification-row-open center covered by button.mds-button--secondary` — زر فتح صف الإشعار مغطّى.
+- **أين رُصد:** على main ‏e37c64735 مدموجة مع رفعة ActionBar (ملفات ActionBar لا تلمس أيًّا من المكوّنين). قبل دمج main (‏ca85623897af) كان ds-layout أخضر على المحركين.
+- **المطلوب:** من الرابع موضع سطر النتائج في عيّنة SearchField (دون تداخل مع عنوان القسم)، ومن الخامس موضع الزر الثانوي في عيّنة صف الإشعار على webkit.
+- **الحالة:** مفتوحة عند الرابع (m21) والخامس (m23).
+
+### 305. بوابة `ds-measure`: ‏`month-grid #3` ارتفاعه 268 لا 266، و`month-grid-day-square` بلا عنصر — للثالث (رصد الوكيل الأول، 31/12/2026)
+- **الرصد (المحركان، على main ‏f6afcc03c55e وما بعده):** ‏`[month-grid #3] height 268.00px != token 266px` و`[month-grid-day-square] no element with data-ds-check="month-grid-day-square" on the page`، مع البندين المعروفين للثاني (‏341: movement-type-control وfund-picker). لا علاقة لها بمكوّنات الأول.
+- **السبب المحتمل:** حدائق MonthGrid الجديدة (تقدّم الاكتساح وغيرها) دخلت تحت توقع 266 بلا `data-ds-exempt` كالسابقة (البند 172)، والمدخل `month-grid-day-square` لا يجد عنصره في الكتالوج.
+- **المطلوب من الثالث:** عفو موثق على الحدائق ذات التشريح المقصود المختلف، أو ضبط المدخلين في `measure-spec.json`.
+- **الحالة:** مفتوحة عند الثالث.
