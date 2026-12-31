@@ -3,27 +3,36 @@
  * design value comes from tokens.css as var(--mds-*); no raw hex/px/ms.
  */
 
-:root {
+/* ── The library's scope (lib-review R1/4) ────────────────────────────────
+   The library styles its own components and nothing else. The host puts
+   `mds-root` on the element that holds its Micro screens:
+
+       <div className="mds-root"> …Micro components… </div>
+
+   Everything under that element — and every overlay the library renders
+   outside it (a Sheet root carries the class itself) — inherits the
+   library's base: the reading type, the text colour, the light colour
+   scheme, and the control/focus defaults below. A button, a paragraph, a
+   page OUTSIDE the scope is the host's: this file writes no rule on html,
+   on body, or on a bare element, so installing the library changes nothing
+   the host drew itself (tools/ds-gates/ds-install.py proves it against a
+   build without the library). The scope rules ride :where(), so their
+   specificity is zero: the host's own rules win inside the scope too,
+   exactly as they did before the library was installed. */
+.mds-root {
   /* BRIEF 23.24(12): never let browsers flip to a dark scheme. */
   color-scheme: light;
-}
-
-html {
   /* BRIEF 23.24(13): no automatic text inflation on rotate. */
   -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
+  /* The reading rhythm every component inherits (BRIEF 23.x body). */
   font-family: var(--mds-font-text);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
   color: var(--mds-color-text-primary);
-  background-color: var(--mds-color-canvas);
 }
 
-button,
-[role='button'] {
+/* BRIEF 27.1 / 27.2 — a control's touch defaults, inside the scope. */
+:where(.mds-root) :where(button, [role='button']) {
   /* BRIEF 27.1: the touch highlight is replaced by the pressed state (23.2). */
   -webkit-tap-highlight-color: transparent;
   /* BRIEF 27.2: remove double-tap delay. */
@@ -32,8 +41,8 @@ button,
   user-select: none;
 }
 
-/* BRIEF 27.11 / 23.2: the focus ring is keyboard-only. */
-:focus-visible {
+/* BRIEF 27.11 / 23.2: the focus ring is keyboard-only — inside the scope. */
+:where(.mds-root) :focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
 }

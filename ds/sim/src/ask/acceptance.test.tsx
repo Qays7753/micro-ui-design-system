@@ -150,7 +150,7 @@ describe('جمل القبول الثلاث عشرة في الشاشة (البن�
     expect(card.textContent).toContain('5.000');
     // 1ح: النوع من الوصف — «تأكّد منه» (uncertain) بجانب غاز
     expect(card.textContent).toContain('غاز');
-    expect(card.textContent).toContain('تأكّد منه');
+    expect(card.textContent).toContain('يتطلب التحقق');
   });
 
   test('«دفعت 3 كهرباء مبارح»: تاريخ أمس في صف التاريخ (1د)', async () => {

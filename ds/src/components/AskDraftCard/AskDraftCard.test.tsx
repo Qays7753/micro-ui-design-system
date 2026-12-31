@@ -140,7 +140,7 @@ describe('AskDraftCard (MICRO-ASK-CHAT-1.0 §5, القرار 84)', () => {
 
     rerender(<AskDraftCard title="تسجيل مصروف" value={7} rows={ROWS} state="failed" onPress={() => {}} />);
     expect(screen.getByText(ar['askDraft.failedLine'].text)).not.toBeNull();
-    expect(screen.getByText(ar['askDraft.failedLine'].text).textContent).toContain('لم يتغير شيء');
+    expect(screen.getByText(ar['askDraft.failedLine'].text).textContent).toContain('ولم تتغير أرقامك');
     const primary = container.querySelector('.mds-ask-draft-primary') as HTMLElement;
     expect(primary.textContent).toBe(ar['ask.retry'].text);
     // the failed line appears with NO shake (§5.7) — no shake KEYFRAME or

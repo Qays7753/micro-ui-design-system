@@ -286,9 +286,13 @@ export function formatMoney(input: MoneyInput, opts: MoneyFormatOptions): MoneyR
     // («خسارتك») — the amount reads its bare words.
     aria = amountWords(fils, texts);
   } else if (sign === MINUS) {
-    // §6: «تحت الصفر بـ3 دنانير» — ف19: never «سالب» nor «ناقص»; the
-    // prefix concatenates DIRECTLY onto the amount.
-    aria = `${texts.belowZero}${amountWords(fils, texts)}`;
+    // §6: «سالب 3 دنانير» — MICRO-UI-TEXTS-2026-12-31 (owner, 31/12/2026)
+    // gives money.ariaBelowZero the standalone word «سالب», which stands
+    // before the amount with a space. A host override that ends with a
+    // joining letter (the former «تحت الصفر بـ») still concatenates
+    // DIRECTLY onto the amount.
+    const joiner = /[\s\u0640]$/.test(texts.belowZero) ? '' : ' ';
+    aria = `${texts.belowZero}${joiner}${amountWords(fils, texts)}`;
   } else {
     aria = amountWords(fils, texts);
   }

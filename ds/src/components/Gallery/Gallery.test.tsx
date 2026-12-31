@@ -336,3 +336,19 @@ describe('Gallery dots="overlay" (13-market S12/S13)', () => {
     expect(css).not.toMatch(/\.mds-gallery--tone-light \.mds-gallery-overlay > \*:active \{\s*background-color: transparent/);
   });
 });
+
+describe('MICRO-ADMIN: review', () => {
+  it('shows every photo with its number, opens one, turns one down and back', () => {
+    const onOpen = vi.fn();
+    const onReject = vi.fn();
+    render(<Gallery mode="review" items={[{ value: 'a' }, { value: 'b', fresh: true }, { value: 'c', rejected: true, fresh: true }]} onOpen={onOpen} onReject={onReject} />);
+    expect(screen.getByText('جديدة')).not.toBeNull();
+    expect(screen.getAllByText('مرفوضة')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'كبّر الصورة 2' }));
+    expect(onOpen).toHaveBeenCalledWith(1);
+    fireEvent.click(screen.getByRole('button', { name: 'ارفض الصورة 1' }), { detail: 0 });
+    expect(onReject).toHaveBeenLastCalledWith(0, true);
+    fireEvent.click(screen.getByRole('button', { name: 'أعد الصورة 3' }), { detail: 0 });
+    expect(onReject).toHaveBeenLastCalledWith(2, false);
+  });
+});
