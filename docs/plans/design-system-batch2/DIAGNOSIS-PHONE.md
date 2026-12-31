@@ -2705,3 +2705,20 @@
 - **السبب المحتمل:** حدائق MonthGrid الجديدة (تقدّم الاكتساح وغيرها) دخلت تحت توقع 266 بلا `data-ds-exempt` كالسابقة (البند 172)، والمدخل `month-grid-day-square` لا يجد عنصره في الكتالوج.
 - **المطلوب من الثالث:** عفو موثق على الحدائق ذات التشريح المقصود المختلف، أو ضبط المدخلين في `measure-spec.json`.
 - **الحالة:** مفتوحة عند الثالث.
+
+### 327. طلب رمز للرابع: `type.money-unit-small-size` = 0.6em — وحدة «د» أصغر في السعر الكبير (276/6، ROUND-FIX ب1)
+- **الخلفية:** 276/6 (السوق، نموذج S12 ‎.dpr .nm .u): وحدة «د» في السعر الكبير 0.6em من حجمه؛ اليوم قاعدة في `MarketDetailKit.css` (123–126) على `Money` من خارجه. الخيار في المكوّن (`unit="small"`) جاهز في تصميمه لكن `tokens.json` ليس فيه رمز للقيمة، وds-raw-values يمنع 0.6em خاماً في المكتبة.
+- **المطلوب:** رمز `type.money-unit-small-size: 0.6em` في `tokens.json` (كما `type.money-fils-small-size: 68%`)، فيصل الثاني الخيار `unit="small"` بخطه وعيّنته واختباره ويحذف قاعدة الشاشة.
+- **الحالة:** مفتوحة عند الرابع.
+
+### 328. طلبات D2 (اليد للدين والسهم للحركة) عند أصحابها — رصد الثاني بعد كشف مكوّناته (31/12/2026)
+- **المصدر الواحد:** أضاف الثاني `lib/money-icons.ts` (يُصدَّر من `index.ts`): `MONEY_ICONS` و`moneyIconFor()` — `in` ← arrows-down-left، `out` ← arrows-up-right، `transfer` ← transfer، `forYou` («لك») ← hand-arrow-down، `againstYou` («عليك») ← hand-arrow-up. صفوف الثاني (MovementRow وBalanceRow) تقرأ منه.
+- **للرابع (LinkedObjects):** عيّنة المختبر (App.tsx ‏918–919) «حركة · تحصيل» بـ`MoneyInIcon` و«حركة · سداد» بـ`MoneyOutIcon` — §3 من MICRO-MONEY-3.0: «movement-in وmovement-out لا يبقيان في أي شاشة مال»؛ الحركة سهم (‏`MONEY_ICONS.in/out`) والتحصيل في «يحتاجك» يد.
+- **للأول (Tile):** `MoneyInIcon/MoneyOutIcon` في Tile (‏ds/src/components/Tile) — إن كانت للدين (لك/عليك) فاليد، وإن كانت للحركة فالسهم.
+- **بانتظار المالك (القسم 5):** DebtCard وDebtSummary وLedgerRow تستعمل `MoneyInIcon/MoneyOutIcon/BetweenIcon` — لم تُمسّ.
+- **الحالة:** مفتوحة عند الرابع والأول.
+
+### 329. بوابة `ds-token-flow` حمراء على main بعد دمج ObjectRow/OrderRow: `--mds-object-row-tight-padding-block` بلا تعريف — للثالث مع الرابع (رصد الثاني، 1/1/2027)
+- **الرصد:** `uv run python tools/ds-gates/ds-token-flow.py` → `defined-names: 1 اسم مستعمل بلا تعريف ولا ضبط زمن تشغيل موثق: --mds-object-row-tight-padding-block`؛ المصدر `ObjectRow.css:530` و`OrderRow.css:382` (كثافة `tight`، الرفعة 5bcc63cf1) بخاصية مكوّنية محلية مع بديل.
+- **المطلوب:** إما تعريفها في `tokens.json` أو توثيقها في `config.json.token_flow_runtime` (ملك الرابع).
+- **الحالة:** مفتوحة عند الثالث والرابع.
