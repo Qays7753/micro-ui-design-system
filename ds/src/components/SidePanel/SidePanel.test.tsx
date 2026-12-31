@@ -611,7 +611,7 @@ describe('SidePanel — جولة المكوّنات (أمر المالك، ال�
 
 describe('البند 362/2 (جولة الإصلاح 31/12/2026): اللوحة تحمل نطاق المكتبة', () => {
   it('لوح اللوحة يحمل mds-root فلا يفقد خط المكتبة خارج حاوية المضيف', () => {
-    const { container } = render(<SidePanel open label="الحساب" onClose={() => {}}> <span>المحتوى</span> </SidePanel>);
+    const { container } = render(<SidePanel open presentation title="الحساب" onDismiss={() => {}}> <span>المحتوى</span> </SidePanel>);
     const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
     expect(panel.classList.contains('mds-root')).toBe(true);
   });

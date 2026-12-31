@@ -97,6 +97,11 @@ export function Money({
     content: rootRef,
     ladder: fitLadder,
     enabled: size !== 'inherit' && state !== 'loading' && !result.missing,
+    // A host row may shrink the root below its run (`min-width: 0` on a
+    // flex item — the lab's rows do): the root's rect then says "fits"
+    // while the visual sticks out of it (money-hero at 200%: root 328,
+    // run 362). The visual is the extent that is measured.
+    measure: (el) => el.querySelector<HTMLElement>('.mds-money-visual'),
     // Everything inside the run scales with the digits except the token
     // gap between them and «د» (a fixed px token).
     fixed: (el) => {
