@@ -22,12 +22,12 @@ An independent review found the library not ready to install. This round closes 
 | D1 | Contact buttons: «اتصل» always right, «واتساب» always left, both filled, no underline. When the supplier has a preference, one line above them: «يفضّل المورد واتساب» or «يفضّل المورد الاتصال». Positions never swap |
 | D2 | Amends decision 85. Arrow = money that actually moved. Hand = money still owed or due: `hand-arrow-down` for «لك», `hand-arrow-up` for «عليك» (`docs/design-system/money/MICRO-MONEY-3.0.md`). In NeedsYou, debt collection uses `hand-arrow-down` instead of `hand-coins`. Colours unchanged |
 | D3 | Irreversible action: solid red button below «رجوع», everywhere |
-| D4 | A loss is the word «خسارة» plus the number without a minus. Minus is only for a balance below zero |
+| D4 | A loss is the word «خسارة» plus the number without a minus. Minus is only for a balance below zero. Precisely (MICRO-MONEY-3.0, rule 6): the minus drops only when the word sits right beside the number and names it («خسارتك 42.000»). When the name stays fixed (a wallet, «رصيدك») or a list or export mixes profits and losses under one title, keep the minus. Never both, never neither. A loss is always red |
 | D5 | `SlideName` under reduced motion stays as it is |
 | D6 | «أوقف الحساب» (admin) is solid red |
 | D7 | Nothing is deleted. 15 components wait for the owner (section 5) |
 | D8 | Decision pairs (save, approve, send): primary on the left. Starter row («أضف طلباً», «المنتجات»): primary on the right. When stacked: primary on top, except D3 |
-| D9 | Bell: a count on a white square, 1 to 9 then «9+». Back arrow has a tail. Save is a bookmark. The back-out word is «رجوع» |
+| D9 | Bell: a count on a white square, 1 to 9 then «9+». The count is what arrived since the user last opened Notifications, and opening clears it (`micro-r4/1-notifications/MICRO-NOTIFICATIONS-1.0.md`, section 2); it is not the unread count. Back arrow has a tail. Save is a bookmark. The back-out word is «رجوع» |
 | D10 | Every amount and every section name is fully readable at 360 and 200% font |
 | D11 | Texts come from `docs/design-system/ui-texts/MICRO-UI-TEXTS-2026-12-31.md`, verbatim. If a text does not fit, change the component, not the text |
 
@@ -207,3 +207,80 @@ Then report in Arabic, short, in this order:
 4. سجّلته لغيري.
 5. ينتظر المالك: problem, two options, recommendation.
 6. Last commit on `main` per `git ls-remote`, and the last save.
+
+## 9. Second pass: all five agents (2026-12-31)
+Their first pass is on `main`. Sections 1 to 6 and 8 still bind. This section replaces their lists in section 7. 
+**This pass is about components (owner, 2026-12-31).** The work is in `ds/src` and its lab samples. The simulator (`ds/sim`) is touched in three cases only: a component's API changed and the simulator must still build and look the same; a screen rule or a hand-drawn part is replaced by the component that now covers it, with no visible change; or an item below names a simulator file. Everything else about the simulator is in section 10 and is not started now.
+
+**Decisions**
+- `ErrorState` over earlier data: the connection icon in the neutral pair, through `InlineBanner leading` (already on `main`).
+- Accepted option names. Agent 3 registers all of them in `unified_props`, with a note each: `leadingTone`, `trailingBeside`, `typed`, `axis`, `split`, `trend`, `in`, `out`. `StepList size="lg"`, `InlineBanner size="sm"`, `QuantityStepper size="lg"` and `ObjectRow density="tight"` stay as they are.
+- New option names: `KeyValueList layout="inline"`, `ActivityLog layout="cards"`.
+- Item 383: `radius.segment-rounded` = 9 and `size.segmented-compact` = 44 are accepted. Agent 4 adds them first.
+- ConfirmSheet: D3 everywhere, the desktop admin window included.
+- StatusBadge keeps wrapping to two lines; update the lab sample to a longer name.
+- `type.notification-name` weight: 600.
+- ActionBar: buttons in one row have equal height at 200%.
+- ContactBar: `channel` becomes the default. `links` stays, marked «قديم».
+- Phone numbers with dots (079.123.4567) are isolated too.
+- Four approved shapes exist only as drawings inside simulator screens. They enter the library as new components in the closed list, built by agent 1: `ListingHeader`, `PlaceLine`, `SellerLine`, `ResultLine`.
+- «خسارة هذا الشهر», «الخسارة», «خسارتك» in Ask: accepted.
+- `state.decided` duplicated in both dictionaries: keep it in `ar.ts`, remove the other.
+
+**Agent 1**
+1. ActionBar equal height, ContactBar default, dots in `isolate.tsx`.
+2. The missing approved shapes, one push each, with README, test, lab sample and a row in the closed list (`docs/plans/design-system-batch2/REPORT.md`):
+   a. `ListingHeader`: title, price in all its forms (fixed, by quantity, starts at, on request), and the condition, place and date line. Reference: S12 in `docs/design-system/micro-r3-2/3-market`. Today: `kit-pd` in `MarketDetailKit.tsx`.
+   b. `PlaceLine`: the location line that opens the city choice. Reference: S01, same folder. Today: `sim-next-toolrow__city` in `MarketNextHome.tsx`.
+   c. `SellerLine`: the seller line in the market. Reference: S01. Today: `sim-next-sellerline`.
+   d. `ResultLine`: the result count with the sort choice, and the «لا نتائج» state. Reference: `docs/design-system/micro-r7/3/10-search`. Today: `mds-result-*` in `sim.css`.
+   The rest of S12 (supplier row, guest buttons, «كيف تشتري»): draw each from existing components in one lab sample. If an existing component cannot draw it exactly, add the missing option to a component you own, or file it for its owner.
+   Copy the approved shape by measurement. Then the simulator uses the component and the hand-drawn part goes, with no visible change.
+3. Silent presses on «احفظ الإعلان» and the gallery arrows (382). Tile debt icons (328). The market filters crash the check on the guest role (345, part 2): find whether the fault is in the component or the probe.
+4. Re-check every component you own at 320 and 200%, with long text and a 7-digit amount. Fix what fails.
+
+**Agent 2**
+The reference for tasks 1 to 4 is `docs/design-system/micro-final/4-dashboard/MICRO-DASHBOARD-2.0.md` (it decides), with the pictures in its `screens` folder. Texts come from the approved texts file, which is newer.
+1. Time direction (its section 3): oldest on the left, newest on the right, in every chart that shows time: ChartBars, ChartLine, ChartCompare, ChartBalance and the HeroSurface line. The ban on flipping ended when 0.20.0 was published. Do the small line in `Tile.css` too: agent 1's ownership is waived for that rule only. Calendars and progress bars do not flip. The simulator's existing charts flip with it: that is the one visible change allowed there.
+2. HeroSurface draws the approved profit card (4.1, D01 to D03, D06): the 44 number, one comparison line, the large area line with the previous period behind it, the start date, «اليوم» and the key under it, then in and out at the bottom with each change beside its number. Today's sample has a small line and a different order. The previous line is barely visible: match the approved strength. You may add the one missing colour token yourself.
+3. ChartBars (4.4, D05): the grid line crosses out the axis numbers; bar widths and colours; the day badge on press.
+4. One lab sample that draws the whole approved dashboard, D01 to D06, from library components alone, compared with the pictures by measurement. The needs-you rows with a dot are an option on `NeedsYou` (281), not on ObjectRow. Check ChartQuad, ChartRing and ChartTanks against 4.3, 4.5 and 4.6 in the same sample.
+5. The «ألغِ الحركة» sheet: ConfirmSheet shows the movement row and the «بعد الإلغاء» table, as in V05 of `docs/design-system/micro-r3-2/4-edit-movement`, with the solid red button below «رجوع» (D3). If ConfirmSheet cannot hold them, file it for agent 4.
+6. Re-check every component you own at 320 and 200%, with long text and a 7-digit amount. Fix what fails.
+
+**Agent 3**
+1. Gates red because of your components: `ds-props` (303, 366), `ds-measure` (305), `ds-layout` on webkit (367).
+2. ObjectRow with a SlideName title is 31 high instead of 24 (309). Re-check 284, 362 and 363.
+3. `ErrorState` (349, R1/14).
+4. Hard-coded values: bind the tokens agent 4 added (351).
+5. Account panel and pages K04 to K10 (AUDIT section 1, rows 1 and 2): one lab sample that draws every kind of row and card they contain from `SidePanel`, `ObjectRow` and `Surface` alone, compared with the approved pictures by measurement. Add the missing options to your components. Do not change the simulator's pages.
+6. Your remaining lab samples: AgendaList, ToolRow, SidePanel frame, PeriodSwitcher and WeekStrip dates, `notification-kit`, PhotoCrop.
+7. Re-check every component you own at 320 and 200%, with long text and a 7-digit amount. Fix what fails.
+
+**Agent 4**
+1. First and fast, agent 5 waits for it: the two tokens of item 383, and the 600 weight, pushed alone.
+2. The lab's component gallery: one page, opened from the lab's home, that shows every current component once, grouped by type (buttons, fields, rows, cards, money, charts, calendar, market, Ask, admin, messages, navigation), each with its name, its approved look, and its main states behind one press. No «قديم», «غير مستعمل» or delivery components in it. It is for the owner to judge by eye on a 360 phone, so names and labels are in simple Arabic and nothing technical shows. It reuses the existing samples; it adds no component to the library.
+3. The full `ds-states` and `ds-lab-live` sweep that nobody has finished: split it into slices, both engines, and log the finished slices so that a restart continues. Confirm each failure by hand before you file it for its owner. Delivery components are out.
+4. DIAGNOSIS cleanup: many items are fixed but their last status line still says open. Verify each on `main`, then write the final status last in the item. Change status only for what you verified.
+5. Open items of yours: 269, 276, 281, 284, 328 and 345 (part 1), if anything in them is still missing. Item 268: find the component that causes the React warning and file it.
+
+**Agent 5**
+1. A code comment shows to users as text: `AskDraftCard.tsx` («D3 + D8 …», in every recording card), `ds/sim/src/screens/owner/DriverFileScreen.tsx` line 104, and five places in `ds/lab/src/App.tsx` («D9: سهم الرجوع بذيل»). Fix all, pushed alone. Then make lint reject comment text inside JSX in `ds/src`, `ds/sim/src` and `ds/lab/src`.
+2. AskDraftCard at 200%: an amount of 1,250.000 runs off the screen (left edge at −109 on a 360 screen). Use the shared solution agent 2 built for amounts, with a test. Then try every Ask component that shows an amount with 7 digits.
+3. Install the batches of `docs/design-system/micro-ask-2` that `APPROVAL.md` marks approved, verbatim and in its order. Add `AskPoints` and `AskSection` to the closed list. The lab shows every answer kind, special case and failure from the library components.
+4. What `ASK-2.md` section 4 asks of the components themselves: 4 (the shapes that live only in the simulator enter the library), 6, and the component side of 6ب, 8 and 12. The conversation logic in the simulator is section 10.
+5. `KeyValueList layout="inline"` and `ActivityLog layout="cards"` (R3/5). `SegmentedControl shape="rounded"` (272).
+6. Open items filed for you: 300, 304 (m23), 323, 350, 365, 368, and `ds-dup` between Radio and FundPicker (308; change Radio only). Remaining Ask samples in the lab.
+7. Re-check every component you own at 320 and 200%, with long text. Fix what fails.
+8. Before the report, read `APPROVAL.md` again from `origin/main`. If a newer batch is approved there, install it.
+
+## 10. Next phase: the simulator (not now, nobody starts it)
+- «اسأل مايكرو»: the simulator answers with the new library components, for all 17 kinds, special cases and failures, then items 1, 6ب, 7, 8, 12 and 18 of `ASK-2.md` section 4. This comes first.
+- The dashboard page uses the library parts instead of `sim-dash-*`. «ما عليك» shows two numbers (273): follow the Micro app's money rule, then one number everywhere, with advance payments on their own line.
+- Account panel and pages K04 to K10 use the library rows (`sim-apanel-*`, `sim-ppage-*`, `PanelRow`, `SubRow`).
+- Bell count per D9. A supplier who opens the panel sees «Zman Greens» instead of «مخبز الأصيل للجملة».
+- A guest with no account sees a saved listing. «إعلانك» on another supplier's listings (`isMine` in `MarketDetailKit.tsx`). «إعلاناتي» 12 in the bar and 4 above the button. «مكنسة قهوة» instead of «ماكينة قهوة».
+- The product name loses half its width when an order has a time and a duration. Market section names break inside a word at 200%.
+- `StartHome` inside «مشروعي الآن» (259). W19, H12 and H13 (285, 326).
+- Tests that depend on the clock (255, 257) or the time zone (361, 381).
+- Top bar, order and spacing of every page.

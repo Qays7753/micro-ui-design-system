@@ -45,6 +45,11 @@ export interface QuantityStepperProps {
   unit?: string;
   /** Disables the whole group (23.2). */
   disabled?: boolean;
+  /** 276/7 (نموذج 13-market S12): `md` (الافتراضي — رقم الكمية amount-row
+   *  في خانة touch-min) · `lg` — عدّاد تفاصيل الإعلان: الرقم 20/24/500
+   *  بخط العرض (type.number-md) في خانة 44 (size.stepper-value)، والمجموع
+   *  كذلك، وسطره التقريبي caption. يُمرَّر المجموع Money بsize="inherit". */
+  size?: 'md' | 'lg';
   /** 13-market S12/S13 (the kit): `face` — the buttons wear the model's
    *  .ib look: a 48 zone with a 40 radius-md white face (hairline
    *  surface-edge border, icon 20 text-primary, pressed = surface-pressed

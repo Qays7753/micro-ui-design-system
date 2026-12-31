@@ -240,21 +240,21 @@ export function MarketDetailKit() {
           <h2 className="kit-dtl">{listing.title}</h2>
           {listing.pricing === 'fixed' && listing.price != null ? (
             <p className="kit-price">
-              <Money value={listing.price} size="inherit" />
+              <Money value={listing.price} size="inherit" unit="small" />
               {unit ? <small className="kit-price-unit"> / {unit}</small> : null}
             </p>
           ) : null}
           {tiered && tierIndex >= 0 ? (
             <p className="kit-price">
               <small className="kit-price-prefix">{KIT.fromPrefix} </small>
-              <Money value={tiers[tiers.length - 1].price} size="inherit" />
+              <Money value={tiers[tiers.length - 1].price} size="inherit" unit="small" />
               {unit ? <small className="kit-price-unit"> / {unit}</small> : null}
             </p>
           ) : null}
           {listing.pricing === 'startsAt' && listing.price != null ? (
             <p className="kit-price">
               <small className="kit-price-prefix">{MK.price.startsAt} </small>
-              <Money value={listing.price} size="inherit" />
+              <Money value={listing.price} size="inherit" unit="small" />
             </p>
           ) : null}
           {listing.pricing === 'byRequest' ? (
@@ -302,7 +302,10 @@ export function MarketDetailKit() {
                 min={listing.minOrderQty ?? 1}
                 step={listing.multiple ?? 1}
                 variant="face"
-                total={estimate != null ? <Money value={estimate} /> : undefined}
+                /* 276/7: مقاس عدّاد السوق خيار على المكوّن — كانت قواعد في
+                   MarketDetailKit.css؛ والمجموع يرث مقاسه (size=inherit). */
+                size="lg"
+                total={estimate != null ? <Money size="inherit" value={estimate} /> : undefined}
                 totalLabel={KIT.totalApprox}
                 onChange={setQty}
               />

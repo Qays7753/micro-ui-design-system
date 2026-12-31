@@ -77,6 +77,9 @@ export interface InlineBannerProps {
   actions?: InlineBannerAction[];
   /** Optional action slot (658: «راجع واحفظ») — rides the text's end in
    *  the pinned banner. */
+  /** البند 349 (R1/14): أيقونة بداية الشريط بدل أيقونة النغمة — عقدة
+   *  من التطبيق (مثل OfflineIcon مع tone="locked"). غيابها: أيقونة النغمة. */
+  leading?: ReactNode;
   trailing?: ReactNode;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLDivElement>;

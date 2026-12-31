@@ -536,9 +536,9 @@
   border: var(--mds-border-money-tile-empty) dashed var(--mds-color-on-anchor-secondary);
 }
 
-/* §2: the icon and the word on ONE centered row, the sub-line under
-   it — the ghost's whole content in the middle of the card (the
-   money-tile floor/padding/radius ride the center class). */
+/* §2 (R3/10): the icon ABOVE the word (F02), the sub-line under it —
+   the ghost's whole content in the middle of the card (the money-tile
+   floor/padding/radius ride the center class). */
 .mds-tile--empty .mds-tile-ghost {
   display: grid;
   place-content: center;
@@ -549,9 +549,12 @@
 }
 
 .mds-tile--empty .mds-tile-ghost-main {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mds-space-8);
+  /* R3/10 (lib-review 5، صورة F02): الأيقونة فوق الكلمة — نموذج
+     micro-r3-2/5-funds يرسمهما عمودًا بفجوة 6 (‏4 + 2)؛ كانتا صفاً
+     واحدًا فتذهب العين إلى الكلمة قبل معنى الرسم. */
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--mds-space-4) + var(--mds-space-2));
 }
 
 .mds-tile--empty .mds-tile-ghost-icon svg {

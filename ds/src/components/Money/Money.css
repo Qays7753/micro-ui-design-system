@@ -210,6 +210,12 @@
   color: inherit;
 }
 
+/* 276/6 (ROUND-FIX ب1): the market's big price draws «د» smaller —
+   type.money-unit-small-size (DIAGNOSIS 327). */
+.mds-money--unit-small .mds-money-unit {
+  font-size: var(--mds-type-money-unit-small-size);
+}
+
 /* §5: the unit «د» — text-secondary, weight 400, NEVER colored; on the
    hero it takes the anchor's own secondary. */
 .mds-money-unit {
@@ -233,7 +239,8 @@
    and hero the display-hero 40 («اسأل» card §5.1). */
 .mds-money--lg .mds-money-value,
 .mds-money--hero .mds-money-value,
-.mds-money--title .mds-money-value {
+.mds-money--title .mds-money-value,
+.mds-money--section .mds-money-value {
   letter-spacing: var(--mds-font-digit-tracking);
 }
 
@@ -250,6 +257,16 @@
 .mds-money--hero.mds-money--shrunk {
   font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
   line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
+}
+
+/* 4-dashboard §4.1 (ROUND-FIX ب4): size «section» — title-section
+   22/30 for the hero's «دخل وخرج» amounts (the prototype draws 22/30 at
+   500; the token's own weight is 600 and the token wins). */
+.mds-money.mds-money--section {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-fit-size, var(--mds-type-title-section-size));
+  line-height: var(--mds-fit-line, var(--mds-type-title-section-line));
+  font-weight: var(--mds-type-title-section-weight);
 }
 
 .mds-money--title.mds-money--shrunk {
