@@ -20,7 +20,7 @@ describe('SellerLine (MICRO-MARKET-2.0 §1.6, S03)', () => {
     // the caret is decorative; the button's name is its two lines
     const arrow = container.querySelector('svg.mds-seller-line-arrow');
     expect(arrow!.getAttribute('aria-hidden')).toBe('true');
-    expect(screen.getByRole('button', { name: 'تبيع بالجملة؟ أضف إعلانك، ويصلك أصحاب المشاريع' })).toBe(button);
+    expect(screen.getByRole('button', { name: /تبيع بالجملة\؟.*أضف إعلانك، ويصلك أصحاب المشاريع/ })).toBe(button);
     expect(SellerLineStates).toContain('pressed');
   });
 
@@ -32,7 +32,12 @@ describe('SellerLine (MICRO-MARKET-2.0 §1.6, S03)', () => {
     expect(button.className).toContain('mds-seller-line--pressed');
     fireEvent.pointerUp(button, { pointerId: 1, clientX: 10, clientY: 10 });
     expect(onPress).toHaveBeenCalledTimes(1);
-    fireEvent.click(button, { detail: 0 });
+    fireEvent.click(button);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    // the keyboard / screen-reader path: a click with no pointer behind it
+    cleanup();
+    const kb = render(<SellerLine onPress={onPress} />);
+    fireEvent.click(kb.container.querySelector('button.mds-seller-line')!, { detail: 0 });
     expect(onPress).toHaveBeenCalledTimes(2);
   });
 

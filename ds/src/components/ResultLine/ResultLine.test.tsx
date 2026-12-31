@@ -42,7 +42,12 @@ describe('ResultLine (MICRO-R7 3/10-search §2, MICRO-MARKET-2.0 §2.4)', () => 
     expect(sort.className).toContain('mds-result-sort--pressed');
     fireEvent.pointerUp(sort, { pointerId: 1, clientX: 10, clientY: 10 });
     expect(onSort).toHaveBeenCalledTimes(1);
-    fireEvent.click(sort, { detail: 0 });
+    fireEvent.click(sort);
+    expect(onSort).toHaveBeenCalledTimes(1);
+    // the keyboard / screen-reader path: a click with no pointer behind it
+    cleanup();
+    const kb = render(<ResultLine count="5 إعلانات" sort="الأحدث" onSort={onSort} />);
+    fireEvent.click(kb.container.querySelector('button.mds-result-sort')!, { detail: 0 });
     expect(onSort).toHaveBeenCalledTimes(2);
   });
 

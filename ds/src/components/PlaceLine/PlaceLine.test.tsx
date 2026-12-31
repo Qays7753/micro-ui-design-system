@@ -36,8 +36,14 @@ describe('PlaceLine (MICRO-MARKET-2.0 §1.3, S01)', () => {
     fireEvent.pointerUp(button, { pointerId: 1, clientX: 10, clientY: 10 });
     expect(onPress).toHaveBeenCalledTimes(1);
     expect(button.className).not.toContain('mds-place-line--pressed');
+    // the pointer release's own click (inside the echo window) is NOT a
+    // second press
+    fireEvent.click(button);
+    expect(onPress).toHaveBeenCalledTimes(1);
     // the keyboard / screen-reader path: a click with no pointer behind it
-    fireEvent.click(button, { detail: 0 });
+    cleanup();
+    const kb = render(<PlaceLine label="كل الأردن" onPress={onPress} />);
+    fireEvent.click(kb.container.querySelector('button.mds-place-line')!, { detail: 0 });
     expect(onPress).toHaveBeenCalledTimes(2);
   });
 
