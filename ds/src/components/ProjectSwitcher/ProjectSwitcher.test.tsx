@@ -167,3 +167,14 @@ describe('ProjectSwitcher — جولة المكوّنات (أمر المالك،
     expect(container.querySelector('.mds-project-switcher-caret--open')).not.toBeNull();
   });
 });
+
+describe('R2/14 (جولة الإصلاح 31/12/2026): اسم المشروع في رأس اللسان بسطرين كحد أقصى', () => {
+  it('the panel form clamps the name at two lines (MICRO-PANEL-2.0 §2) instead of one ellipsized line', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const css = readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
+    const block = css.split('\n.mds-project-switcher--panel .mds-project-switcher-name {')[1]?.split('}')[0] ?? '';
+    expect(block).toContain('-webkit-line-clamp: 2');
+    expect(block).toContain('white-space: normal');
+  });
+});

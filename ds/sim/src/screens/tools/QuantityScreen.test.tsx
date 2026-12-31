@@ -149,7 +149,7 @@ describe('أدواتي-3 «كم أحتاج أن أبيع؟»', () => {
     await openQuantityTool();
     await type('سعر بيع الوحدة', '0');
     await press(screen.getByRole('button', { name: 'احسب' }));
-    expect(screen.getByText('اكتب مبلغاً أكبر من صفر.')).toBeTruthy();
+    expect(screen.getByText('أدخل مبلغاً أكبر من صفر.')).toBeTruthy();
     await type('سعر بيع الوحدة', '10');
     await type('تكلفة الوحدة', '6');
     await type('مصاريف الشهر الثابتة', '0');

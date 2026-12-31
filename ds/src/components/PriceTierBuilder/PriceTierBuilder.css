@@ -40,9 +40,14 @@
 
 .mds-price-tier-row-text {
   min-width: 0;
+  /* R2/13 (جولة الإصلاح): the range text may take TWO lines before it
+     truncates («1 إلى 9 عبوة» read «1 إلى 9 عبـ…» at 200%); past two
+     lines it still truncates with «…» (§1.14-6) and the price never
+     does. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   text-align: start;
   color: var(--mds-color-text-primary);
 }

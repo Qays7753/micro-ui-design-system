@@ -5148,7 +5148,10 @@ const NOTIF_DEMO_IDS = {
                   className="lab-month-full"
                   month="11/2026"
                   mode="single"
-                  cellShape="square"
+                  /* R4/4 (جولة الإصلاح 31/12/2026): شكل خلايا تقويم الطلبات
+                     المعتمد هو «بلاطات» كما في المحاكاة (OrdersScreen:
+                     cellShape="tile")، لا المربعات الرمادية القديمة. */
+                  cellShape="tile"
                   value={ordersDay}
                   today="2026-11-27"
                   items={{

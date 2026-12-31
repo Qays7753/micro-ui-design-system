@@ -60,9 +60,9 @@ export const FIRST = {
   },
   money: {
     title: 'كم معك الآن؟',
-    body: 'اكتب الكاش وما في الحساب. من هنا يبدأ حساب فلوسك.',
-    cash: 'الكاش',
-    account: 'الحساب',
+    body: 'اكتب النقد وما في الحساب. من هنا يبدأ حساب فلوسك.',
+    cash: 'نقد',
+    account: 'حساب',
     start: 'ابدأ',
     later: 'لاحقاً',
     write: 'اكتب كم معك',
@@ -435,7 +435,7 @@ export function PriorDebtRow({ side }: { side: 'forYou' | 'againstYou' }) {
   const dispatch = useSimDispatch();
   return (
     <ObjectRow
-      label={side === 'forYou' ? 'دين قديم لك' : 'دين قديم عليك'}
+      label={side === 'forYou' ? 'مستحق سابق' : 'التزام سابق'}
       caption="قبل استعمال مايكرو"
       onPress={() =>
         dispatch({ type: 'ui/openSheet', id: side === 'forYou' ? 'priorDebt:collect' : 'priorDebt:pay' })

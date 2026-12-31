@@ -76,7 +76,7 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
                 value={refundMode}
                 onChange={(v) => setRefundMode(v as 'now' | 'later')}
                 leading={[
-                  { value: 'now', label: 'رددته الآن' },
+                  { value: 'now', label: 'تم الرد الآن' },
                   { value: 'later', label: 'لاحقاً' },
                 ]}
               />

@@ -66,14 +66,14 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     await press(screen.getByRole('button', { name: 'التغليف' }));
 
     /* القسم: اسمه المختصر عنوانه «التغليف» (أمر المطابقة 26/12 — 1-words)
-     * وشريط «حدّد بحثك» (MICRO-R7 3/10: صف الخلايا صار FilterBar — الزر
+     * وشريط «تصفية النتائج» (MICRO-R7 3/10: صف الخلايا صار FilterBar — الزر
      * الغامق وعليه عدد الاختيارات، وتحته صف الاختيارات السريعة). */
     expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
     expect(screen.queryByText('التغليف والتعبئة')).toBeNull();
     expect(document.querySelector('.sim-next-topbar__title')?.textContent).toBe('التغليف');
     const bar = document.querySelector('[data-market-next-filters] .mds-filter-bar');
     expect(bar).not.toBeNull();
-    expect(screen.getByRole('button', { name: /حدّد بحثك/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /تصفية النتائج/ })).toBeTruthy();
     /* الصف السريع (L07): مدينتي وأقل من 10 د وآخر أسبوع وموثّق وصنع في
      * الأردن — والاختيار السريع يغيّر النتائج فوراً (§4.1). */
     expect(screen.getByRole('button', { name: 'في عمان' })).toBeTruthy();
@@ -126,16 +126,16 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     tracks.forEach((t) => expect((t as HTMLElement).style.gridTemplateColumns).toContain('repeat(3'));
   });
 
-  test('«حدّد بحثك» يفتح الصفحة الكاملة (3/10 §2/§4) وكل الفلاتر فيها', async () => {
+  test('«تصفية النتائج» يفتح الصفحة الكاملة (3/10 §2/§4) وكل الفلاتر فيها', async () => {
     renderApp();
     await openMarketTab();
     await press(screen.getByRole('button', { name: 'التغليف' }));
-    await press(screen.getByRole('button', { name: /حدّد بحثك/ }));
-    /* الصفحة الكاملة: Sheet size="full" (12) عنوانها «حدّد بحثك» و✕
+    await press(screen.getByRole('button', { name: /تصفية النتائج/ }));
+    /* الصفحة الكاملة: Sheet size="full" (12) عنوانها «تصفية النتائج» و✕
      * يخرج بلا تغيير (§4.3). */
     const page = document.querySelector('.mds-sheet--size-full');
     expect(page).not.toBeNull();
-    expect(page!.getAttribute('aria-label')).toBe('حدّد بحثك');
+    expect(page!.getAttribute('aria-label')).toBe('تصفية النتائج');
     /* المجموعات (P05): النوع فروع القسم، والمكان صفّا المدينة ويوصّل
      *  إلى، والسعر زوج «من/إلى»، وطرق الدفع، ووقت النشر، والتسعير،
      *  والحالة والتوفر، والمفتاحان — النص داخل الصفحة (كلمة «صنع في
