@@ -36,6 +36,21 @@
   min-height: var(--mds-size-touch-driver);
 }
 
+/* R5/6: the two buttons are anchors, and the browser underlines every
+   anchor — so «اتصل» and «واتساب» looked like links (measured on the lab:
+   text-decoration-line «underline» on all 41 of them, both pairs). A
+   button is not a link: no underline, whichever pair draws it. */
+.mds-contact-bar-link {
+  text-decoration: none;
+}
+
+/* D1 (31/12/2026): the supplier's preference — one caption line in
+   text-secondary directly above the pair; the buttons never move. */
+.mds-contact-bar-preference {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
 .mds-contact-bar-note {
   color: var(--mds-color-text-secondary);
 }

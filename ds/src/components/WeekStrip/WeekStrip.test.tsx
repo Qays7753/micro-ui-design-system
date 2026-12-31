@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { WeekStrip } from './WeekStrip';
 
@@ -133,5 +135,38 @@ describe('WeekStrip manage header (MANAGE-SPECS 3.9)', () => {
     fireEvent.pointerDown(next, { button: 0, pointerType: 'touch', pointerId: 10, clientX: 0, clientY: 0 });
     fireEvent.pointerUp(next, { button: 0, pointerType: 'touch', pointerId: 10, clientX: 0, clientY: 0 });
     expect(onNext).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('جولة الإصلاح 31/12/2026 (WeekStrip)', () => {
+  const WEEK = [
+    { date: '2026-11-23', items: 2 },
+    { date: '2026-11-24' },
+    { date: '2026-11-25' },
+    { date: '2026-11-26' },
+    { date: '2026-11-27', items: 5 },
+    { date: '2026-11-28' },
+    { date: '2026-11-29' },
+  ];
+
+  it('R1/5 + MICRO-R7 2/09: the right-hand arrow (first in RTL) is NEXT with the tailed arrow-next; the left one is PREV — never flipped', () => {
+    const { container } = render(
+      <WeekStrip items={WEEK} header={{ monthLabel: '11/2026', onPrev: () => {}, onNext: () => {} }} />,
+    );
+    const buttons = Array.from(container.querySelectorAll('.mds-week-strip-header button'));
+    expect(buttons[0]?.getAttribute('aria-label')).toBe('الأسبوع التالي');
+    expect(buttons[0]?.querySelector('svg path')?.getAttribute('d')?.startsWith('M221.66,133.66')).toBe(true);
+    expect(buttons[0]?.querySelector('svg')?.classList.contains('mds-icon-flip')).toBe(false);
+    const last = buttons[buttons.length - 1];
+    expect(last?.getAttribute('aria-label')).toBe('الأسبوع السابق');
+    expect(last?.querySelector('svg path')?.getAttribute('d')?.startsWith('M224,128')).toBe(true);
+  });
+
+  it('R4/6: the indicator slot keeps one height for dots, a count and empty — the count day never rises above its neighbours', () => {
+    const css = readFileSync(join(__dirname, 'WeekStrip.css'), 'utf8');
+    const dots = css.split('.mds-week-strip-dots {')[1]?.split('}')[0] ?? '';
+    expect(dots).toContain('block-size: var(--mds-size-dot-event)');
+    const count = css.split('.mds-week-strip-count {')[1]?.split('}')[0] ?? '';
+    expect(count).toContain('line-height: var(--mds-size-dot-event)');
   });
 });

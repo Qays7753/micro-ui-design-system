@@ -128,7 +128,7 @@ describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + MICRO-R6/القر
       ar['sr.askUnread'].text,
     );
     expect(ar['sr.ask'].text).toBe('اسأل مايكرو');
-    expect(ar['sr.askUnread'].text).toBe('اسأل مايكرو، فيه جواب جديد');
+    expect(ar['sr.askUnread'].text).toBe('اسأل مايكرو، يوجد جواب جديد');
   });
 
   it('showLabel rides the capsule: «اسأل» in label-strong with the tile’s own paddings (§2-2)', () => {

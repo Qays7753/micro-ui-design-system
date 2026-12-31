@@ -168,7 +168,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     mount();
     const handle = document.querySelector('.mds-month-collapse') as HTMLButtonElement;
     expect(handle.tagName).toBe('BUTTON');
-    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    expect(handle.getAttribute('aria-label')).toBe('عرض الأسبوع');
     expect(handle.getAttribute('aria-expanded')).toBe('true');
     // أول تركيب لا ينقض التمرير (ت9 يعيد المكان — م8): التمرير صفر
     expect(document.documentElement.scrollTop).toBe(0);

@@ -38,8 +38,12 @@
  *   env(safe-area-inset-bottom) below; no TabBar under it. The
  *   «تكديس» rule rides it too: labels that do not fit half the width
  *   at 200% stack full-width, primary first, space-8 between.
- * - primaryChannel: that channel's button is primary and first, the
- *   other secondary (ق2). channels="call" stays the single button.
+ * - primaryChannel: the supplier's preferred channel. On the channel
+ *   pair (D1, 31/12/2026) the places NEVER swap — «اتصل» stays first
+ *   (the right in RTL) and «واتساب» second — and one line above the
+ *   pair says «يفضّل المورد واتساب» / «يفضّل المورد الاتصال». On the
+ *   old `links` pair the preferred button is primary and first (ق2).
+ *   channels="call" stays the single button.
  * - status: the line above the buttons — the app's { text, icon }
  *   (off-hours clock / daily-limit ToneWaiting, whose state also sets
  *   disabled). Icon 16 text-secondary, 4, caption text-secondary,
@@ -284,11 +288,24 @@ export function ContactBar({
           {copied ? <span role="status" className="mds-contact-bar-copied mds-type-caption">{t('contact.copied')}</span> : null}
         </div>
       ) : null}
+      {/* D1 (owner decision 31/12/2026): the channel pair's places never
+          swap — «اتصل» is always first (the right in RTL) and «واتساب»
+          second. The supplier's preference rides one line ABOVE the pair
+          instead of moving a button under the user's hand. */}
+      {pair === 'channel' && primaryChannel ? (
+        <p className="mds-contact-bar-preference mds-type-caption" data-ds-check="contact-preference">
+          {t(primaryChannel === 'whatsapp' ? 'contact.prefersWhatsapp' : 'contact.prefersCall')}
+        </p>
+      ) : null}
       <div className="mds-contact-bar-row">
         {channels === 'call' ? (
           callButton
+        ) : pair === 'channel' ? (
+          /* D1: the channel pair keeps its places whatever the preference */
+          <>{callButton}{whatsAppButton}</>
         ) : primaryChannel === 'whatsapp' ? (
-          /* 2.1.7 ق2: the primary channel's button is first and filled */
+          /* 2.1.7 ق2 (the old `links` pair): the primary channel's button
+              is first and filled */
           <>{whatsAppButton}{callButton}</>
         ) : primaryChannel === 'call' ? (
           <>{callButton}{whatsAppButton}</>
@@ -308,7 +325,9 @@ export function ContactBar({
             copying: SelectedIcon (check-draw), no Toast, «نُسخ الرقم»
             announced politely. */
         <div className="mds-contact-bar-number mds-contact-bar-number--bottom">
-          <span className="mds-contact-bar-number-text mds-type-caption-strong" dir="ltr">{fetched ?? value}</span>
+          {/* R2/1: the digits ride the shared isolation (LTR + nowrap) like
+              the top line — the number never splits in two at 200%. */}
+          <span className="mds-contact-bar-number-text mds-type-caption-strong" dir="ltr">{IsolatedText({ text: fetched ?? value })}</span>
           <Button
             variant="text"
             size="sm"

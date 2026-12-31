@@ -144,13 +144,13 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     expect(screen.queryByRole('button', { name: 'أنهِ التسجيل' })).toBeNull();
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
     expect(document.querySelector('.mds-voice-clock')).toBeNull();
-    expect(liveWord()).toContain('لحظة…');
+    expect(liveWord()).toContain('جارٍ المعالجة…');
     // الخطوة 4: بعد «لحظة…» يلتقط — الموجة و«يسجّل» والساعة من 0:00 و✓
     await settle(VOICE_ARMING_MS + 100);
     expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
     expect(screen.getByRole('button', { name: 'أنهِ التسجيل' })).toBeTruthy();
     expect(document.querySelector('.mds-voice-clock')?.textContent).toBe('0:00');
-    expect(liveWord()).toContain('يسجّل');
+    expect(liveWord()).toContain('جارٍ التسجيل');
   });
 
   test('ص2: رفع الإصبع لا ينهي التسجيل ولا يضغط ما تحته — الجلسة تستمر وحدها حتى زر ينهيها', async () => {
@@ -346,7 +346,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     expect(probe!.askVoice.asked).toBe(true);
     expect(probe!.toggles.voice).toBe('deny');
     expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
-      'الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.',
+      'لا يملك مايكرو إذن استخدام الميكروفون. فعّله من إعدادات المتصفح.',
     );
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
   });
@@ -370,7 +370,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     await settle(300);
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
     expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
-      'الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.',
+      'لا يملك مايكرو إذن استخدام الميكروفون. فعّله من إعدادات المتصفح.',
     );
     const mic = screen.queryByRole('button', { name: 'ابدأ التسجيل' }) as HTMLButtonElement | null;
     expect(mic).not.toBeNull();
@@ -394,7 +394,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     press('أنهِ التسجيل');
     await settle(200);
     expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
-      'لم يُسمع كلام. حاول مرة أخرى.',
+      'لم يُلتقط صوت واضح. حاول مرة أخرى.',
     );
     expect(screen.getByRole('button', { name: 'ابدأ التسجيل' })).toBeTruthy();
     const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
@@ -411,7 +411,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     await settle(11000);
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
     expect([...document.querySelectorAll('.mds-voice-note')].map((e) => e.textContent)).toContain(
-      'لم يُسمع كلام. حاول مرة أخرى.',
+      'لم يُلتقط صوت واضح. حاول مرة أخرى.',
     );
     expect(screen.getByRole('button', { name: 'ابدأ التسجيل' })).toBeTruthy();
   });
@@ -434,7 +434,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     expect(field.value).toBe(heard);
     // وسطر «الاتصال انقطع.» فوق المربع (سطر المكتبة ask.offline)،
     // والإرسال موجود مكتوم (3.2: «arrow-up بdisabled-bg — الكتابة متاحة»)
-    expect(screen.queryByText('الاتصال انقطع.')).not.toBeNull();
+    expect(screen.queryByText('انقطع الاتصال بالإنترنت.')).not.toBeNull();
     const send = screen.queryByRole('button', { name: 'أرسل' }) as HTMLButtonElement | null;
     expect(send).not.toBeNull();
     expect(send!.disabled).toBe(true);
@@ -449,7 +449,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     press('أرسل');
     await settle(300);
     expect(document.querySelector('[data-voice-notice="hint"]')?.textContent).toBe(
-      'المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.',
+      'للتسجيل مباشرةً، اضغط مطولاً على شعار مايكرو.',
     );
     expect(probe!.askVoice.hintDone).toBe(true);
     // يختفي مع أول لمسة

@@ -470,7 +470,7 @@ function AskDecision74Garden() {
     { q: 'وما أعلى يوم؟', full: 'الخميس بفارق واضح، ويكاد يقارب مجموع عطلة نهاية الأسبوع كاملة في يوم واحد.', shown: 99 },
     { q: 'قارن بالشهر الماضي', full: 'الداخل أعلى بـ5%، والخارج مستقر تماماً، فالصافي تحسن بنسبة أوضح من الداخل وحده.', shown: 99 },
     { q: 'وكم الطلب قادم؟', full: 'أربعة طلبات في الطابور الآن، اثنان منهما جديدان والبقية قيد التوصيل منذ الصباح.', shown: 99 },
-    { q: 'وكم صندوق الكاش؟', full: 'صندوق الكاش في مستوى مريح، والتحصيلات المتوقعة هذا الأسبوع ستغطي كل المدفوعات المستحقة.', shown: 99 },
+    { q: 'وكم صندوق النقد؟', full: 'صندوق النقد في مستوى مريح، والتحصيلات المتوقعة هذا الأسبوع ستغطي كل المدفوعات المستحقة.', shown: 99 },
     { q: 'وما مصروفات الجمعة؟', full: 'مصروفات الجمعة الماضية كانت أعلى بقليل من المعدل، بسبب صيانة الماكينة الرئيسية في المخبز.', shown: 99 },
     { q: 'وكم دين السداد؟', full: 'دين السداد القادم بعد أسبوعين، وقيمته أقل من ربع الصافي المتوقع للشهر الجاري كاملاً.', shown: 99 },
   ]);
@@ -745,10 +745,10 @@ function VoiceInputGarden() {
 function AskDraftCardGarden() {
   const rows = [
     { label: 'البند', value: 'طباعة ملصقات' },
-    { label: 'الصندوق', value: 'درج الكاش' },
+    { label: 'الصندوق', value: 'درج النقد' },
     { label: 'التاريخ', value: '23/12/2026' },
   ];
-  const [fund, setFund] = useState('درج الكاش');
+  const [fund, setFund] = useState('درج النقد');
   const [draftValue, setDraftValue] = useState('7');
   const [savedCard, setSavedCard] = useState<'pending' | 'saved'>('pending');
   return (
@@ -764,14 +764,14 @@ function AskDraftCardGarden() {
           onCancel={() => { }}
         />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">ناقص وغير مؤكد (§5.2) — «أكمل الناقص» يفتح أول ناقص</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">ناقص وغير مؤكد (§5.2) — «أكمل البيانات» يفتح أول ناقص</span>
         <AskDraftCard
           title="تسجيل مصروف"
           icon={<OpExpenseIcon size={20} />}
           value={7}
           rows={[
             { label: 'البند', value: 'طباعة ملصقات' },
-            { label: 'الصندوق', state: 'missing', onPress: () => setFund(fund === 'درج الكاش' ? 'الحساب' : 'درج الكاش') },
+            { label: 'الصندوق', state: 'missing', onPress: () => setFund(fund === 'درج النقد' ? 'حساب' : 'درج النقد') },
             { label: 'التاريخ', value: '22/12/2026', state: 'uncertain' },
           ]}
           onPress={() => { }}
@@ -810,7 +810,7 @@ function AskDraftCardGarden() {
             direction="in"
             rows={[
               { label: 'الزبون', value: 'رنا العبادي' },
-              { label: 'الصندوق', value: 'الحساب' },
+              { label: 'الصندوق', value: 'حساب' },
               { label: 'التاريخ', value: '23/12/2026' },
             ]}
             onPress={() => { }}
@@ -833,8 +833,8 @@ function AskDraftCardGarden() {
             value={80}
             direction="transfer"
             rows={[
-              { label: 'من', value: 'درج الكاش' },
-              { label: 'إلى', value: 'الحساب' },
+              { label: 'من', value: 'درج النقد' },
+              { label: 'إلى', value: 'حساب' },
               { label: 'التاريخ', value: '23/12/2026' },
             ]}
             onPress={() => { }}
@@ -857,7 +857,7 @@ function AskDraftCardGarden() {
               value={25}
               direction="in"
               state="saved"
-              note="الحساب"
+              note="حساب"
               onPress={() => { }}
               onUndo={() => { }}
             />
@@ -870,7 +870,7 @@ function AskDraftCardGarden() {
             title="تسجيل مصروف"
             value={7}
             state={savedCard}
-            note="درج الكاش"
+            note="درج النقد"
             onUndo={() => setSavedCard('pending')}
             onPress={() => { }}
           />
@@ -889,18 +889,18 @@ function AskDraftCardGarden() {
           <AskDraftCard
             title="3 أشياء للتأكيد"
             items={[
-              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج الكاش · اليوم', value: <Money value={45} /> },
+              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج النقد · اليوم', value: <Money value={45} /> },
               { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} /> },
-              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'الحساب · اليوم', value: <Money value={25} /> },
+              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'حساب · اليوم', value: <Money value={25} /> },
             ]}
             onPress={() => { }}
           />
           <AskDraftCard
             title="حُفظ 2 من 3"
             items={[
-              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج الكاش · اليوم', value: <Money value={45} />, state: 'saved' },
+              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج النقد · اليوم', value: <Money value={45} />, state: 'saved' },
               { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} />, state: 'failed' },
-              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'الحساب · اليوم', value: <Money value={25} />, state: 'saved' },
+              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'حساب · اليوم', value: <Money value={25} />, state: 'saved' },
             ]}
             onPress={() => { }}
           />
@@ -937,7 +937,7 @@ function AskRepliesGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">قصير: كلها بلا وصف ولا تزيد على 16 حرفاً</span>
-        <AskReplies key={spentShort} options={['درج الكاش', 'الحساب', 'المخزنة']} onPress={setChosen} />
+        <AskReplies key={spentShort} options={['درج النقد', 'حساب', 'المخزنة']} onPress={setChosen} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">طويل: وصف لخيار واحد يكفي لتحويل المجموعة كلها</span>
         <AskReplies
@@ -945,8 +945,8 @@ function AskRepliesGarden() {
           options={[
             /* البند 186 (نصيب الخامس): المبلغ عبر Money نفسها داخل التسمية
              * (عقدة ReactNode) — لا نص «40.000 د» خاماً خارجها. */
-            { label: 'فستان سهرة', caption: <>طلب 1175 · بقي <Money value={40} /></> },
-            { label: 'تفصيل بنطال', caption: <>طلب 1168 · بقي <Money value={5} /></> },
+            { label: 'فستان سهرة', caption: <>طلب 1175 · المتبقي <Money value={40} /></> },
+            { label: 'تفصيل بنطال', caption: <>طلب 1168 · المتبقي <Money value={5} /></> },
             { label: 'دفعة عامة، بلا طلب', caption: 'تقضي من كل ما عليك' },
           ]}
           onPress={setChosen}

@@ -46,7 +46,7 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     await clickEl(screen.getAllByText(/خبز صاج/)[0]!);
     const approve = screen.getByText('اعتمد العرض').closest('button')!;
     expect(approve.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('أشّر على كل البنود أولاً.')).toBeTruthy();
+    expect(screen.getByText('حدّد جميع البنود أولاً.')).toBeTruthy();
     // DecisionCard الحقيقي: بنوده السبعة + سطر اتصال التحقق صفوف checkbox
     // (زر role=checkbox). نقرات بند واحدة تكفي الآن: حارس اللمسة الشبحية
     // القديم (الذي ابتلع أول نقرة داخل الورقة بعد أي pointerdown خارجها)
