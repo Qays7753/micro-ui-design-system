@@ -20,17 +20,17 @@ export const A_MONEY: Question84[] = [
       if (s.toggles?.unknownOpening === true) {
         return {
           n: 1, shape: 'numberDetail',
-          sentence: [w('لا أعرف بعد. لم تكتب كم كان في الكاش حين بدأت.')],
-          value: null, source: 'الكاش والحساب معاً',
-          list: { rows: [{ id: 'cash', label: 'الكاش', amount: null }, { id: 'account', label: 'الحساب', amount: acc }] },
-          action: { label: 'اكتب كم في الكاش', target: 'screen:finance' },
+          sentence: [w('لا أعرف بعد. لم تكتب كم كان في النقد حين بدأت.')],
+          value: null, source: 'النقد والحساب معاً',
+          list: { rows: [{ id: 'cash', label: 'نقد', amount: null }, { id: 'account', label: 'حساب', amount: acc }] },
+          action: { label: 'اكتب كم في النقد', target: 'screen:finance' },
         };
       }
       return {
         n: 1, shape: 'numberDetail',
-        sentence: [w(k === acc ? 'مثل بعضهما في الكاش والحساب.' : `أكثره في ${acc > k ? 'الحساب' : 'الكاش'}.`)],
-        value: { fils: balanceOf(v) }, source: 'الكاش والحساب معاً',
-        list: { rows: [{ label: 'الكاش', amount: k }, { label: 'الحساب', amount: acc }] },
+        sentence: [w(k === acc ? 'مثل بعضهما في النقد والحساب.' : `أكثره في ${acc > k ? 'الحساب' : 'النقد'}.`)],
+        value: { fils: balanceOf(v) }, source: 'النقد والحساب معاً',
+        list: { rows: [{ label: 'نقد', amount: k }, { label: 'حساب', amount: acc }] },
       };
     },
   },
@@ -42,9 +42,9 @@ export const A_MONEY: Question84[] = [
       const acc = fundBalance(v.movements, 'account');
       return {
         n: 2, shape: 'numberDetail',
-        sentence: [w('في الكاش '), a(k), w('، والباقي في الحساب.')],
-        value: { fils: k + acc }, source: 'الكاش والحساب معاً',
-        list: { rows: [{ label: 'الكاش', amount: k }, { label: 'الحساب', amount: acc }] },
+        sentence: [w('في النقد '), a(k), w('، والباقي في الحساب.')],
+        value: { fils: k + acc }, source: 'النقد والحساب معاً',
+        list: { rows: [{ label: 'نقد', amount: k }, { label: 'حساب', amount: acc }] },
       };
     },
   },

@@ -296,7 +296,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
     // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 150.000 من 337.500 د»
     //  (79ز: الشكل الواحد بثلاث خانات دائماً)، والصفر (د2) بلا سطر دفع.
-    expect(forYouRows[0]!.textContent).toContain('دُفع 150.000 من 337.500 د');
+    expect(forYouRows[0]!.textContent).toContain('المدفوع 150.000 من 337.500 د');
     expect(forYouRows[1]!.textContent).not.toContain('دُفع');
     expect(forYouRows[1]!.textContent).toContain('متأخر');
     // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
@@ -664,7 +664,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // القرار 83 (فحص المكوّنات 25/12/2026): لا رقم داخلي في أي عنوان —
     // الدين بطرفه، والتوصيل بوجهته، والحركة بمنتجها أو وصفها
     // (الطرف ثم الملاحظة ثم ورد العملية — نمط عنوان الصف نفسه).
-    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|الكاش|أبو محمد (محل النور للهدايا)|إلى الزرقاء، حي معصوم|تحويل نهاية الأسبوع إلى الحساب|رول طباعة UV DTF — تجربة|توصيل زريعة وتربة من المشتل');
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|نقد|أبو محمد (محل النور للهدايا)|إلى الزرقاء، حي معصوم|تحويل نهاية الأسبوع إلى الحساب|رول طباعة UV DTF — تجربة|توصيل زريعة وتربة من المشتل');
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {
@@ -724,7 +724,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // المسودة: «أعد حفظ: …» و«مصروف من الكاش» و«لم يُحفظ».
     const draft = todayNeedsYouList(state).find((n) => n.kind === 'draft')!;
     expect(draft.lead).toBe('أعد حفظ: طباعة');
-    expect(draft.reason).toBe('مصروف من الكاش');
+    expect(draft.reason).toBe('مصروف من نقد');
     expect(draft.status).toBe('لم يُحفظ');
     // المالية (05 §4 «نعم»): أشياء المال وحدها بترتيب القائمة نفسه —
     // بلا قطع (القسم يعرض ثلاثة و«الكل»).

@@ -140,7 +140,7 @@ describe('SA4 · س2: كم في الصناديق الآن؟', () => {
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
     const words = wordParts(r.parts).join(' ');
-    expect(words).toContain('الكاش رصيده سالب');
+    expect(words).toContain('نقد رصيده سالب');
   });
 });
 

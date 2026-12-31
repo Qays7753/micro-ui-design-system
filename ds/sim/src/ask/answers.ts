@@ -404,7 +404,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['سجل', 'مصروف'],
     build: () => [
       { kind: 'answer', inline: [w('هذه مسودة. راجعها واحفظها.')] },
-      { kind: 'draft', type: 'out', amount: 7_000, fund: 'الكاش', party: null, note: 'طباعة ملصق أسعار' },
+      { kind: 'draft', type: 'out', amount: 7_000, fund: 'نقد', party: null, note: 'طباعة ملصق أسعار' },
     ],
   },
   // س7 — سجّل بيع 25 دينار لرنا العبادي
@@ -847,7 +847,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       ] as const);
       return [
         { kind: 'answer', inline: [w('الرصيد المتاح '), a(total), w(' د.')] },
-        { kind: 'computed', fils: total, source: 'الكاش والحساب معاً كما في المالية' },
+        { kind: 'computed', fils: total, source: 'النقد والحساب معاً كما في المالية' },
         { kind: 'table', headers: ['الصندوق', 'الرصيد'], rows: funds },
       ];
     },

@@ -188,7 +188,8 @@ export function parseAmountFils(text: string): number | null {
  *  قرار المالك 24/12/2026: صندوقان فقط. */
 export function fundIdFromText(text: string): FundId | null {
   const t = normalizeArabic(text);
-  if (t.includes('درج') || t.includes('كاش')) return 'cash';
+  // «نقد» هو اسم الصندوق المعتمد (MICRO-UI-TEXTS-2026-12-31: f.cash) — زرّ الجواب يحمله.
+  if (t.includes('درج') || t.includes('كاش') || t.includes('نقد')) return 'cash';
   if (t.includes('حساب')) return 'account';
   return null;
 }

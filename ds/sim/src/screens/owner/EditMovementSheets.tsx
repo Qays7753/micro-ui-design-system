@@ -242,7 +242,7 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
           heading="بعد الحفظ"
           items={unchanged ? [] : rows}
           balancesHidden={state.amountsHidden}
-          belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
+          belowZeroHint="الرصيد سالب، وقد توجد عملية غير مسجّلة."
         />
       </div>
       {/* البند 4: حقل الاسم حين يعود الفرق ديناً على خط بلا اسم —

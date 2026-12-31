@@ -198,7 +198,7 @@ describe('حالات النموذج (V01-V09) على البذرة', () => {
     // الحفظ متاح (لا تعطيل) والشارة سالب من BeforeAfter
     expect(screen.getByRole('button', { name: 'احفظ التعديل' }).hasAttribute('disabled')).toBe(false);
     expect(sheet.textContent).toContain('سالب');
-    expect(sheet.textContent).toContain('ربما نسيت تسجيل شيء دخل الكاش.');
+    expect(sheet.textContent).toContain('الرصيد سالب، وقد توجد عملية غير مسجّلة.');
   });
 
   it('V08: «كيف كانت» — النسخ بما اختلف فيها وحده وسطر أول تسجيل', async () => {

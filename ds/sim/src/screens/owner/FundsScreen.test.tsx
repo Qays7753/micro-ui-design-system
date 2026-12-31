@@ -104,7 +104,7 @@ describe('الشاشة على البذرة الحقيقية (F01/F05/F06)', () =
     expect(screen.getByText('حوّل بينهما')).toBeTruthy();
     expect(screen.getByText('مطابقة الرصيد')).toBeTruthy();
     expect(screen.getByText('ادمج الصندوقين')).toBeTruthy();
-    expect(screen.getByText('يصير كله في الكاش')).toBeTruthy();
+    expect(screen.getByText('يصير كله في النقد')).toBeTruthy();
     expect(screen.getByText('عدّ ما معك وقارنه')).toBeTruthy();
   });
 
@@ -141,7 +141,7 @@ describe('الشاشة على البذرة الحقيقية (F01/F05/F06)', () =
     });
     await press(screen.getByText('افصل الحساب'));
     const sheet = screen.getByRole('dialog', { name: 'كم في الحساب الآن؟' });
-    expect(sheet.textContent).toContain('يبقى في الكاش');
+    expect(sheet.textContent).toContain('يبقى في النقد');
     expect(sheet.textContent).toContain('في الحساب');
     const input = sheet.querySelector('input[aria-label="المبلغ في الحساب"]') as HTMLInputElement;
     // اكتب 200 — المربعان يتبدلان (2.071.750 و200.000)

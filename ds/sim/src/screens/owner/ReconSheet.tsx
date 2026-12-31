@@ -82,7 +82,9 @@ function questionSheet(kind: ReconQuestionKind, fund: FundId, amount: number): s
  *  المطابقة وتذكير «مشروعي الآن» من مصدر واحد. */
 export function unknownOpeningLine(funds: readonly FundId[]): string {
   const names = funds.map((id) => FUNDS.find((f) => f.id === id)?.name ?? '');
-  return `رصيد ${names.join(' و')} المسجَّل غير معروف حتى المطابقة. أدخل الموجود في الصناديق.`;
+  // أسماء الصناديق المعتمدة بلا أل (نقد، حساب) — في الجملة تُعرَّف.
+  const defined = names.map((n) => (/^ال/.test(n) ? n : `ال${n}`));
+  return `رصيد ${defined.join(' و')} المسجَّل غير معروف حتى المطابقة. أدخل الموجود في الصناديق.`;
 }
 
 /** نص الحقل ← فلس (بلا إدخال = NaN → يعالجه المستدعي). */

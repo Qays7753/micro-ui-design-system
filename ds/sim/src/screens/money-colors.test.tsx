@@ -414,7 +414,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect(mark.querySelector('.mds-entity-mark')).toBeNull();
     // المبلغ الكبير أخضر (داخل) والقيمة في صف «النوع» بلونه كذلك (ف4)
     expect(sheet.querySelector('.mds-object-header-meta .mds-money--in')).toBeTruthy();
-    expect([...sheet.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.startsWith('مصروف أو شراء · داخل'))?.querySelector('.mds-money--in') ?? [...sheet.querySelectorAll('.mds-object-row')].find((r) => (r.textContent ?? '').includes('داخل'))?.querySelector('.mds-money--in')).toBeTruthy();
+    expect([...sheet.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.startsWith('مصروف أو شراء · وارد'))?.querySelector('.mds-money--in') ?? [...sheet.querySelectorAll('.mds-object-row')].find((r) => (r.textContent ?? '').includes('وارد'))?.querySelector('.mds-money--in')).toBeTruthy();
   });
 
   test('ورقة الصندوق (§2.1/§2.2) وف10: حركاتها صفوف بألوانها وشارة العبور، وإيداع بعده يعيد الكاش فوق الصفر فتزول الشارة والحمرة (قرار المالك: لا محفظة — الصندوق السالب من بيانات الاختبار)', async () => {
@@ -462,7 +462,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     });
     const amount = screen.getByLabelText(/المبلغ/) as HTMLInputElement;
     fireEvent.change(amount, { target: { value: '100' } });
-    await press(sheetButtons(/^الكاش/)[0]!);
+    await press(sheetButtons(/^نقد/)[0]!);
     const save = [...document.querySelectorAll('.mds-sheet .mds-action-bar button')].at(-1)!;
     await press(save);
     await act(async () => {

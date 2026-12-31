@@ -154,7 +154,7 @@ describe('SearchNext والمفتاح مفتوح', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
-    expect(screen.getAllByText(/الكاش/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/نقد/).length).toBeGreaterThanOrEqual(1);
     await press(screen.getByRole('button', { name: 'إلغاء' }));
     cleanup();
     window.localStorage.clear();

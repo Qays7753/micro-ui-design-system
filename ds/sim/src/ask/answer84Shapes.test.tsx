@@ -153,7 +153,7 @@ describe('البند 2 — ملخص (801): بلا رقم كبير، ومعه ا�
     const rows = [...root.querySelectorAll('.mds-object-row--icon')];
     expect(rows.length).toBe(x.summary!.lines.length);
     expect(rows.every((r) => r.querySelector('.mds-object-row-icon') !== null && r.querySelector('.mds-object-row-icon svg') !== null)).toBe(true);
-    expect(rows.map((r) => flat(r.querySelector('.mds-object-row-title')))).toEqual(['معكالآن', 'لكعندالناس', 'عليك', 'ربحهذاالشهر', 'فاتموعدها']);
+    expect(rows.map((r) => flat(r.querySelector('.mds-object-row-title')))).toEqual(['الرصيدالمتاح', 'لكعندالناس', 'عليك', 'ربحهذاالشهر', 'فاتموعدها']);
     const owing = rows[2]!.querySelector('.mds-money')!;
     expect(owing.className).toContain('mds-money--out');
     expect(owing.className).not.toContain('mds-money--loss');
@@ -355,12 +355,12 @@ describe('البند 2 — الحالات الخاصة من الصور (102، 20
     const s = withState((st) => { st.toggles = { ...st.toggles, unknownOpening: true }; });
     const money = build('كم معي الآن؟', s);
     expect(money.value).toBeNull();
-    expect(money.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا أعرف بعد. لم تكتب كم كان في الكاش حين بدأت.');
-    expect(money.action!.label).toBe('اكتب كم في الكاش');
+    expect(money.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا أعرف بعد. لم تكتب كم كان في النقد حين بدأت.');
+    expect(money.action!.label).toBe('اكتب كم في النقد');
     const root = viewOf84(money);
     expect(root.querySelector('.mds-ask-computed')).toBeNull();
     expect(root.querySelector('.mds-object-row .mds-money-missing')).not.toBeNull();
-    expect(buttons(root)).toEqual(['اكتبكمفيالكاش']);
+    expect(buttons(root)).toEqual(['اكتبكمفيالنقد']);
     const summary = build('كيف وضعي المالي؟', s);
     expect(summary.sentence.map((p) => ('text' in p ? p.text : '')).join('')).toBe('لا أعرف كم معك، فلم تكتب رصيدك الأول.');
     expect(summary.summary!.lines.map((l) => l.label)).toEqual(['الرصيد المتاح', 'لك عند الناس', 'عليك', 'ربح هذا الشهر']);

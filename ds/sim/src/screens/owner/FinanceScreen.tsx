@@ -266,7 +266,7 @@ export function FinanceScreen() {
         <MoneyQuad
           items={[
             {
-              label: 'الكاش',
+              label: 'نقد',
               icon: <FundCashIcon size={20} />,
               value: known || fundOpeningKnown(state, 'cash') ? filsToMoneyString(cashFils) : null,
               tone: 'plain',
@@ -295,7 +295,7 @@ export function FinanceScreen() {
                     },
                   }
                 : {
-                    label: 'الحساب',
+                    label: 'حساب',
                     icon: <FundBankIcon size={20} />,
                     value: accountUnknown || !fundOpeningKnown(state, 'account') ? null : filsToMoneyString(accountFils),
                     tone: 'plain' as const,
@@ -645,10 +645,10 @@ export function FinanceScreen() {
           {/* §4: «الصفوف داخله للقراءة لا تُضغط» — صف بسيط لكل سطر
               الحساب بعمليته المعزولة عن القارئ (Q12). */}
           <div className="sim-money-explain">
-            {explainRow('', 'الكاش', explainMoney(cashFils))}
+            {explainRow('', 'نقد', explainMoney(cashFils))}
             {merged || accountMissing
-              ? explainRow('+', 'الحساب', explainMoney(null))
-              : explainRow('+', 'الحساب', explainMoney(accountUnknown ? null : accountFils))}
+              ? explainRow('+', 'حساب', explainMoney(null))
+              : explainRow('+', 'حساب', explainMoney(accountUnknown ? null : accountFils))}
             {explainRow('+', 'لك', explainMoney(summary.forYou, 'in'))}
             {explainRow('−', 'عليك', explainMoney(summary.againstYou, 'out'))}
             {explainRow('=', centerWord, explainMoney(centerUnknown ? null : resultFils), true)}

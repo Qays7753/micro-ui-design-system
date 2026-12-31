@@ -106,7 +106,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     fireEvent.change(priceField, { target: { value: '145.750' } });
     await press(screen.getByRole('button', { name: 'حفظ' }));
     // اليوم: بيع مباشر — «حصّلت المبلغ كاملاً» (الافتراضي) من الحساب
-    const fundChips = screen.getAllByRole('radio').filter((r) => /الحساب/.test(r.textContent ?? ''));
+    const fundChips = screen.getAllByRole('radio').filter((r) => /حساب/.test(r.textContent ?? ''));
     await press(fundChips[fundChips.length - 1]!);
     await press(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
@@ -144,9 +144,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '45');
     // الصندوقان نفسهما (الافتراضيان مختلفان — اجعل «إلى» كـ«من»)
-    await pickFund(/^الكاش/, 1);
+    await pickFund(/^نقد/, 1);
     expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
-    await pickFund(/^الحساب/, 1);
+    await pickFund(/^حساب/, 1);
     expect(screen.queryByText('من وإلى لا يكونان الصندوق نفسه.')).toBeNull();
   });
 
@@ -174,7 +174,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
       .closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '35');
-    await pickFund(/^الكاش/);
+    await pickFund(/^نقد/);
     await press(save);
     // المتبقي 152.500 د ظاهر في صف الدين
     expect(screen.getAllByText(/^152$/).length).toBeGreaterThanOrEqual(1);

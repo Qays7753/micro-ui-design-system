@@ -150,7 +150,7 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     // الذي تنتهي ساعته) — وزر «راجع الكاش» في الكبيرة وحدها (جدول 05 §4)،
     // فمدخل «مطابقة الرصيد» من زر المالية (رحلة حقيقية مستقرة عن الساعة).
     const needs = document.querySelector('[data-section-kind="needs-you"]')!;
-    expect(needs.textContent).toContain('راجع الكاش، صار سالب');
+    expect(needs.textContent).toContain('راجع نقد، صار سالب');
     await press(screen.getAllByText('المالية')[0]!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));

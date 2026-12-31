@@ -52,7 +52,7 @@ export const FUNDS: readonly Fund[] = [
  * في أي يوم (يفحصه zman_design.py واختبار المطابقة). */
 export const MOVEMENTS: readonly Movement[] = [
   // ── السدّادتان الافتتاحيتان: صافي التاريخ على كل صندوق (بالفلس) ──
-  { id: 'ح22', op: 'opening', date: '2025-12-01', time: '09:00', type: 'in', fund: 'cash', amount: 2864500, party: null, note: 'الرصيد الافتتاحي — الكاش قبل استخدام النظام', saved: true },
+  { id: 'ح22', op: 'opening', date: '2025-12-01', time: '09:00', type: 'in', fund: 'cash', amount: 2864500, party: null, note: 'الرصيد الافتتاحي — النقد قبل استخدام النظام', saved: true },
   { id: 'ح23', op: 'opening', date: '2025-12-01', time: '09:05', type: 'in', fund: 'account', amount: 3014750, party: null, note: 'الرصيد الافتتاحي — الحساب قبل استخدام النظام', saved: true },
   // ── التاريخ: 12/2025 → 10/2026 (مالية كثيفة — القرار 92) ──
   // ── 2025-12: صافي 285_000 د ──
