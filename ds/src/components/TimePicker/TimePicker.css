@@ -48,11 +48,9 @@
   color: var(--mds-color-disabled-fg);
 }
 
-/* The save-time error line under the field (§1.9-4). */
-.mds-time-field-error {
-  color: var(--mds-color-status-problem-fg);
-  margin-block-start: var(--mds-layout-field-to-help);
-}
+/* The save-time error line under the field (§1.9-4): the shared
+   mds-field-error-row (base.css) owns the layout, the colour and the
+   icon slot — R2/19; the class stays as the component's marker. */
 
 /* The drafted time in the sheet head. */
 .mds-time-sheet-value {

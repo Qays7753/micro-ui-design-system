@@ -184,3 +184,14 @@ describe('TimePicker — جولة المكوّنات (أمر المالك، ال
     expect(css).toMatch(/\.mds-time-field--natural-width \{\s*inline-size: auto;\s*\}/);
   });
 });
+
+describe('R2/19 (جولة الإصلاح 31/12/2026): سطر الخطأ تحت الحقل ومعه الأيقونة', () => {
+  it('خطأ الحقل يحمل النمط المشترك mds-field-error-row وأيقونة الخطأ', () => {
+    const css = readFileSync(join(__dirname, 'TimePicker.css'), 'utf8');
+    const tsx = readFileSync(join(__dirname, 'TimePicker.tsx'), 'utf8');
+    expect(tsx).toContain('mds-time-field-error mds-field-error-row');
+    expect(tsx).toContain('<FieldErrorIcon size={16} weight="bold" />');
+    expect(tsx).toContain('mds-type-caption-strong');
+    expect(css).not.toMatch(/\.mds-time-field-error \{[^}]*color:/);
+  });
+});

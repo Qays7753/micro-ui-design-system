@@ -5,6 +5,8 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DateLine } from './DateLine';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 function Harness(props: { value?: string; today?: string; onChange?: (v: string) => void; hidden?: boolean }) {
   const [value, setValue] = useState(props.value ?? '2026-11-27');
@@ -87,5 +89,17 @@ describe('DateLine', () => {
     expect(row.hasAttribute('disabled')).toBe(true);
     fireEvent.click(row);
     expect(document.querySelector('.mds-date-line-grid')).toBeNull();
+  });
+});
+
+describe('R2/18 (جولة الإصلاح 31/12/2026): المعطّل بالشكل الرمادي الواحد لكل الحقول', () => {
+  it('الصف المعطّل صندوق disabled-bg بتاستدارة md كـTextField — لا كتلة بلا زوايا', () => {
+    const css = readFileSync(join(__dirname, 'DateLine.css'), 'utf8');
+    for (const sel of ['.mds-date-line-row--disabled {', '.mds-date-line-row:disabled {']) {
+      const block = css.split('\n' + sel)[1]?.split('\n}')[0] ?? '';
+      expect(block).toContain('background-color: var(--mds-color-disabled-bg)');
+      expect(block).toContain('border-radius: var(--mds-radius-md)');
+      expect(block).toContain('color: var(--mds-color-disabled-fg)');
+    }
   });
 });
