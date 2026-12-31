@@ -1,162 +1,209 @@
-# جولة إصلاح المكتبة (المنسق، 31/12/2026)
+# Library Fix Round (coordinator, 2026-12-31)
 
-تحل محل `ROUND-LIB.md` و`ROUND-COMPONENTS.md` و`LIBRARY-WORK.md`. تتقدم على كل جدول ملكية سابق.
+Binding for all five agents. Supersedes `ROUND-LIB.md`, `ROUND-COMPONENTS.md`, `LIBRARY-WORK.md` and every earlier ownership table. Text in «» is literal Arabic: never translate, shorten or re-word it.
 
-## 1. الهدف والترتيب (قرار المالك)
-1. **الآن: كل المكوّنات صحيحة وكاملة، بلا استثناء** (عدا المؤجل في القسم 4).
-2. **بعدها: التركيب.** نرجع إلى المحاكي لترتيب المكوّنات بجانب بعضها في كل صفحة.
-3. **ثم مايكرو.**
+## 1. Goal
+Micro is an Arabic, RTL-first phone app for small-business owners in Jordan, many of them older and reading at large font sizes. `ds/` is its component library. `ds/sim` is a simulator of the app.
 
-**المحاكي هو مرجع التركيب:** ترتيب الأقسام، والمسافات، ومكان كل مكوّن، والشريط العلوي. عدّله المالك مرات كثيرة حتى وصل إلى هذا الشكل. لذلك:
-- حين تضع مكوّناً مكان رسم يدوي، يبقى ترتيب الصفحة ومسافاتها كما هي. قِس قبل وبعد على 360 وخط 100%: موضع كل قسم وارتفاعه. كل فرق لم يطلبه هذا الملف: أصلحه، أو اكتبه.
-- لا تعيد ترتيب صفحة، ولا تحذف قسماً، ولا تنقل عنصراً.
-- المكتبة تحدد شكل المكوّن. المحاكي يحدد مكانه بين غيره.
+The owner's order of work:
+1. **Now: every component correct and complete.**
+2. Next: page composition, back in the simulator.
+3. Then: install the library in the real app.
 
-## 2. قرارات المالك
-| # | القرار |
+An independent review found the library not ready to install. This round closes every finding.
+
+**Two sources of truth, never mixed:**
+- The **library** defines what a component looks like.
+- The **simulator** defines where it sits: section order, spacing, the top bar. The owner tuned this by hand many times. When a component replaces a hand-drawn part, the page's order and spacing stay the same. Measure each section's position and height before and after, at 360 and 100% font. Fix any difference this file did not ask for.
+
+## 2. Owner decisions
+| # | Decision |
 |---|---|
-| ق1 | «اتصل» يمين و«واتساب» يسار دائماً، ممتلئان، بلا خط سفلي. وفوقهما سطر واحد حين يوجد تفضيل: «يفضّل المورد واتساب» أو «يفضّل المورد الاتصال». المكان لا يتبدل |
-| ق2 | القرار 85 يُعدَّل: السهم لما وصل أو خرج فعلاً. اليد لما لم يصل بعد: يد التحصيل لـ«لك» ويد السداد لـ«عليك» (`hand-arrow-down` و`hand-arrow-up`، من `docs/design-system/money/MICRO-MONEY-3.0.md`). ومنها دين «يحتاجك»: `hand-arrow-down` مكان `hand-coins`، فتكون للدين علامة واحدة. الألوان لا تتغير |
-| ق3 | الفعل الذي لا رجعة فيه: زر أحمر ممتلئ تحت «رجوع»، في كل مكان |
-| ق4 | الخسارة: كلمة «خسارة» والرقم بلا إشارة ناقص. الناقص للرصيد تحت الصفر وحده |
-| ق5 | `SlideName` مع إيقاف الحركة: يبقى كما هو |
-| ق6 | «أوقف الحساب» في لوحة الإدارة: أحمر ممتلئ |
-| ق7 | لا حذف. 15 مكوّناً مرشحة للأرشيف (القسم 5) تنتظر المالك |
-| ق8 | زرا القرار (حفظ، موافقة، إرسال): الأساسي يسار. صف البدء («أضف طلباً» و«المنتجات»): الأساسي يمين. وحين تتكدس الأزرار: الأساسي فوق، عدا ق3 |
-| ق9 | الجرس: رقم على مربع أبيض، من 1 إلى 9 ثم «9+». سهم الرجوع بذيل. الحفظ إشارة مرجعية. كلمة التراجع «رجوع» |
-| ق10 | كل ما فيه مبلغ أو اسم قسم يُقرأ كاملاً على 360 وخط 200% |
-| ق11 | الأسماء والنصوص من `docs/design-system/ui-texts/MICRO-UI-TEXTS-2026-12-31.md` كما هي، ومنها أسماء أقسام «لك» و«عليك». إن لم يتسع النص يتغير المكوّن لا النص |
+| D1 | Contact buttons: «اتصل» always right, «واتساب» always left, both filled, no underline. When the supplier has a preference, one line above them: «يفضّل المورد واتساب» or «يفضّل المورد الاتصال». Positions never swap |
+| D2 | Amends decision 85. Arrow = money that actually moved. Hand = money still owed or due: `hand-arrow-down` for «لك», `hand-arrow-up` for «عليك» (`docs/design-system/money/MICRO-MONEY-3.0.md`). In NeedsYou, debt collection uses `hand-arrow-down` instead of `hand-coins`. Colours unchanged |
+| D3 | Irreversible action: solid red button below «رجوع», everywhere |
+| D4 | A loss is the word «خسارة» plus the number without a minus. Minus is only for a balance below zero |
+| D5 | `SlideName` under reduced motion stays as it is |
+| D6 | «أوقف الحساب» (admin) is solid red |
+| D7 | Nothing is deleted. 15 components wait for the owner (section 5) |
+| D8 | Decision pairs (save, approve, send): primary on the left. Starter row («أضف طلباً», «المنتجات»): primary on the right. When stacked: primary on top, except D3 |
+| D9 | Bell: a count on a white square, 1 to 9 then «9+». Back arrow has a tail. Save is a bookmark. The back-out word is «رجوع» |
+| D10 | Every amount and every section name is fully readable at 360 and 200% font |
+| D11 | Texts come from `docs/design-system/ui-texts/MICRO-UI-TEXTS-2026-12-31.md`, verbatim. If a text does not fit, change the component, not the text |
 
-## 3. المراجع
-- المراجعة: `docs/design-system/lib-review/1` إلى `5`. «م2/7» = الدفعة 2، التفصيل 7. **كل صف حكمه «عدّله» لمكوّناتك يُنفَّذ، ولو لم يُذكر في القسم 7.** ملاحظات المنسق في `lib-review/2` و`5` تتقدم على التقرير.
-- الشكل المعتمد لكل مكوّن: `coordinator/REVIEW-SCOPE.md`، الأقسام 0 و3 و4 و5. الناقص من المكتبة: `coordinator/AUDIT-APPROVED.md`، القسم 1. **ما له كود معتمد يُنسخ حرفياً.**
-- لوحة الإدارة: `docs/design-system/micro-admin/A/components`.
-- القيم المكتوبة باليد: `lib-review/1/VALUES.csv`. ما له رمز يُربط به. ما ليس له رمز يُترك ويُذكر.
-- طلبات بين الوكلاء: DIAGNOSIS، البنود 269 إلى 285. «276/7» = البند 276، السطر 7.
+## 3. References
+- **Findings:** `docs/design-system/lib-review/1` to `5`, with pictures. «R2/7» below = batch 2, detail 7. Every table row for your components whose verdict is «عدّله» is in scope, even if section 7 does not name it. `COORDINATOR-NOTES.md` in batches 2 and 5 overrides the report. Section 2 above overrides both.
+- **Approved shape of each component:** `coordinator/REVIEW-SCOPE.md`, sections 0, 3, 4, 5. Missing from the library: `coordinator/AUDIT-APPROVED.md`, section 1. Where approved code exists, copy it verbatim; do not redraw.
+- **Admin components:** `docs/design-system/micro-admin/A/components`.
+- **Hard-coded values:** `lib-review/1/VALUES.csv`. Bind the ones that have a token. Leave the rest and list them.
+- **Requests between agents:** `docs/plans/design-system-batch2/DIAGNOSIS-PHONE.md`, items 269 to 285. «276/7» = item 276, line 7. Owners named there are outdated; section 4 decides.
 
-## 4. أصحاب المكوّنات (146 كلها)
-| الوكيل | مكوّناته |
+Read only the parts you need for the component in hand. Do not load whole reference folders.
+
+## 4. Component owners (all 146)
+| Agent | Components |
 |---|---|
-| 1 | `lib/isolate.tsx`، ContactBar، ActionBar، QuantityStepper، InlineBanner، StepList، Tile، SlotPicker، Gallery، FilterChips، SearchFilters، PageSearch، ListingCard، SupplierHeader، LockedDetails، ListingStatusBadge، PriceTierBuilder، PriceTierTable، ReviewQueueItem، ReviewCard، ReportItem، ReportSheet، DecisionCard، StartArt، StartCard، GuestShell |
-| 2 | Money، Metric، MetricSmall، HeroSurface، AmountField، AmountKeypad، TextArea، BeforeAfter، InsightCard، كل Chart*، `chart-kit`، MoneyQuad، FundCard، FundPicker، DebtCard، DebtSummary، LedgerRow، MovementRow، TransferRow، BalanceRow، PaymentProgress، NeedsYou، Statement، MovementTypeControl، AmountVisibilityToggle |
-| 3 | ObjectRow، OrderRow، OrderCard، AgendaList، MonthGrid، WeekStrip، DayTimeline، DatePicker، DateLine، TimePicker، DurationPicker، DateQuickChips، PeriodSwitcher، ToolRow، كل Notification* وNotifications*، `notification-kit`، ContextBar، PageHeader، SidePanel، ErrorState، EmptyState، Toast، PhotoCrop، ProjectSwitcher، SlideName، LineItemRow |
-| 4 | Button، IconButton، Surface، Well، Section، Sheet، ConfirmSheet، AdminFrame، SplitView، SearchField، TextField، NameField، TabBar، StatusBadge، SaveState، ObjectSheet، PermissionNotice، LinkedObjects، `base.css`، `card-shell.css`، `tokens.json`، الحزمة، المختبر المشترك، البوابات |
-| 5 | كل Ask*، VoiceInput، MicroLogo، MicroLogoFirst، ObjectCard، NextActionCard، QuickActions، Toggle، Switch، Checkbox، Radio، ChoiceGrid، SegmentedControl، Skeleton، GoogleSignInSlot، KeyValueList، ActivityLog، Disclosure، DataTable، EntityMark، PartyPicker، PhotoUploader، والنصوص |
+| 1 | `lib/isolate.tsx`, ContactBar, ActionBar, QuantityStepper, InlineBanner, StepList, Tile, SlotPicker, Gallery, FilterChips, SearchFilters, PageSearch, ListingCard, SupplierHeader, LockedDetails, ListingStatusBadge, PriceTierBuilder, PriceTierTable, ReviewQueueItem, ReviewCard, ReportItem, ReportSheet, DecisionCard, StartArt, StartCard, GuestShell |
+| 2 | Money, Metric, MetricSmall, HeroSurface, AmountField, AmountKeypad, TextArea, BeforeAfter, InsightCard, Chart*, `chart-kit`, MoneyQuad, FundCard, FundPicker, DebtCard, DebtSummary, LedgerRow, MovementRow, TransferRow, BalanceRow, PaymentProgress, NeedsYou, Statement, MovementTypeControl, AmountVisibilityToggle |
+| 3 | ObjectRow, OrderRow, OrderCard, AgendaList, MonthGrid, WeekStrip, DayTimeline, DatePicker, DateLine, TimePicker, DurationPicker, DateQuickChips, PeriodSwitcher, ToolRow, Notification*, `notification-kit`, ContextBar, PageHeader, SidePanel, ErrorState, EmptyState, Toast, PhotoCrop, ProjectSwitcher, SlideName, LineItemRow |
+| 4 | Button, IconButton, Surface, Well, Section, Sheet, ConfirmSheet, AdminFrame, SplitView, SearchField, TextField, NameField, TabBar, StatusBadge, SaveState, ObjectSheet, PermissionNotice, LinkedObjects, `base.css`, `card-shell.css`, `tokens.json`, the package, the shared lab, the gates |
+| 5 | Ask*, VoiceInput, MicroLogo, MicroLogoFirst, ObjectCard, NextActionCard, QuickActions, Toggle, Switch, Checkbox, Radio, ChoiceGrid, SegmentedControl, Skeleton, GoogleSignInSlot, KeyValueList, ActivityLog, Disclosure, DataTable, EntityMark, PartyPicker, PhotoUploader, and all UI texts |
 
-**مؤجل، لا يعمل عليه أحد:** DriverCard، DriverApprovalCard، DriverApprovalStatus، RouteLine، StatusTrack، RatingStars، SlideToConfirm.
+**Deferred, nobody touches:** DriverCard, DriverApprovalCard, DriverApprovalStatus, RouteLine, StatusTrack, RatingStars, SlideToConfirm.
 
-- عيّنة المختبر وREADME المكوّن وقاعدته في CSS الشاشات: على صاحب المكوّن.
-- مكوّن ليس لك: لا تلمسه. سجّل بنداً لصاحبه وأكمل.
-- بنود DIAGNOSIS الجديدة: الأول 300–319، الثاني 320–339، الثالث 340–359، الرابع 360–379، الخامس 380–399.
-- `config.json` و`ar.ts` و`index.ts`: أضف سطورك فقط. رقم البوابة ينزل ولا يرتفع.
-- الخيار الجديد اختياري، واسمه من معجم 23.18، ومعه اختبار وعيّنة وسطر في README.
+- You own your component's code, tests, README, lab sample, and every screen CSS rule that restyles it from outside.
+- New DIAGNOSIS items: agent 1 uses 300–319, 2 uses 320–339, 3 uses 340–359, 4 uses 360–379, 5 uses 380–399.
+- `config.json`, `ar.ts`, `ar-domains.ts`, `index.ts` are shared: add only your lines. A gate count may go down, never up.
+- A new option is optional, named from glossary 23.18 of `docs/design-system/BRIEF.md`, and ships with a test, a lab sample and a README line.
 
-## 5. لا يعمل أحد على هذه
-مرشحة للأرشيف، والقرار للمالك: ChartCard، ChartCompare، ChartLine، DebtSummary، LedgerRow، ListingStatusBadge، InsightCard، DayTimeline، DecisionCard، DebtCard، FundCard، OrderCard، NotificationCenter، SupplierHeader، LockedDetails.
-لا إصلاح لها ولا حذف ولا استعمال جديد. وكذلك أنماط `FilterChips` `cells` و`links`، و`ContactBar pair="links"`، و`AgendaList headerFormat="legacy"`، وملف `micro-r8/3/8-quick-filters`.
+## 5. Out of bounds
+Waiting for the owner's archive decision: ChartCard, ChartCompare, ChartLine, DebtSummary, LedgerRow, ListingStatusBadge, InsightCard, DayTimeline, DecisionCard, DebtCard, FundCard, OrderCard, NotificationCenter, SupplierHeader, LockedDetails.
+Do not fix, delete, or use them in a new place. The only allowed change: the owner in section 4 adds «قديم، بديله …» or «غير مستعمل» above the lab sample and at the top of the README.
 
-## 6. طريقة العمل (ملزمة)
+Same rule for these old variants: `FilterChips` `cells` and `links`, `ContactBar pair="links"`, `AgendaList headerFormat="legacy"`. Never install `micro-r8/3/8-quick-filters`.
 
-### لكل مكوّن
-1. **افهم:** صورة المعتمد، ثم صورة الملاحظة في المراجعة، ثم الكود، ثم أين يُستعمل.
-2. **أثبت العيب:** أعد إنتاجه في المتصفح، وقِسه. إن لم يظهر، فاكتب ذلك ولا تعدّل.
-3. **أصلح السبب داخل المكوّن،** لا أثره، ولا في الشاشة.
-4. **ابحث عن العيب نفسه** في كل مكوّناتك. ما وجدته عند غيرك سجّله له.
-5. **كل الحالات:** عادي، وضغط، ومعطّل، وتحميل، وخطأ، وفارغ، ونص طويل، ومبلغ من سبع خانات، وعرض 320، وخط 200%. ما ينطبق منها.
-6. **اختبار** يفشل قبل إصلاحك وينجح بعده.
-7. **قارن بالمعتمد** بالقياس، وتأكد أن الصفحات التي تستعمله لم يتغير ترتيبها ولا مسافاتها.
-8. حدّث عيّنته وREADME، ثم ارفعه، ثم حدّث سجلك. بعدها فقط ابدأ المكوّن التالي.
+## 6. How to work
 
-### الحفظ والرفع
-- **فرع الحفظ:** تلقائي كل 10 دقائق بالسطر المكتوب في أمرك، وبيدك قبل كل فحص طويل وكل دمج. تأكد من `/tmp/save.log` بعد كل مكوّن. إن توقف فأعد تشغيله. إن كان جهازك لا يسمح بعمل في الخلفية، فاحفظ بيدك كل ربع ساعة.
-- **main:** كل مكوّن ينجح يُرفع وحده فوراً. لا تجمع مكوّنين في رفعة. لا يُرفع ناقص ولا ما فشل فحصه: مكانه فرع الحفظ.
-- **سجلك:** `docs/plans/design-system-batch2/progress/agent-<رقمك>.md`. جدول: المكوّن، والحالة (لم يبدأ، جارٍ، على main، متوقف)، والـcommit، وسطر واحد بما تغيّر. اكتبه كاملاً بكل مهامك قبل أن تبدأ، ويُرفع مع كل مكوّن.
-- **إن مُسح الجهاز:** استنسخ main، واقرأ سجلك، وخذ غير المكتمل من فرع حفظك، وأكمل من حيث وقفت. لا تبدأ من الصفر.
+### Per component
+1. **Understand.** Approved picture, finding picture, code, then every place it is used.
+2. **Reproduce.** Show the defect in the browser and measure it. If it does not reproduce, record that and change nothing.
+3. **Fix the cause inside the component,** not the symptom and not the screen.
+4. **Sweep.** Look for the same defect in all your components. In someone else's: file it for them.
+5. **Cover the states that apply:** default, pressed, disabled, loading, error, empty, long text, a 7-digit amount, width 320, 200% font.
+6. **Test** that fails before the fix and passes after it.
+7. **Compare** with the approved design by measurement, and confirm the pages using it kept their order and spacing.
+8. **Review your own diff** as a strict reviewer: anything unrelated, duplicated, hard-coded or weakened goes out.
+9. Update the lab sample and README, push, update your log. Only then start the next one.
 
-### إن وجدت مشكلة ليست في أمرك
-| الحالة | ماذا تفعل |
+### Saving and pushing
+- **Save branch:** the background loop in your order saves every 10 minutes. Also save by hand before a long check or a merge. After each component read `/tmp/save.log`; restart the loop if it stopped. If your machine cannot run background jobs, save by hand every 15 minutes.
+- **`main`:** push each finished component on its own, immediately. Never batch several. Never push unfinished or failing work: it belongs on the save branch.
+- **Before a push:** decision-82 checks for the changed component, typecheck, lint, the full `ds` and `ds/sim` suites, then fetch and merge `origin/main`.
+- **If `main` moved while you were testing:** merge again. If the incoming commits touch none of your changed files and none of the files they import, re-run typecheck and your component's tests, then push. Otherwise re-run the full suites. Do not loop forever behind other agents.
+- **Generated files** (`standalone.html`, `dist`, `MANIFEST.json`) will conflict often. Never merge them by hand: take `origin/main`'s copy, regenerate, commit.
+- **Your log:** `docs/plans/design-system-batch2/progress/agent-<N>.md`. One table: item, status (todo, doing, on main, blocked), commit, one line on what changed. Write every task into it before you start. Push it with each component.
+- **If the machine is wiped:** clone `main`, read your log, recover unfinished files from your save branch, continue. Never restart from zero.
+
+### When you find something not in your order
+| Case | Do |
 |---|---|
-| خطأ واضح في مكوّن لك، والصحيح معروف (من المعتمد، أو القرارات، أو المعيار) | **أصلحه فوراً،** في رفعة مستقلة، واكتبه في تقريرك تحت «أصلحته زيادة» |
-| خطأ في مكوّن لغيرك | **لا تلمسه.** سجّل بنداً في DIAGNOSIS لصاحبه، وأكمل |
-| بند سجّله لك وكيل آخر | نفّذه بعد مهامك. راجع DIAGNOSIS قبل الختام |
-| شكل أو ذوق أو كلمة، أو أكثر من حل صحيح | **لا تغيّره.** اكتبه تحت «ينتظر المالك»: المشكلة، وخياران، وتوصيتك |
-| أمران متعارضان، أو معتمد يضر المستخدم | نفّذ الأعلى أسبقية كما هو، واكتب التعارض تحت «ينتظر المالك» |
-| حذف، أو مكوّن جديد، أو تغيير ترتيب صفحة | ممنوع. اكتبه تحت «ينتظر المالك» |
-| فحص يفشل بلا علاقة بعملك | تأكد منه على نسخة نظيفة من main، وسجّله، وأكمل |
-| ثلاث محاولات لم تنجح | توقف عن هذا المكوّن وحده، واكتب ما جرّبت، وانتقل إلى التالي |
+| A clear defect in your component, and the right answer is known (approved design, section 2, or the standard) | Fix it now, in its own push. Report it under «أصلحته زيادة» |
+| A defect in someone else's component | Do not touch it. File a DIAGNOSIS item for the owner and continue |
+| An item another agent filed for you | Do it after your own tasks. Check DIAGNOSIS before finishing |
+| Shape, taste or wording, or more than one right answer | Change nothing. Report under «ينتظر المالك»: the problem, two options, your recommendation |
+| Two instructions conflict, or an approved shape hurts the user | Follow the higher priority as written, and report the conflict under «ينتظر المالك» |
+| Deleting, a new component, or a different page order | Forbidden. Report under «ينتظر المالك» |
+| A check fails for a reason unrelated to you | Confirm it on a clean clone of `main`, file it, continue |
+| Three attempts failed | Stop this component only. Write what you tried and move on |
 
-**سؤال واحد لا يوقف العمل.** أكمل كل ما لا يعتمد عليه. توقف كلياً فقط إن فشل الحفظ أو الرفع.
+A question never stops the round: finish everything that does not depend on it. Stop completely only if saving or pushing fails.
 
-### الصدق
-لا تكتب «تم» إلا لما هو على main حسب `git ls-remote` ومعه قياس. ما لم تفحصه اكتب «لم أفحصه».
+**Honesty.** Write «تم» only for what is on `main` per `git ls-remote`, with a measurement. Otherwise write «لم أفحصه».
 
-## 7. العمل، بالترتيب، وكل بند رفعة
+## 7. Tasks
+Finish stage A before B, and B before C. If you run short of budget, the most important work is already on `main`. Do not stop between stages.
 
-### الوكيل 1
-1. الهاتف المقلوب (م1/1 وم2/1): `isolate.tsx` يعرف كل أشكال كتابة الرقم، ومنها 3-3-4، واختبار لكل شكل. ثم ابحث عن كل رقم أو تاريخ أو لوحة بلا عزل.
-2. ContactBar: ق1، وم5/6.
-3. PriceTierTable: البطاقات تحت بعضها حين لا تتسع (م5/1). ثم PriceTierBuilder (م2/13).
-4. الاختبار الأحمر quickProject للمورد (البند 271): السبب في الشاشة، ولا يُضعف الاختبار.
-5. Gallery: الأيقونة فوق خلفيتها (م3/3)، ثم رقعة لوحة الإدارة بعد الرابع. `tone` و`indent` يبقيان.
-6. QuantityStepper (م2/10، و276/7). ReviewCard: شرط الحاوية بقيمة لا برمز، والكلمات لا تنكسر (م2/7).
-7. StepList: الحالات (م1/16)، وأيقونة آخر الخطوة والخط الفاصل (م3/8)، و276/2. Tile (م3/10، و276/9، و272). SlotPicker (م1/15). InlineBanner (276/3).
-8. ActionBar: 276/8، ورقعة لوحة الإدارة. ReviewQueueItem: رقعتها. ListingCard (م5/7).
-9. المعتمد الناقص (AUDIT القسم 1، البنود 4 و5 و7): تفاصيل الإعلان، وسطرا الموقع والبائع، وStartCard لبطاقات أول يوم. وسطر عدد النتائج مع الترتيب و«لا نتائج» من `micro-r7/3/10-search`.
-10. قيم VALUES.csv، وابدأ بـPageSearch. ثم عيّنات المختبر: SearchFilters في صفحة السوق.
+### Agent 1
+**A. Blocks installation**
+1. `isolate.tsx`: reversed phone number (R1/1, R2/1). Support every common way to write the number, including 3-3-4, one test each. Then find every phone, date or plate shown without isolation.
+2. ContactBar: D1, and R5/6.
+3. PriceTierTable: cards stack when they do not fit (R5/1).
+4. Red test `quickProject` for the supplier (item 271): fix the cause in the screen; do not weaken the test.
 
-### الوكيل 2
-1. المبلغ لا يُقص على خط 200%، بحل واحد مشترك لـMetric (م1/2) وHeroSurface (م3/1) وAmountField (م2/2). ثم كل مكوّن لك فيه مبلغ. ومعه اختبار أو بوابة تمنع رجوعه.
-2. ChartBars: مبلغ الخسارة (م4/1).
-3. FundPicker: صفوف كاملة، والاسم كاملاً (م2/3).
-4. Money: ما هو أقل من دينار يأخذ لونه (م3/2)، وحجم title (272)، ووحدة «د» (276/6).
-5. ق2 في كل مكوّناتك، من مصدر واحد. ثم سجّل طلباً لصاحب كل مكوّن آخر يعرض ديناً أو موعد دفع.
-6. ق4 في كل مكوّناتك.
-7. HeroSurface: الخطان ودخل وخرج. ChartBars: الأسبوع السابق والمحور (م4/3). من `design-kit/4-dashboard`. ثم صفوف «يحتاجك» في لوحة الأرقام (281). واستعملها في الشاشة مكان الرسم اليدوي.
-8. عناوين الرسوم لا تُقص (م4/2). القص في `ChartCard.css`: انقل العنوان إلى مكان الرسم المعتمد، ولا تعدّل ChartCard.
-9. BeforeAfter: البطاقة (م3/6)، ثم BeforeAfter وTextArea من لوحة الإدارة بعد الرابع. ورقة «ألغِ الحركة» بـConfirmSheet حسب ق3.
-10. «كيف حُسبت» في فلوسك (AUDIT، البند 9). MoneyQuad التحميل (م4/5). قيم VALUES.csv، ومنها chart-kit. عيّنة ChartQuad.
+**B. Important**
+5. Gallery: icon above its background (R3/3); then its admin patch, keeping `tone` and `indent`.
+6. QuantityStepper (R2/10, 276/7). ReviewCard: a real value in the container condition, no broken words (R2/7). PriceTierBuilder (R2/13).
+7. StepList: states (R1/16), trailing icon and divider (R3/8), 276/2.
+8. ActionBar: 276/8 and its admin patch. ReviewQueueItem: its admin patch.
+9. Missing approved shapes (AUDIT section 1, rows 4, 5, 7): listing detail, location and seller lines, StartCard for first-day tiles. Result count with sort, and «لا نتائج», from `micro-r7/3/10-search`.
 
-### الوكيل 3
-1. ObjectRow: المبلغ لا يختفي (م1/12)، والصف الحالي (284)، وعلامة 64 (280)، والدائرة الملونة بثلاث نغمات (م3/4)، و276/5 و276/10، وكثافة التقويم مع OrderRow (269). ثم رقعة لوحة الإدارة بعد الرابع.
-2. SidePanel: محتواه المعتمد من ObjectRow وSurface، بلا مكوّن جديد، ثم صفوف صفحات الحساب (AUDIT، البندان 1 و2). الاستدارة `xl` من الرابع.
-3. WeekStrip: السهمان (م1/5) وارتفاع اليوم (م4/6). PeriodSwitcher (م2/5).
-4. MonthGrid: أسماء الأيام (م4/4). DateQuickChips: الأيقونة والسنة (م2/11). ToolRow (م2/15). ProjectSwitcher (م2/14).
-5. NotificationRow: الوقت في سطر، والزران من Button، والأساسي يسار (م1/6 وم3/9). NotificationsPage (م1/7).
-6. الجرس: `NotificationsButton` يأخذ شكل ق9، ويستعمله الشريط العلوي مكان التركيب اليدوي، بالموضع والمقاس نفسيهما. `NotificationsBell` يبقى ولا يُستعمل.
-7. ErrorState (م1/14). DateLine وLineItemRow المعطّلان (م2/18). TimePicker: الخطأ بأيقونة (م2/19). ContextBar (م2/20). DatePicker: رقعة لوحة الإدارة، ورسالة الخطأ بأيقونتها.
-8. سطر اليوم الهادئ من `micro-r7/2/07-today-tomorrow`.
-9. قيم VALUES.csv، ومنها notification-kit وPhotoCrop. ثم عيّنات المختبر: SidePanel، وAgendaList، والشريط العلوي القديم.
+**C. Finish**
+10. Tile (R3/10, 276/9, 272). SlotPicker (R1/15). InlineBanner (276/3). ListingCard (R5/7).
+11. Common finish, below.
 
-### الوكيل 4
-1. **أولاً وبسرعة، لأن غيرك ينتظره:** `0-common.patch` من لوحة الإدارة، وحده. ثم Surface باستدارة `xl` (م3/4).
-2. التثبيت (م1/3): الدليل صحيح، واختبار يجهّز الحزمة من `ds` وحده ويثبّتها في تطبيق React فارغ ويبني مكوّناً. لا وسم ولا npm.
-3. `base.css` (م1/4): محصور في مكوّنات مايكرو. انتبه للأوراق التي تُرسم خارج الحاوية. الدليل: زر ونص من خارج المكتبة لا يتغيران.
-4. TabBar: `micro-r8/3/7-tab-bar`، حرفياً.
-5. Button: الثانوي يظهر على أرضية الشاشة وحده (م1/13)، و276/1، و272. وق3 في ConfirmSheet.
-6. لوحة الإدارة: AdminFrame وSplitView وSheet وConfirmSheet وSearchField. أضف الجديدين إلى القائمة المغلقة في الموجز وإلى المختبر. لا تركّب `all.patch`.
-7. بوابتان جديدتان: `var()` داخل شرط `@container` أو `@media`، وأيقونة تُرسم تحت خلفية زرها.
-8. شكل واحد للمعطّل في SearchField (م2/18)، وNameField (م2/19). عنوان Sheet الطويل (272).
-9. المختبر: عيّنات قديمة في م1/18 وم2 وم3، والصفحات الخمس المنتهية بـ`-compose` بالشريط العلوي المعتمد وترتيب المحاكي، والصور بلا إنترنت، و278 و279 و283. ثم قيم VALUES.csv.
+### Agent 2
+**A. Blocks installation**
+1. Amounts never clip at 200%: one shared solution for Metric (R1/2), HeroSurface (R3/1) and AmountField (R2/2), then every component of yours that shows an amount. Add a test or gate that stops it coming back.
+2. ChartBars: covered loss amount (R4/1).
+3. FundPicker: full rows, full names (R2/3).
 
-### الوكيل 5
-1. **أولاً وبسرعة، قبل أي ملف آخر:** النصوص الـ177 في `ar.ts` و`ar-domains.ts`، ومعها الاختبارات والعيّنات. استثناء البوابة لأحد عشر مفتاحاً بالمفتاح وحده، ولا يُرفع سقف عام ولا يُحذف محظور: debt.oneOverdue، market.tierMinOrder، l.kind_customer_refund، hero.stateStopped، sheet.allTitle، askDraft.offlineLine، chart.empty، manage.emptyPeriod، photo.moveEarlier، photo.moveLater، f.refund_now.
-2. النصوص المكتوبة باليد في المحاكي بالكلمات القديمة نفسها (170 موضعاً على الأقل): من القاموس، لا نسخة ثانية. راجع كل موضع.
-3. قِس اتساع كل نص طال على 320 و360 و390. ما لا يتسع: سجّله لصاحب المكوّن.
-4. AskPanel وVoiceInput: رسالة الميكروفون سطر فوق المربع (م5/2). AskDraftCard: التاريخ والحالة (م5/3)، و274، وق3. AskAnswer: `micro-r8/3/3-open-question` حرفياً (م5/4). AskConsent: ق8. AskTrial (275).
-5. ق2 وق4 في مكوّناتك.
-6. QuickActions (م2/8). SegmentedControl (م2/9، و272). ChoiceGrid: شرط الحاوية بقيمة لا برمز. Checkbox وRadio (م2/19).
-7. KeyValueList سطر واحد، وActivityLog ببطاقات (م3/5، من `design-kit/8-edit-movement`). Disclosure بطاقة أسئلة (م3/7). DataTable (م3/12). EntityMark (م3/11). استعملها في الشاشة مكان الرسم اليدوي.
-8. «كم مبيعات اليوم؟» يخالف البطاقة: احذف daySalesOf من `ask/answers.ts`، واستعمل دالة `indicators/figures`.
-9. عيّنات «اسأل» في المختبر بالرأس المعتمد، وكل الحالات الناقصة لمكوّناتك. ثم قيم VALUES.csv.
+**B. Important**
+4. Money: amounts under one dinar keep their colour (R3/2); size `title` (272); smaller «د» (276/6).
+5. D2 across your components, from one source. Then file a request for every other owner whose component shows a debt or a due date.
+6. D4 across your components.
+7. HeroSurface: two lines, in and out. ChartBars: previous week and axis (R4/3). From `design-kit/4-dashboard`. Then the dashboard's needs-you rows (281). Use them in the screen instead of the hand-drawn parts.
+8. Chart titles never clip (R4/2). The clipping lives in `ChartCard.css`: move the title into the approved place around the chart; do not edit ChartCard.
+9. BeforeAfter as a card (R3/6), then its admin patch and TextArea's. The «ألغِ الحركة» sheet uses ConfirmSheet per D3.
+10. «كيف حُسبت» in the money screen (AUDIT section 1, row 9).
 
-## 8. الختام
-قبله: كل صف في سجلك «على main» أو «متوقف» ومعه سببه، ولا بند مفتوح لك في DIAGNOSIS.
-التقرير، مختصراً وبهذا الترتيب:
-1. ما تم: المكوّن، والـcommit، والقياس قبل وبعد.
+**C. Finish**
+11. MoneyQuad loading (R4/5). AmountField on a dark surface (272).
+12. Common finish, below, including `chart-kit` and the ChartQuad sample.
+
+### Agent 3
+**A. Blocks installation**
+1. ObjectRow: the amount never disappears (R1/12).
+
+**B. Important**
+2. ObjectRow: current row (284), 64 mark (280), tinted circle in three tones (R3/4), 276/5, 276/10, calendar density shared with OrderRow (269). Then its admin patch.
+3. SidePanel: approved content built from ObjectRow and Surface, no new component; then the account page rows (AUDIT section 1, rows 1 and 2).
+4. WeekStrip: arrows (R1/5) and day height (R4/6). PeriodSwitcher (R2/5). MonthGrid: day names (R4/4).
+5. DateQuickChips: icon and year (R2/11). ToolRow (R2/15). ProjectSwitcher (R2/14).
+6. NotificationRow: time on one line, buttons from Button, primary left (R1/6, R3/9). NotificationsPage (R1/7).
+7. Bell: `NotificationsButton` takes the D9 shape and the top bar uses it instead of the hand-made one, at the same position and size. The count must not cover the logo at 200%. `NotificationsBell` stays, unused.
+
+**C. Finish**
+8. ErrorState (R1/14). Disabled DateLine and LineItemRow (R2/18). TimePicker error icon (R2/19). ContextBar (R2/20). DatePicker: its admin patch, and the error icon.
+9. Quiet-day line from `micro-r7/2/07-today-tomorrow`.
+10. Common finish, below, including `notification-kit`, PhotoCrop, and the old samples of SidePanel, AgendaList and the top bar.
+
+### Agent 4
+**A. Blocks installation**
+1. **First and fast, others wait for it:** the admin `0-common.patch`, pushed alone. Then Surface radius `xl` (R3/4), pushed alone.
+2. Installation (R1/3): correct the guides. A test packs `ds` alone, installs it in an empty React app and builds a component. No tag, no npm publish.
+3. `base.css` (R1/4): scoped to Micro components. Mind sheets rendered outside the container. Proof: a foreign button and paragraph do not change.
+4. TabBar: `micro-r8/3/7-tab-bar`, verbatim.
+
+**B. Important**
+5. Button: secondary visible on the canvas by itself (R1/13), 276/1, 272. ConfirmSheet per D3.
+6. Admin: AdminFrame, SplitView, Sheet, ConfirmSheet, SearchField. Add the two new ones to the closed list in the brief and to the lab. Never apply `all.patch`.
+7. Two new gates: `var()` inside an `@container` or `@media` condition; an icon painted under its button's background.
+
+**C. Finish**
+8. One disabled look: SearchField (R2/18). NameField border (R2/19). Long Sheet title (272).
+9. Lab: old samples listed in reviews 1 to 3; the five `-compose` pages with the approved top bar and the simulator's order; images offline; items 278, 279, 283.
+10. Common finish, below.
+
+### Agent 5
+**A. First and fast**
+1. The 177 texts in `ar.ts` and `ar-domains.ts`, with tests and samples, pushed alone before anything else. The copy gate rejects 11 keys: exempt them by key only, never raise a general limit or remove a banned phrase. Keys: debt.oneOverdue, market.tierMinOrder, l.kind_customer_refund, hero.stateStopped, sheet.allTitle, askDraft.offlineLine, chart.empty, manage.emptyPeriod, photo.moveEarlier, photo.moveLater, f.refund_now.
+2. About 170 places in the simulator hard-code the same old words: read them from the dictionary. Review each place by hand.
+3. Measure every text that grew at 320, 360 and 390. File the ones that do not fit for the component's owner.
+
+**B. Important**
+4. AskPanel and VoiceInput: the microphone message is a line above the input (R5/2). AskDraftCard: date and status (R5/3), 274, D3. AskAnswer: `micro-r8/3/3-open-question`, verbatim (R5/4). AskConsent: D8. AskTrial (275, the money gate is red).
+5. D2 and D4 in your components.
+6. QuickActions (R2/8). SegmentedControl (R2/9, 272). ChoiceGrid: a real value in the container condition.
+7. KeyValueList on one line, ActivityLog with cards (R3/5, from `design-kit/8-edit-movement`). Disclosure as a question card (R3/7). DataTable (R3/12). Use them in the screens instead of the hand-drawn parts.
+8. Ask's sales answer contradicts the today card: remove `daySalesOf` from `ask/answers.ts` and use the function in `indicators/figures`.
+
+**C. Finish**
+9. Checkbox and Radio error icon (R2/19). EntityMark (R3/11).
+10. Common finish, below, including the Ask samples with the approved header.
+
+### Common finish (every agent, for your own components)
+- Remove every screen CSS rule that restyles your component from outside, once an option replaces it. The page must not change.
+- Lab sample shows the approved shape, with every state that applies.
+- «قديم» or «غير مستعمل» labels (section 5).
+- `VALUES.csv`.
+- Requests filed for you in DIAGNOSIS.
+
+## 8. Final report
+First: every log row is «on main» or «blocked» with a reason, and no DIAGNOSIS item is left open for you.
+Then report in Arabic, short, in this order:
+1. ما تم: component, commit, measurement before and after.
 2. أصلحته زيادة.
 3. لم يتم، وسببه.
 4. سجّلته لغيري.
-5. ينتظر المالك: المشكلة، والخياران، وتوصيتك.
-6. آخر commit على main حسب ls-remote، ورقم الحفظ.
-
-المكوّن لا يُغلق بتقريرك: يشغّله المنسق على main.
+5. ينتظر المالك: problem, two options, recommendation.
+6. Last commit on `main` per `git ls-remote`, and the last save.
