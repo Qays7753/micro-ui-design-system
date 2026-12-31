@@ -683,6 +683,7 @@ export const arBase = {
   'lab.money85Zero': { kind: 'badge', text: 'صفر باتجاه' },
   'lab.money85Hero': { kind: 'badge', text: 'مقاس 40' },
   'lab.money85Long': { kind: 'badge', text: 'رقم طويل' },
+  'lab.moneyTitle': { kind: 'badge', text: 'مقاس العنوان' },
   'lab.money85Circles': { kind: 'badge', text: 'الدوائر الثلاث' },
   'lab.moneyUnitNone': { kind: 'help', text: 'بلا «د» — رأس اليوم' },
   // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.

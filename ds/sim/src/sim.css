@@ -2336,13 +2336,6 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-.mds-balance-head .mds-balance-total .mds-money.mds-money {
-  font-family: var(--mds-font-display);
-  font-size: var(--mds-type-title-screen-size);
-  font-weight: var(--mds-type-title-screen-weight);
-  line-height: var(--mds-type-title-screen-line);
-}
-
 /* ── MICRO-R7 (10-search §2): سطر النتائج والشبكة وبطاقة «لا نتيجة» —
    من component.css حرفياً ومكانها sim.css (يستعملها السائقون والسوق). ── */
 .mds-result-line {
