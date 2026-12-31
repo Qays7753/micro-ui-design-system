@@ -79,15 +79,12 @@
   color: var(--mds-color-on-anchor-secondary);
 }
 
-/* D10: the result reads the shared fit's two properties with its own
-   token as the fallback (lib/fit-amount) — a number wider than the screen
-   steps down a type token, never off it. */
 .mds-ask-trial-result-value .mds-money {
   color: var(--mds-color-on-anchor);
   font-family: var(--mds-type-number-lg-font);
-  font-size: var(--mds-fit-size, var(--mds-type-number-lg-size));
+  font-size: var(--mds-type-number-lg-size);
   font-weight: var(--mds-type-number-lg-weight);
-  line-height: var(--mds-fit-line, var(--mds-type-number-lg-line));
+  line-height: var(--mds-type-number-lg-line);
 }
 
 .mds-ask-trial-result-line { margin: 0; }

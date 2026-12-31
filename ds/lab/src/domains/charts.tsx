@@ -67,8 +67,8 @@ const TOP7 = [
 
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
   /* A real chronological year ending at the current month (12/2026):
-     i=0 → 1/2026 (the oldest, which the RTL axis places at the right) …
-     i=11 → 12/2026 (the latest, at the left — ChartLine's «الأحدث يسار»).
+     i=0 → 1/2026 (the oldest, on the LEFT) … i=11 → 12/2026 (the latest,
+     on the right — 4-dashboard §3: time runs left to right).
      The old generator ran 12/2026→1/2026, an impossible chronology. */
   label: `${i + 1}/2026`,
   value: 900 + i * 120 + (i % 3) * 40,

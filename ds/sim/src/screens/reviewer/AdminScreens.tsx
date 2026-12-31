@@ -512,7 +512,7 @@ export function AdminDriverReviewScreen() {
         </Section>
 
         {/* البند 5: زر «اتصل». */}
-        <ContactBar value={applicant.phone} label={applicant.name} />
+        <ContactBar value={applicant.phone} label={applicant.name} pair="links" />
 
         {/* البند 6: القرار (P11) — الأساسي لا يعمل حتى تُقبل كل الوثائق. */}
         {rejecting ? (
@@ -1059,8 +1059,8 @@ export function AdminBookingScreen() {
             السائق ثم صاحب المشروع (الهاتف من بيانات المحاكاة نفسها
             التي تفتحه شاشة السائق)؛ القسم باسم «الطرفان» يفي به. */}
         <Section label="الطرفان">
-          <ContactBar value={driver?.phone ?? ''} label={driverName} />
-          <ContactBar value={OWNER_CONTACT_PHONE} label={projectNameOf(b)} />
+          <ContactBar value={driver?.phone ?? ''} label={driverName} pair="links" />
+          <ContactBar value={OWNER_CONTACT_PHONE} label={projectNameOf(b)} pair="links" />
         </Section>
 
         {/* المبالغ. */}
