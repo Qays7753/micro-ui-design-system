@@ -26775,11 +26775,15 @@ function M8({ row: e }) {
             role: "rowheader",
             children: [
               n ? /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: m("manage.srTotal") }) : null,
+              e.leading !== void 0 && e.leading !== null ? /* @__PURE__ */ t("span", { className: "mds-statement-row-leading", "aria-hidden": "true", children: e.leading }) : null,
               e.label
             ]
           }
         ),
-        /* @__PURE__ */ t("span", { className: "mds-statement-row-amount mds-type-amount-row", role: "cell", children: e.amount?.unknown ? /* @__PURE__ */ t("span", { className: "mds-statement-unknown mds-type-caption", children: m("manage.unknownBalance") }) : /* @__PURE__ */ t(Ne, { value: e.amount?.value ?? 0, direction: e.amount?.direction }) })
+        /* @__PURE__ */ t("span", { className: "mds-statement-row-amount mds-type-amount-row", role: "cell", children: e.amount?.unknown ? /* @__PURE__ */ t("span", { className: "mds-statement-unknown mds-type-caption", children: m("manage.unknownBalance") }) : (
+          /* a `null` value is MISSING («—»), never zero (BRIEF §8). */
+          /* @__PURE__ */ t(Ne, { value: e.amount?.value === void 0 ? 0 : e.amount.value, direction: e.amount?.direction })
+        ) })
       ]
     }
   );
