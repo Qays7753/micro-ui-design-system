@@ -146,6 +146,7 @@ export function SavedNotice() {
           <Button
             variant="text"
             size="sm"
+            mode="on-dark"
             onPress={() => {
               /* «عرض» بوجهة: تفتحها وتُخفي القطعة — فعل واحد. الوجهة
                * شاشة تُنتقل إليها، أو ورقة تُفتح فوق الشاشة (صفحة
@@ -170,6 +171,7 @@ export function SavedNotice() {
           <Button
             variant="text"
             size="sm"
+            mode="on-dark"
             onPress={() => {
               /* «تراجع» — فعل منفصل عن «إلغاء العملية»: يعكس الحفظ
                * كاملاً بصورة ما قبله ولا يطلب اسماً (29/12/2026). */

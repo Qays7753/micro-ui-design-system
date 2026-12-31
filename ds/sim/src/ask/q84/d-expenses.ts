@@ -3,13 +3,27 @@
  * (EXPENSE_CATEGORIES) وحركات المشروع الحية، بم periodFigures نفسها.
  */
 import type { Question84 } from './shared';
-import { MONTH_START, byCategory, categoryRows, countText, ctx, dayWord, daysSince, expenseRowsOf, labelOf, monthLabel, rankedCategories, saved, sumOf, viewOf, w } from './shared';
+import { MONTH_START, byCategory, categoryRows, countText, ctx, dayWord, daysSince, expenseRowsOf, labelOf, monthLabel, rankedCategories, saved, sumOf, viewOf, w, PERIOD_NAME, periodRange84 } from './shared';
 
 const totalOf = (by: Map<string, number>): number => [...by.values()].reduce((t, x) => t + x, 0);
 
 export const D_EXPENSES: Question84[] = [
   {
     n: 29, question: 'كم صرفت هالشهر؟', keys: ['صرفت', 'هالشهر'], shape: 'numberDetail',
+    // البند 4: «وبالشهر الماضي؟» — المصاريف على الفترة الجديدة
+    followUp: (s, _param, period) => {
+      const x = ctx(s);
+      const r = periodRange84(x, period);
+      const by = byCategory(x.v, r);
+      const top = rankedCategories(by)[0];
+      const name = period === 'thisMonth' ? 'هذا الشهر' : PERIOD_NAME[period];
+      return {
+        n: 29, shape: 'numberDetail',
+        sentence: top === undefined ? [w(`لا مصاريف ${name}.`)] : [w(`أكثره على ${labelOf(top[0])}.`)],
+        value: { fils: totalOf(by) }, source: `مصاريف ${name} حسب نوعها، الأكبر أولاً`,
+        list: { rows: categoryRows(by) },
+      };
+    },
     build: (s) => {
       const x = ctx(s);
       const by = byCategory(x.v, x.month);

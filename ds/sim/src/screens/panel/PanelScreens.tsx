@@ -24,6 +24,7 @@ import {
   AboutFillIcon,
   Button,
   CheckSelectIcon,
+  EntityMark,
   ConfirmSheet,
   ErrorState,
   ImagePickerIcon,
@@ -36,7 +37,6 @@ import {
   AmountsFillIcon,
   ArrowBackIcon,
   CameraIcon,
-  ChevronDownIcon,
   HelpFillIcon,
   IconButton,
   InstallFillIcon,
@@ -49,7 +49,7 @@ import {
   SafetyShieldIcon,
   SidePanel,
   Skeleton,
-  SlideName,
+  ProjectSwitcher,
   Sheet,
   TrashIcon,
   RowCaretIcon,
@@ -270,8 +270,19 @@ function K01Body({
    *  K04: ورقة «صورة المشروع» مفتوحة فوق القائمة. الصفحات الفرعية
    *  (k05..k10) في الحالة (ui.panelPage) للحي والقياس سويًا — الجسر
    *  يغلق الطبقة بالرجوع قبل اللوحة، والعودة تعيد القائمة في موضعها. */
-  const projectsOpen = initial === 'k03';
+  /* البند 5 (جولة المكوّنات): قائمة المشاريع تفتح تحت رأس البطاقة في
+   * مكانها (K03) — حالتها حية الآن لا مقاساً فقط؛ المفتاح يبقى false. */
+  const [projectsOpen, setProjectsOpen] = useState(initial === 'k03');
   const [photoOpen, setPhotoOpen] = useState(initial === 'k04');
+  /** حذف الصورة بتأكيد (MICRO-PANEL-2.0 §2): الورقة تتبدل بورقة التأكيد. */
+  const [photoDelete, setPhotoDelete] = useState(false);
+  const hasProjectPhoto = Boolean(ui.settingsEdits.projectLogo ?? photos?.project);
+  /** صورة نموذجية للمحاكاة (بلا كاميرا ولا معرض): تُحفظ وتظهر في كل مكان
+   *  وتُغلق الورقة — كما كان زر «اختر صورة من جهازك» يفعل. */
+  const pickSamplePhoto = (seed: number) => {
+    dispatch({ type: 'settings/apply', patch: { projectLogo: simPhotoDataUrl(seed) } });
+    setPhotoOpen(false);
+  };
   /* البند 3 (أمر الجولة 4) ثم MICRO-R8 §5: ورقة «امسح بيانات المشروع» —
      تفتح من K08 وتحملها K01Body فوق الطبقات (نمط ورقة الصورة). */
   const [freshOpen, setFreshOpen] = useState(false);
@@ -323,74 +334,60 @@ function K01Body({
           if (t.classList.contains('mds-side-panel-body')) scrollRef.current = t.scrollTop;
         }}
       >
-      <SidePanel open={open ?? true} title="حسابي" onDismiss={closePanel} className="sim-kpanel">
+      <SidePanel open={open ?? true} title="حسابي" onDismiss={closePanel} layout="list" className="sim-kpanel">
         <div className="sim-apanel-pad">
 
           {/* بطاقة الحساب — ثم K03: قائمة التبديل بدل إعدادات المشروع. */}
           <div className="sim-apanel-card sim-apanel-card--first">
-            {PROJECT_SWITCH_READY ? (
-            <button type="button" className="sim-apanel-account">
-              {/* المالك وحده بصورة المشروع (رسم + كاميرا) — السائق
-                  والمورد والمراجع أفاتار حرف أول من اسمه (K11/K12:
-                  بلا صورة). */}
-              <span className="sim-apanel-avatar" aria-hidden="true">
-                {role === 'owner' ? (
-                  <>
-                    {ui.settingsEdits.projectLogo ?? photos?.project ? (
-                      <img src={ui.settingsEdits.projectLogo ?? photos.project ?? undefined} alt="" />
-                    ) : (
-                      <span
-                        className="sim-apanel-avatar-art"
-                        dangerouslySetInnerHTML={{ __html: optionProject }}
-                      />
-                    )}
-                    <span className="sim-apanel-avatar-badge">
-                      <CameraIcon size={14} />
-                    </span>
-                  </>
-                ) : (
-                  <span className="sim-apanel-avatar-letter">{person.slice(0, 1)}</span>
-                )}
-              </span>
-              <span className="sim-apanel-account-text">
-                {/* الأسماء من بيانات المحاكاة: المشروع الحالي ومالكه
-                    حسب الدور — لا أسماء نموذج ثابتة. اسم المشروع الطويل
-                    SlideName (MICRO-R7 1/13 §3 وM04): سطر واحد يخفّ
-                    طرفه ويمشي، والطرف من `sim-apanel-account-name`. */}
-                <SlideName className="sim-apanel-account-name">{accountTitle}</SlideName>
-                <span className="sim-apanel-account-sub">{accountSub}</span>
-              </span>
-              <span className="sim-apanel-account-arrow" aria-hidden="true">
-                <ChevronDownIcon size={16} />
-              </span>
-            </button>
-            ) : (
-            <div className="sim-apanel-account" aria-label={`${accountTitle} — حسابك`}>
-              <span className="sim-apanel-avatar" aria-hidden="true">
-                {role === 'owner' ? (
-                  <>
-                    {ui.settingsEdits.projectLogo ?? photos?.project ? (
-                      <img src={ui.settingsEdits.projectLogo ?? photos.project ?? undefined} alt="" />
-                    ) : (
-                      <span
-                        className="sim-apanel-avatar-art"
-                        dangerouslySetInnerHTML={{ __html: optionProject }}
-                      />
-                    )}
-                    <span className="sim-apanel-avatar-badge">
-                      <CameraIcon size={14} />
-                    </span>
-                  </>
-                ) : (
-                  <span className="sim-apanel-avatar-letter">{person.slice(0, 1)}</span>
-                )}
-              </span>
-              <span className="sim-apanel-account-text">
-                <SlideName className="sim-apanel-account-name">{accountTitle}</SlideName>
-                <span className="sim-apanel-account-sub">{accountSub}</span>
-              </span>
+            {/* البند 5 (جولة المكوّنات — أمر المالك): رأس البطاقة بشكل K01/K03
+                المعتمد (micro-final 3-panel) من مكوّنات المكتبة: صورة 64
+                بشارة كاميرا (زر يفتح ورقة الصورة K04 للمالك)، ثم
+                ProjectSwitcher — الاسم بtitle-card والشرح والسهم؛ الضغط
+                يفتح قائمة المشاريع تحت الرأس في مكانها (K03) خلف
+                PROJECT_SWITCH_READY، ودون المفتاح لا سهم (دور واحد).
+                الرسم اليدوي للبطاقة حُذف. */}
+            <div className="sim-apanel-account">
+              <button
+                type="button"
+                className="sim-apanel-photo"
+                aria-label={role === 'owner' ? (ui.settingsEdits.projectLogo ?? photos?.project ? 'غيّر الصورة' : 'أضف صورة') : undefined}
+                disabled={role !== 'owner'}
+                onClick={() => setPhotoOpen(true)}
+              >
+                <span className="sim-apanel-avatar" aria-hidden="true">
+                  {role === 'owner' ? (
+                    <>
+                      {ui.settingsEdits.projectLogo ?? photos?.project ? (
+                        <img src={ui.settingsEdits.projectLogo ?? photos.project ?? undefined} alt="" />
+                      ) : (
+                        <span
+                          className="sim-apanel-avatar-art"
+                          dangerouslySetInnerHTML={{ __html: optionProject }}
+                        />
+                      )}
+                      <span className="sim-apanel-avatar-badge">
+                        <CameraIcon size={14} />
+                      </span>
+                    </>
+                  ) : (
+                    <span className="sim-apanel-avatar-letter">{person.slice(0, 1)}</span>
+                  )}
+                </span>
+              </button>
+              <ProjectSwitcher
+                appearance="panel"
+                leading={false}
+                className="sim-apanel-switcher"
+                label={accountTitle}
+                caption={accountSub}
+                locked={!(PROJECT_SWITCH_READY && ownsProject)}
+                expanded={PROJECT_SWITCH_READY && ownsProject ? projectsOpen : undefined}
+                /* المفتاح مطفأ على main: المقفول لا يفتح قائمة (القائمة
+                   تُقاس وحدها بـ‎?panel=k03). */
+                onPress={PROJECT_SWITCH_READY && ownsProject ? () => setProjectsOpen((v) => !v) : () => {}}
+              />
             </div>
-            )}
+
             {role === 'driver' ? (
               <PanelRow
                 title="ملفي كسائق"
@@ -416,47 +413,44 @@ function K01Body({
               />
             ) : role === 'reviewer' ? null : projectsOpen ? (
               <div className="sim-apanel-picker">
-                {/* المختار: رسم المشروع في مربع 44 وعلامة التحقق نهاية
-                    الصف (النموذج K03) — بطاقة مستقلة في موضع بطاقة
-                    إعدادات المشروع. */}
-                <div className="sim-apanel-row sim-apanel-row--picked" role="option" aria-selected="true">
-                  <span className="sim-apanel-row-square" aria-hidden="true">
-                    <span className="sim-apanel-row-square-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
-                  </span>
-                  <span className="sim-apanel-row-text">
-                    <span className="sim-apanel-row-title">{savedName}</span>
-                    <span className="sim-apanel-row-line">{caption}</span>
-                  </span>
-                  <span className="sim-apanel-row-end" aria-hidden="true">
-                    <CheckSelectIcon size={20} />
-                  </span>
-                </div>
-                {/* صف المشروع الآخر يبدّل فعلاً (الجزء 2 بند 1/2):
-                    كان بلا فعل — role/select يغيّر المشروع ويُحفظ. */}
-                <button
-                  type="button"
-                  className="sim-apanel-row"
-                  onClick={() => {
-                    dispatch({ type: 'project/switch', project: PROJECTS[1]!.id });
-                  }}
-                >
-                  <span className="sim-apanel-row-square" aria-hidden="true">
-                    <span className="sim-apanel-row-square-letter">{(PROJECTS[1]?.name ?? '؟').slice(0, 1)}</span>
-                  </span>
-                  <span className="sim-apanel-row-text">
-                    <span className="sim-apanel-row-title">{PROJECTS[1]?.name}</span>
-                    <span className="sim-apanel-row-line">مالك، طلبان بانتظار قرارك</span>
-                  </span>
-                </button>
-                <div className="sim-apanel-row">
-                  <span className="sim-apanel-row-square sim-apanel-row-square--icon" aria-hidden="true">
-                    <PickerSteeringIcon size={24} />
-                  </span>
-                  <span className="sim-apanel-row-text">
-                    <span className="sim-apanel-row-title">كسائق</span>
-                    <span className="sim-apanel-row-line">نراجع طلبك</span>
-                  </span>
-                </div>
+                {/* البند 5 (جولة المكوّنات): قائمة K03 صفوف ObjectRow من
+                    المكتبة — المختار بخلفية الاختيار وعلامة ✓، وكل مشروع
+                    آخر صف يبدّل إليه (كان المشروع الآخر ثابتاً بالفهرس
+                    فلا عودة إلى الأول). */}
+                {PROJECTS.filter((pr) => pr.id === current.id).map((pr) => (
+                  <ObjectRow
+                    key={pr.id}
+                    className="sim-apanel-picked"
+                    selected
+                    leading={<EntityMark size="md" variant="canvas" value={savedName} src={ui.settingsEdits.projectLogo ?? photos?.project ?? undefined} />}
+                    label={savedName}
+                    caption={caption}
+                    trailing={<CheckSelectIcon size={20} />}
+                    data-ds-check="project-switcher-current"
+                  />
+                ))}
+                {PROJECTS.filter((pr) => pr.id !== current.id).map((pr) => (
+                  <ObjectRow
+                    key={pr.id}
+                    leading={<EntityMark size="md" variant="canvas" value={pr.name} />}
+                    label={pr.name}
+                    caption={pr.id === 'reef' ? 'مالك، حركاته مثال ثابت' : pr.role}
+                    onPress={() => {
+                      dispatch({ type: 'project/switch', project: pr.id });
+                      /* تُغلق القائمة بعد نقر الضغطة نفسه: إغلاقها في
+                         pointerup يُسقط الصف من تحت الإصبع فيصيب النقر
+                         المُعاد توجيهه صفّ «أدواتي» تحته (البند 264 —
+                         نفس عيب ورقة الوقت). */
+                      window.setTimeout(() => setProjectsOpen(false), 0);
+                    }}
+                    data-ds-check="project-switcher-other"
+                  />
+                ))}
+                <ObjectRow
+                  leading={<PickerSteeringIcon size={20} />}
+                  label="كسائق"
+                  caption="نراجع طلبك"
+                />
                 {PROJECT_SWITCH_READY ? (
                 <div className="sim-apanel-row sim-apanel-row--f56">
                   <span className="sim-apanel-row-end" aria-hidden="true">
@@ -661,8 +655,26 @@ function K01Body({
       ) : null}
       {/* K04: ورقة «صورة المشروع» فوق القائمة — من المكتبة (Sheet).
           خارج الصفحات الفرعية: تفتح وحدها في القياس (‎?panel=k04)
-          وفوق K08 في الحي، وتُغلق بلمس الستارة فتعمل القائمة بعدها. */}
-      {photoOpen ? (
+          وفوق K08 في الحي، وتُغلق بلمس الستارة فتعمل القائمة بعدها.
+          جولة المكوّنات (أمر المالك، البند 3): الصفوف الثلاثة تعمل —
+          «صوّر الآن» و«اختر من الصور» تضعان صورة نموذجية (المحاكاة بلا
+          كاميرا ولا معرض) وتغلقان الورقة، و«احذف الصورة» مع صورة فقط
+          وبتأكيد (MICRO-PANEL-2.0 §2)، فيعود الرسم. الكلمات نفسها
+          التي في ورقة الصورة القديمة (SettingsScreens). */}
+      {photoDelete ? (
+        <ConfirmSheet
+          label="احذف الصورة؟"
+          caption="ستُحذف الصورة من هذا الجهاز."
+          value="احذف الصورة"
+          destructive
+          onPress={() => {
+            dispatch({ type: 'settings/apply', patch: { projectLogo: null } });
+            setPhotoDelete(false);
+            setPhotoOpen(false);
+          }}
+          onDismiss={() => setPhotoDelete(false)}
+        />
+      ) : photoOpen ? (
       <Sheet label="صورة المشروع" onDismiss={() => setPhotoOpen(false)}>
         <div className="sim-apanel-photo-head">
           <span className="sim-apanel-photo-img" aria-hidden="true">
@@ -678,7 +690,11 @@ function K01Body({
           </div>
         </div>
         <div className="sim-apanel-photo-card">
-          <button type="button" className="sim-apanel-row sim-apanel-row--f56">
+          <button
+            type="button"
+            className="sim-apanel-row sim-apanel-row--f56"
+            onClick={() => pickSamplePhoto(3)}
+          >
             <span className="sim-apanel-photo-ic" aria-hidden="true">
               <CameraIcon size={24} />
             </span>
@@ -686,7 +702,11 @@ function K01Body({
               <span className="sim-apanel-row-title">صوّر الآن</span>
             </span>
           </button>
-          <button type="button" className="sim-apanel-row sim-apanel-row--f56">
+          <button
+            type="button"
+            className="sim-apanel-row sim-apanel-row--f56"
+            onClick={() => pickSamplePhoto(7)}
+          >
             <span className="sim-apanel-photo-ic" aria-hidden="true">
               <ImagePickerIcon size={24} />
             </span>
@@ -694,41 +714,21 @@ function K01Body({
               <span className="sim-apanel-row-title">اختر من الصور</span>
             </span>
           </button>
-          <button type="button" className="sim-apanel-row sim-apanel-row--f56 sim-apanel-row-danger">
-            <span className="sim-apanel-photo-ic" aria-hidden="true">
-              <TrashIcon size={24} />
-            </span>
-            <span className="sim-apanel-row-text">
-              <span className="sim-apanel-row-title">احذف الصورة</span>
-            </span>
-          </button>
-                <div className="sim-apanel-photo-actions">
-          <button
-            type="button"
-            className="sim-ppage-textbtn sim-ppage-textbtn--primary"
-            onClick={() => {
-              /* المحاكاة: بلا كاميرا — اختيار صورة ببذرة ثابتة كما في
-                 الشاشة الحية، وتُحفظ وتظهر في كل مكان. */
-              dispatch({ type: 'settings/apply', patch: { projectLogo: simPhotoDataUrl(7) } });
-              setPhotoOpen(false);
-            }}
-          >
-            اختر صورة من جهازك
-          </button>
-          {ui.settingsEdits.projectLogo ?? photos?.project ? (
+          {hasProjectPhoto ? (
             <button
               type="button"
-              className="sim-ppage-textbtn sim-apanel-row-danger"
-              onClick={() => {
-                dispatch({ type: 'settings/apply', patch: { projectLogo: null } });
-                setPhotoOpen(false);
-              }}
+              className="sim-apanel-row sim-apanel-row--f56 sim-apanel-row-danger"
+              onClick={() => setPhotoDelete(true)}
             >
-              احذف الصورة
+              <span className="sim-apanel-photo-ic" aria-hidden="true">
+                <TrashIcon size={24} />
+              </span>
+              <span className="sim-apanel-row-text">
+                <span className="sim-apanel-row-title">احذف الصورة</span>
+              </span>
             </button>
           ) : null}
         </div>
-</div>
       </Sheet>
       ) : null}
       {/* البند 3 (أمر الجولة 4) ثم MICRO-R8 §5: ورقة «امسح بيانات المشروع» —
@@ -736,6 +736,7 @@ function K01Body({
           خطوة فيها يوقف المسح ولا يمسح شيئاً. */}
       {freshOpen ? (
         <WipeProjectSheet
+          variant={ui.phoneCleanupPending ? 'cleanup' : undefined}
           onDismiss={() => setFreshOpen(false)}
           /* بعد نجاح المسح (MICRO-R8 §5): يُغلق اللوح والصفحة والقائمة،
            * وتُفتح «مشروعي الآن» — بشاشة البداية التي يبنيها الثاني للمشروع
@@ -1489,12 +1490,24 @@ function K08({
           بالأحمر، يفتح ورقة المسح الكاملة (size=full). */}
       <div className="sim-ppage-gap" />
       <Surface density="list">
-        <ObjectRow
-          leading={<TrashIcon size={24} />}
-          label={<span className="sim-danger">امسح بيانات المشروع</span>}
-          caption="المشروع واسمه يبقيان."
-          onPress={onOpenFresh}
-        />
+        {ui.phoneCleanupPending ? (
+          /* MICRO-R8/3 ‏W20: أُغلق اللوح قبل تنظيف الهاتف — صف «نظّف هذا
+             الهاتف» يحل محل صف المسح، ويفتح الورقة على الخطوة 4. */
+          <ObjectRow
+            leading={<TrashIcon size={24} />}
+            label="نظّف هذا الهاتف"
+            caption="مُسحت بيانات المشروع، وبقيت نسخة قديمة هنا."
+            onPress={onOpenFresh}
+            data-ds-check="wipe-cleanup-row"
+          />
+        ) : (
+          <ObjectRow
+            leading={<TrashIcon size={24} />}
+            label={<span className="sim-danger">امسح بيانات المشروع</span>}
+            caption="المشروع واسمه يبقيان."
+            onPress={onOpenFresh}
+          />
+        )}
       </Surface>
     </SubPage>
   );
@@ -1517,6 +1530,12 @@ const SCREENS: Record<string, () => React.ReactElement> = {
   k08: () => <K08 onBack={() => undefined} onOpenPhoto={() => undefined} onOpenFresh={() => undefined} />,
   /* قياس ورقة «امسح بيانات المشروع» وحدها (W02–W10). */
   wipe: () => <WipeProjectSheet onDismiss={() => undefined} onWiped={() => undefined} />,
+  /* MICRO-R8/3 ‏5-wipe: حالات القياس الجديدة — W15 (نسخة قديمة)، W17
+     (بقي تنظيف هذا الهاتف)، W21 (انقطع الاتصال)، W10 (رفض السيرفر). */
+  'wipe-old': () => <WipeProjectSheet variant="versionOld" onDismiss={() => undefined} onWiped={() => undefined} />,
+  'wipe-cleanup': () => <WipeProjectSheet variant="cleanup" onDismiss={() => undefined} onWiped={() => undefined} />,
+  'wipe-interrupted': () => <WipeProjectSheet variant="interrupted" onDismiss={() => undefined} onWiped={() => undefined} />,
+  'wipe-refused': () => <WipeProjectSheet variant="refused" onDismiss={() => undefined} onWiped={() => undefined} />,
   'wipe-long': () => <WipeProjectSheet onDismiss={() => undefined} onWiped={() => undefined} measureName="مشغل أم محمد للتوزيعات والهدايا والتغليف" />,
   k09: () => <K09 onBack={() => undefined} />,
   k10: () => <K10 onBack={() => undefined} />,

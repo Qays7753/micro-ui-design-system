@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useEffect } from 'react';
 import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { PanelScreen } from './PanelScreens';
-import { DownloadDataRow, projectDataFile, wipeCounts, WipeProjectSheet } from './ProjectDataSheets';
+import { DownloadDataRow, projectDataFile, wipeCounts, WipeProjectSheet, type WipeSheetVariant } from './ProjectDataSheets';
 import { initialState } from '../../state/initial';
 import { projectView } from '../parts';
 import { projectStage } from '../../state/projectStage';
@@ -170,11 +170,11 @@ describe('البند 2 — صف التنزيل في K08 بحالاته الثل�
 /* ── MICRO-R8 §5: ورقة «امسح بيانات المشروع» (W02–W14) ───────────── */
 
 describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» بثلاث خطوات ثابتة', () => {
-  const open = (actions: SimAction[] = [], onWiped = vi.fn()) => {
+  const open = (actions: SimAction[] = [], onWiped = vi.fn(), variant?: WipeSheetVariant) => {
     const onDismiss = vi.fn();
     render(
       <Harness actions={actions}>
-        <WipeProjectSheet onDismiss={onDismiss} onWiped={onWiped} />
+        <WipeProjectSheet onDismiss={onDismiss} onWiped={onWiped} variant={variant} />
       </Harness>,
     );
     return { onDismiss, onWiped };
@@ -202,7 +202,10 @@ describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» ب�
     open();
     expect(screen.getByRole('dialog', { name: 'امسح بيانات المشروع' })).toBeTruthy();
     expect(screen.getByText('سيُمسح من «Zman Greens»')).toBeTruthy();
-    expect(screen.getByText('لا يمكن إرجاعها داخل مايكرو. مشاريعك الأخرى وحسابك لا يتغيران.')).toBeTruthy();
+    /* MICRO-R8/3: الجملة قصرت، وتحتها «يبقى كما هو» دائماً (وبعدد التوصيلات إن وُجدت). */
+    expect(screen.getByText('لا يمكن إرجاعها داخل مايكرو.')).toBeTruthy();
+    expect(screen.getByText('يبقى كما هو')).toBeTruthy();
+    expect(screen.getByText(`توصيلاتك (${probe!.deliveries.length})، وما نشرته في السوق، واسم المشروع، ومشاريعك الأخرى، وحسابك.`)).toBeTruthy();
     /* الأعداد من بيانات المشروع نفسها (projectView) — الرقم وصيغة الاسم. */
     const counts = wipeCounts(probe!);
     expect(counts.length).toBeGreaterThan(0);
@@ -213,7 +216,9 @@ describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» ب�
     expect(counts.map((c) => c.word)).toEqual(expect.arrayContaining(['طلباً', 'حركة', 'ديون']));
     /* أمر المالك (31/12): المسح لا يشمل التوصيل — التوصيلات لا تُعدّ. */
     expect(counts.map((c) => c.word).some((w) => w.startsWith('توصيل'))).toBe(false);
-    expect(screen.queryByText(/^توصيل/)).toBeNull();
+    /* MICRO-R8/3: التوصيلات ليست في البطاقة الحمراء (سيُمسح) بل في «يبقى كما هو» وحدها. */
+    expect((document.querySelector('.sim-wipe-what') as HTMLElement).textContent ?? '').not.toMatch(/^توصيل|توصيلات/);
+    expect(screen.getByText(/^توصيلاتك \(/)).toBeTruthy();
     expect(screen.getByRole('list', { name: 'خطوات المسح · 3 خطوات' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'نزّل النسخة' })).toBeTruthy();
     expect(screen.getByText('ملف تحتفظ به. لا يُمسح شيء قبله.')).toBeTruthy();
@@ -294,33 +299,97 @@ describe('MICRO-R8 §5 — ورقة «امسح بيانات المشروع» ب�
     expect(screen.getByText('كتبت اسم المشروع')).toBeTruthy();
     expect(screen.getByText('لا يوجد تراجع بعد هذا الزر.')).toBeTruthy();
     const red = screen.getByRole('button', { name: 'امسح بيانات المشروع' });
-    expect(red.classList.contains('sim-danger-fill')).toBe(true);
+    /* جولة المكوّنات (البند 3): الزر الأحمر الممتلئ من المكتبة —
+       Button variant="danger" tone="filled" (DIAGNOSIS 269) — لا صنف
+       شاشة يلوّنه من خارجه. */
+    expect(red.classList.contains('mds-button--danger')).toBe(true);
+    expect(red.classList.contains('mds-button--tone-filled')).toBe(true);
+    expect(red.classList.contains('sim-danger-fill')).toBe(false);
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(document.querySelector('[aria-current="step"]')!.textContent).toContain('امسح');
   });
 
-  it('W09/W10: فشل المسح (خطأ الحفظ) يوقف كل شيء — «لم يُمسح شيء. أعد المحاولة.» والبيانات كما هي', async () => {
-    open([{ type: 'toggles/set', patch: { saveError: true } }]);
+  it('W10: السيرفر رفض ولم يمسح شيئاً — «لم يُمسح شيء. أعد المحاولة.» والبيانات كما هي، والزر يعود', async () => {
+    open([], vi.fn(), 'refused');
     const before = COUNTS(probe!);
-    await reachStep3();
-    const red = screen.getByRole('button', { name: 'امسح بيانات المشروع' });
-    await act(async () => {
-      fireEvent.click(red);
-    });
-    expect(red.getAttribute('aria-busy')).toBe('true');
-    await settle();
     expect(screen.getByText('لم يُمسح شيء. أعد المحاولة.')).toBeTruthy();
     expect(COUNTS(probe!)).toEqual(before);
-    /* المحاولة الثانية (بلا اتصال هذه المرة) لا تمسح شيئاً أيضاً. */
+    const red = screen.getByRole('button', { name: 'امسح بيانات المشروع' });
+    expect(red).toBeTruthy();
+  });
+
+  it('W21: انقطع الاتصال أثناء المسح — «لا أعرف هل اكتمل» و«تحقّق الآن»؛ بلا اتصال تبقى، وبعده يكتمل', async () => {
+    const { onWiped } = open();
+    const before = COUNTS(probe!);
+    await reachStep3();
+    /* انقطع الاتصال قبل الضغط على الزر الأحمر (النسخة نُزّلت قبله). */
     await act(async () => {
-      dispatchRef?.({ type: 'toggles/set', patch: { saveError: false, offline: true } });
+      dispatchRef?.({ type: 'toggles/set', patch: { offline: true } });
     });
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'امسح بيانات المشروع' }));
     });
     await settle();
-    expect(screen.getByText('لم يُمسح شيء. أعد المحاولة.')).toBeTruthy();
+    expect(screen.getByText('انقطع الاتصال، ولا أعرف هل اكتمل المسح.')).toBeTruthy();
+    expect(screen.queryByText('لم يُمسح شيء. أعد المحاولة.')).toBeNull();
     expect(COUNTS(probe!)).toEqual(before);
+    /* «تحقّق الآن» بلا اتصال: تبقى الحالة نفسها. */
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'تحقّق الآن' }));
+    });
+    await settle();
+    expect(screen.getByText('انقطع الاتصال، ولا أعرف هل اكتمل المسح.')).toBeTruthy();
+    expect(COUNTS(probe!)).toEqual(before);
+    /* عاد الاتصال: السيرفر يقول اكتمل — تنظيف الهاتف ثم onWiped. */
+    await act(async () => {
+      dispatchRef?.({ type: 'toggles/set', patch: { offline: false } });
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'تحقّق الآن' }));
+    });
+    await settle(1600);
+    expect(COUNTS(probe!).ordersYasmine).toBe(0);
+    expect(onWiped).toHaveBeenCalledTimes(1);
+  });
+
+  it('W17/W18: المسح نجح وتنظيف الهاتف فشل — الخطوة 4 «نظّف هذا الهاتف»، والبطاقة الحمراء تختفي، و«أعد المحاولة» تنظّف الهاتف وحده', async () => {
+    const { onWiped } = open([{ type: 'toggles/set', patch: { saveError: true } }]);
+    await reachStep3();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'امسح بيانات المشروع' }));
+    });
+    await settle(1200);
+    /* مُسحت البيانات، وبقي التنظيف معلقاً. */
+    expect(COUNTS(probe!).ordersYasmine).toBe(0);
+    expect(probe!.ui.phoneCleanupPending).toBe(true);
+    expect(onWiped).not.toHaveBeenCalled();
+    expect(screen.getByText('مُسحت بيانات المشروع، وبقي تنظيف هذا الهاتف.')).toBeTruthy();
+    expect(screen.getByText('نظّف هذا الهاتف', { selector: 'h1, h2, .mds-sheet-title, .mds-sheet-header *' })).toBeTruthy();
+    expect(screen.queryByText(/^سيُمسح من/)).toBeNull();
+    expect(screen.getByText('يبقى كما هو')).toBeTruthy();
+    expect(screen.getByText('مُسحت بيانات المشروع', { selector: '[class*="step"] *, li *, span' })).toBeTruthy();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'أعد المحاولة' }));
+    });
+    expect(probe!.ui.phoneCleanupPending).toBe(false);
+    expect(onWiped).toHaveBeenCalledTimes(1);
+  });
+
+  it('W15/W16: نسخة قديمة — الخطوة 1 «نزّل نسخة جديدة» والاسم ✓ باقٍ؛ وبعد النسخة الجديدة إلى الخطوة 3 مباشرة', async () => {
+    open([], vi.fn(), 'versionOld');
+    expect(screen.getByText('نزّل نسخة جديدة')).toBeTruthy();
+    expect(screen.getByText('سُجّل شيء جديد بعد النسخة السابقة، فلم يُمسح شيء.')).toBeTruthy();
+    expect(screen.getByText('كتبت اسم المشروع')).toBeTruthy();
+    expect(screen.getByText('Zman Greens')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'التالي' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'امسح بيانات المشروع' })).toBeNull();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'نزّل النسخة الجديدة' }));
+    });
+    await settle();
+    /* الزر الأحمر حاضر من جديد، ولا شيء يُمسح تلقائياً. */
+    expect(screen.getByRole('button', { name: 'امسح بيانات المشروع' })).toBeTruthy();
+    expect(COUNTS(probe!).ordersYasmine).toBeGreaterThan(0);
   });
 
   it('النجاح يمسح المشروع المفتوح وحده، ثم ✓ ويُغلق اللوح إلى «مشروعي الآن» (onWiped)', async () => {

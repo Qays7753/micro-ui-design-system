@@ -210,28 +210,44 @@ export function downloadedAtText(d: Date): string {
   return `اليوم ${time12(`${hh}:${mm}`) ?? ''}`;
 }
 
+export type WipeSheetVariant = 'versionOld' | 'cleanup' | 'interrupted' | 'refused';
+
 export function WipeProjectSheet({
   onDismiss,
   onWiped,
   measureName,
+  variant,
 }: {
   onDismiss: () => void;
-  /** بعد نجاح المسح: يُغلق اللوح وتُفتح «مشروعي الآن» بشاشة البداية. */
+  /** بعد نجاح المسح وتنظيف الهاتف: يُغلق اللوح وتُفتح «مشروعي الآن» بشاشة البداية. */
   onWiped: () => void;
-  /** للقياس وحده (W12: اسم طويل) — الاسم المعروض بدل اسم المشروع. */
   measureName?: string;
+  /** MICRO-R8/3 ‏5-wipe: حالة البدء — ‏`versionOld` (W15: نسخة قديمة ترجع
+   *  إلى الخطوة 1 والاسم يبقى؛ وبعد النسخة الجديدة إلى الخطوة 3 مباشرة —
+   *  W16)، و`cleanup` (W17/W18: مُسحت وبقي تنظيف هذا الهاتف — الخطوة 4،
+   *  وفي الحي حين ‏ui.phoneCleanupPending)، و`interrupted` (W21: انقطع
+   *  الاتصال أثناء المسح — «لا أعرف هل اكتمل» و«تحقّق الآن»)، و`refused`
+   *  (W10: السيرفر رفض ولم يمسح شيئاً). */
+  variant?: WipeSheetVariant;
 }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const dl = useProjectDataDownload(state);
   const name = measureName ?? projectName(state);
-  /* الخطوة المفتوحة: 0 نسخة، 1 الاسم، 2 المسح — خطوة واحدة فقط. */
-  const [step, setStep] = useState<0 | 1 | 2>(0);
-  const [typed, setTyped] = useState('');
-  const [wipeFailed, setWipeFailed] = useState(false);
+  /* الخطوة المفتوحة: 0 نسخة، 1 الاسم، 2 المسح، 3 تنظيف هذا الهاتف (W17 —
+   * حين يفشل التنظيف فقط) — خطوة واحدة فقط. */
+  const [step, setStep] = useState<0 | 1 | 2 | 3>(variant === 'cleanup' ? 3 : variant === 'refused' || variant === 'interrupted' ? 2 : 0);
+  const [typed, setTyped] = useState(variant === 'versionOld' ? name : '');
+  /* W15: النسخة قديمة — سُجّل شيء جديد بعد النسخة السابقة، فيرجع إلى
+   * الخطوة 1 والاسم يبقى ✓ (الاسم يؤكد أي مشروع). */
+  const [versionOld] = useState(variant === 'versionOld');
+  const [refused, setRefused] = useState(variant === 'refused');
+  /* W21: انقطع الاتصال أثناء المسح — لا نقول «مُسحت» ولا «لم يُمسح شيء». */
+  const [interrupted, setInterrupted] = useState(variant === 'interrupted');
+  const [checking, setChecking] = useState(false);
   const [erasing, setErasing] = useState(false);
   const [erased, setErased] = useState(false);
-  const [downloadedAt, setDownloadedAt] = useState<Date | null>(null);
+  const [downloadedAt, setDownloadedAt] = useState<Date | null>(variant === 'cleanup' || variant === 'interrupted' || variant === 'refused' ? new Date() : null);
   const [exitAsk, setExitAsk] = useState(false);
   const timer = useRef<number | null>(null);
   useEffect(
@@ -242,72 +258,130 @@ export function WipeProjectSheet({
   );
 
   /* نتيجة التنزيل تفتح الخطوة التالية (نجح) أو توقف كل شيء (فشل) —
-   * «اضبط حالة عند تغيّر خاصية»، النمط الرسمي (بند 237). */
+   * وبعد نسخة جديدة (W16) إلى الخطوة 3 مباشرة: الزر الأحمر يُضغط من
+   * جديد دائماً، ولا يُمسح شيء تلقائياً. */
   const [prevPhase, setPrevPhase] = useState<DownloadPhase>(dl.phase);
   if (prevPhase !== dl.phase) {
     setPrevPhase(dl.phase);
     if (dl.phase === 'done') {
       setDownloadedAt(new Date());
-      setStep((s) => (s === 0 ? 1 : s));
+      setStep((s) => (versionOld ? 2 : s === 0 ? 1 : s));
     }
   }
   const downloadFailed = dl.phase === 'failed';
 
   /* ✕ فوق كتابة غير محفوظة يسأل أولاً — النص المكتوب والنسخة المنزّلة
-   *  كتابة غير محفوظة، والمسح الناجح لا يسأل. وإن أُغلق اللوح بعد
-   *  التنزيل فالمرة القادمة تبدأ من الخطوة 1 (الحالة هنا مؤقتة). */
+   * كتابة غير محفوظة (نموذج W02). بعد المسح لا سؤال: الخطوة 4 تُترك
+   * ويبقى تنظيف هذا الهاتف معلقاً (W19/W20). */
   const dirty = typed.trim() !== '' || dl.phase === 'done';
-  const askClose = () => (!erased && dirty ? setExitAsk(true) : onDismiss());
+  const askClose = () => (!erased && step !== 3 && dirty ? setExitAsk(true) : onDismiss());
 
   /* الخطوة 2: الاسم يُقارن بعد حذف الفراغ من طرفيه، حرفاً بحرف؛ واللصق
-   * مسموح (لا فرق بينه وبين الكتابة). */
+   * ممنوع (نموذج W06). */
   const typedName = typed.trim();
   const nameOk = typedName === name.trim();
   const nameError = typedName !== '' && !nameOk;
 
   const startDownload = () => dl.start();
 
+  /* بعد مسح ناجح: تنظيف هذا الهاتف (النسخة القديمة فيه). في المحاكاة
+   * يفشل التنظيف وحده حين يكون مفتاح «خطأ الحفظ» مفتوحاً — فالخطوة 4
+   * تفتح (W17) ويبقى «بقي تنظيف هذا الهاتف» معلقاً للبداية والإعدادات
+   * (W19/W20). */
+  const finishWipe = () => {
+    setErased(true);
+    dispatch({ type: 'project/wipe' });
+    if (state.toggles.saveError) {
+      dispatch({ type: 'ui/phoneCleanupPending', pending: true });
+      setStep(3);
+      return;
+    }
+    dispatch({ type: 'ui/phoneCleanupPending', pending: false });
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(onWiped, 900);
+  };
+
   const doErase = () => {
     if (erasing || erased) return;
-    setWipeFailed(false);
+    setRefused(false);
+    setInterrupted(false);
     setErasing(true);
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      if (state.toggles.offline || state.toggles.saveError) {
-        /* فشل خطوة المسح: العملية تتوقف ولا يُمسح شيء. */
-        setErasing(false);
-        setWipeFailed(true);
+      setErasing(false);
+      /* W21: انقطع الاتصال أثناء المسح — لا نقول شيئاً عن النتيجة. */
+      if (state.toggles.offline) {
+        setInterrupted(true);
         return;
       }
-      dispatch({ type: 'project/wipe' });
-      setErased(true);
+      finishWipe();
     }, 600);
   };
 
-  const stateOf = (i: 0 | 1 | 2): 'done' | 'now' | 'next' => (i < step ? 'done' : i === step ? 'now' : 'next');
+  /* W21 «تحقّق الآن»: تسأل السيرفر — لا اتصال بعد: تبقى الحالة؛ اكتمل:
+   * تنظيف الهاتف ثم البداية؛ لم يكتمل: الخطوة 3 مع «لم يُمسح شيء». في
+   * المحاكاة: إن عاد الاتصال فالمسح اكتمل. */
+  const recheck = () => {
+    if (checking) return;
+    setChecking(true);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setChecking(false);
+      if (state.toggles.offline) return;
+      finishWipe();
+    }, 600);
+  };
+
+  /* الخطوة 4 «أعد المحاولة»: تنظّف الهاتف فقط — لا ترسل المسح مرة ثانية. */
+  const cleanPhone = () => {
+    dispatch({ type: 'ui/phoneCleanupPending', pending: false });
+    onWiped();
+  };
+
+  const stateOf = (i: 0 | 1 | 2 | 3): 'done' | 'now' | 'next' =>
+    i < step ? 'done' : i === step ? 'now' : 'next';
+  /* W15: الخطوة 1 هي الحالية والاسم ✓ معها. */
+  const nameState = versionOld && nameOk ? 'done' : stateOf(1);
+  const atCleanup = step === 3;
+  const deliveries = projectView(state).deliveries.length;
+  const keepText = deliveries
+    ? `توصيلاتك (${deliveries})، وما نشرته في السوق، واسم المشروع، ومشاريعك الأخرى، وحسابك.`
+    : 'ما نشرته في السوق، واسم المشروع، ومشاريعك الأخرى، وحسابك.';
 
   return (
-    <Sheet label="امسح بيانات المشروع" size="full" onDismiss={askClose}>
+    <Sheet label={atCleanup ? 'نظّف هذا الهاتف' : 'امسح بيانات المشروع'} size="full" onDismiss={askClose}>
       <div className="sim-sheet__body sim-wipe">
-        <section className="sim-wipe-what">
-          <h3 className="mds-type-label-strong">سيُمسح من «{name}»</h3>
-          <div className="sim-wipe-counts">
-            {wipeCounts(state).map((c) => (
-              <span key={c.word} className="sim-wipe-count">
-                <b>{c.n}</b>
-                <span>{c.word}</span>
-              </span>
-            ))}
-          </div>
-          <p className="mds-type-caption">لا يمكن إرجاعها داخل مايكرو. مشاريعك الأخرى وحسابك لا يتغيران.</p>
+        {/* W17: الخطوات الثلاث ✓ والبطاقة الحمراء تختفي — «يبقى كما هو» تبقى. */}
+        {atCleanup ? null : (
+          <section className="sim-wipe-what">
+            <h3 className="mds-type-label-strong">سيُمسح من «{name}»</h3>
+            <div className="sim-wipe-counts">
+              {wipeCounts(state).map((c) => (
+                <span key={c.word} className="sim-wipe-count">
+                  <b>{c.n}</b>
+                  <span>{c.word}</span>
+                </span>
+              ))}
+            </div>
+            <p className="mds-type-caption">لا يمكن إرجاعها داخل مايكرو.</p>
+          </section>
+        )}
+        {/* MICRO-R8/3: ما لا يلمسه المسح — دائماً، وبلا لون (ليس تحذيراً). */}
+        <section className="sim-wipe-keep">
+          <h3 className="mds-type-label-strong">يبقى كما هو</h3>
+          <p className="mds-type-caption">{keepText}</p>
         </section>
         <StepList
           tasks
           label="خطوات المسح"
           items={[
             {
-              label: step > 0 ? 'النسخة في هاتفك' : 'نزّل نسخة',
-              line: step > 0 ? downloadedAtText(downloadedAt ?? new Date()) : 'ملف تحتفظ به. لا يُمسح شيء قبله.',
+              label: step > 0 ? 'النسخة في هاتفك' : versionOld ? 'نزّل نسخة جديدة' : 'نزّل نسخة',
+              line: step > 0
+                ? downloadedAtText(downloadedAt ?? new Date())
+                : versionOld
+                  ? 'سُجّل شيء جديد بعد النسخة السابقة، فلم يُمسح شيء.'
+                  : 'ملف تحتفظ به. لا يُمسح شيء قبله.',
               state: stateOf(0),
               content: (
                 <>
@@ -318,15 +392,15 @@ export function WipeProjectSheet({
                     loading={dl.phase === 'preparing'}
                     saveState={downloadFailed ? 'failed' : 'idle'}
                   >
-                    {downloadFailed ? 'أعد المحاولة' : 'نزّل النسخة'}
+                    {downloadFailed ? 'أعد المحاولة' : versionOld ? 'نزّل النسخة الجديدة' : 'نزّل النسخة'}
                   </Button>
                 </>
               ),
             },
             {
-              label: step > 1 ? 'كتبت اسم المشروع' : 'اكتب اسم المشروع',
-              line: step > 1 ? name : undefined,
-              state: stateOf(1),
+              label: step > 1 || (versionOld && nameOk) ? 'كتبت اسم المشروع' : 'اكتب اسم المشروع',
+              line: step > 1 || (versionOld && nameOk) ? name : undefined,
+              state: nameState,
               content: (
                 <>
                   <TextField
@@ -343,27 +417,54 @@ export function WipeProjectSheet({
               ),
             },
             {
-              label: 'امسح',
-              state: stateOf(2),
-              content: (
+              label: atCleanup ? 'مُسحت بيانات المشروع' : 'امسح',
+              state: atCleanup ? 'done' : stateOf(2),
+              content: atCleanup ? null : (
                 <>
-                  {wipeFailed ? (
-                    <InlineBanner tone="problem" label="لم يُمسح شيء. أعد المحاولة." />
+                  {interrupted ? (
+                    /* W21: لا نقول «مُسحت» ولا «لم يُمسح شيء». */
+                    <>
+                      <InlineBanner tone="waiting" label="انقطع الاتصال، ولا أعرف هل اكتمل المسح." />
+                      <Button onPress={recheck} loading={checking}>
+                        تحقّق الآن
+                      </Button>
+                    </>
                   ) : (
-                    <span className="mds-type-label">لا يوجد تراجع بعد هذا الزر.</span>
+                    <>
+                      {refused ? (
+                        <InlineBanner tone="problem" label="لم يُمسح شيء. أعد المحاولة." />
+                      ) : (
+                        <span className="mds-type-label">لا يوجد تراجع بعد هذا الزر.</span>
+                      )}
+                      <Button
+                        variant="danger"
+                        tone="filled"
+                        onPress={doErase}
+                        loading={erasing}
+                        saveState={erased ? 'saved' : refused ? 'failed' : 'idle'}
+                      >
+                        امسح بيانات المشروع
+                      </Button>
+                    </>
                   )}
-                  <Button
-                    className="sim-danger-fill"
-                    onPress={doErase}
-                    loading={erasing}
-                    saveState={erased ? 'saved' : wipeFailed ? 'failed' : 'idle'}
-                    onSaveShown={onWiped}
-                  >
-                    امسح بيانات المشروع
-                  </Button>
                 </>
               ),
             },
+            /* الخطوة الرابعة تظهر حين يفشل التنظيف فقط (W17) — قبلها الخطوات ثلاث. */
+            ...(atCleanup
+              ? [
+                  {
+                    label: 'نظّف هذا الهاتف',
+                    state: 'now' as const,
+                    content: (
+                      <>
+                        <InlineBanner tone="waiting" label="مُسحت بيانات المشروع، وبقي تنظيف هذا الهاتف." />
+                        <Button onPress={cleanPhone}>أعد المحاولة</Button>
+                      </>
+                    ),
+                  },
+                ]
+              : []),
           ]}
         />
       </div>

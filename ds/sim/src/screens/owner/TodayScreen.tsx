@@ -57,7 +57,7 @@ import { QuickActionsDrawer, moneyText, projectView, useNeedsYouItems, todayNeed
 import { SearchNextHost } from '../search/SearchNext';
 import { StartHome } from '../start/StartHome';
 import type { StartHomePlace } from '../start/StartHome';
-import { FUNDS, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../../data';
+import { FUNDS, PROJECTS, SIM_TODAY, debtsSummary, fundBalance, orderStatusOf } from '../../data';
 import { time12, moneyBandOf } from '../../format';
 import { NOW_SECTIONS, ORDERS_NOUN } from '../../texts';
 import { arabicCount } from '../../lib/arabicCount';
@@ -201,7 +201,9 @@ export function TodayScreen() {
   // وعدّ المتأخر منها («متأخر واحد» في بذرة البيانات — د2).
   const openReceivables = view.debts.filter((d) => d.side === 'forYou' && !d.settled);
   const overdueCount = openReceivables.filter((d) => d.overdue).filter((d) => !searchQuery || d.party.includes(searchQuery)).length;
-  const forYouTotal = openReceivables.reduce((s, d) => s + d.remaining, 0);
+  /* رقم واحد لكل معنى (البند 4): «لك» من debtsSummary نفسها التي تقرأها
+   * المالية — لا مجموع مكتوب باليد هنا. */
+  const forYouTotal = debtsSummary(view.debts).forYou;
   const overdueLine = overdueCount === 0
     ? 'لا متأخر'
     : pluralAr(overdueCount, { zero: 'لا متأخر', one: 'متأخر واحد', two: 'متأخران', few: 'متأخرة', many: 'متأخراً' });

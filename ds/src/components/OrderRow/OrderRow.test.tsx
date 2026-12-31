@@ -551,3 +551,41 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     );
   });
 });
+
+describe('OrderRow — labelLines={2} في الشكل المشترك (أمر المالك، جولة المكوّنات: الاسم أهم من المدة)', () => {
+  it('الاسم بسطرين بلا SlideName (mds-clamp-2)، والوقت وحده في عمود النهاية والمدة كلمة تحته', () => {
+    const { container } = render(
+      <OrderRow
+        label="جلسة اختيار — عينات الأعراس"
+        labelLines={2}
+        caption={['سلمى الحوراني', 'طلب 1210']}
+        value="11:00 ص"
+        extraStatus={{ label: '45 دقيقة', tone: 'neutral' }}
+        onPress={() => {}}
+      />,
+    );
+    const title = container.querySelector('.mds-object-row-title')!;
+    expect(title.classList.contains('mds-clamp-2')).toBe(true);
+    expect(title.innerHTML).not.toContain('mds-slide-name');
+    expect(container.querySelector('.mds-order-row--label-2')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row-end .mds-object-row-value')?.textContent).toContain('11:00');
+    expect(container.querySelector('.mds-object-row-end .mds-object-row-time')?.textContent).toBe('45 دقيقة');
+  });
+  it('دون labelLines يبقى الاسم سطراً واحداً يمشي (SlideName) كما في 06-rows', () => {
+    const { container } = render(<OrderRow label="شمعة معطرة" caption={[]} onPress={() => {}} />);
+    expect(container.querySelector('.mds-object-row-title')!.innerHTML).toContain('mds-slide-name');
+    expect(container.querySelector('.mds-order-row--label-2')).toBeNull();
+  });
+});
+
+describe('OrderRow — جولة المكوّنات (أمر المالك، البند 3): خيار الكثافة', () => {
+  it('density="tight": الصف 64 وحشوة 10 وسطرا النص بلا فجوة — في CSS المكوّن، والصنف على الجذر', () => {
+    const { container, rerender } = render(<OrderRow label="سلمى الحوراني" caption={['فستان سهرة']} />);
+    expect(container.querySelector('.mds-order-row--tight')).toBeNull();
+    rerender(<OrderRow label="سلمى الحوراني" caption={['فستان سهرة']} density="tight" />);
+    expect(container.querySelector('.mds-order-row.mds-order-row--tight')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-order-row--tight \{\s*min-block-size: calc\(var\(--mds-size-row-plain\) \+ var\(--mds-space-8\)\);\s*padding-block: var\(--mds-space-10\);\s*\}/);
+    expect(css).toMatch(/\.mds-order-row--tight \.mds-object-row-text \{\s*gap: 0;\s*\}/);
+  });
+});

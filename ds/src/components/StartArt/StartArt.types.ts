@@ -34,11 +34,21 @@ export type StartArtSpace =
 /** MICRO-R8: الأجزاء التي تُرسم وحدها. */
 export type StartArtTileScene = 'orders' | 'money' | 'delivery';
 
+/** كيف تجلس اللوحة في عمود الشاشة (جولة المكوّنات — كانت قواعد من
+ *  خارجه في رحلة الدخول). `fixed` (الافتراضي): ارتفاعها الثابت ولا
+ *  يتقلص. `shrink`: في النوافذ القصيرة (800 فأقل) يتقلص أولًا وله حد
+ *  من ارتفاع النافذة (46%، ثم 38% تحت 700 و34% تحت 660) كي يبقى الزر
+ *  والنص ظاهرين؛ فوق 800 كما كانت. `fill`: يأخذ ما بقي من الشاشة
+ *  (الترحيب: الكلام كامل تحته وإذا ضاقت تتحرك الصفحة). */
+export type StartArtMode = 'fixed' | 'shrink' | 'fill';
+
 export interface StartArtProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** أي رسم يظهر. */
   scene: StartArtScene;
   /** وصف واحد قصير لقارئ الشاشة. لا وصف لكل قطعة. */
   label: string;
+  /** كيف تجلس في عمود الشاشة. الافتراضي `fixed`. */
+  mode?: StartArtMode;
   /** ما تحت اللوحة. الافتراضي `default`. */
   space?: StartArtSpace;
   /** يوقف كل حركة فوراً في مكانها: نافذة Google مفتوحة، أو التطبيق في الخلفية. */

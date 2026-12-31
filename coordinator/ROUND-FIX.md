@@ -1,0 +1,209 @@
+# Library Fix Round (coordinator, 2026-12-31)
+
+Binding for all five agents. Supersedes `ROUND-LIB.md`, `ROUND-COMPONENTS.md`, `LIBRARY-WORK.md` and every earlier ownership table. Text in «» is literal Arabic: never translate, shorten or re-word it.
+
+## 1. Goal
+Micro is an Arabic, RTL-first phone app for small-business owners in Jordan, many of them older and reading at large font sizes. `ds/` is its component library. `ds/sim` is a simulator of the app.
+
+The owner's order of work:
+1. **Now: every component correct and complete.**
+2. Next: page composition, back in the simulator.
+3. Then: install the library in the real app.
+
+An independent review found the library not ready to install. This round closes every finding.
+
+**Two sources of truth, never mixed:**
+- The **library** defines what a component looks like.
+- The **simulator** defines where it sits: section order, spacing, the top bar. The owner tuned this by hand many times. When a component replaces a hand-drawn part, the page's order and spacing stay the same. Measure each section's position and height before and after, at 360 and 100% font. Fix any difference this file did not ask for.
+
+## 2. Owner decisions
+| # | Decision |
+|---|---|
+| D1 | Contact buttons: «اتصل» always right, «واتساب» always left, both filled, no underline. When the supplier has a preference, one line above them: «يفضّل المورد واتساب» or «يفضّل المورد الاتصال». Positions never swap |
+| D2 | Amends decision 85. Arrow = money that actually moved. Hand = money still owed or due: `hand-arrow-down` for «لك», `hand-arrow-up` for «عليك» (`docs/design-system/money/MICRO-MONEY-3.0.md`). In NeedsYou, debt collection uses `hand-arrow-down` instead of `hand-coins`. Colours unchanged |
+| D3 | Irreversible action: solid red button below «رجوع», everywhere |
+| D4 | A loss is the word «خسارة» plus the number without a minus. Minus is only for a balance below zero |
+| D5 | `SlideName` under reduced motion stays as it is |
+| D6 | «أوقف الحساب» (admin) is solid red |
+| D7 | Nothing is deleted. 15 components wait for the owner (section 5) |
+| D8 | Decision pairs (save, approve, send): primary on the left. Starter row («أضف طلباً», «المنتجات»): primary on the right. When stacked: primary on top, except D3 |
+| D9 | Bell: a count on a white square, 1 to 9 then «9+». Back arrow has a tail. Save is a bookmark. The back-out word is «رجوع» |
+| D10 | Every amount and every section name is fully readable at 360 and 200% font |
+| D11 | Texts come from `docs/design-system/ui-texts/MICRO-UI-TEXTS-2026-12-31.md`, verbatim. If a text does not fit, change the component, not the text |
+
+## 3. References
+- **Findings:** `docs/design-system/lib-review/1` to `5`, with pictures. «R2/7» below = batch 2, detail 7. Every table row for your components whose verdict is «عدّله» is in scope, even if section 7 does not name it. `COORDINATOR-NOTES.md` in batches 2 and 5 overrides the report. Section 2 above overrides both.
+- **Approved shape of each component:** `coordinator/REVIEW-SCOPE.md`, sections 0, 3, 4, 5. Missing from the library: `coordinator/AUDIT-APPROVED.md`, section 1. Where approved code exists, copy it verbatim; do not redraw.
+- **Admin components:** `docs/design-system/micro-admin/A/components`.
+- **Hard-coded values:** `lib-review/1/VALUES.csv`. Bind the ones that have a token. Leave the rest and list them.
+- **Requests between agents:** `docs/plans/design-system-batch2/DIAGNOSIS-PHONE.md`, items 269 to 285. «276/7» = item 276, line 7. Owners named there are outdated; section 4 decides.
+
+Read only the parts you need for the component in hand. Do not load whole reference folders.
+
+## 4. Component owners (all 146)
+| Agent | Components |
+|---|---|
+| 1 | `lib/isolate.tsx`, ContactBar, ActionBar, QuantityStepper, InlineBanner, StepList, Tile, SlotPicker, Gallery, FilterChips, SearchFilters, PageSearch, ListingCard, SupplierHeader, LockedDetails, ListingStatusBadge, PriceTierBuilder, PriceTierTable, ReviewQueueItem, ReviewCard, ReportItem, ReportSheet, DecisionCard, StartArt, StartCard, GuestShell |
+| 2 | Money, Metric, MetricSmall, HeroSurface, AmountField, AmountKeypad, TextArea, BeforeAfter, InsightCard, Chart*, `chart-kit`, MoneyQuad, FundCard, FundPicker, DebtCard, DebtSummary, LedgerRow, MovementRow, TransferRow, BalanceRow, PaymentProgress, NeedsYou, Statement, MovementTypeControl, AmountVisibilityToggle |
+| 3 | ObjectRow, OrderRow, OrderCard, AgendaList, MonthGrid, WeekStrip, DayTimeline, DatePicker, DateLine, TimePicker, DurationPicker, DateQuickChips, PeriodSwitcher, ToolRow, Notification*, `notification-kit`, ContextBar, PageHeader, SidePanel, ErrorState, EmptyState, Toast, PhotoCrop, ProjectSwitcher, SlideName, LineItemRow |
+| 4 | Button, IconButton, Surface, Well, Section, Sheet, ConfirmSheet, AdminFrame, SplitView, SearchField, TextField, NameField, TabBar, StatusBadge, SaveState, ObjectSheet, PermissionNotice, LinkedObjects, `base.css`, `card-shell.css`, `tokens.json`, the package, the shared lab, the gates |
+| 5 | Ask*, VoiceInput, MicroLogo, MicroLogoFirst, ObjectCard, NextActionCard, QuickActions, Toggle, Switch, Checkbox, Radio, ChoiceGrid, SegmentedControl, Skeleton, GoogleSignInSlot, KeyValueList, ActivityLog, Disclosure, DataTable, EntityMark, PartyPicker, PhotoUploader, and all UI texts |
+
+**Deferred, nobody touches:** DriverCard, DriverApprovalCard, DriverApprovalStatus, RouteLine, StatusTrack, RatingStars, SlideToConfirm.
+
+- You own your component's code, tests, README, lab sample, and every screen CSS rule that restyles it from outside.
+- New DIAGNOSIS items: agent 1 uses 300–319, 2 uses 320–339, 3 uses 340–359, 4 uses 360–379, 5 uses 380–399.
+- `config.json`, `ar.ts`, `ar-domains.ts`, `index.ts` are shared: add only your lines. A gate count may go down, never up.
+- A new option is optional, named from glossary 23.18 of `docs/design-system/BRIEF.md`, and ships with a test, a lab sample and a README line.
+
+## 5. Out of bounds
+Waiting for the owner's archive decision: ChartCard, ChartCompare, ChartLine, DebtSummary, LedgerRow, ListingStatusBadge, InsightCard, DayTimeline, DecisionCard, DebtCard, FundCard, OrderCard, NotificationCenter, SupplierHeader, LockedDetails.
+Do not fix, delete, or use them in a new place. The only allowed change: the owner in section 4 adds «قديم، بديله …» or «غير مستعمل» above the lab sample and at the top of the README.
+
+Same rule for these old variants: `FilterChips` `cells` and `links`, `ContactBar pair="links"`, `AgendaList headerFormat="legacy"`. Never install `micro-r8/3/8-quick-filters`.
+
+## 6. How to work
+
+### Per component
+1. **Understand.** Approved picture, finding picture, code, then every place it is used.
+2. **Reproduce.** Show the defect in the browser and measure it. If it does not reproduce, record that and change nothing.
+3. **Fix the cause inside the component,** not the symptom and not the screen.
+4. **Sweep.** Look for the same defect in all your components. In someone else's: file it for them.
+5. **Cover the states that apply:** default, pressed, disabled, loading, error, empty, long text, a 7-digit amount, width 320, 200% font.
+6. **Test** that fails before the fix and passes after it.
+7. **Compare** with the approved design by measurement, and confirm the pages using it kept their order and spacing.
+8. **Review your own diff** as a strict reviewer: anything unrelated, duplicated, hard-coded or weakened goes out.
+9. Update the lab sample and README, push, update your log. Only then start the next one.
+
+### Saving and pushing
+- **Save branch:** the background loop in your order saves every 10 minutes. Also save by hand before a long check or a merge. After each component read `/tmp/save.log`; restart the loop if it stopped. If your machine cannot run background jobs, save by hand every 15 minutes.
+- **`main`:** push each finished component on its own, immediately. Never batch several. Never push unfinished or failing work: it belongs on the save branch.
+- **Before a push:** decision-82 checks for the changed component, typecheck, lint, the full `ds` and `ds/sim` suites, then fetch and merge `origin/main`.
+- **If `main` moved while you were testing:** merge again. If the incoming commits touch none of your changed files and none of the files they import, re-run typecheck and your component's tests, then push. Otherwise re-run the full suites. Do not loop forever behind other agents.
+- **Generated files** (`standalone.html`, `dist`, `MANIFEST.json`) will conflict often. Never merge them by hand: take `origin/main`'s copy, regenerate, commit.
+- **Your log:** `docs/plans/design-system-batch2/progress/agent-<N>.md`. One table: item, status (todo, doing, on main, blocked), commit, one line on what changed. Write every task into it before you start. Push it with each component.
+- **If the machine is wiped:** clone `main`, read your log, recover unfinished files from your save branch, continue. Never restart from zero.
+
+### When you find something not in your order
+| Case | Do |
+|---|---|
+| A clear defect in your component, and the right answer is known (approved design, section 2, or the standard) | Fix it now, in its own push. Report it under «أصلحته زيادة» |
+| A defect in someone else's component | Do not touch it. File a DIAGNOSIS item for the owner and continue |
+| An item another agent filed for you | Do it after your own tasks. Check DIAGNOSIS before finishing |
+| Shape, taste or wording, or more than one right answer | Change nothing. Report under «ينتظر المالك»: the problem, two options, your recommendation |
+| Two instructions conflict, or an approved shape hurts the user | Follow the higher priority as written, and report the conflict under «ينتظر المالك» |
+| Deleting, a new component, or a different page order | Forbidden. Report under «ينتظر المالك» |
+| A check fails for a reason unrelated to you | Confirm it on a clean clone of `main`, file it, continue |
+| Three attempts failed | Stop this component only. Write what you tried and move on |
+
+A question never stops the round: finish everything that does not depend on it. Stop completely only if saving or pushing fails.
+
+**Honesty.** Write «تم» only for what is on `main` per `git ls-remote`, with a measurement. Otherwise write «لم أفحصه».
+
+## 7. Tasks
+Finish stage A before B, and B before C. If you run short of budget, the most important work is already on `main`. Do not stop between stages.
+
+### Agent 1
+**A. Blocks installation**
+1. `isolate.tsx`: reversed phone number (R1/1, R2/1). Support every common way to write the number, including 3-3-4, one test each. Then find every phone, date or plate shown without isolation.
+2. ContactBar: D1, and R5/6.
+3. PriceTierTable: cards stack when they do not fit (R5/1).
+4. Red test `quickProject` for the supplier (item 271): fix the cause in the screen; do not weaken the test.
+
+**B. Important**
+5. Gallery: icon above its background (R3/3); then its admin patch, keeping `tone` and `indent`.
+6. QuantityStepper (R2/10, 276/7). ReviewCard: a real value in the container condition, no broken words (R2/7). PriceTierBuilder (R2/13).
+7. StepList: states (R1/16), trailing icon and divider (R3/8), 276/2.
+8. ActionBar: 276/8 and its admin patch. ReviewQueueItem: its admin patch.
+9. Missing approved shapes (AUDIT section 1, rows 4, 5, 7): listing detail, location and seller lines, StartCard for first-day tiles. Result count with sort, and «لا نتائج», from `micro-r7/3/10-search`.
+
+**C. Finish**
+10. Tile (R3/10, 276/9, 272). SlotPicker (R1/15). InlineBanner (276/3). ListingCard (R5/7).
+11. Common finish, below.
+
+### Agent 2
+**A. Blocks installation**
+1. Amounts never clip at 200%: one shared solution for Metric (R1/2), HeroSurface (R3/1) and AmountField (R2/2), then every component of yours that shows an amount. Add a test or gate that stops it coming back.
+2. ChartBars: covered loss amount (R4/1).
+3. FundPicker: full rows, full names (R2/3).
+
+**B. Important**
+4. Money: amounts under one dinar keep their colour (R3/2); size `title` (272); smaller «د» (276/6).
+5. D2 across your components, from one source. Then file a request for every other owner whose component shows a debt or a due date.
+6. D4 across your components.
+7. HeroSurface: two lines, in and out. ChartBars: previous week and axis (R4/3). From `design-kit/4-dashboard`. Then the dashboard's needs-you rows (281). Use them in the screen instead of the hand-drawn parts.
+8. Chart titles never clip (R4/2). The clipping lives in `ChartCard.css`: move the title into the approved place around the chart; do not edit ChartCard.
+9. BeforeAfter as a card (R3/6), then its admin patch and TextArea's. The «ألغِ الحركة» sheet uses ConfirmSheet per D3.
+10. «كيف حُسبت» in the money screen (AUDIT section 1, row 9).
+
+**C. Finish**
+11. MoneyQuad loading (R4/5). AmountField on a dark surface (272).
+12. Common finish, below, including `chart-kit` and the ChartQuad sample.
+
+### Agent 3
+**A. Blocks installation**
+1. ObjectRow: the amount never disappears (R1/12).
+
+**B. Important**
+2. ObjectRow: current row (284), 64 mark (280), tinted circle in three tones (R3/4), 276/5, 276/10, calendar density shared with OrderRow (269). Then its admin patch.
+3. SidePanel: approved content built from ObjectRow and Surface, no new component; then the account page rows (AUDIT section 1, rows 1 and 2).
+4. WeekStrip: arrows (R1/5) and day height (R4/6). PeriodSwitcher (R2/5). MonthGrid: day names (R4/4).
+5. DateQuickChips: icon and year (R2/11). ToolRow (R2/15). ProjectSwitcher (R2/14).
+6. NotificationRow: time on one line, buttons from Button, primary left (R1/6, R3/9). NotificationsPage (R1/7).
+7. Bell: `NotificationsButton` takes the D9 shape and the top bar uses it instead of the hand-made one, at the same position and size. The count must not cover the logo at 200%. `NotificationsBell` stays, unused.
+
+**C. Finish**
+8. ErrorState (R1/14). Disabled DateLine and LineItemRow (R2/18). TimePicker error icon (R2/19). ContextBar (R2/20). DatePicker: its admin patch, and the error icon.
+9. Quiet-day line from `micro-r7/2/07-today-tomorrow`.
+10. Common finish, below, including `notification-kit`, PhotoCrop, and the old samples of SidePanel, AgendaList and the top bar.
+
+### Agent 4
+**A. Blocks installation**
+1. **First and fast, others wait for it:** the admin `0-common.patch`, pushed alone. Then Surface radius `xl` (R3/4), pushed alone.
+2. Installation (R1/3): correct the guides. A test packs `ds` alone, installs it in an empty React app and builds a component. No tag, no npm publish.
+3. `base.css` (R1/4): scoped to Micro components. Mind sheets rendered outside the container. Proof: a foreign button and paragraph do not change.
+4. TabBar: `micro-r8/3/7-tab-bar`, verbatim.
+
+**B. Important**
+5. Button: secondary visible on the canvas by itself (R1/13), 276/1, 272. ConfirmSheet per D3.
+6. Admin: AdminFrame, SplitView, Sheet, ConfirmSheet, SearchField. Add the two new ones to the closed list in the brief and to the lab. Never apply `all.patch`.
+7. Two new gates: `var()` inside an `@container` or `@media` condition; an icon painted under its button's background.
+
+**C. Finish**
+8. One disabled look: SearchField (R2/18). NameField border (R2/19). Long Sheet title (272).
+9. Lab: old samples listed in reviews 1 to 3; the five `-compose` pages with the approved top bar and the simulator's order; images offline; items 278, 279, 283.
+10. Common finish, below.
+
+### Agent 5
+**A. First and fast**
+1. The 177 texts in `ar.ts` and `ar-domains.ts`, with tests and samples, pushed alone before anything else. The copy gate rejects 11 keys: exempt them by key only, never raise a general limit or remove a banned phrase. Keys: debt.oneOverdue, market.tierMinOrder, l.kind_customer_refund, hero.stateStopped, sheet.allTitle, askDraft.offlineLine, chart.empty, manage.emptyPeriod, photo.moveEarlier, photo.moveLater, f.refund_now.
+2. About 170 places in the simulator hard-code the same old words: read them from the dictionary. Review each place by hand.
+3. Measure every text that grew at 320, 360 and 390. File the ones that do not fit for the component's owner.
+
+**B. Important**
+4. AskPanel and VoiceInput: the microphone message is a line above the input (R5/2). AskDraftCard: date and status (R5/3), 274, D3. AskAnswer: `micro-r8/3/3-open-question`, verbatim (R5/4). AskConsent: D8. AskTrial (275, the money gate is red).
+5. D2 and D4 in your components.
+6. QuickActions (R2/8). SegmentedControl (R2/9, 272). ChoiceGrid: a real value in the container condition.
+7. KeyValueList on one line, ActivityLog with cards (R3/5, from `design-kit/8-edit-movement`). Disclosure as a question card (R3/7). DataTable (R3/12). Use them in the screens instead of the hand-drawn parts.
+8. Ask's sales answer contradicts the today card: remove `daySalesOf` from `ask/answers.ts` and use the function in `indicators/figures`.
+
+**C. Finish**
+9. Checkbox and Radio error icon (R2/19). EntityMark (R3/11).
+10. Common finish, below, including the Ask samples with the approved header.
+
+### Common finish (every agent, for your own components)
+- Remove every screen CSS rule that restyles your component from outside, once an option replaces it. The page must not change.
+- Lab sample shows the approved shape, with every state that applies.
+- «قديم» or «غير مستعمل» labels (section 5).
+- `VALUES.csv`.
+- Requests filed for you in DIAGNOSIS.
+
+## 8. Final report
+First: every log row is «on main» or «blocked» with a reason, and no DIAGNOSIS item is left open for you.
+Then report in Arabic, short, in this order:
+1. ما تم: component, commit, measurement before and after.
+2. أصلحته زيادة.
+3. لم يتم، وسببه.
+4. سجّلته لغيري.
+5. ينتظر المالك: problem, two options, recommendation.
+6. Last commit on `main` per `git ls-remote`, and the last save.

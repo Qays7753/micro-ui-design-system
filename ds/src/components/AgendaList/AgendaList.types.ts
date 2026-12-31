@@ -13,6 +13,8 @@ import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import type { DataState } from '../../lib/types';
 import type { Tone } from '../../tokens/tokens';
 
+import type { OrderRowProps } from '../OrderRow/index';
+
 export interface AgendaRow {
   /** The customer name (the letter mark renders from it). */
   label: string;
@@ -30,6 +32,11 @@ export interface AgendaRow {
   badge?: ReactNode;
   /** Fires when the row is pressed. */
   onPress?: () => void;
+  /** `detail` — صف تفاصيل الطلب (أمر المالك، جولة المكوّنات): حين
+   *  يُمرَّر يُرسم الصف بـ`OrderRow` بخصائصه كما هي بدل `ObjectRow` —
+   *  الطلب صف واحد في كل مكان (التقويم والقائمة)؛ وبقية الحقول أعلاه
+   *  تُترك (و`label` و`time` مفتاحا الصف وحدهما). */
+  detail?: OrderRowProps;
 }
 
 export interface AgendaDay {
@@ -53,6 +60,10 @@ export interface AgendaDay {
 export interface AgendaListProps extends HTMLAttributes<HTMLDivElement> {
   /** The days, in order; empty days must not be passed (ق1). */
   items: readonly AgendaDay[];
+  /** `tight` (أمر المالك، جولة المكوّنات — البند 3): المجموعات متراصة
+   *  بلا فجوة بينها ولا بين العنوان والسطح (نموذج 6-orders O02)، مع سياق
+   *  رسم معزول. مكان قاعدة كانت في شاشة الطلبات. */
+  tight?: boolean;
   /** MANAGE 3.11 (ن-خ26): legacy («اليوم · خميس 27/11», the current
    *  behavior — the default) · numeric («27/11/2026», with «اليوم · »
    *  before today's; NO weekday names). The app composes the labels. */

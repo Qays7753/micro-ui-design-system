@@ -53,6 +53,7 @@ export function TimePicker({
   id,
   style,
   ref,
+  naturalWidth = false,
   ...rest
 }: TimePickerProps) {
   const [open, setOpen] = useState(false);
@@ -69,6 +70,7 @@ export function TimePicker({
   const classes = [
     'mds-time-field',
     disabled ? 'mds-time-field--disabled' : '',
+    naturalWidth ? 'mds-time-field--natural-width' : '',
     className,
   ]
     .filter(Boolean)

@@ -124,4 +124,12 @@ describe('PriceTierTable variant="cards" (13-market S12)', () => {
     expect(chips[2].className).not.toContain('mds-price-tier-card--yours');
     expect(screen.getAllByRole('listitem')[1].getAttribute('aria-label')).toBe(ar['tier.highlightSr'].text);
   });
+  it('size="sm" (جولة المكوّنات — S12): صنف على البطاقات وحدها، وبلا overlays على md', () => {
+    const { container, rerender } = render(<PriceTierTable variant="cards" items={TIERS} size="sm" />);
+    expect(container.querySelector('.mds-price-tier-cards')?.className).toContain('mds-price-tier-cards--price-sm');
+    rerender(<PriceTierTable variant="cards" items={TIERS} />);
+    expect(container.querySelector('.mds-price-tier-cards')?.className).not.toContain('price-sm');
+    rerender(<PriceTierTable items={TIERS} size="sm" />);
+    expect(container.querySelector('.mds-price-tier-cards')).toBeNull();
+  });
 });

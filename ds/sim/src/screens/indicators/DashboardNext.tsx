@@ -35,6 +35,7 @@
  */
 import {
   AmountVisibilityToggle,
+  Button,
   ChartIcon,
   ChartQuad,
   ChartRanked,
@@ -676,13 +677,7 @@ export function DashboardNextScreen() {
               <section className="sim-dash-card sim-dash-empty">
                 <ChartIcon size={32} />
                 <b>سجّل أول عملية بيع، وستظهر أرقامك هنا</b>
-                <button
-                  type="button"
-                  className="sim-dash-empty-btn"
-                  onClick={() => dispatch({ type: 'ui/openSheet', id: 'saleOrder' })}
-                >
-                  سجّل بيعاً
-                </button>
+                <Button onPress={() => dispatch({ type: 'ui/openSheet', id: 'saleOrder' })}>سجّل بيعاً</Button>
               </section>
               <ChartQuad
                 title="مالك"
@@ -1075,30 +1070,26 @@ export function DashboardNextScreen() {
               {/* التفاصيل (ls): أربعة مداخل، أولها «كيف حُسب ربحك». */}
               <section className="sim-dash-card sim-dash-links">
                 <h2 className="sim-dash-title">التفاصيل</h2>
-                <button
-                  type="button"
-                  className="sim-dash-link"
-                  onClick={() => dispatch({ type: 'ui/navigate', screen: 'incomeList', kind: 'forward' })}
-                >
-                  كيف حُسب ربحك
-                  <ForwardIcon size={16} />
-                </button>
-                <button type="button" className="sim-dash-link" onClick={() => setSheet('sales')}>
-                  الأكثر مبيعاً
-                  <ForwardIcon size={16} />
-                </button>
-                <button type="button" className="sim-dash-link" onClick={() => setSheet('profit')}>
-                  الأكثر ربحاً
-                  <ForwardIcon size={16} />
-                </button>
-                <button
-                  type="button"
-                  className="sim-dash-link"
-                  onClick={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
-                >
-                  ما لك وما عليك
-                  <ForwardIcon size={16} />
-                </button>
+                {/* جولة المكوّنات (البند 3): المداخل الأربعة ObjectRow من
+                    المكتبة (MICRO-DASHBOARD-2.0 §2 رقم 10: Surface وObjectRow)؛
+                    الغلاف يردّ حشوة البطاقة (16) فتحمل الصفوف حشوتها وحدها
+                    (الهامش مرة واحدة) — تركيب شاشة لا قاعدة على المكوّن. */}
+                <div className="sim-dash-link-rows">
+                  <ObjectRow
+                    leading={false}
+                    label="كيف حُسب ربحك"
+                    trailing={<ForwardIcon size={16} />}
+                    onPress={() => dispatch({ type: 'ui/navigate', screen: 'incomeList', kind: 'forward' })}
+                  />
+                  <ObjectRow leading={false} label="الأكثر مبيعاً" trailing={<ForwardIcon size={16} />} onPress={() => setSheet('sales')} />
+                  <ObjectRow leading={false} label="الأكثر ربحاً" trailing={<ForwardIcon size={16} />} onPress={() => setSheet('profit')} />
+                  <ObjectRow
+                    leading={false}
+                    label="ما لك وما عليك"
+                    trailing={<ForwardIcon size={16} />}
+                    onPress={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
+                  />
+                </div>
               </section>
             </>
           )}

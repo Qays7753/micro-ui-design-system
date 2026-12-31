@@ -71,4 +71,10 @@ describe('PageSearch', () => {
     });
     expect(root.className).not.toContain('mds-page-search--exiting');
   });
+  it('guestBar (جولة المكوّنات): الصنف mds-page-search--guest على الجذر مع guestBar وحده — صفحة النتائج تُفسح للمربع المغلق', () => {
+    const { container, rerender } = render(<Page />);
+    expect(container.querySelector('.mds-page-search')?.className ?? '').not.toContain('mds-page-search--guest');
+    rerender(<PageSearch title="السوق" prefix="ابحث في" openLabel="السوق" inputLabel="ابحث في السوق" cancelText="إلغاء" clearLabel="امسح" open={false} value="" results={<p>النتائج</p>} onOpen={() => undefined} onCancel={() => undefined} onValueChange={() => undefined} onSubmit={() => undefined} guestBar={<p>شريط الزائر</p>}><p>الصفحة</p></PageSearch>);
+    expect(container.querySelector('.mds-page-search')?.className).toContain('mds-page-search--guest');
+  });
 });

@@ -4,22 +4,15 @@
  */
 import { PRODUCTS, SIM_TODAY, productUnitCost } from '../../data';
 import type { Question84 } from './shared';
-import { addDays, agoWord, c, ctx, d, dateText, dayProfit, dayWord, expenseRowsOf, figuresIn, labelOf, monthLabel, monthShort, profitMonths, saved, viewOf, w, yearOf } from './shared';
+import { addDays, agoWord, c, ctx, d, dateText, dayProfit, dayWord, expenseRowsOf, figuresIn, figuresOf, labelOf, monthLabel, monthShort, periodRange84, profitMonths, rangeLabel84, saved, viewOf, w, yearOf, PERIOD_NAME, type FollowPeriod } from './shared';
 import { a } from './shared';
 
 export const B_PROFIT: Question84[] = [
   {
     n: 11, question: 'كم ربحت هالشهر؟', keys: ['ربحت', 'هالشهر'], shape: 'numberDetail',
-    build: (s) => {
-      const x = ctx(s);
-      const f = x.now;
-      return {
-        n: 11, shape: 'numberDetail',
-        sentence: f.netProfit >= 0 ? [w('ربحت هذا الشهر.')] : [w('خسرت هذا الشهر. مصاريفك أكثر من مبيعاتك.')],
-        value: { fils: f.netProfit }, source: `${monthLabel(x.month.start)} حتى اليوم`,
-        list: { rows: [{ label: 'صافي المبيعات', amount: f.netSales }, { label: 'المصاريف', amount: f.expenses }] },
-      };
-    },
+    build: (s) => profitIn(s, 'thisMonth'),
+    // البند 4: «وبالشهر الماضي؟»، «ومبارح؟»… — الربح على الفترة الجديدة
+    followUp: (s, _param, period) => profitIn(s, period),
   },
   {
     n: 12, question: 'ربحي أحسن من الشهر الماضي؟', keys: ['احسن', 'الماضي'], shape: 'compare',
@@ -183,7 +176,19 @@ export function profitCause(dSales: number, dExpenses: number, up: boolean): str
 }
 
 /** «ليش ربحي نزل أو زاد؟» — الجملة من التغيّر الفعلي للمبيعات والمصاريف. */
-function compareProfit(s: Parameters<Question84['build']>[0]): ReturnType<Question84['build']> {
+/** ربح فترة (هذا الشهر، أو الشهر الماضي بسؤال المتابعة): الجملة والرقم والتفصيل. */
+function profitIn(s: Parameters<Question84['build']>[0], period: FollowPeriod): ReturnType<Question84['build']> {
+  const x = ctx(s);
+  const f = figuresOf(x, s, periodRange84(x, period));
+  const name = period === 'thisMonth' ? 'هذا الشهر' : PERIOD_NAME[period];
+  return {
+    n: 11, shape: 'numberDetail',
+    sentence: f.netProfit >= 0 ? [w(`ربحت ${name}.`)] : [w(`خسرت ${name}. مصاريفك أكثر من مبيعاتك.`)],
+    value: { fils: f.netProfit }, source: rangeLabel84(x, period),
+    list: { rows: [{ label: 'صافي المبيعات', amount: f.netSales }, { label: 'المصاريف', amount: f.expenses }] },
+  };
+}
+export function compareProfit(s: Parameters<Question84['build']>[0]): ReturnType<Question84['build']> {
   const x = ctx(s);
   const now = x.now;
   const before = x.before;
