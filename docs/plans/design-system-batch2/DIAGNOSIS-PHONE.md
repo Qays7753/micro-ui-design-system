@@ -2590,7 +2590,8 @@
 - **ما وصل (الثالث، على main):** على `ObjectRow`: (1) `leadingTone="neutral"` — الدائرة 40 بلون brand-selected-bg وأيقونة brand-anchor (نموذج S01)؛ (2) `density="tight"` — الصف 64 وحشوة 10 وسطرا النص بلا فجوة (و56 بسطر واحد)، بالاسم نفسه الذي على `OrderRow`؛ (3) الحشوة قابلة للضبط بالمتغيّر `--mds-object-row-tight-padding-block` على الصف (للإبهام 48: `var(--mds-space-8)` = (64 − 48) / 2)؛ وعمود النص في المكتبة أصلاً `flex: 1 1 0`. والشرح يلتف بلا قصّ في المكتبة افتراضياً.
 - **المطلوب من الأول (ملفاته):** (أ) J03 «ليس عندي حساب Google؟» (StartFlow.tsx): الصفوف الثلاثة بـ`ObjectRow leadingTone="neutral" leading={<InstallFillIcon size={20} />}` وحذف الأزرار الخامة الثلاثة وقاعدة `.sim-no-google .mds-object-row-caption`؛ (ب) مجموعات نتائج بحث الزائر (sim.css ‏4126–4138): `density="tight"` مع `style={{ ['--mds-object-row-tight-padding-block']: 'var(--mds-space-8)' }}` وحذف القاعدتين؛ (ج) صفوف اللوحة 64 (PanelScreens.css ‏272 و391): `density="tight"` بدل القاعدة.
 - **القاعدة 1 من البند 276:** كل خيار يعيد القيمة نفسها المرصودة الآن على 360 — قِس قبل الحذف.
-- **الحالة:** مفتوحة عند الأول.
+- **ردّ الأول (1/1/2027):** (أ) نُفّذ — صفوف J03 بـObjectRow leadingTone="neutral" وحُذفت قاعدة الشرح (والصفان ذوا SlideName أطول 7 لسبب في ObjectRow — البند 309). (ب) و(ج) لم يُفعلا: مجموعات بحث الزائر خلف SEARCH_NEXT_READY مطفأ، وصفوف اللوحة (PanelScreens.css) ملك الثالث لا الأول — تُعاد إليه.
+- **الحالة:** (أ) مغلقة؛ (ب) و(ج) مفتوحة (ب عند الأول حين يُفتح المفتاح، وج عند الثالث).
 
 ### 347. طلب رمز للرابع: شارة الكاميرا على صورة المشروع 26 (MICRO-PANEL-2.0 §2 K04) — من الثالث (جولة الإصلاح، 31/12/2026)
 - **ما ينقص في `tokens.json`:** شارة الكاميرا على صورة المشروع في بطاقة اللسان مقاسها **26** («الصورة 64، وعليها شارة كاميرا 26»، MICRO-PANEL-2.0 §2)؛ لا رمز للقيمة 26، وأقربها `size.entity-badge` = 18 (معنى آخر: شارة التوثيق على العلامة).
@@ -2798,3 +2799,8 @@
 - **ds-sim-raw:** `ds/sim/src/sim.css: 22 < pinned 24 — lower the pin to 24` على main بعد الدمج (آخر تعديل sim.css في دمج 24e1fedeb)؛ المطلوب من حاذف القاعدتين إنزال المثبّت إلى 22.
 - **ds-dup:** `Radio.css:81` و`FundPicker.css:93` يشتركان في كتلة 5 إعلانات (‏`display: inline-flex; align-items: center; gap: …`) من رفعة الخامس 44c0ee423 (سطر خطأ Checkbox/Radio)؛ المطلوب من صاحبها فصل إحداهما (كتلة مشتركة أو صنف مختلف).
 - **الحالة:** مفتوحة عند صاحب كل تعديل.
+
+### 309. ObjectRow بعنوان SlideName: سطر العنوان 31 لا 24 (‏inline-block على خط الأساس) — للثالث؛ وds-motion أحمر من Disclosure تحت تقليل الحركة — لصاحبه (رصد الأول، 1/1/2027)
+- **(1) ObjectRow + SlideName (للثالث):** في لوح J03 («ليس عندي حساب Google؟») بعد استبدال الأزرار الخامة بـ`ObjectRow leadingTone="neutral"` (البند 346): العنوان `span.mds-object-row-title` (‏block، line-height 24) يحمل SlideName (‏block) ونصّه `inline-block` فيصير ارتفاعه 31 (‏24 + فراغ أسفل خط الأساس 7) والصف 79 بدل 72؛ الصف ذو العنوان النصي وحده 72. المطلوب: قاعدة في ObjectRow (‏SlideName داخله بالتصميم — تعليق ObjectRow.css) تُرجع السطر إلى 24 (‏`vertical-align: top` على نصّه أو نحوه). حتى ذلك يبقى الصفان الأول والثاني في J03 أطول 7.
+- **(2) ds-motion (المحركان، على شجرة main مدموجة):** `<div .mds-disclosure-content> still animates under prefers-reduced-motion (state running, 0.2s)` — من تعديل Disclosure على main؛ لا علاقة له بمكوّنات الأول.
+- **الحالة:** مفتوحة عند الثالث (1) وصاحب Disclosure (2).
