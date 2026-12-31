@@ -162,6 +162,14 @@ export function measureFit(el: HTMLElement, o: MeasureOptions): number {
   }
   const box = o.box?.(el);
   const available = box ? contentWidth(box) : edgesAvailable(el, natural);
+  // Nothing sticks out anywhere: the CSS alone decides — even when a host
+  // sets a size of its own (a sentence's `font: inherit`) that is not on
+  // the ladder, a run that fits is never touched.
+  if (!Number.isFinite(available)) {
+    el.style.removeProperty(FIT_SIZE_VAR);
+    el.style.removeProperty(FIT_LINE_VAR);
+    return 0;
+  }
   const sizes = ladderPx(o.ladder, el);
   const index = pickFitStep(natural, floorSize, fixed, sizes, available, box ? 'last' : 'floor');
   applyFit(el, o.ladder, index, floorSize, sizes);

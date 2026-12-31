@@ -274,6 +274,23 @@ describe('edgesAvailable — run mode (Money in other components\' rows)', () =>
   });
 });
 
+describe('measureFit — run mode keeps a host-sized run that fits', () => {
+  it('a run whose host sets 18px (a sentence\'s font: inherit) and fits carries no fit property', () => {
+    stubCss();
+    // NeedsYou on the simulator's today screen (probe-sim-diff, 2026-12-31):
+    // «3.000 د» at an inherited 18px was pushed down to amount-row 16px
+    // although nothing stuck out — the 0.5px shift the geometry diff caught.
+    const run = fakeEl(66, 100); // 100..166 inside everything
+    CSS_BY_ELEMENT.set(run, { fontSize: '18px' });
+    Object.defineProperty(document.documentElement, 'clientWidth', { value: 360, configurable: true });
+    const parent = fakeEl(200, 80);
+    run.parentElement = parent;
+    run.style.setProperty(FIT_SIZE_VAR, 'var(--mds-type-amount-row-size)');
+    expect(measureFit(run as unknown as HTMLElement, { ladder: FIT_LADDERS.md, fixed: () => 4 })).toBe(0);
+    expect(run.style.getPropertyValue(FIT_SIZE_VAR)).toBe('');
+  });
+});
+
 describe('inputTextWidth', () => {
   it('without a canvas (jsdom) the input\'s scrollWidth is the text width; an empty input is nothing to fit', () => {
     const input = fakeEl(274);
