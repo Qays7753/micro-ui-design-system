@@ -11,6 +11,12 @@
   flex-shrink: 0;
   background-color: var(--mds-color-entity-bg);
   color: var(--mds-color-entity-fg);
+  /* R3/11 (31/12/2026): المربع بأحجام ثابتة (32/44/64 — 23.18) والحرف
+     كان برموز rem فيكبر مع الخط حتى يملأ المربع على 200% (سم 28 داخل 32).
+     الحاوي يقيس المربع نفسه، والحرف نسبة منه (14/32 و18/44 و26/64 —
+     قيم الرموز type.entity-initial-size-by-mark-* نفسها) فثبت مع مربعه
+     على كل خط. */
+  container-type: size;
 }
 
 /* The three sizes with their exact radii (23.18: sm 32, md 44, lg 64). */
@@ -40,15 +46,18 @@
 }
 
 .mds-entity-mark--sm .mds-entity-mark-initial {
-  font-size: var(--mds-type-entity-initial-size-by-mark-32);
+  /* R3/11: نسبة من عرض المربع الثابت (cqi) — 14px على 32 عند الخط المعتاد */
+  font-size: 43.75cqi;
 }
 
 .mds-entity-mark--md .mds-entity-mark-initial {
-  font-size: var(--mds-type-entity-initial-size-by-mark-44);
+  /* R3/11: نسبة من عرض المربع الثابت (cqi) — 14px على 32 عند الخط المعتاد */
+  font-size: 40.91cqi;
 }
 
 .mds-entity-mark--lg .mds-entity-mark-initial {
-  font-size: var(--mds-type-entity-initial-size-by-mark-64);
+  /* R3/11: نسبة من عرض المربع الثابت (cqi) — 14px على 32 عند الخط المعتاد */
+  font-size: 40.625cqi;
 }
 
 /* An object mark (icon as children): type icon in text-primary (23.5). The

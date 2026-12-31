@@ -107,4 +107,13 @@ describe('Disclosure (BATCH2-SPECS §1.26)', () => {
     expect(readme).toContain('39');
     expect(readme).toContain('40');
   });
+
+  it('R3/7: الصف يحمل data-ds-row — داخل Surface density=list ترسم البطاقة فواصل بين الأسئلة', () => {
+    const { container } = render(<Disclosure label="كيف أسجّل بيعاً؟" selected onChange={() => {}}><p>اضغط «راجع فلوسك».</p></Disclosure>);
+    const root = container.querySelector('.mds-disclosure') as HTMLElement;
+    expect(root.hasAttribute('data-ds-row')).toBe(true);
+    const css = readFileSync(join(__dirname, 'Disclosure.css'), 'utf8');
+    expect(css).toMatch(/\.mds-surface--list \.mds-disclosure-content\s*\{[^}]*padding-inline:\s*var\(--mds-layout-row-padding-inline\)/s);
+  });
 });
+

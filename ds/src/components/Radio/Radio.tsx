@@ -21,6 +21,7 @@
  */
 import { useId, useRef } from 'react';
 import { t } from '../../i18n/ar';
+import { ToneProblemIcon } from '../../icons';
 import { IsolatedText } from '../../lib/isolate';
 import { useFlipRows } from '../../motion/use-flip-rows';
 import { useExpandInPlace } from '../../motion/use-expand-in-place';
@@ -139,7 +140,11 @@ export function Radio({
         ))}
       </div>
       {state === 'error' ? (
-        <span className="mds-radio-error mds-type-caption">{t('radio.choose').replace('{label}', label)}</span>
+        // R2/19 (31/12/2026): سطر خطأ واحد لكل الحقول — معه أيقونة المشكلة كما في TextField.
+        <span className="mds-radio-error mds-type-caption">
+          <ToneProblemIcon size={14} />
+          {t('radio.choose').replace('{label}', label)}
+        </span>
       ) : null}
     </div>
   );
