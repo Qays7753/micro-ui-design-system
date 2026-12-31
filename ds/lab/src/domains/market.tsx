@@ -218,6 +218,7 @@ function GalleryGarden() {
   const [viewer, setViewer] = useState(false);
   const [saved, setSaved] = useState(false);
   const [savedLight, setSavedLight] = useState(false);
+  const [reviewPresses, setReviewPresses] = useState(0);
   const four = [
     { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
     { value: SATIN, caption: 'طحين أبيض 50 كغ' },
@@ -276,6 +277,21 @@ function GalleryGarden() {
             <Gallery items={four} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
           ) : null}
         </div>
+      </div>
+      {/* MICRO-ADMIN: mode="review" — كل الصور معاً للمراجع، برقمها وبشارة
+          «جديدة»/«مرفوضة» وزر الرفض/الإعادة تحت كل صورة. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.gallery.review'].text} ({reviewPresses})</span>
+        <Gallery
+          mode="review"
+          items={[
+            { value: FLOUR, caption: 'طحين' },
+            { value: SATIN, caption: 'طحين', fresh: true },
+            { value: FLOUR, caption: 'طحين', fresh: true, rejected: true },
+            { value: SATIN, caption: 'طحين' },
+          ]}
+          onOpen={() => setReviewPresses((n) => n + 1)}
+          onReject={() => setReviewPresses((n) => n + 1)}
+        />
       </div>
     </div>
   );
