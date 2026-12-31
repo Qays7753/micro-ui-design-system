@@ -449,6 +449,17 @@
   transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
+/* R3/3 (جولة الإصلاح ب5): الحلقة ‎::before متموضعة، فتُرسم بعد المحتوى
+   الساكن للزر — كانت تغطي أيقونة الحفظ ويبقى مكانها دائرة فارغة
+   (المختبر، 360/100%: زر «احفظ الإعلان» فوق صورة الإعلان). الخلل نفسه
+   أُصلح في FundPicker: محتوى الزر يرتفع فوق الحلقة بالرمز نفسه
+   (position: relative + --mds-layer-sticky). كل ابن مباشر للزر — الأيقونة
+   أو غلافها — لا الزر نفسه، فبقاء ضغطة الزر على الصندوق كما هي. */
+.mds-gallery-overlay > * > * {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+}
+
 .mds-gallery-overlay > *:active::before {
   transform: scale(var(--mds-motion-press-scale-button));
 }
@@ -515,4 +526,56 @@
    left فيزيائي (فحص 20). */
 .mds-gallery--bleed.mds-gallery--dots-overlay .mds-gallery-dots {
   padding: 6px var(--mds-space-8);
+}
+
+/* ═══ MICRO-ADMIN (31/12/2026): المراجعة — كل الصور معاً ═══ */
+.mds-gallery-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-12);
+}
+
+@media (min-width: 64rem) {
+  .mds-gallery-review {
+    grid-template-columns: repeat(auto-fill, minmax(var(--mds-size-photo-tile-min), 1fr));
+  }
+}
+
+.mds-gallery-review-item {
+  margin: 0;
+}
+
+.mds-gallery-review-open {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface-well);
+  cursor: pointer;
+}
+
+.mds-gallery-review-open .mds-status-badge {
+  position: absolute;
+  inset-block-start: var(--mds-space-8);
+  inset-inline-start: var(--mds-space-8);
+}
+
+/* المرفوضة تبهت، وعليها كلمتها: لا يحمل اللون المعنى وحده. */
+.mds-gallery-review-item--rejected .mds-gallery-photo {
+  opacity: 0.4;
+}
+
+.mds-gallery-review-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mds-gallery-review-number {
+  color: var(--mds-color-text-secondary);
 }
