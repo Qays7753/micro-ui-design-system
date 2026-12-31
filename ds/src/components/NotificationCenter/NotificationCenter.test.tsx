@@ -182,7 +182,7 @@ describe('NotificationCenter (BATCH2-SPECS §1.23)', () => {
     const { container } = render(
       <NotificationCenter items={[]} state="empty" onDismiss={() => {}} />,
     );
-    expect(container.querySelector('.mds-empty-state')?.textContent).toBe('الإشعارات تظهر هنا.');
+    expect(container.querySelector('.mds-empty-state')?.textContent).toBe('ستظهر الإشعارات هنا.');
     expect(container.querySelector('button.mds-button')).toBeNull();
     // The fixed frame stays (ت6): still the full variant.
     expect(container.querySelector('.mds-sheet--full')).not.toBeNull();

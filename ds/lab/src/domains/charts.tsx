@@ -77,7 +77,7 @@ const YEAR = Array.from({ length: 12 }, (_, i) => ({
 const MONTH_OUT = [
   { label: 'مواد', value: 180, percent: 60 },
   { label: 'توصيل', value: 75, percent: 25 },
-  { label: 'غير ذلك', value: 45, percent: 15 },
+  { label: 'أخرى', value: 45, percent: 15 },
 ];
 
 const TWO_WEEKS = [
@@ -143,7 +143,7 @@ function ChartBarsGarden() {
       {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
           يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
           لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
-      <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (أرقام مشروعك)</span>
+      <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (لوحة المؤشرات)</span>
         <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => press('اسأل عن هذا')}>
           <ChartBars
             items={Array.from({ length: 12 }, (_, i) => ({
@@ -244,7 +244,7 @@ const QUAD_COLORS_MONEY = ['brand-logo', 'brand-signal', 'on-anchor-secondary', 
 const QUAD_NAMES_ORDERS = ['قادمة', 'متأخرة', 'بانتظار الدفع', 'مكتملة'];
 const QUAD_COLORS_ORDERS = ['brand-logo', 'brand-signal', 'brand-data', 'on-anchor-secondary'];
 
-function quadMoneyProps(items: Array<number | null>, center: number | null, label = 'معك الآن') {
+function quadMoneyProps(items: Array<number | null>, center: number | null, label = 'الرصيد المتاح') {
   return {
     title: 'مالك',
     center: { label, value: center, text: quadText(center === null ? null : Math.abs(center)), unit: 'د' } as ChartQuadCenter,
@@ -332,7 +332,7 @@ function ChartQuadGarden() {
    من عينات MICRO-R5-demo.html نفسها. التنسيق كما في النموذج: en-US
    والسالب بإشارة −، والنسب نصوص جاهزة من التطبيق («45%»). */
 const RING_IDS = ['a', 'b', 'c', 'd', 'e'];
-const RING_NAMES = ['مواد', 'توصيل', 'أجور', 'إيجار', 'غير ذلك'];
+const RING_NAMES = ['مواد', 'توصيل', 'أجور', 'إيجار', 'أخرى'];
 const RING_COLORS = ['brand-anchor', 'brand-signal', 'brand-data', 'on-anchor-secondary', 'surface-edge'];
 const RING_SHARES = ['45%', '20%', '15%', '10%', '10%'];
 const ringColor = (name: string) => `var(--mds-color-${name})`;
@@ -460,8 +460,8 @@ function balanceProps(
     title: w.title,
     caption: w.caption,
     hidden,
-    income: { name: 'دخل', value: w.income, text: balanceText(w.income), unit: 'د' },
-    expense: { name: 'خرج', value: w.expense, text: balanceText(w.expense), unit: 'د' },
+    income: { name: 'وارد', value: w.income, text: balanceText(w.income), unit: 'د' },
+    expense: { name: 'صادر', value: w.expense, text: balanceText(w.expense), unit: 'د' },
     center: {
       label: d === null ? 'زاد أو نقص' : d > 0 ? 'زاد معك' : d < 0 ? 'نقص معك' : 'لا زاد ولا نقص',
       text: d === null ? null : balanceText(Math.abs(d)),

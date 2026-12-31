@@ -112,7 +112,17 @@
   display: inline-flex;
   gap: var(--mds-space-4);
   align-items: center;
+  /* R4/6 (جولة الإصلاح 31/12/2026): مكان المؤشر ارتفاع واحد في حالاته
+     كلها (نقاط، أو عدد، أو فارغ) — فلا يرتفع يوم العدد عن جيرانه ولا
+     تنزاح دائرته عن سطر الدوائر. كان العدد (سطر micro 16) يطول الخلية
+     فيعلو اسمها وعلامتها 5 بكسل عن بقية الأيام. */
   min-height: var(--mds-size-dot-event);
+  block-size: var(--mds-size-dot-event);
+}
+
+.mds-week-strip-count {
+  /* الرقم يبقى بمقاسه (micro) ويُرسم فوق مكان المؤشر نفسه بلا قصّ. */
+  line-height: var(--mds-size-dot-event);
 }
 
 .mds-week-strip-dot {

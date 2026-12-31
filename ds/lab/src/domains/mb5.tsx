@@ -116,8 +116,8 @@ function NameFieldGarden() {
   const [picked, setPicked] = useState('');
   // §2.3 item 10: the app's own data, in the app's order.
   const suggestions = [
-    { value: 'سلمى الحوراني', caption: 'بقي 25.000 د' },
-    { value: 'سامر عودة', caption: 'بقي 4.500 د' },
+    { value: 'سلمى الحوراني', caption: 'المتبقي 25.000 د' },
+    { value: 'سامر عودة', caption: 'المتبقي 4.500 د' },
     { value: 'أحمد الخطيب' },
     { value: 'سلمى وباء' },
     { value: 'ورشة الياسمين', caption: 'مورد' },

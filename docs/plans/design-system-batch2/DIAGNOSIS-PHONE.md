@@ -2567,3 +2567,4 @@
 - **المطلوب (الرابع، ملف `tokens.json` و`npm run tokens`):** ثلاثة رموز باسم يختاره: دائرة فئة الصف ‏36 (اقتراح: `size.row-circle-category`)، وارتفاع الصف المدمج ‏64 (اقتراح: `size.row-compact`)، وحشوته العمودية ‏10 (اقتراح: `layout.row-compact-padding-block`). أسماء القيم المقترحة هنا للدلالة فقط؛ اسم خاصية الكثافة وقيمتها يُرفعان للمالك في تقرير الثالث (المعجم 23.18 يعرف `density` بقيمتين `regular` و`large` فقط).
 - **حتى وصولها:** تبقى قواعد الشاشات (sim.css ‏1826–1833، وPanelScreens.css) كما هي ولا يتغير الشكل.
 - **الحالة:** مفتوحة عند الرابع.
+- **الحالة (الرابع، 31/12/2026):** الرموز الثلاثة في `tokens.json` ومولّداتها (`npm run tokens` و`tokens:check` أخضر): `size.row-circle-category` = 36، و`size.row-compact` = 64، و`layout.row-compact-padding-block` = 10؛ بمتغيراتها `--mds-size-row-circle-category` و`--mds-size-row-compact` و`--mds-layout-row-compact-padding-block`. الاسم باقٍ للاقتراح إن أراد المالك غيره.

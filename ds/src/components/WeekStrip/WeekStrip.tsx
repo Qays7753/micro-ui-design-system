@@ -16,7 +16,7 @@
  * - Loading: the cells render, the dots do not (§3.2 item 4).
  */
 import { t } from '../../i18n/ar';
-import { BackIcon, ForwardIcon } from '../../icons';
+import { ArrowNextIcon, ArrowPrevIcon } from '../../icons';
 import { IconButton } from '../IconButton/index';
 import { IsolatedText } from '../../lib/isolate';
 import type { ArKey } from '../../i18n/ar';
@@ -67,12 +67,17 @@ export function WeekStrip({
         /* MANAGE 3.9: the tracker header — a touch-min row on surface
            above the cells (back · the month «11/2026» · «اليوم» · forward). */
         <div className="mds-week-strip-header">
+          {/* R1/5 (جولة الإصلاح 31/12/2026) وMICRO-R7 (2/09): «اليمين هو
+              التالي، واليسار هو السابق، في كل مكان» — التالي أولاً (يمين
+              RTL) بسهم arrow-next الذي لا يُعكس، والسابق آخر الرأس بسهم
+              arrow-prev. كان الرأس يعكسهما (اليمين «السابق») بسهما
+              caret بلا ذيل، خلافاً لـPeriodSwitcher وChartBalance. */}
           <IconButton
-            label={t('manage.srPrevWeek')}
-            onPress={header.onPrev}
-            className="mds-week-strip-header-prev"
+            label={t('manage.srNextWeek')}
+            onPress={header.onNext}
+            className="mds-week-strip-header-next"
           >
-            <BackIcon size={20} />
+            <ArrowNextIcon size={20} />
           </IconButton>
           <button
             type="button"
@@ -92,11 +97,11 @@ export function WeekStrip({
             {t('manage.today')}
           </button>
           <IconButton
-            label={t('manage.srNextWeek')}
-            onPress={header.onNext}
-            className="mds-week-strip-header-next"
+            label={t('manage.srPrevWeek')}
+            onPress={header.onPrev}
+            className="mds-week-strip-header-prev"
           >
-            <ForwardIcon size={20} />
+            <ArrowPrevIcon size={20} />
           </IconButton>
         </div>
       ) : null}
