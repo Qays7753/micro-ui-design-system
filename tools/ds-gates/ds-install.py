@@ -17,6 +17,13 @@ What it proves, every run, from the current source tree:
               carries the library's class and computes the library's own
               type (the button font token) — the component came out of
               node_modules, not from a copy.
+  foreign     the same app built TWICE from one install — index.html with
+              the library, control.html identical but without its import —
+              opened on each engine: the host's own button and paragraph
+              OUTSIDE the mds-root container, and the body and html, compute
+              the same in both builds (base.css is scoped, R1/4).
+  sheet-scope a Sheet rendered OUTSIDE the container still reads in the
+              library's type (the scope travels with the overlay).
 
 Gate counts never go up: a failing step is a FAIL, never a skip.
 """
@@ -46,24 +53,77 @@ APP_INDEX = """<!doctype html>
 APP_MAIN = """import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@micro/ds/styles.css';
-import { Button, t } from '@micro/ds';
+import { Button, Sheet, t } from '@micro/ds';
+import './app.css';
 
 function App() {
   const [n, setN] = useState(0);
+  const [open, setOpen] = useState(true);
   return (
     <main>
-      <h1>تطبيق فارغ</h1>
-      <Button data-ds-check="installed-button" onPress={() => setN(n + 1)}>{t('button.all')}</Button>
-      <output data-ds-check="installed-count">{n}</output>
+      <h1 id="app-title">تطبيق فارغ</h1>
+      <button id="foreign-button" type="button">زر التطبيق</button>
+      <p id="foreign-p">فقرة عادية من التطبيق، ليس من المكتبة.</p>
+      <div className="mds-root">
+        <Button data-ds-check="installed-button" onPress={() => setN(n + 1)}>{t('button.all')}</Button>
+        <output data-ds-check="installed-count">{n}</output>
+      </div>
+      {open ? (
+        <Sheet label={t('sheet.sampleTitle')} onDismiss={() => setOpen(false)}>
+          <p data-ds-check="sheet-paragraph">نص داخل الورقة</p>
+        </Sheet>
+      ) : null}
     </main>
   );
 }
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 """
+# The host's own rule — the library must not override it.
+APP_CSS = """#foreign-button { color: rgb(1, 2, 3); background-color: rgb(4, 5, 6); font-family: serif; }
+#foreign-p { color: rgb(7, 8, 9); font-family: serif; }
+"""
+# The control build: the SAME page without the library. The foreign elements
+# and the page itself must compute exactly as they do with it installed.
+CONTROL_MAIN = """import { StrictMode, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import './app.css';
+
+function Control() {
+  const [n, setN] = useState(0);
+  return (
+    <main>
+      <h1 id="app-title">تطبيق فارغ</h1>
+      <button id="foreign-button" type="button">زر التطبيق</button>
+      <p id="foreign-p">فقرة عادية من التطبيق، ليس من المكتبة.</p>
+      <div className="mds-root">
+        <button type="button" onClick={() => setN(n + 1)}>{n}</button>
+        <output>{n}</output>
+      </div>
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(<StrictMode><Control /></StrictMode>);
+"""
+CONTROL_INDEX = APP_INDEX.replace("src/main.tsx", "src/control.tsx")
+FOREIGN_JS = """() => {
+  const PROPS = ['fontFamily','fontSize','lineHeight','color','backgroundColor','marginTop','marginBottom','paddingTop',
+    'paddingLeft','webkitTapHighlightColor','touchAction','userSelect','outlineStyle','outlineWidth','outlineColor',
+    'outlineOffset','borderRadius','letterSpacing','colorScheme','webkitTextSizeAdjust'];
+  const pick = (el) => { const cs = getComputedStyle(el); const o = {};
+    for (const p of PROPS) o[p] = cs[p]; return o; };
+  return { body: pick(document.body), html: pick(document.documentElement),
+           button: pick(document.getElementById('foreign-button')),
+           p: pick(document.getElementById('foreign-p')) };
+}
+"""
 VITE_CONFIG = """import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-export default defineConfig({ plugins: [react()] });
+export default defineConfig({
+  plugins: [react()],
+  build: { rollupOptions: { input: { main: 'index.html', control: 'control.html' } } },
+});
 """
 
 
@@ -125,8 +185,11 @@ def run(gate: Gate, target, args):
         }
         (app / "package.json").write_text(json.dumps(app_pkg, indent=2), encoding="utf-8")
         (app / "index.html").write_text(APP_INDEX, encoding="utf-8")
+        (app / "control.html").write_text(CONTROL_INDEX, encoding="utf-8")
         (app / "vite.config.ts").write_text(VITE_CONFIG, encoding="utf-8")
         (app / "src" / "main.tsx").write_text(APP_MAIN, encoding="utf-8")
+        (app / "src" / "control.tsx").write_text(CONTROL_MAIN, encoding="utf-8")
+        (app / "src" / "app.css").write_text(APP_CSS, encoding="utf-8")
 
         install = sh(["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts"], app, 900)
         installed = app / "node_modules" / "@micro" / "ds" / "dist" / "index.js"
@@ -136,7 +199,8 @@ def run(gate: Gate, target, args):
         gate.ok("ds-install/install", "npm install pulled @micro/ds from the tarball into an empty app")
 
         build = sh(["npx", "vite", "build"], app, 600)
-        if build.returncode != 0 or not (app / "dist" / "index.html").is_file():
+        if (build.returncode != 0 or not (app / "dist" / "index.html").is_file()
+                or not (app / "dist" / "control.html").is_file()):
             gate.fail("ds-install/build", f"vite build failed: {build.stderr[-300:]}")
             return
         gate.ok("ds-install/build", "vite build of the empty app with the installed package")
@@ -179,6 +243,44 @@ def run(gate: Gate, target, args):
                         gate.ok(f"ds-install/render/{engine}",
                                 f"installed Button renders with class mds-button and font {expect}")
                     page.close()
+
+                # ---- foreign: the host's own elements, with and without the library ----
+                def styles_of(url, wait_sel):
+                    with browser_session(engine) as s2:
+                        pg = s2.page(**DEFAULT_CONTEXT)
+                        pg.goto(url, wait_until="load", timeout=20000)
+                        pg.wait_for_selector(wait_sel, timeout=5000)
+                        out = pg.evaluate(FOREIGN_JS)
+                        pg.close()
+                        return out
+                with_lib = styles_of(server.url("index.html"), '[data-ds-check="installed-button"]')
+                without = styles_of(server.url("control.html"), "#foreign-button")
+                diffs = []
+                for part in ("body", "html", "button", "p"):
+                    for prop in with_lib[part]:
+                        if with_lib[part][prop] != without[part][prop]:
+                            diffs.append(f"{part}.{prop}: {without[part][prop]!r} -> {with_lib[part][prop]!r}")
+                if diffs:
+                    gate.fail(f"ds-install/foreign/{engine}",
+                              f"the library changed {len(diffs)} host style(s): " + "; ".join(diffs[:6]))
+                else:
+                    gate.ok(f"ds-install/foreign/{engine}",
+                            "body, html, a foreign button and a foreign paragraph compute the same with and without the library")
+
+                # ---- sheet-scope: an overlay OUTSIDE the container keeps the library's type ----
+                with browser_session(engine) as s3:
+                    pg = s3.page(**DEFAULT_CONTEXT)
+                    pg.goto(server.url("index.html"), wait_until="load", timeout=20000)
+                    pg.wait_for_selector('[data-ds-check="sheet-paragraph"]', timeout=5000)
+                    sheet_font = pg.evaluate(
+                        "() => getComputedStyle(document.querySelector('[data-ds-check=\"sheet-paragraph\"]')).fontFamily")
+                    pg.close()
+                if expect not in sheet_font.replace('"', ""):
+                    gate.fail(f"ds-install/sheet-scope/{engine}",
+                              f"a Sheet outside the container lost the library's type (font {sheet_font[:60]})")
+                else:
+                    gate.ok(f"ds-install/sheet-scope/{engine}",
+                            "a Sheet rendered outside the mds-root container carries the scope (library type)")
         finally:
             server.stop()
     finally:
