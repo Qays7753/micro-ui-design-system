@@ -6676,6 +6676,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "size=\"sm\" — الشريط المدمج في تدفق الصفحة (J13/J14/J15)";
     };
+    'lab.quantityStepper.lg': {
+        readonly kind: "help";
+        readonly text: "size=\"lg\" — عدّاد تفاصيل الإعلان (S12)";
+    };
     'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";

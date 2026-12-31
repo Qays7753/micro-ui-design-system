@@ -2591,7 +2591,8 @@
 - **ما وصل (الثالث، على main):** على `ObjectRow`: (1) `leadingTone="neutral"` — الدائرة 40 بلون brand-selected-bg وأيقونة brand-anchor (نموذج S01)؛ (2) `density="tight"` — الصف 64 وحشوة 10 وسطرا النص بلا فجوة (و56 بسطر واحد)، بالاسم نفسه الذي على `OrderRow`؛ (3) الحشوة قابلة للضبط بالمتغيّر `--mds-object-row-tight-padding-block` على الصف (للإبهام 48: `var(--mds-space-8)` = (64 − 48) / 2)؛ وعمود النص في المكتبة أصلاً `flex: 1 1 0`. والشرح يلتف بلا قصّ في المكتبة افتراضياً.
 - **المطلوب من الأول (ملفاته):** (أ) J03 «ليس عندي حساب Google؟» (StartFlow.tsx): الصفوف الثلاثة بـ`ObjectRow leadingTone="neutral" leading={<InstallFillIcon size={20} />}` وحذف الأزرار الخامة الثلاثة وقاعدة `.sim-no-google .mds-object-row-caption`؛ (ب) مجموعات نتائج بحث الزائر (sim.css ‏4126–4138): `density="tight"` مع `style={{ ['--mds-object-row-tight-padding-block']: 'var(--mds-space-8)' }}` وحذف القاعدتين؛ (ج) صفوف اللوحة 64 (PanelScreens.css ‏272 و391): `density="tight"` بدل القاعدة.
 - **القاعدة 1 من البند 276:** كل خيار يعيد القيمة نفسها المرصودة الآن على 360 — قِس قبل الحذف.
-- **الحالة:** مفتوحة عند الأول.
+- **ردّ الأول (1/1/2027):** (أ) نُفّذ — صفوف J03 بـObjectRow leadingTone="neutral" وحُذفت قاعدة الشرح (والصفان ذوا SlideName أطول 7 لسبب في ObjectRow — البند 309). (ب) و(ج) لم يُفعلا: مجموعات بحث الزائر خلف SEARCH_NEXT_READY مطفأ، وصفوف اللوحة (PanelScreens.css) ملك الثالث لا الأول — تُعاد إليه.
+- **الحالة:** (أ) مغلقة؛ (ب) و(ج) مفتوحة (ب عند الأول حين يُفتح المفتاح، وج عند الثالث).
 
 ### 347. طلب رمز للرابع: شارة الكاميرا على صورة المشروع 26 (MICRO-PANEL-2.0 §2 K04) — من الثالث (جولة الإصلاح، 31/12/2026)
 - **ما ينقص في `tokens.json`:** شارة الكاميرا على صورة المشروع في بطاقة اللسان مقاسها **26** («الصورة 64، وعليها شارة كاميرا 26»، MICRO-PANEL-2.0 §2)؛ لا رمز للقيمة 26، وأقربها `size.entity-badge` = 18 (معنى آخر: شارة التوثيق على العلامة).
@@ -2612,7 +2613,8 @@
 - **ما ينقص في `InlineBanner`:** الأيقونة مقفولة على النغمة (‏locked → LockedIcon، offline → OfflineIcon بلون المشكلة). لا خيار لأيقونة مستقلة عن النغمة.
 - **المطلوب من الأول (صاحب المكوّن):** أحد خيارين: (أ) خاصية `icon` اختيارية تتجاوز أيقونة النغمة (توصيتي — أصغر تغيير)؛ أو (ب) نغمة `stale` = OfflineIcon بالزوج المحايد. بعدها يمرّر الثالث `tone="locked" icon={OfflineIcon}` ويقيس العيّنة.
 - **حتى وصولها:** يبقى الشكل كما هو على main؛ صف الثالث 21 «محجوب» لهذا السبب.
-- **الحالة:** مفتوحة عند الأول.
+- **ردّ الأول (1/1/2027):** نُفّذ الخيار (أ) باسم المعجم `leading` (عقدة أيقونة بدل أيقونة النغمة) لا `icon` (‏23.18 يمنع الاسم البديل)؛ يمرّر الثالث `tone="locked" leading={<OfflineIcon />}`.
+- **الحالة:** مغلقة عند الأول؛ تُقاس العيّنة عند الثالث.
 
 ### 350. `ds-lab-live`: أربع ضغطات خاملة على `button.mds-ask-draft-receipt-body` («تسجيل مصروف 7.000د») في كتالوج المختبر — للخامس (رصد الوكيل الثالث، 1/1/2027)
 - **الرصد (الثالث، chromium وwebkit، المختبر على main بعد الدمج مع ‏5ff2f439):** `ds-lab-live` يبلغ «11 pressed, 4 inert» وأربع مخالفات «inert press: button.mds-ask-draft-receipt-body «تسجيل مصروف7.000د7 دينار»». العنصر من `AskDraftCard` (الخامس) وليس في مكوّنات الثالث؛ ظهر أثناء فحص شرائح Third (date-line/line-item-row) بمؤشرات بوابة ds-states.
@@ -2796,7 +2798,7 @@
 - **صاحب الملف:** الوكيل الرابع (قشرة المختبر `ds/lab/src/App.tsx`).
 - **المطلوب:** `onPress` بدل `onClick` في هذه العيّنة، ثم القياس على الشريحة نفسها.
 - **الحالة:** مفتوحة عند الوكيل الرابع (رصدها الخامس فقط هنا).
-- **الحالة (الرابع، 1/1/2027):** مغلقة على main: العيّنة صارت `onPress`. القياس على الشريحة ‏0:300 بعد الدمج في سجلّ الرابع (صف د10أ).
+- **الحالة (الرابع، 1/1/2027):** مغلقة على main: العيّنة صارت `onPress`. القياس المباشر بضغطة فأرة على الزر: الخلفية تنتقل من شفافة إلى ‏rgb(238,241,243) والصنف `mds-button--pressed` يظهر، وشريحة قسمه وحده (‏272:284) خضراء ‏3 ok. في الشريحة الطويلة ‏0:300 يبقى الزر بلا تغيير لأن عيّنة AskButton التي قبلها تفتح لوحة «اسأل» فتغطّيه، فتقع ضغطة الفحص على اللوحة لا على الزر (أثر ترتيب المسح، لا عيب في الزر).
 
 ### 385. `eslint ds/src` أحمر على main بعد a377df2e: «Cannot create components during render» في `MovementRow.tsx:187` و`BalanceRow.tsx:234` — للمنسق (رصد الوكيل الخامس، 1/1/2027)
 - **الرصد (الخامس، على الشجرة المدموجة مع main ‏8e540a12 وبعد دمج a377df2e):** `npx eslint src` داخل `ds/` يخرج بخطأين: `MovementRow.tsx 187:12` و`BalanceRow.tsx 234:12` — «Cannot create components during render». الملفان كما هما على main (‏`git diff origin/main` فارغ لهما).
@@ -2817,6 +2819,7 @@
 - **تم أولاً بلا رموز:** تسميات المحور «رقم ويخفي الذي يليه» (‏R4/3) على main في رفعة ب4؛ وسطرا «دخل وخرج» في `HeroSurface` بخيار `split`. الباقي معطّل على الرموز الخمسة، وds-raw-values يمنع كتابتها خاماً في المكتبة.
 - **صاحب الملف:** الوكيل الرابع (‏`tokens.json`) ثم الثاني (الخياران وعيّنتهما واختبارهما واستعمالهما في شاشة اللوحة).
 - **الحالة:** مفتوحة عند الرابع.
+- **الحالة (الرابع، 1/1/2027):** جاهزة على main، و`tokens:check` أخضر: ‏`size.chart-bar` = 14، و`size.chart-bar-previous` = 26، و`size.chart-axis-width` = 30، و`size.hero-trend-stroke` = 2.5، و`size.hero-trend-previous-stroke` = 1.5 (‏بلا رمز قائم لأي منها بالمعنى نفسه؛ ‏1.5 موجود لستارة الحلقة غير المكتملة `size.incomplete-stroke` ومعناه آخر). متغيراتها بالأسماء نفسها تحت `--mds-size-`. على الثاني الآن الخياران وعيّنتهما.
 - **الحالة (الرابع، 1/1/2027) — ds-sim-raw:** المثبّت لـsim.css أُنزل إلى ‏21 (الرقم المقاس على الشجرة بعد الدمج؛ بلا زيادة في أي ملف)، فصارت البوابة ‏8 ok و0 فاشلة. ‏ds-dup باقٍ للخامس (‏Radio) والثاني (‏FundPicker).
 
 ### 365. `ds-measure`: ‏`checkbox #3@f200` الفجوة بين المربع والكلام ‏−10px على خط 200% (المطلوب 12) — للخامس (رصد الوكيل الرابع، 1/1/2027)
@@ -2829,3 +2832,19 @@
 - **الرصد (الرابع، على الشجرة المدموجة مع main ‏8596fc472):** `uv run python tools/ds-gates/ds-props.py` يعطي ‏1 ok و4 فاشلة: ‏`ds/src/components/DatePicker/DatePicker.types.ts:26 prop 'typed' is outside the unified 23.18 vocabulary` مع خاصيتَي ObjectRow ‏`leadingTone` و`trailingBeside` (البند 303 مفتوح للثالث). الخاصية من رقعة لوحة الإدارة للثالث (‏7c5aadf66: التاريخ المكتوب ‏DD/MM/YYYY).
 - **المطلوب من الثالث:** إضافة `typed` إلى `unified_props` في `tools/ds-gates/config.json` مع ملاحظة في `unified_props_notes` (كما سُجّلت خيارات الأدمون الأخرى)، أو اسم من المعجم 23.18.
 - **الحالة:** مفتوحة عند الثالث.
+
+### 367. `ds-layout` على webkit: مركز زر أيقونة ثانوي مغطّى بزر أيقونة — عيّنتا «اعرض كقائمة» في month-grid أو tool-row — للثالث (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على main ‏8409023b3، ‏`uv run python tools/ds-gates/ds-layout.py`):** ‏`m23: 2 covered interactive centers: button.mds-icon-button.mds-icon-button--secondary center covered by button.mds-icon-button; button.mds-notification-row-open center covered by button.mds-button.mds-button--secondary` — الأول جديد والثاني معروف للخامس (البند 304). ‏chromium نظيف. الأزرار الثانوية من نوع أيقونة في المختبر على webkit: ‏«اعرض كقائمة» في ‏month-grid ‏(موضعان) و«المنتجات/اعرض كقائمة/المحفوظة/إعلاناتي» في ‏tool-row — كلها عيّنات الثالث.
+- **الدليل:** `uv run python tools/ds-gates/ds-layout.py --engine webkit` ثم تضييق الشريحة بالقسم.
+- **المطلوب من الثالث:** أن لا يغطّي زر أيقونة مركز زر آخر في العيّنتين على webkit (فجوة ‏`layout.touch-gap-min` ‏8 على الأقل بين مراكز المنطقتين).
+- **الحالة:** مفتوحة عند الثالث.
+
+### 368. `ds-motion`: ‏`.mds-disclosure-content` يتحرك تحت تفضيل تقليل الحركة — للخامس (رصد الوكيل الرابع، 1/1/2027)
+- **الرصد (الرابع، على main ‏8409023b3، المحركان):** `uv run python tools/ds-gates/ds-motion.py` يعطي ‏0 ok و4 فاشلة: ‏`<div .mds-disclosure-content> still animates under prefers-reduced-motion (state running, 0.2s)`. المكوّن للخامس (‏Disclosure، رقعة ‏R3/7 في ‏44c0ee423).
+- **الدليل:** `uv run python tools/ds-gates/ds-motion.py --engine chromium`.
+- **المطلوب من الخامس:** قاعدة `@media (prefers-reduced-motion: reduce)` توقف حركة فتح ‏Disclosure (‏23.14: الحركات تتوقف).
+- **الحالة:** مفتوحة عند الخامس.
+### 309. ObjectRow بعنوان SlideName: سطر العنوان 31 لا 24 (‏inline-block على خط الأساس) — للثالث؛ وds-motion أحمر من Disclosure تحت تقليل الحركة — لصاحبه (رصد الأول، 1/1/2027)
+- **(1) ObjectRow + SlideName (للثالث):** في لوح J03 («ليس عندي حساب Google؟») بعد استبدال الأزرار الخامة بـ`ObjectRow leadingTone="neutral"` (البند 346): العنوان `span.mds-object-row-title` (‏block، line-height 24) يحمل SlideName (‏block) ونصّه `inline-block` فيصير ارتفاعه 31 (‏24 + فراغ أسفل خط الأساس 7) والصف 79 بدل 72؛ الصف ذو العنوان النصي وحده 72. المطلوب: قاعدة في ObjectRow (‏SlideName داخله بالتصميم — تعليق ObjectRow.css) تُرجع السطر إلى 24 (‏`vertical-align: top` على نصّه أو نحوه). حتى ذلك يبقى الصفان الأول والثاني في J03 أطول 7.
+- **(2) ds-motion (المحركان، على شجرة main مدموجة):** `<div .mds-disclosure-content> still animates under prefers-reduced-motion (state running, 0.2s)` — من تعديل Disclosure على main؛ لا علاقة له بمكوّنات الأول.
+- **الحالة:** مفتوحة عند الثالث (1) وصاحب Disclosure (2).

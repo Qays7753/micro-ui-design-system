@@ -182,3 +182,14 @@ describe('276/3: size="sm" — الشريط المدمج في تدفق الصف�
     expect(css).toMatch(/\.mds-inline-banner--sm svg \{[^}]*width: var\(--mds-size-icon-22\)/);
   });
 });
+
+describe('البند 349: leading — أيقونة مستقلة عن النغمة', () => {
+  it('replaces the tone icon when given, and leaves it otherwise', () => {
+    const { container, rerender } = render(<InlineBanner tone="locked" label="تعذّر التحديث" />);
+    const toneIcon = container.querySelector('.mds-inline-banner svg')!;
+    expect(toneIcon).toBeTruthy();
+    rerender(<InlineBanner tone="locked" label="تعذّر التحديث" leading={<svg data-testid="own" viewBox="0 0 1 1" />} />);
+    expect(container.querySelector('[data-testid="own"]')).toBeTruthy();
+    expect(container.querySelectorAll('.mds-inline-banner svg')).toHaveLength(1);
+  });
+});

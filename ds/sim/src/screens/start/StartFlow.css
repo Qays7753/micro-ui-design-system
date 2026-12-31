@@ -880,17 +880,6 @@
   font-size: var(--mds-type-body-strong-size);
 }
 
-/* ── MICRO-R7 4/03 لوح «ليس عندي حساب Google؟» (component.css
-   كما هو — الشرح يظهر كاملاً ولا يُقص، والإطار على الخانة لا على
-   زر Google). قاعدة اللوح المشتركة ‎.mds-sheet--choice
-   ‎.mds-object-row ‎{flex:none}‎ في Sheet.css بالمكتبة لأنها
-   تنفع كل لوح فيه شرح طويل (4/03 README §2). ── */
-.sim-no-google .mds-object-row-caption {
-  overflow: visible;
-  white-space: normal;
-  text-overflow: clip;
-}
-
 /* «وصل هنا» على زر Google: إطار يبقى حتى أول لمسة. الإطار حول الخانة، لا على زر Google. */
 .sim-start-gslot:has(.sim-start-gbutton--here) {
   border-radius: var(--mds-radius-full);
