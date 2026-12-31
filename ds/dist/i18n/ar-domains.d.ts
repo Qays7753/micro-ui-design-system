@@ -1344,6 +1344,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "صور العرض والعارض";
     };
+    readonly 'lab.gallery.review': {
+        readonly kind: "help";
+        readonly text: "أدمون: مراجعة الصور — كلها معاً، برقمها وبزر الرفض";
+    };
     readonly 'lab.h.priceTierTable': {
         readonly kind: "title";
         readonly text: "جدول شرائح السعر";
