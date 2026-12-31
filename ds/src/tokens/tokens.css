@@ -146,7 +146,12 @@
 
   /* Font stacks and font rules (BRIEF 5.3). */
   --mds-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
+  --mds-font-display-family-1: 'Rubik';
+  --mds-font-display-family-2: 'IBM Plex Sans Arabic';
+  --mds-font-display-generic: sans-serif;
   --mds-font-text: 'IBM Plex Sans Arabic', sans-serif;
+  --mds-font-text-family-1: 'IBM Plex Sans Arabic';
+  --mds-font-text-generic: sans-serif;
   --mds-font-display-file: Rubik[wght].ttf;
   --mds-font-display-axis-300: 300;
   --mds-font-display-axis-900: 900;

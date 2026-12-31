@@ -1,0 +1,18 @@
+{
+  "sim_raw_pins": {
+    "ds/sim/src/a.tsx": {
+      "rawButtons": 1,
+      "outsideOverrides": 0,
+      "colorValues": 1,
+      "rawPx": 2
+    },
+    "ds/sim/src/a.css": {
+      "rawButtons": 0,
+      "outsideOverrides": 1,
+      "colorValues": 2,
+      "rawPx": 0
+    }
+  },
+  "sim_raw_exempt_files": {},
+  "sim_raw_exempt_selectors": []
+}

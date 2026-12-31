@@ -13,6 +13,10 @@
  *   - a date: 23/11, 14/07/2026, 12/2026 (month/year)
  *   - a time: 10:24, 4:00
  *   - a phone: +962…, 07XXXXXXXX / 07XX XXX XXX
+ *   - a plate: 13-55021 (digits-hyphen-digits — a hyphen between digits is a
+ *     neutral in the bidi algorithm, so without isolation an RTL paragraph
+ *     renders the two halves in opposite order: «55021-13»; measured on
+ *     chromium — components round item 5, the confirmed card's plate line)
  *
  * The Arabic words around a run are left as plain text: the bidi
  * algorithm orders the runs by the paragraph direction, so «10:24 ص»
@@ -25,6 +29,7 @@ export interface IsolatedRun {
     text: string;
     isolated: boolean;
 }
+export declare const glueSeparators: (text: string) => string;
 /** Split a string into isolated digit runs and plain text runs (R3). */
 export declare function splitIsolatedRuns(text: string): IsolatedRun[];
 /**

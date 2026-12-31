@@ -7,24 +7,10 @@
  * and its own actions block moved INTO the Sheet's choice anatomy — the
  * question is the sheet's header title, the sentence is
  * `.mds-sheet-message`, the buttons stack in `.mds-sheet-buttons` (all
- * three styled in Sheet.css). This file keeps only the FILLED danger
- * variant — خطر ممتلئ داخل ConfirmSheet فقط (9.3).
+ * three styled in Sheet.css). The FILLED danger confirm is Button's own
+ * `tone="filled"` (DIAGNOSIS 269) — nothing else is styled here.
  */
 
-/* The FILLED danger variant (9.3: خطر ممتلئ داخل ConfirmSheet فقط). */
-.mds-confirm-sheet-confirm.mds-button--danger {
-  background-color: var(--mds-color-status-problem-fg);
-  color: var(--mds-color-on-anchor);
-}
-
-.mds-confirm-sheet-confirm.mds-button--danger:active,
-.mds-confirm-sheet-confirm.mds-button--danger[data-pressed] {
-  background-color: var(--mds-color-status-problem-bg);
-  color: var(--mds-color-status-problem-fg);
-}
-
-/* Disabled (23.24(15)): the filled danger dims to its bg tone. */
-.mds-confirm-sheet-confirm.mds-button--danger:disabled {
-  background-color: var(--mds-color-status-problem-bg);
-  color: var(--mds-color-status-problem-fg);
-}
+/* DIAGNOSIS 269: the filled danger look moved INTO Button (tone="filled",
+   Button.css) so a host can ask for it by name; the confirm here passes
+   the tone. Nothing else is styled in this file. */

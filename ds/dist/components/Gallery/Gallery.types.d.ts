@@ -48,6 +48,15 @@ export interface GalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCh
      *  look (naked 8-dot rows under the photo) — this mode is the
      *  market detail's literal kit look alone. Default `strip`. */
     dots?: 'strip' | 'overlay';
+    /** لون حلقات أزرار الطرف فوق الصورة (الحفظ ونحوه — 23.18 tone):
+     *  `dark` (الافتراضي) حلقة toast-bg وأيقونة on-dark؛ `light` حلقة
+     *  surface وأيقونة brand-text (نموذج تفاصيل الإعلان S12 — جولة
+     *  المكوّنات: كانت قواعد من خارجه). */
+    tone?: 'dark' | 'light';
+    /** بُعد أزرار الطرف عن حافة الصورة: `default` (الافتراضي) أعلى 8
+     *  وجانب هامش الشاشة؛ `frame` أعلى 12 وجانب 12 (نموذج S12 نفسه:
+     *  الحلقة 40 عند 12/12). */
+    indent?: 'default' | 'frame';
     /** The current photo's index. */
     value?: number;
     /** Fires when the visible photo changes (scroll or the hidden
