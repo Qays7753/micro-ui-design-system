@@ -42,9 +42,9 @@
 | # | البند | الحالة | commit | ما تغيّر |
 |---|---|---|---|---|
 | د1 | رموز ينتظرها الآخرون: البنود 301 و302 و347 (‏`tokens.json` و`npm run tokens`) | on main | `b0ed4f38e` + دمج `17c7098b8` | خمسة رموز ومتغيراتها، و`tokens:check` أخضر: ‏`size.tier-cards-stack-max` = 15rem (وثّق حرفيّي 301 وReviewCard في 302 بقيمة واحدة)، و`type.number-md` = ‏20/24/500 بخط display، و`size.stepper-value` = 44، و`size.step-key` = 44 (بالبكسل لا 1.5rem)، و`size.project-camera-badge` = 26. أُبلِغ الأول والثالث في بنودهم. المجموعتان قبل الرفعة خضراوان: ds ‏2280/2280 والمحاكاة ‏1686/1686 |
-| د1ب | البند 327: رمز ‏`type.money-unit-small-size` = ‏0.6em (‏«د» أصغر في السعر الكبير، ينتظره الثاني) | doing | | |
-| د2 | بوابتان حمراوان: ‏`ds-condition-var` (مثبّت ReviewCard من 1 إلى 0، البند 344) و`ds-sim-raw` (‏outsideOverrides لـsim.css من 25 إلى 24، البندان 306 و340) | doing | | |
-| د2ب | البند 329: ‏`ds-token-flow` حمراء — توثيق ‏`--mds-object-row-tight-padding-block` في `config.json.token_flow_runtime` | doing | | |
+| د1ب | البند 327: رمز ‏`type.money-unit-small-size` = ‏0.6em (‏«د» أصغر في السعر الكبير، ينتظره الثاني) | on main | (هذه الرفعة) | الرمز ومتغيره `--mds-type-money-unit-small-size`، و`tokens:check` أخضر، وأُبلغ الثاني في بنده |
+| د2 | بوابتان حمراوان: ‏`ds-condition-var` (مثبّت ReviewCard من 1 إلى 0، البند 344) و`ds-sim-raw` (‏outsideOverrides لـsim.css من 25 إلى 24، البندان 306 و340) | on main | (هذه الرفعة) | المثبّتان نُزلا إلى الرقم المقاس فقط (بلا زيادة في أي ملف). قبل: ‏`ds-condition-var` ‏0 ok و1 فاشلة، و`ds-sim-raw` ‏7 ok و1 فاشلة؛ بعد: ‏1 ok و0، و8 ok و0. ‏prove ناجح لكلتيهما |
+| د2ب | البند 329: ‏`ds-token-flow` حمراء — توثيق ‏`--mds-object-row-tight-padding-block` في `config.json.token_flow_runtime` | on main | (هذه الرفعة) | قبل: ‏3 ok و1 فاشلة؛ بعد: ‏4 ok و0. الخاصية يضبطها المضيف على الصف وبديلها في ‏var()، فلا تُعرَّف في `tokens.json` |
 | د3 | StatusBadge: «غير مكتمل» و«مبلغ متأخر واحد» مقروءان كاملين على خط 200% (البند 380) | todo | | |
 | د4 | LinkedObjects: الرقاقة لا تقصّ مبلغاً أبداً (البند 325) | todo | | |
 | د5 | SearchField: سطر النتائج لا يغطّي تسمية القسم (البند 304، ‏m21) | todo | | |

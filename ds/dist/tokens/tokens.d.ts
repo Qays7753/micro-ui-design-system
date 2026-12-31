@@ -319,6 +319,7 @@ export declare const tokens: {
             readonly line: 22;
             readonly weight: 600;
         };
+        readonly "money-unit-small-size": "0.6em";
         readonly "money-fils-small-size": "68%";
         readonly "money-fils-small-weight": "500";
         readonly "money-fils-small-opacity": "0.9";
