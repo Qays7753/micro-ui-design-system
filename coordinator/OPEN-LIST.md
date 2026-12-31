@@ -102,3 +102,7 @@
 56. مهم: PeriodSwitcher الفترة من نهايتها، ReviewCard وChoiceGrid شرط الحاوية لا يعمل (تأكدت من الكود)، QuickActions، SegmentedControl، QuantityStepper، DateQuickChips، PriceTierBuilder، ProjectSwitcher، ToolRow، Button الثانوي (معروف)، FilterChips cells (معروف).
 57. بسيط: جرس واحد بدل اثنين واستعماله في الشريط، شكل معطّل واحد، سطر خطأ واحد بأيقونة، حد NameField، ContextBar القديم، وتسعة عيوب في المختبر.
 58. ينتظر المالك: ترتيب زري الاتصال وصف الأفعال. الجرس والسهم محسومان بالمعتمد.
+
+## إضافات 31/12 (مساءً)
+59. ثلاثة نصوص تطابق مايكرو: t.search «بحث»، r.mismatch «غير مطابق: كم الموجود؟»، f.refund_now «تم الرد الآن». في ملف النصوص المعتمد (صار 177 نصاً). لم تُطبَّق في ar.ts. جُرّبت مؤقتاً: f.refund_now ترفضها ds-copy (شارة، 3 كلمات والسقف 2)، فتدخل استثناءات البند 52 (صارت 11). والمحاكي يكتب «رددته الآن» بيده في 5 مواضع (البند 54).
+60. معتمد وناقص في المكتبة، زيادة على 38–46 (مقارنة كل الحزم بالكود): HeroSurface (trend وsplit) وChartBars (previous وaxis)، وSurface xl وObjectRow بدوائر ملونة، وسطر عدد النتائج مع الترتيب و«لا نتائج»، وسطر اليوم الهادئ، وAskAnswer مصدر النصيحة فوق النص، وTabBar من r8/3. القائمة كاملة: coordinator/REVIEW-SCOPE.md على main، القسم 0.
