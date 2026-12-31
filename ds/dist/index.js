@@ -8901,8 +8901,8 @@ function X1({
   const { pressProps: r } = oe({ onPress: n });
   return /* @__PURE__ */ t("button", { type: "button", className: e, ...r, children: a });
 }
-function J1({ tone: e = "plain" }) {
-  return /* @__PURE__ */ d("div", { className: `mds-money-quad-cell mds-money-quad-cell--${e}`, children: [
+function J1() {
+  return /* @__PURE__ */ d("div", { className: "mds-money-quad-cell mds-money-quad-cell--plain", children: [
     /* @__PURE__ */ t("span", { className: "mds-skeleton mds-skeleton--caption" }),
     /* @__PURE__ */ t("span", { className: "mds-skeleton mds-skeleton--body" })
   ] });
@@ -8935,7 +8935,7 @@ function g4({ items: e, center: n, below: a = !1, loading: r = !1, className: s,
       "data-ds-check": "money-quad",
       ...o,
       children: /* @__PURE__ */ d("div", { className: `mds-money-quad-grid mds-money-quad-grid--step-${ms(e.map((l) => l.value))}`, children: [
-        r ? e.map((l, c) => /* @__PURE__ */ t(J1, { tone: l.tone }, c)) : e.map((l) => /* @__PURE__ */ t(em, { ...l }, l.label)),
+        r ? e.map((l, c) => /* @__PURE__ */ t(J1, {}, c)) : e.map((l) => /* @__PURE__ */ t(em, { ...l }, l.label)),
         r ? (
           /* الوسط ساكن فارغ — أرضية track من CSS التحميل، لا زر بلا فعل. */
           /* @__PURE__ */ t("div", { className: "mds-money-quad-center" })
