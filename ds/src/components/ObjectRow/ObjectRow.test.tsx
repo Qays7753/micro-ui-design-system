@@ -514,3 +514,31 @@ describe('البند 231 — مُقصّ السطرين المشترك لا تب�
     expect(css).toMatch(/\.mds-object-row-title\.mds-clamp-2\s*\{[^}]*overflow-wrap:\s*anywhere/s);
   });
 });
+
+describe('جولة الإصلاح 31/12/2026 (ObjectRow)', () => {
+  const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+
+  it('284 (K03): the current row paints the selected background, and its pressed face the selected-pressed colour', () => {
+    expect(css).toMatch(/\.mds-object-row--current \{[^}]*background-color: var\(--mds-role-selected-bg\)/);
+    expect(css).toMatch(
+      /\.mds-object-row--current:not\(\.mds-object-row--passive\):active,[\s\S]*?background-color: var\(--mds-role-selected-pressed\)/,
+    );
+    expect(ObjectRowStates).toContain('current');
+    const { container } = render(<ObjectRow label="ورشة الياسمين" leading="و" selected />);
+    expect(container.querySelector('.mds-object-row--current')).not.toBeNull();
+    expect(container.querySelector('.mds-object-row')?.getAttribute('aria-current')).toBe('true');
+  });
+
+  it('280: the flex-start (photo beside the first line) rule is for two-line rows only — a one-line row with a mark node centers on it', () => {
+    const rule = css.split('\n.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(.mds-object-row--single)')[1]?.split('}')[0] ?? '';
+    expect(rule).toContain('align-items: flex-start');
+    expect(css).not.toMatch(/\.mds-object-row:has\(> \.mds-object-row-icon > \.mds-entity-mark\):not\(:has\(\.mds-object-row-value\)\):not\(:has\(\.mds-object-row-end button, \.mds-object-row-end \.mds-button\)\) \{\s*flex-wrap: wrap;\s*align-items: flex-start;/);
+  });
+
+  it('MICRO-ADMIN: hover paints the press colour, on hover-capable devices only, skipping passive/current/disabled rows (patch verbatim)', () => {
+    expect(css).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(css).toMatch(
+      /\.mds-object-row:not\(\.mds-object-row--passive, \.mds-object-row--current, :disabled\):hover \{\s*background-color: var\(--mds-role-pressed-on-surface\);/,
+    );
+  });
+});
