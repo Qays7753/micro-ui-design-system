@@ -2798,3 +2798,10 @@
 - **ds-sim-raw:** `ds/sim/src/sim.css: 22 < pinned 24 — lower the pin to 24` على main بعد الدمج (آخر تعديل sim.css في دمج 24e1fedeb)؛ المطلوب من حاذف القاعدتين إنزال المثبّت إلى 22.
 - **ds-dup:** `Radio.css:81` و`FundPicker.css:93` يشتركان في كتلة 5 إعلانات (‏`display: inline-flex; align-items: center; gap: …`) من رفعة الخامس 44c0ee423 (سطر خطأ Checkbox/Radio)؛ المطلوب من صاحبها فصل إحداهما (كتلة مشتركة أو صنف مختلف).
 - **الحالة:** مفتوحة عند صاحب كل تعديل.
+
+### 330. طلب رموز للرابع: خياران `previous` و`axis` في `ChartBars` وخط الفترة الماضية في `HeroSurface` (ROUND-FIX ب4، لوحة المؤشرات §4.1/§4.4) — 1/1/2027
+- **الخلفية:** المعتمد (`micro-final/4-dashboard/MICRO-DASHBOARD.html` ‏`.cl`): عمود اليوم 14، وخلفه عمود الأسبوع الماضي 26 بلون `surface-edge` (استدارة علوية 7)، وعمود أرقام المحور بعرض 30 على بعد 8 من الرسم، وثلاثة خطوط 1 بلون `line-table`. وفي البطل (§4.1): الخط الحالي أبيض 2.5 وخلفه خط الفترة الماضية باهت 1.5. اليوم `ChartBars` يعتمد على `size.bar-max-width` و`quality.bar-width-ratio` ولا رمز لهذه القيم؛ و`HeroSurface.css` يستعمل `border.signal-line` (‏2) للخط الصغير.
+- **ما ينقص في `tokens.json`:** ‏(1) `size.chart-bar: 14`؛ (2) `size.chart-bar-previous: 26`؛ (3) `size.chart-axis-width: 30`؛ (4) `size.hero-trend-stroke: 2.5`؛ (5) `size.hero-trend-previous-stroke: 1.5`. (استدارة 7 لعمود الماضي: أقرب رمز `radius.xs = 6` أو `radius.sm = 8` — يُحسم بقياس DOM على النموذج قبل التنفيذ.)
+- **تم أولاً بلا رموز:** تسميات المحور «رقم ويخفي الذي يليه» (‏R4/3) على main في رفعة ب4؛ وسطرا «دخل وخرج» في `HeroSurface` بخيار `split`. الباقي معطّل على الرموز الخمسة، وds-raw-values يمنع كتابتها خاماً في المكتبة.
+- **صاحب الملف:** الوكيل الرابع (‏`tokens.json`) ثم الثاني (الخياران وعيّنتهما واختبارهما واستعمالهما في شاشة اللوحة).
+- **الحالة:** مفتوحة عند الرابع.
