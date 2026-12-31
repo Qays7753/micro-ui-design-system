@@ -4637,6 +4637,7 @@ const NOTIF_DEMO_IDS = {
                         ],
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                     : {
                         label: 'نتائج البحث',
@@ -4644,6 +4645,7 @@ const NOTIF_DEMO_IDS = {
                         message: `لا نتائج لـ«${searchResultsQuery.trim()}».`,
                         onSelect: (v) => setToastText(v),
                         onDismiss: () => setSearchResultsQuery(''),
+                        placement: 'inline',
                       }
                   : undefined
               }
@@ -4662,8 +4664,32 @@ const NOTIF_DEMO_IDS = {
                 message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
                 onSelect: (v) => setToastText(v),
                 onDismiss: () => setSearchResultsMessage(''),
+                placement: 'inline',
               }}
             />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.drop')}</span>
+            {/* البند 304 (m21): the phone page shows the results IN the page
+                flow (the two rows above). The admin window's floating panel
+                (the default `drop`) is shown here only inside a stage that
+                reserves its height, so the catalog's next section is never
+                covered. */}
+            <div className="lab-drop-stage">
+              <SearchField
+                data-ds-check="search-field-drop"
+                label={t('search.in', { area: t('title.movements') })}
+                value={searchResultsMessage}
+                onChange={setSearchResultsMessage}
+                results={{
+                  label: 'نتائج البحث',
+                  groups: [],
+                  message: `لا نتائج لـ«${searchResultsMessage.trim()}».`,
+                  onSelect: (v) => setToastText(v),
+                  onDismiss: () => setSearchResultsMessage(''),
+                }}
+              />
+            </div>
           </div>
         </section>
 

@@ -491,6 +491,17 @@ body {
    layer.bars) would swallow every gate press below it on the long lab
    page, so the specimen renders INLINE; the real fixed/keyboard
    behavior rides in apps (the stage makes it static like the sheets). */
+/* البند 304 (m21): the admin window's floating results panel (SearchField
+   `results`, the default `drop` placement) is shown in the phone catalog
+   only inside a stage that reserves the panel's height — the catalog page
+   flows, so a floating panel outside a stage covered the next section's
+   heading. The phone-page form rides `placement="inline"` in the rows above
+   it. The height is in rem so it doubles with the catalog's 200% font. */
+.lab-drop-stage {
+  position: relative;
+  min-block-size: 18rem;
+}
+
 .lab-bar-stage {
   position: relative;
   width: 100%;

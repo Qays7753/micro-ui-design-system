@@ -51,7 +51,15 @@
   gap: var(--mds-layout-chip-gap);
   flex: none;
   min-height: var(--mds-size-chip);
-  max-width: var(--mds-size-chip-max-width);
+  /* DIAGNOSIS 325 (owner decision D10): the chip never clips an amount.
+     The old fixed 200 cap (size.chip-max-width — FilterChips' row in
+     23.20) under a nowrap «…» label cut «حركة · تحصيل 35.000 د» by 6px
+     at 100% and by 86px at 200% (measured in the lab). §3.6-6: «200%:
+     the chips get longer; 320: the row scrolls» — so a chip may grow to
+     the row's whole visible width, and a label longer than that wraps
+     between its words (Money keeps its amount on one line). Nothing is
+     cut: the amount is readable on every width and font. */
+  max-width: 100%;
   padding-inline: var(--mds-layout-chip-padding);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-full);
@@ -105,10 +113,10 @@
 .mds-linked-chip-label {
   color: var(--mds-color-text-primary);
   line-height: var(--mds-type-label-line);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  /* §3.6-2: the NAME truncates before whatever follows (23.20 chips). */
+  text-align: start;
+  /* DIAGNOSIS 325: no «…» — the words wrap (an amount is never cut). */
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 
