@@ -170,6 +170,9 @@ export const arDomains = {
   'contact.copiedSr': { kind: 'screen-reader', text: 'نُسخ الرقم' },
   'contact.m09Sticky': { kind: 'help', text: 'M-09: ثابت أسفل الشاشة الفرعية' },
   'contact.a9Primary': { kind: 'help', text: 'A9: القناة الممتلئة أولاً' },
+  // D1 (قرار المالك 31/12/2026): تفضيل المورد سطر فوق زرّي القناة، والمكانان ثابتان.
+  'contact.prefersWhatsapp': { kind: 'help', text: 'يفضّل المورد واتساب' },
+  'contact.prefersCall': { kind: 'help', text: 'يفضّل المورد الاتصال' },
   'contact.a9Status': { kind: 'help', text: 'A9: سطر حالة فوق الزرين' },
   'contact.a9NumberBottom': { kind: 'help', text: 'A9: سطر الرقم تحت الزرين' },
   'contact.a9Disabled': { kind: 'help', text: 'A9: الحد اليومي معطّل' },

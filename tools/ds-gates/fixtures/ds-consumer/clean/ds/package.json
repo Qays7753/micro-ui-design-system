@@ -14,8 +14,7 @@
   },
   "peerDependencies": {
     "react": "^19",
-    "react-dom": "^19",
-    "vaul": "^1"
+    "react-dom": "^19"
   },
   "sideEffects": [
     "**/*.css"

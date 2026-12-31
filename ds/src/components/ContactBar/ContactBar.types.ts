@@ -59,10 +59,15 @@ export interface ContactBarProps extends HTMLAttributes<HTMLDivElement> {
    */
   placement?: 'inline' | 'sticky';
   /**
-   * MARKET 2.1.7: which channel's button is primary and FIRST (the
-   * other secondary). No default — the market's equal pair stays as
-   * is; the app sets it per listing (a supplier who answers on
-   * WhatsApp fast). `channels="call"` already renders «اتصل» alone.
+   * MARKET 2.1.7 → D1 (owner decision 31/12/2026): the supplier's
+   * preferred channel, set per listing (a supplier who answers on
+   * WhatsApp fast). On `pair="channel"` the two buttons keep their
+   * places whatever the value — «اتصل» always first (the right in
+   * RTL), «واتساب» always second — and one line above the pair reads
+   * «يفضّل المورد واتساب» or «يفضّل المورد الاتصال». On the old
+   * `pair="links"` the preferred button is primary and first (ق2).
+   * No default — no line, the equal pair. `channels="call"` already
+   * renders «اتصل» alone.
    */
   primaryChannel?: 'call' | 'whatsapp';
   /**
@@ -106,10 +111,11 @@ export interface ContactBarProps extends HTMLAttributes<HTMLDivElement> {
   /** 13-market S14 (the kit): `channel` — each button wears ITS OWN
    *  channel's color (اتصل = brand-anchor bg + surface text, واتساب =
    *  the WhatsApp green bg + text-primary), NOT the primary/secondary
-   *  swap. `primaryChannel` then swaps the two buttons' PLACES alone —
-   *  «يتبدل المكان، لا اللون» — and a press fills the WhatsApp button
-   *  with its darker green. Default `links` keeps the current
-   *  primary/secondary pair exactly as it was. */
+   *  swap. A press fills the WhatsApp button with its darker green.
+   *  D1 (31/12/2026): `primaryChannel` never moves these two buttons —
+   *  the preference rides one line above the pair. Default `links` is
+   *  the OLD variant (its `primaryChannel` still swaps the places);
+   *  the approved market pair is `channel`. */
   pair?: 'links' | 'channel';
   /** 13-market S14: no internet — both buttons sit on
    *  status-neutral-bg in text-secondary (the model's offline row) and
