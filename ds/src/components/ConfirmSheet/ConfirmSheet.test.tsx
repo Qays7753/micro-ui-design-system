@@ -175,3 +175,62 @@ describe('MICRO-ADMIN: placement', () => {
     expect(container.querySelector('.mds-sheet--center')).not.toBeNull();
   });
 });
+
+describe('ROUND-FIX D3: the irreversible action is a solid red button below «رجوع», in every placement', () => {
+  const placements = ['bottom', 'center', 'side'] as const;
+
+  it('destructive (the default): «رجوع» first, the filled danger last — bottom, center and side alike', () => {
+    for (const placement of placements) {
+      const { container, unmount } = render(
+        <ConfirmSheet placement={placement} label={TITLE} caption={SENTENCE} value={ACTION} onPress={() => {}} onDismiss={() => {}} />,
+      );
+      const root = container.querySelector('.mds-confirm-sheet') as HTMLElement;
+      // the destructive shape names itself (the CSS stack keys on it)
+      expect(root.className).toContain('mds-confirm-sheet--destructive');
+      const buttons = Array.from(root.querySelectorAll('.mds-sheet-buttons > .mds-button'));
+      expect(buttons).toHaveLength(2);
+      // DOM order is painting order in the column: the safe word above…
+      expect(buttons[0].className).toContain('mds-confirm-sheet-back');
+      expect(buttons[0].textContent).toBe(BACK);
+      expect(buttons[0].className).not.toContain('mds-button--danger');
+      // …and the consequential one below, solid red: danger + the filled tone
+      expect(buttons[1].className).toContain('mds-confirm-sheet-confirm');
+      expect(buttons[1].className).toMatch(/\bmds-button--danger\b/);
+      expect(buttons[1].className).toContain('mds-button--tone-filled');
+      expect(buttons[1].textContent).toBe(ACTION);
+      unmount();
+    }
+  });
+
+  it('destructive={true} said in words is the same shape', () => {
+    const { container } = render(
+      <ConfirmSheet destructive label={TITLE} caption={SENTENCE} value={ACTION} onPress={() => {}} onDismiss={() => {}} />,
+    );
+    expect(container.querySelector('.mds-confirm-sheet--destructive .mds-sheet-buttons .mds-button--tone-filled.mds-button--danger')).not.toBeNull();
+  });
+
+  it('the stack holds inside the centered admin window too: the destructive confirm overrides Sheet’s side-by-side pair, and only it', () => {
+    // The defect: Sheet.css rows the pair in the centered window
+    // (MICRO-ADMIN: «الزران جنباً إلى جنب»), so the red action sat BESIDE
+    // «رجوع» there. D3 says below, everywhere.
+    const css = readFileSync(join(__dirname, 'ConfirmSheet.css'), 'utf8');
+    const stack = css.match(/\.mds-confirm-sheet--destructive \.mds-sheet--center \.mds-sheet-buttons \{[^}]*\}/)?.[0] ?? '';
+    expect(stack).toContain('flex-direction: column');
+    const widths = css.match(/\.mds-confirm-sheet--destructive \.mds-sheet--center \.mds-sheet-buttons \.mds-button \{[^}]*\}/)?.[0] ?? '';
+    expect(widths).toContain('inline-size: 100%');
+    // Sheet's own row stays for the non-destructive pair (destructive={false})
+    const sheet = readFileSync(join(__dirname, '../Sheet/Sheet.css'), 'utf8');
+    expect(sheet).toMatch(/\.mds-sheet--center \.mds-sheet-buttons \{\s*flex-direction: row;/);
+  });
+
+  it('destructive={false} (the binding confirmation) is not an irreversible action: primary, no destructive class, the window keeps its pair', () => {
+    const { container } = render(
+      <ConfirmSheet destructive={false} placement="center" label={TITLE} caption={SENTENCE} value="وافق" onPress={() => {}} onDismiss={() => {}} />,
+    );
+    const root = container.querySelector('.mds-confirm-sheet') as HTMLElement;
+    expect(root.className).not.toContain('mds-confirm-sheet--destructive');
+    const confirm = root.querySelector('.mds-confirm-sheet-confirm') as HTMLElement;
+    expect(confirm.className).toMatch(/\bmds-button--primary\b/);
+    expect(confirm.className).not.toContain('mds-button--danger');
+  });
+});
