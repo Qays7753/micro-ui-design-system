@@ -13,7 +13,9 @@
  * role.chart-now-point (brand-signal) at size.chart-now-point, while the
  * Tile draws a brand-data line with a sparkline-endpoint dot. Hidden
  * amounts draw NEITHER (the slot stays, «بلا قيم» — 23.22, now ت10 for
- * the hero). RTL mirroring is CSS-side per component.
+ * the hero). Time runs LEFT to RIGHT (4-dashboard §3, د1): the first
+ * value at the left, the endpoint at the right, in BOTH directions — no
+ * RTL mirror any more (the old scaleX(-1) rules are gone).
  *
  * fullWidth (1.7 ت2.4 — the hero's line rides the CONTENT's full width):
  * the svg stretches with preserveAspectRatio="none" so the polyline spans

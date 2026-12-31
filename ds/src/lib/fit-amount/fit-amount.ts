@@ -40,6 +40,7 @@ export const FIT_LINE_VAR = '--mds-fit-line';
 /* Written out per token (not built from a template): the token-flow gate
    reads every var() name from the source and must find each one whole. */
 const STEPS = {
+  'display-profit': { size: 'var(--mds-type-display-profit-size)', line: 'var(--mds-type-display-profit-line)' },
   'display-hero': { size: 'var(--mds-type-display-hero-size)', line: 'var(--mds-type-display-hero-line)' },
   'title-screen': { size: 'var(--mds-type-title-screen-size)', line: 'var(--mds-type-title-screen-line)' },
   'amount-input': { size: 'var(--mds-type-amount-input-size)', line: 'var(--mds-type-amount-input-line)' },
@@ -61,6 +62,8 @@ const step = (name: keyof typeof STEPS): FitStep => STEPS[name];
 export const FIT_LADDERS = {
   /** display-hero numbers: Metric (size lg), HeroSurface's value. */
   hero: [step('display-hero'), step('number-lg'), step('title-section'), step('title-card'), step('amount-row'), step('label-strong')],
+  /** 4-dashboard §4.1 (ROUND-FIX د2): the profit card's 44 number (HeroSurface `split`). */
+  profit: [step('display-profit'), step('display-hero'), step('number-lg'), step('title-section'), step('title-card'), step('amount-row'), step('label-strong')],
   /** amount-input digits: the AmountField input. */
   input: [step('amount-input'), step('number-lg'), step('title-section'), step('title-card'), step('amount-row'), step('label-strong')],
   /** Money size lg (number-lg). */
