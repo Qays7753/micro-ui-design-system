@@ -63,17 +63,16 @@
   font-weight: var(--mds-type-label-strong-weight);
   line-height: var(--mds-size-notification-count);
   text-align: center;
-}
-
-/* حركة العدد (§1 جدول الحركة: «يصغر ويختفي مع الضغطة» motion.exit.xs،
-   والعكس عند الوصول): عتامة وقياس فقط، من رموز الحركة. */
-.mds-notifications-button-count {
+  /* حركة العدد (§1 جدول الحركة: «يصغر ويختفي مع الضغطة» motion.exit.xs،
+     والعكس عند الوصول): عتامة وقياس فقط، من رموز الحركة. القياس المخفي
+     قيمة النموذج (N01)؛ لا رمز لها — مسجّلة في جرد VALUES. */
   opacity: 0;
-  transform: scale(.4); /* قيمة النموذج (N01)؛ لا رمز لها — مسجّلة في جرد VALUES. */
+  transform: scale(.4);
   transition:
     transform var(--mds-motion-exit-xs) var(--mds-motion-ease-micro),
     opacity var(--mds-motion-exit-xs) linear;
 }
+
 
 .mds-notifications-button--unread .mds-notifications-button-count {
   opacity: 1;
