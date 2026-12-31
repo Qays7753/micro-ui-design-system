@@ -74,6 +74,15 @@ function statusClass(tone: Tone): string {
   return tone === 'waiting' || tone === 'problem' ? `mds-object-row-time--${tone}` : 'mds-object-row-time--neutral';
 }
 
+
+/* ROUND-FIX D2: a movement is money that MOVED — the arrow, from the one
+   source (lib/money-icons): in ↙, out ↗. Declared outside render
+   (react-hooks/static-components). */
+function movedArrow(dir: 'in' | 'out' | undefined) {
+  const ArrowIcon = moneyIconFor(dir === 'in' ? 'in' : 'out');
+  return <ArrowIcon size={20} />;
+}
+
 export function MovementRow({
   label,
   caption,
@@ -151,9 +160,6 @@ export function MovementRow({
   const dateInCaption = statusWord && time ? time : null;
   const captionLine = [caption, dateInCaption].filter(Boolean).join(t('movement.captionSep')) || null;
 
-  /* ROUND-FIX D2: a movement is money that MOVED — the arrow, from the
-     one source (lib/money-icons): in ↙, out ↗. */
-  const ArrowIcon = moneyIconFor(direction === 'in' ? 'in' : 'out');
   const classes = [
     'mds-movement-row',
     'mds-object-row',
@@ -231,7 +237,7 @@ export function MovementRow({
           className={`mds-row-circle mds-row-circle--${cancelled || hiddenForReader ? 'muted' : direction}`}
           aria-hidden="true"
         >
-          <ArrowIcon size={20} />
+          {movedArrow(direction)}
         </span>
       )}
       <span className="mds-object-row-text">

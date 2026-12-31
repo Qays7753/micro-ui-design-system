@@ -39,10 +39,6 @@
   background-color: var(--mds-color-surface);
 }
 
-.mds-before-after-row {
-  padding-block: var(--mds-space-4);
-}
-
 .mds-before-after-row + .mds-before-after-row {
   border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
 }
@@ -51,6 +47,7 @@
    start and the values hold its end; at tight widths the name keeps its
    own line and the values take the rest (the pair never overlaps). */
 .mds-before-after-row {
+  padding-block: var(--mds-space-4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -87,11 +84,11 @@
 .mds-before-after-after {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: var(--mds-space-8);
   min-width: 0;
-  /* R3/6: the arrow and the second number are ONE unit — on the 200%
-     font they drop to the next line together, never the arrow alone. */
+  /* R3/6 (was wrap before this round): the arrow and the second number
+     are ONE unit — on the 200% font they drop to the next line together,
+     never the arrow alone. */
   flex-wrap: nowrap;
   white-space: nowrap;
 }
