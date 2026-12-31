@@ -59,7 +59,11 @@ function RowChip({ item, onPress }: { item: QuickActionItem; onPress?: (value: s
       onClick={item.disabled ? undefined : () => onPress?.(item.value)}
     >
       {item.icon ? <span className="mds-quick-actions-chip-icon" aria-hidden="true">{item.icon}</span> : null}
-      <span className="mds-quick-actions-chip-label mds-type-label-strong mds-truncate">{item.label}</span>
+      {/* R2/8 (31/12/2026): على خط 200% كان الاسم يُقص بـ«…» («تحصيل أو سداد»
+          في رقاقة بعرض 200 ثابت)؛ صار ينزل سطراً ثانياً داخل الرقاقة
+          (mds-clamp-2 — ميزانية السطرين نفسها التي تحملها البلاطة)، وعلى
+          الخط المعتاد سطر واحد كما كان. */}
+        <span className="mds-quick-actions-chip-label mds-type-label-strong mds-clamp-2">{item.label}</span>
     </button>
   );
 }
