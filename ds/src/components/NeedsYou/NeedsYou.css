@@ -129,6 +129,17 @@
   cursor: pointer;
 }
 
+/* 23.2: الضغط يغيّر الخلفية (surface-pressed) والمعطَّل بلونيه — كما صف
+   الحلقة (ChartRing.css). */
+.mds-needs-you-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-needs-you-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+
 .mds-needs-you-row:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
