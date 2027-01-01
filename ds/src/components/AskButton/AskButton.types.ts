@@ -33,7 +33,9 @@ export interface AskButtonProps {
   selected?: boolean;
   /** The press (opens the Ask panel — a sheet the host owns). */
   onPress: () => void;
-  /** Long-press: direct voice recording (9.1) — fires at 420 (القرار 93). */
+  /** Long-press: direct voice recording (9.1) — fires at 420 (القرار 93).
+   *  ASK-2 (§4 البند 12): حين لا يكون الصوت جاهزاً لا يُمرَّر — فلا ضغط
+   *  مطول ولا تلميح، والزر يُضغط وحده كأي زر (إخفاء صامت). */
   onLongPress?: () => void;
   /** §2-2: the «اسأل» label beside the symbol — the app stops it after the first Ask open. */
   showLabel?: boolean;

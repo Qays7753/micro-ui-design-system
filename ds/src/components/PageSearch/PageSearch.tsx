@@ -37,9 +37,6 @@ interface Place {
   prefix: number;
   /** الاسم لا يتسع مع العدسة: العدسة تختفي وهو مغلق. */
   tight: boolean;
-  /** الجملة («ابحث في» + الاسم) لا تتسع في المربع المفتوح (خط 200%، القرار D10):
-    *  الكلمة السابقة تتنحى وهو مفتوح والاسم يقف مكانها. */
-  phraseTight: boolean;
 }
 
 type PlaceStyle = CSSProperties & Record<`--mds-page-search-${string}`, string>;
@@ -80,6 +77,10 @@ export function PageSearch({
   const openerRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(open);
   const [place, setPlace] = useState<Place | null>(null);
+  /** الجملة («ابحث في» + الاسم) لا تتسع في المربع المفتوح (خط 200%، القرار
+   * D10): الكلمة السابقة تتنحى وهو مفتوح والاسم يقف مكانها. حالة مستقلة
+   * عن `place` — ليست خاصية. */
+  const [phraseTight, setPhraseTight] = useState(false);
   const [keyboard, setKeyboard] = useState(0);
   /** أُغلق بالإصبع أو بزر الرجوع: التركيز يرجع إلى المربع بلا إطار حوله. */
   const [calm, setCalm] = useState(false);
@@ -105,10 +106,11 @@ export function PageSearch({
          * narrower by the start buttons' room, so it cannot be read for
          * this. The phrase needs its two words together; when they do not
          * fit, the prefix steps aside and the name stands alone. */
-        phraseTight:
-          !below
-          && (prefixRef.current?.offsetWidth ?? 0) + (nameRef.current?.offsetWidth ?? 0) > width - 2 * MARGIN - PADDING - LENS - LENS_GAP - left,
       };
+      setPhraseTight(
+        !below
+        && (prefixRef.current?.offsetWidth ?? 0) + (nameRef.current?.offsetWidth ?? 0) > width - 2 * MARGIN - PADDING - LENS - LENS_GAP - left,
+      );
       setPlace((now) =>
         now && (Object.keys(next) as Array<keyof Place>).every((key) => now[key] === next[key]) ? now : next,
       );
@@ -214,7 +216,7 @@ export function PageSearch({
         applied && !open && 'mds-page-search--applied',
         below && 'mds-page-search--below',
         place?.tight && 'mds-page-search--tight',
-        place?.phraseTight && 'mds-page-search--phrase-tight',
+        phraseTight && 'mds-page-search--phrase-tight',
         /* شريط الزائر (guestBar): صفحة النتائج تُفسح للمربع المغلق —
            نموذج t-guest (فاصل 64 قبل المحتوى) — كانت قاعدة من خارجه. */
         guestBar && 'mds-page-search--guest',

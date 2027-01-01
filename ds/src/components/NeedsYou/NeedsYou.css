@@ -5,6 +5,28 @@
   overflow: hidden;
 }
 
+/* ROUND-FIX د6: the card is a size container so the small rows' amount can
+   be capped by the card's width — at 200% a seven-digit amount (274px) is
+   wider than a 320 phone's row (256), and it escaped the row to the left. */
+.mds-surface.mds-needs-you {
+  container-type: inline-size;
+}
+
+.mds-needs-you .mds-object-row--circle {
+  flex-wrap: wrap;
+}
+
+.mds-needs-you .mds-object-row-end {
+  min-inline-size: 0;
+}
+
+/* The amount never exceeds nine hundredths of the card: at 100% the step's
+   own size stays (14 < 26 on a 288 card); at 200% it caps at 26 instead of
+   28, and the row keeps its shape. */
+.mds-needs-you .mds-object-row-value .mds-money {
+  font-size: min(1em, 9cqi);
+}
+
 .mds-needs-you-first {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -27,6 +49,13 @@
 }
 
 .mds-needs-you-sentence .mds-money.mds-money { font: inherit; }
+
+/* ROUND-FIX د6: an amount inside the first sentence is capped by the card's
+   width too (the sentence wraps, a single amount cannot): nine hundredths
+   of the card — at 200% a ten-digit amount was 274 in a 202 line. */
+.mds-needs-you-sentence .mds-money.mds-money {
+  font-size: min(1em, 9cqi);
+}
 
 .mds-needs-you-reason {
   margin: 0;
