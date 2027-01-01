@@ -176,6 +176,12 @@ export const tokens = {
       "line": 48,
       "weight": 500
     },
+    "display-profit": {
+      "font": "display",
+      "size": 44,
+      "line": 52,
+      "weight": 500
+    },
     "amount-input": {
       "font": "display",
       "size": 32,
@@ -862,7 +868,12 @@ export const tokens = {
     "chart-bar-previous": 26,
     "chart-axis-width": 30,
     "hero-trend-stroke": 2.5,
-    "hero-trend-previous-stroke": 1.5
+    "hero-trend-previous-stroke": 1.5,
+    "hero-profit-height": 132,
+    "hero-profit-pad": 14,
+    "hero-profit-dot": 12,
+    "hero-profit-dot-ring": 3,
+    "hero-profit-key": 16
   },
   "motion": {
     "duration": {
