@@ -313,12 +313,14 @@ Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of secti
 4. 360: `--mds-size-control-sm-touch`, `--mds-fit-line` and `--mds-fit-size` are used and not defined. In `sim.css` change only the variable; the page looks the same.
 5. The dashboard sample colours «لك» and «عليك» navy and orange. Use green and blue.
 6. 281: the two parts are in the library now. Confirm by measurement and close, or finish what is missing.
+7. Filed later: 402 (ChartQuad leaves the screen by 23 at 320 and 200%), 408 (Money's unknown text and the FundCard amount leave the screen; FundCard is old, fix Money only), 335 and 400 (the approved dashboard card has three terracotta dots: the approved picture wins, and agent 4 gives `ds-signal` an exception for that card only. Your part is the status-problem colour in the same surface).
 
 **Agent 1**
 1. 315: `PriceTierTable` leaves its container by 40 at 320 and 200%.
 2. 313 (أ): the option on `Section` (agent 4's file, allowed for this item), then use it in your S12 sample in place of the hand-set heading, measured against `design-kit/13-market`.
 3. Your old rows ب12, ب13 and ب15 still say blocked though ListingHeader, PlaceLine, SellerLine and ResultLine are on `main`. Items 136 to 139 end with an open status after their fix. Verify each on `main` and write the final status last.
 4. Look at every component you own in the lab at 360, then at 320 and 200%, against its approved picture. One log row each. Fix what fails.
+5. Filed later, all at 200%: 396 (the ListingCard price leaves the card by 40), 398 (StepList text touches the step mark), 405 (a ten-digit amount leaves the Tile action at 320). 403: `prices.test.tsx` fails now and then in the full suite; remove the dependence on real time.
 
 **Agent 3** (its second pass is checked, 2027-01-01; answers to its five questions are in tasks 2 and 3, the approved picture wins in each)
 1. 331: the option on `EmptyState`, measured against D04, then used in the `dashboard-2` sample.

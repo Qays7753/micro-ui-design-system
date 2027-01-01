@@ -6,6 +6,7 @@ import { StatusBadge } from '../StatusBadge/index';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ObjectRow } from './ObjectRow';
+import { PlusIcon, UserSwitchIcon } from '../../icons';
 import { SelectedIcon } from '../../icons';
 import { ObjectRowStates } from './ObjectRow.states';
 
@@ -41,6 +42,25 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(readOnlyRow?.className).not.toContain('mds-object-row--editable');
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
     expect(css).toMatch(/\.mds-object-row--editable \.mds-object-row-caption \{[\s\S]*?brand-text/);
+  });
+
+  it('ROUND-FIX §9b/3 (K07): brandText — the add row paints its title AND its bare icon brand-text; the default row stays as it was', () => {
+    const { container } = render(
+      <>
+        <ObjectRow label="أنشئ مشروعاً جديداً" leading={<PlusIcon size={24} />} brandText />
+        <ObjectRow label="بدّل الحساب" leading={<UserSwitchIcon size={24} />} />
+      </>,
+    );
+    const [addRow, plainRow] = Array.from(container.querySelectorAll('.mds-object-row'));
+    expect(addRow?.className).toContain('mds-object-row--brand-text');
+    expect(addRow?.querySelector('.mds-object-row-icon')).not.toBeNull();
+    expect(plainRow?.className).not.toContain('mds-object-row--brand-text');
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row--brand-text \.mds-object-row-title \{[\s\S]*?var\(--mds-color-brand-text\)/);
+    expect(css).toMatch(/\.mds-object-row--brand-text \.mds-object-row-icon \{[\s\S]*?var\(--mds-color-brand-text\)/);
+    /* the default title and icon colours are untouched by the option */
+    expect(css).toMatch(/\.mds-object-row-title \{[\s\S]*?var\(--mds-color-text-primary\)/);
+    expect(css).toMatch(/\.mds-object-row-icon \{[\s\S]*?var\(--mds-color-text-secondary\)/);
   });
 
   it('MICRO-PANEL-2.0 (K01/K06): the danger row paints its Regular icon problem too', () => {
