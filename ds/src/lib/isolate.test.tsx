@@ -68,35 +68,11 @@ describe('splitIsolatedRuns (R3)', () => {
     ['landline, bare', '065555555'],
     ['mobile without its zero', '79 123 4567'],
     ['mobile without its zero, bare', '791234567'],
-    // ROUND-FIX §9 (owner 31/12/2026): «أرقام الهاتف بنقاط (079.123.4567)
-    // معزولة أيضاً» — the dot is a separator like the space and the hyphen.
-    ['3-3-4 with dots', '079.123.4567'],
-    ['international, dotted', '+962.79.123.4567'],
-    ['landline, dotted', '06.555.5555'],
-    ['mobile without its zero, dotted', '79.123.4567'],
-    ['mixed separators', '079-123.4567'],
   ])('isolates the whole number written as %s', (_name, number) => {
     const runs = splitIsolatedRuns(number);
     expect(runs).toEqual([{ text: number, isolated: true }]);
     const digitsOutside = runs.filter((r) => !r.isolated).join('').replace(/\D/g, '');
     expect(digitsOutside).toBe('');
-  });
-
-  // ROUND-FIX §9: a dot between digit groups is a phone separator — but a
-  // decimal point inside an amount never makes a phone. The arms fix their
-  // digit counts, so «1.250.000» and «4.500» stay plain (Money draws them).
-  it('a dotted number is isolated inside a sentence, and amounts with a decimal point are not phones', () => {
-    expect(splitIsolatedRuns('اتصل بعمر على 079.123.4567 اليوم')).toEqual([
-      { text: 'اتصل بعمر على ', isolated: false },
-      { text: '079.123.4567', isolated: true },
-      { text: ' اليوم', isolated: false },
-    ]);
-    expect(splitIsolatedRuns('السعر 1.250.000 د والمجموع 4.500')).toEqual([
-      { text: 'السعر 1.250.000 د والمجموع 4.500', isolated: false },
-    ]);
-    expect(splitIsolatedRuns('دفعة 0.500 د')).toEqual([
-      { text: 'دفعة 0.500 د', isolated: false },
-    ]);
   });
 
   it('isolates the number inside an Arabic sentence and keeps the words outside', () => {

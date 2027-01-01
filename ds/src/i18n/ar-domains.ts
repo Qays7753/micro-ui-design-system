@@ -376,9 +376,6 @@ export const arDomains = {
   /* R2 §2 («غير متاح»): كلمة السعر في البطاقة غير المتاحة — بلون ثانوي
    * بلا خط السعر العريض، مثل «السعر عند التواصل» لا «—». */
   'listing.unavailablePrice': { kind: 'help', text: 'غير متاح' },
-  /* ROUND-FIX §9 (أمر المالك 31/12/2026): المكوّنات الأربعة التي تدخل
-   * المكتبة من رسوم المحاكي — عناوين عيناتها في المختبر. */
-  'lab.h.placeLine': { kind: 'title', text: 'سطر المكان' },
   'listing.remove': { kind: 'button', text: 'أزل' },
   'listing.saveOf': { kind: 'screen-reader', text: 'احفظ الإعلان، {name}' },
   'listing.verifiedWord': { kind: 'screen-reader', text: 'موثّق' },

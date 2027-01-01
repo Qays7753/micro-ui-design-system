@@ -60,40 +60,6 @@
 | د10د | البند 330: رموز لخيارَي `previous` و`axis` في ChartBars وخط الفترة الماضية في HeroSurface (للثاني) | on main | (هذه الرفعة) | خمسة رموز: ‏`size.chart-bar` ‏14، و`size.chart-bar-previous` ‏26، و`size.chart-axis-width` ‏30، و`size.hero-trend-stroke` ‏2.5، و`size.hero-trend-previous-stroke` ‏1.5؛ `tokens:check` واختبار الرموز وtypecheck خضراء. أُبلغ الثاني في بنده |
 | د10 | قبل الانتهاء: إعادة قراءة DIAGNOSIS للبنود الجديدة لي، ثم تشغيل كل بوابات ds مرة وذكر كل حمراء بصاحبها | on main | (هذه الرفعة) | البنود الجديدة التي وصلتني (‏327 و329 و330 و348 و351 و384 و306/308) كلها مغلقة أعلاه. البوابات على main ‏8409023b3: الخضراء ‏26 — ds-raw-values وds-sim-raw وds-condition-var وds-banned وds-structure وds-imports وds-copy وds-browsers وds-consumer وds-lowend وds-standalone-mode وds-lab-fresh وds-a11y وds-hidden-amounts وds-font-shift وds-tabular وds-money وds-compose وds-registry وds-bidi وds-small-screen وds-signal وds-token-flow وds-icon-layer وds-lab-open وds-install (‏11 ok). الحمراء ‏5: ds-props (الثالث: البندان 303 و366)، ds-dup (الخامس Radio والثاني FundPicker: البند 308)، ds-measure (الثالث month-grid: 305؛ والخامس Checkbox: 365)، ds-layout webkit (الخامس ‏m23: 304؛ والثالث: 367)، ds-motion (الخامس Disclosure: 368). وds-states وds-lab-live بشرائح فقط (الفحص الكامل لم يكتمل في الميزانية): شرائح sections التي عدّلتها خضراء محركين، وشريحة ‏0:300 على chromium فيها أثرا ترتيب مسح في المختبر (البند 384 وزر «امسح البحث» يزول بضغطته نفسها) |
 
-## التمريرة الثانية — المكوّنات (1/1/2027): القسم 9 «الوكيل الرابع»
-
-| # | البند | الحالة | commit | ما تغيّر |
-|---|---|---|---|---|
-| ه1 | رمزا البند 383 (‏`radius.segment-rounded` = 9 و`size.segmented-compact` = 44) ووزن `type.notification-name` = 600، وحدها | on main | (هذه الرفعة) | الرمزان في `tokens.json` ومتغيراهما `--mds-radius-segment-rounded` و`--mds-size-segmented-compact` في المولّدات الثلاثة (tokens.css وtokens.ts وtailwind-theme.css)، والوزن 700 صار 600 (‏`--mds-type-notification-name-weight`)؛ `tokens:check` أخضر. أُبلغ الخامس في البند 383 والثالث في البند 351 (ربط `NotificationRow.css:86` بالرمز). قبل الرفع: typecheck وlint في ds وds/sim والجذر خضراء، وds ‏2358/2358، والمحاكاة ‏1686/1687 — الفاشل الوحيد `pricing.test.ts` «اسم الحساب» هو البند 381 المعروف (منطقة الوقت، للمنسق، القسم 10) ولا علاقة له بالرموز. أُعيد توليد standalone وdist وMANIFEST |
-| ه2 | معرض مكوّنات المختبر: صفحة واحدة من الرئيسية تعرض كل مكوّن حالي مرّة، مجموعًا بالنوع، أسماء عربية بسيطة وبلا كلمة تقنية، تعيد استعمال العيّنات القائمة، بلا «قديم» ولا «غير مستعمل» ولا توصيل، على ملف مستقل | on main | (هذه الرفعة) | `ds/lab/src/component-gallery.tsx` و`.css` (ملفان مستقلان) و11 سطرًا في `App.tsx` (استيراد، حالتا العرض، زر الدخول في شريط الأدوات، ولفّ الفهرس). المعرض يعيد استعمال شجرة الفهرس نفسها (`main.lab-main`) بلا نسخ: الترتيب بقيم `order`، واسم كل مكوّن وعنوان كل مجموعة عنصرا هيكل خارج العيّنات، والطيّ بـ`hidden` على كتل العيّنة (كتلة واحدة ظاهرة، والباقي خلف ضغطة على الاسم). 131 مكوّنًا في 12 مجموعة، و43 قسمًا مستبعدًا بسببه (أدوات المختبر، صفحات التركيب، الحدائق، «قديم»/«غير مستعمل»، التوصيل). الفحص على 360 بخط 100% و200% محركين: لا تمرير جانبي (scrollWidth = 360)، ولا كلمة تقنية ظاهرة (باستثناء «Google» اسم علامة)، ولا «قديم»/«غير مستعمل» ظاهرة. مفتاح الدخول: زر «معرض المكوّنات» في شريط أدوات الرئيسية، والعنوان المباشر `standalone.html?view=gallery` |
-| ه3 | المسح الكامل لـ`ds-states` و`ds-lab-live` بشرائح على المحركين، مع تسجيل كل شريحة تكتمل هنا، وتأكيد كل فشل باليد قبل تسجيله لصاحبه | doing | | البناء: `previews/ds-lab/standalone.html` من main ‏`0e4fdce10` (نسخة في `/tmp/g4-sweep/root`)، والهدف `?view=catalog&tools=1`. شرائح 100 عنصر، محركان بالتوازي (نواة لكل محرك). الجدول أسفله يُكتمل مع كل شريحة |
-| ه4 | تنظيف DIAGNOSIS: البنود المُصلحة التي ما زال آخر سطر حالة فيها «مفتوحة» — التحقق من كل واحد على main ثم كتابة الحالة النهائية آخر البند | todo | | |
-| ه5 | البنود المفتوحة لي: 269 و276 و281 و284 و328 و345 (الجزء 1) إن بقي فيها شيء؛ والبند 268: المكوّن الذي يسبّب تحذير React | todo | | |
-
-
-### ه3 — جدول الشرائح (البناء `0e4fdce10`)
-
-| البوابة | المحرك | الشريحة | النتيجة | الفشل المؤكد باليد |
-|---|---|---|---|---|
-<!-- SWEEP-ROWS -->
-| `ds-states` | chromium | 0:100 | 3 ok, 0 failed |  |
-| `ds-states` | chromium | 100:200 | 3 ok, 0 failed |  |
-| `ds-states` | chromium | 200:300 | 2 ok, 3 failed | «<button> «امسح البحث» shows no :disabled style change (23.2)»<br>«<button> «امسح البحث» vanished from the page before the :disabled probe (23.2)» |
-| `ds-states` | chromium | 300:400 | 3 ok, 0 failed |  |
-| `ds-states` | chromium | 400:500 | 3 ok, 0 failed |  |
-| `ds-states` | chromium | 500:600 | 3 ok, 0 failed |  |
-| `ds-states` | chromium | 600:700 | 3 ok, 0 failed |  |
-| `ds-states` | chromium | 700:800 | 3 ok, 0 failed |  |
-| `ds-states` | chromium | 800:900 | 3 ok, 0 failed |  |
-| `ds-states` | webkit | 0:100 | 2 ok, 0 failed |  |
-| `ds-states` | webkit | 100:200 | 1 ok, 2 failed | «<button> «القائمة» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)» |
-| `ds-states` | webkit | 200:300 | 1 ok, 3 failed | «<button> «امسح البحث» shows no :disabled style change (23.2)»<br>«<button> «امسح البحث» vanished from the page before the :disabled probe (23.2)» |
-| `ds-states` | webkit | 300:400 | 2 ok, 0 failed |  |
-| `ds-states` | webkit | 400:500 | 2 ok, 0 failed |  |
-| `ds-states` | webkit | 500:600 | 2 ok, 0 failed |  |
-| `ds-states` | webkit | 600:700 | 2 ok, 0 failed |  |
-| `ds-states` | webkit | 700:800 | 1 ok, 2 failed | «<button> «جديد. سلّم خالد الشوابكة الغرض إ» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)» |
-
 ## أسئلة للمالك (لا توقف العمل)
 
 (تُجمع هنا وتُذكر في التقرير)

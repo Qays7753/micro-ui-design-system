@@ -3,8 +3,6 @@
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
-// The library's own local rule, shared by both packages (one source file).
-import microRules from '../tools/eslint-rules/no-jsx-comment-text.mjs';
 
 export default tseslint.config(
   {
@@ -57,16 +55,6 @@ export default tseslint.config(
       // The simulation reports its own runtime state through the UI, not the
       // console; the test files below are the exception.
       'no-console': 'error',
-    },
-  },
-  {
-    // A bare `/* … */` or `// …` between JSX children is literal text the
-    // user reads (the round-3 note that showed in the driver file screen,
-    // 31/12/2026). The same rule as the library's.
-    files: ['src/**/*.{ts,tsx}'],
-    plugins: { 'micro-rules': microRules },
-    rules: {
-      'micro-rules/no-jsx-comment-text': 'error',
     },
   },
   {

@@ -944,7 +944,6 @@ export function ContactBarOf({
       showNumber={showNumber}
       message={message}
       whatsAppLabel={whatsAppLabel}
-      pair="links"
       channels={channels}
     />
   );

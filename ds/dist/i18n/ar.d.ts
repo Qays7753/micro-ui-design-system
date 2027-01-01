@@ -6616,10 +6616,6 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "غير متاح";
     };
-    'lab.h.placeLine': {
-        readonly kind: "title";
-        readonly text: "سطر المكان";
-    };
     'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";

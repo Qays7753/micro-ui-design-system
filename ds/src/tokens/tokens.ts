@@ -176,12 +176,6 @@ export const tokens = {
       "line": 48,
       "weight": 500
     },
-    "display-profit": {
-      "font": "display",
-      "size": 44,
-      "line": 52,
-      "weight": 500
-    },
     "amount-input": {
       "font": "display",
       "size": 32,
@@ -368,7 +362,7 @@ export const tokens = {
       "font": "text",
       "size": 15,
       "line": 24,
-      "weight": 600
+      "weight": 700
     },
     "notification-name-read": {
       "font": "text",
@@ -392,8 +386,6 @@ export const tokens = {
     "chart-balance-line": 28,
     "chart-detail-line": 18,
     "chart-quad-number-medium-2-size": 20,
-    "chart-quad-number-21-size": 21,
-    "chart-quad-number-15-size": 15,
     "chart-ring-total-2-size": 20,
     "chart-ring-total-line": 32,
     "chart-ring-total-size": 24,
@@ -519,7 +511,6 @@ export const tokens = {
     "money-tile-padding-compact-end": 10,
     "money-tile-word-height": 24,
     "chart-card-padding-block": 18,
-    "needs-you-row": 60,
     "chart-balance-empty-gap": 14,
     "chart-change-gap": 3,
     "chart-detail-padding-block": 5,
@@ -558,11 +549,8 @@ export const tokens = {
     "photo-crop-square": "22%",
     "notification-card": 20,
     "chart-detail": 9,
-    "chart-bar": 5,
-    "chart-bar-previous": 7,
     "chart-swatch": 3,
-    "money-quad-inner": 8,
-    "segment-rounded": 9
+    "money-quad-inner": 8
   },
   "border": {
     "hairline": 1,
@@ -623,7 +611,6 @@ export const tokens = {
     "choice-grid-2col-max": 279,
     "filter-cell": 56,
     "segmented": 48,
-    "segmented-compact": 44,
     "segment-min-width": 72,
     "context-bar": 56,
     "bar-button": 40,
@@ -798,13 +785,10 @@ export const tokens = {
     "chart-balance": 220,
     "chart-balance-empty": 84,
     "chart-balance-swatch": 10,
-    "chart-quad-cell": 110,
-    "chart-quad-center": 37,
-    "chart-quad-center-small": 31,
-    "chart-quad-name": 34,
-    "chart-quad-max": 78,
-    "chart-quad-max-small": 60,
-    "chart-quad-least": 7,
+    "chart-quad-cell": 124,
+    "chart-quad-center": 47,
+    "chart-quad-center-small": 40,
+    "chart-quad-name": 38,
     "chart-ring": 160,
     "chart-ring-amount": 70,
     "chart-tank-height": 50,
@@ -876,15 +860,7 @@ export const tokens = {
     "chart-bar-previous": 26,
     "chart-axis-width": 30,
     "hero-trend-stroke": 2.5,
-    "hero-trend-previous-stroke": 1.5,
-    "hero-profit-height": 132,
-    "hero-profit-pad": 14,
-    "hero-profit-dot": 12,
-    "hero-profit-dot-ring": 3,
-    "hero-profit-key": 16,
-    "chart-plot-height": 168,
-    "chart-badge-lift": 34,
-    "chart-legend-swatch": 10
+    "hero-trend-previous-stroke": 1.5
   },
   "motion": {
     "duration": {
@@ -1374,9 +1350,6 @@ export const tokens = {
     ],
     "chart-area-opacity": 0.08,
     "bar-width-ratio": 0.6,
-    "chart-quad-text-share": 0.88,
-    "chart-quad-text-share-medium": 0.82,
-    "chart-quad-text-share-small": 0.74,
     "photo-columns": 3,
     "notification-row-gone-opacity": 0.55,
     "photo-crop-control-disabled-opacity": 0.5,

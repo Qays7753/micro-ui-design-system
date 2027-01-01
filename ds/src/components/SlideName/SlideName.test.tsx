@@ -21,8 +21,6 @@
  */
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { SlideName } from './SlideName';
 
 /* ---- the three browser stubs (jsdom has none of them) ---- */
@@ -350,23 +348,5 @@ describe('SlideName (MICRO-R7 06-rows §2)', () => {
       { transform: 'none' },
       { transform: 'translateX(-150px)' },
     ]);
-  });
-
-  it('البند 309: the text sits on the line top — a SlideName nested in a row title (a host passing <SlideName> as the label) keeps the 24 line, not 31', () => {
-    // jsdom lays nothing out, so the contract is the rule itself: the text
-    // span (inline-block) aligns to the line top, so its baseline never
-    // becomes its bottom edge when a block (another SlideName) sits in it.
-    const css = readFileSync(join(__dirname, 'SlideName.css'), 'utf8');
-    const block = css.slice(css.indexOf('.mds-slide-name-text {'), css.indexOf('}', css.indexOf('.mds-slide-name-text {')));
-    expect(block).toMatch(/display: inline-block/);
-    expect(block).toMatch(/vertical-align: top/);
-    // And a nested name renders both levels with the one clip class each.
-    const { container } = render(
-      <SlideName>
-        <SlideName>جرّب حساب هاتفك</SlideName>
-      </SlideName>,
-    );
-    expect(container.querySelectorAll('.mds-slide-name')).toHaveLength(2);
-    expect(container.querySelectorAll('.mds-slide-name-text')).toHaveLength(2);
   });
 });

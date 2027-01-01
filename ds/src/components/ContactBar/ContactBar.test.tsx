@@ -61,17 +61,10 @@ describe('ContactBar — DELIVERY 3.1 §2.3.1 options (أ5)', () => {
     expect((wa2.getAttribute('href') || '').length).toBeLessThanOrEqual('https://wa.me/962791234567?text='.length + 1000);
   });
 
-  it('whatsAppLabel on the OLD links pair: WhatsApp comes FIRST (order rule) with its custom label', () => {
-    render(<ContactBar value="0791234567" label="أ" pair="links" whatsAppLabel="ذكّره عبر واتساب" />);
+  it('whatsAppLabel: WhatsApp comes FIRST (order rule) with its custom label', () => {
+    render(<ContactBar value="0791234567" label="أ" whatsAppLabel="ذكّره عبر واتساب" />);
     const first = document.querySelector('.mds-contact-bar-row')!.firstElementChild!;
     expect(first.textContent).toContain('ذكّره عبر واتساب');
-  });
-
-  it('whatsAppLabel on the default channel pair: the custom label shows, D1 keeps «اتصل» first', () => {
-    render(<ContactBar value="0791234567" label="أ" whatsAppLabel="ذكّره عبر واتساب" />);
-    const [first, second] = Array.from(document.querySelector('.mds-contact-bar-row')!.children);
-    expect(first!.textContent).toBe(ar['contact.call'].text);
-    expect(second!.textContent).toContain('ذكّره عبر واتساب');
   });
 
   it('channels="call": «اتصل» alone — no WhatsApp anywhere (ق of 2.3.1)', () => {
@@ -106,9 +99,9 @@ describe('ContactBar — MARKET 2.1.7 options (B3, M-09)', () => {
     expect(plain.container.querySelector('.mds-contact-bar--sticky')).toBeNull();
   });
 
-  it('primaryChannel="whatsapp" on the OLD links pair (ق2): that button is primary and FIRST in the row', () => {
+  it('primaryChannel="whatsapp": that button is primary and FIRST in the row (ق2)', () => {
     const { container } = render(
-      <ContactBar value="0791234567" label="أ" pair="links" primaryChannel="whatsapp" />,
+      <ContactBar value="0791234567" label="أ" primaryChannel="whatsapp" />,
     );
     const row = container.querySelector('.mds-contact-bar-row') as HTMLElement;
     const first = row.firstElementChild as HTMLElement;
@@ -119,9 +112,9 @@ describe('ContactBar — MARKET 2.1.7 options (B3, M-09)', () => {
     expect(second.className).toContain('mds-button--secondary');
   });
 
-  it('primaryChannel="call" on the OLD links pair: call is primary and first', () => {
+  it('primaryChannel="call": call is primary and first', () => {
     const { container } = render(
-      <ContactBar value="0791234567" label="أ" pair="links" primaryChannel="call" />,
+      <ContactBar value="0791234567" label="أ" primaryChannel="call" />,
     );
     const row = container.querySelector('.mds-contact-bar-row') as HTMLElement;
     const first = row.firstElementChild as HTMLElement;
@@ -211,36 +204,6 @@ describe('ContactBar — MARKET 2.1.7 options (B3, M-09)', () => {
 
 describe('ContactBar pair="channel" + offline (13-market S14)', () => {
   const NAME = 'مؤسسة الخطيب للتغليف';
-
-  it('ROUND-FIX §9 (owner 31/12/2026): `channel` is the DEFAULT pair — no `pair` needed; `links` is explicit and OLD', () => {
-    // without `pair`: the root carries the channel modifier and both
-    // buttons wear their channel colours
-    const { container } = render(<ContactBar value="079 123 4567" label={NAME} />);
-    expect(container.querySelector('.mds-contact-bar--channel')).not.toBeNull();
-    const [call, wa] = Array.from(container.querySelectorAll('.mds-contact-bar-link'));
-    expect(call!.className).toContain('mds-contact-bar-channel-call');
-    expect(wa!.className).toContain('mds-contact-bar-channel-whatsapp');
-    expect(call!.className).not.toContain('mds-button--secondary');
-    expect(wa!.className).not.toContain('mds-button--secondary');
-    // with pair="links": the OLD pair exactly as the default used to draw
-    // it — two secondary buttons, no channel modifier, no preference line
-    const old = render(<ContactBar value="079 123 4567" label={NAME} pair="links" />);
-    expect(old.container.querySelector('.mds-contact-bar--channel')).toBeNull();
-    const [oldCall, oldWa] = Array.from(old.container.querySelectorAll('.mds-contact-bar-link'));
-    for (const a of [oldCall!, oldWa!]) {
-      expect(a.className).toContain('mds-button--secondary');
-      expect(a.className).not.toContain('mds-contact-bar-channel-call');
-      expect(a.className).not.toContain('mds-contact-bar-channel-whatsapp');
-    }
-    expect(old.container.querySelector('.mds-contact-bar-preference')).toBeNull();
-  });
-
-  it('the links pair without a preference draws «اتصل» first — the order the old default had', () => {
-    const { container } = render(<ContactBar value="0791234567" label={NAME} pair="links" />);
-    const [first, second] = Array.from(container.querySelector('.mds-contact-bar-row')!.children);
-    expect(first!.textContent).toBe(ar['contact.call'].text);
-    expect(second!.textContent).toBe(ar['contact.whatsapp'].text);
-  });
 
   it('the channel pair: اتصل wears the anchor colors and واتساب the WhatsApp green — NOT primary/secondary', () => {
     const { container } = render(<ContactBar value="079 123 4567" label={NAME} pair="channel" />);
