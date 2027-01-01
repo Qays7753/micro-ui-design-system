@@ -33,7 +33,7 @@
   margin: 0;
   min-inline-size: 0;
   inline-size: 100%;
-  padding: var(--mds-space-4) var(--mds-space-16);
+  padding: 0 var(--mds-space-16);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-lg);
   background-color: var(--mds-color-surface);
@@ -46,8 +46,11 @@
 /* The row (§3): «الاسم يميناً والقيمة يساراً» — the name holds the row's
    start and the values hold its end; at tight widths the name keeps its
    own line and the values take the rest (the pair never overlaps). */
+/* ROUND-FIX د5 (V02–V05): the row is 52 tall with no block padding — the
+   measured row of the approved table (529→582→634 in V05). */
 .mds-before-after-row {
-  padding-block: var(--mds-space-4);
+  min-block-size: var(--mds-size-before-after-row);
+  padding-block: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -64,6 +67,9 @@
      starves the name — min-width 0 lets the AFTER number ellipsize at
      200% the same way the rows' own numbers do. */
   min-width: 0;
+  font-family: var(--mds-type-amount-row-font);
+  line-height: var(--mds-type-before-after-line);
+  font-variant-numeric: var(--mds-font-numeric);
   display: flex;
   /* ف18 (القرار 85): عند الضيق (320 و200%) الرقمان والسهم يلتفون سطراً
      ثانياً داخل عمود القيم — لا مبلغ مقصوصاً ولا هارباً من الحافة. */
@@ -72,8 +78,19 @@
   gap: var(--mds-space-4) var(--mds-space-8);
 }
 
-/* §3: NOW — caption 15 (Money md muted carries it); the arrow 18 sits
-   between the numbers, aria-hidden decoration pointing at «بعد الحفظ». */
+/* §3 (measured in V05, ROUND-FIX د5): NOW 15/28 regular in text-secondary,
+   AFTER 18/28 at 600 — Money rides `size="inherit"` and this file sets the
+   two sizes (the compound selectors out-cascade Money's own inherit rule).
+   The arrow: the spec's 18 is not on the icon scale (14/16/20), so 16. */
+.mds-money.mds-money--inherit.mds-before-after-now {
+  font-size: var(--mds-type-before-after-now-size);
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-money.mds-money--inherit.mds-before-after-after-money {
+  font-size: var(--mds-type-before-after-after-size);
+  font-weight: var(--mds-type-amount-row-weight);
+}
 .mds-before-after-arrow {
   color: var(--mds-color-text-secondary);
   flex: none;

@@ -389,6 +389,9 @@ const Be = {
     "chart-quad-center-line": 22,
     "chart-quad-center-line-small": 18,
     "chart-quad-center-label-small-line": 14,
+    "before-after-now-size": 15,
+    "before-after-after-size": 18,
+    "before-after-line": 28,
     "chart-ring-total-2-size": 20,
     "chart-ring-total-line": 32,
     "chart-ring-total-size": 24,
@@ -814,6 +817,7 @@ const Be = {
     "chart-quad-max-small": 60,
     "chart-quad-least": 7,
     "chart-ring-row": 44,
+    "before-after-row": 52,
     "chart-ring": 160,
     "chart-ring-amount": 70,
     "chart-tank-height": 50,
@@ -15935,10 +15939,10 @@ function Yh({ hidden: e, ...n }) {
   return /* @__PURE__ */ d("div", { className: "mds-before-after-row", "data-below": r ? "" : void 0, children: [
     /* @__PURE__ */ t("dt", { className: "mds-before-after-name mds-type-label", children: n.label }),
     /* @__PURE__ */ d("dd", { className: "mds-before-after-values", children: [
-      /* @__PURE__ */ t(Ne, { value: n.now, muted: !0, size: "md", className: "mds-before-after-now" }),
+      /* @__PURE__ */ t(Ne, { value: n.now, muted: !0, size: "inherit", className: "mds-before-after-now" }),
       /* @__PURE__ */ d("span", { className: "mds-before-after-after", children: [
         /* @__PURE__ */ t(D0, { size: 16, className: "mds-before-after-arrow" }),
-        /* @__PURE__ */ t(Ne, { value: n.after, size: "md", className: "mds-before-after-after-money" }),
+        /* @__PURE__ */ t(Ne, { value: n.after, size: "inherit", className: "mds-before-after-after-money" }),
         r ? /* @__PURE__ */ t(Re, { tone: "problem", label: c("beforeAfter.belowZero") }) : null
       ] })
     ] })
