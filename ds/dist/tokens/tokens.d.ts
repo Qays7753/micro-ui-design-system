@@ -159,6 +159,12 @@ export declare const tokens: {
             readonly line: 48;
             readonly weight: 500;
         };
+        readonly "display-profit": {
+            readonly font: "display";
+            readonly size: 44;
+            readonly line: 52;
+            readonly weight: 500;
+        };
         readonly "amount-input": {
             readonly font: "display";
             readonly size: 32;
@@ -794,6 +800,11 @@ export declare const tokens: {
         readonly "chart-axis-width": 30;
         readonly "hero-trend-stroke": 2.5;
         readonly "hero-trend-previous-stroke": 1.5;
+        readonly "hero-profit-height": 132;
+        readonly "hero-profit-pad": 14;
+        readonly "hero-profit-dot": 12;
+        readonly "hero-profit-dot-ring": 3;
+        readonly "hero-profit-key": 16;
     };
     readonly motion: {
         readonly duration: {
