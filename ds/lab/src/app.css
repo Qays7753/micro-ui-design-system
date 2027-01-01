@@ -2265,12 +2265,13 @@ button.lab-pending:disabled {
 }
 
 /* ROUND-FIX §9 د4: عمود الهاتف في عيّنة لوحة المؤشرات 2.0 — خلفية الصفحة
-   وحشوتها (12 فوق و16 جانباً كما في النموذج المعتمد) والبطاقات بمسافة 12.
+   وحشوتها (الشريط أعلى الصفحة كما في النموذج المعتمد، و16 جانباً) والبطاقات
+   بمسافة 12.
    الهامش السالب يردّ حشوة صفحة المختبر (16) ليصير العمود بعرض الهاتف. */
 .lab-dashboard {
   display: grid;
   gap: var(--mds-space-12);
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
-  padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-24);
+  padding: 0 var(--mds-space-16) var(--mds-space-24);
   background-color: var(--mds-color-canvas);
 }

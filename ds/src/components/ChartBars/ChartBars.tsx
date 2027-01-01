@@ -23,7 +23,7 @@
  * - Screen reader: role="img" — its label arrives from the app through
  *   aria-label (the summary sentence, §8.0 item قارئ الشاشة).
  */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
@@ -40,6 +40,11 @@ function barHeight(value: number, min: number, max: number): string {
 
 export function ChartBars({
   label,
+  title: heading,
+  total,
+  change,
+  tone = 'up',
+  note,
   items,
   latest: latestProp,
   best,
@@ -169,8 +174,12 @@ export function ChartBars({
     )
     .join(t('sr.listSeparator'));
 
-  const title = label === undefined || label === null ? null : <ChartTitle label={label} />;
-  const titleWords = typeof label === 'string' ? `${label}. ` : '';
+  /* The old sentence title stays the bare chart's; a `title` draws the
+     approved dashboard card instead (4.4). */
+  const sentenceTitle =
+    heading === undefined && label !== undefined && label !== null ? <ChartTitle label={label} /> : null;
+  const titleWords = typeof heading === 'string' ? `${heading}. ` : typeof label === 'string' ? `${label}. ` : '';
+  const headingId = useId();
   /* The plot (the slots), drawn once: alone, or inside the axis body. */
   const plotBox = (
       <div
@@ -320,9 +329,7 @@ export function ChartBars({
 
   );
 
-  return (
-    <>
-    {title}
+  const chart = (
     <div
       ref={ref}
       id={id}
@@ -377,6 +384,40 @@ export function ChartBars({
         </span>
       ) : null}
     </div>
-    </>
+  );
+
+  if (heading === undefined) {
+    return (
+      <>
+        {sentenceTitle}
+        {chart}
+      </>
+    );
+  }
+  /* 4.4 (D01): the card and its head — the title with the headline number
+     under it, and the period's difference with its line at the other end;
+     the two columns centre against each other. */
+  return (
+    <section className="mds-chart-kit-card mds-chart-bars-card" aria-labelledby={headingId}>
+      <div className="mds-chart-bars-head">
+        <div className="mds-chart-bars-start">
+          <h2 id={headingId} className="mds-chart-kit-title">
+            {IsolatedText({ text: heading })}
+          </h2>
+          {total !== undefined ? <div className="mds-chart-bars-total">{total}</div> : null}
+        </div>
+        {change !== undefined || note !== undefined ? (
+          <div className="mds-chart-bars-end">
+            {change !== undefined ? (
+              <div className={['mds-chart-bars-change', tone === 'down' ? 'mds-chart-bars-change--down' : ''].filter(Boolean).join(' ')}>
+                {change}
+              </div>
+            ) : null}
+            {note !== undefined ? <div className="mds-chart-bars-note">{note}</div> : null}
+          </div>
+        ) : null}
+      </div>
+      {chart}
+    </section>
   );
 }

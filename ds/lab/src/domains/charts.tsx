@@ -387,7 +387,7 @@ const ringCenter = (v: number | null): ChartRingCenter => ({
 function ChartRingGarden() {
   const STATES: Array<[string, React.ReactNode]> = [
     ['المضغوطة: نسبتها في الوسط', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} defaultSelectedId="b" />],
-    ['مخفية: حلقة رمادية كاملة', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} hidden />],
+    ['مخفية: الأجزاء بألوانها وبلا رقم (D02)', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} hidden />],
     ['كلها صفر', <ChartRing title="أين يذهب مالك" center={ringCenter(0)} items={ringItems([0, 0, 0, 0, 0])} />],
     ['رقم ناقص', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, null, 96, 64, 64])} />],
     ['بند واحد: دائرة كاملة', <ChartRing title="أين يذهب مالك" center={ringCenter(288)} items={[ringItems([288])[0]]} />],

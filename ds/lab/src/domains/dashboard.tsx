@@ -2,7 +2,7 @@
  * dashboard.tsx — لوحة المؤشرات 2.0 (micro-final/4-dashboard، القرار 87؛
  * الصور D01–D06؛ ROUND-FIX §9 د4): عيّنة واحدة ترسم اللوحة المعتمدة كلها
  * من مكوّنات المكتبة وحدها — ContextBar وSegmentedControl وHeroSurface
- * (بطاقة الربح) وNeedsYou (الصفوف بالنقاط) وChartQuad وChartCard+ChartBars
+ * (بطاقة الربح) وNeedsYou (الصفوف بالنقاط) وChartQuad وChartBars (بطاقة المحور برأسها)
  * (المحور) وChartRing وChartTanks وSurface+ObjectRow.
  *
  * الصفوف: D01 اللوحة كاملة (العين تخفي المبالغ فتصير D02)، D03 شهر فيه
@@ -13,7 +13,7 @@
  */
 import { useState, type ReactNode } from 'react';
 import {
-  AmountVisibilityProvider, ArrowNextIcon, AskButton, ChartBars, ChartCard, ChartQuad, ChartRing, ChartTanks, ContextBar,
+  AmountVisibilityProvider, ArrowNextIcon, AskButton, ChartBars, ChartQuad, ChartRing, ChartTanks, ContextBar,
   DeltaDownIcon, DeltaUpIcon, EmptyState, HeroSurface, IconButton, Money, NeedsYou, ObjectRow, SegmentedControl, Surface,
   Button, InsightsIcon,
 } from '@micro/ds';
@@ -123,6 +123,7 @@ function Period() {
   return (
     <SegmentedControl
       label="الفترة"
+      equal
       value={period}
       onChange={setPeriod}
       leading={[
@@ -136,14 +137,15 @@ function Period() {
 
 function BarsCard({ hidden }: { hidden: boolean }) {
   return (
-    <ChartCard
-      label="مبيعات آخر 7 أيام"
+    <ChartBars
+      title="مبيعات آخر 7 أيام"
       total={<Money value="816" size="lg" whole />}
       change={hidden ? undefined : <><DeltaUpIcon size={14} />12%</>}
       note={hidden ? undefined : '117 د في اليوم'}
-    >
-      <ChartBars items={DAYS} previous={PREVIOUS} axis />
-    </ChartCard>
+      items={DAYS}
+      previous={PREVIOUS}
+      axis
+    />
   );
 }
 
@@ -165,7 +167,7 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
   const money = (v: string, suffix: string) => <><Money value={v} whole /> {suffix}</>;
   const needs = loss
     ? [
-        { id: 'lost', sentence: 'خسرت هذا الشهر', reason: money('85', 'والمصاريف هي السبب') },
+        { id: 'lost', sentence: 'خسرت هذا الشهر', reason: money('85', 'والمصاريف هي السبب'), urgent: true },
         { id: 'payment', sentence: 'دفعة عليك بعد يومين', reason: money('160', 'لمورّد القماش') },
         { id: 'unpaid', sentence: '3 طلبات سُلّمت ولم تُدفع', reason: money('210', 'بانتظار التحصيل') },
       ]

@@ -484,3 +484,64 @@
   line-height: var(--mds-type-micro-line);
   font-weight: var(--mds-type-caption-weight);
 }
+
+/* ---- 4-dashboard §4.4 (ROUND-FIX د4): the approved card with its head ----
+   With `title` the chart is a dashboard card (chart-kit-card: padding 18/16,
+   radius 20, no border). The head: the title 16/24/600 with the headline
+   number under it (number-lg 28/36), and at the other end the period's
+   difference 13/20/600 over its line; the two columns centre against each
+   other (D01: 24 + 36 against 20 + 20 → 10 above and below). */
+.mds-chart-bars-card > .mds-chart-bars {
+  margin-block-start: var(--mds-space-16);
+}
+
+.mds-chart-bars-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+}
+
+.mds-chart-bars-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.mds-chart-bars-total {
+  display: flex;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-chart-bars-end {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: end;
+}
+
+.mds-chart-bars-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  font-variant-numeric: var(--mds-font-numeric);
+  color: var(--mds-role-money-in);
+}
+
+/* A decrease: the below-zero red. */
+.mds-chart-bars-change--down {
+  color: var(--mds-role-money-below);
+}
+
+.mds-chart-bars-note {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
