@@ -991,9 +991,12 @@ button.lab-pending:disabled {
    the panel inerts, and the state tools the section drives the demo
    with. */
 .lab-account-screen {
-  width: 100%;
+  /* R2 (جولة الإصلاح): الإطار بعرض الهاتف 360 لا بعرض صف المختبر (328) —
+     كان أضيق من الهاتف فيُقص سهم الإغلاق والعنوان. يخرج من حشوة القسم
+     بالطريقة نفسها التي يخرج بها .lab-month-full. */
+  inline-size: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
   max-width: 360px;
-  margin-inline: auto;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   border: 1px solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-xl);
   background-color: var(--mds-color-canvas);

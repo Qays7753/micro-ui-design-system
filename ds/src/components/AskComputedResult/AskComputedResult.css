@@ -125,3 +125,22 @@
 .mds-ask-computed-way {
   color: var(--mds-color-text-secondary);
 }
+
+/* ---- ASK-2 ---- */
+
+/* `link`: الزر وحده تحت الجملة. لمسه 48 كاملاً، بلا خطين. */
+.mds-ask-computed-only-link {
+  display: flex;
+}
+
+.mds-ask-computed-only-link > .mds-ask-computed-link {
+  align-items: center;
+  margin-block: 0;
+}
+
+/* رأس الورقة: أي رقم هذا، وكم، ومن أي فترة. */
+.mds-ask-computed-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}

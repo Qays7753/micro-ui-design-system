@@ -10,7 +10,7 @@
  * REPORT-B under «يُكمَّل بعد الدمج».
  */
 import { useState } from 'react';
-import {AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText, IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField, Section, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon} from '@micro/ds';
+import {AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText, IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField, Section, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon, formatPeriod } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
 
@@ -82,7 +82,7 @@ function WeekStripGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
         <WeekStrip className="mds-week-strip--contained" items={WEEK} state="error" data-ds-check="week-strip-error" />
       </div>
-      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.selected')}: {picked} ({presses})</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.selected')}: {formatPeriod({ size: 'day', start: picked }, 6, { year: 2026, month: 11, day: 27 }).spoken} ({presses})</span></div>
     </div>
   );
 }
@@ -120,18 +120,21 @@ function AgendaListGarden() {
         {/* القرار 21 (#108): الكلمة الافتتاحية «اليوم» بالتراكوتا
             (brand-signal-text) — قناة highlight نفسها في ObjectRow #51،
             والعدد بلا لون، والتاريخ معزولاً. */}
+        {/* R4 (جولة الإصلاح): العنوان المعتمد هو numeric — «اليوم» و«غداً»
+            بلا اسم يوم (MANAGE 3.11)، والصيغة legacy الخيار القديم. */}
         <AgendaList
           highlight="اليوم"
+          headerFormat="numeric"
           items={[
             {
-              label: 'اليوم · الجمعة 27/11',
+              label: 'اليوم',
               rows: [
                 { label: 'خالد الزعبي', caption: 'تفصيل قميص', time: '11:05 ص', tone: 'done', onPress: () => setOpen('خالد') },
                 { label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص', onPress: () => { setOpen('سلمى'); setPresses((n) => n + 1); } },
               ],
             },
             {
-              label: 'غداً · جمعة 28/11',
+              label: 'غداً',
               rows: [
                 { label: 'رنا العبادي', caption: 'فستان خطوبة مقاس 38', time: '10:00 ص', tone: 'waiting', onPress: () => { setOpen('رنا'); setPresses((n) => n + 1); } },
                 { label: 'أبو محمد (بقالة النور)', caption: 'مرايل عمل × 6', time: '—', onPress: () => setOpen('أبو محمد') },
@@ -143,6 +146,17 @@ function AgendaListGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
         <AgendaList items={[]} />
       </div>
+      {/* القسم 5 من ROUND-FIX وR4: الصيغة legacy خيار قديم — عيّنة واحدة
+          معلّمة، وبأسماء أيام صحيحة (‏28/11/2026 سبت). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — headerFormat="legacy" (عنوان يكتبه المضيف بأسماء الأيام)</span>
+        <AgendaList
+          headerFormat="legacy"
+          items={[
+            { label: 'اليوم · الجمعة 27/11', rows: [{ label: 'خالد الزعبي', caption: 'تفصيل قميص', time: '11:05 ص', tone: 'done', onPress: () => setOpen('خالد') }] },
+            { label: 'غداً · السبت 28/11', rows: [{ label: 'رنا العبادي', caption: 'فستان خطوبة', time: '10:00 ص', tone: 'waiting', onPress: () => setOpen('رنا') }] },
+          ]}
+        />
+      </div>
       {/* A7 (`mark`†): mark=false renders the rows with NO EntityMark —
           the row-plain anatomy (C5's operational form; the default keeps
           the customer letter exactly). */}
@@ -150,9 +164,10 @@ function AgendaListGarden() {
         <AgendaList
           highlight="اليوم"
           mark={false}
+          headerFormat="numeric"
           items={[
             {
-              label: 'اليوم · الجمعة 27/11',
+              label: 'اليوم',
               rows: [
                 { label: 'خالد الزعبي', caption: 'تفصيل قميص', time: '11:05 ص', tone: 'done', onPress: () => { setOpen('خالد'); setPresses((n) => n + 1); } },
               ],
@@ -178,9 +193,10 @@ function AgendaListGarden() {
           والشرح يلتف عند الضيق وخط 200%. */}
       <div className="lab-row lab-row--full"><span className="lab-label">نص طويل</span>
         <AgendaList
+          headerFormat="numeric"
           items={[
             {
-              label: 'اليوم · الجمعة 27/11',
+              label: 'اليوم',
               rows: [
                 { label: 'أبو محمد (بقالة النور للمواد الغذائية والتمور)', caption: 'مرايل عمل قماشية بتطريز يدوي × 6 والباقي بعد أسبوع', time: '—', onPress: () => setOpen('أبو محمد') },
                 { label: 'سلمى الحوراني', caption: 'جلسة قياس لفستان سهرة بطرازة خاصة وبطانة حريرية وتطريز يدوي على الأكمام', time: '11:00 ص', onPress: () => setOpen('سلمى') },

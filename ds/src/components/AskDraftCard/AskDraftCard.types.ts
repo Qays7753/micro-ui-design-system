@@ -114,6 +114,10 @@ export interface AskDraftCardProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
    *  prominent amount rides it (the AmountField's normalized value);
    *  absent everywhere else. */
   onChange?: (value: string) => void;
+  /** ASK-2 (البند 6ج): عملية مثلها مسجّلة. تظهر فوق الصفوف وتُضغط لفتحها،
+   *  ويصير زر التأكيد «سجّل عملية ثانية». في `pending` وحدها. التطبيق يقرر
+   *  ما هو المكرر، ويمرر وقتها منسّقاً («اليوم 10:15 ص»). */
+  previous?: { label: string; time: string; value?: ReactNode; onPress?: () => void };
   /** The primary action's press — «تأكيد» (or its state's own words), or
    *  ConfirmSheet's confirm for `irreversible`; on a RECEIPT the body's
    *  press opens the underlying motion (the app's). Two quick presses =
