@@ -73,3 +73,83 @@
   align-self: center;
   color: var(--mds-color-text-secondary);
 }
+
+/* ── لوحة المؤشرات §4.2 (ROUND-FIX د4، البند 281): صفوف بالنقطة ──
+   ثلاثة على الأكثر، كل صف 60: نقطة 8، فالعنوان 16/24/600 وسطر السبب
+   13/20 تحته، فسهم الصف (16) في طرفه؛ خط شعري فوق كل صف بعد الأول. */
+.mds-needs-you--dots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.mds-needs-you-title {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-needs-you-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mds-needs-you-row-item + .mds-needs-you-row-item {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-needs-you-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  inline-size: 100%;
+  min-block-size: var(--mds-layout-needs-you-row);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mds-needs-you-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-needs-you-dot {
+  flex: none;
+  inline-size: var(--mds-size-dot-attention);
+  block-size: var(--mds-size-dot-attention);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
+}
+
+/* «تراكوتا، أو أحمر إن فاتت» (§4.2): the urgent row's dot is the problem red. */
+.mds-needs-you-dot--urgent {
+  background-color: var(--mds-color-status-problem-fg);
+}
+
+.mds-needs-you-row-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.mds-needs-you-row-title {
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.mds-needs-you-row-line {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-needs-you-row-caret {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}

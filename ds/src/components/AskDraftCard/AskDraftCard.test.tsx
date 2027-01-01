@@ -321,3 +321,10 @@ describe('AskDraftCard (MICRO-ASK-CHAT-1.0 §5, القرار 84)', () => {
     await act(async () => {});
   });
 });
+
+describe('AskDraftCard — ASK-2', () => {
+  it('لا تعليق من الكود يظهر للمستخدم في البطاقة', () => {
+    const { container } = render(<AskDraftCard title="تسجيل مصروف" value="12.000" direction="out" onPress={() => {}} onEdit={() => {}} onCancel={() => {}} />);
+    expect(container.textContent).not.toMatch(/[a-z]{3,}|\/\*/i);
+  });
+});

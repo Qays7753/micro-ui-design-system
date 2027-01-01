@@ -173,6 +173,10 @@
   --mds-type-display-hero-size: 2.5rem;
   --mds-type-display-hero-line: 3rem;
   --mds-type-display-hero-weight: 500;
+  --mds-type-display-profit-font: var(--mds-font-display);
+  --mds-type-display-profit-size: 2.75rem;
+  --mds-type-display-profit-line: 3.25rem;
+  --mds-type-display-profit-weight: 500;
   --mds-type-amount-input-font: var(--mds-font-display);
   --mds-type-amount-input-size: 2rem;
   --mds-type-amount-input-line: 2.5rem;
@@ -298,7 +302,7 @@
   --mds-type-notification-name-font: var(--mds-font-text);
   --mds-type-notification-name-size: 0.9375rem;
   --mds-type-notification-name-line: 1.5rem;
-  --mds-type-notification-name-weight: 700;
+  --mds-type-notification-name-weight: 600;
   --mds-type-notification-name-read-font: var(--mds-font-text);
   --mds-type-notification-name-read-size: 0.9375rem;
   --mds-type-notification-name-read-line: 1.5rem;
@@ -315,6 +319,8 @@
   --mds-type-chart-balance-line: 1.75rem;
   --mds-type-chart-detail-line: 1.125rem;
   --mds-type-chart-quad-number-medium-2-size: 1.25rem;
+  --mds-type-chart-quad-number-21-size: 1.3125rem;
+  --mds-type-chart-quad-number-15-size: 0.9375rem;
   --mds-type-chart-ring-total-2-size: 1.25rem;
   --mds-type-chart-ring-total-line: 2rem;
   --mds-type-chart-ring-total-size: 1.5rem;
@@ -428,6 +434,7 @@
   --mds-layout-money-tile-padding-compact-end: 10px;
   --mds-layout-money-tile-word-height: 24px;
   --mds-layout-chart-card-padding-block: 18px;
+  --mds-layout-needs-you-row: 60px;
   --mds-layout-chart-balance-empty-gap: 14px;
   --mds-layout-chart-change-gap: 3px;
   --mds-layout-chart-detail-padding-block: 5px;
@@ -466,8 +473,11 @@
   --mds-radius-photo-crop-square: 22%;
   --mds-radius-notification-card: 20px;
   --mds-radius-chart-detail: 9px;
+  --mds-radius-chart-bar: 5px;
+  --mds-radius-chart-bar-previous: 7px;
   --mds-radius-chart-swatch: 3px;
   --mds-radius-money-quad-inner: 8px;
+  --mds-radius-segment-rounded: 9px;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -528,6 +538,7 @@
   --mds-size-choice-grid-2col-max: 279px;
   --mds-size-filter-cell: 56px;
   --mds-size-segmented: 48px;
+  --mds-size-segmented-compact: 44px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
   --mds-size-bar-button: 40px;
@@ -680,10 +691,13 @@
   --mds-size-chart-balance: 220px;
   --mds-size-chart-balance-empty: 84px;
   --mds-size-chart-balance-swatch: 10px;
-  --mds-size-chart-quad-cell: 124px;
-  --mds-size-chart-quad-center: 47px;
-  --mds-size-chart-quad-center-small: 40px;
-  --mds-size-chart-quad-name: 38px;
+  --mds-size-chart-quad-cell: 110px;
+  --mds-size-chart-quad-center: 37px;
+  --mds-size-chart-quad-center-small: 31px;
+  --mds-size-chart-quad-name: 34px;
+  --mds-size-chart-quad-max: 78px;
+  --mds-size-chart-quad-max-small: 60px;
+  --mds-size-chart-quad-least: 7px;
   --mds-size-chart-ring: 10rem;
   --mds-size-chart-ring-amount: 4.375rem;
   --mds-size-chart-tank-height: 50px;
@@ -754,6 +768,14 @@
   --mds-size-chart-axis-width: 30px;
   --mds-size-hero-trend-stroke: 2.5px;
   --mds-size-hero-trend-previous-stroke: 1.5px;
+  --mds-size-hero-profit-height: 132px;
+  --mds-size-hero-profit-pad: 14px;
+  --mds-size-hero-profit-dot: 12px;
+  --mds-size-hero-profit-dot-ring: 3px;
+  --mds-size-hero-profit-key: 16px;
+  --mds-size-chart-plot-height: 168px;
+  --mds-size-chart-badge-lift: 34px;
+  --mds-size-chart-legend-swatch: 10px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -1135,6 +1157,9 @@
   /* quality.skeleton-widths = ["72%","48%"] — not emitted as CSS vars (non-numeric array; see tokens.ts). */
   --mds-quality-chart-area-opacity: 0.08;
   --mds-quality-bar-width-ratio: 0.6;
+  --mds-quality-chart-quad-text-share: 0.88;
+  --mds-quality-chart-quad-text-share-medium: 0.82;
+  --mds-quality-chart-quad-text-share-small: 0.74;
   --mds-quality-photo-columns: 3;
   --mds-quality-notification-row-gone-opacity: 0.55;
   --mds-quality-photo-crop-control-disabled-opacity: 0.5;

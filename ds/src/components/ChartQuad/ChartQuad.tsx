@@ -1,40 +1,45 @@
 /**
- * ChartQuad.tsx — أربعة أرقام حول رقم رئيسي في مربع.
+ * ChartQuad.tsx — أربعة أرقام حول رقم رئيسي في دائرة (لوحة المؤشرات
+ * 2.0 §4.3، الصور D01 وD04 وD06 — ROUND-FIX د4).
  *
- * - كل لون عمود يخرج من الوسط: اليمين يمتد يميناً، واليسار يساراً.
- *   طوله بنسبة رقمه إلى أكبر الأربعة، و«يقف قبل النص» دائماً: لا يمر
- *   تحت الكلام أبداً.
- * - عيب المالك (المنسق 27/12، أرقام مشروعك): هالة بيضاء (text-shadow
- *   في ChartQuad.css) حول النص والأرقام فوق الخلايا الملونة («عليك
- *   1,472.000» و«قادمة 17»). أُلغيت الطبقة المكررة التي ترسم النص
- *   بلون الورق وهالته، وصار العمود يقف عند حد النص فلا يجد النصُّ
- *   تحته لوناً قط — تباينه على الأرضية المحايدة وحدها (نص داكن على
- *   ‎#EEF1F3 ≈ 12:1 ≥ 4.5 كما طلب المالك).
- * - النص لا يتغير لونه ولا مكانه. حيث لا يتسع الرقم حصته تُقاس
- *   الحصة بعد الرسم فتتسع على حساب العمود (العمود يقصر)؛ وإن لم يبق
- *   للعمود أثر مرئي (أقل عمود) أو لم يتسع رقم المربع ولو بأصغر خط
- *   — صار المربع كله قائمة بلا أعمدة (نمط «الخط الكبير» نفسه): مبلغ
- *   السبع خانات (1,472,000.000) لا يُقصّ ولا يتداخل على أي عرض.
- * - الصفر والناقص والسالب بلا عمود. ومخفية: الأربعة بطول واحد.
- * - بخط كبير جداً: قائمة بلا أعمدة (قاعدة الحاوية كما كانت).
+ * - **ربع دائرة في كل مربع**، يبدأ من حافة الدائرة ويكبر إلى الخارج حسب
+ *   رقمه. المساحة هي التي تتبع الرقم لا نصف القطر (نصف القطر يجعل الضعف
+ *   يبدو أربعة أضعاف): نصف قطر الربع = الجذر التربيعي لـ(د² + (الرقم ÷
+ *   أكبر الأربعة) × (ك² − د²))، د = نصف قطر الدائرة، ك = أكبر نصف قطر.
+ *   أقل سُمك ظاهر 7، والصفر بلا ربع.
+ * - الربع لا يلمس اسماً ولا رقماً مهما كبر: نص كل مربع يحجز جانبه
+ *   الخارجي بعرض يخرج من مربع الربع في أكبر حجمه. الاسم على الطرف
+ *   الخارجي (فوق في العلويين وتحت في السفليين) والرقم تحته على المحور
+ *   نفسه، ولا يتحركان أبداً (خمس الحالات في MICRO-DASHBOARD-quad.html).
+ * - عيب المالك (المنسق 27/12): رقم أعرض من حصته يُقاس بعد الرسم فتتسع
+ *   حصته؛ وإن لم يتسع رقم الدائرة ولو بأصغر خط صارت البطاقة قائمة
+ *   (الخط الكبير كذلك، §7: الرقم الرئيسي ثم أربعة صفوف بلونها واسمها
+ *   ورقمها بلا أرباع).
+ * - كان الشكل أعمدة تخرج من مربع (25/12)؛ صار الأرباع المعتمدة.
  */
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen } from '../../lib/chart-kit/index';
+import { tokens } from '../../tokens/tokens';
 import type { ChartQuadProps } from './ChartQuad.types';
 import './ChartQuad.css';
 
-/** أقل عمود ظاهر: عُشر المربع. */
-const LEAST = 0.1;
-/** كل الأعمدة حين تُخفى المبالغ. يقف قبل النص. */
-const HIDDEN_SIZE = 0.34;
+/** The circle's radius and the quarter's largest radius (4.3's table, 385+). */
+const QUAD_R = tokens.size['chart-quad-center'];
+const QUAD_MAX = tokens.size['chart-quad-max'];
+/** أقل سُمك ظاهر للربع (4.3). */
+const QUAD_LEAST = tokens.size['chart-quad-least'];
 /** أرضية خط رقم المربع — تحتها تصير القائمة. */
 const CENTER_MIN_FS = 11;
 
-/** من 0 (بلا عمود) إلى 1 (حتى الطرف). */
-function barSize(value: number | null, largest: number): number {
-  if (value === null || !(value > 0) || largest <= 0) return 0;
-  return Math.max(LEAST, value / largest);
+/** The quarter's place between the circle's edge (0) and its largest radius
+ *  (1), by the AREA rule of 4.3: radius = √(d² + (value ÷ largest) × (k² − d²)).
+ *  0 = no quarter (zero or missing). */
+export function quarterSize(value: number | null, largest: number): number {
+  if (value === null || !(value > 0) || largest <= 0 || QUAD_MAX <= QUAD_R) return 0;
+  const share = Math.min(1, value / largest);
+  const radius = Math.sqrt(QUAD_R * QUAD_R + share * (QUAD_MAX * QUAD_MAX - QUAD_R * QUAD_R));
+  return Math.max(QUAD_LEAST / (QUAD_MAX - QUAD_R), (radius - QUAD_R) / (QUAD_MAX - QUAD_R));
 }
 
 /** درجة حجم الخط: 1 العادي، ثم أصغر كلما كبر الرقم. */
@@ -69,8 +74,11 @@ export function ChartQuad({
   const { seen } = useOnScreen(listRef);
   const largest = Math.max(0, ...items.map((item) => item.value ?? 0));
   const widest = Math.max(0, ...items.map((item) => Math.abs(item.value ?? 0)));
-  const numberStep = hidden ? 1 : step(widest, [1_000, 10_000, 1_000_000]);
-  const centerStep = hidden ? 1 : step(Math.abs(center.value ?? 0), [10_000, 100_000, 1_000_000]);
+  /* 4.3: the four numbers share ONE size, set by the largest — the base, then
+     the step from 1,000, then from 10,000; the circle's number 18, then 15
+     from 10,000, then 13 from 100,000. */
+  const numberStep = step(widest, [1_000, 10_000, 10_000]);
+  const centerStep = step(Math.abs(center.value ?? 0), [10_000, 100_000, 100_000]);
   const words = { hidden, hiddenLabel, missingLabel };
 
   /* أرقام مشروعك (أمر المنسق 27/12): القائمة حين لا يتسع الرقم —
@@ -179,17 +187,21 @@ export function ChartQuad({
           </span>
         </li>
         {items.map((item, index) => {
-          const size = hidden && item.value !== null ? HIDDEN_SIZE : barSize(item.value, largest);
+          /* D02: hidden amounts keep every quarter at its true size (the charts
+             keep their shapes); only the figures become «••••». */
+          const size = quarterSize(item.value, largest);
           const bar: BarStyle = {
             '--mds-chart-quad-size': size.toFixed(3),
             '--mds-chart-quad-color': item.color,
           };
           return (
             <li key={item.id} className={`mds-chart-quad-cell mds-chart-quad-cell--${index + 1}`} style={bar}>
+              {/* The quarter: a disc's quarter on the cell's inner corner (the
+                  cross's side), growing outward; none for zero. */}
               {size > 0 ? (
-                <span className="mds-chart-quad-bar" aria-hidden="true" />
+                <span className="mds-chart-quad-quarter" aria-hidden="true" />
               ) : (
-                <span className="mds-chart-quad-bar mds-chart-quad-bar--none" aria-hidden="true" />
+                <span className="mds-chart-quad-quarter mds-chart-quad-quarter--none" aria-hidden="true" />
               )}
               <span className="mds-chart-quad-text">
                 <span className="mds-chart-quad-name">{item.name}</span>
