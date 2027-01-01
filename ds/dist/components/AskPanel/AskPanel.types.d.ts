@@ -65,8 +65,16 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
     suggestions?: (string | {
         text: string;
         line?: string;
-        icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note';
+        icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' | 'advice' | 'product' | 'tasks';
     })[];
+    /** ASK-2 (البند 9): أهم شيء اليوم، سطر واحد فوق الأمثلة في البداية. ضغطه
+     *  يفتح أمره. لا شيء مهم: لا يُمرَّر. يغيب أثناء الكتابة والتسجيل.
+     *  `waiting` لما فات موعده، والباقي `neutral`. */
+    notice?: {
+        label: string;
+        tone?: 'waiting' | 'neutral';
+        onPress: () => void;
+    };
     /** MICRO-R8: ما كتبه المستخدم. يظهر بلون مختلف داخل القائمة العمودية. */
     match?: string;
     /** MICRO-R8: `list` = كل اقتراح في سطر كامل، تحت بعض، بلا قص. للبداية ولأثناء الكتابة. الافتراضي `row`. */
@@ -115,7 +123,19 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  and the minute, cancelled at «ألغِ» and a host stop). On `ended`
      *  the panel moves the focus to its SEND button — never the field
      *  (VOICE §6: the field's focus would open the keyboard). */
-    onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled', note?: 'silence' | 'minute') => void;
+    onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled', note?: 'silence' | 'minute' | 'saved') => void;
+    /** ASK-2-3: النص يصل بعد ✓. التطبيق يبلّغ أين وصل التسجيل:
+     *  `silent` و`heard` و`working` كما في `VoiceInput.stage`.
+     *  `failed` تعذّر التحويل · `offline` انقطع الإنترنت · `saved` تسجيل بقي
+     *  من قبل، والآن يمكن تحويله. الثلاثة شريط فوق مربع الكتابة، والمربع يبقى
+     *  للكتابة، والميكروفون ينتظر حتى يُحوَّل التسجيل أو يُحذف.
+     *  `time` مدة التسجيل («0:12»). `onRetry` يحوّله، و`onRemove` يحذفه. */
+    voice?: {
+        state: 'silent' | 'heard' | 'working' | 'failed' | 'offline' | 'saved';
+        time?: string;
+        onRetry?: () => void;
+        onRemove?: () => void;
+    };
     /** Decision 86 §4 case 11: the browser has no speech recognition — the
      *  host reports it and the mic never renders in the box (VoiceInput's
      *  own `supported=false`: no button). Its «التسجيل غير متاح في هذا

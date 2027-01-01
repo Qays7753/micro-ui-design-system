@@ -34,3 +34,10 @@
     animation: none;
   }
 }
+
+/* ---- ASK-2 ---- */
+
+/* انتهى الحد: متى يعود، ثم ما بقي يعمل. كل جملة في سطرها. */
+.mds-ask-limit-line {
+  display: block;
+}

@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
+import type React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -788,5 +789,142 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     expect(container.querySelector('.mds-voice-note')).toBeNull();
     press(screen.getByRole('button', { name: ar['voice.start'].text }));
     expect(line()).toBeNull();
+  });
+});
+
+describe('AskPanel — أهم شيء اليوم (ASK-2، البند 9)', () => {
+  it('فوق الأمثلة، ويُضغط، ويغيب مع الكتابة', () => {
+    const open = vi.fn();
+    const { container } = render(<AskPanel label="المالية" notice={{ label: 'دفعة فات موعدها منذ يومين', tone: 'waiting', onPress: open }} suggestions={['كم ربحت؟']} suggestionsLayout="list" onDismiss={() => {}} />);
+    const line = screen.getByRole('button', { name: /دفعة فات موعدها/ });
+    const first = container.querySelector('.mds-ask-suggestion') as HTMLElement;
+    expect(line.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(line);
+    expect(open).toHaveBeenCalled();
+    fireEvent.change(container.querySelector('textarea, input') as HTMLElement, { target: { value: 'كم' } });
+    expect(screen.queryByRole('button', { name: /دفعة فات موعدها/ })).toBeNull();
+  });
+});
+
+describe('AskPanel — النص يصل بعد ✓ (ASK-2-3)', () => {
+  type Voice = NonNullable<React.ComponentProps<typeof AskPanel>['voice']>;
+  const cb = () => ({ onRecordingChange: vi.fn(), onChange: vi.fn(), onRetry: vi.fn(), onRemove: vi.fn() });
+  const ui = (c: ReturnType<typeof cb>, state?: Voice['state'], more: Partial<React.ComponentProps<typeof AskPanel>> = {}) => (
+    <AskPanel label="Zman Greens" onDismiss={() => {}} onRecordingChange={c.onRecordingChange} onChange={c.onChange}
+      voice={state ? { state, time: '0:12', onRetry: c.onRetry, onRemove: c.onRemove } : undefined} {...more} />
+  );
+  const button = (key: 'voice.start' | 'voice.stop' | 'voice.cancel') => screen.getByRole('button', { name: ar[key].text });
+  const flush = () => act(async () => { await Promise.resolve(); });
+
+  it('✓ تنتظر ولا تقول «لم يُلتقط صوت»، ثم يصل النص إلى الحقل ولا يُرسل', async () => {
+    const c = cb();
+    const onSend = vi.fn();
+    const { rerender, container } = render(ui(c, 'heard', { onSend }));
+    press(button('voice.start'));
+    press(button('voice.stop'));
+    expect(c.onRecordingChange).toHaveBeenLastCalledWith(true, 'ended', undefined);
+    expect(container.textContent).toContain(ar['voice.converting'].text);
+    expect(container.textContent).not.toContain(ar['voice.heardNothing'].text);
+    rerender(ui(c, 'working', { onSend }));
+    rerender(ui(c, 'working', { onSend, transcript: 'كم ربحت' }));
+    await flush();
+    expect(c.onChange).toHaveBeenLastCalledWith('كم ربحت');
+    expect(c.onChange).toHaveBeenCalledTimes(1);
+    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', undefined);
+    expect(onSend).not.toHaveBeenCalled();
+  });
+  it('«ألغِ» أثناء الانتظار: لا نص، والحقل كما كان', async () => {
+    const c = cb();
+    const { rerender, container } = render(ui(c, 'heard'));
+    press(button('voice.start'));
+    press(button('voice.stop'));
+    rerender(ui(c, 'working'));
+    press(button('voice.cancel'));
+    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'cancelled', undefined);
+    rerender(ui(c, 'working', { transcript: 'وصل متأخراً' }));
+    await flush();
+    expect(c.onChange).not.toHaveBeenCalled();
+    expect(container.textContent).not.toContain(ar['voice.converting'].text);
+  });
+  it('الفشل: التسجيل باقٍ، والمربع للكتابة، والمحاولة الثانية تضيف النص بعد المكتوب', async () => {
+    const c = cb();
+    const { rerender, container } = render(ui(c, 'heard'));
+    press(button('voice.start'));
+    press(button('voice.stop'));
+    rerender(ui(c, 'working'));
+    rerender(ui(c, 'failed'));
+    await flush();
+    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'saved');
+    expect(screen.getByText(ar['voice.convertFailed'].text)).toBeTruthy();
+    expect((button('voice.start') as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(container.querySelector('textarea') as HTMLElement, { target: { value: 'مرحباً' } });
+    press(screen.getByRole('button', { name: ar['ask.retry'].text }));
+    expect(c.onRetry).toHaveBeenCalled();
+    rerender(ui(c, 'working'));
+    await flush();
+    expect(container.textContent).toContain(ar['voice.converting'].text);
+    rerender(ui(c, 'working', { transcript: 'كم ربحت' }));
+    await flush();
+    expect(c.onChange).toHaveBeenLastCalledWith('مرحباً كم ربحت');
+  });
+  it('انتهى التحويل بلا نص: سطر الصمت', async () => {
+    const c = cb();
+    const { rerender } = render(ui(c, 'heard'));
+    press(button('voice.start'));
+    press(button('voice.stop'));
+    rerender(ui(c, 'working'));
+    rerender(ui(c));
+    await flush();
+    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'silence');
+    expect(screen.getByText(ar['voice.heardNothing'].text)).toBeTruthy();
+  });
+  it('خرج من التطبيق أثناء التسجيل: يتوقف، ويبقى التسجيل مع زرّيه', async () => {
+    const c = cb();
+    const { rerender } = render(ui(c, 'heard'));
+    press(button('voice.start'));
+    rerender(ui(c, 'saved'));
+    await flush();
+    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'saved');
+    press(screen.getByRole('button', { name: ar['voice.remove'].text }));
+    expect(c.onRemove).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: ar['voice.convert'].text })).toBeTruthy();
+  });
+  it('انقطع الإنترنت أثناء التسجيل: يكمل، و✓ تعمل، ثم يُحفظ بلا زر تحويل', async () => {
+    const c = cb();
+    const { rerender } = render(ui(c, 'heard'));
+    press(button('voice.start'));
+    rerender(ui(c, 'heard', { state: 'offline' }));
+    await flush();
+    expect((button('voice.stop') as HTMLButtonElement).disabled).toBe(false);
+    press(button('voice.stop'));
+    rerender(ui(c, 'offline', { state: 'offline' }));
+    await flush();
+    expect(screen.getByText(/محفوظ على هاتفك، ومدته/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: ar['voice.convert'].text })).toBeNull();
+  });
+  it('10 ثوانٍ: كلام مسموع لا يتوقف، والصمت يتوقف كما كان', () => {
+    vi.useFakeTimers();
+    const c = cb();
+    const a = render(ui(c, 'heard'));
+    press(button('voice.start'));
+    act(() => { vi.advanceTimersByTime(15000); });
+    expect(button('voice.stop')).toBeTruthy();
+    a.unmount();
+    render(ui(c, 'silent'));
+    press(button('voice.start'));
+    for (let i = 0; i < 12; i += 1) act(() => { vi.advanceTimersByTime(1000); });
+    expect(c.onRecordingChange).toHaveBeenLastCalledWith(false, 'ended', 'silence');
+    vi.useRealTimers();
+  });
+  it('نقرة «أعد المحاولة» لا تقع على السؤال الذي صار مكانها', () => {
+    const c = cb();
+    const onSuggestion = vi.fn();
+    render(ui(c, 'failed', { suggestions: ['كم ربحت؟'], onSuggestion }));
+    const retry = screen.getByRole('button', { name: ar['ask.retry'].text });
+    fireEvent.pointerDown(retry, { button: 0, pointerType: 'touch', pointerId: 1 });
+    fireEvent.pointerUp(retry, { button: 0, pointerType: 'touch', pointerId: 1 });
+    fireEvent.click(screen.getByRole('button', { name: 'كم ربحت؟' }), { detail: 1 });
+    expect(c.onRetry).toHaveBeenCalledTimes(1);
+    expect(onSuggestion).not.toHaveBeenCalled();
   });
 });

@@ -58,3 +58,48 @@
 
 .mds-ask-consent-actions > :first-child { flex: 3 1 10rem; }
 .mds-ask-consent-actions > :last-child { flex: 2 1 6rem; }
+
+/* ---- ASK-2 ---- */
+
+.mds-ask-consent-title,
+.mds-ask-consent-returned,
+.mds-ask-consent-project,
+.mds-ask-consent-failed {
+  margin: 0;
+}
+
+.mds-ask-consent-list {
+  display: grid;
+  gap: var(--mds-space-8);
+  margin: 0;
+  /* النص تحت كلمة «يُرسل»، لا تحت أيقونتها. */
+  padding: 0;
+  padding-inline-start: var(--mds-space-20);
+  list-style: none;
+}
+
+.mds-ask-consent-list > li {
+  display: grid;
+}
+
+.mds-ask-consent-failed {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* تم: سطر واحد مكان البطاقة. */
+.mds-ask-consent-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--mds-space-8);
+  min-block-size: var(--mds-size-touch-min);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-consent-done > .mds-ask-consent-text {
+  flex: 1 1 50%;
+  font-weight: var(--mds-type-body-weight);
+}

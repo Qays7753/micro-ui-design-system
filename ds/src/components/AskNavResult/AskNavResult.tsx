@@ -10,6 +10,7 @@
  *  «لم يعد موجوداً» line shows; the press is gone with it.
  */
 import { t } from '../../i18n/ar';
+import { StatusBadge } from '../StatusBadge/index';
 import { usePress } from '../../lib/use-press';
 import type { AskNavResultProps } from './AskNavResult.types';
 import './AskNavResult.css';
@@ -17,6 +18,8 @@ import './AskNavResult.css';
 export function AskNavResult({
   label,
   children,
+  status,
+  openLabel,
   gone = false,
   onPress,
   className,
@@ -27,6 +30,9 @@ export function AskNavResult({
 }: AskNavResultProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => !gone && onPress?.(), disabled: gone });
 
+  /* ASK-2: ما حُذف لا يُفتح ولا حالة له. */
+  const foot = !gone && Boolean(status || openLabel);
+
   return (
     <div
       ref={ref}
@@ -34,10 +40,11 @@ export function AskNavResult({
       style={style}
       role="link"
       tabIndex={gone ? -1 : 0}
-      aria-label={gone ? t('manage.gonePair', { label, gone: t('ask.gone') }) : label}
+      aria-label={gone ? t('manage.gonePair', { label, gone: t('ask.gone') }) : status ? t('ask.navStatus', { label, status: status.label }) : label}
       className={[
         'mds-ask-nav-result',
         gone ? 'mds-ask-nav-result--gone' : '',
+        foot || (gone && (status || openLabel)) ? 'mds-ask-nav-result--framed' : '',
         isPressed ? 'mds-ask-nav-result--pressed' : '',
         className,
       ]
@@ -47,7 +54,15 @@ export function AskNavResult({
       {...pressProps}
       {...rest}
     >
-      <div className="mds-ask-nav-result-card">{children}</div>
+      <div className="mds-ask-nav-result-card">
+        {children}
+        {foot ? (
+          <div className="mds-ask-nav-result-foot">
+            {status ? <StatusBadge tone={status.tone} label={status.label} /> : null}
+            {openLabel ? <span className="mds-ask-nav-result-open mds-type-label-strong">{openLabel}</span> : null}
+          </div>
+        ) : null}
+      </div>
       {gone ? <span className="mds-ask-nav-result-gone mds-type-caption">{t('ask.gone')}</span> : null}
     </div>
   );
