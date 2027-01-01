@@ -234,7 +234,7 @@ ID_PROBE_JS = """
 # scrolls every element into the viewport before pressing it (a mouse event
 # outside the viewport never hits the element and would fake a violation).
 CENTER_JS = """
-(args) => {
+async (args) => {
   let el = document.querySelector(`[data-ds-state-probe="${args.i}"]`);
   if (!el && args.path) {
     el = document.querySelector(args.path);
@@ -255,9 +255,33 @@ CENTER_JS = """
   }
 
   if (!el) return null;
-  el.scrollIntoView({ block: 'center' });
+  // 390(أ): the press must land ON the element. After scrollIntoView the
+  // hit-test can disagree with the rect just read (WebKit, a sticky bar over
+  // the element's corner): wait two frames, then take the first point of the
+  // element's box that elementFromPoint resolves to the element or a child
+  // of it. A second scroll is tried once. No such point: the element is
+  // reported covered (by what), never pressed on a neighbour.
+  const frames = () => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+  const hit = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === el || el.contains(t)); };
+  const point = () => {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return null;
+    const xs = [0.5, 0.3, 0.7, 0.15, 0.85], ys = [0.5, 0.3, 0.7, 0.15, 0.85];
+    for (const fy of ys) for (const fx of xs) {
+      const x = r.x + r.width * fx, y = r.y + r.height * fy;
+      if (x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight && hit(x, y)) return { x, y };
+    }
+    return null;
+  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    el.scrollIntoView({ block: 'center' });
+    await frames();
+    const p = point();
+    if (p) return p;
+  }
   const r = el.getBoundingClientRect();
-  return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  return { x: r.x + r.width / 2, y: r.y + r.height / 2, covered: t ? (t.tagName + '.' + String(t.className).slice(0, 40)) : 'nothing' };
 }
 """
 
@@ -521,107 +545,11 @@ def run(gate: Gate, target, args):
                         overlays_before = page.evaluate(OVERLAYS_JS)
                         await_stable = page.evaluate(STABLE_JS, arg)
                         base = page.evaluate(SNAPSHOT_JS, arg)
-                        # --- :active via a real press (mouse down, hold) ---
-                        center = page.evaluate(CENTER_JS, arg)
-                        if center is None or base is None or not await_stable:
-                            problems.append(f"<{el['tag']}> «{el['text']}» vanished from the page mid-scan")
-                            continue
-                        # An element ALREADY disabled at rest is not
-                        # interactive: pointer events are suppressed on
-                        # disabled controls, so touch-silence is the
-                        # CORRECT 23.2 behavior — the disabled probe below
-                        # owns its styling. Press it anyway (a disabled
-                        # specimen must never open an overlay either), but
-                        # exempt it from the :active assertion only.
-                        press_exempt = page.evaluate(
-                            "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
-                            "if (!el && args.path) { el = document.querySelector(args.path); }"
-                            "return el ? el.disabled === true : false; }", arg)
-                        page.mouse.move(center["x"], center["y"])
-                        page.mouse.down()
-                        # :active sampled WHILE HELD at three cumulative
-                        # times (70/150/260ms): a heavy page (WebKit,
-                        # 280+ elements) can start the pressed transition
-                        # late, so a single 120ms snapshot may catch the
-                        # resting value mid-jitter. A REAL pressed style
-                        # lasts as long as the finger is down — the state
-                        # counts as changed when ANY sample differs. A
-                        # silent button differs at NONE (stronger, not
-                        # weaker: three chances to catch a real press,
-                        # zero tolerance for silence).
-                        active = None
-                        for ms in (70, 80, 110):
-                            page.wait_for_timeout(ms)
-                            active = page.evaluate(SNAPSHOT_JS, arg)
-                            if active is not None and active != base:
-                                break
-                        page.mouse.up()
-                        if not press_exempt and (active is None or active == base):
-                            problems.append(
-                                f"<{el['tag']}> «{el['text']}» shows no :active style change "
-                                "(23.2: الضغط يغيّر الخلفية/الشكل)")
-                            if os.environ.get("DS_STATES_DEBUG"):
-                                # diagnosis only — no measurement changes
-                                print(f"DBG active «{el['text']}» i={el['i']} sec={el['sec']} tag={el['tag']}", flush=True)
-                                print(f"  base   = {base}", flush=True)
-                                print(f"  active = {active}", flush=True)
-                                live = page.evaluate(
-                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
-                                    "if (!el && args.path) { el = document.querySelector(args.path); }"
-                                    "return el ? (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 32) + '/' + el.closest('section[id]')?.id : null; }", arg)
-                                print(f"  live   = {live}", flush=True)
-                                # #88's transient: WHO covered the press at
-                                # this very moment — the top element at the
-                                # press point, its rect and stage membership,
-                                # and the fixed dialogs alive right now.
-                                # Diagnosis only; no measurement changes.
-                                cover = page.evaluate(
-                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
-                                    "if (!el && args.path) { el = document.querySelector(args.path); }"
-                                    "if (!el) return 'no-node';"
-                                    "const r = el.getBoundingClientRect();"
-                                    "const cx = r.x + r.width / 2, cy = r.y + r.height / 2;"
-                                    "const t = document.elementFromPoint(cx, cy);"
-                                    "if (!t) return 'no-top (point outside viewport — el rect y=' + Math.round(r.top) + '..' + Math.round(r.bottom) + ')';"
-                                    "const tr = t.getBoundingClientRect();"
-                                    "const stage = t.closest('.lab-sheet-stage');"
-                                    "const dialogs = Array.from(document.querySelectorAll('[role=\"dialog\"]').values())"
-                                    "  .filter((d) => d.getClientRects().length > 0 && getComputedStyle(d).position === 'fixed');"
-                                    "return t.tagName + '.' + String(t.className).slice(0, 44) + ' rect=[' + Math.round(tr.top) + ',' + Math.round(tr.bottom) + ']'"
-                                    "  + ' stage=' + (stage ? 'yes' : 'no') + ' fixedDialogs=' + dialogs.length;"
-                                    "}", arg)
-                                print(f"  cover  = {cover}", flush=True)
-                        # --- Per-press isolation: a press that OPENED a new
-                        # overlay must be closed the user's way (Escape, then
-                        # the backdrop) and the exit motion waited out, so the
-                        # NEXT element is never pressed under an open sheet —
-                        # exactly the world the user lives in. An overlay that
-                        # refuses to close is itself a violation (recorded,
-                        # never skipped). ---
-                        # Close ONLY what THIS press opened (new_overlays).
-                        # Escape is a window-level keydown every mounted Sheet
-                        # hears — firing it while the lab's inline sheet
-                        # SPECIMEN (a permanently-open stage) is on the page
-                        # would close the specimen too and remount it
-                        # (sheetSampleKey), removing the very button under
-                        # probe. The specimen is not the user's overlay; the
-                        # press-opened app sheet is. (measured:
-                        # DIV.mds-sheet--closing removed from lab-sheet-stage
-                        # by the blind Escape — the 8 flapping :disabled
-                        # violations' root cause).
-                        overlays_after = page.evaluate(OVERLAYS_JS)
-                        new_overlays = [o for o in overlays_after if o not in overlays_before]
-                        if new_overlays:
-                            stuck = page.evaluate(ISOLATE_JS)
-                            if stuck:
-                                problems.append(
-                                    f"«{stuck[0]}» ورقة لا تُغلق "
-                                    "(Escape والخلفية كلاهما يفشل — 23.11/23.15)")
-                            else:
-                                # the exit motion played; rest before the next
-                                # element's resting-state snapshot
-                                page.wait_for_timeout(150)
-                        # --- :disabled (native buttons only) ---
+                        # --- :disabled (native buttons only) — BEFORE the press (390ب):
+                        # a button that removes itself by its press («امسح البحث»)
+                        # was gone before this probe ran; its disabled style
+                        # is measured first, the element is restored, then
+                        # pressed. Same requirement, honest order. ---
                         if el["tag"] == "button":
                             # An element ALREADY disabled at rest (a garden
                             # specimen of the unavailable state — §3.6's
@@ -773,6 +701,113 @@ def run(gate: Gate, target, args):
                                             "if (!el && args.path) { el = document.querySelector(args.path); }"
                                             "return el ? el.getAttribute('aria-label') + '/' + (el.disabled ? 'dis' : 'en') + '/' + el.closest('section[id]')?.id : null; }", arg)
                                         print(f"  live    = {live}", flush=True)
+                        # --- :active via a real press (mouse down, hold) ---
+                        center = page.evaluate(CENTER_JS, arg)
+                        if center is None or base is None or not await_stable:
+                            problems.append(f"<{el['tag']}> «{el['text']}» vanished from the page mid-scan")
+                            continue
+                        if center.get("covered"):
+                            # 390(أ): no point of the element answers the hit-test —
+                            # pressed anyway it would land on a neighbour. Reported
+                            # as covered (a real finding: something sits over it).
+                            problems.append(f"<{el['tag']}> «{el['text']}» is covered by {center['covered']} — no point of it takes a press (23.2 not measurable here)")
+                            page.evaluate(CLEANUP_JS)
+                            continue
+                        # An element ALREADY disabled at rest is not
+                        # interactive: pointer events are suppressed on
+                        # disabled controls, so touch-silence is the
+                        # CORRECT 23.2 behavior — the disabled probe below
+                        # owns its styling. Press it anyway (a disabled
+                        # specimen must never open an overlay either), but
+                        # exempt it from the :active assertion only.
+                        press_exempt = page.evaluate(
+                            "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                            "if (!el && args.path) { el = document.querySelector(args.path); }"
+                            "return el ? el.disabled === true : false; }", arg)
+                        page.mouse.move(center["x"], center["y"])
+                        page.mouse.down()
+                        # :active sampled WHILE HELD at three cumulative
+                        # times (70/150/260ms): a heavy page (WebKit,
+                        # 280+ elements) can start the pressed transition
+                        # late, so a single 120ms snapshot may catch the
+                        # resting value mid-jitter. A REAL pressed style
+                        # lasts as long as the finger is down — the state
+                        # counts as changed when ANY sample differs. A
+                        # silent button differs at NONE (stronger, not
+                        # weaker: three chances to catch a real press,
+                        # zero tolerance for silence).
+                        active = None
+                        for ms in (70, 80, 110):
+                            page.wait_for_timeout(ms)
+                            active = page.evaluate(SNAPSHOT_JS, arg)
+                            if active is not None and active != base:
+                                break
+                        page.mouse.up()
+                        if not press_exempt and (active is None or active == base):
+                            problems.append(
+                                f"<{el['tag']}> «{el['text']}» shows no :active style change "
+                                "(23.2: الضغط يغيّر الخلفية/الشكل)")
+                            if os.environ.get("DS_STATES_DEBUG"):
+                                # diagnosis only — no measurement changes
+                                print(f"DBG active «{el['text']}» i={el['i']} sec={el['sec']} tag={el['tag']}", flush=True)
+                                print(f"  base   = {base}", flush=True)
+                                print(f"  active = {active}", flush=True)
+                                live = page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path); }"
+                                    "return el ? (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 32) + '/' + el.closest('section[id]')?.id : null; }", arg)
+                                print(f"  live   = {live}", flush=True)
+                                # #88's transient: WHO covered the press at
+                                # this very moment — the top element at the
+                                # press point, its rect and stage membership,
+                                # and the fixed dialogs alive right now.
+                                # Diagnosis only; no measurement changes.
+                                cover = page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path); }"
+                                    "if (!el) return 'no-node';"
+                                    "const r = el.getBoundingClientRect();"
+                                    "const cx = r.x + r.width / 2, cy = r.y + r.height / 2;"
+                                    "const t = document.elementFromPoint(cx, cy);"
+                                    "if (!t) return 'no-top (point outside viewport — el rect y=' + Math.round(r.top) + '..' + Math.round(r.bottom) + ')';"
+                                    "const tr = t.getBoundingClientRect();"
+                                    "const stage = t.closest('.lab-sheet-stage');"
+                                    "const dialogs = Array.from(document.querySelectorAll('[role=\"dialog\"]').values())"
+                                    "  .filter((d) => d.getClientRects().length > 0 && getComputedStyle(d).position === 'fixed');"
+                                    "return t.tagName + '.' + String(t.className).slice(0, 44) + ' rect=[' + Math.round(tr.top) + ',' + Math.round(tr.bottom) + ']'"
+                                    "  + ' stage=' + (stage ? 'yes' : 'no') + ' fixedDialogs=' + dialogs.length;"
+                                    "}", arg)
+                                print(f"  cover  = {cover}", flush=True)
+                        # --- Per-press isolation: a press that OPENED a new
+                        # overlay must be closed the user's way (Escape, then
+                        # the backdrop) and the exit motion waited out, so the
+                        # NEXT element is never pressed under an open sheet —
+                        # exactly the world the user lives in. An overlay that
+                        # refuses to close is itself a violation (recorded,
+                        # never skipped). ---
+                        # Close ONLY what THIS press opened (new_overlays).
+                        # Escape is a window-level keydown every mounted Sheet
+                        # hears — firing it while the lab's inline sheet
+                        # SPECIMEN (a permanently-open stage) is on the page
+                        # would close the specimen too and remount it
+                        # (sheetSampleKey), removing the very button under
+                        # probe. The specimen is not the user's overlay; the
+                        # press-opened app sheet is. (measured:
+                        # DIV.mds-sheet--closing removed from lab-sheet-stage
+                        # by the blind Escape — the 8 flapping :disabled
+                        # violations' root cause).
+                        overlays_after = page.evaluate(OVERLAYS_JS)
+                        new_overlays = [o for o in overlays_after if o not in overlays_before]
+                        if new_overlays:
+                            stuck = page.evaluate(ISOLATE_JS)
+                            if stuck:
+                                problems.append(
+                                    f"«{stuck[0]}» ورقة لا تُغلق "
+                                    "(Escape والخلفية كلاهما يفشل — 23.11/23.15)")
+                            else:
+                                # the exit motion played; rest before the next
+                                # element's resting-state snapshot
+                                page.wait_for_timeout(150)
                         # live-lab hygiene: a press opens real sheets/toasts —
                         # restore the clean page before the next element
                         page.evaluate(CLEANUP_JS)
