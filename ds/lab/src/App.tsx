@@ -42,6 +42,9 @@ import { domainSections } from './domains';
 import { MicroLogoBareStage, MicroLogoSection, LogoFirstSection, microLogoBareParams } from './micro-logo';
 /* جولة الخامس (عيب الجزء 1): مشهد معزول لدليل بكسل محرف الإرسال/الإيقاف. */
 import { AskGlyphStage, askGlyphParams } from './ask-glyph-stage';
+/* جولة المكوّنات (ROUND-FIX §9، الوكيل الرابع ه2): معرض المكوّنات — صفحة
+   واحدة تعيد استعمال عيّنات الفهرس نفسها؛ ملف مستقل. */
+import { ComponentGallery } from './component-gallery';
 import { MicroLogoTip } from '@micro/ds';
 import './app.css';
 
@@ -1097,11 +1100,10 @@ const NOTIF_DEMO_IDS = {
   const [confirmSampleKey, setConfirmSampleKey] = useState(0);
   const [toastText, setToastText] = useState<string | null>(null);
   const [pageState, setPageState] = useState<'normal' | 'loading' | 'empty'>('normal');
-  const [view, setView] = useState<'compose' | 'catalog'>(() =>
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'catalog'
-      ? 'catalog'
-      : 'compose',
-  );
+  const [view, setView] = useState<'compose' | 'catalog' | 'gallery'>(() => {
+    const param = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('view') : null;
+    return param === 'catalog' ? 'catalog' : param === 'gallery' ? 'gallery' : 'compose';
+  });
   /* 3ب.0 (owner note 2026-11-27): the compose view fills the phone screen as
      a real app and the lab tools fold behind one small button that opens a
      Sheet. ?tools=1 pins the classic strip above the framed screen — the
@@ -1740,6 +1742,8 @@ const NOTIF_DEMO_IDS = {
     <>
 
             <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setView('catalog')}>{t('button.all')}</Button>
+            {/* معرض المكوّنات (ه2): مدخل المعرض من رئيسية المختبر. */}
+            <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setView('gallery')}>معرض المكوّنات</Button>
             {/* K1.5 (A4): arms the compose bar's invite — the roll plays
                 after the page's quiet, then the tip names the symbol. */}
             <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setComposeInvite((v) => !v)}>
@@ -1949,7 +1953,12 @@ const NOTIF_DEMO_IDS = {
           </div>
         </div>
       ) : (
-      <>
+      <ComponentGallery
+        mode={view === 'gallery' ? 'gallery' : 'catalog'}
+        scale={scale}
+        onScale={applyScale}
+        onBack={() => setView('compose')}
+      >
       <div className="lab-page">
         <nav className="lab-index" aria-label={t('lab.index')}>
           <button type="button" className="lab-key" data-ds-exempt="view-toggle" onClick={() => setView('compose')}>{t('button.back')}</button>
@@ -7884,7 +7893,7 @@ const NOTIF_DEMO_IDS = {
 
         </main>
       </div>
-      </>
+      </ComponentGallery>
       )}
     </AmountVisibilityProvider>
   );
