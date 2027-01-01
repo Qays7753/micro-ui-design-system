@@ -401,10 +401,10 @@
   height: var(--mds-size-money-tile-icon);
 }
 
-/* §1/القرار 85: the money circle — FILLED for «لك» (in) and OUTLINE
-   for «عليك» (out), the meaning's own color; §5/المبالغ المخفية: the
-   circle keeps its SHAPE and turns text-secondary gray (البند 192's
-   own rule — «الدائرتان رماديتان بشكلهما»). */
+/* §1/القرار 85 + D2 (ROUND-FIX, item 328): the money mark — the hand for
+   «لك» (in: hand-arrow-down) and for «عليك» (out: hand-arrow-up), the
+   meaning's own color (decision 85 §7); §5/المبالغ المخفية: the mark
+   keeps its SHAPE and turns text-secondary gray (البند 192's own rule). */
 .mds-tile-money-circle--in {
   color: var(--mds-role-money-in);
 }
