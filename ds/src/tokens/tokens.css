@@ -173,6 +173,10 @@
   --mds-type-display-hero-size: 2.5rem;
   --mds-type-display-hero-line: 3rem;
   --mds-type-display-hero-weight: 500;
+  --mds-type-display-profit-font: var(--mds-font-display);
+  --mds-type-display-profit-size: 2.75rem;
+  --mds-type-display-profit-line: 3.25rem;
+  --mds-type-display-profit-weight: 500;
   --mds-type-amount-input-font: var(--mds-font-display);
   --mds-type-amount-input-size: 2rem;
   --mds-type-amount-input-line: 2.5rem;
@@ -756,6 +760,11 @@
   --mds-size-chart-axis-width: 30px;
   --mds-size-hero-trend-stroke: 2.5px;
   --mds-size-hero-trend-previous-stroke: 1.5px;
+  --mds-size-hero-profit-height: 132px;
+  --mds-size-hero-profit-pad: 14px;
+  --mds-size-hero-profit-dot: 12px;
+  --mds-size-hero-profit-dot-ring: 3px;
+  --mds-size-hero-profit-key: 16px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
