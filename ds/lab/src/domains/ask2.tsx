@@ -7,7 +7,7 @@ import { type ReactNode } from 'react';
 import {
   AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPoints,
   AskReplies, AskSection, AskUserMessage, Button, ChartIcon, CopyIcon, FundWalletIcon, MicroLogo, Money,
-  ObjectCard, ObjectRow, OpExpenseIcon, StepList, Well, moneyIconFor,
+  ObjectRow, OpExpenseIcon, StepList, Well, moneyIconFor,
 } from '@micro/ds';
 import { usePressLog } from '../press-log';
 
@@ -47,8 +47,8 @@ const SALES_ROWS = [
 ] as const;
 const PROFIT_LINES = [{
   rows: [
-    { mode: 'item', label: 'المبيعات', amount: { value: '434.750' } },
-    { mode: 'item', label: 'ناقص المصاريف', amount: { value: '180.000' } },
+    { mode: 'item', label: 'المبيعات', amount: { value: '434.750', direction: 'in' } },
+    { mode: 'item', label: 'ناقص المصاريف', amount: { value: '180.000', direction: 'out' } },
     { mode: 'total', label: 'الربح', amount: { value: '254.750' } },
   ],
 }] as const;
@@ -114,12 +114,24 @@ function debtors(log: Log) {
     </AskSection>
   );
 }
-/** بطاقة الطلب داخل نتيجة التنقل (البند 5: الحالة شارة تحت البطاقة). */
+/** الطلب داخل نتيجة التنقل (البند 5: الحالة شارة تحت البطاقة): صف
+ * سلبي بلا ضغطة، والبطاقة كلها هي العلامة. */
 function OrderCard({ log, status }: { log: Log; status?: boolean }) {
   return (
     <AskNavResult label="توزيعة عصارية، عبوة كونكريت" openLabel="فتح الطلب" onPress={() => log('فتح الطلب')} {...(status ? { status: { label: 'قيد التجهيز', tone: 'info' as const } } : {})}>
-      <ObjectCard label="توزيعة عصارية، عبوة كونكريت" caption="رنا العبادي، طلب 1226، بقي عليها" value={<Money value="300.000" direction="in" fils="small" />} />
+      <ObjectRow leading={false} label="توزيعة عصارية، عبوة كونكريت" caption="رنا العبادي، طلب 1226، بقي عليها" value={<Money value="300.000" direction="in" fils="small" />} />
     </AskNavResult>
+  );
+}
+/** صفوف «صورة كاملة» (a12): أيقونة المعنى من التطبيق، والقيم عبر Money. */
+function PictureRows({ log }: { log: Log }) {
+  return (
+    <AskSection layout="list">
+      <ObjectRow leading={<FundWalletIcon size={20} />} label="لديك الآن" value={<Money value="2271.750" fils="small" />} onPress={() => log('لديك الآن')} />
+      <ObjectRow leading={<ForYouIcon size={20} />} label="المستحقات" value={<Money value="257.500" direction="in" fils="small" />} onPress={() => log('المستحقات')} />
+      <ObjectRow leading={<AgainstYouIcon size={20} />} label="الالتزامات" value={<Money value="1472.000" direction="out" fils="small" />} onPress={() => log('الالتزامات')} />
+      <ObjectRow leading={<ChartIcon size={20} />} label="ربح هذا الشهر" value={<Money value="254.750" fils="small" />} onPress={() => log('ربح هذا الشهر')} />
+    </AskSection>
   );
 }
 const DRAFT = { title: 'تسجيل مصروف', value: '12.000', rows: [{ label: 'النوع', value: 'تغليف' }, { label: 'من', value: 'النقد' }, { label: 'التاريخ', value: 'اليوم' }] };
@@ -187,12 +199,7 @@ export function Ask2KindsGarden() {
       </Scene>
       <Scene id="a12" label="8 صورة كاملة">
         <AskUserMessage label="كيف وضع مشروعي؟" />
-        <AskAnswer mark={MARK} actions={copy} detail={<><AskSection layout="list">
-          <ObjectRow leading={<FundWalletIcon size={20} />} label="لديك الآن" value={<Money value="2271.750" fils="small" />} onPress={() => log('لديك الآن')} />
-          <ObjectRow leading={<ForYouIcon size={20} />} label="المستحقات" value={<Money value="257.500" direction="in" fils="small" />} onPress={() => log('المستحقات')} />
-          <ObjectRow leading={<AgainstYouIcon size={20} />} label="الالتزامات" value={<Money value="1472.000" direction="out" fils="small" />} onPress={() => log('الالتزامات')} />
-          <ObjectRow leading={<ChartIcon size={20} />} label="ربح هذا الشهر" value={<Money value="254.750" fils="small" />} onPress={() => log('ربح هذا الشهر')} />
-        </AskSection><Button variant="primary" onPress={() => log('فتح الدفعة المتأخرة')}>فتح الدفعة المتأخرة</Button></>}>
+        <AskAnswer mark={MARK} actions={copy} detail={<><PictureRows log={log} /><Button variant="primary" onPress={() => log('فتح الدفعة المتأخرة')}>فتح الدفعة المتأخرة</Button></>}>
           <p>وضعك جيد: ما لديك يغطي ما عليك. لكن دفعة واحدة فات موعدها.</p>
         </AskAnswer>
       </Scene>
@@ -365,19 +372,62 @@ export function Ask2SpecialGarden() {
   );
 }
 
-/** المبالغ مخفية (القرار 10، وتعديل الدفعة 1): التطبيق يخفيها في كل
- * المكان، ولا كلمة في الجواب تكشفها. */
+/** المبالغ مخفية (القرار 10؛ تعديل الدفعة 1 `2/0-fix`): «إن كان الجواب
+ * يتغيّر حين يتغيّر مبلغ فلا يُقال منه شيء. الأسماء والمواعيد والأعداد
+ * وحالة الطلب تُقال» (a04 وh02–h07)، وحالات اعتُمدت كما هي (a07 وb08
+ * وc08 وc16 وe06 وd08). التطبيق يخفيها في كل المكان. */
+const HIDDEN_REVEALS = 'المبالغ مخفية، والجواب يكشفها. أظهرها لأجيبك.';
 export function Ask2HiddenGarden() {
   const [, log] = usePressLog('اسأل 2');
   const copy = copyAction(log);
-  const show = { label: 'إظهار المبالغ', onPress: () => log('إظهار المبالغ') };
+  const show = (variant: 'primary' | 'secondary') => <Button variant={variant} onPress={() => log('إظهار المبالغ')}>إظهار المبالغ</Button>;
   return (
     <AmountVisibilityProvider hidden>
       <div>
         <Scene id="a04" label="مخفية: نعم أو لا">
           <AskUserMessage label="هل يكفي ما لدي لدفعات هذا الشهر؟" />
-          <AskAnswer mark={MARK} basis={HowNumbers()} actions={copy}>
-            <p>نعم. لديك الآن <Money value="2271.750" />، ودفعاتك القادمة حتى آخر الشهر <Money value="233.500" />.</p>
+          <AskAnswer mark={MARK} detail={show('primary')}><p>{HIDDEN_REVEALS}</p></AskAnswer>
+        </Scene>
+        <Scene id="h02" label="مخفية: مقارنة">
+          <AskUserMessage label="قارن ربحي بالشهر الماضي" />
+          <AskAnswer mark={MARK} detail={show('primary')}><p>{HIDDEN_REVEALS}</p></AskAnswer>
+        </Scene>
+        <Scene id="h03" label="مخفية: أفضل شهر">
+          <AskUserMessage label="ما أفضل شهر ربحت فيه؟" />
+          <AskAnswer mark={MARK} detail={show('primary')}><p>{HIDDEN_REVEALS}</p></AskAnswer>
+        </Scene>
+        <Scene id="h06" label="مخفية: سبب">
+          <AskUserMessage label="لماذا نقص ربحي؟" />
+          <AskAnswer mark={MARK} detail={show('primary')}><p>{HIDDEN_REVEALS}</p></AskAnswer>
+        </Scene>
+        <Scene id="h04" label="مخفية: صورة كاملة">
+          <AskUserMessage label="كيف وضع مشروعي؟" />
+          <AskAnswer mark={MARK} actions={copy} detail={<><PictureRows log={log} />{show('primary')}</>}>
+            <p>المبالغ مخفية، فلا أصف وضعك الآن. دفعة واحدة فات موعدها.</p>
+          </AskAnswer>
+        </Scene>
+        <Scene id="h05" label="مخفية: قلق">
+          <AskUserMessage label="أنا قلق، لا أعرف كيف سأدفع هذا الشهر" />
+          <AskAnswer mark={MARK} detail={show('primary')}>
+            <p>أفهم قلقك. أقرب دفعة إيجار المحل يوم 28/11. أظهر المبالغ لنرى معاً ما عليك وما لديك.</p>
+          </AskAnswer>
+        </Scene>
+        <Scene id="h07" label="مخفية: قرض">
+          <AskUserMessage label="هل آخذ قرضاً للتوسعة؟" />
+          <AskAnswer mark={MARK} detail={show('primary')}>
+            <p>قرار القرض يحتاج مختصاً يطّلع على شروطه. أظهر المبالغ لترى أرقامك التي سيسألك عنها.</p>
+          </AskAnswer>
+        </Scene>
+        <Scene id="e03" label="مخفية: اعتراض على رقم">
+          <AskUserMessage label="الرقم خطأ" />
+          <AskAnswer mark={MARK} actions={copy} detail={<AskComputedResult variant="open" label="النتيجة" value="••••" trailing="د" items={{
+            ...openItems(log),
+            incomplete: [
+              { label: 'فاتورة الكهرباء', caption: 'لا مصروف لها هذا الشهر، وكانت مسجّلة كل شهر قبله.', action: { label: 'تسجيل مصروف', onPress: () => log('تسجيل مصروف') } },
+              { label: 'طلب 1221', caption: 'سُلّم، ولا سعر له.', action: { label: 'فتح الطلب', onPress: () => log('فتح الطلب') } },
+            ],
+          }} />}>
+            <p>هذا حساب الرقم وعملياته. قد ينقصه تسجيلان.</p>
           </AskAnswer>
         </Scene>
         <Scene id="a07" label="مخفية: رقم واحد">
@@ -388,14 +438,35 @@ export function Ask2HiddenGarden() {
         </Scene>
         <Scene id="b08" label="مخفية: شرح">
           <AskUserMessage label="كم ربحت هذا الشهر، ولماذا نقص؟" />
-          <AskAnswer mark={MARK} basis={How(log, true)} actions={copy} explanation={{ state: 'unavailable', caption: 'الشرح يحتاج إظهار المبالغ.', action: show }}>
+          <AskAnswer mark={MARK} basis={How(log, true)} actions={copy} explanation={{ state: 'unavailable', caption: 'الشرح يحتاج إظهار المبالغ.', action: { label: 'إظهار المبالغ', onPress: () => log('إظهار المبالغ') } }}>
             <p>نتيجة هذا الشهر حتى اليوم <Money value="254.750" />.</p>
           </AskAnswer>
         </Scene>
         <Scene id="c08" label="مخفية: استشارة">
           <AskUserMessage label="هل أشتري فرناً جديداً؟" />
-          <AskAnswer mark={MARK} detail={<Button variant="primary" onPress={show.onPress}>إظهار المبالغ</Button>}>
+          <AskAnswer mark={MARK} detail={show('primary')}>
             <p>المبالغ مخفية الآن. الرأي يُبنى على أرقامك ويذكرها، فأظهرها لأكمل.</p>
+          </AskAnswer>
+        </Scene>
+        <Scene id="c16" label="مخفية: رأي بعد جواب">
+          <AskUserMessage label="كاملاً" />
+          <AskAnswer mark={MARK} detail={show('secondary')}>
+            <p>الرأي مخفي مع المبالغ، لأن كلماته تكشفها.</p>
+          </AskAnswer>
+        </Scene>
+        <Scene id="e06" label="مخفية: ماذا لو">
+          <AskUserMessage label="ماذا لو زاد إيجار المحل 50 ديناراً؟" />
+          <AskAnswer mark={MARK} detail={<>
+            <AskComputedResult label="ربحك بعد الزيادة" value="••••" trailing="د" items={{ caption: 'على أساس هذا الشهر حتى 27/11', rows: [], lines: [{ rows: [{ mode: 'item', label: 'هذا الشهر', amount: { value: '254.750' } }] }] }} />
+            {show('secondary')}
+          </>}>
+            <p>المبالغ مخفية، فالنتيجة مخفية معها.</p>
+          </AskAnswer>
+        </Scene>
+        <Scene id="d08" label="مخفية: بحث">
+          <AskUserMessage label="أين وصل طلب رنا؟" />
+          <AskAnswer mark={MARK} actions={copy} detail={<OrderCard log={log} status />}>
+            <p>طلب رنا العبادي قيد التجهيز، وموعد تسليمه اليوم 4:00 م.</p>
           </AskAnswer>
         </Scene>
       </div>
@@ -425,7 +496,7 @@ export function Ask2FailuresGarden() {
       </Scene>
       <Scene id="b06" label="عطل: بلا إذن">
         <AskUserMessage label={asked} />
-        <AskAnswer mark={MARK} basis={How(log)} actions={copy} explanation={{ state: 'unavailable', caption: 'الشرح يحتاج إذنك لإرسال السؤال إلى المساعد الذكي.', action: { label: 'مراجعة الإذن', onPress: () => log('مراجعة الإذن') } }}>
+        <AskAnswer mark={MARK} basis={How(log)} actions={copy} explanation={{ state: 'unavailable', caption: 'الشرح يحتاج إذنك لإرسال سؤالك وما يحتاجه من أرقام مشروعك إلى المساعد الذكي.', action: { label: 'مراجعة الإذن', onPress: () => log('مراجعة الإذن') } }}>
           <p>{PROFIT_SENTENCE}</p>
         </AskAnswer>
       </Scene>
