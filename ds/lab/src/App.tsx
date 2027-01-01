@@ -267,7 +267,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
         <div className="lab-bar-stage" data-ds-check="context-bar-more">
           <ContextBar
             label="حجز 1042"
-            leading={<IconButton label="رجوع" onPress={() => {}}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>}
+            leading={<IconButton label="رجوع" onPress={() => {}}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>}
             onMore={() => {}}
             trailing={<AskButton onPress={onAsk} />}
           />
@@ -1255,7 +1255,7 @@ const NOTIF_DEMO_IDS = {
               <div className="lab-account-subbar">
                 <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
                   <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                    <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
+                    <ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}
                   </IconButton>
                 </ContextBar>
               </div>
@@ -3871,13 +3871,13 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.subScreens')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.scrolled')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} caption />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>} caption />
             </div>
           </div>
         </section>
@@ -3989,7 +3989,7 @@ const NOTIF_DEMO_IDS = {
                 label={t('title.contextBar')}
                 leading={
                   <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                    <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
+                    <ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}
                   </IconButton>
                 }
                 trailing={
