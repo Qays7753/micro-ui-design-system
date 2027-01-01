@@ -509,3 +509,10 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
 .mds-ask-draft-previous:active:not(:disabled) {
   background-color: var(--mds-color-surface-pressed);
 }
+
+/* 23.2: السطر المعطّل يُرى معطّلاً — رموز التعطيل نفسها في المكتبة. */
+.mds-ask-draft-previous:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}

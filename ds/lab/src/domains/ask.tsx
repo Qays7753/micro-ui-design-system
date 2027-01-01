@@ -72,13 +72,13 @@ function AskUserMessageGarden() {
   );
 }
 
-/** ASK-2 (البند 17): رقم قديم في محادثة سابقة، و«احسبه الآن» يأتي بالجديد. */
+/** ASK-2 (البند 17): رقم قديم في محادثة سابقة، و«احسبه الآن» يأتي بالجديد.
+ *  الضغطة تعيد تركيب العيّنة فوراً (نمط المختبر #79) فيبقى الشكل القديم على
+ *  المسرح لكل فحص؛ والجديد عيّنة ثابتة بجانبه. */
 function StaleAnswer() {
-  const [fresh, setFresh] = useState(false);
-  return fresh ? (
-    <AskAnswer>ربحك هذا الشهر حتى الآن <Money value="254.750" />.</AskAnswer>
-  ) : (
-    <AskAnswer stale={{ time: '12/12/2026، 4:20\u00a0م', onPress: () => setFresh(true) }}>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</AskAnswer>
+  const [key, setKey] = useState(0);
+  return (
+    <AskAnswer key={key} stale={{ time: '12/12/2026، 4:20\u00a0م', onPress: () => setKey((k) => k + 1) }}>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</AskAnswer>
   );
 }
 
@@ -127,6 +127,9 @@ function AskAnswerGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">جواب من يوم سابق</span>
         <StaleAnswer />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">بعد «احسبه الآن» — الرقم الجديد بلا سطر الوقت</span>
+        <AskAnswer><p>ربحك هذا الشهر حتى الآن <Money value="254.750" />.</p></AskAnswer>
       </div>
     </div>
   );
