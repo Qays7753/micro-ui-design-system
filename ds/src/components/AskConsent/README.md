@@ -42,3 +42,23 @@ import { AskConsent } from '@micro/ds';
   busy={sending}
 />
 ```
+
+## ASK-2 (الدفعة 2): ثلاث بطاقات بالشكل نفسه
+
+| `variant` | متى | ما يظهر |
+|---|---|---|
+| `assistant` | أول سؤال يحتاج المساعد الذكي | ما يُرسل وما لا يُرسل. `returned` لمن وافق على إرسال أقل. سطر الصوت يظهر دائماً |
+| `remember` | قال المستخدم معلومة دائمة | النص، و«قد يُرسل مع أسئلتك». `state="done"` سطر واحد مع `onUndo` |
+| `improve` | ضغط «أرسل السؤال لتحسين مايكرو» | النص الذي سيُرسل حرفياً، ويُعدّل قبل الإرسال |
+
+`question` (الافتراضي) هو الشكل القديم. يُحذف بعد انتقال المحاكاة إلى `assistant`.
+
+```tsx
+<AskConsent variant="assistant" returned={agreedToOldTerms} onSend={agree} onRefuse={refuse} busy={saving} />
+<AskConsent variant="remember" value={text} onChange={setText} state={state} onSend={save} onRefuse={skip} onUndo={remove} />
+```
+
+## ASK-2-3
+
+- `state="full"` مع `remember`: القائمة وصلت إلى `max` (30). الزر `onOpen` يفتحها. بعد الحذف يرجع `idle`.
+- `projectName` مع `remember`: لمن عنده أكثر من مشروع.

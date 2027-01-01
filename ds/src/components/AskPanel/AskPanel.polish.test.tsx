@@ -84,7 +84,7 @@ describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
 
   it('ز2: the screen floor rides color.surface (K2.3 canvas stepped aside)', () => {
     const panelCss = css('AskPanel.css');
-    const screen = panelCss.match(/\.mds-ask-panel-sheet--screen\.mds-sheet \.mds-sheet-panel \{[^}]*\}/s)?.[0] ?? '';
+    const screen = panelCss.match(/\.mds-ask-panel-sheet--screen\.mds-sheet > \.mds-sheet-panel \{[^}]*\}/s)?.[0] ?? '';
     expect(screen).toContain('background-color: var(--mds-color-surface)');
   });
 

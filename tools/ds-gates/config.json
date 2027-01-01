@@ -327,6 +327,7 @@
     "navigation",
     "newItemText",
     "next",
+    "none",
     "note",
     "notice",
     "notices",
@@ -482,6 +483,7 @@
     "singular",
     "size",
     "slots",
+    "sort",
     "space",
     "splash",
     "srDebt",
@@ -590,6 +592,7 @@
     "brand",
     "back",
     "onSearch",
+    "onSort",
     "searchLabel",
     "banner",
     "menuCount",
@@ -607,7 +610,8 @@
     "split",
     "trend",
     "in",
-    "out"
+    "out",
+    "editable"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1050,6 +1054,9 @@
     "ds/src/components/ChoiceGrid/ChoiceGrid.css": 0
   },
   "unified_props_notes": {
+    "sort": "ResultLine's current sort name (MICRO-R7 3/10-search §2, MICRO-MARKET-2.0 §2.4; ROUND-FIX §9, agent 1): the app's word for the sort in force («الأحدث») drawn as the sort choice — a data string, not a design value",
+    "onSort": "ResultLine's sort-choice press handler (same reference) — the app opens its sort; the library draws and fires",
+    "none": "ResultLine's «لا نتائج» card (10-search component.css .mds-result-none): the card's heading, label and ONE action node — app data and a content node, not design values",
     "ageTone": "ReviewQueueItem's age colour (MICRO-ADMIN A, owner-approved 31/12/2026): neutral (default) or problem — the late age carries the problem colour and its icon; a tone value from 23.18, not a design value",
     "guardKey": "ActionBar's item id under decision (MICRO-ADMIN A, owner-approved 31/12/2026): when it changes every press is ignored for motion.decision-guard-ms — a data string, not a design value",
     "stretch": "Button's fill-the-container-width flag (DIAGNOSIS 276/1 — the journey screens' pinned bottom button); off by default",
@@ -1246,7 +1253,8 @@
     "split": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSurface — design-kit/4-dashboard §4.1 «دخل وخرج» (ROUND-FIX B4): the period's IN and OUT in two columns under the diff line, {in, out} — the app-supplied pair of computed numbers (MONEY data the app supplies ready), not a design value.",
     "trend": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSurface — design-kit/4-dashboard §4.1 (ROUND-FIX B4): the previous period's line behind the draft line, {previous: (number|null)[]} — the app-supplied previous series sharing one vertical scale with the draft; data, not a design value.",
     "in": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSplit's IN side (HeroSurface split, design-kit/4-dashboard §4.1): the period's «دخل» — {label, value, change}, the app's own word, MONEY data and ratio node; a field of the split value object, not a design value.",
-    "out": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSplit's OUT side (HeroSurface split, design-kit/4-dashboard §4.1): the period's «خرج» — {label, value, change}, the app's own word, MONEY data and ratio node; a field of the split value object, not a design value."
+    "out": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSplit's OUT side (HeroSurface split, design-kit/4-dashboard §4.1): the period's «خرج» — {label, value, change}, the app's own word, MONEY data and ratio node; a field of the split value object, not a design value.",
+    "editable": "ROUND-FIX §9 task 5 (الوكيل الثالث، 1/1/2027): ObjectRow — the caption is an EDITABLE VALUE painted brand-text (MICRO-PANEL-2.0 §8 «القيمة القابلة للتعديل: caption بلون brand-text»: «الاسم» over «سلمى الحوراني» in K05, «اسم المشروع» in K08); off = the caption stays text-secondary (read-only values such as the email). A boolean state flag in the 23.18 style (disabled/selected/draft/locked), not a design value."
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
@@ -2872,7 +2880,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/market/MarketNextHome.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0

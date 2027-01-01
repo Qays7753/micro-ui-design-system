@@ -11,9 +11,10 @@
 import { useEffect, useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskConsent, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
-  AskPanel, AskReplies, AskTrial, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
-  NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, ar, t,
+  AskPanel, AskPoints, AskReplies, AskSection, AskTrial, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+  NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, Well, ar, t,
 } from '@micro/ds';
+import type { AskConsentProps, AskPanelProps } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
 
@@ -70,6 +71,16 @@ function AskUserMessageGarden() {
   );
 }
 
+/** ASK-2 (البند 17): رقم قديم في محادثة سابقة، و«احسبه الآن» يأتي بالجديد. */
+function StaleAnswer() {
+  const [fresh, setFresh] = useState(false);
+  return fresh ? (
+    <AskAnswer>ربحك هذا الشهر حتى الآن <Money value="254.750" />.</AskAnswer>
+  ) : (
+    <AskAnswer stale={{ time: '12/12/2026، 4:20\u00a0م', onPress: () => setFresh(true) }}>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</AskAnswer>
+  );
+}
+
 function AskAnswerGarden() {
   // The retry returns the answer (the honest state pair).
   const [mode, setMode] = useState<'idle' | 'error'>('error');
@@ -112,6 +123,9 @@ function AskAnswerGarden() {
         <AskAnswer variant="advice">
           <p>لتحسين إضاءة صور منتجاتك، ضعها قرب نافذة في النهار واستخدم خلفية بلون واحد.</p>
         </AskAnswer>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">جواب من يوم سابق</span>
+        <StaleAnswer />
       </div>
     </div>
   );
@@ -161,6 +175,106 @@ function AskNavResultGarden() {
           <ObjectCard label="طلب 1178" caption="أبو محمد · طقم صلاة" value={30} />
         </AskNavResult>
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">ASK-2: مع حالته وكلمة الفتح</span>
+        <AskNavResult label="فستان سهرة" status={{ label: 'قيد التجهيز', tone: 'info' }} openLabel="فتح الطلب" onPress={() => setOpened(opened === null ? 'فستان سهرة' : null)}>
+          <ObjectCard label="فستان سهرة" caption="سلمى الحوراني، طلب 1175" value={45} />
+        </AskNavResult>
+      </div>
+    </div>
+  );
+}
+
+/* ASK-2 (الدفعة 1): الشرح بحالاته الأربع، و«كيف حُسب؟» بشكليه، والنقاط، والأجزاء. */
+function AskExplanationGarden() {
+  const [log, setLog] = useState('');
+  const answer = <p>ربحك هذا الشهر <Money value="254.750" />.</p>;
+  return (
+    <div>
+      {([
+        ['يُعَدّ', { state: 'working' }],
+        ['وصل', { state: 'ready', children: <p>أكثر النقص من المواد.</p> }],
+        ['لم يصل', { state: 'failed', onRetry: () => setLog('أُعيد طلب الشرح') }],
+        ['غير متاح', { state: 'unavailable', caption: 'الشرح يحتاج اتصالاً بالإنترنت.' }],
+      ] as const).map(([name, explanation]) => (
+        <div key={name} className="lab-row lab-row--full"><span className="lab-label">{name}</span>
+          <AskAnswer explanation={explanation}>{answer}</AskAnswer>
+        </div>
+      ))}
+      <div className="lab-row lab-row--full"><span className="lab-label">رأي المساعد الذكي</span>
+        <AskAnswer variant="opinion"><p>انتظر قليلاً، ثم اشترِ الفرن.</p></AskAnswer>
+      </div>
+      {log ? <span className="lab-label">{log}</span> : null}
+    </div>
+  );
+}
+
+const LINES = [{ rows: [
+  { mode: 'item', label: 'المبيعات', amount: { value: '434.750', direction: 'in' } },
+  { mode: 'item', label: 'ناقص المصاريف', amount: { value: '180.000', direction: 'out' } },
+  { mode: 'total', label: 'الربح', amount: { value: '254.750' } },
+] }] as const;
+
+function AskReckoningGarden() {
+  const items = { ...SOURCE, lines: LINES, count: 2, incomplete: [{ label: 'فاتورة الكهرباء', caption: 'لا مصروف لها هذا الشهر.' }] };
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الزر وحده</span>
+        <AskComputedResult variant="link" label="ربحك هذا الشهر" value="254.750" trailing="د" items={items} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">ظاهر في المحادثة</span>
+        <AskComputedResult variant="open" label="ربحك هذا الشهر" value="254.750" trailing="د" items={items} />
+      </div>
+    </div>
+  );
+}
+
+const REMEMBERED = [
+  ['المحل مغلق يوم الجمعة', '12/12/2026'],
+  ['أحسب أجرة عملي 3 دنانير في الساعة', '03/12/2026'],
+  ['لا أبيع بالدين لزبون جديد', '28/11/2026'],
+  ['موسم الأعراس عندي من أيار إلى أيلول', '20/11/2026'],
+] as const;
+
+function AskPointsGarden() {
+  const [log, setLog] = useState('');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أسباب</span>
+        <AskPoints label="أسباب النقص" items={[
+          { label: 'المواد', value: <Money value="61.000" />, caption: <>زادت من <Money value="40.000" /> إلى <Money value="101.000" />.</> },
+          { label: 'الإعلانات', value: <Money value="18.500" />, caption: 'زادت هذا الشهر.' },
+        ]} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أفكار</span>
+        <AskPoints label="أفكار" items={[
+          { label: 'ارفع سعر «توزيعة العرس» قليلاً', caption: 'السبب: تكلفتها زادت، وسعرها لم يتغير.', action: { label: 'تجربة السعر', onPress: () => setLog('فُتحت تجربة السعر') } },
+          { label: 'أوقف الإعلان الأسبوع القادم', caption: 'السبب: لم تزد المبيعات معه.' },
+        ]} />
+        <span className="lab-label">ما يتذكّره المساعد</span>
+        <AskPoints label="ما يتذكّره المساعد" layout="list" items={REMEMBERED.map(([label, since]) => ({ label, caption: `منذ ${since}`, action: { label: 'حذف', onPress: () => setLog(`حُذف: ${label}`) } }))} />
+        {log ? <span className="lab-label">{log}</span> : null}
+      </div>
+    </div>
+  );
+}
+
+function AskSectionGarden() {
+  const [log, setLog] = useState('');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قائمة</span>
+        <AskSection label="العمليات" layout="list" more={{ label: 'عرض الكل (8)', onPress: () => setLog('فُتحت كل العمليات') }}>{SOURCE.rows}</AskSection>
+        {log ? <span className="lab-label">{log}</span> : null}
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مقارنة</span>
+        <AskSection layout="pair" caption="حتى اليوم">
+          <Well><span className="mds-type-caption">تشرين الأول</span><Money value="339.250" size="lg" /></Well>
+          <Well><span className="mds-type-caption">هذا الشهر</span><Money value="254.750" size="lg" /></Well>
+        </AskSection>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">متأخر</span>
+        <AskSection label="فات موعدها" tone="waiting" layout="list">{SOURCE.rows.slice(0, 1)}</AskSection>
+      </div>
     </div>
   );
 }
@@ -173,6 +287,13 @@ function AskLimitGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.limitData'].text}</span>
         <AskLimit label={ar['ask.limitData'].text} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">بقي 3، ثم 1</span>
+        <AskLimit count={3} />
+        <AskLimit count={1} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">انتهى الحد اليومي</span>
+        <AskLimit count={0} time="بعد منتصف الليل" />
       </div>
     </div>
   );
@@ -412,6 +533,24 @@ function AskPanelGarden() {
             onAllSuggestions={() => setSent(ar['ask.allQuestions'].text)}
             onSuggestion={(s) => setSent(s)}
             onSend={(v) => { setSent(v); setListTyping(''); }}
+            onDismiss={() => setListKey((k) => k + 1)}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أهم شيء اليوم فوق الأمثلة</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={'notice-' + listKey}
+            label="Zman Greens"
+            caption="من: مشروعي الآن"
+            empty
+            welcome="كيف أساعدك اليوم؟"
+            notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => setSent('فُتحت الدفعة') }}
+            suggestionsLayout="list"
+            suggestions={[{ text: 'كم ربحت هذا الشهر؟', icon: 'chart' }, { text: 'سجّل مصروف 12 ديناراً للتغليف', icon: 'note' }, { text: 'كيف أزيد ربحي؟', icon: 'advice' }]}
+            onAllSuggestions={() => setSent(ar['ask.allQuestions'].text)}
+            onSuggestion={(s) => setSent(s)}
+            onSend={(v) => setSent(v)}
             onDismiss={() => setListKey((k) => k + 1)}
           />
         </div>
@@ -772,6 +911,18 @@ function AskDraftCardGarden() {
           onCancel={() => { }}
         />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ من سبعة أرقام — يبقى داخل البطاقة على خط 200% (D10)</span>
+        <AskDraftCard
+          title="تسجيل بيع"
+          icon={<OpSaleIcon size={20} />}
+          value={1250}
+          rows={[{ label: 'الزبون', value: 'مخبز الأصيل' }]}
+          direction="in"
+          onPress={() => cardPress('تأكيد / فتح الحركة')}
+          onEdit={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">ناقص وغير مؤكد (§5.2) — «أكمل البيانات» يفتح أول ناقص</span>
         <AskDraftCard
           title="تسجيل مصروف"
@@ -931,6 +1082,17 @@ function AskDraftCardGarden() {
         />
       </div>
       <PressLog text={cardLog} />
+      <div className="lab-row lab-row--full"><span className="lab-label">عملية مثلها مسجّلة</span>
+        <AskDraftCard
+          title="تسجيل مصروف"
+          value={12}
+          rows={rows}
+          previous={{ label: 'تغليف، من النقد،', time: 'اليوم 10:15\u00a0ص', value: <Money value="12.000" />, onPress: () => cardPress('فُتحت العملية السابقة') }}
+          onPress={() => cardPress('سجّل عملية ثانية')}
+          onEdit={() => cardPress('تعديل')}
+          onCancel={() => cardPress('إلغاء')}
+        />
+      </div>
     </div>
   );
 }
@@ -983,6 +1145,41 @@ function AskRepliesGarden() {
  * مضيف المحاكاة يجهّز (recording) ثم يلتقط (capture) ثم يطعم الكلام
  * (transcript) — و«ألغِ» داخل المربع يلغي وحده. أمثلة القرار 83:
  * المنتج أولاً («طباعة ملصقات») لا أسماء الأشخاص. */
+/** ASK-2-3: تطبيق صغير يحاكي التحويل بعد ✓. */
+function LateVoicePanel() {
+  const [end, setEnd] = useState<'text' | 'failed' | 'offline'>('text');
+  const [voice, setVoice] = useState<AskPanelProps['voice']>({ state: 'heard' });
+  const [transcript, setTranscript] = useState('');
+  const [key, setKey] = useState(0);
+  const convert = (result: 'text' | 'failed' | 'offline') => {
+    setVoice({ state: 'working' });
+    window.setTimeout(() => (result === 'text' ? setTranscript('كم ربحت هذا الشهر؟') : setVoice({ state: result, time: '0:12' })), 1500);
+  };
+  const clear = () => { setVoice({ state: 'heard' }); setTranscript(''); };
+  return (
+    <div className="lab-voice-host">
+      <div className="lab-voice-host-controls">
+        {([['text', 'يصل النص'], ['failed', 'يتعذّر'], ['offline', 'ينقطع الإنترنت']] as const).map(([value, label]) => (
+          <Button key={value} size="sm" variant={end === value ? 'primary' : 'secondary'} onPress={() => setEnd(value)}>{label}</Button>
+        ))}
+      </div>
+      <div className="lab-sheet-stage">
+        <AskPanel
+          key={key}
+          label="Zman Greens"
+          voice={voice ? { ...voice, onRetry: () => convert('text'), onRemove: clear } : undefined}
+          transcript={transcript}
+          onRecordingChange={(on, reason, note) => {
+            if (on && reason === 'ended') convert(end);
+            else if (!on && reason && note !== 'saved') clear();
+          }}
+          onDismiss={() => { clear(); setKey((k) => k + 1); }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function AskPanelOptionsGarden() {
   const [amountKey, setAmountKey] = useState(0);
   const [amountSent, setAmountSent] = useState<string | null>(null);
@@ -1101,6 +1298,18 @@ function AskPanelOptionsGarden() {
           </div>
         </div>
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">النص يصل بعد ✓: اختر ما يحدث، ثم سجّل</span>
+        <LateVoicePanel />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">تسجيل لم يصبح نصاً: تعذّر، وانقطع الإنترنت، وبقي من قبل</span>
+        <div className="lab-voice-lines">
+          {(['failed', 'offline', 'saved'] as const).map((state) => (
+            <div key={state} className="lab-sheet-stage">
+              <AskPanel label="Zman Greens" state={state === 'offline' ? 'offline' : 'idle'} voice={{ state, time: '0:12', onRetry: () => {}, onRemove: () => {} }} onDismiss={() => {}} />
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -1113,6 +1322,11 @@ const TRIAL_PRODUCTS: { name: string; cost: number | null }[] = [
   { name: 'توزيعة عصارية', cost: 1100 },
   { name: 'كيكة شوكولاتة', cost: 800 },
   { name: 'ميدالية مطرزة', cost: null },
+];
+// D10 (نتيجة من سبعة أرقام): طلبات كبيرة بالفلس — التكلفة 1000.000 و800.000.
+const BIG_PRODUCTS: { name: string; cost: number }[] = [
+  { name: 'طباعة ملصقات (دفعة كبيرة)', cost: 1000000 },
+  { name: 'دفتر فواتير × 500', cost: 800000 },
 ];
 const dinars = (fils: number) => (fils / 1000).toFixed(3);
 
@@ -1144,6 +1358,9 @@ function AskTrialGarden() {
   const [lossPrice, setLossPrice] = useState('0.600');
   const lossCost = TRIAL_PRODUCTS[lossPick]!.cost ?? 0;
   const loss = Math.max(0, Math.round(lossCost - Number(lossPrice) * 1000));
+  // D10: the seven-digit result — a big order, so the number is wide.
+  const [bigPick, setBigPick] = useState(0);
+  const [bigPercent, setBigPercent] = useState(25);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
@@ -1182,6 +1399,26 @@ function AskTrialGarden() {
           }}
         />
       </div>
+      {/* D10: نتيجة من سبعة أرقام — تبقى داخل البطاقة على 320 وخط 200%.
+          البند 256: كل ضغطة هنا تترك أثراً (المنتج يدور، والنسبة تتغير
+          فتتغير النتيجة معها). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">نتيجة من سبعة أرقام — تبقى داخل البطاقة (D10)</span>
+        <AskTrial
+          label="بكم أبيع؟"
+          pick={{ label: 'المنتج', value: BIG_PRODUCTS[bigPick]!.name, onPress: () => setBigPick((i) => (i + 1) % BIG_PRODUCTS.length) }}
+          input={{ kind: 'percent', label: 'النسبة', value: bigPercent, onChange: setBigPercent }}
+          result={{
+            label: 'بِع بـ',
+            value: dinars(Math.round(BIG_PRODUCTS[bigPick]!.cost * (1 + bigPercent / 100))),
+            line: (
+              <>
+                {'التكلفة '}
+                <Money size="inherit" value={dinars(BIG_PRODUCTS[bigPick]!.cost)} />
+              </>
+            ),
+          }}
+        />
+      </div>
     </div>
   );
 }
@@ -1189,6 +1426,18 @@ function AskTrialGarden() {
 /** MICRO-R8 (الدفعة 2، القسم 3): بطاقة إذن المساعد الذكي — «عدّل» يفتح
  *  النص، و«أرسل السؤال» و«لا ترسل» يظهران نتيجتهما على الصفحة. وحالة
  *  «يُرسل الآن» بمفتاحها (لا زر معطَّل دائماً في المختبر). */
+/** ASK-2 (الدفعة 2): البطاقات الثلاث الجديدة. */
+const CONSENT_CARDS: (Pick<AskConsentProps, 'variant' | 'value' | 'state' | 'returned' | 'projectName' | 'onOpen'> & { label: string })[] = [
+  { label: 'إذن المساعد الذكي', variant: 'assistant' },
+  { label: 'وافق سابقاً', variant: 'assistant', returned: true },
+  { label: 'هل أتذكّر هذا؟', variant: 'remember', value: 'المحل مغلق يوم الجمعة' },
+  { label: 'تذكّر', variant: 'remember', value: 'المحل مغلق يوم الجمعة', state: 'done' },
+  { label: 'لأي مشروع يُحفظ', variant: 'remember', value: 'المحل مغلق يوم الجمعة', projectName: 'Zman Greens' },
+  { label: 'القائمة ممتلئة', variant: 'remember', value: 'المحل مغلق يوم الجمعة', state: 'full' },
+  { label: 'إرسال السؤال للتحسين', variant: 'improve', value: 'كم زائراً شاهد حسابي؟' },
+  { label: 'لم يُرسل', variant: 'improve', value: 'كم زائراً شاهد حسابي؟', state: 'failed' },
+];
+
 function AskConsentGarden() {
   const [value, setValue] = useState('كيف أصوّر منتجاتي؟');
   const [outcome, setOutcome] = useState<string | null>(null);
@@ -1219,6 +1468,11 @@ function AskConsentGarden() {
           </Button>
         </div>
       </div>
+      {CONSENT_CARDS.map(({ label, ...card }) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          <AskConsent {...card} onSend={() => consentPress(`${label}: موافقة`)} onRefuse={() => consentPress(`${label}: رفض`)} onOpen={() => consentPress(`${label}: فُتحت القائمة`)} onUndo={card.state === 'done' ? () => consentPress(`${label}: تراجع`) : undefined} />
+        </div>
+      ))}
       <PressLog text={consentLog} />
     </div>
   );
@@ -1233,9 +1487,11 @@ export const askSections: DomainSection[] = [
   { id: 'ask-consent', name: t('lab.h.askConsent'), content: <AskConsentGarden /> },
   { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
   { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
-  { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <AskAnswerGarden /> },
-  { id: 'ask-computed-result', name: t('lab.h.askComputedResult'), content: <AskComputedResultGarden /> },
+  { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <><AskAnswerGarden /><AskExplanationGarden /></> },
+  { id: 'ask-computed-result', name: t('lab.h.askComputedResult'), content: <><AskComputedResultGarden /><AskReckoningGarden /></> },
   { id: 'ask-nav-result', name: t('lab.h.askNavResult'), content: <AskNavResultGarden /> },
+  { id: 'ask-points', name: 'نقاط السبب والرأي', content: <AskPointsGarden /> },
+  { id: 'ask-section', name: 'جزء من الجواب', content: <AskSectionGarden /> },
   { id: 'ask-limit', name: t('lab.h.askLimit'), content: <AskLimitGarden /> },
   { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
   { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },

@@ -79,7 +79,9 @@
 }
 
 .mds-notification-row--unread .mds-notification-row-text {
-  font-weight: var(--mds-type-body-strong-weight);
+  /* البند 351 (قرار المالك: ‏type.notification-name وزنه 600): وزن الاسم
+     غير المقروء من الرمز — كان body-strong ‏500 حرفياً من النموذج. */
+  font-weight: var(--mds-type-notification-name-weight);
 }
 
 .mds-notification-row--unread .mds-notification-row-text b {
@@ -88,7 +90,7 @@
 
 .mds-notification-row--gone .mds-notification-row-text,
 .mds-notification-row--gone .mds-notification-kit-media {
-  opacity: .55;
+  opacity: var(--mds-quality-notification-row-gone-opacity);
 }
 
 /* ── الوقت والنقطة ── */

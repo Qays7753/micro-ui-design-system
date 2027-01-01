@@ -473,3 +473,39 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
     animation: none;
   }
 }
+
+/* ---- ASK-2 (6ج): عملية مثلها مسجّلة ---- */
+.mds-ask-draft-previous {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-row-plain);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-draft-previous > svg {
+  flex: none;
+}
+
+.mds-ask-draft-previous-words {
+  display: grid;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.mds-ask-draft-previous-line {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-draft-previous:active:not(:disabled) {
+  background-color: var(--mds-color-surface-pressed);
+}

@@ -144,7 +144,11 @@ function BarsCard({ hidden }: { hidden: boolean }) {
       title="مبيعات آخر 7 أيام"
       total={<Money value="816" size="lg" whole />}
       change={hidden ? undefined : <><DeltaUpIcon size={14} />12%</>}
-      note={hidden ? undefined : '117 د في اليوم'}
+      note={hidden ? undefined : (
+        <>
+          <Money value="117" whole /> في اليوم
+        </>
+      )}
       items={DAYS}
       previous={PREVIOUS}
       axis
@@ -219,7 +223,7 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
       <BarsCard hidden={hidden} />
       <ChartQuad {...quadOrders} />
       <ChartRing title="أين يذهب مالك" center={ringCenter} items={ringItems(true)} defaultSelectedId={pressed ? 'ring-1' : undefined} onSelectItem={(id) => press(`بند ${id ?? ''}`)} hidden={hidden} />
-      <ChartTanks title="إنجازك هذا الشهر" items={tankItems().map((item) => (item.id === 'tank-2' || item.id === 'tank-3' ? { ...item, hidden } : item))} defaultSelectedId={pressed ? 'tank-3' : undefined} onSelectItem={(id) => press(`إنجاز ${id ?? ''}`)} />
+      <ChartTanks title="إنجازك هذا الشهر" items={tankItems().map((item) => (item.id === 'tank-2' || item.id === 'tank-3' ? { ...item, hidden } : item))} defaultSelectedId={pressed ? 'tank-0' : undefined} onSelectItem={(id) => press(`إنجاز ${id ?? ''}`)} />
       <Details press={press} />
       <PressLog text={log} />
     </Phone>

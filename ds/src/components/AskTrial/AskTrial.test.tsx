@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AskTrial } from './index';
 
 const base = {
@@ -81,3 +81,66 @@ describe('AskTrial (MICRO-R8)', () => {
   });
 });
 
+/* D10 (ROUND-FIX §9, agent 5 task 2): the result number never leaves the
+ * screen at 320 and 200%. jsdom has no layout, so the measured widths of the
+ * real defect stand in: on a 320 screen at the 200% font (32px root) the run
+ * «1,250.000 د» is 312px wide at number-lg 56 and sticks 24px out of the
+ * viewport on the left (probe 1/1/2027, chromium and webkit). */
+describe('AskTrial — D10: نتيجة أوسع من الشاشة تنزل درجة ولا تخرج منها', () => {
+  const RUN_200 = { left: -24, right: 288, width: 312 };
+  const SIZES_200: Record<string, string> = {
+    '--mds-type-number-lg-size': '1.75rem',
+    '--mds-type-title-section-size': '1.375rem',
+    '--mds-type-title-card-size': '1.125rem',
+    '--mds-type-amount-row-size': '1rem',
+    '--mds-type-label-strong-size': '0.875rem',
+    '--mds-type-caption-strong-size': '0.8125rem',
+  };
+
+  function stubLayout(run: { left: number; right: number; width: number }) {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      const r = this.classList.contains('mds-money-visual') ? run : { left: 0, right: 0, width: 0 };
+      return { left: r.left, right: r.right, width: r.width, top: 0, bottom: 0, height: 0, x: r.left, y: 0, toJSON: () => ({}) } as DOMRect;
+    });
+    vi.stubGlobal('getComputedStyle', (el: Element) => ({
+      fontSize: el.classList?.contains('mds-money') ? '56px' : '32px',
+      paddingLeft: '0px',
+      paddingRight: '0px',
+      borderLeftWidth: '0px',
+      borderRightWidth: '0px',
+      overflowX: 'visible',
+      columnGap: '6px',
+      marginInlineStart: '0px',
+      getPropertyValue: (name: string) => SIZES_200[name] ?? '',
+    }));
+    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 320 });
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 0 });
+  });
+
+  it('«1,250.000» على 320 وخط 200%: تنزل إلى title-section كرمزين، لا كقيمة خام', () => {
+    stubLayout(RUN_200);
+    const { container } = render(<AskTrial {...base} input={{ kind: 'percent', label: 'النسبة', value: 30, onChange: () => undefined }} result={{ label: 'بِع بـ', value: '1,250.000' }} />);
+    const money = container.querySelector('.mds-ask-trial-result-value .mds-money') as HTMLElement;
+    expect(money.style.getPropertyValue('--mds-fit-size')).toBe('var(--mds-type-title-section-size)');
+    expect(money.style.getPropertyValue('--mds-fit-line')).toBe('var(--mds-type-title-section-line)');
+  });
+
+  it('نتيجة تتسع في الشاشة تبقى على حجمها (لا خاصية)', () => {
+    stubLayout({ left: 100, right: 320, width: 220 });
+    const { container } = render(<AskTrial {...base} input={{ kind: 'percent', label: 'النسبة', value: 30, onChange: () => undefined }} result={{ label: 'بِع بـ', value: '1,250.000' }} />);
+    const money = container.querySelector('.mds-ask-trial-result-value .mds-money') as HTMLElement;
+    expect(money.style.getPropertyValue('--mds-fit-size')).toBe('');
+  });
+
+  it('نتيجة ناقصة («—») لا تُقاس', () => {
+    stubLayout(RUN_200);
+    const { container } = render(<AskTrial {...base} input={{ kind: 'percent', label: 'النسبة', value: 30, onChange: () => undefined }} result={{ label: 'بِع بـ', value: null, line: 'لا نعرف تكلفة هذا المنتج.' }} />);
+    const money = container.querySelector('.mds-ask-trial-result-value .mds-money') as HTMLElement;
+    expect(money.style.getPropertyValue('--mds-fit-size')).toBe('');
+  });
+});
