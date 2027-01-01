@@ -148,6 +148,7 @@ function BarsCard({ hidden }: { hidden: boolean }) {
       items={DAYS}
       previous={PREVIOUS}
       axis
+      hidden={hidden}
     />
   );
 }
@@ -214,11 +215,11 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
           onPress: () => press(sentence),
         }))}
       />
-      <ChartQuad {...quadMoney([210, 160, 43, 45], 1240)} />
+      <ChartQuad {...quadMoney([210, 160, 43, 45], 1240)} hidden={hidden} />
       <BarsCard hidden={hidden} />
       <ChartQuad {...quadOrders} />
-      <ChartRing title="أين يذهب مالك" center={ringCenter} items={ringItems(true)} defaultSelectedId={pressed ? 'ring-1' : undefined} onSelectItem={(id) => press(`بند ${id ?? ''}`)} />
-      <ChartTanks title="إنجازك هذا الشهر" items={tankItems()} defaultSelectedId={pressed ? 'tank-3' : undefined} onSelectItem={(id) => press(`إنجاز ${id ?? ''}`)} />
+      <ChartRing title="أين يذهب مالك" center={ringCenter} items={ringItems(true)} defaultSelectedId={pressed ? 'ring-1' : undefined} onSelectItem={(id) => press(`بند ${id ?? ''}`)} hidden={hidden} />
+      <ChartTanks title="إنجازك هذا الشهر" items={tankItems().map((item) => (item.id === 'tank-2' || item.id === 'tank-3' ? { ...item, hidden } : item))} defaultSelectedId={pressed ? 'tank-3' : undefined} onSelectItem={(id) => press(`إنجاز ${id ?? ''}`)} />
       <Details press={press} />
       <PressLog text={log} />
     </Phone>

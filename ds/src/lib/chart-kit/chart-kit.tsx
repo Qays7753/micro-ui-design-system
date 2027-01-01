@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../isolate';
-import { useAmountVisibility } from '../amount-visibility';
 import './chart-kit.css';
 
 /** رقم كما يصل من التطبيق. `value` للشكل وحده، و`text` هو ما يُقرأ. */
@@ -163,16 +162,4 @@ export function useOnScreen(ref: RefObject<HTMLElement | null>): { seen: boolean
 /** يجمع أسماء CSS، ويهمل الفارغ. */
 export function names(...list: Array<string | false | null | undefined>): string {
   return list.filter(Boolean).join(' ');
-}
-
-/**
- * لوحة المؤشرات 2.0 (D02، ROUND-FIX د4): the chart's hidden flag — the
- * prop when the app passes one, otherwise the GLOBAL amount visibility
- * (the hero's eye hides every figure alike: Money already follows the
- * provider, and so do the charts' figures now). Outside a provider the
- * default stays visible.
- */
-export function useChartHidden(hidden?: boolean): boolean {
-  const { hidden: global } = useAmountVisibility();
-  return hidden ?? global;
 }

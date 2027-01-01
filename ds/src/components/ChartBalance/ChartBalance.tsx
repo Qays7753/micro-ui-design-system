@@ -7,7 +7,7 @@
  * - مخفي، أو أحد الرقمين ناقص: الميزان رمادي كله. لا يظهر أيهما أكبر.
  */
 import { useId } from 'react';
-import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useChartHidden } from '../../lib/chart-kit/index';
+import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names } from '../../lib/chart-kit/index';
 import { IsolatedText } from '../../lib/isolate';
 import { ArrowNextIcon, ArrowPrevIcon } from '../../icons';
 import { t } from '../../i18n/ar';
@@ -48,7 +48,7 @@ export function ChartBalance({
   center,
   emptyText,
   hiddenCenterLabel,
-  hidden: hiddenProp,
+  hidden = false,
   hiddenLabel = HIDDEN_LABEL,
   missingLabel = MISSING_LABEL,
   previous,
@@ -58,7 +58,6 @@ export function ChartBalance({
   ref,
   ...rest
 }: ChartBalanceProps) {
-  const hidden = useChartHidden(hiddenProp);
   const titleId = useId();
   const unknown = income.value === null || expense.value === null;
   const empty = !unknown && income.value === 0 && expense.value === 0;

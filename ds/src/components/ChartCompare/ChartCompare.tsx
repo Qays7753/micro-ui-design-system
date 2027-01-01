@@ -16,18 +16,16 @@ import { t } from '../../i18n/ar';
 import { Money } from '../Money/index';
 import type { ChartCompareItem, ChartCompareProps } from './ChartCompare.types';
 import './ChartCompare.css';
-import { useChartHidden } from '../../lib/chart-kit/index';
 
 export function ChartCompare({
   items,
-  hidden: hiddenProp,
+  hidden = false,
   className,
   id,
   style,
   ref,
   ...rest
 }: ChartCompareProps) {
-  const hidden = useChartHidden(hiddenProp);
   const plot = useRef<HTMLDivElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
 

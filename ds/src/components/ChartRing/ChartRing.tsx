@@ -7,7 +7,7 @@
  * - مخفية: حلقة رمادية كاملة، فلا يظهر أي بند أكبر.
  */
 import { useId, useRef, useState } from 'react';
-import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen, useChartHidden } from '../../lib/chart-kit/index';
+import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen } from '../../lib/chart-kit/index';
 import { ChangeArrow } from './ChartRing.icons';
 import type { ChartRingItem, ChartRingProps } from './ChartRing.types';
 import './ChartRing.css';
@@ -57,7 +57,7 @@ export function ChartRing({
   title,
   center,
   items,
-  hidden: hiddenProp,
+  hidden = false,
   defaultSelectedId,
   onSelectItem,
   hiddenLabel = HIDDEN_LABEL,
@@ -66,7 +66,6 @@ export function ChartRing({
   ref,
   ...rest
 }: ChartRingProps) {
-  const hidden = useChartHidden(hiddenProp);
   const id = useId();
   const ringRef = useRef<HTMLDivElement>(null);
   const { seen } = useOnScreen(ringRef);
