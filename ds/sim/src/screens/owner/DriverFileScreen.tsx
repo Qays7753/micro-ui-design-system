@@ -406,7 +406,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
       ) : paused ? (
         <SimActionBar>
           <ActionBar label="لا يستقبل طلبات" disabled onPress={() => {}} />
-          <ContactBar value={driver.phone} label={driver.name} />
+          <ContactBar value={driver.phone} label={driver.name} pair="links" />
         </SimActionBar>
       ) : (
         <SimActionBar>
@@ -422,7 +422,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
               dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'driverFile' });
             }}
           />
-          <ContactBar value={driver.phone} label={driver.name} />
+          <ContactBar value={driver.phone} label={driver.name} pair="links" />
         </SimActionBar>
       )}
     </>

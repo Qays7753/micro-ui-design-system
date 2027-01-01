@@ -362,7 +362,7 @@ export const tokens = {
       "font": "text",
       "size": 15,
       "line": 24,
-      "weight": 700
+      "weight": 600
     },
     "notification-name-read": {
       "font": "text",
@@ -550,7 +550,8 @@ export const tokens = {
     "notification-card": 20,
     "chart-detail": 9,
     "chart-swatch": 3,
-    "money-quad-inner": 8
+    "money-quad-inner": 8,
+    "segment-rounded": 9
   },
   "border": {
     "hairline": 1,
@@ -611,6 +612,7 @@ export const tokens = {
     "choice-grid-2col-max": 279,
     "filter-cell": 56,
     "segmented": 48,
+    "segmented-compact": 44,
     "segment-min-width": 72,
     "context-bar": 56,
     "bar-button": 40,
