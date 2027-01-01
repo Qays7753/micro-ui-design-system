@@ -1,0 +1,1368 @@
+diff --git a/ds/src/components/MetricSmall/MetricSmall.css b/ds/src/components/MetricSmall/MetricSmall.css
+index 408fb534b..0148f6b97 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.css
++++ b/ds/src/components/MetricSmall/MetricSmall.css
+@@ -10,3 +10,163 @@
+   width: var(--mds-size-skeleton-hero-160);
+   height: var(--mds-size-skeleton-line-body);
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026) ═══ */
++
++/* الرقم الذي يفتح قائمته: بطاقة وزر معاً. */
++.mds-metric-small-press,
++.mds-metric-small-group {
++  display: flex;
++  flex-direction: column;
++  align-items: stretch;
++  gap: var(--mds-space-12);
++  box-sizing: border-box;
++  inline-size: 100%;
++  min-inline-size: 0;
++  text-align: start;
++}
++
++.mds-metric-small-press {
++  position: relative;
++  container-type: inline-size;
++  justify-content: flex-start;
++  min-block-size: var(--mds-size-row-with-mark);
++  padding: var(--mds-layout-surface-padding-phone);
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-lg);
++  background-color: var(--mds-color-surface);
++  color: var(--mds-color-text-primary);
++  font: inherit;
++  cursor: pointer;
++}
++
++.mds-metric-small-press--pressed,
++.mds-metric-small-press:active {
++  background-color: var(--mds-role-pressed-on-surface);
++}
++
++@media (hover: hover) and (pointer: fine) {
++  .mds-metric-small-press:not(:disabled):hover {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++}
++
++.mds-metric-small-press:focus-visible {
++  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
++  outline-offset: var(--mds-border-focus-ring-offset);
++}
++
++/* الاسم يترك مكان السهم مهما طال أو كبر الخط. */
++.mds-metric-small-press .mds-metric-label {
++  padding-inline-end: var(--mds-space-24);
++}
++
++.mds-metric-small-caret {
++  position: absolute;
++  inset-block-start: var(--mds-layout-surface-padding-phone);
++  inset-inline-end: var(--mds-space-12);
++  color: var(--mds-color-text-secondary);
++}
++
++/* مبلغ من سبع خانات والخط 200%: يصغر بقدر البطاقة، ولا يخرج منها. */
++.mds-metric-small-press .mds-money--lg.mds-money--shrunk {
++  font-size: min(var(--mds-type-title-section-size), 13cqi);
++}
++
++.mds-metric-small-press .mds-metric-value,
++.mds-metric-small-group .mds-metric-value {
++  overflow-wrap: anywhere;
++}
++
++.mds-metric-small-press:disabled {
++  cursor: default;
++}
++
++.mds-metric-small-press:disabled .mds-metric-small-caret {
++  visibility: hidden;
++}
++
++.mds-metric-small-press:disabled :is(.mds-metric-label, .mds-metric-value, .mds-metric-unit) {
++  color: var(--mds-color-disabled-fg);
++}
++
++.mds-metric-small-failed {
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-metric-small-retry {
++  font-weight: var(--mds-type-caption-strong-weight);
++  color: var(--mds-color-brand-text);
++}
++
++/* ── فترتان: اسم، ورقم، وشريط لكل واحدة، بمقياس واحد ── */
++.mds-metric-small-compare {
++  display: flex;
++  flex-direction: column;
++  gap: var(--mds-space-8);
++}
++
++.mds-metric-small-period {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: baseline;
++  gap: var(--mds-space-4) var(--mds-space-8);
++}
++
++.mds-metric-small-period-label {
++  color: var(--mds-color-text-secondary);
++  overflow-wrap: anywhere;
++}
++
++.mds-metric-small-period-value {
++  font-variant-numeric: var(--mds-font-numeric);
++}
++
++.mds-metric-small-period--before .mds-metric-small-period-value {
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-metric-small-track {
++  grid-column: 1 / -1;
++  display: block;
++  block-size: var(--mds-space-8);
++  overflow: hidden;
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-color-surface-well);
++}
++
++.mds-metric-small-bar {
++  display: block;
++  block-size: 100%;
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-role-chart-series);
++}
++
++.mds-metric-small-period--before .mds-metric-small-bar {
++  background-color: var(--mds-color-border-field);
++}
++
++.mds-metric-small-change {
++  color: var(--mds-color-text-secondary);
++}
++
++/* المبلغ داخل الجملة بلونها كله: الرقم والفلس والوحدة. */
++.mds-metric-small-change .mds-money,
++.mds-metric-small-change .mds-money * {
++  color: inherit;
++}
++
++.mds-metric-small-change .mds-money {
++  margin-inline-start: var(--mds-space-4);
++}
++
++.mds-metric-small-change--good { color: var(--mds-color-status-done-fg); }
++.mds-metric-small-change--bad { color: var(--mds-color-status-problem-fg); }
++
++.mds-metric-small-wait {
++  display: inline-block;
++  inline-size: var(--mds-size-badge);
++  block-size: var(--mds-space-12);
++  border-radius: var(--mds-radius-2xs);
++  background-color: var(--mds-color-skeleton);
++}
+diff --git a/ds/src/components/MetricSmall/MetricSmall.states.ts b/ds/src/components/MetricSmall/MetricSmall.states.ts
+index aacc01176..192b07dd8 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.states.ts
++++ b/ds/src/components/MetricSmall/MetricSmall.states.ts
+@@ -7,6 +7,11 @@ export const MetricSmallStates = [
+   'missing',
+   'loading',
+   'noDiff',
++  'press',
++  'disabled',
++  'compare',
++  'compareUnknown',
++  'failed',
+ ] as const;
+ 
+ export type MetricSmallStateId = (typeof MetricSmallStates)[number];
+diff --git a/ds/src/components/MetricSmall/MetricSmall.test.tsx b/ds/src/components/MetricSmall/MetricSmall.test.tsx
+index 0b4d6096f..f52d2cab8 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.test.tsx
++++ b/ds/src/components/MetricSmall/MetricSmall.test.tsx
+@@ -1,5 +1,5 @@
+-import { render } from '@testing-library/react';
+-import { describe, expect, it } from 'vitest';
++import { fireEvent, render, screen } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
+ import { ar } from '../../i18n/ar';
+ import { MetricSmall } from './MetricSmall';
+ import { MetricSmallStates } from './MetricSmall.states';
+@@ -27,3 +27,62 @@ describe('MetricSmall (BRIEF 9.3: Metric anatomy at number-lg)', () => {
+     expect(MetricSmallStates).toContain('loading');
+   });
+ });
++
++describe('MICRO-ADMIN: press, compare, failure', () => {
++  const week = { label: 'آخر 7 أيام', previousLabel: 'السبعة قبلها' };
++  const change = (c: HTMLElement) => c.querySelector('.mds-metric-small-change');
++  it('without the new props the markup is Metric alone', () => {
++    const { container } = render(<MetricSmall label={LABEL} value="6" />);
++    expect((container.firstElementChild as HTMLElement).className).toBe('mds-metric mds-metric-small');
++    expect(container.querySelector('button')).toBeNull();
++  });
++  it('is one button that says its name and number; the source link steps aside', () => {
++    const onPress = vi.fn();
++    render(<MetricSmall label="مسجلون" value="6" debt="من 6" onPress={onPress} />);
++    const button = screen.getByRole('button', { name: /مسجلون.*6/ });
++    fireEvent.click(button, { detail: 0 });
++    expect(onPress).toHaveBeenCalledTimes(1);
++    expect(screen.queryByText('من 6')).toBeNull();
++  });
++  it('disabled never opens', () => {
++    const onPress = vi.fn();
++    render(<MetricSmall label="مسجلون" value="0" disabled onPress={onPress} />);
++    fireEvent.click(screen.getByRole('button'), { detail: 0 });
++    expect(onPress).not.toHaveBeenCalled();
++  });
++  it('says the change in words, on one scale', () => {
++    const { container } = render(<MetricSmall label="م" value="6" compare={{ ...week, value: 30, previous: 40, better: 'more' }} />);
++    expect(change(container)!.textContent).toBe('أقل بـ10');
++    expect(change(container)!.className).toContain('--bad');
++    const bars = [...container.querySelectorAll<HTMLElement>('.mds-metric-small-bar')].map((b) => b.style.inlineSize || b.getAttribute('style'));
++    expect(String(bars[0])).toContain('75%');
++    expect(String(bars[1])).toContain('100%');
++  });
++  it('colours only what the app calls good or bad', () => {
++    const { container, rerender } = render(<MetricSmall label="م" compare={{ ...week, value: 9, previous: 5 }} />);
++    expect(change(container)!.className).toContain('--neutral');
++    rerender(<MetricSmall label="م" compare={{ ...week, value: 9, previous: 5, better: 'less' }} />);
++    expect(change(container)!.className).toContain('--bad');
++  });
++  it('an unknown period is «—» and no comparison; a known zero is a zero', () => {
++    const { container, rerender } = render(<MetricSmall label="م" value="1" compare={{ ...week, value: 9, previous: null }} />);
++    expect(change(container)!.textContent).toBe('لا مقارنة بعد');
++    expect(container.textContent).toContain('—');
++    rerender(<MetricSmall label="م" value="0" compare={{ ...week, value: 0, previous: 0 }} />);
++    expect(change(container)!.textContent).toBe('لا تغيّر');
++  });
++  it('money keeps its fils in the difference', () => {
++    const { container } = render(<MetricSmall label="م" compare={{ ...week, value: '8420.500', previous: '7965.250', kind: 'money' }} />);
++    expect(change(container)!.textContent).toContain('455');
++    expect(change(container)!.textContent).toContain('.250');
++  });
++  it('a failed number hides its old value and retries', () => {
++    const onRetry = vi.fn();
++    const onPress = vi.fn();
++    const { container } = render(<MetricSmall label="م" value="6" onPress={onPress} onRetry={onRetry} />);
++    expect(container.querySelector('.mds-metric-value')!.textContent).toContain('—');
++    fireEvent.click(screen.getByRole('button'), { detail: 0 });
++    expect(onRetry).toHaveBeenCalledTimes(1);
++    expect(onPress).not.toHaveBeenCalled();
++  });
++});
+diff --git a/ds/src/components/MetricSmall/MetricSmall.tsx b/ds/src/components/MetricSmall/MetricSmall.tsx
+index f1dbd6ac7..82cb66803 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.tsx
++++ b/ds/src/components/MetricSmall/MetricSmall.tsx
+@@ -6,21 +6,105 @@
+  * the baseline, diff with arrow and word in the state color, one source
+  * line, skeleton when loading (the small 120×24 shape), «—» in the
+  * value's own typography.
++ *
++ * MICRO-ADMIN (31/12/2026): `onPress`, `compare` and `onRetry`. Without
++ * them the markup is the one it was, node for node.
+  */
+-import type { MetricSmallProps } from './MetricSmall.types';
++import { RowCaretIcon } from '../../icons';
++import { t } from '../../i18n/ar';
++import { useAmountVisibility } from '../../lib/amount-visibility';
++import { formatCount } from '../../lib/format-money';
++import { usePress } from '../../lib/use-press';
++import type { MetricSmallCompare, MetricSmallProps } from './MetricSmall.types';
+ import { Metric } from '../Metric/index';
++import { Money } from '../Money/index';
+ import './MetricSmall.css';
+ 
+-export function MetricSmall({ size: _size, ...props }: MetricSmallProps) {
++export function MetricSmall({ size: _size, onPress, disabled = false, compare, onRetry, ...props }: MetricSmallProps) {
++  const act = onRetry ?? onPress;
++  const { isPressed, pressProps } = usePress({ onPress: () => act?.(), disabled: disabled || !act });
++
+   /* أ15: the root marker rides Metric's root through its rest-forwarding —
+      the wrapper's own name wins over Metric's default (the gates can
+      target a metric-small root directly). */
+-  return (
++  const metric = (
+     <Metric
+       data-ds-check="metric-small"
+       {...props}
++      value={onRetry ? undefined : props.value}
++      trailing={onRetry ? undefined : props.trailing}
++      debt={act ? undefined : props.debt}
+       size="sm"
+       className={['mds-metric-small', props.className].filter(Boolean).join(' ')}
+     />
+   );
++  if (!act && !compare) return metric;
++
++  const body = (
++    <>
++      {metric}
++      {onRetry ? (
++        <span className="mds-metric-small-failed mds-type-caption">
++          {t('metricSmall.failed')} <span className="mds-metric-small-retry">{t('errorState.retry')}</span>
++        </span>
++      ) : compare ? (
++        <Compare {...compare} loading={props.loading} />
++      ) : null}
++    </>
++  );
++  if (!act) return <div className="mds-metric-small-group">{body}</div>;
++  return (
++    <button
++      type="button"
++      className={isPressed ? 'mds-metric-small-press mds-metric-small-press--pressed' : 'mds-metric-small-press'}
++      disabled={disabled}
++      {...pressProps}
++    >
++      {body}
++      {onRetry ? null : <RowCaretIcon size={20} className="mds-metric-small-caret" />}
++    </button>
++  );
++}
++
++const toNumber = (value: MetricSmallCompare['value']) =>
++  value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? undefined : Number(value);
++
++function Compare({ label, value, previousLabel, previous, kind = 'count', better, loading = false }: MetricSmallCompare & { loading?: boolean }) {
++  const { hidden } = useAmountVisibility();
++  const now = toNumber(value);
++  const before = toNumber(previous);
++  const top = Math.max(now ?? 0, before ?? 0);
++  const show = (n: number | undefined, raw: MetricSmallCompare['value']) =>
++    kind === 'money' ? <Money value={n === undefined ? null : raw} size="md" /> : <bdi dir="ltr">{n === undefined ? '—' : formatCount(n)}</bdi>;
++  const row = (words: string, n: number | undefined, raw: MetricSmallCompare['value'], side: 'now' | 'before') => (
++    <span className={`mds-metric-small-period mds-metric-small-period--${side}`}>
++      <span className="mds-metric-small-period-label mds-type-caption">{words}</span>
++      <span className="mds-metric-small-period-value mds-type-label-strong">{loading ? <span className="mds-metric-small-wait" /> : show(n, raw)}</span>
++      <span className="mds-metric-small-track" aria-hidden="true">
++        {loading || n === undefined || top === 0 ? null : <span className="mds-metric-small-bar" style={{ inlineSize: `${(Math.max(n, 0) / top) * 100}%` }} />}
++      </span>
++    </span>
++  );
++  const change = now === undefined || before === undefined ? undefined : now - before;
++  const tone = change === undefined || change === 0 || !better ? 'neutral' : (change > 0) === (better === 'more') ? 'good' : 'bad';
++  return (
++    <span className="mds-metric-small-compare">
++      {row(label, now, value, 'now')}
++      {row(previousLabel, before, previous, 'before')}
++      {loading || (hidden && kind === 'money') ? null : (
++        <span className={`mds-metric-small-change mds-metric-small-change--${tone} mds-type-caption-strong`}>
++          {change === undefined ? (
++            t('metricSmall.unknown')
++          ) : change === 0 ? (
++            t('metricSmall.same')
++          ) : (
++            <>
++              {t(change > 0 ? 'metricSmall.more' : 'metricSmall.less')}
++              {kind === 'money' ? <Money value={Math.abs(change).toFixed(3)} size="md" /> : <bdi dir="ltr">{formatCount(Math.abs(change))}</bdi>}
++            </>
++          )}
++        </span>
++      )}
++    </span>
++  );
+ }
+diff --git a/ds/src/components/MetricSmall/MetricSmall.types.ts b/ds/src/components/MetricSmall/MetricSmall.types.ts
+index 6dad7d9d9..03b96985f 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.types.ts
++++ b/ds/src/components/MetricSmall/MetricSmall.types.ts
+@@ -7,6 +7,34 @@
+  * decisions: «—» in the value typography, ONE caption line max, no
+  * invented diff.
+  */
++import type { MoneyInput } from '../../lib/format-money';
+ import type { MetricProps } from '../Metric/index';
+ 
+-export type MetricSmallProps = MetricProps;
++/** MICRO-ADMIN: one period against the one before it. */
++export interface MetricSmallCompare {
++  /** This period's words and number («آخر 7 أيام»، 34). `null` = unknown. */
++  label: string;
++  value: MoneyInput;
++  /** The period before it, of the SAME length («السبعة قبلها»، 26). */
++  previousLabel: string;
++  previous: MoneyInput;
++  /** `money` draws the two numbers as amounts. Default `count`. */
++  kind?: 'count' | 'money';
++  /** Which way is good news. The colour follows it; without it the change
++   *  stays neutral, because more is not always better. */
++  better?: 'more' | 'less';
++}
++
++export interface MetricSmallProps extends MetricProps {
++  /** MICRO-ADMIN: the number opens the list it was counted from. The metric
++   *  becomes its own card and one button, so it never sits inside a Surface,
++   *  and `debt` (the source link) is not drawn: the card IS the link. */
++  onPress?: () => void;
++  /** With `onPress`: nothing to open now. */
++  disabled?: boolean;
++  /** MICRO-ADMIN: two periods under the value, their bars on one scale. */
++  compare?: MetricSmallCompare;
++  /** MICRO-ADMIN: the number did not load. «—», the words, and a retry that
++   *  takes the place of `onPress`. */
++  onRetry?: () => void;
++}
+diff --git a/ds/src/components/MetricSmall/README.md b/ds/src/components/MetricSmall/README.md
+index 929fa48ec..48f23d676 100644
+--- a/ds/src/components/MetricSmall/README.md
++++ b/ds/src/components/MetricSmall/README.md
+@@ -30,3 +30,28 @@ import { MetricSmall, t } from '@micro/ds';
+ 
+ <MetricSmall label={t('nav.finance')} value="4,820" trailing={t('money.unit')} />
+ ```
++
++## لوحة الإدارة، الدفعة ب (معتمد من المالك 31/12/2026)
++
++| الخاصية | معناها |
++|---|---|
++| `onPress` | الرقم يفتح القائمة التي حُسب منها. يصير بطاقة وزراً معاً |
++| `disabled` | لا شيء يُفتح الآن |
++| `compare` | فترتان متساويتا الطول تحت الرقم، بشريطين على مقياس واحد |
++| `compare.better` | `more` أو `less`: أي اتجاه خبر جيد. بدونها يبقى الفرق بلا لون |
++| `compare.kind` | `money` للمبالغ |
++| `onRetry` | الرقم لم يُحمَّل: «—» و«أعد المحاولة» |
++
++**متى يُستعمل بالضغط:** رقم وراءه قائمة. **ومتى لا يُستعمل:**
++
++| الحالة | البديل |
++|---|---|
++| رقم للقراءة | `MetricSmall` بلا `onPress` |
++| رقم الصفحة الأول | `Metric` |
++| مقارنة يوم بيوم | `ChartCompare` |
++| أكثر من فترتين | `ChartBars` |
++| فعل («أضف»، «سجّل») | `Tile` أو `Button` |
++
++- مع `onPress` لا يوضع داخل `Surface`، ولا يظهر `debt`: البطاقة نفسها هي الرابط.
++- الفرق بالعدد لا بالنسبة: «أكثر بـ3» أصدق من «50%» حين تكون الأرقام صغيرة.
++- فترة غير معروفة: «—» و«لا مقارنة بعد». الصفر المعروف يبقى صفراً.
+diff --git a/ds/src/components/MetricSmall/index.ts b/ds/src/components/MetricSmall/index.ts
+index a5ab4546b..08a59eb76 100644
+--- a/ds/src/components/MetricSmall/index.ts
++++ b/ds/src/components/MetricSmall/index.ts
+@@ -1,3 +1,3 @@
+ export { MetricSmall } from './MetricSmall';
+-export type { MetricSmallProps } from './MetricSmall.types';
++export type { MetricSmallCompare, MetricSmallProps } from './MetricSmall.types';
+ export { MetricSmallStates, type MetricSmallStateId } from './MetricSmall.states';
+diff --git a/ds/src/components/RecordTable/README.md b/ds/src/components/RecordTable/README.md
+new file mode 100644
+index 000000000..1c14c298a
+--- /dev/null
++++ b/ds/src/components/RecordTable/README.md
+@@ -0,0 +1,37 @@
++# RecordTable
++
++الحالة: معتمد من المالك (31/12/2026)، لوحة إدارة مايكرو، الدفعة ب.
++
++سجلات في أعمدة. الصف يفتح سجله، والعمود يُرتَّب، والباقي يُحمَّل بالطلب. دون 1024 كل سجل سطران.
++
++## متى يُستعمل
++- قائمة طويلة من الشيء نفسه، تُقارَن بأكثر من عمود، ويُفتح منها سجل: الناس، والمشاريع، والإعلانات، والأعطال، والسجل.
++
++## متى لا يُستعمل
++| الحالة | البديل |
++|---|---|
++| جدول للقراءة فقط: شرائح أسعار، أو أرقام رسم | `DataTable` |
++| قائمة قصيرة، أو سطر وتفصيل بلا مقارنة | `ObjectRow` داخل `Surface` |
++| عناصر تنتظر قراراً | `ReviewQueueItem` |
++| ما حدث لشخص واحد | `ActivityLog` |
++| تفاصيل سجل واحد | `KeyValueList` |
++
++## الهاتف: أربعة أماكن
++| `phone` | المكان |
++|---|---|
++| `title` | السطر الأول، في أوله |
++| `value` | السطر الأول، في آخره |
++| `detail` | السطر الثاني، في أوله |
++| `note` | السطر الثاني، في آخره |
++
++- عمود واحد لكل مكان. عمود بلا مكان لا يظهر على الهاتف، ويبقى في صفحة السجل.
++- `phoneLabel` يكتب اسم العمود قبل القيمة: «المشاهدات 214».
++- الخط الكبير على شاشة ضيقة: الأربعة تحت بعضها، ولا يُقص شيء.
++
++## القواعد
++- العمود الأول اسم السجل، وفيه الزر. الصف كله يستجيب للضغط، إلا رابطاً أو زراً داخله.
++- `null` تُكتب «—»، لا صفراً. ما لم يُسجَّل يكتبه التطبيق بكلامه.
++- الترتيب والصفحات عند التطبيق. الجدول يطلب ولا يرتّب.
++- أول ضغطة على عمود: الأسماء من أ، والأرقام من الأكثر، والتواريخ من الأحدث.
++- `state="loading"` بلا صفوف: هيكل. ومع صفوف: تبقى وتهدأ.
++- رأس الجدول يثبت أعلى الصفحة. إن كان فوقه شريط ثابت، تكتب الصفحة ارتفاعه في `--mds-record-table-top`.
+diff --git a/ds/src/components/RecordTable/RecordTable.css b/ds/src/components/RecordTable/RecordTable.css
+new file mode 100644
+index 000000000..8b76ccfef
+--- /dev/null
++++ b/ds/src/components/RecordTable/RecordTable.css
+@@ -0,0 +1,294 @@
++/*
++ * RecordTable.css — MICRO-ADMIN (31/12/2026). The laptop shape starts at
++ * 1024 on the 16px root = 64rem. Every value is a token reference.
++ */
++:root {
++  /* الرأس يثبت تحت شريط الصفحة: الصفحة تكتب هنا ارتفاع شريطها. */
++  --mds-record-table-top: 0px;
++}
++
++.mds-record-table {
++  display: flex;
++  flex-direction: column;
++  align-items: stretch;
++  gap: var(--mds-space-12);
++  min-inline-size: 0;
++}
++
++.mds-surface.mds-record-table-surface {
++  padding: 0;
++}
++
++.mds-record-table-table {
++  inline-size: 100%;
++  border-collapse: separate;
++  border-spacing: 0;
++  text-align: start;
++}
++
++/* ترتيب أو فلتر جديد في الطريق: الصفوف تبقى مكانها وتهدأ. */
++.mds-record-table-table--waiting {
++  opacity: 0.5;
++  pointer-events: none;
++}
++
++.mds-record-table-sort {
++  align-self: flex-start;
++}
++
++/* ── الخلية: ما يخص الشكلين ── */
++.mds-record-table-cell {
++  box-sizing: border-box;
++  min-inline-size: 0;
++  padding: 0;
++  color: var(--mds-color-text-primary);
++  overflow-wrap: anywhere;
++  text-align: start;
++}
++
++.mds-record-table-cell--number {
++  font-variant-numeric: var(--mds-font-numeric);
++}
++
++.mds-record-table-name {
++  display: inline;
++  margin: 0;
++  padding: 0;
++  border: none;
++  background: none;
++  color: var(--mds-color-text-primary);
++  text-align: start;
++  overflow-wrap: anywhere;
++}
++
++button.mds-record-table-name {
++  cursor: pointer;
++}
++
++.mds-record-table-unknown,
++.mds-record-table-phone-label {
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-record-table-row--opens {
++  cursor: pointer;
++}
++
++.mds-record-table-row--opens:active > .mds-record-table-cell {
++  background-color: var(--mds-role-pressed-on-surface);
++}
++
++.mds-record-table-row--current > .mds-record-table-cell {
++  background-color: var(--mds-role-selected-bg);
++}
++
++.mds-record-table-row--disabled .mds-record-table-cell,
++.mds-record-table-row--disabled .mds-record-table-name {
++  color: var(--mds-color-disabled-fg);
++  cursor: default;
++}
++
++/* التركيز: الصف كله يُعلَّم، لأن الضغط يفتح الصف كله. */
++.mds-record-table-name:focus-visible {
++  outline: none;
++}
++
++.mds-record-table-row:has(.mds-record-table-name:focus-visible) {
++  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
++  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
++}
++
++/* ── الهاتف والتابلت: كل سجل سطران ── */
++@media (max-width: 63.99rem) {
++  .mds-record-table-table,
++  .mds-record-table-table > tbody {
++    display: block;
++  }
++
++  .mds-record-table-heads {
++    display: none;
++  }
++
++  .mds-record-table-table > tbody {
++    padding-block: var(--mds-space-8);
++  }
++
++  .mds-record-table-row {
++    position: relative;
++    display: grid;
++    grid-template: 'title value' auto 'detail note' auto / minmax(0, 1fr) auto;
++    align-content: center;
++    align-items: start;
++    gap: var(--mds-layout-row-line-gap) var(--mds-layout-row-gap);
++    box-sizing: border-box;
++    min-block-size: var(--mds-size-row-with-mark);
++    padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
++  }
++
++  .mds-record-table-row + .mds-record-table-row::before {
++    content: '';
++    position: absolute;
++    inset-block-start: 0;
++    inset-inline: var(--mds-layout-row-padding-inline);
++    border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
++  }
++
++  /* إطار التركيز كامل: الخط الفاصل لا يقطعه. */
++  .mds-record-table-row:has(.mds-record-table-name:focus-visible)::before {
++    visibility: hidden;
++  }
++
++  .mds-record-table-row--opens:active,
++  .mds-record-table-row--opens:active > .mds-record-table-cell {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++
++  .mds-record-table-row--current,
++  .mds-record-table-row--current > .mds-record-table-cell {
++    background-color: var(--mds-role-selected-bg);
++  }
++
++  .mds-record-table-cell--laptop {
++    display: none;
++  }
++
++  .mds-record-table-cell--title { grid-area: title; }
++
++  .mds-record-table-cell--value {
++    grid-area: value;
++    font-weight: var(--mds-type-body-strong-weight);
++    text-align: end;
++  }
++
++  .mds-record-table-cell--detail { grid-area: detail; }
++
++  .mds-record-table-cell--note {
++    grid-area: note;
++    text-align: end;
++  }
++
++  .mds-record-table-cell--detail,
++  .mds-record-table-cell--note {
++    font-size: var(--mds-type-caption-size);
++    line-height: var(--mds-type-caption-line);
++    color: var(--mds-color-text-secondary);
++  }
++
++  .mds-record-table-row--skeleton .mds-record-table-cell--value,
++  .mds-record-table-row--skeleton .mds-record-table-cell--note {
++    inline-size: var(--mds-size-touch-min);
++  }
++}
++
++/* خط كبير على شاشة ضيقة: القيمة تنزل تحت الاسم، ولا يُقص شيء. */
++@media (max-width: 63.99rem) {
++  .mds-record-table-surface {
++    container-type: inline-size;
++  }
++
++  @container (max-width: 13rem) {
++    .mds-record-table-row {
++      grid-template: 'title' auto 'value' auto 'detail' auto 'note' auto / minmax(0, 1fr);
++    }
++
++    .mds-record-table-cell--value,
++    .mds-record-table-cell--note {
++      text-align: start;
++    }
++  }
++}
++
++/* ── اللابتوب: أعمدة ── */
++@media (min-width: 64rem) {
++  .mds-record-table-sort,
++  .mds-record-table-phone-label {
++    display: none;
++  }
++
++  .mds-record-table-head {
++    position: sticky;
++    inset-block-start: var(--mds-record-table-top);
++    z-index: var(--mds-layer-sticky);
++    box-sizing: border-box;
++    block-size: var(--mds-size-control-sm);
++    padding: var(--mds-space-4) var(--mds-layout-row-padding-inline);
++    border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
++    background-color: var(--mds-color-surface);
++    color: var(--mds-color-text-secondary);
++    text-align: start;
++    white-space: nowrap;
++  }
++
++  .mds-record-table-head:first-child { border-start-start-radius: var(--mds-radius-lg); }
++  .mds-record-table-head:last-child { border-start-end-radius: var(--mds-radius-lg); }
++
++  .mds-record-table-head--number,
++  .mds-record-table-cell--number {
++    text-align: end;
++  }
++
++  .mds-record-table-order {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--mds-space-4);
++    min-block-size: var(--mds-size-control-xs);
++    margin-inline: calc(-1 * var(--mds-space-8));
++    padding-inline: var(--mds-space-8);
++    border: none;
++    border-radius: var(--mds-radius-sm);
++    background: none;
++    color: inherit;
++    font: inherit;
++    cursor: pointer;
++  }
++
++  .mds-record-table-order--on {
++    color: var(--mds-color-text-primary);
++  }
++
++  .mds-record-table-order:active {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++
++  .mds-record-table-arrow { flex: none; }
++  .mds-record-table-arrow--asc { transform: rotate(180deg); }
++
++  .mds-record-table-cell {
++    block-size: var(--mds-size-control-lg);
++    padding: var(--mds-space-8) var(--mds-layout-row-padding-inline);
++    vertical-align: middle;
++  }
++
++  .mds-record-table-cell--number {
++    white-space: nowrap;
++  }
++
++  .mds-record-table-row + .mds-record-table-row > .mds-record-table-cell {
++    border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
++  }
++
++  .mds-record-table-row:last-child > .mds-record-table-cell:first-child { border-end-start-radius: var(--mds-radius-lg); }
++  .mds-record-table-row:last-child > .mds-record-table-cell:last-child { border-end-end-radius: var(--mds-radius-lg); }
++}
++
++@media (hover: hover) and (pointer: fine) {
++  .mds-record-table-row--opens:not(.mds-record-table-row--current):hover > .mds-record-table-cell,
++  .mds-record-table-order:hover {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++}
++
++/* ── الأسفل: كم ظهر، والمزيد ── */
++.mds-record-table-foot {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--mds-space-8) var(--mds-space-16);
++  padding-inline: var(--mds-space-4);
++}
++
++.mds-record-table-count {
++  margin: 0;
++  color: var(--mds-color-text-secondary);
++}
+diff --git a/ds/src/components/RecordTable/RecordTable.states.ts b/ds/src/components/RecordTable/RecordTable.states.ts
+new file mode 100644
+index 000000000..01bc03363
+--- /dev/null
++++ b/ds/src/components/RecordTable/RecordTable.states.ts
+@@ -0,0 +1,18 @@
++/** RecordTable.states.ts — MICRO-ADMIN: the table's axis. */
++export const RecordTableStates = [
++  'idle',
++  'sorted',
++  'selected',
++  'disabled',
++  'read-only',
++  'unknown',
++  'long-text',
++  'loading',
++  'reordering',
++  'more-loading',
++  'more-failed',
++  'empty',
++  'error',
++] as const;
++
++export type RecordTableStateId = (typeof RecordTableStates)[number];
+diff --git a/ds/src/components/RecordTable/RecordTable.test.tsx b/ds/src/components/RecordTable/RecordTable.test.tsx
+new file mode 100644
+index 000000000..adf0c662b
+--- /dev/null
++++ b/ds/src/components/RecordTable/RecordTable.test.tsx
+@@ -0,0 +1,119 @@
++import { fireEvent, render, screen, within } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
++import { RecordTable } from './RecordTable';
++import { RecordTableStates } from './RecordTable.states';
++import type { RecordTableColumn, RecordTableProps } from './RecordTable.types';
++
++const columns: RecordTableColumn[] = [
++  { key: 'name', label: 'الاسم', sortable: true, phone: 'title' },
++  { key: 'views', label: 'المشاهدات', kind: 'number', sortable: true, phone: 'note', phoneLabel: true },
++  { key: 'since', label: 'سجّل في', kind: 'date' },
++];
++const items = [
++  { id: 'a', cells: { name: 'سامر', views: 12, since: '01/02/2026' } },
++  { id: 'b', cells: { name: 'هالة', views: null, since: <a href="#x">رابط</a> } },
++];
++const setup = (over: Partial<RecordTableProps> = {}) => {
++  const onOpen = vi.fn();
++  const onSort = vi.fn();
++  render(<RecordTable label="الناس" columns={columns} items={items} onOpen={onOpen} onSort={onSort} emptyLabel="لا أحد" {...over} />);
++  return { onOpen, onSort };
++};
++const tap = (el: Element) => fireEvent.click(el, { detail: 0 });
++
++describe('RecordTable (MICRO-ADMIN)', () => {
++  it('is a named table, its roles written out', () => {
++    setup();
++    const table = screen.getByRole('table', { name: 'الناس' });
++    expect(within(table).getAllByRole('columnheader')).toHaveLength(3);
++    expect(within(table).getAllByRole('row')).toHaveLength(3);
++    expect(RecordTableStates).toContain('idle');
++  });
++
++  it('one press opens once, from the name or from the row', () => {
++    const { onOpen } = setup();
++    fireEvent.click(screen.getByRole('button', { name: 'سامر' }));
++    expect(onOpen.mock.calls).toEqual([['a']]);
++    fireEvent.click(screen.getByText('01/02/2026'));
++    expect(onOpen).toHaveBeenCalledTimes(2);
++  });
++
++  it('a link inside the row keeps its own press', () => {
++    const { onOpen } = setup();
++    fireEvent.click(screen.getByText('رابط'));
++    expect(onOpen).not.toHaveBeenCalled();
++  });
++
++  it('a disabled row and a read-only table never open', () => {
++    const { onOpen } = setup({ items: [{ ...items[0]!, disabled: true }] });
++    fireEvent.click(screen.getByText('01/02/2026'));
++    expect(onOpen).not.toHaveBeenCalled();
++    expect((screen.getByRole('button', { name: 'سامر' }) as HTMLButtonElement).disabled).toBe(true);
++  });
++
++  it('without onOpen there is no button in the row', () => {
++    render(<RecordTable label="ن" columns={columns} items={items} emptyLabel="لا" />);
++    expect(screen.queryAllByRole('button')).toHaveLength(0);
++  });
++
++  it('the unknown value is «—» with a word, never a zero', () => {
++    setup();
++    expect(screen.getByText('—')).not.toBeNull();
++    expect(screen.getByText('غير معروف')).not.toBeNull();
++  });
++
++  it('a header starts names at أ and numbers at the biggest, then turns', () => {
++    const { onSort } = setup();
++    fireEvent.click(screen.getByRole('button', { name: 'الاسم' }));
++    expect(onSort).toHaveBeenLastCalledWith({ key: 'name', direction: 'asc' });
++    fireEvent.click(screen.getByRole('button', { name: 'المشاهدات' }));
++    expect(onSort).toHaveBeenLastCalledWith({ key: 'views', direction: 'desc' });
++  });
++
++  it('says the current order to the reader and turns it', () => {
++    const { onSort } = setup({ sort: { key: 'views', direction: 'desc' } });
++    const head = screen.getAllByRole('columnheader')[1]!;
++    expect(head.getAttribute('aria-sort')).toBe('descending');
++    fireEvent.click(within(head).getByRole('button'));
++    expect(onSort).toHaveBeenLastCalledWith({ key: 'views', direction: 'asc' });
++  });
++
++  it('the phone sorts from one sheet, in words', () => {
++    const { onSort } = setup({ sort: { key: 'views', direction: 'desc' } });
++    tap(screen.getByRole('button', { name: 'المشاهدات: الأكثر أولاً' }));
++    const sheet = screen.getByRole('dialog');
++    tap(within(sheet).getByText('من أ إلى ي').closest('button')!);
++    expect(onSort).toHaveBeenCalledWith({ key: 'name', direction: 'asc' });
++    expect(screen.queryByRole('dialog')).toBeNull();
++  });
++
++  it('counts what shows, loads more, and keeps the rows when that fails', () => {
++    const onPress = vi.fn();
++    const { rerender } = render(<RecordTable label="ن" columns={columns} items={items} emptyLabel="لا" total="100+" more={{ onPress }} />);
++    expect(screen.getByRole('status').textContent).toBe('2 من 100+');
++    tap(screen.getByRole('button', { name: 'حمّل المزيد' }));
++    expect(onPress).toHaveBeenCalledTimes(1);
++    rerender(<RecordTable label="ن" columns={columns} items={items} emptyLabel="لا" total="100+" more={{ onPress, state: 'error' }} />);
++    expect(screen.getByText('سامر')).not.toBeNull();
++    expect(screen.getByRole('status').textContent).toBe('لم يُحمَّل الباقي.');
++  });
++
++  it('first loading is skeletons; a new order keeps the rows', () => {
++    const { container, rerender } = render(<RecordTable label="ن" columns={columns} items={[]} emptyLabel="لا" state="loading" />);
++    expect(container.querySelectorAll('.mds-record-table-row--skeleton').length).toBeGreaterThan(0);
++    expect(screen.queryByText('لا')).toBeNull();
++    rerender(<RecordTable label="ن" columns={columns} items={items} emptyLabel="لا" state="loading" />);
++    expect(screen.getByText('سامر')).not.toBeNull();
++    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
++  });
++
++  it('empty and error speak in the app words', () => {
++    const onRetry = vi.fn();
++    const { rerender } = render(<RecordTable label="ن" columns={columns} items={[]} emptyLabel="لا أحد هنا" />);
++    expect(screen.getByText('لا أحد هنا')).not.toBeNull();
++    rerender(<RecordTable label="ن" columns={columns} items={[]} emptyLabel="لا أحد هنا" state="error" errorLabel="لم تُحمَّل" onRetry={onRetry} />);
++    expect(screen.getByText('لم تُحمَّل')).not.toBeNull();
++    tap(screen.getByRole('button'));
++    expect(onRetry).toHaveBeenCalledTimes(1);
++  });
++});
+diff --git a/ds/src/components/RecordTable/RecordTable.tsx b/ds/src/components/RecordTable/RecordTable.tsx
+new file mode 100644
+index 000000000..1aa8b0733
+--- /dev/null
++++ b/ds/src/components/RecordTable/RecordTable.tsx
+@@ -0,0 +1,271 @@
++/**
++ * RecordTable.tsx — MICRO-ADMIN: records in columns.
++ *
++ * - One DOM for both shapes: a real table from 1024 up, and below it the
++ *   same rows laid as two lines (grid areas). The roles are written out
++ *   because `display` strips a table's own semantics in some engines.
++ * - The record's name is the button: one stop per row for the keyboard and
++ *   the screen reader. The rest of the row answers the pointer too, unless
++ *   the press landed on something with its own answer (a link, a button).
++ * - Sorting on the phone rides one button and the choice sheet: there are
++ *   no headers to press there.
++ * - The app owns the order, the pages and every word of the data.
++ */
++import { useState, type MouseEvent, type ReactNode } from 'react';
++import { ChevronDownIcon, SelectedIcon, SortIcon } from '../../icons';
++import { t } from '../../i18n/ar';
++import { Button } from '../Button/index';
++import { EmptyState } from '../EmptyState/index';
++import { ErrorState } from '../ErrorState/index';
++import { ObjectRow } from '../ObjectRow/index';
++import { Sheet } from '../Sheet/index';
++import { Skeleton } from '../Skeleton/index';
++import { Surface } from '../Surface/index';
++import type { RecordTableColumn, RecordTableProps, RecordTableRow, RecordTableSort } from './RecordTable.types';
++import './RecordTable.css';
++
++const SKELETON_ROWS = 6;
++const ORDER_WORDS = {
++  text: { asc: 'recordTable.textAsc', desc: 'recordTable.textDesc' },
++  number: { asc: 'recordTable.numberAsc', desc: 'recordTable.numberDesc' },
++  date: { asc: 'recordTable.dateAsc', desc: 'recordTable.dateDesc' },
++} as const;
++
++const orderWord = (column: RecordTableColumn, direction: RecordTableSort['direction']) =>
++  t(ORDER_WORDS[column.kind ?? 'text'][direction]);
++
++/** The first press on a header: names from the start of the alphabet,
++ *  numbers and dates from the biggest and the newest. */
++const firstDirection = (column: RecordTableColumn): RecordTableSort['direction'] =>
++  (column.kind ?? 'text') === 'text' ? 'asc' : 'desc';
++
++const isUnknown = (cell: ReactNode) => cell === null || cell === undefined || cell === '';
++
++export function RecordTable({
++  label,
++  columns,
++  items,
++  onOpen,
++  sort,
++  onSort,
++  total,
++  more,
++  state = 'idle',
++  emptyLabel,
++  emptyAction,
++  errorLabel,
++  onRetry,
++  className,
++  ref,
++  ...rest
++}: RecordTableProps) {
++  const [sorting, setSorting] = useState(false);
++  const root = {
++    ref,
++    className: ['mds-record-table', className].filter(Boolean).join(' '),
++    'data-ds-check': 'record-table',
++    ...rest,
++  };
++
++  if (state === 'error') {
++    return (
++      <div {...root}>
++        <ErrorState label={errorLabel} onRetry={onRetry} />
++      </div>
++    );
++  }
++  if (state === 'idle' && items.length === 0) {
++    return (
++      <div {...root}>
++        <EmptyState label={emptyLabel} trailing={emptyAction} />
++      </div>
++    );
++  }
++
++  const first = state === 'loading' && items.length === 0;
++  const sortable = onSort ? columns.filter((c) => c.sortable) : [];
++  const sorted = sort ? columns.find((c) => c.key === sort.key) : undefined;
++  const nextSort = (column: RecordTableColumn): RecordTableSort => ({
++    key: column.key,
++    direction:
++      sort?.key === column.key ? (sort.direction === 'asc' ? 'desc' : 'asc') : firstDirection(column),
++  });
++
++  return (
++    <div {...root} aria-busy={state === 'loading' || undefined}>
++      {sortable.length ? (
++        <Button variant="text" className="mds-record-table-sort" disabled={first} leading={<SortIcon size={20} />} onPress={() => setSorting(true)}>
++          {sorted && sort ? `${sorted.label}: ${orderWord(sorted, sort.direction)}` : t('recordTable.sort')}
++        </Button>
++      ) : null}
++      <Surface className="mds-record-table-surface">
++        <table role="table" aria-label={label} className={state === 'loading' && !first ? 'mds-record-table-table mds-record-table-table--waiting' : 'mds-record-table-table'}>
++          <thead role="rowgroup" className="mds-record-table-heads">
++            <tr role="row">
++              {columns.map((column) => (
++                <Head
++                  key={column.key}
++                  column={column}
++                  direction={sort?.key === column.key ? sort.direction : undefined}
++                  onSort={onSort && column.sortable && !first ? () => onSort(nextSort(column)) : undefined}
++                />
++              ))}
++            </tr>
++          </thead>
++          <tbody role="rowgroup">
++            {first
++              ? Array.from({ length: SKELETON_ROWS }, (_, row) => (
++                  <tr key={row} className="mds-record-table-row mds-record-table-row--skeleton" aria-hidden="true">
++                    {columns.map((column) => (
++                      <td key={column.key} className={cellClass(column)}>
++                        <Skeleton variant={column.phone === 'detail' || column.phone === 'note' ? 'caption' : 'body'} />
++                      </td>
++                    ))}
++                  </tr>
++                ))
++              : items.map((item) => <Row key={item.id} item={item} columns={columns} onOpen={onOpen} />)}
++          </tbody>
++        </table>
++      </Surface>
++      {first ? null : <Foot shown={items.length} total={total} more={more} />}
++      {sorting && onSort ? (
++        <Sheet variant="choice" label={t('recordTable.sort')} onDismiss={() => setSorting(false)}>
++          {sortable.flatMap((column) =>
++            (firstDirection(column) === 'asc' ? (['asc', 'desc'] as const) : (['desc', 'asc'] as const)).map((direction) => {
++              const chosen = sort?.key === column.key && sort.direction === direction;
++              return (
++                <ObjectRow
++                  key={`${column.key}-${direction}`}
++                  label={column.label}
++                  caption={orderWord(column, direction)}
++                  selected={chosen}
++                  trailing={chosen ? <SelectedIcon size={20} className="mds-sheet-check" /> : undefined}
++                  onPress={() => {
++                    setSorting(false);
++                    if (!chosen) onSort({ key: column.key, direction });
++                  }}
++                />
++              );
++            }),
++          )}
++        </Sheet>
++      ) : null}
++    </div>
++  );
++}
++
++function cellClass(column: RecordTableColumn) {
++  return [
++    'mds-record-table-cell',
++    column.kind === 'number' ? 'mds-record-table-cell--number' : '',
++    column.phone ? `mds-record-table-cell--${column.phone}` : 'mds-record-table-cell--laptop',
++  ]
++    .filter(Boolean)
++    .join(' ');
++}
++
++function Head({ column, direction, onSort }: { column: RecordTableColumn; direction: RecordTableSort['direction'] | undefined; onSort: (() => void) | undefined }) {
++  return (
++    <th
++      role="columnheader"
++      scope="col"
++      aria-sort={direction ? (direction === 'asc' ? 'ascending' : 'descending') : undefined}
++      className={column.kind === 'number' ? 'mds-record-table-head mds-record-table-head--number mds-type-label-strong' : 'mds-record-table-head mds-type-label-strong'}
++    >
++      {onSort ? (
++        <button type="button" className={direction ? 'mds-record-table-order mds-record-table-order--on' : 'mds-record-table-order'} onClick={onSort}>
++          {column.label}
++          {direction ? (
++            <>
++              <ChevronDownIcon size={16} className={direction === 'asc' ? 'mds-record-table-arrow mds-record-table-arrow--asc' : 'mds-record-table-arrow'} />
++              <span className="mds-visually-hidden">{orderWord(column, direction)}</span>
++            </>
++          ) : (
++            <SortIcon size={16} className="mds-record-table-arrow" />
++          )}
++        </button>
++      ) : (
++        column.label
++      )}
++    </th>
++  );
++}
++
++function Row({ item, columns, onOpen }: { item: RecordTableRow; columns: readonly RecordTableColumn[]; onOpen: ((id: string) => void) | undefined }) {
++  const opens = onOpen !== undefined && !item.disabled;
++  const onRow = (e: MouseEvent<HTMLTableRowElement>) => {
++    if ((e.target as Element).closest('a, button, input, label')) return;
++    // Selecting a phone number or a name with the mouse is not a press.
++    if (window.getSelection?.()?.toString()) return;
++    onOpen?.(item.id);
++  };
++  return (
++    <tr
++      role="row"
++      className={[
++        'mds-record-table-row',
++        opens ? 'mds-record-table-row--opens' : '',
++        item.selected ? 'mds-record-table-row--current' : '',
++        item.disabled ? 'mds-record-table-row--disabled' : '',
++      ]
++        .filter(Boolean)
++        .join(' ')}
++      aria-current={item.selected ? 'true' : undefined}
++      onClick={opens ? onRow : undefined}
++    >
++      {columns.map((column, i) => {
++        const cell = item.cells[column.key];
++        const body = isUnknown(cell) ? (
++          <>
++            <span className="mds-record-table-unknown" aria-hidden="true">—</span>
++            <span className="mds-visually-hidden">{t('recordTable.unknown')}</span>
++          </>
++        ) : (
++          cell
++        );
++        const name = i === 0;
++        return (
++          <td key={column.key} role="cell" className={cellClass(column)}>
++            {column.phoneLabel ? <span className="mds-record-table-phone-label">{column.label} </span> : null}
++            {name && onOpen ? (
++              <button type="button" className="mds-record-table-name mds-type-body-strong" disabled={item.disabled} onClick={() => onOpen(item.id)}>
++                {body}
++              </button>
++            ) : name ? (
++              <span className="mds-record-table-name mds-type-body-strong">{body}</span>
++            ) : (
++              body
++            )}
++          </td>
++        );
++      })}
++    </tr>
++  );
++}
++
++function Foot({ shown, total, more }: { shown: number; total: string | undefined; more: RecordTableProps['more'] }) {
++  if (!more && !total) return null;
++  const failed = more?.state === 'error';
++  return (
++    <div className="mds-record-table-foot">
++      <p className="mds-record-table-count mds-type-caption" role="status">
++        {failed ? (
++          t('recordTable.moreFailed')
++        ) : more && total ? (
++          <>
++            <bdi>{shown}</bdi> {t('recordTable.of')} <bdi dir="ltr">{total}</bdi>
++          </>
++        ) : (
++          <>
++            {t('recordTable.all')} <bdi dir="ltr">{total ?? shown}</bdi>
++          </>
++        )}
++      </p>
++      {more ? (
++        <Button variant="secondary" loading={more.state === 'loading'} onPress={more.onPress}>
++          {failed ? t('errorState.retry') : t('recordTable.more')}
++        </Button>
++      ) : null}
++    </div>
++  );
++}
+diff --git a/ds/src/components/RecordTable/RecordTable.types.ts b/ds/src/components/RecordTable/RecordTable.types.ts
+new file mode 100644
+index 000000000..c0a8af5ab
+--- /dev/null
++++ b/ds/src/components/RecordTable/RecordTable.types.ts
+@@ -0,0 +1,82 @@
++/**
++ * RecordTable.types.ts — MICRO-ADMIN (31/12/2026, approved by the owner):
++ * a list of records in columns. A row opens its record, a column sorts, and
++ * the rest loads on request. Below 1024 each record is a row of two lines.
++ *
++ * NOT DataTable: that one is read, never pressed (price tiers, a chart's
++ * table). The app fetches, sorts and pages; the table shows and reports.
++ */
++import type { HTMLAttributes, ReactNode, Ref } from 'react';
++
++/** Where a column stands in the phone's two lines. A column without a place
++ *  is not shown on the phone: the record's own page carries it. */
++export type RecordTablePlace = 'title' | 'value' | 'detail' | 'note';
++
++export interface RecordTableColumn {
++  key: string;
++  /** The header's words. */
++  label: string;
++  /** `number` aligns to the end with equal-width digits (amounts too), and
++   *  names the two orders «الأقل/الأكثر»; `date` names them
++   *  «الأقدم/الأحدث»; `text` «أ إلى ي/ي إلى أ». Default `text`. */
++  kind?: 'text' | 'number' | 'date';
++  sortable?: boolean;
++  /** Its place on the phone: line one is `title` and `value`, line two is
++   *  `detail` and `note`. One column per place. */
++  phone?: RecordTablePlace;
++  /** Phone: the header's words stand before the value («المشاهدات 214»),
++   *  for a number that says nothing alone. */
++  phoneLabel?: boolean;
++}
++
++export interface RecordTableRow {
++  id: string;
++  /** By column key. `null` or a missing key is the unknown value «—», never
++   *  a zero; an amount that was not recorded is the app's own words. */
++  cells: Readonly<Record<string, ReactNode>>;
++  /** The row is open somewhere beside the table. */
++  selected?: boolean;
++  /** The row cannot be opened now. */
++  disabled?: boolean;
++}
++
++export interface RecordTableSort {
++  key: string;
++  direction: 'asc' | 'desc';
++}
++
++export interface RecordTableMore {
++  /** Asks for the next part. */
++  onPress: () => void;
++  /** `error` keeps the rows and turns the button into a retry. */
++  state?: 'idle' | 'loading' | 'error';
++}
++
++export interface RecordTableProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
++  /** The table's accessible name («الناس»). */
++  label: string;
++  /** The first column names the record; it carries the button. */
++  columns: readonly RecordTableColumn[];
++  items: readonly RecordTableRow[];
++  /** A row was pressed. Omitted = rows are read only. */
++  onOpen?: (id: string) => void;
++  /** The current order, and the request for another. */
++  sort?: RecordTableSort;
++  onSort?: (sort: RecordTableSort) => void;
++  /** Everything there is, ready to read («132», «100+»). Shown as
++   *  «50 من 132» while more remains. */
++  total?: string;
++  /** More remains. Omitted = the end. */
++  more?: RecordTableMore;
++  /** `loading` with no items rests on skeletons; with items (a new order, a
++   *  filter) the rows stay, dimmed. Default `idle`. */
++  state?: 'idle' | 'loading' | 'error';
++  /** The words of the empty table: why it is empty, and what to do. */
++  emptyLabel: string;
++  /** One action in the empty table («امسح الفلاتر»). */
++  emptyAction?: ReactNode;
++  /** `error`: the words and the retry. */
++  errorLabel?: string;
++  onRetry?: () => void;
++  ref?: Ref<HTMLDivElement>;
++}
+diff --git a/ds/src/components/RecordTable/index.ts b/ds/src/components/RecordTable/index.ts
+new file mode 100644
+index 000000000..9953833af
+--- /dev/null
++++ b/ds/src/components/RecordTable/index.ts
+@@ -0,0 +1,10 @@
++export { RecordTable } from './RecordTable';
++export type {
++  RecordTableColumn,
++  RecordTableMore,
++  RecordTablePlace,
++  RecordTableProps,
++  RecordTableRow,
++  RecordTableSort,
++} from './RecordTable.types';
++export { RecordTableStates, type RecordTableStateId } from './RecordTable.states';
+diff --git a/ds/src/domains.ts b/ds/src/domains.ts
+index 393ae6d8c..df8fb6263 100644
+--- a/ds/src/domains.ts
++++ b/ds/src/domains.ts
+@@ -7,6 +7,7 @@
+  * their unit (B1 finance first). Until B1 lands the module is empty by
+  * design — `export {}` keeps it a module for the index re-export.
+  */
++export * from './components/RecordTable';
+ export * from './components/MovementRow';
+ export * from './components/TransferRow';
+ export * from './components/FundCard';
+diff --git a/ds/src/i18n/ar.ts b/ds/src/i18n/ar.ts
+index 4b2af6c58..54a592980 100644
+--- a/ds/src/i18n/ar.ts
++++ b/ds/src/i18n/ar.ts
+@@ -418,6 +418,24 @@ export const arBase = {
+   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
+   'month.collapseToWeek': { kind: 'button', text: 'اطوِ إلى أسبوع' },
+   'month.expandToMonth': { kind: 'button', text: 'اعرض الشهر كاملاً' },
++  // MICRO-ADMIN ب (31/12/2026): RecordTable وMetricSmall
++  'recordTable.sort': { kind: 'button', text: 'رتّب' },
++  'recordTable.textAsc': { kind: 'caption', text: 'من أ إلى ي' },
++  'recordTable.textDesc': { kind: 'caption', text: 'من ي إلى أ' },
++  'recordTable.numberAsc': { kind: 'caption', text: 'الأقل أولاً' },
++  'recordTable.numberDesc': { kind: 'caption', text: 'الأكثر أولاً' },
++  'recordTable.dateAsc': { kind: 'caption', text: 'الأقدم أولاً' },
++  'recordTable.dateDesc': { kind: 'caption', text: 'الأحدث أولاً' },
++  'recordTable.unknown': { kind: 'screen-reader', text: 'غير معروف' },
++  'recordTable.of': { kind: 'caption', text: 'من' },
++  'recordTable.all': { kind: 'caption', text: 'العدد:' },
++  'recordTable.more': { kind: 'button', text: 'حمّل المزيد' },
++  'recordTable.moreFailed': { kind: 'error', text: 'لم يُحمَّل الباقي.' },
++  'metricSmall.more': { kind: 'caption', text: 'أكثر بـ' },
++  'metricSmall.less': { kind: 'caption', text: 'أقل بـ' },
++  'metricSmall.same': { kind: 'caption', text: 'لا تغيّر' },
++  'metricSmall.unknown': { kind: 'caption', text: 'لا مقارنة بعد' },
++  'metricSmall.failed': { kind: 'error', text: 'لم يُحمَّل الرقم.' },
+   'datePicker.srName': { kind: 'screen-reader', text: '{label}، {date}' },
+   // PartyPicker (§1.10): the role words, the add row, the empty line.
+   'party.roleClient': { kind: 'badge', text: 'زبوناً' },
