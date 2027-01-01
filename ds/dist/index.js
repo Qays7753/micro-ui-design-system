@@ -12835,32 +12835,39 @@ function bs({
   heading: a,
   art: r,
   trailing: s,
-  className: i,
-  id: o,
-  style: l,
-  ref: m,
-  ...h
+  align: i = "start",
+  className: o,
+  id: l,
+  style: m,
+  ref: h,
+  ...u
 }) {
+  const p = i === "center" && !r;
   return /* @__PURE__ */ d(
     "div",
     {
-      ref: m,
-      id: o,
-      style: l,
-      className: ["mds-empty-state", r ? "mds-empty-state--art" : "", i].filter(Boolean).join(" "),
+      ref: h,
+      id: l,
+      style: m,
+      className: [
+        "mds-empty-state",
+        r ? "mds-empty-state--art" : "",
+        p ? "mds-empty-state--center" : "",
+        o
+      ].filter(Boolean).join(" "),
       "data-ds-check": "empty-state",
-      ...h,
+      ...u,
       children: [
         r ? /* @__PURE__ */ t("div", { className: "mds-empty-state-art", children: r }) : null,
         a ? /* @__PURE__ */ t("h2", { className: "mds-empty-state-heading mds-type-title-card", children: a }) : null,
-        n && !r ? /* @__PURE__ */ t("span", { className: "mds-empty-state-mark mds-mark-circle", "aria-hidden": "true", "data-ds-check": "empty-mark", children: n }) : null,
+        n && !r ? p ? /* @__PURE__ */ t("span", { className: "mds-empty-state-icon", "aria-hidden": "true", children: n }) : /* @__PURE__ */ t("span", { className: "mds-empty-state-mark mds-mark-circle", "aria-hidden": "true", "data-ds-check": "empty-mark", children: n }) : null,
         /* @__PURE__ */ t("p", { className: "mds-empty-state-sentence", children: e }),
         s ? /* @__PURE__ */ t("div", { className: "mds-empty-state-action", children: s }) : null
       ]
     }
   );
 }
-const zg = ["default", "withIcon", "withAction"], ju = {
+const zg = ["default", "withIcon", "withAction", "center"], ju = {
   done: dc,
   waiting: mc
 };
@@ -26165,7 +26172,7 @@ function U3({
     };
     C.current = ke, ke(), document.fonts?.ready.then(ke).catch(() => {
     });
-    let ye = window.setTimeout(ke, 600);
+    const ye = window.setTimeout(ke, 600);
     if (typeof ResizeObserver > "u" || typeof MutationObserver > "u") return;
     let be = 0, le = 0;
     const Ze = () => {

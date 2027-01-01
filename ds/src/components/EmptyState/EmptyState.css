@@ -79,3 +79,33 @@
   max-width: none;
   margin-block-start: var(--mds-space-12);
 }
+
+/* ── 331: بطاقة الفراغ الموسّطة (D04 من micro-final/4-dashboard) ──
+   المعتمد (.em في النموذج): عمود واحد في وسط البطاقة، والأيقونة عارية
+   رمادية بلا دائرة العلامة، والجملة body-strong، والبطاقة نفسها بحشوة
+   28 و24 واستدارة بطاقات اللوحة (radius.money-tile) بلا حد. القياس على
+   النموذج: 188 ارتفاعاً على 390 و360. الافتراضي (start) كما هو أعلاه. */
+.mds-empty-state--center {
+  align-items: center;
+  text-align: center;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-28) var(--mds-space-24);
+  border-radius: var(--mds-radius-money-tile);
+}
+
+.mds-empty-state-icon {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-empty-state-icon svg {
+  width: var(--mds-size-category-icon);
+  height: var(--mds-size-category-icon);
+}
+
+.mds-empty-state--center .mds-empty-state-sentence {
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  text-align: center;
+}
