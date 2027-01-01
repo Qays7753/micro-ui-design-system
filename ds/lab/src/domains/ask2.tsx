@@ -8,6 +8,7 @@ import {
   AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPanel, AskPoints,
   AskReplies, AskSection, AskUserMessage, Button, ChartIcon, CopyIcon, FundWalletIcon, MicroLogo, Money,
   ObjectRow, OpExpenseIcon, StepList, Well, moneyIconFor,
+  IsolatedText,
 } from '@micro/ds';
 import { usePressLog } from '../press-log';
 
@@ -171,7 +172,7 @@ export function Ask2KindsGarden() {
       <Scene id="d01" label="5 بحث">
         <AskUserMessage label="أين وصل طلب رنا؟" />
         <AskAnswer mark={MARK} actions={copy} detail={<OrderCard log={log} status />}>
-          <p>طلب رنا العبادي قيد التجهيز، وموعد تسليمه اليوم 4:00 م.</p>
+          <p><IsolatedText text="طلب رنا العبادي قيد التجهيز، وموعد تسليمه اليوم 4:00 م." /></p>
         </AskAnswer>
       </Scene>
       <Scene id="d07" label="5 بحث — اسم غير موجود: اسمان متشابهان">
@@ -362,7 +363,7 @@ export function Ask2SpecialGarden() {
       <Scene id="c15" label="قلق">
         <AskUserMessage label="أنا قلق، لا أعرف كيف سأدفع هذا الشهر" />
         <AskAnswer mark={MARK} basis={HowNumbers()} actions={copy} detail={<Button variant="secondary" onPress={() => log('فتح مواعيد الدفع')}>فتح مواعيد الدفع</Button>}>
-          <p>أفهم قلقك. عليك حتى آخر الشهر <Money value="233.500" />، ولديك <Money value="2271.750" />، فالمبلغ مغطى. لنبدأ بأقرب دفعة: إيجار المحل يوم 28/11.</p>
+          <p><IsolatedText text="أفهم قلقك. عليك حتى آخر الشهر" /> <Money value="233.500" />، <IsolatedText text="ولديك" /> <Money value="2271.750" />، <IsolatedText text="فالمبلغ مغطى. لنبدأ بأقرب دفعة: إيجار المحل يوم 28/11." /></p>
         </AskAnswer>
       </Scene>
       <Scene id="g06" label="تحية">
@@ -414,7 +415,7 @@ export function Ask2HiddenGarden() {
         <Scene id="h05" label="مخفية: قلق">
           <AskUserMessage label="أنا قلق، لا أعرف كيف سأدفع هذا الشهر" />
           <AskAnswer mark={MARK} detail={show('primary')}>
-            <p>أفهم قلقك. أقرب دفعة إيجار المحل يوم 28/11. أظهر المبالغ لنرى معاً ما عليك وما لديك.</p>
+            <p><IsolatedText text="أفهم قلقك. أقرب دفعة إيجار المحل يوم 28/11. أظهر المبالغ لنرى معاً ما عليك وما لديك." /></p>
           </AskAnswer>
         </Scene>
         <Scene id="h07" label="مخفية: قرض">
@@ -471,7 +472,7 @@ export function Ask2HiddenGarden() {
         <Scene id="d08" label="مخفية: بحث">
           <AskUserMessage label="أين وصل طلب رنا؟" />
           <AskAnswer mark={MARK} actions={copy} detail={<OrderCard log={log} status />}>
-            <p>طلب رنا العبادي قيد التجهيز، وموعد تسليمه اليوم 4:00 م.</p>
+            <p><IsolatedText text="طلب رنا العبادي قيد التجهيز، وموعد تسليمه اليوم 4:00 م." /></p>
           </AskAnswer>
         </Scene>
       </div>

@@ -26,6 +26,13 @@ export interface EmptyStateProps {
   /** The optional ONE secondary action — at most one (و-1 item 14); omit
    *  it whenever the screen's PageHeader carries the creation button. */
   trailing?: ReactNode;
+  /** 331 (D04 of micro-final/4-dashboard): `center` is the dashboard's
+   *  empty card — one centred column on the card itself: the icon bare
+   *  and grey (size.category-icon) with no mark circle, the sentence
+   *  body-strong, 12 between the parts, and the card's own padding 28/24
+   *  and the dashboard cards' radius (money-tile). `start` (the default)
+   *  is the K6 anatomy above. No effect together with `art`. */
+  align?: 'start' | 'center';
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLDivElement>;
   /** Standard pass-throughs. */

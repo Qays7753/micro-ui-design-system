@@ -278,3 +278,12 @@ describe('PhotoUploader single (spec 3.1 §2.3.5, unit أ4 — the driver photo)
     }
   });
 });
+
+describe('PhotoUploader at 200% (DIAGNOSIS 323/397)', () => {
+  it('the grid tracks shrink to their share: three columns stay inside the frame, the label breaks in the tile', () => {
+    const css = readFileSync(join(__dirname, 'PhotoUploader.css'), 'utf8');
+    const grid = css.slice(css.indexOf('.mds-photo-grid {'), css.indexOf('}', css.indexOf('.mds-photo-grid {')));
+    expect(grid).toContain('grid-template-columns: repeat(3, minmax(0, 1fr))');
+    expect(grid).not.toMatch(/repeat\(3, 1fr\)/);
+  });
+});

@@ -85,12 +85,17 @@
   }
 }
 
-/* 23.14: reduced motion — the rotation stops (it cannot become a fade);
-   the content fade IS the fade reduced motion reduces everything to, so
-   it stays. */
+/* 23.14: reduced motion — the rotation stops (it cannot become a fade),
+   and so does the content's entry ANIMATION (ds-motion: animations stop
+   under the preference; only transitions may keep a fade token — the
+   ActivityLog entry fade follows the same house rule). DIAGNOSIS 368. */
 @media (prefers-reduced-motion: reduce) {
   .mds-disclosure-icon {
     transition: none;
+  }
+
+  .mds-disclosure-content {
+    animation: none;
   }
 }
 
