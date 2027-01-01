@@ -128,6 +128,9 @@ def build_gates(quick, out, skip_visual):
         ("ds-lab-open", PY + ["tools/ds-gates/ds-lab-open.py"]),
         # جولة الإصلاح ب7 (الوكيل الرابع): أيقونة تحت خلفية زرها — العيب نفسه في Gallery وDateQuickChips.
         ("ds-icon-layer", PY + ["tools/ds-gates/ds-icon-layer.py"]),
+        # القسم 9ب (الوكيل الرابع): معرض المكوّنات يُظهر شكل كل مكوّن بلا ضغطة،
+        # ولافتاته عربية بسيطة، وبلا توصيل ولا «قديم».
+        ("ds-gallery", PY + ["tools/ds-gates/ds-gallery.py"]),
         ("ds-font-shift", PY + ["tools/ds-gates/ds-font-shift.py"]),
         ("ds-tabular", PY + ["tools/ds-gates/ds-tabular.py"]),
         ("ds-bidi", PY + ["tools/ds-gates/ds-bidi.py"]),
