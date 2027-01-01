@@ -45,6 +45,9 @@ import { AskGlyphStage, askGlyphParams } from './ask-glyph-stage';
 /* جولة المكوّنات (ROUND-FIX §9، الوكيل الرابع ه2): معرض المكوّنات — صفحة
    واحدة تعيد استعمال عيّنات الفهرس نفسها؛ ملف مستقل. */
 import { ComponentGallery } from './component-gallery';
+/* ROUND-FIX §9 (مهمة الثالث الخامسة): صفحات الحساب K04 إلى K10 من
+   ObjectRow وSurface — ملف مستقل. */
+import { PanelPagesSection } from './panel-pages';
 import { MicroLogoTip } from '@micro/ds';
 import './app.css';
 
@@ -4196,8 +4199,11 @@ const NOTIF_DEMO_IDS = {
                     <ObjectRow label={t('panel.about')} caption={t('panel.aboutLine')} density="tight" leadingTone="app" leading={<InfoIcon size={20} />} />
                   </Surface>
                   <Surface radius="xl" className="lab-panel-card">
-                    <ObjectRow label={t('panel.switchAccount')} density="tight" leadingTone="account" leading={<UserSwitchIcon size={20} />} />
-                    <ObjectRow label={t('account.signOut')} density="tight" danger leading={<SignOutIcon size={20} />} />
+                    {/* MICRO-PANEL-2.0 §5 وK01: صفّا الأسفل بأيقونة Regular
+                        عارية 24 بلا دائرة، و«سجّل الخروج» بلون problem
+                        (عنوانه وأيقونته). كانا بدائرة account في العيّنة. */}
+                    <ObjectRow label={t('panel.switchAccount')} density="tight" leading={<UserSwitchIcon size={24} />} />
+                    <ObjectRow label={t('account.signOut')} density="tight" danger leading={<SignOutIcon size={24} />} />
                   </Surface>
                   <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
                 </div>
@@ -4207,6 +4213,10 @@ const NOTIF_DEMO_IDS = {
         </section>
 
         {/* ---- NotificationsButton (BRIEF 9.1 + 23.24(2) + micro-r4/1 §2): the bell ---- */}
+        {/* ---- صفحات الحساب والإعدادات K04 إلى K10 (MICRO-PANEL-2.0):
+             من ObjectRow وSurface — ملف panel-pages.tsx ---- */}
+        <PanelPagesSection />
+
         {/* ---- AdminFrame (MICRO-ADMIN A, owner-approved 31/12/2026): the console's frame ---- */}
         <section className="lab-section" id="admin-frame">
           <h2 className="lab-title">{t('lab.h.adminFrame')}<span className="lab-tech">{t('title.adminFrame')}</span></h2>
