@@ -12,10 +12,14 @@
 }
 
 /* The 3-column grid with 8 (space) gaps (criterion 1); the tile is
-   square — side = (container − 16) ÷ 3 (م-ر2). */
+   square — side = (container − 16) ÷ 3 (م-ر2). The tracks may shrink to
+   their share (minmax(0, 1fr)): a plain 1fr keeps the tile's min-content
+   as its floor, and on 200% the add tile's word (102) pushed every tile
+   to 114 — the third column left the frame by 30 (DIAGNOSIS 323/397).
+   The label breaks inside the tile instead (§1.11-6). */
 .mds-photo-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--mds-space-8);
 }
 

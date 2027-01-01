@@ -351,6 +351,7 @@ export function App() {
   const [segmentIcon, setSegmentIcon] = useState('today');
   // MICRO-R8: the equal-parts specimen (two options sharing the width).
   const [segmentEqual, setSegmentEqual] = useState('cost');
+  const [segmentRounded, setSegmentRounded] = useState('cash');
 
   const [chips, setChips] = useState<string[]>(['in']);
   const [chipsMulti, setChipsMulti] = useState<string[]>(['in', 'transfer']);
@@ -2670,6 +2671,27 @@ const NOTIF_DEMO_IDS = {
               ]}
               value={segmentEqual}
               onChange={setSegmentEqual}
+            />
+          </div>
+          {/* البند 272 (الوكيل الخامس، 1/1/2027): الشكل المستطيل المدوّر —
+              مفتاح «من أين؟» في تعديل الحركة (نموذج design-kit/8-edit-movement
+              ‏V02 ‎.sg): المسار 12 والجزء 9 وارتفاع الجزء 44، والخانان
+              متساويتان. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">شكل مستطيل مدوّر — shape=rounded</span>
+            {/* معرّف قياس مستقل: المسار 52 (الجزء 44 + الحشوة) لا يُقاس
+                على ارتفاع الشكل الافتراضي 48. */}
+            <SegmentedControl
+              shape="rounded"
+              equal
+              data-ds-check="segmented-rounded"
+              label={t('f.box')}
+              leading={[
+                { value: 'cash', label: t('f.cash') },
+                { value: 'account', label: t('f.account') },
+              ]}
+              value={segmentRounded}
+              onChange={setSegmentRounded}
             />
           </div>
         </section>
