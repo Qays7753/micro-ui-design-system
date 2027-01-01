@@ -329,6 +329,15 @@ function AdminDecisionBarRow() {
   );
 }
 
+/** العرض من العنوان: catalog أو gallery، وإلا رئيسية المختبر. */
+function viewFromUrl(): 'compose' | 'catalog' | 'gallery' {
+  const param = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('view') : null;
+  return param === 'catalog' ? 'catalog' : param === 'gallery' ? 'gallery' : 'compose';
+}
+function isGalleryUrl(): boolean {
+  return viewFromUrl() === 'gallery';
+}
+
 export function App() {
   const [hidden, setHidden] = useState(false);
   const [scale, setScale] = useState<100 | 200>(100);
@@ -464,7 +473,9 @@ export function App() {
   const [pageNotice, setPageNotice] = useState(false);
   // البطاقة لا تنزل عند تحميل الصفحة (m23 على ويبكِت: قلب الصفحة أثناء
   // دخولها يفحص والمركز في الهواء) — نمط حديقة توست نفسه: الدخول بالضغط.
-  const [bannerGone, setBannerGone] = useState(true);
+  // معرض المكوّنات (القسم 9ب) استثناء: المالك يفتح المعرض فيرى شكل البطاقة
+  // بلا ضغطة، فتنزل عند التحميل وتبقى (مدة العيّنة فيه أطول).
+  const [bannerGone, setBannerGone] = useState(() => !isGalleryUrl());
   const [bannerRound, setBannerRound] = useState(0);
   /* بطاقة النازلة بمبلغ (أمر المالك 26/12، عيب المبلغ): جملة نموذج
      العرض نفسها («وافق عمر الزعبي بسعر 4.000 د») في بطاقة، كي يقيس
@@ -1105,10 +1116,7 @@ const NOTIF_DEMO_IDS = {
   const [confirmSampleKey, setConfirmSampleKey] = useState(0);
   const [toastText, setToastText] = useState<string | null>(null);
   const [pageState, setPageState] = useState<'normal' | 'loading' | 'empty'>('normal');
-  const [view, setView] = useState<'compose' | 'catalog' | 'gallery'>(() => {
-    const param = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('view') : null;
-    return param === 'catalog' ? 'catalog' : param === 'gallery' ? 'gallery' : 'compose';
-  });
+  const [view, setView] = useState<'compose' | 'catalog' | 'gallery'>(() => viewFromUrl());
   /* 3ب.0 (owner note 2026-11-27): the compose view fills the phone screen as
      a real app and the lab tools fold behind one small button that opens a
      Sheet. ?tools=1 pins the classic strip above the framed screen — the
@@ -3048,8 +3056,12 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.default')}</span>
             <Surface>
               <Well data-ds-check="well">
-                <span className="lab-name">{funds[0].name}</span>
-                <Money value={amounts[2]} />
+                {/* القسم 9ب (الوكيل الرابع): الصفّ بين الاسم والمبلغ مسافة
+                    الصف نفسها في عيّنة القسم أدناه — كانا يتلامسان. */}
+                <div className="lab-row-entity">
+                  <span className="lab-name">{funds[0].name}</span>
+                  <Money value={amounts[2]} />
+                </div>
               </Well>
             </Surface>
           </div>
@@ -5008,7 +5020,7 @@ const NOTIF_DEMO_IDS = {
                 label="الكمية"
                 size="lg"
                 variant="face"
-                unit="د"
+                unit={t('lab.kgUnit')}
                 value={3}
                 min={1}
                 onChange={() => setToastText(t('toast.movementSaved'))}
@@ -6313,6 +6325,55 @@ const NOTIF_DEMO_IDS = {
               />
             </Surface>
           </div>
+          {/* القسم 9ب (الوكيل الرابع، معرض المكوّنات): الورقة نفسها ساكنة
+              داخل مسرح المختبر (إطار بحجم الهاتف، مثل عيّنات Sheet و
+              ConfirmSheet) — فالمعرض يُظهر شكلها بلا ضغطة، والحي أعلاه
+              يبقى لمَن يفحص الحالات. المحتوى والبيانات نفسها. */}
+          <div className="lab-row lab-row--full" data-ds-check="object-sheet-specimen">
+            <span className="lab-label">{t('state.default')}</span>
+            <div className="lab-sheet-stage">
+              <ObjectSheet
+                label="طلب 1175 لسلمى الحوراني"
+                leading={<EntityMark size="lg" value="سلمى الحوراني" />}
+                value={<Money value="45" size="lg" />}
+                trailing={<StatusBadge tone="waiting" label="قادم" />}
+                onDismiss={() => setToastText(t('button.back'))}
+                headerActions={
+                  <IconButton label={t('lab.objectSheetMore')} onPress={() => setToastText(t('lab.objectSheetMore'))}>
+                    <MoreIcon />
+                  </IconButton>
+                }
+              >
+                <LinkedObjects size="md" items={linkedItems} onPress={(item) => setToastText(typeof item.label === 'string' ? item.label : t('lab.linkedDetail'))} onChange={setLinkedItems} />
+                <Surface>
+                  <KeyValueList
+                    items={[
+                      { label: 'الزبون', value: 'سلمى الحوراني' },
+                      { label: 'التسليم', value: 'اليوم 4:00 م' },
+                      { label: 'الهاتف', value: '079 123 4567' },
+                      { label: 'المنطقة', value: 'طبربور' },
+                    ]}
+                  />
+                </Surface>
+                <Surface>
+                  <KeyValueList
+                    items={[
+                      { label: 'الدفعة المقدمة', value: <Money value="10" /> },
+                      { label: 'طريقة الدفع', value: 'نقد' },
+                    ]}
+                  />
+                </Surface>
+                <ActivityLog
+                  items={[
+                    { day: 'اليوم', text: <>عمر الزعبي أرسل عرض سعر <Money value="3" /></>, time: '9:40 ص' },
+                    { day: 'اليوم', text: 'أنت أنشأت الطلب', time: '9:15 ص' },
+                    { day: 'أمس', text: 'سلمى الحوراني أكدت الطلب', time: '4:00 م' },
+                  ]}
+                />
+                <ActionBar label={t('lab.objectSheetNext')} onPress={() => setToastText(t('toast.orderCompleted'))} />
+              </ObjectSheet>
+            </div>
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
             <Button variant="secondary" size="sm" onPress={() => openObjectSheet('loading')}>{t('state.loading')}</Button>
@@ -6436,6 +6497,8 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-banner-stage" data-ds-check="notification-banner" key={`banner-${bannerRound}`}>
             <NotificationBanner
               item={bannerItem}
+              /* في المعرض تبقى البطاقة حتى يصل إليها المالك بالتمرير. */
+              duration={view === 'gallery' ? 600000 : undefined}
               hidden={hidden}
               onOpen={() => setToastText(t('notif.quoteArrived'))}
               onDismiss={() => setBannerGone(true)}
@@ -6450,6 +6513,7 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-banner-amount-stage" data-ds-check="notification-banner-amount" key={`banner-amount-${bannerAmountRound}`}>
             <NotificationBanner
               item={bannerAmountItem}
+              duration={view === 'gallery' ? 600000 : undefined}
               hidden={hidden}
               onOpen={() => setToastText(t('notif.quoteArrived'))}
               onDismiss={() => setBannerAmountGone(true)}

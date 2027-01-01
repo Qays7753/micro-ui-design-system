@@ -31,6 +31,39 @@ describe('AdminFrame (MICRO-ADMIN)', () => {
     expect(document.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
   });
 
+  it('at a large font the page title starts after the part of the count badge that passes the menu button (D10)', () => {
+    /* measured in the lab at 360 and 200%: the button [287, 335], the badge
+       [271, 335], the title [75, 283] — 12px of the title ran under the badge */
+    const boxes: Record<string, [number, number]> = {
+      'mds-admin-frame-menu': [287, 335],
+      'mds-admin-frame-count': [271, 335],
+      'mds-admin-frame-title': [75, 283],
+    };
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const key = Object.keys(boxes).find((name) => this.classList.contains(name)) ?? '';
+      const [left, right] = boxes[key] ?? [0, 0];
+      return { left, right, width: right - left, height: 0, top: 0, bottom: 0, x: left, y: 0, toJSON: () => ({}) } as DOMRect;
+    });
+    setup({ menuCount: '100+' });
+    expect(document.querySelector('.mds-admin-frame-phone')!.style.getPropertyValue('--mds-admin-frame-badge-over')).toBe('16px');
+  });
+
+  it('at 100% the count badge stays inside the menu button and nothing is reserved', () => {
+    /* measured at 360 and 100%: the badge [299, 335] inside the button [287, 335] */
+    const boxes: Record<string, [number, number]> = {
+      'mds-admin-frame-menu': [287, 335],
+      'mds-admin-frame-count': [299, 335],
+      'mds-admin-frame-title': [75, 283],
+    };
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const key = Object.keys(boxes).find((name) => this.classList.contains(name)) ?? '';
+      const [left, right] = boxes[key] ?? [0, 0];
+      return { left, right, width: right - left, height: 0, top: 0, bottom: 0, x: left, y: 0, toJSON: () => ({}) } as DOMRect;
+    });
+    setup({ menuCount: '100+' });
+    expect(document.querySelector('.mds-admin-frame-phone')!.style.getPropertyValue('--mds-admin-frame-badge-over')).toBe('0px');
+  });
+
   it('keeps «100+» in its own direction', () => {
     setup({ groups: [[{ value: 'queue', label: 'بانتظارك', icon: <i />, count: '100+' }]] });
     expect(screen.getByText('100+').getAttribute('dir')).toBe('ltr');

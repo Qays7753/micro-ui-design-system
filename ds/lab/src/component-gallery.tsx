@@ -1,21 +1,26 @@
 /**
  * معرض المكوّنات — صفحة واحدة للمالك (ROUND-FIX القسم 9، الوكيل الرابع، ه2).
  *
- * كل مكوّن حالي مرّة واحدة، مجموعًا بالنوع، بشكله المعتمد ظاهرًا، وحالاته
- * الرئيسية خلف ضغطة واحدة على اسمه. الأسماء واللافتات عربية بسيطة ولا
- * تظهر فيها كلمة تقنية.
+ * كل مكوّن حالي مرّة واحدة، مجموعًا بالنوع، بشكله المعتمد ظاهرًا بلا ضغطة،
+ * وحالاته الأخرى خلف ضغطة واحدة على اسمه. الأسماء واللافتات عربية بسيطة
+ * ولا تظهر فيها كلمة تقنية.
  *
  * كيف يعيد استعمال العيّنات: الصفحة لا تنسخ عيّنة ولا تضيف مكوّناً. الفهرس
  * نفسه (شجرة `App` في وضع الفهرس: `nav` + `header` + `main.lab-main`) يُمرَّر
  * إليها أبناءً، فهي في وضع «gallery» تعرض الـ`main` وحده وتعيد ترتيب أقسامه
  * بقيم `order` (الـ`main` عمود flex أصلًا)، وتدرج عنوان كل مجموعة وعنوان كل
  * مكوّن عناصر هيكل خارجية لا تمسّ عقدة عيّنة. في وضع «catalog» تعيد الأبناء
- * كما هم، فالفهرس وبواباته لا يتغيران.
+ * كما هم، فالفهرس وبواباته لا يتغيّران.
  *
- * الطيّ: كل قسم يُظهر «كتلة» واحدة (أول كتلة في العيّنة) وهو مطويّ، وكل
- * الكتل مفتوحًا، ومجموعة واحدة مفتوحة في الوقت نفسه. الكتل هي أبناء القسم
- * بعد العنوان، أو أبناء غلافه وحده إن كان غلافًا واحدًا (عيّنات الملفات
- * المجالية).
+ * الطيّ (القسم 9ب، المهمّة 1): كل قسم يُظهر «كتلة الشكل» وهو مطويّ — أي
+ * الكتلة التي فيها الشكل المعتمد للمكوّن — وكل الكتل مفتوحًا، ومجموعة واحدة
+ * مفتوحة في الوقت نفسه. الكتل هي أبناء القسم بعد العنوان وشرحه
+ * (‏`.lab-title` و`.lab-note` ليستا كتلة: قبل 9ب كان الشرح يُحسب أول كتلة
+ * فتُطوى كل الكتل الحقيقية ويظهر الاسم بلا شيء تحته)، أو أبناء غلافه وحده
+ * إن كان غلافًا واحدًا (عيّنات الملفات المجالية). كتلة الشكل يسمّيها جدول
+ * `LOOK` لكل مكوّن يحتاج غير أول كتلة (لوحة المفاتيح تحت الحقل، واللوحة
+ * الجانبية مفتوحة داخل مسرحها، وغير ذلك)؛ وفيها أيضًا أزرار الاختبار التي
+ * يخفيها المدخل المطوي (‏«احفظ الحركة» ونحوها).
  */
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
@@ -40,7 +45,6 @@ const GROUPS: GalleryGroup[] = [
       ['quick-actions', 'الأزرار السريعة'],
       ['quantity-stepper', 'عداد الكمية'],
       ['ask-button', 'زر «اسأل مايكرو»'],
-      ['slide-to-confirm', 'السحب للتأكيد'],
     ]),
   },
   {
@@ -165,7 +169,7 @@ const GROUPS: GalleryGroup[] = [
     ]),
   },
   {
-    id: 'ask', name: '«اسأل مايكرو»', items: items([
+    id: 'ask', name: 'اسأل مايكرو', items: items([
       ['ask-panel', 'لوحة السؤال'],
       ['ask-user-message', 'رسالة السؤال'],
       ['ask-thinking', 'انتظار الجواب'],
@@ -234,6 +238,8 @@ const LEFT_OUT: Record<string, string> = {
   'charts-compose': 'صفحة تركيب',
   'ask-compose': 'صفحة تركيب',
   'm09-detail': 'صفحة تركيب',
+  'panel-pages': 'صفحة تركيب',
+  'dashboard-2': 'صفحة تركيب',
   /* حدائق قياس وخيارات، لا مكوّن */
   'manage-options': 'حديقة خيارات',
   'tiles-boxes-152': 'حديقة قياس',
@@ -245,6 +251,13 @@ const LEFT_OUT: Record<string, string> = {
   'decision-75-divider': 'حديقة قرار',
   'market-tier-builder': 'عيّنة مكررة لشرائح السعر',
   'market-card': 'عيّنة مركّبة',
+  /* حدائق عيّنات «اسأل 2» (أنواع الأجوبة وحالاتها): عيّنات مكوّنات معروضة
+     فوق، لا مكوّن جديدًا */
+  'ask-2-kinds': 'حديقة عيّنات',
+  'ask-2-special': 'حديقة عيّنات',
+  'ask-2-hidden': 'حديقة عيّنات',
+  'ask-2-failures': 'حديقة عيّنات',
+  'ask-2-context': 'حديقة عيّنات',
   /* «قديم» أو «غير مستعمل» — القسم 5 من ROUND-FIX */
   'filter-cells': 'قديم',
   'chart-card': 'قديم',
@@ -262,7 +275,8 @@ const LEFT_OUT: Record<string, string> = {
   'supplier-header': 'قديم',
   'locked-details': 'قديم',
   'listing-status-badge': 'قديم',
-  /* التوصيل مؤجّل */
+  /* التوصيل مؤجّل (القسم 9ب، المهمّة 2: «السحب للتأكيد» يخرج) */
+  'slide-to-confirm': 'توصيل',
   'driver-approval-status': 'توصيل',
   'driver-approval-card': 'توصيل',
   'status-track': 'توصيل',
@@ -271,16 +285,59 @@ const LEFT_OUT: Record<string, string> = {
   'rating-stars': 'توصيل',
 };
 
+/**
+ * كتلة الشكل لكل مكوّن يحتاج غير أول كتلة صالحة، وأزرار الاختبار التي
+ * يخفيها المدخل المطوي.
+ * - `pick`: كتل تحتوي واحدًا من المحدّدات تُظهر معًا مطويّة. `text=…` يعني
+ *   لافتة الكتلة (‏`.lab-label` الأولى) يساوي نصّها الكلمة. بلا `pick`:
+ *   أول كتلة غير مستبعدة.
+ * - `hide`: عناصر داخل كتل الشكل تُخفى في المدخل المطوي وحده (أزرار
+ *   الاختبار التي يبثّها المختبر، لا جزءًا من المكوّن).
+ */
+interface LookRule { pick?: string[]; hide?: string[] }
+const FORM_TEST_BUTTON = ':scope > .mds-button, :scope > .lab-garden > .mds-button';
+const LOOK: Record<string, LookRule> = {
+  /* الحقل واللوحة تحته معًا؛ زرّا «خطأ» اختبار المختبر */
+  'amount-keypad': { pick: ['[data-ds-check="keypad-field"]', '[data-ds-check="amount-keypad"]'], hide: [FORM_TEST_BUTTON] },
+  'date-picker': { hide: [FORM_TEST_BUTTON] },
+  'split-view': { hide: [FORM_TEST_BUTTON] },
+  'google-sign-in-slot': { hide: [FORM_TEST_BUTTON] },
+  /* أول الكتل مفاتيح اختيار العيّنة، والشكل في الكتلة التي بعدها */
+  'photo-crop': { pick: ['.mds-photo-crop-stage'] },
+  /* الحقل والخطأ والمعطّل في عيّنة واحدة: مطويًا يظهر الحقل وحده */
+  'time-picker': { hide: [FORM_TEST_BUTTON, ':scope > .lab-garden > .lab-natural-pair'] },
+  'duration-picker': { hide: [':scope > .lab-garden > .lab-natural-pair'] },
+  /* الشكل المعتمد للجرس: عدد فوق مربع أبيض (D9)، لا الجرس بلا عدد */
+  'notifications-button': { pick: ['text=غير مقروء'] },
+  'notifications-bell': { hide: [FORM_TEST_BUTTON] },
+  'start-art': { pick: ['text=welcome'] },
+  'step-list': { pick: ['text=الوسط'] },
+  /* الشكل المعتمد هو عيّنة «افتراضي»، لا الحالة القابلة للتمرير */
+  'linked-objects': { pick: ['text=افتراضي'] },
+  'object-card': { pick: ['text=افتراضي'] },
+  /* بطاقة السؤال (R3/7) هي الشكل المعتمد، لا الصف العاري */
+  'disclosure': { pick: ['text=بطاقة الأسئلة'] },
+  /* ما يُفتح فوق الصفحة يُرسم داخل مسرحه (إطار بحجم الهاتف) */
+  'side-panel': { pick: ['[data-ds-check="side-panel-specimen"]'] },
+  'notification-banner': { pick: ['[data-ds-check="notification-banner"]'] },
+  'notifications-page': { pick: ['[data-ds-check="notifications-page"]'] },
+  'object-sheet': { pick: ['[data-ds-check="object-sheet-specimen"]'] },
+  'micro-logo': { pick: ['text=ساكن: الرمز والاسم'] },
+  'micro-logo-first': { pick: ['.first-stage'] },
+};
+
 const OTHERS_GROUP = 'أخرى';
 const CHROME = 'data-lab-gallery-chrome';
 const OPEN_ATTR = 'data-lab-gallery-open';
 const SECTION_ATTR = 'data-lab-gallery-section';
 const HEAD_ATTR = 'data-lab-gallery-head';
+const HIDDEN_ATTR = 'data-lab-gallery-hidden';
+const OLD_ATTR = 'data-lab-gallery-old';
 const OLD_WORD = /^(قديم|غير مستعمل)/;
 const LATIN = /[A-Za-z]/;
-const LATIN_PAREN = /\s*\([^)]*[A-Za-z][^)]*\)/g;
-const LATIN_WORD = /[A-Za-z][A-Za-z0-9_=.,/:-]*/g;
 const ARABIC = /[\u0600-\u06FF]/;
+/* ما ليس كتلة عيّنة: عنوان القسم وشرحه التقني */
+const NON_BLOCK = new Set(['lab-title', 'lab-tech', 'lab-note']);
 
 function elementChildren(parent: Element): HTMLElement[] {
   return Array.from(parent.children) as HTMLElement[];
@@ -290,20 +347,72 @@ function isChrome(el: HTMLElement): boolean {
   return el.hasAttribute(CHROME);
 }
 
-/** كتل العيّنة: أبناء القسم بعد العنوان، أو أبناء غلافه الواحد (عيّنات الملفات المجالية). */
+function isBlock(el: HTMLElement): boolean {
+  return !isChrome(el) && el.tagName !== 'H2' && ![...el.classList].some((name) => NON_BLOCK.has(name));
+}
+
+/** كتل العيّنة: أبناء القسم بعد العنوان والشرح، أو أبناء غلافه الواحد (عيّنات الملفات المجالية). */
 function blocksOf(section: HTMLElement): HTMLElement[] {
-  const kids = elementChildren(section).filter((el) => !isChrome(el) && el.tagName !== 'H2');
+  const kids = elementChildren(section).filter(isBlock);
   const single = kids.length === 1 && kids[0].tagName === 'DIV' && !kids[0].classList.contains('lab-row')
     ? kids[0] : null;
-  return single ? elementChildren(single).filter((el) => !isChrome(el) && el.tagName !== 'H2') : kids;
+  return single ? elementChildren(single).filter(isBlock) : kids;
+}
+
+function hide(el: HTMLElement) {
+  el.setAttribute(HIDDEN_ATTR, '');
+  el.setAttribute('hidden', '');
+}
+
+function show(el: HTMLElement) {
+  if (!el.hasAttribute(HIDDEN_ATTR)) return;
+  el.removeAttribute(HIDDEN_ATTR);
+  el.removeAttribute('hidden');
+}
+
+/** كتلة تحمل علامة «قديم/غير مستعمل» على لافتتها تُستبعد من المعرض مطويًا ومفتوحًا. */
+function isOld(block: HTMLElement): boolean {
+  if (block.hasAttribute(OLD_ATTR)) return true;
+  const label = block.querySelector('.lab-label');
+  const old = label ? OLD_WORD.test(label.textContent?.trim() ?? '') : false;
+  if (old) block.setAttribute(OLD_ATTR, '');
+  return old;
+}
+
+/** `text=…` تبدأ به لافتة الكتلة؛ غيره محدّد CSS يطابق الكتلة نفسها أو ما فيها. */
+function matches(block: HTMLElement, selector: string): boolean {
+  if (selector.startsWith('text=')) {
+    const label = block.querySelector('.lab-label');
+    return (label?.textContent ?? '').trim().startsWith(selector.slice(5));
+  }
+  return block.matches(selector) || block.querySelector(selector) !== null;
+}
+
+function lookBlocks(section: HTMLElement): HTMLElement[] {
+  const blocks = blocksOf(section);
+  const rule = LOOK[section.id];
+  /* كل محدّد يجلب أول كتلة يطابقها، فلا تتكرر حالة بأختها */
+  if (rule?.pick) {
+    return rule.pick
+      .map((selector) => blocks.find((block) => matches(block, selector)))
+      .filter((block): block is HTMLElement => block !== undefined);
+  }
+  return [blocks.find((block) => !isOld(block)) ?? blocks[0]].filter((block): block is HTMLElement => block !== undefined);
 }
 
 function setOpen(section: HTMLElement, open: boolean) {
   if (open) section.setAttribute(OPEN_ATTR, '');
   else section.removeAttribute(OPEN_ATTR);
-  blocksOf(section).forEach((block, index) => {
-    if (index > 0 && !open) block.setAttribute('hidden', '');
-    else block.removeAttribute('hidden');
+  const look = lookBlocks(section);
+  blocksOf(section).forEach((block) => {
+    if (open || look.includes(block)) show(block);
+    else hide(block);
+  });
+  /* أزرار الاختبار: تظهر مفتوحًا (يستعملها من يفحص الحالات) وتغيب مطويًا */
+  blocksOf(section).forEach((block) => {
+    (LOOK[section.id]?.hide ?? []).forEach((selector) => {
+      block.querySelectorAll<HTMLElement>(selector).forEach(open ? show : hide);
+    });
   });
   const head = section.querySelector(`:scope > [${HEAD_ATTR}]`);
   head?.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -311,15 +420,44 @@ function setOpen(section: HTMLElement, open: boolean) {
   if (hint) hint.textContent = open ? 'إخفاء الحالات' : 'الحالات';
 }
 
-/** يخفي اللافتة التقنية البحتة، ويرفع القوس التقني من لافتة فيها عربي («حجم صغير (sm)»). */
+/**
+ * اللافتة بالعربية البسيطة: تُرفع منها الإشارات التقنية (أسماء المراجع
+ * والأرقام مثل MICRO-R8 و§4.1 وف12 وD01، والقيم مثل layout=list، والأقواس
+ * التي فيها حرف لاتيني أو رقم). لا يبقى فيها عربي: تُخفى.
+ */
+function plainCaption(text: string): string {
+  const letters = (part: string) => (part.match(/[\u0621-\u064A]/g) ?? []).length;
+  let plain = text.normalize('NFKC')
+    /* الأقواس التقنية: يُرفع ما فيه حرف لاتيني أو رقم، ويبقى ما هو عربي خالص */
+    .replace(/[{}[\]"“”'`«»]/g, ' ')
+    .replace(/\([^()]*\)/g, (all: string) => (ARABIC.test(all) && !/[A-Za-z0-9§#=]/.test(all) ? all : ' '))
+    .replace(/MICRO-[A-Z0-9]+(\s+S\d+)?/g, ' ')
+    .replace(/§\s*\d+(\.\d+)?/g, ' ')
+    .replace(/#[0-9]+/g, ' ')
+    .replace(/\d{2,}\s*[×x]\s*\d{2,}/g, ' ')
+    /* كلمات لاتينية بقيمها (layout=list، corner="auto"، D01/D02) */
+    .replace(/[A-Za-z][A-Za-z0-9_=.,"':/×-]*/g, ' ')
+    /* أرقام ملتصقة بحرف عربي: ف12، 79أ، ج5 */
+    .replace(/\d+[ء-ي]+|[ء-ي]+\d+[ء-ي]?\d*/g, ' ')
+    /* حروف الوصل الباقية وحدها بعد رفع اللاتيني */
+    .replace(/\s[ء-ي]\s/g, ' ');
+  /* جزء «أ — ب»: يبقى فيه عربي كافٍ فقط */
+  plain = plain.split(/\s(?:—|·)\s|\s—\s/)
+    .map((part) => part.trim())
+    .filter((part) => letters(part) >= 4)
+    .join(' — ');
+  return plain.replace(/\s{2,}/g, ' ').replace(/^[\s—·:,،/]+|[\s—·:,،/]+$/g, '').trim();
+}
+
+/** تنظّف لافتات القسم، ويخفي ما بقي فيه كلمة تقنية وحدها. */
 function simplifyLabels(section: HTMLElement) {
   section.querySelectorAll('.lab-label').forEach((label) => {
     if (label.querySelector('.lab-label')) return;
     const text = label.textContent ?? '';
-    if (!LATIN.test(text)) return;
-    const plain = text.replace(LATIN_PAREN, '').replace(LATIN_WORD, '').replace(/\s{2,}/g, ' ').trim();
-    if (ARABIC.test(plain)) label.textContent = plain;
-    else label.setAttribute('hidden', '');
+    if (!LATIN.test(text) && !/[0-9{}[\]"§#]/.test(text)) return;
+    const plain = plainCaption(text);
+    if (plain) label.textContent = plain;
+    else hide(label as HTMLElement);
   });
 }
 
@@ -340,11 +478,15 @@ export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, s
   root.querySelectorAll(`[${CHROME}]`).forEach((node) => node.remove());
   const sections = elementChildren(main).filter((el) => el.tagName === 'SECTION');
   const byId = new Map(sections.map((sec) => [sec.id, sec]));
-  /* كل ابن للـmain ليس قسم مكوّن (مسرح توست، حديقة مستقلة، لوحة الحساب)
-     يبقى في آخر الصفحة: بلا قيمة order يكون 0 فيقع بين عنوان المجموعة
-     الأولى ومكوّنها الأول. */
+  /* كل ابن للـmain ليس قسم مكوّن (ورقة حية تُفتح فوق الصفحة) يبقى في آخر
+     الصفحة: بلا قيمة order يكون 0 فيقع بين عنوان المجموعة الأولى ومكوّنها
+     الأول. والحدائق الحرّة بلا قسم (مربعات الشهر المطوية) ليست مدخلًا:
+     تُخفى في المعرض وحده. */
   elementChildren(main).forEach((el) => {
-    if (el.tagName !== 'SECTION') el.style.order = '100000';
+    if (el.tagName !== 'SECTION') {
+      el.style.order = '100000';
+      if (el.classList.contains('lab-row')) hide(el);
+    }
   });
   let order = 0;
 
@@ -399,7 +541,7 @@ export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, s
       /* الاسم من فهرس المختبر (عربي) ثم من عنوان القسم؛ المعرّف التقني آخر
          الحلول، ويُسجّل في التقرير ليُضاف إلى الجدول. */
       const raw = catalogNames[sec.id] ?? own?.textContent ?? '';
-      const name = raw.replace(LATIN_PAREN, '').replace(LATIN_WORD, '').trim() || sec.id;
+      const name = raw.replace(/\([^)]*[A-Za-z][^)]*\)/g, '').replace(/[A-Za-z]+/g, '').trim() || sec.id;
       report.unlisted.push(sec.id);
       placeItem(sec, name);
     });
@@ -413,10 +555,9 @@ export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, s
     sec.removeAttribute(SECTION_ATTR);
   });
 
-  /* أسطر «قديم» و«غير مستعمل» داخل عيّنة مكوّن حالي */
-  root.querySelectorAll(`[${SECTION_ATTR}] .lab-row`).forEach((row) => {
-    const label = row.querySelector('.lab-label');
-    if (label && OLD_WORD.test(label.textContent?.trim() ?? '')) row.setAttribute('hidden', '');
+  /* أسطر «قديم» و«غير مستعمل» داخل عيّنة مكوّن حالي: مستبعدة دائمًا */
+  root.querySelectorAll<HTMLElement>(`section[${SECTION_ATTR}] .lab-row`).forEach((row) => {
+    if (isOld(row)) hide(row);
   });
   const wasOpen = byId.get(openId);
   if (wasOpen && wasOpen.hasAttribute(SECTION_ATTR)) setOpen(wasOpen, true);
@@ -532,3 +673,4 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
 
 export const GALLERY_GROUPS = GROUPS;
 export const GALLERY_LEFT_OUT = LEFT_OUT;
+export const GALLERY_LOOK = LOOK;
