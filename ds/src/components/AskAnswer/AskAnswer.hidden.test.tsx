@@ -23,7 +23,6 @@ import { AskComputedResult } from '../AskComputedResult/index';
 import { AskDraftCard } from '../AskDraftCard/index';
 import { AskLimit } from '../AskLimit/index';
 import { AskNavResult } from '../AskNavResult/index';
-import { AskPoints } from '../AskPoints/index';
 import { AskSection } from '../AskSection/index';
 import { Button } from '../Button/index';
 import { Money } from '../Money/index';
@@ -103,7 +102,7 @@ const SCENES: Scene[] = [
   { id: 'a10', kind: 'قائمة', amounts: true, forbidden: [], allowed: /7 أيام/g, answer: <AskAnswer detail={<><Button variant="primary" onPress={() => {}}>تسجيل تحصيل</Button><AskSection layout="list" more={{ label: 'عرض الكل (8)', onPress: () => {}}}><ObjectRow leading={false} label="سلمى الحوراني" caption="منذ 7 أيام" value={<Money value="107.500" direction="in" fils="small" />} onPress={() => {}} /></AskSection></>}><p>ابدأ بخالد الزعبي: عليه <Money value="25.000" direction="in" /> منذ أسبوعين، وهو الأقدم.</p></AskAnswer> },
   { id: 'h06', kind: 'سبب (شرح المساعد الذكي)', forbidden: CAUSES, answer: <AskAnswer detail={show()}><p>{reveal}</p></AskAnswer> },
   { id: 'b08', kind: 'شرح مع رقم', amounts: true, forbidden: ['ربح', 'نقص'], answer: <AskAnswer basis={how()} explanation={{ state: 'unavailable', caption: 'الشرح يحتاج إظهار المبالغ.', action: { label: 'إظهار المبالغ', onPress: () => {} } }}><p>{result} <Money value="254.750" />.</p></AskAnswer> },
-  { id: 'e06', kind: 'ماذا لو', amounts: true, forbidden: [], answer: <AskAnswer detail={<><AskComputedResult label="ربحك بعد الزيادة" value="••••" trailing="د" items={{ caption: 'على أساس هذا الشهر حتى 27/11', rows: [], lines: [{ rows: [{ mode: 'item', label: 'هذا الشهر', amount: { value: '254.750' } }] }] }} />{show('secondary')}</>}><p>المبالغ مخفية، فالنتيجة مخفية معها.</p></AskAnswer> },
+  { id: 'e06', kind: 'ماذا لو', forbidden: [], answer: <AskAnswer detail={<><AskComputedResult label="ربحك بعد الزيادة" value="••••" trailing="د" items={{ caption: 'على أساس هذا الشهر حتى 27/11', rows: [], lines: [{ rows: [{ mode: 'item', label: 'هذا الشهر', amount: { value: '254.750' } }] }] }} />{show('secondary')}</>}><p>المبالغ مخفية، فالنتيجة مخفية معها.</p></AskAnswer> },
   { id: 'h04', kind: 'صورة كاملة', amounts: true, forbidden: ['يغطي', 'جيد'], answer: <AskAnswer detail={<>{pictureRows}{show()}</>}><p>المبالغ مخفية، فلا أصف وضعك الآن. دفعة واحدة فات موعدها.</p></AskAnswer> },
   { id: 'c08', kind: 'استشارة', forbidden: [], answer: <AskAnswer detail={show()}><p>المبالغ مخفية الآن. الرأي يُبنى على أرقامك ويذكرها، فأظهرها لأكمل.</p></AskAnswer> },
   { id: 'c16', kind: 'رأي بعد جواب', forbidden: [], answer: <AskAnswer detail={show('secondary')}><p>الرأي مخفي مع المبالغ، لأن كلماته تكشفها.</p></AskAnswer> },
