@@ -111,9 +111,10 @@ export interface TileProps {
    *  height floor — the height follows the content (§5). The default
    *  'start' keeps 23.9's own anatomy untouched. */
   align?: 'start' | 'center';
-  /** §1/§6: the money circle in the name row AND the amount's meaning
-   *  color — 'in' draws the FILLED circle (money-in, role.money-in)
-   *  and 'out' the OUTLINE one (money-out, role.money-out), both 22,
+  /** §1/§6 + D2: the money mark in the name row AND the amount's meaning
+   *  color — a DEBT direction: 'in' («لك») draws the hand-arrow-down hand
+   *  in role.money-in and 'out' («عليك») the hand-arrow-up hand in
+   *  role.money-out (lib/money-icons; the shared hand/arrow rule), both 22,
    *  both turning text-secondary with hidden amounts (§5/المحافظة على
    *  الشكل — البند 192's own rule). The circle takes the name row's
    *  end slot when NO `leading` icon is passed (a passed icon wins —
