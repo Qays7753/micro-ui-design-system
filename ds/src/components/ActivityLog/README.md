@@ -37,3 +37,28 @@ import { ActivityLog, Money } from '@micro/ds';
 
 - المعايير: ق1 خمسة أحداث كحد أقصى خارج الموسّع (آلي). ق2 الترتيب من
   الأحدث (آلي).
+## خط النقاط بالبطاقات (`layout="cards"` — R3/5)
+
+- **`layout="cards"`†:** خط زمني بنقطة عند بداية كل حدث (`size.track-dot`
+  12؛ نقطة الأحدث بلون `brand-anchor` وباقي النقاط بلون `handle`)، وخط
+  بين النقاط بسمك `border.track-line` بلون `surface-edge`، والمحتوى
+  بعد 28 من البداية. **الوقت** عنوان فوق (16 على سطر 24 بوزن 600)، و**نص
+  الحدث داخل بطاقة** بيضاء تحته (سطح، حد `surface-edge` شعري،
+  `radius.lg`، حشوة أفقية 16، وأرضية ارتفاع 44 `size.movement-detail-row`
+  يتوسّطها السطر الواحد). المرجع: نموذج `design-kit/8-edit-movement`
+  ‏V08 ‎.tl («النسخ السابقة: ما تغيّر وحده»). تمرّ الصفوف المتغيّرة
+  بـ`KeyValueList layout="inline"` في نص الحدث.
+- الافتراضي يبقى الحدث نصًا فوق الوقت كما كان.
+
+```tsx
+<ActivityLog
+  layout="cards"
+  items={[
+    { time: 'الآن',
+      text: <KeyValueList layout="inline" items={[{ label: 'المبلغ', value: <Money value="9.500" direction="out" /> }, { label: 'من', value: 'الكاش' }]} /> },
+    { time: 'قبل 27/11، 3:05 م',
+      text: <KeyValueList layout="inline" items={[{ label: 'المبلغ', value: <Money value="8.000" direction="out" /> }]} /> },
+  ]}
+/>
+```
+

@@ -1,0 +1,9 @@
+/* show.css — للعرض هنا وحده. لا يُنقل. */
+body { margin: 0; background: var(--mds-color-canvas); }
+.spec { padding: 16px; max-inline-size: 1160px; margin-inline: auto; }
+.spec-stack { display: grid; gap: 12px; }
+.spec-stack > * { min-inline-size: 0; }
+.spec-note { margin: 12px 0 0; color: var(--mds-color-text-secondary); }
+.spec-quiet { color: var(--mds-color-text-secondary); }
+.spec-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); align-items: stretch; }
+@media (min-width: 64rem) { .spec { padding: 24px; } .spec-stack > .mds-search-field { max-inline-size: 480px; } .spec-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
