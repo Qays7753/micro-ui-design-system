@@ -545,4 +545,30 @@ describe('ChartBars — the approved axis chart (4-dashboard §4.4, ROUND-FIX د
     expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-badge\s*\{[^}]*background-color:\s*var\(--mds-color-text-primary\)/);
     expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-body\s*\{[^}]*margin-block-start:\s*calc\(var\(--mds-space-12\) \+ var\(--mds-space-14\)\)/);
   });
+  it('لوحة المؤشرات 2.0 §4.4: مع title يصير الرسم بطاقة اللوحة برأسها المعتمد، وبلا title يبقى مجردداً', () => {
+    const bare = render(<ChartBars items={WEEK} previous={PREV} axis />).container;
+    expect(bare.querySelector('.mds-chart-kit-card')).toBeNull();
+    expect(bare.querySelector('.mds-chart-bars')?.parentElement).toBe(bare);
+    const { container } = render(
+      <ChartBars title="مبيعات آخر 7 أيام" total={<span>816</span>} change={<span>12%</span>} note="117 د في اليوم" items={WEEK} previous={PREV} axis />,
+    );
+    const card = container.querySelector('.mds-chart-bars-card') as HTMLElement;
+    expect(card.classList.contains('mds-chart-kit-card')).toBe(true);
+    const heading = card.querySelector('h2') as HTMLElement;
+    expect(heading.textContent).toBe('مبيعات آخر 7 أيام');
+    expect(heading.className).toBe('mds-chart-kit-title');
+    expect(card.getAttribute('aria-labelledby')).toBe(heading.id);
+    expect(card.querySelector('.mds-chart-bars-total')?.textContent).toBe('816');
+    expect(card.querySelector('.mds-chart-bars-change')?.textContent).toBe('12%');
+    expect(card.querySelector('.mds-chart-bars-note')?.textContent).toBe('117 د في اليوم');
+    expect(card.querySelector('.mds-chart-bars')?.getAttribute('aria-label')).toContain('مبيعات آخر 7 أيام.');
+    // النقص بالأحمر، والمخفية بلا فرق ولا سطر.
+    const down = render(<ChartBars title="ت" change={<span>3%</span>} tone="down" items={WEEK} />).container;
+    expect(down.querySelector('.mds-chart-bars-change')?.classList.contains('mds-chart-bars-change--down')).toBe(true);
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    expect(css).toMatch(/\.mds-chart-bars-card > \.mds-chart-bars\s*\{[^}]*margin-block-start:\s*var\(--mds-space-16\)/);
+    expect(css).toMatch(/\.mds-chart-bars-change--down\s*\{[^}]*color:\s*var\(--mds-role-money-below\)/);
+    // المفتاح 12 تحت الأيام (فجوة الجذر 8 + 4) — D01.
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-legend\s*\{[^}]*margin-block-start:\s*var\(--mds-space-4\)/);
+  });
 });

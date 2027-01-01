@@ -328,6 +328,7 @@
     "navigation",
     "newItemText",
     "next",
+    "none",
     "note",
     "notice",
     "notices",
@@ -483,6 +484,7 @@
     "singular",
     "size",
     "slots",
+    "sort",
     "space",
     "splash",
     "srDebt",
@@ -591,6 +593,7 @@
     "brand",
     "back",
     "onSearch",
+    "onSort",
     "searchLabel",
     "banner",
     "menuCount",
@@ -875,6 +878,9 @@
     "month-*": "MonthGrid.tsx يضبطها عند كل إطار طي (clip وfold وp وshift وhandle-shift وprogress) — هندسة حركة لا ألوان",
     "chart-quad-color": "ChartQuad.tsx يضبطه لكل عمود من بياناته (لون السلسلة)",
     "chart-quad-size": "ChartQuad.tsx يضبطه لكل عمود من بياناته (قيمة العمود)",
+    "chart-quad-size-medium": "ChartQuad.tsx يضبطه لكل مربع من بياناته (نسبة جذر المساحة على هاتف 350 إلى 384 — ROUND-FIX د4)",
+    "chart-quad-size-small": "ChartQuad.tsx يضبطه لكل مربع من بياناته (نسبة جذر المساحة على هاتف أقل من 350 — ROUND-FIX د4)",
+    "chart-quad-cap": "ChartQuad.tsx يضبطه حين يكون رقم المربع أعرض من حصته، فيقف الربع قبل النص (ROUND-FIX د4)",
     "chart-tanks-level": "ChartTanks.tsx يضبطه لكل خزان (نسبة الامتلاء)",
     "micro-logo-tip-point": "MicroLogoTip.tsx يحسبه من مركز الشعار",
     "page-search-left": "PageSearch.tsx يقيسه (موضع حقل البحث)",
@@ -903,6 +909,7 @@
     "market-compose": "ListingCard",
     "ask-compose": "AskPanel",
     "charts-compose": "ChartCard",
+    "dashboard-2": "HeroSurface",
     "review-compose": "ReviewQueueItem",
     "manage-compose": "Statement",
     "manage-options": "WeekStrip",
@@ -1048,6 +1055,9 @@
     "ds/src/components/ChoiceGrid/ChoiceGrid.css": 0
   },
   "unified_props_notes": {
+    "sort": "ResultLine's current sort name (MICRO-R7 3/10-search §2, MICRO-MARKET-2.0 §2.4; ROUND-FIX §9, agent 1): the app's word for the sort in force («الأحدث») drawn as the sort choice — a data string, not a design value",
+    "onSort": "ResultLine's sort-choice press handler (same reference) — the app opens its sort; the library draws and fires",
+    "none": "ResultLine's «لا نتائج» card (10-search component.css .mds-result-none): the card's heading, label and ONE action node — app data and a content node, not design values",
     "ageTone": "ReviewQueueItem's age colour (MICRO-ADMIN A, owner-approved 31/12/2026): neutral (default) or problem — the late age carries the problem colour and its icon; a tone value from 23.18, not a design value",
     "guardKey": "ActionBar's item id under decision (MICRO-ADMIN A, owner-approved 31/12/2026): when it changes every press is ignored for motion.decision-guard-ms — a data string, not a design value",
     "stretch": "Button's fill-the-container-width flag (DIAGNOSIS 276/1 — the journey screens' pinned bottom button); off by default",
@@ -2872,7 +2882,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/market/MarketNextHome.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0

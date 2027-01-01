@@ -1970,6 +1970,7 @@ const NOTIF_DEMO_IDS = {
         scale={scale}
         onScale={applyScale}
         onBack={() => setView('compose')}
+        catalogNames={Object.fromEntries(SECTIONS.map((sec) => [sec.id, sec.name]))}
       >
       <div className="lab-page">
         <nav className="lab-index" aria-label={t('lab.index')}>
@@ -2232,6 +2233,23 @@ const NOTIF_DEMO_IDS = {
               heading="بعد الحفظ"
               balancesHidden
               items={[{ label: 'نقد', now: '271.250', after: '166.250' }]}
+            />
+          </div>
+          {/* ROUND-FIX §9 د5: ورقة «ألغِ الحركة» (micro-r3-2/4-edit-movement
+              V05 و§4) — صف الحركة ثم «بعد الإلغاء» بالجدول نفسه. المقاسات
+              المعتمدة: الصف 52، «الآن» 15 ثانوي، «بعده» 18/600. يُركّبان في
+              ConfirmSheet حين يُضاف موضع المحتوى (DIAGNOSIS 334، للرابع). */}
+          <div className="lab-row lab-row--full" data-ds-check="before-after-cancel">
+            <span className="lab-label">ورقة «ألغِ الحركة» (V05): صف الحركة، ثم «بعد الإلغاء» — جدول بالقياس المعتمد</span>
+            <Surface>
+              <MovementRow label="مواد خام" caption="خبوط وأزرار · الكاش" value="7.000" direction="out" onPress={() => setToastText('فتحت الحركة')} />
+            </Surface>
+            <BeforeAfter
+              heading="بعد الإلغاء"
+              items={[
+                { label: 'الكاش', now: '271.250', after: '278.250' },
+                { label: 'ربح الشهر', now: '412.000', after: '419.000' },
+              ]}
             />
           </div>
         </section>

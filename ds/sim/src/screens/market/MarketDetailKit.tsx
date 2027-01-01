@@ -28,6 +28,7 @@ import {
   DeliveryIcon,
   Gallery,
   InlineBanner,
+  ListingHeader,
   MapPinIcon,
   MetricSmall,
   MicroLogo,
@@ -235,35 +236,22 @@ export function MarketDetailKit() {
           }}
         />
 
-        {/* الأساسيات (S12 .pd): العنوان 20/600، السعر، سطر الحالة. */}
-        <div className="kit-pd">
-          <h2 className="kit-dtl">{listing.title}</h2>
-          {listing.pricing === 'fixed' && listing.price != null ? (
-            <p className="kit-price">
-              <Money value={listing.price} size="inherit" unit="small" />
-              {unit ? <small className="kit-price-unit"> / {unit}</small> : null}
-            </p>
-          ) : null}
-          {tiered && tierIndex >= 0 ? (
-            <p className="kit-price">
-              <small className="kit-price-prefix">{KIT.fromPrefix} </small>
-              <Money value={tiers[tiers.length - 1].price} size="inherit" unit="small" />
-              {unit ? <small className="kit-price-unit"> / {unit}</small> : null}
-            </p>
-          ) : null}
-          {listing.pricing === 'startsAt' && listing.price != null ? (
-            <p className="kit-price">
-              <small className="kit-price-prefix">{MK.price.startsAt} </small>
-              <Money value={listing.price} size="inherit" unit="small" />
-            </p>
-          ) : null}
-          {listing.pricing === 'byRequest' ? (
-            <p className="kit-price kit-price--note">{MK.price.byRequest}</p>
-          ) : null}
-          <p className="kit-cap kit-meta">
-            {`${[MK.condition[listing.condition as keyof typeof MK.condition] ?? '', listing.city, listing.postedAt].filter(Boolean).join(' · ')}`}
-          </p>
-        </div>
+        {/* الأساسيات (S12 .pd): العنوان 20/600، السعر، سطر الحالة — من
+            المكتبة (ListingHeader، ROUND-FIX §9) بدل الرسم اليدوي؛ قواعد
+            kit-pd حُذفت من MarketDetailKit.css. */}
+        <ListingHeader
+          title={listing.title}
+          price={
+            listing.pricing === 'byRequest'
+              ? { byRequest: true }
+              : tiered && tierIndex >= 0
+                ? { prefix: KIT.fromPrefix, amount: tiers[tiers.length - 1].price, unit }
+                : listing.pricing === 'startsAt' && listing.price != null
+                  ? { prefix: MK.price.startsAt, amount: listing.price }
+                  : { amount: listing.price ?? undefined, unit }
+          }
+          lines={[MK.condition[listing.condition as keyof typeof MK.condition] ?? '', listing.city, listing.postedAt].filter(Boolean)}
+        />
 
         {/* إعلانك أنت: الإحصاءات بدل التواصل (الحالة الثالثة). */}
         {isMine ? (

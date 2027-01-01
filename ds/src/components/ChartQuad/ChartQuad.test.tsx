@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ChartQuad, quadTextCramped } from './ChartQuad';
+import { ChartQuad, quarterSize, quadTextCramped } from './ChartQuad';
 import type { ChartQuadProps } from './ChartQuad.types';
 
 const cell = (id: string, value: number | null) => ({ id, name: id, value, text: String(value), unit: 'د', color: 'red' });
@@ -9,43 +9,62 @@ const make = (v: [number | null, number | null, number | null, number | null]): 
   center: { label: 'معك الآن', value: 1240, text: '1,240', unit: 'د' },
   items: [cell('أ', v[0]), cell('ب', v[1]), cell('ج', v[2]), cell('د', v[3])],
 });
+const sizes = (c: HTMLElement, prop = '--mds-chart-quad-size') =>
+  [...c.querySelectorAll<HTMLElement>('.mds-chart-quad-cell')].map((el) => Number(el.style.getPropertyValue(prop)));
 
 describe('ChartQuad', () => {
-  it('الناقص «—» لا صفر، والصفر والسالب بلا عمود', () => {
+  it('الناقص «—» لا صفر، والصفر والسالب بلا ربع', () => {
     const { container } = render(<ChartQuad {...make([210, null, 0, -5])} />);
-    expect(container.querySelectorAll('.mds-chart-quad-bar--none')).toHaveLength(3);
+    expect(container.querySelectorAll('.mds-chart-quad-quarter--none')).toHaveLength(3);
     const text = container.querySelector('.mds-chart-quad-cell--2')?.textContent;
     expect(text).toContain('—');
     expect(text).not.toContain('0');
   });
-  it('الطول بنسبة الرقم، والأكبر يصل إلى الطرف', () => {
+  it('مساحة الربع تتبع الرقم (الجذر)، والأكبر يصل إلى الطرف (4.3)', () => {
+    // نصف القطر = √(د² + (الرقم ÷ الأكبر) × (ك² − د²))، د 37 وك 78:
+    // 100 من 200: √(1369 + 0.5 × 4715) = 61 → (61 − 37) ÷ 41 = 0.586 لا 0.5.
     const { container } = render(<ChartQuad {...make([200, 100, 1, 50])} />);
-    const sizes = [...container.querySelectorAll<HTMLElement>('.mds-chart-quad-cell')].map((c) =>
-      Number(c.style.getPropertyValue('--mds-chart-quad-size')),
-    );
-    expect(sizes).toEqual([1, 0.5, 0.1, 0.25]);
+    expect(sizes(container)).toEqual([1, 0.586, 0.171, 0.329]);
+    // أقل سُمك ظاهر 7 حتى يُرى أصغر رقم: 7 ÷ 41 = 0.171.
+    expect(quarterSize(1, 200).toFixed(3)).toBe('0.171');
+    expect(quarterSize(0, 200)).toBe(0);
+    expect(quarterSize(null, 200)).toBe(0);
   });
-  it('مخفية: مبالغ مختلفة تعطي الرسم نفسه حرفياً، وبلا أي رقم', () => {
-    const one = render(<ChartQuad {...make([210, 160, 43, 45])} hidden />).container;
-    const two = render(<ChartQuad {...make([1, 9999999, 0, 7])} hidden />).container;
-    const grid = (c: HTMLElement) => c.querySelector('ul')?.outerHTML;
-    expect(grid(one)).toBe(grid(two));
-    expect(one.textContent).not.toMatch(/\d/);
+  it('الدرجات الثلاث لجدول 4.3: كل عرض هاتف بنصف قطره (ك 70 ثم 60)', () => {
+    // 43 من 210 على 350: √(1369 + 0.205 × (4900 − 1369)) = 46.9 → 0.265.
+    expect(quarterSize(43, 210, 1).toFixed(3)).toBe('0.265');
+    // وعلى 320 (د 31، ك 60): √(961 + 0.205 × (3600 − 961)) = 38.9 → 0.267.
+    expect(quarterSize(43, 210, 2).toFixed(3)).toBe('0.267');
+    const { container } = render(<ChartQuad {...make([210, 160, 43, 45])} />);
+    expect(sizes(container, '--mds-chart-quad-size-medium')).toEqual([1, 0.809, 0.265, 0.276]);
+    expect(sizes(container, '--mds-chart-quad-size-small')).toEqual([1, 0.811, 0.267, 0.278]);
+  });
+  it('مخفية (D02): الأرباع تبقى بأحجامها الحقيقية وبلا أي رقم', () => {
+    // الصورة D02: الإخفاء يبدّل الأرقام إلى «••••» وحدها؛ الرسوم لا تتغير.
+    const shown = render(<ChartQuad {...make([210, 160, 43, 45])} />).container;
+    const hidden = render(<ChartQuad {...make([210, 160, 43, 45])} hidden />).container;
+    expect(sizes(hidden)).toEqual(sizes(shown));
+    expect(hidden.textContent).not.toMatch(/\d/);
+    expect(hidden.querySelectorAll('.mds-chart-quad-quarter--none')).toHaveLength(0);
   });
   it('عيب المالك 27/12: لا طبقة هالة أصلاً — نسخة نص واحدة لكل خلية بلا ظل', () => {
     // كانت طبقة mds-chart-quad-halo المكررة ترسم النص بلون الورق
     // وتحيطه text-shadow فتظهر «هالة بيضاء» فوق الخلايا الملونة.
-    // أُلغيت: نسخة نص واحدة لكل خلية، والعمود يقف قبل النص.
+    // أُلغيت: نسخة نص واحدة لكل خلية، والربع يقف قبل النص.
     const { container } = render(<ChartQuad {...make([1472, 210, 43, 45])} />);
     expect(container.querySelectorAll('.mds-chart-quad-halo')).toHaveLength(0);
     expect(container.querySelectorAll('.mds-chart-quad-cell .mds-chart-quad-text')).toHaveLength(4);
   });
-  it('قرار القائمة (رقم لا يتسع): لا يبقى للعمود أثر مرئي — عُشر الخلية', () => {
-    // خلية 146: حصة نص 82 تجعل العمود 60 (عُشرها 14.6) — شبكة.
-    expect(quadTextCramped(146, 82, 4)).toBe(false);
-    // مبلغ السبع خانات: حصة النص 110 لا تترك للعمود إلا 12 < 14.6 — قائمة.
-    expect(quadTextCramped(146, 110, 4)).toBe(false); // 360: يبقى 32 ≥ 14.6
-    expect(quadTextCramped(126, 110, 4)).toBe(true); // 320: يبقى 12 < 12.6
+  it('قرار القائمة: لا يبقى للربع سُمكه الأدنى بجانب النص (د + 7)', () => {
+    // 390 (الخلية 161): حصة النص 92 تترك 65 ≥ 37 + 7 — شبكة (D01).
+    expect(quadTextCramped(161, 92, 4)).toBe(false);
+    // 360 (الخلية 146): حصة النص 88 تترك 54 — شبكة.
+    expect(quadTextCramped(146, 88, 4)).toBe(false);
+    // مبلغ السبع خانات على 360 (حصة 110): يبقى 32 < 44 — قائمة.
+    expect(quadTextCramped(146, 110, 4)).toBe(true);
+    // 320 (الخلية 126، الدائرة 31): حصة 82 تترك 40 ≥ 38 — شبكة (D06).
+    expect(quadTextCramped(126, 82, 4)).toBe(false);
+    expect(quadTextCramped(126, 110, 4)).toBe(true);
     // حصة النص تلتهم الخلية كلها — قائمة قطعاً.
     expect(quadTextCramped(126, 126, 4)).toBe(true);
     // jsdom (لا قياس): صفرا العرض والارتفاع ليسا ضيقاً.
