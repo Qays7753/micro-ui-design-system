@@ -41,6 +41,10 @@ describe('tokens', () => {
     // (docs/design-system/micro-r7/3/tokens-add.json: «أضف 28 إلى القائمة
     // الموجودة» — أيقونة الإعلان المصغّر في ListingCard).
     expect(getToken('size.icon')).toEqual([14, 16, 20, 22, 24, 28]);
-    expect(getToken('size.entity')).toEqual([32, 44, 64]);
+    // size.entity.56 and .112 joined the ladder with the approved account
+    // pages (ROUND-FIX §9b, item 280: EntityMark md-lg 56 — K05 — and xl
+    // 112 — K08; radii entity-56 14 and entity-112 24; the 56 mark's letter
+    // 24 measured on the model).
+    expect(getToken('size.entity')).toEqual([32, 44, 56, 64, 112]);
   });
 });

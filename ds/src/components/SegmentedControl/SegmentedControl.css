@@ -49,6 +49,11 @@
   max-inline-size: 50%;
   min-height: calc(var(--mds-size-segmented) - var(--mds-layout-segmented-padding) * 2);
   padding-inline: var(--mds-space-12);
+  /* WebKit (ROUND-FIX §9b, agent 5's re-check): the UA stylesheet pads a
+     <button> by its font (2px over, 3px under at 200%), so the segment grew
+     to 47 and the track to 55 while Chromium kept 40/48. The segment has
+     no block padding by design — the inline 12 is set above. */
+  padding-block: 0;
   border: var(--mds-border-hairline) solid transparent;
   border-radius: var(--mds-radius-full);
   background-color: transparent;

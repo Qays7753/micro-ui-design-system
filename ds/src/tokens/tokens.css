@@ -237,6 +237,7 @@
   --mds-type-entity-initial-weight: 600;
   --mds-type-entity-initial-size-by-mark-32: 0.875rem;
   --mds-type-entity-initial-size-by-mark-44: 1.125rem;
+  --mds-type-entity-initial-size-by-mark-56: 1.5rem;
   --mds-type-entity-initial-size-by-mark-64: 1.625rem;
   --mds-type-entity-initial-size-by-mark-photo: 2.5rem;
   --mds-type-tab-label-font: var(--mds-font-text);
@@ -481,7 +482,9 @@
   --mds-radius-full: 9999px;
   --mds-radius-entity-32: 8px;
   --mds-radius-entity-44: 10px;
+  --mds-radius-entity-56: 14px;
   --mds-radius-entity-64: 14px;
+  --mds-radius-entity-112: 24px;
   --mds-radius-nested-min: 4px;
   --mds-radius-money-tile: 20px;
   --mds-radius-photo-crop-square: 22%;
@@ -576,7 +579,9 @@
   --mds-size-icon-28: 28px;
   --mds-size-entity-32: 32px;
   --mds-size-entity-44: 44px;
+  --mds-size-entity-56: 56px;
   --mds-size-entity-64: 64px;
+  --mds-size-entity-112: 112px;
   --mds-size-ask-symbol: 28px;
   --mds-size-ask-symbol-inline: 16px;
   --mds-size-dot-ask: 6px;

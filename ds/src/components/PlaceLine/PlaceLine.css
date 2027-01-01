@@ -48,3 +48,20 @@
 .mds-place-line--pressed {
   transform: scale(var(--mds-motion-press-scale-tile));
 }
+
+/* Disabled (23.2 / 23.24(15)): a host may pass `disabled` — the word, the
+   pin and the caret take the disabled word color (ds-states: the disabled
+   look must differ from the resting one). No press while disabled. */
+.mds-place-line:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-place-line:disabled .mds-place-line-pin,
+.mds-place-line:disabled .mds-place-line-caret {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-place-line:disabled.mds-place-line--pressed {
+  transform: none;
+}
