@@ -81,8 +81,9 @@ export function PanelPagesSection() {
         القياس مقابل النموذج في reports/panel-pages/compare.json.
       </p>
 
-      {/* K05 معلوماتي: صف الصورة (علامة 56 بعلامة كاميرا)، ثم بطاقة قيم —
-          القيمة القابلة للتعديل بلون brand-text (editable) والبريد للقراءة. */}
+      {/* K05 معلوماتي: صف الصورة (EntityMark md-lg = 56 من البند 280 بحرف
+          «س» كما في الصورة، وعليها شارة كاميرا 26)، ثم بطاقة قيم — القيمة
+          القابلة للتعديل بلون brand-text (editable) والبريد للقراءة. */}
       <div className="lab-row lab-row--full">
         <span className="lab-label">K05 — معلوماتي</span>
         <PageStage id="k05" title="معلوماتي">
@@ -93,8 +94,8 @@ export function PanelPagesSection() {
               density="tight"
               leading={
                 <span className="lab-account-mark lab-account-mark--static">
-                  <EntityMark size="md" value="س" />
-                  <span className="lab-account-camera" aria-hidden="true"><CameraIcon /></span>
+                  <EntityMark size="md-lg" value="س" />
+                  <span className="lab-account-camera" aria-hidden="true"><CameraIcon size={14} /></span>
                 </span>
               }
             />
@@ -173,7 +174,10 @@ export function PanelPagesSection() {
         <span className="lab-label">K08 — إعدادات المشروع</span>
         <PageStage id="k08" title="إعدادات المشروع">
           <Surface radius="xl" className="lab-panel-page-card lab-panel-photo-card">
-            <EntityMark size="lg" src={PHOTO} value="و" className="lab-panel-photo-lg" />
+            <span className="lab-account-mark lab-account-mark--static">
+              <EntityMark size="xl" src={PHOTO} value="و" />
+              <span className="lab-account-camera" aria-hidden="true"><CameraIcon size={14} /></span>
+            </span>
             <Button variant="text" onPress={() => setPhotoSheet(true)}>غيّر الصورة</Button>
           </Surface>
           <Surface radius="xl" className="lab-panel-page-card">

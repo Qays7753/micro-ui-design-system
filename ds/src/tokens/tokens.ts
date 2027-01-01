@@ -272,6 +272,7 @@ export const tokens = {
       "size-by-mark": {
         "32": 14,
         "44": 18,
+        "56": 24,
         "64": 26,
         "photo": 40
       }
@@ -570,7 +571,9 @@ export const tokens = {
     "full": 9999,
     "entity-32": 8,
     "entity-44": 10,
+    "entity-56": 14,
     "entity-64": 14,
+    "entity-112": 24,
     "nested-min": 4,
     "money-tile": 20,
     "photo-crop-square": "22%",
@@ -668,7 +671,9 @@ export const tokens = {
     "entity": [
       32,
       44,
-      64
+      56,
+      64,
+      112
     ],
     "ask-symbol": 28,
     "ask-symbol-inline": 16,

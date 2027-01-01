@@ -1327,7 +1327,7 @@ const NOTIF_DEMO_IDS = {
           >
             <EntityMark size="lg" src={accountPhoto ? accountPhotoSrc : undefined} value={accountName} />
             <span className="lab-account-camera" aria-hidden="true">
-              <CameraIcon />
+              <CameraIcon size={14} />
             </span>
           </button>
         </div>
@@ -4201,7 +4201,7 @@ const NOTIF_DEMO_IDS = {
                       <span className="lab-account-mark lab-account-mark--static">
                         <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={projects[0]} />
                         <span className="lab-account-camera" aria-hidden="true">
-                          <CameraIcon />
+                          <CameraIcon size={14} />
                         </span>
                       </span>
                       <span className="lab-panel-project-text">
