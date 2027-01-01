@@ -18,7 +18,7 @@ import {
 import type { AskConsentProps, AskPanelProps } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
-import { Ask2FailuresGarden, Ask2HiddenGarden, Ask2KindsGarden, Ask2PanelContext, Ask2SpecialGarden } from './ask2';
+import { Ask2Batch2Garden, Ask2FailuresGarden, Ask2HiddenGarden, Ask2KindsGarden, Ask2PanelContext, Ask2SpecialGarden } from './ask2';
 
 const SOURCE = {
   caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11',
@@ -1527,6 +1527,7 @@ export const askSections: DomainSection[] = [
   { id: 'ask-2-special', name: 'اسأل 2 — الحالات الخاصة', content: <Ask2SpecialGarden /> },
   { id: 'ask-2-hidden', name: 'اسأل 2 — المبالغ مخفية', content: <Ask2HiddenGarden /> },
   { id: 'ask-2-failures', name: 'اسأل 2 — الأعطال', content: <Ask2FailuresGarden /> },
+  { id: 'ask-2-batch2', name: 'اسأل 2 — الدفعة 2: الإذن والحد والتحسين', content: <Ask2Batch2Garden /> },
   { id: 'ask-2-context', name: 'اسأل 2 — داخل اللوحة (السياق)', content: <Ask2PanelContext /> },
   { id: 'ask-limit', name: t('lab.h.askLimit'), content: <AskLimitGarden /> },
   { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
