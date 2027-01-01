@@ -1,0 +1,206 @@
+diff --git a/ds/src/components/SegmentedControl/README.md b/ds/src/components/SegmentedControl/README.md
+index 07acd1a15..4ecb95066 100644
+--- a/ds/src/components/SegmentedControl/README.md
++++ b/ds/src/components/SegmentedControl/README.md
+@@ -24,6 +24,7 @@
+ | `value` | نص | قيمة الجزء المحدد؛ التحكم كامل من التطبيق (البند 11) |
+ | `onChange` | دالة | تُبلِّغ بقيمة الجزء الجديد |
+ | `disabled` | منطقي | يعطّل الأجزاء كلها؛ يمكن تعطيل جزء واحد من عناصر `leading` |
++| `layout` | `fill` · `content` | `fill` هو الافتراضي. `content` بعرض كلامه، على اللابتوب وحده (القسم التالي) |
+ | `label` | نص | اسم المجموعة لقارئ الشاشة (23.17) |
+ 
+ ## الشكل (9.1)
+@@ -34,6 +35,19 @@
+ - الضغط: خلفية `surface-pressed` بلا تصغير ولا تموّج (23.2)، والحلقة 2px `brand-text` بإزاحة 2.
+ - التحديد ليس باللون وحده: التسمية غامقة والحالة معلنة بـ`aria-pressed` (23.2).
+ 
++## بعرض كلامه على اللابتوب: `layout="content"` (MICRO-ADMIN-C)
++
++- **من 1024 وحدها** (`breakpoint.laptop-min`). دونها لا فرق بينه وبين الافتراضي.
++- **يُستعمل** حين يكون المبدّل وحده فوق محتوى عريض: أقسام السوق، والفترات.
++- **لا يُستعمل** داخل نافذة جانبية أو عمود ضيق. هناك يملأ العرض، وهذا الافتراضي.
++- يبدأ من بداية السطر (اليمين)، ولا يتجاوز عرض مكانه. إن ضاق المكان التفّت الأسماء على سطرين.
++- الإطار لا يتحرك حين يتغير الاختيار: كل اسم يحجز عرضه بالخط العريض.
++- مع `equal` على اللابتوب: `content` يغلب، وكل جزء بعرض اسمه.
++
++```tsx
++<SegmentedControl layout="content" label="أقسام السوق" leading={sections} value={section} onChange={setSection} />
++```
++
+ ## أربعة خيارات على خط 200% (R2/9، 31/12/2026)
+ 
+ - **المسار يلتفّ إلى صفين اثنين اثنين حين لا تتسع الأجزاء.** كان الخيار
+@@ -47,7 +61,7 @@
+ 
+ ## حالات القائمة (9.0)
+ 
+-`SegmentedControl.states.ts`: default، selected، pressed، focused، disabled، threeSegments، fourSegments، withIcon.
++`SegmentedControl.states.ts`: default، selected، pressed، focused، disabled، threeSegments، fourSegments، withIcon، contentWidth.
+ 
+ ## مثال
+ 
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.css b/ds/src/components/SegmentedControl/SegmentedControl.css
+index 3b7bd20c3..8278598d6 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.css
++++ b/ds/src/components/SegmentedControl/SegmentedControl.css
+@@ -175,3 +175,35 @@
+     max-inline-size: none;
+   }
+ }
++
++/* ═══ MICRO-ADMIN-C: بعرض كلامه، على اللابتوب وحده. breakpoint.laptop-min
++   = 1024 على جذر 16 = 64rem. دون هذا العرض لا يتغير شيء. ═══ */
++@media (min-width: 64rem) {
++  .mds-segmented--content {
++    /* الحاوي المقيس عرضه صفر من داخله، فلا يصلح لعرض يأتي من الكلام. */
++    container-type: normal;
++    inline-size: fit-content;
++    max-inline-size: 100%;
++    flex-wrap: nowrap;
++  }
++
++  .mds-segmented--content .mds-segmented-segment {
++    flex: 0 1 auto;
++    min-inline-size: var(--mds-size-segment-min-width);
++    max-inline-size: none;
++  }
++
++  /* المختار أعرض خطاً. كل اسم يحجز عرضه بالخط العريض من البداية، فلا
++     يتحرك الإطار ولا الأسماء حين يتغير الاختيار. */
++  .mds-segmented--content .mds-segmented-segment-label {
++    display: grid;
++  }
++
++  .mds-segmented--content .mds-segmented-segment-label::after {
++    content: attr(data-label);
++    block-size: 0;
++    overflow: hidden;
++    visibility: hidden;
++    font-weight: var(--mds-type-label-strong-weight);
++  }
++}
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.states.ts b/ds/src/components/SegmentedControl/SegmentedControl.states.ts
+index 9b84d48b5..2fd67ab65 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.states.ts
++++ b/ds/src/components/SegmentedControl/SegmentedControl.states.ts
+@@ -17,6 +17,7 @@ export const SegmentedControlStates = [
+   'threeSegments',
+   'fourSegments',
+   'withIcon',
++  'contentWidth',
+ ] as const;
+ 
+ export type SegmentedControlStateId = (typeof SegmentedControlStates)[number];
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.test.tsx b/ds/src/components/SegmentedControl/SegmentedControl.test.tsx
+index 54a32ebab..176922d6f 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.test.tsx
++++ b/ds/src/components/SegmentedControl/SegmentedControl.test.tsx
+@@ -197,3 +197,31 @@ describe('SegmentedControl touch + one-line contracts (the closure round)', () =
+   });
+ });
+ 
++
++describe('SegmentedControl — بعرض كلامه (MICRO-ADMIN-C)', () => {
++  const two = [{ value: 'in', label: IN }, { value: 'out', label: OUT }];
++  const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
++
++  it('الافتراضي كما كان: لا صنف ولا سمة جديدة', () => {
++    const { container } = render(<SegmentedControl label={IN} leading={two} value="in" onChange={() => {}} />);
++    expect(container.querySelector('.mds-segmented--content')).toBeNull();
++    expect(container.querySelector('[data-label]')).toBeNull();
++  });
++
++  it('الخيار: الاختيار والتعطيل كما هما، وكل اسم يحجز عرضه بالخط العريض', () => {
++    const onChange = vi.fn();
++    const { container } = render(<SegmentedControl layout="content" label={IN} leading={[two[0], { ...two[1], disabled: true }]} value="in" onChange={onChange} />);
++    expect(container.querySelector('.mds-segmented--content')).not.toBeNull();
++    expect([...container.querySelectorAll('[data-label]')].map((e) => e.getAttribute('data-label'))).toEqual([IN, OUT]);
++    expect(screen.getByRole('button', { name: IN }).getAttribute('aria-pressed')).toBe('true');
++    fireEvent.click(screen.getByRole('button', { name: OUT }));
++    expect(onChange).not.toHaveBeenCalled();
++  });
++
++  it('يعمل من 1024 (64rem) وحدها: لا قاعدة له خارج هذا الشرط', () => {
++    const at = css.indexOf('@media (min-width: 64rem)');
++    expect(at).toBeGreaterThan(0);
++    expect(css.slice(0, at)).not.toContain('mds-segmented--content');
++    expect(css.slice(at)).toContain('inline-size: fit-content');
++  });
++});
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.tsx b/ds/src/components/SegmentedControl/SegmentedControl.tsx
+index 1af72c9b5..a2514c99c 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.tsx
++++ b/ds/src/components/SegmentedControl/SegmentedControl.tsx
+@@ -11,6 +11,8 @@
+  *   every label is ONE line (long options ellipsize — the one-line contract).
+  * - Every segment is ≥ 72 wide and they share the width equally when the
+  *   control fills its container (23.20); 4 segments maximum.
++ * - MICRO-ADMIN-C: `layout="content"` sizes the control to its words from
++ *   breakpoint.laptop-min up; below it nothing changes.
+  * - Selection is not color alone: the selected label is bold (label-strong)
+  *   and the segment's aria-pressed/aria-checked state is announced (23.2).
+  * - Press: surface-pressed background on the segment (23.2), no scale, no
+@@ -31,6 +33,7 @@ export function SegmentedControl({
+   onChange,
+   disabled = false,
+   equal = false,
++  layout = 'fill',
+   label,
+   className,
+   id,
+@@ -53,7 +56,7 @@ export function SegmentedControl({
+       ref={ref}
+       id={id}
+       style={style}
+-      className={['mds-segmented', equal ? 'mds-segmented--equal' : '', className].filter(Boolean).join(' ')}
++      className={['mds-segmented', equal ? 'mds-segmented--equal' : '', layout === 'content' ? 'mds-segmented--content' : '', className].filter(Boolean).join(' ')}
+       role="group"
+       aria-label={label}
+       data-ds-check="segmented-control"
+@@ -66,6 +69,7 @@ export function SegmentedControl({
+           selected={segment.value === value}
+           disabled={disabled || segment.disabled === true}
+           onChange={onChange}
++          content={layout === 'content'}
+         />
+       ))}
+     </div>
+@@ -78,11 +82,14 @@ function Segment({
+   selected,
+   disabled,
+   onChange,
++  content,
+ }: {
+   segment: SegmentOption;
+   selected: boolean;
+   disabled: boolean;
+   onChange: (value: string) => void;
++  /** بعرض كلامه: الاسم يحجز عرضه بالخط العريض (SegmentedControl.css). */
++  content: boolean;
+ }) {
+   const { isPressed, pressProps } = usePress({ onPress: () => onChange(segment.value), disabled });
+   const classes = [
+@@ -109,7 +116,7 @@ function Segment({
+       {...pressProps}
+     >
+       {segment.leading ? <span className="mds-segmented-segment-icon" aria-hidden="true">{segment.leading}</span> : null}
+-      <span className="mds-segmented-segment-label">{segment.label}</span>
++      <span className="mds-segmented-segment-label" data-label={content ? segment.label : undefined}>{segment.label}</span>
+     </button>
+   );
+ }
+diff --git a/ds/src/components/SegmentedControl/SegmentedControl.types.ts b/ds/src/components/SegmentedControl/SegmentedControl.types.ts
+index 6fff5b48b..b6b700e9d 100644
+--- a/ds/src/components/SegmentedControl/SegmentedControl.types.ts
++++ b/ds/src/components/SegmentedControl/SegmentedControl.types.ts
+@@ -32,6 +32,10 @@ export interface SegmentedControlProps {
+   disabled?: boolean;
+   /** MICRO-R8: خياران أو ثلاثة يقتسمون العرض بالتساوي. */
+   equal?: boolean;
++  /** MICRO-ADMIN-C: العرض على اللابتوب (من `breakpoint.laptop-min`).
++   *  `fill` (الافتراضي): يملأ عرض مكانه، كما كان. `content`: بعرض كلامه،
++   *  من بداية السطر. دون اللابتوب لا فرق بينهما. */
++  layout?: 'fill' | 'content';
+   /** The group's accessible name (23.17: natural Arabic words). */
+   label: string;
+   /** React 19 ref-as-prop on the group container. */

@@ -1,0 +1,123 @@
+/*
+ * ChartLine.css — BATCH2-SPECS §8.4. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-line {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-chart-line-plot {
+  position: relative;
+  block-size: var(--mds-size-chart-height);
+  touch-action: pan-y; /* م3: vertical scroll passes; the horizontal drag alone reads the value */
+  min-inline-size: 0;
+}
+
+.mds-chart-line-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+/* The area beneath the line: chart-series at the spec's opacity. */
+.mds-chart-line-area {
+  fill: var(--mds-role-chart-series);
+  fill-opacity: calc(var(--mds-quality-chart-area-opacity) / 1);
+  stroke: none;
+}
+
+/* The line: border.signal-line width in chart-series. */
+.mds-chart-line-stroke {
+  fill: none;
+  stroke: var(--mds-role-chart-series);
+  stroke-width: var(--mds-border-signal-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  animation: mds-chart-line-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro) both 1;
+}
+
+/* The last point: dot-signal in chart-highlight (§8.4). فوق الرسم لا
+   داخله: الرسم يتمدد مع العرض، والنقطة لا. */
+.mds-chart-line-dot {
+  position: absolute;
+  inline-size: var(--mds-size-dot-signal);
+  block-size: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-chart-highlight);
+  transform: translate(50%, -50%);
+  pointer-events: none;
+}
+
+.mds-chart-line-scrub-dot {
+  background-color: var(--mds-role-chart-scrub);
+}
+
+@keyframes mds-chart-line-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The touch badge above the scrubbed point (23.13). */
+.mds-chart-line-badge {
+  position: absolute;
+  inset-block-start: 0;
+  transform: translateX(-50%);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xs);
+  padding: var(--mds-space-4);
+  /* F12.4: no layer outside layer.* — the content-layer token over the
+     points (the Gallery precedent). */
+  z-index: var(--mds-layer-content);
+}
+
+/* The x labels: up to four, centred on their points; the oldest hugs the
+   LEFT edge and the newest the right (4-dashboard §3, د1). MICRO-ADMIN-C:
+   لها سطرها تحت الرسم، داخل المكوّن. كانت معلّقة تحته خارج ارتفاعه،
+   فتقع على حافة البطاقة. والارتفاع سطر النص نفسه، فيكبر مع الخط. */
+.mds-chart-line-labels {
+  position: relative;
+  block-size: var(--mds-type-caption-line);
+  /* أقل فراغ بين تاريخين متجاورين؛ يقرؤه قياس الاتساع. */
+  gap: var(--mds-space-8);
+}
+
+.mds-chart-line-label {
+  position: absolute;
+  transform: translateX(50%);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}
+
+/* لا تتسع كلها: يبقى الطرفان. المخفي يبقى مقيساً. */
+.mds-chart-line-labels--ends .mds-chart-line-label:not(.mds-chart-line-label--start, .mds-chart-line-label--end),
+.mds-chart-line-labels--stacked .mds-chart-line-label:not(.mds-chart-line-label--start, .mds-chart-line-label--end) {
+  visibility: hidden;
+}
+
+/* ولا يتسع الطرفان معاً (خط 200%): الأقدم يساراً، والأحدث يميناً تحته. */
+.mds-chart-line-labels--stacked {
+  block-size: calc(var(--mds-type-caption-line) * 2);
+}
+
+.mds-chart-line-labels--stacked .mds-chart-line-label--end {
+  inset-block-end: 0;
+}
+
+/* Edge labels align INSIDE the plot (VISUAL-REVIEW-B item 4): the
+   centered translate pushed half of the first/last label past the
+   section edge (-42px measured). The OLDEST label's left edge and the
+   NEWEST label's right edge sit flush with the plot (د1: oldest left,
+   newest right); the middles keep the centering. */
+.mds-chart-line-label--start,
+.mds-chart-line-label--end {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-line-stroke {
+    animation: none;
+  }
+}
