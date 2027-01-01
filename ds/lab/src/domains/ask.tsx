@@ -17,6 +17,7 @@ import {
 import type { AskConsentProps, AskPanelProps } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
+import { Ask2FailuresGarden, Ask2HiddenGarden, Ask2KindsGarden, Ask2SpecialGarden } from './ask2';
 
 const SOURCE = {
   caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11',
@@ -1492,6 +1493,12 @@ export const askSections: DomainSection[] = [
   { id: 'ask-nav-result', name: t('lab.h.askNavResult'), content: <AskNavResultGarden /> },
   { id: 'ask-points', name: 'نقاط السبب والرأي', content: <AskPointsGarden /> },
   { id: 'ask-section', name: 'جزء من الجواب', content: <AskSectionGarden /> },
+  /* اسأل مايكرو 2 (ASK-2 §2): كل نوع جواب، والحالات الخاصة، والأعطال، والمبالغ
+     المخفية — كل عيّنة برقم صورة النموذج فيها (data-ask2) تُقاس بها على 360. */
+  { id: 'ask-2-kinds', name: 'اسأل 2 — أنواع الأجوبة الـ17', content: <Ask2KindsGarden /> },
+  { id: 'ask-2-special', name: 'اسأل 2 — الحالات الخاصة', content: <Ask2SpecialGarden /> },
+  { id: 'ask-2-hidden', name: 'اسأل 2 — المبالغ مخفية', content: <Ask2HiddenGarden /> },
+  { id: 'ask-2-failures', name: 'اسأل 2 — الأعطال', content: <Ask2FailuresGarden /> },
   { id: 'ask-limit', name: t('lab.h.askLimit'), content: <AskLimitGarden /> },
   { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
   { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },
