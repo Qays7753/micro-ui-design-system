@@ -141,7 +141,7 @@ export function Radio({
       </div>
       {state === 'error' ? (
         // R2/19 (31/12/2026): سطر خطأ واحد لكل الحقول — معه أيقونة المشكلة كما في TextField.
-        <span className="mds-radio-error mds-type-caption">
+        <span className="mds-radio-error mds-field-error-row" role="alert">
           <ToneProblemIcon size={14} />
           {t('radio.choose').replace('{label}', label)}
         </span>
