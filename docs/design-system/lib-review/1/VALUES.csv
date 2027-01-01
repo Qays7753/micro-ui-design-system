@@ -1,4 +1,4 @@
-﻿المكوّن,الملف,السطر,القيمة,النص في الكود,النوع,الرمز المقابل
+﻿﻿المكوّن,الملف,السطر,القيمة,النص في الكود,النوع,الرمز المقابل
 card-shell.css,ds/src/card-shell.css,36,0.98,transform: scale(0.98);,له رمز ولم يستعمله,motion.press-scale.surface
 AskComputedResult,ds/src/components/AskComputedResult/AskComputedResult.css,54,400,font-weight: 400;,له رمز ولم يستعمله,type.* (وزن الخط)
 AskConsent,ds/src/components/AskConsent/AskConsent.css,55,10rem,.mds-ask-consent-actions > :first-child { flex: 3 1 10rem; },ليس له رمز في tokens.json,
@@ -33,9 +33,9 @@ ChartTanks,ds/src/components/ChartTanks/ChartTanks.css,120,600,font-weight: 600;
 ChartTanks,ds/src/components/ChartTanks/ChartTanks.css,159,295px,@container (max-width: 295px) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),
 ChartTanks,ds/src/components/ChartTanks/ChartTanks.css,171,15.9rem,@container (max-width: 15.9rem) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),
 Checkbox,ds/src/components/Checkbox/Checkbox.css,40,0.6,transform: scale(0.6);,ليس له رمز في tokens.json,
-ContextBar,ds/src/components/ContextBar/ContextBar.css,428,100vh,height: 100vh;,ليس له رمز في tokens.json,
-ContextBar,ds/src/components/ContextBar/ContextBar.css,462,60%,"width: min(60%, 240px);",ليس له رمز في tokens.json,
-ContextBar,ds/src/components/ContextBar/ContextBar.css,462,240px,"width: min(60%, 240px);",ليس له رمز في tokens.json,
+ContextBar,ds/src/components/ContextBar/ContextBar.css,428,100vh,height: 100vh;,إعلان إطار عرض بلا رمز (حكم الرابع، البند 351),
+ContextBar,ds/src/components/ContextBar/ContextBar.css,462,60%,"width: min(60%, 240px);",رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),size.context-bar-loading-row-share
+ContextBar,ds/src/components/ContextBar/ContextBar.css,462,240px,"width: min(60%, 240px);",رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),size.context-bar-loading-row-max
 ContextBar,ds/src/components/ContextBar/ContextBar.css,762,46.5rem,@media (min-width: 46.5rem) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),breakpoint.tablet-min
 FilterChips,ds/src/components/FilterChips/FilterChips.css,439,1px,padding-inline: calc(var(--mds-layout-filter-cell-padding) - 1px);,له رمز ولم يستعمله,border.hairline
 FilterChips,ds/src/components/FilterChips/FilterChips.css,452,307px,@container (max-width: 307px) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),
@@ -66,8 +66,8 @@ MoneyQuad,ds/src/components/MoneyQuad/MoneyQuad.css,68,1.25,line-height: 1.25;,�
 MoneyQuad,ds/src/components/MoneyQuad/MoneyQuad.css,156,.9,.mds-money-quad-cell--out:active { filter: brightness(.9); },ليس له رمز في tokens.json,
 MonthGrid,ds/src/components/MonthGrid/MonthGrid.css,220,46.5rem,@media (min-width: 46.5rem) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),breakpoint.tablet-min
 MonthGrid,ds/src/components/MonthGrid/MonthGrid.css,334,22.5rem,@media (min-width: 22.5rem) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),
-MonthGrid,ds/src/components/MonthGrid/MonthGrid.css,593,0.6,"transform: translateY(var(--mds-month-handle-shift, 0)) scaleY(0.6);",ليس له رمز في tokens.json,
-MonthGrid,ds/src/components/MonthGrid/MonthGrid.css,677,0.6,transform: scaleY(0.6);,ليس له رمز في tokens.json,
+MonthGrid,ds/src/components/MonthGrid/MonthGrid.css,593,0.6,"transform: translateY(var(--mds-month-handle-shift, 0)) scaleY(0.6);",رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),motion.press-scale-collapse-bar
+MonthGrid,ds/src/components/MonthGrid/MonthGrid.css,677,0.6,transform: scaleY(0.6);,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),motion.press-scale-collapse-bar
 MonthGrid,ds/src/components/MonthGrid/MonthGrid.css,718,22.5rem,@media (min-width: 22.5rem) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),
 NextActionCard,ds/src/components/NextActionCard/NextActionCard.css,74,60%,width: 60%;,ليس له رمز في tokens.json,
 NextActionCard,ds/src/components/NextActionCard/NextActionCard.css,108,0.55,50% { opacity: 0.55; },ليس له رمز في tokens.json,
@@ -75,9 +75,9 @@ NotificationBanner,ds/src/components/NotificationBanner/NotificationBanner.css,3
 NotificationBanner,ds/src/components/NotificationBanner/NotificationBanner.css,59,500,font-weight: 500;,له رمز ولم يستعمله,type.* (وزن الخط)
 NotificationBanner,ds/src/components/NotificationBanner/NotificationBanner.css,66,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
 NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,72,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
-NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,80,500,font-weight: 500;,له رمز ولم يستعمله,type.* (وزن الخط)
-NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,84,700,font-weight: 700;,له رمز ولم يستعمله,type.* (وزن الخط)
-NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,89,.55,opacity: .55;,ليس له رمز في tokens.json,
+NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,80,500,font-weight: 500;,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),type.notification-name.weight (الاسم غير المقروء؛ قرار المالك 600)
+NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,84,700,font-weight: 700;,حرفي من النموذج (micro-r5/2)؛ 700 خارج أوزان خط النص [400–600] — مسألة للمالك لا تُخفى (البند 351),—
+NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,89,.55,opacity: .55;,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),quality.notification-row-gone-opacity
 NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,138,500,font-weight: 500;,له رمز ولم يستعمله,type.* (وزن الخط)
 NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,161,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
 NotificationRow,ds/src/components/NotificationRow/NotificationRow.css,171,-4px,inset: -4px 0;,له رمز ولم يستعمله,space.4
@@ -98,7 +98,7 @@ NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,167,
 NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,197,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
 NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,218,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
 NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,225,-4px,inset: -4px 0;,له رمز ولم يستعمله,space.4
-NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,268,5px,margin-block-start: 5px;,ليس له رمز في tokens.json,
+NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,268,5px,margin-block-start: 5px;,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),layout.notification-skeleton-line-gap
 NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,296,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
 NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.css,322,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
 ObjectCard,ds/src/components/ObjectCard/ObjectCard.css,45,46.5rem,@media (min-width: 46.5rem) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),breakpoint.tablet-min
@@ -128,13 +128,13 @@ PageSearch,ds/src/components/PageSearch/PageSearch.css,340,.5,transform: transla
 PeriodSwitcher,ds/src/components/PeriodSwitcher/PeriodSwitcher.css,225,8,min-inline-size: calc(var(--mds-type-body-size) * 8);,ليس له رمز في tokens.json,
 PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,67,500,font-weight: 500;,له رمز ولم يستعمله,type.* (وزن الخط)
 PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,115,2px,border: 2px solid var(--mds-color-on-anchor);,له رمز ولم يستعمله,border.field-focus أو signal-line
-PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,117,999px,box-shadow: 0 0 0 999px var(--mds-color-photo-crop-scrim);,ليس له رمز في tokens.json,
+PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,117,999px,box-shadow: 0 0 0 999px var(--mds-color-photo-crop-scrim);,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),size.photo-crop-scrim-spread
 PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,129,4px,outline-offset: 4px;,له رمز ولم يستعمله,space.4
 PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,168,2px,margin: 2px;,له رمز ولم يستعمله,space.2
 PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,185,1px,border: 1px solid transparent;,له رمز ولم يستعمله,border.hairline
-PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,187,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
-PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,208,.5,opacity: .5;,ليس له رمز في tokens.json,
-PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,220,.5,opacity: .5;,ليس له رمز في tokens.json,
+PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,187,600,font-weight: 600;,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),type.button.weight
+PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,208,.5,opacity: .5;,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),quality.photo-crop-control-disabled-opacity
+PhotoCrop,ds/src/components/PhotoCrop/PhotoCrop.css,220,.5,opacity: .5;,رُبط بالرمز (البند 351، الوكيل الثالث 1/1/2027),quality.photo-crop-control-disabled-opacity
 QuickActions,ds/src/components/QuickActions/QuickActions.css,507,307px,@container (max-width: 307px) {,حد عرض أو ارتفاع في شرط @ (CSS لا يقبل رمزاً هنا),
 Radio,ds/src/components/Radio/Radio.css,57,0.6,transform: scale(0.6);,ليس له رمز في tokens.json,
 RatingStars,ds/src/components/RatingStars/RatingStars.css,58,0.6,opacity: 0.6;,ليس له رمز في tokens.json,
@@ -167,9 +167,9 @@ Toggle,ds/src/components/Toggle/Toggle.css,60,0.8,transform: scale(0.8);,ليس 
 Toggle,ds/src/components/Toggle/Toggle.css,64,1.08,transform: translateX(var(--mds-switch-slide)) scale(1.08);,ليس له رمز في tokens.json,
 VoiceInput,ds/src/components/VoiceInput/VoiceInput.css,94,0.35,from { transform: scaleY(0.35); },ليس له رمز في tokens.json,
 VoiceInput,ds/src/components/VoiceInput/VoiceInput.css,189,0.5,transform: scaleY(0.5);,ليس له رمز في tokens.json,
-WeekStrip,ds/src/components/WeekStrip/WeekStrip.css,23,100vw,inline-size: 100vw;,ليس له رمز في tokens.json,
-WeekStrip,ds/src/components/WeekStrip/WeekStrip.css,24,50vw,margin-inline: calc(50% - 50vw);,ليس له رمز في tokens.json,
-WeekStrip,ds/src/components/WeekStrip/WeekStrip.css,25,100vw,max-inline-size: 100vw;,ليس له رمز في tokens.json,
+WeekStrip,ds/src/components/WeekStrip/WeekStrip.css,23,100vw,inline-size: 100vw;,إعلان إطار عرض بلا رمز (حكم الرابع، البند 351),
+WeekStrip,ds/src/components/WeekStrip/WeekStrip.css,24,50vw,margin-inline: calc(50% - 50vw);,إعلان إطار عرض بلا رمز (حكم الرابع، البند 351),
+WeekStrip,ds/src/components/WeekStrip/WeekStrip.css,25,100vw,max-inline-size: 100vw;,إعلان إطار عرض بلا رمز (حكم الرابع، البند 351),
 chart-kit.css,ds/src/lib/chart-kit/chart-kit.css,21,600,font-weight: 600;,له رمز ولم يستعمله,type.* (وزن الخط)
 chart-kit.css,ds/src/lib/chart-kit/chart-kit.css,28,500,font-weight: 500;,له رمز ولم يستعمله,type.* (وزن الخط)
 chart-kit.css,ds/src/lib/chart-kit/chart-kit.css,33,.5em,font-size: .5em;,ليس له رمز في tokens.json,
@@ -205,7 +205,7 @@ PageSearch,ds/src/components/PageSearch/PageSearch.tsx,,120,setTimeout 120,لي�
 NotificationBanner,ds/src/components/NotificationBanner/NotificationBanner.tsx,,16,SWIPE = 16,ليس له رمز في tokens.json,
 ContactBar,ds/src/components/ContactBar/ContactBar.tsx,,2000,setTimeout 2000,ليس له رمز في tokens.json,
 Sheet,ds/src/components/Sheet/Sheet.tsx,,250,INNER_CLOSE_GHOST_MS = 250,ليس له رمز في tokens.json,
-SidePanel,ds/src/components/SidePanel/SidePanel.tsx,,400,setTimeout 400,ليس له رمز في tokens.json,
+SidePanel,ds/src/components/SidePanel/SidePanel.tsx,,400,setTimeout 400,ليس قيمة تصميم: جدولة setTimeout لا مهلة تصميم (حكم الرابع، البند 351),—
 Gallery,ds/src/components/Gallery/Gallery.tsx,,420,setTimeout 420,ليس له رمز في tokens.json,
 VoiceInput,ds/src/components/VoiceInput/VoiceInput.tsx,,10,SILENCE_SECONDS = 10,ليس له رمز في tokens.json,
 NotificationsPage,ds/src/components/NotificationsPage/NotificationsPage.tsx,,40,NEAR_TOP = 40,ليس له رمز في tokens.json,

@@ -478,6 +478,8 @@
   --mds-radius-photo-crop-square: 22%;
   --mds-radius-notification-card: 20px;
   --mds-radius-chart-detail: 9px;
+  --mds-radius-chart-bar: 5px;
+  --mds-radius-chart-bar-previous: 7px;
   --mds-radius-chart-swatch: 3px;
   --mds-radius-money-quad-inner: 8px;
   --mds-radius-segment-rounded: 9px;
@@ -773,6 +775,9 @@
   --mds-size-hero-profit-dot: 12px;
   --mds-size-hero-profit-dot-ring: 3px;
   --mds-size-hero-profit-key: 16px;
+  --mds-size-chart-plot-height: 168px;
+  --mds-size-chart-badge-lift: 34px;
+  --mds-size-chart-legend-swatch: 10px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;

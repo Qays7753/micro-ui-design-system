@@ -114,7 +114,7 @@
   block-size: var(--mds-photo-crop-side);
   border: 2px solid var(--mds-color-on-anchor);
   border-radius: var(--mds-radius-photo-crop-square, 22%);
-  box-shadow: 0 0 0 999px var(--mds-color-photo-crop-scrim);
+  box-shadow: 0 0 0 var(--mds-size-photo-crop-scrim-spread) var(--mds-color-photo-crop-scrim);
   pointer-events: none;
   /* الإطار أصغر من المسرح دائماً فهوامش auto تتمركزه أفقياً بلا جهة. */
   transform: translateY(-50%);
@@ -184,7 +184,7 @@
   padding: var(--mds-space-4, 4px) var(--mds-space-8, 8px);
   border: 1px solid transparent;
   border-radius: var(--mds-radius-entity-64, 14px);
-  font-weight: 600;
+  font-weight: var(--mds-type-button-weight);
 }
 
 .mds-photo-crop .mds-photo-crop-button--quiet {
@@ -205,7 +205,7 @@
 
 .mds-photo-crop .mds-photo-crop-button:disabled {
   cursor: default;
-  opacity: .5;
+  opacity: var(--mds-quality-photo-crop-control-disabled-opacity);
 }
 
 /* 23.2: زر الإغلاق الضغطه يغيّر الشكل — سطح مضغوط تحت الأيقونة
@@ -217,5 +217,5 @@
 
 .mds-photo-crop .mds-photo-crop-close:disabled {
   cursor: default;
-  opacity: .5;
+  opacity: var(--mds-quality-photo-crop-control-disabled-opacity);
 }
