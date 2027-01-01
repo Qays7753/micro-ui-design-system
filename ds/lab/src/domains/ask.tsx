@@ -1156,6 +1156,9 @@ function AskTrialGarden() {
   const [lossPrice, setLossPrice] = useState('0.600');
   const lossCost = TRIAL_PRODUCTS[lossPick]!.cost ?? 0;
   const loss = Math.max(0, Math.round(lossCost - Number(lossPrice) * 1000));
+  // D10: the seven-digit result — a big order, so the number is wide.
+  const [bigPick, setBigPick] = useState(0);
+  const [bigPercent, setBigPercent] = useState(25);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
@@ -1194,19 +1197,21 @@ function AskTrialGarden() {
           }}
         />
       </div>
-      {/* D10: نتيجة من سبعة أرقام — تبقى داخل البطاقة على 320 وخط 200%. */}
+      {/* D10: نتيجة من سبعة أرقام — تبقى داخل البطاقة على 320 وخط 200%.
+          البند 256: كل ضغطة هنا تترك أثراً (المنتج يدور، والنسبة تتغير
+          فتتغير النتيجة معها). */}
       <div className="lab-row lab-row--full"><span className="lab-label">نتيجة من سبعة أرقام — تبقى داخل البطاقة (D10)</span>
         <AskTrial
           label="بكم أبيع؟"
-          pick={{ label: 'المنتج', value: 'طباعة ملصقات (دفعة كبيرة)', onPress: () => {} }}
-          input={{ kind: 'percent', label: 'النسبة', value: 25, onChange: () => {} }}
+          pick={{ label: 'المنتج', value: BIG_PRODUCTS[bigPick]!.name, onPress: () => setBigPick((i) => (i + 1) % BIG_PRODUCTS.length) }}
+          input={{ kind: 'percent', label: 'النسبة', value: bigPercent, onChange: setBigPercent }}
           result={{
             label: 'بِع بـ',
-            value: '1250.000',
+            value: dinars(Math.round(BIG_PRODUCTS[bigPick]!.cost * (1 + bigPercent / 100))),
             line: (
               <>
                 {'التكلفة '}
-                <Money size="inherit" value="1000.000" />
+                <Money size="inherit" value={dinars(BIG_PRODUCTS[bigPick]!.cost)} />
               </>
             ),
           }}
