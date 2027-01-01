@@ -176,6 +176,12 @@ export const tokens = {
       "line": 48,
       "weight": 500
     },
+    "display-profit": {
+      "font": "display",
+      "size": 44,
+      "line": 52,
+      "weight": 500
+    },
     "amount-input": {
       "font": "display",
       "size": 32,
@@ -362,7 +368,7 @@ export const tokens = {
       "font": "text",
       "size": 15,
       "line": 24,
-      "weight": 700
+      "weight": 600
     },
     "notification-name-read": {
       "font": "text",
@@ -549,8 +555,11 @@ export const tokens = {
     "photo-crop-square": "22%",
     "notification-card": 20,
     "chart-detail": 9,
+    "chart-bar": 5,
+    "chart-bar-previous": 7,
     "chart-swatch": 3,
-    "money-quad-inner": 8
+    "money-quad-inner": 8,
+    "segment-rounded": 9
   },
   "border": {
     "hairline": 1,
@@ -611,6 +620,7 @@ export const tokens = {
     "choice-grid-2col-max": 279,
     "filter-cell": 56,
     "segmented": 48,
+    "segmented-compact": 44,
     "segment-min-width": 72,
     "context-bar": 56,
     "bar-button": 40,
@@ -860,7 +870,15 @@ export const tokens = {
     "chart-bar-previous": 26,
     "chart-axis-width": 30,
     "hero-trend-stroke": 2.5,
-    "hero-trend-previous-stroke": 1.5
+    "hero-trend-previous-stroke": 1.5,
+    "hero-profit-height": 132,
+    "hero-profit-pad": 14,
+    "hero-profit-dot": 12,
+    "hero-profit-dot-ring": 3,
+    "hero-profit-key": 16,
+    "chart-plot-height": 168,
+    "chart-badge-lift": 34,
+    "chart-legend-swatch": 10
   },
   "motion": {
     "duration": {
