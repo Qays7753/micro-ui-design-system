@@ -130,6 +130,7 @@ export function AskDraftCard({
   onEdit,
   onCancel,
   onUndo,
+  previous,
   className,
   id,
   style,
@@ -181,6 +182,8 @@ export function AskDraftCard({
     primaryLabel = t('ask.retry');
   } else if (hasMissing) {
     primaryLabel = t('askDraft.completeMissing');
+  } else if (previous && state === 'pending') {
+    primaryLabel = t('askDraft.recordSecond');
   } else if (items) {
     primaryLabel = t('askDraft.confirmAll').replace('{count}', String(items.length));
   } else if (irreversible) {
@@ -495,6 +498,19 @@ export function AskDraftCard({
           <p className="mds-ask-draft-note mds-type-body">
             {t('askDraft.offlineLine')}
           </p>
+        ) : null}
+        {/* ASK-2 (6ج): المسجّلة قبلها، وتُضغط لفتحها. */}
+        {previous && state === 'pending' ? (
+          <button type="button" className="mds-ask-draft-previous" onClick={previous.onPress} disabled={!previous.onPress}>
+            <HistoryIcon size={20} />
+            <span className="mds-ask-draft-previous-words">
+              <span className="mds-type-body-strong"><IsolatedText text={t('askDraft.previous', { time: previous.time })} /></span>
+              <span className="mds-ask-draft-previous-line mds-type-caption">
+                <IsolatedText text={previous.label} /> {previous.value}
+              </span>
+            </span>
+            {previous.onPress ? <ForwardIcon size={16} /> : null}
+          </button>
         ) : null}
         {list.length ? (
           <div className="mds-ask-draft-rows">

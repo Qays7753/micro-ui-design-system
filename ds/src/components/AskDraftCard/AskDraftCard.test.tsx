@@ -328,3 +328,21 @@ describe('AskDraftCard — ASK-2', () => {
     expect(container.textContent).not.toMatch(/[a-z]{3,}|\/\*/i);
   });
 });
+
+describe('AskDraftCard — عملية مثلها مسجّلة (ASK-2، 6ج)', () => {
+  const card = (state: 'pending' | 'saved', open = vi.fn()) => (
+    <AskDraftCard title="تسجيل مصروف" value="12.000" direction="out" state={state} previous={{ label: 'تغليف، من النقد،', time: 'اليوم 10:15 ص', onPress: open }} onPress={() => {}} onEdit={() => {}} onCancel={() => {}} />
+  );
+  it('يظهر السطر ويُفتح، والزر «سجّل عملية ثانية» بدل «تأكيد»', () => {
+    const open = vi.fn();
+    render(card('pending', open));
+    fireEvent.click(screen.getByRole('button', { name: /سجّلت عملية مثلها/ }));
+    expect(open).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'سجّل عملية ثانية' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'تأكيد' })).toBeNull();
+  });
+  it('بعد الحفظ يختفي', () => {
+    const { container } = render(card('saved'));
+    expect(container.textContent).not.toContain('سجّلت عملية مثلها');
+  });
+});

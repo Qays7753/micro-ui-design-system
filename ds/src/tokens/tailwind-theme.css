@@ -276,4 +276,10 @@
   --text-number-md: var(--mds-type-number-md-size);
   --text-number-md--line-height: var(--mds-type-number-md-line);
   --text-number-md--font-weight: var(--mds-type-number-md-weight);
+  --text-title-detail: var(--mds-type-title-detail-size);
+  --text-title-detail--line-height: var(--mds-type-title-detail-line);
+  --text-title-detail--font-weight: var(--mds-type-title-detail-weight);
+  --text-number-price: var(--mds-type-number-price-size);
+  --text-number-price--line-height: var(--mds-type-number-price-line);
+  --text-number-price--font-weight: var(--mds-type-number-price-weight);
 }

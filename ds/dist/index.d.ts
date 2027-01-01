@@ -94,6 +94,8 @@ export * from './components/SaveState';
 export * from './components/Toast';
 export * from './components/ToolRow';
 export * from './components/PlaceLine';
+export * from './components/SellerLine';
+export * from './components/ResultLine';
 export * from './components/InlineBanner';
 export * from './components/EmptyState';
 export * from './components/Skeleton';

@@ -28,8 +28,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
+import { IsolatedText } from '../../lib/isolate';
+import { ignoreOwnClick } from '../../lib/ignore-own-click';
 import { normalizeAmount } from '../../lib/normalize-amount';
-import { CalendarIcon, ChartIcon, CloseIcon, DebtIcon, ExpandIcon, FundCashIcon, HistoryIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
+import { AdviceIcon, CalendarIcon, ChartIcon, ClockIcon, CloseIcon, DebtIcon, ExpandIcon, ForwardIcon, FundCashIcon, HistoryIcon, InfoIcon, KeyboardIcon, MicIcon, NoteIcon, OrderIcon, SendIcon, StopIcon, TasksIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
 import { getToken, tokens } from '../../tokens/tokens';
@@ -73,6 +75,7 @@ export function AskPanel({
   suggestions,
   suggestionsLayout = 'row',
   onAllSuggestions,
+  notice,
   match,
   placeholder,
   inputMode = 'text',
@@ -87,6 +90,7 @@ export function AskPanel({
   supported = true,
   permissionDenied = false,
   voiceNotice,
+  voice,
   onSuggestion,
   onHistory,
   onStop,
@@ -380,9 +384,32 @@ export function AskPanel({
     else if (reason === 'ended' || reason === 'cancelled') setVoiceNote(note);
     onRecordingChange?.(on, reason, note);
     if (!on && reason === 'ended') {
-      requestAnimationFrame(() => sendRef.current?.focus());
+      requestAnimationFrame(() => (note === 'saved' ? writingRef.current?.querySelector<HTMLElement>('.mds-ask-panel-saved button') : sendRef.current)?.focus());
     }
   };
+  /* ASK-2-3: تسجيل لم يصبح نصاً. يبقى فوق المربع حتى يُحوَّل أو يُحذف. */
+  const kept = voice && (voice.state === 'failed' || voice.state === 'offline' || voice.state === 'saved') ? voice : undefined;
+  const voiceStage = kept ? 'saved' : (voice?.state as 'silent' | 'heard' | 'working' | undefined);
+  const keptBanner = kept ? (
+    <InlineBanner
+      placement="inline"
+      className="mds-ask-panel-saved"
+      tone={kept.state === 'failed' ? 'problem' : 'neutral'}
+      leading={kept.state === 'failed' ? undefined : <MicIcon size={20} />}
+      label={
+        kept.state === 'failed' ? t('voice.convertFailed')
+        : t(kept.state === 'offline' ? 'voice.savedOffline' : 'voice.savedLine', { time: kept.time ?? '' })
+      }
+      actions={
+        kept.state === 'offline'
+          ? undefined
+          : [
+              { label: t(kept.state === 'failed' ? 'ask.retry' : 'voice.convert'), onPress: () => { ignoreOwnClick(); kept.onRetry?.(); } },
+              { label: t('voice.remove'), onPress: () => { ignoreOwnClick(); kept.onRemove?.(); } },
+            ]
+      }
+    />
+  ) : null;
   const voiceLine: { kind: 'permission' | 'unsupported' | 'silence' | 'minute' | 'hint' | 'press'; text: string } | null =
     permissionDenied
       ? { kind: 'permission', text: t('voice.permission') }
@@ -593,6 +620,7 @@ export function AskPanel({
             /* R4-9 (العين الجديدة): the empty conversation distributes its
              * welcome — never a bottom-glued first impression. */
             empty ? 'mds-ask-panel-conversation--empty' : '',
+            empty && notice ? 'mds-ask-panel-conversation--noticed' : '',
           ]
             .filter(Boolean)
             .join(' ')}
@@ -651,6 +679,18 @@ export function AskPanel({
         >
           {/* DECISIONS.md treatment 2: the suggestions HIDE while a
               recording runs. */}
+          {/* ASK-2 (البند 9): أهم شيء اليوم، فوق الأمثلة. */}
+          {notice && !voiceLive && !kept && text === '' ? (
+            <button
+              type="button"
+              className={`mds-ask-panel-notice mds-ask-panel-notice--${notice.tone ?? 'neutral'}`}
+              onClick={notice.onPress}
+            >
+              {notice.tone === 'waiting' ? <ClockIcon size={20} /> : <InfoIcon size={20} />}
+              <span className="mds-ask-panel-notice-label mds-type-body-strong"><IsolatedText text={notice.label} /></span>
+              <ForwardIcon size={16} />
+            </button>
+          ) : null}
           {suggestions && suggestions.length && !voiceLive ? (
             /* 79د (MICRO-POLISH-R2 §6): صف واحد يتحرك أفقياً فوق كبسولة
                الكتابة بـ space.12، بلا شريط تمرير (ف1)، مع قطعة ظاهرة
@@ -677,6 +717,12 @@ export function AskPanel({
                     <FundCashIcon size={16} />
                   ) : typeof s === 'object' && s.icon === 'note' ? (
                     <NoteIcon size={16} />
+                  ) : typeof s === 'object' && s.icon === 'advice' ? (
+                    <AdviceIcon size={16} />
+                  ) : typeof s === 'object' && s.icon === 'product' ? (
+                    <OrderIcon size={16} />
+                  ) : typeof s === 'object' && s.icon === 'tasks' ? (
+                    <TasksIcon size={16} />
                   ) : null;
                 return (
                   <button
@@ -708,7 +754,8 @@ export function AskPanel({
               the once-in-a-lifetime hint (the host owns the flag; the
               library paints while true) or case 9's «اضغط الميكروفون…».
               Nothing of these renders inside the box. */}
-          {voiceLine ? (
+          {keptBanner}
+          {voiceLine && !kept ? (
             <p className="mds-ask-panel-voice-notice mds-type-caption" data-voice-notice={voiceLine.kind}>
               {voiceLine.text}
             </p>
@@ -760,18 +807,19 @@ export function AskPanel({
                      the branch conditions never swap it out from under a
                      live session (the same slot, the same type, the same
                      props: React keeps the instance). */}
-                  {voiceLive || recording ? (
+                  {voiceLive || recording || voiceStage === 'working' ? (
                     <VoiceInput
                       presentation="inline"
                       value=""
                       recording={recording}
                       capture={capture}
                       transcript={transcript}
+                      stage={voiceStage}
                       supported={supported}
                       permissionDenied={permissionDenied}
                       onChange={(v) => setAmount(normalizeAmount(v))}
                       onRecordingChange={handleRecordingChange}
-                      disabled={state === 'offline'}
+                      disabled={state === 'offline' || kept !== undefined}
                     />
                   ) : amountReady ? (
                     <IconButton
@@ -789,11 +837,12 @@ export function AskPanel({
                         presentation="inline"
                         value=""
                         transcript={transcript}
+                      stage={voiceStage}
                         supported={supported}
                         permissionDenied={permissionDenied}
                         onChange={(v) => setAmount(normalizeAmount(v))}
                         onRecordingChange={handleRecordingChange}
-                        disabled={state === 'offline'}
+                        disabled={state === 'offline' || kept !== undefined}
                       />
                       <IconButton
                         label={t('ask.backToWriting')}
@@ -832,15 +881,16 @@ export function AskPanel({
                    * recording alive while Micro answers, and ✓ returns the
                    * stop button after), the mic while the field is empty,
                    * and the send alone once it has words. */}
-                  {voiceLive || recording ? (
+                  {voiceLive || recording || voiceStage === 'working' ? (
                     <VoiceInput
                       presentation="inline"
                       value={text}
                       onChange={set}
-                      disabled={state === 'offline'}
+                      disabled={state === 'offline' || kept !== undefined}
                       recording={recording}
                       capture={capture}
                       transcript={transcript}
+                      stage={voiceStage}
                       supported={supported}
                       permissionDenied={permissionDenied}
                       onRecordingChange={handleRecordingChange}
@@ -858,10 +908,11 @@ export function AskPanel({
                       presentation="inline"
                       value={text}
                       onChange={set}
-                      disabled={state === 'offline'}
+                      disabled={state === 'offline' || kept !== undefined}
                       recording={recording}
                       capture={capture}
                       transcript={transcript}
+                      stage={voiceStage}
                       supported={supported}
                       permissionDenied={permissionDenied}
                       onRecordingChange={handleRecordingChange}

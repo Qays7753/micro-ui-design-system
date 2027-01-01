@@ -28,3 +28,22 @@ describe('AskLimit (BATCH2-SPECS §7.8)', () => {
     );
   });
 });
+
+describe('AskLimit (ASK-2، البند 11)', () => {
+  it('أكثر من 3: لا يُرسم شيء', () => {
+    const { container } = render(<AskLimit count={4} />);
+    expect(container.firstChild).toBeNull();
+  });
+  it.each([[3, 'بقي لك اليوم 3 أجوبة'], [2, 'جوابان'], [1, 'جواب واحد']])('بقي %i', (count, words) => {
+    const { container } = render(<AskLimit count={count} time="غداً" />);
+    expect(container.textContent).toContain(words);
+    expect(container.textContent).not.toContain('تعود');
+  });
+  it('0: انتهت، ومتى تعود، وما بقي يعمل', () => {
+    render(<AskLimit count={0} time="غداً الساعة 12:00 ص" />);
+    const said = screen.getByRole('status').getAttribute('aria-label');
+    expect(said).toContain('انتهت أجوبة المساعد الذكي لليوم.');
+    expect(said).toContain('تعود غداً الساعة 12:00 ص.');
+    expect(said).toContain('الأرقام والبحث والتسجيل تعمل الآن كالمعتاد.');
+  });
+});

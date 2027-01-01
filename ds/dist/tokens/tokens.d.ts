@@ -375,6 +375,11 @@ export declare const tokens: {
         readonly "chart-balance-line": 28;
         readonly "chart-detail-line": 18;
         readonly "chart-quad-number-medium-2-size": 20;
+        readonly "chart-quad-number-21-size": 21;
+        readonly "chart-quad-number-15-size": 15;
+        readonly "chart-quad-center-line": 22;
+        readonly "chart-quad-center-line-small": 18;
+        readonly "chart-quad-center-label-small-line": 14;
         readonly "chart-ring-total-2-size": 20;
         readonly "chart-ring-total-line": 32;
         readonly "chart-ring-total-size": 24;
@@ -411,6 +416,18 @@ export declare const tokens: {
             readonly size: 20;
             readonly line: 24;
             readonly weight: 500;
+        };
+        readonly "title-detail": {
+            readonly font: "text";
+            readonly size: 20;
+            readonly line: 28;
+            readonly weight: 600;
+        };
+        readonly "number-price": {
+            readonly font: "display";
+            readonly size: 24;
+            readonly line: 34;
+            readonly weight: 600;
         };
     };
     readonly space: readonly [2, 4, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 56, 100];
@@ -480,6 +497,7 @@ export declare const tokens: {
         readonly "money-tile-padding-compact-end": 10;
         readonly "money-tile-word-height": 24;
         readonly "chart-card-padding-block": 18;
+        readonly "needs-you-row": 60;
         readonly "chart-balance-empty-gap": 14;
         readonly "chart-change-gap": 3;
         readonly "chart-detail-padding-block": 5;
@@ -726,10 +744,15 @@ export declare const tokens: {
         readonly "chart-balance": 220;
         readonly "chart-balance-empty": 84;
         readonly "chart-balance-swatch": 10;
-        readonly "chart-quad-cell": 124;
-        readonly "chart-quad-center": 47;
-        readonly "chart-quad-center-small": 40;
-        readonly "chart-quad-name": 38;
+        readonly "chart-quad-cell": 110;
+        readonly "chart-quad-center": 37;
+        readonly "chart-quad-center-small": 31;
+        readonly "chart-quad-name": 34;
+        readonly "chart-quad-max": 78;
+        readonly "chart-quad-max-medium": 70;
+        readonly "chart-quad-max-small": 60;
+        readonly "chart-quad-least": 7;
+        readonly "chart-ring-row": 44;
         readonly "chart-ring": 160;
         readonly "chart-ring-amount": 70;
         readonly "chart-tank-height": 50;
@@ -1290,6 +1313,9 @@ export declare const tokens: {
         readonly "skeleton-widths": readonly ["72%", "48%"];
         readonly "chart-area-opacity": 0.08;
         readonly "bar-width-ratio": 0.6;
+        readonly "chart-quad-text-share": 0.88;
+        readonly "chart-quad-text-share-medium": 0.82;
+        readonly "chart-quad-text-share-small": 0.74;
         readonly "photo-columns": 3;
         readonly "notification-row-gone-opacity": 0.55;
         readonly "photo-crop-control-disabled-opacity": 0.5;

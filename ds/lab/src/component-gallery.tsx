@@ -179,6 +179,8 @@ const GROUPS: GalleryGroup[] = [
       ['ask-consent', 'طلب الإذن'],
       ['ask-limit', 'جواب خارج الصلاحيات'],
       ['ask-about-this', 'زر «اسأل عن هذا»'],
+      ['ask-points', 'نقاط السبب والرأي'],
+      ['ask-section', 'جزء من الجواب'],
     ]),
   },
   {
@@ -328,7 +330,7 @@ export interface GalleryReport { unlisted: string[]; missing: string[] }
  * (عنوان مجموعة وعنوان مكوّن)؛ عقد العيّنات تُرتَّب وتُطوى بالخصائص فقط.
  * تنظّف هيكلها القديم أولًا، فتعاد بعد كل رسم بلا تراكم.
  */
-export function arrangeGallery(root: HTMLElement): GalleryReport {
+export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, string> = {}): GalleryReport {
   const report: GalleryReport = { unlisted: [], missing: [] };
   const main = root.querySelector('main.lab-main');
   if (!main) return report;
@@ -394,7 +396,10 @@ export function arrangeGallery(root: HTMLElement): GalleryReport {
     placeGroup('other', OTHERS_GROUP);
     extra.forEach((sec) => {
       const own = sec.querySelector(':scope > .lab-title, :scope > div > .lab-title');
-      const name = (own?.textContent ?? '').replace(LATIN_PAREN, '').replace(LATIN_WORD, '').trim() || sec.id;
+      /* الاسم من فهرس المختبر (عربي) ثم من عنوان القسم؛ المعرّف التقني آخر
+         الحلول، ويُسجّل في التقرير ليُضاف إلى الجدول. */
+      const raw = catalogNames[sec.id] ?? own?.textContent ?? '';
+      const name = raw.replace(LATIN_PAREN, '').replace(LATIN_WORD, '').trim() || sec.id;
       report.unlisted.push(sec.id);
       placeItem(sec, name);
     });
@@ -423,19 +428,22 @@ export interface ComponentGalleryProps {
   /** خط 100 أو 200: مفتاحا المعرض يقرآنه ويضبطانه كما في الفهرس */
   scale: 100 | 200;
   onScale: (next: 100 | 200) => void;
+  /** أسماء أقسام الفهرس بالعربية (SECTIONS من App): اسم كل مكوّن يصل جديدًا
+   *  ولا يكون بعد في جدول المعرض */
+  catalogNames?: Record<string, string>;
   /** الرجوع إلى رئيسية المختبر */
   onBack: () => void;
   /** شجرة الفهرس نفسها: nav + header + main.lab-main من App */
   children: ReactNode;
 }
 
-export function ComponentGallery({ mode, scale, onScale, onBack, children }: ComponentGalleryProps) {
+export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, children }: ComponentGalleryProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     if (mode !== 'gallery' || !rootRef.current) return;
-    arrangeGallery(rootRef.current);
-  }, [mode, children]);
+    arrangeGallery(rootRef.current, catalogNames);
+  }, [mode, children, catalogNames]);
 
   /* فتح المعرض يبدأ من أعلى الصفحة: عيّنة تركّز حقلها عند التركيب (لوحة
      «اسأل»)، والمتصفح يمرّر إليها فتفتح الصفحة في وسطها. يُلغى التركيز
