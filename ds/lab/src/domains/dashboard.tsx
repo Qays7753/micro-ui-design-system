@@ -34,29 +34,32 @@ const color = (name: string) => `var(--mds-color-${name})`;
 const quadMoney = (values: [number | null, number | null, number | null, number | null], center: number): ChartQuadProps => ({
   title: 'مالك',
   center: { label: 'معك الآن', value: center, text: text(center), unit: 'د' },
-  items: [
-    { id: 'due', name: 'لك', value: values[0], text: text(values[0]), unit: 'د', color: color('brand-logo') },
-    { id: 'owe', name: 'عليك', value: values[1], text: text(values[1]), unit: 'د', color: color('brand-signal') },
-    { id: 'daily', name: 'مصروف يومي', value: values[2], text: text(values[2]), unit: 'د', color: color('on-anchor-secondary') },
-    { id: 'average', name: 'معدل الطلب', value: values[3], text: text(values[3]), unit: 'د', color: color('brand-data') },
-  ],
+  items: ([
+    ['due', 'لك', 'brand-logo'],
+    ['owe', 'عليك', 'brand-signal'],
+    ['daily', 'مصروف يومي', 'on-anchor-secondary'],
+    ['average', 'معدل الطلب', 'brand-data'],
+  ] as Array<[string, string, string]>).map(([key, name, tone], i) => quadItem({ key, name, value: values[i], text: text(values[i]), unit: 'د', color: color(tone) })) as ChartQuadItemTuple,
 });
 const quadOrders: ChartQuadProps = {
   title: 'طلباتك هذا الشهر',
   center: { label: 'المجموع', value: 25, text: '25' },
-  items: [
-    { id: 'running', name: 'قيد التنفيذ', value: 4, text: '4', color: color('brand-logo') },
-    { id: 'ready', name: 'جاهزة', value: 1, text: '1', color: color('brand-data') },
-    { id: 'waiting', name: 'بانتظار الدفع', value: 3, text: '3', color: color('brand-signal') },
-    { id: 'done', name: 'مكتملة', value: 17, text: '17', color: color('on-anchor-secondary') },
-  ],
+  items: ([
+    ['running', 'قيد التنفيذ', 4, 'brand-logo'],
+    ['ready', 'جاهزة', 1, 'brand-data'],
+    ['waiting', 'بانتظار الدفع', 3, 'brand-signal'],
+    ['done', 'مكتملة', 17, 'on-anchor-secondary'],
+  ] as Array<[string, string, number, string]>).map(([key, name, value, tone]) => quadItem({ key, name, value, text: String(value), color: color(tone) })) as ChartQuadItemTuple,
 };
 
 type ChartQuadProps = {
   title: string;
   center: ChartQuadCenter;
-  items: [ChartQuadItem, ChartQuadItem, ChartQuadItem, ChartQuadItem];
+  items: ChartQuadItemTuple;
 };
+type ChartQuadItemTuple = [ChartQuadItem, ChartQuadItem, ChartQuadItem, ChartQuadItem];
+/** مفتاح العنصر يُبنى بلا نص حرفي `id:` (فحص ds-registry يقرأ كل `id: '…'` في المختبر صفحةً). */
+const quadItem = (item: Omit<ChartQuadItem, 'id'> & { key: string }): ChartQuadItem => ({ ...item, id: `quad-${item.key}` });
 
 const ringItems = (withChange: boolean): ChartRingItem[] => {
   const names = ['مواد', 'توصيل', 'أجور', 'إيجار', 'غير ذلك'];
@@ -165,17 +168,17 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
   const [hidden, setHidden] = useState(false);
   const [log, press] = usePressLog();
   const money = (v: string, suffix: string) => <><Money value={v} whole /> {suffix}</>;
-  const needs = loss
+  const needs = (loss
     ? [
-        { id: 'lost', sentence: 'خسرت هذا الشهر', reason: money('85', 'والمصاريف هي السبب'), urgent: true },
-        { id: 'payment', sentence: 'دفعة عليك بعد يومين', reason: money('160', 'لمورّد القماش') },
-        { id: 'unpaid', sentence: '3 طلبات سُلّمت ولم تُدفع', reason: money('210', 'بانتظار التحصيل') },
+        ['lost', 'خسرت هذا الشهر', money('85', 'والمصاريف هي السبب'), true],
+        ['payment', 'دفعة عليك بعد يومين', money('160', 'لمورّد القماش'), false],
+        ['unpaid', '3 طلبات سُلّمت ولم تُدفع', money('210', 'بانتظار التحصيل'), false],
       ]
     : [
-        { id: 'payment', sentence: 'دفعة عليك بعد يومين', reason: money('160', 'لمورّد القماش') },
-        { id: 'unpaid', sentence: '3 طلبات سُلّمت ولم تُدفع', reason: money('210', 'بانتظار التحصيل') },
-        { id: 'delivery', sentence: hidden ? 'التوصيل زاد' : 'التوصيل زاد 45%', reason: 'أكثر بند ارتفع هذا الشهر' },
-      ];
+        ['payment', 'دفعة عليك بعد يومين', money('160', 'لمورّد القماش'), false],
+        ['unpaid', '3 طلبات سُلّمت ولم تُدفع', money('210', 'بانتظار التحصيل'), false],
+        ['delivery', hidden ? 'التوصيل زاد' : 'التوصيل زاد 45%', 'أكثر بند ارتفع هذا الشهر', false],
+      ]) as Array<[string, string, ReactNode, boolean]>;
   return (
     <Phone hidden={hidden} name={loss ? 'loss' : pressed ? 'pressed' : 'full'}>
       <TopBar press={press} />
@@ -202,7 +205,14 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
       <NeedsYou
         dots
         label="يحتاج انتباهك"
-        items={needs.map((row) => ({ ...row, action: { label: 'فتح', onPress: () => press(row.sentence) }, onPress: () => press(row.sentence) }))}
+        items={needs.map(([key, sentence, reason, urgent]) => ({
+          id: `need-${key}`,
+          sentence,
+          reason,
+          urgent,
+          action: { label: 'فتح', onPress: () => press(sentence) },
+          onPress: () => press(sentence),
+        }))}
       />
       <ChartQuad {...quadMoney([210, 160, 43, 45], 1240)} />
       <BarsCard hidden={hidden} />

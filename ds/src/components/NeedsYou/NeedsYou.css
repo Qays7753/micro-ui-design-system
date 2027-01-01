@@ -177,9 +177,6 @@
 
 
 .mds-needs-you-row-line {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
 }
 

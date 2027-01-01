@@ -414,11 +414,11 @@ export function ChartBars({
         {change !== undefined || note !== undefined ? (
           <div className="mds-chart-bars-end">
             {change !== undefined ? (
-              <div className={['mds-chart-bars-change', tone === 'down' ? 'mds-chart-bars-change--down' : ''].filter(Boolean).join(' ')}>
+              <div className={['mds-chart-bars-change mds-type-caption', tone === 'down' ? 'mds-chart-bars-change--down' : ''].filter(Boolean).join(' ')}>
                 {change}
               </div>
             ) : null}
-            {note !== undefined ? <div className="mds-chart-bars-note">{note}</div> : null}
+            {note !== undefined ? <div className="mds-chart-bars-note mds-type-caption">{note}</div> : null}
           </div>
         ) : null}
       </div>

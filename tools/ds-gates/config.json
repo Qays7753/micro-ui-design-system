@@ -904,6 +904,7 @@
     "market-compose": "ListingCard",
     "ask-compose": "AskPanel",
     "charts-compose": "ChartCard",
+    "dashboard-2": "HeroSurface",
     "review-compose": "ReviewQueueItem",
     "manage-compose": "Statement",
     "manage-options": "WeekStrip",

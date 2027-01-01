@@ -496,9 +496,9 @@
 }
 
 .mds-chart-bars-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: var(--mds-space-8);
 }
 
@@ -526,9 +526,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--mds-space-4);
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
   font-weight: var(--mds-type-caption-strong-weight);
   font-variant-numeric: var(--mds-font-numeric);
   color: var(--mds-role-money-in);
@@ -540,8 +537,5 @@
 }
 
 .mds-chart-bars-note {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
 }
