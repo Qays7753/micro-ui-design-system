@@ -420,6 +420,18 @@ const je = {
       size: 20,
       line: 24,
       weight: 500
+    },
+    "title-detail": {
+      font: "text",
+      size: 20,
+      line: 28,
+      weight: 600
+    },
+    "number-price": {
+      font: "display",
+      size: 24,
+      line: 34,
+      weight: 600
     }
   },
   space: [

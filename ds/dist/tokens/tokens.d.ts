@@ -412,6 +412,18 @@ export declare const tokens: {
             readonly line: 24;
             readonly weight: 500;
         };
+        readonly "title-detail": {
+            readonly font: "text";
+            readonly size: 20;
+            readonly line: 28;
+            readonly weight: 600;
+        };
+        readonly "number-price": {
+            readonly font: "display";
+            readonly size: 24;
+            readonly line: 34;
+            readonly weight: 600;
+        };
     };
     readonly space: readonly [2, 4, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 56, 100];
     readonly layout: {
