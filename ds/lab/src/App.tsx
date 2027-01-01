@@ -6062,6 +6062,24 @@ const NOTIF_DEMO_IDS = {
               <KeyValueList items={[]} state="loading" />
             </Well>
           </div>
+          {/* R3/5 (الوكيل الخامس، 1/1/2027): صف واحد — الاسم في الطرف
+              والقيمة في الطرف المقابل وخط شعري بين الصفوف، داخل بطاقة
+              Surface (نموذج design-kit/8-edit-movement ‏V01 ‎.sf/.ln:
+              تفاصيل الحركة). البطاقة يركّبها التطبيق حول القائمة. */}
+          <div className="lab-row lab-row--full" data-ds-check="key-value-inline">
+            <span className="lab-label">صف واحد داخل بطاقة — layout=inline</span>
+            <Surface>
+              <KeyValueList
+                layout="inline"
+                items={[
+                  { label: 'النوع', value: 'مصروف، مواد خام' },
+                  { label: 'من', value: 'الكاش' },
+                  { label: 'متى', value: '27/11/2026، 12:00 م' },
+                  { label: 'ملاحظة', value: 'خيوط وأزرار' },
+                ]}
+              />
+            </Surface>
+          </div>
         </section>
 
         {/* ---- DataTable (§1.16): the line-table table ---- */}

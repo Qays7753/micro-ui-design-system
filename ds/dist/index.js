@@ -15819,54 +15819,58 @@ function Uh({ item: e }) {
 function Yh({
   items: e,
   variant: n = "default",
-  columns: a = 1,
-  state: r = "idle",
-  className: s,
-  id: i,
-  style: o,
-  ref: l,
-  ...m
+  layout: a = "default",
+  columns: r = 1,
+  state: s = "idle",
+  className: i,
+  id: o,
+  style: l,
+  ref: m,
+  ...h
 }) {
-  const h = [
+  const u = [
     "mds-key-value",
     n === "icon" ? "mds-key-value--icon" : "",
+    /* R3/5: صف واحد — الاسم في الطرف والقيمة في الطرف المقابل، وخط
+     * شعري بين الصفوف (نموذج 8-edit-movement ‏V01 ‎.ln). */
+    a === "inline" ? "mds-key-value--inline" : "",
     /* هـ.3: العمودان يرسمان الأزواج خلايا P3 — الشبكة على الجذر
      * نفسه فتصل كل حالات variant كما هي. */
-    a === 2 ? "mds-key-value--cols-2" : "",
+    r === 2 ? "mds-key-value--cols-2" : "",
     /* The state modifier rides the non-idle states only (its CSS rules
      * are real; idle is the unmodified base — the registry's rule). */
-    r !== "idle" ? `mds-key-value--${r}` : "",
-    s
+    s !== "idle" ? `mds-key-value--${s}` : "",
+    i
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ t(
     "dl",
     {
-      ref: l,
-      id: i,
-      style: o,
-      className: h,
-      "aria-busy": r === "loading" || void 0,
+      ref: m,
+      id: o,
+      style: l,
+      className: u,
+      "aria-busy": s === "loading" || void 0,
       "data-ds-check": "key-value-list",
-      ...m,
-      children: r === "loading" ? Array.from({ length: Qh }, (u, p) => /* @__PURE__ */ d("div", { className: "mds-key-value-pair", children: [
+      ...h,
+      children: s === "loading" ? Array.from({ length: Qh }, (p, f) => /* @__PURE__ */ d("div", { className: "mds-key-value-pair", children: [
         /* @__PURE__ */ t("dt", { className: "mds-key-value-term mds-type-caption", "aria-hidden": "true", children: /* @__PURE__ */ t(me, { variant: "caption" }) }),
         /* @__PURE__ */ t("dd", { className: "mds-key-value-value mds-type-body", "aria-hidden": "true", children: /* @__PURE__ */ t(me, { variant: "body" }) })
-      ] }, p)) : e.map((u, p) => /* @__PURE__ */ d(
+      ] }, f)) : e.map((p, f) => /* @__PURE__ */ d(
         "div",
         {
           className: "mds-key-value-pair",
-          "data-ds-check": p === 0 ? n === "icon" ? "key-value-pair-icon" : "key-value-pair" : void 0,
+          "data-ds-check": f === 0 ? n === "icon" ? "key-value-pair-icon" : a === "inline" ? "key-value-pair-inline" : "key-value-pair" : void 0,
           children: [
-            n === "icon" && u.icon ? (
+            n === "icon" && p.icon ? (
               /* §2.1.5: الأيقونة مكان المفتاح المرئي — المفتاح نفسه
                * يبقى كلمة قارئ الشاشة، والأيقونة زخرفة دلالية مخفاة. */
-              /* @__PURE__ */ t("dt", { className: "mds-key-value-term mds-type-caption mds-visually-hidden", children: u.label })
-            ) : /* @__PURE__ */ t("dt", { className: "mds-key-value-term mds-type-caption", children: u.label }),
-            n === "icon" && u.icon ? /* @__PURE__ */ t("span", { className: "mds-key-value-icon", "aria-hidden": "true", children: u.icon }) : null,
-            /* @__PURE__ */ t(Uh, { item: u })
+              /* @__PURE__ */ t("dt", { className: "mds-key-value-term mds-type-caption mds-visually-hidden", children: p.label })
+            ) : /* @__PURE__ */ t("dt", { className: "mds-key-value-term mds-type-caption", children: p.label }),
+            n === "icon" && p.icon ? /* @__PURE__ */ t("span", { className: "mds-key-value-icon", "aria-hidden": "true", children: p.icon }) : null,
+            /* @__PURE__ */ t(Uh, { item: p })
           ]
         },
-        u.label
+        p.label
       ))
     }
   );
