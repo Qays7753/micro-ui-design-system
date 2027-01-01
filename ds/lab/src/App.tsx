@@ -6074,6 +6074,24 @@ const NOTIF_DEMO_IDS = {
               <KeyValueList items={[]} state="loading" />
             </Well>
           </div>
+          {/* R3/5 (الوكيل الخامس، 1/1/2027): صف واحد — الاسم في الطرف
+              والقيمة في الطرف المقابل وخط شعري بين الصفوف، داخل بطاقة
+              Surface (نموذج design-kit/8-edit-movement ‏V01 ‎.sf/.ln:
+              تفاصيل الحركة). البطاقة يركّبها التطبيق حول القائمة. */}
+          <div className="lab-row lab-row--full" data-ds-check="key-value-inline">
+            <span className="lab-label">صف واحد داخل بطاقة — layout=inline</span>
+            <Surface>
+              <KeyValueList
+                layout="inline"
+                items={[
+                  { label: 'النوع', value: 'مصروف، مواد خام' },
+                  { label: 'من', value: 'الكاش' },
+                  { label: 'متى', value: '27/11/2026، 12:00 م' },
+                  { label: 'ملاحظة', value: 'خيوط وأزرار' },
+                ]}
+              />
+            </Surface>
+          </div>
         </section>
 
         {/* ---- DataTable (§1.16): the line-table table ---- */}
@@ -6189,6 +6207,53 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.loading')}</span>
             <div style={{ maxWidth: '328px' }}>
               <ActivityLog items={[]} state="loading" />
+            </div>
+          </div>
+          {/* R3/5 (الوكيل الخامس، 1/1/2027): خط النقاط بالبطاقات — نقطة
+              عند كل حدث وبطاقة بيضاء تحته (نموذج design-kit/8-edit-movement
+              ‏V08 ‎.tl: النسخ السابقة). الصفوف داخل البطاقة من
+              KeyValueList layout=inline. */}
+          <div className="lab-row lab-row--full" data-ds-check="activity-cards">
+            <span className="lab-label">خط النقاط بالبطاقات — layout=cards</span>
+            <div style={{ maxWidth: '328px', width: '100%' }}>
+              <ActivityLog
+                layout="cards"
+                items={[
+                  {
+                    time: 'الآن',
+                    text: (
+                      <KeyValueList
+                        layout="inline"
+                        items={[
+                          { label: 'المبلغ', value: <Money value="9.500" direction="out" /> },
+                          { label: 'من', value: 'الكاش' },
+                        ]}
+                      />
+                    ),
+                  },
+                  {
+                    time: 'قبل 27/11، 3:05 م',
+                    text: (
+                      <KeyValueList
+                        layout="inline"
+                        items={[{ label: 'المبلغ', value: <Money value="8.000" direction="out" /> }]}
+                      />
+                    ),
+                  },
+                  {
+                    time: 'قبل 27/11، 12:40 م',
+                    text: (
+                      <KeyValueList
+                        layout="inline"
+                        items={[
+                          { label: 'المبلغ', value: <Money value="7.000" direction="out" /> },
+                          { label: 'من', value: 'الحساب' },
+                        ]}
+                      />
+                    ),
+                  },
+                ]}
+              />
             </div>
           </div>
           {/* R3 (DIAGNOSIS #106): dated day headers — the digits ride the

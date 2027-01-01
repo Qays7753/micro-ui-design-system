@@ -41,6 +41,13 @@ export interface KeyValueListProps extends Omit<HTMLAttributes<HTMLDListElement>
      *  term; the term itself stays for the screen reader («الموقع: خلدا،
      *  عمان»). Default keeps the visible term exactly as it was. */
     variant?: 'default' | 'icon';
+    /** R3/5 (design-kit/8-edit-movement V01 ‎.ln): `inline` sets the term and
+     *  the value on ONE line — the term at the start (14 on the 24 line,
+     *  text-secondary), the value at the end (body-strong), `space-12` between
+     *  — with a 44 row floor (`size.movement-detail-row`) and a hairline in
+     *  `line-table` between rows. The app composes the card (`Surface`)
+     *  around the list. Default keeps the vertical pair exactly as it was. */
+    layout?: 'default' | 'inline';
     /** هـ.3 (MICRO-VISUAL-POLISH-1.0): `2` lays the pairs as P3-like cells
      *  in a two-column grid — the market's dealing-info SHORT values
      *  (التوصيل، والدفع، والحد الأدنى). Default `1` keeps the vertical

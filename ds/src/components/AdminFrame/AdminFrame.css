@@ -61,7 +61,7 @@
   min-inline-size: 0;
   /* الجزء من شارة العدد الذي يجاوز زرّ القائمة (يعيّنه المكوّن بالقياس؛
      صفر على خط 100%) — الاسم يبدأ بعده فلا يمرّ تحته (D10 على 200%) */
-  margin-inline-start: var(--mds-admin-frame-badge-over, 0px);
+  margin-inline-start: var(--mds-admin-frame-badge-over);
   overflow-wrap: anywhere;
 }
 

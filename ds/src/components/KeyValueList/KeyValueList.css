@@ -49,6 +49,51 @@
   margin: 0;
 }
 
+/* R3/5 (design-kit/8-edit-movement V01 ‎.ln): layout="inline" — the term
+   and the value on ONE line. The term at the start: the label's 14 on the
+   24 line at the body's weight 400, text-secondary. The value at the end:
+   body-strong, its text flush to the end. space-12 between them, a 44 row
+   floor (size.movement-detail-row) and a hairline in line-table between
+   rows. The app composes the card (Surface) around the list. The icon
+   variant's own grid (below) wins when both are set — it is one line
+   already. */
+.mds-key-value--inline {
+  gap: 0;
+}
+
+.mds-key-value--inline .mds-key-value-pair {
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-movement-detail-row);
+}
+
+.mds-key-value--inline .mds-key-value-pair + .mds-key-value-pair {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-key-value--inline .mds-key-value-term {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-weight);
+  overflow-wrap: break-word;
+}
+
+.mds-key-value--inline .mds-key-value-value {
+  flex: 1 1 0;
+  text-align: end;
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+.mds-key-value--inline .mds-key-value-value--missing {
+  font-weight: var(--mds-type-body-weight);
+}
+
 /* A9 (market §2.1.5): the icon variant — the icon rides in place of the
    visible term (20, text-secondary, aria-hidden); the term itself stays
    the screen reader's word. The trailing badge follows the value on the
@@ -103,3 +148,4 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mds-layout-row-gap) var(--mds-space-12);
 }
+
