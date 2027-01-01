@@ -1,0 +1,41 @@
+diff --git a/ds/src/domains.ts b/ds/src/domains.ts
+index 393ae6d8c..df8fb6263 100644
+--- a/ds/src/domains.ts
++++ b/ds/src/domains.ts
+@@ -7,6 +7,7 @@
+  * their unit (B1 finance first). Until B1 lands the module is empty by
+  * design — `export {}` keeps it a module for the index re-export.
+  */
++export * from './components/RecordTable';
+ export * from './components/MovementRow';
+ export * from './components/TransferRow';
+ export * from './components/FundCard';
+diff --git a/ds/src/i18n/ar.ts b/ds/src/i18n/ar.ts
+index 4b2af6c58..54a592980 100644
+--- a/ds/src/i18n/ar.ts
++++ b/ds/src/i18n/ar.ts
+@@ -418,6 +418,24 @@ export const arBase = {
+   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
+   'month.collapseToWeek': { kind: 'button', text: 'اطوِ إلى أسبوع' },
+   'month.expandToMonth': { kind: 'button', text: 'اعرض الشهر كاملاً' },
++  // MICRO-ADMIN ب (31/12/2026): RecordTable وMetricSmall
++  'recordTable.sort': { kind: 'button', text: 'رتّب' },
++  'recordTable.textAsc': { kind: 'caption', text: 'من أ إلى ي' },
++  'recordTable.textDesc': { kind: 'caption', text: 'من ي إلى أ' },
++  'recordTable.numberAsc': { kind: 'caption', text: 'الأقل أولاً' },
++  'recordTable.numberDesc': { kind: 'caption', text: 'الأكثر أولاً' },
++  'recordTable.dateAsc': { kind: 'caption', text: 'الأقدم أولاً' },
++  'recordTable.dateDesc': { kind: 'caption', text: 'الأحدث أولاً' },
++  'recordTable.unknown': { kind: 'screen-reader', text: 'غير معروف' },
++  'recordTable.of': { kind: 'caption', text: 'من' },
++  'recordTable.all': { kind: 'caption', text: 'العدد:' },
++  'recordTable.more': { kind: 'button', text: 'حمّل المزيد' },
++  'recordTable.moreFailed': { kind: 'error', text: 'لم يُحمَّل الباقي.' },
++  'metricSmall.more': { kind: 'caption', text: 'أكثر بـ' },
++  'metricSmall.less': { kind: 'caption', text: 'أقل بـ' },
++  'metricSmall.same': { kind: 'caption', text: 'لا تغيّر' },
++  'metricSmall.unknown': { kind: 'caption', text: 'لا مقارنة بعد' },
++  'metricSmall.failed': { kind: 'error', text: 'لم يُحمَّل الرقم.' },
+   'datePicker.srName': { kind: 'screen-reader', text: '{label}، {date}' },
+   // PartyPicker (§1.10): the role words, the add row, the empty line.
+   'party.roleClient': { kind: 'badge', text: 'زبوناً' },
