@@ -4,3 +4,8 @@
  * لوحة المفاتيح. يُستدعى قبل فعل كهذا، فتُهمل تلك النقرة وحدها.
  */
 export declare function ignoreOwnClick(): void;
+/**
+ * يمسح كل حماية ما زالت تنتظر مهلتها — يستدعيها المكوّن عند تفكيكه، فلا
+ * يعيش مؤقّت أطول من المكوّن الذي طلبه (البند 312).
+ */
+export declare function releaseOwnClickGuards(): void;

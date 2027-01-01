@@ -158,7 +158,7 @@ export function PanelPagesSection() {
               trailingBeside
             />
             <ObjectRow label="مخبز الأصيل" caption="مالك" density="tight" leading={<EntityMark size="md" value="أ" />} />
-            <ObjectRow label="أنشئ مشروعاً جديداً" density="tight" leading={<PlusIcon size={24} />} />
+            <ObjectRow label="أنشئ مشروعاً جديداً" density="tight" leading={<PlusIcon size={24} />} brandText />
           </Surface>
           <GroupLabel>أدوار أخرى</GroupLabel>
           <Surface radius="xl" className="lab-panel-page-card">
