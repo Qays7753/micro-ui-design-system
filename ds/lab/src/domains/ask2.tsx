@@ -5,7 +5,7 @@
  * شكل: علامة الرسالة يرسلها التطبيق (القرار 93)، وهي هنا من المكوّن نفسه. */
 import { type ReactNode } from 'react';
 import {
-  AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPoints,
+  AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPanel, AskPoints,
   AskReplies, AskSection, AskUserMessage, Button, ChartIcon, CopyIcon, FundWalletIcon, MicroLogo, Money,
   ObjectRow, OpExpenseIcon, StepList, Well, moneyIconFor,
 } from '@micro/ds';
@@ -516,6 +516,35 @@ export function Ask2FailuresGarden() {
           <p>هذه أرقام مشروعك التي تفيد قرارك:</p>
         </AskAnswer>
       </Scene>
+    </div>
+  );
+}
+
+/** السياق: الجواب نفسه (c06) داخل لوحة «اسأل» الحقيقية، كما في صور النموذج
+ * (اللوحة سطح Sheet بعرض الشاشة) — عرض الجواب 328 على 360 مثل الصورة، وزر
+ * secondary بلون سطح اللوحة (على الكتالوج خارج اللوحة يكون أبيض بحدّ
+ * شعري: الشكل المعتمد لكل سياق). */
+export function Ask2PanelContext() {
+  const [, log] = usePressLog('اسأل 2');
+  return (
+    <div className="lab-row lab-row--full" data-ask2="c06-panel">
+      <span className="lab-label">c06 داخل لوحة اسأل — سياق التطبيق · صورة c06</span>
+      <div className="lab-sheet-stage lab-sheet-stage--wide">
+        <AskPanel label="Zman Greens" caption="من: مشروعي الآن" onDismiss={() => log('إغلاق')} onSend={(v) => log(v)}>
+          <AskUserMessage label="هل أرفع أسعاري؟" />
+          <AskAnswer mark={MARK} actions={copyAction(log)} detail={<Button variant="secondary" onPress={() => log('إضافة التكلفة')}>إضافة التكلفة</Button>} explanation={{ state: 'ready', children: (
+            <>
+              <p>ارفع سعر منتجين، واترك الباقي كما هو.</p>
+              <AskPoints label="أسباب الرأي" items={[
+                { label: 'توزيعة العرس', value: <>ربح <Money value="0.150" /></>, caption: 'أقل ربح للحبة بين منتجاتك، وهي أكثرها طلباً.' },
+                { label: 'صينية تقديم', value: <>ربح <Money value="0.400" /></>, caption: <>تكلفتها زادت <Money value="0.700" /> منذ آب.</> },
+              ]} />
+            </>
+          ) }}>
+            <p>تنقصني تكلفة 3 منتجات من 9، فالرأي عن 6 منتجات فقط.</p>
+          </AskAnswer>
+        </AskPanel>
+      </div>
     </div>
   );
 }
