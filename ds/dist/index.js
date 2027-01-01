@@ -9439,7 +9439,7 @@ function mg({
     )) }),
     i === "error" ? (
       // R2/19 (31/12/2026): سطر خطأ واحد لكل الحقول — معه أيقونة المشكلة كما في TextField.
-      /* @__PURE__ */ d("span", { className: "mds-radio-error mds-type-caption", children: [
+      /* @__PURE__ */ d("span", { className: "mds-radio-error mds-field-error-row", role: "alert", children: [
         /* @__PURE__ */ t(Lt, { size: 14 }),
         c("radio.choose").replace("{label}", e)
       ] })
