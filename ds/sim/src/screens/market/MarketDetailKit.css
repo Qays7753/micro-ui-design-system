@@ -7,10 +7,9 @@
  *   .tb 56 → .kit-tb (pad 0 12، gap 4، خلفية canvas)
  *   .b/.ib 48/40-r12 → .kit-b/.kit-ib (وجه أبيض محدود الشعر)
  *   .s.n 17/500 → .kit-title
- *   .pd (pad 0 16) → .kit-pd
- *   .dtl 20/28/600 → .kit-dtl
- *   .dpr/.pr 24/34/600 → .kit-price (فوق مقياس Money عند الحاجة)
- *   .cap 13/20 ثانوي → .kit-cap
+ *   .pd/.dtl/.dpr (العنوان والسعر وسطر الحالة) → من المكتبة: ListingHeader
+ *     (الوكيل الأول، ROUND-FIX §9) — الرسم اليدوي kit-pd/kit-dtl/kit-price حُذف
+ *   .cap 13/20 ثانوي → .kit-cap (سطر التنبيه أسفل الشاشة؛ سطر الحالة داخل ListingHeader)
  *   .mh (mt 24، min-h 44) → .kit-mh؛ .h 18/28/600 → .kit-h
  *   .sf (أبيض r16) → .kit-sf؛ .pc (pad 12) → .kit-pc
  *   .rw (min-h 64، pad 10 16، gap 12) → .kit-rw؛ .av 44 r12 → .kit-av
