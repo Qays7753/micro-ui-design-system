@@ -71,6 +71,11 @@ export interface ObjectRowProps extends RowMotionProps {
      *  for a one-line row (still 72 — the mark starts it — text centered
      *  vertically, و-1 هـ1). */
     caption?: string | ReactNode;
+    /** MICRO-PANEL-2.0 §8 (صفحات الحساب K05/K08): القيمة القابلة للتعديل
+     *  — سطر الوصف بلون brand-text بدل text-secondary («الاسم» فوق
+     *  «سلمى الحوراني»، «اسم المشروع» فوق «ورشة الياسمين»). القيم
+     *  للقراءة فقط (البريد) تبقى بلون الوصف العادي. الشكل وحده. */
+    editable?: boolean;
     /** The end value: amount-row 16/24/600 tabular; never truncated. A
      *  FINANCIAL value arrives as a <Money> node (md size, batch-2 1.2);
      *  a plain string stays text (non-financial numbers). */
