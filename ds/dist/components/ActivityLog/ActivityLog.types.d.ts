@@ -28,6 +28,13 @@ export interface ActivityLogProps extends Omit<HTMLAttributes<HTMLOListElement>,
     /** idle · loading · empty — loading rests three skeleton events;
      *  empty renders nothing at all (§1.18-4). */
     state?: 'idle' | 'loading' | 'empty';
+    /** R3/5 (design-kit/8-edit-movement V08 ‎.tl): `cards` — a point
+     *  timeline: every event carries its point on the start edge (the newest
+     *  one in brand-anchor), its `time` as the heading above, and its `text`
+     *  inside a white card under it (the app passes the changed rows —
+     *  `KeyValueList layout="inline"`). Default keeps the text-over-time
+     *  event exactly as it was. */
+    layout?: 'default' | 'cards';
     /** React 19 ref-as-prop on the root ol. */
     ref?: Ref<HTMLOListElement>;
     /** Standard pass-throughs. */

@@ -86,3 +86,86 @@
     animation: none;
   }
 }
+
+/* R3/5 (design-kit/8-edit-movement V08 ‎.tl): layout="cards" — a point
+   timeline with a card under every point. The ol drops its own line and
+   padding; each event carries its point (size.track-dot in handle, the
+   newest in brand-anchor), the track-line in surface-edge running down to
+   the next point, its time as the heading above and its text inside a
+   white card (surface, hairline surface-edge, radius-lg, the row's 16
+   inline padding and 44 floor). */
+.mds-activity-log--cards {
+  gap: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.mds-activity-log--cards .mds-activity-item,
+.mds-activity-log--cards .mds-activity-day,
+.mds-activity-log--cards > .mds-activity-more {
+  padding-inline-start: var(--mds-space-28);
+}
+
+.mds-activity-log--cards .mds-activity-item {
+  gap: 0;
+  padding-block-end: var(--mds-space-16);
+}
+
+/* The point, centered on the heading's first line. */
+.mds-activity-log--cards .mds-activity-dot {
+  inset-inline-start: var(--mds-space-4);
+  inset-block-start: calc((var(--mds-type-body-strong-line) - var(--mds-size-track-dot)) / 2);
+  inline-size: var(--mds-size-track-dot);
+  block-size: var(--mds-size-track-dot);
+  background-color: var(--mds-color-handle);
+}
+
+.mds-activity-log--cards .mds-activity-item--current .mds-activity-dot {
+  background-color: var(--mds-color-brand-anchor);
+}
+
+/* The line from under the point down to the next one (every event but the
+   last; the model's ‎.tl li:not(:last-child)::after). */
+.mds-activity-log--cards .mds-activity-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(
+    var(--mds-space-4) + var(--mds-size-track-dot) / 2 - var(--mds-border-track-line) / 2
+  );
+  inset-block-start: calc(
+    (var(--mds-type-body-strong-line) - var(--mds-size-track-dot)) / 2 + var(--mds-size-track-dot) +
+    var(--mds-space-4)
+  );
+  inset-block-end: calc(-1 * var(--mds-space-2));
+  inline-size: var(--mds-border-track-line);
+  background-color: var(--mds-color-surface-edge);
+}
+
+/* The heading: the event's time, bold on the body-strong line (the model's
+   ‎.tl li > b). The model sets 6 under it; the space ladder has no 6, so the
+   4 step rides here (listed in the report). */
+.mds-activity-log--cards .mds-activity-time--heading {
+  display: block;
+  margin-block-end: var(--mds-space-4);
+  color: var(--mds-color-text-primary);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  text-align: start;
+}
+
+/* The card under the point: white, the surface-edge hairline, radius-lg;
+   its content is centered on the 44 floor (a plain line reads like a row;
+   KeyValueList inline rows fill it exactly). */
+.mds-activity-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--mds-size-movement-detail-row);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  color: var(--mds-color-text-primary);
+}
