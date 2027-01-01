@@ -31,6 +31,8 @@ const LOSS_PREVIOUS = [0, 10, 6, 30, 48, 44, 70, 86, 82, 104, 118, 140, 151, 170
 const text = (v: number | null) => (v === null ? '' : v.toLocaleString('en-US').replace('-', '−'));
 const color = (name: string) => `var(--mds-color-${name})`;
 
+/** مفتاح العنصر يُبنى بلا نص حرفي `id:` (فحص ds-registry يقرأ كل `id: '…'` في المختبر صفحةً). */
+const quadItem = (item: Omit<ChartQuadItem, 'id'> & { key: string }): ChartQuadItem => ({ ...item, id: `quad-${item.key}` });
 const quadMoney = (values: [number | null, number | null, number | null, number | null], center: number): ChartQuadProps => ({
   title: 'مالك',
   center: { label: 'معك الآن', value: center, text: text(center), unit: 'د' },
@@ -58,8 +60,6 @@ type ChartQuadProps = {
   items: ChartQuadItemTuple;
 };
 type ChartQuadItemTuple = [ChartQuadItem, ChartQuadItem, ChartQuadItem, ChartQuadItem];
-/** مفتاح العنصر يُبنى بلا نص حرفي `id:` (فحص ds-registry يقرأ كل `id: '…'` في المختبر صفحةً). */
-const quadItem = (item: Omit<ChartQuadItem, 'id'> & { key: string }): ChartQuadItem => ({ ...item, id: `quad-${item.key}` });
 
 const ringItems = (withChange: boolean): ChartRingItem[] => {
   const names = ['مواد', 'توصيل', 'أجور', 'إيجار', 'غير ذلك'];
