@@ -325,6 +325,17 @@ body {
    behaves exactly per 23.11 in apps; in the specimen page the inline
    form keeps every other element measurable by the gates (a fixed
    specimen would swallow presses). */
+/* عيّنة سياق «اسأل 2» (ask2.tsx): صور المالك بعرض الشاشة (360) — المسرح
+   بعرض الهاتف كاملاً (لا إطار 320) فتُقاس المحادثة مثل صورتها: الجواب 328.
+   اسم مستقل عن `--wide` (إطار التابلت عند الوكيل الثالث). */
+.lab-sheet-stage--viewport {
+  inline-size: 360px;
+  max-width: 360px;
+  margin-inline: calc((100% - 360px) / 2);
+  border: none;
+  border-radius: 0;
+}
+
 .lab-sheet-stage .mds-sheet {
   position: static;
 }
@@ -2374,4 +2385,15 @@ button.lab-pending:disabled {
 
 .lab-panel-value-waiting {
   color: var(--mds-color-status-waiting-fg);
+}
+/* ROUND-FIX §9 د4: عمود الهاتف في عيّنة لوحة المؤشرات 2.0 — خلفية الصفحة
+   وحشوتها (الشريط أعلى الصفحة كما في النموذج المعتمد، و16 جانباً) والبطاقات
+   بمسافة 12.
+   الهامش السالب يردّ حشوة صفحة المختبر (16) ليصير العمود بعرض الهاتف. */
+.lab-dashboard {
+  display: grid;
+  gap: var(--mds-space-12);
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding: 0 var(--mds-space-16) var(--mds-space-24);
+  background-color: var(--mds-color-canvas);
 }

@@ -253,6 +253,15 @@
 
 .mds-page-search--tight:not(.mds-page-search--open) .mds-page-search-words { overflow: visible; }
 
+/* القرار D10 (خط 200%): الجملة «ابحث في» + الاسم أوسع من المربع المفتوح
+   (قياس 360: 185 في 156) — الكلمة السابقة تتنحى وهو مفتوح، والاسم يأخذ
+   مكانها في طرف المربع فلا يُقصّ. المغلق كما كان (الاسم وحده يتسع). */
+.mds-page-search--phrase-tight.mds-page-search--open .mds-page-search-prefix { opacity: 0; }
+
+.mds-page-search--phrase-tight.mds-page-search--open .mds-page-search-name {
+  transform: translateX(var(--mds-page-search-prefix));
+}
+
 /* ── الحقل: موجود دائماً، وشفاف وهو مغلق ── */
 .mds-page-search-input {
   position: absolute;

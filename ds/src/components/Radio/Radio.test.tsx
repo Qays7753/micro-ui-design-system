@@ -189,8 +189,14 @@ describe('Radio reveal (MANAGE §3.8 — PLAN-MANAGE MA3.8)', () => {
     const error = container.querySelector('.mds-radio-error') as HTMLElement;
     expect(error).toBeTruthy();
     expect(error.querySelector('svg')).toBeTruthy();
+    // البند 308 (ds-dup): السطر من النمط المشترك mds-field-error-row في base.css
+    // (display flex، فجوة 4، لون المشكلة) — وRadio.css لا يكرّر الكتلة.
+    expect(error.classList.contains('mds-field-error-row')).toBe(true);
+    expect(error.getAttribute('role')).toBe('alert');
+    const base = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    expect(base).toMatch(/\.mds-field-error-row\s*\{[^}]*display:\s*flex[^}]*gap:\s*var\(--mds-space-4\)/s);
     const css = readFileSync(join(__dirname, 'Radio.css'), 'utf8');
-    expect(css).toMatch(/\.mds-radio-error\s*\{[^}]*display:\s*inline-flex/s);
+    expect(css).not.toMatch(/\.mds-radio-error\s*\{[^}]*display:/s);
   });
 });
 

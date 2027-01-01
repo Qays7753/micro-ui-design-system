@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ChartRing } from './ChartRing';
@@ -17,11 +19,16 @@ describe('ChartRing', () => {
     expect(container.querySelector('.mds-chart-ring-center')?.textContent).toContain('640');
     expect(pressed.mock.calls).toEqual([['0'], [null]]);
   });
-  it('مخفية: بلا أجزاء وبلا أرقام', () => {
+  it('مخفية (D02): الأجزاء تبقى بألوانها وبلا أي رقم', () => {
     const { container } = render(<ChartRing title="ت" center={center} items={items([288, 128])} hidden />);
-    expect(container.querySelector('.mds-chart-ring-slice')).toBeNull();
+    expect(container.querySelectorAll('.mds-chart-ring-slice')).toHaveLength(2);
     fireEvent.click(screen.getAllByRole('button')[0]!);
     expect(container.textContent).not.toMatch(/\d/);
+    // الصف 44 (size.chart-ring-row) واسم البند 400 كما في النموذج.
+    const css = readFileSync(join(__dirname, 'ChartRing.css'), 'utf8');
+    expect(css).toMatch(/\.mds-chart-kit-card \.mds-chart-ring-row\s*\{[^}]*min-block-size:\s*var\(--mds-size-chart-ring-row\)/);
+    expect(css).toMatch(/\.mds-chart-kit-card \.mds-chart-ring-row\s*\{[^}]*padding:\s*0 var\(--mds-space-16\)/);
+    expect(css).toMatch(/\.mds-chart-ring-name\s*\{[^}]*font-weight:\s*var\(--mds-type-body-weight\)/);
   });
   it('الناقص والصفر والسالب: صف بلا جزء', () => {
     const { container } = render(<ChartRing title="ت" center={center} items={items([288, null, 0, -4, 10])} />);

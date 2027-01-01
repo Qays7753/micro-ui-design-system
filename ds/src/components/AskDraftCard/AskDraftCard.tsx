@@ -92,7 +92,8 @@ const DOUBLE_PRESS_WINDOW_MS = getToken('motion.response-max-ms');
 const RECEIPT_STATES: readonly AskDraftCardState[] = ['saved', 'cancelled', 'undone', 'held', 'expired'];
 
 /** The rows' fold: the first four when more than five — the missing and
- *  the uncertain rows stay visible ALWAYS (§5.1). */
+ *  the uncertain rows stay visible ALWAYS (§5.1), and with them the rows
+ *  marked `keep` (ASK-2 §4 item 6: «الباقي» and «الموعد» are never folded). */
 const ROWS_SHOWN = 4;
 /** The items' fold: the first five when more than five (§5.6). */
 const ITEMS_SHOWN = 5;
@@ -305,12 +306,13 @@ export function AskDraftCard({
 
   /* §5.1/§5.6: the fold — the first rows/items when the list is long;
    * the missing and the uncertain stay visible ALWAYS (in their list
-   * order). */
+   * order), and a row marked `keep` with them (ASK-2 §4 item 6). */
   const visible: (AskDraftRow | AskDraftItem)[] = [];
   let normalShown = 0;
   let foldedCount = 0;
   for (const row of list as (AskDraftRow | AskDraftItem)[]) {
-    const review = row.state === 'missing' || row.state === 'uncertain';
+    const keep = !items && 'keep' in row && row.keep === true;
+    const review = row.state === 'missing' || row.state === 'uncertain' || keep;
     const limit = items ? ITEMS_SHOWN : ROWS_SHOWN;
     if (review || normalShown < limit) {
       visible.push(row);

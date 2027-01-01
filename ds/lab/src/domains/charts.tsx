@@ -254,7 +254,7 @@ function ChartCompareGarden() {
   );
 }
 
-/* ── ChartQuad (micro-r5/1-components §2.4 — القرار 91) ── حالات العرض
+/* ── ChartQuad (لوحة المؤشرات 2.0 §4.3 — القرار 87، والقرار 91) ── حالات العرض
    التجريبي نفسها بالبيانات نفسها حرفياً (ua/p1/v1): بطاقة حية يقلب
    زرها بين مجموعات الأرقام الثلاث (u)، وإحدى عشرة بطاقة حالة.
    التنسيق كما في النموذج (Ll): en-US بلا كسور، والسالب بإشارة −،
@@ -329,7 +329,7 @@ function ChartQuadGarden() {
   const STATES: Array<[string, React.ReactNode]> = [
     ['مالك', <ChartQuad {...quadMoneyProps([210, 160, 43, 45], 1240)} />],
     ['الطلبات: أعداد بلا وحدة', <ChartQuad {...quadOrdersProps([4, 1, 3, 17], 25)} />],
-    ['مبالغ مخفية: الأعمدة بطول واحد', <ChartQuad {...quadMoneyProps([210, 160, 43, 45], 1240)} hidden />],
+    ['مبالغ مخفية: الأرباع بأحجامها وبلا رقم (D02)', <ChartQuad {...quadMoneyProps([210, 160, 43, 45], 1240)} hidden />],
     ['كلها صفر', <ChartQuad {...quadMoneyProps([0, 0, 0, 0], 300)} />],
     ['رقمان ناقصان', <ChartQuad {...quadMoneyProps([210, null, 43, 45], null)} />],
     ['أرقام كبيرة', <ChartQuad {...quadMoneyProps([24600, 18250, 980, 1450], 138500)} />],
@@ -341,7 +341,7 @@ function ChartQuadGarden() {
   ];
   return (
     <div>
-      <div className="lab-row lab-row--full" data-ds-check="chart-quad-live"><span className="lab-label">تغيّر الرقم: الأعمدة تتحول من طولها</span>
+      <div className="lab-row lab-row--full" data-ds-check="chart-quad-live"><span className="lab-label">تغيّر الرقم: الأرباع تتحول من حجمها</span>
         <QuadLiveCard />
       </div>
       {STATES.map(([label, node]) => (
@@ -387,7 +387,7 @@ const ringCenter = (v: number | null): ChartRingCenter => ({
 function ChartRingGarden() {
   const STATES: Array<[string, React.ReactNode]> = [
     ['المضغوطة: نسبتها في الوسط', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} defaultSelectedId="b" />],
-    ['مخفية: حلقة رمادية كاملة', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} hidden />],
+    ['مخفية: الأجزاء بألوانها وبلا رقم (D02)', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} hidden />],
     ['كلها صفر', <ChartRing title="أين يذهب مالك" center={ringCenter(0)} items={ringItems([0, 0, 0, 0, 0])} />],
     ['رقم ناقص', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, null, 96, 64, 64])} />],
     ['بند واحد: دائرة كاملة', <ChartRing title="أين يذهب مالك" center={ringCenter(288)} items={[ringItems([288])[0]]} />],
