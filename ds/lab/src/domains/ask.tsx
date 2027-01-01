@@ -772,6 +772,18 @@ function AskDraftCardGarden() {
           onCancel={() => { }}
         />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ من سبعة أرقام — يبقى داخل البطاقة على خط 200% (D10)</span>
+        <AskDraftCard
+          title="تسجيل بيع"
+          icon={<OpSaleIcon size={20} />}
+          value={1250}
+          rows={[{ label: 'الزبون', value: 'مخبز الأصيل' }]}
+          direction="in"
+          onPress={() => cardPress('تأكيد / فتح الحركة')}
+          onEdit={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">ناقص وغير مؤكد (§5.2) — «أكمل البيانات» يفتح أول ناقص</span>
         <AskDraftCard
           title="تسجيل مصروف"
@@ -1177,6 +1189,24 @@ function AskTrialGarden() {
               <>
                 {'التكلفة '}
                 <Money size="inherit" value={dinars(lossCost)} />
+              </>
+            ),
+          }}
+        />
+      </div>
+      {/* D10: نتيجة من سبعة أرقام — تبقى داخل البطاقة على 320 وخط 200%. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">نتيجة من سبعة أرقام — تبقى داخل البطاقة (D10)</span>
+        <AskTrial
+          label="بكم أبيع؟"
+          pick={{ label: 'المنتج', value: 'طباعة ملصقات (دفعة كبيرة)', onPress: () => {} }}
+          input={{ kind: 'percent', label: 'النسبة', value: 25, onChange: () => {} }}
+          result={{
+            label: 'بِع بـ',
+            value: '1250.000',
+            line: (
+              <>
+                {'التكلفة '}
+                <Money size="inherit" value="1000.000" />
               </>
             ),
           }}
