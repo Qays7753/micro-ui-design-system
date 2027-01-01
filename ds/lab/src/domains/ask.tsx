@@ -12,7 +12,8 @@ import { useEffect, useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskConsent, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
   AskPanel, AskPoints, AskReplies, AskSection, AskTrial, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
-  NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, Well, ar, t,
+  MicroLogo, NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, Well,
+  ar, t,
 } from '@micro/ds';
 import type { AskConsentProps, AskPanelProps } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -309,7 +310,9 @@ function AskThinkingGarden() {
   // composed loading answer, not a 16px glyph floating on the gray.
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
-      <AskAnswer state="loading" />
+      {/* البند 395: العلامة (شعار مايكرو المفكّر) يمرّرها التطبيق — بدونها
+          لا يظهر شيء في السكون. العلامة نفسها التي تمرّرها عيّنات ask2. */}
+      <AskAnswer state="loading" mark={<MicroLogo size={24} motion="answer" />} />
     </div>
   );
 }

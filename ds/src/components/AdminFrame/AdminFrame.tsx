@@ -5,7 +5,7 @@
  * SidePanel on the phone. CSS alone chooses (64rem), so nothing jumps when
  * the first frame paints. No routing, no storage, no network here.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MenuIcon, ArrowBackIcon, SearchIcon } from '../../icons';
 import { t } from '../../i18n/ar';
 import { keyPlace } from '../../lib/key-place';
@@ -37,6 +37,34 @@ export function AdminFrame({
   const [menu, setMenu] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
+  const phoneRef = useRef<HTMLSpanElement>(null);
+  const menuRef = useRef<HTMLSpanElement>(null);
+
+  /* D10 (جولة 9ب): شارة العدد تجلس على زاوية زرّ القائمة وتكبر مع الخط؛
+     بعد عرض الزرّ كانت تمدّد فوق اسم الصفحة (مقيس 12px على 360 وخط 200%).
+     الاسم يبدأ الآن بعد الجزء من الشارة الذي يجاوز الزرّ — صفر على خط 100%
+     فلا يتغيّر الشكل المعتمد. */
+  useLayoutEffect(() => {
+    const phone = phoneRef.current;
+    const menu = menuRef.current;
+    const badge = menu?.querySelector<HTMLElement>('.mds-admin-frame-count');
+    const title = phone?.querySelector<HTMLElement>('.mds-admin-frame-title');
+    if (!phone || !menu || !badge || !title) return;
+    const measure = () => {
+      const m = menu.getBoundingClientRect();
+      const b = badge.getBoundingClientRect();
+      const t = title.getBoundingClientRect();
+      /* الجهة التي يقف عليها الاسم من الزرّ هي الجهة التي تعلوها الشارة */
+      const over = t.left < m.left ? m.left - b.left : b.right - m.right;
+      phone.style.setProperty('--mds-admin-frame-badge-over', `${Math.max(0, Math.round(over))}px`);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(badge);
+    observer.observe(menu);
+    return () => observer.disconnect();
+  }, [menuCount]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -71,13 +99,13 @@ export function AdminFrame({
         <Nav label={label} groups={groups} value={value} onChange={go} />
       </div>
       <header className="mds-admin-frame-bar">
-        <span className="mds-admin-frame-phone">
+        <span className="mds-admin-frame-phone" ref={phoneRef}>
           {back ? (
             <IconButton label={back.label} onPress={back.onPress}>
               <ArrowBackIcon />
             </IconButton>
           ) : (
-            <span className="mds-admin-frame-menu">
+            <span className="mds-admin-frame-menu" ref={menuRef}>
               <IconButton
                 label={menuCount ? t('frame.menuCount', { count: menuCount }) : t('frame.menu')}
                 aria-expanded={menu}

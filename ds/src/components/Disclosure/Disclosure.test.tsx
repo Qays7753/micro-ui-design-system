@@ -120,3 +120,11 @@ describe('Disclosure (BATCH2-SPECS §1.26)', () => {
   });
 });
 
+describe('Disclosure reduced motion (DIAGNOSIS 368)', () => {
+  it('23.14: under prefers-reduced-motion the content entry animation stops, like the icon rotation', () => {
+    const css = readFileSync(join(__dirname, 'Disclosure.css'), 'utf8');
+    const block = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+    expect(block).toContain('.mds-disclosure-icon {\n    transition: none;');
+    expect(block).toContain('.mds-disclosure-content {\n    animation: none;');
+  });
+});

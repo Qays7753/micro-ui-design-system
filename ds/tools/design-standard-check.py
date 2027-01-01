@@ -408,7 +408,7 @@ PART13_COVERAGE = [
     # 49 (قراءة معروضة مرتين — C1). إعادة الترقيم تكسر سجل أدلة 47 فلم
     # تُمسّ.
     (48, "سطحان متتاليان أو أكثر كل منهما فيه صف واحد من المكوّن نفسه (OrderRow/BalanceRow/MovementRow/ObjectRow): فشل", "here", "ط.1، وP1، والقرار 75"),
-    (50, "زوايا شبكة البلاط (.mds-tile-grid): كل زاوية بلاطة عند زاوية مستطيل الشبكة = radius.signature-outer، وكل زاوية داخلية بين البلاطات = radius.sm (قياس هندسي محسوس، RTL وLTR سواء)؛ وبلاطات المال وحدها (‎.mds-tile--center، القرار 88 §6) زواياها الأربع كلها radius.money-tile (20) — زوايا الشعار 28 و8 تُلغى فيها", "here", "R2 §1، وف9، والقرارات 78ب و79أ و88"),
+    (50, "زوايا شبكة البلاط (.mds-tile-grid): كل زاوية بلاطة عند زاوية مستطيل الشبكة = radius.signature-outer، وكل زاوية داخلية بين البلاطات = radius.sm (قياس هندسي محسوس، RTL وLTR سواء)؛ وبلاطات المال وحدها (‎.mds-tile--center، القرار 88 §6) زواياها الأربع كلها radius.money-tile (20) — زوايا الشعار 28 و8 تُلغى فيها", "here", "R2 §1، وف9، والقرارات 78ب و79أ و88، والبند 316 — بلاطات الأقسام ‎.mds-tile--action زواياها الأربع 20 كما في الصورة المعتمدة S01"),
     (49, "قراءة معروضة مرتين في الشاشة نفسها: وحدة القراءة (الملصق الدلالي + القيمة المنقطة) — تطابقهما معاً في قراءتين = فشل (C1)، ورقم البطل يكرر رقم مقياس بلا تسمية كيانه = فشل (ف3 «أكمل 12» فوق «التوصيلات 12»)؛ مبلغان متشابهان لحاجتين مختلفتين ليسا تكراراً", "here", "R2 §8أ/§8ب، وف3، والقرار 75 C1"),
 ]
 
@@ -1685,7 +1685,10 @@ PROBE_JS = r"""
   // «فلوسك» و«رصيدك»): بلاطة المال وحدها (.mds-tile--center) استدارتها
   // 20 في زواياها الأربع كلها — «الاستدارة 20 للكل — زوايا الشعار (28
   // و8) في الشبكة الحالية تُلغى» — فقاعدتها الخاصة عند هذه البلاطة وحدها،
-  // وكل بلاطة أخرى تبقى على 28/8 كما كانت.
+  // وكل بلاطة أخرى تبقى على 28/8 كما كانت. والبند 316 (القسم 9ب): بلاطات
+  // أقسام السوق (.mds-tile--action) استدارتها 20 في الأربع كما في الصورة
+  // المعتمدة (micro-r3-2/3-market S01) — الصورة المعتمدة تتقدّم، فيُعفى
+  // شكل المكوّن في الفحص كما تُعفى بلاطة المال.
   out.tileCorners = [];
   {
     const sigOuter = T.radiusSignatureOuter;
@@ -1701,6 +1704,8 @@ PROBE_JS = r"""
       const ptNames = [['top-left', 0], ['top-right', 1], ['bottom-right', 2], ['bottom-left', 3]];
       for (const tile of tiles) {
         const isMoney = tile.classList.contains('mds-tile--center');
+        const isAction = tile.classList.contains('mds-tile--action');
+        const flat20 = isMoney || isAction;
         const tr = tile.getBoundingClientRect();
         const cs = getComputedStyle(tile);
         const rad = (v) => { const m = /^([\d.]+)px/.exec(v || ''); return m ? parseFloat(m[1]) : null; };
@@ -1715,14 +1720,15 @@ PROBE_JS = r"""
           const c = corners[name];
           if (c[2] === null) continue;
           const atGridCorner = gridPts.some((gp) => near(gp[0], c[0]) && near(gp[1], c[1]));
-          const expected = isMoney ? moneyR : (atGridCorner ? sigOuter : innerSm);
+          const expected = flat20 ? moneyR : (atGridCorner ? sigOuter : innerSm);
           if (Math.abs(c[2] - expected) > 0.75) {
             out.tileCorners.push(
               desc(tile) + ' زاوية ' + name + ' محسوبة ' + c[2] + ' والمطلوب '
               + expected + ' (' + (isMoney
                 ? 'بلاطة مال — radius.money-tile في زواياها الأربع (القرار 88 §6)'
+                : isAction ? 'بلاطة أقسام — radius.money-tile في زواياها الأربع (البند 316، الصورة المعتمدة S01)'
                 : (atGridCorner ? 'خارجية عند زاوية الشبكة — signature-outer' : 'داخلية بين البلاطات — radius.sm')) + ')'
-              + ' [78ب/79أ' + (isMoney ? ' + القرار 88' : '') + ']');
+              + ' [78ب/79أ' + (flat20 ? ' + القرار 88' : '') + (isAction ? ' + البند 316' : '') + ']');
           }
         }
       }

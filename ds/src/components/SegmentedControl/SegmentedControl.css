@@ -175,3 +175,17 @@
     max-inline-size: none;
   }
 }
+
+/* البند 272 (نموذج design-kit/8-edit-movement ‏V02 ‎.sg — الرمزان في البند
+   383): shape="rounded" — مفتاح تعديل الحركة: المسار مستطيل مدوّر
+   (radius.md 12) والجزء استدارته radius.segment-rounded (9) وارتفاعه
+   size.segmented-compact (44). المسار يبقى بإطار القرار 49 وحشوّه 4 من كل
+   جهة، فعلوه الجزء + 8 = 52 كما في النموذج. */
+.mds-segmented--rounded {
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-segmented--rounded .mds-segmented-segment {
+  min-height: var(--mds-size-segmented-compact);
+  border-radius: var(--mds-radius-segment-rounded);
+}

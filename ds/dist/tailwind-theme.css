@@ -123,7 +123,9 @@
   --radius-full: var(--mds-radius-full);
   --radius-entity-32: var(--mds-radius-entity-32);
   --radius-entity-44: var(--mds-radius-entity-44);
+  --radius-entity-56: var(--mds-radius-entity-56);
   --radius-entity-64: var(--mds-radius-entity-64);
+  --radius-entity-112: var(--mds-radius-entity-112);
   --radius-nested-min: var(--mds-radius-nested-min);
   --radius-money-tile: var(--mds-radius-money-tile);
   --radius-photo-crop-square: var(--mds-radius-photo-crop-square);

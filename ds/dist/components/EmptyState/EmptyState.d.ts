@@ -10,7 +10,11 @@
  * The ONE body sentence stays text-primary (the content here), then
  * `layout.empty-state-gap`, then AT MOST one secondary action (و-1
  * item 14). Content ≤ 280 wide (size.empty-state-content-max).
+ *
+ * `align="center"` (331, D04 of micro-final/4-dashboard): the dashboard's
+ * empty card — the same parts centred on the card itself, the icon bare
+ * and grey with no mark circle (EmptyState.css draws the anatomy).
  */
 import type { EmptyStateProps } from './EmptyState.types';
 import './EmptyState.css';
-export declare function EmptyState({ label, icon, heading, art, trailing, className, id, style, ref, ...rest }: EmptyStateProps): import("react").JSX.Element;
+export declare function EmptyState({ label, icon, heading, art, trailing, align, className, id, style, ref, ...rest }: EmptyStateProps): import("react").JSX.Element;

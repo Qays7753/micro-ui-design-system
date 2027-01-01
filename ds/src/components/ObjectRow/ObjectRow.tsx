@@ -67,6 +67,7 @@ export function ObjectRow({
   density = 'regular',
   trailingBeside = false,
   editable = false,
+  brandText = false,
   label,
   labelEnd,
   caption,
@@ -139,6 +140,8 @@ export function ObjectRow({
     /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
        بلون problem-fg (نُقل من قواعد المحاكاة الجانبية). */
     danger ? 'mds-object-row--danger' : '',
+    /* القسم 9ب/3: صف الإضافة في لوحة الحساب — العنوان والأيقونة بلون brand-text. */
+    brandText ? 'mds-object-row--brand-text' : '',
     className,
   ]
     .filter(Boolean)

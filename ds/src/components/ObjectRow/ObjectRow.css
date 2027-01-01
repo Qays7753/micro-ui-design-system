@@ -287,6 +287,12 @@
   color: var(--mds-color-status-problem-fg);
 }
 
+/* القسم 9ب/3 (MICRO-PANEL-2.0 K07، مقيس على النموذج): صف الإضافة
+   «أنشئ مشروعاً جديداً» — العنوان بلون brand-text. */
+.mds-object-row--brand-text .mds-object-row-title {
+  color: var(--mds-color-brand-text);
+}
+
 /* MICRO-PANEL-2.0 §8: القيمة القابلة للتعديل — سطر الوصف بلون
    brand-text («الاسم» / «سلمى الحوراني» في K05، و«اسم المشروع» في K08).
    الوصف للقراءة فقط يبقى text-secondary كما هو. */
@@ -485,6 +491,12 @@
    النموذج بأيقونة حمراء. كانت أيقونة السطر بلون text-secondary دائماً. */
 .mds-object-row--danger .mds-object-row-icon {
   color: var(--mds-color-status-problem-fg);
+}
+
+/* القسم 9ب/3 (K07): وأيقونته العارية بلون brand-text نفسه (في النموذج
+   الأيقونة والعنوان لون واحد). */
+.mds-object-row--brand-text .mds-object-row-icon {
+  color: var(--mds-color-brand-text);
 }
 
 /* القرار 21 (#51): the accent word in the title and the plain-text

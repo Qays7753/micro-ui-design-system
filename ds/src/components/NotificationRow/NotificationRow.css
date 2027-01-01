@@ -85,7 +85,9 @@
 }
 
 .mds-notification-row--unread .mds-notification-row-text b {
-  font-weight: 700;
+  /* القسم 9ب/4: الجزء الغامض في الجملة بوزن العنوان نفسه من رمزه (600) —
+     كان 700 مكتوبًا باليد. */
+  font-weight: var(--mds-type-notification-name-weight);
 }
 
 .mds-notification-row--gone .mds-notification-row-text,
