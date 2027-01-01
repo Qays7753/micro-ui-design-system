@@ -29,6 +29,25 @@ describe('ObjectRow (BRIEF 23.4)', () => {
       expect(css).toMatch(/svg:only-child[\s\S]*?flex-basis: 0/);
     });
 
+  it('MICRO-PANEL-2.0 §8 (editable): the editable value paints brand-text; a read-only caption stays secondary', () => {
+    const { container } = render(
+      <>
+        <ObjectRow label="الاسم" caption="سلمى الحوراني" editable />
+        <ObjectRow label="البريد" caption="sa•••@gmail.com" />
+      </>,
+    );
+    const [editableRow, readOnlyRow] = Array.from(container.querySelectorAll('.mds-object-row'));
+    expect(editableRow?.className).toContain('mds-object-row--editable');
+    expect(readOnlyRow?.className).not.toContain('mds-object-row--editable');
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row--editable \.mds-object-row-caption \{[\s\S]*?brand-text/);
+  });
+
+  it('MICRO-PANEL-2.0 (K01/K06): the danger row paints its Regular icon problem too', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row--danger \.mds-object-row-icon \{[\s\S]*?status-problem-fg/);
+  });
+
   it('ع5 (audit): danger tone colors the title in the library', () => {
     const { container } = render(
       <ObjectRow label="سجّل الخروج" danger leading={false} />,
