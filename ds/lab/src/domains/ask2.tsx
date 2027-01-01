@@ -174,6 +174,11 @@ export function Ask2KindsGarden() {
           <p>طلب رنا العبادي قيد التجهيز، وموعد تسليمه اليوم 4:00 م.</p>
         </AskAnswer>
       </Scene>
+      <Scene id="d07" label="5 بحث — اسم غير موجود: اسمان متشابهان">
+        <AskUserMessage label="أين وصل طلب نادين؟" />
+        <AskAnswer mark={MARK}><p>لا يوجد طلب باسم «نادين». هل تقصد أحد هذين الاسمين؟</p></AskAnswer>
+        <AskReplies options={['نادية المجالي', 'ندى الخطيب', 'البحث في الطلبات']} onPress={(o) => log(o)} />
+      </Scene>
       <Scene id="c01" label="6 سبب (شرح المساعد الذكي)">
         <AskUserMessage label="لماذا نقص ربحي؟" />
         <AskAnswer mark={MARK} basis={How(log)} actions={copy} detail={<AskPoints label="أسباب النقص" items={[

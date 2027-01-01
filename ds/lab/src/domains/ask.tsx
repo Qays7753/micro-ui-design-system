@@ -1083,6 +1083,28 @@ function AskDraftCardGarden() {
         />
       </div>
       <PressLog text={cardLog} />
+      <div className="lab-row lab-row--full"><span className="lab-label">بيع بالدين — «الباقي» و«الموعد» لا يُطويان (ASK-2 §4 البند 6)</span>
+        <div className="lab-sheet-stage">
+          <AskDraftCard
+            title="بيع بالدين"
+            icon={<OpSaleIcon size={20} />}
+            value="12.000"
+            direction="in"
+            rows={[
+              { label: 'الثمن', value: <Money value="120.000" /> },
+              { label: 'الزبون', value: 'سلمى الحوراني' },
+              { label: 'التاريخ', value: 'اليوم' },
+              { label: 'الصندوق', value: 'النقد' },
+              { label: 'الباقي', value: <Money value="80.000" direction="in" />, keep: true },
+              { label: 'ملاحظة', value: 'توزيعة عرس' },
+              { label: 'الموعد', value: '28/11', keep: true },
+            ]}
+            onPress={() => cardPress('تأكيد بيع بالدين')}
+            onEdit={() => cardPress('تعديل')}
+            onCancel={() => cardPress('إلغاء')}
+          />
+        </div>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">عملية مثلها مسجّلة</span>
         <AskDraftCard
           title="تسجيل مصروف"
