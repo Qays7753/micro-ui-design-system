@@ -336,7 +336,7 @@ export function ChartBars({
       style={style}
       className={[
           'mds-chart-bars',
-          labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : '',
+          labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : labelMode === 'ends' ? 'mds-chart-bars--labels-ends' : '',
           showPrevious ? 'mds-chart-bars--previous' : '',
           showAxis ? 'mds-chart-bars--axis' : '',
           className,
