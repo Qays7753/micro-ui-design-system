@@ -518,6 +518,8 @@ export declare const tokens: {
         readonly "photo-crop-square": "22%";
         readonly "notification-card": 20;
         readonly "chart-detail": 9;
+        readonly "chart-bar": 5;
+        readonly "chart-bar-previous": 7;
         readonly "chart-swatch": 3;
         readonly "money-quad-inner": 8;
         readonly "segment-rounded": 9;
@@ -805,6 +807,9 @@ export declare const tokens: {
         readonly "hero-profit-dot": 12;
         readonly "hero-profit-dot-ring": 3;
         readonly "hero-profit-key": 16;
+        readonly "chart-plot-height": 168;
+        readonly "chart-badge-lift": 34;
+        readonly "chart-legend-swatch": 10;
     };
     readonly motion: {
         readonly duration: {
