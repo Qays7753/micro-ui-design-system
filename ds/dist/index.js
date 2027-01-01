@@ -11595,34 +11595,41 @@ function Ua({
   onChange: a,
   disabled: r = !1,
   equal: s = !1,
-  label: i,
-  className: o,
-  id: l,
-  style: m,
-  ref: h,
-  ...u
+  shape: i = "pill",
+  label: o,
+  className: l,
+  id: m,
+  style: h,
+  ref: u,
+  ...p
 }) {
-  let p = e;
-  return e.length > 4 && (process.env.NODE_ENV !== "production" && console.warn("SegmentedControl: at most four segments render (MANAGE 3.8) — the rest are cut. Long or field-revealing choices belong to Radio."), p = e.slice(0, 4)), /* @__PURE__ */ t(
+  let f = e;
+  return e.length > 4 && (process.env.NODE_ENV !== "production" && console.warn("SegmentedControl: at most four segments render (MANAGE 3.8) — the rest are cut. Long or field-revealing choices belong to Radio."), f = e.slice(0, 4)), /* @__PURE__ */ t(
     "div",
     {
-      ref: h,
-      id: l,
-      style: m,
-      className: ["mds-segmented", s ? "mds-segmented--equal" : "", o].filter(Boolean).join(" "),
+      ref: u,
+      id: m,
+      style: h,
+      className: [
+        "mds-segmented",
+        s ? "mds-segmented--equal" : "",
+        /* البند 272: الشكل المستطيل المدوّر (نموذج V08 ‏.sg). */
+        i === "rounded" ? "mds-segmented--rounded" : "",
+        l
+      ].filter(Boolean).join(" "),
       role: "group",
-      "aria-label": i,
+      "aria-label": o,
       "data-ds-check": "segmented-control",
-      ...u,
-      children: p.map((f) => /* @__PURE__ */ t(
+      ...p,
+      children: f.map((g) => /* @__PURE__ */ t(
         du,
         {
-          segment: f,
-          selected: f.value === n,
-          disabled: r || f.disabled === !0,
+          segment: g,
+          selected: g.value === n,
+          disabled: r || g.disabled === !0,
           onChange: a
         },
-        f.value
+        g.value
       ))
     }
   );
@@ -11663,7 +11670,8 @@ const Tg = [
   "disabled",
   "threeSegments",
   "fourSegments",
-  "withIcon"
+  "withIcon",
+  "rounded"
 ], Mo = ["day", "week", "month"];
 function cu({
   value: e,

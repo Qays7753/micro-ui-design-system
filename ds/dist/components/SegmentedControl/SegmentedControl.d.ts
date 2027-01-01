@@ -1,3 +1,3 @@
 import type { SegmentedControlProps } from './SegmentedControl.types';
 import './SegmentedControl.css';
-export declare function SegmentedControl({ leading, value, onChange, disabled, equal, label, className, id, style, ref, ...rest }: SegmentedControlProps): import("react").JSX.Element;
+export declare function SegmentedControl({ leading, value, onChange, disabled, equal, shape, label, className, id, style, ref, ...rest }: SegmentedControlProps): import("react").JSX.Element;

@@ -197,3 +197,25 @@ describe('SegmentedControl touch + one-line contracts (the closure round)', () =
   });
 });
 
+describe('SegmentedControl shape="rounded" (البند 272 — design-kit/8-edit-movement V02)', () => {
+  it('shape="rounded": صنف الشكل على جذر المجموعة؛ الافتراضي دونه', () => {
+    const { container, rerender } = render(
+      <SegmentedControl shape="rounded" equal leading={twoSegments()} value="in" onChange={() => {}} label={GROUP} />,
+    );
+    expect(container.querySelector('.mds-segmented')?.className).toContain('mds-segmented--rounded');
+    expect(SegmentedControlStates).toContain('rounded');
+    rerender(<SegmentedControl leading={twoSegments()} value="in" onChange={() => {}} label={GROUP} />);
+    expect(container.querySelector('.mds-segmented')?.className).not.toContain('mds-segmented--rounded');
+  });
+
+  it('الشكل مقيد بالرمزين المقبولين في البند 383: مسار radius.md وجزء radius.segment-rounded بارتفاع size.segmented-compact', () => {
+    const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
+    const block = css.slice(css.indexOf('.mds-segmented--rounded {'));
+    expect(block).toContain('border-radius: var(--mds-radius-md)');
+    expect(block).toContain('border-radius: var(--mds-radius-segment-rounded)');
+    expect(block).toContain('min-height: var(--mds-size-segmented-compact)');
+    // Nothing else of the default moves: one radius per element, no raw value.
+    expect(block).not.toMatch(/\d+px/);
+    expect(css.match(/mds-segmented--rounded \.mds-segmented-segment \{/g)?.length).toBe(1);
+  });
+});
