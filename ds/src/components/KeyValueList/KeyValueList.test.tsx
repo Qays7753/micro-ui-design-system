@@ -161,3 +161,52 @@ describe('KeyValueList القرار 85 (§2.5)', () => {
     expect(values[2]?.querySelector('.mds-money')).toBeNull();
   });
 });
+
+describe('KeyValueList layout="inline" (R3/5 — design-kit/8-edit-movement V01)', () => {
+  it('layout="inline": صنف الصف الواحد على الجذر؛ الافتراضي دونه', () => {
+    const { container, rerender } = render(<KeyValueList layout="inline" items={ITEMS} />);
+    expect(container.querySelector('dl')?.className).toContain('mds-key-value--inline');
+    rerender(<KeyValueList items={ITEMS} />);
+    expect(container.querySelector('dl')?.className).not.toContain('mds-key-value--inline');
+  });
+
+  it('الصف الواحد مقيد برموزه: أرضية 44 وخط شعري line-table بين الصفوف والاسم 14 على سطر 24', () => {
+    const css = readFileSync(join(__dirname, 'KeyValueList.css'), 'utf8');
+    const block = css.slice(css.indexOf('.mds-key-value--inline {'), css.indexOf('/* A9 (market'));
+    expect(block).toContain('gap: var(--mds-space-12)');
+    expect(block).toContain('min-block-size: var(--mds-size-movement-detail-row)');
+    expect(block).toContain('border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table)');
+    expect(block).toContain('font-size: var(--mds-type-label-size)');
+    expect(block).toContain('line-height: var(--mds-type-body-strong-line)');
+    expect(block).toContain('font-weight: var(--mds-type-body-weight)');
+    expect(block).toContain('font-weight: var(--mds-type-body-strong-weight)');
+    expect(block).toContain('text-align: end');
+    // The vertical default is untouched: the row floor and the hairline live
+    // under the inline root alone.
+    expect(css.match(/min-block-size/g)?.length).toBe(1);
+    expect(css.match(/mds-color-line-table/g)?.length).toBe(1);
+    // قاعدة الأيقونة (شبكة سطر واحد أصلًا) بعدها فتغلبها إن اجتمعتا.
+    expect(css.indexOf('.mds-key-value--inline .mds-key-value-pair')).toBeLessThan(css.indexOf('.mds-key-value--icon .mds-key-value-pair'));
+  });
+
+  it('البند في الصف الواحد يبقى dt ثم dd: القيمة الناقصة «—» والمبلغ عبر Money كما كانا', () => {
+    const { container } = render(
+      <KeyValueList
+        layout="inline"
+        items={[
+          { label: 'النوع', value: 'مصروف، مواد خام' },
+          { label: 'ملاحظة' },
+          { label: 'المبلغ', value: '9.500', direction: 'out' },
+        ]}
+      />,
+    );
+    const pairs = container.querySelectorAll('.mds-key-value-pair');
+    expect(pairs.length).toBe(3);
+    for (const pair of pairs) {
+      expect(pair.children[0]?.tagName).toBe('DT');
+      expect(pair.children[1]?.tagName).toBe('DD');
+    }
+    expect(container.querySelectorAll('dd')[1]?.textContent).toBe('—');
+    expect(container.querySelectorAll('dd')[2]?.querySelector('.mds-money--out')).not.toBeNull();
+  });
+});
