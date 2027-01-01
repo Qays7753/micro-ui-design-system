@@ -991,9 +991,12 @@ button.lab-pending:disabled {
    the panel inerts, and the state tools the section drives the demo
    with. */
 .lab-account-screen {
-  width: 100%;
+  /* R2 (جولة الإصلاح): الإطار بعرض الهاتف 360 لا بعرض صف المختبر (328) —
+     كان أضيق من الهاتف فيُقص سهم الإغلاق والعنوان. يخرج من حشوة القسم
+     بالطريقة نفسها التي يخرج بها .lab-month-full. */
+  inline-size: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
   max-width: 360px;
-  margin-inline: auto;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   border: 1px solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-xl);
   background-color: var(--mds-color-canvas);
@@ -2262,4 +2265,110 @@ button.lab-pending:disabled {
   inline-size: var(--mds-size-icon-20);
   block-size: var(--mds-size-icon-20);
   color: var(--mds-color-text-secondary);
+}
+
+/* ---- صفحات الحساب K05 إلى K10 (panel-pages.tsx — MICRO-PANEL-2.0): مسرح
+   على عرض الهاتف 360 بأرضية canvas وحشوة 16، وإيقاع النموذج: زر الرجوع
+   8 من الحافة والعنوان تحته بـ8، وأول بطاقة بـ20 تحت العنوان، والبطاقات
+   المتلاصقة 12، والمجموعة 20، والتسمية 20 فوق بطاقتها و8 تحتها،
+   والملاحظة 8 تحت بطاقتها و20 فوق التالية. ---- */
+.lab-panel-page-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  inline-size: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
+  max-inline-size: 360px;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) var(--mds-space-16);
+  box-sizing: border-box;
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-canvas);
+}
+
+.lab-panel-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+  /* 20 بين العنوان وأول بطاقة (12 من الفجوة + 8) */
+  padding-block-end: var(--mds-space-8);
+}
+
+.lab-panel-page-header > .mds-icon-button {
+  margin-inline-start: calc(-1 * var(--mds-space-8));
+}
+
+.lab-panel-page-header > h1 {
+  margin: 0;
+}
+
+.lab-panel-page-card {
+  padding: 0;
+}
+
+.lab-panel-group-label {
+  margin-block: var(--mds-space-8) calc(-1 * var(--mds-space-4));
+  padding-inline: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-panel-note {
+  margin-block: calc(-1 * var(--mds-space-4)) var(--mds-space-8);
+  padding-inline: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+/* K09: البطاقة الرئيسية — أرضية brand-selected-bg والكلمة 18/600 بلون brand-anchor. */
+.lab-panel-master {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-row-compact);
+  padding: var(--mds-space-12) var(--mds-space-20);
+  box-sizing: border-box;
+  background-color: var(--mds-color-brand-selected-bg);
+}
+
+.lab-panel-master-word {
+  color: var(--mds-color-brand-anchor);
+  font-size: var(--mds-type-title-card-size);
+  font-weight: var(--mds-type-title-card-weight);
+  line-height: var(--mds-type-title-card-line);
+}
+
+/* K08: بطاقة الصورة الكبيرة فوق زر نص. */
+.lab-panel-photo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-24) var(--mds-space-16) var(--mds-space-12);
+}
+
+/* K10: بطاقة الشعار وسطر الإصدار. */
+.lab-panel-about-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-28) var(--mds-space-16) var(--mds-space-24);
+}
+
+.lab-panel-version {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-panel-version-line {
+  margin: calc(-1 * var(--mds-space-4)) 0 var(--mds-space-8);
+  padding-inline: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+/* قيم الحالة في نهاية الصف كما في النموذج: «مرتبط» بلون done، و«مغلقة» بلون waiting. */
+.lab-panel-linked {
+  color: var(--mds-color-status-done-fg);
+}
+
+.lab-panel-value-waiting {
+  color: var(--mds-color-status-waiting-fg);
 }
