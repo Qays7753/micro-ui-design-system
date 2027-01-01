@@ -76,6 +76,12 @@ export interface ObjectRowProps extends RowMotionProps {
      *  «سلمى الحوراني»، «اسم المشروع» فوق «ورشة الياسمين»). القيم
      *  للقراءة فقط (البريد) تبقى بلون الوصف العادي. الشكل وحده. */
     editable?: boolean;
+    /** القسم 9ب/3 (ROUND-FIX، لوحة الحساب المعتمدة K07 من MICRO-PANEL-2.0):
+     *  صف الإضافة «أنشئ مشروعاً جديداً» — العنوان والأيقونة العارية بلون
+     *  brand-text بدل text-primary وtext-secondary (مقيس على النموذج: العنوان
+     *  16/24/500 والأيقونة 24 وكلتاهما rgb(11,106,117)). الشكل وحده؛ الشكل
+     *  الحالي يبقى الافتراضي. */
+    brandText?: boolean;
     /** The end value: amount-row 16/24/600 tabular; never truncated. A
      *  FINANCIAL value arrives as a <Money> node (md size, batch-2 1.2);
      *  a plain string stays text (non-financial numbers). */
