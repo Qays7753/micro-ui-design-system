@@ -143,9 +143,30 @@ export function ChartBars({
     // The lab and the app both zoom by setting documentElement.style
     // .fontSize — that mutation is the reliable trigger, and check()
     // re-queries the live plot, so no captured node can go stale.
-    const mo = new MutationObserver(check);
+    /* ROUND-FIX د6 (webkit): the mutation arrives BEFORE the engine has
+       re-laid the text out at the new size — a synchronous measure read
+       the OLD widths and the days stayed clipped; the re-check waits two
+       frames (the lab and the app zoom by the root font, never per frame). */
+    let frame = 0;
+    let timer = 0;
+    const later = () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(check);
+      });
+      /* webkit lays the zoomed text out later than two frames: one more
+         re-check once the fonts and the layout have settled. */
+      timer = window.setTimeout(check, 400);
+      document.fonts?.ready.then(check).catch(() => undefined);
+    };
+    const mo = new MutationObserver(later);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
-    return () => mo.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      mo.disconnect();
+    };
   }, [items]);
 
   const scrubFrom = (clientX: number) => {

@@ -82,7 +82,13 @@
 /* MICRO-R8: على خط 200% ينزل المبلغ تحت الاسم، ولا يركب عليه. */
 @container (inline-size < 18rem) {
   .mds-chart-stacked-row { grid-template-columns: auto minmax(0, 1fr); }
-  .mds-chart-stacked-value { grid-column: 2; }
+  /* ROUND-FIX د6: the dropped amount spans the WHOLE row (at 320/200% the
+     one-piece «المبلغ · النسبة» was 239 in a 234 column and spilled 5
+     past the card's content edge). */
+  .mds-chart-stacked-value {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
