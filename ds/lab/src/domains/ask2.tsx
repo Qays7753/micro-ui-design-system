@@ -6,10 +6,11 @@
 import { useState, type ReactNode } from 'react';
 import {
   AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPanel, AskPoints,
-  AskReplies, AskSection, AskUserMessage, Button, ChartIcon, CopyIcon, FundWalletIcon, MicroLogo, Money,
-  ObjectRow, OpExpenseIcon, StepList, Well, moneyIconFor,
+  AskConsent, AskReplies, AskSection, AskUserMessage, BackIcon, Button, ChartIcon, CopyIcon, FundWalletIcon, IconButton, MicroLogo, Money,
+  ObjectRow, OpExpenseIcon, PageHeader, Section, StepList, Surface, Toggle, Well, moneyIconFor,
   IsolatedText,
 } from '@micro/ds';
+import type { AskConsentProps } from '@micro/ds';
 import { usePressLog } from '../press-log';
 
 type Log = (s: string) => void;
@@ -521,6 +522,142 @@ export function Ask2FailuresGarden() {
         </AskSection>}>
           <p>هذه أرقام مشروعك التي تفيد قرارك:</p>
         </AskAnswer>
+      </Scene>
+    </div>
+  );
+}
+
+/** الدفعة 2 (البنود 9 إلى 11 و16 و17 في ASK-2 §4): الإذن والحد والتحسين —
+ * التركيب كما في live.js للدفعة (‏k01–k08 وl01–l03 وi01–i06)، والنصوص من
+ * TEXTS.md للدفعة. كل ضغطة تترك أثراً في سجل الضغط. */
+const ASK_FRN = 'هل أشتري فرناً جديداً؟';
+const ASK_PROFIT_WHY = 'كم ربحت هذا الشهر، ولماذا نقص؟';
+const ASK_VISITORS = 'كم زائراً شاهد حسابي على إنستغرام؟';
+const CONSENT_LINE = 'المساعد الذكي يشرح أرقامك ويعطيك رأيه فيها. يحتاج إذنك أولاً.';
+const NO_ANSWER_YET = 'لا أعرف جواب هذا السؤال بعد.';
+function consentAssistant(log: Log, props: Partial<AskConsentProps> = {}) {
+  return <AskConsent variant="assistant" onSend={() => log('أرسل السؤال')} onRefuse={() => log('لا ترسل')} {...props} />;
+}
+function consentImprove(log: Log, props: Partial<AskConsentProps> = {}) {
+  return <AskConsent variant="improve" value={ASK_VISITORS} onChange={() => log('تعديل السؤال')} onSend={() => log('إرسال')} onRefuse={() => log('لا ترسل')} {...props} />;
+}
+/** أرقام المشروع الثلاثة التي تفيد القرار (k05 وk06 وl05). */
+function decisionNumbers(log: Log) {
+  return (
+    <AskSection layout="list">
+      <ObjectRow leading={false} label="لديك الآن" value={<Money value="2271.750" fils="small" />} onPress={() => log('لديك الآن')} />
+      <ObjectRow leading={false} label="دفعات هذا الشهر" value={<Money value="233.500" direction="out" fils="small" />} onPress={() => log('الدفعات')} />
+      <ObjectRow leading={false} label="ربح هذا الشهر" value={<Money value="254.750" fils="small" />} onPress={() => log('ربح هذا الشهر')} />
+    </AskSection>
+  );
+}
+export function Ask2Batch2Garden() {
+  const [, log] = usePressLog('اسأل 2');
+  const copy = copyAction(log);
+  return (
+    <div>
+      <Scene id="k01" label="الإذن: أول مرة">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK}>{CONSENT_LINE}</AskAnswer>
+        {consentAssistant(log)}
+      </Scene>
+      <Scene id="k02" label="الإذن: وافق سابقاً">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK}>تغيّر ما يُرسل إلى المساعد الذكي.</AskAnswer>
+        {consentAssistant(log, { returned: true })}
+      </Scene>
+      <Scene id="k03" label="الإذن: من الميكروفون">
+        <AskAnswer mark={MARK}>التسجيل الصوتي يحتاج إذنك أولاً، لأنه يُحوَّل إلى نص خارج هاتفك.</AskAnswer>
+        {consentAssistant(log)}
+      </Scene>
+      <Scene id="k04" label="الإذن: يُحفظ">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK}>{CONSENT_LINE}</AskAnswer>
+        {consentAssistant(log, { busy: true })}
+      </Scene>
+      <Scene id="k05" label="الإذن: تعذّر">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK} detail={decisionNumbers(log)} explanation={{ state: 'failed', caption: 'إذنك محفوظ، لكن تعذّر الوصول إلى المساعد الذكي.', onRetry: () => log('أعد المحاولة') }}>
+          هذه أرقام مشروعك التي تفيد قرارك:
+        </AskAnswer>
+      </Scene>
+      <Scene id="k06" label="الإذن: لم يوافق">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK} detail={decisionNumbers(log)}>لن يُرسل شيء. هذه أرقام مشروعك التي تفيد قرارك:</AskAnswer>
+      </Scene>
+      <Scene id="k07" label="الإذن: الخصوصية (المساعد مفتوح)">
+        <PageHeader label="إعدادات التطبيق" leading={<IconButton label="رجوع" onPress={() => log('رجوع')}><BackIcon size={24} /></IconButton>} />
+        <Section label="الخصوصية">
+          <Surface>
+            <Toggle label="ابدأ والمبالغ مخفية" caption="لا تظهر الأرقام المالية في التطبيق" selected={false} onChange={() => log('المبالغ المخفية')} />
+            {/* التسمية الطويلة سطران على 360 (‏98 كما في صورة k07) — تشريح مقصود يختلف عن قياسات.Toggle الافتراضية. */}
+            <Toggle label="المساعد الذكي" caption="يُرسل السؤال وما يحتاجه من أرقام مشروعك، بلا أسماء مسجّلة ولا أرقام هواتف." selected onChange={() => log('المساعد الذكي')} data-ds-exempt="toggle-caption-two-lines" />
+          </Surface>
+          <ObjectRow leading={false} label="ما يتذكّره المساعد" caption="4" onPress={() => log('ما يتذكّره المساعد')} />
+          <p>الأرقام والبحث والتسجيل تعمل في الحالتين.</p>
+        </Section>
+      </Scene>
+      <Scene id="k08" label="الإذن: الخصوصية (المساعد متوقف)">
+        <PageHeader label="إعدادات التطبيق" leading={<IconButton label="رجوع" onPress={() => log('رجوع')}><BackIcon size={24} /></IconButton>} />
+        <Section label="الخصوصية">
+          <Surface>
+            <Toggle label="ابدأ والمبالغ مخفية" caption="لا تظهر الأرقام المالية في التطبيق" selected={false} onChange={() => log('المبالغ المخفية')} />
+            <Toggle label="المساعد الذكي" caption="متوقف. لا يُرسل شيء." selected={false} onChange={() => log('المساعد الذكي')} />
+          </Surface>
+          <ObjectRow leading={false} label="ما يتذكّره المساعد" caption="4" onPress={() => log('ما يتذكّره المساعد')} />
+          <p>الأرقام والبحث والتسجيل تعمل في الحالتين.</p>
+        </Section>
+      </Scene>
+      <Scene id="l01" label="الحد: بقي 3">
+        <AskUserMessage label="كيف أزيد ربحي؟" />
+        <AskAnswer mark={MARK} actions={copy} variant="opinion" detail={<>
+          <AskPoints label="أفكار" items={[
+            { label: 'ارفع سعر «توزيعة العرس» قليلاً', caption: 'السبب: تكلفتها زادت، وسعرها لم يتغير منذ 3 أشهر.' },
+            { label: 'ابدأ بتحصيل ما تأخر', caption: 'السبب: لك مبلغ عند خالد الزعبي منذ أسبوعين.' },
+          ]} />
+          <AskLimit count={3} />
+        </>}>فكرتان من أرقام مشروعك:</AskAnswer>
+      </Scene>
+      <Scene id="l02" label="الحد: بقي 2">
+        <AskUserMessage label={ASK_PROFIT_WHY} />
+        <AskAnswer mark={MARK} actions={copy} basis={HowProfitPlain()} explanation={{ state: 'ready', children: <><p>أكثر النقص من المواد: اشتريت كمية كبيرة في آخر الشهر، ولم يُبع أكثرها بعد.</p><AskLimit count={2} /></> }}>
+          <p>{PROFIT_SENTENCE}</p>
+        </AskAnswer>
+      </Scene>
+      <Scene id="l03" label="الحد: بقي 1">
+        <AskUserMessage label="هل أرفع أسعاري؟" />
+        <AskAnswer mark={MARK} actions={copy} variant="opinion" detail={<AskLimit count={1} />}>ارفع سعر منتجين، واترك الباقي كما هو.</AskAnswer>
+      </Scene>
+      <Scene id="i01" label="التحسين: لا يعرف الجواب">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET} أستطيع أن أجيبك عن:</AskAnswer>
+        <AskReplies options={['كم صرفت على الإعلانات؟', 'هل زادت مبيعاتي مع الإعلانات؟']} onPress={(o) => log(o)} />
+        <Button variant="text" onPress={() => log('أرسل السؤال لتحسين مايكرو')}>أرسل السؤال لتحسين مايكرو</Button>
+      </Scene>
+      <Scene id="i02" label="التحسين: ما سيُرسل">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log)}
+      </Scene>
+      <Scene id="i03" label="التحسين: بعد تعديله">
+        <AskUserMessage label="كم ربح محل سامر من توزيعاتي؟" />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { value: 'كم ربح محل سامر من توزيعاتي؟' })}
+      </Scene>
+      <Scene id="i04" label="التحسين: يُرسل">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { busy: true })}
+      </Scene>
+      <Scene id="i05" label="التحميل: تعذّر">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { state: 'failed' })}
+      </Scene>
+      <Scene id="i06" label="التحسين: أُرسل">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { state: 'done' })}
       </Scene>
     </div>
   );
