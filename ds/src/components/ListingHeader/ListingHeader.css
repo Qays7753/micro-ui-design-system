@@ -53,6 +53,7 @@
 /* «من» and «/ رول»: 14 in the body's line, weight 400, text-secondary
    (the model's `.dpr small`). */
 .mds-listing-header-price-part {
+  font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-body-line);
   font-weight: var(--mds-type-caption-weight);
