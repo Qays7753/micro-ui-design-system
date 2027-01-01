@@ -383,6 +383,7 @@ export const arDomains = {
   'sellerLine.title': { kind: 'title', text: 'تبيع بالجملة؟' },
   'sellerLine.body': { kind: 'help', text: 'أضف إعلانك، ويصلك أصحاب المشاريع' },
   'lab.h.sellerLine': { kind: 'title', text: 'سطر البائع' },
+  'lab.h.listingHeader': { kind: 'title', text: 'رأس تفاصيل الإعلان' },
   'lab.h.resultLine': { kind: 'title', text: 'سطر النتائج' },
   'listing.remove': { kind: 'button', text: 'أزل' },
   'listing.saveOf': { kind: 'screen-reader', text: 'احفظ الإعلان، {name}' },

@@ -102,6 +102,7 @@ export * from './components/Toast';
 export * from './components/ToolRow';
 /* ROUND-FIX §9 (أمر المالك 31/12/2026): الأشكال المعتمدة التي كانت رسومًا في
  * المحاكي تدخل المكتبة — سطر المكان في صف السوق (الوكيل الأول). */
+export * from './components/ListingHeader';
 export * from './components/PlaceLine';
 export * from './components/SellerLine';
 export * from './components/ResultLine';
