@@ -129,6 +129,8 @@
   --radius-photo-crop-square: var(--mds-radius-photo-crop-square);
   --radius-notification-card: var(--mds-radius-notification-card);
   --radius-chart-detail: var(--mds-radius-chart-detail);
+  --radius-chart-bar: var(--mds-radius-chart-bar);
+  --radius-chart-bar-previous: var(--mds-radius-chart-bar-previous);
   --radius-chart-swatch: var(--mds-radius-chart-swatch);
   --radius-money-quad-inner: var(--mds-radius-money-quad-inner);
   --radius-segment-rounded: var(--mds-radius-segment-rounded);
