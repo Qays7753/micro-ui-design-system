@@ -85,68 +85,13 @@
   display: contents;
 }
 
-/* ── الأساسيات ── */
-.kit-pd {
-  /* حشوة 16 من الجسم نفسه (قياس النموذج: المحتوى عند 16)؛ فراغ
-     العنوان فوق المعرض من هامش .kit-dtl نفسه (النموذج .dtl margin 16). */
-  padding: 0;
-}
-
-.kit-dtl {
-  margin: 16px 0 0;
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-  color: var(--mds-color-text-primary);
-  overflow-wrap: anywhere;
-}
-
-/* السعر: 24/34/600 (النموذج .dpr .nm) — فوق مقاسات Money الافتراضية. */
-.kit-price {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  line-height: 34px;
-  height: 34px;
-  color: var(--mds-color-text-primary);
-}
-
-/* السعر: 24/34/600 (النموذج .dpr .nm) — Money بsize="inherit" يركّب
- * مقاس سطره، فالمقاس على عنصر الشاشة نفسها لا على المكوّن. */
-.kit-price {
-  font-size: 24px;
-  font-weight: 600;
-}
-
-/* كسر السعر بحجم الدينار نفسه (لونٌ وحده ثانوي) — أصلاً هكذا في
- * Money. وحدة «د» أصغر (0.6em كما في النموذج .dpr .nm .u) من خيار
- * Money ‏unit="small" (ROUND-FIX ب1، DIAGNOSIS 327) — بلا قاعدة خارجية. */
-
-.kit-price-prefix,
-.kit-price-unit {
-  font-size: 14px;
-  /* وزن عادي — سطر السعر نفسه 600 (المقياس على .kit-price) وهذان
-   * S Small يبقيان 400 كما في النموذج. */
-  font-weight: 400;
-  color: var(--mds-color-text-secondary);
-}
-
-.kit-price--note {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-}
+/* ── الأساسيات: من المكتبة (ListingHeader) ── */
 
 .kit-cap {
   margin: 4px 0 0;
   font-size: 13px;
   line-height: 20px;
   color: var(--mds-color-text-secondary);
-}
-
-.kit-meta {
-  margin: 4px 0 0;
 }
 
 /* ── رؤوس الأقسام (.mh/.h) ── */

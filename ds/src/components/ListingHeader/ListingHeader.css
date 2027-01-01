@@ -1,0 +1,63 @@
+/*
+ * ListingHeader.css — the listing detail's header (MICRO-MARKET-2.0 §3.2,
+ * S12; the approved model design-kit/13-market `.dtl`, `.dpr`, `.cap`).
+ * Every value is a token reference; no raw hex/px/ms in this file
+ * (ds-raw-values).
+ */
+
+.mds-listing-header {
+  color: var(--mds-color-text-primary);
+}
+
+/* The title: 20/28/600 in the text font (the model's `.dtl`), 16 under the
+   picture (§3.1 «بين الصورة وأول نص 16»). A long name wraps by word and
+   never runs off the line (D10). */
+.mds-listing-header-title {
+  margin: var(--mds-space-16) 0 0;
+  font-family: var(--mds-type-title-detail-font);
+  font-size: var(--mds-type-title-detail-size);
+  line-height: var(--mds-type-title-detail-line);
+  font-weight: var(--mds-type-title-detail-weight);
+  overflow-wrap: anywhere;
+}
+
+/* The price row: the parts on one line, 4 apart (the model's unit gap). */
+.mds-listing-header-price {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin: 0;
+}
+
+/* The amount: 24/34/600 in the display font (the model's `.dpr .nm`). */
+.mds-listing-header-amount {
+  font-family: var(--mds-type-number-price-font);
+  font-size: var(--mds-type-number-price-size);
+  line-height: var(--mds-type-number-price-line);
+  font-weight: var(--mds-type-number-price-weight);
+}
+
+/* «من» and «/ رول»: 14 in the body's line, weight 400, text-secondary
+   (the model's `.dpr small`). */
+.mds-listing-header-price-part {
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* «السعر عند التواصل»: the note in the title's own type, right under the
+   title (the simulator's own spacing for this case — the model draws no
+   on-request header). */
+.mds-listing-header-price--note {
+  font-family: var(--mds-type-title-detail-font);
+  font-size: var(--mds-type-title-detail-size);
+  line-height: var(--mds-type-title-detail-line);
+  font-weight: var(--mds-type-title-detail-weight);
+}
+
+/* «جديد · الزرقاء · منذ أسبوع»: the caption, 4 under the price. */
+.mds-listing-header-meta {
+  margin: var(--mds-space-4) 0 0;
+  color: var(--mds-color-text-secondary);
+}

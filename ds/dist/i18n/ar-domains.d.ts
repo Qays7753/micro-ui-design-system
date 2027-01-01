@@ -1328,6 +1328,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "سطر البائع";
     };
+    readonly 'lab.h.resultLine': {
+        readonly kind: "title";
+        readonly text: "سطر النتائج";
+    };
     readonly 'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";
