@@ -2870,7 +2870,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/market/MarketNextHome.tsx": {
-      "rawButtons": 1,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0

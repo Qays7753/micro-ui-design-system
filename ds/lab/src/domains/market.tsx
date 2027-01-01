@@ -12,7 +12,7 @@ import {
   FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
   MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
   PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
-  SelectedIcon, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, ToolRow, UsedIcon,
+  SelectedIcon, SellerLine, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, ToolRow, UsedIcon,
   CATEGORY_ART,
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
@@ -737,6 +737,21 @@ function PlaceLineGarden() {
   );
 }
 
+/** سطر البائع (MICRO-MARKET-2.0 §1.6، S03): لمن لم يعلن من قبل. */
+function SellerLineGarden() {
+  const [opened, setOpened] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <SellerLine onPress={() => setOpened((n) => n + 1)} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الضغط يفتح إضافة إعلان</span>
+        <span className="lab-tech" data-ds-check="seller-line-opens">{opened > 0 ? `فُتح ${opened} مرة` : 'لم يُفتح'}</span>
+      </div>
+    </div>
+  );
+}
+
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
   /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
@@ -754,5 +769,6 @@ export const marketSections: DomainSection[] = [
   { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
   /* ROUND-FIX §9: الأشكال المعتمدة التي دخلت المكتبة */
   { id: 'place-line', name: t('lab.h.placeLine'), content: <PlaceLineGarden /> },
+  { id: 'seller-line', name: t('lab.h.sellerLine'), content: <SellerLineGarden /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];

@@ -1316,6 +1316,18 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "سطر المكان";
     };
+    readonly 'sellerLine.title': {
+        readonly kind: "title";
+        readonly text: "تبيع بالجملة؟";
+    };
+    readonly 'sellerLine.body': {
+        readonly kind: "help";
+        readonly text: "أضف إعلانك، ويصلك أصحاب المشاريع";
+    };
+    readonly 'lab.h.sellerLine': {
+        readonly kind: "title";
+        readonly text: "سطر البائع";
+    };
     readonly 'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";
