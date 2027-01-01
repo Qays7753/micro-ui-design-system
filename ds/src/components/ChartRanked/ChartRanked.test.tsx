@@ -23,13 +23,16 @@ describe('ChartRanked (BATCH2-SPECS §8.3 + MANAGE 3.12)', () => {
     const { container } = render(<ChartRanked items={TOP5} />);
     const name = container.querySelector('.mds-chart-ranked-name') as HTMLElement;
     expect(name.textContent).toBe('مخبز الأصيل للجملة');
-    // jsdom loads no stylesheet — the no-clip contract rides the CSS
-    // text itself: nowrap WITHOUT any overflow/text-overflow rule.
+    // jsdom loads no stylesheet — the no-clip contract rides the CSS text
+    // itself: the name wraps by words (ROUND-FIX د6: a name longer than
+    // the line at 200% wraps, never runs past its card) and no
+    // overflow/text-overflow rule ever clips it.
     const css = readFileSync('src/components/ChartRanked/ChartRanked.css', 'utf-8');
     const nameBlock = css.slice(css.indexOf('.mds-chart-ranked-name'), css.indexOf('}', css.indexOf('.mds-chart-ranked-name')));
-    expect(nameBlock).toContain('white-space: nowrap');
-    expect(nameBlock).not.toContain('overflow');
-    expect(nameBlock).not.toContain('text-overflow');
+    expect(nameBlock).toContain('white-space: normal');
+    expect(nameBlock).toContain('overflow-wrap: anywhere');
+    expect(nameBlock).not.toMatch(/overflow:\s*hidden|text-overflow/);
+    expect(nameBlock).not.toContain('overflow:');
   });
 
   it('MANAGE 3.12: the optional second caption line rides its row', () => {

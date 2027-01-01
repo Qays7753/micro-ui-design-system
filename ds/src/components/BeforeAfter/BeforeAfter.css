@@ -103,11 +103,21 @@
   align-items: center;
   gap: var(--mds-space-8);
   min-width: 0;
-  /* R3/6 (was wrap before this round): the arrow and the second number
-     are ONE unit — on the 200% font they drop to the next line together,
-     never the arrow alone. */
-  flex-wrap: nowrap;
+  max-inline-size: 100%;
+  /* R3/6: the arrow and the second number are ONE unit
+     (.mds-before-after-after-num, nowrap) — on the 200% font they drop to
+     the next line together, never the arrow alone; the badge wraps under
+     the unit (ROUND-FIX د6). */
+  flex-wrap: wrap;
   white-space: nowrap;
+}
+
+.mds-before-after-after-num {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  white-space: nowrap;
+  min-width: 0;
 }
 
 /* §3: the idle line and V04's hint — the sentence shapes. */
