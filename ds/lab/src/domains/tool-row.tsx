@@ -20,6 +20,9 @@ import {
   SaveIcon,
   ListingsIcon,
   ExpandIcon,
+  Sheet,
+  ObjectRow,
+  SelectedIcon,
   t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -125,6 +128,11 @@ function OrdersToolRowGarden() {
  *  المقاسات نفسها: لمس 48 وظاهر 40. */
 function MarketToolRowGarden() {
   const [ads, setAds] = useState(3);
+  // جولة الإصلاح (1/1/2027، ds-lab-live): زر المكان حيّ — يفتح ورقة اختيار
+  // الأماكن (المرجع §1.3: «كل الأردن» بخريطة وسهم تفتح قائمة)، والاختيار
+  // يغيّر كلمة المكان. كان زراً بلا فعل فعدّته البوابة ضغطة خاملة.
+  const [location, setLocation] = useState('كل الأردن');
+  const [locationSheet, setLocationSheet] = useState(false);
   return (
     <div>
       <div className="lab-row lab-row--full">
@@ -133,9 +141,15 @@ function MarketToolRowGarden() {
           <ToolRow
             aria-label={t('toolRow.marketGroup')}
             start={
-              <button type="button" className="lab-tool-row-location" aria-haspopup="dialog">
+              <button
+                type="button"
+                className="lab-tool-row-location"
+                aria-haspopup="dialog"
+                aria-expanded={locationSheet}
+                onClick={() => setLocationSheet(true)}
+              >
                 <MapPinIcon size={20} />
-                <span>{t('toolRow.location')}</span>
+                <span>{location}</span>
                 <ExpandIcon size={14} />
               </button>
             }
@@ -170,6 +184,24 @@ function MarketToolRowGarden() {
               </IconButton>,
             ]}
           />
+          {locationSheet ? (
+            <Sheet title="المكان" label="المكان" variant="choice" onDismiss={() => setLocationSheet(false)}>
+              {['كل الأردن', 'عمّان', 'الزرقاء', 'إربد'].map((place) => (
+                <ObjectRow
+                  key={place}
+                  label={place}
+                  density="tight"
+                  selected={place === location}
+                  trailingBeside
+                  trailing={place === location ? <SelectedIcon size={20} /> : undefined}
+                  onPress={() => {
+                    setLocation(place);
+                    setLocationSheet(false);
+                  }}
+                />
+              ))}
+            </Sheet>
+          ) : null}
         </div>
       </div>
     </div>
