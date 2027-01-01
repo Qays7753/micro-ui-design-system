@@ -1,0 +1,294 @@
+/*
+ * RecordTable.css — MICRO-ADMIN (31/12/2026). The laptop shape starts at
+ * 1024 on the 16px root = 64rem. Every value is a token reference.
+ */
+:root {
+  /* الرأس يثبت تحت شريط الصفحة: الصفحة تكتب هنا ارتفاع شريطها. */
+  --mds-record-table-top: 0px;
+}
+
+.mds-record-table {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--mds-space-12);
+  min-inline-size: 0;
+}
+
+.mds-surface.mds-record-table-surface {
+  padding: 0;
+}
+
+.mds-record-table-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+/* ترتيب أو فلتر جديد في الطريق: الصفوف تبقى مكانها وتهدأ. */
+.mds-record-table-table--waiting {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.mds-record-table-sort {
+  align-self: flex-start;
+}
+
+/* ── الخلية: ما يخص الشكلين ── */
+.mds-record-table-cell {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 0;
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.mds-record-table-cell--number {
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+.mds-record-table-name {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+button.mds-record-table-name {
+  cursor: pointer;
+}
+
+.mds-record-table-unknown,
+.mds-record-table-phone-label {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-record-table-row--opens {
+  cursor: pointer;
+}
+
+.mds-record-table-row--opens:active > .mds-record-table-cell {
+  background-color: var(--mds-role-pressed-on-surface);
+}
+
+.mds-record-table-row--current > .mds-record-table-cell {
+  background-color: var(--mds-role-selected-bg);
+}
+
+.mds-record-table-row--disabled .mds-record-table-cell,
+.mds-record-table-row--disabled .mds-record-table-name {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+/* التركيز: الصف كله يُعلَّم، لأن الضغط يفتح الصف كله. */
+.mds-record-table-name:focus-visible {
+  outline: none;
+}
+
+.mds-record-table-row:has(.mds-record-table-name:focus-visible) {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
+
+/* ── الهاتف والتابلت: كل سجل سطران ── */
+@media (max-width: 63.99rem) {
+  .mds-record-table-table,
+  .mds-record-table-table > tbody {
+    display: block;
+  }
+
+  .mds-record-table-heads {
+    display: none;
+  }
+
+  .mds-record-table-table > tbody {
+    padding-block: var(--mds-space-8);
+  }
+
+  .mds-record-table-row {
+    position: relative;
+    display: grid;
+    grid-template: 'title value' auto 'detail note' auto / minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: start;
+    gap: var(--mds-layout-row-line-gap) var(--mds-layout-row-gap);
+    box-sizing: border-box;
+    min-block-size: var(--mds-size-row-with-mark);
+    padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  }
+
+  .mds-record-table-row + .mds-record-table-row::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: var(--mds-layout-row-padding-inline);
+    border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  }
+
+  /* إطار التركيز كامل: الخط الفاصل لا يقطعه. */
+  .mds-record-table-row:has(.mds-record-table-name:focus-visible)::before {
+    visibility: hidden;
+  }
+
+  .mds-record-table-row--opens:active,
+  .mds-record-table-row--opens:active > .mds-record-table-cell {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
+
+  .mds-record-table-row--current,
+  .mds-record-table-row--current > .mds-record-table-cell {
+    background-color: var(--mds-role-selected-bg);
+  }
+
+  .mds-record-table-cell--laptop {
+    display: none;
+  }
+
+  .mds-record-table-cell--title { grid-area: title; }
+
+  .mds-record-table-cell--value {
+    grid-area: value;
+    font-weight: var(--mds-type-body-strong-weight);
+    text-align: end;
+  }
+
+  .mds-record-table-cell--detail { grid-area: detail; }
+
+  .mds-record-table-cell--note {
+    grid-area: note;
+    text-align: end;
+  }
+
+  .mds-record-table-cell--detail,
+  .mds-record-table-cell--note {
+    font-size: var(--mds-type-caption-size);
+    line-height: var(--mds-type-caption-line);
+    color: var(--mds-color-text-secondary);
+  }
+
+  .mds-record-table-row--skeleton .mds-record-table-cell--value,
+  .mds-record-table-row--skeleton .mds-record-table-cell--note {
+    inline-size: var(--mds-size-touch-min);
+  }
+}
+
+/* خط كبير على شاشة ضيقة: القيمة تنزل تحت الاسم، ولا يُقص شيء. */
+@media (max-width: 63.99rem) {
+  .mds-record-table-surface {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 13rem) {
+    .mds-record-table-row {
+      grid-template: 'title' auto 'value' auto 'detail' auto 'note' auto / minmax(0, 1fr);
+    }
+
+    .mds-record-table-cell--value,
+    .mds-record-table-cell--note {
+      text-align: start;
+    }
+  }
+}
+
+/* ── اللابتوب: أعمدة ── */
+@media (min-width: 64rem) {
+  .mds-record-table-sort,
+  .mds-record-table-phone-label {
+    display: none;
+  }
+
+  .mds-record-table-head {
+    position: sticky;
+    inset-block-start: var(--mds-record-table-top);
+    z-index: var(--mds-layer-sticky);
+    box-sizing: border-box;
+    block-size: var(--mds-size-control-sm);
+    padding: var(--mds-space-4) var(--mds-layout-row-padding-inline);
+    border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
+    background-color: var(--mds-color-surface);
+    color: var(--mds-color-text-secondary);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .mds-record-table-head:first-child { border-start-start-radius: var(--mds-radius-lg); }
+  .mds-record-table-head:last-child { border-start-end-radius: var(--mds-radius-lg); }
+
+  .mds-record-table-head--number,
+  .mds-record-table-cell--number {
+    text-align: end;
+  }
+
+  .mds-record-table-order {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mds-space-4);
+    min-block-size: var(--mds-size-control-xs);
+    margin-inline: calc(-1 * var(--mds-space-8));
+    padding-inline: var(--mds-space-8);
+    border: none;
+    border-radius: var(--mds-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .mds-record-table-order--on {
+    color: var(--mds-color-text-primary);
+  }
+
+  .mds-record-table-order:active {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
+
+  .mds-record-table-arrow { flex: none; }
+  .mds-record-table-arrow--asc { transform: rotate(180deg); }
+
+  .mds-record-table-cell {
+    block-size: var(--mds-size-control-lg);
+    padding: var(--mds-space-8) var(--mds-layout-row-padding-inline);
+    vertical-align: middle;
+  }
+
+  .mds-record-table-cell--number {
+    white-space: nowrap;
+  }
+
+  .mds-record-table-row + .mds-record-table-row > .mds-record-table-cell {
+    border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  }
+
+  .mds-record-table-row:last-child > .mds-record-table-cell:first-child { border-end-start-radius: var(--mds-radius-lg); }
+  .mds-record-table-row:last-child > .mds-record-table-cell:last-child { border-end-end-radius: var(--mds-radius-lg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-record-table-row--opens:not(.mds-record-table-row--current):hover > .mds-record-table-cell,
+  .mds-record-table-order:hover {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
+}
+
+/* ── الأسفل: كم ظهر، والمزيد ── */
+.mds-record-table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8) var(--mds-space-16);
+  padding-inline: var(--mds-space-4);
+}
+
+.mds-record-table-count {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}

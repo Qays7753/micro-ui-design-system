@@ -45,7 +45,7 @@ describe('AdminFrame (MICRO-ADMIN)', () => {
       return { left, right, width: right - left, height: 0, top: 0, bottom: 0, x: left, y: 0, toJSON: () => ({}) } as DOMRect;
     });
     setup({ menuCount: '100+' });
-    expect(document.querySelector('.mds-admin-frame-phone')!.style.getPropertyValue('--mds-admin-frame-badge-over')).toBe('16px');
+    expect((document.querySelector('.mds-admin-frame-phone') as HTMLElement).style.getPropertyValue('--mds-admin-frame-badge-over')).toBe('16px');
   });
 
   it('at 100% the count badge stays inside the menu button and nothing is reserved', () => {
@@ -61,7 +61,7 @@ describe('AdminFrame (MICRO-ADMIN)', () => {
       return { left, right, width: right - left, height: 0, top: 0, bottom: 0, x: left, y: 0, toJSON: () => ({}) } as DOMRect;
     });
     setup({ menuCount: '100+' });
-    expect(document.querySelector('.mds-admin-frame-phone')!.style.getPropertyValue('--mds-admin-frame-badge-over')).toBe('0px');
+    expect((document.querySelector('.mds-admin-frame-phone') as HTMLElement).style.getPropertyValue('--mds-admin-frame-badge-over')).toBe('0px');
   });
 
   it('keeps «100+» in its own direction', () => {

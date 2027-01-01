@@ -1,0 +1,172 @@
+/*
+ * MetricSmall.css — BRIEF 9.3 («نفس التشريح بقيمة number-lg»). Every
+ * value is a token reference; no raw hex/px/ms (ds-raw-values).
+ */
+
+/* The loading skeleton at the small size (23.10: بمقاس المحتوى الحقيقي —
+   no invented numbers, owner-documented in REPORT): the body-line
+   height at the hero width. */
+.mds-metric-small .mds-metric-skeleton {
+  width: var(--mds-size-skeleton-hero-160);
+  height: var(--mds-size-skeleton-line-body);
+}
+
+/* ═══ MICRO-ADMIN (31/12/2026) ═══ */
+
+/* الرقم الذي يفتح قائمته: بطاقة وزر معاً. */
+.mds-metric-small-press,
+.mds-metric-small-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--mds-space-12);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.mds-metric-small-press {
+  position: relative;
+  container-type: inline-size;
+  justify-content: flex-start;
+  min-block-size: var(--mds-size-row-with-mark);
+  padding: var(--mds-layout-surface-padding-phone);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mds-metric-small-press--pressed,
+.mds-metric-small-press:active {
+  background-color: var(--mds-role-pressed-on-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-metric-small-press:not(:disabled):hover {
+    background-color: var(--mds-role-pressed-on-surface);
+  }
+}
+
+.mds-metric-small-press:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* الاسم يترك مكان السهم مهما طال أو كبر الخط. */
+.mds-metric-small-press .mds-metric-label {
+  padding-inline-end: var(--mds-space-24);
+}
+
+.mds-metric-small-caret {
+  position: absolute;
+  inset-block-start: var(--mds-layout-surface-padding-phone);
+  inset-inline-end: var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+}
+
+/* مبلغ من سبع خانات والخط 200%: يصغر بقدر البطاقة، ولا يخرج منها. */
+.mds-metric-small-press .mds-money--lg.mds-money--shrunk {
+  font-size: min(var(--mds-type-title-section-size), 13cqi);
+}
+
+.mds-metric-small-press .mds-metric-value,
+.mds-metric-small-group .mds-metric-value {
+  overflow-wrap: anywhere;
+}
+
+.mds-metric-small-press:disabled {
+  cursor: default;
+}
+
+.mds-metric-small-press:disabled .mds-metric-small-caret {
+  visibility: hidden;
+}
+
+.mds-metric-small-press:disabled :is(.mds-metric-label, .mds-metric-value, .mds-metric-unit) {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-metric-small-failed {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-metric-small-retry {
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-brand-text);
+}
+
+/* ── فترتان: اسم، ورقم، وشريط لكل واحدة، بمقياس واحد ── */
+.mds-metric-small-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.mds-metric-small-period {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--mds-space-4) var(--mds-space-8);
+}
+
+.mds-metric-small-period-label {
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.mds-metric-small-period-value {
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+.mds-metric-small-period--before .mds-metric-small-period-value {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-metric-small-track {
+  grid-column: 1 / -1;
+  display: block;
+  block-size: var(--mds-space-8);
+  overflow: hidden;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-well);
+}
+
+.mds-metric-small-bar {
+  display: block;
+  block-size: 100%;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-chart-series);
+}
+
+.mds-metric-small-period--before .mds-metric-small-bar {
+  background-color: var(--mds-color-border-field);
+}
+
+.mds-metric-small-change {
+  color: var(--mds-color-text-secondary);
+}
+
+/* المبلغ داخل الجملة بلونها كله: الرقم والفلس والوحدة. */
+.mds-metric-small-change .mds-money,
+.mds-metric-small-change .mds-money * {
+  color: inherit;
+}
+
+.mds-metric-small-change .mds-money {
+  margin-inline-start: var(--mds-space-4);
+}
+
+.mds-metric-small-change--good { color: var(--mds-color-status-done-fg); }
+.mds-metric-small-change--bad { color: var(--mds-color-status-problem-fg); }
+
+.mds-metric-small-wait {
+  display: inline-block;
+  inline-size: var(--mds-size-badge);
+  block-size: var(--mds-space-12);
+  border-radius: var(--mds-radius-2xs);
+  background-color: var(--mds-color-skeleton);
+}
