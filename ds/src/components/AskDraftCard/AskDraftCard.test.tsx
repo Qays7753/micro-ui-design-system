@@ -129,6 +129,28 @@ describe('AskDraftCard (MICRO-ASK-CHAT-1.0 §5, القرار 84)', () => {
     expect(container.querySelector('.mds-ask-draft-row--missing')).not.toBeNull();
   });
 
+  it('ASK-2 (§4 البند 6): «الباقي» و«الموعد» لا يُطويان — يبقيان ظاهرين مع الناقص حين تُطوى الصفوف', () => {
+    const rows = [
+      { label: 'الثمن', value: '120.000' },
+      { label: 'الزبون', value: 'سلمى الحوراني' },
+      { label: 'التاريخ', value: 'اليوم' },
+      { label: 'الصندوق', value: 'النقد' },
+      { label: 'الباقي', value: '80.000', keep: true },
+      { label: 'ملاحظة', value: 'توزيعة عرس' },
+      { label: 'الموعد', value: '28/11', keep: true },
+    ];
+    const { container } = render(
+      <AskDraftCard title="بيع بالدين" value="12.000" direction="in" rows={rows} onPress={() => {}} />,
+    );
+    const rendered = container.querySelectorAll('.mds-ask-draft-row:not(.mds-ask-draft-row--all)');
+    // the first four + the two kept rows; «ملاحظة» alone folded
+    expect(rendered).toHaveLength(6);
+    expect(screen.getByText('الباقي')).not.toBeNull();
+    expect(screen.getByText('الموعد')).not.toBeNull();
+    expect(screen.queryByText('ملاحظة')).toBeNull();
+    expect(screen.getByText(ar['askDraft.allDetails'].text.replace('{count}', '1'))).not.toBeNull();
+  });
+
   it('§5.3 states: sending quiets everything («يحفظ…» + aria-busy), failed shows the line, unknown says «لم نتأكد» alone, offline disables the confirm', () => {
     const { container, rerender } = render(
       <AskDraftCard title="تسجيل مصروف" value={7} rows={ROWS} state="sending" onPress={() => {}} />,

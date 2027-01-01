@@ -26,6 +26,11 @@ export interface AskDraftRow {
    *  the first missing) · uncertain (the value shows with «تأكّد منه» in
    *  status-waiting-fg under it; confirming means agreeing with it). */
   state?: AskDraftRowState;
+  /** ASK-2 (§4 البند 6): الصف يبقى ظاهراً حين تُطوى الصفوف — «الباقي»
+   *  و«الموعد» في بطاقات البيع بالدين والسداد (والناقص صفّه `missing`
+   *  ويبقى دائماً). التطبيق يعلم صفي الباقي والموعد؛ المكتبة لا تقرأ
+   *  الأسماء. */
+  keep?: boolean;
   /** The row's press — in `editing` every row opens its own tool; the
    *  missing row's press opens the missing one. */
   onPress?: () => void;
@@ -90,6 +95,7 @@ export interface AskDraftCardProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
   direction?: 'none' | 'in' | 'out' | 'transfer';
   /** The label/value rows (§5.1/§5.2). More than five fold to the first
    *  four + «كل التفاصيل ({count})»; the missing and the uncertain rows
+   *  and the rows marked `keep` (ASK-2 §4 item 6: «الباقي» and «الموعد»)
    *  stay visible ALWAYS. */
   rows?: AskDraftRow[];
   /** Several actions in ONE card (§5.6) — with `rows` absent: the rows
