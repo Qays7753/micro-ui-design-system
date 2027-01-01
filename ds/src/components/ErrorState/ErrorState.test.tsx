@@ -2,7 +2,7 @@ import { render, cleanup } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DangerIcon } from '../../icons';
+import { DangerIcon, LockedIcon, OfflineIcon } from '../../icons';
 import { ErrorState } from './ErrorState';
 import { ErrorStatesStates } from './ErrorState.states';
 
@@ -53,6 +53,20 @@ describe('ErrorState (BATCH2-SPECS §1.21)', () => {
     expect(container.querySelector('.mds-error-icon')).toBeNull();
     // The banner's own action carries the retry.
     expect(container.querySelector('button.mds-button')?.textContent).toContain('أعد المحاولة');
+  });
+
+  it('R1/14 (البند 349): over previous data the banner shows the CONNECTION icon, not the lock, and keeps the neutral pair', () => {
+    const { container } = render(
+      <ErrorState caption="آخر تحديث 10:42 ص" onRetry={() => {}} />,
+    );
+    const banner = container.querySelector('.mds-inline-banner');
+    // The neutral colour pair still comes from the locked tone…
+    expect(banner?.className).toContain('mds-inline-banner--locked');
+    // …but the icon is the same connection icon as the standalone block.
+    const { container: ref } = render(<OfflineIcon />);
+    expect(banner?.querySelector('svg.mds-icon')?.innerHTML).toBe(ref.querySelector('svg.mds-icon')?.innerHTML);
+    const { container: lock } = render(<LockedIcon />);
+    expect(banner?.querySelector('svg.mds-icon')?.innerHTML).not.toBe(lock.querySelector('svg.mds-icon')?.innerHTML);
   });
 
   it('the retry button spins while state=loading (§1.21-4)', () => {

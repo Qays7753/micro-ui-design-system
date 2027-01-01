@@ -11,10 +11,12 @@ import { NotificationRow } from '../NotificationRow/index';
 import bellArt from './art/bell-empty.svg?raw';
 import type { NotificationsPageProps } from './NotificationsPage.types';
 import { Button } from '../Button/index';
+import { getToken } from '../../tokens/tokens';
 import './NotificationsPage.css';
 
 /** تحت هذا التمرير يُعدّ المستخدم في أعلى القائمة. */
-const NEAR_TOP = 40;
+/* البند 351: العتبة من الرمز (‏layout.notifications-near-top) لا رقمًا يدويًا. */
+const NEAR_TOP: number = getToken('layout.notifications-near-top');
 /** نثبّت الموضع بأنفسنا، بالطريقة نفسها في كل متصفح (Safari لا يعرفها). */
 const KEEP_STILL = { overflowAnchor: 'none' } as const;
 const SKELETON_ROWS = [0, 1, 2, 3, 4];

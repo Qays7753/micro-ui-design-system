@@ -448,3 +448,101 @@ describe('ChartBars time direction (4-dashboard §3, ROUND-FIX د1)', () => {
     expect(latest).toBeLessThan(first);
   });
 });
+
+describe('ChartBars — the approved axis chart (4-dashboard §4.4, ROUND-FIX د3, D05)', () => {
+  const WEEK = [
+    { label: 'سبت', value: 85 }, { label: 'أحد', value: 120 }, { label: 'إثنين', value: 64 },
+    { label: 'ثلاثاء', value: 142 }, { label: 'أربعاء', value: 98 }, { label: 'خميس', value: 176 }, { label: 'اليوم', value: 131 },
+  ];
+  const PREV = [92, 88, 104, 96, 120, 130, 98];
+
+  it('the axis numbers sit in their OWN column beside the plot — no grid line can cross them', () => {
+    const { container } = render(<ChartBars items={WEEK} previous={PREV} axis />);
+    const root = container.querySelector('.mds-chart-bars') as HTMLElement;
+    expect(root.classList.contains('mds-chart-bars--axis')).toBe(true);
+    const body = root.querySelector(':scope > .mds-chart-bars-body') as HTMLElement;
+    expect(body).not.toBeNull();
+    const plot = body.querySelector(':scope > .mds-chart-bars-plot') as HTMLElement;
+    const axis = body.querySelector(':scope > .mds-chart-bars-axis') as HTMLElement;
+    expect(plot).not.toBeNull();
+    expect(axis).not.toBeNull();
+    // The numbers are NOT inside the plot any more (the lines span the plot alone).
+    expect(plot.querySelector('.mds-chart-bars-axis')).toBeNull();
+    expect(axis.querySelectorAll('.mds-chart-bars-axis-number')).toHaveLength(3);
+    expect(plot.querySelectorAll('.mds-chart-bars-grid')).toHaveLength(3);
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-body\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) var\(--mds-size-chart-axis-width\)/);
+    expect(css).not.toMatch(/\.mds-chart-bars-plot--axis\s*\{[^}]*padding-inline-end/);
+    // Without the axis there is no body: the plot stays the root's direct child.
+    const plain = render(<ChartBars items={WEEK} />).container;
+    expect(plain.querySelector('.mds-chart-bars-body')).toBeNull();
+    expect(plain.querySelector('.mds-chart-bars > .mds-chart-bars-plot')).not.toBeNull();
+  });
+
+  it('D05 — the pressed day keeps its dark badge after the finger leaves; a second press on the same day clears it; a press on another day moves it', () => {
+    const { container } = render(<ChartBars items={WEEK} previous={PREV} axis />);
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 280 }) as DOMRect;
+    // Thursday = slot 5 → x 200..240.
+    fireEvent.pointerDown(plot, { clientX: 220, pointerId: 1 });
+    fireEvent.pointerUp(plot, { pointerId: 1 });
+    let badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
+    expect(badge).not.toBeNull();
+    expect(badge.closest('.mds-chart-bars-slot')?.querySelector('.mds-chart-bars-label-text')?.textContent).toBe('خميس');
+    expect(badge.textContent).toContain('176');
+    expect(badge.textContent).toContain('الماضي 130');
+    // A second press on the same day clears it.
+    fireEvent.pointerDown(plot, { clientX: 220, pointerId: 2 });
+    fireEvent.pointerUp(plot, { pointerId: 2 });
+    expect(container.querySelector('.mds-chart-bars-badge')).toBeNull();
+    // A press on Sunday moves it there.
+    fireEvent.pointerDown(plot, { clientX: 60, pointerId: 3 });
+    fireEvent.pointerUp(plot, { pointerId: 3 });
+    badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
+    expect(badge.closest('.mds-chart-bars-slot')?.querySelector('.mds-chart-bars-label-text')?.textContent).toBe('أحد');
+  });
+
+  it('the badge draws whole dinars and the previous line carries no unit («176 د»، «الماضي 130»)', () => {
+    const { container } = render(<ChartBars items={WEEK} previous={PREV} axis />);
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 280 }) as DOMRect;
+    fireEvent.pointerDown(plot, { clientX: 220, pointerId: 1 });
+    fireEvent.pointerUp(plot, { pointerId: 1 });
+    const badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
+    const moneys = Array.from(badge.querySelectorAll('.mds-money'));
+    expect(moneys[0].textContent).not.toContain('.000');
+    expect(moneys[0].textContent).toContain('176');
+    expect(moneys[1].textContent).not.toContain('.000');
+    expect(moneys[1].textContent).not.toContain('120 د');
+    // The other charts keep the three decimals in their badge.
+    const plain = render(<ChartBars items={WEEK} previous={PREV} />).container;
+    const plainPlot = plain.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plainPlot.getBoundingClientRect = () => ({ left: 0, width: 280 }) as DOMRect;
+    fireEvent.pointerDown(plainPlot, { clientX: 220, pointerId: 1 });
+    expect(plain.querySelector('.mds-chart-bars-badge')?.textContent).toContain('176.000');
+  });
+
+  it('without the axis the release still restores the badge (23.13 unchanged for the other charts)', () => {
+    const { container } = render(<ChartBars items={WEEK} />);
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 280 }) as DOMRect;
+    fireEvent.pointerDown(plot, { clientX: 220, pointerId: 1 });
+    expect(container.querySelector('.mds-chart-bars-badge')).not.toBeNull();
+    fireEvent.pointerUp(plot, { pointerId: 1 });
+    expect(container.querySelector('.mds-chart-bars-badge')).toBeNull();
+  });
+
+  it('the approved bars and days: brand-logo days at radius 5, the previous at 7, «اليوم» in the brand text colour, 12/16 days and digits', () => {
+    render(<ChartBars items={WEEK} previous={PREV} axis />);
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-bar\s*\{[^}]*background-color:\s*var\(--mds-color-brand-logo\)/);
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-bar\s*\{[^}]*border-radius:\s*var\(--mds-radius-chart-bar\) var\(--mds-radius-chart-bar\) 0 0/);
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-bar--latest\s*\{[^}]*background-color:\s*var\(--mds-role-chart-highlight\)/);
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-previous\s*\{[^}]*var\(--mds-radius-chart-bar-previous\)/);
+    expect(css).toMatch(/\[data-ds-label='latest'\] \.mds-chart-bars-label-text\s*\{[^}]*color:\s*var\(--mds-color-brand-signal-text\)/);
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-label-text\s*\{[^}]*font-size:\s*var\(--mds-type-micro-size\)/);
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-badge\s*\{[^}]*inset-block-start:\s*calc\(-1 \* var\(--mds-size-chart-badge-lift\)\)/);
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-badge\s*\{[^}]*background-color:\s*var\(--mds-color-text-primary\)/);
+    expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-body\s*\{[^}]*margin-block-start:\s*calc\(var\(--mds-space-12\) \+ var\(--mds-space-14\)\)/);
+  });
+});
