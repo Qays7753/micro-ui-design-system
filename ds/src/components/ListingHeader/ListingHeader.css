@@ -21,20 +21,33 @@
   overflow-wrap: anywhere;
 }
 
-/* The price row: the parts on one line, 4 apart (the model's unit gap). */
+/* The price row: the parts on one line, 4 apart (the model's unit gap).
+   The row carries the amount's type — 24/34/600 in the display font (the
+   model's `.dpr .nm`) — and Money (size="inherit") takes it from here, as
+   the simulator drew it; the small parts below override it. The row wraps
+   (D10): a long amount or a long unit word drops to its own line instead of
+   leaving the screen. */
 .mds-listing-header-price {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
   gap: var(--mds-space-4);
   margin: 0;
-}
-
-/* The amount: 24/34/600 in the display font (the model's `.dpr .nm`). */
-.mds-listing-header-amount {
   font-family: var(--mds-type-number-price-font);
   font-size: var(--mds-type-number-price-size);
   line-height: var(--mds-type-number-price-line);
   font-weight: var(--mds-type-number-price-weight);
+}
+
+/* The amount: the shared fit (lib/fit-amount) writes its step on the Money
+   element; the price's own tokens are the fallback, so a price that fits
+   keeps the model's 24/34. */
+.mds-listing-header-price .mds-money {
+  font-size: var(--mds-fit-size, var(--mds-type-number-price-size));
+  line-height: var(--mds-fit-line, var(--mds-type-number-price-line));
+  /* the amount's box is exactly its line (the model's 34): Money's visual
+     is 3 taller than its own line (two fonts on one baseline) */
+  block-size: var(--mds-fit-line, var(--mds-type-number-price-line));
 }
 
 /* «من» and «/ رول»: 14 in the body's line, weight 400, text-secondary

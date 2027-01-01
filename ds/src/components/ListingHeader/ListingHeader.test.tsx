@@ -17,7 +17,7 @@ describe('ListingHeader (MICRO-MARKET-2.0 §3.2, S12)', () => {
     );
     const root = container.querySelector('header.mds-listing-header') as HTMLElement;
     expect(root.querySelector('h2')!.textContent).toBe(TITLE);
-    expect(root.querySelector('.mds-listing-header-amount')!.textContent).toContain('6.300');
+    expect(root.querySelector('.mds-money')!.textContent).toContain('6.300');
     expect(root.querySelector('.mds-listing-header-price-part')!.textContent).toBe('/ رول');
     expect(root.querySelector('.mds-listing-header-price-part')!.className).not.toContain('--note');
     // C2.4 (isolate.tsx glueSeparators): « · » rides non-breaking spaces so it never starts nor ends a line
@@ -46,7 +46,7 @@ describe('ListingHeader (MICRO-MARKET-2.0 §3.2, S12)', () => {
     const { container } = render(<ListingHeader title={TITLE} price={{ byRequest: true }} />);
     const note = container.querySelector('.mds-listing-header-price--note') as HTMLElement;
     expect(note.textContent).toBe(ar['listing.priceOnRequest'].text);
-    expect(container.querySelector('.mds-listing-header-amount')).toBeNull();
+    expect(container.querySelector('.mds-money')).toBeNull();
     expect(container.querySelector('.mds-listing-header-price-part')).toBeNull();
   });
 
@@ -65,9 +65,10 @@ describe('ListingHeader (MICRO-MARKET-2.0 §3.2, S12)', () => {
     const title = css.split('.mds-listing-header-title {')[1]?.split('}')[0] ?? '';
     expect(title).toContain('margin: var(--mds-space-16) 0 0');
     expect(title).toContain('var(--mds-type-title-detail-size)');
-    const amount = css.split('.mds-listing-header-amount {')[1]?.split('}')[0] ?? '';
-    expect(amount).toContain('var(--mds-type-number-price-size)');
-    expect(amount).toContain('var(--mds-type-number-price-weight)');
+    const price = css.split('.mds-listing-header-price {')[1]?.split('}')[0] ?? '';
+    expect(price).toContain('var(--mds-type-number-price-size)');
+    expect(price).toContain('var(--mds-type-number-price-line)');
+    expect(price).toContain('var(--mds-type-number-price-weight)');
     const part = css.split('.mds-listing-header-price-part {')[1]?.split('}')[0] ?? '';
     expect(part).toContain('var(--mds-type-label-size)');
     expect(part).toContain('var(--mds-color-text-secondary)');
