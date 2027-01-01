@@ -6,6 +6,8 @@ import { ar, getMoneyTexts,} from '../../i18n/ar';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { tokens } from '../../tokens/tokens';
 import { HeroSurface } from './HeroSurface';
+import type { HeroSurfaceProps } from './HeroSurface.types';
+import { FIT_LADDERS } from '../../lib/fit-amount';
 import { HeroSurfaceStates } from './HeroSurface.states';
 
 const LABEL = ar['nav.finance'].text;
@@ -675,5 +677,164 @@ describe('HeroSurface time direction (4-dashboard §3, ROUND-FIX د1)', () => {
     // The dot is on the LAST point (the right end), at its height.
     expect(Number(m[1])).toBe(xs[xs.length - 1]);
     expect(Number(m[2])).toBeCloseTo(points[points.length - 1][1], 2);
+  });
+});
+
+describe('HeroSurface profit card (4-dashboard §4.1, ROUND-FIX د2 — D01/D02/D03)', () => {
+  const NOW = [43.4, 38, 46.9, 55.3, 53.5, 63.1, 70.8, 69.6, 79.5, 88.2, 94.7, 93.5, 104.6, 111.5, 118];
+  const PREV = [46.3, 46.3, 45.1, 52.3, 57.7, 56.5, 64.3, 69, 67.8, 74.4, 78.6, 85.2, 88.5, 94.1, 100.1];
+  const card = (extra: Partial<HeroSurfaceProps> = {}) => (
+    <AmountVisibilityProvider>
+      <HeroSurface
+        label="صافي ربحك هذا الشهر"
+        value="250"
+        trailing="د"
+        direction={<span>أعلى من الشهر الماضي بـ 60 د</span>}
+        split={{ in: { value: '890', whole: true, change: <>17%</> }, out: { value: '640', change: <>12%</> } }}
+        draft={NOW}
+        trend={{ previous: PREV, label: 'الشهر الماضي' }}
+        start="1 آذار"
+        onChange={() => {}}
+        {...extra}
+      />
+    </AmountVisibilityProvider>
+  );
+
+  it('the approved order: name and eye, the number (44, its unit inside the run), the comparison line, the large line, «اليوم» · the key · the start date, then «دخل» and «خرج»', () => {
+    const { container } = render(card());
+    const root = container.querySelector('.mds-hero-surface') as HTMLElement;
+    expect(root.classList.contains('mds-hero-surface--profit')).toBe(true);
+    const order = ['.mds-hero-header', '.mds-hero-amount', '.mds-hero-line', '.mds-hero-profit-chart', '.mds-hero-profit-axis', '.mds-hero-split']
+      .map((sel) => Array.from(root.children).indexOf(root.querySelector(':scope > ' + sel) as Element));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    // The unit is INSIDE the value run (it follows the fitted number), none outside.
+    const value = root.querySelector('.mds-hero-value') as HTMLElement;
+    expect(value.classList.contains('mds-hero-value--profit')).toBe(true);
+    expect(value.querySelector('.mds-hero-unit--profit')?.textContent).toBe('د');
+    expect(root.querySelector('.mds-hero-visual > .mds-hero-unit')).toBeNull();
+    // The axis row: «اليوم» first (the right in RTL), the key with its label between, the start date last.
+    const axis = root.querySelector('.mds-hero-profit-axis') as HTMLElement;
+    const words = Array.from(axis.children).map((c) => c.textContent);
+    expect(words[0]).toBe(ar['dateWord.today'].text);
+    expect(words[1]).toContain('الشهر الماضي');
+    expect(words[2]).toBe('1 آذار');
+  });
+
+  it('the large line: the area filled from zero (no value below zero), the previous line behind it, the white line and the «now» point at the LAST value on the right', () => {
+    const { container } = render(card());
+    const svg = container.querySelector('.mds-hero-profit-svg') as SVGSVGElement;
+    expect(svg.getAttribute('viewBox')).toBe('0 0 358 132');
+    const line = svg.querySelector('.mds-hero-profit-line') as SVGPolylineElement;
+    const pts = line.getAttribute('points')!.split(' ').map((p) => p.split(',').map(Number));
+    expect(pts.length).toBe(NOW.length);
+    // x grows to the right (د1), the first point at the approved inset 16 and the last at 342.
+    expect(pts[0][0]).toBe(16);
+    expect(pts[pts.length - 1][0]).toBe(342);
+    // The scale runs from zero at the base (132) to the top value at the pad (14).
+    expect(pts[NOW.length - 1][1]).toBe(14);
+    const lowest = Math.min(...NOW);
+    expect(pts[NOW.indexOf(lowest)][1]).toBeCloseTo(132 - (lowest / 118) * 118, 1);
+    expect(container.querySelector('.mds-hero-profit-area')).not.toBeNull();
+    expect(container.querySelector('.mds-hero-profit-zero')).toBeNull();
+    const prev = svg.querySelectorAll('.mds-hero-profit-previous');
+    expect(prev.length).toBe(1);
+    expect((prev[0] as SVGPolylineElement).getAttribute('points')!.split(' ').length).toBe(PREV.length);
+    const dot = svg.querySelector('.mds-hero-sparkline-dot') as SVGPathElement;
+    expect(dot.getAttribute('d')).toMatch(/^M 342\.00 14\.00 L 342\.00 14\.00$/);
+    expect(dot.getAttribute('stroke-width')).toBe('12');
+    const ring = svg.querySelector('.mds-hero-profit-dot-ring') as SVGPathElement;
+    expect(ring.getAttribute('stroke-width')).toBe('18');
+  });
+
+  it('D03 — a value below zero: the ZERO line at its true place, no area, the line and the point below it', () => {
+    const { container } = render(card({ draft: [0, 41, 20, -12, -85], trend: { previous: [0, 48, 86, 118, 190] } }));
+    const svg = container.querySelector('.mds-hero-profit-svg') as SVGSVGElement;
+    expect(container.querySelector('.mds-hero-profit-area')).toBeNull();
+    const zero = svg.querySelector('.mds-hero-profit-zero') as SVGLineElement;
+    // Scale [-85, 190] over [118, 14]: zero at 14 + (190 / 275) × 104.
+    expect(Number(zero.getAttribute('y1'))).toBeCloseTo(14 + (190 / 275) * 104, 1);
+    const pts = (svg.querySelector('.mds-hero-profit-line') as SVGPolylineElement).getAttribute('points')!.split(' ').map((p) => p.split(',').map(Number));
+    expect(pts[4][1]).toBeCloseTo(118, 1);
+    expect(pts[1][1]).toBeCloseTo(14 + ((190 - 41) / 275) * 104, 1);
+    const dot = svg.querySelector('.mds-hero-sparkline-dot') as SVGPathElement;
+    expect(Number(/M [\d.]+ ([\d.]+)/.exec(dot.getAttribute('d')!)![1])).toBeCloseTo(118, 1);
+  });
+
+  it('a null previous point breaks its line at its place (two polylines, no shifted points)', () => {
+    const { container } = render(card({ trend: { previous: [1, 2, null, 4, 5, ...PREV.slice(5)] } }));
+    const runs = container.querySelectorAll('.mds-hero-profit-previous');
+    expect(runs.length).toBe(2);
+    const second = (runs[1] as SVGPolylineElement).getAttribute('points')!.split(' ')[0].split(',').map(Number);
+    // The run after the gap starts at index 3's x: 16 + 3/14 × 326.
+    expect(second[0]).toBeCloseTo(16 + (3 / 14) * 326, 1);
+  });
+
+  it('no previous period (5.2): no faint line and no key — «اليوم» and the start date stay', () => {
+    const { container } = render(card({ trend: undefined }));
+    expect(container.querySelector('.mds-hero-profit-previous')).toBeNull();
+    expect(container.querySelector('.mds-hero-profit-key')).toBeNull();
+    expect(container.querySelector('.mds-hero-profit-start')?.textContent).toBe('1 آذار');
+  });
+
+  it('D02 — hidden amounts: the number and the amounts show «••••», the ratios leave, the comparison line keeps its place, the drawing and the axis row stay', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <HeroSurface
+          label="صافي ربحك هذا الشهر"
+          value="250"
+          trailing="د"
+          split={{ in: { value: '890', change: <>17%</> }, out: { value: '640', change: <>12%</> } }}
+          draft={NOW}
+          trend={{ previous: PREV, label: 'الشهر الماضي' }}
+          start="1 آذار"
+          onChange={() => {}}
+        />
+      </AmountVisibilityProvider>,
+    );
+    const root = container.querySelector('.mds-hero-surface') as HTMLElement;
+    expect(root.querySelector('.mds-hero-value')?.textContent).toContain(getMoneyTexts().hiddenGlyph);
+    expect(root.querySelector('.mds-hero-value')?.textContent).not.toContain('250');
+    expect(root.querySelectorAll('.mds-hero-split-change')).toHaveLength(0);
+    expect(root.querySelectorAll('.mds-hero-split .mds-money--hidden')).toHaveLength(2);
+    expect(root.querySelector('.mds-hero-line')).not.toBeNull();
+    expect(root.querySelector('.mds-hero-profit-line')).not.toBeNull();
+    expect(root.querySelector('.mds-hero-profit-previous')).not.toBeNull();
+    expect(root.querySelector('.mds-hero-sparkline-dot')).not.toBeNull();
+    expect(root.querySelector('.mds-hero-profit-axis')?.textContent).toContain('1 آذار');
+    expect(root.textContent).not.toContain('890');
+    expect(root.textContent).not.toContain('640');
+  });
+
+  it('`whole` reaches the amounts (the dashboard draws whole dinars, §5.2)', () => {
+    const { container } = render(card());
+    const amounts = Array.from(container.querySelectorAll('.mds-hero-split .mds-money')).map((m) => m.textContent);
+    expect(amounts[0]).toContain('890');
+    expect(amounts[0]).toContain('دينار'); // the whole-dinar reader word, not «890.000 ديناراً»
+    expect(amounts[0]).not.toContain('.000');
+    // Without `whole` the second cell keeps the three decimals.
+    expect(amounts[1]).toContain('640.000');
+  });
+
+  it('the 44 number has its own fit ladder and type; the card\'s rules live under --profit (every other hero untouched)', () => {
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    expect(css).toMatch(/\.mds-hero-value--profit\s*\{[^}]*font-size:\s*var\(--mds-fit-size,\s*var\(--mds-type-display-profit-size\)\)/);
+    expect(css).toMatch(/\.mds-hero-surface--profit\s*\{[^}]*padding:\s*var\(--mds-space-20\) var\(--mds-space-16\) 0/);
+    expect(css).toMatch(/\.mds-hero-profit-chart\s*\{[^}]*block-size:\s*var\(--mds-size-hero-profit-height\)/);
+    expect(css).toMatch(/\.mds-hero-profit-previous\s*\{[^}]*stroke-opacity:\s*0\.55/);
+    expect(FIT_LADDERS.profit[0]).toMatchObject({ size: 'var(--mds-type-display-profit-size)' });
+  });
+
+  it('a hero without `split` keeps its look: no profit class, the small line, the unit outside the run', () => {
+    const { container } = render(
+      <AmountVisibilityProvider>
+        <HeroSurface label="المالية" value="1,245.750" trailing="د" draft={[9.1, 8.4, 9.6]} onChange={() => {}} />
+      </AmountVisibilityProvider>,
+    );
+    const root = container.querySelector('.mds-hero-surface') as HTMLElement;
+    expect(root.classList.contains('mds-hero-surface--profit')).toBe(false);
+    expect(root.querySelector('.mds-hero-sparkline-line')).not.toBeNull();
+    expect(root.querySelector('.mds-hero-profit-chart')).toBeNull();
+    expect(root.querySelector('.mds-hero-visual > .mds-hero-unit')?.textContent).toBe('د');
   });
 });

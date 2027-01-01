@@ -63,6 +63,29 @@ export declare const FIT_LADDERS: {
         size: string;
         line: string;
     }>];
+    /** 4-dashboard §4.1 (ROUND-FIX د2): the profit card's 44 number (HeroSurface `split`). */
+    readonly profit: readonly [Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>, Readonly<{
+        size: string;
+        line: string;
+    }>];
     /** amount-input digits: the AmountField input. */
     readonly input: readonly [Readonly<{
         size: string;
