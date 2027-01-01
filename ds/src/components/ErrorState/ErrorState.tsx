@@ -51,6 +51,10 @@ export function ErrorState({
           /* §1.21-2 «بنبرة neutral»: the neutral color pair rides the
              banner's `locked` tone (the offline pair is problem-colored). */
           tone="locked"
+          /* R1/14 (lib-review الدفعة 1، البند 14) والبند 349: الأيقونة
+             أيقونة الاتصال كما في الحالة الأخرى للمكوّن نفسه — لا القفل،
+             فيظن المستخدم أنه ممنوع. الزوج المحايد يبقى من النغمة. */
+          leading={<OfflineIcon />}
           label={`${t('errorState.updateFailed')} · ${caption}`}
           trailing={
             onRetry ? (
