@@ -2835,6 +2835,7 @@
 - **ds-sim-raw:** `ds/sim/src/sim.css: 22 < pinned 24 — lower the pin to 24` على main بعد الدمج (آخر تعديل sim.css في دمج 24e1fedeb)؛ المطلوب من حاذف القاعدتين إنزال المثبّت إلى 22.
 - **ds-dup:** `Radio.css:81` و`FundPicker.css:93` يشتركان في كتلة 5 إعلانات (‏`display: inline-flex; align-items: center; gap: …`) من رفعة الخامس 44c0ee423 (سطر خطأ Checkbox/Radio)؛ المطلوب من صاحبها فصل إحداهما (كتلة مشتركة أو صنف مختلف).
 - **الحالة:** مفتوحة عند صاحب كل تعديل.
+- **الحالة (الخامس، 1/1/2027) — ds-dup:** أُغلق بتغيير Radio وحده: سطر خطأ Radio صار من النمط المشترك `mds-field-error-row` (‏base.css — display flex، فجوة 4، لون المشكلة، field-to-help) ومعه `role="alert"` كما في NameField وDatePicker، و`Radio.css` لا يكرّر الكتلة (علم المكوّن وخط caption وحده). القياس في المختبر (chromium، 360): قبل وبعد سواء — 100%: ‏x271 w73 h20؛ 200%: ‏x218 w126 h40. اختبار R2/19 في Radio محدّث. `ds-dup`: 1 ok. ds-sim-raw في هذا البند أغلقه الرابع.
 
 ### 330. طلب رموز للرابع: خياران `previous` و`axis` في `ChartBars` وخط الفترة الماضية في `HeroSurface` (ROUND-FIX ب4، لوحة المؤشرات §4.1/§4.4) — 1/1/2027
 - **الخلفية:** المعتمد (`micro-final/4-dashboard/MICRO-DASHBOARD.html` ‏`.cl`): عمود اليوم 14، وخلفه عمود الأسبوع الماضي 26 بلون `surface-edge` (استدارة علوية 7)، وعمود أرقام المحور بعرض 30 على بعد 8 من الرسم، وثلاثة خطوط 1 بلون `line-table`. وفي البطل (§4.1): الخط الحالي أبيض 2.5 وخلفه خط الفترة الماضية باهت 1.5. اليوم `ChartBars` يعتمد على `size.bar-max-width` و`quality.bar-width-ratio` ولا رمز لهذه القيم؛ و`HeroSurface.css` يستعمل `border.signal-line` (‏2) للخط الصغير.
@@ -2851,6 +2852,7 @@
 - **الدليل:** `uv run python tools/ds-gates/ds-measure.py --engine chromium`.
 - **المطلوب من الخامس:** عيّنة سطر الخطأ تتسع على خط 200% (الصف يلتفّ أو المربع يبقى بجانب الكلام بفجوة ‏12) بلا تغيير في المواصفة.
 - **الحالة:** مفتوحة عند الخامس.
+- **الحالة (الخامس، 1/1/2027):** أُغلق — السبب: عمود نص Checkbox كان `flex: 0 1 auto` فحين يعرض التسمية الطويلة («إضافة إلى متتبّع الطلبات») على 360/200% يزيد على ما بقي من الصف، ينزل سطراً كاملاً تحت المربع (`flex-wrap` من R2/19) فيقيس الفحص تداخلاً −10. الإصلاح: `.mds-checkbox > .mds-control-text { flex: 1 1 0 }` — العمود يأخذ ما بقي بجانب المربع فيلتفّ نصه في مكانه. القياس (chromium): قبل — النص 250×104 تحت المربع، الفجوة −10؛ بعد — الفجوة 12 على 100% و200%، وds-measure خضراء محركين (chromium وwebkit). المواصفة لم تتغير.
 
 ### 366. بوابة `ds-props` حمراء على main بخاصية `typed` في DatePicker خارج معجم 23.18 — للثالث (رصد الوكيل الرابع، 1/1/2027)
 - **الرصد (الرابع، على الشجرة المدموجة مع main ‏8596fc472):** `uv run python tools/ds-gates/ds-props.py` يعطي ‏1 ok و4 فاشلة: ‏`ds/src/components/DatePicker/DatePicker.types.ts:26 prop 'typed' is outside the unified 23.18 vocabulary` مع خاصيتَي ObjectRow ‏`leadingTone` و`trailingBeside` (البند 303 مفتوح للثالث). الخاصية من رقعة لوحة الإدارة للثالث (‏7c5aadf66: التاريخ المكتوب ‏DD/MM/YYYY).
