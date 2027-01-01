@@ -410,11 +410,14 @@ export function AskPanel({
       }
     />
   ) : null;
-  const voiceLine: { kind: 'permission' | 'unsupported' | 'silence' | 'minute' | 'hint' | 'press'; text: string } | null =
-    permissionDenied
-      ? { kind: 'permission', text: t('voice.permission') }
-      : !supported
-        ? { kind: 'unsupported', text: t('voice.unsupported') }
+  /* ASK-2 (§4 البند 12): إخفاء صامت حين لا يكون الصوت جاهزاً — المتصفح
+     بلا تعرف صوتي: لا ميكروفون (VoiceInput بلا زر)، ولا سطر يشرح ذلك،
+     ولا تلميح للضغط المطول من المضيف؛ السطر الدلالي نفسه يغيب. */
+  const voiceLine: { kind: 'permission' | 'silence' | 'minute' | 'hint' | 'press'; text: string } | null =
+    !supported
+      ? null
+      : permissionDenied
+        ? { kind: 'permission', text: t('voice.permission') }
         : voiceNote === 'silence'
           ? { kind: 'silence', text: t('voice.heardNothing') }
           : voiceNote === 'minute'

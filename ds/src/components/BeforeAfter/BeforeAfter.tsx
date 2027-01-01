@@ -144,7 +144,7 @@ function MoneyRow({ hidden, ...row }: { label: string; now: MoneyInput; after: M
       <dd className="mds-before-after-values">
         {/* §3: NOW — 15 caption, text-secondary (Money muted carries the
             rest color; the hidden bullets come from the wrapping provider). */}
-        <Money value={row.now} muted size="md" className="mds-before-after-now" />
+        <Money value={row.now} muted size="inherit" className="mds-before-after-now" />
         {/* R3/6 (ROUND-FIX ب6): the arrow sits WITH the second number —
             inside the after group — so on the 200% font both drop to the
             next line together and the arrow is never left alone at the
@@ -157,8 +157,13 @@ function MoneyRow({ hidden, ...row }: { label: string; now: MoneyInput; after: M
             Below zero renders red (Money's own «−») with the «تحت الصفر»
             badge beside it (V04). */}
         <span className="mds-before-after-after">
-          <BecomesIcon size={16} className="mds-before-after-arrow" />
-          <Money value={row.after} size="md" className="mds-before-after-after-money" />
+          {/* ROUND-FIX د6: the arrow and the number stay ONE nowrap unit;
+              the badge is its sibling and drops under it when the line
+              cannot host it (at 320/200% it escaped the card by 32). */}
+          <span className="mds-before-after-after-num">
+            <BecomesIcon size={16} className="mds-before-after-arrow" />
+            <Money value={row.after} size="inherit" className="mds-before-after-after-money" />
+          </span>
           {below ? <StatusBadge tone="problem" label={t('beforeAfter.belowZero' as ArKey)} /> : null}
         </span>
       </dd>

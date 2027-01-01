@@ -908,6 +908,17 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* 23.2: السطر المعطّل يُرى معطّلاً — رموز التعطيل نفسها في المكتبة. */
+.mds-ask-panel-notice:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-ask-panel-notice:disabled:active {
+  background-color: var(--mds-color-disabled-bg);
+}
+
 /* الأيقونة بجانب السطر دائماً، ولو انكسر على سطرين. */
 .mds-ask-panel-saved,
 .mds-ask-panel-saved .mds-inline-banner-row {

@@ -6660,6 +6660,14 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "سطر البائع";
     };
+    'lab.h.listingHeader': {
+        readonly kind: "title";
+        readonly text: "رأس تفاصيل الإعلان";
+    };
+    'lab.h.resultLine': {
+        readonly kind: "title";
+        readonly text: "سطر النتائج";
+    };
     'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";

@@ -377,13 +377,15 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     expect(mic!.disabled).toBe(true);
   });
 
-  test('حالة 11 (عدم الدعم): لا زر mic أصلاً وسطر «التسجيل غير متاح»، والمحادثة للكتابة', async () => {
+  // ASK-2 §4 البند 12 (1/1/2027): إخفاء صامت حين لا يكون الصوت جاهزاً — كان سطر
+  // «التسجيل غير متاح في هذا المتصفح. اكتب طلبك.» يظهر؛ الآن لا زر ولا سطر.
+  test('حالة 11 (عدم الدعم): إخفاء صامت — لا زر mic ولا سطر، والمحادثة للكتابة', async () => {
     renderAskScreen([{ type: 'toggles/set', patch: { voice: 'unsupported' } }]);
     await settle(300);
     expect(screen.queryByRole('button', { name: 'ابدأ التسجيل' })).toBeNull();
-    expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
-      'التسجيل غير متاح في هذا المتصفح. اكتب طلبك.',
-    );
+    expect(document.querySelector('.mds-ask-panel-voice-notice')).toBeNull();
+    expect(screen.queryByText(/التسجيل غير متاح/)).toBeNull();
+    expect(screen.getByLabelText('اكتب سؤالك لمايكرو')).toBeTruthy();
     expect(document.querySelector('.mds-voice-wave')).toBeNull();
   });
 

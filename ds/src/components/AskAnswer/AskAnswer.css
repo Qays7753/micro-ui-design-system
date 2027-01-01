@@ -329,6 +329,16 @@
   color: var(--mds-color-brand-anchor-pressed);
 }
 
+/* 23.2: زر معطّل يُرى معطّلاً — رموز التعطيل نفسها في أزرار المكتبة. */
+.mds-ask-answer-explain-link:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-ask-answer-explain-link:disabled:active {
+  background-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mds-ask-answer-explain-body {
     animation: none;

@@ -8,10 +8,11 @@
 import { useState } from 'react';
 import {
   AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
-  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ContactBar, ContextBar, DeliveryIcon,
+  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ClockIcon, ContactBar, ContextBar, DeliveryIcon,
+  ForwardIcon, FundCashIcon,
   FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
-  MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
-  PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
+  ListingHeader, MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
+  PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ResultLine, ReportSheet, SaveIcon, SearchField, Section,
   SelectedIcon, SellerLine, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, ToolRow, UsedIcon,
   CATEGORY_ART,
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
@@ -219,6 +220,12 @@ function GalleryGarden() {
   const [viewer, setViewer] = useState(false);
   const [saved, setSaved] = useState(false);
   const [savedLight, setSavedLight] = useState(false);
+  /* البند 382: كل ضغطة تترك أثراً مرئيًا — لعيّنتَي الأزرار فوق الصورة سطر
+     نتيجة بعدّاد (قانون المختبر، البند 256)، ولكل عيّنة مؤشرها الخاص حتى
+     لا يُحرّك سهمُ عيّنةٍ أخرى صورَها. */
+  const [s12Log, s12Press] = usePressLog('احفظ الإعلان');
+  const [s12Idx, setS12Idx] = useState(0);
+  const [darkLog, darkPress] = usePressLog('سهم المعرض');
   const [reviewPresses, setReviewPresses] = useState(0);
   const four = [
     { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
@@ -247,24 +254,27 @@ function GalleryGarden() {
           dots="overlay"
           tone="light"
           indent="frame"
-          value={idx}
-          onChange={setIdx}
+          value={s12Idx}
+          onChange={(v) => { setS12Idx(v); s12Press('سهم المعرض'); }}
           overlays={{ end: (
-            <button type="button" aria-label="احفظ الإعلان" onClick={() => setSaved(!saved)} aria-pressed={saved}>
+            <button type="button" aria-label="احفظ الإعلان" onClick={() => { setSaved(!saved); s12Press('احفظ الإعلان'); }} aria-pressed={saved}>
               <SaveIcon size={20} weight={saved ? 'fill' : 'regular'} />
             </button>
           ) }}
         />
+        {s12Log ? <PressLog text={s12Log} /> : null}
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">overlays بلون dark الافتراضي وبعد default — معطّل</span>
         <Gallery
           items={four}
+          onChange={() => darkPress('سهم المعرض')}
           overlays={{ end: (
             <button type="button" aria-label="احفظ الإعلان" disabled onClick={() => setSavedLight(!savedLight)}>
               <SaveIcon size={20} weight={savedLight ? 'fill' : 'regular'} />
             </button>
           ) }}
         />
+        {darkLog ? <PressLog text={darkLog} /> : null}
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
         {/* The app's OWN trigger stays mounted in its own row (the 4.11
@@ -752,6 +762,125 @@ function SellerLineGarden() {
   );
 }
 
+/** سطر النتائج (MICRO-R7 3/10-search §2، MICRO-MARKET-2.0 §2.4). */
+function ResultLineGarden() {
+  const [sort, setSort] = useState<'الأحدث' | 'الأعلى تقييماً'>('الأحدث');
+  const [sortPresses, setSortPresses] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">العدد وحده</span>
+        <ResultLine count="12 إعلانًا" />
+      </div>
+      <div className="lab-row lab-row--full" data-ds-check="result-line-sort"><span className="lab-label">العدد مع اختيار الترتيب — يتبدل بالضغط</span>
+        <ResultLine count="12 إعلانًا" sort={sort} onSort={() => { setSort((s) => (s === 'الأحدث' ? 'الأعلى تقييماً' : 'الأحدث')); setSortPresses((n) => n + 1); }} />
+        <span className="lab-tech">{`ضغطات الترتيب ${sortPresses}`}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">جملة عدد طويلة على 320 وخط 200%</span>
+        <ResultLine count="نتيجة واحدة من قسم التغليف في إربد" sort="الأعلى تقييماً" onSort={() => {}} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')} — بطاقة تقول ماذا تفعل</span>
+        <ResultLine
+          count="لا نتائج"
+          none={{
+            heading: 'لا نتائج بهذا التحديد',
+            label: 'جرّب إزالة اختيار واحد، أو امسح الكل.',
+            trailing: <Button variant="primary" onPress={() => {}}>{t('searchFilters.clearAll')}</Button>,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** رأس تفاصيل الإعلان (MICRO-MARKET-2.0 §3.2، S12). */
+function ListingHeaderGarden() {
+  const LINES = ['جديد', 'الزرقاء', 'منذ أسبوع'];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">سعر ثابت</span>
+        <ListingHeader title="ملصقات مطبوعة باركود، رول 1000 ملصق" price={{ amount: 6.3, unit: 'رول' }} lines={LINES} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">السعر حسب الكمية</span>
+        <ListingHeader title="ملصقات مطبوعة باركود، رول 1000 ملصق" price={{ prefix: 'من', amount: 6.3, unit: 'رول' }} lines={LINES} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">يبدأ من</span>
+        <ListingHeader title="شريك تغليف شفاف 500 م" price={{ prefix: 'يبدأ من', amount: 18.9 }} lines={LINES} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">السعر عند التواصل</span>
+        <ListingHeader title="كرتون مموج مزدوج 30×40 سم" price={{ byRequest: true }} lines={['مستعمل', 'إربد', 'منذ يومين']} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل ومبلغ من 7 أرقام على 320 وخط 200%</span>
+        <ListingHeader
+          title="ملصقات مطبوعة باركود مقاومة للماء والحرارة لصناديق التغليف الكبيرة، رول 1000 ملصق 50×30"
+          price={{ prefix: 'من', amount: 1234567.5, unit: 'كرتونة' }}
+          lines={['مستعمل', 'إربد', '12/2026']}
+        />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * بقية S12 من مكوّنات موجودة (ROUND-FIX §9 — الوكيل الأول 4هـ): صف المورد
+ * (‏ObjectRow داخل Surface)، «كيف تشتري» (‏Surface density=list + ObjectRow مع
+ * أيقونة)، الوصف، السطر الثابت، وزرا الزائر (‏ContactBar بالزوج الافتراضي).
+ * رؤوس الأقام (‏`.mh` في النموذج: 18/28/600، فوقها 24، أدنى 44) لا مكوّن
+ * يرسمها بعد — هنا مرسومة بأصناف النوع نفسها، وأُثبتت للمالك في التقرير.
+ */
+function S12RestGarden() {
+  const [presses, log] = usePressLog('صف المورد');
+  const heading = { margin: '24px 0 0', minHeight: 44, display: 'flex', alignItems: 'center' } as const;
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صف المورد — ObjectRow داخل Surface</span>
+        <div>
+          <h3 className="mds-type-title-card" style={heading}>المورّد</h3>
+          <Surface density="list">
+            <ObjectRow
+              leading="مؤسسة الخطيب للتغليف"
+              label="مؤسسة الخطيب للتغليف"
+              caption={(
+                <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <SelectedIcon size={16} aria-hidden="true" />
+                  {`${t('supplier.verified')} · 6 إعلانات أخرى`}
+                </span>
+              )}
+              trailing={<ForwardIcon size={16} aria-hidden="true" />}
+              trailingBeside
+              density="tight"
+              onPress={() => log('صف المورد')}
+            />
+          </Surface>
+          {presses ? <PressLog text={presses} /> : null}
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">«كيف تشتري» — Surface density=list + ObjectRow</span>
+        <div>
+          <h3 className="mds-type-title-card" style={heading}>كيف تشتري</h3>
+          <Surface density="list">
+            <ObjectRow leading={<MinOrderIcon size={22} aria-hidden="true" />} label="أقل طلب رولان، ثم 2 فأكثر" />
+            <ObjectRow leading={<DeliveryIcon size={22} aria-hidden="true" />} label="يوصّل إلى عمّان، والزرقاء، وإربد، والمفرق" />
+            <ObjectRow leading={<FundCashIcon size={22} aria-hidden="true" />} label="نقداً، أو CliQ، أو تحويل" />
+            <ObjectRow leading={<MapPinIcon size={22} aria-hidden="true" />} label="حي النزهة، الزرقاء" />
+            <ObjectRow leading={<ClockIcon size={22} aria-hidden="true" />} label="السبت إلى الخميس، 8:00 ص إلى 4:00 م"
+              trailing={<StatusBadge tone="done" label={t('title.now')} />} />
+          </Surface>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الوصف والسطر الثابت</span>
+        <div>
+          <h3 className="mds-type-title-card" style={heading}>{t('editor.description')}</h3>
+          <p className="mds-type-body" style={{ margin: 0 }}>ملصقات حرارية بيضاء 50×30 ملم، تناسب طابعات الباركود المعروفة. الطباعة حسب الطلب خلال يومين.</p>
+          <p className="mds-type-caption" style={{ margin: '24px 0 16px' }}>{t('market.bridgeNote')}</p>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">زرا الزائر — ContactBar (الزوج الافتراضي channel؛ هيكل الشريط السفلي هو placement=sticky في عينة M-09)</span>
+        <ContactBar value="079 123 4567" label="مؤسسة الخطيب للتغليف" />
+      </div>
+    </div>
+  );
+}
+
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
   /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
@@ -768,7 +897,9 @@ export const marketSections: DomainSection[] = [
   /* القسم 6 (السوق M-09): تفاصيل الإعلان — الشريط الفرعي والمعرض واللاصق */
   { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
   /* ROUND-FIX §9: الأشكال المعتمدة التي دخلت المكتبة */
+  { id: 'listing-header', name: t('lab.h.listingHeader'), content: <><ListingHeaderGarden /><S12RestGarden /></> },
   { id: 'place-line', name: t('lab.h.placeLine'), content: <PlaceLineGarden /> },
   { id: 'seller-line', name: t('lab.h.sellerLine'), content: <SellerLineGarden /> },
+  { id: 'result-line', name: t('lab.h.resultLine'), content: <ResultLineGarden /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];
