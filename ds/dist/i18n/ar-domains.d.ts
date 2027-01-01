@@ -1312,6 +1312,10 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "غير متاح";
     };
+    readonly 'lab.h.placeLine': {
+        readonly kind: "title";
+        readonly text: "سطر المكان";
+    };
     readonly 'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";
