@@ -325,13 +325,10 @@ body {
    behaves exactly per 23.11 in apps; in the specimen page the inline
    form keeps every other element measurable by the gates (a fixed
    specimen would swallow presses). */
-/* The ASK-2 context specimen (ask2.tsx): the owner's pictures are 360
-   wide — the stage grows from the mini frame's 320 to the picture's width
-   so the turn measures like its picture. */
-.lab-sheet-stage--wide {
-  /* a full phone width: the page margin is given back to the stage, so
-     the sheet panel is exactly the viewport (360 at the picture's width)
-     and the turn measures like its picture (answer 328 wide). */
+/* عيّنة سياق «اسأل 2» (ask2.tsx): صور المالك بعرض الشاشة (360) — المسرح
+   بعرض الهاتف كاملاً (لا إطار 320) فتُقاس المحادثة مثل صورتها: الجواب 328.
+   اسم مستقل عن `--wide` (إطار التابلت عند الوكيل الثالث). */
+.lab-sheet-stage--viewport {
   inline-size: 360px;
   max-width: 360px;
   margin-inline: calc((100% - 360px) / 2);

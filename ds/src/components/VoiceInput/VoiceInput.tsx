@@ -497,9 +497,8 @@ export function VoiceInput({
           {!heard ? <span className="mds-voice-note mds-type-caption">{t('voice.heardNothing')}</span> : null}
           {endedNote ? <span className="mds-voice-note mds-type-caption">{endedNote}</span> : null}
           {permissionDenied ? <span className="mds-voice-note mds-type-caption">{t('voice.permission')}</span> : null}
-          {/* VOICE §4 حالة 11: المتصفح لا يدعم — لا زر أصلاً (supported=false)
-              وهذا السطر يقول لماذا المحادثة للكتابة. */}
-          {!supported ? <span className="mds-voice-note mds-type-caption">{t('voice.unsupported')}</span> : null}
+          {/* VOICE §4 حالة 11 ثم ASK-2 (§4 البند 12): المتصفح لا يدعم — إخفاء
+              صامت: لا زر أصلاً (supported=false) ولا سطر. */}
         </>
       ) : null}
       <span className="mds-visually-hidden" aria-live="polite">{announcement}</span>

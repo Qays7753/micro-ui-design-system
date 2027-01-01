@@ -3,7 +3,7 @@
  * برقم صورة النموذج (states/<id>-360.html) فتُقاس بها على 360؛ تركيبها
  * ونصوصها كما في النموذج (`shared/live.js` في دفعه) حرفاً حرفاً. المكتبة
  * شكل: علامة الرسالة يرسلها التطبيق (القرار 93)، وهي هنا من المكوّن نفسه. */
-import { type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPanel, AskPoints,
   AskReplies, AskSection, AskUserMessage, Button, ChartIcon, CopyIcon, FundWalletIcon, MicroLogo, Money,
@@ -526,11 +526,15 @@ export function Ask2FailuresGarden() {
  * شعري: الشكل المعتمد لكل سياق). */
 export function Ask2PanelContext() {
   const [, log] = usePressLog('اسأل 2');
+  /* #79 (ds-states): ضغطة الميكروفون ترفع عنق التسجيل ويغيب معها — المضيف
+   * يعيد تركيب العيّنة فوراً (نمط حلقة الإغلاق) ليبقى الشكل المقيس على
+   * المسرح وكل زر قابلاً للحل. */
+  const [key, setKey] = useState(0);
   return (
     <div className="lab-row lab-row--full" data-ask2="c06-panel">
       <span className="lab-label">c06 داخل لوحة اسأل — سياق التطبيق · صورة c06</span>
-      <div className="lab-sheet-stage lab-sheet-stage--wide">
-        <AskPanel label="Zman Greens" caption="من: مشروعي الآن" onDismiss={() => log('إغلاق')} onSend={(v) => log(v)}>
+      <div className="lab-sheet-stage lab-sheet-stage--viewport">
+        <AskPanel key={key} label="Zman Greens" caption="من: مشروعي الآن" onDismiss={() => { log('إغلاق'); setKey((k) => k + 1); }} onSuggestion={(s) => log(s)} onSend={(v) => log(v)} onRecordingChange={(on) => { if (on) setKey((k) => k + 1); }}>
           <AskUserMessage label="هل أرفع أسعاري؟" />
           <AskAnswer mark={MARK} actions={copyAction(log)} detail={<Button variant="secondary" onPress={() => log('إضافة التكلفة')}>إضافة التكلفة</Button>} explanation={{ state: 'ready', children: (
             <>
