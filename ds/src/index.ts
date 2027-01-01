@@ -104,6 +104,7 @@ export * from './components/ToolRow';
  * المحاكي تدخل المكتبة — سطر المكان في صف السوق (الوكيل الأول). */
 export * from './components/PlaceLine';
 export * from './components/SellerLine';
+export * from './components/ResultLine';
 export * from './components/InlineBanner';
 export * from './components/EmptyState';
 export * from './components/Skeleton';
