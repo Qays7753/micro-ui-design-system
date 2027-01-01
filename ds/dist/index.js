@@ -26131,7 +26131,7 @@ function U3({
     };
     C.current = ke, ke(), document.fonts?.ready.then(ke).catch(() => {
     });
-    let ye = window.setTimeout(ke, 600);
+    const ye = window.setTimeout(ke, 600);
     if (typeof ResizeObserver > "u" || typeof MutationObserver > "u") return;
     let be = 0, le = 0;
     const Ze = () => {
