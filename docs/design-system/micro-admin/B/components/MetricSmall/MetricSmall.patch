@@ -1,0 +1,454 @@
+diff --git a/ds/src/components/MetricSmall/MetricSmall.css b/ds/src/components/MetricSmall/MetricSmall.css
+index 408fb534b..0148f6b97 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.css
++++ b/ds/src/components/MetricSmall/MetricSmall.css
+@@ -10,3 +10,163 @@
+   width: var(--mds-size-skeleton-hero-160);
+   height: var(--mds-size-skeleton-line-body);
+ }
++
++/* ═══ MICRO-ADMIN (31/12/2026) ═══ */
++
++/* الرقم الذي يفتح قائمته: بطاقة وزر معاً. */
++.mds-metric-small-press,
++.mds-metric-small-group {
++  display: flex;
++  flex-direction: column;
++  align-items: stretch;
++  gap: var(--mds-space-12);
++  box-sizing: border-box;
++  inline-size: 100%;
++  min-inline-size: 0;
++  text-align: start;
++}
++
++.mds-metric-small-press {
++  position: relative;
++  container-type: inline-size;
++  justify-content: flex-start;
++  min-block-size: var(--mds-size-row-with-mark);
++  padding: var(--mds-layout-surface-padding-phone);
++  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
++  border-radius: var(--mds-radius-lg);
++  background-color: var(--mds-color-surface);
++  color: var(--mds-color-text-primary);
++  font: inherit;
++  cursor: pointer;
++}
++
++.mds-metric-small-press--pressed,
++.mds-metric-small-press:active {
++  background-color: var(--mds-role-pressed-on-surface);
++}
++
++@media (hover: hover) and (pointer: fine) {
++  .mds-metric-small-press:not(:disabled):hover {
++    background-color: var(--mds-role-pressed-on-surface);
++  }
++}
++
++.mds-metric-small-press:focus-visible {
++  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
++  outline-offset: var(--mds-border-focus-ring-offset);
++}
++
++/* الاسم يترك مكان السهم مهما طال أو كبر الخط. */
++.mds-metric-small-press .mds-metric-label {
++  padding-inline-end: var(--mds-space-24);
++}
++
++.mds-metric-small-caret {
++  position: absolute;
++  inset-block-start: var(--mds-layout-surface-padding-phone);
++  inset-inline-end: var(--mds-space-12);
++  color: var(--mds-color-text-secondary);
++}
++
++/* مبلغ من سبع خانات والخط 200%: يصغر بقدر البطاقة، ولا يخرج منها. */
++.mds-metric-small-press .mds-money--lg.mds-money--shrunk {
++  font-size: min(var(--mds-type-title-section-size), 13cqi);
++}
++
++.mds-metric-small-press .mds-metric-value,
++.mds-metric-small-group .mds-metric-value {
++  overflow-wrap: anywhere;
++}
++
++.mds-metric-small-press:disabled {
++  cursor: default;
++}
++
++.mds-metric-small-press:disabled .mds-metric-small-caret {
++  visibility: hidden;
++}
++
++.mds-metric-small-press:disabled :is(.mds-metric-label, .mds-metric-value, .mds-metric-unit) {
++  color: var(--mds-color-disabled-fg);
++}
++
++.mds-metric-small-failed {
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-metric-small-retry {
++  font-weight: var(--mds-type-caption-strong-weight);
++  color: var(--mds-color-brand-text);
++}
++
++/* ── فترتان: اسم، ورقم، وشريط لكل واحدة، بمقياس واحد ── */
++.mds-metric-small-compare {
++  display: flex;
++  flex-direction: column;
++  gap: var(--mds-space-8);
++}
++
++.mds-metric-small-period {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: baseline;
++  gap: var(--mds-space-4) var(--mds-space-8);
++}
++
++.mds-metric-small-period-label {
++  color: var(--mds-color-text-secondary);
++  overflow-wrap: anywhere;
++}
++
++.mds-metric-small-period-value {
++  font-variant-numeric: var(--mds-font-numeric);
++}
++
++.mds-metric-small-period--before .mds-metric-small-period-value {
++  color: var(--mds-color-text-secondary);
++}
++
++.mds-metric-small-track {
++  grid-column: 1 / -1;
++  display: block;
++  block-size: var(--mds-space-8);
++  overflow: hidden;
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-color-surface-well);
++}
++
++.mds-metric-small-bar {
++  display: block;
++  block-size: 100%;
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-role-chart-series);
++}
++
++.mds-metric-small-period--before .mds-metric-small-bar {
++  background-color: var(--mds-color-border-field);
++}
++
++.mds-metric-small-change {
++  color: var(--mds-color-text-secondary);
++}
++
++/* المبلغ داخل الجملة بلونها كله: الرقم والفلس والوحدة. */
++.mds-metric-small-change .mds-money,
++.mds-metric-small-change .mds-money * {
++  color: inherit;
++}
++
++.mds-metric-small-change .mds-money {
++  margin-inline-start: var(--mds-space-4);
++}
++
++.mds-metric-small-change--good { color: var(--mds-color-status-done-fg); }
++.mds-metric-small-change--bad { color: var(--mds-color-status-problem-fg); }
++
++.mds-metric-small-wait {
++  display: inline-block;
++  inline-size: var(--mds-size-badge);
++  block-size: var(--mds-space-12);
++  border-radius: var(--mds-radius-2xs);
++  background-color: var(--mds-color-skeleton);
++}
+diff --git a/ds/src/components/MetricSmall/MetricSmall.states.ts b/ds/src/components/MetricSmall/MetricSmall.states.ts
+index aacc01176..192b07dd8 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.states.ts
++++ b/ds/src/components/MetricSmall/MetricSmall.states.ts
+@@ -7,6 +7,11 @@ export const MetricSmallStates = [
+   'missing',
+   'loading',
+   'noDiff',
++  'press',
++  'disabled',
++  'compare',
++  'compareUnknown',
++  'failed',
+ ] as const;
+ 
+ export type MetricSmallStateId = (typeof MetricSmallStates)[number];
+diff --git a/ds/src/components/MetricSmall/MetricSmall.test.tsx b/ds/src/components/MetricSmall/MetricSmall.test.tsx
+index 0b4d6096f..f52d2cab8 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.test.tsx
++++ b/ds/src/components/MetricSmall/MetricSmall.test.tsx
+@@ -1,5 +1,5 @@
+-import { render } from '@testing-library/react';
+-import { describe, expect, it } from 'vitest';
++import { fireEvent, render, screen } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
+ import { ar } from '../../i18n/ar';
+ import { MetricSmall } from './MetricSmall';
+ import { MetricSmallStates } from './MetricSmall.states';
+@@ -27,3 +27,62 @@ describe('MetricSmall (BRIEF 9.3: Metric anatomy at number-lg)', () => {
+     expect(MetricSmallStates).toContain('loading');
+   });
+ });
++
++describe('MICRO-ADMIN: press, compare, failure', () => {
++  const week = { label: 'آخر 7 أيام', previousLabel: 'السبعة قبلها' };
++  const change = (c: HTMLElement) => c.querySelector('.mds-metric-small-change');
++  it('without the new props the markup is Metric alone', () => {
++    const { container } = render(<MetricSmall label={LABEL} value="6" />);
++    expect((container.firstElementChild as HTMLElement).className).toBe('mds-metric mds-metric-small');
++    expect(container.querySelector('button')).toBeNull();
++  });
++  it('is one button that says its name and number; the source link steps aside', () => {
++    const onPress = vi.fn();
++    render(<MetricSmall label="مسجلون" value="6" debt="من 6" onPress={onPress} />);
++    const button = screen.getByRole('button', { name: /مسجلون.*6/ });
++    fireEvent.click(button, { detail: 0 });
++    expect(onPress).toHaveBeenCalledTimes(1);
++    expect(screen.queryByText('من 6')).toBeNull();
++  });
++  it('disabled never opens', () => {
++    const onPress = vi.fn();
++    render(<MetricSmall label="مسجلون" value="0" disabled onPress={onPress} />);
++    fireEvent.click(screen.getByRole('button'), { detail: 0 });
++    expect(onPress).not.toHaveBeenCalled();
++  });
++  it('says the change in words, on one scale', () => {
++    const { container } = render(<MetricSmall label="م" value="6" compare={{ ...week, value: 30, previous: 40, better: 'more' }} />);
++    expect(change(container)!.textContent).toBe('أقل بـ10');
++    expect(change(container)!.className).toContain('--bad');
++    const bars = [...container.querySelectorAll<HTMLElement>('.mds-metric-small-bar')].map((b) => b.style.inlineSize || b.getAttribute('style'));
++    expect(String(bars[0])).toContain('75%');
++    expect(String(bars[1])).toContain('100%');
++  });
++  it('colours only what the app calls good or bad', () => {
++    const { container, rerender } = render(<MetricSmall label="م" compare={{ ...week, value: 9, previous: 5 }} />);
++    expect(change(container)!.className).toContain('--neutral');
++    rerender(<MetricSmall label="م" compare={{ ...week, value: 9, previous: 5, better: 'less' }} />);
++    expect(change(container)!.className).toContain('--bad');
++  });
++  it('an unknown period is «—» and no comparison; a known zero is a zero', () => {
++    const { container, rerender } = render(<MetricSmall label="م" value="1" compare={{ ...week, value: 9, previous: null }} />);
++    expect(change(container)!.textContent).toBe('لا مقارنة بعد');
++    expect(container.textContent).toContain('—');
++    rerender(<MetricSmall label="م" value="0" compare={{ ...week, value: 0, previous: 0 }} />);
++    expect(change(container)!.textContent).toBe('لا تغيّر');
++  });
++  it('money keeps its fils in the difference', () => {
++    const { container } = render(<MetricSmall label="م" compare={{ ...week, value: '8420.500', previous: '7965.250', kind: 'money' }} />);
++    expect(change(container)!.textContent).toContain('455');
++    expect(change(container)!.textContent).toContain('.250');
++  });
++  it('a failed number hides its old value and retries', () => {
++    const onRetry = vi.fn();
++    const onPress = vi.fn();
++    const { container } = render(<MetricSmall label="م" value="6" onPress={onPress} onRetry={onRetry} />);
++    expect(container.querySelector('.mds-metric-value')!.textContent).toContain('—');
++    fireEvent.click(screen.getByRole('button'), { detail: 0 });
++    expect(onRetry).toHaveBeenCalledTimes(1);
++    expect(onPress).not.toHaveBeenCalled();
++  });
++});
+diff --git a/ds/src/components/MetricSmall/MetricSmall.tsx b/ds/src/components/MetricSmall/MetricSmall.tsx
+index f1dbd6ac7..82cb66803 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.tsx
++++ b/ds/src/components/MetricSmall/MetricSmall.tsx
+@@ -6,21 +6,105 @@
+  * the baseline, diff with arrow and word in the state color, one source
+  * line, skeleton when loading (the small 120×24 shape), «—» in the
+  * value's own typography.
++ *
++ * MICRO-ADMIN (31/12/2026): `onPress`, `compare` and `onRetry`. Without
++ * them the markup is the one it was, node for node.
+  */
+-import type { MetricSmallProps } from './MetricSmall.types';
++import { RowCaretIcon } from '../../icons';
++import { t } from '../../i18n/ar';
++import { useAmountVisibility } from '../../lib/amount-visibility';
++import { formatCount } from '../../lib/format-money';
++import { usePress } from '../../lib/use-press';
++import type { MetricSmallCompare, MetricSmallProps } from './MetricSmall.types';
+ import { Metric } from '../Metric/index';
++import { Money } from '../Money/index';
+ import './MetricSmall.css';
+ 
+-export function MetricSmall({ size: _size, ...props }: MetricSmallProps) {
++export function MetricSmall({ size: _size, onPress, disabled = false, compare, onRetry, ...props }: MetricSmallProps) {
++  const act = onRetry ?? onPress;
++  const { isPressed, pressProps } = usePress({ onPress: () => act?.(), disabled: disabled || !act });
++
+   /* أ15: the root marker rides Metric's root through its rest-forwarding —
+      the wrapper's own name wins over Metric's default (the gates can
+      target a metric-small root directly). */
+-  return (
++  const metric = (
+     <Metric
+       data-ds-check="metric-small"
+       {...props}
++      value={onRetry ? undefined : props.value}
++      trailing={onRetry ? undefined : props.trailing}
++      debt={act ? undefined : props.debt}
+       size="sm"
+       className={['mds-metric-small', props.className].filter(Boolean).join(' ')}
+     />
+   );
++  if (!act && !compare) return metric;
++
++  const body = (
++    <>
++      {metric}
++      {onRetry ? (
++        <span className="mds-metric-small-failed mds-type-caption">
++          {t('metricSmall.failed')} <span className="mds-metric-small-retry">{t('errorState.retry')}</span>
++        </span>
++      ) : compare ? (
++        <Compare {...compare} loading={props.loading} />
++      ) : null}
++    </>
++  );
++  if (!act) return <div className="mds-metric-small-group">{body}</div>;
++  return (
++    <button
++      type="button"
++      className={isPressed ? 'mds-metric-small-press mds-metric-small-press--pressed' : 'mds-metric-small-press'}
++      disabled={disabled}
++      {...pressProps}
++    >
++      {body}
++      {onRetry ? null : <RowCaretIcon size={20} className="mds-metric-small-caret" />}
++    </button>
++  );
++}
++
++const toNumber = (value: MetricSmallCompare['value']) =>
++  value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? undefined : Number(value);
++
++function Compare({ label, value, previousLabel, previous, kind = 'count', better, loading = false }: MetricSmallCompare & { loading?: boolean }) {
++  const { hidden } = useAmountVisibility();
++  const now = toNumber(value);
++  const before = toNumber(previous);
++  const top = Math.max(now ?? 0, before ?? 0);
++  const show = (n: number | undefined, raw: MetricSmallCompare['value']) =>
++    kind === 'money' ? <Money value={n === undefined ? null : raw} size="md" /> : <bdi dir="ltr">{n === undefined ? '—' : formatCount(n)}</bdi>;
++  const row = (words: string, n: number | undefined, raw: MetricSmallCompare['value'], side: 'now' | 'before') => (
++    <span className={`mds-metric-small-period mds-metric-small-period--${side}`}>
++      <span className="mds-metric-small-period-label mds-type-caption">{words}</span>
++      <span className="mds-metric-small-period-value mds-type-label-strong">{loading ? <span className="mds-metric-small-wait" /> : show(n, raw)}</span>
++      <span className="mds-metric-small-track" aria-hidden="true">
++        {loading || n === undefined || top === 0 ? null : <span className="mds-metric-small-bar" style={{ inlineSize: `${(Math.max(n, 0) / top) * 100}%` }} />}
++      </span>
++    </span>
++  );
++  const change = now === undefined || before === undefined ? undefined : now - before;
++  const tone = change === undefined || change === 0 || !better ? 'neutral' : (change > 0) === (better === 'more') ? 'good' : 'bad';
++  return (
++    <span className="mds-metric-small-compare">
++      {row(label, now, value, 'now')}
++      {row(previousLabel, before, previous, 'before')}
++      {loading || (hidden && kind === 'money') ? null : (
++        <span className={`mds-metric-small-change mds-metric-small-change--${tone} mds-type-caption-strong`}>
++          {change === undefined ? (
++            t('metricSmall.unknown')
++          ) : change === 0 ? (
++            t('metricSmall.same')
++          ) : (
++            <>
++              {t(change > 0 ? 'metricSmall.more' : 'metricSmall.less')}
++              {kind === 'money' ? <Money value={Math.abs(change).toFixed(3)} size="md" /> : <bdi dir="ltr">{formatCount(Math.abs(change))}</bdi>}
++            </>
++          )}
++        </span>
++      )}
++    </span>
++  );
+ }
+diff --git a/ds/src/components/MetricSmall/MetricSmall.types.ts b/ds/src/components/MetricSmall/MetricSmall.types.ts
+index 6dad7d9d9..03b96985f 100644
+--- a/ds/src/components/MetricSmall/MetricSmall.types.ts
++++ b/ds/src/components/MetricSmall/MetricSmall.types.ts
+@@ -7,6 +7,34 @@
+  * decisions: «—» in the value typography, ONE caption line max, no
+  * invented diff.
+  */
++import type { MoneyInput } from '../../lib/format-money';
+ import type { MetricProps } from '../Metric/index';
+ 
+-export type MetricSmallProps = MetricProps;
++/** MICRO-ADMIN: one period against the one before it. */
++export interface MetricSmallCompare {
++  /** This period's words and number («آخر 7 أيام»، 34). `null` = unknown. */
++  label: string;
++  value: MoneyInput;
++  /** The period before it, of the SAME length («السبعة قبلها»، 26). */
++  previousLabel: string;
++  previous: MoneyInput;
++  /** `money` draws the two numbers as amounts. Default `count`. */
++  kind?: 'count' | 'money';
++  /** Which way is good news. The colour follows it; without it the change
++   *  stays neutral, because more is not always better. */
++  better?: 'more' | 'less';
++}
++
++export interface MetricSmallProps extends MetricProps {
++  /** MICRO-ADMIN: the number opens the list it was counted from. The metric
++   *  becomes its own card and one button, so it never sits inside a Surface,
++   *  and `debt` (the source link) is not drawn: the card IS the link. */
++  onPress?: () => void;
++  /** With `onPress`: nothing to open now. */
++  disabled?: boolean;
++  /** MICRO-ADMIN: two periods under the value, their bars on one scale. */
++  compare?: MetricSmallCompare;
++  /** MICRO-ADMIN: the number did not load. «—», the words, and a retry that
++   *  takes the place of `onPress`. */
++  onRetry?: () => void;
++}
+diff --git a/ds/src/components/MetricSmall/README.md b/ds/src/components/MetricSmall/README.md
+index 929fa48ec..48f23d676 100644
+--- a/ds/src/components/MetricSmall/README.md
++++ b/ds/src/components/MetricSmall/README.md
+@@ -30,3 +30,28 @@ import { MetricSmall, t } from '@micro/ds';
+ 
+ <MetricSmall label={t('nav.finance')} value="4,820" trailing={t('money.unit')} />
+ ```
++
++## لوحة الإدارة، الدفعة ب (معتمد من المالك 31/12/2026)
++
++| الخاصية | معناها |
++|---|---|
++| `onPress` | الرقم يفتح القائمة التي حُسب منها. يصير بطاقة وزراً معاً |
++| `disabled` | لا شيء يُفتح الآن |
++| `compare` | فترتان متساويتا الطول تحت الرقم، بشريطين على مقياس واحد |
++| `compare.better` | `more` أو `less`: أي اتجاه خبر جيد. بدونها يبقى الفرق بلا لون |
++| `compare.kind` | `money` للمبالغ |
++| `onRetry` | الرقم لم يُحمَّل: «—» و«أعد المحاولة» |
++
++**متى يُستعمل بالضغط:** رقم وراءه قائمة. **ومتى لا يُستعمل:**
++
++| الحالة | البديل |
++|---|---|
++| رقم للقراءة | `MetricSmall` بلا `onPress` |
++| رقم الصفحة الأول | `Metric` |
++| مقارنة يوم بيوم | `ChartCompare` |
++| أكثر من فترتين | `ChartBars` |
++| فعل («أضف»، «سجّل») | `Tile` أو `Button` |
++
++- مع `onPress` لا يوضع داخل `Surface`، ولا يظهر `debt`: البطاقة نفسها هي الرابط.
++- الفرق بالعدد لا بالنسبة: «أكثر بـ3» أصدق من «50%» حين تكون الأرقام صغيرة.
++- فترة غير معروفة: «—» و«لا مقارنة بعد». الصفر المعروف يبقى صفراً.
+diff --git a/ds/src/components/MetricSmall/index.ts b/ds/src/components/MetricSmall/index.ts
+index a5ab4546b..08a59eb76 100644
+--- a/ds/src/components/MetricSmall/index.ts
++++ b/ds/src/components/MetricSmall/index.ts
+@@ -1,3 +1,3 @@
+ export { MetricSmall } from './MetricSmall';
+-export type { MetricSmallProps } from './MetricSmall.types';
++export type { MetricSmallCompare, MetricSmallProps } from './MetricSmall.types';
+ export { MetricSmallStates, type MetricSmallStateId } from './MetricSmall.states';
