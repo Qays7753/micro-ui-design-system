@@ -52,9 +52,12 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { getToken } from '../../tokens/tokens';
 import { CloseIcon, MicIcon, RecordingDoneIcon } from '../../icons';
+import { ignoreOwnClick } from '../../lib/ignore-own-click';
 import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
+import { MicroLogo } from '../MicroLogo/index';
 import { TextArea } from '../TextArea/index';
 import type { VoiceInputNote, VoiceInputProps } from './VoiceInput.types';
 import './VoiceInput.css';
@@ -67,6 +70,22 @@ const WARNING_SECONDS = 50;
 const SILENCE_SECONDS = 10;
 const BAR_LEVELS: readonly number[] = [0.4, 0.7, 1, 0.6, 0.35];
 
+/** ASK-2-3: انتظار النص بعد ✓. علامة مايكرو التي تفكر، وسطر يتبدّل حين
+ *  يطول الانتظار (المدة نفسها في AskThinking). */
+function Converting() {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setLate(true), getToken('motion.brand.think.caption-after'));
+    return () => window.clearTimeout(id);
+  }, []);
+  return (
+    <>
+      <span className="mds-voice-converting-mark" aria-hidden="true"><MicroLogo size={24} motion="think" /></span>
+      <span className="mds-voice-converting mds-type-body">{t(late ? 'voice.convertingLate' : 'voice.converting')}</span>
+    </>
+  );
+}
+
 export function VoiceInput({
   value,
   state = 'idle',
@@ -78,6 +97,7 @@ export function VoiceInput({
   recording,
   capture,
   transcript,
+  stage,
   onRecordingChange,
   className,
   id,
@@ -114,13 +134,20 @@ export function VoiceInput({
    * or the host's request is live; the wave runs the moment the press
    * captured or the host reported the capture (step 4). */
   const requestActive = recording === true && !consumed;
-  const clusterOn = pressed !== 'off' || requestActive;
-  const live = pressed === 'live' || (requestActive && capture === true);
+  /* ASK-2-3: بعد ✓ والنص لم يصل. `waiting` من ✓ نفسها، و`settled` يمنع
+   * أن يعود الانتظار بعد أن انتهى والتطبيق لم يزل `stage`. */
+  const [waiting, setWaiting] = useState<'off' | 'done' | 'minute'>('off');
+  const [settled, setSettled] = useState(false);
+  const converting = !settled && (stage === 'working' || (waiting !== 'off' && stage !== 'saved'));
+  const clusterOn = pressed !== 'off' || (requestActive && !converting) || converting;
+  const live = !converting && (pressed === 'live' || (requestActive && capture === true));
   const speech = (transcript ?? '').trim();
+  /* التسجيل على الهاتف لا يحتاج اتصالاً: انقطاعه لا يعطّل ✓ ولا «ألغِ». */
+  const dead = disabled && !(stage !== undefined && clusterOn);
 
   const classes = [
     'mds-voice-input',
-    disabled ? 'mds-voice-input--disabled' : '',
+    dead ? 'mds-voice-input--disabled' : '',
     presentation === 'inline' ? 'mds-voice-input--inline' : '',
     clusterOn ? 'mds-voice-input--recording' : '',
     className,
@@ -144,6 +171,60 @@ export function VoiceInput({
     const reset = window.setTimeout(() => setSeconds(0), 0);
     return () => window.clearTimeout(reset);
   }, [clusterOn]);
+
+  useEffect(() => {
+    if (stage !== 'working') return undefined;
+    return () => {
+      setSettled(false);
+    };
+  }, [stage]);
+
+  /** The composed review text (VOICE §4 case 3: the speech joins the
+   *  field's text with a space; the speech alone when it is empty — the
+   *  amount mode's fill rides the same channel). */
+  const compose = (): string => {
+    const original = value ?? '';
+    return original === '' ? speech : `${original} ${speech}`;
+  };
+
+  /* ASK-2-3: كيف ينتهي الانتظار، أو التسجيل الذي أوقفه التطبيق. نص: إلى
+   * الحقل. `saved`: يبقى عند التطبيق. زالت `stage` بلا نص: لم يُسمع كلام. */
+  const lastStage = useRef(stage);
+  const open = useRef(false);
+  useEffect(() => {
+    const left = stage === undefined && (lastStage.current === 'working' || waiting !== 'off');
+    lastStage.current = stage;
+    if (clusterOn) open.current = true;
+    if (!open.current) return;
+    const result =
+      stage === 'saved' ? 'saved'
+      : (converting || left) && speech !== '' ? 'text'
+      : left && !settled ? 'silence'
+      : undefined;
+    if (result === undefined) {
+      if (!clusterOn) open.current = false;
+      return;
+    }
+    open.current = false;
+    endReported.current = true;
+    const minute = waiting === 'minute';
+    queueMicrotask(() => {
+      setPressed('off');
+      setConsumed(true);
+      setWaiting('off');
+      setSettled(stage === 'working');
+      setSeconds(0);
+      setHeard(result !== 'silence');
+      if (result === 'text') {
+        const composed = compose();
+        onChange?.(composed);
+        setEndedAnnouncement(t('voice.reviewAnnouncement').replace('{text}', composed));
+        if (presentation === 'bar') requestAnimationFrame(() => sendRef.current?.focus());
+      }
+      onRecordingChange?.(false, 'ended', result === 'text' ? (minute ? 'minute' : undefined) : result);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, speech, converting, clusterOn]);
 
   /* The cluster's rise and fall: the rise reports the visual state (no
    * reason — the `started` report waits for the capture, step 4) and the
@@ -204,20 +285,21 @@ export function VoiceInput({
     return () => window.clearInterval(timer);
   }, [live]);
 
-  /** The composed review text (VOICE §4 case 3: the speech joins the
-   *  field's text with a space; the speech alone when it is empty — the
-   *  amount mode's fill rides the same channel). */
-  const compose = (): string => {
-    const original = value ?? '';
-    return original === '' ? speech : `${original} ${speech}`;
-  };
-
   /** ✓ — the recording ends with the text placed for REVIEW (never sent):
    * the composed text rides onChange, the polite line reads it then
    * «راجع النص قبل الإرسال.», and the focus moves to the send button
    * (the bar's own; the inline host listens to the `ended` report).
    * Nothing heard: the state-13 line and the mic back (case 13). */
   const finish = (atMinute = false): void => {
+    if (stage === 'heard' && speech === '') {
+      setPressed('off');
+      setConsumed(true);
+      setSettled(false);
+      setWaiting(atMinute ? 'minute' : 'done');
+      onRecordingChange?.(true, 'ended');
+      requestAnimationFrame(() => cancelRef.current?.focus());
+      return;
+    }
     setPressed('off');
     setConsumed(true);
     setSeconds(0);
@@ -249,7 +331,7 @@ export function VoiceInput({
       const stop = window.setTimeout(() => finish(true), 0);
       return () => window.clearTimeout(stop);
     }
-    if (seconds >= SILENCE_SECONDS && speech === '') {
+    if (seconds >= SILENCE_SECONDS && speech === '' && stage !== 'heard') {
       const stop = window.setTimeout(() => {
         setPressed('off');
         setConsumed(true);
@@ -262,7 +344,7 @@ export function VoiceInput({
     }
     return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seconds, live, speech]);
+  }, [seconds, live, speech, stage]);
 
   /* VOICE §4 case 17 (and 16's spirit — the mic DIED): the host disabled
    * the input mid-session — a live cluster with dead buttons can never
@@ -274,7 +356,7 @@ export function VoiceInput({
   useEffect(() => {
     const rose = disabled && !wasDisabled.current;
     wasDisabled.current = disabled;
-    if (!rose || !live || requestActive) return undefined;
+    if (!rose || !live || requestActive || stage !== undefined) return undefined;
     const stop = window.setTimeout(() => {
       setPressed('off');
       setConsumed(true);
@@ -289,6 +371,10 @@ export function VoiceInput({
   /** «ألغِ» — the recording dies alone: nothing is composed, the field's
    *  text is untouched, the report says `cancelled`. */
   const cancel = (): void => {
+    ignoreOwnClick();
+    setWaiting('off');
+    setSettled(stage === 'working');
+    open.current = false;
     setPressed('off');
     setConsumed(true);
     setSeconds(0);
@@ -309,7 +395,7 @@ export function VoiceInput({
   const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
   const pastWarning = seconds >= WARNING_SECONDS;
   const liveWord = speech !== '' ? transcript : t('voice.recordingWord');
-  const statusLabel = live ? t('voice.recording') : t('voice.moment');
+  const statusLabel = converting ? t('voice.converting') : live ? t('voice.recording') : t('voice.moment');
   const announcement = live ? t('voice.started') : clusterOn ? '' : endedAnnouncement;
 
   /** The shared recording cluster (§3.2): «ألغِ» at the start, the wave +
@@ -321,7 +407,7 @@ export function VoiceInput({
         ref={cancelRef}
         label={t('voice.cancel')}
         onPress={cancel}
-        disabled={disabled}
+        disabled={dead}
         className="mds-voice-cancel"
       >
         <CloseIcon size={24} />
@@ -343,6 +429,8 @@ export function VoiceInput({
               {pastWarning ? ` ${t('voice.tenLeft')}` : ''}
             </span>
           </>
+        ) : converting ? (
+          <Converting />
         ) : (
           <span className="mds-voice-live mds-type-body" aria-hidden="true">{t('voice.moment')}</span>
         )}
@@ -352,7 +440,7 @@ export function VoiceInput({
           ref={finishRef}
           label={t('voice.stop')}
           onPress={() => finish(false)}
-          disabled={disabled}
+          disabled={dead}
           className="mds-voice-finish"
         >
           <RecordingDoneIcon size={24} />

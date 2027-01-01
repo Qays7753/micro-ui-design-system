@@ -44,10 +44,24 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
    *  وسطر مصدره فوق النص، بلا شعار مايكرو. لا يأخذ `mark` ولا `detail`.
    *  (اسم الخاصية `variant` لا `kind`: 23.18 يمنع اسم `kind`، ونوع الشيء
    *  عند الموجز `variant` — الشكل نفسه لا يتغير.) */
-  variant?: 'data' | 'advice';
+  /*  ASK-2 (القرار 4): `opinion` = الجواب كله من المساعد الذكي (استشارة
+   *  أو أفكار). شكل الجواب العادي بشعاره، وفوق نصه سطر صغير «رأي المساعد
+   *  الذكي»، بلا إطار. يحل محل `advice`، ويُحذف `advice` حين تنتقل المحاكاة. */
+  variant?: 'data' | 'opinion' | 'advice';
   /** MICRO-R8: ما يكمل الجملة (الرقم، والقائمة، والرسم). يأخذ عرض
    *  المحادثة كله تحت سطر الشعار، لا العمود الذي بجانبه. */
   detail?: ReactNode;
+  /** ASK-2 (البند 1): زر «كيف حُسب؟» تحت الجملة. يُمرَّر
+   *  `AskComputedResult display="link"`. يقف مع زر النسخ في سطر واحد، ومع
+   *  `explanation` يقف تحت الرقم وفوق الشرح. */
+  basis?: ReactNode;
+  /** ASK-2 (البند 13): جواب من محادثة سابقة. وقته فوق الجملة، فيُقرأ قبل
+   *  الرقم، ومعه زر يسأل السؤال نفسه من جديد. `time` يصل منسّقاً
+   *  («12/12/2026، 4:20 م»). لجواب فيه رقم أو رأي، لا لكل جواب. */
+  stale?: { time: string; onPress?: () => void };
+  /** ASK-2 (البند 2): شرح المساعد الذكي تحت جواب مايكرو. الجواب يظهر
+   *  فوراً وكاملاً، والشرح يصل بعده في مكانه بلا إزاحة لما فوقه. */
+  explanation?: AskAnswerExplain;
   /** MICRO-R6 §4: while the answer WORKS (the mark thinks) the region
    *  is NOT live — the polite announcement carries the answer's words
    *  only once complete (23.17); the working state's own announcement
@@ -55,6 +69,25 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   working?: boolean;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLDivElement>;
+}
+
+/** ASK-2: شرح المساعد الذكي وحالاته. المكتبة شكل فقط: التطبيق يرسل،
+ *  وينتظر، ويمنع كل مبلغ أو نسبة لم يضعها مايكرو (القرار 7)، ويضع
+ *  المبالغ عقد `Money`. */
+export interface AskAnswerExplain {
+  /** `working` يُعَدّ · `ready` وصل · `failed` لم يصل أو مُنع · `unavailable`
+   *  لن يُطلب الآن (انتهى الحد، أو لا إذن، أو لا إنترنت). */
+  state: 'working' | 'ready' | 'failed' | 'unavailable';
+  /** نص الشرح، ومعه `AskPoints` عند السبب والاستشارة والأفكار. ومع
+   *  `unavailable` يحل محل السطر: `AskLimit` حين ينتهي الحد. */
+  children?: ReactNode;
+  /** سطر الحالة: `working` («جارٍ إعداد الرأي…» للاستشارة)، أو `failed`، أو
+   *  `unavailable`. الافتراضي للأوليين من نصوص المكتبة. */
+  caption?: string;
+  /** زر سطر `unavailable` («مراجعة الإذن»). */
+  action?: { label: string; onPress: () => void };
+  /** «أعد المحاولة» في `failed`. */
+  onRetry?: () => void;
 }
 
 /** One small action under the answer (Decision 74(هـ)): the label is

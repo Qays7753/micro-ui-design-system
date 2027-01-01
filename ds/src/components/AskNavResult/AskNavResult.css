@@ -45,3 +45,35 @@
     transition: none;
   }
 }
+
+/* ---- ASK-2 ---- */
+
+/* مع الحالة أو كلمة الفتح تأخذ البطاقة إطار سطوح المحادثة، وتحتها سطر:
+   الحالة في البداية، والفتح في النهاية. */
+.mds-ask-nav-result--framed .mds-ask-nav-result-card {
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  overflow: hidden;
+}
+
+.mds-ask-nav-result--framed.mds-ask-nav-result--pressed .mds-ask-nav-result-card {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-ask-nav-result-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-4) var(--mds-space-12);
+  min-block-size: var(--mds-size-touch-min);
+  box-sizing: border-box;
+  margin-inline: var(--mds-layout-surface-padding-phone);
+  padding-block: var(--mds-space-8);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-ask-nav-result-open {
+  color: var(--mds-color-brand-text);
+  margin-inline-start: auto;
+}

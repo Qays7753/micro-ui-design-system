@@ -37,6 +37,8 @@ export * from './components/AskUserMessage';
 export * from './components/AskAnswer';
 export * from './components/AskComputedResult';
 export * from './components/AskNavResult';
+export * from './components/AskSection';
+export * from './components/AskPoints';
 export * from './components/AskLimit';
 export * from './components/AskThinking';
 export * from './components/AskAboutThis';

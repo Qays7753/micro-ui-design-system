@@ -1970,6 +1970,7 @@ const NOTIF_DEMO_IDS = {
         scale={scale}
         onScale={applyScale}
         onBack={() => setView('compose')}
+        catalogNames={Object.fromEntries(SECTIONS.map((sec) => [sec.id, sec.name]))}
       >
       <div className="lab-page">
         <nav className="lab-index" aria-label={t('lab.index')}>
