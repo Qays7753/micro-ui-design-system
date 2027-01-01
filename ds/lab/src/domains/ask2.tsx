@@ -3,13 +3,14 @@
  * برقم صورة النموذج (states/<id>-360.html) فتُقاس بها على 360؛ تركيبها
  * ونصوصها كما في النموذج (`shared/live.js` في دفعه) حرفاً حرفاً. المكتبة
  * شكل: علامة الرسالة يرسلها التطبيق (القرار 93)، وهي هنا من المكوّن نفسه. */
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
   AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPanel, AskPoints,
-  AskReplies, AskSection, AskUserMessage, Button, ChartIcon, CopyIcon, FundWalletIcon, MicroLogo, Money,
-  ObjectRow, OpExpenseIcon, StepList, Well, moneyIconFor,
+  AskConsent, AskReplies, AskSection, AskUserMessage, BackIcon, Button, ChartIcon, CopyIcon, FundWalletIcon, IconButton, MicroLogo, Money,
+  ObjectRow, OpSaleIcon, OpExpenseIcon, PageHeader, Section, StepList, Surface, Toggle, Well, moneyIconFor,
   IsolatedText,
 } from '@micro/ds';
+import type { AskConsentProps } from '@micro/ds';
 import { usePressLog } from '../press-log';
 
 type Log = (s: string) => void;
@@ -521,6 +522,294 @@ export function Ask2FailuresGarden() {
         </AskSection>}>
           <p>هذه أرقام مشروعك التي تفيد قرارك:</p>
         </AskAnswer>
+      </Scene>
+    </div>
+  );
+}
+
+/** الدفعة 2 (البنود 9 إلى 11 و16 و17 في ASK-2 §4): الإذن والحد والتحسين —
+ * التركيب كما في live.js للدفعة (‏k01–k08 وl01–l03 وi01–i06)، والنصوص من
+ * TEXTS.md للدفعة. كل ضغطة تترك أثراً في سجل الضغط. */
+const ASK_FRN = 'هل أشتري فرناً جديداً؟';
+const ASK_PROFIT_WHY = 'كم ربحت هذا الشهر، ولماذا نقص؟';
+const ASK_VISITORS = 'كم زائراً شاهد حسابي على إنستغرام؟';
+const CONSENT_LINE = 'المساعد الذكي يشرح أرقامك ويعطيك رأيه فيها. يحتاج إذنك أولاً.';
+const NO_ANSWER_YET = 'لا أعرف جواب هذا السؤال بعد.';
+function consentAssistant(log: Log, props: Partial<AskConsentProps> = {}) {
+  return <AskConsent variant="assistant" onSend={() => log('أرسل السؤال')} onRefuse={() => log('لا ترسل')} {...props} />;
+}
+function consentImprove(log: Log, props: Partial<AskConsentProps> = {}) {
+  return <AskConsent variant="improve" value={ASK_VISITORS} onChange={() => log('تعديل السؤال')} onSend={() => log('إرسال')} onRefuse={() => log('لا ترسل')} {...props} />;
+}
+/** أرقام المشروع الثلاثة التي تفيد القرار (k05 وk06 وl05). */
+function decisionNumbers(log: Log) {
+  return (
+    <AskSection layout="list">
+      <ObjectRow leading={false} label="لديك الآن" value={<Money value="2271.750" fils="small" />} onPress={() => log('لديك الآن')} />
+      <ObjectRow leading={false} label="دفعات هذا الشهر" value={<Money value="233.500" direction="out" fils="small" />} onPress={() => log('الدفعات')} />
+      <ObjectRow leading={false} label="ربح هذا الشهر" value={<Money value="254.750" fils="small" />} onPress={() => log('ربح هذا الشهر')} />
+    </AskSection>
+  );
+}
+const START_SUGGESTIONS = [{ text: 'كم ربحت هذا الشهر؟', icon: 'chart' as const }, { text: 'سجّل مصروف 12 ديناراً للتغليف', icon: 'note' as const }, { text: 'كيف أزيد ربحي؟', icon: 'advice' as const }];
+/** لوحة البداية (s01–s08): اللوحة الحقيقية بترحيبها واقتراحاتها في قائمة وسطر المهم. */
+function StartPanel({ log, notice, suggestions = START_SUGGESTIONS, value = '', match, all = true, offline }: { log: Log; notice?: { label: string; tone?: 'waiting' | 'neutral'; onPress: () => void }; suggestions?: ({ text: string; icon: 'chart' | 'note' | 'advice' } | string)[]; value?: string; match?: string; all?: boolean; offline?: boolean }) {
+  const [key, setKey] = useState(0);
+  return (
+    <div className="lab-sheet-stage lab-sheet-stage--viewport">
+      <AskPanel key={key} label="Zman Greens" caption="من: مشروعي الآن" value={value} state={offline ? 'offline' : 'idle'} onChange={() => {}} onSend={() => { log('إرسال'); setKey((k) => k + 1); }} onDismiss={() => { log('إغلاق'); setKey((k) => k + 1); }} onHistory={() => log('السجل')} supported={false} placeholder="اسأل أو اطلب…" empty welcome="كيف أساعدك اليوم؟" suggestions={suggestions} suggestionsLayout="list" onAllSuggestions={all ? () => log('كل الاقتراحات') : undefined} match={match} onSuggestion={(t) => log(t)} notice={notice} />
+    </div>
+  );
+}
+/** بطاقة المصروف في التكرار (u01–u05). */
+function draftCard(log: Log, props: Partial<ComponentProps<typeof AskDraftCard>> = {}) {
+  return <AskDraftCard title="تسجيل مصروف" icon={<OpExpenseIcon size={20} />} value={12} direction="out" rows={[{ label: 'النوع', value: 'تغليف' }, { label: 'من', value: 'النقد' }, { label: 'التاريخ', value: 'اليوم' }]} onPress={() => log('تأكيد')} onEdit={() => log('تعديل')} onCancel={() => log('إلغاء')} {...props} />;
+}
+const STALE_TIME = '12/12/2026، 4:20\u00A0م';
+/** «ربحك حتى …» — أساس رقم في محادثة سابقة (t01–t05): المبيعات وناقص المصاريف والربح. */
+function profitUntil(value: string, sales: string, expenses: string, day: string, hidden = false) {
+  return <AskComputedResult variant="link" label={`ربحك حتى ${day}`} value={hidden ? '••••' : value} trailing="د" items={{
+    caption: `من 01/12 إلى ${day}`, rows: [],
+    lines: [{ rows: [
+      { mode: 'item', label: 'المبيعات', amount: { value: sales, direction: 'in' } },
+      { mode: 'item', label: 'ناقص المصاريف', amount: { value: expenses, direction: 'out' } },
+      { mode: 'total', label: 'الربح', amount: { value } },
+    ] }],
+  }} />;
+}
+const REMEMBER_ASK = 'لا تحدد لي تسليماً يوم الجمعة، المحل مغلق دائماً';
+const REMEMBER_OK = 'فهمت. لن أقترح تسليماً يوم الجمعة في هذه المحادثة.';
+function consentRemember(log: Log, props: Partial<AskConsentProps> = {}) {
+  return <AskConsent variant="remember" value="المحل مغلق يوم الجمعة" onChange={() => log('تعديل')} onSend={() => log('حفظ')} onRefuse={() => log('لا تحفظ')} {...props} />;
+}
+export function Ask2Batch2Garden() {
+  const [, log] = usePressLog('اسأل 2');
+  const copy = copyAction(log);
+  return (
+    <div>
+      <Scene id="s01" label="البداية: فات موعده">
+        <StartPanel log={log} notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => log('الدفعة المتأخرة') }} />
+      </Scene>
+      <Scene id="s02" label="البداية: مهم اليوم">
+        <StartPanel log={log} notice={{ label: '3 طلبات تسليمها اليوم، أولها 9:00 ص', onPress: () => log('طلبات اليوم') }} />
+      </Scene>
+      <Scene id="s03" label="البداية: لا شيء مهم">
+        <StartPanel log={log} />
+      </Scene>
+      <Scene id="s04" label="البداية: مبالغ مخفية">
+        <AmountVisibilityProvider hidden>
+          <StartPanel log={log} notice={{ label: 'لك مبلغ عند خالد الزعبي منذ أسبوعين', onPress: () => log('المبلغ المتأخر') }} />
+        </AmountVisibilityProvider>
+      </Scene>
+      <Scene id="s05" label="البداية: مشروع جديد">
+        <StartPanel log={log} suggestions={[{ text: 'سجّل بيع 25 ديناراً', icon: 'note' }, { text: 'كيف أضيف منتجاً؟', icon: 'advice' }, { text: 'ماذا أسجّل أولاً؟', icon: 'chart' }]} />
+      </Scene>
+      <Scene id="s06" label="البداية: طلب تأخر">
+        <StartPanel log={log} notice={{ label: 'طلب «توزيعة عرس، عصاريات وشموع وبطاقات بأسماء الضيوف» تأخر تسليمه يومين', tone: 'waiting', onPress: () => log('الطلب المتأخر') }} />
+      </Scene>
+      <Scene id="s07" label="البداية: أثناء الكتابة بلا إنترنت">
+        <StartPanel log={log} notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => log('الدفعة المتأخرة') }} value="ربح" match="ربح" all={false} suggestions={['كم ربحت هذا الشهر؟', 'لماذا نقص ربحي؟', 'كيف أزيد ربحي؟']} />
+      </Scene>
+      <Scene id="s08" label="البداية: بلا إنترنت">
+        <StartPanel log={log} notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => log('الدفعة المتأخرة') }} offline />
+      </Scene>
+      <Scene id="u01" label="التكرار: مصروف ثانٍ">
+        <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+        <AskAnswer mark={MARK}>قبل أن تؤكد: هل هذا مصروف ثانٍ؟</AskAnswer>
+        {draftCard(log, { previous: { label: 'تغليف، من النقد،', time: 'اليوم 10:15\u00A0ص', value: <Money value="12.000" direction="out" fils="small" />, onPress: () => log('العملية السابقة') } })}
+      </Scene>
+      <Scene id="u03" label="التكرار: مبالغ مخفية">
+        <AmountVisibilityProvider hidden>
+          <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+          <AskAnswer mark={MARK}>قبل أن تؤكد: هل هذا مصروف ثانٍ؟</AskAnswer>
+          {draftCard(log, { previous: { label: 'تغليف، من النقد،', time: 'اليوم 10:15\u00A0ص', value: <Money value="12.000" direction="out" fils="small" />, onPress: () => log('العملية السابقة') } })}
+        </AmountVisibilityProvider>
+      </Scene>
+      <Scene id="u02" label="التكرار: بيع ثانٍ">
+        <AskUserMessage label="بعت توزيعة عصارية لرنا بـ 45 ديناراً بالدين" />
+        <AskAnswer mark={MARK}>قبل أن تؤكد: هل هذا بيع ثانٍ؟</AskAnswer>
+        <AskDraftCard title="تسجيل بيع" icon={<OpSaleIcon size={20} />} value={45} direction="in" rows={[{ label: 'المنتج', value: 'توزيعة عصارية' }, { label: 'الزبون', value: 'رنا العبادي' }, { label: 'الدفع', value: 'بالدين' }]} previous={{ label: 'توزيعة عصارية، رنا العبادي،', time: 'أمس 5:30\u00A0م', value: <Money value="45.000" direction="in" />, onPress: () => log('العملية السابقة') }} onPress={() => log('تأكيد')} onEdit={() => log('تعديل')} onCancel={() => log('إلغاء')} />
+      </Scene>
+      <Scene id="u04" label="التكرار: سُجّلت">
+        <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+        <AskAnswer mark={MARK}>سجّلت المصروف الثاني.</AskAnswer>
+        {draftCard(log, { state: 'saved', note: 'النقد', onUndo: () => log('تراجع') })}
+      </Scene>
+      <Scene id="u05" label="التكرار: أُلغيت">
+        <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+        <AskAnswer mark={MARK}>لم أسجّل شيئاً. المصروف الأول كما هو.</AskAnswer>
+        {draftCard(log, { state: 'cancelled' })}
+      </Scene>
+      <Scene id="t01" label="محادثة سابقة: رقم">
+        <AskUserMessage label="كم ربحت في كانون الأول؟" />
+        <AskAnswer mark={MARK} basis={profitUntil('118.250', '246.500', '128.250', '12/12')} stale={{ time: STALE_TIME, onPress: () => log('احسبه الآن') }}>
+          <p>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</p>
+        </AskAnswer>
+      </Scene>
+      <Scene id="t02" label="محادثة سابقة: رأي">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK} variant="opinion" stale={{ time: STALE_TIME, onPress: () => log('احسبه الآن') }}>انتظر قليلاً. سدّد أقرب التزاماتك أولاً، ثم اشترِ الفرن.</AskAnswer>
+      </Scene>
+      <Scene id="t03" label="محادثة سابقة: بعد «احسبه الآن»">
+        <AskUserMessage label="كم ربحت في كانون الأول؟" />
+        <AskAnswer mark={MARK} basis={profitUntil('118.250', '246.500', '128.250', '12/12')} stale={{ time: STALE_TIME }}>
+          <p>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</p>
+        </AskAnswer>
+        <AskUserMessage label="كم ربحت في كانون الأول؟" />
+        <AskAnswer mark={MARK} basis={profitUntil('301.500', '512.000', '210.500', '31/12')} actions={copy}>
+          <p>ربحك هذا الشهر حتى الآن <Money value="301.500" />.</p>
+        </AskAnswer>
+      </Scene>
+      <Scene id="t04" label="محادثة سابقة: بلا رقم">
+        <AskUserMessage label="كيف أضيف منتجاً؟" />
+        <AskAnswer mark={MARK}>افتح «المنتجات» من «أدواتي»، ثم اضغط «إضافة منتج».</AskAnswer>
+      </Scene>
+      <Scene id="t05" label="محادثة سابقة: مبالغ مخفية">
+        <AmountVisibilityProvider hidden>
+          <AskUserMessage label="كم ربحت في كانون الأول؟" />
+          <AskAnswer mark={MARK} basis={profitUntil('118.250', '246.500', '128.250', '12/12', true)} stale={{ time: STALE_TIME, onPress: () => log('احسبه الآن') }}>
+            <p>نتيجة هذا الشهر حتى الآن <Money value="118.250" />.</p>
+          </AskAnswer>
+        </AmountVisibilityProvider>
+      </Scene>
+      <Scene id="m01" label="التذكّر: يسأل">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log)}
+      </Scene>
+      <Scene id="m02" label="التذكّر: يعدّل">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log)}
+      </Scene>
+      <Scene id="m03" label="التذكّر: يُحفظ">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log, { busy: true })}
+      </Scene>
+      <Scene id="m04" label="التذكّر: تعذّر">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log, { state: 'failed' })}
+      </Scene>
+      <Scene id="m05" label="التذكّر: حُفظ">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log, { state: 'done', onUndo: () => log('تراجع') })}
+      </Scene>
+      <Scene id="m06" label="التذكّر: لم يوافق">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        <AskUserMessage label="لا" />
+        <AskAnswer mark={MARK}>حسناً، لن أحفظه.</AskAnswer>
+      </Scene>
+      <Scene id="m07" label="التذكّر: نص طويل">
+        <AskUserMessage label="انتبه لموضوع التسليم في رمضان" />
+        <AskAnswer mark={MARK}>فهمت.</AskAnswer>
+        {consentRemember(log, { value: 'في رمضان أسلّم الطلبات بين الساعة 8:00 م والساعة 11:00 م فقط، ولا أستقبل طلبات جديدة في آخر 3 أيام منه' })}
+      </Scene>
+      <Scene id="k01" label="الإذن: أول مرة">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK}>{CONSENT_LINE}</AskAnswer>
+        {consentAssistant(log)}
+      </Scene>
+      <Scene id="k02" label="الإذن: وافق سابقاً">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK}>تغيّر ما يُرسل إلى المساعد الذكي.</AskAnswer>
+        {consentAssistant(log, { returned: true })}
+      </Scene>
+      <Scene id="k03" label="الإذن: من الميكروفون">
+        <AskAnswer mark={MARK}>التسجيل الصوتي يحتاج إذنك أولاً، لأنه يُحوَّل إلى نص خارج هاتفك.</AskAnswer>
+        {consentAssistant(log)}
+      </Scene>
+      <Scene id="k04" label="الإذن: يُحفظ">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK}>{CONSENT_LINE}</AskAnswer>
+        {consentAssistant(log, { busy: true })}
+      </Scene>
+      <Scene id="k05" label="الإذن: تعذّر">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK} detail={decisionNumbers(log)} explanation={{ state: 'failed', caption: 'إذنك محفوظ، لكن تعذّر الوصول إلى المساعد الذكي.', onRetry: () => log('أعد المحاولة') }}>
+          هذه أرقام مشروعك التي تفيد قرارك:
+        </AskAnswer>
+      </Scene>
+      <Scene id="k06" label="الإذن: لم يوافق">
+        <AskUserMessage label={ASK_FRN} />
+        <AskAnswer mark={MARK} detail={decisionNumbers(log)}>لن يُرسل شيء. هذه أرقام مشروعك التي تفيد قرارك:</AskAnswer>
+      </Scene>
+      <Scene id="k07" label="الإذن: الخصوصية (المساعد مفتوح)">
+        <PageHeader label="إعدادات التطبيق" leading={<IconButton label="رجوع" onPress={() => log('رجوع')}><BackIcon size={24} /></IconButton>} />
+        <Section label="الخصوصية">
+          <Surface>
+            <Toggle label="ابدأ والمبالغ مخفية" caption="لا تظهر الأرقام المالية في التطبيق" selected={false} onChange={() => log('المبالغ المخفية')} />
+            {/* التسمية الطويلة سطران على 360 (‏98 كما في صورة k07) — تشريح مقصود يختلف عن قياسات.Toggle الافتراضية. */}
+            <Toggle label="المساعد الذكي" caption="يُرسل السؤال وما يحتاجه من أرقام مشروعك، بلا أسماء مسجّلة ولا أرقام هواتف." selected onChange={() => log('المساعد الذكي')} data-ds-exempt="toggle-caption-two-lines" />
+          </Surface>
+          <ObjectRow leading={false} label="ما يتذكّره المساعد" caption="4" onPress={() => log('ما يتذكّره المساعد')} />
+          <p>الأرقام والبحث والتسجيل تعمل في الحالتين.</p>
+        </Section>
+      </Scene>
+      <Scene id="k08" label="الإذن: الخصوصية (المساعد متوقف)">
+        <PageHeader label="إعدادات التطبيق" leading={<IconButton label="رجوع" onPress={() => log('رجوع')}><BackIcon size={24} /></IconButton>} />
+        <Section label="الخصوصية">
+          <Surface>
+            <Toggle label="ابدأ والمبالغ مخفية" caption="لا تظهر الأرقام المالية في التطبيق" selected={false} onChange={() => log('المبالغ المخفية')} />
+            <Toggle label="المساعد الذكي" caption="متوقف. لا يُرسل شيء." selected={false} onChange={() => log('المساعد الذكي')} />
+          </Surface>
+          <ObjectRow leading={false} label="ما يتذكّره المساعد" caption="4" onPress={() => log('ما يتذكّره المساعد')} />
+          <p>الأرقام والبحث والتسجيل تعمل في الحالتين.</p>
+        </Section>
+      </Scene>
+      <Scene id="l01" label="الحد: بقي 3">
+        <AskUserMessage label="كيف أزيد ربحي؟" />
+        <AskAnswer mark={MARK} actions={copy} variant="opinion" detail={<>
+          <AskPoints label="أفكار" items={[
+            { label: 'ارفع سعر «توزيعة العرس» قليلاً', caption: 'السبب: تكلفتها زادت، وسعرها لم يتغير منذ 3 أشهر.' },
+            { label: 'ابدأ بتحصيل ما تأخر', caption: 'السبب: لك مبلغ عند خالد الزعبي منذ أسبوعين.' },
+          ]} />
+          <AskLimit count={3} />
+        </>}>فكرتان من أرقام مشروعك:</AskAnswer>
+      </Scene>
+      <Scene id="l02" label="الحد: بقي 2">
+        <AskUserMessage label={ASK_PROFIT_WHY} />
+        <AskAnswer mark={MARK} actions={copy} basis={HowProfitPlain()} explanation={{ state: 'ready', children: <><p>أكثر النقص من المواد: اشتريت كمية كبيرة في آخر الشهر، ولم يُبع أكثرها بعد.</p><AskLimit count={2} /></> }}>
+          <p>{PROFIT_SENTENCE}</p>
+        </AskAnswer>
+      </Scene>
+      <Scene id="l03" label="الحد: بقي 1">
+        <AskUserMessage label="هل أرفع أسعاري؟" />
+        <AskAnswer mark={MARK} actions={copy} variant="opinion" detail={<AskLimit count={1} />}>ارفع سعر منتجين، واترك الباقي كما هو.</AskAnswer>
+      </Scene>
+      <Scene id="i01" label="التحسين: لا يعرف الجواب">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET} أستطيع أن أجيبك عن:</AskAnswer>
+        <AskReplies options={['كم صرفت على الإعلانات؟', 'هل زادت مبيعاتي مع الإعلانات؟']} onPress={(o) => log(o)} />
+        <Button variant="text" onPress={() => log('أرسل السؤال لتحسين مايكرو')}>أرسل السؤال لتحسين مايكرو</Button>
+      </Scene>
+      <Scene id="i02" label="التحسين: ما سيُرسل">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log)}
+      </Scene>
+      <Scene id="i03" label="التحسين: بعد تعديله">
+        <AskUserMessage label="كم ربح محل سامر من توزيعاتي؟" />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { value: 'كم ربح محل سامر من توزيعاتي؟' })}
+      </Scene>
+      <Scene id="i04" label="التحسين: يُرسل">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { busy: true })}
+      </Scene>
+      <Scene id="i05" label="التحميل: تعذّر">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { state: 'failed' })}
+      </Scene>
+      <Scene id="i06" label="التحسين: أُرسل">
+        <AskUserMessage label={ASK_VISITORS} />
+        <AskAnswer mark={MARK}>{NO_ANSWER_YET}</AskAnswer>
+        {consentImprove(log, { state: 'done' })}
       </Scene>
     </div>
   );
