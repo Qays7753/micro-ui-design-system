@@ -157,3 +157,41 @@ describe('AskComputedResult القرار 85 (§2.6/§8)', () => {
     expect(cLoss.querySelector('.mds-ask-computed-value bdi.mds-ask-computed-value--loss')).not.toBeNull();
   });
 });
+
+describe('AskComputedResult — كيف حُسب؟ (ASK-2)', () => {
+  const items = {
+    caption: 'من 01/11 إلى 27/11',
+    lines: [{ rows: [{ mode: 'item', label: 'المبيعات', amount: { value: '434.750' } }, { mode: 'total', label: 'الربح', amount: { value: '254.750' } }] }] as const,
+    rows: [<span key="1">عملية</span>],
+    count: 36,
+    onMore: () => {},
+    incomplete: [{ label: 'فاتورة الكهرباء' }],
+  };
+  const name = ar['sr.howCalculated'].text.replace('{label}', 'ربحك هذا الشهر');
+
+  it('link: الزر وحده في المحادثة، والرقم وحسابه وعملياته في الورقة', () => {
+    const { container } = render(<AskComputedResult variant="link" label="ربحك هذا الشهر" value="254.750" trailing="د" items={items} />);
+    expect(container.querySelector('.mds-ask-computed-value')).toBeNull();
+    press(screen.getByRole('button', { name }));
+    const sheet = container.querySelector('.mds-sheet') as HTMLElement;
+    expect(sheet.querySelector('.mds-ask-computed-value')?.textContent).toContain('254.750');
+    expect(sheet.querySelectorAll('.mds-statement-row').length).toBe(2);
+    expect(sheet.textContent).toContain('عملية');
+    expect(sheet.textContent).toContain(ar['ask.operationsCount'].text.replace('{count}', '36'));
+    expect(sheet.textContent).toContain('فاتورة الكهرباء');
+  });
+
+  it('open: كل شيء ظاهر في المحادثة، بلا زر «كيف حُسب؟»', () => {
+    const { container } = render(<AskComputedResult variant="open" label="ربحك هذا الشهر" value="254.750" items={items} />);
+    expect(screen.queryByRole('button', { name })).toBeNull();
+    expect(container.querySelector('.mds-ask-computed-value')).not.toBeNull();
+    expect(container.querySelectorAll('.mds-statement-row').length).toBe(2);
+    expect(screen.getByText('فاتورة الكهرباء')).not.toBeNull();
+  });
+
+  it('بلا عمليات ولا ناقص: لا عناوين فارغة', () => {
+    const { container } = render(<AskComputedResult variant="open" label="التقدير" value="241.167" items={{ caption: 'متوسط 6 أشهر', rows: [] }} />);
+    expect(container.querySelector('.mds-ask-section')).toBeNull();
+    expect(container.querySelector('.mds-statement')).toBeNull();
+  });
+});

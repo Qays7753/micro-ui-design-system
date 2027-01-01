@@ -99,8 +99,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--mds-space-8);
+  /* ASK-2 (تعديل الدفعة 1): مكان واحد في كل جواب، نهاية آخر سطر. بدايته
+     لـ«كيف حُسب؟»، فلا يتنقل النسخ حين يظهر الزر أو يغيب. */
+  justify-content: flex-end;
   margin-block-start: calc(-1 * var(--mds-space-8));
-  margin-inline-start: calc(-1 * (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
+  margin-inline-end: calc(-1 * (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
 }
 
 /* K2.4 (74هـ): the suggestion chips under the answer — secondary sm
@@ -146,6 +149,13 @@
 .mds-ask-answer--mark > .mds-ask-actions,
 .mds-ask-answer--mark > .mds-ask-suggestions {
   flex-basis: 100%;
+}
+
+/* الهامش السالب يوسّع الصف، فتقف الأيقونة على الحافة نفسها كما في
+   سطر «كيف حُسب؟». */
+.mds-ask-answer--mark > .mds-ask-actions {
+  flex: none;
+  inline-size: calc(100% + (var(--mds-size-icon-button) - var(--mds-size-icon-20)) / 2);
 }
 
 /* MICRO-R8: ما يكمل الجملة، بعرض المحادثة كله. */
@@ -243,3 +253,96 @@
 
 .mds-ask-answer-kind,
 .mds-ask-answer-source { color: var(--mds-color-text-secondary); }
+
+/* ---- ASK-2 ---- */
+
+/* سطر الذيل: «كيف حُسب؟» في البداية، والنسخ في النهاية. بلا `basis`
+   لا غلاف، فيبقى صف النسخ كما كان. */
+.mds-ask-answer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-8) var(--mds-space-24);
+  margin-block-start: calc(-1 * var(--mds-space-12));
+}
+
+.mds-ask-answer-foot > .mds-ask-actions {
+  margin-block-start: 0;
+  margin-inline-start: auto;
+}
+
+.mds-ask-answer--mark > .mds-ask-answer-foot,
+.mds-ask-answer--mark > .mds-ask-answer-source-row,
+.mds-ask-answer--mark > .mds-ask-answer-explain {
+  flex-basis: 100%;
+}
+
+.mds-ask-answer-source-row {
+  margin-block: calc(-1 * var(--mds-space-12));
+}
+
+/* الشرح: بعرض المحادثة، بلا إطار. ما يفصله عن جواب مايكرو سطره الصغير. */
+.mds-ask-answer-explain,
+.mds-ask-answer-explain-body {
+  display: grid;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-ask-answer-explain-body {
+  gap: var(--mds-space-12);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  animation: mds-ask-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) 1 both;
+}
+
+.mds-ask-answer-explain-body > p {
+  margin: 0;
+}
+
+.mds-ask-answer-explain-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-answer-explain-note > .mds-type-caption {
+  flex: 1 1 60%;
+}
+
+.mds-ask-answer-explain-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-block-size: var(--mds-size-touch-min);
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-answer-explain-link:active {
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-brand-anchor-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-answer-explain-body {
+    animation: none;
+  }
+}
+
+[data-ds-motion-reduced='true'] .mds-ask-answer-explain-body {
+  animation: none;
+}
+
+/* جواب قديم: وقته أول ما يُقرأ، بوزن أثقل من سطر الرأي. */
+.mds-ask-answer-stale {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+}
