@@ -12,7 +12,7 @@
  * check 21 walks (R3's letter):
  *   - a date: 23/11, 14/07/2026, 12/2026 (month/year)
  *   - a time: 10:24, 4:00
- *   - a phone: 0791234567 · 079 123 4567 · 079-123-4567 · +962 79 123 4567
+ *   - a phone: 0791234567 · 079 123 4567 · 079-123-4567 · 079.123.4567 · +962 79 123 4567
  *     (every common way of writing it — see PHONE_RE below)
  *   - a plate: 13-55021 (digits-hyphen-digits — a hyphen between digits is a
  *     neutral in the bidi algorithm, so without isolation an RTL paragraph
@@ -34,7 +34,9 @@ export interface IsolatedRun {
 
 /**
  * A Jordanian phone number in every common way of writing it — ONE run
- * whatever its separators (a space or a hyphen between two digit groups).
+ * whatever its separators (a space, a hyphen or a dot between two digit
+ * groups: 079 123 4567 · 079-123-4567 · 079.123.4567 — ROUND-FIX §9,
+ * owner 31/12/2026: dotted numbers are isolated too).
  * Each arm fixes the digit count, so a run can never bleed into a number
  * that follows it. The arms are tried in order, longest first.
  *   - international: +962 79 123 4567 · +962791234567 · +962-79-123-4567 ·
@@ -45,10 +47,10 @@ export interface IsolatedRun {
  *   - the mobile without its leading zero: 79 123 4567 · 791234567
  */
 const PHONE_RE = [
-  '(?:\\+|00)?962[\\s-]?\\d(?:[\\s-]?\\d){7}(?:[\\s-]?\\d)?(?![\\s-]?\\d)',
-  '0[2-8][\\s-]?\\d(?:[\\s-]?\\d){7}',
-  '0[2-8](?:[\\s-]?\\d){7}',
-  '7[789](?:\\d{7}|[\\s-]?\\d{3}[\\s-]?\\d{4})',
+  '(?:\\+|00)?962[\\s.-]?\\d(?:[\\s.-]?\\d){7}(?:[\\s.-]?\\d)?(?![\\s.-]?\\d)',
+  '0[2-8][\\s.-]?\\d(?:[\\s.-]?\\d){7}',
+  '0[2-8](?:[\\s.-]?\\d){7}',
+  '7[789](?:\\d{7}|[\\s.-]?\\d{3}[\\s.-]?\\d{4})',
   '(?:\\+|00)962',
 ].join('|');
 

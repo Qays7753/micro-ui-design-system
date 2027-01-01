@@ -124,7 +124,7 @@ export function BalancesScreen() {
               ))}
             </div>
           </Section>
-          <ContactBar value={driver.phone} label={driverName} showNumber message={waMessage} />
+          <ContactBar value={driver.phone} label={driverName} showNumber message={waMessage} pair="links" />
           {/* SimActionBar يقيس ارتفاع الشريط فيحجز نهاية الجسم مساحته (P6.2). */}
           <SimActionBar>
             <ActionBar

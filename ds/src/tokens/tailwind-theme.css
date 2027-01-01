@@ -129,8 +129,11 @@
   --radius-photo-crop-square: var(--mds-radius-photo-crop-square);
   --radius-notification-card: var(--mds-radius-notification-card);
   --radius-chart-detail: var(--mds-radius-chart-detail);
+  --radius-chart-bar: var(--mds-radius-chart-bar);
+  --radius-chart-bar-previous: var(--mds-radius-chart-bar-previous);
   --radius-chart-swatch: var(--mds-radius-chart-swatch);
   --radius-money-quad-inner: var(--mds-radius-money-quad-inner);
+  --radius-segment-rounded: var(--mds-radius-segment-rounded);
 
   --font-display: var(--mds-font-display);
   --font-text: var(--mds-font-text);
@@ -138,6 +141,9 @@
   --text-display-hero: var(--mds-type-display-hero-size);
   --text-display-hero--line-height: var(--mds-type-display-hero-line);
   --text-display-hero--font-weight: var(--mds-type-display-hero-weight);
+  --text-display-profit: var(--mds-type-display-profit-size);
+  --text-display-profit--line-height: var(--mds-type-display-profit-line);
+  --text-display-profit--font-weight: var(--mds-type-display-profit-weight);
   --text-amount-input: var(--mds-type-amount-input-size);
   --text-amount-input--line-height: var(--mds-type-amount-input-line);
   --text-amount-input--font-weight: var(--mds-type-amount-input-weight);
