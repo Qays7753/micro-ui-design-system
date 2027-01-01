@@ -1,0 +1,469 @@
+diff --git a/ds/src/components/ChartLine/ChartLine.css b/ds/src/components/ChartLine/ChartLine.css
+index 02cd2fabe..cc8c8f530 100644
+--- a/ds/src/components/ChartLine/ChartLine.css
++++ b/ds/src/components/ChartLine/ChartLine.css
+@@ -39,17 +39,20 @@
+   animation: mds-chart-line-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro) both 1;
+ }
+ 
+-/* The last point: dot-signal in chart-highlight (§8.4). */
++/* The last point: dot-signal in chart-highlight (§8.4). فوق الرسم لا
++   داخله: الرسم يتمدد مع العرض، والنقطة لا. */
+ .mds-chart-line-dot {
+-  fill: var(--mds-role-chart-highlight);
+-  stroke: none;
+-  vector-effect: non-scaling-stroke;
++  position: absolute;
++  inline-size: var(--mds-size-dot-signal);
++  block-size: var(--mds-size-dot-signal);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-role-chart-highlight);
++  transform: translate(50%, -50%);
++  pointer-events: none;
+ }
+ 
+ .mds-chart-line-scrub-dot {
+-  fill: var(--mds-role-chart-scrub);
+-  stroke: none;
+-  vector-effect: non-scaling-stroke;
++  background-color: var(--mds-role-chart-scrub);
+ }
+ 
+ @keyframes mds-chart-line-in {
+@@ -71,21 +74,38 @@
+ }
+ 
+ /* The x labels: up to four, centred on their points; the oldest hugs the
+-   LEFT edge and the newest the right (4-dashboard §3, د1). */
++   LEFT edge and the newest the right (4-dashboard §3, د1). MICRO-ADMIN-C:
++   لها سطرها تحت الرسم، داخل المكوّن. كانت معلّقة تحته خارج ارتفاعه،
++   فتقع على حافة البطاقة. والارتفاع سطر النص نفسه، فيكبر مع الخط. */
+ .mds-chart-line-labels {
+-  position: absolute;
+-  inset-inline: 0;
+-  inset-block-start: 100%;
+-  block-size: var(--mds-size-chart-label-height);
++  position: relative;
++  block-size: var(--mds-type-caption-line);
++  /* أقل فراغ بين تاريخين متجاورين؛ يقرؤه قياس الاتساع. */
++  gap: var(--mds-space-8);
+ }
+ 
+ .mds-chart-line-label {
+   position: absolute;
+-  transform: translateX(-50%);
++  transform: translateX(50%);
+   color: var(--mds-color-text-secondary);
+   white-space: nowrap;
+ }
+ 
++/* لا تتسع كلها: يبقى الطرفان. المخفي يبقى مقيساً. */
++.mds-chart-line-labels--ends .mds-chart-line-label:not(.mds-chart-line-label--start, .mds-chart-line-label--end),
++.mds-chart-line-labels--stacked .mds-chart-line-label:not(.mds-chart-line-label--start, .mds-chart-line-label--end) {
++  visibility: hidden;
++}
++
++/* ولا يتسع الطرفان معاً (خط 200%): الأقدم يساراً، والأحدث يميناً تحته. */
++.mds-chart-line-labels--stacked {
++  block-size: calc(var(--mds-type-caption-line) * 2);
++}
++
++.mds-chart-line-labels--stacked .mds-chart-line-label--end {
++  inset-block-end: 0;
++}
++
+ /* Edge labels align INSIDE the plot (VISUAL-REVIEW-B item 4): the
+    centered translate pushed half of the first/last label past the
+    section edge (-42px measured). The OLDEST label's left edge and the
+diff --git a/ds/src/components/ChartLine/ChartLine.states.ts b/ds/src/components/ChartLine/ChartLine.states.ts
+index f5b88755a..57a80fc4a 100644
+--- a/ds/src/components/ChartLine/ChartLine.states.ts
++++ b/ds/src/components/ChartLine/ChartLine.states.ts
+@@ -1,7 +1,7 @@
+ /**
+  * ChartLine.states.ts — the component's axis: the year line (12
+- * points) and the scrubbed one.
++ * points), the scrubbed one, and a series with unknown values.
+  */
+-export const ChartLineStates = ['year', 'scrub'] as const;
++export const ChartLineStates = ['year', 'scrub', 'gap'] as const;
+ 
+ export type ChartLineStateId = (typeof ChartLineStates)[number];
+diff --git a/ds/src/components/ChartLine/ChartLine.test.tsx b/ds/src/components/ChartLine/ChartLine.test.tsx
+index d651c9b95..7102c859e 100644
+--- a/ds/src/components/ChartLine/ChartLine.test.tsx
++++ b/ds/src/components/ChartLine/ChartLine.test.tsx
+@@ -1,5 +1,5 @@
+ import { fireEvent, render } from '@testing-library/react';
+-import { describe, expect, it } from 'vitest';
++import { describe, expect, it, vi } from 'vitest';
+ import { ChartLine } from './ChartLine';
+ 
+ const YEAR = Array.from({ length: 12 }, (_, i) => ({
+@@ -63,8 +63,9 @@ describe('ChartLine time direction (4-dashboard §3, ROUND-FIX د1)', () => {
+     xs.forEach((x, i) => { if (i) expect(x).toBeGreaterThan(xs[i - 1]); });
+     // The values grow with the index, so the line climbs: y shrinks to the right.
+     expect(ys[ys.length - 1]).toBeLessThan(ys[0]);
+-    const dot = Number((container.querySelector('.mds-chart-line-dot') as SVGCircleElement).getAttribute('cx'));
+-    expect(dot).toBe(xs[xs.length - 1]);
++    // MICRO-ADMIN-C: the dot is drawn over the svg, by the same place.
++    const dot = container.querySelector('.mds-chart-line-dot') as HTMLElement;
++    expect(parseFloat(dot.style.insetInlineStart)).toBeCloseTo((1 - xs[xs.length - 1] / 320) * 100, 1);
+   });
+ 
+   it('the touch reads the point under the finger from the LEFT: a press at the right edge names the NEWEST value', () => {
+@@ -97,3 +98,72 @@ describe('ChartLine time direction (4-dashboard §3, ROUND-FIX د1)', () => {
+     if (middle) expect(parseFloat(middle.style.insetInlineStart)).toBeGreaterThan(30);
+   });
+ });
++
++describe('ChartLine — الدفعة ج من لوحة الإدارة', () => {
++  const xy = (s: string) => s.trim().split(/[\sLM]+/).filter((p) => p.includes(',')).map((p) => p.split(',').map(Number));
++  const gap = YEAR.concat(YEAR).map((d, i) => ({ label: `${i}`, value: i >= 8 && i <= 10 ? null : d.value }));
++
++  it('التلوين يتبع الخط: ينزل تحت أول نقطة، ويمر بنقاط الخط نفسها، ويعود تحت آخرها', () => {
++    const { container } = render(<ChartLine items={YEAR} />);
++    const line = xy(container.querySelector('.mds-chart-line-stroke')!.getAttribute('points')!);
++    const area = xy(container.querySelector('.mds-chart-line-area')!.getAttribute('d')!.replace('Z', ''));
++    expect(area.slice(1, -1)).toEqual(line);
++    expect(area[0][0]).toBe(line[0][0]);
++    expect(area[area.length - 1][0]).toBe(line[line.length - 1][0]);
++    expect(area[0][1]).toBe(area[area.length - 1][1]);
++  });
++
++  it('النقطة خارج الرسم الذي يتمدد، فتبقى دائرة', () => {
++    const { container } = render(<ChartLine items={YEAR} />);
++    expect(container.querySelector('svg .mds-chart-line-dot')).toBeNull();
++    expect(container.querySelector('svg circle')).toBeNull();
++    expect(container.querySelector('.mds-chart-line-dot')).not.toBeNull();
++  });
++
++  it('القيمة غير المعروفة تقطع الخط وتلوينه، ولا تُرسم صفراً، وشارتها «—»', () => {
++    const { container } = render(<ChartLine items={gap} />);
++    expect(container.querySelectorAll('.mds-chart-line-stroke')).toHaveLength(2);
++    expect(container.querySelectorAll('.mds-chart-line-area')).toHaveLength(2);
++    const plot = container.querySelector('.mds-chart-line-plot') as HTMLElement;
++    plot.getBoundingClientRect = () => ({ left: 0, width: 230 }) as DOMRect;
++    fireEvent.pointerDown(plot, { clientX: 90, pointerId: 1 });
++    expect(container.querySelector('.mds-chart-line-badge')!.textContent).toBe('—');
++    expect(container.querySelector('.mds-chart-line-scrub-dot')).toBeNull();
++  });
++
++  it('آخر قيمة غير معروفة: النقطة على آخر معروف، والاسم المقروء «غير معروف»', () => {
++    const items = YEAR.concat(YEAR).map((d, i) => ({ label: `${i}`, value: i >= 22 ? null : d.value }));
++    const { container } = render(<ChartLine items={items} />);
++    const x = 5 + (21 / 23) * 310;
++    expect(parseFloat((container.querySelector('.mds-chart-line-dot') as HTMLElement).style.insetInlineStart)).toBeCloseTo((1 - x / 320) * 100, 1);
++    expect(container.querySelector('.mds-chart-line')!.getAttribute('aria-label')).toContain('غير معروف');
++    expect(container.querySelector('.mds-chart-line')!.getAttribute('aria-label')).not.toContain('null');
++  });
++
++  it('كلها صفر: خط مستوٍ. وكلها غير معروفة: لا خط ولا نقطة', () => {
++    const { container, rerender } = render(<ChartLine items={YEAR.map((d) => ({ ...d, value: 0 }))} />);
++    const ys = xy(container.querySelector('.mds-chart-line-stroke')!.getAttribute('points')!).map((p) => p[1]);
++    expect(new Set(ys).size).toBe(1);
++    rerender(<ChartLine items={YEAR.map((d) => ({ ...d, value: null }))} />);
++    expect(container.querySelector('.mds-chart-line-stroke')).toBeNull();
++    expect(container.querySelector('.mds-chart-line-dot')).toBeNull();
++  });
++
++  it('المبالغ مخفية: لا رقم في الاسم المقروء', () => {
++    const { container } = render(<ChartLine items={YEAR} hidden />);
++    expect(container.querySelector('.mds-chart-line')!.getAttribute('aria-label')).not.toContain(String(YEAR[11].value));
++  });
++
++  it('التواريخ: تتسع كلها، أو الطرفان، أو الطرفان على سطرين', () => {
++    const width = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
++    const room = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(320);
++    const mode = () => render(<ChartLine items={YEAR} />).container.querySelector('.mds-chart-line-labels')!.className;
++    expect(mode()).toBe('mds-chart-line-labels');
++    room.mockReturnValue(290);
++    expect(mode()).toContain('--ends');
++    room.mockReturnValue(190);
++    expect(mode()).toContain('--stacked');
++    width.mockRestore();
++    room.mockRestore();
++  });
++});
+diff --git a/ds/src/components/ChartLine/ChartLine.tsx b/ds/src/components/ChartLine/ChartLine.tsx
+index 85ee3106c..b354fb060 100644
+--- a/ds/src/components/ChartLine/ChartLine.tsx
++++ b/ds/src/components/ChartLine/ChartLine.tsx
+@@ -5,8 +5,15 @@
+  *  switches to bars; null with 11).
+  * - The line at border.signal-line width in chart-series with the area
+  *   fill beneath at quality.chart-area-opacity; the LAST point a
+- *   size.dot-signal dot in chart-highlight.
+- * - The x labels: four at most, from the latest backwards.
++ *   size.dot-signal dot in chart-highlight. MICRO-ADMIN-C: the svg
++ *   stretches with the width, so the dots are drawn OVER it at their own
++ *   size — a circle on every screen.
++ * - MICRO-ADMIN-C: an unknown value (`null`) breaks the line and its fill;
++ *   the last dot sits on the last KNOWN point.
++ * - The x labels: four at most, from the latest backwards, on their own
++ *   line under the plot (MICRO-ADMIN-C). The middle ones leave when the
++ *   dates do not fit beside each other; on a large font the two ends take
++ *   two lines. A date is never cut.
+  * - 4-dashboard §3 (ROUND-FIX د1): time runs LEFT to RIGHT — the OLDEST
+  *   point at the left edge, the NEWEST (the endpoint dot) at the right.
+  *   The old mirror («من الأحدث (يسار) للخلف») is gone.
+@@ -16,8 +23,9 @@
+  *   mapped from the values — never a displayed number).
+  * - Screen reader: role="img" named by the app's summary (§8.0).
+  */
+-import { useRef, useState } from 'react';
++import { useLayoutEffect, useRef, useState } from 'react';
+ import { t } from '../../i18n/ar';
++import { MISSING_LABEL } from '../../lib/chart-kit';
+ import { IsolatedText } from '../../lib/isolate';
+ import { tokens } from '../../tokens/tokens';
+ import { Money } from '../Money/index';
+@@ -30,6 +38,21 @@ const DOT_R = tokens.size['dot-signal'] / 2;
+ const STROKE = tokens.border['signal-line'];
+ const PAD = DOT_R + STROKE;
+ 
++/** النقاط المعروفة المتجاورة: كل مجموعة خط وحده وتلوين وحده. */
++function knownRuns(values: readonly (number | null)[]): { i: number; v: number }[][] {
++  const runs: { i: number; v: number }[][] = [];
++  let run: { i: number; v: number }[] = [];
++  values.forEach((v, i) => {
++    if (v === null) {
++      run = [];
++      return;
++    }
++    if (run.length === 0) runs.push(run);
++    run.push({ i, v });
++  });
++  return runs;
++}
++
+ export function ChartLine({
+   items,
+   hidden = false,
+@@ -42,22 +65,61 @@ export function ChartLine({
+   const plot = useRef<HTMLDivElement>(null);
+   const [scrub, setScrub] = useState<number | null>(null);
+ 
++  /* MICRO-ADMIN-C: هل تتسع التواريخ في سطر واحد؟ `all` كلها، و`ends`
++     الطرفان وحدهما، و`stacked` الطرفان على سطرين. المقيس عرض النص نفسه،
++     والمخفي يبقى في مكانه فيُقاس. */
++  const dates = useRef<HTMLSpanElement>(null);
++  const [fit, setFit] = useState<'all' | 'ends' | 'stacked'>('all');
++  useLayoutEffect(() => {
++    const box = dates.current;
++    if (!box) return undefined;
++    const check = () => {
++      const all = Array.from(box.children) as HTMLElement[];
++      const room = box.clientWidth;
++      const gap = parseFloat(getComputedStyle(box).columnGap) || 0;
++      const total = (list: HTMLElement[]) => list.reduce((w, el) => w + el.offsetWidth, gap * (list.length - 1));
++      const ends = all.filter((el) => el.matches('.mds-chart-line-label--start, .mds-chart-line-label--end'));
++      setFit(total(all) <= room ? 'all' : total(ends) <= room ? 'ends' : 'stacked');
++    };
++    check();
++    if (typeof ResizeObserver === 'undefined') return undefined; // jsdom
++    /* عرض الرسم يتغير مع الشاشة، وعرض النص مع حجم الخط ووصوله. */
++    const watch = new ResizeObserver(check);
++    watch.observe(box);
++    for (const el of Array.from(box.children)) watch.observe(el);
++    return () => watch.disconnect();
++  }, [items]);
++
+   // ق1: fewer than 12 points — never a line (the app draws bars).
+   if (items.length < 12) return null;
+ 
+   const values = items.map((d: ChartLinePoint) => d.value);
+   const n = items.length;
+-  const min = Math.min(...values);
+-  const max = Math.max(...values);
++  const runs = knownRuns(values);
++  const known = runs.flat();
++  const last = known[known.length - 1];
++  const min = known.length ? Math.min(...known.map((p) => p.v)) : 0;
++  const max = known.length ? Math.max(...known.map((p) => p.v)) : 0;
+   const span = Math.max(max - min, 1);
+   // 4-dashboard §3 (د1): the oldest point at the left edge, the newest at
+   // the right — x grows with the index (time runs left to right).
+   const x = (i: number) => PAD + (i / (n - 1)) * (W - 2 * PAD);
+   const y = (v: number) => PAD + (1 - (v - min) / span) * (H - 2 * PAD);
+-  const points = items.map((d, i) => `${x(i).toFixed(2)},${y(d.value).toFixed(2)}`).join(' ');
+-  const area = `M ${x(n - 1).toFixed(2)},${(H - PAD).toFixed(2)} L ${items
+-    .map((d, i) => `${x(i).toFixed(2)},${y(d.value).toFixed(2)}`)
+-    .join(' L ')} L ${x(0).toFixed(2)},${(H - PAD).toFixed(2)} Z`;
++  const at = (p: { i: number; v: number }) => `${x(p.i).toFixed(2)},${y(p.v).toFixed(2)}`;
++  const floor = (H - PAD).toFixed(2);
++  // نقطة معروفة وحدها بين مجهولين: خط بلا طول، يُرسم نقطة بسمك الخط.
++  const line = (run: { i: number; v: number }[]) => (run.length === 1 ? [run[0], run[0]] : run).map(at).join(' ');
++  // التلوين ينزل من أول نقطة في الخط ويعود إلى آخرها، فيتبعه تماماً. كان
++  // يبدأ من الطرف الآخر، فيقطع الرسم مائلاً.
++  const fill = (run: { i: number; v: number }[]) =>
++    `M ${x(run[0].i).toFixed(2)},${floor} L ${run.map(at).join(' L ')} L ${x(run[run.length - 1].i).toFixed(2)},${floor} Z`;
++  /* مكان النقطة من الرسم بالنسبة، وحجمها من رمزها. x من اليسار،
++     وinset-inline-start في صفحة RTL من اليمين. */
++  const dotAt = (p: { i: number; v: number }) => ({
++    insetInlineStart: `${(1 - x(p.i) / W) * 100}%`,
++    insetBlockStart: `${(y(p.v) / H) * 100}%`,
++  });
++  const touched = scrub === null ? undefined : known.find((p) => p.i === scrub);
+ 
+   // Four labels at most, from the latest backwards.
+   // Four labels at most (§8.4), from the latest. With the edge labels now
+@@ -83,8 +145,9 @@ export function ChartLine({
+     setScrub(idx);
+   };
+ 
+-  const srName = [items[n - 1].label, String(items[n - 1].value), '…', items[0].label, String(items[0].value)]
+-    .join(t('manage.arrowSr'));
++  /* المبالغ مخفية: التواريخ وحدها، كما في ChartBars (خ5). */
++  const spoken = (d: ChartLinePoint) => (hidden ? [d.label] : [d.label, d.value === null ? MISSING_LABEL : String(d.value)]);
++  const srName = [...spoken(items[n - 1]), '…', ...spoken(items[0])].join(t('manage.arrowSr'));
+ 
+   return (
+     <div
+@@ -111,48 +174,46 @@ export function ChartLine({
+         onPointerCancel={() => setScrub(null)}
+       >
+         <svg viewBox={`0 0 ${W} ${H}`} className="mds-chart-line-svg" preserveAspectRatio="none">
+-          <path className="mds-chart-line-area" d={area} />
+-          <polyline className="mds-chart-line-stroke" points={points} />
+-          <circle className="mds-chart-line-dot" cx={x(n - 1)} cy={y(values[n - 1])} r={DOT_R} />
+-          {scrub !== null ? (
+-            <circle className="mds-chart-line-scrub-dot" cx={x(scrub)} cy={y(values[scrub])} r={DOT_R} />
+-          ) : null}
++          {runs.map((run) => (run.length > 1 ? <path key={run[0].i} className="mds-chart-line-area" d={fill(run)} /> : null))}
++          {runs.map((run) => <polyline key={run[0].i} className="mds-chart-line-stroke" points={line(run)} />)}
+         </svg>
++        {last ? <span className="mds-chart-line-dot" style={dotAt(last)} /> : null}
++        {touched ? <span className="mds-chart-line-dot mds-chart-line-scrub-dot" style={dotAt(touched)} /> : null}
+         {scrub !== null && !hidden ? (
+           /* The svg's x is a distance from the LEFT edge; on the RTL page
+              inset-inline-start counts from the right, so the badge is placed
+              by the complement (the translate centres it on the point). */
+           <span className="mds-chart-line-badge" style={{ insetInlineStart: `${(1 - x(scrub) / W) * 100}%` }}>
+-            <Money value={values[scrub]} size="md" />
++            {values[scrub] === null ? '—' : <Money value={values[scrub]} size="md" />}
+           </span>
+         ) : null}
+-        <span className="mds-chart-line-labels">
+-          {labelIdx.map((i) => (
+-            <span
+-              key={i}
+-              className={[
+-                'mds-chart-line-label',
+-                'mds-type-caption',
+-                i === 0 ? 'mds-chart-line-label--start' : '',
+-                i === n - 1 ? 'mds-chart-line-label--end' : '',
+-              ].filter(Boolean).join(' ')}
+-              style={
+-                /* د1: the oldest (i = 0) hugs the LEFT edge, the newest the
+-                   right; a middle label centres on its point (placed from
+-                   the right by the complement of the svg's x). */
+-                i === 0
+-                  ? { insetInlineEnd: '0' }
+-                  : i === n - 1
+-                    ? { insetInlineStart: '0', insetInlineEnd: 'auto' }
+-                    : { insetInlineStart: `${(1 - x(i) / W) * 100}%` }
+-              }
+-            >
+-              {/* R3 (check 21): the axis month/year («12/2026») isolated. */}
+-              {IsolatedText({ text: items[i].label })}
+-            </span>
+-          ))}
+-        </span>
+       </div>
++      <span ref={dates} className={['mds-chart-line-labels', fit === 'all' ? '' : `mds-chart-line-labels--${fit}`].filter(Boolean).join(' ')}>
++        {labelIdx.map((i) => (
++          <span
++            key={i}
++            className={[
++              'mds-chart-line-label',
++              'mds-type-caption',
++              i === 0 ? 'mds-chart-line-label--start' : '',
++              i === n - 1 ? 'mds-chart-line-label--end' : '',
++            ].filter(Boolean).join(' ')}
++            style={
++              /* د1: the oldest (i = 0) hugs the LEFT edge, the newest the
++                 right; a middle label centres on its point (placed from
++                 the right by the complement of the svg's x). */
++              i === 0
++                ? { insetInlineEnd: '0' }
++                : i === n - 1
++                  ? { insetInlineStart: '0', insetInlineEnd: 'auto' }
++                  : { insetInlineStart: `${(1 - x(i) / W) * 100}%` }
++            }
++          >
++            {/* R3 (check 21): the axis month/year («12/2026») isolated. */}
++            {IsolatedText({ text: items[i].label })}
++          </span>
++        ))}
++      </span>
+     </div>
+   );
+ }
+diff --git a/ds/src/components/ChartLine/ChartLine.types.ts b/ds/src/components/ChartLine/ChartLine.types.ts
+index 0c31c5eba..8d8934e51 100644
+--- a/ds/src/components/ChartLine/ChartLine.types.ts
++++ b/ds/src/components/ChartLine/ChartLine.types.ts
+@@ -6,8 +6,9 @@ import type { HTMLAttributes, Ref } from 'react';
+ export interface ChartLinePoint {
+   /** The x label — only the latest four render (§8.4). */
+   readonly label: string;
+-  /** The point's value. */
+-  readonly value: number;
++  /** The point's value. MICRO-ADMIN-C: `null` غير معروف. الخط ينقطع عنده،
++   *  ولا يُرسم صفراً، والشارة «—». */
++  readonly value: number | null;
+ }
+ 
+ export interface ChartLineProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+diff --git a/ds/src/components/ChartLine/README.md b/ds/src/components/ChartLine/README.md
+index 728918136..de70b8220 100644
+--- a/ds/src/components/ChartLine/README.md
++++ b/ds/src/components/ChartLine/README.md
+@@ -1,11 +1,42 @@
+ # ChartLine
+ 
+-> **قديم — ينتظر قرار المالك بالحذف (ROUND-FIX القسم 5): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.**
++الحالة: مستعمل. يبقى في المكتبة (قرار المالك في `micro-admin/APPROVAL.md`).
+ 
+-الحالة: مسودة
++قيمة تتغير مع الزمن، من 12 نقطة فأكثر. صفه في جدول تغطية المكوّنات: الجزء 20 من `docs/design-system/DESIGN-STANDARD-4.0.md`، الصف 22.
+ 
+-صفه في جدول تغطية المكوّنات (الجزء 20 من `docs/design-system/DESIGN-STANDARD-4.0.md`، الصف 22).
++## متى يُستعمل، ومتى لا
++
++| الحالة | ما يُستعمل |
++|---|---|
++| 12 نقطة أو أكثر: 30 يوماً، 90 يوماً، سنة | `ChartLine` داخل `ChartCard` |
++| من 2 إلى 11: آخر 7 أيام | `ChartBars`. هذا المكوّن لا يرسم شيئاً (ق1) |
++| نقطة واحدة | `MetricSmall` |
++| تحميل، أو لا بيانات | `ChartCard` بـ`state="loading"` أو `state="empty"` |
++
++## الخصائص
++
++| الخاصية | القيم | ملاحظات |
++|---|---|---|
++| `items` | `{ label, value }` | الأقدم أولاً. `value: null` غير معروف |
++| `hidden` | منطقي | الخط يبقى، والأرقام تغيب عن الشارة وعن قارئ الشاشة |
+ 
+ ## اتجاه الزمن: الأقدم يساراً والأحدث يميناً (لوحة المؤشرات §3 — التمريرة الثانية د1)
+ 
+-أول نقطة (الأقدم) على حافة الرسم اليسرى وآخر نقطة (الأحدث، وعليها نقطة `chart-highlight`) على الحافة اليمنى، والخط الذي يزيد يصعد نحو اليمين. كان الرسم معكوساً («من الأحدث يساراً») فزال عكسه. اللمس يقرأ النقطة تحت الإصبع من اليسار، والشارة والتسميات الوسطى تُوضع على نقطتها (بمكمّل x في صفحة RTL).
++أول نقطة (الأقدم) على حافة الرسم اليسرى وآخر نقطة (الأحدث، وعليها نقطة `chart-highlight`) على الحافة اليمنى، والخط الذي يزيد يصعد نحو اليمين. اللمس يقرأ النقطة تحت الإصبع من اليسار.
++
++## ما أُصلح (MICRO-ADMIN-C)
++
++- **التلوين** ينزل تحت أول نقطة ويعود تحت آخرها، فيتبع الخط.
++- **النقطة الأخيرة ونقطة اللمس** فوق الرسم لا داخله، فتبقيان دائرتين على كل عرض.
++- **التواريخ** لها سطرها تحت الرسم، داخل ارتفاع المكوّن. والأوسط فوق نقطته. إن لم تتسع الثلاثة بقي الطرفان. وإن لم يتسع الطرفان (خط 200%) صارا على سطرين. لا يُقص تاريخ.
++- **القيمة غير المعروفة** تقطع الخط. والنقطة الملونة على آخر قيمة معروفة.
++
++المكوّن أعلى بسطر التواريخ (`type.caption.line`)، لأن هذا السطر كان خارج ارتفاعه.
++
++## مثال
++
++```tsx
++<ChartCard label="مشاهدات الإعلان، آخر 30 يوماً">
++  <ChartLine items={days} />
++</ChartCard>
++```

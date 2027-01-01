@@ -109,6 +109,17 @@ EL_SIG_JS = """
 }
 """
 
+# 390(د): a press whose whole effect is moving the focus elsewhere (the
+# frame's «skip to content» link) is a change the page shows. The pressed
+# element itself taking focus on click (Chromium focuses buttons) is not.
+FOCUS_JS = """
+(el) => {
+  const active = document.activeElement;
+  if (!active || active === document.body || (el && (active === el || el.contains(active)))) return '';
+  return active.tagName + '.' + String(active.className || '').slice(0, 40) + '|' + (active.getAttribute('aria-label') || active.textContent || '').trim().slice(0, 24);
+}
+"""
+
 COLLECT_JS = """
 (sel) => Array.from(document.querySelectorAll(sel)).map((el, i) => {
   const style = getComputedStyle(el);
@@ -183,7 +194,9 @@ async () => {
 }
 """
 
-SIG_KEYS = ["cls", "checked", "expanded", "selected", "current", "label", "value"]
+# 314: pressed was read (البند 256) but never compared, so a toggle
+# button flipping aria-pressed read «inert».
+SIG_KEYS = ["cls", "checked", "expanded", "selected", "current", "pressed", "label", "value"]
 PAGE_KEYS = ["sheets", "toasts", "toastText", "hash", "textLen", "textFp"]
 
 
@@ -282,6 +295,7 @@ def run(gate: Gate, target, args):
                         wait_toast_gone(page)
                         before_el = page.evaluate(EL_SIG_JS, handle)
                         before_page = page.evaluate(SIG_JS)
+                        before_focus = page.evaluate(FOCUS_JS, handle)
                         try:
                             tag = handle.evaluate("el => el.tagName.toLowerCase()")
                             if tag in ("input", "textarea"):
@@ -311,7 +325,8 @@ def run(gate: Gate, target, args):
                         el_changed = after_el is None or before_el is None or \
                             any((before_el or {}).get(k) != (after_el or {}).get(k) for k in SIG_KEYS)
                         page_changed = any(before_page.get(k) != after_page.get(k) for k in PAGE_KEYS)
-                        if not (el_changed or page_changed):
+                        focus_moved = page.evaluate(FOCUS_JS, handle) not in ("", before_focus)
+                        if not (el_changed or page_changed or focus_moved):
                             # One immediate retry for flaky timing (a busy
                             # re-render can swallow the first press) — the
                             # element must STILL change to pass; a retry that
@@ -325,7 +340,8 @@ def run(gate: Gate, target, args):
                                 after_el, after_page = None, before_page
                             el_changed = after_el is None or any((before_el or {}).get(k) != (after_el or {}).get(k) for k in SIG_KEYS)
                             page_changed = any(before_page.get(k) != after_page.get(k) for k in PAGE_KEYS)
-                        if not (el_changed or page_changed):
+                            focus_moved = page.evaluate(FOCUS_JS, handle) not in ("", before_focus)
+                        if not (el_changed or page_changed or focus_moved):
                             problems.append(f"inert press: {entry['desc']}")
                         if os.environ.get("DS_LIVE_DEBUG") and not (el_changed or page_changed):
                             print(f"DBG inert: {entry['desc']}", flush=True)

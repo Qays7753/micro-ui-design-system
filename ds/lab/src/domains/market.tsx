@@ -584,10 +584,12 @@ function M09Detail() {
             trailing={<AskButton onPress={() => setPresses((n) => n + 1)} />}
           />
           <div className="lab-m09-body">
+            {/* البند 382 (بقيان عيّنة M-09): كل ضغطة تترك أثرًا — سهمّا المعرض
+                يعدّان مع زر الحفظ في عدّاد العيّنة نفسه. */}
             <Gallery
               items={photos}
               value={idx}
-              onChange={setIdx}
+              onChange={(v) => { setIdx(v); setPresses((n) => n + 1); }}
               bleed
               overlays={{
                 end: (

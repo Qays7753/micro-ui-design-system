@@ -35,3 +35,7 @@ import { ResultLine, Button } from '@micro/ds';
   none={n === 0 ? { heading: 'لا نتائج بهذا التحديد', label: 'جرّب إزالة اختيار.', trailing: <Button variant="primary" onPress={clearAll}>امسح الكل</Button> } : undefined}
 />
 ```
+
+## الحالة المعطّلة (23.2)
+
+زر الترتيب قد يُعطَّل من المضيف: يأخذ لون كلمة المعطّل (‏`disabled-fg`) بلا خلفية ضغط (‏ds-states: شكل المعطّل يختلف عن الراحة — محركان).
