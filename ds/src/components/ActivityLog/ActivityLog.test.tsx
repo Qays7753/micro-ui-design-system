@@ -135,3 +135,55 @@ describe('ActivityLog (BATCH2-SPECS §1.18)', () => {
     expect(today?.querySelector('bdi')).toBeNull();
   });
 });
+
+describe('ActivityLog layout="cards" (R3/5 — design-kit/8-edit-movement V08)', () => {
+  afterEach(() => cleanup());
+
+  it('layout="cards": الوقت عنوان فوق بطاقة تحمل النص، ونقطة الأحدث بلون الإرساء', () => {
+    const { container, rerender } = render(<ActivityLog layout="cards" items={EVENTS} />);
+    const ol = container.querySelector('ol');
+    expect(ol?.className).toContain('mds-activity-log--cards');
+    const items = ol?.querySelectorAll('li.mds-activity-item');
+    expect(items?.length).toBe(5);
+    const first = items?.[0];
+    expect(first?.className).toContain('mds-activity-item--current');
+    expect(first?.getAttribute('data-ds-check')).toBe('activity-item-card');
+    expect(first?.querySelector('.mds-activity-time--heading')?.textContent).toBe(EVENTS[0].time);
+    expect(first?.querySelector('.mds-activity-card')?.textContent).toContain('عرض سعر');
+    expect(items?.[1]?.className).not.toContain('mds-activity-item--current');
+    // «السجل كاملاً» keeps its rest list inside the cards timeline.
+    fireEvent.click(ol!.querySelector('button.mds-disclosure-head')!);
+    expect(ol?.querySelector('.mds-activity-log--rest')?.className).toContain('mds-activity-log--cards');
+    // The default stays the text-over-time event, as it was.
+    rerender(<ActivityLog items={EVENTS} />);
+    const plain = container.querySelector('ol');
+    expect(plain?.className).not.toContain('mds-activity-log--cards');
+    expect(plain?.querySelector('.mds-activity-card')).toBeNull();
+    expect(plain?.querySelector('li.mds-activity-item')?.getAttribute('data-ds-check')).toBe('activity-item');
+  });
+
+  it('الخط الزمني وبطاقته مقيدان برموز موجودة، بلا قيمة خام', () => {
+    const css = readFileSync(join(__dirname, 'ActivityLog.css'), 'utf8');
+    const block = css.slice(css.indexOf('.mds-activity-log--cards {'));
+    expect(block).toContain('padding-inline-start: var(--mds-space-28)');
+    expect(block).toContain('inline-size: var(--mds-size-track-dot)');
+    expect(block).toContain('inline-size: var(--mds-border-track-line)');
+    expect(block).toContain('background-color: var(--mds-color-handle)');
+    expect(block).toContain('background-color: var(--mds-color-brand-anchor)');
+    expect(block).toContain('background-color: var(--mds-color-surface-edge)');
+    expect(block).toContain('min-block-size: var(--mds-size-movement-detail-row)');
+    expect(block).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    expect(block).toContain('border-radius: var(--mds-radius-lg)');
+    expect(block).toContain('font-weight: var(--mds-type-label-strong-weight)');
+    expect(block).not.toMatch(/\d+px/);
+    expect(block).not.toMatch(/#[0-9a-f]/i);
+  });
+
+  it('التحميل في البطاقات: ثلاث نقاط، عنوان وبطاقة هيكل تحت كل واحدة', () => {
+    const { container } = render(<ActivityLog layout="cards" items={[]} state="loading" />);
+    expect(container.querySelectorAll('.mds-activity-item').length).toBe(3);
+    expect(container.querySelectorAll('.mds-activity-card').length).toBe(3);
+    expect(container.querySelectorAll('.mds-skeleton').length).toBe(6);
+    expect(container.querySelector('ol')?.getAttribute('aria-busy')).toBe('true');
+  });
+});

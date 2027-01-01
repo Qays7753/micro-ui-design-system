@@ -15,6 +15,9 @@
  *   order rides through untouched).
  * - A NEW event appears with motion.fade (§1.18-5) — content-keyed so
  *   the settled events do not re-fade when one is prepended.
+ * - R3/5 (design-kit/8-edit-movement V08): `layout="cards"` — a point
+ *   timeline; every event's time is the heading and its text sits in a
+ *   white card under it (the newest point in brand-anchor).
  * - Screen reader (§1.18-7): a real ol, each item «<text>، <time>».
  * - Empty: nothing renders at all (§1.18-4). Loading: three skeleton
  *   events with aria-busy. Hidden amounts: Money nodes inside the text
@@ -36,7 +39,15 @@ function Dot() {
 }
 
 /** The event list's lis: day headers whenever the day changes. */
-function EventList({ events, keyPrefix }: { events: readonly ActivityItem[]; keyPrefix: string }) {
+function EventList({
+  events,
+  keyPrefix,
+  cards = false,
+}: {
+  events: readonly ActivityItem[];
+  keyPrefix: string;
+  cards?: boolean;
+}) {
   // Precompute the header flags in a plain loop — the map callback below
   // stays pure (the react-hooks/immutability rule).
   const showDay: boolean[] = [];
@@ -58,13 +69,34 @@ function EventList({ events, keyPrefix }: { events: readonly ActivityItem[]; key
             </li>
           ) : null}
           <li
-            className="mds-activity-item"
-            data-ds-check={index === 0 && keyPrefix === 'top' ? 'activity-item' : undefined}
+            className={[
+              'mds-activity-item',
+              /* R3/5: نقطة الحدث الحالي (الأحدث) بلون الإرساء كما ‎.nw في النموذج. */
+              cards && index === 0 && keyPrefix === 'top' ? 'mds-activity-item--current' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            data-ds-check={
+              index === 0 && keyPrefix === 'top' ? (cards ? 'activity-item-card' : 'activity-item') : undefined
+            }
           >
             <Dot />
-            <span className="mds-activity-text mds-type-body">{event.text}</span>
-            {/* R3 (check 21): the event's time («9:40 ص») isolated LTR. */}
-            <span className="mds-activity-time mds-type-caption">{IsolatedText({ text: event.time })}</span>
+            {cards ? (
+              /* R3/5 (نموذج V08): الوقت عنوان فوق البطاقة، ونص الحدث داخلها. */
+              <>
+                <span className="mds-activity-time mds-activity-time--heading">
+                  {/* R3 (check 21): the time («قبل 27/11، 3:05 م») isolated LTR. */}
+                  {IsolatedText({ text: event.time })}
+                </span>
+                <div className="mds-activity-card">{event.text}</div>
+              </>
+            ) : (
+              <>
+                <span className="mds-activity-text mds-type-body">{event.text}</span>
+                {/* R3 (check 21): the event's time («9:40 ص») isolated LTR. */}
+                <span className="mds-activity-time mds-type-caption">{IsolatedText({ text: event.time })}</span>
+              </>
+            )}
           </li>
         </Fragment>
       ))}
@@ -75,6 +107,7 @@ function EventList({ events, keyPrefix }: { events: readonly ActivityItem[]; key
 export function ActivityLog({
   items,
   state = 'idle',
+  layout = 'default',
   className,
   id,
   style,
@@ -87,7 +120,10 @@ export function ActivityLog({
     return null;
   }
 
-  const classes = ['mds-activity-log', className].filter(Boolean).join(' ');
+  const cards = layout === 'cards';
+  const classes = ['mds-activity-log', cards ? 'mds-activity-log--cards' : '', className]
+    .filter(Boolean)
+    .join(' ');
   const visible = state === 'loading' ? [] : items.slice(0, VISIBLE_EVENTS);
   const hidden = state === 'loading' ? [] : items.slice(VISIBLE_EVENTS);
 
@@ -105,16 +141,31 @@ export function ActivityLog({
         ? Array.from({ length: SKELETON_EVENTS }, (_, index) => (
             <li key={index} className="mds-activity-item" aria-hidden="true">
               <Dot />
-              <span className="mds-activity-text">
-                <Skeleton variant="body" />
-              </span>
-              <span className="mds-activity-time">
-                <Skeleton variant="caption" />
-              </span>
+              {cards ? (
+                <>
+                  <span className="mds-activity-time mds-activity-time--heading">
+                    <Skeleton variant="caption" />
+                  </span>
+                  <div className="mds-activity-card">
+                    <span className="mds-activity-text">
+                      <Skeleton variant="body" />
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <span className="mds-activity-text">
+                    <Skeleton variant="body" />
+                  </span>
+                  <span className="mds-activity-time">
+                    <Skeleton variant="caption" />
+                  </span>
+                </>
+              )}
             </li>
           ))
         : (
-            <EventList events={visible} keyPrefix="top" />
+            <EventList events={visible} keyPrefix="top" cards={cards} />
           )}
       {hidden.length > 0 ? (
         <li className="mds-activity-more">
@@ -127,8 +178,8 @@ export function ActivityLog({
             selected={moreOpen}
             onChange={setMoreOpen}
           >
-            <ol className="mds-activity-log mds-activity-log--rest">
-              <EventList events={hidden} keyPrefix="rest" />
+            <ol className={['mds-activity-log', 'mds-activity-log--rest', cards ? 'mds-activity-log--cards' : ''].filter(Boolean).join(' ')}>
+              <EventList events={hidden} keyPrefix="rest" cards={cards} />
             </ol>
           </Disclosure>
         </li>
