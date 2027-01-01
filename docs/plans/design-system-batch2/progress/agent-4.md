@@ -69,8 +69,8 @@
 | ه6 | البند 310 (طلب الأول): رمزا `ListingHeader` — ‏`type.title-detail` = 20/28/600 و`type.number-price` = 24/34/600، وحدهما | on main | (هذه الرفعة) | الرمزان ومتغيراتهما في `tokens.json` والمولّدات الثلاثة، و`tokens:check` أخضر؛ أُبلغ الأول في البند 310 |
 | ه7 | زيادة من المسح: زر «امسح البحث» في SearchField بلا شكل معطّل (ds-states، العنصران 266 و267 في `#search-field`) | on main | (هذه الرفعة) | قاعدة `:disabled` لزر المسح: الأيقونة بلون `disabled-fg` وبلا أثر ضغط (قاعدة IconButton نفسها)، مع اختبار يقرأ القاعدة وسطر README. القياس بالبوابة على الشريحة 266:268: قبل ‏2 ok و3 فاشلة (chromium) و1 ok و2 فاشلة (webkit)؛ بعد ‏5 ok و0 على المحركين. نصف «vanished» يبقى أثر ضغطة (الزر يمسح النص فيزيل نفسه) — مسجّل في البند 390(ب) |
 | ه3 | المسح الكامل لـ`ds-states` و`ds-lab-live` بشرائح على المحركين، مع تسجيل كل شريحة تكتمل هنا، وتأكيد كل فشل باليد قبل تسجيله لصاحبه | doing | | البناء: `previews/ds-lab/standalone.html` من main ‏`0e4fdce10` (نسخة في `/tmp/g4-sweep/root`)، والهدف `?view=catalog&tools=1`. شرائح 100 عنصر، محركان بالتوازي (نواة لكل محرك). الجدول أسفله يُكتمل مع كل شريحة |
-| ه4 | تنظيف DIAGNOSIS: البنود المُصلحة التي ما زال آخر سطر حالة فيها «مفتوحة» — التحقق من كل واحد على main ثم كتابة الحالة النهائية آخر البند | todo | | |
-| ه5 | البنود المفتوحة لي: 269 و276 و281 و284 و328 و345 (الجزء 1) إن بقي فيها شيء؛ والبند 268: المكوّن الذي يسبّب تحذير React | todo | | |
+| ه4 | تنظيف DIAGNOSIS: البنود المُصلحة التي ما زال آخر سطر حالة فيها «مفتوحة» — التحقق من كل واحد على main ثم كتابة الحالة النهائية آخر البند | on main | (هذه الرفعة) | كُتبت حالة نهائية مؤكدة بالقياس أو بالبوابة على main ‏`2183ae8b4` للبنود: 276 (جرد البنود الفرعية)، و280 و281 (الملكية بعد القسم 4)، و284 (خلفية الصف الحالي = brand-selected-bg)، و305 (ds-measure خضراء لmonth-grid)، و304 (ds-layout خضراء)، و320 و321 (ds-measure وds-layout)، و328 (لا دين في مكوّناتي)، و344 (ds-condition-var)، و345 (بنية البند أُصلحت، والجزء 1 مؤكد بdesign-standard-check)، و268 (لا يتكرر)، وتأكيدات 323 و382. البنود الأخرى التي آخرها «مفتوحة» ما زالت مفتوحة فعلًا لأصحابها (‏303 أُغلقت عند الثالث بجلوس الأسماء في ds-props: ‏2 ok) |
+| ه5 | البنود المفتوحة لي: 269 و276 و281 و284 و328 و345 (الجزء 1) إن بقي فيها شيء؛ والبند 268: المكوّن الذي يسبّب تحذير React | on main | (هذه الرفعة) | 269 (خيارات تغيّر المكوّن من الخارج): ObjectRow للثالث بعد القسم 4 وخياراته على main (‏346)؛ 276 و281 و284 و328 و345 كما في ه4. 268: لا يتكرر على main (خادم dev، console مأسور بمعاملاته، شاشة البداية و40 ضغطة) — لا تغيير، وأُعيد فتحه بشرط ظهور اسم الخاصية |
 
 
 ### ه3 — جدول الشرائح (البناء `0e4fdce10`)
@@ -145,6 +145,14 @@
 | `ds-lab-live` | webkit | 900:1000 | 4 ok, 0 failed |  |
 | `ds-lab-live` | webkit | 1000:1100 | 4 ok, 0 failed |  |
 | `ds-lab-live` | webkit | 1100:1200 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1200:1300 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1300:1400 | 3 ok, 6 failed | «inert press: button.mds-week-strip-day «اثنين23»»<br>«inert press: button.mds-week-strip-day «أربعاء25»»<br>«inert press: button.mds-week-strip-day «خميس265»» |
+| `ds-lab-live` | webkit | 1400:1500 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1500:1600 | 3 ok, 6 failed | «inert press: button «احفظ الإعلان»»<br>«inert press: button.mds-gallery-nav «السابق»»<br>«inert press: button.mds-gallery-nav «التالي»» |
+| `ds-lab-live` | webkit | 1600:1700 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1700:1800 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1800:1900 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1900:2000 | 3 ok, 2 failed | «inert press: button.mds-icon-button.mds-week-strip-header-next «الأسبوع التالي»» |
 
 ## أسئلة للمالك (لا توقف العمل)
 
