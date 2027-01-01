@@ -71,7 +71,9 @@ export function ChartRing({
   const { seen } = useOnScreen(ringRef);
   const [selectedId, setSelectedId] = useState<string | null>(defaultSelectedId ?? null);
   const selected = items.find((item) => item.id === selectedId) ?? null;
-  const slices = hidden ? [] : slicesOf(items);
+  /* D02 (لوحة المؤشرات 2.0): hidden amounts keep every slice in its
+     colour — the drawings stay, only the figures become «••••». */
+  const slices = slicesOf(items);
   const words = { hidden, hiddenLabel, missingLabel };
 
   const press = (itemId: string) => {
