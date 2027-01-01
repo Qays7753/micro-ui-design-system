@@ -459,7 +459,7 @@
 }
 
 .mds-context-bar-loading-row {
-  width: min(60%, 240px);
+  width: min(var(--mds-size-context-bar-loading-row-share), var(--mds-size-context-bar-loading-row-max));
   height: var(--mds-size-row-plain);
 }
 

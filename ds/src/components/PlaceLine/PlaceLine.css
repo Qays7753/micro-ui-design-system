@@ -1,0 +1,50 @@
+/*
+ * PlaceLine.css — the market's place line (MICRO-MARKET-2.0 §1.3, S01; the
+ * approved model design-kit/13-market `.cy`). Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The model's `.cy`: flex, centred, gap 6 (the scale carries 4 and 8 — 4,
+   as the simulator drew it), weight 600, touch-min 48 high, inline padding
+   4, the word in text-primary. The word is the button type (16/24/600 —
+   the model's measured 16/24 weight 600). */
+.mds-place-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-4);
+  background: none;
+  border: none;
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* map-pin 20 in brand-text; the caret 14 in text-secondary (the model's
+   two fills). */
+.mds-place-line-pin {
+  flex: none;
+  color: var(--mds-color-brand-text);
+}
+
+.mds-place-line-caret {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+/* A long city name wraps inside its span; the pin and the caret keep
+   their places (D10: the place is fully readable at 360 and 200%). */
+.mds-place-line-label {
+  min-inline-size: 0;
+}
+
+/* The press: the model's `button:active` scale (0.97 = the tile press
+   scale token); the hook's pressed class carries it. */
+.mds-place-line--pressed {
+  transform: scale(var(--mds-motion-press-scale-tile));
+}

@@ -412,6 +412,18 @@ export declare const tokens: {
             readonly line: 24;
             readonly weight: 500;
         };
+        readonly "title-detail": {
+            readonly font: "text";
+            readonly size: 20;
+            readonly line: 28;
+            readonly weight: 600;
+        };
+        readonly "number-price": {
+            readonly font: "display";
+            readonly size: 24;
+            readonly line: 34;
+            readonly weight: 600;
+        };
     };
     readonly space: readonly [2, 4, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 56, 100];
     readonly layout: {
@@ -518,6 +530,8 @@ export declare const tokens: {
         readonly "photo-crop-square": "22%";
         readonly "notification-card": 20;
         readonly "chart-detail": 9;
+        readonly "chart-bar": 5;
+        readonly "chart-bar-previous": 7;
         readonly "chart-swatch": 3;
         readonly "money-quad-inner": 8;
         readonly "segment-rounded": 9;
@@ -805,6 +819,9 @@ export declare const tokens: {
         readonly "hero-profit-dot": 12;
         readonly "hero-profit-dot-ring": 3;
         readonly "hero-profit-key": 16;
+        readonly "chart-plot-height": 168;
+        readonly "chart-badge-lift": 34;
+        readonly "chart-legend-swatch": 10;
     };
     readonly motion: {
         readonly duration: {
