@@ -274,6 +274,44 @@ The reference for tasks 1 to 4 is `docs/design-system/micro-final/4-dashboard/MI
 7. Re-check every component you own at 320 and 200%, with long text. Fix what fails.
 8. Before the report, read `APPROVAL.md` again from `origin/main`. If a newer batch is approved there, install it.
 
+## 9b. Third pass: what is left of the components (2027-01-01)
+Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of section 9 still bind. Start each agent only on the coordinator's order.
+
+**Decisions**
+- AskPoints: the touch area of the action stays at −4. The option name `keep` stays. The permission line under the microphone stays as it is.
+- Voice service not ready: the app passes `supported={false}` and the microphone is hidden.
+- An amount never touches or leaves the card edge (D10), at 360 and 200% too. Use the shared amount solution.
+- «زبون جديد؟» is not an approved text. Do not add it; the owner decides it.
+- Gallery names stay in the lab, not in the library dictionaries.
+- Item 316: the approved image wins (radius 20 on the four tiles). The check changes, not the component.
+- In every sample, «لك» is green and «عليك» is blue (decision 85, amended by D2). Older colours in a sample are a mistake in the sample.
+
+**Agent 4**
+1. The gallery hides the look of many components: the owner sees a name with nothing under it. Every component shows its approved look without a press; only the extra states stay behind the press. Seen empty: لوحة كتابة المبالغ، التسجيل الصوتي، إضافة الصور، قص الصورة، اختيار الشخص، اختيار الصندوق، شرائح السعر، رقائق التصفية، تصفية النتائج، التواريخ السريعة، اختيار الوقت، اختيار المدة، نوع الحركة، صف إشعار، قائمة معلومات، الجدول، سجل الأحداث، روابط مرتبطة، السؤال الموسّع، قبل وبعد، الاسم المتحرك، رسالة الفشل، إشعار الصلاحيات، رسمة البداية، الخطوات المرقّمة، الدخول بحساب Google، تقويم الشهر، اختيار التاريخ، تبديل الفترة، انتظار الجواب، نافذة الإدارة، بطاقة الإشعار، صفحة الإشعارات، بحث الصفحة، ورقة التفاصيل، شعار مايكرو، شعار أول دخول، شاشة الزائر، صفحات الحساب والإعدادات. A component that opens over the page is drawn inside a phone-sized frame. Add a check that fails when a gallery entry has no visible component.
+2. Gallery content: remove «السحب للتأكيد» (delivery). Captions are plain Arabic with no technical words: today they include «"" — عدّاد تفاصيل الإعلان», «MICRO-R8», «(paused)», «layout=list», «640×360», «أ10: تسمية ت8». The quantity sample shows «3 د», a currency where a unit belongs. In «الصندوق الغائر» the name and the amount touch. The test buttons of a sample do not show in the closed entry.
+3. The lab catalog opens at its top, not in the middle.
+4. Gates: items 390, 314 and 316. Improve how they measure; never loosen what they require.
+5. Item 313: file each gap for the owner of its component if that is not done yet.
+
+**Agent 5**
+1. `KeyValueList layout="inline"` and `ActivityLog layout="cards"` (R3/5). `SegmentedControl shape="rounded"` (272).
+2. Open items: 300 (your part), 304 (m23), 312, 323, 350, 368. The remaining Ask samples of batches 2 and 3.
+3. Re-check every component you own at 320 and 200%, both engines, with long text and 7-digit amounts. Log one row per component. Fix what fails.
+4. Read `APPROVAL.md` again before the report.
+
+**Agent 2** (after its report is checked)
+1. `npm run lint` in `ds/` is red: `ChartBars.tsx:142`, `settle` must be `const` (356, 393). First.
+2. 388 (day labels at 200%), 394 (ChartTanks title over the open detail line), 360 (undefined `--mds-*` variables).
+3. «ألغِ الحركة»: `ConfirmSheet` shows the entry row and «بعد الإلغاء», if it is not on `main` yet.
+4. The dashboard sample colours «لك» and «عليك» navy and orange. Use the approved pair.
+
+**Agent 1** (after its report is checked)
+1. 391: `tabbar21.test.tsx` passes alone at `25f6e12c8` (8 of 8). Confirm it in the full simulator suite, then close the item.
+2. 315: `PriceTierTable` leaves its container at 320 and 200%.
+
+**Agent 3** (after its report is checked)
+1. 311: `SidePanel.test.tsx` fails under load.
+
 ## 10. Next phase: the simulator (not now, nobody starts it)
 - «اسأل مايكرو»: the simulator answers with the new library components, for all 17 kinds, special cases and failures, then items 1, 6ب, 7, 8, 12 and 18 of `ASK-2.md` section 4. This comes first.
 - The dashboard page uses the library parts instead of `sim-dash-*`. «ما عليك» shows two numbers (273): follow the Micro app's money rule, then one number everywhere, with advance payments on their own line.
