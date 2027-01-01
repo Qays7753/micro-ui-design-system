@@ -16,14 +16,60 @@
  *   region announces at completion (23.17) — the region carries the
  *   answer's words only once complete, never the working state.
  */
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { t } from '../../i18n/ar';
-import { AskSymbolIcon, AdviceIcon } from '../../icons';
+import { AskSymbolIcon, AdviceIcon, ClockIcon } from '../../icons';
+import { IsolatedText } from '../../lib/isolate';
 import { AskThinking } from '../AskThinking/index';
+import { getToken } from '../../tokens/tokens';
 import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
-import type { AskAnswerProps } from './AskAnswer.types';
+import type { AskAnswerExplain, AskAnswerProps } from './AskAnswer.types';
 import './AskAnswer.css';
+
+/** ASK-2: سطر «رأي المساعد الذكي». أول ما يُقرأ من كلام المساعد. */
+function OpinionLine({ text }: { text: string }) {
+  return (
+    <span className="mds-ask-answer-kind mds-type-caption">
+      <AdviceIcon size={20} />
+      {text}
+    </span>
+  );
+}
+
+/** ASK-2: الشرح. السطر يتبدل في مكانه («جارٍ إعداد الشرح…» ← «رأي المساعد
+ *  الذكي»)، والنص ينزل تحته، فلا يتحرك جواب مايكرو. */
+function Explain({ state, children, caption, action, onRetry }: AskAnswerExplain) {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    if (state !== 'working') return undefined;
+    const id = window.setTimeout(() => setLate(true), getToken('motion.brand.think.caption-after'));
+    return () => { window.clearTimeout(id); setLate(false); };
+  }, [state]);
+  const button = state === 'failed' ? (onRetry ? { label: t('ask.retry'), onPress: onRetry } : undefined) : action;
+  return (
+    <div className="mds-ask-answer-explain" data-state={state} role="status" aria-busy={state === 'working' ? 'true' : undefined}>
+      {state === 'working' ? <OpinionLine text={late ? t('ask.explainLate') : (caption ?? t('ask.explainWorking'))} /> : null}
+      {state === 'ready' ? (
+        <>
+          <OpinionLine text={t('ask.opinion')} />
+          <div className="mds-ask-answer-explain-body">{children}</div>
+        </>
+      ) : null}
+      {state === 'unavailable' && children ? children : null}
+      {state === 'failed' || (state === 'unavailable' && !children) ? (
+        <span className="mds-ask-answer-explain-note">
+          <span className="mds-type-caption">{caption ?? (state === 'failed' ? t('ask.explainFailed') : null)}</span>
+          {button ? (
+            <button type="button" className="mds-ask-answer-explain-link mds-type-label-strong" onClick={button.onPress}>
+              {button.label}
+            </button>
+          ) : null}
+        </span>
+      ) : null}
+    </div>
+  );
+}
 
 export function AskAnswer({
   children,
@@ -34,6 +80,9 @@ export function AskAnswer({
   mark,
   detail,
   variant = 'data',
+  basis,
+  stale,
+  explanation,
   working = false,
   onRetry,
   className,
@@ -43,6 +92,22 @@ export function AskAnswer({
   ...rest
 }: AskAnswerProps) {
   const liveId = useId();
+  /* القرار 74(هـ): «انسخ» بعد اكتمال الجواب وحده، ومنه الشرح (ASK-2). */
+  const actionsRow =
+    state === 'idle' && actions && actions.length && explanation?.state !== 'working' ? (
+      <div className="mds-ask-actions" role="group" aria-label={t('ask.actions')}>
+        {actions.map((action, i) => (
+          <IconButton
+            key={`${action.label}-${i}`}
+            label={action.label}
+            onPress={action.onPress}
+            className="mds-ask-action"
+          >
+            {action.icon}
+          </IconButton>
+        ))}
+      </div>
+    ) : null;
   return (
     <div
       ref={ref}
@@ -53,7 +118,7 @@ export function AskAnswer({
         .join(' ')}
       data-ds-check="ask-answer"
       aria-live={state === 'idle' && !working ? 'polite' : undefined}
-      aria-atomic={state === 'idle' && !working ? 'true' : undefined}
+      aria-atomic={state === 'idle' && !working ? (explanation ? 'false' : 'true') : undefined}
       {...rest}
     >
       {state === 'loading' && !mark ? (
@@ -82,9 +147,22 @@ export function AskAnswer({
           </span>
           )}
           <span id={liveId} className="mds-ask-answer-body">
+            {stale ? (
+              <span className="mds-ask-answer-stale mds-type-label-strong">
+                <ClockIcon size={20} />
+                <span><IsolatedText text={t(variant === 'opinion' ? 'ask.staleOpinion' : 'ask.staleNumber', { time: stale.time })} /></span>
+              </span>
+            ) : null}
+            {variant === 'opinion' ? <OpinionLine text={t('ask.opinion')} /> : null}
             {children}
           </span>
           {detail && state !== 'loading' ? <div className="mds-ask-answer-detail">{detail}</div> : null}
+          {explanation && state === 'idle' ? (
+            <>
+              {basis ? <div className="mds-ask-answer-source-row">{basis}</div> : null}
+              <Explain {...explanation} />
+            </>
+          ) : null}
           {state === 'error' ? (
             <span className="mds-error-row">
               <span className="mds-ask-answer-error-text mds-type-caption">{t('ask.incomplete')}</span>
@@ -99,20 +177,17 @@ export function AskAnswer({
         </>
       )}
     
-      {state === 'idle' && actions && actions.length ? (
-        <div className="mds-ask-actions" role="group" aria-label={t('ask.actions')}>
-          {actions.map((action, i) => (
-            <IconButton
-              key={`${action.label}-${i}`}
-              label={action.label}
-              onPress={action.onPress}
-              className="mds-ask-action"
-            >
-              {action.icon}
-            </IconButton>
-          ))}
+      {state === 'idle' && ((basis && !explanation) || stale?.onPress) ? (
+        <div className="mds-ask-answer-foot">
+          {explanation ? null : basis}
+          {stale?.onPress ? (
+            <button type="button" className="mds-ask-answer-explain-link mds-type-label-strong" onClick={stale.onPress}>
+              {t(variant === 'opinion' ? 'ask.askAgain' : 'ask.reckonNow')}
+            </button>
+          ) : null}
+          {actionsRow}
         </div>
-      ) : null}
+      ) : actionsRow}
 
       {state !== 'loading' && suggestions && suggestions.length ? (
         <div className="mds-ask-suggestions" role="group" aria-label={t('ask.suggestions')}>

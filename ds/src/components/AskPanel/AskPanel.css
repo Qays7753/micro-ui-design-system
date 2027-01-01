@@ -791,7 +791,7 @@
    header keeps the ask anatomy (chip + history + close); Sheet's
    size=full was rejected because it owns a «رجوع» context-bar
    header (§3.5) — the wrong anatomy here. */
-.mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
+.mds-ask-panel-sheet--screen.mds-sheet > .mds-sheet-panel {
   height: 100%;
   min-height: 0;
   max-height: none;
@@ -808,6 +808,8 @@
   background-color: var(--mds-color-surface);
 }
 
+/* ASK-2: الأبناء المباشرون وحدهم. ورقة «كيف حُسب؟» تُفتح داخل الشاشة، وكانت
+   هذه القواعد تصلها فتملأ الشاشة بلا عنوان ولا هوامش. */
 /* K2.3 + القرار 74(ب) — the screen owns its viewport: the sheet body's
    own scroll and padding STEP ASIDE (the general Sheet keeps them —
    ت6) so the panel is EXACTLY the body's height, the CONVERSATION alone
@@ -816,7 +818,7 @@
    doubled side margin (the body's 20 + the conversation's 20): the
    screen's margins ride the conversation's padding-inline alone —
    K2.3's «بين هامشي الشاشة». */
-.mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-body {
+.mds-ask-panel-sheet--screen.mds-sheet > .mds-sheet-panel > .mds-sheet-body {
   padding: 0;
   overflow: hidden;
 }
@@ -831,7 +833,7 @@
    clip technique keeps it in the accessibility tree; display:none would
    strip the name with it). The 1px box rides the hairline token —
    ContextBar's own hidden-description pattern (ds-raw-values). */
-.mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-grab {
+.mds-ask-panel-sheet--screen.mds-sheet > .mds-sheet-panel > .mds-sheet-grab {
   position: absolute;
   inline-size: var(--mds-border-hairline);
   block-size: var(--mds-border-hairline);
@@ -846,4 +848,68 @@
 
 .mds-ask-panel-field::-webkit-scrollbar {
   display: none;
+}
+
+/* مع السطر يضيق المكان، فلا يُرفع الشعار: كان يقف فوق سطر الاتصال. */
+.mds-ask-panel-conversation--noticed .mds-ask-panel-welcome {
+  translate: none;
+}
+
+/* ASK-2-3: الشعار لا يلامس شريط الاتصال، مهما ضاق المكان. */
+.mds-ask-panel-conversation--empty > .mds-inline-banner + .mds-ask-panel-welcome {
+  padding-block-start: var(--mds-space-24);
+  translate: none;
+}
+
+/* ASK-2-3: تسجيل لم يصبح نصاً، فوق مربع الكتابة. */
+.mds-ask-panel-saved.mds-inline-banner {
+  margin-block-end: var(--mds-space-12);
+}
+
+/* ASK-2 (البند 9): أهم شيء اليوم. سطح ملوّن بهدوء، يفصله عن الأمثلة التي
+   تحته. النص ينكسر ولا يُقص. */
+.mds-ask-panel-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-row-plain);
+  box-sizing: border-box;
+  margin: 0;
+  margin-block-end: var(--mds-space-8);
+  padding: var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-panel-notice--waiting {
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-ask-panel-notice--neutral {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-ask-panel-notice > svg {
+  flex: none;
+}
+
+.mds-ask-panel-notice-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.mds-ask-panel-notice:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* الأيقونة بجانب السطر دائماً، ولو انكسر على سطرين. */
+.mds-ask-panel-saved,
+.mds-ask-panel-saved .mds-inline-banner-row {
+  flex-wrap: nowrap;
 }

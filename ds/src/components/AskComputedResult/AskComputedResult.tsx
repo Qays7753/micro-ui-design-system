@@ -18,7 +18,10 @@
  */
 import { Fragment, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { AskPoints } from '../AskPoints/index';
+import { AskSection } from '../AskSection/index';
 import { Sheet } from '../Sheet/index';
+import { Statement } from '../Statement/index';
 import { Surface } from '../Surface/index';
 import type { AskComputedResultProps } from './AskComputedResult.types';
 import './AskComputedResult.css';
@@ -42,6 +45,30 @@ function isolateCaption(caption: string) {
   );
 }
 
+/** ASK-2: كيف حُسب الرقم. المحتوى نفسه في الورقة، وفي المحادثة مع `open`. */
+function Working({ items }: Pick<AskComputedResultProps, 'items'>) {
+  const { lines, rows, count, onMore, incomplete } = items;
+  return (
+    <>
+      {lines?.length ? <Statement items={lines} /> : null}
+      {rows.length ? (
+        <AskSection
+          label={count === undefined ? t('ask.operations') : t('ask.operationsCount', { count })}
+          layout="list"
+          more={onMore ? { label: t('ask.showAll'), onPress: onMore } : undefined}
+        >
+          {rows}
+        </AskSection>
+      ) : null}
+      {incomplete?.length ? (
+        <AskSection label={t('ask.mayMiss')}>
+          <AskPoints label={t('ask.mayMiss')} items={incomplete} />
+        </AskSection>
+      ) : null}
+    </>
+  );
+}
+
 export function AskComputedResult({
   label,
   value,
@@ -50,6 +77,7 @@ export function AskComputedResult({
   direction,
   items,
   trailing,
+  variant = 'big',
   className,
   id,
   style,
@@ -59,6 +87,60 @@ export function AskComputedResult({
   const [open, setOpen] = useState(false);
   // ق1: a number without a source is never shown (9.11).
   if (!items) return null;
+
+  /* ASK-2: خطوات أو ناقص = الشكل الجديد للورقة؛ وبدونهما الورقة كما كانت. */
+  const full = variant !== 'big' || Boolean(items.lines ?? items.incomplete);
+  const how = (
+    <button
+      type="button"
+      className="mds-ask-computed-link mds-type-label-strong"
+      aria-label={t('sr.howCalculated', { label })}
+      onClick={() => setOpen(true)}
+    >
+      {t('ask.howCalculated')}
+    </button>
+  );
+  const number = (
+    <span className="mds-ask-computed-value mds-number-lg">
+      <bdi className={direction !== undefined ? `mds-ask-computed-value--${direction}` : undefined} dir="ltr">{value}</bdi>
+      {trailing ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
+    </span>
+  );
+  const sheet = open ? (
+    <Sheet label={t('ask.numberSource')} onDismiss={() => setOpen(false)}>
+      {full ? (
+        /* ASK-2: `Sheet` يضع المحتوى في `mds-sheet-body` بنفسه، فلا غلاف ثانٍ. */
+        <>
+          {variant === 'link' && value !== undefined ? (
+            <div className="mds-ask-computed-head">
+              <span className="mds-type-label-strong">{label}</span>
+              {number}
+              <span className="mds-ask-computed-way mds-type-caption">{isolateCaption(items.caption)}</span>
+            </div>
+          ) : (
+            <span className="mds-ask-computed-way mds-type-caption">{isolateCaption(items.caption)}</span>
+          )}
+          <Working items={items} />
+        </>
+      ) : (
+        <>
+          <span className="mds-ask-computed-way mds-type-caption">{isolateCaption(items.caption)}</span>
+          <Surface>{items.rows}</Surface>
+        </>
+      )}
+    </Sheet>
+  ) : null;
+
+  if (variant === 'link') {
+    return (
+      <>
+        <div ref={ref} id={id} style={style} className={['mds-ask-computed-only-link', className].filter(Boolean).join(' ')} data-ds-check="ask-computed-result" {...rest}>
+          {how}
+        </div>
+        {sheet}
+      </>
+    );
+  }
 
   return (
     <>
@@ -102,29 +184,14 @@ export function AskComputedResult({
                 {action.label}
               </button>
             ) : null
-          ) : (
-            <button
-              type="button"
-              className="mds-ask-computed-link mds-type-label-strong"
-              aria-label={t('sr.howCalculated', { label })}
-              onClick={() => setOpen(true)}
-            >
-              {t('ask.howCalculated')}
-            </button>
-          )}
+          ) : variant === 'open' ? null : how}
         </div>
         {items.caption ? (
           <p className="mds-ask-computed-context mds-type-caption">{isolateCaption(items.caption)}</p>
         ) : null}
       </div>
-      {open ? (
-        <Sheet label={t('ask.numberSource')} onDismiss={() => setOpen(false)}>
-          <div className="mds-sheet-body">
-            <span className="mds-ask-computed-way mds-type-caption">{isolateCaption(items.caption)}</span>
-            <Surface>{items.rows}</Surface>
-          </div>
-        </Sheet>
-      ) : null}
+      {variant === 'open' ? <Working items={items} /> : null}
+      {sheet}
     </>
   );
 }

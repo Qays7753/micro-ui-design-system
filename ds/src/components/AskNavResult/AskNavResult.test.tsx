@@ -52,4 +52,21 @@ describe('AskNavResult (BATCH2-SPECS §7.7)', () => {
     press(screen.getByRole('link'));
     expect(onPress).not.toHaveBeenCalled();
   });
+
+  it('ASK-2: الحالة شارة وتُقرأ مع الاسم، وكلمة الفتح ظاهرة بلا زر ثانٍ', () => {
+    const onPress = vi.fn();
+    render(<AskNavResult label="طلب 1175" status={{ label: 'قيد التجهيز', tone: 'info' }} openLabel="فتح الطلب" onPress={onPress}>{CARD}</AskNavResult>);
+    const link = screen.getByRole('link', { name: 'طلب 1175، قيد التجهيز' });
+    expect(link.querySelector('.mds-status-badge')).not.toBeNull();
+    expect(screen.getByText('فتح الطلب')).not.toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    press(link);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('ASK-2: المحذوف بلا حالة ولا كلمة فتح', () => {
+    const { container } = render(<AskNavResult label="طلب 1175" gone status={{ label: 'محذوف', tone: 'neutral' }} openLabel="فتح الطلب">{CARD}</AskNavResult>);
+    expect(container.querySelector('.mds-status-badge')).toBeNull();
+    expect(screen.queryByText('فتح الطلب')).toBeNull();
+  });
 });
