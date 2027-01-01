@@ -331,6 +331,44 @@ Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of secti
 6. 311: `SidePanel.test.tsx` fails under load. Remove the dependence on real time; do not lengthen a timeout.
 7. You measured your components at 320 and 200%. What is left is the look: open each component you own beside its approved picture at 360. One log row each. Fix what differs.
 
+## 9c. Last pass on the components (2027-01-01)
+Checked on `main` at `1a38c81c7`: library 2536 of 2536. All five reports are in and their commits are on `main`. Sections 1 to 6, 8 and the scope rule of section 9 still bind. **The tasks here are the whole list.** Agents 1 and 2 had not started 9b when they reported, so their 9b lists count too, with the changes below. The 9b lists of agents 3, 4 and 5 are done.
+
+Two items carry the number 408. «408 Money» means the Money and FundCard one, «408 ContextBar» the other. Agent 5's report calls the first one 404.
+
+**Decisions on the questions in the five reports**
+- 335 and 400: the approved dashboard picture wins. The dots stay. The gate exempts the dots of `NeedsYou` only.
+- D03: the lowest point of the loss line stays as the component draws it. Close it.
+- ChartCard: it waits for the owner's archive decision with the other old components. Do not delete it.
+- MonthGrid: the grid stays as it is (`micro-r7/2/09-week-and-month`, section «ما لا يُلمس»).
+- AgendaList heading: the approved picture O01 wins, the count in words: «اليوم طلبان». One correct Arabic plural for each count, from the dictionary, not written in the component.
+- Button padding stays 20 everywhere. The bold part in a notification stays 600. The names `md-lg` and `xl` on `EntityMark` are accepted.
+- Camera badge: an option on `EntityMark`, built by agent 3 (agent 5's file, allowed for this item).
+- «جرس الإشعارات» leaves the gallery, marked «غير مستعمل» in the lab. The Ask gardens and the two composed pages stay out of the gallery.
+- «UV DTF» in samples becomes an Arabic product name.
+- `KeyValueList layout="inline"`: the 16 padding of `Surface` stays. `ActivityLog`: 6 between the heading and its card, as in the picture, by a new token `space-6`. The text size in the rounded `SegmentedControl` stays, and its part stays 44.
+
+**Agent 1**: its 9b list, all five tasks. The last one (396, 398, 405, 403) comes first, because the owner looks at the gallery on a large font too.
+
+**Agent 2**: its 9b list, tasks 2 to 7. Task 1 is done. Task 7 loses the gate part (335, 400), which is agent 4's. Plus: in the ChartBars loss sample, the label «35.000 د» covers the bar next to it.
+
+**Agent 3**
+1. 399: the button in `PageHeader` is squeezed to three lines at 200% (101 wide, 122 high). Its plus sign also sits above the line of its text at 100%: fix both.
+2. 408 ContextBar: «الطلبات» is cut by 7 on webkit at 200%.
+3. The camera badge option on `EntityMark`, then the lab's own rule is deleted.
+4. The AgendaList heading, as decided above.
+
+**Agent 4**
+1. First and fast, agent 5 waits for it: the token `space-6`, pushed alone.
+2. 335 and 400: the exemption in `ds-signal`, for the dots of `NeedsYou` only, with a test that a third dot anywhere else still fails.
+3. 406: the StatusBadge label cut by 2 at 200%, the three measure entries, the two-line toggle, and the gallery's own previous and next buttons that `ds-lab-live` reads as dead.
+4. Gallery: «جرس الإشعارات» out, «UV DTF» replaced, «الدخول بحساب Google» shows an empty space under its name. «اختياري» in the text area loses its last letter on chromium: measure it, and if it is cut, file it for agent 2.
+5. Install batch B of the admin console: `docs/design-system/micro-admin/B`, with the four installation notes in `docs/design-system/micro-admin/APPROVAL.md`. `MetricSmall` is agent 2's file: allowed for this item, agent 2 does not touch it in this pass. Components only, no page, no delivery.
+
+**Agent 5**
+1. The remaining Ask samples in the lab. Batch 2: m08 to m13, t06, e12. Batch 3: p01 to p05, v01 to v12, and its updates k01 to k03, l04, l05, m14 to m16, s05, s08, s09. Push each group alone.
+2. `ActivityLog`: the 6, once agent 4's token is on `main`.
+
 ## 10. Next phase: the simulator (not now, nobody starts it)
 - «اسأل مايكرو»: the simulator answers with the new library components, for all 17 kinds, special cases and failures, then items 1, 6ب, 7, 8, 12 and 18 of `ASK-2.md` section 4. This comes first.
 - The dashboard page uses the library parts instead of `sim-dash-*`. «ما عليك» shows two numbers (273): follow the Micro app's money rule, then one number everywhere, with advance payments on their own line.

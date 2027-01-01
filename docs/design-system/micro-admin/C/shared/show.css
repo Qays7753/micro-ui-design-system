@@ -1,0 +1,9 @@
+/* show.css — للعرض هنا وحده. لا يُنقل. */
+body { margin: 0; background: var(--mds-color-canvas); }
+.spec { padding: 16px; max-inline-size: 1160px; margin-inline: auto; }
+.spec-stack { display: grid; gap: 16px; }
+.spec-stack > * { min-inline-size: 0; }
+.spec-p { margin: 0; }
+.spec-narrow { max-inline-size: 420px; }
+.spec-check { display: flex; gap: 8px; align-items: center; min-block-size: 48px; }
+@media (min-width: 64rem) { .spec { padding: 24px; } }
