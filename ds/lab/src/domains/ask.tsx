@@ -826,13 +826,21 @@ function AskDecision75Garden() {
   );
 }
 
-/* VoiceInputGarden — §1.12 + §2.13 + §3.2 + القرار 86: كل مثال يملك
- * حالته الحقيقية. طريق الضغطة يسجّل فعلاً (الالتقاط المحاكى فوري)،
- * وطريق الضغطة الطويلة هو مضيف المحاكاة نفسه: يجهّز (recording)،
- * ثم يبلّغ الالتقاط (capture)، ثم يطعم الكلام (transcript) — و✓ يؤلّف
- * للمراجعة و«ألغِ» يلغي وحده، والتقارير الثلاثة تُسجَّل في سطر الأحوال.
- * أمثلة المختبر بحسب القرار 83: المنتج أولاً («طباعة ملصقات») لا أسماء
- * الأشخاص. */
+/* VoiceInputGarden — §1.12 + §2.13 + §3.2 + القرار 86 + الرقم 52 (أمر
+ * المكتبة 2027-01-02): كل مرحلة من مراحل التسجيل معروضة وتعمل بالضغط —
+ * ساكن (زر الميكروفون)، يجهّز (arm)، يستمع (listen — الشعار نفسه هو
+ * الموجة ويتبع الصوت)، انتظار النص بعد ✓، رفض الإذن، متصفح بلا تعرف
+ * صوتي. طريق الضغطة يسجّل فعلاً (الالتقاط المحاكى فوري)، وطريق الضغطة
+ * الطويلة هو مضيف المحاكاة نفسه: يجهّز (recording)، ثم يبلّغ الالتقاط
+ * (capture)، ثم يطعم الكلام (transcript) — و✓ يؤلّف للمراجعة و«ألغِ»
+ * يلغي وحده، والتقارير الثلاثة تُسجَّل في سطر الأحوال. الصوت المقلّد
+ * نبضة كل 640 كصفحة تجربة r6 نفسها. أمثلة المختبر بحسب القرار 83:
+ * المنتج أولاً («طباعة ملصقات») لا أسماء الأشخاص. */
+const VOICE_DEMO_LEVELS: readonly number[] = [0.8, 1, 0.62, 0.92, 0.7];
+const voiceDemoLevel = (ms: number): number => {
+  const e = ms % 5200;
+  return e < 2880 ? (VOICE_DEMO_LEVELS[Math.floor(e / 640)] ?? 0) : 0;
+};
 function VoiceInputGarden() {
   const [barValue, setBarValue] = useState<string | undefined>(undefined);
   // مضيف المحاكاة لطريق الضغطة الطويلة (القرار 86): ثلاثة تقارير هي
@@ -851,15 +859,15 @@ function VoiceInputGarden() {
   };
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">عرض bar: الفارغ ثم التسجيل بالضغطة</span>
-        <VoiceInput value={barValue} onChange={setBarValue} />
+      <div className="lab-row lab-row--full"><span className="lab-label">الفارغ، ثم التسجيل بالضغطة</span>
+        <VoiceInput value={barValue} onChange={setBarValue} level={voiceDemoLevel} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">طريق القرار 86: مضيف يجهّز ثم يلتقط ثم يطعم الكلام</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">المراحل: يجهّز ثم يستمع، والشعار نفسه هو الموجة</span>
         <div className="lab-voice-host">
           <div className="lab-voice-host-controls">
-            <Button variant="secondary" onPress={() => { resetHost(); setArmed(true); }}>جهّز التسجيل بلا ضغطة</Button>
+            <Button variant="secondary" onPress={() => { resetHost(); setArmed(true); }}>يجهّز (ضغطة طويلة)</Button>
             <Button variant="secondary" onPress={() => setCaptured(true)}>الميكروفون التقط</Button>
-            <Button variant="secondary" onPress={() => setSpeech('دفعت سبعة دنانير مواصلات من المحفظة')}>أطعم الكلام</Button>
+            <Button variant="secondary" onPress={() => setSpeech('دفعت سبعة دنانير مواصلات من الصندوق')}>الكلام وصل</Button>
             <Button variant="text" onPress={resetHost}>أوقف المضيف</Button>
           </div>
           <div className="lab-voice-host-box">
@@ -870,6 +878,7 @@ function VoiceInputGarden() {
               transcript={speech}
               value={field}
               onChange={setField}
+              level={voiceDemoLevel}
               onRecordingChange={report}
             />
           </div>
@@ -877,11 +886,20 @@ function VoiceInputGarden() {
           <div className="lab-voice-host-events">{events.length ? events.join(' · ') : '—'}</div>
         </div>
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">بعد ✓: تحويل الصوت إلى نص</span>
+        <div className="lab-voice-host-box">
+          <VoiceInput presentation="inline" recording capture stage="working" />
+        </div>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">الإذن مرفوض</span>
-        <VoiceInput permissionDenied />
+        <div className="lab-voice-host-box">
+          <VoiceInput presentation="inline" permissionDenied />
+        </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">متصفح بلا تعرف صوتي</span>
-        <VoiceInput supported={false} />
+        <div className="lab-voice-host-box">
+          <VoiceInput presentation="inline" supported={false} />
+        </div>
       </div>
     </div>
   );
