@@ -586,29 +586,45 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
     arrangeGallery(rootRef.current, catalogNames);
   }, [mode, children, catalogNames]);
 
-  /* فتح المعرض يبدأ من أعلى الصفحة: عيّنة تركّز حقلها عند التركيب (لوحة
-     «اسأل»)، والمتصفح يمرّر إليها فتفتح الصفحة في وسطها. يُلغى التركيز
-     ويُعاد التمرير إلى الأعلى حتى أول تمرير أو لمس من المالك. */
+  /* الفهرس والمعرض يُفتحان من أعلى الصفحة (القسم 9ب، المهمّة 3): عيّنات
+     المسرح الساكنة تركّز لوحها عند التركيب (‏Sheet يركّز لوحه عند الفتح،
+     ولوحة «اسأل» تركّز حقلها)، فيركّز آخرها تركيبًا ويقفز المتصفح إليه —
+     كان الفهرس يُفتح عند 18193px. في الثانية الأولى بعد الفتح يُلغى تركيز
+     ما يقع داخل مسرح ويُعاد التمرير إلى الأعلى؛ بعدها (أو بعد أول تمرير
+     أو لمس أو مفتاح من المالك) لا يُتدخَّل في شيء. */
   useEffect(() => {
-    if (mode !== 'gallery') return;
+    /* رابط إلى قسم بعينه (‏#sheet) يقصده صاحبه: يُترك حيث حملَه */
+    if (window.location.hash) return;
     let cancelled = false;
-    const cancel = () => { cancelled = true; };
-    const toTop = () => {
+    const stage = (el: Element | null) => el?.closest('.lab-sheet-stage, .lab-gallery-root') ?? null;
+    const neutralize = () => {
       if (cancelled) return;
       const active = document.activeElement;
-      if (active instanceof HTMLElement && rootRef.current?.contains(active) && !active.hasAttribute(HEAD_ATTR)) active.blur();
-      window.scrollTo(0, 0);
+      if (active instanceof HTMLElement && stage(active) && !active.hasAttribute(HEAD_ATTR)) {
+        active.blur();
+        window.scrollTo(0, 0);
+        window.requestAnimationFrame(() => { if (!cancelled) window.scrollTo(0, 0); });
+      }
     };
-    const timers = [0, 80, 300, 800].map((ms) => window.setTimeout(toTop, ms));
+    const onFocus = (event: FocusEvent) => {
+      if (event.target instanceof HTMLElement && stage(event.target)?.classList.contains('lab-sheet-stage')) neutralize();
+    };
+    const cancel = () => { cancelled = true; cleanup(); };
+    const timers = [0, 80, 300, 600].map((ms) => window.setTimeout(neutralize, ms));
+    const stopper = window.setTimeout(cancel, 1200);
+    document.addEventListener('focusin', onFocus, true);
     window.addEventListener('wheel', cancel, { once: true, passive: true });
     window.addEventListener('touchstart', cancel, { once: true, passive: true });
     window.addEventListener('keydown', cancel, { once: true });
-    return () => {
+    function cleanup() {
       timers.forEach((timer) => window.clearTimeout(timer));
+      window.clearTimeout(stopper);
+      document.removeEventListener('focusin', onFocus, true);
       window.removeEventListener('wheel', cancel);
       window.removeEventListener('touchstart', cancel);
       window.removeEventListener('keydown', cancel);
-    };
+    }
+    return cleanup;
   }, [mode]);
 
   if (mode === 'catalog') return <>{children}</>;
