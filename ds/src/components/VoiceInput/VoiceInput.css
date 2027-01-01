@@ -181,6 +181,18 @@
   color: var(--mds-color-disabled-fg);
 }
 
+/* ASK-2-3: انتظار النص بعد ✓. السطر ينكسر ولا يُقص. */
+.mds-voice-converting-mark {
+  display: inline-flex;
+  flex: none;
+}
+
+.mds-voice-converting {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  color: var(--mds-color-text-secondary);
+}
+
 /* BRIEF 23.14: reduced motion — the bars rest mid-length, the word says
    «يسجّل». */
 @media (prefers-reduced-motion: reduce) {

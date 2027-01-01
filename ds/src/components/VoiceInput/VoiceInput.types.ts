@@ -24,8 +24,10 @@ export type VoiceInputReportReason = 'started' | 'ended' | 'cancelled';
  *  the conversation keeps for writing (MICRO-ASK-VOICE-1.0 §4 cases
  *  9–12: a line, and the conversation stays for typing; R5/2) — so the
  *  note rides the `ended` report to the host, which paints it in its
- *  own line above the box (AskPanel's `mds-ask-panel-voice-notice`). */
-export type VoiceInputNote = 'silence' | 'minute';
+ *  own line above the box (AskPanel's `mds-ask-panel-voice-notice`).
+ *  `saved` (ASK-2-3): the recording did not become text, and the host
+ *  keeps it. */
+export type VoiceInputNote = 'silence' | 'minute' | 'saved';
 
 export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'children'> {
   /** The text that sits in the field BEFORE the recording (the review
@@ -82,6 +84,15 @@ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
    *  also cancels the 10-second silence guard (case 14: a stray press
    *  never leaves the microphone open). */
   transcript?: string;
+  /** ASK-2-3: النص يصل بعد ✓ لا أثناء الكلام. بلا هذه الخاصية يبقى
+   *  السلوك كما كان. التطبيق يبلّغ أين وصل التسجيل:
+   *  `silent` يسجّل ولم يُسمع كلام بعد · `heard` سُمع كلام، فلا يتوقف بعد
+   *  10 ثوانٍ، و✓ تبدأ الانتظار · `working` يتحوّل إلى نص الآن (بعد ✓، أو
+   *  بإعادة المحاولة) · `saved` توقف ولم يصبح نصاً، والتطبيق يحتفظ به.
+   *  حين يصل النص يمرره في `transcript`. وإن انتهى التحويل بلا نص يزيل
+   *  الخاصية، فيظهر «لم يُلتقط صوت واضح».
+   *  عند ✓ يصل البلاغ `(true, 'ended')`: أغلق الميكروفون وابدأ التحويل. */
+  stage?: 'silent' | 'heard' | 'working' | 'saved';
   /** Decision 74(هـ) + VOICE §7: reports the recording's visual state
    *  and the three reports — `true` the moment the cluster takes the
    *  field's place (arming or live; the host hides its placeholder and

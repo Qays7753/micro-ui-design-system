@@ -13,6 +13,8 @@ export const VoiceInputStates = [
   'silence-stopped',
   'review',
   'heard-nothing',
+  'converting',
+  'saved',
   'permission-denied',
   'unsupported',
   'disabled',
