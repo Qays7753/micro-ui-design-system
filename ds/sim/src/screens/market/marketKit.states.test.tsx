@@ -166,7 +166,8 @@ describe('شاشة تفاصيل الإعلان من نماذج 13-market — ا�
 
   test('الاسم الطويل يلتف كاملاً (لا قصّ): العنوان بنصّه الكامل دون مشبك', async () => {
     await openKit('20931', 'Zman Greens', true);
-    const titles = [...document.querySelectorAll('.kit-dtl')];
+    /* العنوان من المكتبة (ListingHeader) منذ ROUND-FIX §9 — كان .kit-dtl الرسم اليدوي. */
+    const titles = [...document.querySelectorAll('.mds-listing-header-title')];
     expect(titles.length).toBe(1);
     expect(titles[0].textContent).toContain('كراتين شحن مضلعة 40×30 سم — كرتون خمس طبقات');
     const style = getComputedStyle(titles[0]);

@@ -169,4 +169,17 @@ describe('جولة الإصلاح 31/12/2026 (WeekStrip)', () => {
     const count = css.split('.mds-week-strip-count {')[1]?.split('}')[0] ?? '';
     expect(count).toContain('line-height: var(--mds-size-dot-event)');
   });
+
+  it('البند 387: at 200% the day name stops at its cell width — the MonthGrid names-row measure (min(micro, 5.1cqi) of the container strip); never clipped, a wider name wraps inside its cell', () => {
+    const css = readFileSync(join(__dirname, 'WeekStrip.css'), 'utf8');
+    const strip = css.split('.mds-week-strip {')[1]?.split('\n}')[0] ?? '';
+    expect(strip).toContain('container-type: inline-size');
+    const name = css.split('.mds-week-strip-name {')[1]?.split('\n}')[0] ?? '';
+    expect(name).toContain('font-size: min(var(--mds-type-micro-size), 5.1cqi)');
+    expect(name).toContain('overflow-wrap: anywhere');
+    // The old treatment cut the word inside the cell («خميس» 64px in 48).
+    expect(name).not.toContain('overflow: hidden');
+    // The line box stays on the type scale: the strip keeps its height at every font scale.
+    expect(name).not.toContain('line-height:');
+  });
 });

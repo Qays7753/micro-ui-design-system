@@ -589,3 +589,15 @@ describe('OrderRow — جولة المكوّنات (أمر المالك، الب
     expect(css).toMatch(/\.mds-order-row--tight \.mds-object-row-text \{\s*gap: 0;\s*\}/);
   });
 });
+
+describe('مهمة الثالث 7 (ROUND-FIX §9): المبلغ لا يُقصّ بخط 200%', () => {
+  it('سطر السعر في وضع statusInline يلتف حين لا تتّسع الشارة والمبلغ معاً، ينزل المبلغ كاملاً تحت الشارة بدل «…»', () => {
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    const block = css.split('\n.mds-order-row--status-inline .mds-order-row-caption {')[1]?.split('\n}')[0] ?? '';
+    expect(block).toContain('flex-wrap: wrap');
+    // The one-line discipline of 2.2.12 stays on the base caption: the wrap only engages when the two do not fit.
+    const base = css.split('\n.mds-order-row-caption {')[1]?.split('\n}')[0] ?? '';
+    expect(base).toContain('white-space: nowrap');
+    expect(base).not.toContain('flex-wrap');
+  });
+});

@@ -26,6 +26,10 @@
   gap: var(--mds-space-4);
   min-height: var(--mds-size-touch-min);
   width: 100%;
+  /* مهمة الثالث 7 (1/1/2027): الصف حاوية استعلام، فيُحسب حدّ مقاس
+     تاريخي التسمية من عرض الصف نفسه (انظر قاعدة التسمية أدناه). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  container-type: inline-size;
 }
 
 /* The centered label (button or plain text): fills the middle, its text
@@ -88,6 +92,20 @@
   /* The label swap fades (motion.fade, §1.27-5) — the key-swap remount
      replays this entry fade (the Money swap pattern). */
   animation: mds-period-label-swap var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* خط 200% على 320 (مهمة الثالث 7، 1/1/2027): التاريخ لا يُقصّ. بعد التفاف
+   R2/5 يبقى كل تاريخ سطراً معزولاً بلا كسر، وعلى 320 بخط 200% كان
+   «27/12/2026» (160 على مقاس 28) أعرض من صندوق التسمية (152) فيُقصّ
+   منه 8 بلا «…». الآن مقاس التاريخ يكبر مع الخط حتى يملأ عرض الصف ثم
+   يقف — بالقياس المعتمد لأسماء الأيام (R4/4): الحدّ 9% من عرض الصف
+   (التاريخ 10 أرقام ≈ 5.7 ضعف مقاسه، وصندوق التسمية = الصف − السهمين
+   وهامشهما − علامة التوسيع). على 288 (320) الحدّ 25.9 فيسع التاريخ
+   148 في 152؛ وعلى 328 (360) الحدّ 29.5 أعلى من المقاس فلا يتغير شيء،
+   وكذلك على الخط العادي و150%. */
+.mds-period-label .mds-period-label-text {
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  font-size: min(var(--mds-type-label-strong-size), 9cqi);
 }
 
 @keyframes mds-period-label-swap {

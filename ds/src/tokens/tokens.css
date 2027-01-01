@@ -319,6 +319,14 @@
   --mds-type-chart-balance-line: 1.75rem;
   --mds-type-chart-detail-line: 1.125rem;
   --mds-type-chart-quad-number-medium-2-size: 1.25rem;
+  --mds-type-chart-quad-number-21-size: 1.3125rem;
+  --mds-type-chart-quad-number-15-size: 0.9375rem;
+  --mds-type-chart-quad-center-line: 1.375rem;
+  --mds-type-chart-quad-center-line-small: 1.125rem;
+  --mds-type-chart-quad-center-label-small-line: 0.875rem;
+  --mds-type-before-after-now-size: 0.9375rem;
+  --mds-type-before-after-after-size: 1.125rem;
+  --mds-type-before-after-line: 1.75rem;
   --mds-type-chart-ring-total-2-size: 1.25rem;
   --mds-type-chart-ring-total-line: 2rem;
   --mds-type-chart-ring-total-size: 1.5rem;
@@ -440,6 +448,7 @@
   --mds-layout-money-tile-padding-compact-end: 10px;
   --mds-layout-money-tile-word-height: 24px;
   --mds-layout-chart-card-padding-block: 18px;
+  --mds-layout-needs-you-row: 60px;
   --mds-layout-chart-balance-empty-gap: 14px;
   --mds-layout-chart-change-gap: 3px;
   --mds-layout-chart-detail-padding-block: 5px;
@@ -696,10 +705,16 @@
   --mds-size-chart-balance: 220px;
   --mds-size-chart-balance-empty: 84px;
   --mds-size-chart-balance-swatch: 10px;
-  --mds-size-chart-quad-cell: 124px;
-  --mds-size-chart-quad-center: 47px;
-  --mds-size-chart-quad-center-small: 40px;
-  --mds-size-chart-quad-name: 38px;
+  --mds-size-chart-quad-cell: 110px;
+  --mds-size-chart-quad-center: 37px;
+  --mds-size-chart-quad-center-small: 31px;
+  --mds-size-chart-quad-name: 34px;
+  --mds-size-chart-quad-max: 78px;
+  --mds-size-chart-quad-max-medium: 70px;
+  --mds-size-chart-quad-max-small: 60px;
+  --mds-size-chart-quad-least: 7px;
+  --mds-size-chart-ring-row: 44px;
+  --mds-size-before-after-row: 52px;
   --mds-size-chart-ring: 10rem;
   --mds-size-chart-ring-amount: 4.375rem;
   --mds-size-chart-tank-height: 50px;
@@ -1159,6 +1174,9 @@
   /* quality.skeleton-widths = ["72%","48%"] — not emitted as CSS vars (non-numeric array; see tokens.ts). */
   --mds-quality-chart-area-opacity: 0.08;
   --mds-quality-bar-width-ratio: 0.6;
+  --mds-quality-chart-quad-text-share: 0.88;
+  --mds-quality-chart-quad-text-share-medium: 0.82;
+  --mds-quality-chart-quad-text-share-small: 0.74;
   --mds-quality-photo-columns: 3;
   --mds-quality-notification-row-gone-opacity: 0.55;
   --mds-quality-photo-crop-control-disabled-opacity: 0.5;
