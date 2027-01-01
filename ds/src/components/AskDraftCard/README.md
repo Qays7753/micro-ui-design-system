@@ -83,3 +83,8 @@ import { AskDraftCard, Money, OpExpenseIcon } from '@micro/ds';
   onCancel={cancel}
 />
 ```
+
+## `previous` (ASK-2، البند 6ج)
+
+عملية مثلها مسجّلة: سطر يُضغط لفتحها، والزر «سجّل عملية ثانية». التطبيق
+يقرر ما هو المكرر.

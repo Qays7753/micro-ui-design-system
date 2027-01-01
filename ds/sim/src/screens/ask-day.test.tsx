@@ -82,7 +82,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(screen.getAllByText(/409\.750/).length).toBeGreaterThanOrEqual(1);
     // AskComputedResult الحقيقي: المصدر خلف «كيف حُسبت؟» في ورقة ثانية
     //  (رابط onClick — نقرة توافقية، لا لمس usePress)
-    fireEvent.click(screen.getByRole('button', { name: /كيف حُسبت/ }));
+    fireEvent.click(screen.getByRole('button', { name: /كيف حُسب/ }));
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
     /* 167: سطر السياق يعزل تاريخه داخل bdi (13.21) فالمطابقة
        تقرأ نص السطر كاملًا من عنصر السياق بدل getByText المجزأ. */
