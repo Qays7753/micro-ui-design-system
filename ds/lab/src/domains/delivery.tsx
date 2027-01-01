@@ -60,9 +60,9 @@ function StatusTrackGarden() {
 function ContactBarGarden() {
   return (
     <div>
-      {/* ROUND-FIX §9 (قرار المالك 31/12/2026): `pair="channel"` هو الزوج
-          الافتراضي — كل عينات هذا القسم به بلا تمرير `pair`. الزوج القديم
-          `links` في كتلة «قديم» آخر القسم. */}
+      {/* القسم 5 من ROUND-FIX: الزوج الافتراضي `links` قديم — بديله `pair="channel"`
+          (قسم «S14: زرّا الاتصال»). العينات أدناه تبقى كما هي بلا إصلاح. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم، بديله pair="channel" — العينات في هذا القسم بالزوج القديم links</span></div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <ContactBar value={PHONE} label="عمر الزعبي" />
       </div>
@@ -120,17 +120,6 @@ function ContactBarGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a9NumberBottom'].text}</span>
         <ContactBar value={PHONE} label="مخبز الأصيل" showNumber numberLine="bottom" />
-      </div>
-      {/* القسم 5 من ROUND-FIX: الزوج القديم `links` — عيناته بلا إصلاح. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">قديم — الزوج links (زران ثانويان)، بديله الزوج الافتراضي channel</span></div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')} — قديم</span>
-        <ContactBar value={PHONE} label="عمر الزعبي" pair="links" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a9Primary'].text} — قديم (التفضيل يبدّل المكانين)</span>
-        <ContactBar value={PHONE} label="مخبز الأصيل" pair="links" primaryChannel="whatsapp" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5WaLabel'].text} — قديم (التسمية تقدّم زرها)</span>
-        <ContactBar value={PHONE} label="عمر الزعبي" pair="links" whatsAppLabel={ar['contact.a5WaLabelValue'].text} />
       </div>
     </div>
   );
