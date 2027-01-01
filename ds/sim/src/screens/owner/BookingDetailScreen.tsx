@@ -195,6 +195,7 @@ export function BookingDetailScreen() {
               showNumber={false}
               message={waMessage}
               whatsAppLabel={b.state === 'awaitingDriver' ? 'ذكّره عبر واتساب' : undefined}
+              pair="links"
             />
           }
         />
