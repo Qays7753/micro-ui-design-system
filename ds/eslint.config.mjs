@@ -1,6 +1,7 @@
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import microRules from './tools/eslint-rules/no-jsx-comment-text.mjs';
 
 export default tseslint.config(
   {
@@ -60,6 +61,17 @@ export default tseslint.config(
       // hooks and contexts; fast refresh matters in the consuming app, which
       // imports through the package entry, not these files directly.
       'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
+    // A bare `/* … */` or `// …` between JSX children is literal text the
+    // user reads (the English comment that showed in every recording card,
+    // 31/12/2026). The library source and the lab's own source; the rule is
+    // proven by `node --test tools/eslint-rules/no-jsx-comment-text.test.mjs`.
+    files: ['src/**/*.{ts,tsx}', 'lab/src/**/*.{ts,tsx}'],
+    plugins: { 'micro-rules': microRules },
+    rules: {
+      'micro-rules/no-jsx-comment-text': 'error',
     },
   },
   {
