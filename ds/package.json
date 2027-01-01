@@ -29,7 +29,7 @@
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src && stylelint \"src/**/*.css\" --max-warnings 0",
+    "lint": "eslint src lab/src && node --test tools/eslint-rules/no-jsx-comment-text.test.mjs && stylelint \"src/**/*.css\" --max-warnings 0",
     "test": "vitest run",
     "tokens": "node tools/generate-tokens.mjs",
     "tokens:check": "node tools/generate-tokens.mjs --check",
