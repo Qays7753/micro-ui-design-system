@@ -23,14 +23,13 @@
 import {
   AddIcon,
   CATEGORY_ART,
-  ExpandIcon,
   ForwardIcon,
   IconButton,
   ListingCard,
   ListingsIcon,
-  MapPinIcon,
   NavMarketIcon,
   PickerSteeringIcon,
+  PlaceLine,
   QuickActions,
   SaveIcon,
   SearchField,
@@ -145,12 +144,10 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
 
   return (
     <div className="sim-next-toolrow" role="group" aria-label={MK.filtersRowLabel}>
-      {/* من اليمين: المكان «كل الأردن» — يفتح M-08 (ورقة الموقع) */}
-      <button type="button" className="sim-next-toolrow__city" onClick={onOpenCity}>
-        <MapPinIcon size={20} />
-        <span>{NEXT_WORDS.city}</span>
-        <ExpandIcon size={14} className="sim-next-toolrow__caret" aria-hidden="true" />
-      </button>
+      {/* من اليمين: المكان «كل الأردن» — يفتح M-08 (ورقة الموقع).
+          ROUND-FIX §9: صار من المكتبة (PlaceLine) بدل الزر المرسوم باليد،
+          بحذف قاعدته من market.css. */}
+      <PlaceLine label={NEXT_WORDS.city} onPress={onOpenCity} />
       {/* من اليسار: «+» ممتلئة، ثم إعلاناتي بعددها (للزائر بلا حساب
           محذوف الزر والعدد كلياً — بلاغ المالك 26/12: ليست له إعلانات)،
           ثم المحفوظة — المقاسات نفسها (§1.3): لمس 48 وظاهر 40. */}

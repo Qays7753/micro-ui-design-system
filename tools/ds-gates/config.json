@@ -599,7 +599,15 @@
     "detailKey",
     "onPrevious",
     "shortcut",
-    "stretch"
+    "stretch",
+    "leadingTone",
+    "trailingBeside",
+    "typed",
+    "axis",
+    "split",
+    "trend",
+    "in",
+    "out"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1226,7 +1234,15 @@
     "mode": " || جولة المكوّنات (الوكيل الأول، 31/12/2026): StartArt — كيف تجلس اللوحة في عمود الشاشة ('fixed' | 'shrink' | 'fill')؛ حركات تمرير محفوظة بقيم نسبية لا قيمة تصميم",
     "fresh": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): GalleryItem — علم بيانات في وضع review وحده: الصورة أُضيفت منذ آخر نشر (شارة «جديدة»)، لا قيمة تصميم",
     "rejected": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): GalleryItem — علم حالة في وضع review وحده: الصورة مرفوضة (بهتة وشارة «مرفوضة»)، لا قيمة تصميم",
-    "onReject": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): Gallery — دالة رفض الصورة أو إعادتها في وضع review (الفهرس والحالة)، من رقعة الإدارة المعتمدة حرفياً"
+    "onReject": "جولة الإصلاح (الوكيل الأول، MICRO-ADMIN A، 31/12/2026): Gallery — دالة رفض الصورة أو إعادتها في وضع review (الفهرس والحالة)، من رقعة الإدارة المعتمدة حرفياً",
+    "leadingTone": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث، البند 303): ObjectRow — the leading ICON drawn inside a tinted circle instead of the bare icon slot ('project' | 'account' | 'app' | 'neutral'); MICRO-PANEL-2.0 §8 + R3/4, the panel's category circle 36 in its three tones and the choice sheet's neutral circle 40 (micro-r7 S01). A shape choice from the approved set, not a free design value.",
+    "trailingBeside": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث، البند 303): ObjectRow — a flag that places the trailing node beside the value at the row's end (the chosen row's ✓ in the choice sheet, micro-r7 12-sheet-or-page component.css «flex: none; align-self: center»); off = the trailing node under the value as before (DIAGNOSIS 362/1). A layout flag, not a design value.",
+    "typed": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث، البند 366): DatePicker — MICRO-ADMIN A's typed-date patch (DatePicker.patch, copied verbatim in 7c5aadf66): the date is typed DD/MM/YYYY, the slashes write themselves, Arabic-Indic digits are accepted, and the calendar stays one press away. An input-mode flag for far dates, not a design value.",
+    "axis": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): ChartBars — design-kit/4-dashboard §4.4 (ROUND-FIX B4): the three light axis lines (base, middle, top) with their numbers in a column at the inline end. A flag of the approved chart shape, not a design value.",
+    "split": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSurface — design-kit/4-dashboard §4.1 «دخل وخرج» (ROUND-FIX B4): the period's IN and OUT in two columns under the diff line, {in, out} — the app-supplied pair of computed numbers (MONEY data the app supplies ready), not a design value.",
+    "trend": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSurface — design-kit/4-dashboard §4.1 (ROUND-FIX B4): the previous period's line behind the draft line, {previous: (number|null)[]} — the app-supplied previous series sharing one vertical scale with the draft; data, not a design value.",
+    "in": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSplit's IN side (HeroSurface split, design-kit/4-dashboard §4.1): the period's «دخل» — {label, value, change}, the app's own word, MONEY data and ratio node; a field of the split value object, not a design value.",
+    "out": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSplit's OUT side (HeroSurface split, design-kit/4-dashboard §4.1): the period's «خرج» — {label, value, change}, the app's own word, MONEY data and ratio node; a field of the split value object, not a design value."
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
@@ -2852,7 +2868,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/market/MarketNextHome.tsx": {
-      "rawButtons": 2,
+      "rawButtons": 1,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0

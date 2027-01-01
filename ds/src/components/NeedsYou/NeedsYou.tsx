@@ -12,9 +12,48 @@ import './NeedsYou.css';
 /** الأول، ثم اثنان. */
 const SHOWN = 3;
 
-export function NeedsYou({ items, className, ref, ...rest }: NeedsYouProps) {
+export function NeedsYou({ items, dots = false, label, className, ref, ...rest }: NeedsYouProps) {
   const [first, ...others] = items.slice(0, SHOWN);
   if (first === undefined) return null;
+  if (dots) {
+    /* 4-dashboard §4.2 (ROUND-FIX د4): the dashboard's attention rows — a dot,
+       the title and its line, a caret; three at most, no button (the row opens). */
+    return (
+      <div
+        ref={ref}
+        className={['mds-surface', 'mds-needs-you', 'mds-needs-you--dots', className].filter(Boolean).join(' ')}
+        data-ds-check="needs-you"
+        {...rest}
+      >
+        {label ? <h2 className="mds-needs-you-title mds-type-body-strong">{label}</h2> : null}
+        <ul className="mds-needs-you-rows">
+          {items.slice(0, SHOWN).map((item) => (
+            <li key={item.id} className="mds-needs-you-row-item">
+              <button type="button" className="mds-needs-you-row" onClick={item.onPress}>
+                <i
+                  className={['mds-needs-you-dot', item.urgent ? 'mds-needs-you-dot--urgent' : ''].filter(Boolean).join(' ')}
+                  aria-hidden="true"
+                />
+                <span className="mds-needs-you-row-text">
+                  <span className="mds-needs-you-row-title mds-type-body-strong">{item.sentence}</span>
+                  {item.reason ? (
+                    <span className="mds-needs-you-row-line mds-type-caption">
+                      {typeof item.reason === 'string' ? IsolatedText({ text: item.reason }) : item.reason}
+                    </span>
+                  ) : null}
+                </span>
+                {/* The row caret: the library's icon scale has no 18 (the
+                    approved picture's size), so the ObjectRow caret's 16. */}
+                <span className="mds-needs-you-row-caret" aria-hidden="true">
+                  <ForwardIcon size={16} />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
   return (
     <div
       ref={ref}

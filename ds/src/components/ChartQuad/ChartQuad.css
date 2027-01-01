@@ -1,20 +1,26 @@
 /**
- * ChartQuad.css — الشكل المعتمد في 25/12: مربع في الوسط، وأربعة أعمدة تخرج
- * منه، واللون يلتف حول الكلام. المقاسات تتبع عرض البطاقة من داخلها:
- * 320 فأكثر (هاتف 385)، ثم 285، ثم أقل (هاتف 320).
+ * ChartQuad.css — لوحة المؤشرات 2.0 §4.3 (الصور D01 وD04 وD06، ROUND-FIX د4):
+ * أربعة مربعات 2×2 (ارتفاع 110، بينها 4، استدارة 14، خلفية status-neutral-bg)،
+ * ودائرة في الوسط على تقاطع الفراغين (نصف قطر 37، حولها حد أبيض 4)، وفي كل
+ * مربع ربع دائرة يبدأ من حافة الدائرة ويكبر إلى الخارج بمساحة تتبع الرقم.
+ * المقاسات تتبع عرض الهاتف (جدول 4.3: 385 فأكثر؛ 350 إلى 384؛ أقل من 350)،
+ * وقراءة المكوّن لها من داخل بطاقته = الهاتف − 56.
  */
 .mds-chart-quad {
   padding-block-start: var(--mds-layout-chart-quad-padding-top);
 }
 
 .mds-chart-quad-grid {
-  --mds-chart-quad-half: var(--mds-size-chart-quad-center);
+  --mds-chart-quad-r: var(--mds-size-chart-quad-center);
+  --mds-chart-quad-max: var(--mds-size-chart-quad-max);
+  --mds-chart-quad-text-share: var(--mds-quality-chart-quad-text-share);
   --mds-chart-quad-number: var(--mds-type-number-lg-size);
-  --mds-chart-quad-center-size: var(--mds-type-chart-ring-total-size);
+  --mds-chart-quad-center-size: var(--mds-type-title-card-size);
+  --mds-chart-quad-center-line: var(--mds-type-body-strong-line);
   /* حصة النص من الخلية (أمر المنسق 27/12 — عيب أرقام مشروعك):
-     أوسع حصة عند رقم أوسع يقيسها المكوّن بعد الرسم فيتسع النص على
-     حساب العمود، والعمود «يقف قبل النص» فلا يمر تحته أبداً. */
-  --mds-chart-quad-text-inline: calc(100% - var(--mds-chart-quad-half) - var(--mds-space-4));
+     أوسع حصة عند رقم أوسع يقيسها المكوّن بعد الرسم فيتسع النص، والربع
+     لا يمر تحته أبداً. */
+  --mds-chart-quad-text-inline: calc(100% - var(--mds-chart-quad-max) * var(--mds-chart-quad-text-share));
 
   position: relative;
   display: grid;
@@ -26,16 +32,21 @@
 }
 
 /* الحالة الافتراضية صريحة (تسجيل الأصناف، القرار 91): step-1 هو حجم
-   الأساس نفسه (تعريف .mds-chart-quad-grid أعلاه) — القيمة المقيسة كما
-   هي بالضبط، والقاعدة تسجل الصنف المركب في فهرس المكتبة (سجل المكتبة
-   يقرأ الأصناف من نص CSS) وإلا عدّ المرئي مرسوماً يدوياً. */
+   الأساس نفسه. الأربعة بحجم واحد يحدده أكبرها: 28، ثم 21 من 1,000،
+   ثم 18 من 10,000 (4.3). */
 .mds-chart-quad-grid--step-1 { --mds-chart-quad-number: var(--mds-type-number-lg-size); }
-.mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-title-section-size); }
-.mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-title-card-size); }
-.mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-money-tile-name-size); }
+.mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-chart-quad-number-21-size); }
+.mds-chart-quad-grid--step-3,
+.mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-title-card-size); }
 
 .mds-chart-quad-cell {
+  /* حصة الربع من المسافة (د إلى ك): المكوّن يحسب الجذر لكل درجة من درجات
+     الجدول ويكتبها هنا (نسبة الجذر تختلف بتغير د وك)، والدرجة تُختار
+     بعرض البطاقة في القواعد أسفل الملف. */
+  --mds-chart-quad-tier: var(--mds-chart-quad-size);
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-inline-size: 0;
   block-size: var(--mds-size-chart-quad-cell);
   overflow: hidden;
@@ -43,51 +54,85 @@
   background-color: var(--mds-color-status-neutral-bg);
 }
 
-/* ── الأعمدة: من الخط الأوسط إلى الخارج — وتقف قبل النص ── */
+/* ── الأرباع: من حافة الدائرة إلى الخارج، بمساحة تتبع الرقم ── */
 @keyframes mds-chart-quad-grow {
-  from { inline-size: 0; }
+  from { inline-size: var(--mds-chart-quad-r); block-size: var(--mds-chart-quad-r); }
 }
 
-.mds-chart-quad-bar {
+.mds-chart-quad-quarter {
   position: absolute;
-  inset-block: 0;
-  /* يقف قبل النص (عيب المالك 27/12): لا يمر تحت الكلام أبداً —
-     أقصى طول له حدّ حصة النص، والنص فوق الأرضية المحايدة وحدها
-     فتباينه ثابت (نص داكن على ‎neutral-bg ≈ 12:1 ≥ 4.5). */
-  inline-size: min(
-    calc(100% * var(--mds-chart-quad-size)),
+  /* نصف قطر الربع = د + (الرقم ÷ أكبر الأربعة بمساحته) × (ك − د): المكوّن
+     يحسب الجذر ويكتبه في --mds-chart-quad-size من 0 إلى 1. */
+  /* ...ولا يتجاوز ما بجانب النص في الخلية (حصة النص قد تتسع بعد القياس). */
+  --mds-chart-quad-side: min(
+    calc(var(--mds-chart-quad-r) + (var(--mds-chart-quad-max) - var(--mds-chart-quad-r)) * var(--mds-chart-quad-tier)),
     calc(100% - var(--mds-chart-quad-text-inline) - var(--mds-space-4))
   );
+  inline-size: var(--mds-chart-quad-side);
+  block-size: var(--mds-chart-quad-side);
   background-color: var(--mds-chart-quad-color);
   animation: mds-chart-quad-grow var(--mds-motion-chart-grow) var(--mds-motion-ease-chart-grow) both;
-  transition: inline-size var(--mds-motion-chart-change) var(--mds-motion-ease-chart-grow);
+  transition:
+    inline-size var(--mds-motion-chart-change) var(--mds-motion-ease-chart-grow),
+    block-size var(--mds-motion-chart-change) var(--mds-motion-ease-chart-grow);
 }
 
-.mds-chart-quad-cell:nth-child(even) .mds-chart-quad-bar {
+.mds-chart-quad-quarter--none {
+  visibility: hidden;
+}
+
+/* كل ربع على الزاوية الداخلية لمربعه (جهة التقاطع)، منتفخاً إلى الخارج:
+   أعلى اليمين من أسفل اليسار، أعلى اليسار من أسفل اليمين، وأسفلاهما
+   كذلك من أعلى. */
+.mds-chart-quad-cell--1 .mds-chart-quad-quarter {
   left: 0;
-  border-radius: 0 var(--mds-radius-xs) var(--mds-radius-xs) 0;
+  bottom: 0;
+  border-radius: 0 100% 0 0;
 }
 
-.mds-chart-quad-cell:nth-child(odd) .mds-chart-quad-bar {
+.mds-chart-quad-cell--2 .mds-chart-quad-quarter {
   right: 0;
-  border-radius: var(--mds-radius-xs) 0 0 var(--mds-radius-xs);
+  bottom: 0;
+  border-radius: 100% 0 0 0;
+  animation-delay: var(--mds-motion-chart-step);
 }
 
-.mds-chart-quad-cell--2 .mds-chart-quad-bar { animation-delay: var(--mds-motion-chart-step); }
-.mds-chart-quad-cell--3 .mds-chart-quad-bar { animation-delay: calc(2 * var(--mds-motion-chart-step)); }
-.mds-chart-quad-cell--4 .mds-chart-quad-bar { animation-delay: calc(3 * var(--mds-motion-chart-step)); }
+.mds-chart-quad-cell--3 .mds-chart-quad-quarter {
+  left: 0;
+  top: 0;
+  border-radius: 0 0 100% 0;
+  animation-delay: calc(2 * var(--mds-motion-chart-step));
+}
 
-/* ── النص: في المساحة التي بجانب المربع، ولا يتحرك ── */
+.mds-chart-quad-cell--4 .mds-chart-quad-quarter {
+  right: 0;
+  top: 0;
+  border-radius: 0 0 0 100%;
+  animation-delay: calc(3 * var(--mds-motion-chart-step));
+}
+
+/* ── النص: على الطرف الخارجي، بعرض المساحة التي بجانب الربع في أكبر
+   حجمه، فلا يلمسه الربع مهما كبر؛ الاسم فوق في العلويين وتحت في
+   السفليين، والرقم على المحور نفسه. لا يتحركان أبداً. ── */
 .mds-chart-quad-text {
   position: absolute;
   inset-block: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   inline-size: var(--mds-chart-quad-text-inline);
+  min-inline-size: 0;
 }
 
-.mds-chart-quad-cell:nth-child(even) .mds-chart-quad-text { right: 0; }
-.mds-chart-quad-cell:nth-child(odd) .mds-chart-quad-text { left: 0; }
+.mds-chart-quad-cell--1 .mds-chart-quad-text,
+.mds-chart-quad-cell--3 .mds-chart-quad-text {
+  right: 0;
+}
+
+.mds-chart-quad-cell--2 .mds-chart-quad-text,
+.mds-chart-quad-cell--4 .mds-chart-quad-text {
+  left: 0;
+}
 
 .mds-chart-quad-cell--3 .mds-chart-quad-text,
 .mds-chart-quad-cell--4 .mds-chart-quad-text {
@@ -100,101 +145,130 @@
   align-items: center;
   justify-content: center;
   block-size: var(--mds-size-chart-quad-name);
+  font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   font-weight: var(--mds-type-label-weight);
   line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-primary);
   white-space: nowrap;
 }
 
 .mds-chart-quad-number {
-  display: block;
-  margin-block: auto;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mds-type-number-lg-font);
   font-size: var(--mds-chart-quad-number);
   line-height: var(--mds-type-number-lg-line);
-  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--mds-color-text-primary);
   white-space: nowrap;
 }
 
-/* هالة النص فوق العمود أُلغيت (عيب المالك 27/12 — «هالة بيضاء حول
-   النص والأرقام فوق الخلايا الملونة»: سببها text-shadow في الطبقة
-   المكررة): لا طبقة ولا ظل — العمود يقف قبل النص فلا حاجة إليها. */
+/* هالة النص فوق الربع أُلغيت (عيب المالك 27/12): لا طبقة ولا ظل — الربع
+   لا يصل إلى النص أصلاً. */
 
-/* ── المربع في الوسط ── */
+/* ── الدائرة في الوسط: على تقاطع الفراغين، بحلقة بيضاء 4 ── */
 .mds-chart-quad-center {
   position: absolute;
-  z-index: 1;
-  inset-block-start: 50%;
+  z-index: 2;
   left: 50%;
+  top: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  inline-size: calc(var(--mds-chart-quad-half) * 2);
-  block-size: calc(var(--mds-chart-quad-half) * 2);
-  border-radius: var(--mds-radius-money-tile);
+  inline-size: calc(var(--mds-chart-quad-r) * 2);
+  block-size: calc(var(--mds-chart-quad-r) * 2);
+  border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-brand-anchor);
   box-shadow: 0 0 0 var(--mds-space-4) var(--mds-color-surface);
   color: var(--mds-color-on-anchor);
   transform: translate(-50%, -50%);
 }
 
-/* الحالة الافتراضية صريحة كذلك (تسجيل الأصناف): تصريح محايد في كل
-   الأوضاع — nowrap قيمة الأساس نفسها، ولا تلمس كتل الأوضاع (285/320/
-   الخط الكبير) هذه الخاصية لعنصر الرقم، فلا يغلب التسجيل قاعدة وضع
-   قط (خطأ سابق: تصريح font-size هنا كان يغلب قاعدة الخط الكبير). */
+/* الحالة الافتراضية صريحة كذلك (تسجيل الأصناف): nowrap قيمة الأساس نفسها. */
 .mds-chart-quad-center--step-1 .mds-chart-quad-center-number {
   white-space: nowrap;
 }
-.mds-chart-quad-center--step-2 { --mds-chart-quad-center-size: var(--mds-type-title-card-size); }
-.mds-chart-quad-center--step-3 { --mds-chart-quad-center-size: var(--mds-type-money-tile-name-size); }
+.mds-chart-quad-center--step-2 { --mds-chart-quad-center-size: var(--mds-type-chart-quad-number-15-size); }
+.mds-chart-quad-center--step-3,
 .mds-chart-quad-center--step-4 { --mds-chart-quad-center-size: var(--mds-type-caption-size); }
 
 .mds-chart-quad-center-label {
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+  font-weight: var(--mds-type-caption-weight);
   color: var(--mds-color-on-anchor-secondary);
-  font-size: var(--mds-type-label-size);
-  line-height: var(--mds-type-label-line);
   white-space: nowrap;
 }
 
 .mds-chart-quad-center-number {
+  font-family: var(--mds-type-number-lg-font);
   font-size: var(--mds-chart-quad-center-size);
-  line-height: var(--mds-type-title-section-line);
+  line-height: var(--mds-chart-quad-center-line);
+  font-weight: var(--mds-type-number-lg-weight);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* ── هاتف 350 إلى 384 ── */
-@container (max-width: 320px) {
+/* ── هاتف 350 إلى 384 (داخل البطاقة 262–296): ك 70، الرقم 26 ثم 20 ثم 17.
+   حدود النموذج المعتمد على عرض الهاتف (352 و317)؛ والحاوية هنا بطاقة
+   المكوّن من داخلها = الهاتف − 56 (هامش الصفحة 12 وحشوة البطاقة 16 من
+   كل جهة). ── */
+@container (max-width: 296px) {
   .mds-chart-quad-grid {
+    --mds-chart-quad-max: var(--mds-size-chart-quad-max-medium);
+    --mds-chart-quad-text-share: var(--mds-quality-chart-quad-text-share-medium);
     --mds-chart-quad-number: var(--mds-type-money-tile-amount-a-size);
   }
 
+  .mds-chart-quad-cell {
+    --mds-chart-quad-tier: var(--mds-chart-quad-size-medium);
+  }
+
   .mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-chart-quad-number-medium-2-size); }
-  .mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-number-17-size); }
-  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-label-size); }
+  .mds-chart-quad-grid--step-3,
+  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-number-17-size); }
 }
 
-/* ── هاتف أقل من 350 ── */
-@container (max-width: 285px) {
+/* ── هاتف أقل من 350 (داخل البطاقة أقل من 262، والهاتف 320): د 31، ك 60،
+   الرقم 22 ثم 17 ثم 15، والاسم 13، ورقم الدائرة 15 ثم 13 ── */
+@container (max-width: 261px) {
   .mds-chart-quad-grid {
-    --mds-chart-quad-half: var(--mds-size-chart-quad-center-small);
+    --mds-chart-quad-r: var(--mds-size-chart-quad-center-small);
+    --mds-chart-quad-max: var(--mds-size-chart-quad-max-small);
+    --mds-chart-quad-text-share: var(--mds-quality-chart-quad-text-share-small);
     --mds-chart-quad-number: var(--mds-type-title-section-size);
-    --mds-chart-quad-center-size: var(--mds-type-title-card-size);
+    --mds-chart-quad-center-size: var(--mds-type-chart-quad-number-15-size);
   }
 
-  .mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-title-card-size); }
-  .mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-body-size); }
-  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-micro-size); }
-  .mds-chart-quad-center--step-2 { --mds-chart-quad-center-size: var(--mds-type-body-size); }
-  .mds-chart-quad-center--step-3 { --mds-chart-quad-center-size: var(--mds-type-caption-size); }
-  .mds-chart-quad-center--step-4 { --mds-chart-quad-center-size: var(--mds-type-tab-badge-size); }
+  .mds-chart-quad-cell {
+    --mds-chart-quad-tier: var(--mds-chart-quad-size-small);
+  }
 
-  .mds-chart-quad-name,
-  .mds-chart-quad-center-label {
+  .mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-number-17-size); }
+  .mds-chart-quad-grid--step-3,
+  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-chart-quad-number-15-size); }
+  .mds-chart-quad-center--step-2,
+  .mds-chart-quad-center--step-3,
+  .mds-chart-quad-center--step-4 { --mds-chart-quad-center-size: var(--mds-type-caption-size); }
+
+  .mds-chart-quad-name {
+    font-family: var(--mds-type-caption-font);
     font-size: var(--mds-type-caption-size);
+    line-height: var(--mds-type-caption-line);
+    font-weight: var(--mds-type-label-weight);
+  }
+
+  .mds-chart-quad-center-label {
+    font-size: var(--mds-type-tab-badge-size);
   }
 }
 
-/* ── الخط الكبير: قائمة بلونها واسمها ورقمها، بلا أعمدة ── */
+/* ── الخط الكبير: قائمة بلونها واسمها ورقمها، بلا أرباع ── */
 @container (max-width: 15.9rem) or ((min-width: 285.1px) and (max-width: 17.8rem)) {
   .mds-chart-quad-grid {
     display: block;
@@ -254,7 +328,7 @@
     line-height: var(--mds-type-body-strong-line);
   }
 
-  .mds-chart-quad-grid .mds-chart-quad-cell .mds-chart-quad-bar {
+  .mds-chart-quad-grid .mds-chart-quad-cell .mds-chart-quad-quarter {
     inset: 50% auto auto;
     inset-inline-start: var(--mds-space-12);
     inline-size: var(--mds-size-swatch);
@@ -275,6 +349,10 @@
 
 .mds-chart-quad-grid--list .mds-chart-quad-center,
 .mds-chart-quad-grid--list .mds-chart-quad-cell {
+  /* حصة الربع من المسافة (د إلى ك): المكوّن يحسب الجذر لكل درجة من درجات
+     الجدول ويكتبها هنا (نسبة الجذر تختلف بتغير د وك)، والدرجة تُختار
+     بعرض البطاقة في القواعد أسفل الملف. */
+  --mds-chart-quad-tier: var(--mds-chart-quad-size);
   position: relative;
   display: flex;
   flex-flow: row wrap;
@@ -327,7 +405,7 @@
   line-height: var(--mds-type-body-strong-line);
 }
 
-.mds-chart-quad-grid--list .mds-chart-quad-cell .mds-chart-quad-bar {
+.mds-chart-quad-grid--list .mds-chart-quad-cell .mds-chart-quad-quarter {
   inset: 50% auto auto;
   inset-inline-start: var(--mds-space-12);
   inline-size: var(--mds-size-swatch);
@@ -338,7 +416,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mds-chart-quad-bar {
+  .mds-chart-quad-quarter {
     animation: none;
     transition: none;
   }
