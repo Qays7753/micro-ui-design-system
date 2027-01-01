@@ -64,6 +64,16 @@
   color: var(--mds-color-brand-anchor-pressed);
 }
 
+/* 23.2: زر معطّل يُرى معطّلاً — رموز التعطيل نفسها في أزرار المكتبة. */
+.mds-ask-point-action:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-ask-point-action:disabled:active {
+  background-color: transparent;
+}
+
 /* ASK-2 (البند 16): الجملة ووقتها في البداية، والزر في النهاية. */
 .mds-ask-points--list > .mds-ask-point {
   display: grid;

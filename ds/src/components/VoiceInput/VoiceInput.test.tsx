@@ -316,8 +316,10 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     expect(container.querySelector('.mds-voice-note')).toBeNull();
     rerender(<VoiceInput presentation="bar" permissionDenied />);
     expect(container.querySelector('.mds-voice-note')?.textContent).toBe(ar['voice.permission'].text);
+    // ASK-2 (§4 البند 12): المتصفح بلا تعرف صوتي — إخفاء صامت: لا زر ولا سطر.
     rerender(<VoiceInput presentation="bar" supported={false} />);
-    expect(container.querySelector('.mds-voice-note')?.textContent).toBe(ar['voice.unsupported'].text);
+    expect(container.querySelector('.mds-voice-note')).toBeNull();
+    expect(container.querySelector('button')).toBeNull();
   });
 
   it('R5/2: inline ✓ with nothing heard reports the silence note to the host (the bar shows its own line)', () => {
