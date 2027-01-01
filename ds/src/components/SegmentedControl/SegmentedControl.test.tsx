@@ -219,3 +219,12 @@ describe('SegmentedControl shape="rounded" (البند 272 — design-kit/8-edit
     expect(css.match(/mds-segmented--rounded \.mds-segmented-segment \{/g)?.length).toBe(1);
   });
 });
+
+describe('SegmentedControl at 200% on WebKit (ROUND-FIX §9b re-check)', () => {
+  it('the segment sets its block padding to none: the UA button padding is font-relative and grew the track to 55 on WebKit at 200%', () => {
+    const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
+    const button = css.slice(css.indexOf('.mds-segmented-segment {'), css.indexOf('.mds-segmented-segment::before'));
+    expect(button).toContain('padding-inline: var(--mds-space-12);');
+    expect(button).toContain('padding-block: 0;');
+  });
+});
