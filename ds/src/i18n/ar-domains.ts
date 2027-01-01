@@ -379,6 +379,10 @@ export const arDomains = {
   /* ROUND-FIX §9 (أمر المالك 31/12/2026): المكوّنات الأربعة التي تدخل
    * المكتبة من رسوم المحاكي — عناوين عيناتها في المختبر. */
   'lab.h.placeLine': { kind: 'title', text: 'سطر المكان' },
+  /* §1.6/S03: كلمتا سطر البائع كما في المواصفة حرفيًا (SellerLine). */
+  'sellerLine.title': { kind: 'title', text: 'تبيع بالجملة؟' },
+  'sellerLine.body': { kind: 'help', text: 'أضف إعلانك، ويصلك أصحاب المشاريع' },
+  'lab.h.sellerLine': { kind: 'title', text: 'سطر البائع' },
   'listing.remove': { kind: 'button', text: 'أزل' },
   'listing.saveOf': { kind: 'screen-reader', text: 'احفظ الإعلان، {name}' },
   'listing.verifiedWord': { kind: 'screen-reader', text: 'موثّق' },
