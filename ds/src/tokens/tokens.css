@@ -321,6 +321,9 @@
   --mds-type-chart-quad-number-medium-2-size: 1.25rem;
   --mds-type-chart-quad-number-21-size: 1.3125rem;
   --mds-type-chart-quad-number-15-size: 0.9375rem;
+  --mds-type-chart-quad-center-line: 1.375rem;
+  --mds-type-chart-quad-center-line-small: 1.125rem;
+  --mds-type-chart-quad-center-label-small-line: 0.875rem;
   --mds-type-chart-ring-total-2-size: 1.25rem;
   --mds-type-chart-ring-total-line: 2rem;
   --mds-type-chart-ring-total-size: 1.5rem;

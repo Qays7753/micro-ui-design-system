@@ -16,6 +16,58 @@
   gap: var(--mds-space-8);
 }
 
+/* The start column: the title, then the headline number (4.4, D01). */
+.mds-chart-card-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+/* 4.4: with the end column present the two columns centre against each
+   other (the title 24 + number 36 against 20 + 20 → 10 above and below). */
+.mds-chart-card-head--headline {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mds-chart-card-total {
+  display: flex;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-chart-card-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: none;
+  text-align: end;
+}
+
+.mds-chart-card-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  font-variant-numeric: var(--mds-font-numeric);
+  color: var(--mds-role-money-in);
+}
+}
+
+.mds-chart-card-change--down {
+  color: var(--mds-role-money-below);
+}
+
+.mds-chart-card-note {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
 .mds-chart-card-summary {
   color: var(--mds-color-text-primary);
   display: -webkit-box;

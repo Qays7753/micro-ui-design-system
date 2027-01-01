@@ -56,12 +56,15 @@ describe('ChartQuad', () => {
     expect(container.querySelectorAll('.mds-chart-quad-cell .mds-chart-quad-text')).toHaveLength(4);
   });
   it('قرار القائمة: لا يبقى للربع سُمكه الأدنى بجانب النص (د + 7)', () => {
-    // 360 (الخلية 162): حصة النص 68 تترك 90 ≥ 37 + 7 — شبكة.
-    expect(quadTextCramped(162, 68, 4)).toBe(false);
-    // مبلغ السبع خانات (حصة 110): يبقى 48 ≥ 44 — شبكة على 360.
-    expect(quadTextCramped(162, 110, 4)).toBe(false);
-    // 320 (الخلية 142، الدائرة 31): يبقى 28 < 38 — قائمة.
-    expect(quadTextCramped(142, 110, 4)).toBe(true);
+    // 390 (الخلية 161): حصة النص 92 تترك 65 ≥ 37 + 7 — شبكة (D01).
+    expect(quadTextCramped(161, 92, 4)).toBe(false);
+    // 360 (الخلية 146): حصة النص 88 تترك 54 — شبكة.
+    expect(quadTextCramped(146, 88, 4)).toBe(false);
+    // مبلغ السبع خانات على 360 (حصة 110): يبقى 32 < 44 — قائمة.
+    expect(quadTextCramped(146, 110, 4)).toBe(true);
+    // 320 (الخلية 126، الدائرة 31): حصة 82 تترك 40 ≥ 38 — شبكة (D06).
+    expect(quadTextCramped(126, 82, 4)).toBe(false);
+    expect(quadTextCramped(126, 110, 4)).toBe(true);
     // حصة النص تلتهم الخلية كلها — قائمة قطعاً.
     expect(quadTextCramped(126, 126, 4)).toBe(true);
     // jsdom (لا قياس): صفرا العرض والارتفاع ليسا ضيقاً.

@@ -12,6 +12,18 @@ export interface ChartCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
    *  form. A NODE label with an Ask trigger needs `caption` (the string
    *  fallback for the AskAboutThis name). */
   label: string | ReactNode;
+  /** لوحة المؤشرات 2.0 §4.4 (ROUND-FIX د4): the card's headline number under
+   *  the title (number-lg 28/36 — the host passes `<Money size="lg" />`), and
+   *  the period's difference at the head's other end with its line under it
+   *  (`change` 13/20/600 — e.g. `<DeltaUpIcon size={14} />12%` in the money-in
+   *  color — and `note` 13/20 secondary, e.g. «117 د في اليوم»). The two
+   *  columns centre against each other (D01). */
+  total?: ReactNode;
+  change?: ReactNode;
+  /** The difference's meaning: `up` (default) paints the money-in green,
+   *  `down` the below-zero red. */
+  tone?: 'up' | 'down';
+  note?: ReactNode;
   /** The chart body — one of the chart components (8.1–8.7). */
   children?: ReactNode;
   /** idle | loading (the skeleton of size.chart-height) | empty («لا

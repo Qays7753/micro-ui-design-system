@@ -60,10 +60,11 @@ function step(value: number, limits: readonly [number, number, number]): number 
  */
 export function quadTextCramped(cellW: number, zoneW: number, gap: number): boolean {
   if (cellW <= 0 || zoneW <= 0) return false;
-  /* الجدول يُقرأ من عرض البطاقة من داخلها (خلية × 2 + الفراغ): كُلّما
-     ضاق الهاتف صغرت الدائرة، فالحدّ يتبع الدرجة نفسها. */
+  /* الجدول يُقرأ من عرض البطاقة من داخلها (خلية × 2 + الفراغ؛ الداخل =
+     الخارج − 32، والنموذج يبدّل الدرجة عند 317 من الخارج): كلما ضاق
+     الهاتف صغرت الدائرة، فالحدّ يتبع الدرجة نفسها. */
   const inner = 2 * cellW + gap;
-  const r = inner <= 261 ? tokens.size['chart-quad-center-small'] : QUAD_R;
+  const r = inner <= 285 ? tokens.size['chart-quad-center-small'] : QUAD_R;
   return cellW - zoneW - gap < r + QUAD_LEAST;
 }
 
@@ -95,7 +96,7 @@ export function ChartQuad({
   const centerStep = step(Math.abs(center.value ?? 0), [10_000, 100_000, 100_000]);
   const words = { hidden, hiddenLabel, missingLabel };
 
-  /* أرقام مشروعك (أمر المنسق 27/12): القائمة حين لا يتسع الرقم —
+  /* عيب المالك 27/12 (أرقام مشروعك): القائمة حين لا يتسع الرقم —
    * بيانات جديدة تعيد القياس من الشبكة (قد تعود القائمة شبكة):
    * كل تغيير بيانات يطفئ القائمة ويرفع عهد القياس فيعاد. */
   const [list, setList] = useState(false);
@@ -120,11 +121,13 @@ export function ChartQuad({
         if (!zone) return;
         const spill = zone.scrollWidth - zone.clientWidth;
         if (spill > 0.5) {
-          /* الرقم أعرض من حصته: الحصة تتسع على حساب العمود (العمود
-           * يقف قبل النص — لا يمر تحته) */
+          /* الرقم أعرض من حصته: الحصة تتسع على حساب الربع، والربع يقف
+           * قبلها بحدّ يكتبه المكوّن (لا يمر تحت النص) */
           li.style.setProperty('--mds-chart-quad-text-inline', `${zone.scrollWidth}px`);
+          li.style.setProperty('--mds-chart-quad-cap', `calc(100% - ${zone.scrollWidth}px - var(--mds-space-4))`);
         } else {
           li.style.removeProperty('--mds-chart-quad-text-inline');
+          li.style.removeProperty('--mds-chart-quad-cap');
         }
         const cellW = li.clientWidth;
         const zoneW = spill > 0.5 ? zone.scrollWidth : zone.clientWidth;

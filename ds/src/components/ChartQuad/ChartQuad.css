@@ -4,7 +4,8 @@
  * ودائرة في الوسط على تقاطع الفراغين (نصف قطر 37، حولها حد أبيض 4)، وفي كل
  * مربع ربع دائرة يبدأ من حافة الدائرة ويكبر إلى الخارج بمساحة تتبع الرقم.
  * المقاسات تتبع عرض الهاتف (جدول 4.3: 385 فأكثر؛ 350 إلى 384؛ أقل من 350)،
- * وقراءة المكوّن لها من داخل بطاقته = الهاتف − 56.
+ * وقراءة المكوّن لها من داخل بطاقته = عرض البطاقة − 32 (وعلى الهاتف
+ * المعتاد هامش 16 من كل جهة: الداخل = الهاتف − 64).
  */
 .mds-chart-quad {
   padding-block-start: var(--mds-layout-chart-quad-padding-top);
@@ -16,10 +17,10 @@
   --mds-chart-quad-text-share: var(--mds-quality-chart-quad-text-share);
   --mds-chart-quad-number: var(--mds-type-number-lg-size);
   --mds-chart-quad-center-size: var(--mds-type-title-card-size);
-  --mds-chart-quad-center-line: var(--mds-type-body-strong-line);
-  /* حصة النص من الخلية (أمر المنسق 27/12 — عيب أرقام مشروعك):
-     أوسع حصة عند رقم أوسع يقيسها المكوّن بعد الرسم فيتسع النص، والربع
-     لا يمر تحته أبداً. */
+  --mds-chart-quad-center-line: var(--mds-type-chart-quad-center-line);
+  /* حصة النص من الخلية: عرض ما بجانب الربع في أكبر حجمه (الرقم في وسطها
+     وقوس الربع يزيح عنه، D01). رقم أعرض من حصته يقيسه المكوّن بعد الرسم
+     فتتسع حصته ويقف الربع قبلها (أمر المنسق 27/12). */
   --mds-chart-quad-text-inline: calc(100% - var(--mds-chart-quad-max) * var(--mds-chart-quad-text-share));
 
   position: relative;
@@ -64,9 +65,14 @@
   /* نصف قطر الربع = د + (الرقم ÷ أكبر الأربعة بمساحته) × (ك − د): المكوّن
      يحسب الجذر ويكتبه في --mds-chart-quad-size من 0 إلى 1. */
   /* ...ولا يتجاوز ما بجانب النص في الخلية (حصة النص قد تتسع بعد القياس). */
+  /* نصف قطر الربع = د + (الرقم ÷ أكبر الأربعة بمساحته) × (ك − د): المكوّن
+     يحسب الجذر ويكتبه في --mds-chart-quad-size من 0 إلى 1. الربع يبلغ ك
+     كاملة (الصورة D01: «لك» تصل 78) وقوسُه يزيح عن الرقم الذي في وسط
+     حصته؛ فإذا اتسعت الحصة لرقم أعرض كتب المكوّن حدّاً (--mds-chart-quad-cap)
+     يقف الربع قبله. */
   --mds-chart-quad-side: min(
     calc(var(--mds-chart-quad-r) + (var(--mds-chart-quad-max) - var(--mds-chart-quad-r)) * var(--mds-chart-quad-tier)),
-    calc(100% - var(--mds-chart-quad-text-inline) - var(--mds-space-4))
+    var(--mds-chart-quad-cap, 100%)
   );
   inline-size: var(--mds-chart-quad-side);
   block-size: var(--mds-chart-quad-side);
@@ -214,11 +220,11 @@
   white-space: nowrap;
 }
 
-/* ── هاتف 350 إلى 384 (داخل البطاقة 262–296): ك 70، الرقم 26 ثم 20 ثم 17.
-   حدود النموذج المعتمد على عرض الهاتف (352 و317)؛ والحاوية هنا بطاقة
-   المكوّن من داخلها = الهاتف − 56 (هامش الصفحة 12 وحشوة البطاقة 16 من
-   كل جهة). ── */
-@container (max-width: 296px) {
+/* ── بطاقة 318 إلى 352 عريضة (هاتف 350 إلى 384): ك 70، الرقم 26 ثم 20
+   ثم 17. حدود النموذج المعتمد على عرض البطاقة من خارجها (352 و317
+   و327 للخزانات)؛ والحاوية هنا بطاقة المكوّن من داخلها = الخارج − 32
+   (حشوة 16 من كل جهة)، فالحدان 320 و285. ── */
+@container (max-width: 320px) {
   .mds-chart-quad-grid {
     --mds-chart-quad-max: var(--mds-size-chart-quad-max-medium);
     --mds-chart-quad-text-share: var(--mds-quality-chart-quad-text-share-medium);
@@ -234,15 +240,16 @@
   .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-number-17-size); }
 }
 
-/* ── هاتف أقل من 350 (داخل البطاقة أقل من 262، والهاتف 320): د 31، ك 60،
+/* ── بطاقة أقل من 318 عريضة (داخل البطاقة أقل من 286، والهاتف 320): د 31، ك 60،
    الرقم 22 ثم 17 ثم 15، والاسم 13، ورقم الدائرة 15 ثم 13 ── */
-@container (max-width: 261px) {
+@container (max-width: 285px) {
   .mds-chart-quad-grid {
     --mds-chart-quad-r: var(--mds-size-chart-quad-center-small);
     --mds-chart-quad-max: var(--mds-size-chart-quad-max-small);
     --mds-chart-quad-text-share: var(--mds-quality-chart-quad-text-share-small);
     --mds-chart-quad-number: var(--mds-type-title-section-size);
     --mds-chart-quad-center-size: var(--mds-type-chart-quad-number-15-size);
+    --mds-chart-quad-center-line: var(--mds-type-chart-quad-center-line-small);
   }
 
   .mds-chart-quad-cell {
@@ -265,6 +272,7 @@
 
   .mds-chart-quad-center-label {
     font-size: var(--mds-type-tab-badge-size);
+    line-height: var(--mds-type-chart-quad-center-label-small-line);
   }
 }
 

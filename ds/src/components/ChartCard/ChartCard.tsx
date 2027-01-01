@@ -25,6 +25,10 @@ import './ChartCard.css';
 
 export function ChartCard({
   label,
+  total,
+  change,
+  tone = 'up',
+  note,
   children,
   state = 'idle',
   onPress,
@@ -46,12 +50,29 @@ export function ChartCard({
       data-ds-check="chart-card"
       {...rest}
     >
-      <span className="mds-chart-card-head">
+      <span className={['mds-chart-card-head', total !== undefined || change !== undefined ? 'mds-chart-card-head--headline' : '']
+        .filter(Boolean)
+        .join(' ')}>
         {/* R3 (check 21): a string summary's date digits («بيانات
             25/11 غير مكتملة») isolated; a node label owns its spans. */}
-        <span className="mds-chart-card-summary mds-type-title-card">
-          {typeof label === 'string' ? IsolatedText({ text: label }) : label}
+        <span className="mds-chart-card-start">
+          <span className="mds-chart-card-summary mds-type-title-card">
+            {typeof label === 'string' ? IsolatedText({ text: label }) : label}
+          </span>
+          {total !== undefined ? <span className="mds-chart-card-total">{total}</span> : null}
         </span>
+        {/* 4.4: the difference and its line at the head's other end, centred
+            against the title-and-number column (D01). */}
+        {change !== undefined || note !== undefined ? (
+          <span className="mds-chart-card-end">
+            {change !== undefined ? (
+              <span className={['mds-chart-card-change', tone === 'down' ? 'mds-chart-card-change--down' : ''].filter(Boolean).join(' ')}>
+                {change}
+              </span>
+            ) : null}
+            {note !== undefined ? <span className="mds-chart-card-note">{note}</span> : null}
+          </span>
+        ) : null}
         {onPress ? (
           <AskAboutThis label={caption ?? (typeof label === 'string' ? label : '')} onPress={onPress} />
         ) : null}
