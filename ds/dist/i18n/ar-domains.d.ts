@@ -1690,11 +1690,227 @@ export declare const arDomains: {
     };
     readonly 'ask.howCalculated': {
         readonly kind: "button";
-        readonly text: "كيف حُسبت؟";
+        readonly text: "كيف حُسب؟";
     };
     readonly 'ask.numberSource': {
         readonly kind: "title";
-        readonly text: "مصدر الرقم";
+        readonly text: "كيف حُسب الرقم";
+    };
+    readonly 'ask.opinion': {
+        readonly kind: "title";
+        readonly text: "رأي المساعد الذكي";
+    };
+    readonly 'ask.explainWorking': {
+        readonly kind: "help";
+        readonly text: "جارٍ إعداد الشرح…";
+    };
+    readonly 'ask.explainLate': {
+        readonly kind: "help";
+        readonly text: "ما زال الشرح قيد الإعداد…";
+    };
+    readonly 'ask.explainFailed': {
+        readonly kind: "error";
+        readonly text: "تعذّر إعداد الشرح، والرقم أعلاه لا يتأثر.";
+    };
+    readonly 'ask.operations': {
+        readonly kind: "title";
+        readonly text: "العمليات";
+    };
+    readonly 'ask.operationsCount': {
+        readonly kind: "title";
+        readonly text: "العمليات ({count})";
+    };
+    readonly 'ask.showAll': {
+        readonly kind: "button";
+        readonly text: "عرض الكل";
+    };
+    readonly 'ask.mayMiss': {
+        readonly kind: "title";
+        readonly text: "ما قد ينقص";
+    };
+    readonly 'ask.navStatus': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {status}";
+    };
+    readonly 'ask.assistant.title': {
+        readonly kind: "title";
+        readonly text: "إذن المساعد الذكي";
+    };
+    readonly 'ask.assistant.returned': {
+        readonly kind: "sentence";
+        readonly text: "وافقت سابقاً على إرسال السؤال وحده. صارت أرقام مشروعك تُرسل معه، فنطلب إذنك من جديد.";
+    };
+    readonly 'ask.assistant.sentQuestion': {
+        readonly kind: "help";
+        readonly text: "سؤالك";
+    };
+    readonly 'ask.assistant.sentNumbers': {
+        readonly kind: "help";
+        readonly text: "ما يحتاجه السؤال من أرقام مشروعك وطلباتك";
+    };
+    readonly 'ask.assistant.sentNotes': {
+        readonly kind: "help";
+        readonly text: "ملاحظاتك، حين يحتاجها السؤال";
+    };
+    readonly 'ask.assistant.sentNotesLine': {
+        readonly kind: "sentence";
+        readonly text: "قد يبقى فيها ما كتبته بنفسك، مثل اسم غير مسجّل.";
+    };
+    readonly 'ask.assistant.sentMemory': {
+        readonly kind: "help";
+        readonly text: "ما طلبت من المساعد أن يتذكّره";
+    };
+    readonly 'ask.assistant.sentVoice': {
+        readonly kind: "help";
+        readonly text: "تسجيلك الصوتي، ليصير نصاً";
+    };
+    readonly 'ask.assistant.keptNames': {
+        readonly kind: "help";
+        readonly text: "أسماء الزبائن والموردين المسجّلة";
+    };
+    readonly 'ask.assistant.keptNamesLine': {
+        readonly kind: "help";
+        readonly text: "يُرسل رمز بدل كل اسم، مثل «زبون 1».";
+    };
+    readonly 'ask.assistant.keptPhones': {
+        readonly kind: "help";
+        readonly text: "أرقام الهواتف";
+    };
+    readonly 'ask.assistant.keptPhonesLine': {
+        readonly kind: "help";
+        readonly text: "تُحذف قبل الإرسال.";
+    };
+    readonly 'ask.assistant.note': {
+        readonly kind: "sentence";
+        readonly text: "المساعد الذكي خدمة خارج مايكرو. توقفه متى شئت من «الخصوصية».";
+    };
+    readonly 'ask.assistant.agree': {
+        readonly kind: "button";
+        readonly text: "أوافق";
+    };
+    readonly 'ask.assistant.refuse': {
+        readonly kind: "button";
+        readonly text: "لا أوافق";
+    };
+    readonly 'ask.remember.title': {
+        readonly kind: "title";
+        readonly text: "هل أتذكّر هذا؟";
+    };
+    readonly 'ask.remember.note': {
+        readonly kind: "sentence";
+        readonly text: "قد يُرسل مع أسئلتك إلى المساعد الذكي. تحذفه متى شئت من الإعدادات.";
+    };
+    readonly 'ask.remember.project': {
+        readonly kind: "sentence";
+        readonly text: "يُحفظ لمشروع {name} وحده.";
+    };
+    readonly 'ask.remember.fullTitle': {
+        readonly kind: "title";
+        readonly text: "القائمة ممتلئة";
+    };
+    readonly 'ask.remember.full': {
+        readonly kind: "sentence";
+        readonly text: "يتذكّر المساعد {count} معلومة لكل مشروع. احذف واحدة لتحفظ هذه.";
+    };
+    readonly 'ask.remember.open': {
+        readonly kind: "button";
+        readonly text: "افتح القائمة";
+    };
+    readonly 'ask.remember.field': {
+        readonly kind: "title";
+        readonly text: "ما سأتذكّره";
+    };
+    readonly 'ask.remember.yes': {
+        readonly kind: "button";
+        readonly text: "نعم";
+    };
+    readonly 'ask.remember.no': {
+        readonly kind: "button";
+        readonly text: "لا";
+    };
+    readonly 'ask.remember.done': {
+        readonly kind: "success";
+        readonly text: "سأتذكّر هذا";
+    };
+    readonly 'ask.remember.failed': {
+        readonly kind: "error";
+        readonly text: "تعذّر الحفظ. حاول مرة أخرى.";
+    };
+    readonly 'ask.improve.title': {
+        readonly kind: "sentence";
+        readonly text: "أرسل السؤال لتحسين مايكرو";
+    };
+    readonly 'ask.improve.note': {
+        readonly kind: "sentence";
+        readonly text: "يُرسل هذا النص وحده. احذف منه أي اسم أو رقم لا تريد إرساله.";
+    };
+    readonly 'ask.improve.field': {
+        readonly kind: "title";
+        readonly text: "النص الذي سيُرسل";
+    };
+    readonly 'ask.improve.send': {
+        readonly kind: "button";
+        readonly text: "أرسل النص";
+    };
+    readonly 'ask.improve.cancel': {
+        readonly kind: "button";
+        readonly text: "لا ترسل";
+    };
+    readonly 'ask.improve.done': {
+        readonly kind: "success";
+        readonly text: "أُرسل السؤال، شكراً لك";
+    };
+    readonly 'ask.improve.failed': {
+        readonly kind: "error";
+        readonly text: "تعذّر الإرسال. لم يُرسل شيء.";
+    };
+    readonly 'ask.limit.one': {
+        readonly kind: "help";
+        readonly text: "بقي لك اليوم جواب واحد من المساعد الذكي.";
+    };
+    readonly 'ask.limit.two': {
+        readonly kind: "help";
+        readonly text: "بقي لك اليوم جوابان من المساعد الذكي.";
+    };
+    readonly 'ask.limit.few': {
+        readonly kind: "help";
+        readonly text: "بقي لك اليوم {count} أجوبة من المساعد الذكي.";
+    };
+    readonly 'ask.limit.over': {
+        readonly kind: "help";
+        readonly text: "انتهت أجوبة المساعد الذكي لليوم.";
+    };
+    readonly 'ask.limit.back': {
+        readonly kind: "help";
+        readonly text: "تعود {time}.";
+    };
+    readonly 'ask.limit.works': {
+        readonly kind: "help";
+        readonly text: "الأرقام والبحث والتسجيل تعمل الآن كالمعتاد.";
+    };
+    readonly 'ask.staleNumber': {
+        readonly kind: "help";
+        readonly text: "حُسب في {time}";
+    };
+    readonly 'ask.staleOpinion': {
+        readonly kind: "help";
+        readonly text: "كُتب في {time}";
+    };
+    readonly 'ask.reckonNow': {
+        readonly kind: "button";
+        readonly text: "احسبه الآن";
+    };
+    readonly 'ask.askAgain': {
+        readonly kind: "button";
+        readonly text: "اسأل من جديد";
+    };
+    readonly 'askDraft.previous': {
+        readonly kind: "help";
+        readonly text: "سجّلت عملية مثلها {time}";
+    };
+    readonly 'askDraft.recordSecond': {
+        readonly kind: "button";
+        readonly text: "سجّل عملية ثانية";
     };
     readonly 'ask.fullTable': {
         readonly kind: "button";
@@ -1942,7 +2158,7 @@ export declare const arDomains: {
     };
     readonly 'sr.howCalculated': {
         readonly kind: "screen-reader";
-        readonly text: "كيف حُسبت {label}";
+        readonly text: "كيف حُسب {label}";
     };
     readonly 'sr.askAbout': {
         readonly kind: "screen-reader";

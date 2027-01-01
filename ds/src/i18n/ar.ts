@@ -503,6 +503,14 @@ export const arBase = {
   // «ألغِ» داخل المربع (3.2): يحذف التسجيل وحده — لا محادثة ولا بطاقة
   // ولا نصاً كان مكتوباً — ويُعالَج كإلغاء في تقارير بدأ/انتهى/أُلغي.
   'voice.cancel': { kind: 'button', text: 'ألغِ التسجيل' },
+  // ASK-2-3: النص يصل بعد ✓. الانتظار، ثم التسجيل الذي لم يصبح نصاً.
+  'voice.converting': { kind: 'help', text: 'جارٍ تحويل الصوت إلى نص…' },
+  'voice.convertingLate': { kind: 'help', text: 'ما زال التحويل جارياً…' },
+  'voice.convertFailed': { kind: 'error', text: 'تعذّر تحويل تسجيلك إلى نص. التسجيل محفوظ على هاتفك.' },
+  'voice.savedOffline': { kind: 'sentence', text: 'تسجيلك محفوظ على هاتفك، ومدته {time}. حوّله إلى نص حين يعود الإنترنت.' },
+  'voice.savedLine': { kind: 'sentence', text: 'لديك تسجيل لم يصبح نصاً، مدته {time}.' },
+  'voice.convert': { kind: 'button', text: 'حوّله إلى نص' },
+  'voice.remove': { kind: 'button', text: 'احذف التسجيل' },
   'title.voiceInput': { kind: 'title', text: 'الإدخال الصوتي' },
   // R6 (micro-r6، القرار 93): صفحة حركة الشعار في المختبر — كل كلماتها
   // من هنا. «اللحظة بالميلي ثانية» صيغة صفحة التجربة نفسها.
