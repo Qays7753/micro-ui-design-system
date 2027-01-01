@@ -511,3 +511,16 @@ describe('PeriodSwitcher MICRO-R7 one-size bar (2/09-week-and-month §ب)', () =
     }
   });
 });
+
+describe('مهمة الثالث 7 (ROUND-FIX §9): التاريخ لا يُقصّ على 320 بخط 200%', () => {
+  it('مقاس تاريخي التسمية يقف عند عرض الصف — min(label-strong, 9cqi) من الصف الحاوي', () => {
+    const css = readFileSync(join(__dirname, 'PeriodSwitcher.css'), 'utf8');
+    const root = css.split('\n.mds-period-switcher {')[1]?.split('\n}')[0] ?? '';
+    expect(root).toContain('container-type: inline-size');
+    const cap = css.split('\n.mds-period-label .mds-period-label-text {')[1]?.split('\n}')[0] ?? '';
+    expect(cap).toContain('font-size: min(var(--mds-type-label-strong-size), 9cqi)');
+    // R2/5 stays: the range wraps at «–» and each date keeps its isolation.
+    const text = css.split('\n.mds-period-label-text {')[1]?.split('\n}')[0] ?? '';
+    expect(text).toContain('white-space: normal');
+  });
+});
