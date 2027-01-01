@@ -1126,6 +1126,11 @@ const TRIAL_PRODUCTS: { name: string; cost: number | null }[] = [
   { name: 'كيكة شوكولاتة', cost: 800 },
   { name: 'ميدالية مطرزة', cost: null },
 ];
+// D10 (نتيجة من سبعة أرقام): طلبات كبيرة بالفلس — التكلفة 1000.000 و800.000.
+const BIG_PRODUCTS: { name: string; cost: number }[] = [
+  { name: 'طباعة ملصقات (دفعة كبيرة)', cost: 1000000 },
+  { name: 'دفتر فواتير × 500', cost: 800000 },
+];
 const dinars = (fils: number) => (fils / 1000).toFixed(3);
 
 function AskTrialGarden() {
