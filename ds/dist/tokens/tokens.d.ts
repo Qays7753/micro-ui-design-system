@@ -380,6 +380,9 @@ export declare const tokens: {
         readonly "chart-quad-center-line": 22;
         readonly "chart-quad-center-line-small": 18;
         readonly "chart-quad-center-label-small-line": 14;
+        readonly "before-after-now-size": 15;
+        readonly "before-after-after-size": 18;
+        readonly "before-after-line": 28;
         readonly "chart-ring-total-2-size": 20;
         readonly "chart-ring-total-line": 32;
         readonly "chart-ring-total-size": 24;
@@ -753,6 +756,7 @@ export declare const tokens: {
         readonly "chart-quad-max-small": 60;
         readonly "chart-quad-least": 7;
         readonly "chart-ring-row": 44;
+        readonly "before-after-row": 52;
         readonly "chart-ring": 160;
         readonly "chart-ring-amount": 70;
         readonly "chart-tank-height": 50;

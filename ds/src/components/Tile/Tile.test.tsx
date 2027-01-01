@@ -7,7 +7,7 @@ import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { Money } from '../Money/index';
 
 const LINE = ar['empty.movements'].text;
-import { NavTodayIcon } from '../../icons';
+import { HandArrowDownIcon, HandArrowUpIcon, NavTodayIcon } from '../../icons';
 import { Tile } from './Tile';
 import { TileStates } from './Tile.states';
 
@@ -402,6 +402,9 @@ describe('Tile 79(أ)/ف8 — height by content, logical corners only (MICRO-POL
 
 describe('Tile — القرار 88 (بطاقات المال، MICRO-MONEY-TILES-1.0 §6)', () => {
   const FOR_YOU = getMoneyTexts().forYou;
+/* D2: the debt hands' real paths, read from the icons themselves. */
+const HAND_ARROW_DOWN_PATH = render(<HandArrowDownIcon />).container.querySelector('svg path')?.getAttribute('d');
+const HAND_ARROW_UP_PATH = render(<HandArrowUpIcon />).container.querySelector('svg path')?.getAttribute('d');
 
   it('align="center" carries the variant class and the RESERVED word line (§1)', () => {
     const { container } = render(
@@ -422,15 +425,17 @@ describe('Tile — القرار 88 (بطاقات المال، MICRO-MONEY-TILES-
     expect(container.querySelector('.mds-tile')!.classList.contains('mds-tile--center')).toBe(false);
   });
 
-  it('direction="in"/"out" draws the money circle (filled for in, outline for out) §1/§6', () => {
+  it('direction="in"/"out" draws the money mark with the debt hands (D2, item 328): «لك» hand-arrow-down, «عليك» hand-arrow-up', () => {
     const { container } = render(
       <Tile align="center" direction="in" label={FOR_YOU} value={<Money size="inherit" value="82.500" />} />,
     );
     const circle = container.querySelector('.mds-tile-money-circle')!;
     expect(circle).not.toBeNull();
     expect(circle.className).toContain('mds-tile-money-circle--in');
-    // the FILLED money-in icon (arrow-circle-down-left fill) — لك
-    expect(circle.querySelector('svg path')?.getAttribute('d')).toContain('232,128');
+    // D2: «لك» is money still owed — the HAND (hand-arrow-down), never the movement arrow
+    const handPath = circle.querySelector('svg path')?.getAttribute('d');
+    expect(handPath).toBe(HAND_ARROW_DOWN_PATH);
+    expect(handPath).not.toContain('232,128');
     // a passed leading icon wins — the circle never wraps a box icon
     const withIcon = render(
       <Tile align="center" direction="in" label={LABEL} leading={<NavTodayIcon />} value="1" />,
@@ -448,6 +453,8 @@ describe('Tile — القرار 88 (بطاقات المال، MICRO-MONEY-TILES-
     const circle = container.querySelector('.mds-tile-money-circle')!;
     expect(circle.className).toContain('mds-tile-money-circle--hidden');
     expect(circle.className).toContain('mds-tile-money-circle--out');
+    // «عليك» is money due — the hand pointing away (hand-arrow-up)
+    expect(circle.querySelector('svg path')?.getAttribute('d')).toBe(HAND_ARROW_UP_PATH);
   });
 
   it('status renders the StatusBadge inside the reserved line and wins over the word (§6)', () => {
