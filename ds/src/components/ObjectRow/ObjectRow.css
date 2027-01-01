@@ -287,6 +287,13 @@
   color: var(--mds-color-status-problem-fg);
 }
 
+/* MICRO-PANEL-2.0 §8: القيمة القابلة للتعديل — سطر الوصف بلون
+   brand-text («الاسم» / «سلمى الحوراني» في K05، و«اسم المشروع» في K08).
+   الوصف للقراءة فقط يبقى text-secondary كما هو. */
+.mds-object-row--editable .mds-object-row-caption {
+  color: var(--mds-color-brand-text);
+}
+
 /* ج1-1 (فحص المنسق عند 65ca6d3ce): الصف ذو الزر الجانبي — عنوان
    منطقة الصف يلتف عند المسافات وحدها (لا قص ولا كسر داخل الكلمات).
    MICRO-R7 §4: الاسم وحده صار SlideName (سطر واحد يمشي) — قواعد
@@ -471,6 +478,13 @@
   min-inline-size: var(--mds-size-icon-20);
   min-block-size: var(--mds-size-icon-20);
   color: var(--mds-color-text-secondary);
+}
+
+/* MICRO-PANEL-2.0 (K01 وK06): في الصف الهدّام أيقونة Regular تأخذ لون
+   العنوان نفسه (‏status-problem-fg) — «احذف الحساب» و«سجّل الخروج» في
+   النموذج بأيقونة حمراء. كانت أيقونة السطر بلون text-secondary دائماً. */
+.mds-object-row--danger .mds-object-row-icon {
+  color: var(--mds-color-status-problem-fg);
 }
 
 /* القرار 21 (#51): the accent word in the title and the plain-text

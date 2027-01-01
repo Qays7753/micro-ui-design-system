@@ -251,7 +251,7 @@
   display: block;
   inline-size: 88%;
   block-size: var(--mds-size-notification-skeleton-line);
-  margin-block-start: 5px;
+  margin-block-start: var(--mds-layout-notification-skeleton-line-gap);
   border-radius: var(--mds-radius-xs);
   background-color: var(--mds-color-status-neutral-bg);
 }

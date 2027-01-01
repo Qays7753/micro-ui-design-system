@@ -10,9 +10,9 @@ import {
   AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ContactBar, ContextBar, DeliveryIcon,
   FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
-  MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PriceTierBuilder, PriceTierTable,
-  ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
-  SelectedIcon, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, UsedIcon,
+  MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
+  PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
+  SelectedIcon, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, ToolRow, UsedIcon,
   CATEGORY_ART,
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
@@ -706,6 +706,37 @@ function M09Detail() {
   );
 }
 
+/* ── ROUND-FIX §9: الأشكال المعتمدة التي كانت رسومًا في المحاكي ── */
+
+/** سطر المكان (MICRO-MARKET-2.0 §1.3، S01): أداة صف السوق الأولى. */
+function PlaceLineGarden() {
+  const [city, setCity] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div data-ds-check="place-line-plain"><PlaceLine label={city ?? t('toolRow.location')} onPress={() => setCity(city ? null : 'إربد')} /></div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('toolRow.marketRow')} — المكان في بداية ToolRow</span>
+        <div className="lab-tool-row-stage" data-ds-check="place-line-row">
+          <ToolRow
+            aria-label={t('toolRow.marketGroup')}
+            start={<PlaceLine label={city ?? t('toolRow.location')} onPress={() => setCity(city ? null : 'إربد')} />}
+            tools={[
+              <IconButton key="add" variant="primary" label={t('toolRow.addOrder')} onPress={() => {}}><PlusIcon size={20} /></IconButton>,
+            ]}
+            end={[
+              <IconButton key="saved" variant="secondary" label={t('toolRow.saved')} onPress={() => {}}><SaveIcon size={20} weight="fill" /></IconButton>,
+            ]}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم مدينة طويل</span>
+        <div><PlaceLine label="مخيم الشاطئ — شمال البحر" onPress={() => {}} /></div>
+      </div>
+    </div>
+  );
+}
+
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
   /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
@@ -721,5 +752,7 @@ export const marketSections: DomainSection[] = [
   { id: 'categories-grid', name: t('lab.h.categoriesGrid'), content: <CategoriesGridGarden /> },
   /* القسم 6 (السوق M-09): تفاصيل الإعلان — الشريط الفرعي والمعرض واللاصق */
   { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
+  /* ROUND-FIX §9: الأشكال المعتمدة التي دخلت المكتبة */
+  { id: 'place-line', name: t('lab.h.placeLine'), content: <PlaceLineGarden /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];

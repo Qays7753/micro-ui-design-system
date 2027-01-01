@@ -428,6 +428,18 @@ export const tokens = {
       "size": 20,
       "line": 24,
       "weight": 500
+    },
+    "title-detail": {
+      "font": "text",
+      "size": 20,
+      "line": 28,
+      "weight": 600
+    },
+    "number-price": {
+      "font": "display",
+      "size": 24,
+      "line": 34,
+      "weight": 600
     }
   },
   "space": [
@@ -555,6 +567,8 @@ export const tokens = {
     "photo-crop-square": "22%",
     "notification-card": 20,
     "chart-detail": 9,
+    "chart-bar": 5,
+    "chart-bar-previous": 7,
     "chart-swatch": 3,
     "money-quad-inner": 8,
     "segment-rounded": 9
@@ -873,7 +887,10 @@ export const tokens = {
     "hero-profit-pad": 14,
     "hero-profit-dot": 12,
     "hero-profit-dot-ring": 3,
-    "hero-profit-key": 16
+    "hero-profit-key": 16,
+    "chart-plot-height": 168,
+    "chart-badge-lift": 34,
+    "chart-legend-swatch": 10
   },
   "motion": {
     "duration": {
