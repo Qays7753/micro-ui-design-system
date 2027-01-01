@@ -325,6 +325,17 @@ body {
    behaves exactly per 23.11 in apps; in the specimen page the inline
    form keeps every other element measurable by the gates (a fixed
    specimen would swallow presses). */
+/* عيّنة سياق «اسأل 2» (ask2.tsx): صور المالك بعرض الشاشة (360) — المسرح
+   بعرض الهاتف كاملاً (لا إطار 320) فتُقاس المحادثة مثل صورتها: الجواب 328.
+   اسم مستقل عن `--wide` (إطار التابلت عند الوكيل الثالث). */
+.lab-sheet-stage--viewport {
+  inline-size: 360px;
+  max-width: 360px;
+  margin-inline: calc((100% - 360px) / 2);
+  border: none;
+  border-radius: 0;
+}
+
 .lab-sheet-stage .mds-sheet {
   position: static;
 }
