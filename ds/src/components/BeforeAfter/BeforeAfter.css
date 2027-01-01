@@ -67,6 +67,9 @@
      starves the name — min-width 0 lets the AFTER number ellipsize at
      200% the same way the rows' own numbers do. */
   min-width: 0;
+  font-family: var(--mds-type-amount-row-font);
+  line-height: var(--mds-type-before-after-line);
+  font-variant-numeric: var(--mds-font-numeric);
   display: flex;
   /* ف18 (القرار 85): عند الضيق (320 و200%) الرقمان والسهم يلتفون سطراً
      ثانياً داخل عمود القيم — لا مبلغ مقصوصاً ولا هارباً من الحافة. */
@@ -79,12 +82,6 @@
    AFTER 18/28 at 600 — Money rides `size="inherit"` and this file sets the
    two sizes (the compound selectors out-cascade Money's own inherit rule).
    The arrow: the spec's 18 is not on the icon scale (14/16/20), so 16. */
-.mds-before-after-values {
-  font-family: var(--mds-type-amount-row-font);
-  line-height: var(--mds-type-before-after-line);
-  font-variant-numeric: var(--mds-font-numeric);
-}
-
 .mds-money.mds-money--inherit.mds-before-after-now {
   font-size: var(--mds-type-before-after-now-size);
   font-weight: var(--mds-type-body-weight);
