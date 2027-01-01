@@ -2914,10 +2914,25 @@ def _goto_screen(page, role, screen):
             if not wait_body(page, "marketNext-section", 6000):
                 return False
             page.wait_for_timeout(400)
-            # خلية الفلتر usePress — لمسة حقيقية (click الصناعي لا يصلها).
-            tap(page, '[data-market-next-filters] button[aria-label*="الفلاتر"], '
+            # زر فتح التصفية (SearchFilters .mds-filter-bar-open، نصه
+            # «تصفية النتائج» من القاموس) — لمسة حقيقية (click الصناعي لا
+            # يصلها). البند 345 جزء 2 (1/1/2027): كان المسبار ينتظر خلية
+            # «الفلاتر» (علامة --all من البند 221) وقد حلّ محلَّها زرُّ
+            # الشريط، فانهار 13/internal على دور الزائر. الصنف الثابت أولًا،
+            # والاسم القديم احتياطًا.
+            tap(page, '[data-market-next-filters] .mds-filter-bar-open, '
+                      '[data-market-next-filters] button[aria-label*="الفلاتر"], '
                       '[data-market-next-filters] button:has-text("الفلاتر")',
-                "خلية «الفلاتر» (شاشة كل الفلاتر)")
+                "زر «تصفية النتائج» (شاشة كل الفلاتر)")
+            # البند 345 جزء 2: «كل الفلاتر» ورقة كاملة (mds-sheet--size-full)
+            # داخل شاشة القسم — لا جسم شاشة باسم marketNext-filters في
+            # المحاكي (قياس 1/1/2027) — فالوصول إليها هو ظهور الورقة.
+            try:
+                page.wait_for_selector('.mds-sheet--size-full', state="visible", timeout=6000)
+            except Exception:
+                return False
+            page.wait_for_timeout(700)
+            return True
         elif screen == "marketAllCats":
             page.evaluate(
                 "() => { const b = [...document.querySelectorAll('button')]"

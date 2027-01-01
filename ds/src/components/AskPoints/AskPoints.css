@@ -51,8 +51,11 @@
   background: transparent;
   padding: 0;
   min-block-size: var(--mds-size-touch-min);
-  /* لمس 48، والمسافة المرئية كما بين السطور. */
-  margin-block: calc(-1 * var(--mds-space-8));
+  /* لمس 48، والمسافة المرئية كما بين السطور. الحافة العلوية أقل سلبية بـ4
+     (البند 392، ds-layout m21): منطقة اللمس كانت تدخل 4px في سطر الشرح
+     فوقها فتراكب نصّان؛ 4px إضافية بين الشرح والزر عن صفحة الدفعة 1. */
+  margin-block-start: calc(-1 * var(--mds-space-4));
+  margin-block-end: calc(-1 * var(--mds-space-8));
   color: var(--mds-color-brand-text);
   text-align: start;
   cursor: pointer;

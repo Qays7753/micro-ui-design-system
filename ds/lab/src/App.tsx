@@ -329,6 +329,15 @@ function AdminDecisionBarRow() {
   );
 }
 
+/** العرض من العنوان: catalog أو gallery، وإلا رئيسية المختبر. */
+function viewFromUrl(): 'compose' | 'catalog' | 'gallery' {
+  const param = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('view') : null;
+  return param === 'catalog' ? 'catalog' : param === 'gallery' ? 'gallery' : 'compose';
+}
+function isGalleryUrl(): boolean {
+  return viewFromUrl() === 'gallery';
+}
+
 export function App() {
   const [hidden, setHidden] = useState(false);
   const [scale, setScale] = useState<100 | 200>(100);
@@ -464,7 +473,9 @@ export function App() {
   const [pageNotice, setPageNotice] = useState(false);
   // البطاقة لا تنزل عند تحميل الصفحة (m23 على ويبكِت: قلب الصفحة أثناء
   // دخولها يفحص والمركز في الهواء) — نمط حديقة توست نفسه: الدخول بالضغط.
-  const [bannerGone, setBannerGone] = useState(true);
+  // معرض المكوّنات (القسم 9ب) استثناء: المالك يفتح المعرض فيرى شكل البطاقة
+  // بلا ضغطة، فتنزل عند التحميل وتبقى (مدة العيّنة فيه أطول).
+  const [bannerGone, setBannerGone] = useState(() => !isGalleryUrl());
   const [bannerRound, setBannerRound] = useState(0);
   /* بطاقة النازلة بمبلغ (أمر المالك 26/12، عيب المبلغ): جملة نموذج
      العرض نفسها («وافق عمر الزعبي بسعر 4.000 د») في بطاقة، كي يقيس
@@ -799,6 +810,8 @@ const NOTIF_DEMO_IDS = {
   const [cardFarWeek, setCardFarWeek] = useState<PeriodValue>({ size: 'week', start: '08/11/2026' });
   const [dayPeriod, setDayPeriod] = useState<PeriodValue>({ size: 'day', start: formatDateParts(todayParts) });
   const [monthOnlyPeriod, setMonthOnlyPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
+  // عيّنة الحد الأقصى حيّة أيضاً (كانت قيمة ثابتة بلا onChange فكان سهمها لا يفعل شيئاً — ds-lab-live).
+  const [maxMonthPeriod, setMaxMonthPeriod] = useState<PeriodValue>({ size: 'month', start: '01/12/2027' });
   // MICRO-R7 (2/09-week-and-month §ب): شريط الحجم الواحد mds-period-bar —
   // الشهر الحالي بوسطه الحي («اليوم 27»)، والشهر البعيد الذي يرجعه الوسط
   // («ارجع لليوم» + --away)، والأسبوع المطوي على البطاقة نفسها. التقويم
@@ -1103,10 +1116,7 @@ const NOTIF_DEMO_IDS = {
   const [confirmSampleKey, setConfirmSampleKey] = useState(0);
   const [toastText, setToastText] = useState<string | null>(null);
   const [pageState, setPageState] = useState<'normal' | 'loading' | 'empty'>('normal');
-  const [view, setView] = useState<'compose' | 'catalog' | 'gallery'>(() => {
-    const param = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('view') : null;
-    return param === 'catalog' ? 'catalog' : param === 'gallery' ? 'gallery' : 'compose';
-  });
+  const [view, setView] = useState<'compose' | 'catalog' | 'gallery'>(() => viewFromUrl());
   /* 3ب.0 (owner note 2026-11-27): the compose view fills the phone screen as
      a real app and the lab tools fold behind one small button that opens a
      Sheet. ?tools=1 pins the classic strip above the framed screen — the
@@ -3046,8 +3056,12 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.default')}</span>
             <Surface>
               <Well data-ds-check="well">
-                <span className="lab-name">{funds[0].name}</span>
-                <Money value={amounts[2]} />
+                {/* القسم 9ب (الوكيل الرابع): الصفّ بين الاسم والمبلغ مسافة
+                    الصف نفسها في عيّنة القسم أدناه — كانا يتلامسان. */}
+                <div className="lab-row-entity">
+                  <span className="lab-name">{funds[0].name}</span>
+                  <Money value={amounts[2]} />
+                </div>
               </Well>
             </Surface>
           </div>
@@ -5006,7 +5020,7 @@ const NOTIF_DEMO_IDS = {
                 label="الكمية"
                 size="lg"
                 variant="face"
-                unit="د"
+                unit={t('lab.kgUnit')}
                 value={3}
                 min={1}
                 onChange={() => setToastText(t('toast.movementSaved'))}
@@ -5233,7 +5247,7 @@ const NOTIF_DEMO_IDS = {
                 size sheet; the arrows switch months. */}
             <PeriodSwitcher value={monthOnlyPeriod} onChange={setMonthOnlyPeriod} items={['month']} />
             {/* البند 4 (جولة المكوّنات): عند الحد الأقصى — «التالي» معطّل. */}
-            <PeriodSwitcher value={{ size: 'month', start: '01/12/2027' }} max="31/12/2027" items={['month']} today="27/11/2026" data-ds-check="period-switcher-max" />
+            <PeriodSwitcher value={maxMonthPeriod} onChange={setMaxMonthPeriod} max="31/12/2027" items={['month']} today="27/11/2026" data-ds-check="period-switcher-max" />
           </div>
           {/* MICRO-R7 (2/09-week-and-month §ب): الشريط الحي — M01 الشهر
               الحالي (الوسط زر «اليوم 27» والضغط يرجع إليه، والسهمان
@@ -6060,6 +6074,24 @@ const NOTIF_DEMO_IDS = {
               <KeyValueList items={[]} state="loading" />
             </Well>
           </div>
+          {/* R3/5 (الوكيل الخامس، 1/1/2027): صف واحد — الاسم في الطرف
+              والقيمة في الطرف المقابل وخط شعري بين الصفوف، داخل بطاقة
+              Surface (نموذج design-kit/8-edit-movement ‏V01 ‎.sf/.ln:
+              تفاصيل الحركة). البطاقة يركّبها التطبيق حول القائمة. */}
+          <div className="lab-row lab-row--full" data-ds-check="key-value-inline">
+            <span className="lab-label">صف واحد داخل بطاقة — layout=inline</span>
+            <Surface>
+              <KeyValueList
+                layout="inline"
+                items={[
+                  { label: 'النوع', value: 'مصروف، مواد خام' },
+                  { label: 'من', value: 'الكاش' },
+                  { label: 'متى', value: '27/11/2026، 12:00 م' },
+                  { label: 'ملاحظة', value: 'خيوط وأزرار' },
+                ]}
+              />
+            </Surface>
+          </div>
         </section>
 
         {/* ---- DataTable (§1.16): the line-table table ---- */}
@@ -6175,6 +6207,53 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.loading')}</span>
             <div style={{ maxWidth: '328px' }}>
               <ActivityLog items={[]} state="loading" />
+            </div>
+          </div>
+          {/* R3/5 (الوكيل الخامس، 1/1/2027): خط النقاط بالبطاقات — نقطة
+              عند كل حدث وبطاقة بيضاء تحته (نموذج design-kit/8-edit-movement
+              ‏V08 ‎.tl: النسخ السابقة). الصفوف داخل البطاقة من
+              KeyValueList layout=inline. */}
+          <div className="lab-row lab-row--full" data-ds-check="activity-cards">
+            <span className="lab-label">خط النقاط بالبطاقات — layout=cards</span>
+            <div style={{ maxWidth: '328px', width: '100%' }}>
+              <ActivityLog
+                layout="cards"
+                items={[
+                  {
+                    time: 'الآن',
+                    text: (
+                      <KeyValueList
+                        layout="inline"
+                        items={[
+                          { label: 'المبلغ', value: <Money value="9.500" direction="out" /> },
+                          { label: 'من', value: 'الكاش' },
+                        ]}
+                      />
+                    ),
+                  },
+                  {
+                    time: 'قبل 27/11، 3:05 م',
+                    text: (
+                      <KeyValueList
+                        layout="inline"
+                        items={[{ label: 'المبلغ', value: <Money value="8.000" direction="out" /> }]}
+                      />
+                    ),
+                  },
+                  {
+                    time: 'قبل 27/11، 12:40 م',
+                    text: (
+                      <KeyValueList
+                        layout="inline"
+                        items={[
+                          { label: 'المبلغ', value: <Money value="7.000" direction="out" /> },
+                          { label: 'من', value: 'الحساب' },
+                        ]}
+                      />
+                    ),
+                  },
+                ]}
+              />
             </div>
           </div>
           {/* R3 (DIAGNOSIS #106): dated day headers — the digits ride the
@@ -6311,6 +6390,55 @@ const NOTIF_DEMO_IDS = {
               />
             </Surface>
           </div>
+          {/* القسم 9ب (الوكيل الرابع، معرض المكوّنات): الورقة نفسها ساكنة
+              داخل مسرح المختبر (إطار بحجم الهاتف، مثل عيّنات Sheet و
+              ConfirmSheet) — فالمعرض يُظهر شكلها بلا ضغطة، والحي أعلاه
+              يبقى لمَن يفحص الحالات. المحتوى والبيانات نفسها. */}
+          <div className="lab-row lab-row--full" data-ds-check="object-sheet-specimen">
+            <span className="lab-label">{t('state.default')}</span>
+            <div className="lab-sheet-stage">
+              <ObjectSheet
+                label="طلب 1175 لسلمى الحوراني"
+                leading={<EntityMark size="lg" value="سلمى الحوراني" />}
+                value={<Money value="45" size="lg" />}
+                trailing={<StatusBadge tone="waiting" label="قادم" />}
+                onDismiss={() => setToastText(t('button.back'))}
+                headerActions={
+                  <IconButton label={t('lab.objectSheetMore')} onPress={() => setToastText(t('lab.objectSheetMore'))}>
+                    <MoreIcon />
+                  </IconButton>
+                }
+              >
+                <LinkedObjects size="md" items={linkedItems} onPress={(item) => setToastText(typeof item.label === 'string' ? item.label : t('lab.linkedDetail'))} onChange={setLinkedItems} />
+                <Surface>
+                  <KeyValueList
+                    items={[
+                      { label: 'الزبون', value: 'سلمى الحوراني' },
+                      { label: 'التسليم', value: 'اليوم 4:00 م' },
+                      { label: 'الهاتف', value: '079 123 4567' },
+                      { label: 'المنطقة', value: 'طبربور' },
+                    ]}
+                  />
+                </Surface>
+                <Surface>
+                  <KeyValueList
+                    items={[
+                      { label: 'الدفعة المقدمة', value: <Money value="10" /> },
+                      { label: 'طريقة الدفع', value: 'نقد' },
+                    ]}
+                  />
+                </Surface>
+                <ActivityLog
+                  items={[
+                    { day: 'اليوم', text: <>عمر الزعبي أرسل عرض سعر <Money value="3" /></>, time: '9:40 ص' },
+                    { day: 'اليوم', text: 'أنت أنشأت الطلب', time: '9:15 ص' },
+                    { day: 'أمس', text: 'سلمى الحوراني أكدت الطلب', time: '4:00 م' },
+                  ]}
+                />
+                <ActionBar label={t('lab.objectSheetNext')} onPress={() => setToastText(t('toast.orderCompleted'))} />
+              </ObjectSheet>
+            </div>
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
             <Button variant="secondary" size="sm" onPress={() => openObjectSheet('loading')}>{t('state.loading')}</Button>
@@ -6434,6 +6562,8 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-banner-stage" data-ds-check="notification-banner" key={`banner-${bannerRound}`}>
             <NotificationBanner
               item={bannerItem}
+              /* في المعرض تبقى البطاقة حتى يصل إليها المالك بالتمرير. */
+              duration={view === 'gallery' ? 600000 : undefined}
               hidden={hidden}
               onOpen={() => setToastText(t('notif.quoteArrived'))}
               onDismiss={() => setBannerGone(true)}
@@ -6448,6 +6578,7 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-banner-amount-stage" data-ds-check="notification-banner-amount" key={`banner-amount-${bannerAmountRound}`}>
             <NotificationBanner
               item={bannerAmountItem}
+              duration={view === 'gallery' ? 600000 : undefined}
               hidden={hidden}
               onOpen={() => setToastText(t('notif.quoteArrived'))}
               onDismiss={() => setBannerAmountGone(true)}

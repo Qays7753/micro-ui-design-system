@@ -274,12 +274,68 @@ The reference for tasks 1 to 4 is `docs/design-system/micro-final/4-dashboard/MI
 7. Re-check every component you own at 320 and 200%, with long text. Fix what fails.
 8. Before the report, read `APPROVAL.md` again from `origin/main`. If a newer batch is approved there, install it.
 
+## 9b. Third pass: what is left of the components (2027-01-01)
+Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of section 9 still bind. All five work on it at the same time.
+
+**Decisions**
+- AskPoints: the touch area of the action stays at −4. The option name `keep` stays. The permission line under the microphone stays as it is.
+- Voice service not ready: the app passes `supported={false}` and the microphone is hidden.
+- An amount never touches or leaves the card edge (D10), at 360 and 200% too. Use the shared amount solution.
+- «زبون جديد؟» is not an approved text. Do not add it; the owner decides it.
+- Gallery names stay in the lab, not in the library dictionaries.
+- Item 316: the approved image wins (radius 20 on the four tiles). The check changes, not the component.
+- In every sample, «لك» is green and «عليك» is blue (decision 85, amended by D2). Older colours in a sample are a mistake in the sample.
+
+**Agent 4**
+1. The gallery hides the look of many components: the owner sees a name with nothing under it. Every component shows its approved look without a press; only the extra states stay behind the press. Seen empty: لوحة كتابة المبالغ، التسجيل الصوتي، إضافة الصور، قص الصورة، اختيار الشخص، اختيار الصندوق، شرائح السعر، رقائق التصفية، تصفية النتائج، التواريخ السريعة، اختيار الوقت، اختيار المدة، نوع الحركة، صف إشعار، قائمة معلومات، الجدول، سجل الأحداث، روابط مرتبطة، السؤال الموسّع، قبل وبعد، الاسم المتحرك، رسالة الفشل، إشعار الصلاحيات، رسمة البداية، الخطوات المرقّمة، الدخول بحساب Google، تقويم الشهر، اختيار التاريخ، تبديل الفترة، انتظار الجواب، نافذة الإدارة، بطاقة الإشعار، صفحة الإشعارات، بحث الصفحة، ورقة التفاصيل، شعار مايكرو، شعار أول دخول، شاشة الزائر، صفحات الحساب والإعدادات. A component that opens over the page is drawn inside a phone-sized frame. Add a check that fails when a gallery entry has no visible component.
+2. Gallery content: remove «السحب للتأكيد» (delivery). Captions are plain Arabic with no technical words: today they include «"" — عدّاد تفاصيل الإعلان», «MICRO-R8», «(paused)», «layout=list», «640×360», «أ10: تسمية ت8». The quantity sample shows «3 د», a currency where a unit belongs. In «الصندوق الغائر» the name and the amount touch. The test buttons of a sample do not show in the closed entry.
+3. The lab catalog opens at its top, not in the middle.
+4. Gates: items 390, 314 and 316. Improve how they measure; never loosen what they require.
+
+**Agent 5**
+1. `KeyValueList layout="inline"` and `ActivityLog layout="cards"` (R3/5). `SegmentedControl shape="rounded"` (272).
+2. Open items: 300 (your part), 304 (m23), 312, 323, 350, 368. The remaining Ask samples of batches 2 and 3.
+3. Re-check every component you own at 320 and 200%, both engines, with long text and 7-digit amounts. Log one row per component. Fix what fails.
+4. Read `APPROVAL.md` again before the report.
+
+**Decisions on items 280 and 313, 331 to 334**
+- One row height and one bar height in the whole library: `ObjectRow` 56, `ContextBar` 56 and `SegmentedControl` 48 stay, on the dashboard too (332, 333). The same for the row in 313 (ب) and the card padding in 313 (ج). Close them with this decision.
+- 313 (أ): an option on `Section` for the small heading of the listing page. No new component.
+- 331: an option on `EmptyState` for the centred card of D04.
+- 334: `ConfirmSheet` takes content between the title and the sentence.
+- 280: `EntityMark` gets the two sizes of the approved account pages, 56 (K05) and 112 (K08).
+- Each of these exceptions to ownership is for that item only; the owner of the file does not touch that part in this pass.
+
+**Agent 2**
+1. `npm run lint` in `ds/` is red: `ChartBars.tsx:142`, `settle` must be `const` (356, 393). First, pushed alone.
+2. 334: add the content place to `ConfirmSheet` (agent 4's file, allowed for this item). Then finish your row د5: the «ألغِ الحركة» sheet in the lab, measured against V05.
+3. 388 (chart labels cut at 200%, 17 of them measured), 394 (ChartTanks title over the open detail line).
+4. 360: `--mds-size-control-sm-touch`, `--mds-fit-line` and `--mds-fit-size` are used and not defined. In `sim.css` change only the variable; the page looks the same.
+5. The dashboard sample colours «لك» and «عليك» navy and orange. Use green and blue.
+6. 281: the two parts are in the library now. Confirm by measurement and close, or finish what is missing.
+
+**Agent 1**
+1. 315: `PriceTierTable` leaves its container by 40 at 320 and 200%.
+2. 313 (أ): the option on `Section` (agent 4's file, allowed for this item), then use it in your S12 sample in place of the hand-set heading, measured against `design-kit/13-market`.
+3. Your old rows ب12, ب13 and ب15 still say blocked though ListingHeader, PlaceLine, SellerLine and ResultLine are on `main`. Items 136 to 139 end with an open status after their fix. Verify each on `main` and write the final status last.
+4. Look at every component you own in the lab at 360, then at 320 and 200%, against its approved picture. One log row each. Fix what fails.
+
+**Agent 3** (its second pass is checked, 2027-01-01; answers to its five questions are in tasks 2 and 3, the approved picture wins in each)
+1. 331: the option on `EmptyState`, measured against D04, then used in the `dashboard-2` sample.
+2. 280: sizes 56 and 112 on `EntityMark` (agent 5's file, allowed for this item) with their two values in `tokens.json`, then K05 and K08 in `panel-pages.tsx` use the component and the lab's own rules are deleted.
+3. `ObjectRow`, as in the approved account panel: an option for an action row's icon in `text-primary`, and an option for the title in `brand-text` («أنشئ مشروعاً جديداً»). Today's look stays the default. One option for both if the glossary allows it.
+4. The bold part inside a notification sentence: `NotificationRow.css:88` writes 700 by hand. Use the title weight, 600, by its token.
+5. 389: the middle button in the current month stays as it is. Close the item. 346 (ج) waits for section 10.
+6. 311: `SidePanel.test.tsx` fails under load. Remove the dependence on real time; do not lengthen a timeout.
+7. You measured your components at 320 and 200%. What is left is the look: open each component you own beside its approved picture at 360. One log row each. Fix what differs.
+
 ## 10. Next phase: the simulator (not now, nobody starts it)
 - «اسأل مايكرو»: the simulator answers with the new library components, for all 17 kinds, special cases and failures, then items 1, 6ب, 7, 8, 12 and 18 of `ASK-2.md` section 4. This comes first.
 - The dashboard page uses the library parts instead of `sim-dash-*`. «ما عليك» shows two numbers (273): follow the Micro app's money rule, then one number everywhere, with advance payments on their own line.
 - Account panel and pages K04 to K10 use the library rows (`sim-apanel-*`, `sim-ppage-*`, `PanelRow`, `SubRow`).
 - Bell count per D9. A supplier who opens the panel sees «Zman Greens» instead of «مخبز الأصيل للجملة».
 - A guest with no account sees a saved listing. «إعلانك» on another supplier's listings (`isMine` in `MarketDetailKit.tsx`). «إعلاناتي» 12 in the bar and 4 above the button. «مكنسة قهوة» instead of «ماكينة قهوة».
+- 346 (ج): the two-line rows of the account panel become 64 high through `ObjectRow density="tight"`.
 - The product name loses half its width when an order has a time and a duration. Market section names break inside a word at 200%.
 - `StartHome` inside «مشروعي الآن» (259). W19, H12 and H13 (285, 326).
 - Tests that depend on the clock (255, 257) or the time zone (361, 381).

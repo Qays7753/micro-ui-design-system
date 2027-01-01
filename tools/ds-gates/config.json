@@ -886,6 +886,7 @@
     "page-search-left": "PageSearch.tsx يقيسه (موضع حقل البحث)",
     "page-search-right": "PageSearch.tsx يقيسه (موضع حقل البحث)",
     "page-search-down": "PageSearch.tsx يقيسه (إزاحة تحت الحقل)",
+    "admin-frame-badge-over": "AdminFrame.tsx يقيسه (الجزء من شارة العدد الذي يجاوز زرّ القائمة على الخط المكبّر؛ صفر على خط 100% — القسم 9ب)",
     "page-search-scale": "PageSearch.tsx يقيسه (معامل التحويل)",
     "page-search-prefix": "PageSearch.tsx يقيسه",
     "page-search-keyboard": "PageSearch.tsx يقيسه (ارتفاع لوحة المفاتيح)",
@@ -1487,6 +1488,13 @@
         "value": "350px",
         "reason": "The @media (max-width: 350px) CONDITION of the second shrink step — a VIEWPORT BREAKPOINT, not a design value: breakpoints are not on the token scale (tokens.json carries no breakpoints) and the container-query lesson (ListingCard ق5) does not apply to a viewport media query. The rule itself is scoped to .mds-tile .mds-money--lg.mds-money--shrunk ALONE — the 2×2 tile's own second step to amount-row 16 so «1,472.000 د» never leaves the «عليك» tile on narrow screens; money outside tiles never touches it.",
         "refs": "القرار 85 ف18 + §8-1 (MICRO-MONEY-3.0)؛ قياس المسبار tile-money-escapes (122px في منطقة قيمة 104px على عرض 320) في reports/money-longname-85؛ النمط: إعفاء ContextBar ‏240px بنفس السبب (شرط لا قيمة)"
+      }
+    ],
+    "ds/src/components/QuantityStepper/QuantityStepper.css": [
+      {
+        "value": "350px",
+        "reason": "The @media (max-width: 350px) CONDITION that lets the stepper's «المجموع تقريباً» wrap under the stepper — a VIEWPORT BREAKPOINT (the same narrow-screen width as Money's §8-1 rule), not a design value: breakpoints are not on the token scale (ROUND-FIX D10, agent 1 item 4)",
+        "refs": "ROUND-FIX §9 item 4 (D10): measured on 320 at font 200% the row was 358 in 288 and the total ended at 330; on 360 at 200% the row fits (150→344) and stays one line"
       }
     ],
     "ds/src/components/Tile/Tile.css": [
@@ -3322,7 +3330,7 @@
       "rawButtons": 0,
       "outsideOverrides": 2,
       "colorValues": 0,
-      "rawPx": 72
+      "rawPx": 61
     },
     "ds/sim/src/screens/market/market.css": {
       "rawButtons": 0,

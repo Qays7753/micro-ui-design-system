@@ -70,6 +70,9 @@ function WeekStripGarden() {
   // selects it, the second writes the same value — no visible move. The
   // count in the status row gives every press its own trace.
   const [presses, setPresses] = useState(0);
+  // جولة الإصلاح (1/1/2027، ds-lab-live): عيّنة الخطأ حيّة أيضاً — أيامها
+  // قابلة للاختيار كالعاديّة (البيانات وحدها تعذّرت)، فلها حالتها.
+  const [pickedError, setPickedError] = useState('2026-11-27');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
@@ -80,9 +83,10 @@ function WeekStripGarden() {
       </div>
       {/* البند 4 (جولة المكوّنات): الخطأ — الحالة الرابعة للبيانات. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
-        <WeekStrip className="mds-week-strip--contained" items={WEEK} state="error" data-ds-check="week-strip-error" />
+        <WeekStrip className="mds-week-strip--contained" items={WEEK} state="error" value={pickedError} today="2026-11-27" onChange={setPickedError} data-ds-check="week-strip-error" />
       </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.selected')}: {formatPeriod({ size: 'day', start: picked }, 6, { year: 2026, month: 11, day: 27 }).spoken} ({presses})</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.error')} — {t('state.selected')}: {formatPeriod({ size: 'day', start: pickedError }, 6, { year: 2026, month: 11, day: 27 }).spoken}</span></div>
     </div>
   );
 }
