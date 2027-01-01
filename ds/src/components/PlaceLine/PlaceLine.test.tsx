@@ -60,3 +60,12 @@ describe('PlaceLine (MICRO-MARKET-2.0 §1.3, S01)', () => {
     expect(css).toContain('scale(var(--mds-motion-press-scale-tile))');
   });
 });
+
+/* 23.2: a disabled place line must look disabled — the sheet carries the
+   rule (ds-states probes the computed change in the browser). */
+it('الحالة المعطّلة: القاعدة :disabled موجودة في ملف المكوّن وتُمرَّر الخاصية', () => {
+  const css = readFileSync(join(__dirname, 'PlaceLine.css'), 'utf8');
+  expect(css).toMatch(/\.mds-place-line:disabled\s*\{[^}]*--mds-color-disabled-fg/);
+  const { container } = render(<PlaceLine label="كل الأردن" onPress={() => {}} disabled />);
+  expect(container.querySelector('button')?.disabled).toBe(true);
+});
