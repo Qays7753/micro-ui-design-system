@@ -133,6 +133,13 @@ export function ChartBars({
     };
     recheckLabels.current = check;
     check();
+    /* ROUND-FIX د6 (webkit): the mount-time measure can run before the web
+       font is applied or before a zoomed page has re-laid its far content
+       out (the fallback's narrower digits said «fits»); once the fonts are
+       ready and once more after the first frame the texts are measured
+       again. */
+    document.fonts?.ready.then(check).catch(() => undefined);
+    let settle = window.setTimeout(check, 600);
     if (typeof ResizeObserver === 'undefined') return; // jsdom
     // Watch the TEXT box (its caption line height doubles with the root
     // font) AND the document's inline style: a post-mount zoom leaves the
@@ -162,10 +169,16 @@ export function ChartBars({
     };
     const mo = new MutationObserver(later);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    /* A chart mounted before it is laid out (a lazily shown section measures
+       every text at 0) re-checks when its plot gets a box (webkit). */
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
+      window.clearTimeout(settle);
       mo.disconnect();
+      ro.disconnect();
     };
   }, [items]);
 
