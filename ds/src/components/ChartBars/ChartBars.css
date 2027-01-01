@@ -241,6 +241,15 @@
   overflow: visible;
 }
 
+/* ROUND-FIX د6: in the «ends» mode the two shown labels (the first and the
+   latest) overflow their box visibly too — they extend into the card's
+   padding like the alternate ones; before, they were clamped to the slot
+   and clipped («كانون الثاني» 105 in 64 at 320/200%). */
+.mds-chart-bars--labels-ends .mds-chart-bars-label-text:not(.mds-chart-bars-label-text--off) {
+  max-inline-size: none;
+  overflow: visible;
+}
+
 /* وفيه أيضاً الأولى والأخيرة متمركتان على خانتهما كبقية الظاهرة — صفحة
  * خ3 الملاصقة للإطار تدفع نصّهما نحو الجار الظاهر التالي فيلتقيان؛
  * والمجاوزة (نصف خانة على أكثر تقدير) تقع في حشوة البطاقة لا خارجها. */
