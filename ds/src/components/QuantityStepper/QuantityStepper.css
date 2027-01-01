@@ -15,6 +15,18 @@
   max-inline-size: 100%;
 }
 
+/* القرار D10 (320 وخط 200%): على الشاشات الضيقة (المرجع نفسه في Money،
+   §8-1) حين لا يتسع «المجموع تقريباً» بجانب العدّاد ينزل إلى سطره الخاص
+   بدل أن يخرج من الشاشة (قياس 320 بخط 200%: كان الصف 358 في 288 والمجموع
+   ينتهي عند 330). على 360 يتسع الصف واحدًا (قياس 360 بخط 200%: المجموع
+   150→344) فيبقى كما في النموذج — الالتفاف تحت هذا العرض وحده لأن هامش
+   دون البكسل عند 360 كان يكسر الصف. */
+@media (max-width: 350px) {
+  .mds-quantity-stepper {
+    flex-wrap: wrap;
+  }
+}
+
 /* The stepper button: size.icon-button circle, r-full, hairline
    surface-edge border, the 20 icon in text-primary (§1.6-2). */
 .mds-quantity-stepper-button {

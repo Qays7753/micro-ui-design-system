@@ -33,7 +33,11 @@
 
 .mds-chart-ranked-name {
   color: var(--mds-color-text-primary);
-  white-space: nowrap;
+  /* ROUND-FIX د6: a name longer than the line at 200% wraps by words
+     (it was nowrap and ran 2px past its card at 320/200%). */
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .mds-chart-ranked-value {

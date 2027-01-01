@@ -5,6 +5,28 @@
   overflow: hidden;
 }
 
+/* ROUND-FIX د6: the card is a size container so the small rows' amount can
+   be capped by the card's width — at 200% a seven-digit amount (274px) is
+   wider than a 320 phone's row (256), and it escaped the row to the left. */
+.mds-surface.mds-needs-you {
+  container-type: inline-size;
+}
+
+.mds-needs-you .mds-object-row--circle {
+  flex-wrap: wrap;
+}
+
+.mds-needs-you .mds-object-row-end {
+  min-inline-size: 0;
+}
+
+/* The amount never exceeds nine hundredths of the card: at 100% the step's
+   own size stays (14 < 26 on a 288 card); at 200% it caps at 26 instead of
+   28, and the row keeps its shape. */
+.mds-needs-you .mds-object-row-value .mds-money {
+  font-size: min(1em, 9cqi);
+}
+
 .mds-needs-you-first {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -27,6 +49,13 @@
 }
 
 .mds-needs-you-sentence .mds-money.mds-money { font: inherit; }
+
+/* ROUND-FIX د6: an amount inside the first sentence is capped by the card's
+   width too (the sentence wraps, a single amount cannot): nine hundredths
+   of the card — at 200% a ten-digit amount was 274 in a 202 line. */
+.mds-needs-you-sentence .mds-money.mds-money {
+  font-size: min(1em, 9cqi);
+}
 
 .mds-needs-you-reason {
   margin: 0;
@@ -71,5 +100,116 @@
 
 .mds-needs-you-arrow {
   align-self: center;
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── لوحة المؤشرات §4.2 (ROUND-FIX د4، البند 281): صفوف بالنقطة ──
+   ثلاثة على الأكثر، كل صف 60: نقطة 8، فالعنوان 16/24/600 وسطر السبب
+   13/20 تحته، فسهم الصف (16) في طرفه؛ خط شعري فوق كل صف بعد الأول. */
+.mds-surface.mds-needs-you--dots {
+  display: flex;
+  flex-direction: column;
+  /* العنوان ثم 4 ثم الصفوف (D01: الصفوف من 46 في البطاقة). */
+  gap: var(--mds-space-4);
+  /* حشوة البطاقة 18 و16 واستدارتها 20 كبطاقات اللوحة (D01: العنوان من 18). */
+  padding: var(--mds-layout-chart-card-padding-block) var(--mds-space-16);
+  border: none;
+  border-radius: var(--mds-radius-money-tile);
+}
+
+/* العنوان 16/24/600 كعنوان كل بطاقة في اللوحة (النموذج .db h2). */
+.mds-needs-you--dots .mds-needs-you-title {
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+.mds-needs-you-title {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-needs-you-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mds-needs-you-row-item + .mds-needs-you-row-item > .mds-needs-you-row {
+  /* الفاصل أعلى الصف وداخل ارتفاعه الستين (النموذج .at a: border-top
+     على الصف نفسه وmin-height 60). */
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-needs-you-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  inline-size: 100%;
+  min-block-size: var(--mds-layout-needs-you-row);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* 23.2: الضغط يغيّر الخلفية (surface-pressed) والمعطَّل بلونيه — كما صف
+   الحلقة (ChartRing.css). */
+.mds-needs-you-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-needs-you-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-needs-you-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-needs-you-dot {
+  flex: none;
+  inline-size: var(--mds-size-dot-attention);
+  block-size: var(--mds-size-dot-attention);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
+}
+
+/* «تراكوتا، أو أحمر إن فاتت» (§4.2): the urgent row's dot is the problem red. */
+.mds-needs-you-dot--urgent {
+  background-color: var(--mds-color-status-problem-fg);
+}
+
+.mds-needs-you-row-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* اسم الصف 16/24/600 (النموذج .at b) وسطره 13/20 ثانوي. */
+.mds-needs-you-row-title {
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-amount-row-weight);
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+
+.mds-needs-you-row-line {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-needs-you-row-caret {
+  flex: none;
   color: var(--mds-color-text-secondary);
 }

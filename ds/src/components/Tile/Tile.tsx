@@ -25,7 +25,7 @@ import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
 import { SparklineSvg } from '../../lib/sparkline';
-import { MoneyInIcon, MoneyOutIcon } from '../../icons';
+import { MONEY_ICONS } from '../../lib/money-icons';
 import { rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { TileProps } from './Tile.types';
@@ -39,6 +39,15 @@ function integerDigits(value: unknown): number {
   const v = (value.props as { value?: string | number } | null | undefined)?.value;
   return (String(v ?? '').split('.')[0] ?? '').replace(/[^0-9]/g, '').length;
 }
+
+/* D2 (ROUND-FIX, amending decision 85; item 328): the tile's direction is
+ * a DEBT — «لك» (in) and «عليك» (out) — so its mark is the HAND from the
+ * shared money icons (hand-arrow-down «لك», hand-arrow-up «عليك»), never the
+ * movement arrow. The mark's colour stays the meaning's own (decision 85 §7);
+ * the two hands now carry the in/out distinction the filled/outline arrows
+ * used to. Module-level: no component is created during render. */
+const ForYouIcon = MONEY_ICONS.forYou;
+const AgainstYouIcon = MONEY_ICONS.againstYou;
 
 export function Tile({
   layout,
@@ -165,7 +174,7 @@ export function Tile({
           .filter(Boolean)
           .join(' ')}
       >
-        {direction === 'in' ? <MoneyInIcon /> : <MoneyOutIcon />}
+        {direction === 'in' ? <ForYouIcon /> : <AgainstYouIcon />}
       </span>
     ) : null);
 

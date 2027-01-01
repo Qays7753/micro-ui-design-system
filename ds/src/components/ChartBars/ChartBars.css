@@ -241,6 +241,15 @@
   overflow: visible;
 }
 
+/* ROUND-FIX د6: in the «ends» mode the two shown labels (the first and the
+   latest) overflow their box visibly too — they extend into the card's
+   padding like the alternate ones; before, they were clamped to the slot
+   and clipped («كانون الثاني» 105 in 64 at 320/200%). */
+.mds-chart-bars--labels-ends .mds-chart-bars-label-text:not(.mds-chart-bars-label-text--off) {
+  max-inline-size: none;
+  overflow: visible;
+}
+
 /* وفيه أيضاً الأولى والأخيرة متمركتان على خانتهما كبقية الظاهرة — صفحة
  * خ3 الملاصقة للإطار تدفع نصّهما نحو الجار الظاهر التالي فيلتقيان؛
  * والمجاوزة (نصف خانة على أكثر تقدير) تقع في حشوة البطاقة لا خارجها. */
@@ -464,10 +473,11 @@
   color: var(--mds-color-handle);
 }
 
-/* The key of the two periods: 12 under the days, a 10 square, the caption in
-   text-secondary. */
+/* The key of the two periods: 12 under the days (the root's own 8 gap + 4 —
+   D01: the days end at 310 and the key starts at 322), a 10 square, the
+   caption in text-secondary. */
 .mds-chart-bars--axis .mds-chart-bars-legend {
-  margin-block-start: var(--mds-space-12);
+  margin-block-start: var(--mds-space-4);
 }
 
 .mds-chart-bars--axis .mds-chart-bars-legend-swatch {
@@ -482,4 +492,59 @@
   font-size: var(--mds-type-micro-size);
   line-height: var(--mds-type-micro-line);
   font-weight: var(--mds-type-caption-weight);
+}
+
+/* ---- 4-dashboard §4.4 (ROUND-FIX د4): the approved card with its head ----
+   With `title` the chart is a dashboard card (chart-kit-card: padding 18/16,
+   radius 20, no border). The head: the title 16/24/600 with the headline
+   number under it (number-lg 28/36), and at the other end the period's
+   difference 13/20/600 over its line; the two columns centre against each
+   other (D01: 24 + 36 against 20 + 20 → 10 above and below). */
+.mds-chart-bars-card > .mds-chart-bars {
+  margin-block-start: var(--mds-space-16);
+}
+
+.mds-chart-bars-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-chart-bars-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.mds-chart-bars-total {
+  display: flex;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-chart-bars-end {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: end;
+}
+
+.mds-chart-bars-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  font-weight: var(--mds-type-caption-strong-weight);
+  font-variant-numeric: var(--mds-font-numeric);
+  color: var(--mds-role-money-in);
+}
+
+/* A decrease: the below-zero red. */
+.mds-chart-bars-change--down {
+  color: var(--mds-role-money-below);
+}
+
+.mds-chart-bars-note {
+  color: var(--mds-color-text-secondary);
 }

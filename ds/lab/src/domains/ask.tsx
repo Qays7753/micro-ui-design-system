@@ -17,6 +17,7 @@ import {
 import type { AskConsentProps, AskPanelProps } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
+import { Ask2FailuresGarden, Ask2HiddenGarden, Ask2KindsGarden, Ask2PanelContext, Ask2SpecialGarden } from './ask2';
 
 const SOURCE = {
   caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11',
@@ -71,13 +72,13 @@ function AskUserMessageGarden() {
   );
 }
 
-/** ASK-2 (البند 17): رقم قديم في محادثة سابقة، و«احسبه الآن» يأتي بالجديد. */
+/** ASK-2 (البند 17): رقم قديم في محادثة سابقة، و«احسبه الآن» يأتي بالجديد.
+ *  الضغطة تعيد تركيب العيّنة فوراً (نمط المختبر #79) فيبقى الشكل القديم على
+ *  المسرح لكل فحص؛ والجديد عيّنة ثابتة بجانبه. */
 function StaleAnswer() {
-  const [fresh, setFresh] = useState(false);
-  return fresh ? (
-    <AskAnswer>ربحك هذا الشهر حتى الآن <Money value="254.750" />.</AskAnswer>
-  ) : (
-    <AskAnswer stale={{ time: '12/12/2026، 4:20\u00a0م', onPress: () => setFresh(true) }}>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</AskAnswer>
+  const [key, setKey] = useState(0);
+  return (
+    <AskAnswer key={key} stale={{ time: '12/12/2026، 4:20\u00a0م', onPress: () => setKey((k) => k + 1) }}>ربحك هذا الشهر حتى الآن <Money value="118.250" />.</AskAnswer>
   );
 }
 
@@ -126,6 +127,9 @@ function AskAnswerGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">جواب من يوم سابق</span>
         <StaleAnswer />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">بعد «احسبه الآن» — الرقم الجديد بلا سطر الوقت</span>
+        <AskAnswer><p>ربحك هذا الشهر حتى الآن <Money value="254.750" />.</p></AskAnswer>
       </div>
     </div>
   );
@@ -1082,6 +1086,28 @@ function AskDraftCardGarden() {
         />
       </div>
       <PressLog text={cardLog} />
+      <div className="lab-row lab-row--full"><span className="lab-label">بيع بالدين — «الباقي» و«الموعد» لا يُطويان (ASK-2 §4 البند 6)</span>
+        <div className="lab-sheet-stage">
+          <AskDraftCard
+            title="بيع بالدين"
+            icon={<OpSaleIcon size={20} />}
+            value="12.000"
+            direction="in"
+            rows={[
+              { label: 'الثمن', value: <Money value="120.000" /> },
+              { label: 'الزبون', value: 'سلمى الحوراني' },
+              { label: 'التاريخ', value: 'اليوم' },
+              { label: 'الصندوق', value: 'النقد' },
+              { label: 'الباقي', value: <Money value="80.000" direction="in" />, keep: true },
+              { label: 'ملاحظة', value: 'توزيعة عرس' },
+              { label: 'الموعد', value: '28/11', keep: true },
+            ]}
+            onPress={() => cardPress('تأكيد بيع بالدين')}
+            onEdit={() => cardPress('تعديل')}
+            onCancel={() => cardPress('إلغاء')}
+          />
+        </div>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">عملية مثلها مسجّلة</span>
         <AskDraftCard
           title="تسجيل مصروف"
@@ -1492,6 +1518,13 @@ export const askSections: DomainSection[] = [
   { id: 'ask-nav-result', name: t('lab.h.askNavResult'), content: <AskNavResultGarden /> },
   { id: 'ask-points', name: 'نقاط السبب والرأي', content: <AskPointsGarden /> },
   { id: 'ask-section', name: 'جزء من الجواب', content: <AskSectionGarden /> },
+  /* اسأل مايكرو 2 (ASK-2 §2): كل نوع جواب، والحالات الخاصة، والأعطال، والمبالغ
+     المخفية — كل عيّنة برقم صورة النموذج فيها (data-ask2) تُقاس بها على 360. */
+  { id: 'ask-2-kinds', name: 'اسأل 2 — أنواع الأجوبة الـ17', content: <Ask2KindsGarden /> },
+  { id: 'ask-2-special', name: 'اسأل 2 — الحالات الخاصة', content: <Ask2SpecialGarden /> },
+  { id: 'ask-2-hidden', name: 'اسأل 2 — المبالغ مخفية', content: <Ask2HiddenGarden /> },
+  { id: 'ask-2-failures', name: 'اسأل 2 — الأعطال', content: <Ask2FailuresGarden /> },
+  { id: 'ask-2-context', name: 'اسأل 2 — داخل اللوحة (السياق)', content: <Ask2PanelContext /> },
   { id: 'ask-limit', name: t('lab.h.askLimit'), content: <AskLimitGarden /> },
   { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
   { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },

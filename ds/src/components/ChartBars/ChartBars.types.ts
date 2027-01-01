@@ -27,6 +27,18 @@ export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
    *  clamped. A string is isolated (its digits) and read before the
    *  chart's own words. */
   label?: ReactNode;
+  /** لوحة المؤشرات 2.0 §4.4 (ROUND-FIX د4): with `title` the chart draws
+   *  itself as a dashboard card (padding 18/16, radius 20, no border) with the
+   *  approved head: the title 16/24/600, the headline `total` under it
+   *  (number-lg 28/36 — `<Money size="lg" whole />`), and at the head's other
+   *  end the period's `change` (13/20/600 in the money-in colour, or the
+   *  below-zero red with `tone="down"`) over its `note` line (13/20
+   *  secondary). Without `title` the chart stays bare (the `label` sentence). */
+  title?: string;
+  total?: ReactNode;
+  change?: ReactNode;
+  tone?: 'up' | 'down';
+  note?: ReactNode;
   /** The bars, 2–12 (more is the app's aggregation — 8.1 item 2). */
   items: readonly ChartBarItem[];
   /** 4-dashboard §4.4 (ROUND-FIX ب4): the PREVIOUS period's value behind

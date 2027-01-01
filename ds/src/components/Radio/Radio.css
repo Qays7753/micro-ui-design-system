@@ -81,13 +81,13 @@
   margin-block-start: var(--mds-space-4);
 }
 
+/* R2/19: سطر الخطأ تحت الحقل — الأيقونة ثم الكلمة. النمط المشترك
+   mds-field-error-row (base.css) يملك السطر (ds-dup، البند 308)،
+   والاسم هنا علامة المكوّن وحده. */
 .mds-radio-error {
-  /* R2/19: الأيقونة ثم الكلمة في سطر واحد (inline-flex، فجوة 4) كما في TextField. */
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  color: var(--mds-color-status-problem-fg);
-  margin-block-start: var(--mds-layout-field-to-help);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
 }
 
 .mds-radio--disabled {

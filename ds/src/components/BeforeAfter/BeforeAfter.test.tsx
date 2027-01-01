@@ -115,14 +115,20 @@ describe('MICRO-ADMIN: words', () => {
 });
 
 describe("BeforeAfter — the card is the component's own shape (ROUND-FIX ب6, R3/6)", () => {
-  it('the rows are a card (surface, hairline surface-edge, radius-lg, 4/16) with a line between rows; the heading sits outside it', () => {
+  it('the rows are a card (surface, hairline surface-edge, radius-lg, rows 52 with 16 inline) with a line between rows; the heading sits outside it', () => {
     const css = readFileSync(join(__dirname, 'BeforeAfter.css'), 'utf8');
     const rows = css.slice(css.indexOf('.mds-before-after-rows {'));
     const block = rows.slice(0, rows.indexOf('}'));
     expect(block).toContain('background-color: var(--mds-color-surface)');
     expect(block).toContain('var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
     expect(block).toContain('border-radius: var(--mds-radius-lg)');
-    expect(block).toContain('padding: var(--mds-space-4) var(--mds-space-16)');
+    expect(block).toContain('padding: 0 var(--mds-space-16)');
+    // ROUND-FIX د5 (V05): the row is 52 tall, NOW 15 and AFTER 18/600.
+    const row = css.slice(css.indexOf('.mds-before-after-row {'), css.indexOf('.mds-before-after-name {'));
+    expect(row).toContain('min-block-size: var(--mds-size-before-after-row)');
+    expect(css).toMatch(/\.mds-money\.mds-money--inherit\.mds-before-after-now\s*\{[^}]*font-size:\s*var\(--mds-type-before-after-now-size\)/);
+    expect(css).toMatch(/\.mds-money\.mds-money--inherit\.mds-before-after-after-money\s*\{[^}]*font-size:\s*var\(--mds-type-before-after-after-size\)/);
+    expect(css).toMatch(/\.mds-money\.mds-money--inherit\.mds-before-after-after-money\s*\{[^}]*font-weight:\s*var\(--mds-type-amount-row-weight\)/);
     expect(css).toMatch(/\.mds-before-after-row \+ \.mds-before-after-row\s*\{[^}]*line-table/s);
     const { container } = render(<BeforeAfter heading="بعد الحفظ" items={[{ label: 'الكاش', now: '271.250', after: '264.250' }, { label: 'الحساب', now: '327.250', after: '320.250' }]} />);
     const heading = container.querySelector('.mds-before-after-heading') as HTMLElement;

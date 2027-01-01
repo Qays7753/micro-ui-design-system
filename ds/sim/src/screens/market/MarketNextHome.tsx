@@ -23,7 +23,6 @@
 import {
   AddIcon,
   CATEGORY_ART,
-  ForwardIcon,
   IconButton,
   ListingCard,
   ListingsIcon,
@@ -31,6 +30,7 @@ import {
   PickerSteeringIcon,
   PlaceLine,
   QuickActions,
+  SellerLine,
   SaveIcon,
   SearchField,
   Section,
@@ -69,8 +69,6 @@ export const NEXT_WORDS = {
   recentTitle: 'شاهدتها مؤخراً',
   latestTitle: 'أحدث الإعلانات',
   latestAll: 'الكل',
-  sellerBold: 'تبيع بالجملة؟',
-  sellerLine: 'أضف إعلانك، ويصلك أصحاب المشاريع',
   groups: { materials: 'مواد ومعدات', services: 'خدمات وغيرها' },
 } as const;
 
@@ -193,18 +191,8 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
   );
 }
 
-/* ── سطر البائع (§1.6/S03): سطر واحد، يختفي بعد أول إعلان ── */
-function SellerLine({ onOpen }: { onOpen: () => void }) {
-  return (
-    <button type="button" className="sim-next-sellerline" onClick={onOpen}>
-      <span className="sim-next-sellerline__text">
-        <b>{NEXT_WORDS.sellerBold}</b>
-        <small>{NEXT_WORDS.sellerLine}</small>
-      </span>
-      <ForwardIcon size={16} />
-    </button>
-  );
-}
+/* ── سطر البائع (§1.6/S03): من المكتبة (SellerLine، ROUND-FIX §9) —
+   يختفي بعد أول إعلان؛ الكلمتان من قاموس المكتبة. ── */
 
 /** جسم M-01 القادمة — يركّبه MarketNextFlow وحدها خلف المفتاح. */
 export function MarketNextHomeBody({ onNavigate }: { onNavigate: (view: MarketNextView) => void }) {
@@ -232,7 +220,7 @@ export function MarketNextHomeBody({ onNavigate }: { onNavigate: (view: MarketNe
   /* سطر البائع (§1.6): لمن لم يعلن من قبل — يختفي بعد أول إعلان. */
   const neverListed = !state.market.listings.some((l) => l.supplierId === 'aseel');
   const sellerLine = neverListed && !isGuest ? (
-    <SellerLine onOpen={() => dispatch({ type: 'market/editorStart', mode: 'new' })} />
+    <SellerLine onPress={() => dispatch({ type: 'market/editorStart', mode: 'new' })} />
   ) : null;
 
   /* الأقسام (§1.4): سبعة تختارها الإدارة والثامن دائماً «كل الأقسام». */

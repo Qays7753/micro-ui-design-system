@@ -23,7 +23,7 @@
  * - Screen reader: role="img" — its label arrives from the app through
  *   aria-label (the summary sentence, §8.0 item قارئ الشاشة).
  */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
@@ -40,6 +40,11 @@ function barHeight(value: number, min: number, max: number): string {
 
 export function ChartBars({
   label,
+  title: heading,
+  total,
+  change,
+  tone = 'up',
+  note,
   items,
   latest: latestProp,
   best,
@@ -128,6 +133,13 @@ export function ChartBars({
     };
     recheckLabels.current = check;
     check();
+    /* ROUND-FIX د6 (webkit): the mount-time measure can run before the web
+       font is applied or before a zoomed page has re-laid its far content
+       out (the fallback's narrower digits said «fits»); once the fonts are
+       ready and once more after the first frame the texts are measured
+       again. */
+    document.fonts?.ready.then(check).catch(() => undefined);
+    let settle = window.setTimeout(check, 600);
     if (typeof ResizeObserver === 'undefined') return; // jsdom
     // Watch the TEXT box (its caption line height doubles with the root
     // font) AND the document's inline style: a post-mount zoom leaves the
@@ -138,9 +150,36 @@ export function ChartBars({
     // The lab and the app both zoom by setting documentElement.style
     // .fontSize — that mutation is the reliable trigger, and check()
     // re-queries the live plot, so no captured node can go stale.
-    const mo = new MutationObserver(check);
+    /* ROUND-FIX د6 (webkit): the mutation arrives BEFORE the engine has
+       re-laid the text out at the new size — a synchronous measure read
+       the OLD widths and the days stayed clipped; the re-check waits two
+       frames (the lab and the app zoom by the root font, never per frame). */
+    let frame = 0;
+    let timer = 0;
+    const later = () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(check);
+      });
+      /* webkit lays the zoomed text out later than two frames: one more
+         re-check once the fonts and the layout have settled. */
+      timer = window.setTimeout(check, 400);
+      document.fonts?.ready.then(check).catch(() => undefined);
+    };
+    const mo = new MutationObserver(later);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
-    return () => mo.disconnect();
+    /* A chart mounted before it is laid out (a lazily shown section measures
+       every text at 0) re-checks when its plot gets a box (webkit). */
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      window.clearTimeout(settle);
+      mo.disconnect();
+      ro.disconnect();
+    };
   }, [items]);
 
   const scrubFrom = (clientX: number) => {
@@ -169,8 +208,12 @@ export function ChartBars({
     )
     .join(t('sr.listSeparator'));
 
-  const title = label === undefined || label === null ? null : <ChartTitle label={label} />;
-  const titleWords = typeof label === 'string' ? `${label}. ` : '';
+  /* The old sentence title stays the bare chart's; a `title` draws the
+     approved dashboard card instead (4.4). */
+  const sentenceTitle =
+    heading === undefined && label !== undefined && label !== null ? <ChartTitle label={label} /> : null;
+  const titleWords = typeof heading === 'string' ? `${heading}. ` : typeof label === 'string' ? `${label}. ` : '';
+  const headingId = useId();
   /* The plot (the slots), drawn once: alone, or inside the axis body. */
   const plotBox = (
       <div
@@ -320,16 +363,14 @@ export function ChartBars({
 
   );
 
-  return (
-    <>
-    {title}
+  const chart = (
     <div
       ref={ref}
       id={id}
       style={style}
       className={[
           'mds-chart-bars',
-          labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : '',
+          labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : labelMode === 'ends' ? 'mds-chart-bars--labels-ends' : '',
           showPrevious ? 'mds-chart-bars--previous' : '',
           showAxis ? 'mds-chart-bars--axis' : '',
           className,
@@ -350,11 +391,15 @@ export function ChartBars({
         <div className="mds-chart-bars-body">
           {plotBox}
           <span className="mds-chart-bars-axis" aria-hidden="true">
-            {[top, top / 2, 0].map((v) => (
-              <span key={v} className="mds-chart-bars-axis-number">
-                <Money value={v} whole unit="none" size="inherit" />
-              </span>
-            ))}
+            {/* D02: hidden amounts leave the axis column empty — the lines
+                stay, the figures go (no «•••» on the axis). */}
+            {hidden
+              ? null
+              : [top, top / 2, 0].map((v) => (
+                  <span key={v} className="mds-chart-bars-axis-number">
+                    <Money value={v} whole unit="none" size="inherit" />
+                  </span>
+                ))}
           </span>
         </div>
       ) : (
@@ -377,6 +422,40 @@ export function ChartBars({
         </span>
       ) : null}
     </div>
-    </>
+  );
+
+  if (heading === undefined) {
+    return (
+      <>
+        {sentenceTitle}
+        {chart}
+      </>
+    );
+  }
+  /* 4.4 (D01): the card and its head — the title with the headline number
+     under it, and the period's difference with its line at the other end;
+     the two columns centre against each other. */
+  return (
+    <section className="mds-chart-kit-card mds-chart-bars-card" aria-labelledby={headingId}>
+      <div className="mds-chart-bars-head">
+        <div className="mds-chart-bars-start">
+          <h2 id={headingId} className="mds-chart-kit-title">
+            {IsolatedText({ text: heading })}
+          </h2>
+          {total !== undefined ? <div className="mds-chart-bars-total">{total}</div> : null}
+        </div>
+        {change !== undefined || note !== undefined ? (
+          <div className="mds-chart-bars-end">
+            {change !== undefined ? (
+              <div className={['mds-chart-bars-change mds-type-caption', tone === 'down' ? 'mds-chart-bars-change--down' : ''].filter(Boolean).join(' ')}>
+                {change}
+              </div>
+            ) : null}
+            {note !== undefined ? <div className="mds-chart-bars-note mds-type-caption">{note}</div> : null}
+          </div>
+        ) : null}
+      </div>
+      {chart}
+    </section>
   );
 }

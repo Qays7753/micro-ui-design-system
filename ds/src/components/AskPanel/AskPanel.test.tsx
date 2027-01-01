@@ -766,10 +766,14 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     // the line is before the box in DOM order (above it in the column)
     const order = Array.from(container.querySelectorAll('.mds-ask-panel-voice-notice, .mds-ask-panel-box'));
     expect(order[0]?.classList.contains('mds-ask-panel-voice-notice')).toBe(true);
-    rerender(<AskPanel label="المالية" supported={false} onDismiss={() => {}} />);
-    expect(line()?.getAttribute('data-voice-notice')).toBe('unsupported');
-    expect(line()?.textContent).toBe(ar['voice.unsupported'].text);
+    // ASK-2 (§4 البند 12): المتصفح بلا تعرف صوتي — إخفاء صامت: لا ميكروفون
+    // ولا سطر، وتلميح المضيف للضغط المطول لا يظهر.
+    rerender(<AskPanel label="المالية" supported={false} voiceNotice="hint" onDismiss={() => {}} />);
+    expect(line()).toBeNull();
+    expect(container.querySelector('.mds-ask-panel-box button[aria-label]')).toBeNull();
     expect(container.querySelector('.mds-voice-note')).toBeNull();
+    expect(container.textContent).not.toContain(ar['voice.unsupported'].text);
+    expect(container.textContent).not.toContain(ar['ask.voiceHint'].text);
     // the permission line outranks the host's standing hint
     rerender(<AskPanel label="المالية" permissionDenied voiceNotice="hint" onDismiss={() => {}} />);
     expect(line()?.getAttribute('data-voice-notice')).toBe('permission');
