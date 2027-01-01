@@ -1,0 +1,61 @@
+/*
+ * SellerLine.css — the market's seller line (MICRO-MARKET-2.0 §1.6, S03;
+ * the approved model design-kit/13-market `.sl`). Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The model's `.sl`: full width, brand-selected-bg, radius 16, padding
+   12/16, min-height 64 (size.tab-bar — the model's own floor), 12 above
+   it (the model's margin-top; part of the approved shape). */
+.mds-seller-line {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  margin-block-start: var(--mds-space-12);
+  background-color: var(--mds-color-brand-selected-bg);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  min-block-size: var(--mds-size-tab-bar);
+  border: none;
+  cursor: pointer;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The words take the width and wrap inside their column (D10). */
+.mds-seller-line-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* «تبيع بالجملة؟» — the model's b: 16/24, weight 600 (the button type). */
+.mds-seller-line-title {
+  display: block;
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+}
+
+/* «أضف إعلانك، ويصلك أصحاب المشاريع» — the model's small: 13/20 in
+   text-secondary (the caption type). */
+.mds-seller-line-body {
+  display: block;
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* The forward caret at the band's end, in text-secondary (the model's fill). */
+.mds-seller-line-arrow {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+/* The press: the model's `button:active` scale (0.97 = the tile press
+   scale token); the hook's pressed class carries it. */
+.mds-seller-line--pressed {
+  transform: scale(var(--mds-motion-press-scale-tile));
+}

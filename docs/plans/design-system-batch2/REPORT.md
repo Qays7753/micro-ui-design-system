@@ -396,6 +396,7 @@
 | 124 | `AdminFrame` | MICRO-ADMIN (micro-admin/A/components/AdminFrame — إطار لوحة الإدارة: قائمة ثابتة وشريط علوي من 1024، وزر قائمة وبحث دونها؛ إذن المالك في `docs/design-system/micro-admin/A/README.md` «جديد: AdminFrame وSplitView» المعتمد 31/12/2026 — نسخه الوكيل الرابع حرفياً من AdminFrame.patch) |
 | 125 | `SplitView` | MICRO-ADMIN (micro-admin/A/components/SplitView — قائمة بعرض size.split-list وبجانبها العنصر المفتوح، وكل جزء يتمرر وحده، ودون 1024 جزء واحد؛ الإذن نفسه — نسخه الوكيل الرابع حرفياً من SplitView.patch) |
 | 126 | `PlaceLine` | ROUND-FIX §9 (MICRO-MARKET-2.0 §1.3 وdesign-kit/13-market `.cy` — سطر المكان في صف السوق («كل الأردن» مع map-pin وسهم) الذي يفتح اختيار المدينة؛ إذن المالك 31/12/2026 بأربعة مكوّنات جديدة في القائمة المغلقة: ListingHeader وPlaceLine وSellerLine وResultLine — بناه الوكيل الأول من الشكل المعتمد بالقياس) |
+| 127 | `SellerLine` | ROUND-FIX §9 (MICRO-MARKET-2.0 §1.6 وS03 وdesign-kit/13-market `.sl` — سطر البائع لمن لم يعلن من قبل؛ الإذن نفسه — بناه الوكيل الأول من الشكل المعتمد بالقياس) |
 
 > الصفوف 101–105 هي مكوّنات 0.21.0 المأذونة بالقرارين 87 و89 (BeforeAfter وPhotoCrop من 89، والثلاثة البدئية من 87) — أُضيفت هنا في جولة الوكيل الأول (إغلاق البند 205) بعد أن كانت مبنية في الشجرة بلا صفوف، فبوابة ds-structure تعلّمها من هنا حصراً.
 >
