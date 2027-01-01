@@ -187,7 +187,6 @@ export function AdminDocsScreen() {
             <ContactBar
               value={state.bookingDrivers.find((x) => x.id === show[openDoc]!.driverId)?.phone ?? ''}
               label={state.bookingDrivers.find((x) => x.id === show[openDoc]!.driverId)?.name ?? ''}
-              pair="links"
             />
           </div>
         </Sheet>

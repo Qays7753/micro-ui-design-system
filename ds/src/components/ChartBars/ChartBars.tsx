@@ -54,11 +54,6 @@ export function ChartBars({
 }: ChartBarsProps) {
   const plot = useRef<HTMLDivElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
-  /* 4-dashboard §4.4 (ROUND-FIX د3): on the axis chart the pressed day KEEPS
-     its badge after the finger leaves (D05: «الضغط على يوم يظهر شارة داكنة»
-     — a radio in the approved model); a second press on the same day clears
-     it. The other charts keep 23.13's scrub (the release restores). */
-  const [selected, setSelected] = useState<number | null>(null);
   const [labelMode, setLabelMode] = useState<'all' | 'alternate' | 'ends'>('all');
   // The 8.0 re-check, callable from the touch path too («والباقي عند اللمس»).
   const recheckLabels = useRef<() => void>(() => {});
@@ -171,8 +166,26 @@ export function ChartBars({
 
   const title = label === undefined || label === null ? null : <ChartTitle label={label} />;
   const titleWords = typeof label === 'string' ? `${label}. ` : '';
-  /* The plot (the slots), drawn once: alone, or inside the axis body. */
-  const plotBox = (
+  return (
+    <>
+    {title}
+    <div
+      ref={ref}
+      id={id}
+      style={style}
+      className={[
+          'mds-chart-bars',
+          labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : '',
+          showPrevious ? 'mds-chart-bars--previous' : '',
+          className,
+        ]
+        .filter(Boolean)
+        .join(' ')}
+      role="img"
+      aria-label={titleWords + srName}
+      data-ds-check="chart-bars"
+      {...rest}
+    >
       <div
         ref={plot}
         className={'mds-chart-bars-plot' + (showAxis ? ' mds-chart-bars-plot--axis' : '')}
@@ -183,12 +196,20 @@ export function ChartBars({
         onPointerMove={(e) => {
           if (scrub !== null) scrubFrom(e.clientX);
         }}
-        onPointerUp={() => {
-          if (showAxis) setSelected((was) => (scrub !== null && was !== scrub ? scrub : null));
-          setScrub(null);
-        }}
+        onPointerUp={() => setScrub(null)}
         onPointerCancel={() => setScrub(null)}
       >
+        {/* 4-dashboard §4.4 (ROUND-FIX ب4): عمود أرقام المحور عند نهاية
+            الرسم — الأعلى المدوّر ونصفه والصفر — فوق ارتفاع الأعمدة وحده. */}
+        {showAxis ? (
+          <span className="mds-chart-bars-axis" aria-hidden="true">
+            {[top, top / 2, 0].map((v) => (
+              <span key={v} className="mds-chart-bars-axis-number mds-type-caption">
+                <Money value={v} whole unit="none" size="inherit" />
+              </span>
+            ))}
+          </span>
+        ) : null}
         {/* خ2: خط الصفر داخل غلاف منطقة الرسم وحدها (ارتفاع الأعمدة
             بلا حزام التسميات) فلا ينزل عن قاعدتها. */}
         {anyNegative || showAxis ? (
@@ -265,7 +286,7 @@ export function ChartBars({
                 />
               </span>
             )}
-            {(scrub === i || (showAxis && selected === i)) && !hidden ? (
+            {scrub === i && !hidden ? (
               <span className="mds-chart-bars-badge">
                 {/* البند 5 من 1.2: حين يعرض المحور القصير تسمية الشارة
                     اللمسية تعرض الاسم الكامل («22/11/2026 – 28/11/2026»)
@@ -277,11 +298,11 @@ export function ChartBars({
                 {/* القرار 85 §2.7: the touched/beside value takes its color from
                     the §2.4 table with NO sign — a loss bar reads red
                     (the label beside it names it), a profit bar green. */}
-                <Money value={Math.abs(d.value)} direction={d.value < 0 ? 'loss' : 'in'} size="md" whole={showAxis} />
+                <Money value={Math.abs(d.value)} direction={d.value < 0 ? 'loss' : 'in'} size="md" />
                 {/* 4-dashboard §4.4: الشارة تعرض الماضي تحت قيمة اليوم. */}
                 {showPrevious && prevValues[i] > 0 ? (
                   <span className="mds-chart-bars-badge-previous mds-type-caption">
-                    {t('chart.previousShort')} <Money value={prevValues[i]} size="inherit" whole={showAxis} unit={showAxis ? 'none' : undefined} />
+                    {t('chart.previousShort')} <Money value={prevValues[i]} size="inherit" />
                   </span>
                 ) : null}
               </span>
@@ -317,49 +338,6 @@ export function ChartBars({
           </span>
         ))}
       </div>
-
-  );
-
-  return (
-    <>
-    {title}
-    <div
-      ref={ref}
-      id={id}
-      style={style}
-      className={[
-          'mds-chart-bars',
-          labelMode === 'alternate' ? 'mds-chart-bars--labels-alternate' : '',
-          showPrevious ? 'mds-chart-bars--previous' : '',
-          showAxis ? 'mds-chart-bars--axis' : '',
-          className,
-        ]
-        .filter(Boolean)
-        .join(' ')}
-      role="img"
-      aria-label={titleWords + srName}
-      data-ds-check="chart-bars"
-      {...rest}
-    >
-      {showAxis ? (
-        /* 4-dashboard §4.4 (ROUND-FIX د3): on the axis chart the numbers live
-           in their OWN column beside the plot (30 + 8, at its end) — the three
-           grid lines span the plot alone, so no line crosses a number (D05:
-           «ثلاثة خطوط خفيفة، وأرقامها يساراً»). Before, both shared the plot's
-           box and the lines ran under the digits. */
-        <div className="mds-chart-bars-body">
-          {plotBox}
-          <span className="mds-chart-bars-axis" aria-hidden="true">
-            {[top, top / 2, 0].map((v) => (
-              <span key={v} className="mds-chart-bars-axis-number">
-                <Money value={v} whole unit="none" size="inherit" />
-              </span>
-            ))}
-          </span>
-        </div>
-      ) : (
-        plotBox
-      )}
       {anyIncomplete ? (
         <span className="mds-chart-bars-legend">
           <span className="mds-chart-bars-legend-swatch" aria-hidden="true" />

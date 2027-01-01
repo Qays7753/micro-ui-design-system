@@ -6,10 +6,8 @@
  * - The line at border.signal-line width in chart-series with the area
  *   fill beneath at quality.chart-area-opacity; the LAST point a
  *   size.dot-signal dot in chart-highlight.
- * - The x labels: four at most, from the latest backwards.
- * - 4-dashboard §3 (ROUND-FIX د1): time runs LEFT to RIGHT — the OLDEST
- *   point at the left edge, the NEWEST (the endpoint dot) at the right.
- *   The old mirror («من الأحدث (يسار) للخلف») is gone.
+ * - The x labels: four at most, FROM THE LATEST (the latest rides the
+ *   line's START — RTL «من الأحدث (يسار) للخلف»).
  * - The touch scrub (23.13): a drag highlights the nearest point with
  *   the value badge; the release restores.
  * - The geometry mirrors the sparkline's approach (a viewBox space
@@ -50,9 +48,9 @@ export function ChartLine({
   const min = Math.min(...values);
   const max = Math.max(...values);
   const span = Math.max(max - min, 1);
-  // 4-dashboard §3 (د1): the oldest point at the left edge, the newest at
-  // the right — x grows with the index (time runs left to right).
-  const x = (i: number) => PAD + (i / (n - 1)) * (W - 2 * PAD);
+  // The LATEST rides the START (left in the RTL page): x flips the
+  // index (§8.4: «من الأحدث (يسار) للخلف»).
+  const x = (i: number) => W - PAD - (i / (n - 1)) * (W - 2 * PAD);
   const y = (v: number) => PAD + (1 - (v - min) / span) * (H - 2 * PAD);
   const points = items.map((d, i) => `${x(i).toFixed(2)},${y(d.value).toFixed(2)}`).join(' ');
   const area = `M ${x(n - 1).toFixed(2)},${(H - PAD).toFixed(2)} L ${items
@@ -77,8 +75,7 @@ export function ChartLine({
     const el = plot.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    // The finger's place from the LEFT edge is the point's place (د1).
-    const ratio = (clientX - r.left) / r.width;
+    const ratio = 1 - (clientX - r.left) / r.width; // flipped: latest at left
     const idx = Math.min(n - 1, Math.max(0, Math.round(ratio * (n - 1))));
     setScrub(idx);
   };
@@ -119,10 +116,7 @@ export function ChartLine({
           ) : null}
         </svg>
         {scrub !== null && !hidden ? (
-          /* The svg's x is a distance from the LEFT edge; on the RTL page
-             inset-inline-start counts from the right, so the badge is placed
-             by the complement (the translate centres it on the point). */
-          <span className="mds-chart-line-badge" style={{ insetInlineStart: `${(1 - x(scrub) / W) * 100}%` }}>
+          <span className="mds-chart-line-badge" style={{ insetInlineStart: `${(x(scrub) / W) * 100}%` }}>
             <Money value={values[scrub]} size="md" />
           </span>
         ) : null}
@@ -137,14 +131,11 @@ export function ChartLine({
                 i === n - 1 ? 'mds-chart-line-label--end' : '',
               ].filter(Boolean).join(' ')}
               style={
-                /* د1: the oldest (i = 0) hugs the LEFT edge, the newest the
-                   right; a middle label centres on its point (placed from
-                   the right by the complement of the svg's x). */
                 i === 0
-                  ? { insetInlineEnd: '0' }
+                  ? { insetInlineStart: '0' }
                   : i === n - 1
-                    ? { insetInlineStart: '0', insetInlineEnd: 'auto' }
-                    : { insetInlineStart: `${(1 - x(i) / W) * 100}%` }
+                    ? { insetInlineStart: 'auto', insetInlineEnd: '0' }
+                    : { insetInlineStart: `${(x(i) / W) * 100}%` }
               }
             >
               {/* R3 (check 21): the axis month/year («12/2026») isolated. */}
