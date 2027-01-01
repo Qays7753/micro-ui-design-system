@@ -17,6 +17,7 @@ export const SegmentedControlStates = [
   'threeSegments',
   'fourSegments',
   'withIcon',
+  'rounded',
 ] as const;
 
 export type SegmentedControlStateId = (typeof SegmentedControlStates)[number];

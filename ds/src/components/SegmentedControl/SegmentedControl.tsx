@@ -19,6 +19,9 @@
  * - The control is an element group: role="group" with an aria-label; the
  *   selected segment is marked aria-pressed="true" on its button.
  * - It renders real buttons; the app owns the selection state (BRIEF 11).
+ * - Item 272 (design-kit/8-edit-movement V02): `shape="rounded"` — the
+ *   edit-movement switch: a rounded-rectangle track (radius.md) and segment
+ *   (radius.segment-rounded), the segment size.segmented-compact (44) high.
  */
 import { usePress } from '../../lib/use-press';
 import type { SegmentOption } from './SegmentedControl.types';
@@ -31,6 +34,7 @@ export function SegmentedControl({
   onChange,
   disabled = false,
   equal = false,
+  shape = 'pill',
   label,
   className,
   id,
@@ -53,7 +57,15 @@ export function SegmentedControl({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-segmented', equal ? 'mds-segmented--equal' : '', className].filter(Boolean).join(' ')}
+      className={[
+        'mds-segmented',
+        equal ? 'mds-segmented--equal' : '',
+        /* البند 272: الشكل المستطيل المدوّر (نموذج V08 ‏.sg). */
+        shape === 'rounded' ? 'mds-segmented--rounded' : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       role="group"
       aria-label={label}
       data-ds-check="segmented-control"
