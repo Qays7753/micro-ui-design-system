@@ -2336,57 +2336,15 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-/* ── MICRO-R7 (10-search §2): سطر النتائج والشبكة وبطاقة «لا نتيجة» —
-   من component.css حرفياً ومكانها sim.css (يستعملها السائقون والسوق). ── */
-.mds-result-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  min-block-size: var(--mds-size-touch-min);
-}
-
-.mds-result-line b {
-  font-weight: var(--mds-type-button-weight);
-}
-
-.mds-result-sort {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mds-layout-badge-icon-gap);
-  min-block-size: var(--mds-size-touch-min);
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--mds-color-brand-text);
-  font: inherit;
-  font-weight: var(--mds-type-button-weight);
-}
-
+/* ── MICRO-R7 (10-search §2): سطر النتائج وبطاقة «لا نتيجة» صارا مكوّن
+   المكتبة ResultLine (الوكيل الأول، ROUND-FIX §9) بقواعد الفكرة نفسها
+   حرفيًا؛ قواعدهما اليدوية هنا حُذفت لأنها صارت تعيد تنسيق المكوّن من
+   خارجه (ds-sim-raw) — الإعلان بالإعلان واحد، فلا يتغير شكل شاشات
+   التوصيل التي ما زالت ترسمه باليد. الشبكة وحدها بقيت هنا. ── */
 .mds-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mds-layout-tile-gap);
-}
-
-/* لا نتيجة: بطاقة تقول ماذا تفعل. */
-.mds-result-none {
-  display: grid;
-  gap: var(--mds-space-12);
-  padding: var(--mds-space-20) var(--mds-space-16) var(--mds-space-16);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-lg);
-  background-color: var(--mds-color-surface);
-  text-align: center;
-}
-
-.mds-result-none p {
-  margin: 0;
-  color: var(--mds-color-text-secondary);
-}
-
-.mds-result-none h2 {
-  margin: 0;
 }
 
 /* مع «امسح الكل» والخط الكبير: العنوان ينكسر ولا يُقص. */

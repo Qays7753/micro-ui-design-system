@@ -799,6 +799,8 @@ const NOTIF_DEMO_IDS = {
   const [cardFarWeek, setCardFarWeek] = useState<PeriodValue>({ size: 'week', start: '08/11/2026' });
   const [dayPeriod, setDayPeriod] = useState<PeriodValue>({ size: 'day', start: formatDateParts(todayParts) });
   const [monthOnlyPeriod, setMonthOnlyPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
+  // عيّنة الحد الأقصى حيّة أيضاً (كانت قيمة ثابتة بلا onChange فكان سهمها لا يفعل شيئاً — ds-lab-live).
+  const [maxMonthPeriod, setMaxMonthPeriod] = useState<PeriodValue>({ size: 'month', start: '01/12/2027' });
   // MICRO-R7 (2/09-week-and-month §ب): شريط الحجم الواحد mds-period-bar —
   // الشهر الحالي بوسطه الحي («اليوم 27»)، والشهر البعيد الذي يرجعه الوسط
   // («ارجع لليوم» + --away)، والأسبوع المطوي على البطاقة نفسها. التقويم
@@ -5233,7 +5235,7 @@ const NOTIF_DEMO_IDS = {
                 size sheet; the arrows switch months. */}
             <PeriodSwitcher value={monthOnlyPeriod} onChange={setMonthOnlyPeriod} items={['month']} />
             {/* البند 4 (جولة المكوّنات): عند الحد الأقصى — «التالي» معطّل. */}
-            <PeriodSwitcher value={{ size: 'month', start: '01/12/2027' }} max="31/12/2027" items={['month']} today="27/11/2026" data-ds-check="period-switcher-max" />
+            <PeriodSwitcher value={maxMonthPeriod} onChange={setMaxMonthPeriod} max="31/12/2027" items={['month']} today="27/11/2026" data-ds-check="period-switcher-max" />
           </div>
           {/* MICRO-R7 (2/09-week-and-month §ب): الشريط الحي — M01 الشهر
               الحالي (الوسط زر «اليوم 27» والضغط يرجع إليه، والسهمان
