@@ -15,7 +15,7 @@ import { useState, type ReactNode } from 'react';
 import {
   AmountVisibilityProvider, ArrowNextIcon, AskButton, ChartBars, ChartQuad, ChartRing, ChartTanks, ContextBar,
   DeltaDownIcon, DeltaUpIcon, EmptyState, HeroSurface, IconButton, Money, NeedsYou, ObjectRow, SegmentedControl, Surface,
-  Button, InsightsIcon,
+  Button, ChartIcon,
 } from '@micro/ds';
 import type { ChartQuadCenter, ChartQuadItem, ChartRingCenter, ChartRingItem, ChartTanksItem } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -230,19 +230,20 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
   );
 }
 
-/** D04: مشروع جديد بلا حركات — الجملة وزرها، ثم مربعات الأصفار. */
+/** D04: مشروع جديد بلا حركات — بطاقة الفراغ الموسّطة (EmptyState align="center"،
+ *  البند 331: الأيقونة العارية الرمادية والجملة والزر في الوسط، والبطاقة نفسها
+ *  بحشوة 28 و24 واستدارة 20 بلا حد)، ثم مربعات الأصفار. */
 function DashboardEmpty() {
   const [log, press] = usePressLog();
   return (
     <Phone name="empty">
       <TopBar press={press} />
-      <Surface>
-        <EmptyState
-          label="سجّل أول عملية بيع، وستظهر مؤشراتك هنا"
-          icon={<InsightsIcon size={24} />}
-          trailing={<Button onClick={() => press('سجّل بيعاً')}>سجّل بيعاً</Button>}
-        />
-      </Surface>
+      <EmptyState
+        align="center"
+        label="سجّل أول عملية بيع، وستظهر مؤشراتك هنا"
+        icon={<ChartIcon />}
+        trailing={<Button onClick={() => press('سجّل بيعاً')}>سجّل بيعاً</Button>}
+      />
       <ChartQuad {...quadMoney([0, 0, 0, 0], 300)} />
       <PressLog text={log} />
     </Phone>

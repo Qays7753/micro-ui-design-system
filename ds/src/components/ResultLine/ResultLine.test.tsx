@@ -96,3 +96,10 @@ describe('ResultLine (MICRO-R7 3/10-search §2, MICRO-MARKET-2.0 §2.4)', () => 
 function row(container: HTMLElement): HTMLElement {
   return container.querySelector('.mds-result-line') as HTMLElement;
 }
+
+/* 23.2: a disabled sort button must look disabled — the sheet carries the
+   rule (ds-states probes the computed change in the browser). */
+it('زر الترتيب المعطّل: القاعدة :disabled موجودة في ملف المكوّن', () => {
+  const css = readFileSync(join(__dirname, 'ResultLine.css'), 'utf8');
+  expect(css).toMatch(/\.mds-result-sort:disabled\s*\{[^}]*--mds-color-disabled-fg/);
+});

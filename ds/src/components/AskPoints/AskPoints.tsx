@@ -29,7 +29,12 @@ export function AskPoints({ label, items, layout = 'points', className, ref, ...
             <span className="mds-ask-point-label mds-type-body-strong"><IsolatedText text={point.label} /></span>
             {point.value ? <span className="mds-ask-point-value">{point.value}</span> : null}
           </span>
-          {point.caption ? <span className="mds-ask-point-caption mds-type-body">{point.caption}</span> : null}
+          {/* R3 (check 21 / DIAGNOSIS 300): a STRING caption's date («منذ 12/12/2026») rides the shared LTR isolation like the label; a node caption (Money inside a sentence) renders composed, as before. */}
+          {point.caption ? (
+            <span className="mds-ask-point-caption mds-type-body">
+              {typeof point.caption === 'string' ? <IsolatedText text={point.caption} /> : point.caption}
+            </span>
+          ) : null}
           {point.action ? (
             <button type="button" className="mds-ask-point-action mds-type-label-strong" onClick={point.action.onPress}>
               {point.action.label}

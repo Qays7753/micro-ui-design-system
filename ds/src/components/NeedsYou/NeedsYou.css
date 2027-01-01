@@ -3,12 +3,10 @@
 .mds-surface.mds-needs-you {
   padding: 0;
   overflow: hidden;
-}
-
-/* ROUND-FIX د6: the card is a size container so the small rows' amount can
-   be capped by the card's width — at 200% a seven-digit amount (274px) is
-   wider than a 320 phone's row (256), and it escaped the row to the left. */
-.mds-surface.mds-needs-you {
+  /* ROUND-FIX د6: the card is a size container so the small rows' amount
+     can be capped by the card's width — at 200% a seven-digit amount (274px)
+     is wider than a 320 phone's row (256), and it escaped the row to the
+     left. */
   container-type: inline-size;
 }
 
@@ -48,12 +46,13 @@
   text-wrap: pretty;
 }
 
-.mds-needs-you-sentence .mds-money.mds-money { font: inherit; }
-
 /* ROUND-FIX د6: an amount inside the first sentence is capped by the card's
    width too (the sentence wraps, a single amount cannot): nine hundredths
-   of the card — at 200% a ten-digit amount was 274 in a 202 line. */
+   of the card — at 200% a ten-digit amount was 274 in a 202 line. The size
+   follows the shorthand in the same rule, so it wins over its inherited
+   size exactly as the later rule did. */
 .mds-needs-you-sentence .mds-money.mds-money {
+  font: inherit;
   font-size: min(1em, 9cqi);
 }
 

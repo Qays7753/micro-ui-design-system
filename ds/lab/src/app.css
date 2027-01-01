@@ -1084,17 +1084,16 @@ button.lab-pending:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* ج7: the badge IS size.entity-badge border included (the hairline
-     grew it to 20 before — measured). */
+  /* البند 347: شارة الكاميرا على الصورة 26 (size.project-camera-badge —
+     MICRO-PANEL-2.0 §2 «الصورة 64، وعليها شارة كاميرا 26»، ومقيسة في
+     النموذج على 56 و112 كذلك)، الحدّ داخلها. */
   box-sizing: border-box;
-  inline-size: var(--mds-size-entity-badge);
-  block-size: var(--mds-size-entity-badge);
+  inline-size: var(--mds-size-project-camera-badge);
+  block-size: var(--mds-size-project-camera-badge);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   color: var(--mds-color-text-primary);
-  font-size: 14px;
-  line-height: 1;
 }
 
 .lab-account-close-static {

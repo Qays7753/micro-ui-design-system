@@ -41,6 +41,19 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* Disabled (23.2 / 23.24(15)): a host may pass `disabled` to the sort
+   button — the text button's disabled word color, no pressed background
+   (ds-states: the disabled look must differ from the resting one). */
+.mds-result-sort:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+.mds-result-sort:disabled.mds-result-sort--pressed {
+  background-color: transparent;
+}
+
 /* ── لا نتيجة: بطاقة تقول ماذا تفعل ── */
 .mds-result-none {
   display: grid;

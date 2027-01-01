@@ -13,8 +13,11 @@ import type { Size } from '../../lib/types';
 import type { Tone } from '../../tokens/tokens';
 
 export interface EntityMarkProps extends HTMLAttributes<HTMLSpanElement> {
-  /** sm = 32, md = 44, lg = 64 with radii 8/10/14 (23.18 EntityMark subset, 1.7). */
-  size?: Size;
+  /** sm = 32, md = 44, lg = 64 with radii 8/10/14 (23.18 EntityMark subset, 1.7),
+   *  plus the two sizes of the approved account pages (item 280, MICRO-PANEL-2.0
+   *  K05 and K08, measured on the model): `md-lg` = 56 (radius 14 — the photo of
+   *  the «صورتك» row) and `xl` = 112 (radius 24 — the project photo card). */
+  size?: Size | 'md-lg' | 'xl';
   /** The name; the mark renders its first letter in its isolated form (23.5). */
   value?: string;
   /** Spec 3.1 §2.3.4 (unit أ4): the photo URL — the mark becomes the
