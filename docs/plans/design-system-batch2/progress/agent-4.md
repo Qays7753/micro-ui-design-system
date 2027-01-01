@@ -66,6 +66,8 @@
 |---|---|---|---|---|
 | ه1 | رمزا البند 383 (‏`radius.segment-rounded` = 9 و`size.segmented-compact` = 44) ووزن `type.notification-name` = 600، وحدها | on main | (هذه الرفعة) | الرمزان في `tokens.json` ومتغيراهما `--mds-radius-segment-rounded` و`--mds-size-segmented-compact` في المولّدات الثلاثة (tokens.css وtokens.ts وtailwind-theme.css)، والوزن 700 صار 600 (‏`--mds-type-notification-name-weight`)؛ `tokens:check` أخضر. أُبلغ الخامس في البند 383 والثالث في البند 351 (ربط `NotificationRow.css:86` بالرمز). قبل الرفع: typecheck وlint في ds وds/sim والجذر خضراء، وds ‏2358/2358، والمحاكاة ‏1686/1687 — الفاشل الوحيد `pricing.test.ts` «اسم الحساب» هو البند 381 المعروف (منطقة الوقت، للمنسق، القسم 10) ولا علاقة له بالرموز. أُعيد توليد standalone وdist وMANIFEST |
 | ه2 | معرض مكوّنات المختبر: صفحة واحدة من الرئيسية تعرض كل مكوّن حالي مرّة، مجموعًا بالنوع، أسماء عربية بسيطة وبلا كلمة تقنية، تعيد استعمال العيّنات القائمة، بلا «قديم» ولا «غير مستعمل» ولا توصيل، على ملف مستقل | on main | (هذه الرفعة) | `ds/lab/src/component-gallery.tsx` و`.css` (ملفان مستقلان) و11 سطرًا في `App.tsx` (استيراد، حالتا العرض، زر الدخول في شريط الأدوات، ولفّ الفهرس). المعرض يعيد استعمال شجرة الفهرس نفسها (`main.lab-main`) بلا نسخ: الترتيب بقيم `order`، واسم كل مكوّن وعنوان كل مجموعة عنصرا هيكل خارج العيّنات، والطيّ بـ`hidden` على كتل العيّنة (كتلة واحدة ظاهرة، والباقي خلف ضغطة على الاسم). 131 مكوّنًا في 12 مجموعة، و43 قسمًا مستبعدًا بسببه (أدوات المختبر، صفحات التركيب، الحدائق، «قديم»/«غير مستعمل»، التوصيل). الفحص على 360 بخط 100% و200% محركين: لا تمرير جانبي (scrollWidth = 360)، ولا كلمة تقنية ظاهرة (باستثناء «Google» اسم علامة)، ولا «قديم»/«غير مستعمل» ظاهرة. مفتاح الدخول: زر «معرض المكوّنات» في شريط أدوات الرئيسية، والعنوان المباشر `standalone.html?view=gallery` |
+| ه6 | البند 310 (طلب الأول): رمزا `ListingHeader` — ‏`type.title-detail` = 20/28/600 و`type.number-price` = 24/34/600، وحدهما | on main | (هذه الرفعة) | الرمزان ومتغيراتهما في `tokens.json` والمولّدات الثلاثة، و`tokens:check` أخضر؛ أُبلغ الأول في البند 310 |
+| ه7 | زيادة من المسح: زر «امسح البحث» في SearchField بلا شكل معطّل (ds-states، العنصران 266 و267 في `#search-field`) | on main | (هذه الرفعة) | قاعدة `:disabled` لزر المسح: الأيقونة بلون `disabled-fg` وبلا أثر ضغط (قاعدة IconButton نفسها)، مع اختبار يقرأ القاعدة وسطر README. القياس بالبوابة على الشريحة 266:268: قبل ‏2 ok و3 فاشلة (chromium) و1 ok و2 فاشلة (webkit)؛ بعد ‏5 ok و0 على المحركين. نصف «vanished» يبقى أثر ضغطة (الزر يمسح النص فيزيل نفسه) — مسجّل في البند 390(ب) |
 | ه3 | المسح الكامل لـ`ds-states` و`ds-lab-live` بشرائح على المحركين، مع تسجيل كل شريحة تكتمل هنا، وتأكيد كل فشل باليد قبل تسجيله لصاحبه | doing | | البناء: `previews/ds-lab/standalone.html` من main ‏`0e4fdce10` (نسخة في `/tmp/g4-sweep/root`)، والهدف `?view=catalog&tools=1`. شرائح 100 عنصر، محركان بالتوازي (نواة لكل محرك). الجدول أسفله يُكتمل مع كل شريحة |
 | ه4 | تنظيف DIAGNOSIS: البنود المُصلحة التي ما زال آخر سطر حالة فيها «مفتوحة» — التحقق من كل واحد على main ثم كتابة الحالة النهائية آخر البند | todo | | |
 | ه5 | البنود المفتوحة لي: 269 و276 و281 و284 و328 و345 (الجزء 1) إن بقي فيها شيء؛ والبند 268: المكوّن الذي يسبّب تحذير React | todo | | |
@@ -85,6 +87,14 @@
 | `ds-states` | chromium | 600:700 | 3 ok, 0 failed |  |
 | `ds-states` | chromium | 700:800 | 3 ok, 0 failed |  |
 | `ds-states` | chromium | 800:900 | 3 ok, 0 failed |  |
+| `ds-states` | chromium | 900:1000 | 3 ok, 0 failed |  |
+| `ds-states` | chromium | 1000:1100 | 2 ok, 2 failed | «<button> «سجّل أول طلبيظهر في التقويم بموع» shows no :disabled style change (23.2)» |
+| `ds-states` | chromium | 1100:1200 | 2 ok, 3 failed | «<button> «ابحث عن مورّدمواد وخدمات لمشروعك» shows no :disabled style change (23.2)»<br>«<button> «احجز توصيلاًتختار السائق وتحجز م» shows no :disabled style change (23.2)» |
+| `ds-states` | chromium | 1200:1300 | 3 ok, 0 failed |  |
+| `ds-states` | chromium | 1300:1400 | 3 ok, 0 failed |  |
+| `ds-states` | chromium | 1400:1500 | 3 ok, 0 failed |  |
+| `ds-states` | chromium | 1500:1600 | 3 ok, 0 failed |  |
+| `ds-states` | chromium | 1600:1700 | 3 ok, 0 failed |  |
 | `ds-states` | webkit | 0:100 | 2 ok, 0 failed |  |
 | `ds-states` | webkit | 100:200 | 1 ok, 2 failed | «<button> «القائمة» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)» |
 | `ds-states` | webkit | 200:300 | 1 ok, 3 failed | «<button> «امسح البحث» shows no :disabled style change (23.2)»<br>«<button> «امسح البحث» vanished from the page before the :disabled probe (23.2)» |
@@ -93,6 +103,48 @@
 | `ds-states` | webkit | 500:600 | 2 ok, 0 failed |  |
 | `ds-states` | webkit | 600:700 | 2 ok, 0 failed |  |
 | `ds-states` | webkit | 700:800 | 1 ok, 2 failed | «<button> «جديد. سلّم خالد الشوابكة الغرض إ» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)» |
+| `ds-states` | webkit | 800:900 | 2 ok, 0 failed |  |
+| `ds-states` | webkit | 900:1000 | 2 ok, 0 failed |  |
+| `ds-states` | webkit | 1000:1100 | 2 ok, 0 failed |  |
+| `ds-states` | webkit | 1100:1200 | 1 ok, 4 failed | «<button> «مواد غذائية» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)»<br>«<button> «مواد غذائية» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)»<br>«<button> «البناء» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)» |
+| `ds-states` | webkit | 1200:1300 | 2 ok, 0 failed |  |
+| `ds-states` | webkit | 1300:1400 | 1 ok, 3 failed | «<button> «الانتقال إلى آخر المحادثة» vanished from the page mid-scan»<br>«<button> «الانتقال إلى آخر المحادثة» vanished from the page mid-scan» |
+| `ds-states` | webkit | 1400:1500 | 2 ok, 0 failed |  |
+| `ds-states` | webkit | 1500:1600 | 2 ok, 0 failed |  |
+| `ds-states` | webkit | 1600:1700 | 2 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 0:100 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 100:200 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 200:300 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 300:400 | 3 ok, 2 failed | «inert press: button.mds-admin-frame-skip.mds-type-button «انتقل إلى المحتوى»» |
+| `ds-lab-live` | chromium | 400:500 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 500:600 | 3 ok, 2 failed | «inert press: button.mds-period-bar-step «الشهر السابق»» |
+| `ds-lab-live` | chromium | 600:700 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 700:800 | 3 ok, 2 failed | «inert press: button.mds-period-bar-now «10/2026العودة إلى اليوم»» |
+| `ds-lab-live` | chromium | 800:900 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 900:1000 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1000:1100 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1100:1200 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1200:1300 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1300:1400 | 3 ok, 7 failed | «inert press: button.mds-week-strip-day «اثنين23»»<br>«inert press: button.mds-week-strip-day «ثلاثاء24»»<br>«inert press: button.mds-week-strip-day «أربعاء25»» |
+| `ds-lab-live` | chromium | 1400:1500 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1500:1600 | 3 ok, 6 failed | «inert press: button «احفظ الإعلان»»<br>«inert press: button.mds-gallery-nav «السابق»»<br>«inert press: button.mds-gallery-nav «التالي»» |
+| `ds-lab-live` | chromium | 1600:1700 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1700:1800 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1800:1900 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 1900:2000 | 4 ok, 0 failed |  |
+| `ds-lab-live` | chromium | 2000:2100 | 3 ok, 2 failed | «inert press: button.lab-tool-row-location «كل الأردن»» |
+| `ds-lab-live` | webkit | 0:100 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 100:200 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 200:300 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 300:400 | 3 ok, 2 failed | «inert press: button.mds-admin-frame-skip.mds-type-button «انتقل إلى المحتوى»» |
+| `ds-lab-live` | webkit | 400:500 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 500:600 | 3 ok, 2 failed | «inert press: input.mds-quantity-stepper-input.mds-type-amount-row «الكمية»» |
+| `ds-lab-live` | webkit | 600:700 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 700:800 | 3 ok, 2 failed | «inert press: button.mds-period-bar-now «10/2026العودة إلى اليوم»» |
+| `ds-lab-live` | webkit | 800:900 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 900:1000 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1000:1100 | 4 ok, 0 failed |  |
+| `ds-lab-live` | webkit | 1100:1200 | 4 ok, 0 failed |  |
 
 ## أسئلة للمالك (لا توقف العمل)
 
