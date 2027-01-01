@@ -275,7 +275,7 @@ The reference for tasks 1 to 4 is `docs/design-system/micro-final/4-dashboard/MI
 8. Before the report, read `APPROVAL.md` again from `origin/main`. If a newer batch is approved there, install it.
 
 ## 9b. Third pass: what is left of the components (2027-01-01)
-Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of section 9 still bind. Start each agent only on the coordinator's order.
+Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of section 9 still bind. All five work on it at the same time.
 
 **Decisions**
 - AskPoints: the touch area of the action stays at −4. The option name `keep` stays. The permission line under the microphone stays as it is.
@@ -291,7 +291,6 @@ Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of secti
 2. Gallery content: remove «السحب للتأكيد» (delivery). Captions are plain Arabic with no technical words: today they include «"" — عدّاد تفاصيل الإعلان», «MICRO-R8», «(paused)», «layout=list», «640×360», «أ10: تسمية ت8». The quantity sample shows «3 د», a currency where a unit belongs. In «الصندوق الغائر» the name and the amount touch. The test buttons of a sample do not show in the closed entry.
 3. The lab catalog opens at its top, not in the middle.
 4. Gates: items 390, 314 and 316. Improve how they measure; never loosen what they require.
-5. Item 313: file each gap for the owner of its component if that is not done yet.
 
 **Agent 5**
 1. `KeyValueList layout="inline"` and `ActivityLog layout="cards"` (R3/5). `SegmentedControl shape="rounded"` (272).
@@ -299,18 +298,33 @@ Checked on `main` at `25f6e12c8`. Sections 1 to 6, 8 and the scope rule of secti
 3. Re-check every component you own at 320 and 200%, both engines, with long text and 7-digit amounts. Log one row per component. Fix what fails.
 4. Read `APPROVAL.md` again before the report.
 
-**Agent 2** (after its report is checked)
-1. `npm run lint` in `ds/` is red: `ChartBars.tsx:142`, `settle` must be `const` (356, 393). First.
-2. 388 (day labels at 200%), 394 (ChartTanks title over the open detail line), 360 (undefined `--mds-*` variables).
-3. «ألغِ الحركة»: `ConfirmSheet` shows the entry row and «بعد الإلغاء», if it is not on `main` yet.
-4. The dashboard sample colours «لك» and «عليك» navy and orange. Use the approved pair.
+**Decisions on items 280 and 313, 331 to 334**
+- One row height and one bar height in the whole library: `ObjectRow` 56, `ContextBar` 56 and `SegmentedControl` 48 stay, on the dashboard too (332, 333). The same for the row in 313 (ب) and the card padding in 313 (ج). Close them with this decision.
+- 313 (أ): an option on `Section` for the small heading of the listing page. No new component.
+- 331: an option on `EmptyState` for the centred card of D04.
+- 334: `ConfirmSheet` takes content between the title and the sentence.
+- 280: `EntityMark` gets the two sizes of the approved account pages, 56 (K05) and 112 (K08).
+- Each of these exceptions to ownership is for that item only; the owner of the file does not touch that part in this pass.
 
-**Agent 1** (after its report is checked)
-1. 391: `tabbar21.test.tsx` passes alone at `25f6e12c8` (8 of 8). Confirm it in the full simulator suite, then close the item.
-2. 315: `PriceTierTable` leaves its container at 320 and 200%.
+**Agent 2**
+1. `npm run lint` in `ds/` is red: `ChartBars.tsx:142`, `settle` must be `const` (356, 393). First, pushed alone.
+2. 334: add the content place to `ConfirmSheet` (agent 4's file, allowed for this item). Then finish your row د5: the «ألغِ الحركة» sheet in the lab, measured against V05.
+3. 388 (chart labels cut at 200%, 17 of them measured), 394 (ChartTanks title over the open detail line).
+4. 360: `--mds-size-control-sm-touch`, `--mds-fit-line` and `--mds-fit-size` are used and not defined. In `sim.css` change only the variable; the page looks the same.
+5. The dashboard sample colours «لك» and «عليك» navy and orange. Use green and blue.
+6. 281: the two parts are in the library now. Confirm by measurement and close, or finish what is missing.
 
-**Agent 3** (after its report is checked)
-1. 311: `SidePanel.test.tsx` fails under load.
+**Agent 1**
+1. 315: `PriceTierTable` leaves its container by 40 at 320 and 200%.
+2. 313 (أ): the option on `Section` (agent 4's file, allowed for this item), then use it in your S12 sample in place of the hand-set heading, measured against `design-kit/13-market`.
+3. Your old rows ب12, ب13 and ب15 still say blocked though ListingHeader, PlaceLine, SellerLine and ResultLine are on `main`. Items 136 to 139 end with an open status after their fix. Verify each on `main` and write the final status last.
+4. Look at every component you own in the lab at 360, then at 320 and 200%, against its approved picture. One log row each. Fix what fails.
+
+**Agent 3**
+1. 331: the option on `EmptyState`, measured against D04, then used in the `dashboard-2` sample.
+2. 280: sizes 56 and 112 on `EntityMark` (agent 5's file, allowed for this item) with their two values in `tokens.json`, then K05 and K08 in `panel-pages.tsx` use the component and the lab's own rules are deleted.
+3. 311: `SidePanel.test.tsx` fails under load. Remove the dependence on real time; do not lengthen a timeout.
+4. Look at every component you own in the lab at 360, then at 320 and 200%, against its approved picture. One log row each. Fix what fails.
 
 ## 10. Next phase: the simulator (not now, nobody starts it)
 - «اسأل مايكرو»: the simulator answers with the new library components, for all 17 kinds, special cases and failures, then items 1, 6ب, 7, 8, 12 and 18 of `ASK-2.md` section 4. This comes first.
