@@ -772,6 +772,18 @@ function AskDraftCardGarden() {
           onCancel={() => { }}
         />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مبلغ من سبعة أرقام — يبقى داخل البطاقة على خط 200% (D10)</span>
+        <AskDraftCard
+          title="تسجيل بيع"
+          icon={<OpSaleIcon size={20} />}
+          value={1250}
+          rows={[{ label: 'الزبون', value: 'مخبز الأصيل' }]}
+          direction="in"
+          onPress={() => cardPress('تأكيد / فتح الحركة')}
+          onEdit={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">ناقص وغير مؤكد (§5.2) — «أكمل البيانات» يفتح أول ناقص</span>
         <AskDraftCard
           title="تسجيل مصروف"
@@ -1114,6 +1126,11 @@ const TRIAL_PRODUCTS: { name: string; cost: number | null }[] = [
   { name: 'كيكة شوكولاتة', cost: 800 },
   { name: 'ميدالية مطرزة', cost: null },
 ];
+// D10 (نتيجة من سبعة أرقام): طلبات كبيرة بالفلس — التكلفة 1000.000 و800.000.
+const BIG_PRODUCTS: { name: string; cost: number }[] = [
+  { name: 'طباعة ملصقات (دفعة كبيرة)', cost: 1000000 },
+  { name: 'دفتر فواتير × 500', cost: 800000 },
+];
 const dinars = (fils: number) => (fils / 1000).toFixed(3);
 
 function AskTrialGarden() {
@@ -1144,6 +1161,9 @@ function AskTrialGarden() {
   const [lossPrice, setLossPrice] = useState('0.600');
   const lossCost = TRIAL_PRODUCTS[lossPick]!.cost ?? 0;
   const loss = Math.max(0, Math.round(lossCost - Number(lossPrice) * 1000));
+  // D10: the seven-digit result — a big order, so the number is wide.
+  const [bigPick, setBigPick] = useState(0);
+  const [bigPercent, setBigPercent] = useState(25);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
@@ -1177,6 +1197,26 @@ function AskTrialGarden() {
               <>
                 {'التكلفة '}
                 <Money size="inherit" value={dinars(lossCost)} />
+              </>
+            ),
+          }}
+        />
+      </div>
+      {/* D10: نتيجة من سبعة أرقام — تبقى داخل البطاقة على 320 وخط 200%.
+          البند 256: كل ضغطة هنا تترك أثراً (المنتج يدور، والنسبة تتغير
+          فتتغير النتيجة معها). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">نتيجة من سبعة أرقام — تبقى داخل البطاقة (D10)</span>
+        <AskTrial
+          label="بكم أبيع؟"
+          pick={{ label: 'المنتج', value: BIG_PRODUCTS[bigPick]!.name, onPress: () => setBigPick((i) => (i + 1) % BIG_PRODUCTS.length) }}
+          input={{ kind: 'percent', label: 'النسبة', value: bigPercent, onChange: setBigPercent }}
+          result={{
+            label: 'بِع بـ',
+            value: dinars(Math.round(BIG_PRODUCTS[bigPick]!.cost * (1 + bigPercent / 100))),
+            line: (
+              <>
+                {'التكلفة '}
+                <Money size="inherit" value={dinars(BIG_PRODUCTS[bigPick]!.cost)} />
               </>
             ),
           }}

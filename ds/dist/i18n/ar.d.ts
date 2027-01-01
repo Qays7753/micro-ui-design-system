@@ -6620,6 +6620,18 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "سطر المكان";
     };
+    'sellerLine.title': {
+        readonly kind: "title";
+        readonly text: "تبيع بالجملة؟";
+    };
+    'sellerLine.body': {
+        readonly kind: "help";
+        readonly text: "أضف إعلانك، ويصلك أصحاب المشاريع";
+    };
+    'lab.h.sellerLine': {
+        readonly kind: "title";
+        readonly text: "سطر البائع";
+    };
     'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";

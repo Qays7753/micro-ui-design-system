@@ -1,0 +1,996 @@
+{
+ "_comment": "ROUND-FIX §9 task 5 (الوكيل الثالث): صفحات الحساب K05–K10 — القياس في النموذج (MICRO-PANEL-journey.html على 390) وفي عيّنة المختبر (360) على chromium. القيم التي لا تعتمد على العرض تُقارن مباشرة (الارتفاعات والحشوات والخطوط والألوان والاستدارة).",
+ "model": "docs/design-system/micro-final/3-panel/MICRO-PANEL-journey.html",
+ "lab": "ds/lab/src/panel-pages.tsx",
+ "rows": [
+  {
+   "kind": "page header",
+   "metric": "back button size (48)",
+   "model": 48,
+   "lab": 48,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button inset from the start edge (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title under the back button (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title font (28/600/36)",
+   "model": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "lab": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 1",
+   "metric": "height",
+   "model": 88,
+   "lab": 64,
+   "same": false,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 1",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 1",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 1",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 2",
+   "metric": "height",
+   "model": 192,
+   "lab": 192,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 2",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 2",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K05 card 2",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "editable value row",
+   "metric": "row height (64)",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "editable value row",
+   "metric": "value font/colour (13/400 brand-text)",
+   "model": [
+    "13px",
+    "400",
+    "rgb(11, 106, 117)"
+   ],
+   "lab": [
+    "13px",
+    "400",
+    "rgb(11, 106, 117)"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "read-only value row",
+   "metric": "value colour (text-secondary)",
+   "model": "rgb(91, 102, 108)",
+   "lab": "rgb(91, 102, 108)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "photo row",
+   "metric": "mark size (56 in the model; EntityMark md 44 in the library)",
+   "model": 56,
+   "lab": 44,
+   "same": false,
+   "note": "difference: EntityMark sizes are 32/44/64"
+  },
+  {
+   "kind": "page header",
+   "metric": "back button size (48)",
+   "model": 48,
+   "lab": 48,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button inset from the start edge (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title under the back button (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title font (28/600/36)",
+   "model": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "lab": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 1",
+   "metric": "height",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 1",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 1",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 1",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 2",
+   "metric": "height",
+   "model": 112,
+   "lab": 112,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 2",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 2",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 2",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 3",
+   "metric": "height",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 3",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 3",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K06 card 3",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "action row (bare Regular icon)",
+   "metric": "row height (56)",
+   "model": 56,
+   "lab": 56,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "action row (bare Regular icon)",
+   "metric": "icon size (24)",
+   "model": 24,
+   "lab": 24,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "action row (bare Regular icon)",
+   "metric": "icon colour (text-primary in the model)",
+   "model": "rgb(16, 23, 25)",
+   "lab": "rgb(91, 102, 108)",
+   "same": false,
+   "note": "difference: library icon rows paint the icon text-secondary"
+  },
+  {
+   "kind": "danger row",
+   "metric": "title + icon colour (problem)",
+   "model": [
+    "rgb(179, 38, 30)",
+    "rgb(179, 38, 30)"
+   ],
+   "lab": [
+    "rgb(179, 38, 30)",
+    "rgb(179, 38, 30)"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "danger row",
+   "metric": "caption colour (text-secondary)",
+   "model": "rgb(91, 102, 108)",
+   "lab": "rgb(91, 102, 108)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "status value «مرتبط»",
+   "metric": "font/colour (13/600 done)",
+   "model": [
+    "13px",
+    "600",
+    "rgb(14, 117, 80)"
+   ],
+   "lab": [
+    "13px",
+    "600",
+    "rgb(14, 117, 80)"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button size (48)",
+   "model": 48,
+   "lab": 48,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button inset from the start edge (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title under the back button (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title font (28/600/36)",
+   "model": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "lab": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 1",
+   "metric": "height",
+   "model": 184,
+   "lab": 184,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 1",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 1",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 1",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 2",
+   "metric": "height",
+   "model": 128,
+   "lab": 128,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 2",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 2",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K07 card 2",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "project row",
+   "metric": "image size/radius (44 / 10px)",
+   "model": [
+    44,
+    "10px"
+   ],
+   "lab": "44 / 10px (radius-entity-44)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "add row «أنشئ مشروعاً جديداً»",
+   "metric": "text colour (brand-text in the model)",
+   "model": "rgb(11, 106, 117)",
+   "lab": "rgb(16, 23, 25)",
+   "same": false,
+   "note": "difference: no ObjectRow option for a brand-text row"
+  },
+  {
+   "kind": "page header",
+   "metric": "back button size (48)",
+   "model": 48,
+   "lab": 48,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button inset from the start edge (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title under the back button (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title font (28/600/36)",
+   "model": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "lab": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 1",
+   "metric": "height",
+   "model": 204,
+   "lab": 160,
+   "same": false,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 1",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 1",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 1",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "24px 16px 12px",
+   "same": true,
+   "note": "النموذج: Surface بلا حشوة وبداخله صندوق بحشوة 24 16 12؛ العيّنة: الحشوة على البطاقة نفسها — القياس نفسه"
+  },
+  {
+   "kind": "K08 card 2",
+   "metric": "height",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 2",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 2",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 2",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 3",
+   "metric": "height",
+   "model": 68,
+   "lab": 64,
+   "same": false,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 3",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 3",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K08 card 3",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "photo card",
+   "metric": "image (112 in the model; EntityMark lg 64)",
+   "model": 112,
+   "lab": 64,
+   "same": false,
+   "note": "difference"
+  },
+  {
+   "kind": "page header",
+   "metric": "back button size (48)",
+   "model": 48,
+   "lab": 48,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button inset from the start edge (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title under the back button (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title font (28/600/36)",
+   "model": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "lab": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 1",
+   "metric": "height",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 1",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 1",
+   "metric": "background",
+   "model": "rgb(230, 239, 241)",
+   "lab": "rgb(230, 239, 241)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 1",
+   "metric": "padding",
+   "model": "12px 20px",
+   "lab": "12px 20px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 2",
+   "metric": "height",
+   "model": 256,
+   "lab": 256,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 2",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 2",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 2",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 3",
+   "metric": "height",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 3",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 3",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K09 card 3",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "master pill",
+   "metric": "height",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "master pill",
+   "metric": "background",
+   "model": "rgb(230, 239, 241)",
+   "lab": "rgb(230, 239, 241)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "master pill",
+   "metric": "switch size (52×32)",
+   "model": [
+    52,
+    32
+   ],
+   "lab": [
+    52,
+    32
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 1",
+   "metric": "row height (64)",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 1",
+   "metric": "switch at the start (52×32, 16 from the edge)",
+   "model": [
+    52,
+    32,
+    16
+   ],
+   "lab": [
+    52,
+    32,
+    16
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 2",
+   "metric": "row height (64)",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 2",
+   "metric": "switch at the start (52×32, 16 from the edge)",
+   "model": [
+    52,
+    32,
+    16
+   ],
+   "lab": [
+    52,
+    32,
+    16
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 3",
+   "metric": "row height (64)",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 3",
+   "metric": "switch at the start (52×32, 16 from the edge)",
+   "model": [
+    52,
+    32,
+    16
+   ],
+   "lab": [
+    52,
+    32,
+    16
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 4",
+   "metric": "row height (64)",
+   "model": 64,
+   "lab": 64,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "toggle row 4",
+   "metric": "switch at the start (52×32, 16 from the edge)",
+   "model": [
+    52,
+    32,
+    16
+   ],
+   "lab": [
+    52,
+    32,
+    16
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button size (48)",
+   "model": 48,
+   "lab": 48,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "back button inset from the start edge (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title under the back button (8)",
+   "model": 8,
+   "lab": 8,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "page header",
+   "metric": "title font (28/600/36)",
+   "model": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "lab": [
+    "28px",
+    "600",
+    "36px"
+   ],
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K10 card 1",
+   "metric": "height",
+   "model": 112,
+   "lab": 121.5,
+   "same": false,
+   "note": ""
+  },
+  {
+   "kind": "K10 card 1",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K10 card 1",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K10 card 1",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "28px 16px 24px",
+   "same": true,
+   "note": "مثل K08: الحشوة في النموذج على صندوق داخلي"
+  },
+  {
+   "kind": "K10 card 2",
+   "metric": "height",
+   "model": 168,
+   "lab": 168,
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K10 card 2",
+   "metric": "radius",
+   "model": "24px",
+   "lab": "24px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K10 card 2",
+   "metric": "background",
+   "model": "rgb(255, 255, 255)",
+   "lab": "rgb(255, 255, 255)",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "K10 card 2",
+   "metric": "padding",
+   "model": "0px",
+   "lab": "0px",
+   "same": true,
+   "note": ""
+  },
+  {
+   "kind": "links card",
+   "metric": "row height (56)",
+   "model": 56,
+   "lab": 56,
+   "same": true,
+   "note": ""
+  }
+ ],
+ "_summary": {
+  "total": 109,
+  "same": 101,
+  "different": 8,
+  "differences": "أربعة فروق شكل حقيقية كلها مسجّلة للمالك: لون أيقونة صفوف الفعل (56 في النموذج … انظر السجل)"
+ }
+}

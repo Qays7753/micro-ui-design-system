@@ -108,6 +108,16 @@ describe('MICRO-ADMIN: results under the field', () => {
   });
 });
 
+describe('SearchField clear button disabled (BRIEF 23.2 — ds-states sweep, agent 4)', () => {
+  it('the clear button dims to disabled-fg with no press feedback when disabled', () => {
+    const css = readFileSync(join(__dirname, 'SearchField.css'), 'utf8');
+    const rule = css.match(/\.mds-search-field-clear:disabled\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('color: var(--mds-color-disabled-fg)');
+    const feedback = css.match(/\.mds-search-field-clear:disabled:active,\s*\.mds-search-field-clear:disabled\.mds-search-field-clear--pressed\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(feedback).toContain('background: transparent');
+  });
+});
+
 describe('SearchField disabled (lib-review R2/18 — one disabled look for the fields)', () => {
   it('the disabled pill takes the grey pair of TextField (disabled-bg fill and border), not a dimmed white pill', () => {
     const css = readFileSync(join(__dirname, 'SearchField.css'), 'utf8');
