@@ -29,7 +29,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
 import { IsolatedText } from '../../lib/isolate';
-import { ignoreOwnClick } from '../../lib/ignore-own-click';
+import { ignoreOwnClick, releaseOwnClickGuards } from '../../lib/ignore-own-click';
 import { normalizeAmount } from '../../lib/normalize-amount';
 import { AdviceIcon, CalendarIcon, ChartIcon, ClockIcon, CloseIcon, DebtIcon, ExpandIcon, ForwardIcon, FundCashIcon, HistoryIcon, InfoIcon, KeyboardIcon, MicIcon, NoteIcon, OrderIcon, SendIcon, StopIcon, TasksIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
@@ -105,6 +105,9 @@ export function AskPanel({
   ref,
   ...rest
 }: AskPanelProps) {
+  /* البند 312: حماية النقرة الذاتية تُمسح عند التفكيك فلا يعيش مؤقّتها
+   * أطول من المكوّن (خطأ غير معالَج بعد تفكيك jsdom في الاختبارات). */
+  useEffect(() => () => releaseOwnClickGuards(), []);
   const [text, setText] = useState(value ?? '');
   /* §4.2 (decision 84): the amount mode's OWN raw entry (western digits
    * + '.', normalizeAmount's discipline) — the amount is written in the
