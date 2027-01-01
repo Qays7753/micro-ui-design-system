@@ -255,6 +255,7 @@ export declare const tokens: {
             readonly "size-by-mark": {
                 readonly "32": 14;
                 readonly "44": 18;
+                readonly "56": 24;
                 readonly "64": 26;
                 readonly photo: 40;
             };
@@ -533,7 +534,9 @@ export declare const tokens: {
         readonly full: 9999;
         readonly "entity-32": 8;
         readonly "entity-44": 10;
+        readonly "entity-56": 14;
         readonly "entity-64": 14;
+        readonly "entity-112": 24;
         readonly "nested-min": 4;
         readonly "money-tile": 20;
         readonly "photo-crop-square": "22%";
@@ -621,7 +624,7 @@ export declare const tokens: {
         readonly "badge-max-width": 160;
         readonly "icon-movement": 28;
         readonly icon: readonly [14, 16, 20, 22, 24, 28];
-        readonly entity: readonly [32, 44, 64];
+        readonly entity: readonly [32, 44, 56, 64, 112];
         readonly "ask-symbol": 28;
         readonly "ask-symbol-inline": 16;
         readonly "dot-ask": 6;

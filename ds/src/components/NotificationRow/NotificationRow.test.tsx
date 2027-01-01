@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { NotificationRow } from './NotificationRow';
 import type { NotificationData } from './NotificationRow.types';
 
@@ -43,6 +45,16 @@ describe('NotificationRow', () => {
     expect(screen.queryByText('ارفض')).toBeNull();
     expect(screen.queryByText(/ينتهي/)).toBeNull();
     expect(screen.getByText('وافقت. تأكد الحجز.')).toBeTruthy();
+  });
+});
+
+describe('ROUND-FIX §9b task 4 (NotificationRow)', () => {
+  it('the bold part of an unread sentence rides the title weight token (600) — no hand-written 700', () => {
+    const css = readFileSync(join(__dirname, 'NotificationRow.css'), 'utf8');
+    expect(css).not.toMatch(/font-weight:\s*700/);
+    expect(css).toMatch(/\.mds-notification-row--unread \.mds-notification-row-text b \{[\s\S]*?var\(--mds-type-notification-name-weight\)/);
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokens).toContain('--mds-type-notification-name-weight: 600');
   });
 });
 

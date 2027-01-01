@@ -30,6 +30,11 @@ export interface SegmentedControlProps {
     disabled?: boolean;
     /** MICRO-R8: خياران أو ثلاثة يقتسمون العرض بالتساوي. */
     equal?: boolean;
+    /** البند 272 (نموذج design-kit/8-edit-movement ‏V02 ‎.sg — البند 383):
+     *  `rounded` هو مفتاح تعديل الحركة: المسار مستطيل مدوّر (`radius.md`) والجزء
+     *  استدارته `radius.segment-rounded` وارتفاعه `size.segmented-compact` (44).
+     *  الافتراضي `pill` يبقى المسار باستدارة كاملة وارتفاع 48 كما كان. */
+    shape?: 'pill' | 'rounded';
     /** The group's accessible name (23.17: natural Arabic words). */
     label: string;
     /** React 19 ref-as-prop on the group container. */

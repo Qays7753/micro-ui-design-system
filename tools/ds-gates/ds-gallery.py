@@ -32,7 +32,7 @@ from common import CONFIG, Gate, gate_main, browser_session, LocalServer, wait_l
 ROOT = Path(__file__).resolve().parents[2]
 WIDTH = 360
 # Entries whose empty look is filed for their sample's owner: {id: DIAGNOSIS item}
-PINNED = {"ask-thinking": 395}
+PINNED = {}  # ask-thinking (DIAGNOSIS 395) was pinned until its sample passed the mark (agent 5, fbc38bec2)
 # Delivery (deferred) and §5 (waiting for the owner) — never gallery entries
 FORBIDDEN = {
     "slide-to-confirm", "driver-approval-status", "driver-approval-card", "status-track",

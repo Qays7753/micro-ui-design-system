@@ -54,7 +54,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { getToken } from '../../tokens/tokens';
 import { CloseIcon, MicIcon, RecordingDoneIcon } from '../../icons';
-import { ignoreOwnClick } from '../../lib/ignore-own-click';
+import { ignoreOwnClick, releaseOwnClickGuards } from '../../lib/ignore-own-click';
 import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
 import { MicroLogo } from '../MicroLogo/index';
@@ -105,6 +105,9 @@ export function VoiceInput({
   ref,
   ...rest
 }: VoiceInputProps) {
+  /* البند 312: حماية النقرة الذاتية تُمسح عند التفكيك فلا يعيش مؤقّتها
+   * أطول من المكوّن (خطأ غير معالَج بعد تفكيك jsdom في الاختبارات). */
+  useEffect(() => () => releaseOwnClickGuards(), []);
   /* The PRESS session (the internal path's own truth — its transitions
    * live in the button handlers): 'off' or 'live' (the press captures
    * immediately, today's behaviour). */
