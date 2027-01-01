@@ -220,6 +220,12 @@ function GalleryGarden() {
   const [viewer, setViewer] = useState(false);
   const [saved, setSaved] = useState(false);
   const [savedLight, setSavedLight] = useState(false);
+  /* البند 382: كل ضغطة تترك أثراً مرئيًا — لعيّنتَي الأزرار فوق الصورة سطر
+     نتيجة بعدّاد (قانون المختبر، البند 256)، ولكل عيّنة مؤشرها الخاص حتى
+     لا يُحرّك سهمُ عيّنةٍ أخرى صورَها. */
+  const [s12Log, s12Press] = usePressLog('احفظ الإعلان');
+  const [s12Idx, setS12Idx] = useState(0);
+  const [darkLog, darkPress] = usePressLog('سهم المعرض');
   const [reviewPresses, setReviewPresses] = useState(0);
   const four = [
     { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
@@ -248,24 +254,27 @@ function GalleryGarden() {
           dots="overlay"
           tone="light"
           indent="frame"
-          value={idx}
-          onChange={setIdx}
+          value={s12Idx}
+          onChange={(v) => { setS12Idx(v); s12Press('سهم المعرض'); }}
           overlays={{ end: (
-            <button type="button" aria-label="احفظ الإعلان" onClick={() => setSaved(!saved)} aria-pressed={saved}>
+            <button type="button" aria-label="احفظ الإعلان" onClick={() => { setSaved(!saved); s12Press('احفظ الإعلان'); }} aria-pressed={saved}>
               <SaveIcon size={20} weight={saved ? 'fill' : 'regular'} />
             </button>
           ) }}
         />
+        {s12Log ? <PressLog text={s12Log} /> : null}
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">overlays بلون dark الافتراضي وبعد default — معطّل</span>
         <Gallery
           items={four}
+          onChange={() => darkPress('سهم المعرض')}
           overlays={{ end: (
             <button type="button" aria-label="احفظ الإعلان" disabled onClick={() => setSavedLight(!savedLight)}>
               <SaveIcon size={20} weight={savedLight ? 'fill' : 'regular'} />
             </button>
           ) }}
         />
+        {darkLog ? <PressLog text={darkLog} /> : null}
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
         {/* The app's OWN trigger stays mounted in its own row (the 4.11
