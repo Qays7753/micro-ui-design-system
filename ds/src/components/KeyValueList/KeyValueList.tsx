@@ -15,6 +15,10 @@
  * - هـ.3 (MICRO-VISUAL-POLISH-1.0): `columns={2}` lays the pairs as
  *   P3-like cells in a two-column grid (the market's dealing-info short
  *   values). Default `1` keeps the vertical stack exactly as it was.
+ * - R3/5 (design-kit/8-edit-movement V01): `layout="inline"` sets each
+ *   pair on ONE line — the term at the start, the value at the end, a 44
+ *   row floor and a hairline between rows. The app composes the card
+ *   (Surface) around the list.
  */
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
@@ -59,6 +63,7 @@ function Value({ item }: { item: KeyValueItem }) {
 export function KeyValueList({
   items,
   variant = 'default',
+  layout = 'default',
   columns = 1,
   state = 'idle',
   className,
@@ -70,6 +75,9 @@ export function KeyValueList({
   const classes = [
     'mds-key-value',
     variant === 'icon' ? 'mds-key-value--icon' : '',
+    /* R3/5: صف واحد — الاسم في الطرف والقيمة في الطرف المقابل، وخط
+     * شعري بين الصفوف (نموذج 8-edit-movement ‏V01 ‎.ln). */
+    layout === 'inline' ? 'mds-key-value--inline' : '',
     /* هـ.3: العمودان يرسمان الأزواج خلايا P3 — الشبكة على الجذر
      * نفسه فتصل كل حالات variant كما هي. */
     columns === 2 ? 'mds-key-value--cols-2' : '',
@@ -106,7 +114,15 @@ export function KeyValueList({
             <div
               key={item.label}
               className="mds-key-value-pair"
-              data-ds-check={index === 0 ? (variant === 'icon' ? 'key-value-pair-icon' : 'key-value-pair') : undefined}
+              data-ds-check={
+                index === 0
+                  ? variant === 'icon'
+                    ? 'key-value-pair-icon'
+                    : layout === 'inline'
+                      ? 'key-value-pair-inline'
+                      : 'key-value-pair'
+                  : undefined
+              }
             >
               {/* بند 103: قياس مستقل موثق لنمط الأيقونة — نمط icon سطر واحد
                   (مواصفة السوق §2.1.5: أيقونة 20
