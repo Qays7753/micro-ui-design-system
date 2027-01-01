@@ -606,7 +606,7 @@
    WITH the fold's own translation. */
 .mds-month-grid--tile .mds-month-collapse--fold.mds-month-collapse--pressed,
 .mds-month-grid--tile .mds-month-collapse--fold:active {
-  transform: translateY(var(--mds-month-handle-shift, 0)) scaleY(0.6);
+  transform: translateY(var(--mds-month-handle-shift, 0)) scaleY(var(--mds-motion-press-scale-collapse-bar));
 }
 
 /* ============================================================
@@ -690,7 +690,7 @@
    shrink animates; reduced motion swaps instantly (K3.2's own rule). */
 .mds-month-collapse--pressed,
 .mds-month-collapse:active {
-  transform: scaleY(0.6);
+  transform: scaleY(var(--mds-motion-press-scale-collapse-bar));
 }
 
 /* Reduced motion (K3.2's own rule): the swap is instant. */
