@@ -46,15 +46,10 @@
   color: var(--mds-color-text-secondary);
 }
 
-/* The plot: the chart's height; the slots share it.
-   4-dashboard §3 (ROUND-FIX د1): time runs LEFT to RIGHT — the OLDEST
-   pair on the left, the NEWEST on the right. row-reverse sets DOM order
-   (oldest first) along the arrow of time on the RTL page; the pair's own
-   two bars (current, previous) keep their order. */
+/* The plot: the chart's height; the slots share it. */
 .mds-chart-compare-plot {
   position: relative;
   display: flex;
-  flex-direction: row-reverse;
   align-items: flex-end;
   /* m21: the plot owns its labels' height like the bars chart. */
   block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));

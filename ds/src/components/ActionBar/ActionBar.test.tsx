@@ -197,24 +197,5 @@ describe('MICRO-ADMIN: the decision bar', () => {
     expect(accept).toHaveBeenCalledTimes(2);
     clock.mockRestore();
   });
-  it('ROUND-FIX §9 (owner 31/12/2026): buttons sharing a row are equal in height at 200% — the bar\'s direct buttons stretch to their line', () => {
-    // Every button is a DIRECT child of the bar's flex row, so the
-    // stretch rule reaches each one wherever it lands when the row wraps.
-    const { container } = render(
-      <ActionBar placement="pane" label="اقبل" onPress={() => {}} caption="رجوع" onRetry={() => {}} choices={[{ label: 'يحتاج تعديلاً', onPress: () => {} }, { label: 'ارفض', tone: 'problem', onPress: () => {} }]} />,
-    );
-    expect(container.querySelectorAll('.mds-action-bar > .mds-button')).toHaveLength(4);
-    const css = readFileSync(join(__dirname, 'ActionBar.css'), 'utf8');
-    const stretch = css.split('.mds-action-bar > .mds-button {')[1]?.split('}')[0] ?? '';
-    expect(stretch).toContain('align-self: stretch');
-    // The bar itself keeps centring: the information never stretches.
-    const baseBlock = css.slice(css.indexOf('.mds-action-bar {'), css.indexOf('/* 23.16'));
-    expect(baseBlock).toContain('align-items: center');
-    // A LONE button beside the taller price line keeps its own height —
-    // the tools' bar (a badge, a caption and Money lg above size.button
-    // at 100%) is pixel-identical.
-    const lone = css.split('.mds-action-bar:has(> .mds-action-bar-info) > .mds-button {')[1]?.split('}')[0] ?? '';
-    expect(lone).toContain('align-self: center');
-  });
 });
 

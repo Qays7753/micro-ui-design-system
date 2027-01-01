@@ -38,9 +38,8 @@
  *   stepping the value down the type scale until it sits in the card with
  *   its unit — by measured width, so the 200% font never cuts a digit.
  */
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { FIT_LADDERS, useFitAmount } from '../../lib/fit-amount';
-import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts, t } from '../../i18n/ar';
@@ -61,7 +60,7 @@ function splitValue(value: string): { whole: string; cents: string } {
   return { whole: value.slice(0, dot), cents: value.slice(dot) };
 }
 
-function HeroValue({ value, profit = false, unit }: { value?: string; profit?: boolean; unit?: string }) {
+function HeroValue({ value }: { value?: string }) {
   const { hidden } = useAmountVisibility();
   const missing = value === undefined;
   // 23.22 [مؤكد]: hidden = «••••» and the real value never renders; missing
@@ -88,22 +87,16 @@ function HeroValue({ value, profit = false, unit }: { value?: string; profit?: b
   const hostRef = useRef<HTMLSpanElement>(null);
   useFitAmount({
     content: hostRef,
-    // 4-dashboard §4.1 (د2): the profit card's 44 number has its own ladder
-    // (display-profit first), the same measured rule.
-    ladder: profit ? FIT_LADDERS.profit : FIT_LADDERS.hero,
-    // The profit card's unit rides INSIDE the value (it scales with the
-    // fitted number, 4-dashboard §4.1), so it is part of the measured run.
-    unit: profit ? undefined : (el) => el.closest('.mds-hero-visual')?.querySelector(':scope > .mds-hero-unit') ?? null,
+    ladder: FIT_LADDERS.hero,
+    unit: (el) => el.closest('.mds-hero-visual')?.querySelector(':scope > .mds-hero-unit') ?? null,
     box: (el) => el.closest('.mds-hero-amount'),
     enabled: !missing && !hidden,
   });
   const sizeClass = long
     ? 'mds-hero-value--lg mds-number-lg'
-    : profit
-      ? 'mds-hero-value--profit'
-      : 'mds-hero-value--hero mds-type-display-hero';
+    : 'mds-hero-value--hero mds-type-display-hero';
   return (
-    <span ref={hostRef} className={`mds-hero-value ${profit ? 'mds-hero-value--profit-card ' : ''}${sizeClass}`}>
+    <span ref={hostRef} className={`mds-hero-value ${sizeClass}`}>
       {/* LTR isolation like Money: the full number keeps its logical
           digit order in the RTL line (A1 — «1,245.750» never reads
           «750.1,245»). */}
@@ -122,10 +115,6 @@ function HeroValue({ value, profit = false, unit }: { value?: string; profit?: b
           </>
         )}
       </bdi>
-      {/* 4-dashboard §4.1 (د2): in the profit card the unit «د» is half the
-          number's size and sits inside the run, so it follows the fitted
-          step; the missing «—» keeps no unit (و-2 item 9). */}
-      {profit && unit && !missing ? <span className="mds-hero-unit mds-hero-unit--profit">{unit}</span> : null}
       {missing ? <span className="mds-visually-hidden">{t('money.ariaMissing')}</span> : null}
     </span>
   );
@@ -215,112 +204,6 @@ function HeroSparkline({
   );
 }
 
-/* 4-dashboard §4.1 (ROUND-FIX د2): the profit card's LARGE line — the
-   approved shape, measured from MICRO-DASHBOARD.html (`.hr .ch`): a 358-wide
-   viewBox stretched to the card's full bleed (preserveAspectRatio none, like
-   the hero sparkline), x from 16 to 342 (the approved inset), the line
-   white at size.hero-trend-stroke, the PREVIOUS period behind it in
-   on-anchor-secondary at 55% and size.hero-trend-previous-stroke, the «now»
-   point size.hero-profit-dot in brand-signal with a size.hero-profit-dot-ring
-   of the card's own colour, and the AREA under the line filled with a
-   gradient of on-anchor-secondary (34% at the line's top to 0 at its base).
-   ONE vertical scale for both lines, zero included: all values at or above
-   zero — zero is the base (the area runs to the bottom edge) and the top
-   value sits size.hero-profit-pad under the top (D01); a value below zero —
-   the scale runs from the lowest to the highest with the same pad at both
-   ends, the ZERO line appears at its true place and nothing is filled (D03:
-   «يظهر خط الصفر، والخط ينزل تحته، بلا تعبئة»). A `null` previous point
-   breaks its line (the gap stays in place). The drawing carries no digit,
-   so it stays when amounts are hidden (D02: the charts keep their shapes). */
-const PROFIT_W = 358;
-const PROFIT_X = 16;
-
-function ProfitLine({ values, previous }: { values: readonly number[]; previous?: readonly (number | null)[] }) {
-  const gradient = useId();
-  const H = tokens.size['hero-profit-height'];
-  const pad = tokens.size['hero-profit-pad'];
-  const prev: readonly (number | null)[] = previous ?? [];
-  const known = prev.filter((v): v is number => v !== null && v !== undefined);
-  const lo = Math.min(0, ...values, ...known);
-  const hi = Math.max(0, ...values, ...known);
-  const span = hi - lo;
-  // The approved inset: x 16..342 on the 358 viewBox, one step per point.
-  const x = (i: number, n: number) =>
-    n === 1 ? PROFIT_W - PROFIT_X : PROFIT_X + (i / (n - 1)) * (PROFIT_W - 2 * PROFIT_X);
-  /* y: below-zero values pad the base too; otherwise zero IS the base. */
-  const y = (v: number) => {
-    if (span === 0) return H;
-    const top = pad;
-    const base = lo < 0 ? H - pad : H;
-    return base - ((v - lo) / span) * (base - top);
-  };
-  const pts = (series: readonly number[]) => series.map((v, i) => `${x(i, series.length).toFixed(2)},${y(v).toFixed(2)}`);
-  const line = pts(values);
-  const area = lo >= 0 && values.length >= 2
-    ? `M ${line.join(' L ')} L ${x(values.length - 1, values.length).toFixed(2)} ${H} L ${x(0, values.length).toFixed(2)} ${H} Z`
-    : null;
-  /* The previous period: consecutive runs of known points, each its own
-     polyline (a null point leaves a real gap at its place). */
-  const runs: string[][] = [];
-  let run: string[] = [];
-  prev.forEach((v, i) => {
-    if (v === null || v === undefined) {
-      if (run.length > 1) runs.push(run);
-      run = [];
-      return;
-    }
-    run.push(`${x(i, prev.length).toFixed(2)},${y(v).toFixed(2)}`);
-  });
-  if (run.length > 1) runs.push(run);
-  const end = values.length - 1;
-  return (
-    <svg
-      className="mds-hero-profit-svg"
-      viewBox={`0 0 ${PROFIT_W} ${H}`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <linearGradient id={gradient} x1="0" x2="0" y1="0" y2="1">
-          <stop className="mds-hero-profit-area-top" offset="0" />
-          <stop className="mds-hero-profit-area-end" offset="1" />
-        </linearGradient>
-      </defs>
-      {area ? <path className="mds-hero-profit-area" d={area} fill={`url(#${gradient})`} /> : null}
-      {lo < 0 ? <line className="mds-hero-profit-zero" x1={PROFIT_X} x2={PROFIT_W - PROFIT_X} y1={y(0)} y2={y(0)} vectorEffect="non-scaling-stroke" /> : null}
-      {runs.map((r, i) => (
-        <polyline key={i} className="mds-hero-sparkline-previous mds-hero-profit-previous" points={r.join(' ')} vectorEffect="non-scaling-stroke" />
-      ))}
-      {values.length >= 2 ? (
-        <polyline className="mds-hero-sparkline-line mds-hero-profit-line" points={line.join(' ')} vectorEffect="non-scaling-stroke" />
-      ) : null}
-      {values.length >= 1 ? (
-        /* The «now» point: a zero-length round-capped path (a perfect circle
-           under the stretch), brand-signal with the card's own ring. */
-        <>
-          <path
-            className="mds-hero-profit-dot-ring"
-            d={`M ${x(end, values.length).toFixed(2)} ${y(values[end]).toFixed(2)} L ${x(end, values.length).toFixed(2)} ${y(values[end]).toFixed(2)}`}
-            strokeWidth={tokens.size['hero-profit-dot'] + 2 * tokens.size['hero-profit-dot-ring']}
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            fill="none"
-          />
-          <path
-            className="mds-hero-sparkline-dot"
-            d={`M ${x(end, values.length).toFixed(2)} ${y(values[end]).toFixed(2)} L ${x(end, values.length).toFixed(2)} ${y(values[end]).toFixed(2)}`}
-            strokeWidth={tokens.size['hero-profit-dot']}
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            fill="none"
-          />
-        </>
-      ) : null}
-    </svg>
-  );
-}
-
 /* البند 1 من 1.2 (§2.1): زر الاختصار — أيقونة وكلمة في تعبئة
  * role.hero-action-bg، المرئي 40 داخل لمس 48، وح02 عند الضغط. */
 function HeroActionButton({ action }: { action: HeroSurfaceAction }) {
@@ -355,7 +238,6 @@ export function HeroSurface({
   debt,
   draft,
   trend,
-  start,
   draftScale,
   layout = 'stack',
   actions,
@@ -393,13 +275,6 @@ export function HeroSurface({
    * لبطاقة «مبيعات اليوم» وحدها (§2.3). الزران يعملان حتى في
    * التحميل (§2.2) والبطاقة نفسها لا تُضغط. */
   const headline = layout === 'headline';
-  /* 4-dashboard §4.1 (ROUND-FIX د2): `split` IS the profit card — the approved
-     order top to bottom: the name and the eye, the number, ONE comparison
-     line, the large line with the previous period behind it, «اليوم» and
-     the start date and the key under it, then «دخل» and «خرج» at the bottom
-     with each change beside its number. Without `split` every hero keeps
-     its look. */
-  const profit = !headline && split !== undefined;
   const shownActions = headline ? (actions ?? []).slice(0, 2) : [];
   const headlineRow = useRef<HTMLDivElement>(null);
   const [diffBelow, setDiffBelow] = useState(false);
@@ -475,7 +350,6 @@ export function HeroSurface({
     headline && !shownActions.length ? 'mds-hero-surface--no-actions' : '',
     headline && direction ? 'mds-hero-surface--with-diff' : '',
     split ? 'mds-hero-surface--split' : '',
-    profit ? 'mds-hero-surface--profit' : '',
     className,
   ]
     .filter(Boolean)
@@ -646,17 +520,6 @@ export function HeroSurface({
               <p className="mds-hero-line">
                 <Skeleton variant="caption" />
               </p>
-              {profit ? (
-                /* د2: the chart's place is kept while loading (7: «هيكل بشكل
-                   كل بطاقة») — the same box, no drawing, and the row under it
-                   carries no amount. */
-                <>
-                  <div className="mds-hero-profit-chart mds-hero-profit-chart--placeholder" aria-hidden="true" />
-                  <div className="mds-hero-profit-axis mds-type-micro">
-                    <span>{t('dateWord.today')}</span>
-                  </div>
-                </>
-              ) : null}
             </>
           ) : (
             <>
@@ -692,14 +555,14 @@ export function HeroSurface({
                           className="mds-value-swap-old"
                           key={`o${valueSwap.n}`}
                         >
-                          <HeroValue value={valueSwap.from ?? undefined} profit={profit} unit={trailing} />
+                          <HeroValue value={valueSwap.from ?? undefined} />
                         </span>
                       ) : null}
                       <span
                         className="mds-value-swap-new"
                         key={`n${valueSwap.n ?? 0}`}
                       >
-                        <HeroValue value={value} profit={profit} unit={trailing} />
+                        <HeroValue value={value} />
                       </span>
                       {valueSwap.n !== null ? (
                         <span
@@ -708,9 +571,7 @@ export function HeroSurface({
                         />
                       ) : null}
                     </span>
-                    {/* 4-dashboard §4.1 (د2): the profit card's unit rides
-                        inside the value (it follows the fitted number). */}
-                    {trailing && value !== undefined && !profit ? (
+                    {trailing && value !== undefined ? (
                       <span className="mds-hero-unit">{trailing}</span>
                     ) : null}
                   </span>
@@ -721,7 +582,29 @@ export function HeroSurface({
                   </span>
                 ) : null}
               </p>
-              {profit || direction || debt ? (
+              {split ? (
+                /* ROUND-FIX B4 (design-kit/4-dashboard §4.1): «دخل وخرج» —
+                   the period's IN and OUT in two columns under the diff
+                   line (one column when they do not fit): the word, the
+                   number and its change ratio; the ratio is always white
+                   here. Money carries the hidden bullets. */
+                <div className="mds-hero-split">
+                  {(['in', 'out'] as const).map((side) => (
+                    <div className="mds-hero-split-cell" key={side}>
+                      <span className="mds-hero-split-label mds-type-caption">
+                        {side === 'in' ? getMoneyTexts().inWord : getMoneyTexts().outWord}
+                      </span>
+                      <div className="mds-hero-split-row">
+                        <Money size="section" value={split[side].value} />
+                        {split[side].change ? (
+                          <span className="mds-hero-split-change mds-type-caption-strong">{split[side].change}</span>
+                        ) : null}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+              {direction || debt ? (
                 /* 1.7 ت2.3 + §2.2.3 (ج5): ONE line — the diff (caption 13/20/400
                 on-anchor-secondary), then « · », then the source link
                 (caption-strong 13/20/600 on-anchor, underline) at the line's
@@ -752,54 +635,7 @@ export function HeroSurface({
                   ) : null}
                 </p>
               ) : null}
-              {profit ? (
-                /* 4-dashboard §4.1 (ROUND-FIX د2): the large line, then under it
-                   «اليوم» at the right, the previous period's key between, and
-                   the start date at the left (12/16, on-anchor-secondary). The
-                   key shows with its line only (5.2: no previous period, no
-                   faint line). No digit rides the drawing, so it stays when
-                   the amounts are hidden (D02). */
-                <>
-                  <div className="mds-hero-profit-chart">
-                    {draft && draft.length > 0 ? <ProfitLine values={draft} previous={trend?.previous} /> : null}
-                  </div>
-                  <div className="mds-hero-profit-axis mds-type-micro">
-                    <span>{t('dateWord.today')}</span>
-                    {trend && trend.previous.some((v) => v !== null) ? (
-                      <span className="mds-hero-profit-key">
-                        <i className="mds-hero-profit-key-line" aria-hidden="true" />
-                        {trend.label}
-                      </span>
-                    ) : null}
-                    {start ? <span className="mds-hero-profit-start">{IsolatedText({ text: start })}</span> : null}
-                  </div>
-                </>
-              ) : draft ? (
-                <HeroSparkline values={draft} baseline={draftScale} previous={trend?.previous.filter((v): v is number => v !== null)} />
-              ) : null}
-              {split ? (
-                /* ROUND-FIX B4 (design-kit/4-dashboard §4.1), moved to the
-                   card's END by د2: «دخل وخرج» — the period's IN and OUT in
-                   two columns (one column when they do not fit): the word,
-                   the number and its change ratio BESIDE the number; the
-                   ratio is always white here and leaves with hidden amounts
-                   (D02). Money carries the hidden bullets. */
-                <div className="mds-hero-split">
-                  {(['in', 'out'] as const).map((side) => (
-                    <div className="mds-hero-split-cell" key={side}>
-                      <span className="mds-hero-split-label mds-type-caption">
-                        {side === 'in' ? getMoneyTexts().inWord : getMoneyTexts().outWord}
-                      </span>
-                      <div className="mds-hero-split-row">
-                        <Money size="section" value={split[side].value} whole={split[side].whole} />
-                        {split[side].change && !hidden ? (
-                          <span className="mds-hero-split-change mds-type-caption-strong">{split[side].change}</span>
-                        ) : null}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
+              {draft ? <HeroSparkline values={draft} baseline={draftScale} previous={trend?.previous.filter((v): v is number => v !== null)} /> : null}
             </>
           )}
         </>

@@ -44,11 +44,6 @@
  *   pair says «يفضّل المورد واتساب» / «يفضّل المورد الاتصال». On the
  *   old `links` pair the preferred button is primary and first (ق2).
  *   channels="call" stays the single button.
- * - pair (ROUND-FIX §9, owner 31/12/2026): `channel` is the DEFAULT — the
- *   approved pair (S14: each button in its own channel's colour, places
- *   fixed by D1). `links` is the OLD pair (two secondary buttons, the
- *   preference swaps them): it stays for the pages still drawn with it and
- *   is marked «قديم» in the lab and the README.
  * - status: the line above the buttons — the app's { text, icon }
  *   (off-hours clock / daily-limit ToneWaiting, whose state also sets
  *   disabled). Icon 16 text-secondary, 4, caption text-secondary,
@@ -110,7 +105,7 @@ export function ContactBar({
   disabled = false,
   numberLine = 'top',
   onBeforeOpen,
-  pair = 'channel',
+  pair = 'links',
   offline = false,
   className,
   id,
