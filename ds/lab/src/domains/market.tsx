@@ -8,7 +8,8 @@
 import { useState } from 'react';
 import {
   AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
-  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ContactBar, ContextBar, DeliveryIcon,
+  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ClockIcon, ContactBar, ContextBar, DeliveryIcon,
+  ForwardIcon, FundCashIcon,
   FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
   ListingHeader, MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
   PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ResultLine, ReportSheet, SaveIcon, SearchField, Section,
@@ -810,6 +811,67 @@ function ListingHeaderGarden() {
   );
 }
 
+/**
+ * بقية S12 من مكوّنات موجودة (ROUND-FIX §9 — الوكيل الأول 4هـ): صف المورد
+ * (‏ObjectRow داخل Surface)، «كيف تشتري» (‏Surface density=list + ObjectRow مع
+ * أيقونة)، الوصف، السطر الثابت، وزرا الزائر (‏ContactBar بالزوج الافتراضي).
+ * رؤوس الأقام (‏`.mh` في النموذج: 18/28/600، فوقها 24، أدنى 44) لا مكوّن
+ * يرسمها بعد — هنا مرسومة بأصناف النوع نفسها، وأُثبتت للمالك في التقرير.
+ */
+function S12RestGarden() {
+  const [presses, log] = usePressLog('صف المورد');
+  const heading = { margin: '24px 0 0', minHeight: 44, display: 'flex', alignItems: 'center' } as const;
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صف المورد — ObjectRow داخل Surface</span>
+        <div>
+          <h3 className="mds-type-title-card" style={heading}>المورّد</h3>
+          <Surface density="list">
+            <ObjectRow
+              leading="مؤسسة الخطيب للتغليف"
+              label="مؤسسة الخطيب للتغليف"
+              caption={(
+                <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <SelectedIcon size={16} aria-hidden="true" />
+                  {`${t('supplier.verified')} · 6 إعلانات أخرى`}
+                </span>
+              )}
+              trailing={<ForwardIcon size={16} aria-hidden="true" />}
+              trailingBeside
+              density="tight"
+              onPress={() => log('صف المورد')}
+            />
+          </Surface>
+          {presses ? <PressLog text={presses} /> : null}
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">«كيف تشتري» — Surface density=list + ObjectRow</span>
+        <div>
+          <h3 className="mds-type-title-card" style={heading}>كيف تشتري</h3>
+          <Surface density="list">
+            <ObjectRow leading={<MinOrderIcon size={22} aria-hidden="true" />} label="أقل طلب رولان، ثم 2 فأكثر" />
+            <ObjectRow leading={<DeliveryIcon size={22} aria-hidden="true" />} label="يوصّل إلى عمّان، والزرقاء، وإربد، والمفرق" />
+            <ObjectRow leading={<FundCashIcon size={22} aria-hidden="true" />} label="نقداً، أو CliQ، أو تحويل" />
+            <ObjectRow leading={<MapPinIcon size={22} aria-hidden="true" />} label="حي النزهة، الزرقاء" />
+            <ObjectRow leading={<ClockIcon size={22} aria-hidden="true" />} label="السبت إلى الخميس، 8:00 ص إلى 4:00 م"
+              trailing={<StatusBadge tone="done" label={t('title.now')} />} />
+          </Surface>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الوصف والسطر الثابت</span>
+        <div>
+          <h3 className="mds-type-title-card" style={heading}>{t('editor.description')}</h3>
+          <p className="mds-type-body" style={{ margin: 0 }}>ملصقات حرارية بيضاء 50×30 ملم، تناسب طابعات الباركود المعروفة. الطباعة حسب الطلب خلال يومين.</p>
+          <p className="mds-type-caption" style={{ margin: '24px 0 16px' }}>{t('market.bridgeNote')}</p>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">زرا الزائر — ContactBar (الزوج الافتراضي channel؛ هيكل الشريط السفلي هو placement=sticky في عينة M-09)</span>
+        <ContactBar value="079 123 4567" label="مؤسسة الخطيب للتغليف" />
+      </div>
+    </div>
+  );
+}
+
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
   /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
@@ -826,7 +888,7 @@ export const marketSections: DomainSection[] = [
   /* القسم 6 (السوق M-09): تفاصيل الإعلان — الشريط الفرعي والمعرض واللاصق */
   { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
   /* ROUND-FIX §9: الأشكال المعتمدة التي دخلت المكتبة */
-  { id: 'listing-header', name: t('lab.h.listingHeader'), content: <ListingHeaderGarden /> },
+  { id: 'listing-header', name: t('lab.h.listingHeader'), content: <><ListingHeaderGarden /><S12RestGarden /></> },
   { id: 'place-line', name: t('lab.h.placeLine'), content: <PlaceLineGarden /> },
   { id: 'seller-line', name: t('lab.h.sellerLine'), content: <SellerLineGarden /> },
   { id: 'result-line', name: t('lab.h.resultLine'), content: <ResultLineGarden /> },
