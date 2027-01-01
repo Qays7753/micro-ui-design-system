@@ -24,6 +24,11 @@ const CAPS = 40;
 const AROUND_NAME = 56;
 /** تحت الشريط: المربع أبعد 4 من كل جهة، وأنزل 60. */
 const BELOW = { side: 4, down: 60 };
+/** layout.page-search-padding (the content's inset from the box's start edge). */
+const PADDING = 14;
+/** size.icon-20 — the lens, and space-8 — the lens-to-words gap. */
+const LENS = 20;
+const LENS_GAP = 8;
 
 interface Place {
   right: number;
@@ -72,6 +77,10 @@ export function PageSearch({
   const openerRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(open);
   const [place, setPlace] = useState<Place | null>(null);
+  /** الجملة («ابحث في» + الاسم) لا تتسع في المربع المفتوح (خط 200%، القرار
+   * D10): الكلمة السابقة تتنحى وهو مفتوح والاسم يقف مكانها. حالة مستقلة
+   * عن `place` — ليست خاصية. */
+  const [phraseTight, setPhraseTight] = useState(false);
   const [keyboard, setKeyboard] = useState(0);
   /** أُغلق بالإصبع أو بزر الرجوع: التركيز يرجع إلى المربع بلا إطار حوله. */
   const [calm, setCalm] = useState(false);
@@ -92,7 +101,16 @@ export function PageSearch({
         scale: (full - right - left - CAPS) / (full - CAPS),
         prefix: below ? 0 : (prefixRef.current?.offsetWidth ?? 0),
         tight: !below && (nameRef.current?.offsetWidth ?? 0) > full - right - left - AROUND_NAME,
+        /* D10: the OPEN words box, from the box's own geometry (measured on
+         * 360: 326 − 2·12 − 14 − 20 − 8 − 104 = 156) — the closed box is
+         * narrower by the start buttons' room, so it cannot be read for
+         * this. The phrase needs its two words together; when they do not
+         * fit, the prefix steps aside and the name stands alone. */
       };
+      setPhraseTight(
+        !below
+        && (prefixRef.current?.offsetWidth ?? 0) + (nameRef.current?.offsetWidth ?? 0) > width - 2 * MARGIN - PADDING - LENS - LENS_GAP - left,
+      );
       setPlace((now) =>
         now && (Object.keys(next) as Array<keyof Place>).every((key) => now[key] === next[key]) ? now : next,
       );
@@ -198,6 +216,7 @@ export function PageSearch({
         applied && !open && 'mds-page-search--applied',
         below && 'mds-page-search--below',
         place?.tight && 'mds-page-search--tight',
+        phraseTight && 'mds-page-search--phrase-tight',
         /* شريط الزائر (guestBar): صفحة النتائج تُفسح للمربع المغلق —
            نموذج t-guest (فاصل 64 قبل المحتوى) — كانت قاعدة من خارجه. */
         guestBar && 'mds-page-search--guest',
