@@ -1527,7 +1527,7 @@ export const askSections: DomainSection[] = [
   { id: 'ask-2-special', name: 'اسأل 2 — الحالات الخاصة', content: <Ask2SpecialGarden /> },
   { id: 'ask-2-hidden', name: 'اسأل 2 — المبالغ مخفية', content: <Ask2HiddenGarden /> },
   { id: 'ask-2-failures', name: 'اسأل 2 — الأعطال', content: <Ask2FailuresGarden /> },
-  { id: 'ask-2-batch2', name: 'اسأل 2 — الدفعة 2: البداية والإذن والحد والتكرار والتحسين ومحادثة سابقة', content: <Ask2Batch2Garden /> },
+  { id: 'ask-2-batch2', name: 'اسأل 2 — الدفعة 2: البداية والإذن والحد والتكرار والتحسين ومحادثة سابقة والتذكّر', content: <Ask2Batch2Garden /> },
   { id: 'ask-2-context', name: 'اسأل 2 — داخل اللوحة (السياق)', content: <Ask2PanelContext /> },
   { id: 'ask-limit', name: t('lab.h.askLimit'), content: <AskLimitGarden /> },
   { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },

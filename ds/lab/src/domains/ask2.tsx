@@ -557,7 +557,7 @@ function StartPanel({ log, notice, suggestions = START_SUGGESTIONS, value = '', 
   const [key, setKey] = useState(0);
   return (
     <div className="lab-sheet-stage lab-sheet-stage--viewport">
-      <AskPanel key={key} label="Zman Greens" caption="من: مشروعي الآن" value={value} state={offline ? 'offline' : 'idle'} onChange={() => {}} onSend={() => { log('إرسال'); setKey((k) => k + 1); }} onDismiss={() => { log('إغلاق'); setKey((k) => k + 1); }} onHistory={() => log('السجل')} placeholder="اسأل أو اطلب…" empty welcome="كيف أساعدك اليوم؟" suggestions={suggestions} suggestionsLayout="list" onAllSuggestions={all ? () => log('كل الاقتراحات') : undefined} match={match} onSuggestion={(t) => log(t)} notice={notice} />
+      <AskPanel key={key} label="Zman Greens" caption="من: مشروعي الآن" value={value} state={offline ? 'offline' : 'idle'} onChange={() => {}} onSend={() => { log('إرسال'); setKey((k) => k + 1); }} onDismiss={() => { log('إغلاق'); setKey((k) => k + 1); }} onHistory={() => log('السجل')} supported={false} placeholder="اسأل أو اطلب…" empty welcome="كيف أساعدك اليوم؟" suggestions={suggestions} suggestionsLayout="list" onAllSuggestions={all ? () => log('كل الاقتراحات') : undefined} match={match} onSuggestion={(t) => log(t)} notice={notice} />
     </div>
   );
 }
@@ -576,6 +576,11 @@ function profitUntil(value: string, sales: string, expenses: string, day: string
       { mode: 'total', label: 'الربح', amount: { value } },
     ] }],
   }} />;
+}
+const REMEMBER_ASK = 'لا تحدد لي تسليماً يوم الجمعة، المحل مغلق دائماً';
+const REMEMBER_OK = 'فهمت. لن أقترح تسليماً يوم الجمعة في هذه المحادثة.';
+function consentRemember(log: Log, props: Partial<AskConsentProps> = {}) {
+  return <AskConsent variant="remember" value="المحل مغلق يوم الجمعة" onChange={() => log('تعديل')} onSend={() => log('حفظ')} onRefuse={() => log('لا تحفظ')} {...props} />;
 }
 export function Ask2Batch2Garden() {
   const [, log] = usePressLog('اسأل 2');
@@ -666,6 +671,42 @@ export function Ask2Batch2Garden() {
             <p>نتيجة هذا الشهر حتى الآن <Money value="118.250" />.</p>
           </AskAnswer>
         </AmountVisibilityProvider>
+      </Scene>
+      <Scene id="m01" label="التذكّر: يسأل">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log)}
+      </Scene>
+      <Scene id="m02" label="التذكّر: يعدّل">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log)}
+      </Scene>
+      <Scene id="m03" label="التذكّر: يُحفظ">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log, { busy: true })}
+      </Scene>
+      <Scene id="m04" label="التذكّر: تعذّر">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log, { state: 'failed' })}
+      </Scene>
+      <Scene id="m05" label="التذكّر: حُفظ">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        {consentRemember(log, { state: 'done', onUndo: () => log('تراجع') })}
+      </Scene>
+      <Scene id="m06" label="التذكّر: لم يوافق">
+        <AskUserMessage label={REMEMBER_ASK} />
+        <AskAnswer mark={MARK}>{REMEMBER_OK}</AskAnswer>
+        <AskUserMessage label="لا" />
+        <AskAnswer mark={MARK}>حسناً، لن أحفظه.</AskAnswer>
+      </Scene>
+      <Scene id="m07" label="التذكّر: نص طويل">
+        <AskUserMessage label="انتبه لموضوع التسليم في رمضان" />
+        <AskAnswer mark={MARK}>فهمت.</AskAnswer>
+        {consentRemember(log, { value: 'في رمضان أسلّم الطلبات بين الساعة 8:00 م والساعة 11:00 م فقط، ولا أستقبل طلبات جديدة في آخر 3 أيام منه' })}
       </Scene>
       <Scene id="k01" label="الإذن: أول مرة">
         <AskUserMessage label={ASK_FRN} />
