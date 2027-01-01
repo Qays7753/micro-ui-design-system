@@ -66,6 +66,7 @@ export function ObjectRow({
   leadingTone,
   density = 'regular',
   trailingBeside = false,
+  editable = false,
   label,
   labelEnd,
   caption,
@@ -125,6 +126,7 @@ export function ObjectRow({
     /* البند 269: الكثافة المدمجة المشتركة مع OrderRow. */
     density === 'tight' ? 'mds-object-row--tight' : '',
     trailingBeside ? 'mds-object-row--trailing-beside' : '',
+    editable ? 'mds-object-row--editable' : '',
     isPressed ? 'mds-object-row--pressed' : '',
     landed ? 'mds-object-row--landed' : '',
     selected ? 'mds-object-row--current' : '',
