@@ -16,7 +16,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartRankedItem, ChartRankedProps } from './ChartRanked.types';
-import { ChartTitle } from '../../lib/chart-kit';
+import { ChartTitle, useChartHidden } from '../../lib/chart-kit';
 import './ChartRanked.css';
 
 const MAX_ITEMS = 5;
@@ -24,7 +24,7 @@ const MAX_ITEMS = 5;
 export function ChartRanked({
   label,
   items,
-  hidden = false,
+  hidden: hiddenProp,
   onPress,
   className,
   id,
@@ -32,6 +32,7 @@ export function ChartRanked({
   ref,
   ...rest
 }: ChartRankedProps) {
+  const hidden = useChartHidden(hiddenProp);
   const shown = items.slice(0, MAX_ITEMS);
   const restCount = items.length - shown.length;
   const top = Math.max(...items.map((d: ChartRankedItem) => d.value), 1);

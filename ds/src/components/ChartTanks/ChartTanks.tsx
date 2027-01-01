@@ -8,7 +8,7 @@
  */
 import { useId, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen } from '../../lib/chart-kit/index';
+import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen, useChartHidden } from '../../lib/chart-kit/index';
 import type { ChartTanksProps } from './ChartTanks.types';
 import './ChartTanks.css';
 
@@ -22,7 +22,7 @@ const maskNumbers = (text: string): string => text.replace(/\d[\d,.]*/g, '••
 export function ChartTanks({
   title,
   items,
-  hidden = false,
+  hidden: hiddenProp,
   defaultSelectedId,
   onSelectItem,
   hiddenLabel = HIDDEN_LABEL,
@@ -31,6 +31,7 @@ export function ChartTanks({
   ref,
   ...rest
 }: ChartTanksProps) {
+  const hidden = useChartHidden(hiddenProp);
   const id = useId();
   const listRef = useRef<HTMLUListElement>(null);
   const { seen, onScreen } = useOnScreen(listRef);

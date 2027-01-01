@@ -19,7 +19,7 @@
  */
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen } from '../../lib/chart-kit/index';
+import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen, useChartHidden } from '../../lib/chart-kit/index';
 import { tokens } from '../../tokens/tokens';
 import type { ChartQuadProps } from './ChartQuad.types';
 import './ChartQuad.css';
@@ -77,13 +77,14 @@ export function ChartQuad({
   title,
   center,
   items,
-  hidden = false,
+  hidden: hiddenProp,
   hiddenLabel = HIDDEN_LABEL,
   missingLabel = MISSING_LABEL,
   className,
   ref,
   ...rest
 }: ChartQuadProps) {
+  const hidden = useChartHidden(hiddenProp);
   const titleId = useId();
   const listRef = useRef<HTMLUListElement>(null);
   const { seen } = useOnScreen(listRef);

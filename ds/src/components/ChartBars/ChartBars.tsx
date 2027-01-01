@@ -28,7 +28,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
-import { ChartTitle, axisCeiling, labelHidden, labelModeFor } from '../../lib/chart-kit';
+import { ChartTitle, axisCeiling, labelHidden, labelModeFor, useChartHidden } from '../../lib/chart-kit';
 import './ChartBars.css';
 
 /** The slot's share of the plot height, as a percentage string. */
@@ -50,13 +50,14 @@ export function ChartBars({
   best,
   previous,
   axis = false,
-  hidden = false,
+  hidden: hiddenProp,
   className,
   id,
   style,
   ref,
   ...rest
 }: ChartBarsProps) {
+  const hidden = useChartHidden(hiddenProp);
   const plot = useRef<HTMLDivElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
   /* 4-dashboard §4.4 (ROUND-FIX د3): on the axis chart the pressed day KEEPS
@@ -357,11 +358,15 @@ export function ChartBars({
         <div className="mds-chart-bars-body">
           {plotBox}
           <span className="mds-chart-bars-axis" aria-hidden="true">
-            {[top, top / 2, 0].map((v) => (
-              <span key={v} className="mds-chart-bars-axis-number">
-                <Money value={v} whole unit="none" size="inherit" />
-              </span>
-            ))}
+            {/* D02: hidden amounts leave the axis column empty — the lines
+                stay, the figures go (no «•••» on the axis). */}
+            {hidden
+              ? null
+              : [top, top / 2, 0].map((v) => (
+                  <span key={v} className="mds-chart-bars-axis-number">
+                    <Money value={v} whole unit="none" size="inherit" />
+                  </span>
+                ))}
           </span>
         </div>
       ) : (

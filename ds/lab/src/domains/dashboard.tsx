@@ -197,7 +197,7 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
         draft={loss ? LOSS_NOW : PROFIT_NOW}
         trend={{ previous: loss ? LOSS_PREVIOUS : PROFIT_PREVIOUS, label: 'الشهر الماضي' }}
         start="1 آذار"
-        onChange={setHidden}
+        onChange={(visible) => setHidden(!visible)}
       />
       <NeedsYou
         dots

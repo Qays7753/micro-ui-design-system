@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react';
+import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { describe, expect, it } from 'vitest';
 import { ChartQuad, quarterSize, quadTextCramped } from './ChartQuad';
 import type { ChartQuadProps } from './ChartQuad.types';
@@ -69,5 +70,21 @@ describe('ChartQuad', () => {
     expect(quadTextCramped(126, 126, 4)).toBe(true);
     // jsdom (لا قياس): صفرا العرض والارتفاع ليسا ضيقاً.
     expect(quadTextCramped(0, 0, 4)).toBe(false);
+  });
+  it('عين البطل عامة (D02): داخل مزوّد الإخفاء تُخفى أرقام الرسوم وإن لم يمرّرها المضيف', () => {
+    const global = render(
+      <AmountVisibilityProvider hidden>
+        <ChartQuad {...make([210, 160, 43, 45])} />
+      </AmountVisibilityProvider>,
+    ).container;
+    expect(global.textContent).not.toMatch(/\d/);
+    expect(global.querySelectorAll('.mds-chart-quad-quarter--none')).toHaveLength(0);
+    // والخاصية الصريحة تغلب المزوّد.
+    const explicit = render(
+      <AmountVisibilityProvider hidden>
+        <ChartQuad {...make([210, 160, 43, 45])} hidden={false} />
+      </AmountVisibilityProvider>,
+    ).container;
+    expect(explicit.textContent).toContain('210');
   });
 });

@@ -16,7 +16,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartStackedPart, ChartStackedProps } from './ChartStacked.types';
-import { ChartTitle } from '../../lib/chart-kit';
+import { ChartTitle, useChartHidden } from '../../lib/chart-kit';
 import './ChartStacked.css';
 
 const MAX_PARTS = 4;
@@ -24,13 +24,14 @@ const MAX_PARTS = 4;
 export function ChartStacked({
   label,
   items,
-  hidden = false,
+  hidden: hiddenProp,
   className,
   id,
   style,
   ref,
   ...rest
 }: ChartStackedProps) {
+  const hidden = useChartHidden(hiddenProp);
   const parts = items.slice(0, MAX_PARTS);
   const total = Math.max(parts.reduce((s, d: ChartStackedPart) => s + d.value, 0), 1);
 

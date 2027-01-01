@@ -23,6 +23,7 @@ import { tokens } from '../../tokens/tokens';
 import { Money } from '../Money/index';
 import type { ChartLinePoint, ChartLineProps } from './ChartLine.types';
 import './ChartLine.css';
+import { useChartHidden } from '../../lib/chart-kit/index';
 
 const W = 320;
 const H = 160;
@@ -32,13 +33,14 @@ const PAD = DOT_R + STROKE;
 
 export function ChartLine({
   items,
-  hidden = false,
+  hidden: hiddenProp,
   className,
   id,
   style,
   ref,
   ...rest
 }: ChartLineProps) {
+  const hidden = useChartHidden(hiddenProp);
   const plot = useRef<HTMLDivElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
 
