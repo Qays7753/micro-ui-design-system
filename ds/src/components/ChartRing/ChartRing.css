@@ -98,8 +98,10 @@
   align-items: center;
   gap: 0 var(--mds-space-8);
   inline-size: 100%;
-  min-block-size: var(--mds-size-touch-min);
-  padding: var(--mds-space-4) var(--mds-space-16);
+  /* الصف 44 بلا حشوة عمودية كما في النموذج (.tb label: min-height 44،
+     padding 0 16) — لوحة المؤشرات 2.0 §4.5، D01. */
+  min-block-size: var(--mds-size-chart-ring-row);
+  padding: 0 var(--mds-space-16);
   border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
   text-align: start;
 }
@@ -124,7 +126,8 @@
 
 .mds-chart-ring-name {
   flex: 1;
-  font-weight: var(--mds-type-label-weight);
+  /* اسم البند 16/400 كما في النموذج (.tb .na) — D01. */
+  font-weight: var(--mds-type-body-weight);
 }
 
 .mds-chart-ring-change {
