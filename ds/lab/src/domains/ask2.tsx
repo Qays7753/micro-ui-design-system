@@ -3,11 +3,11 @@
  * برقم صورة النموذج (states/<id>-360.html) فتُقاس بها على 360؛ تركيبها
  * ونصوصها كما في النموذج (`shared/live.js` في دفعه) حرفاً حرفاً. المكتبة
  * شكل: علامة الرسالة يرسلها التطبيق (القرار 93)، وهي هنا من المكوّن نفسه. */
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
   AmountVisibilityProvider, AskAnswer, AskComputedResult, AskDraftCard, AskLimit, AskNavResult, AskPanel, AskPoints,
   AskConsent, AskReplies, AskSection, AskUserMessage, BackIcon, Button, ChartIcon, CopyIcon, FundWalletIcon, IconButton, MicroLogo, Money,
-  ObjectRow, OpExpenseIcon, PageHeader, Section, StepList, Surface, Toggle, Well, moneyIconFor,
+  ObjectRow, OpSaleIcon, OpExpenseIcon, PageHeader, Section, StepList, Surface, Toggle, Well, moneyIconFor,
   IsolatedText,
 } from '@micro/ds';
 import type { AskConsentProps } from '@micro/ds';
@@ -551,11 +551,78 @@ function decisionNumbers(log: Log) {
     </AskSection>
   );
 }
+const START_SUGGESTIONS = [{ text: 'كم ربحت هذا الشهر؟', icon: 'chart' as const }, { text: 'سجّل مصروف 12 ديناراً للتغليف', icon: 'note' as const }, { text: 'كيف أزيد ربحي؟', icon: 'advice' as const }];
+/** لوحة البداية (s01–s08): اللوحة الحقيقية بترحيبها واقتراحاتها في قائمة وسطر المهم. */
+function StartPanel({ log, notice, suggestions = START_SUGGESTIONS, value = '', match, all = true, offline }: { log: Log; notice?: { label: string; tone?: 'waiting' | 'neutral'; onPress: () => void }; suggestions?: ({ text: string; icon: 'chart' | 'note' | 'advice' } | string)[]; value?: string; match?: string; all?: boolean; offline?: boolean }) {
+  const [key, setKey] = useState(0);
+  return (
+    <div className="lab-sheet-stage lab-sheet-stage--viewport">
+      <AskPanel key={key} label="Zman Greens" caption="من: مشروعي الآن" value={value} state={offline ? 'offline' : 'idle'} onChange={() => {}} onSend={() => { log('إرسال'); setKey((k) => k + 1); }} onDismiss={() => { log('إغلاق'); setKey((k) => k + 1); }} onHistory={() => log('السجل')} placeholder="اسأل أو اطلب…" empty welcome="كيف أساعدك اليوم؟" suggestions={suggestions} suggestionsLayout="list" onAllSuggestions={all ? () => log('كل الاقتراحات') : undefined} match={match} onSuggestion={(t) => log(t)} notice={notice} />
+    </div>
+  );
+}
+/** بطاقة المصروف في التكرار (u01–u05). */
+function draftCard(log: Log, props: Partial<ComponentProps<typeof AskDraftCard>> = {}) {
+  return <AskDraftCard title="تسجيل مصروف" icon={<OpExpenseIcon size={20} />} value={12} direction="out" rows={[{ label: 'النوع', value: 'تغليف' }, { label: 'من', value: 'النقد' }, { label: 'التاريخ', value: 'اليوم' }]} onPress={() => log('تأكيد')} onEdit={() => log('تعديل')} onCancel={() => log('إلغاء')} {...props} />;
+}
 export function Ask2Batch2Garden() {
   const [, log] = usePressLog('اسأل 2');
   const copy = copyAction(log);
   return (
     <div>
+      <Scene id="s01" label="البداية: فات موعده">
+        <StartPanel log={log} notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => log('الدفعة المتأخرة') }} />
+      </Scene>
+      <Scene id="s02" label="البداية: مهم اليوم">
+        <StartPanel log={log} notice={{ label: '3 طلبات تسليمها اليوم، أولها 9:00 ص', onPress: () => log('طلبات اليوم') }} />
+      </Scene>
+      <Scene id="s03" label="البداية: لا شيء مهم">
+        <StartPanel log={log} />
+      </Scene>
+      <Scene id="s04" label="البداية: مبالغ مخفية">
+        <AmountVisibilityProvider hidden>
+          <StartPanel log={log} notice={{ label: 'لك مبلغ عند خالد الزعبي منذ أسبوعين', onPress: () => log('المبلغ المتأخر') }} />
+        </AmountVisibilityProvider>
+      </Scene>
+      <Scene id="s05" label="البداية: مشروع جديد">
+        <StartPanel log={log} suggestions={[{ text: 'سجّل بيع 25 ديناراً', icon: 'note' }, { text: 'كيف أضيف منتجاً؟', icon: 'advice' }, { text: 'ماذا أسجّل أولاً؟', icon: 'chart' }]} />
+      </Scene>
+      <Scene id="s06" label="البداية: طلب تأخر">
+        <StartPanel log={log} notice={{ label: 'طلب «توزيعة عرس، عصاريات وشموع وبطاقات بأسماء الضيوف» تأخر تسليمه يومين', tone: 'waiting', onPress: () => log('الطلب المتأخر') }} />
+      </Scene>
+      <Scene id="s07" label="البداية: أثناء الكتابة بلا إنترنت">
+        <StartPanel log={log} notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => log('الدفعة المتأخرة') }} value="ربح" match="ربح" all={false} suggestions={['كم ربحت هذا الشهر؟', 'لماذا نقص ربحي؟', 'كيف أزيد ربحي؟']} />
+      </Scene>
+      <Scene id="s08" label="البداية: بلا إنترنت">
+        <StartPanel log={log} notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => log('الدفعة المتأخرة') }} offline />
+      </Scene>
+      <Scene id="u01" label="التكرار: مصروف ثانٍ">
+        <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+        <AskAnswer mark={MARK}>قبل أن تؤكد: هل هذا مصروف ثانٍ؟</AskAnswer>
+        {draftCard(log, { previous: { label: 'تغليف، من النقد،', time: 'اليوم 10:15\u00A0ص', value: <Money value="12.000" direction="out" fils="small" />, onPress: () => log('العملية السابقة') } })}
+      </Scene>
+      <Scene id="u03" label="التكرار: مبالغ مخفية">
+        <AmountVisibilityProvider hidden>
+          <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+          <AskAnswer mark={MARK}>قبل أن تؤكد: هل هذا مصروف ثانٍ؟</AskAnswer>
+          {draftCard(log, { previous: { label: 'تغليف، من النقد،', time: 'اليوم 10:15\u00A0ص', value: <Money value="12.000" direction="out" fils="small" />, onPress: () => log('العملية السابقة') } })}
+        </AmountVisibilityProvider>
+      </Scene>
+      <Scene id="u02" label="التكرار: بيع ثانٍ">
+        <AskUserMessage label="بعت توزيعة عصارية لرنا بـ 45 ديناراً بالدين" />
+        <AskAnswer mark={MARK}>قبل أن تؤكد: هل هذا بيع ثانٍ؟</AskAnswer>
+        <AskDraftCard title="تسجيل بيع" icon={<OpSaleIcon size={20} />} value={45} direction="in" rows={[{ label: 'المنتج', value: 'توزيعة عصارية' }, { label: 'الزبون', value: 'رنا العبادي' }, { label: 'الدفع', value: 'بالدين' }]} previous={{ label: 'توزيعة عصارية، رنا العبادي،', time: 'أمس 5:30\u00A0م', value: <Money value="45.000" direction="in" />, onPress: () => log('العملية السابقة') }} onPress={() => log('تأكيد')} onEdit={() => log('تعديل')} onCancel={() => log('إلغاء')} />
+      </Scene>
+      <Scene id="u04" label="التكرار: سُجّلت">
+        <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+        <AskAnswer mark={MARK}>سجّلت المصروف الثاني.</AskAnswer>
+        {draftCard(log, { state: 'saved', note: 'النقد', onUndo: () => log('تراجع') })}
+      </Scene>
+      <Scene id="u05" label="التكرار: أُلغيت">
+        <AskUserMessage label="سجّل مصروف 12 ديناراً للتغليف" />
+        <AskAnswer mark={MARK}>لم أسجّل شيئاً. المصروف الأول كما هو.</AskAnswer>
+        {draftCard(log, { state: 'cancelled' })}
+      </Scene>
       <Scene id="k01" label="الإذن: أول مرة">
         <AskUserMessage label={ASK_FRN} />
         <AskAnswer mark={MARK}>{CONSENT_LINE}</AskAnswer>
