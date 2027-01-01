@@ -12,17 +12,10 @@
 /* The plot: the full width, the chart's height. The drawing area (all
    bar geometry) is its top part — chart-height MINUS the label band —
    and the label band (خ3: below the drawing, never inside it) fills the
-   rest. m21 keeps its contract: the labels sit inside the box.
-   4-dashboard §3 (ROUND-FIX د1): time runs LEFT to RIGHT in every Micro
-   chart — the OLDEST slot on the left, the NEWEST (the latest bar) on the
-   right. The page is RTL, so a plain row would set the first item at the
-   right; row-reverse puts DOM order (oldest first, the order the screen
-   reader hears) along the arrow of time. Text and digits inside keep
-   their own RTL flow (§3: «النص والأرقام داخل الرسم كما هي»). */
+   rest. m21 keeps its contract: the labels sit inside the box. */
 .mds-chart-bars-plot {
   position: relative;
   display: flex;
-  flex-direction: row-reverse;
   align-items: flex-start;
   block-size: var(--mds-size-chart-height);
   min-inline-size: 0;
@@ -194,29 +187,22 @@
 
 /* خ3: أول تسمية وآخرها تمتدان إلى داخل الرسم (صفحة إضافية بعرض خانة
    نحو مركز الرسم) فلا تقص عند إطار اللوحة حين تضيق الخانة («026») —
-   النص يحتضن حافة الإطار ويمتد إلى الداخل، لا يخرج من البطاقة.
-   4-dashboard §3 (د1): مع انقلاب الزمن صار الأول (الأقدم) على اليسار
-   والآخر (الأحدث) على اليمين — الأولى تمتد يميناً وتحاضن حافة اليسار،
-   والآخر تمتد يساراً وتحاضن حافة اليمين. */
-/* R4/3: the LATEST takes the same second page toward the inside even when
- * it is not the last slot (a series that still has days ahead of it): it
- * sits toward the right now, so the page runs to the left. Written BEFORE
- * the two edge rules: at an edge slot the edge rule wins (the same
- * specificity, the later one applies), so a latest that is also the first
- * slot keeps the first slot's page. */
-.mds-chart-bars-slot[data-ds-label='latest'] .mds-chart-bars-label {
+   النص يحتضن حافة الإطار ويمتد إلى الداخل، لا يخرج من البطاقة. */
+.mds-chart-bars-slot:first-child .mds-chart-bars-label {
   inset-inline-end: calc(-1 * 100%);
   justify-content: flex-start;
 }
 
-.mds-chart-bars-slot:first-child .mds-chart-bars-label {
+.mds-chart-bars-slot:last-child .mds-chart-bars-label {
   inset-inline-start: calc(-1 * 100%);
   justify-content: flex-end;
 }
 
-.mds-chart-bars-slot:last-child .mds-chart-bars-label {
-  inset-inline-end: calc(-1 * 100%);
-  justify-content: flex-start;
+/* R4/3: the LATEST takes the same second page toward the inside even when
+ * it is not the last slot (a series that still has days ahead of it). */
+.mds-chart-bars-slot[data-ds-label='latest'] .mds-chart-bars-label {
+  inset-inline-start: calc(-1 * 100%);
+  justify-content: flex-end;
 }
 
 .mds-chart-bars-label-text {

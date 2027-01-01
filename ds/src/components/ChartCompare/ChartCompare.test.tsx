@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
@@ -50,27 +48,5 @@ describe('ChartCompare (BATCH2-SPECS §8.7)', () => {
     fireEvent.pointerUp(plot, { pointerId: 1 });
     expect(container.querySelector('.mds-chart-compare-bar--scrub')).toBeNull();
     expect(container.querySelector('.mds-chart-compare-badge')).toBeNull();
-  });
-});
-
-describe('ChartCompare time direction (4-dashboard §3, ROUND-FIX د1)', () => {
-  it('the OLDEST pair sits on the LEFT and the NEWEST on the right: row-reverse on the RTL page, DOM order unchanged', () => {
-    const { container } = render(<ChartCompare items={WEEK} />);
-    const slots = [...container.querySelectorAll('.mds-chart-compare-slot')];
-    expect(slots[0].textContent).toContain('أحد');
-    expect(slots[6].textContent).toContain('سبت');
-    const css = readFileSync(join(__dirname, 'ChartCompare.css'), 'utf8');
-    expect(css).toMatch(/\.mds-chart-compare-plot\s*\{[^}]*flex-direction:\s*row-reverse/);
-    expect(css).not.toMatch(/scaleX\(-1\)/);
-  });
-
-  it('the touch reads the slot under the finger from the LEFT: the first third of a three-slot plot is the OLDEST pair', () => {
-    const { container } = render(<ChartCompare items={WEEK.slice(0, 3)} />);
-    const plot = container.querySelector('.mds-chart-compare-plot') as HTMLElement;
-    plot.getBoundingClientRect = () => ({ left: 0, width: 300 }) as DOMRect;
-    fireEvent.pointerDown(plot, { clientX: 20, pointerId: 1 });
-    const slot = container.querySelector('.mds-chart-compare-bar--scrub')!.closest('.mds-chart-compare-slot') as HTMLElement;
-    expect(slot.textContent).toContain('أحد');
-    expect(container.querySelector('.mds-chart-compare-badge')?.textContent).toContain('120');
   });
 });

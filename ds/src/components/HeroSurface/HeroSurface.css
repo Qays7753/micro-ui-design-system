@@ -237,11 +237,9 @@
   color: var(--mds-color-on-anchor);
 }
 
-/* عمودان لا يتسعان (كل خط 200%: الحاوية 15rem = 240 على 100% و480 على
-   200%، وصندوق المحتوى 256 على 320 و326 على 390 — د1: صورتا D01 وD06
-   تعرضان العمودين جنباً إلى جنب على 390 و320، فالعتبة تحت 256 على 100%)
-   فيصير العمودان سطرين، والفاصل بينهما فوق الثاني. */
-@container (max-width: 15rem) {
+/* عمودان لا يتسعان (320، وكل خط 200%: الحاوية 16rem = 256 على 100%
+   و512 على 200%) فيصير العمودان سطرين، والفاصل بينهما فوق الثاني. */
+@container (max-width: 16rem) {
   .mds-hero-split {
     grid-template-columns: 1fr;
   }
@@ -413,10 +411,12 @@
   stroke: var(--mds-role-chart-now-point);
 }
 
-/* 4-dashboard §3 (ROUND-FIX د1): the RTL mirror that put the latest value
-   at the reading end is REMOVED — time runs left to right in every Micro
-   chart, so the svg's own order (oldest left, the «now» dot right) stands
-   in both directions. */
+/* RTL (the system's first direction): the series mirrors so the LATEST
+   value — the endpoint dot — sits at the reading end; time flows with the
+   reading direction. Geometric mirror only, the dot stays a circle. */
+:root[dir='rtl'] .mds-hero-sparkline svg {
+  transform: scaleX(-1);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .mds-hero-visual {
@@ -664,199 +664,4 @@
    ظاهر، ومكان التراكوتا محجوزاً — السطح نفسه مع هيكل الرقم. */
 .mds-hero-surface--headline .mds-hero-headline-spark--placeholder {
   flex: 1 1 auto;
-}
-
-/* ============================================================
- * 4-dashboard §4.1 (ROUND-FIX د2) — the approved PROFIT card
- * (MICRO-DASHBOARD.html `.hr`, measured on D01/D02/D03/D06): the card
- * keeps its radius-lg corners (16 measured on the pictures), padding
- * 20 · 16 · 0, the label line at `caption`, the number 44/52
- * (type.display-profit) with a unit of half its size, the comparison line
- * 20 high right under the number, the large line full-bleed 132 high, the
- * row under it 12/16 with 10 under, then «دخل» and «خرج» from edge to edge.
- * Every hero without `split` keeps its look.
- * ========================================================== */
-.mds-hero-surface--profit {
-  padding: var(--mds-space-20) var(--mds-space-16) 0;
-}
-
-/* The name line: 13/20 on-anchor-secondary (the approved `.s`), the eye
-   at its end as before. */
-/* The name line grows with the large font (the fixed 20 of the other heroes
-   would push a wrapped name out of the card at 200%); the eye's 48 touch box
-   keeps its 20 margin box, so the line stays 20 on the 100% font. */
-.mds-hero-surface--profit .mds-hero-header {
-  height: auto;
-  min-height: var(--mds-type-caption-line);
-}
-
-.mds-hero-surface--profit .mds-hero-toggle {
-  margin-block: calc((var(--mds-type-caption-line) - var(--mds-size-touch-min)) / 2);
-}
-
-.mds-hero-surface--profit .mds-hero-label {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  font-weight: var(--mds-type-caption-weight);
-}
-
-/* The 44 number: Rubik 500 (type.display-profit — its own quartet here,
-   the headline name's precedent); the fit writes a smaller token when it
-   does not fit. */
-.mds-hero-value--profit {
-  font-family: var(--mds-type-display-profit-font);
-  font-size: var(--mds-fit-size, var(--mds-type-display-profit-size));
-  line-height: var(--mds-fit-line, var(--mds-type-display-profit-line));
-  font-weight: var(--mds-type-display-profit-weight);
-}
-
-/* Its unit «د»: half the number's size (it sits inside the run, so the
-   fitted step carries it), the card's ink at 70%. */
-.mds-hero-unit--profit {
-  margin-inline-start: var(--mds-space-4);
-  font-family: var(--mds-type-body-strong-font);
-  font-size: 0.5em;
-  line-height: 1;
-  font-weight: var(--mds-type-body-strong-weight);
-  color: var(--mds-color-on-anchor);
-  opacity: 0.7;
-}
-
-/* The comparison line: ONE caption line (20) right under the number — the
-   approved card has no gap there; it keeps its height when the app sends
-   no sentence (D02: the sentence leaves, its place stays). */
-.mds-hero-surface--profit .mds-hero-line {
-  margin-block-start: 0;
-  min-block-size: var(--mds-type-caption-line);
-}
-
-/* The large line: full bleed (the card's inline padding is returned), 12
-   under the comparison line, size.hero-profit-height high. */
-.mds-hero-profit-chart {
-  block-size: var(--mds-size-hero-profit-height);
-  margin-block-start: var(--mds-space-12);
-  margin-inline: calc(-1 * var(--mds-space-16));
-}
-
-.mds-hero-profit-svg {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  overflow: visible;
-}
-
-/* The area under the line: on-anchor-secondary from 34% at the line's top
-   to nothing at its base (the approved gradient over the path's own box). */
-.mds-hero-profit-area-top {
-  stop-color: var(--mds-color-on-anchor-secondary);
-  stop-opacity: 0.34;
-}
-
-.mds-hero-profit-area-end {
-  stop-color: var(--mds-color-on-anchor-secondary);
-  stop-opacity: 0;
-}
-
-/* The previous period behind the line: its approved strength (was the
-   anchor's own 14% flash — «barely visible»). */
-.mds-hero-profit-previous {
-  stroke: var(--mds-color-on-anchor-secondary);
-  stroke-opacity: 0.55;
-  fill: none;
-}
-
-.mds-hero-profit-line {
-  stroke: var(--mds-color-on-anchor);
-  stroke-width: var(--mds-size-hero-trend-stroke);
-  fill: none;
-}
-
-/* D03: the zero line at its true place, the same ink at 35%. */
-.mds-hero-profit-zero {
-  stroke: var(--mds-color-on-anchor-secondary);
-  stroke-opacity: 0.35;
-}
-
-/* The «now» point's ring: the card's own colour, size.hero-profit-dot-ring
-   wide around the brand-signal point (the approved box-shadow). */
-.mds-hero-profit-dot-ring {
-  stroke: var(--mds-color-brand-anchor);
-}
-
-/* The row under the line: «اليوم» at the right, the key between, the start
-   date at the left — 12/16 in the caption's weight, 10 under. */
-.mds-hero-profit-axis {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mds-space-4) var(--mds-space-12);
-  padding-block-end: var(--mds-space-10);
-  color: var(--mds-color-on-anchor-secondary);
-  font-weight: var(--mds-type-caption-weight);
-}
-
-.mds-hero-profit-key {
-  display: inline-flex;
-  align-items: center;
-  /* 6 = 4 + 2: the approved gap between the dash and its word. */
-  gap: calc(var(--mds-space-4) + var(--mds-space-2));
-}
-
-.mds-hero-profit-key-line {
-  inline-size: var(--mds-size-hero-profit-key);
-  border-block-start: var(--mds-border-signal-line) solid currentColor;
-  opacity: 0.6;
-}
-
-/* The large font (the row's words double, the card's width does not): the
-   key takes its own line under the two dates, centred. 15rem separates the
-   two cases on every width (the content box is 256 on 320 and 326 on 390;
-   D01 and D06 draw the three on one line at 100%, and 15rem is 240 there
-   and 480 on the 200% font). */
-@container (max-width: 15rem) {
-  .mds-hero-profit-axis {
-    justify-content: space-between;
-  }
-
-  .mds-hero-profit-key {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: center;
-  }
-}
-
-/* «دخل» and «خرج» close the card: no gap above their top rule, and the
-   cell's inline padding is the card's 16 (was the 20 hero padding). */
-.mds-hero-surface--profit .mds-hero-split {
-  margin-block-start: 0;
-  margin-inline: calc(-1 * var(--mds-space-16));
-}
-
-.mds-hero-surface--profit .mds-hero-split-cell {
-  padding: var(--mds-space-12) var(--mds-space-16) var(--mds-space-14);
-}
-
-/* The amounts «890 د» and «640 د»: 22/30 at the number's own 500 weight
-   (the approved `.nm.v` — measured on D01: stems 5–6 at 2x, the 600
-   weight draws 7). */
-.mds-hero-surface--profit .mds-hero-split-row .mds-money {
-  font-weight: var(--mds-type-display-profit-weight);
-}
-
-/* D02: the hidden «••••» in the amounts is the card's ink, like the number's
-   own (the approved picture draws both white). */
-.mds-hero-surface--profit .mds-hero-split-row .mds-money--hidden {
-  color: var(--mds-color-on-anchor);
-}
-
-/* The change beside the number: 13/20/600 in the card's ink, its digits
-   in the number font (the approved `<bdi class="nm">`). */
-.mds-hero-surface--profit .mds-hero-split-change {
-  font-family: var(--mds-type-display-profit-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-display-profit-weight);
-  font-variant-numeric: tabular-nums;
 }
