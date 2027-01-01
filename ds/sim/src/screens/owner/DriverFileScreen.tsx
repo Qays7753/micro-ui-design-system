@@ -101,9 +101,9 @@ export function DriverFileScreen() {
             >
               <SaveIcon size={24} weight={driver.favorite ? 'fill' : 'regular'} />
             </IconButton>
-            /* أمر الجولة 3 البند 6: الشاشة مشتركة (المالك من الدليل
-               والسائق من «اعرض ملفي») — المالك في كل صفحاته كما هو
-               (زر اسأل التفاعلي)، والسائق والمراجع شعار ساكن. */
+            {/* أمر الجولة 3 البند 6: الشاشة مشتركة (المالك من الدليل
+                والسائق من «اعرض ملفي») — المالك في كل صفحاته كما هو
+                (زر اسأل التفاعلي)، والسائق والمراجع شعار ساكن. */}
             {state.role && state.role !== 'owner' ? (
               <BarLogo />
             ) : (
@@ -406,7 +406,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
       ) : paused ? (
         <SimActionBar>
           <ActionBar label="لا يستقبل طلبات" disabled onPress={() => {}} />
-          <ContactBar value={driver.phone} label={driver.name} />
+          <ContactBar value={driver.phone} label={driver.name} pair="links" />
         </SimActionBar>
       ) : (
         <SimActionBar>
@@ -422,7 +422,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
               dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'driverFile' });
             }}
           />
-          <ContactBar value={driver.phone} label={driver.name} />
+          <ContactBar value={driver.phone} label={driver.name} pair="links" />
         </SimActionBar>
       )}
     </>

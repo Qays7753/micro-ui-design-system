@@ -455,6 +455,7 @@ export function ListingDetailScreen() {
             status={offHours ? { text: MK.details.offHours(hoursText(listing)) } : dailyLimit ? { text: MK.details.dailyLimit } : undefined}
             disabled={dailyLimit}
             numberLine="bottom"
+            pair="links"
             showNumber={revealed}
             message={whatsappMessage(listing, needsQty && qty > (listing.minOrderQty ?? 0) ? { n: qty, unit: unitWithCount(qty, listing.unit) } : undefined)}
             onBeforeOpen={async () => {

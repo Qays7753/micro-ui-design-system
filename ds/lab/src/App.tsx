@@ -42,8 +42,17 @@ import { domainSections } from './domains';
 import { MicroLogoBareStage, MicroLogoSection, LogoFirstSection, microLogoBareParams } from './micro-logo';
 /* جولة الخامس (عيب الجزء 1): مشهد معزول لدليل بكسل محرف الإرسال/الإيقاف. */
 import { AskGlyphStage, askGlyphParams } from './ask-glyph-stage';
+/* جولة المكوّنات (ROUND-FIX §9، الوكيل الرابع ه2): معرض المكوّنات — صفحة
+   واحدة تعيد استعمال عيّنات الفهرس نفسها؛ ملف مستقل. */
+import { ComponentGallery } from './component-gallery';
 import { MicroLogoTip } from '@micro/ds';
 import './app.css';
+
+/* لوحة المؤشرات §4.1 (د2): مسارا خط الربح في الصورة المعتمدة D01 —
+   خمسة عشر يوماً، الربح المتراكم من الصفر (المحور من الصفر: y = 132 −
+   القيمة)، والفترة الماضية على المقياس نفسه. */
+const PROFIT_NOW = [43.4, 38, 46.9, 55.3, 53.5, 63.1, 70.8, 69.6, 79.5, 88.2, 94.7, 93.5, 104.6, 111.5, 118];
+const PROFIT_PREVIOUS = [46.3, 46.3, 45.1, 52.3, 57.7, 56.5, 64.3, 69, 67.8, 74.4, 78.6, 85.2, 88.5, 94.1, 100.1];
 
 const FUND_ICONS = {
   cash: FundCashIcon,
@@ -258,7 +267,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
         <div className="lab-bar-stage" data-ds-check="context-bar-more">
           <ContextBar
             label="حجز 1042"
-            leading={<IconButton label="رجوع" onPress={() => {}}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>}
+            leading={<IconButton label="رجوع" onPress={() => {}}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>}
             onMore={() => {}}
             trailing={<AskButton onPress={onAsk} />}
           />
@@ -1091,11 +1100,10 @@ const NOTIF_DEMO_IDS = {
   const [confirmSampleKey, setConfirmSampleKey] = useState(0);
   const [toastText, setToastText] = useState<string | null>(null);
   const [pageState, setPageState] = useState<'normal' | 'loading' | 'empty'>('normal');
-  const [view, setView] = useState<'compose' | 'catalog'>(() =>
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'catalog'
-      ? 'catalog'
-      : 'compose',
-  );
+  const [view, setView] = useState<'compose' | 'catalog' | 'gallery'>(() => {
+    const param = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('view') : null;
+    return param === 'catalog' ? 'catalog' : param === 'gallery' ? 'gallery' : 'compose';
+  });
   /* 3ب.0 (owner note 2026-11-27): the compose view fills the phone screen as
      a real app and the lab tools fold behind one small button that opens a
      Sheet. ?tools=1 pins the classic strip above the framed screen — the
@@ -1247,7 +1255,7 @@ const NOTIF_DEMO_IDS = {
               <div className="lab-account-subbar">
                 <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
                   <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                    <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
+                    <ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}
                   </IconButton>
                 </ContextBar>
               </div>
@@ -1743,6 +1751,8 @@ const NOTIF_DEMO_IDS = {
     <>
 
             <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setView('catalog')}>{t('button.all')}</Button>
+            {/* معرض المكوّنات (ه2): مدخل المعرض من رئيسية المختبر. */}
+            <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setView('gallery')}>معرض المكوّنات</Button>
             {/* K1.5 (A4): arms the compose bar's invite — the roll plays
                 after the page's quiet, then the tip names the symbol. */}
             <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setComposeInvite((v) => !v)}>
@@ -1952,7 +1962,12 @@ const NOTIF_DEMO_IDS = {
           </div>
         </div>
       ) : (
-      <>
+      <ComponentGallery
+        mode={view === 'gallery' ? 'gallery' : 'catalog'}
+        scale={scale}
+        onScale={applyScale}
+        onBack={() => setView('compose')}
+      >
       <div className="lab-page">
         <nav className="lab-index" aria-label={t('lab.index')}>
           <button type="button" className="lab-key" data-ds-exempt="view-toggle" onClick={() => setView('compose')}>{t('button.back')}</button>
@@ -3117,27 +3132,52 @@ const NOTIF_DEMO_IDS = {
               data-ds-check="hero"
             />
           </div>
-          {/* لوحة المؤشرات §4.1 (ب4): «دخل وخرج» — سطران تحت سطر الفرق،
-              الرقم ونسبة تغيّره، والنسبة بيضاء دائماً. */}
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">دخل وخرج (لوحة المؤشرات §4.1)</span>
+          {/* لوحة المؤشرات §4.1 (التمريرة الثانية د2): بطاقة الربح المعتمدة
+              (D01): الرقم 44 وسطر مقارنة واحد وخط المساحة الكبير مع الفترة
+              الماضية خلفه وتاريخ البداية و«اليوم» والمفتاح، ثم دخل وخرج أسفل
+              بنسبة التغيّر بجانب كل رقم. البيانات هي مسار الصورة المعتمدة
+              نفسه (المحور من الصفر). العين تخفي المبالغ (D02): تختفي الجملة
+              والنسب وتبقى الرسوم. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-profit">
+            <span className="lab-label">الربح — بطاقة لوحة المؤشرات المعتمدة (§4.1، D01/D02)</span>
             <HeroSurface
               label="صافي ربحك هذا الشهر"
-              value="440.000"
+              value="250"
               trailing={t('money.unit')}
               direction={
-                <>
-                  <DeltaUpIcon />
-                  <span>أعلى من الشهر الماضي بـ </span>
-                  <Money size="inherit" value="60" />
-                </>
+                hidden ? undefined : (
+                  <>
+                    <span>أعلى من الشهر الماضي بـ </span>
+                    <Money size="inherit" value="60" whole />
+                  </>
+                )
               }
               split={{
-                in: { value: '1280.000', change: <><DeltaUpIcon size={14} />17%</> },
-                out: { value: '840.000', change: <><DeltaDownIcon size={14} />9%</> },
+                in: { value: '890', whole: true, change: <><DeltaUpIcon size={14} />17%</> },
+                out: { value: '640', whole: true, change: <><DeltaDownIcon size={14} />12%</> },
               }}
-              draft={[3.1, 4.4, 3.9, 5.2, 6.0, 5.6, 7.1]}
-              trend={{ previous: [2.6, 2.9, 3.4, 3.2, 3.8, 4.1, 4.4] }}
+              draft={PROFIT_NOW}
+              trend={{ previous: PROFIT_PREVIOUS, label: 'الشهر الماضي' }}
+              start="1 آذار"
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
+          {/* D03: الخسارة — «خسارتك هذا الشهر» والرقم أبيض بلا إشارة، وخط
+              الصفر ظاهر والخط ينزل تحته بلا تعبئة. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-profit-loss">
+            <span className="lab-label">الربح — خسارة (§4.1، D03)</span>
+            <HeroSurface
+              label="خسارتك هذا الشهر"
+              value="85"
+              trailing={t('money.unit')}
+              direction={hidden ? undefined : <span>مصاريفك أكبر من مبيعاتك</span>}
+              split={{
+                in: { value: '610', whole: true, change: <><DeltaDownIcon size={14} />19%</> },
+                out: { value: '695', whole: true, change: <><DeltaUpIcon size={14} />22%</> },
+              }}
+              draft={[0, 14, 30, 22, 41, 35, 20, 28, 6, -12, -4, -30, -52, -61, -85]}
+              trend={{ previous: [0, 10, 6, 30, 48, 44, 70, 86, 82, 104, 118, 140, 151, 170, 190], label: 'الشهر الماضي' }}
+              start="1 آذار"
               onChange={(visible) => setHidden(!visible)}
             />
           </div>
@@ -3831,13 +3871,13 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.subScreens')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.scrolled')}</span>
             <div className="lab-bar-stage">
-              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> /* D9: سهم الرجوع بذيل */</IconButton>} caption />
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>} caption />
             </div>
           </div>
         </section>
@@ -3949,7 +3989,7 @@ const NOTIF_DEMO_IDS = {
                 label={t('title.contextBar')}
                 leading={
                   <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
-                    <ArrowNextIcon /> /* D9: سهم الرجوع بذيل */
+                    <ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}
                   </IconButton>
                 }
                 trailing={
@@ -7904,7 +7944,7 @@ const NOTIF_DEMO_IDS = {
 
         </main>
       </div>
-      </>
+      </ComponentGallery>
       )}
     </AmountVisibilityProvider>
   );
