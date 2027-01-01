@@ -77,10 +77,22 @@
 /* ── لوحة المؤشرات §4.2 (ROUND-FIX د4، البند 281): صفوف بالنقطة ──
    ثلاثة على الأكثر، كل صف 60: نقطة 8، فالعنوان 16/24/600 وسطر السبب
    13/20 تحته، فسهم الصف (16) في طرفه؛ خط شعري فوق كل صف بعد الأول. */
-.mds-needs-you--dots {
+.mds-surface.mds-needs-you--dots {
   display: flex;
   flex-direction: column;
+  /* العنوان ثم 4 ثم الصفوف (D01: الصفوف من 46 في البطاقة). */
   gap: var(--mds-space-4);
+  /* حشوة البطاقة 18 و16 واستدارتها 20 كبطاقات اللوحة (D01: العنوان من 18). */
+  padding: var(--mds-layout-chart-card-padding-block) var(--mds-space-16);
+  border: none;
+  border-radius: var(--mds-radius-money-tile);
+}
+
+/* العنوان 16/24/600 كعنوان كل بطاقة في اللوحة (النموذج .db h2). */
+.mds-needs-you--dots .mds-needs-you-title {
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-amount-row-weight);
 }
 
 .mds-needs-you-title {
@@ -94,7 +106,9 @@
   list-style: none;
 }
 
-.mds-needs-you-row-item + .mds-needs-you-row-item {
+.mds-needs-you-row-item + .mds-needs-you-row-item > .mds-needs-you-row {
+  /* الفاصل أعلى الصف وداخل ارتفاعه الستين (النموذج .at a: border-top
+     على الصف نفسه وmin-height 60). */
   border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
 }
 
@@ -104,6 +118,7 @@
   gap: var(--mds-space-12);
   inline-size: 100%;
   min-block-size: var(--mds-layout-needs-you-row);
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
   border: none;
@@ -139,10 +154,20 @@
   min-inline-size: 0;
 }
 
+/* اسم الصف 16/24/600 (النموذج .at b) وسطره 13/20 ثانوي. */
 .mds-needs-you-row-title {
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-amount-row-weight);
   color: var(--mds-color-text-primary);
   overflow-wrap: anywhere;
   text-wrap: pretty;
+}
+
+.mds-needs-you-row-line {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
 }
 
 .mds-needs-you-row-line {

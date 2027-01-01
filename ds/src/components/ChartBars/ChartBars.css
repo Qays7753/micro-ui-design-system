@@ -464,10 +464,11 @@
   color: var(--mds-color-handle);
 }
 
-/* The key of the two periods: 12 under the days, a 10 square, the caption in
-   text-secondary. */
+/* The key of the two periods: 12 under the days (the root's own 8 gap + 4 —
+   D01: the days end at 310 and the key starts at 322), a 10 square, the
+   caption in text-secondary. */
 .mds-chart-bars--axis .mds-chart-bars-legend {
-  margin-block-start: var(--mds-space-12);
+  margin-block-start: var(--mds-space-4);
 }
 
 .mds-chart-bars--axis .mds-chart-bars-legend-swatch {

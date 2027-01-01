@@ -15,7 +15,7 @@ import { useState, type ReactNode } from 'react';
 import {
   AmountVisibilityProvider, ArrowNextIcon, AskButton, ChartBars, ChartCard, ChartQuad, ChartRing, ChartTanks, ContextBar,
   DeltaDownIcon, DeltaUpIcon, EmptyState, HeroSurface, IconButton, Money, NeedsYou, ObjectRow, SegmentedControl, Surface,
-  Button, t,
+  Button, InsightsIcon,
 } from '@micro/ds';
 import type { ChartQuadCenter, ChartQuadItem, ChartRingCenter, ChartRingItem, ChartTanksItem } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -46,7 +46,7 @@ const quadOrders: ChartQuadProps = {
   center: { label: 'المجموع', value: 25, text: '25' },
   items: [
     { id: 'running', name: 'قيد التنفيذ', value: 4, text: '4', color: color('brand-logo') },
-    { id: 'ready', name: 'جاهزة', value: 1, text: '1', color: color('brand-signal') },
+    { id: 'ready', name: 'جاهزة', value: 1, text: '1', color: color('brand-data') },
     { id: 'waiting', name: 'بانتظار الدفع', value: 3, text: '3', color: color('brand-signal') },
     { id: 'done', name: 'مكتملة', value: 17, text: '17', color: color('on-anchor-secondary') },
   ],
@@ -134,15 +134,15 @@ function Period() {
   );
 }
 
-function BarsCard({ hidden, onPressDay }: { hidden: boolean; onPressDay: (label: string) => void }) {
+function BarsCard({ hidden }: { hidden: boolean }) {
   return (
     <ChartCard
       label="مبيعات آخر 7 أيام"
-      total={<Money value="816" size="lg" whole unit={t('money.unit')} />}
+      total={<Money value="816" size="lg" whole />}
       change={hidden ? undefined : <><DeltaUpIcon size={14} />12%</>}
-      note={hidden ? undefined : <>117 {t('money.unit')} في اليوم</>}
+      note={hidden ? undefined : '117 د في اليوم'}
     >
-      <ChartBars items={DAYS} previous={PREVIOUS} axis onSelect={onPressDay} />
+      <ChartBars items={DAYS} previous={PREVIOUS} axis />
     </ChartCard>
   );
 }
@@ -152,7 +152,7 @@ function Details({ press }: { press: (label: string) => void }) {
     <Surface density="list">
       <h2 className="mds-chart-kit-title">التفاصيل</h2>
       {['قائمة الدخل', 'الأعلى مبيعاً', 'الأعلى ربحاً', 'المركز المالي'].map((label) => (
-        <ObjectRow key={label} label={label} onPress={() => press(label)} />
+        <ObjectRow key={label} label={label} density="tight" onPress={() => press(label)} />
       ))}
     </Surface>
   );
@@ -162,7 +162,7 @@ function Details({ press }: { press: (label: string) => void }) {
 function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pressed?: boolean }) {
   const [hidden, setHidden] = useState(false);
   const [log, press] = usePressLog();
-  const money = (v: string, suffix: string) => <><Money value={v} whole unit={t('money.unit')} /> {suffix}</>;
+  const money = (v: string, suffix: string) => <><Money value={v} whole /> {suffix}</>;
   const needs = loss
     ? [
         { id: 'lost', sentence: 'خسرت هذا الشهر', reason: money('85', 'والمصاريف هي السبب') },
@@ -181,7 +181,7 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
       <HeroSurface
         label={loss ? 'خسارتك هذا الشهر' : 'صافي ربحك هذا الشهر'}
         value={loss ? '85' : '250'}
-        trailing={t('money.unit')}
+        trailing="د"
         direction={hidden ? undefined : loss ? <span>مصاريفك أكبر من مبيعاتك</span> : (
           <>
             <span>أعلى من الشهر الماضي بـ </span>
@@ -189,8 +189,8 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
           </>
         )}
         split={{
-          in: { value: loss ? '610' : '890', whole: true, change: <>{loss ? <DeltaDownIcon size={14} />19% : <><DeltaUpIcon size={14} />17%</>}</> },
-          out: { value: loss ? '695' : '640', whole: true, change: <>{loss ? <DeltaUpIcon size={14} />22% : <><DeltaDownIcon size={14} />12%</>}</> },
+          in: { value: loss ? '610' : '890', whole: true, change: loss ? <><DeltaDownIcon size={14} />19%</> : <><DeltaUpIcon size={14} />17%</> },
+          out: { value: loss ? '695' : '640', whole: true, change: loss ? <><DeltaUpIcon size={14} />22%</> : <><DeltaDownIcon size={14} />12%</> },
         }}
         draft={loss ? LOSS_NOW : PROFIT_NOW}
         trend={{ previous: loss ? LOSS_PREVIOUS : PROFIT_PREVIOUS, label: 'الشهر الماضي' }}
@@ -203,7 +203,7 @@ function DashboardFull({ loss = false, pressed = false }: { loss?: boolean; pres
         items={needs.map((row) => ({ ...row, action: { label: 'فتح', onPress: () => press(row.sentence) }, onPress: () => press(row.sentence) }))}
       />
       <ChartQuad {...quadMoney([210, 160, 43, 45], 1240)} />
-      <BarsCard hidden={hidden} onPressDay={(label) => press(`يوم ${label}`)} />
+      <BarsCard hidden={hidden} />
       <ChartQuad {...quadOrders} />
       <ChartRing title="أين يذهب مالك" center={ringCenter} items={ringItems(true)} defaultSelectedId={pressed ? 'ring-1' : undefined} onSelectItem={(id) => press(`بند ${id ?? ''}`)} />
       <ChartTanks title="إنجازك هذا الشهر" items={tankItems()} defaultSelectedId={pressed ? 'tank-3' : undefined} onSelectItem={(id) => press(`إنجاز ${id ?? ''}`)} />
@@ -221,8 +221,9 @@ function DashboardEmpty() {
       <TopBar press={press} />
       <Surface>
         <EmptyState
-          heading="سجّل أول عملية بيع، وستظهر مؤشراتك هنا"
-          trailing={<Button variant="secondary" onClick={() => press('سجّل بيعاً')}>سجّل بيعاً</Button>}
+          label="سجّل أول عملية بيع، وستظهر مؤشراتك هنا"
+          icon={<InsightsIcon size={24} />}
+          trailing={<Button onClick={() => press('سجّل بيعاً')}>سجّل بيعاً</Button>}
         />
       </Surface>
       <ChartQuad {...quadMoney([0, 0, 0, 0], 300)} />

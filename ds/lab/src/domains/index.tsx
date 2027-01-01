@@ -40,6 +40,9 @@ import { mb5Sections } from './mb5';
 import { actionRowSections } from './action-row';
 /* دفعة 0.21.0 (القرارات 87–90): صف الأدوات — الطلبات والسوق. */
 import { toolRowSections } from './tool-row';
+/* ROUND-FIX §9 د4 (الوكيل الثاني): لوحة المؤشرات 2.0 — عيّنة اللوحة المعتمدة
+   D01–D06 من مكوّنات المكتبة وحدها. */
+import { dashboardSections } from './dashboard';
 
 export const domainSections: DomainSection[] = [
   ...financeSections,
@@ -55,6 +58,7 @@ export const domainSections: DomainSection[] = [
   ...mb5Sections,
   ...actionRowSections,
   ...toolRowSections,
+  ...dashboardSections,
   // B1 finance — filled by finance.tsx
   // B2 orders & appointments — filled by orders.tsx
   // B3 delivery — filled by delivery.tsx

@@ -16,12 +16,27 @@
   gap: var(--mds-space-8);
 }
 
-/* The start column: the title, then the headline number (4.4, D01). */
+/* The start column: the title, then the headline number (4.4, D01). In the
+   headline form the title is the dashboard card's own 16/24/600 (the model's
+   .db h2) and the card takes the dashboard cards' padding 18/16. */
 .mds-chart-card-start {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-inline-size: 0;
+}
+
+.mds-chart-card-head--headline .mds-chart-card-summary {
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+.mds-chart-card.mds-chart-card--headline {
+  padding: var(--mds-layout-chart-card-padding-block) var(--mds-space-16);
+  /* بطاقات اللوحة بلا حد (النموذج .p: خلفية واستدارة 20 فقط). */
+  border: none;
+  border-radius: var(--mds-radius-money-tile);
 }
 
 /* 4.4: with the end column present the two columns centre against each
@@ -55,8 +70,8 @@
   font-variant-numeric: var(--mds-font-numeric);
   color: var(--mds-role-money-in);
 }
-}
 
+/* A decrease: the below-zero red. */
 .mds-chart-card-change--down {
   color: var(--mds-role-money-below);
 }

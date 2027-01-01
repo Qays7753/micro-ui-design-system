@@ -809,6 +809,7 @@ export const tokens = {
     "chart-quad-max-medium": 70,
     "chart-quad-max-small": 60,
     "chart-quad-least": 7,
+    "chart-ring-row": 44,
     "chart-ring": 160,
     "chart-ring-amount": 70,
     "chart-tank-height": 50,

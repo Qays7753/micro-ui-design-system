@@ -4,7 +4,8 @@ import type { HTMLAttributes, ReactNode, Ref } from 'react';
 export interface NeedsYouItem {
   id: string;
   /** أيقونة 20 داخل دائرة الصف. */
-  icon: ReactNode;
+  /** The leading icon; the dashboard's dot rows (§4.2, `dots`) draw a dot instead. */
+  icon?: ReactNode;
   /** لون الدائرة، من ألوان الصف نفسها. */
   tone?: 'neutral' | 'in' | 'out' | 'waiting';
   /** جملة تبدأ بفعل: «حصّل 45 د من سلمى الحوراني». */
