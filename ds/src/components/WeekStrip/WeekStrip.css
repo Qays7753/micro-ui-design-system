@@ -31,6 +31,11 @@
      engages. */
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--mds-layout-screen-margin-phone);
+  /* البند 387 (جولة الإصلاح 1/1/2027): الشريط حاوية استعلام، فيُحسب
+     حدّ اسم اليوم من عرض الشريط نفسه (الخلية = الشريط ÷ 7) — بالقياس
+     المعتمد لصف أسماء MonthGrid (R4/4). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  container-type: inline-size;
   /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
      iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
      rule below hides the bar there too; documented deviation like
@@ -220,14 +225,24 @@
 
 /* VISUAL-REVIEW-B round 2 (eye check): at 200% the day name (micro ×2)
    is wider than its 48px cell and bled onto the neighbor — the names
-   literally overlapped. The name now clips inside its own cell so no
-   two words ever collide; the full name stays on the aria-label. The
-   TASTE of the compact treatment (clip vs a smaller size vs hiding the
-   name) is recorded for the owner under «يحتاج قرار المالك». */
+   literally overlapped. The full name stays on the aria-label.
+   البند 387 (جولة الإصلاح 1/1/2027): كان القصّ داخل الخلية يُخفي نصف
+   الكلمة («خميس» 64 على مقاس 24 في خلية 48)، فصار الاسم بالقياس
+   المعتمد لصف أسماء MonthGrid (R4/4): يكبر مع خط الهاتف حتى يملأ عرض
+   خليته ثم يقف — الحدّ من عرض الشريط الحاوي (5.1% من الشريط = 36% من
+   الخلية) — فلا يُقصّ ولا يتراكب: «خميس» 49 في 51.4 على 360 (مقاس
+   18.4) و44 في 48 على 320 وفي عيّنات المختبر المحتواة. على الخط
+   العادي (12) و150% (18) الحدّ أعلى من المقاس فلا يتغير شيء. واسم
+   أعرض من خليته (اسم مخصّص من التطبيق) يلتفّ داخلها ولا يرقى إلى
+   جاره. */
 .mds-week-strip-name {
   display: block;
-  overflow: hidden;
   max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  font-size: min(var(--mds-type-micro-size), 5.1cqi);
+  /* سطر الاسم يبقى بارتفاع micro من سلم الخطوط (16 على 100% و32 على
+     200%): ارتفاع الشريط لا يتغير على أي خط، يتغير مقاس الحروف وحده. */
 }
 
 .mds-week-strip::-webkit-scrollbar {

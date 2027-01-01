@@ -993,7 +993,10 @@ button.lab-pending:disabled {
 .lab-account-screen {
   /* R2 (جولة الإصلاح): الإطار بعرض الهاتف 360 لا بعرض صف المختبر (328) —
      كان أضيق من الهاتف فيُقص سهم الإغلاق والعنوان. يخرج من حشوة القسم
-     بالطريقة نفسها التي يخرج بها .lab-month-full. */
+     بالطريقة نفسها التي يخرج بها .lab-month-full. الحدّ داخل العرض
+     (border-box): بلا هذا يصير الإطار 362 على 360 فتتمرّر الصفحة جانبيًا
+     (ds-small-screen، رصد الوكيل الرابع 1/1/2027). */
+  box-sizing: border-box;
   inline-size: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
   max-width: 360px;
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
