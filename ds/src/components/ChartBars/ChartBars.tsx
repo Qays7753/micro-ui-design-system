@@ -139,7 +139,7 @@ export function ChartBars({
        ready and once more after the first frame the texts are measured
        again. */
     document.fonts?.ready.then(check).catch(() => undefined);
-    let settle = window.setTimeout(check, 600);
+    const settle = window.setTimeout(check, 600);
     if (typeof ResizeObserver === 'undefined') return; // jsdom
     // Watch the TEXT box (its caption line height doubles with the root
     // font) AND the document's inline style: a post-mount zoom leaves the

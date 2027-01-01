@@ -281,6 +281,10 @@ async (args) => {
   }
   const r = el.getBoundingClientRect();
   const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  // the top element being the element's OWN ancestor (its scroller) is the
+  // component's own hit shape, not a neighbour: pressed at the centre as
+  // always — only a foreign element (a sticky bar, a neighbour) is «covered».
+  if (t && t !== el && t.contains(el)) return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   return { x: r.x + r.width / 2, y: r.y + r.height / 2, covered: t ? (t.tagName + '.' + String(t.className).slice(0, 40)) : 'nothing' };
 }
 """

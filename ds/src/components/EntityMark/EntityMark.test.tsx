@@ -51,6 +51,34 @@ describe('EntityMark (BRIEF 23.5, 23.24(4))', () => {
     expect(container.querySelector('.mds-entity-mark-initial')?.textContent).toBe(SINGLE.slice(0, 1));
   });
 
+  it('280: the two sizes of the approved account pages — md-lg 56 (radius 14) and xl 112 (radius 24), from tokens', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokens).toContain('--mds-size-entity-56: 56px');
+    expect(tokens).toContain('--mds-size-entity-112: 112px');
+    expect(tokens).toContain('--mds-radius-entity-56: 14px');
+    expect(tokens).toContain('--mds-radius-entity-112: 24px');
+    /* the letter of the 56 mark is measured on the model (K05: 24 on 56) */
+    expect(tokens).toContain('--mds-type-entity-initial-size-by-mark-56: 1.5rem');
+    expect(css).toMatch(/\.mds-entity-mark--md-lg \.mds-entity-mark-initial\s*\{[^}]*42\.857cqi/);
+    for (const [size, px, radius] of [['md-lg', '56', '56'], ['xl', '112', '112']] as const) {
+      const { container, unmount } = render(<EntityMark size={size} value={PERSON} />);
+      const mark = container.querySelector(`.mds-entity-mark--${size}`) as HTMLElement;
+      expect(mark).not.toBeNull();
+      expect(container.querySelector('.mds-entity-mark')).toBe(mark);
+      expect(mark.querySelector('.mds-entity-mark-initial')?.textContent).toBe(Array.from(PERSON)[0]);
+      const block = css.slice(css.indexOf(`.mds-entity-mark--${size} {`));
+      expect(block).toContain(`width: var(--mds-size-entity-${px})`);
+      expect(block).toContain(`height: var(--mds-size-entity-${px})`);
+      expect(block).toContain(`border-radius: var(--mds-radius-entity-${radius})`);
+      unmount();
+    }
+    /* the photo rides at the new sizes too (K05 and K08 are photos in the model) */
+    const { container } = render(<EntityMark size="xl" src="data:image/svg+xml,x" value={PERSON} />);
+    const image = container.querySelector('.mds-entity-mark--xl .mds-entity-mark-image') as HTMLElement;
+    expect(image).not.toBeNull();
+  });
+
   it('sizes exactly sm 32 / md 44 / lg 64 with one class each (23.18)', () => {
     for (const size of ['sm', 'md', 'lg'] as const) {
       const { container, unmount } = render(<EntityMark size={size} value={PERSON} />);

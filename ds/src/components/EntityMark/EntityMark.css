@@ -38,6 +38,20 @@
   border-radius: var(--mds-radius-entity-64);
 }
 
+/* 280: the two sizes of the approved account pages (MICRO-PANEL-2.0 K05 and
+   K08, measured on the model): 56 (radius 14) and 112 (radius 24). */
+.mds-entity-mark--md-lg {
+  width: var(--mds-size-entity-56);
+  height: var(--mds-size-entity-56);
+  border-radius: var(--mds-radius-entity-56);
+}
+
+.mds-entity-mark--xl {
+  width: var(--mds-size-entity-112);
+  height: var(--mds-size-entity-112);
+  border-radius: var(--mds-radius-entity-112);
+}
+
 /* The isolated initial: entity-initial Plex 600, 14/18/26 by size (23.5). */
 .mds-entity-mark-initial {
   font-family: var(--mds-type-entity-initial-font);
@@ -58,6 +72,18 @@
 .mds-entity-mark--lg .mds-entity-mark-initial {
   /* R3/11: نسبة من عرض المربع الثابت (cqi) — 14px على 32 عند الخط المعتاد */
   font-size: 40.625cqi;
+}
+
+/* 280: حرف علامة 56 مقيس في النموذج (K05: 24 على 56 — الرمز
+   type.entity-initial-size-by-mark-56). وعلامة 112 في النموذج صورة (K08)؛
+   فحرف الاحتياط فيها يأخذ حجم حرف العلامة المصوّرة نفسه
+   (type.entity-initial-size-by-mark-photo: 40 على 112). */
+.mds-entity-mark--md-lg .mds-entity-mark-initial {
+  font-size: 42.857cqi;
+}
+
+.mds-entity-mark--xl .mds-entity-mark-initial {
+  font-size: 35.714cqi;
 }
 
 /* An object mark (icon as children): type icon in text-primary (23.5). The

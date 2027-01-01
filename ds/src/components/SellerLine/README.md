@@ -31,3 +31,7 @@ import { SellerLine } from '@micro/ds';
 
 {!hasListed ? <SellerLine onPress={openAddListing} /> : null}
 ```
+
+## الحالة المعطّلة (23.2)
+
+المضيف قد يمرّر `disabled`: الشريط يأخذ لونَي المعطّل (‏`disabled-bg` و`disabled-fg`) والكلمتان والسهم بلون المعطّل، وبلا ضغط (‏ds-states: شكل المعطّل يختلف عن الراحة — محركان).

@@ -59,3 +59,21 @@
 .mds-seller-line--pressed {
   transform: scale(var(--mds-motion-press-scale-tile));
 }
+
+/* Disabled (23.2 / 23.24(15)): a host may pass `disabled` — the band takes
+   the disabled pair and its words and arrow follow (ds-states: the disabled
+   look must differ from the resting one). No press while disabled. */
+.mds-seller-line:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-seller-line:disabled .mds-seller-line-body,
+.mds-seller-line:disabled .mds-seller-line-arrow {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-seller-line:disabled.mds-seller-line--pressed {
+  transform: none;
+}

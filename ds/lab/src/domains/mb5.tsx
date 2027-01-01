@@ -16,6 +16,7 @@ import {
   DateLine, LineItemRow, Money, MovementInIcon, MovementOutIcon, NameField,
   OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, QuickActions,
   ReviewCard, Surface, t, TransferIcon, UserCircleMinusIcon, UserCirclePlusIcon,
+  IsolatedText,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -135,7 +136,7 @@ function NameFieldGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
         <NameField label={t('manage.fName')} value="سلمى الحوراني" onChange={() => {}} suggestions={suggestions} disabled />
       </div>
-      {picked ? <div className="lab-row lab-row--full"><span className="lab-label">{picked}</span></div> : null}
+      {picked ? <div className="lab-row lab-row--full"><span className="lab-label"><IsolatedText text={picked} /></span></div> : null}
     </div>
   );
 }
