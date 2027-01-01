@@ -12,17 +12,10 @@
 /* The plot: the full width, the chart's height. The drawing area (all
    bar geometry) is its top part — chart-height MINUS the label band —
    and the label band (خ3: below the drawing, never inside it) fills the
-   rest. m21 keeps its contract: the labels sit inside the box.
-   4-dashboard §3 (ROUND-FIX د1): time runs LEFT to RIGHT in every Micro
-   chart — the OLDEST slot on the left, the NEWEST (the latest bar) on the
-   right. The page is RTL, so a plain row would set the first item at the
-   right; row-reverse puts DOM order (oldest first, the order the screen
-   reader hears) along the arrow of time. Text and digits inside keep
-   their own RTL flow (§3: «النص والأرقام داخل الرسم كما هي»). */
+   rest. m21 keeps its contract: the labels sit inside the box. */
 .mds-chart-bars-plot {
   position: relative;
   display: flex;
-  flex-direction: row-reverse;
   align-items: flex-start;
   block-size: var(--mds-size-chart-height);
   min-inline-size: 0;
@@ -104,12 +97,6 @@
 
 /* MICRO-R8: العمود الذي يجيب السؤال. */
 .mds-chart-bars-bar--best { background-color: var(--mds-color-brand-anchor); }
-
-/* «اليوم» — the only day in the brand's text colour, at the strong weight. */
-.mds-chart-bars--axis .mds-chart-bars-slot[data-ds-label='latest'] .mds-chart-bars-label-text {
-  color: var(--mds-color-brand-signal-text);
-  font-weight: var(--mds-type-caption-strong-weight);
-}
 
 /* §8.2: the negative bar — hangs BELOW the zero line (inline
    insetBlockStart = zeroOffset places its top edge on the line), in
@@ -200,29 +187,22 @@
 
 /* خ3: أول تسمية وآخرها تمتدان إلى داخل الرسم (صفحة إضافية بعرض خانة
    نحو مركز الرسم) فلا تقص عند إطار اللوحة حين تضيق الخانة («026») —
-   النص يحتضن حافة الإطار ويمتد إلى الداخل، لا يخرج من البطاقة.
-   4-dashboard §3 (د1): مع انقلاب الزمن صار الأول (الأقدم) على اليسار
-   والآخر (الأحدث) على اليمين — الأولى تمتد يميناً وتحاضن حافة اليسار،
-   والآخر تمتد يساراً وتحاضن حافة اليمين. */
-/* R4/3: the LATEST takes the same second page toward the inside even when
- * it is not the last slot (a series that still has days ahead of it): it
- * sits toward the right now, so the page runs to the left. Written BEFORE
- * the two edge rules: at an edge slot the edge rule wins (the same
- * specificity, the later one applies), so a latest that is also the first
- * slot keeps the first slot's page. */
-.mds-chart-bars-slot[data-ds-label='latest'] .mds-chart-bars-label {
+   النص يحتضن حافة الإطار ويمتد إلى الداخل، لا يخرج من البطاقة. */
+.mds-chart-bars-slot:first-child .mds-chart-bars-label {
   inset-inline-end: calc(-1 * 100%);
   justify-content: flex-start;
 }
 
-.mds-chart-bars-slot:first-child .mds-chart-bars-label {
+.mds-chart-bars-slot:last-child .mds-chart-bars-label {
   inset-inline-start: calc(-1 * 100%);
   justify-content: flex-end;
 }
 
-.mds-chart-bars-slot:last-child .mds-chart-bars-label {
-  inset-inline-end: calc(-1 * 100%);
-  justify-content: flex-start;
+/* R4/3: the LATEST takes the same second page toward the inside even when
+ * it is not the last slot (a series that still has days ahead of it). */
+.mds-chart-bars-slot[data-ds-label='latest'] .mds-chart-bars-label {
+  inset-inline-start: calc(-1 * 100%);
+  justify-content: flex-end;
 }
 
 .mds-chart-bars-label-text {
@@ -322,34 +302,16 @@
   border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
 }
 
-/* 4-dashboard §4.4 (ROUND-FIX د3): on the axis chart the numbers live in
-   their OWN column at the plot's end — the grid's second track (30 + the 8
-   gap) — so the three grid lines, which span the plot alone, never cross a
-   digit (D05). 26 over the title's own 16 = the approved 42 between the head
-   and the plot: the pressed day's badge has its place there. */
-.mds-chart-bars--axis .mds-chart-bars-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--mds-size-chart-axis-width);
-  gap: var(--mds-space-8);
-  align-items: start;
-  margin-block-start: calc(var(--mds-space-12) + var(--mds-space-14));
-}
-
-.mds-chart-bars--axis .mds-chart-bars-plot {
-  block-size: calc(
-    var(--mds-size-chart-plot-height) + var(--mds-size-chart-label-height) + var(--mds-space-2)
-  );
-}
-
-.mds-chart-bars--axis .mds-chart-bars-slot,
-.mds-chart-bars--axis .mds-chart-bars-area {
-  block-size: var(--mds-size-chart-plot-height);
+.mds-chart-bars-plot--axis {
+  padding-inline-end: calc(var(--mds-size-chart-axis-width) + var(--mds-space-8));
 }
 
 .mds-chart-bars-axis {
-  position: relative;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
   inline-size: var(--mds-size-chart-axis-width);
-  block-size: var(--mds-size-chart-plot-height);
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
   color: var(--mds-color-text-secondary);
 }
 
@@ -395,91 +357,3 @@
   color: var(--mds-color-handle);
 }
 
-/* ---- 4-dashboard §4.4 (ROUND-FIX د3): the axis chart's approved look ---- */
-/* The days under the plot: 12/16 in the caption's weight, 6 under the base
-   line (D05: «سبت … اليوم»). */
-.mds-chart-bars--axis .mds-chart-bars-label {
-  inset-block-start: calc(100% + var(--mds-space-4) + var(--mds-space-2));
-}
-
-.mds-chart-bars--axis .mds-chart-bars-label-text {
-  font-family: var(--mds-type-micro-font);
-  font-size: var(--mds-type-micro-size);
-  line-height: var(--mds-type-micro-line);
-  font-weight: var(--mds-type-caption-weight);
-}
-
-/* The bars: brand-logo (the series' petrol), the latest in the highlight
-   role (the terracotta «now»); the previous period stays surface-edge. The
-   approved corners: 5 on the day, 7 on the previous. */
-.mds-chart-bars--axis .mds-chart-bars-bar {
-  background-color: var(--mds-color-brand-logo);
-  border-radius: var(--mds-radius-chart-bar) var(--mds-radius-chart-bar) 0 0;
-}
-
-.mds-chart-bars--axis .mds-chart-bars-bar--latest {
-  background-color: var(--mds-role-chart-highlight);
-}
-
-.mds-chart-bars--axis .mds-chart-bars-previous {
-  border-radius: var(--mds-radius-chart-bar-previous) var(--mds-radius-chart-bar-previous) 0 0;
-}
-
-/* The pressed day's badge (D05): a dark pill ABOVE the plot at its day — the
-   top size.chart-badge-lift over the plot, the value white 13/20 and the
-   previous period under it 12/16 in the handle colour. */
-.mds-chart-bars--axis .mds-chart-bars-badge {
-  inset-block-start: calc(-1 * var(--mds-size-chart-badge-lift));
-  /* The pill takes its words' width (the slot is narrower than the two
-     lines) and stays centred on its day. */
-  inline-size: max-content;
-  margin-inline: auto;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  padding: var(--mds-space-4) var(--mds-space-8);
-  border-radius: var(--mds-radius-chart-detail);
-  background-color: var(--mds-color-text-primary);
-  color: var(--mds-color-on-anchor);
-  white-space: nowrap;
-}
-
-.mds-chart-bars--axis .mds-chart-bars-badge .mds-money {
-  color: var(--mds-color-on-anchor);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  font-weight: var(--mds-type-caption-strong-weight);
-}
-
-.mds-chart-bars--axis .mds-chart-bars-badge .mds-money-unit {
-  color: inherit;
-  opacity: 1;
-}
-
-.mds-chart-bars--axis .mds-chart-bars-badge-previous {
-  font-family: var(--mds-type-micro-font);
-  font-size: var(--mds-type-micro-size);
-  line-height: var(--mds-type-micro-line);
-  font-weight: var(--mds-type-caption-weight);
-  color: var(--mds-color-handle);
-}
-
-/* The key of the two periods: 12 under the days, a 10 square, the caption in
-   text-secondary. */
-.mds-chart-bars--axis .mds-chart-bars-legend {
-  margin-block-start: var(--mds-space-12);
-}
-
-.mds-chart-bars--axis .mds-chart-bars-legend-swatch {
-  inline-size: var(--mds-size-chart-legend-swatch);
-  block-size: var(--mds-size-chart-legend-swatch);
-  border-radius: var(--mds-radius-chart-swatch);
-}
-
-/* The axis digits: 12/16, text-secondary, at the end of their column. */
-.mds-chart-bars--axis .mds-chart-bars-axis-number {
-  font-family: var(--mds-type-micro-font);
-  font-size: var(--mds-type-micro-size);
-  line-height: var(--mds-type-micro-line);
-  font-weight: var(--mds-type-caption-weight);
-}
