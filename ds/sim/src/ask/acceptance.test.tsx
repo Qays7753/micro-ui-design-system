@@ -347,12 +347,11 @@ describe('بند 2 — التحصيل والسداد من المحادثة', () 
     expect(document.querySelector('[data-ds-check="ask-draft-card"]')).toBeNull();
     expect(screen.getByText(/المتبقي عند أبو محمد 45\.000 د/)).toBeTruthy();
     expect(screen.getByText(/كم حصّلت\؟/)).toBeTruthy();
-    // المبلغ الأصح يُقبل بعدها في وضع المبلغ (§4.2 — لوحة الأرقام مع
-    // السؤال، والمبلغ 40)
-    expect(document.querySelector('.mds-ask-panel-keypad')).not.toBeNull();
-    for (const key of ['أربعة', 'صفر']) {
-      fireEvent.click(screen.getByRole('button', { name: key }));
-    }
+    // المبلغ الأصح يُقبل بعدها في وضع المبلغ (القرار 81 — لوحة أرقام
+    // الهاتف على الحقل، والمبلغ 40)
+    const field = screen.getByLabelText('أدخل المبلغ') as HTMLInputElement;
+    expect(field.getAttribute('inputmode')).toBe('decimal');
+    fireEvent.change(field, { target: { value: '40' } });
     fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     await settle();

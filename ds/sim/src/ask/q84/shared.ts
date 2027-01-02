@@ -87,7 +87,7 @@ export interface Answer84 {
   sentenceByOrder?: Partial<Record<'oldest' | 'largest', AskInlinePart[]>>;
   /** الرقم الكبير: مبلغ، أو كلمة (عدد/نعم-لا)، أو كسر عشري، أو null بلا رقم. */
   value: { fils: number } | { word: string } | { decimal: number } | null;
-  /** سطر المصدر تحت الرقم («كيف حُسبت؟») — من أين جاء الرقم فعلاً (البيانات
+  /** سطر المصدر تحت الرقم («كيف حُسب؟») — من أين جاء الرقم فعلاً (البيانات
    *  والفترة والعدد)، لا وصف للشكل (فحص المنسق 31/12). */
   source: string;
   list?: { rows: Row84[]; sort?: 'oldest' | 'largest'; first?: Row84; more?: { label: string; count: number } };

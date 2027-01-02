@@ -7,15 +7,15 @@
 
 import { useState } from 'react';
 import {
-  AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
+  ActionBar, AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ClockIcon, ContactBar, ContextBar, DeliveryIcon,
-  ForwardIcon, FundCashIcon,
-  FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
+  ForwardIcon, FundCashIcon, Toggle, TextField,
+  FilterBar, FilterChips, FilterGroup, FilterRow, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
   ListingHeader, MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
   PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ResultLine, ReportSheet, SaveIcon, SearchField, Section,
   SelectedIcon, SellerLine, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, ToolRow, UsedIcon,
   CATEGORY_ART,
-  ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
+  ar, t, pluralAr, pluralNouns, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
@@ -381,34 +381,43 @@ function PriceTierTableGarden() {
 }
 
 function SupplierHeaderGarden() {
+  const [presses, log] = usePressLog('المورّد');
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['quote.approved'].text}</span>
-        <SupplierHeader label="مخبز الأصيل للجملة" caption="إربد · شارع الجامعة" items={12} approved />
+      {/* FIX-LIBRARY 84 — المعتمد أولًا (13-market S12 .rw، السوق 2.0 §3.2 بند 4):
+          بطاقة المورّد: العلامة، ثم الاسم، وتحته «موثّق · 6 إعلانات أخرى»،
+          والسهم في الطرف. الضغط يفتح إعلانات المورّد. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">المورّد في تفاصيل الإعلان</span>
+        <SupplierHeader size="sm" card label="مؤسسة الخطيب للتغليف" approved items={6} onPress={() => log('إعلانات المورّد')} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <SupplierHeader label="مؤسسة الخطيب للأقمشة والأستيك والخيوط بكافة أنواعها" caption="عمان" items={2} />
+      <div className="lab-row lab-row--full"><span className="lab-label">مورّد غير موثّق وبلا إعلانات أخرى</span>
+        <SupplierHeader size="sm" card label="مخبز الأصيل للجملة" items={0} onPress={() => log('إعلانات المورّد')} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
-        <SupplierHeader label="…" state="loading" />
+        <SupplierHeader size="sm" card label="…" state="loading" />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — رأس صفحة المورّد الكبير</span>
+        <SupplierHeader label="مؤسسة الخطيب للأقمشة والأستيك والخيوط بكافة أنواعها" caption="عمان" items={2} />
+      </div>
+      {presses ? <div className="lab-row lab-row--full" role="status"><span className="lab-label">{presses}</span></div> : null}
     </div>
   );
 }
 
+/** FIX-LIBRARY 48: شارة حالة الإعلان مكوّن قائم (قرار المالك 2/1: تبقى) —
+ *  حالاته الست المعتمدة لقائمة «إعلاناتي». */
 function ListingStatusBadgeGarden() {
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.reviewPending'].text}</span>
-        <ListingStatusBadge tone="waiting" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.approved'].text}</span>
-        <ListingStatusBadge tone="done" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.rejected'].text}</span>
-        <ListingStatusBadge tone="rejected" caption="الصور غير واضحة" />
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div className="lab-badge-row">
+          <ListingStatusBadge state="published" label="منشور" />
+          <ListingStatusBadge state="inReview" label={t('listing.reviewPending')} />
+          <ListingStatusBadge state="needsEdits" label="يحتاج تعديلاً" caption="السعر غير مطابق للوحدة" />
+          <ListingStatusBadge state="needsAvailability" label="يحتاج تأكيد التوفر" caption="لم يؤكَّد توفره منذ 7 أيام" />
+          <ListingStatusBadge state="rejected" label={t('listing.rejected')} caption="الصور غير واضحة" />
+          <ListingStatusBadge state="paused" label="مخفي" />
+        </div>
       </div>
     </div>
   );
@@ -806,32 +815,190 @@ function SellerLineGarden() {
   );
 }
 
-/** سطر النتائج (MICRO-R7 3/10-search §2، MICRO-MARKET-2.0 §2.4). */
+/** سطر النتائج (MICRO-R7 3/10-search §2، MICRO-MARKET-2.0 §2.4، 13-market S05).
+ *  FIX-LIBRARY 45: العدد، ثم «امسح الكل» حين يوجد اختيار، ثم الترتيب. */
 function ResultLineGarden() {
-  const [sort, setSort] = useState<'الأحدث' | 'الأعلى تقييماً'>('الأحدث');
+  const [sort, setSort] = useState<'الأحدث' | 'الأقرب' | 'الأرخص'>('الأحدث');
+  const [filtered, setFiltered] = useState(true);
   const [sortPresses, setSortPresses] = useState(0);
+  const sorts: Array<'الأحدث' | 'الأقرب' | 'الأرخص'> = ['الأحدث', 'الأقرب', 'الأرخص'];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">العدد وحده</span>
-        <ResultLine count="12 إعلانًا" />
+      <div className="lab-row lab-row--full"><span className="lab-label">{filtered ? 'مع اختيار تصفية' : 'بلا اختيار'}</span>
+        <ResultLine
+          count={pluralAr(7, pluralNouns.listings)}
+          sort={sort}
+          onSort={() => { setSort((s) => sorts[(sorts.indexOf(s) + 1) % sorts.length]); setSortPresses((n) => n + 1); }}
+          clearLabel={filtered ? t('searchFilters.clearAll') : undefined}
+          onClearAll={filtered ? () => setFiltered(false) : undefined}
+        />
       </div>
-      <div className="lab-row lab-row--full" data-ds-check="result-line-sort"><span className="lab-label">العدد مع اختيار الترتيب — يتبدل بالضغط</span>
-        <ResultLine count="12 إعلانًا" sort={sort} onSort={() => { setSort((s) => (s === 'الأحدث' ? 'الأعلى تقييماً' : 'الأحدث')); setSortPresses((n) => n + 1); }} />
-        <span className="lab-tech">{`ضغطات الترتيب ${sortPresses}`}</span>
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">جملة عدد طويلة على 320 وخط 200%</span>
-        <ResultLine count="نتيجة واحدة من قسم التغليف في إربد" sort="الأعلى تقييماً" onSort={() => {}} />
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{`الترتيب: ${sort} (${sortPresses} ضغطة)`}</span>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')} — بطاقة تقول ماذا تفعل</span>
         <ResultLine
-          count="لا نتائج"
+          count={pluralNouns.listings.zero}
           none={{
             heading: 'لا نتائج بهذا التحديد',
             label: 'جرّب إزالة اختيار واحد، أو امسح الكل.',
-            trailing: <Button variant="primary" onPress={() => {}}>{t('searchFilters.clearAll')}</Button>,
+            trailing: <Button variant="primary" onPress={() => setFiltered(true)}>{t('searchFilters.clearAll')}</Button>,
           }}
         />
       </div>
+    </div>
+  );
+}
+
+/** صف السوق (السوق 2.0 §1.3، 13-market S01 .tr؛ القرار 89: ToolRow† تركيب).
+ *  FIX-LIBRARY 46: مدخل وحده — المكان «كل الأردن» يمينًا، والمحفوظة
+ *  وإعلاناتي بعددها و«+» يسارًا. */
+function MarketRowGarden() {
+  const [city, setCity] = useState<string | null>(null);
+  const [presses, log] = usePressLog('صف السوق');
+  return (
+    <div>
+      <div className="lab-row lab-row--full">
+        <div className="lab-tool-row-stage" data-ds-check="market-row">
+          <ToolRow
+            aria-label={t('toolRow.marketGroup')}
+            start={<PlaceLine label={city ?? t('toolRow.location')} onPress={() => { setCity(city ? null : 'إربد'); log('المكان'); }} />}
+            end={[
+              <IconButton key="add" variant="primary" label={t('toolRow.addListing')} onPress={() => log('إضافة إعلان')}><PlusIcon size={20} /></IconButton>,
+              <IconButton key="mine" variant="secondary" label={t('toolRow.myAds')} onPress={() => log('إعلاناتي')}><CatAdsIcon /></IconButton>,
+              <IconButton key="saved" variant="secondary" label={t('toolRow.saved')} onPress={() => log('المحفوظة')}><SaveIcon size={20} weight="fill" /></IconButton>,
+            ]}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{presses || 'لم يُضغط شيء'}</span>
+      </div>
+    </div>
+  );
+}
+
+/** صفحة «تصفية النتائج» للسوق (micro-r7/3/10-search P05، 13-market S05).
+ *  FIX-LIBRARY 43: الزر الغامق والرقائق السريعة بأمثلة السوق أولًا، ثم
+ *  الصفحة الكاملة: المسودة داخلها وحدها، والعدد في الزر يتغير مع كل
+ *  ضغطة، و«امسح الكل» تمسح داخل الصفحة، والزر الثابت يطبّق ويغلق. */
+export function MarketFiltersGarden() {
+  const [fired, setFired] = useState<string[]>([]);
+  const fire = (n: string) => setFired((f) => [...f, n]);
+  const QUICK = [
+    { id: 'amman', label: t('searchFilters.quickCity'), section: 'place' },
+    { id: 'under10', label: t('searchFilters.quickUnder10'), section: 'price' },
+    { id: 'week', label: t('searchFilters.quickWeek'), section: 'posted' },
+    { id: 'verified', label: t('searchFilters.quickVerified'), section: 'verified' },
+    { id: 'jordan', label: t('searchFilters.quickJordan'), section: 'jordan' },
+  ];
+  const [filters, setFilters] = useState<string[]>([]);
+  const toggle = (id: string) => setFilters((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+  const count = new Set(QUICK.filter((q) => filters.includes(q.id)).map((q) => q.section)).size;
+  const [applied, setApplied] = useState<string[]>([]);
+  const [pageOpen, setPageOpen] = useState(false);
+  const [draft, setDraft] = useState<string[]>([]);
+  const [cityRow, setCityRow] = useState(false);
+  const [deliversRow, setDeliversRow] = useState(false);
+  const [priceFrom, setPriceFrom] = useState('');
+  const [priceTo, setPriceTo] = useState('');
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [jordanOnly, setJordanOnly] = useState(false);
+  const [cause, setCause] = useState(true);
+  const chips = (ids: Array<[string, string]>) => ids.map(([id, label]) => ({ value: id, label }));
+  const TYPES = chips([['cartons', t('searchFilters.typeCartons')], ['bags', t('searchFilters.typeBags')], ['rolls', t('searchFilters.typeRolls')]]);
+  const PAY = chips([['cash', t('searchFilters.payCash')], ['cliq', t('searchFilters.payCliq')], ['later', t('searchFilters.payLater')], ['cheque', t('searchFilters.payCheque')]]);
+  const POSTED = chips([['day', t('searchFilters.postedDay')], ['week2', t('searchFilters.postedWeek')], ['month', t('searchFilters.postedMonth')]]);
+  const PRICING = chips([['fixed', t('searchFilters.pricingFixed')], ['tiers', t('searchFilters.pricingTiers')], ['from', t('searchFilters.pricingFrom')], ['request', t('searchFilters.pricingRequest')]]);
+  const COND = chips([['new', t('searchFilters.condNew')], ['used', t('searchFilters.condUsed')], ['available', t('searchFilters.condAvailable')], ['ondemand', t('searchFilters.condOnDemand')]]);
+  const inDraft = (list: Array<{ value: string }>) => list.some((c) => draft.includes(c.value));
+  const draftCount = new Set([
+    ...QUICK.filter((q) => draft.includes(q.id)).map((q) => q.section),
+    ...(cityRow ? ['city'] : []), ...(deliversRow ? ['delivers'] : []),
+    ...(verifiedOnly ? ['v'] : []), ...(jordanOnly ? ['j'] : []),
+  ]).size + [TYPES, PAY, POSTED, PRICING, COND].filter(inDraft).length;
+  const clearDraft = () => { setDraft([]); setCityRow(false); setDeliversRow(false); setPriceFrom(''); setPriceTo(''); setVerifiedOnly(false); setJordanOnly(false); };
+  const results = Math.max(0, 7 - draftCount * 2);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stNone')} — الاختيار السريع يعمل فورًا</span>
+        <FilterBar
+          label={t('searchFilters.open')}
+          count={count}
+          onOpen={() => { setDraft(filters); setPageOpen(true); }}
+          quick={[
+            ...QUICK.filter((q) => filters.includes(q.id)),
+            ...QUICK.filter((q) => !filters.includes(q.id)),
+          ].map((q) => ({ id: q.id, label: q.label, selected: filters.includes(q.id), onPress: () => toggle(q.id) }))}
+          quickLabel={t('searchFilters.quick')}
+          saved={{ label: t('searchFilters.savedOnly'), selected: false, onPress: () => fire('المحفوظة') }}
+        />
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{filters.length ? `مختار: ${QUICK.filter((q) => filters.includes(q.id)).map((q) => q.label).join('، ')}` : 'المطبَّق: لا شيء'}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stNoResult')} — السبب في الشريط وزره يزيله</span>
+        <div className="lab-bar-stage">
+          {cause ? (
+            <ActionBar
+              label={t('searchFilters.removeCauseMarket')}
+              emphasis="secondary"
+              leadingContent={<p className="mds-filter-none">{t('searchFilters.noResultMarket')}</p>}
+              onPress={() => setCause(false)}
+            />
+          ) : (
+            <ActionBar label={t('searchFilters.showListings').replace('{count}', pluralAr(7, pluralNouns.listings))} onPress={() => setCause(true)} />
+          )}
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.pageDemo')}</span>
+        <span className="lab-caption mds-type-caption">{pageOpen ? 'مفتوحة' : 'مغلقة'} — المطبَّق: {applied.length ? QUICK.filter((q) => applied.includes(q.id)).map((q) => q.label).join('، ') : 'لا شيء'}</span>
+      </div>
+      {pageOpen ? (
+        <Sheet
+          size="full"
+          label={t('searchFilters.open')}
+          headerActions={draft.length || cityRow || deliversRow || verifiedOnly || jordanOnly ? (
+            <Button variant="text" size="sm" onPress={clearDraft}>{t('searchFilters.clearAll')}</Button>
+          ) : undefined}
+          onDismiss={() => setPageOpen(false)}
+        >
+          <FilterGroup title={t('searchFilters.groupType')}>
+            <FilterChips label={t('searchFilters.groupType')} leading={TYPES} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPlace')}>
+            <FilterRow label={t('searchFilters.city')} value={cityRow ? 'عمّان' : t('searchFilters.anywhere')} chosen={cityRow} onPress={() => setCityRow((v) => !v)} />
+            <FilterRow label={t('searchFilters.deliversTo')} value={deliversRow ? 'إربد' : t('searchFilters.anywhere')} chosen={deliversRow} onPress={() => setDeliversRow((v) => !v)} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPrice')}>
+            <div className="mds-filter-pair">
+              <TextField label={t('filter.from')} value={priceFrom} onChange={setPriceFrom} />
+              <TextField label={t('filter.to')} value={priceTo} onChange={setPriceTo} />
+            </div>
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPayment')}>
+            <FilterChips label={t('searchFilters.groupPayment')} leading={PAY} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPosted')}>
+            <FilterChips label={t('searchFilters.groupPosted')} leading={POSTED} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPricing')}>
+            <FilterChips label={t('searchFilters.groupPricing')} leading={PRICING} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupCondition')}>
+            <FilterChips label={t('searchFilters.groupCondition')} leading={COND} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup>
+            <Toggle label={t('searchFilters.verifiedOnly')} selected={verifiedOnly} onChange={setVerifiedOnly} />
+            <Toggle label={t('searchFilters.madeInJordan')} selected={jordanOnly} onChange={setJordanOnly} />
+          </FilterGroup>
+          <ActionBar
+            label={t('searchFilters.showListings').replace('{count}', results === 0 ? 'لا نتائج' : pluralAr(results, pluralNouns.listings))}
+            onPress={() => { setFilters(draft); setApplied(draft); setPageOpen(false); }}
+          />
+        </Sheet>
+      ) : null}
+      {fired.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fired.join('، ')}</span></div> : null}
     </div>
   );
 }
@@ -946,5 +1113,7 @@ export const marketSections: DomainSection[] = [
   { id: 'place-line', name: t('lab.h.placeLine'), content: <PlaceLineGarden /> },
   { id: 'seller-line', name: t('lab.h.sellerLine'), content: <SellerLineGarden /> },
   { id: 'result-line', name: t('lab.h.resultLine'), content: <ResultLineGarden /> },
+  /* FIX-LIBRARY 46: صف السوق مدخل وحده (ToolRow كما هو) */
+  { id: 'market-row', name: t('toolRow.marketRow'), content: <MarketRowGarden /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];

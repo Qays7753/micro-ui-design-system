@@ -35,8 +35,6 @@ import { AdviceIcon, CalendarIcon, ChartIcon, ClockIcon, CloseIcon, DebtIcon, Ex
 import { motionReduced } from '../../motion/motion-level';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
 import { getToken, tokens } from '../../tokens/tokens';
-import { AmountKeypad } from '../AmountKeypad/index';
-import type { KeypadKey } from '../AmountKeypad/index';
 import { AskContextChip } from '../AskContextChip/index';
 import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
@@ -111,25 +109,19 @@ export function AskPanel({
   const [text, setText] = useState(value ?? '');
   /* §4.2 (decision 84): the amount mode's OWN raw entry (western digits
    * + '.', normalizeAmount's discipline) — the amount is written in the
-   * composer's own box, the ds AmountKeypad under it applies the keys,
+   * composer's own box — the phone's own number keyboard writes it (81).
    * and the display is the one money shape (formatMoney: three decimals
    * and grouping ALWAYS — 79ز). Zero is never sent. */
   const [amount, setAmount] = useState('');
-  /* Pre-0.20.0 item 2 (the owner's order): the pad is OURS, not the
-   * phone's — it opens BY ITSELF the moment the amount question puts the
-   * composer in the amount mode, in the SAME render (no closed frame),
-   * and leaving the mode resets it. The field's touch still re-opens it
-   * when closed (the toggle below) and the keyboard's focus opens it too
-   * (the pointer flag tells the two apart so a tap never re-opens what
-   * its own toggle just closed). */
+  /* 81 (القرار، 2027-01-02): لا لوحة أرقام خاصة داخل «اسأل» — الحقل
+   * نفسه قابل للكتابة وinputMode="decimal" يفتح لوحة أرقام الهاتف.
+   * leaving the mode resets the amount. */
   const amountMode = inputMode === 'amount';
-  const [keypadOpen, setKeypadOpen] = useState(amountMode);
   const [wasAmountMode, setWasAmountMode] = useState(amountMode);
   if (amountMode !== wasAmountMode) {
     setWasAmountMode(amountMode);
-    setKeypadOpen(amountMode);
+    setAmount('');
   }
-  const keypadPointer = useRef(false);
   /* MICRO-R6 §3/§4 — the landing logo's motion: `start` on a
    * short-press open (it travels from the bar mark via `from`), `arm`
    * on the long-press entry, `listen` only once the capture truly
@@ -431,17 +423,6 @@ export function AskPanel({
                 ? { kind: 'press', text: t('voice.pressToRecord') }
                 : null;
 
-  /* §4.2: the keypad's key lands in the RAW amount (normalizeAmount's
-   * discipline — the fourth fraction digit refused, leading zeros
-   * collapsed, Arabic digits and the comma normalized). */
-  const applyKey = (key: KeypadKey) => {
-    setAmount((prev) => {
-      if (key === 'backspace') return prev.slice(0, -1);
-      if (key === '.') return prev.includes('.') ? prev : prev === '' ? '0.' : `${prev}.`;
-      return normalizeAmount(prev + key);
-    });
-  };
-
   /* §4.2: zero is NEVER sent («لا يُقبل صفر») — the send button itself
    * stays absent while the parsed amount is not > 0, and the handler
    * guards the same condition. The payload is the formatted money
@@ -452,14 +433,7 @@ export function AskPanel({
     const money = formatMoney(amount, { texts: getMoneyTexts() });
     onSend?.(money.display);
     setAmount('');
-    setKeypadOpen(false);
   };
-
-  /* §4.2: the amount display — the one money shape (79ز), the number
-   * alone in the input (the unit rides its own text-secondary span at
-   * the end). Empty shows the 0.000 placeholder. */
-  const money = formatMoney(amount === '' ? null : amount, { texts: getMoneyTexts() });
-  const amountShown = amount === '' ? '' : `${money.int}${money.frac}`;
 
   /* Decision 74(ب) — the send moment's single pass: when a NEW question
    * node enters the conversation, ONE scroll seats it at the TOP of the
@@ -770,7 +744,7 @@ export function AskPanel({
             {amountMode ? (
               /* §4.2 (decision 84): the amount is written in the composer's
                * own box — the number in type.number-lg, the unit at the end
-               * in text-secondary, the ds AmountKeypad under the box
+               * in text-secondary, the phone's number keyboard under the box
                * (pre-0.20.0 item 2: OUR pad, not the phone's — it opens
                * WITH the amount question itself; the field's touch re-opens
                * it when closed, and the keyboard focus opens it too). While
@@ -783,27 +757,28 @@ export function AskPanel({
                 <div className="mds-ask-panel-amount">
                   <input
                     className="mds-ask-panel-amount-input mds-number-lg"
-                    inputMode="none"
-                    readOnly
+                    /* 81 (القرار، 2027-01-02): لوحة الهاتف نفسها — الحقل
+                     * قابل للكتابة بinputMode="decimal"، والقيمة الخام
+                     * تعبر normalizeAmount (الخانة الرابعة مرفوضة،
+                     * الأصفار البادئة مطوية، الأرقام العربية والفاصلة
+                     * موحّدة). النقر يركز الحقل فتفتح لوحة الأرقام
+                     * وحدها؛ لا لوحة خاصة تحت المربع. */
+                    inputMode="decimal"
                     aria-label={t('ask.amountEntry')}
                     placeholder={t('ask.amountPlaceholder')}
-                    value={amountShown}
-                    /* Pre-0.20.0 item 2: the touch toggles the pad (opens it
-                     * when closed); the pointer flag keeps the focus that
-                     * follows the tap from re-opening what the tap closed —
-                     * the keyboard's focus (no pointer) still opens it. */
-                    onPointerDown={() => {
-                      keypadPointer.current = true;
-                      setKeypadOpen((open) => !open);
+                    value={amount}
+                    disabled={state === 'offline' || kept !== undefined}
+                    enterKeyHint="send"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (amountReady) sendAmount();
+                      }
                     }}
-                    onFocus={() => {
-                      if (!keypadPointer.current) setKeypadOpen(true);
-                    }}
-                    onClick={() => {
-                      keypadPointer.current = false;
-                    }}
-                    onBlur={() => {
-                      keypadPointer.current = false;
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      if (raw.includes('-') || raw.includes('−')) return;
+                      setAmount(raw === '' ? '' : normalizeAmount(raw));
                     }}
                   />
                   <span className="mds-ask-panel-amount-unit">{getMoneyTexts().unit}</span>
@@ -938,17 +913,9 @@ export function AskPanel({
               </>
             )}
           </div>
-          {amountMode && keypadOpen ? (
-            /* §4.2: the decimal keypad under the box — the field's own
-             * press opens it (never by itself); the keys land in the raw
-             * amount and the pad reads it back for its impossible keys. */
-            <AmountKeypad
-              value={amount}
-              onChange={applyKey}
-              disabled={state === 'offline'}
-              className="mds-ask-panel-keypad"
-            />
-          ) : null}
+          {/* 81 (القرار، 2027-01-02): لا لوحة أرقام خاصة داخل «اسأل» —
+              المبلغ يُكتب بلوحة الهاتف نفسها (inputMode="decimal" على
+              الحقل أدناه). AmountKeypad لم يعد يُركَّب هنا. */}
         </div>
         {/* القرار 75(ز5) — the SHORT fade: the conversation's passing
             content fades out under the floating zone — surface color
