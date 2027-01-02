@@ -1,0 +1,9 @@
+{
+ "bad-custom-property": 1,
+ "bad-width": 1,
+ "bad-inline-style": 1,
+ "bad-svg": 1,
+ "bad-tailwind": 1,
+ "bad-lab": 1,
+ "bad-swap": 1
+}

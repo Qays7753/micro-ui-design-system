@@ -707,13 +707,16 @@ def wraps(expr, open_ch, close_ch):
     return False
 
 
-def style_objects(expr, masked, inits, seen=()):
-    """كائنات النمط في تعبير style= : مواضع مطلقة [(بداية، نهاية)]، وما لم يُحل."""
-    expr = expr.strip()
+def style_objects(expr_raw, off, masked, inits, seen=()):
+    """كائنات النمط في تعبير style= : مواضع مطلقة [(بداية، نهاية)]، وما لم يُحل.
+
+    off: موضع أول حرف من expr_raw داخل masked."""
+    expr = expr_raw.strip()
+    off += len(expr_raw) - len(expr)
     if not expr:
         return [], []
     if wraps(expr, "(", ")"):
-        return style_objects(expr[1:-1], masked, inits, seen)
+        return style_objects(expr[1:-1], off + 1, masked, inits, seen)
     # شرط: a ? b : c — يُقسَّم عند «?» الأول في العمق صفر (لا «??» ولا «?.»)
     qs = [p for p in split_top(expr, "?") if not expr.startswith("?", p + 1) and (p == 0 or expr[p - 1] != "?")]
     if qs:
@@ -722,15 +725,15 @@ def style_objects(expr, masked, inits, seen=()):
         if colons:
             c = q + 1 + colons[0]
             objs, unresolved = [], []
-            for part in (expr[q + 1:c], expr[c + 1:]):
-                o, u = style_objects(part, masked, inits, seen)
+            for part, p_off in ((expr[q + 1:c], off + q + 1), (expr[c + 1:], off + c + 1)):
+                o, u = style_objects(part, p_off, masked, inits, seen)
                 objs += o
                 unresolved += u
             return objs, unresolved
     if wraps(expr, "[", "]"):
         objs, unresolved, last = [], [], 1
         for p in split_top(expr, ",") + [len(expr) - 1]:
-            o, u = style_objects(expr[last:p], masked, inits, seen)
+            o, u = style_objects(expr[last:p], off + last, masked, inits, seen)
             objs += o
             unresolved += u
             last = p + 1
@@ -738,7 +741,7 @@ def style_objects(expr, masked, inits, seen=()):
     spans, outside = object_literals(expr)
     if spans:
         words = [w for w in NAME_RE.findall(outside) if w not in KEYWORD_LITERALS]
-        return spans, ([ws(expr)] if words else [])
+        return [(off + s, off + e) for s, e in spans], ([ws(expr)] if words else [])
     m = NAME_RE.fullmatch(expr)
     if m:
         if expr in inits and expr not in seen:
@@ -818,7 +821,7 @@ def scan_ts(text, rel, is_tsx, starts):
                 out.append((line_of(starts, tag["start"]), "", tag["name"], "jsx", ws(masked[tag["start"]:tag["end"]])))
             style = tag["attrs"].get("style")
             if style and style[0] == "expr":
-                objs, unresolved = style_objects(masked[style[2]:style[3]], masked, inits)
+                objs, unresolved = style_objects(masked[style[2]:style[3]], style[2], masked, inits)
                 for s, e in objs:
                     add_object(tag["name"], s, e, line_of(starts, s))
                 for u in unresolved:
