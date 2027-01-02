@@ -7,14 +7,10 @@
  */
 import type { AreaGroupDef, LookRule } from './index';
 
-/* أزرار الاختبار التي يخفيها المدخل المطوي (كما في index) */
-const FORM_TEST_BUTTON = ':scope > .mds-button, :scope > .lab-garden > .mds-button';
-
 export const GROUPS: AreaGroupDef[] = [
   {
     id: 'fields', name: 'الحقول والاختيار', items: [
       ['amount-field', 'حقل المبلغ'],
-      ['amount-keypad', 'لوحة كتابة المبالغ'],
       ['fund-picker', 'اختيار الصندوق'],
       ['movement-type-control', 'نوع الحركة'],
     ],
@@ -66,6 +62,7 @@ export const LEFT_OUT: Record<string, string> = {
   'dashboard-2': 'صفحة تركيب',
   'tiles-boxes-152': 'حديقة قياس',
   'line-item-row': 'غير مستعمل — المحاكي يستعمل ObjectRow مع ورقة التعديل (3-11)',
+  'amount-keypad': 'قرار المالك 2027-01-02 — لوحة أرقام الهاتف: الكتابة بحقل المبلغ',
   'chart-card': 'قديم',
   'chart-compare': 'قديم',
   'chart-line': 'قديم',
@@ -76,7 +73,4 @@ export const LEFT_OUT: Record<string, string> = {
   'fund-card': 'قديم',
 };
 
-export const LOOK: Record<string, LookRule> = {
-  /* الحقل واللوحة تحته معًا؛ زرّا «خطأ» اختبار المختبر */
-  'amount-keypad': { pick: ['[data-ds-check="keypad-field"]', '[data-ds-check="amount-keypad"]'], hide: [FORM_TEST_BUTTON] },
-};
+export const LOOK: Record<string, LookRule> = {};
