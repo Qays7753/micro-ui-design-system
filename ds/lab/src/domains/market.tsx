@@ -381,34 +381,43 @@ function PriceTierTableGarden() {
 }
 
 function SupplierHeaderGarden() {
+  const [presses, log] = usePressLog('المورّد');
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['quote.approved'].text}</span>
-        <SupplierHeader label="مخبز الأصيل للجملة" caption="إربد · شارع الجامعة" items={12} approved />
+      {/* FIX-LIBRARY 84 — المعتمد أولًا (13-market S12 .rw، السوق 2.0 §3.2 بند 4):
+          بطاقة المورّد: العلامة، ثم الاسم، وتحته «موثّق · 6 إعلانات أخرى»،
+          والسهم في الطرف. الضغط يفتح إعلانات المورّد. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">المورّد في تفاصيل الإعلان</span>
+        <SupplierHeader size="sm" card label="مؤسسة الخطيب للتغليف" approved items={6} onPress={() => log('إعلانات المورّد')} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <SupplierHeader label="مؤسسة الخطيب للأقمشة والأستيك والخيوط بكافة أنواعها" caption="عمان" items={2} />
+      <div className="lab-row lab-row--full"><span className="lab-label">مورّد غير موثّق وبلا إعلانات أخرى</span>
+        <SupplierHeader size="sm" card label="مخبز الأصيل للجملة" items={0} onPress={() => log('إعلانات المورّد')} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
-        <SupplierHeader label="…" state="loading" />
+        <SupplierHeader size="sm" card label="…" state="loading" />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — رأس صفحة المورّد الكبير</span>
+        <SupplierHeader label="مؤسسة الخطيب للأقمشة والأستيك والخيوط بكافة أنواعها" caption="عمان" items={2} />
+      </div>
+      {presses ? <div className="lab-row lab-row--full" role="status"><span className="lab-label">{presses}</span></div> : null}
     </div>
   );
 }
 
+/** FIX-LIBRARY 48: شارة حالة الإعلان مكوّن قائم (قرار المالك 2/1: تبقى) —
+ *  حالاته الست المعتمدة لقائمة «إعلاناتي». */
 function ListingStatusBadgeGarden() {
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.reviewPending'].text}</span>
-        <ListingStatusBadge tone="waiting" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.approved'].text}</span>
-        <ListingStatusBadge tone="done" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.rejected'].text}</span>
-        <ListingStatusBadge tone="rejected" caption="الصور غير واضحة" />
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div className="lab-badge-row">
+          <ListingStatusBadge state="published" label="منشور" />
+          <ListingStatusBadge state="inReview" label={t('listing.reviewPending')} />
+          <ListingStatusBadge state="needsEdits" label="يحتاج تعديلاً" caption="السعر غير مطابق للوحدة" />
+          <ListingStatusBadge state="needsAvailability" label="يحتاج تأكيد التوفر" caption="لم يؤكَّد توفره منذ 7 أيام" />
+          <ListingStatusBadge state="rejected" label={t('listing.rejected')} caption="الصور غير واضحة" />
+          <ListingStatusBadge state="paused" label="مخفي" />
+        </div>
       </div>
     </div>
   );

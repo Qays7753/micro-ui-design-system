@@ -74,7 +74,7 @@ export declare const arBase: {
     };
     readonly 'button.howCalculated': {
         readonly kind: "button";
-        readonly text: "كيف حُسبت؟";
+        readonly text: "كيف حُسب؟";
     };
     readonly 'button.hideAmounts': {
         readonly kind: "button";
@@ -8274,7 +8274,7 @@ export declare const ar: {
     };
     'button.howCalculated': {
         readonly kind: "button";
-        readonly text: "كيف حُسبت؟";
+        readonly text: "كيف حُسب؟";
     };
     'button.hideAmounts': {
         readonly kind: "button";
