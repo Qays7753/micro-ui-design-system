@@ -30,14 +30,18 @@ HOW TO MOVE A PART
 COMPONENTS
 You may edit only the files of these existing components: AskAboutThis, AskAnswer, AskButton, AskComputedResult, AskConsent, AskContextChip, AskDraftCard, AskLimit, AskNavResult, AskPanel, AskPoints, AskReplies, AskSection, AskThinking, AskTrial, AskUserMessage, VoiceInput, TextArea, RecordTable, AdminFrame, SplitView, ReviewQueueItem, LinkedObjects, ObjectCard, ToolRow.
 Any other library component has another owner (appendix 12). Use it as it is. If it lacks something, write in the report: the component, the missing option, and the exact values from the simulator. Do not copy it and do not imitate it. Leave that one rule in the simulator, finish the rest of the part, and mark the part as waiting.
-Shared files (ds/src/index.ts, config.json, the gallery lists, sim.css): touch only your own lines. Do not reorder or reformat.
+Shared files (ds/src/index.ts, ds/src/domains.ts, tools/ds-gates/config.json, the gallery lists, sim.css): touch only your own lines. Do not reorder or reformat.
+When you merge origin/main and there is a conflict:
+- config.json, index.ts, domains.ts and the gallery lists: all agents add at the end of the same lists, so keep the additions of both sides. Then check that no name of yours and no name from origin/main is missing, and that the file still parses.
+- sim-shape-baseline.txt: take the origin/main version, then run ds-sim-shape.py --prune. Never merge it by hand.
+- sim.css: a rule that one side deleted stays deleted.
 
 PART 1: P21, the answers of «اسأل» and the list of questions
 FROM: ds/sim/src/ask/AskScreen.tsx, ask/Answer84View.tsx and the P21 rules in sim.css
 CLASSES: sim-a84-new, sim-a84-note°, sim-a84-q-caption°, sim-a84-q-row°, sim-a84-q-slot°, sim-a84-tile, sim-ask-first, sim-ask-hint°, sim-ask-late°, sim-ask-pair°, sim-ask-pair-now°, sim-ask-sentence, sim-ask-table-age°, sim-ask-table-head°, sim-ask-table-label°, sim-ask-table-row°, sim-ask-table-value°, sim-ask-topic°
 TO: AskAnswer, AskPoints, AskSection, AskReplies and AskComputedResult for what they have; new component AskQuestionList for the question rows and «محادثة جديدة»
 - The library look is the newer one for the "اسأل 2" answers. Owner choice for two pieces: the answer table and the question row are the simulator look (coloured name, arrow at the end of the row).
-- EXPECTED CHANGE: only an answer piece where the library already has the newer "اسأل 2" look. Name each one in the report with its two pictures.
+- EXPECTED CHANGE: only an answer where the library already has the newer "اسأل 2" look. One commit for each answer. In the report name every answer that changes: the question that opens it, the component, and what changes in one line. An answer you did not name must not change.
 - Also from appendix 3: the three .mds-type-caption colours (.sim-a84-new, .sim-a84-tile, .sim-ask-pair); .sim-ask-first .mds-button, try the existing Button option "stretch" and keep it only if the picture is equal; and .sim-ask-first .mds-object-row, whose option agent 1 adds.
 - The voice permission card (.sim-voice-ask*, P20) stays in the simulator. Do not move it.
 - The two rules that spin the logo while thinking belong to P35. Leave them.
@@ -76,7 +80,8 @@ typecheck, lint, the tests of what you changed, and ds-sim-shape.py.
 PICTURES
 - Once, before any change: the "before" pictures of all your parts, from a build of origin/main. Every state you can open, at 360x780, and the main state also at 320x780 and at 360x780 with 200% font.
 - Right after part 1: its "after" pictures, because the supervisor merges it first. The other parts: "after" once, at the end.
-- Compare pixel by pixel. The expected difference is 0, except where the part says "EXPECTED CHANGE". If a picture differs and it is not expected, fix the move, not the picture.
+- Compare pixel by pixel. The expected difference is 0, except where the part says "EXPECTED CHANGE". Any other difference is a mistake: fix the move, not the picture.
+- Every EXPECTED CHANGE is its own commit, after the commit that moves the rest of the part, titled "<part> EXPECTED CHANGE: <name>". The owner approves each one by picture before it is merged, so the part must work without it. Put its two pictures, same state and same size, in docs/plans/design-system-batch2/one-copy/<part number>/expected/ as <name>-before.png and <name>-after.png.
 - Put them in docs/plans/design-system-batch2/one-copy/<part number>/.
 
 CHECKS, ONCE AT THE END
@@ -88,9 +93,10 @@ REPORT, SHORT, IN ARABIC
 3. Numbers added to raw_values_allowlist, with the reason.
 4. The gate totals before and after.
 5. Unseen states (°) you could not open, by name.
-6. Requests for components that are not yours.
-7. What you did not do or could not check, and your questions.
-8. git ls-remote of save/agent-5.
+6. Waiting: a table with the part, what is left in the simulator (class or rule), what it waits for (component and option, with the exact values), and who owns it. The supervisor copies it into ONE-COPY.md, and it is closed before P34.
+7. Every EXPECTED CHANGE: part number, name, commit, its two pictures.
+8. What you did not do or could not check, and your questions.
+9. git ls-remote of save/agent-5.
 Then stop.
 
 REPO LINK AND TOKEN:

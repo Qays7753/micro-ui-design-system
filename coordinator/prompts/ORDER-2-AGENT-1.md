@@ -30,7 +30,11 @@ HOW TO MOVE A PART
 COMPONENTS
 You may edit only the files of these existing components: ObjectRow, EntityMark, Toast, Surface, Section, TextField, Sheet, ConfirmSheet, ObjectSheet, SidePanel, ProjectSwitcher, EmptyState, ErrorState, Skeleton, Switch, Toggle, Checkbox, Radio, Well, PhotoCrop, NotificationsPage, NotificationBanner, NotificationCenter, NotificationRow, NotificationsBell, NotificationsButton, PermissionNotice.
 Any other library component has another owner (appendix 12). Use it as it is. If it lacks something, write in the report: the component, the missing option, and the exact values from the simulator. Do not copy it and do not imitate it. Leave that one rule in the simulator, finish the rest of the part, and mark the part as waiting.
-Shared files (ds/src/index.ts, config.json, the gallery lists, sim.css): touch only your own lines. Do not reorder or reformat.
+Shared files (ds/src/index.ts, ds/src/domains.ts, tools/ds-gates/config.json, the gallery lists, sim.css): touch only your own lines. Do not reorder or reformat.
+When you merge origin/main and there is a conflict:
+- config.json, index.ts, domains.ts and the gallery lists: all agents add at the end of the same lists, so keep the additions of both sides. Then check that no name of yours and no name from origin/main is missing, and that the file still parses.
+- sim-shape-baseline.txt: take the origin/main version, then run ds-sim-shape.py --prune. Never merge it by hand.
+- sim.css: a rule that one side deleted stays deleted.
 
 PART 1: P02, the side menu «حسابي»
 FROM: ds/sim/src/screens/panel/PanelScreens.tsx (K01Body, PanelRow, PanelSection) and PanelScreens.css
@@ -94,8 +98,9 @@ typecheck, lint, the tests of what you changed, and ds-sim-shape.py.
 
 PICTURES
 - Once, before any change: the "before" pictures of all your parts, from a build of origin/main. Every state you can open, at 360x780, and the main state also at 320x780 and at 360x780 with 200% font.
-- Right after part 1: its "after" pictures, because the supervisor merges it first. The other parts: "after" once, at the end.
-- Compare pixel by pixel. The expected difference is 0, except where the part says "EXPECTED CHANGE". If a picture differs and it is not expected, fix the move, not the picture.
+- Right after parts 1 and 2 (P02 and OPTIONS): the "after" pictures of both together, and the gallery pictures of every option, because the supervisor checks and merges these two first. The other parts: "after" once, at the end.
+- Compare pixel by pixel. The expected difference is 0, except where the part says "EXPECTED CHANGE". Any other difference is a mistake: fix the move, not the picture.
+- Every EXPECTED CHANGE is its own commit, after the commit that moves the rest of the part, titled "<part> EXPECTED CHANGE: <name>". The owner approves each one by picture before it is merged, so the part must work without it. Put its two pictures, same state and same size, in docs/plans/design-system-batch2/one-copy/<part number>/expected/ as <name>-before.png and <name>-after.png.
 - Put them in docs/plans/design-system-batch2/one-copy/<part number>/.
 
 CHECKS, ONCE AT THE END
@@ -107,9 +112,10 @@ REPORT, SHORT, IN ARABIC
 3. Numbers added to raw_values_allowlist, with the reason.
 4. The gate totals before and after.
 5. Unseen states (°) you could not open, by name.
-6. Requests for components that are not yours.
-7. What you did not do or could not check, and your questions.
-8. git ls-remote of save/agent-1.
+6. Waiting: a table with the part, what is left in the simulator (class or rule), what it waits for (component and option, with the exact values), and who owns it. The supervisor copies it into ONE-COPY.md, and it is closed before P34.
+7. Every EXPECTED CHANGE: part number, name, commit, its two pictures.
+8. What you did not do or could not check, and your questions.
+9. git ls-remote of save/agent-1.
 Then stop.
 
 REPO LINK AND TOKEN:
