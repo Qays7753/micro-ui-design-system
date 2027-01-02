@@ -841,7 +841,7 @@ const voiceDemoLevel = (ms: number): number => {
   const e = ms % 5200;
   return e < 2880 ? (VOICE_DEMO_LEVELS[Math.floor(e / 640)] ?? 0) : 0;
 };
-function VoiceInputGarden() {
+export function VoiceInputGarden() {
   const [barValue, setBarValue] = useState<string | undefined>(undefined);
   // مضيف المحاكاة لطريق الضغطة الطويلة (القرار 86): ثلاثة تقارير هي
   // طريق المضيف الحقيقي كله — التجهيز ثم الالتقاط ثم الكلام.
