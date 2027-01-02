@@ -7,36 +7,42 @@
 
 import { useState } from 'react';
 import {
-  AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
+  ActionBar, AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ClockIcon, ContactBar, ContextBar, DeliveryIcon,
-  ForwardIcon, FundCashIcon,
-  FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
+  ForwardIcon, FundCashIcon, Toggle, TextField,
+  FilterBar, FilterChips, FilterGroup, FilterRow, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
   ListingHeader, MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PlaceLine, PriceTierBuilder, PriceTierTable,
   PlusIcon, ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ResultLine, ReportSheet, SaveIcon, SearchField, Section,
   SelectedIcon, SellerLine, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, ToolRow, UsedIcon,
   CATEGORY_ART,
-  ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
+  ar, t, pluralAr, pluralNouns, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
+import { PHOTOS, LISTING_PHOTOS } from './marketPhotos';
 
 // lib-review R1/18: the lab works from file:// with no network — inline SVGs stand in for the photos.
-const FLOUR = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 216%27%3E%3Crect width=%27288%27 height=%27216%27 fill=%27%23c9b48a%27/%3E%3Ccircle cx=%27144%27 cy=%2779%27 r=%2741%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 216h288V142c-48-21-96-21-144-10s-96-15-144-10z%27 fill=%27%238a7a52%27/%3E%3C/svg%3E';
-const SATIN = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 216%27%3E%3Crect width=%27288%27 height=%27216%27 fill=%27%238a9ec9%27/%3E%3Ccircle cx=%27144%27 cy=%2779%27 r=%2741%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 216h288V142c-48-21-96-21-144-10s-96-15-144-10z%27 fill=%27%234a5a8a%27/%3E%3C/svg%3E';
+/* FIX-LIBRARY 39: صور العيّنات صور النموذج نفسها (marketPhotos) — كانت
+   رسومًا تجريدية (شمس وتلال). */
+const FLOUR = PHOTOS.flour;
+const SATIN = PHOTOS.film;
 /* MARKET 2.0 §1.4.1 (القرار 91): عينات مربعات الأقسام المرسومة — الرسمة
  * من CATEGORY_ART كما هي (الأسماء المختصرة عينات المختبر من جدول 3.7،
  * حتى 12 حرفاً — سطر واحد داخل المربع على 390 و360 و320، وإثباتها
  * في اختبار QuickActions نفسه). الرئيسية: أقسام الإدارة السبعة +
  * «كل الأقسام»؛ و«كل الأقسام»: 15 مواد ومعدات ثم 5 خدمات وغيرها. */
 const artItem = (key: string, label: string) => ({ value: key, label, art: CATEGORY_ART[key] });
+/* FIX-LIBRARY 40: ترتيب الرئيسية المعتمد (design-kit 13-market S01، والمحاكي):
+   التغليف، مواد غذائية، الأقمشة، المطاعم / العدد، التنظيف، الصيانة، وكل
+   الأقسام ثامناً دائماً (السوق 2.0 §1.4). */
 const CATEGORY_ART_HOME = [
   artItem('01-packaging', 'التغليف'),
   artItem('02-food', 'مواد غذائية'),
+  artItem('04-fabric', 'الأقمشة'),
   artItem('11-restaurant', 'المطاعم'),
   artItem('10-tools', 'العدد'),
   artItem('08-cleaning', 'التنظيف'),
   artItem('16-maintenance', 'الصيانة'),
-  artItem('12-industrial', 'معدات صناعية'),
   artItem('all', 'كل الأقسام'),
 ];
 const CATEGORY_ART_MATERIALS = [
@@ -112,19 +118,77 @@ function PriceTierBuilderGarden() {
 }
 
 function ListingCardGarden() {
+  /* FIX-LIBRARY 39 — المعتمد أولًا (micro-r7/3/11-ads A01): بطاقة السوق في
+   شبكة عمودين: صورة مربعة وعليها الحفظ، ثم السعر ووحدته سطرًا واحدًا، ثم
+   الاسم في سطرين، ثم المدينة والوقت. كل ضغطة تترك أثرًا. */
+  const [saved, setSaved] = useState<Record<string, boolean>>({ boxes: true });
+  const [opened, setOpened] = useState(0);
+  const toggle = (key: string) => setSaved((all) => ({ ...all, [key]: !all[key] }));
+  const open = () => setOpened((n) => n + 1);
   return (
     <div>
-      <div className="lab-grid-2">
-        <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
-        <ListingCard label={'قماش ساتان،\u00A0لفّة 25 م'} value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+      <div className="lab-row lab-row--full"><span className="lab-label">أحدث الإعلانات</span>
+        <div className="lab-grid-2">
+          <ListingCard
+            label="كراتين شحن مضلعة 30×40 سم، خمس طبقات"
+            image={PHOTOS.boxes}
+            aspect="square"
+            price={{ prefix: 'من', amount: 0.45, unit: 'الكرتونة' }}
+            lines={['عمان', 'منذ 3 ساعات']}
+            verified
+            saved={saved.boxes}
+            onSave={() => toggle('boxes')}
+            onPress={open}
+          />
+          <ListingCard
+            label="تمر مجحول ممتاز، كرتونة 10 كغ"
+            image={PHOTOS.dates}
+            aspect="square"
+            price={{ prefix: 'من', amount: 35, unit: 'الكرتونة' }}
+            lines={['عمان', 'منذ 3 ساعات']}
+            saved={saved.dates}
+            onSave={() => toggle('dates')}
+            onPress={open}
+          />
+        </div>
       </div>
-      <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
-        <ListingCard label="طحين أبيض 50 كغ" value={2} caption="عبوة" tone="tiers" supplier="مخبز الأصيل للجملة" />
-        <ListingCard label="قماش ساتان" supplier="مؤسسة الخطيب للأقمشة" unavailable />
+      <div className="lab-row lab-row--full"><span className="lab-label">شاهدتها مؤخراً — البطاقة الصغيرة</span>
+        <div className="mds-card-strip">
+          <ListingCard
+            label="طحين أبيض 50 كغ"
+            image={PHOTOS.flour}
+            size="mini"
+            price={{ prefix: 'من', amount: 27.5, unit: 'الكيس' }}
+            saved={saved.flour}
+            onSave={() => toggle('flour')}
+            onPress={open}
+          />
+          <ListingCard label="أكواب ورقية 1000 كوب" image={PHOTOS.cups} size="mini" price={{ amount: 12 }} onPress={open} />
+          <ListingCard label="شريط تغليف شفاف 500 م" image={PHOTOS.film} size="mini" price={{ prefix: 'من', amount: 4 }} onPress={open} />
+        </div>
       </div>
-      <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
-        <ListingCard label="زائر يرى" locked caption="عبوة" supplier="مخبز الأصيل للجملة" />
-        <ListingCard label="…" state="loading" />
+      <div className="lab-row lab-row--full"><span className="lab-label">حالات: السعر عند التواصل، غير متاح، بلا صورة، إعلانك، تحميل</span>
+        <div className="lab-grid-2">
+          <ListingCard label="خيط بوليستر 5000 م" image={PHOTOS.labels2} aspect="square" price={{ byRequest: true }} lines={['عمان']} onPress={open} />
+          <ListingCard label="شريط تغليف شفاف 500 م" image={PHOTOS.film} aspect="square" state="unavailable" onRemove={() => setOpened((n) => n + 1)} />
+        </div>
+        <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
+          <ListingCard label="بلوك خرساني 20×20×40" icon={<CatMaterialsIcon />} aspect="square" price={{ amount: 0.9, unit: 'القطعة' }} lines={['إربد', 'منذ يومين']} onPress={open} />
+          <ListingCard label="أكواب ورقية 1000 كوب" image={PHOTOS.cups} aspect="square" price={{ amount: 12, unit: 'العبوة' }} tag={{ label: 'إعلانك', fullLabel: 'هذا إعلانك' }} onPress={open} />
+        </div>
+        <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
+          <ListingCard label="…" aspect="square" price={{ amount: 12 }} state="loading" />
+          <ListingCard label="ملصقات حرارية 50×30، رول 1000 ملصق" image={PHOTOS.labels} aspect="square" price={{ amount: 6.3, unit: 'الرول' }} lines={['الزرقاء', 'منذ أسبوع']} onPress={open} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{opened > 0 ? `فُتح إعلان ${opened} مرة` : 'لم يُفتح إعلان'}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بطاقة الدفعة الثانية (الاسم ثم البائع ثم السعر)</span>
+        <div className="lab-grid-2">
+          <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
+          <ListingCard label={'قماش ساتان،\u00A0لفّة 25 م'} value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+        </div>
       </div>
     </div>
   );
@@ -140,7 +204,7 @@ function MarketCardGarden() {
   const [savePresses, setSavePresses] = useState(0);
   const [removed, setRemoved] = useState(0);
   const [miniSaved, setMiniSaved] = useState(false);
-  const BOX = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 288%27%3E%3Crect width=%27288%27 height=%27288%27 fill=%27%23c9c9c9%27/%3E%3Ccircle cx=%27144%27 cy=%27106%27 r=%2754%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 288h288V190c-48-28-96-28-144-14s-96-20-144-14z%27 fill=%27%238a8a8a%27/%3E%3C/svg%3E';
+  const BOX = PHOTOS.boxesSmall;
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('market.marketCard')} ({savePresses})</span>
@@ -216,92 +280,73 @@ function MarketCardGarden() {
 
 function GalleryGarden() {
   const [idx, setIdx] = useState(0);
-  const [navPresses, setNavPresses] = useState(0);
+  const [opened, setOpened] = useState(0);
   const [viewer, setViewer] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [savedLight, setSavedLight] = useState(false);
-  /* البند 382: كل ضغطة تترك أثراً مرئيًا — لعيّنتَي الأزرار فوق الصورة سطر
-     نتيجة بعدّاد (قانون المختبر، البند 256)، ولكل عيّنة مؤشرها الخاص حتى
-     لا يُحرّك سهمُ عيّنةٍ أخرى صورَها. */
-  const [s12Log, s12Press] = usePressLog('احفظ الإعلان');
-  const [s12Idx, setS12Idx] = useState(0);
-  const [darkLog, darkPress] = usePressLog('سهم المعرض');
+  const [savedDark, setSavedDark] = useState(false);
   const [reviewPresses, setReviewPresses] = useState(0);
-  const four = [
-    { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
-    { value: SATIN, caption: 'طحين أبيض 50 كغ' },
-    { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
-    { value: SATIN, caption: 'طحين أبيض 50 كغ' },
-  ];
+  const photos = LISTING_PHOTOS.map((value) => ({ value, caption: 'ملصقات مطبوعة باركود، رول 1000 ملصق' }));
+  /* FIX-LIBRARY 44 — المعتمد أولًا (السوق 2.0 §3.1، S12): صورة 4:3 من حافة
+   إلى حافة، والنقاط في شارة داكنة أسفل الصورة في الوسط، وزر الحفظ فوق
+   الصورة يمينًا أعلى. يُمرَّر بالإصبع. */
+  const saveButton = (pressed: boolean, onToggle: () => void) => (
+    <button type="button" aria-label="احفظ الإعلان" aria-pressed={pressed} onClick={onToggle}>
+      <SaveIcon size={20} weight={pressed ? 'fill' : 'regular'} />
+    </button>
+  );
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', '4')} ({navPresses})</span>
-        <Gallery items={four} value={idx} onChange={(v) => { setIdx(v); setNavPresses((n) => n + 1); }} />
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', String(photos.length))} — اسحب بالإصبع</span>
+        <div className="lab-market-gallery">
+          <Gallery
+            items={photos}
+            value={idx}
+            onChange={(v) => { setIdx(v); setOpened((n) => n + 1); }}
+            bleed
+            dots="overlay"
+            tone="light"
+            indent="frame"
+            overlays={{ end: saveButton(saved, () => setSaved((v) => !v)) }}
+          />
+        </div>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <Gallery items={[{ value: FLOUR, caption: 'طحين' }]} value={0} />
+      <div className="lab-row lab-row--full"><span className="lab-label">صورة واحدة: بلا نقاط</span>
+        <div className="lab-market-gallery">
+          <Gallery items={[{ value: PHOTOS.flour, caption: 'طحين أبيض 50 كغ' }]} value={0} bleed dots="overlay" tone="light" indent="frame" />
+        </div>
       </div>
-      {/* The viewer mode (ADDENDUM §1.2): the app's own trigger opens it —
-          the press-on-a-photo wiring is the host's (the spec pins no
-          inline-press prop); the specimen lives in a lab-sheet-stage so
-          the press scan keeps its stage discipline. */}
-      {/* جولة المكوّنات: أزرار الطرف فوق الصورة — الحفظ يبدّل حالته
-          (عادي/محفوظ/معطّل) في اللونين والبعدَين. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">overlays + dots="overlay": tone="light" وindent="frame" (نموذج S12) — احفظ/أزل الحفظ</span>
-        <Gallery
-          items={four}
-          bleed
-          dots="overlay"
-          tone="light"
-          indent="frame"
-          value={s12Idx}
-          onChange={(v) => { setS12Idx(v); s12Press('سهم المعرض'); }}
-          overlays={{ end: (
-            <button type="button" aria-label="احفظ الإعلان" onClick={() => { setSaved(!saved); s12Press('احفظ الإعلان'); }} aria-pressed={saved}>
-              <SaveIcon size={20} weight={saved ? 'fill' : 'regular'} />
-            </button>
-          ) }}
-        />
-        {s12Log ? <PressLog text={s12Log} /> : null}
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{`تحرّكت الصور ${opened} مرة`}</span>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">overlays بلون dark الافتراضي وبعد default — معطّل</span>
-        <Gallery
-          items={four}
-          onChange={() => darkPress('سهم المعرض')}
-          overlays={{ end: (
-            <button type="button" aria-label="احفظ الإعلان" disabled onClick={() => setSavedLight(!savedLight)}>
-              <SaveIcon size={20} weight={savedLight ? 'fill' : 'regular'} />
-            </button>
-          ) }}
-        />
-        {darkLog ? <PressLog text={darkLog} /> : null}
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
-        {/* The app's OWN trigger stays mounted in its own row (the 4.11
-            lesson: its press must not unmount it) — the specimen stage
-            below carries the viewer itself. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">عرض الصورة كبيرة</span>
         <div className="lab-touch-row">
           <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
         </div>
         <div className="lab-sheet-stage">
           {viewer ? (
-            <Gallery items={four} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
+            <Gallery items={photos} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
           ) : null}
         </div>
       </div>
-      {/* MICRO-ADMIN: mode="review" — كل الصور معاً للمراجع، برقمها وبشارة
-          «جديدة»/«مرفوضة» وزر الرفض/الإعادة تحت كل صورة. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.gallery.review'].text} ({reviewPresses})</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">مراجعة صور الإعلان (الإدارة)</span>
         <Gallery
           mode="review"
           items={[
-            { value: FLOUR, caption: 'طحين' },
-            { value: SATIN, caption: 'طحين', fresh: true },
-            { value: FLOUR, caption: 'طحين', fresh: true, rejected: true },
-            { value: SATIN, caption: 'طحين' },
+            { value: PHOTOS.labels, caption: 'ملصقات', fresh: true },
+            { value: PHOTOS.labels2, caption: 'ملصقات', fresh: true, rejected: true },
+            { value: PHOTOS.boxes, caption: 'ملصقات' },
+            { value: PHOTOS.film, caption: 'ملصقات' },
           ]}
           onOpen={() => setReviewPresses((n) => n + 1)}
           onReject={() => setReviewPresses((n) => n + 1)}
+        />
+        <span className="lab-label" role="status">{reviewPresses > 0 ? `عُدّلت ${reviewPresses} صورة` : ''}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — شريط الصور بأزرار السابق والتالي والنقاط تحته</span>
+        <Gallery
+          items={photos}
+          onChange={() => setOpened((n) => n + 1)}
+          overlays={{ end: saveButton(savedDark, () => setSavedDark((v) => !v)) }}
         />
       </div>
     </div>
@@ -391,11 +436,52 @@ function ReportSheetGarden() {
 }
 
 
-/* B3 (MARKET 2.1.2): the M-01 categories grid — rows=2 with
-   moreHref: two rows of 4, the 7 categories + «المزيد» as a
-   NAVIGATION LINK («كل الأقسام، 20»), never the operations sheet.
-   The presses count live (the press-stable discipline). */
+/* FIX-LIBRARY 40 — أقسام السوق برسوماتها المعتمدة (السوق 2.0 §1.4، S01/S15):
+   ثمانية مربعات مرسومة في الرئيسية 4×2 بترتيبها المعتمد، ثم «كل الأقسام»
+   ثلاثة في الصف: 15 مواد ومعدات ثم 5 خدمات وغيرها. الرسومات من
+   CATEGORY_ART كما هي. أيقونات المصروف مدخل آخر باسمه (expense-categories). */
 function CategoriesGridGarden() {
+  const [picked, setPicked] = useState<string[]>([]);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أقسام السوق في الرئيسية</span>
+        <QuickActions
+          items={CATEGORY_ART_HOME}
+          layout="grid"
+          art="home"
+          rows={2}
+          label="أقسام السوق"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — مواد ومعدات</span>
+        <QuickActions
+          items={CATEGORY_ART_MATERIALS}
+          layout="grid"
+          art="catalog"
+          label="مواد ومعدات"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — خدمات وغيرها</span>
+        <QuickActions
+          items={CATEGORY_ART_SERVICES}
+          layout="grid"
+          art="catalog"
+          label="خدمات وغيرها"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{picked.length > 0 ? `فُتح قسم ${picked[picked.length - 1]}` : 'لم يُفتح قسم'}</span>
+      </div>
+    </div>
+  );
+}
+
+/* أقسام المصروف (اختيار التصنيف في نموذج مصروف) — أيقونات خطية لا رسومات
+   السوق، وباسمها الخاص حتى لا تُخلط بأقسام السوق (FIX-LIBRARY 40). */
+function ExpenseCategoriesGarden() {
   const [picked, setPicked] = useState<string[]>([]);
   const cats = [
     { value: 'materials', label: t('manage.catMaterials'), icon: <CatMaterialsIcon /> },
@@ -408,61 +494,17 @@ function CategoriesGridGarden() {
   ];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.categoriesGrid')}</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">أقسام المصروف</span>
         <QuickActions
           items={cats}
           layout="grid"
           rows={2}
-          moreHref="#market-compose"
-          label={t('market.categoriesGroup')}
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.categoriesGridRow1')}</span>
-        <QuickActions
-          items={cats}
-          layout="grid"
-          label={t('market.categoriesGroup')}
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      {/* MARKET 2.0 §1.4 (26/12/2026، القرار 91 «النسخ أولاً"): مربعات
-          الأقسام المرسومة — الرسومات من CATEGORY_ART كما نُقلت من
-          micro-r3-2/3-market/category-art بلا إعادة رسم، والأسماء
-          المختصرة عينات المختبر (جدول 3.7، حتى 12 حرفاً — سطر واحد
-          داخل المربع على 390 و360 و320). الرئيسية 4×2 (سبعة أقسام
-          الإدارة + «كل الأقسام»)، و«كل الأقسام» ثلاثة في الصف: 15
-          «مواد ومعدات» ثم 5 «خدمات وغيرها». */}
-      <div className="lab-row lab-row--full"><span className="lab-label">الأقسام المرسومة — الرئيسية 4×2 (§1.4)</span>
-        <QuickActions
-          items={CATEGORY_ART_HOME}
-          layout="grid"
-          art="home"
-          rows={2}
-          label="أقسام السوق"
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — مواد ومعدات، 3 في الصف (§1.4)</span>
-        <QuickActions
-          items={CATEGORY_ART_MATERIALS}
-          layout="grid"
-          art="catalog"
-          label="مواد ومعدات"
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — خدمات وغيرها (§1.4)</span>
-        <QuickActions
-          items={CATEGORY_ART_SERVICES}
-          layout="grid"
-          art="catalog"
-          label="خدمات وغيرها"
+          label="أقسام المصروف"
           onPress={(v) => setPicked((p) => [...p, v])}
         />
       </div>
       <div className="lab-row lab-row--full" role="status">
-        <span className="lab-label">{picked.length > 0 ? `${t('state.opened')} ${picked[picked.length - 1]} (${picked.length})` : t('state.empty')}</span>
+        <span className="lab-label">{picked.length > 0 ? `اختير ${picked[picked.length - 1]}` : 'لم يُختر قسم'}</span>
       </div>
     </div>
   );
@@ -570,8 +612,8 @@ function M09Detail() {
   const [shared, setShared] = useState(false);
   const [reported, setReported] = useState(false);
   const [descOpen, setDescOpen] = useState(false);
-  const NAME = 'طحين أبيض 50 كغ — كراتين مضلعة';
-  const photos = [FLOUR, SATIN, FLOUR, SATIN].map((v) => ({ value: v, caption: NAME }));
+  const NAME = 'ملصقات مطبوعة باركود، رول 1000 ملصق';
+  const photos = LISTING_PHOTOS.map((v) => ({ value: v, caption: NAME }));
   const estimate = qty * 2.5;
   return (
     <div>
@@ -592,8 +634,8 @@ function M09Detail() {
               value={idx}
               onChange={(v) => { setIdx(v); setPresses((n) => n + 1); }}
               bleed
-              overlays={{
-                end: (
+              dots="overlay"
+              overlays={{ end: (
                   <button
                     type="button"
                     aria-label={t('listing.saveOf', { name: NAME })}
@@ -602,8 +644,7 @@ function M09Detail() {
                   >
                     <SaveIcon size={24} weight={saved ? 'fill' : 'regular'} />
                   </button>
-                ),
-              }}
+              ) }}
             />
             <div className="lab-m09-tags">
               <StatusBadge tone="neutral" icon={<CategoryFoodIcon size={14} />} label="مواد غذائية" />
@@ -765,32 +806,190 @@ function SellerLineGarden() {
   );
 }
 
-/** سطر النتائج (MICRO-R7 3/10-search §2، MICRO-MARKET-2.0 §2.4). */
+/** سطر النتائج (MICRO-R7 3/10-search §2، MICRO-MARKET-2.0 §2.4، 13-market S05).
+ *  FIX-LIBRARY 45: العدد، ثم «امسح الكل» حين يوجد اختيار، ثم الترتيب. */
 function ResultLineGarden() {
-  const [sort, setSort] = useState<'الأحدث' | 'الأعلى تقييماً'>('الأحدث');
+  const [sort, setSort] = useState<'الأحدث' | 'الأقرب' | 'الأرخص'>('الأحدث');
+  const [filtered, setFiltered] = useState(true);
   const [sortPresses, setSortPresses] = useState(0);
+  const sorts: Array<'الأحدث' | 'الأقرب' | 'الأرخص'> = ['الأحدث', 'الأقرب', 'الأرخص'];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">العدد وحده</span>
-        <ResultLine count="12 إعلانًا" />
+      <div className="lab-row lab-row--full"><span className="lab-label">{filtered ? 'مع اختيار تصفية' : 'بلا اختيار'}</span>
+        <ResultLine
+          count={pluralAr(7, pluralNouns.listings)}
+          sort={sort}
+          onSort={() => { setSort((s) => sorts[(sorts.indexOf(s) + 1) % sorts.length]); setSortPresses((n) => n + 1); }}
+          clearLabel={filtered ? t('searchFilters.clearAll') : undefined}
+          onClearAll={filtered ? () => setFiltered(false) : undefined}
+        />
       </div>
-      <div className="lab-row lab-row--full" data-ds-check="result-line-sort"><span className="lab-label">العدد مع اختيار الترتيب — يتبدل بالضغط</span>
-        <ResultLine count="12 إعلانًا" sort={sort} onSort={() => { setSort((s) => (s === 'الأحدث' ? 'الأعلى تقييماً' : 'الأحدث')); setSortPresses((n) => n + 1); }} />
-        <span className="lab-tech">{`ضغطات الترتيب ${sortPresses}`}</span>
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">جملة عدد طويلة على 320 وخط 200%</span>
-        <ResultLine count="نتيجة واحدة من قسم التغليف في إربد" sort="الأعلى تقييماً" onSort={() => {}} />
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{`الترتيب: ${sort} (${sortPresses} ضغطة)`}</span>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')} — بطاقة تقول ماذا تفعل</span>
         <ResultLine
-          count="لا نتائج"
+          count={pluralNouns.listings.zero}
           none={{
             heading: 'لا نتائج بهذا التحديد',
             label: 'جرّب إزالة اختيار واحد، أو امسح الكل.',
-            trailing: <Button variant="primary" onPress={() => {}}>{t('searchFilters.clearAll')}</Button>,
+            trailing: <Button variant="primary" onPress={() => setFiltered(true)}>{t('searchFilters.clearAll')}</Button>,
           }}
         />
       </div>
+    </div>
+  );
+}
+
+/** صف السوق (السوق 2.0 §1.3، 13-market S01 .tr؛ القرار 89: ToolRow† تركيب).
+ *  FIX-LIBRARY 46: مدخل وحده — المكان «كل الأردن» يمينًا، والمحفوظة
+ *  وإعلاناتي بعددها و«+» يسارًا. */
+function MarketRowGarden() {
+  const [city, setCity] = useState<string | null>(null);
+  const [presses, log] = usePressLog('صف السوق');
+  return (
+    <div>
+      <div className="lab-row lab-row--full">
+        <div className="lab-tool-row-stage" data-ds-check="market-row">
+          <ToolRow
+            aria-label={t('toolRow.marketGroup')}
+            start={<PlaceLine label={city ?? t('toolRow.location')} onPress={() => { setCity(city ? null : 'إربد'); log('المكان'); }} />}
+            end={[
+              <IconButton key="add" variant="primary" label={t('toolRow.addListing')} onPress={() => log('إضافة إعلان')}><PlusIcon size={20} /></IconButton>,
+              <IconButton key="mine" variant="secondary" label={t('toolRow.myAds')} onPress={() => log('إعلاناتي')}><CatAdsIcon /></IconButton>,
+              <IconButton key="saved" variant="secondary" label={t('toolRow.saved')} onPress={() => log('المحفوظة')}><SaveIcon size={20} weight="fill" /></IconButton>,
+            ]}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{presses || 'لم يُضغط شيء'}</span>
+      </div>
+    </div>
+  );
+}
+
+/** صفحة «تصفية النتائج» للسوق (micro-r7/3/10-search P05، 13-market S05).
+ *  FIX-LIBRARY 43: الزر الغامق والرقائق السريعة بأمثلة السوق أولًا، ثم
+ *  الصفحة الكاملة: المسودة داخلها وحدها، والعدد في الزر يتغير مع كل
+ *  ضغطة، و«امسح الكل» تمسح داخل الصفحة، والزر الثابت يطبّق ويغلق. */
+export function MarketFiltersGarden() {
+  const [fired, setFired] = useState<string[]>([]);
+  const fire = (n: string) => setFired((f) => [...f, n]);
+  const QUICK = [
+    { id: 'amman', label: t('searchFilters.quickCity'), section: 'place' },
+    { id: 'under10', label: t('searchFilters.quickUnder10'), section: 'price' },
+    { id: 'week', label: t('searchFilters.quickWeek'), section: 'posted' },
+    { id: 'verified', label: t('searchFilters.quickVerified'), section: 'verified' },
+    { id: 'jordan', label: t('searchFilters.quickJordan'), section: 'jordan' },
+  ];
+  const [filters, setFilters] = useState<string[]>([]);
+  const toggle = (id: string) => setFilters((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+  const count = new Set(QUICK.filter((q) => filters.includes(q.id)).map((q) => q.section)).size;
+  const [applied, setApplied] = useState<string[]>([]);
+  const [pageOpen, setPageOpen] = useState(false);
+  const [draft, setDraft] = useState<string[]>([]);
+  const [cityRow, setCityRow] = useState(false);
+  const [deliversRow, setDeliversRow] = useState(false);
+  const [priceFrom, setPriceFrom] = useState('');
+  const [priceTo, setPriceTo] = useState('');
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [jordanOnly, setJordanOnly] = useState(false);
+  const [cause, setCause] = useState(true);
+  const chips = (ids: Array<[string, string]>) => ids.map(([id, label]) => ({ value: id, label }));
+  const TYPES = chips([['cartons', t('searchFilters.typeCartons')], ['bags', t('searchFilters.typeBags')], ['rolls', t('searchFilters.typeRolls')]]);
+  const PAY = chips([['cash', t('searchFilters.payCash')], ['cliq', t('searchFilters.payCliq')], ['later', t('searchFilters.payLater')], ['cheque', t('searchFilters.payCheque')]]);
+  const POSTED = chips([['day', t('searchFilters.postedDay')], ['week2', t('searchFilters.postedWeek')], ['month', t('searchFilters.postedMonth')]]);
+  const PRICING = chips([['fixed', t('searchFilters.pricingFixed')], ['tiers', t('searchFilters.pricingTiers')], ['from', t('searchFilters.pricingFrom')], ['request', t('searchFilters.pricingRequest')]]);
+  const COND = chips([['new', t('searchFilters.condNew')], ['used', t('searchFilters.condUsed')], ['available', t('searchFilters.condAvailable')], ['ondemand', t('searchFilters.condOnDemand')]]);
+  const inDraft = (list: Array<{ value: string }>) => list.some((c) => draft.includes(c.value));
+  const draftCount = new Set([
+    ...QUICK.filter((q) => draft.includes(q.id)).map((q) => q.section),
+    ...(cityRow ? ['city'] : []), ...(deliversRow ? ['delivers'] : []),
+    ...(verifiedOnly ? ['v'] : []), ...(jordanOnly ? ['j'] : []),
+  ]).size + [TYPES, PAY, POSTED, PRICING, COND].filter(inDraft).length;
+  const clearDraft = () => { setDraft([]); setCityRow(false); setDeliversRow(false); setPriceFrom(''); setPriceTo(''); setVerifiedOnly(false); setJordanOnly(false); };
+  const results = Math.max(0, 7 - draftCount * 2);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stNone')} — الاختيار السريع يعمل فورًا</span>
+        <FilterBar
+          label={t('searchFilters.open')}
+          count={count}
+          onOpen={() => { setDraft(filters); setPageOpen(true); }}
+          quick={[
+            ...QUICK.filter((q) => filters.includes(q.id)),
+            ...QUICK.filter((q) => !filters.includes(q.id)),
+          ].map((q) => ({ id: q.id, label: q.label, selected: filters.includes(q.id), onPress: () => toggle(q.id) }))}
+          quickLabel={t('searchFilters.quick')}
+          saved={{ label: t('searchFilters.savedOnly'), selected: false, onPress: () => fire('المحفوظة') }}
+        />
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{filters.length ? `مختار: ${QUICK.filter((q) => filters.includes(q.id)).map((q) => q.label).join('، ')}` : 'المطبَّق: لا شيء'}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.stNoResult')} — السبب في الشريط وزره يزيله</span>
+        <div className="lab-bar-stage">
+          {cause ? (
+            <ActionBar
+              label={t('searchFilters.removeCauseMarket')}
+              emphasis="secondary"
+              leadingContent={<p className="mds-filter-none">{t('searchFilters.noResultMarket')}</p>}
+              onPress={() => setCause(false)}
+            />
+          ) : (
+            <ActionBar label={t('searchFilters.showListings').replace('{count}', pluralAr(7, pluralNouns.listings))} onPress={() => setCause(true)} />
+          )}
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('searchFilters.pageDemo')}</span>
+        <span className="lab-caption mds-type-caption">{pageOpen ? 'مفتوحة' : 'مغلقة'} — المطبَّق: {applied.length ? QUICK.filter((q) => applied.includes(q.id)).map((q) => q.label).join('، ') : 'لا شيء'}</span>
+      </div>
+      {pageOpen ? (
+        <Sheet
+          size="full"
+          label={t('searchFilters.open')}
+          headerActions={draft.length || cityRow || deliversRow || verifiedOnly || jordanOnly ? (
+            <Button variant="text" size="sm" onPress={clearDraft}>{t('searchFilters.clearAll')}</Button>
+          ) : undefined}
+          onDismiss={() => setPageOpen(false)}
+        >
+          <FilterGroup title={t('searchFilters.groupType')}>
+            <FilterChips label={t('searchFilters.groupType')} leading={TYPES} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPlace')}>
+            <FilterRow label={t('searchFilters.city')} value={cityRow ? 'عمّان' : t('searchFilters.anywhere')} chosen={cityRow} onPress={() => setCityRow((v) => !v)} />
+            <FilterRow label={t('searchFilters.deliversTo')} value={deliversRow ? 'إربد' : t('searchFilters.anywhere')} chosen={deliversRow} onPress={() => setDeliversRow((v) => !v)} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPrice')}>
+            <div className="mds-filter-pair">
+              <TextField label={t('filter.from')} value={priceFrom} onChange={setPriceFrom} />
+              <TextField label={t('filter.to')} value={priceTo} onChange={setPriceTo} />
+            </div>
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPayment')}>
+            <FilterChips label={t('searchFilters.groupPayment')} leading={PAY} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPosted')}>
+            <FilterChips label={t('searchFilters.groupPosted')} leading={POSTED} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupPricing')}>
+            <FilterChips label={t('searchFilters.groupPricing')} leading={PRICING} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup title={t('searchFilters.groupCondition')}>
+            <FilterChips label={t('searchFilters.groupCondition')} leading={COND} value={draft} onChange={setDraft} />
+          </FilterGroup>
+          <FilterGroup>
+            <Toggle label={t('searchFilters.verifiedOnly')} selected={verifiedOnly} onChange={setVerifiedOnly} />
+            <Toggle label={t('searchFilters.madeInJordan')} selected={jordanOnly} onChange={setJordanOnly} />
+          </FilterGroup>
+          <ActionBar
+            label={t('searchFilters.showListings').replace('{count}', results === 0 ? 'لا نتائج' : pluralAr(results, pluralNouns.listings))}
+            onPress={() => { setFilters(draft); setApplied(draft); setPageOpen(false); }}
+          />
+        </Sheet>
+      ) : null}
+      {fired.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fired.join('، ')}</span></div> : null}
     </div>
   );
 }
@@ -895,8 +1094,9 @@ export const marketSections: DomainSection[] = [
   { id: 'supplier-header', name: t('lab.h.supplierHeader'), content: <SupplierHeaderGarden /> },
   { id: 'report-sheet', name: t('lab.h.reportSheet'), content: <ReportSheetGarden /> },
   { id: 'listing-status-badge', name: t('lab.h.listingStatusBadge'), content: <ListingStatusBadgeGarden /> },
-  /* B3 (السوق 2.1.2): the M-01 categories grid — rows=2 + moreHref. */
+  /* FIX-LIBRARY 40: أقسام السوق المرسومة أولًا، وأيقونات المصروف مدخل باسمه */
   { id: 'categories-grid', name: t('lab.h.categoriesGrid'), content: <CategoriesGridGarden /> },
+  { id: 'expense-categories', name: 'أقسام المصروف', content: <ExpenseCategoriesGarden /> },
   /* القسم 6 (السوق M-09): تفاصيل الإعلان — الشريط الفرعي والمعرض واللاصق */
   { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
   /* ROUND-FIX §9: الأشكال المعتمدة التي دخلت المكتبة */
@@ -904,5 +1104,7 @@ export const marketSections: DomainSection[] = [
   { id: 'place-line', name: t('lab.h.placeLine'), content: <PlaceLineGarden /> },
   { id: 'seller-line', name: t('lab.h.sellerLine'), content: <SellerLineGarden /> },
   { id: 'result-line', name: t('lab.h.resultLine'), content: <ResultLineGarden /> },
+  /* FIX-LIBRARY 46: صف السوق مدخل وحده (ToolRow كما هو) */
+  { id: 'market-row', name: t('toolRow.marketRow'), content: <MarketRowGarden /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];

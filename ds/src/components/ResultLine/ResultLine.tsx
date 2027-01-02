@@ -22,9 +22,25 @@ import { ChevronDownIcon } from '../../icons';
 import type { ResultLineProps } from './ResultLine.types';
 import './ResultLine.css';
 
-export function ResultLine({ count, sort, onSort, none, className, id, style, ref, ...rest }: ResultLineProps) {
-  const { isPressed, pressProps } = usePress({ onPress: onSort });
-  const sortClasses = ['mds-result-sort', isPressed ? 'mds-result-sort--pressed' : '']
+export function ResultLine({
+  count,
+  sort,
+  onSort,
+  clearLabel,
+  onClearAll,
+  none,
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: ResultLineProps) {
+  const sortPress = usePress({ onPress: onSort });
+  const clearPress = usePress({ onPress: onClearAll });
+  const sortClasses = ['mds-result-sort', sortPress.isPressed ? 'mds-result-sort--pressed' : '']
+    .filter(Boolean)
+    .join(' ');
+  const clearClasses = ['mds-result-clear', clearPress.isPressed ? 'mds-result-clear--pressed' : '']
     .filter(Boolean)
     .join(' ');
 
@@ -41,9 +57,14 @@ export function ResultLine({ count, sort, onSort, none, className, id, style, re
         {...rest}
       >
         <b className="mds-type-body">{count}</b>
+        {clearLabel && onClearAll ? (
+          <button type="button" className={clearClasses} data-ds-check="result-clear" {...clearPress.pressProps}>
+            {clearLabel}
+          </button>
+        ) : null}
         {sort ? (
           /* ف1: pressProps first — the caller's own handlers, if any, win. */
-          <button type="button" className={sortClasses} data-ds-check="result-sort" {...pressProps}>
+          <button type="button" className={sortClasses} data-ds-check="result-sort" {...sortPress.pressProps}>
             {sort}
             <ChevronDownIcon size={16} />
           </button>
