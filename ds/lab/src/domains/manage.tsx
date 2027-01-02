@@ -11,7 +11,7 @@
 import { useState } from 'react';
 import {
   AmountVisibilityProvider,
-  BalanceRow, Button, ChartBars, ChartCard, ContextBar, InsightCard, LedgerRow,
+  BalanceRow, Button, ChartBars, ChartCard, ContextBar, InsightCard,
   Money, MovementRow, NotificationsButton, ObjectRow, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
   TabBar, TabBarTab, Tile, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
@@ -300,36 +300,6 @@ function OrderRowGarden() {
         </AmountVisibilityProvider>
       </div>
       {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join(' ، ')}</span></div> : null}
-    </div>
-  );
-}
-
-function LedgerRowGarden() {
-  return (
-    <div>
-      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <Surface>
-          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
-        </Surface>
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['manage.cancelledOn'].text.replace('{date}', '')}</span>
-        <Surface>
-          <LedgerRow
-            label="إيجار"
-            caption={['حساب · معدَّلة']}
-            amount={{ value: 150, direction: 'out' }}
-            cancelled={{ label: 'ملغاة' }}
-          />
-        </Surface>
-      </div>
-      {/* A7 (`mark`†): the party's EntityMark opted in — the 72
-          row-with-mark anatomy (the default keeps NO mark exactly, C5). */}
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
-        <Surface>
-          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
-        </Surface>
-      </div>
     </div>
   );
 }
@@ -653,8 +623,9 @@ function ManageFinanceCompose() {
         <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} />
       </Surface>
       <Surface label="الحركات">
-        <LedgerRow label="بيع أو طلب" caption={['سلمى · نقد']} amount={{ value: 25, direction: 'in' }} />
-        <LedgerRow label="إيجار" caption={['حساب']} amount={{ value: 150, direction: 'out' }} />
+        {/* البند 79: بديل LedgerRow الأرشيفي — صف الحركة الموحد. */}
+        <MovementRow label="بيع أو طلب" caption="سلمى · نقد" value={25} direction="in" />
+        <MovementRow label="إيجار" caption="حساب" value={150} direction="out" />
       </Surface>
       <Statement
         items={[
@@ -947,7 +918,6 @@ function PressableSurfaceGarden() {
 export const manageSections: DomainSection[] = [
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
   { id: 'needs-you', name: 'يتطلب إجراءً (MICRO-R7)', content: <NeedsYouGarden /> },
-  { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
   { id: 'balance-row', name: 'صف المستحق (مانج)', content: <BalanceRowGarden /> },
   { id: 'decision-75-divider', name: 'القرار 75 — الخط الداخلي بين الصفوف', content: <Decision75DividerGarden /> },
   { id: 'insight-card', name: 'بطاقة المؤشر (مانج)', content: <InsightCardGarden /> },
