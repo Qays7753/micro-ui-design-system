@@ -160,3 +160,5 @@
 - NotificationCenter ورقة الإشعارات
 - SupplierHeader رأس المورّد
 - LockedDetails السعر المقفل
+
+- **93. الشهر في «الطلبات» لا ينطوي إلى أسبوع عند السحب** (قديمة، وفي 0.20.7 المنشورة). السبب: التمرير داخل `mds-page-search-page` لا النافذة. التفصيل: `coordinator/ONE-COPY.md` الملحق 8 على `one-copy`. الرقم التالي 94.
