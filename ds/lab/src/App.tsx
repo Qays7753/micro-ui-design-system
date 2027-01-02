@@ -22,7 +22,7 @@ import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTION
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, areas, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -38,6 +38,9 @@ const RAMI_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/sv
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
+/* 52 (أمر المكتبة 2027-01-02): حديقة التسجيل بمراحلها — يركّبها قسم
+   voice-input في الفهرس (العيّنة الحية التي تقيسها البوابة). */
+import { VoiceInputGarden } from './domains/ask';
 /* R6 (micro-r6، القرار 93): صفحة حركة الشعار ومسرح مقارنتها. */
 import { MicroLogoBareStage, MicroLogoSection, LogoFirstSection, microLogoBareParams } from './micro-logo';
 /* جولة الخامس (عيب الجزء 1): مشهد معزول لدليل بكسل محرف الإرسال/الإيقاف. */
@@ -934,11 +937,6 @@ const NOTIF_DEMO_IDS = {
   const [driverPhotos, setDriverPhotos] = useState<readonly PhotoItem[]>([
     { value: 'driver-photo', url: DRIVER_PHOTO },
   ]);
-  // 4.19 — VoiceInput: the garden rests with the mic ALONE (value
-  // undefined): a resting review area would unmount when the scan's mic
-  // press starts the recording (the 4.11 lesson); the review with
-  // §1.12-10's data «كم بعت اليوم؟» demos through the flow and the tests.
-  const [transcript, setTranscript] = useState<string | undefined>(undefined);
   // 4.20 — SlideToConfirm: the driver step's full cycle — the confirm
   // rides the real flow (loading → done), and the track always returns
   // to idle so every scan press finds it mounted (the 4.11 lesson).
@@ -6020,18 +6018,15 @@ const NOTIF_DEMO_IDS = {
           </div>
         </section>
 
-        {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input ---- */}
+        {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input.
+             52 (أمر المكتبة 2027-01-02): البوابة تعتمد عيّنة المختبر —
+             «اضغط الميكروفون…» يفتح التسجيل فعلاً فتقاس الحالات — فصار
+             القسم يركّب حديقة «اسأل» نفسها (المراحل كاملة)، مع فهرس
+             القسم في SECTIONS أعلاه. ---- */}
         <section className="lab-section" id="voice-input">
           <h2 className="lab-title">{t('lab.h.voiceInput')}<span className="lab-tech">{t('title.voiceInput')}</span></h2>
           <p className="lab-note">{t('lab.voiceInputHint')}</p>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.default')}</span>
-            <VoiceInput
-              value={transcript}
-              onChange={setTranscript}
-              data-ds-check="voice-input"
-            />
-          </div>
+          <VoiceInputGarden />
         </section>
 
         {/* ---- SlideToConfirm (§1.13): the driver's confirm-by-slide ---- */}

@@ -93,6 +93,13 @@ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
    *  الخاصية، فيظهر «لم يُلتقط صوت واضح».
    *  عند ✓ يصل البلاغ `(true, 'ended')`: أغلق الميكروفون وابدأ التحويل. */
   stage?: 'silent' | 'heard' | 'working' | 'saved';
+  /** 52 (2027-01-02, the owner's eye): the logo's own `listen` level —
+   *  the row's wave is `<MicroLogo motion="listen">` itself (micro-r6).
+   *  0..1, a number or a per-frame function read by the logo's player
+   *  (no React re-render); under motion.brand.logo.listen.floor (0.06)
+   *  it reads as silence. The host owns the microphone — the library
+   *  opens none (VOICE §7). */
+  level?: number | ((elapsedMs: number) => number);
   /** Decision 74(هـ) + VOICE §7: reports the recording's visual state
    *  and the three reports — `true` the moment the cluster takes the
    *  field's place (arming or live; the host hides its placeholder and

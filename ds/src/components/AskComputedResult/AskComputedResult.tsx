@@ -4,7 +4,7 @@
  *
  * - Decision 79 (MICRO-POLISH-R2 §6, ف3/ف7/ف21): NO box and NO
  *   «النتيجة» label — the NUMBER FIRST alone in type.number-lg, then
- *   the context sentence under it, then «كيف حُسبت؟» as a text button
+ *   the context sentence under it, then «كيف حُسب؟» as a text button
  *   in brand-text with NO underline (ف21: the element itself presses;
  *   the drawn underline was the old 23.24(9) link look). The number
  *   appears ONCE — the sentence's own amount stays the sentence's
@@ -145,7 +145,7 @@ export function AskComputedResult({
   return (
     <>
       {/* 79 (§6): الرقم أولًا بلا صندوق ولا عنوان «النتيجة» (ف3/ف7) —
-          ثم جملة السياق caption، ثم «كيف حُسبت؟» نصي بلون brand-text
+          ثم جملة السياق caption، ثم «كيف حُسب؟» نصي بلون brand-text
           بلا خط تحته (ف21). */}
       <div
         ref={ref}
@@ -176,7 +176,7 @@ export function AskComputedResult({
             )}
             {trailing && !word ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
           </span>
-          {/* §2.3: «كيف حُسبت؟» في النهاية — on the number's own row, at the
+          {/* §2.3: «كيف حُسب؟» في النهاية — on the number's own row, at the
               end side, between the hairlines. */}
           {word ? (
             action ? (

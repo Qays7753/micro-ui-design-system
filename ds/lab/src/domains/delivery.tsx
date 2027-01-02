@@ -9,6 +9,7 @@
  * and listed in REPORT-B under «يُكمَّل بعد الدمج».
  */
 import { useState } from 'react';
+import { MarketFiltersGarden } from './market';
 import {
   DriverCard,
   NextActionCard,
@@ -984,7 +985,9 @@ export const deliverySections: DomainSection[] = [
   { id: 'status-track', name: t('lab.h.statusTrack'), content: <StatusTrackGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
   { id: 'next-action-card', name: ar['nextAction.a10Title'].text, content: <NextActionCardGarden /> },
-  { id: 'search-filters', name: t('title.searchFilters'), content: <SearchFiltersGarden /> },
+  /* FIX-LIBRARY 43 (الوكيل الثاني): صفحة تصفية السوق بأمثلة السوق أولًا؛ عيّنات
+     السائقين خلفها موسومة (التوصيل مؤجل). */
+  { id: 'search-filters', name: t('title.searchFilters'), content: <><MarketFiltersGarden /><div className="lab-row lab-row--full"><span className="lab-label">قديم — أمثلة السائقين (التوصيل مؤجل)</span><SearchFiltersGarden /></div></> },
   { id: 'driver-card', name: ar['driver.a9Title'].text, content: <DriverCardGarden /> },
   { id: 'route-line', name: ar['route.a8Title'].text, content: <RouteLineGarden /> },
   { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },

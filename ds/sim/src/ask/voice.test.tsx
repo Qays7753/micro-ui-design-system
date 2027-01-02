@@ -142,12 +142,12 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     // الخطوة 3 (المسلّح): «ألغِ» + «لحظة…» — لا موجة ولا وقت ولا ✓ (القاعدة 4/ص3)
     expect(screen.getByRole('button', { name: 'ألغِ التسجيل' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'أنهِ التسجيل' })).toBeNull();
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
     expect(document.querySelector('.mds-voice-clock')).toBeNull();
     expect(liveWord()).toContain('جارٍ المعالجة…');
     // الخطوة 4: بعد «لحظة…» يلتقط — الموجة و«يسجّل» والساعة من 0:00 و✓
     await settle(VOICE_ARMING_MS + 100);
-    expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).not.toBeNull();
     expect(screen.getByRole('button', { name: 'أنهِ التسجيل' })).toBeTruthy();
     expect(document.querySelector('.mds-voice-clock')?.textContent).toBe('0:00');
     expect(liveWord()).toContain('جارٍ التسجيل');
@@ -159,7 +159,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     await settle(VOICE_ARMING_MS + 100);
     // لا مدخل «رفع» في الآلة أصلاً: بلا أي حدث، الوقت يمضي والتسجيل حي
     await settle(4000);
-    expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).not.toBeNull();
     expect(screen.getByRole('button', { name: 'أنهِ التسجيل' })).toBeTruthy();
     expect(document.querySelector('.mds-voice-clock')?.textContent).toBe('0:04');
     // ولا رسالة أُرسلت (لا زر ضُغط) — «الرفع لا يُحسب ضغطة»
@@ -220,7 +220,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     armLongPress();
     fireEvent.click(document.querySelector('[data-open-again]')!);
     await settle(VOICE_ARMING_MS + 100);
-    expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).not.toBeNull();
     // ✓: النص في الحقل، وعنقود التسجيل يسقط والزر يرجع stop (busy)
     await settle(VOICE_FIRST_WORD_MS + VOICE_WORD_GAP_MS * (SCRIPT.split(' ').length - 1) + 100);
     press('أنهِ التسجيل');
@@ -297,7 +297,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     press('ألغِ التسجيل');
     await settle(200);
     expect(dismissMic).not.toHaveBeenCalled();
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
     expect(screen.getByRole('button', { name: 'ابدأ التسجيل' })).toBeTruthy();
   });
 
@@ -309,12 +309,12 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     await settle(100);
     expect(document.querySelector('[data-sim-voice-ask]')).not.toBeNull();
     expect(screen.getByRole('button', { name: 'السماح' })).toBeTruthy();
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
     // السماح: يبدأ التسجيل («لحظة…» ثم الموجة) والجهاز يتذكر — أزرار
     // الطلب أزرار onClick خام (طلب هاتف محاكى لا مكوّن مكتبة)
     fireEvent.click(screen.getByRole('button', { name: 'السماح' }));
     await settle(VOICE_ARMING_MS + 100);
-    expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).not.toBeNull();
     expect(probe!.askVoice.asked).toBe(true);
     press('ألغِ التسجيل');
     await settle(300);
@@ -328,7 +328,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     renderAskScreen([], () => {});
     await settle(VOICE_ARMING_MS + 100);
     expect(document.querySelector('[data-sim-voice-ask]')).toBeNull();
-    expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).not.toBeNull();
     cleanup();
     __resetAskSession();
     __resetAskVoiceArm();
@@ -348,27 +348,27 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'لا يملك مايكرو إذن استخدام الميكروفون. فعّله من إعدادات المتصفح.',
     );
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
   });
 
   test('حالة 9 (عدم البدء): الضغطة الطويلة تفتح بلا تسجيل وسطر «اضغط الميكروفون»، وmic يعمل بعدها', async () => {
     armLongPress();
     renderAskScreen([{ type: 'toggles/set', patch: { voice: 'nostart' } }, { type: 'ask/voiceAsked' }]);
     await settle(1600);
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
     expect(document.querySelector('[data-voice-notice="press"]')?.textContent).toBe('اضغط الميكروفون للتسجيل.');
     expect(screen.getByRole('button', { name: 'ابدأ التسجيل' })).toBeTruthy();
     // mic يعمل بعد الضغط (مسار اليوم: الالتقاط فوري)
     press('ابدأ التسجيل');
     await settle(VOICE_FIRST_WORD_MS + 200);
-    expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).not.toBeNull();
     expect(liveWord()).toContain(SCRIPT.split(' ')[0]);
   });
 
   test('حالة 10 (الرفض): المحادثة للكتابة، سطر voice.permission، وزر mic مكتوم لا يسجل', async () => {
     renderAskScreen([{ type: 'toggles/set', patch: { voice: 'deny' } }]);
     await settle(300);
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
     expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'لا يملك مايكرو إذن استخدام الميكروفون. فعّله من إعدادات المتصفح.',
     );
@@ -386,7 +386,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     expect(document.querySelector('.mds-ask-panel-voice-notice')).toBeNull();
     expect(screen.queryByText(/التسجيل غير متاح/)).toBeNull();
     expect(screen.getByLabelText('اكتب سؤالك لمايكرو')).toBeTruthy();
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
   });
 
   test('حالة 13: ✓ بلا كلام يُسمع — سطر «لم يُسمع كلام» والميكروفون يرجع (مسار الصمت اليدوي)', async () => {
@@ -407,11 +407,11 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
     renderAskScreen([{ type: 'toggles/set', patch: { voice: 'silence' } }]);
     press('ابدأ التسجيل');
     await settle(200);
-    expect(document.querySelector('.mds-voice-wave')).not.toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).not.toBeNull();
     // لا كلام أبداً (الصمت سيناريو الهاتف) — العشر ثوانٍ († القيم في
     // المكتبة) توقفه وحده وسطر الحالة 13 يظهر
     await settle(11000);
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
     expect([...document.querySelectorAll('.mds-ask-panel-voice-notice')].map((e) => e.textContent)).toContain(
       'لم يُلتقط صوت واضح. حاول مرة أخرى.',
     );
@@ -430,7 +430,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
       dispatchRef!({ type: 'toggles/set', patch: { offline: true } });
     });
     await settle(400);
-    expect(document.querySelector('.mds-voice-wave')).toBeNull();
+    expect(document.querySelector('.mds-voice-logo .mds-micro-logo[data-motion="listen"]')).toBeNull();
     expect(dismiss).not.toHaveBeenCalled();
     const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
     expect(field.value).toBe(heard);

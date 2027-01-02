@@ -80,7 +80,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     await askQuestion('كم دخل هذا الأسبوع؟');
     expect(screen.getAllByText(/دخل هذا الأسبوع/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/409\.750/).length).toBeGreaterThanOrEqual(1);
-    // AskComputedResult الحقيقي: المصدر خلف «كيف حُسبت؟» في ورقة ثانية
+    // AskComputedResult الحقيقي: المصدر خلف «كيف حُسب؟» في ورقة ثانية
     //  (رابط onClick — نقرة توافقية، لا لمس usePress)
     fireEvent.click(screen.getByRole('button', { name: /كيف حُسب/ }));
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
@@ -114,7 +114,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     await openAsk('Zman Greens');
     await askQuestion('كم ربحت هالشهر؟');
     /* MICRO-R8 (السؤال 11): الجملة المعتمدة «ربحت هذا الشهر.» وتحتها صافي
-       المبيعات والمصاريف — من حساب المؤشرات نفسها («كيف حُسبت؟»). */
+       المبيعات والمصاريف — من حساب المؤشرات نفسها («كيف حُسب؟»). */
     expect(screen.getAllByText(/ربحت هذا الشهر/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/صافي المبيعات/).length).toBeGreaterThanOrEqual(1);
   });

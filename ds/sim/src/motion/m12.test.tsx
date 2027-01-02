@@ -166,8 +166,13 @@ describe('موجة VoiceInput — باقية (r6 §7: «ليست من الشعا
     expect(MOTION.brand.listen.release).toBe(200);
   });
 
-  it('قناة CSS للموجة تشير إلى الرمز نفسه (voice wave يقرأ update)', () => {
-    const css = readFileSync(join(__dirname, '../../../src/components/VoiceInput/VoiceInput.css'), 'utf8');
-    expect(css).toContain('var(--mds-motion-brand-listen-update)');
+  it('قناة CSS للموجة تشير إلى الرمز نفسه (52: الشعار نفسه صار الموجة — listen من محرك الشعار)', () => {
+    // 52 (أمر المكتبة 2027-01-02): موجة الأعمدة زالت والشعار نفسه صار
+    // الموجة — قناة CSS واحدة تبقى: قيم micro-r6 في tokens.css (المصدر
+    // الذي يقرأه محرك الشعار)، وVoiceInput.css لم يعد فيه موجة خاصة.
+    const css = readFileSync(join(__dirname, '../../../src/tokens/tokens.css'), 'utf8');
+    expect(css).toContain('--mds-motion-brand-listen-update: 80ms');
+    const voice = readFileSync(join(__dirname, '../../../src/components/VoiceInput/VoiceInput.css'), 'utf8');
+    expect(voice).not.toContain('mds-voice-wave');
   });
 });
