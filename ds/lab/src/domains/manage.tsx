@@ -50,7 +50,7 @@ function NeedsYouGarden() {
               sentence: <>حصّل <Money value={45} /> من سلمى الحوراني</>,
               reason: 'تأخرت 5 أيام، طلب 1172',
               urgent: true,
-              action: { label: 'حصّل', onPress: () => fire('حصّل 45') },
+              action: { label: 'سجّل التحصيل', onPress: () => fire('سجّل التحصيل 45') },
               onPress: () => fire('فتح دين سلمى'),
             },
             {
@@ -97,7 +97,7 @@ function NeedsYouGarden() {
               sentence: <>حصّل <Money value={3} /> من رنا العبادي</>,
               reason: 'ينتهي اليوم 6:00 م',
               urgent: true,
-              action: { label: 'حصّل', onPress: () => fire('حصّل 3') },
+              action: { label: 'سجّل التحصيل', onPress: () => fire('سجّل التحصيل 3') },
               onPress: () => fire('دين رنا'),
             },
           ]}
@@ -113,7 +113,7 @@ function NeedsYouGarden() {
               sentence: <>حصّل <Money value={1274250} /> من مؤسسة الورشة الياسمين للخياطة والمطرزات الفنية</>,
               reason: 'تأخرت 3 أسابيع',
               urgent: true,
-              action: { label: 'حصّل', onPress: () => fire('حصّل مليون') },
+              action: { label: 'سجّل التحصيل', onPress: () => fire('سجّل التحصيل مليون') },
               onPress: () => fire('دين الورشة'),
             },
             {
