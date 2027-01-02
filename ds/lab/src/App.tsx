@@ -1446,7 +1446,7 @@ const NOTIF_DEMO_IDS = {
         </div>
         <div className="mds-type-caption lab-account-role">{accountCaption}</div>
       </div>
-      {/* ب5أ — «مشاريعي وأدواري»: الصف الحالي مع ✓ */}
+      {/* ب5أ — «مشاريعي وأعمالي» (البند 24): الصف الحالي مع ✓ */}
       <Section label={t('account.myProjects')}>
         <Surface>
           {projects.slice(0, 2).map((name, i) => (
