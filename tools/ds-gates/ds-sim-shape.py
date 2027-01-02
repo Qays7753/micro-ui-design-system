@@ -969,6 +969,15 @@ def base_commit(target):
     return None, None
 
 
+def is_new_file(target, rel):
+    """ملف جديد فعلًا في مستودع git: غير متتبَّع. مجلد بلا git (الشواهد): يقارن بقائمة القاعدة فقط."""
+    if not (Path(target) / ".git").exists():
+        return True
+    r = subprocess.run(["git", "-C", str(target), "ls-files", "--error-unmatch", "--", rel],
+                       capture_output=True, text=True)
+    return r.returncode != 0
+
+
 def git_has_file(target, commit, path):
     r = subprocess.run(["git", "-C", str(target), "cat-file", "-e", f"{commit}:{path}"], capture_output=True, text=True)
     return r.returncode == 0
@@ -1031,8 +1040,9 @@ def main():
     base_set = set(base_lines)
     new = sorted(ln for ln in cur if ln not in base_set)
     gone = sorted(ln for ln in base_lines if ln not in cur)
-    files_in_base = {ln.split(" | ")[0] for ln in base_lines}
-    for rel in sorted({cur[ln][0] for ln in new if cur[ln][0] not in files_in_base}):
+    files_in_base = {cur_rel(ln) for ln in base_lines}
+    candidates = sorted({cur[ln][0] for ln in new if cur[ln][0] not in files_in_base})
+    for rel in [r for r in candidates if is_new_file(target, r)]:
         failures.append(("new-file", rel, 0, f"new file with {sum(1 for ln in new if cur[ln][0] == rel)} entries"))
     failures += [("new", cur[ln][0], cur[ln][1], ln) for ln in new]
     failures += [("gone", cur_rel(ln), 0, ln) for ln in gone]
