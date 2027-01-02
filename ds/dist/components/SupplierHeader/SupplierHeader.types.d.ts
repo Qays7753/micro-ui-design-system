@@ -26,6 +26,12 @@ export interface SupplierHeaderProps extends HTMLAttributes<HTMLDivElement> {
      *  never pressable — the link alone is (it opens M-04, never a store
      *  page). Default `md` keeps the page/sheet header exactly as it was. */
     size?: 'md' | 'sm';
+    /** FIX-LIBRARY 84 (design-kit 13-market S12 `.rw`): with `size="sm"`,
+     *  the row draws its own white card — surface, radius 16, hairline
+     *  border, padding 10/16, 66 high — the listing detail's «المورّد»
+     *  block exactly as approved. Default keeps the bare row for hosts
+     *  that wrap it in their own Surface. */
+    card?: boolean;
     /** هـ.3 (MICRO-VISUAL-POLISH-1.0): `onPress` makes the WHOLE row one
      *  pressable control — the market's M-09 supplier surface: one row
      *  presses and opens the supplier's M-04 results. role=button, the
