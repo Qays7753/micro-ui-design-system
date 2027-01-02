@@ -7757,10 +7757,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 corner="auto"
                 contentHeight
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon size={20} />}
                 value={<Money value="271.250" size="lg" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 corner="auto"
@@ -7774,10 +7774,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 corner="auto"
                 contentHeight
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon size={20} />}
                 value={<Money value="327.250" size="lg" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 corner="auto"
@@ -7801,19 +7801,19 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="271.250" />}
                 trailing={t('lab.moneyTilesUnsaved')}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="327.250" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 align="center"
@@ -7871,10 +7871,10 @@ const NOTIF_DEMO_IDS = {
                 align="center"
                 corner="none"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="271.250" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
@@ -7894,11 +7894,11 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="-3.000" />}
                 status={<StatusBadge tone="problem" label={t('money.badgeBelowZero')} />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 align="center"
@@ -7947,19 +7947,19 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" value={null} unknown="short" />}
                 trailing={t('lab.moneyTilesWriteBalance')}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="327.250" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
             </div>
           </div>
@@ -7970,10 +7970,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="0.000" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
@@ -7993,10 +7993,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" value={null} state="loading" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
             </div>
           </div>
@@ -8009,18 +8009,18 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="c"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="12,472.000" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
                 amountBand="c"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="98,327.250" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 align="center"
