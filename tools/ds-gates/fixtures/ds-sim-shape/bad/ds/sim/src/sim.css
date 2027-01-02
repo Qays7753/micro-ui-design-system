@@ -4,4 +4,4 @@
 @theme { --color-x: 1; }
 .sim-b { @apply flex; }
 
-.sim-new { color: #ff0000; }
+.sim-new { color: red; }

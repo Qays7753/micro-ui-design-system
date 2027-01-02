@@ -973,12 +973,12 @@ ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | animation | none
 ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | animation | none #2
 ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | animation | none #3
 ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | transition | `transform ${dur}ms var(--ds-motion-ease-micro)`
-ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | 
+ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | (empty)
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | 1
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | String( MOTION.screen['underlay-opacity'] + (1 - MOTION.screen['underlay-opacity']) * progress, )
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | String(MOTION.screen['underlay-opacity'])
-ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | 
-ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition |  #2
+ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | (empty)
+ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | (empty) #2
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | `transform ${Math.round(dur)}ms var(--ds-motion-ease-micro), opacity ${Math.round(dur)}ms var(--ds-motion-ease-micro)`
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | `transform ${Math.round(dur)}ms var(--ds-motion-ease-micro), opacity ${Math.round(dur)}ms var(--ds-motion-ease-micro)` #2
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | `transform ${Math.round(dur)}ms var(--ds-motion-ease-micro)`
@@ -989,10 +989,6 @@ ds/sim/src/screens/AccountPanel.tsx |  | h2 | outline | none
 ds/sim/src/screens/Sheets.tsx |  | path | jsx | <path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z" />
 ds/sim/src/screens/Sheets.tsx |  | svg | jsx | <svg width="22" height="22" viewBox="0 0 256 256" fill="var(--mds-color-text-secondary)" aria-hidden="true">
 ds/sim/src/screens/driver/DriverApplyScreens.tsx |  | div | width | `${(step / 8) * 100}%`
-ds/sim/src/screens/help/HelpScreen.tsx |  | path | jsx | <path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z" />
-ds/sim/src/screens/help/HelpScreen.tsx |  | path | jsx | <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.34,90.34L128,165,202.66,90.34a8,8,0,0,1,11,11.32Z" />
-ds/sim/src/screens/help/HelpScreen.tsx |  | svg | jsx | <svg className={open === i ? 'sim-help-faq__chev sim-help-faq__chev--open' : 'sim-help-faq__chev'} width="18" height="18" viewBox="0 0 256 256" fill="var(--mds-color-text-secondary)" aria-hidden="true" >
-ds/sim/src/screens/help/HelpScreen.tsx |  | svg | jsx | <svg width="22" height="22" viewBox="0 0 256 256" fill="var(--mds-color-text-secondary)" aria-hidden="true">
 ds/sim/src/screens/help/InstallSheet.tsx |  | path | jsx | <path d={STEP_ICONS[step.icon]} />
 ds/sim/src/screens/help/InstallSheet.tsx |  | svg | jsx | <svg width="24" height="24" viewBox="0 0 256 256" fill="var(--mds-color-brand-anchor)">
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | path | jsx | <path className="sim-dash-hero-area" d={areaPath} fill={`url(#${gradientId})`} />
@@ -1002,10 +998,10 @@ ds/sim/src/screens/indicators/DashboardNext.tsx |  | path | jsx | <path d={point
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | span | animation-delay | `${i * 0.05}s`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | span | block-size | `${(now / (axisMax * 1000)) * 100}%`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | span | block-size | `${(was / (axisMax * 1000)) * 100}%`
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | 
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size |  #2
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size |  #3
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size |  #4
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty)
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty) #2
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty) #3
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty) #4
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | `${Math.min(fs, fit)}px`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | beside ? `${Math.min(fs, Math.floor(both))}px` : `${Math.min(fs, Math.max(12, Math.floor(alone)))}px`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | svg | jsx | <svg viewBox="0 0 358 132" width="100%" height="132" preserveAspectRatio="none" role="img" aria-label={chartAria} >
@@ -1613,7 +1609,7 @@ ds/sim/src/screens/panel/PanelScreens.css |  | .sim-wipe-what | border-radius | 
 ds/sim/src/screens/panel/PanelScreens.css |  | .sim-wipe-what | padding | var(--mds-space-16)
 ds/sim/src/screens/panel/PanelScreens.css |  | body .mds-sheet | @rule | body .mds-sheet
 ds/sim/src/screens/panel/PanelScreens.tsx |  | span | background | circleBg
-ds/sim/src/screens/panel/PanelScreens.tsx |  | style.prop | padding-block-end | 
+ds/sim/src/screens/panel/PanelScreens.tsx |  | style.prop | padding-block-end | (empty)
 ds/sim/src/screens/panel/PanelScreens.tsx |  | style.prop | padding-block-end | kb + 'px'
 ds/sim/src/screens/parts.tsx |  | circle | string | <circle cx="200" cy="132" r="44" fill="#F4F6F8"/>
 ds/sim/src/screens/parts.tsx |  | rect | string | <rect width="400" height="300" fill="${bg}"/>
@@ -2364,42 +2360,6 @@ ds/sim/src/sim.css |  | .sim-funds-unknown | font-size | 0.72em
 ds/sim/src/sim.css |  | .sim-funds-unknown--tile | font-family | var(--mds-font-text)
 ds/sim/src/sim.css |  | .sim-funds-unknown--tile | font-size | var(--mds-type-label-size)
 ds/sim/src/sim.css |  | .sim-funds-unknown--tile | line-height | var(--mds-type-label-line)
-ds/sim/src/sim.css |  | .sim-help-ask | background | var(--mds-color-surface)
-ds/sim/src/sim.css |  | .sim-help-ask | border | var(--mds-border-hairline) solid var(--mds-color-surface-edge)
-ds/sim/src/sim.css |  | .sim-help-ask | border-radius | var(--mds-radius-lg)
-ds/sim/src/sim.css |  | .sim-help-ask | color | inherit
-ds/sim/src/sim.css |  | .sim-help-ask | font | inherit
-ds/sim/src/sim.css |  | .sim-help-ask | min-block-size | var(--mds-size-row-with-mark)
-ds/sim/src/sim.css |  | .sim-help-ask | padding | var(--mds-space-12) var(--mds-space-16)
-ds/sim/src/sim.css |  | .sim-help-ask | width | 100%
-ds/sim/src/sim.css |  | .sim-help-ask__text b | font-weight | 500
-ds/sim/src/sim.css |  | .sim-help-ask__text small | color | var(--mds-color-text-secondary)
-ds/sim/src/sim.css |  | .sim-help-ask__text small | font-size | var(--mds-type-caption-size)
-ds/sim/src/sim.css |  | .sim-help-ask__text small | line-height | var(--mds-type-caption-line)
-ds/sim/src/sim.css |  | .sim-help-ask__text | min-width | 0
-ds/sim/src/sim.css |  | .sim-help-contact | background | var(--mds-color-surface)
-ds/sim/src/sim.css |  | .sim-help-contact | border | var(--mds-border-hairline) solid var(--mds-color-surface-edge)
-ds/sim/src/sim.css |  | .sim-help-contact | border-radius | var(--mds-radius-lg)
-ds/sim/src/sim.css |  | .sim-help-faq | background | var(--mds-color-surface)
-ds/sim/src/sim.css |  | .sim-help-faq | border | var(--mds-border-hairline) solid var(--mds-color-surface-edge)
-ds/sim/src/sim.css |  | .sim-help-faq | border-radius | var(--mds-radius-lg)
-ds/sim/src/sim.css |  | .sim-help-faq__a | color | var(--mds-color-text-secondary)
-ds/sim/src/sim.css |  | .sim-help-faq__a | padding | 0 var(--mds-space-16) var(--mds-space-16)
-ds/sim/src/sim.css |  | .sim-help-faq__chev | transition | transform var(--mds-motion-duration-xs) ease
-ds/sim/src/sim.css |  | .sim-help-faq__item + .sim-help-faq__item | border-top | var(--mds-border-hairline) solid var(--mds-color-line-table)
-ds/sim/src/sim.css |  | .sim-help-faq__q | background | none
-ds/sim/src/sim.css |  | .sim-help-faq__q | border | 0
-ds/sim/src/sim.css |  | .sim-help-faq__q | color | inherit
-ds/sim/src/sim.css |  | .sim-help-faq__q | font | inherit
-ds/sim/src/sim.css |  | .sim-help-faq__q | font-weight | 500
-ds/sim/src/sim.css |  | .sim-help-faq__q | min-block-size | var(--mds-size-control-lg)
-ds/sim/src/sim.css |  | .sim-help-faq__q | padding | var(--mds-space-8) var(--mds-space-16)
-ds/sim/src/sim.css |  | .sim-help-faq__q | width | 100%
-ds/sim/src/sim.css |  | .sim-help-faq__q[aria-expanded='true'] | font-weight | 600
-ds/sim/src/sim.css |  | .sim-help-heading | color | var(--mds-color-text-secondary)
-ds/sim/src/sim.css |  | .sim-help-heading | font-size | var(--mds-type-label-size)
-ds/sim/src/sim.css |  | .sim-help-heading | font-weight | 600
-ds/sim/src/sim.css |  | .sim-help-heading | line-height | var(--mds-type-label-line)
 ds/sim/src/sim.css |  | .sim-hero-delta | color | var(--mds-color-on-anchor-secondary)
 ds/sim/src/sim.css |  | .sim-hero-link | color | inherit
 ds/sim/src/sim.css |  | .sim-hero-link | font-family | var(--mds-type-label-strong-font)
