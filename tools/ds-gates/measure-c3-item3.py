@@ -45,14 +45,14 @@ ROW_JS = """(sel) => {
 
 ORDERS_JS = """() => {
   const q = (s) => document.querySelector(s);
-  const grid = q('.sim-ordcal-cal .mds-month-grid');
+  const grid = q('.mds-ordcal-cal .mds-month-grid');
   const gcs = grid ? getComputedStyle(grid) : null;
-  const period = q('.sim-ordcal-tools .mds-period-switcher');
+  const period = q('.mds-ordcal-tools .mds-period-switcher');
   const pcs = period ? getComputedStyle(period) : null;
-  const agenda = q('.sim-ordcal .mds-agenda-list');
+  const agenda = q('.mds-ordcal .mds-agenda-list');
   const acs = agenda ? getComputedStyle(agenda) : null;
-  const group = q('.sim-ordcal .mds-agenda-list-group');
-  const late = q('.sim-ordcal-late');
+  const group = q('.mds-ordcal .mds-agenda-list-group');
+  const late = q('.mds-ordcal-late');
   const lcs = late ? getComputedStyle(late) : null;
   return {
     grid: grid ? { marginInline: gcs.marginInlineStart, left: Math.round(grid.getBoundingClientRect().left),
@@ -93,7 +93,7 @@ PANEL_JS = """() => {
 }"""
 
 LATE_JS = """() => {
-  const lates = [...document.querySelectorAll('.sim-ordcal-late, .sim-ordcal-hd .mds-button')];
+  const lates = [...document.querySelectorAll('.mds-ordcal-late, .mds-ordcal-hd .mds-button')];
   const el = lates.find((e) => (e.textContent ?? '').includes('متأخرة'));
   if (!el) return { found: false, candidates: lates.map((e) => e.className + '|' + e.textContent) };
   const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
@@ -193,10 +193,10 @@ def main():
                 tap(page, page.get_by_role('tab', name='الطلبات'), 1300)
                 key = f'{vw}x{vh}'
                 o = out[key] = {}
-                o['calendar_row'] = page.evaluate(ROW_JS, '.sim-ordcal .mds-order-row')
+                o['calendar_row'] = page.evaluate(ROW_JS, '.mds-ordcal .mds-order-row')
                 o['orders'] = page.evaluate(ORDERS_JS)
                 tap(page, page.get_by_role('button', name='اعرض كقائمة'), 1200)
-                o['list_row'] = page.evaluate(ROW_JS, '.sim-ordcal .mds-agenda-list .mds-order-row')
+                o['list_row'] = page.evaluate(ROW_JS, '.mds-ordcal .mds-agenda-list .mds-order-row')
                 o['list_orders'] = page.evaluate(ORDERS_JS)
                 # نموذج البيع: طلب جديد ← الوقت
                 tap(page, page.get_by_role('button', name='أضف طلباً ليوم 27/11/2026'), 900)

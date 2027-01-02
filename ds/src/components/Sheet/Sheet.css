@@ -69,7 +69,10 @@
    rides above the header, and the surface background carries the fields
    DIRECTLY (1.7 ت7 — the form anatomy). The t6 height pair does not
    apply: nothing is taller than the window. */
-.mds-sheet--size-full .mds-sheet-panel {
+/* البند 27 (تدقيق 2/1/2027): القاعدة للوح المباشر وحده (>) — ورقة
+   اختيار مكدسة فوق النموذج الكامل تبقى بيضاء (قاعدة --choice) ولا
+   ترث أرضية canvas من تحتها. */
+.mds-sheet--size-full > .mds-sheet-panel {
   height: 100%;
   min-height: 0;
   max-height: none;
@@ -496,8 +499,8 @@
 
 /* ── 2. شاشة الكتابة (size="full"): بيع، تحصيل، مصروف، وكل ما فيه حقل ──
    أرضية canvas والحقول بيضاء. الرأس: ✕ ثم العنوان. الحفظ في الأسفل دائماً. */
-.mds-sheet--size-full .mds-sheet-panel,
-.mds-sheet--size-full .mds-sheet-contextbar {
+.mds-sheet--size-full > .mds-sheet-panel,
+.mds-sheet--size-full > .mds-sheet-contextbar {
   background-color: var(--mds-color-canvas);
 }
 

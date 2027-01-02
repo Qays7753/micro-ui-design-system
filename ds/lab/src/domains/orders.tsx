@@ -9,9 +9,11 @@
  * stage-4 pieces do NOT exist yet — their places are left and listed in
  * REPORT-B under «يُكمَّل بعد الدمج».
  */
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText, IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField, Section, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon, formatPeriod } from '@micro/ds';
 import type { DomainSection } from './index';
+import { OrdersCalendarSample } from '../samples/orders-calendar';
+import '../screens/navigation/orders.css';
 import { usePressLog, PressLog } from '../press-log';
 
 const WEEK = [
@@ -75,6 +77,10 @@ function WeekStripGarden() {
   const [pickedError, setPickedError] = useState('2026-11-27');
   return (
     <div>
+      {/* كما يظهر في شاشة «الطلبات» قبل أول طلب: أيام بلا نقاط. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">قبل أول طلب</span>
+        <WeekStrip className="mds-week-strip--contained" items={WEEK.map(({ date }) => ({ date }))} value={picked} today="2026-11-27" weekStart={0} onChange={setPicked} />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <WeekStrip className="mds-week-strip--contained" items={WEEK} value={picked} today="2026-11-27" onChange={(v) => { setPicked(v); setPresses((n) => n + 1); }} />
       </div>
@@ -87,6 +93,21 @@ function WeekStripGarden() {
       </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.selected')}: {formatPeriod({ size: 'day', start: picked }, 6, { year: 2026, month: 11, day: 27 }).spoken} ({presses})</span></div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.error')} — {t('state.selected')}: {formatPeriod({ size: 'day', start: pickedError }, 6, { year: 2026, month: 11, day: 27 }).spoken}</span></div>
+    </div>
+  );
+}
+
+/** تقويم الطلبات: المكوّن نفسه الذي يستدعيه المحاكي، داخل نافذة تتمرر. */
+function OrdersCalendarGarden() {
+  const stage = useRef<HTMLDivElement | null>(null);
+  const scroller = useCallback(() => stage.current, []);
+  const [said, setSaid] = useState('');
+  return (
+    <div>
+      <div className="lab-orders-stage" ref={stage} data-ds-check="orders-calendar">
+        <OrdersCalendarSample className="lab-orders-body" scroller={scroller} say={setSaid} style={{ '--mds-ordcal-bar-h': '0px' } as React.CSSProperties} />
+      </div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{said || 'مرّر لينطوي الشهر إلى أسبوع'}</span></div>
     </div>
   );
 }
@@ -332,6 +353,7 @@ function OrdersCompose() {
 
 export const ordersSections: DomainSection[] = [
   { id: 'order-card', name: t('lab.h.orderCard'), content: <OrderCardGarden /> },
+  { id: 'orders-calendar', name: 'تقويم الطلبات', content: <OrdersCalendarGarden /> },
   { id: 'week-strip', name: t('lab.h.weekStrip'), content: <WeekStripGarden /> },
   { id: 'day-timeline', name: t('lab.h.dayTimeline'), content: <DayTimelineGarden /> },
   { id: 'agenda-list', name: t('lab.h.agendaList'), content: <AgendaListGarden /> },

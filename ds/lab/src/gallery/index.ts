@@ -62,7 +62,7 @@ const SEQ: Readonly<Record<string, number>> = {
   'start-art': 66, 'step-list': 67, 'google-sign-in-slot': 68, controls: 69, money: 70,
   'money-quad': 71, 'payment-progress': 72, 'needs-you': 73, statement: 74, 'chart-bars': 75,
   'chart-ranked': 76, 'chart-stacked': 77, 'chart-balance': 78, 'chart-quad': 79,
-  'chart-ring': 80, 'chart-tanks': 81, 'month-grid': 82, 'week-strip': 83, 'agenda-list': 84,
+  'chart-ring': 80, 'chart-tanks': 81, 'orders-calendar': 81.5, 'month-grid': 82, 'week-strip': 83, 'agenda-list': 84,
   'date-picker': 85, 'period-switcher': 86, 'slot-picker': 87, 'listing-card': 88,
   'categories-grid': 89, gallery: 90, 'market-kit-tiers': 91, 'market-kit-stepper': 92,
   'contact-bar': 93, 'market-kit-contact': 94, 'listing-header': 95, 'place-line': 96,

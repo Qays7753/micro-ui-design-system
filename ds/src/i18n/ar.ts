@@ -228,6 +228,9 @@ export const arBase = {
   'banner.offline': { kind: 'error', text: 'انقطع الاتصال بالإنترنت' },
   'banner.backOnline': { kind: 'help', text: 'عاد الاتصال، لديك مسودة' },
   'banner.permission': { kind: 'help', text: 'هذا خارج صلاحياتك في هذا المشروع' },
+  // إصلاح 86 (02/01/2027): نص شريط الانتظار كما في المحاكي المعتمد
+  // (CommonScreens — الشاشات المشتركة): «الإشعارات مغلقة. قد تفوتك طلبات.»
+  'banner.notificationsClosed': { kind: 'help', text: 'الإشعارات مغلقة. قد تفوتك طلبات.' },
   'errorState.loadFailed': { kind: 'error', text: 'تعذّر تحميل البيانات. أعد المحاولة.' },
   'errorState.updatedAt': { kind: 'help', text: 'آخر تحديث {time}' },
 
@@ -399,6 +402,13 @@ export const arBase = {
   // MICRO-R7 (2/09-week-and-month §ب): وسط شريط الشهر يرجع لليوم —
   // التلميح «اليوم 27» في الشهر الحالي و«ارجع لليوم» في غيره، والقارئ
   // يسمع الشهر ثم الفعل.
+  // OrdersCalendar (نُقل من المحاكي 02/01/2027، النصوص كما كانت فيه).
+  'ordersCalendar.srAdd': { kind: 'screen-reader', text: 'أضف طلباً ليوم {day}' },
+  'ordersCalendar.srProducts': { kind: 'screen-reader', text: 'المنتجات' },
+  'ordersCalendar.srList': { kind: 'screen-reader', text: 'اعرض كقائمة' },
+  'ordersCalendar.srCalendar': { kind: 'screen-reader', text: 'اعرض كتقويم' },
+  'ordersCalendar.late': { kind: 'button', text: '{count} متأخرة' },
+  'ordersCalendar.emptyDay': { kind: 'caption', text: 'لا توجد طلبات في هذا اليوم' },
   'period.backToToday': { kind: 'button', text: 'العودة إلى اليوم' },
   'period.todayHint': { kind: 'button', text: 'اليوم {day}' },
   'period.srNow': { kind: 'screen-reader', text: '{label}، العودة إلى اليوم' },
@@ -418,7 +428,31 @@ export const arBase = {
   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
   'month.collapseToWeek': { kind: 'button', text: 'عرض الأسبوع' },
   'month.expandToMonth': { kind: 'button', text: 'عرض الشهر كاملاً' },
+  // MICRO-ADMIN ب (31/12/2026، الإصلاح 80): RecordTable وMetricSmall —
+  // أُسطر 0-common.patch يدويًا قبل datePicker.srName كما في ملاحظات
+  // APPROVAL.md (الملف تغيّر بعد بناء الرقعة).
+  'recordTable.sort': { kind: 'button', text: 'رتّب' },
+  'recordTable.textAsc': { kind: 'caption', text: 'من أ إلى ي' },
+  'recordTable.textDesc': { kind: 'caption', text: 'من ي إلى أ' },
+  'recordTable.numberAsc': { kind: 'caption', text: 'الأقل أولاً' },
+  'recordTable.numberDesc': { kind: 'caption', text: 'الأكثر أولاً' },
+  'recordTable.dateAsc': { kind: 'caption', text: 'الأقدم أولاً' },
+  'recordTable.dateDesc': { kind: 'caption', text: 'الأحدث أولاً' },
+  'recordTable.unknown': { kind: 'screen-reader', text: 'غير معروف' },
+  'recordTable.of': { kind: 'caption', text: 'من' },
+  'recordTable.all': { kind: 'caption', text: 'العدد:' },
+  'recordTable.more': { kind: 'button', text: 'حمّل المزيد' },
+  'recordTable.moreFailed': { kind: 'error', text: 'لم يُحمَّل الباقي.' },
+  'metricSmall.more': { kind: 'caption', text: 'أكثر بـ' },
+  'metricSmall.less': { kind: 'caption', text: 'أقل بـ' },
+  'metricSmall.same': { kind: 'caption', text: 'لا تغيّر' },
+  'metricSmall.unknown': { kind: 'caption', text: 'لا مقارنة بعد' },
+  'metricSmall.failed': { kind: 'error', text: 'لم يُحمَّل الرقم.' },
   'datePicker.srName': { kind: 'screen-reader', text: '{label}، {date}' },
+  // إصلاح 80: عناوين صفحة RecordTable في المختبر.
+  'title.recordTable': { kind: 'title', text: 'جدول السجلات' },
+  'lab.h.recordTable': { kind: 'title', text: 'قائمة طويلة تُقارن بأعمدتها ويُفتح منها سجل' },
+  'lab.recordTableHint': { kind: 'sentence', text: 'على الهاتف سطران لكل سجل بأربعة أماكن يختارها التطبيق، والترتيب من زر واحد يفتح ورقة. على الحاسوب أعمدة.' },
   // PartyPicker (§1.10): the role words, the add row, the empty line.
   'party.roleClient': { kind: 'badge', text: 'زبوناً' },
   'party.roleSupplier': { kind: 'badge', text: 'مورداً' },
@@ -1185,7 +1219,7 @@ export const arBase = {
   'panel.tools': { kind: 'badge', text: 'أدواتي' },
   'panel.myInfo': { kind: 'badge', text: 'معلوماتي' },
   'panel.myInfoLine': { kind: 'help', text: 'الاسم، ورقم الهاتف، وصورتك' },
-  'panel.myProjectsRoles': { kind: 'badge', text: 'مشاريعي وأدواري' },
+  'panel.myProjectsRoles': { kind: 'badge', text: 'مشاريعي وأعمالي' }  /* البند 24: «أدوار» كلمة أنظمة */,
   'panel.myProjectsRolesLine': { kind: 'help', text: 'مشروع جديد، ومورّد، وسائق' },
   'panel.signInSecurity': { kind: 'badge', text: 'الدخول والأمان' },
   'panel.signInSecurityLine': { kind: 'help', text: 'حساب Google، وحذف الحساب' },
@@ -1193,10 +1227,10 @@ export const arBase = {
   'panel.amountsHiddenNow': { kind: 'help', text: 'المبالغ مخفية الآن' },
   'panel.notificationsLine': { kind: 'help', text: 'الطلبات، والمالية، والتوصيل' },
   'panel.notificationsWorks': { kind: 'badge', text: 'تعمل' },
-  'panel.install': { kind: 'badge', text: 'ثبّت مايكرو على هاتفك' },
+  'panel.install': { kind: 'badge', text: 'نزّل مايكرو على هاتفك' }  /* البند 24: «نزّل» هي المستعملة */,
   'panel.installLine': { kind: 'help', text: 'ليفتح مثل أي تطبيق' },
   'panel.helpLine': { kind: 'help', text: 'أسئلة شائعة، وتواصل معنا' },
-  'panel.about': { kind: 'badge', text: 'حول مايكرو' },
+  'panel.about': { kind: 'badge', text: 'عن مايكرو' }  /* البند 24 */,
   'panel.aboutLine': { kind: 'help', text: 'الإصدار، والشروط، والخصوصية' },
   'panel.switchAccount': { kind: 'badge', text: 'بدّل الحساب' },
   'hero.stateLabel': { kind: 'badge', text: 'الحالة' },
@@ -1262,6 +1296,8 @@ export const arBase = {
   'state.fundTypes': { kind: 'badge', text: 'أنواع الصناديق' },
   'state.badged': { kind: 'badge', text: 'بشارة تحقق' },
   'state.withImage': { kind: 'badge', text: 'صورة الكيان' },
+  'state.accountSizes': { kind: 'badge', text: 'مقاسات صفحات الحساب' },
+  'state.cameraBadge': { kind: 'badge', text: 'شارة الكاميرا' },
   'state.imageFallback': { kind: 'badge', text: 'حرف بديل' },
   'state.single': { kind: 'badge', text: 'صورة واحدة' },
   'title.button': { kind: 'title', text: 'الزر' },
@@ -1665,6 +1701,9 @@ export const pluralNouns = {
   // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count
   // words — «لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلبًا».
   dayOrders: { zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: 'طلبات', many: 'طلبًا' },
+  // إصلاح 14 (02/01/2027): عدّ اقتراحات حقل الاسم بصيغة عربية صحيحة —
+  // «اقتراح واحد» و«اقتراحان» بدل «1 اقتراحات» (24.8).
+  suggestions: { zero: 'لا اقتراحات', one: 'اقتراح واحد', two: 'اقتراحان', few: 'اقتراحات', many: 'اقتراحًا' },
   // PriceTierBuilder (السوق 2.1.11): the counted tier of the minimum
   // hint «أضف {count} على الأقل» — the dual is the accusative after
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).

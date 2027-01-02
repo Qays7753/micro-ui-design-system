@@ -25,6 +25,8 @@
    scrim, and its sticky duty is untouched (the rung is about stacking
    against siblings, not the stick itself). */
 .mds-agenda-list-heading {
+  /* عنصر h2: هامش المتصفح يُصفّر هنا، لا عند المضيف. */
+  margin: 0;
   position: sticky;
   top: 0;
   z-index: var(--mds-layer-sticky);

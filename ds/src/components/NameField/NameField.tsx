@@ -22,7 +22,8 @@
  *   five rows.
  */
 import { useId, useRef, useState } from 'react';
-import { t } from '../../i18n/ar';
+import { pluralNouns } from '../../i18n/ar';
+import { pluralAr } from '../../i18n/plural';
 import { FieldErrorIcon } from '../../icons';
 import type { NameFieldProps, NameSuggestion } from './NameField.types';
 import './NameField.css';
@@ -193,7 +194,9 @@ export function NameField({
       {listOpen ? (
         <div className="mds-name-field-list" id={listId} role="listbox" aria-label={label}>
           <span className="mds-visually-hidden" aria-live="polite">
-            {t('sr.suggestions', { n: rows.length })}
+            {/* إصلاح 14: العدّ بصيغة عربية صحيحة (24.8) — «اقتراح واحد»
+                و«اقتراحان» و«3 اقتراحات»، لا «1 اقتراحات». */}
+            {pluralAr(rows.length, pluralNouns.suggestions)}
           </span>
           {rows.map((s, i) => (
             <SuggestionRow

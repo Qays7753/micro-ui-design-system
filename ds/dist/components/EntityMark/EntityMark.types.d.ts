@@ -25,6 +25,16 @@ export interface EntityMarkProps extends HTMLAttributes<HTMLSpanElement> {
      *  keeps `entity-bg`; if the load FAILS (or no src at all) the letter
      *  rides exactly as before. Radii and sizes are the same ones. */
     src?: string;
+    /** إصلاح 12 (02/01/2027): the camera badge of the approved account
+     *  panel header (ACCOUNT-PANEL-1.0 §4.2, MICRO-PANEL-2.0 K01/K04): a
+     *  `surface` circle of `size.entity-badge + 2 × size.entity-badge-overlap`
+     *  (26 on the model) with a hairline `surface-edge` border and Camera
+     *  Bold 14 in `text-primary`, riding the bottom-END corner and poking
+     *  out by `size.entity-badge-overlap` (4). The start corner stays
+     *  reserved for the verification badge. Presentational like the mark:
+     *  the host (the header's whole mark is a button) names the action —
+     *  «أضف صورة» without a photo, «غيّر الصورة» with one. */
+    camera?: boolean;
     /** Optional verification badge: done → approved ✓, waiting → pending clock (23.24(4)). */
     /** Where the mark rides: `surface` (default, entity-bg) or `canvas`
      *  (entity-bg-canvas — the ContextBar switcher, 1.7 §3.1). */

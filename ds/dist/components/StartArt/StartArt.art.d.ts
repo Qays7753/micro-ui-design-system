@@ -10,3 +10,7 @@ export declare const TILE_ART: Readonly<Record<StartArtTileScene, {
     part: string;
     svg: string;
 }>>;
+/** رسوم بطاقات الأدوار (J05: صاحب مشروع، مورّد، سائق، زائر) — نسخة واحدة تُصدَّر للمضيف. */
+export declare const OPTION_ART: Readonly<Record<'project' | 'supplier' | 'driver' | 'ask', string>>;
+/** بلاطات أول يوم (J07: سجّل أول طلب، ابحث عن مورّد، احجز توصيلاً، اسأل مايكرو) — نسخة واحدة تُصدَّر للمضيف. */
+export declare const J07_TILE_ART: Readonly<Record<'order' | 'market' | 'delivery' | 'ask', string>>;

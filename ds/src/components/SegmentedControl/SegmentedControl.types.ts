@@ -37,6 +37,10 @@ export interface SegmentedControlProps {
    *  استدارته `radius.segment-rounded` وارتفاعه `size.segmented-compact` (44).
    *  الافتراضي `pill` يبقى المسار باستدارة كاملة وارتفاع 48 كما كان. */
   shape?: 'pill' | 'rounded';
+  /** MICRO-ADMIN-C: العرض على اللابتوب (من `breakpoint.laptop-min`).
+   *  `fill` (الافتراضي): يملأ عرض مكانه، كما كان. `content`: بعرض كلامه،
+   *  من بداية السطر. دون اللابتوب لا فرق بينهما. */
+  layout?: 'fill' | 'content';
   /** The group's accessible name (23.17: natural Arabic words). */
   label: string;
   /** React 19 ref-as-prop on the group container. */

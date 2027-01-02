@@ -75,10 +75,10 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect(todayCell.className).toContain('mds-month-cell-button--selected');
     expect(todayCell.className).toContain('mds-month-cell-button--today');
     // العنوان (أ5): النقطة وكلمة «اليوم» والعدد العربي — 13 طلبًا (كثافة اليوم)
-    const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
+    const hd = document.querySelector('.mds-ordcal-hd') as HTMLElement;
     expect(hd).toBeTruthy();
     expect(hd.getAttribute('data-ds-signal-line')).toBe('l6-today');
-    expect(hd.querySelector('.sim-today-dot')).toBeTruthy();
+    expect(hd.querySelector('.mds-ordcal-dot')).toBeTruthy();
     expect(hd.textContent).toContain('اليوم');
     expect(hd.textContent).toContain('13 طلبًا');
   });
@@ -90,7 +90,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     await press(day29);
     expect(stateRef?.selectedDate).toBe('2026-11-29');
     // العنوان: «الأحد 29/11» + «طلب واحد» + زر «العودة إلى اليوم» (لا شارة متأخرة)
-    const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
+    const hd = document.querySelector('.mds-ordcal-hd') as HTMLElement;
     expect(hd.textContent).toContain('29/11');
     expect(hd.textContent).toContain('طلب واحد');
     const back = screen.getByRole('button', { name: 'العودة إلى اليوم' }) as HTMLElement;
@@ -148,7 +148,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     // 1/12 صار يوم الـ15 طلبًا (الوكيل الرابع — بيانات Zman Greens):
     // السهم يختار أول الشهر والقائمة له — العنوان يوم الـ15 طلبًا وصفوفه فيه
     // (العدّ يستثني صفوف الخروج h15: طلبا 27/11 يظهران يلفحان 120 قبل السقوط)
-    const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
+    const hd = document.querySelector('.mds-ordcal-hd') as HTMLElement;
     expect(hd.textContent).toContain('الثلاثاء 01/12');
     expect(hd.textContent).toContain('15 طلب');
     const staying = [...document.querySelectorAll('.mds-order-row')].filter(
@@ -178,7 +178,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     mount();
     // لا حالة شهر مستقلة: الشهر مشتق من selectedDate في كل شيء
     // (data-month فوق) — ولا صفات الطيّ القديمة على الجسم
-    const body = document.querySelector('.sim-ordcal') as HTMLElement;
+    const body = document.querySelector('.mds-ordcal') as HTMLElement;
     expect(body.hasAttribute('data-month-collapsed')).toBe(false);
     expect(document.querySelector('.sim-ord-day-region')).toBeNull();
     expect(document.querySelector('.sim-ord-day-head')).toBeNull();

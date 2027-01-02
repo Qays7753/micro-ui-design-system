@@ -1581,19 +1581,10 @@ button.sim-later--tap {
 
 
 
-/* ══ MICRO-ORDERS-CALENDAR-1.0 (القرار 81أ): شاشة «الطلبات» الجديدة ═══
-   المكدس اللاصق في تمرير الصفحة نفسه (ب3-1: لا منطقة تمرير داخلية):
-   الشريط، فصف الشهر، فالتقويم، فعنوان اليوم — وكل الارتفاعات مقيسة حيّاً
-   (ب3-7: متغيرات تكتبها الشاشة من عناصرها فتصح بخط 200%؛ البدائل
-   الرمزية أدناه للإطار الأول قبل القياس). التقويم يحتفظ بارتفاعه
-   الكامل في الصفحة دائماً (ب3-2: القص والإزاحة وحدهما — طول الصفحة
-   رقم واحد، ح6). */
-.sim-ordcal {
-  --sim-ordcal-bar-h: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
-  --sim-ordcal-tools-h: calc(var(--mds-size-touch-min) + 2 * var(--mds-space-4));
-  --sim-ordcal-band-h: calc(
-    var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24)
-  );
+/* شاشة «الطلبات»: شكلها كله في المكتبة (OrdersCalendar). هنا ما يخص
+   المضيف وحده: تثبيت الشريط العلوي، وارتفاع شريط التبويبات. */
+.mds-ordcal {
+  --mds-ordcal-foot-h: var(--sim-tabbar-h, var(--mds-size-tab-bar));
 }
 
 /* أ1: الشريط العلوي ثابت في هذه الشاشة في عرضيها (أمر المنسق 27/12،
@@ -1604,164 +1595,14 @@ button.sim-later--tap {
   top: 0;
 }
 
-/* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
-   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة (O02) كذلك: الشريط ثم
-   عنوان المجموعة الأولى ملاصق — .pd بلا حشوة عمودية. */
-.sim-ordcal[data-sim-orders-view] {
-  gap: 0;
-  padding-block-start: 0;
-}
-
-/* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، والصف 56 (أ1: اللمس 48
-   و4 فوقه و4 تحته — الحاشيتان معاً؛ كانت السفلية 0 فالصف 52 والقياس
-   الحي يكتب 52 فلا يطابق أ1 ولا البديل الرمزي calc(48+8)).
-   الالتفاف بين المجموعتين فقط (المكوّن يملكه).
-   أمر الجولة 3 (البند 2 — يحل محل هامش الشكل القديم وش9): الشريط
-   والأزرار الثلاثة داخل حاشية الشاشة على 360 و320 وخط 200% — الأرضية
-   تظل ممتدة للحافتين (الثابت يغطي ما يمر تحته) والمحتوى على هامش
-   الشاشة نفسه (16) بدل 4/12 قبالة الحافة. ولا تمرير أفقي بعد اليوم
-   (ش9 هُجر): عند الضيق يلفّ PeriodSwitcher أزراره سطراً ثانياً بسلوكه
-   المصمَّم («بدل أن تأكل التسمية») وتسميته تقصّ ب«…» كما وثّق §1.27-6 —
-   فلا يخرج عن الحافة شيء ولا يُطلب من المستخدم تمرير الصف. */
-.sim-ordcal-tools {
-  position: sticky;
-  top: var(--sim-ordcal-bar-h);
-  z-index: var(--mds-layer-sticky);
-  background-color: var(--mds-color-canvas);
-  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
-  padding-inline: var(--mds-layout-screen-margin-phone);
-  padding-block: var(--mds-space-4);
-}
-
 /* البند 2 تابع: بخط 200% يلفّ الصف أزراره سطراً ثانياً (سلوك
    PeriodSwitcher المصمَّم) فارتفاعه يكبر عن أصله — والثوابت اللاصقة
    تحته (التقويم ومنطقة اليوم) تتبع الارتفاع الجديد. القيمة مقيسة من
    البناء: 138 = حاشيتا الصف 8 + سطر التسمية 80 + الفجوة 4 + سطر
    الأزرار 48 (لم يعد ممكناً اشتقاقه من الرموز لأن سطر التسمية من
    خطه لا من رمز ثابت). */
-[data-sim-font='200'] .sim-ordcal {
-  --sim-ordcal-tools-h: 138px;
-}
-
-/* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
-   (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
-   (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
-   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1).
-   وضع الأسبوع: الحاوية نفسها شفافة للرسم واللمس معاً — الخلفية
-   يرسمها جذر الشبكة المقصوص عند حافة الطيّ (ب3-2 في MonthGrid.css)
-   فلا يمتد فوق العنوان وأول الطلبات شيء، والحاوية (وهي أعرض من
-   المرسوم باملتلاء الشهر في الصفحة) لا تلتقط لمساً أيضاً:
-   pointer-events: none عليها وauto على الشبكة المقصوصة — فمركز
-   عنوان اليوم ومركز أول صف يصيبانهما لا الحاوية (elementFromPoint). */
-.sim-ordcal-cal {
-  position: sticky;
-  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h));
-  z-index: var(--mds-layer-sticky);
-  pointer-events: none;
-}
-
-.sim-ordcal-cal > .mds-month-grid {
-  pointer-events: auto;
-}
-
-/* أ1-6/ب3-5 — منطقة اليوم: الفراغ 8 فوق العنوان يختفي عند تثبيته
-   (العنوان يلتصق تحت الطيّ: أسماء + صف واحد + مقبض — ب3-3)، والمنطقة
-   لها ارتفاع أدنى = الشاشة − الثابت فوقها − شريط التبويبات، حتى
-   ينطوي يوم فيه طلبان ويوم بلا طلبات. */
-.sim-ordcal-day {
-  margin-block-start: var(--mds-space-8);
-  min-block-size: calc(
-    100dvh -
-      (var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h)) -
-      var(--sim-tabbar-h, var(--mds-size-tab-bar))
-  );
-}
-
-/* أ5 — عنوان اليوم: 48 دائماً (ظهور الزر لا يحرّك شيئاً)، العنوان
-   title-section والعدد caption ثانوي في الحالتين. */
-.sim-ordcal-hd {
-  position: sticky;
-  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h));
-  z-index: calc(var(--mds-layer-sticky, 3) - 1);
-  background-color: var(--mds-color-canvas);
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
-  min-block-size: var(--mds-size-touch-min);
-  padding-block: var(--mds-space-4);
-}
-
-.sim-ordcal-hd__main {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--mds-space-8);
-  font-family: var(--mds-type-title-section-font);
-  font-size: var(--mds-type-title-section-size);
-  line-height: var(--mds-type-title-section-line);
-  font-weight: var(--mds-type-title-section-weight);
-  color: var(--mds-color-text-primary);
-}
-
-/* التراكوتا (أ5): نقطة «اليوم» وكلمتها — وحدة إشارة واحدة بعلامة
-   l6-today على الجذر (الفحص 34). العدد ثانوي في الحالتين. */
-.sim-ordcal-hd__today {
-  color: var(--mds-color-brand-signal-text);
-}
-
-.sim-ordcal-hd__count {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
-/* أ5 — «N متأخرة» و«ارجع لليوم» في نهاية سطر اليوم: زرّان نصيان من
-   المكتبة (جولة المكوّنات — البند 3: «متأخرة» صار Button text sm،
-   14/600 بلون brand-text كما في نموذج 6-orders .lk، ولمسه 48 من
-   المكوّن نفسه) — الصنفان هنا لموضعهما وحده (في طرف السطر). */
-.sim-ordcal-late,
-.sim-ordcal-back {
-  margin-inline-start: auto;
-}
-
-/* أ6 — قائمة اليوم: البطاقة على هامش الجسم (16) وبين الصفين حد
-   شعري بلا فراغ (المكوّن يملكه)، والوقت caption ثانوي في نهاية
-   السطر الأول. */
-.sim-orow-time {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
-/* أ6 (الجزء 1 من جولة الرابع) — فاصل صفوف اليوم في التقويم: الصورة
-   المعتمدة وعرض القائمة يرسمان الخط الشعري بين كل صفين، والقاعدة
-   العامة لفاصل القوائم (القرار 78ج: [data-ds-row] + [data-ds-row]
-   في list-divider.css) هي النمط القائم نفسه — الصفوف أبناء السطح
-   مباشرة والغلاف .sim-orow يحمل علامة data-ds-row (حضور ح14/ح15
-   وFLIP يحتاجان الغلاف) فيرسم الخط على الغلاف. علة واحدة هنا:
-   OrderRow ابن الغلاف بأرضية surface معتمة وترتيب الرسم يقدّم
-   العنصر الزائف على الأبناء فتغطيه أرضية الصف — فالخط يعلوها هنا
-   بـz-index داخل سياق عزل محصور في الغلاف نفسه (لا يفلت منه إلى
-   جوار البطاقة)، وهو عين عقد قاعدة المكتبة: «الرسم يعلو أرضية
-   المضغوط». الهندسة (المسافة والرمز واللون والبداية من نص إلى
-   نص) من القاعدة العامة نفسها — لا شيء يُكرر هنا. */
-.sim-ordcal-list .sim-orow + .sim-orow {
-  isolation: isolate;
-}
-
-.sim-ordcal-list .sim-orow + .sim-orow::before {
-  z-index: 1;
-}
-
-/* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day بلا بطاقة ولا رسم. */
-.sim-ordcal-empty {
-  margin: 0;
-  padding-block: var(--mds-space-12);
-  color: var(--mds-color-text-secondary);
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
+[data-sim-font='200'] .mds-ordcal {
+  --mds-ordcal-tools-h: 138px;
 }
 
 /* الجزء 2 (أمر المالك 27/12 — القائمة مع البحث): داخل صفحة البحث
@@ -1771,8 +1612,8 @@ button.sim-later--tap {
    والتقويم وعنوان اليوم تحته بالمقادير نفسها. بدونه كان top:56 (حجز
    الشريط) يدفع الصف إلى وسط المحتوى فيتمرر ما فوقه، وعنوان «اليوم»
    الأجندة يقع مكانه فيُرسم فوقه ويختفي الشريط كله. */
-.sim-screen--searchnext .sim-ordcal {
-  --sim-ordcal-bar-h: 0px;
+.sim-screen--searchnext .mds-ordcal {
+  --mds-ordcal-bar-h: 0px;
 }
 
 /* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
@@ -1790,16 +1631,6 @@ button.sim-later--tap {
 
 .sim-actions-row__end {
   margin-inline-start: auto;
-}
-
-/* L6: نقطة «الآن» في بداية سطر «اليوم» — dot-signal بالتراكوتا داخل
-   خانة أيقونة الصف (ت4: صف أيقونة — ارتفاعه row-plain). */
-.sim-today-dot {
-  display: inline-block;
-  width: var(--mds-size-dot-signal);
-  height: var(--mds-size-dot-signal);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-signal);
 }
 
 /* ══ المجموعة 3 (MAIN-SCREENS-1.1 §5): محتوى لوحة الحساب ════════════════

@@ -449,8 +449,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // التقويم (القرار 81أ) — كلمة «اليوم» بالتراكوتا والعدد العربي،
     // و«N متأخرة» إن وُجدت وحدها (لا شارة «لا متأخرة» — 81أ/4)، والأزرار
     // الثلاثة على سطر المبدّل.
-    expect(screen.getByText('اليوم', { selector: '.sim-ordcal-hd__today' })).toBeTruthy();
-    expect(screen.getByText('13 طلبًا', { selector: '.sim-ordcal-hd__count' })).toBeTruthy();
+    expect(screen.getByText('اليوم', { selector: '.mds-ordcal-hd-today' })).toBeTruthy();
+    expect(screen.getByText('13 طلبًا', { selector: '.mds-ordcal-hd-count' })).toBeTruthy();
     expect(screen.queryByText(/متأخرة/)).toBeNull();
     expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();

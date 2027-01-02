@@ -101,7 +101,7 @@ def main():
             # ── (1) «الطلبات»: هيكل الشاشة ثم فتح النموذج ──
             page.get_by_role('tab', name='الطلبات').click(timeout=10000)
             page.wait_for_timeout(1300)
-            check('orders-screen-ready', page.locator('.sim-ordcal-hd__today').count() > 0)
+            check('orders-screen-ready', page.locator('.mds-ordcal-hd-today').count() > 0)
             w = overflow(page)
             check('orders-no-overflow', w <= 360, f'عرض المحتوى {w}px')
             add_btn = page.get_by_role('button', name='أضف طلباً ليوم 27/11/2026')

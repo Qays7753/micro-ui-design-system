@@ -410,7 +410,7 @@ function ListingStatusBadgeGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <div className="lab-badge-row">
+        <div className="lab-badge-row lab-badge-row--wrap">
           <ListingStatusBadge state="published" label="منشور" />
           <ListingStatusBadge state="inReview" label={t('listing.reviewPending')} />
           <ListingStatusBadge state="needsEdits" label="يحتاج تعديلاً" caption="السعر غير مطابق للوحدة" />

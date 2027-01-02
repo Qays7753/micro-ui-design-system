@@ -40,8 +40,10 @@ describe('QuickActions', () => {
     expect(chipLabel.className).toContain('mds-clamp-2');
     expect(chipLabel.className).not.toContain('mds-truncate');
     const css = readFileSync(join(__dirname, 'QuickActions.css'), 'utf8');
-    expect(css).toMatch(/\.mds-quick-actions-drawer \.mds-quick-actions-tile\s*\{[^}]*width:\s*max\(/s);
-    expect(css).toMatch(/\.mds-quick-actions-drawer \.mds-quick-actions-tile\s*\{[^}]*max-content/s);
+    // إصلاح 7: العرض مقدار محسوب صالح، والاتساع للاسم عبر min-width (max() بلا كلمات مفتاحية)
+    expect(css).toMatch(/\.mds-quick-actions-drawer \.mds-quick-actions-tile\s*\{[^}]*width:\s*calc\(/s);
+    expect(css).toMatch(/\.mds-quick-actions-drawer \.mds-quick-actions-tile\s*\{[^}]*min-width:\s*max-content/s);
+    expect(css).not.toMatch(/width:\s*max\(\s*calc/s);
     // صف القائمة: الاسم الكامل يلتفّ (overflow-wrap) لا يُقص
     expect(css).toMatch(/\.mds-quick-actions-row-label\s*\{[^}]*overflow-wrap:\s*anywhere/s);
   });

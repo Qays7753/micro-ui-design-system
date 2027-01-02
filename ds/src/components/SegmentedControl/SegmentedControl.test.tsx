@@ -228,3 +228,31 @@ describe('SegmentedControl at 200% on WebKit (ROUND-FIX §9b re-check)', () => {
     expect(button).toContain('padding-block: 0;');
   });
 });
+
+describe('SegmentedControl — بعرض كلامه (MICRO-ADMIN-C)', () => {
+  const two = [{ value: 'in', label: IN }, { value: 'out', label: OUT }];
+  const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
+
+  it('الافتراضي كما كان: لا صنف ولا سمة جديدة', () => {
+    const { container } = render(<SegmentedControl label={IN} leading={two} value="in" onChange={() => {}} />);
+    expect(container.querySelector('.mds-segmented--content')).toBeNull();
+    expect(container.querySelector('[data-label]')).toBeNull();
+  });
+
+  it('الخيار: الاختيار والتعطيل كما هما، وكل اسم يحجز عرضه بالخط العريض', () => {
+    const onChange = vi.fn();
+    const { container } = render(<SegmentedControl layout="content" label={IN} leading={[two[0], { ...two[1], disabled: true }]} value="in" onChange={onChange} />);
+    expect(container.querySelector('.mds-segmented--content')).not.toBeNull();
+    expect([...container.querySelectorAll('[data-label]')].map((e) => e.getAttribute('data-label'))).toEqual([IN, OUT]);
+    expect(screen.getByRole('button', { name: IN }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: OUT }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('يعمل من 1024 (64rem) وحدها: لا قاعدة له خارج هذا الشرط', () => {
+    const at = css.indexOf('@media (min-width: 64rem)');
+    expect(at).toBeGreaterThan(0);
+    expect(css.slice(0, at)).not.toContain('mds-segmented--content');
+    expect(css.slice(at)).toContain('inline-size: fit-content');
+  });
+});

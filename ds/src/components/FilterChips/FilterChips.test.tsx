@@ -415,3 +415,14 @@ describe('FilterChips layout="applied" (M-08 §2.2.3 — سطر الفلاتر �
     expect(row.lastElementChild?.getAttribute('data-testid')).toBe('clear-all');
   });
 });
+
+describe('FIX-LIBRARY 49 — «مختار» is the fill alone (decision 49/Y7)', () => {
+  it('the chip face has no colour transition: the selected colour paints at once as the reference', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const face = css.match(/\.mds-filter-chip::after\s*\{([^}]*)\}/);
+    expect(face).not.toBeNull();
+    expect(face![1]).not.toContain('transition');
+    // no transition left on the face means no reduced-motion exception for it either
+    expect(css).not.toMatch(/prefers-reduced-motion[^}]*\}[^}]*\.mds-filter-chip::after/);
+  });
+});

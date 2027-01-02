@@ -70,7 +70,7 @@ async function ownerOrders() {
   // انتظار جاهزية الشاشة نفسها (انتقال التبويب يركّبها بعد اللمسة) —
   // القرار 81أ: جاهزية «الطلبات» كلمة «اليوم» في عنوان اليوم الجديد
   // (العنوان 48 دائماً والعدد بجانبه).
-  await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
+  await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
 }
 
 /** بلاطة التبديل بين طريقتي العرض (4.1) — اسمها حسب الوجهة؛ تُنتظر
@@ -433,7 +433,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     await press(tab);
     // انتظار جاهزية الشاشة بعد انتقال التبويب (بطلها أول عنوانها).
     // القرار 81أ: جاهزية «الطلبات» كلمة «اليوم» في عنوانها الجديد.
-    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
+    await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
     // المواعيد من اليوم فصاعدًا تحمل طلبات الريف
     await switchView('list');
     const body = document.body.textContent ?? '';
@@ -491,21 +491,21 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // القائمة تفتح على صف الأدوات نفسه (الشهر بسهميه ثم + الداكن فالمنتجات
     // فزر العرض) — مبدّل واحد لا زرين نصيين.
     expect(document.querySelector('.sim-view-toggle-row')).toBeNull();
-    const toolsRow = () => document.querySelector('.sim-ordcal-tools');
+    const toolsRow = () => document.querySelector('.mds-ordcal-tools');
     // مواضع الأزرار قبل التبديل — MICRO-R7 (2/09 §ب، قرار المالك
     // «اليمين هو التالي»): «التالي» أولاً على اليمين و«السابق» آخره،
     // ووسط الشريط زر الرجوع لليوم (onToday إلى backToToday — srNow
     // «{label}، العودة إلى اليوم» كما النموذج).
-    const posBefore = [...document.querySelectorAll('.sim-ordcal-tools button')]
+    const posBefore = [...document.querySelectorAll('.mds-ordcal-tools button')]
       .map((b) => b.getAttribute('aria-label'));
     expect(posBefore).toEqual(['الشهر التالي', '11/2026، العودة إلى اليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
     await switchView('list');
     // نفس الصف ما زال في مكانه (لا صف يتيم ولا أزرار نصية)
-    expect(document.querySelector('.sim-ordcal-tools')).toBe(toolsRow());
+    expect(document.querySelector('.mds-ordcal-tools')).toBe(toolsRow());
     expect(document.querySelector('.sim-actions-row')).toBeNull();
-    expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-ordcal-tools")).toBeTruthy();
+    expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .mds-ordcal-tools")).toBeTruthy();
     // والزر الأخير وحده بدل أيقونته وعنوانه
-    const posAfter = [...document.querySelectorAll('.sim-ordcal-tools button')]
+    const posAfter = [...document.querySelectorAll('.mds-ordcal-tools button')]
       .map((b) => b.getAttribute('aria-label'));
     expect(posAfter).toEqual(['الشهر التالي', '11/2026، العودة إلى اليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كتقويم']);
     const toggle = screen.getByRole('button', { name: 'اعرض كتقويم' });
@@ -516,21 +516,21 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     await ownerOrders();
     // لا سطر منفصل فوق التقويم: مساحة L6 القديمة حُذفت كلها
     expect(document.querySelector('[data-section-kind="now"]')).toBeNull();
-    expect(document.querySelectorAll('.sim-today-dot').length).toBe(1);
-    const head = document.querySelector('.sim-ordcal-hd') as HTMLElement;
+    expect(document.querySelectorAll('.mds-ordcal-dot').length).toBe(1);
+    const head = document.querySelector('.mds-ordcal-hd') as HTMLElement;
     expect(head).toBeTruthy();
     // العنوان = النقطة وكلمة «اليوم» بالتراكوتا والعدد العربي ثانوي
     // (أ5) — وحدة إشارة واحدة بعلامة l6-today (الفحص 34)
     expect(head.getAttribute('data-ds-signal-line')).toBe('l6-today');
-    expect(head.querySelector('.sim-today-dot')).toBeTruthy();
-    expect(head.querySelector('.sim-ordcal-hd__today')?.textContent).toBe('اليوم');
+    expect(head.querySelector('.mds-ordcal-dot')).toBeTruthy();
+    expect(head.querySelector('.mds-ordcal-hd-today')?.textContent).toBe('اليوم');
     // كثافة اليوم (26/12/2026): 13 طلبًا — العدد العربي للجملة
-    expect(head.querySelector('.sim-ordcal-hd__count')?.textContent).toContain('13 طلبًا');
+    expect(head.querySelector('.mds-ordcal-hd-count')?.textContent).toContain('13 طلبًا');
     // القرار 4: شارة «لا متأخرة» حُذفت — لا كلمة «متأخرة» حين لا
     // متأخر في البيانات (البذرة لا متأخر فيها)، ولا شارة إطلاقاً
     expect(head.textContent).not.toContain('متأخرة');
     // العدد لا يتكرر: لا قيمة عدد أخرى في الشاشة خارج العنوان
-    expect(document.querySelectorAll('.sim-ordcal-hd__count').length).toBe(1);
+    expect(document.querySelectorAll('.mds-ordcal-hd-count').length).toBe(1);
   });
 
   test('القرار 77: لا صف أفعال مستقل في العرضين — الأزرار الثلاثة على سطر المبدّل دائماً', async () => {
@@ -550,7 +550,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     //     زر + ما زال على سطر المبدّل — الشريط واحد في العرضين.
     await switchView('list');
     await waitFor(() => {
-      expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-ordcal-tools")).toBeTruthy();
+      expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .mds-ordcal-tools")).toBeTruthy();
     });
     expect(screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ }).closest('.mds-period-switcher')).toBeTruthy();
   });
@@ -595,7 +595,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
   test('أمر 27/12 ج2/ج3: عقد CSS — صف الأدوات داخل صفحة البحث لا يختفي، وعلى 320 سطر واحد', () => {
     const css = readFileSync(join(__dirname, '../sim.css'), 'utf8');
     // (1) حجز الشريط يصفر داخل مضيف البحث
-    expect(css).toMatch(/\.sim-screen--searchnext \.sim-ordcal \{\s*--sim-ordcal-bar-h: 0px;\s*\}/);
+    expect(css).toMatch(/\.sim-screen--searchnext \.mds-ordcal \{\s*--mds-ordcal-bar-h: 0px;\s*\}/);
     // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً —
     //     جولة المكوّنات (أمر المالك، البند 3): العقد صار خيار `tight`
     //     في المكوّن نفسه (AgendaList.css) والشاشة تستعمله؛ لا قاعدة
@@ -612,6 +612,6 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     // والشاشة تطلب خيار المواعيد لا قاعدة من خارجها
     const screen = readFileSync(join(__dirname, 'owner/OrdersScreen.tsx'), 'utf8');
     expect(screen).toMatch(/<AgendaList\s+tight\s/);
-    expect(css).not.toMatch(/\.sim-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);
+    expect(css).not.toMatch(/\.mds-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);
   });
 });

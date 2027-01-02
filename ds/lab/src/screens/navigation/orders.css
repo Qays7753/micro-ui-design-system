@@ -1,0 +1,30 @@
+/* ما يخص المضيف وحده: الصفحة وهامشها وثبات الشريط. الباقي من المكتبة. */
+.lab-orders {
+  min-height: 100dvh;
+  background: var(--mds-color-canvas);
+}
+
+.lab-orders > .mds-context-bar {
+  position: sticky;
+  top: 0;
+}
+
+.lab-orders-body {
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block-end: var(--mds-layout-scroll-end-padding);
+}
+
+.lab-orders-foot {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--mds-layer-bars);
+}
+
+/* نموذج المعرض: نافذة هاتف تتمرر لحالها، فينطوي الشهر داخلها. */
+.lab-orders-stage {
+  height: 560px;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  overflow-y: auto;
+  background: var(--mds-color-canvas);
+}

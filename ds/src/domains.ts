@@ -7,12 +7,14 @@
  * their unit (B1 finance first). Until B1 lands the module is empty by
  * design — `export {}` keeps it a module for the index re-export.
  */
+export * from './components/RecordTable';
 export * from './components/MovementRow';
 export * from './components/TransferRow';
 export * from './components/FundCard';
 export * from './components/DebtCard';
 export * from './components/PaymentProgress';
 export * from './components/OrderCard';
+export * from './components/OrdersCalendar';
 export * from './components/WeekStrip';
 export * from './components/DayTimeline';
 export * from './components/AgendaList';

@@ -1,0 +1,171 @@
+/**
+ * OrdersCalendar.css — منقول حرفاً من شاشة «الطلبات» في المحاكي (sim.css،
+ * كتلة MICRO-ORDERS-CALENDAR-1.0)، والأصل حُذف هناك: نسخة واحدة هنا.
+ * الأسماء وحدها تغيّرت (sim- صار mds-). ما يخص المضيف بقي عنده: تثبيت
+ * شريطه العلوي، وارتفاع شريط تبويباته (--mds-ordcal-foot-h).
+ */
+/* ══ MICRO-ORDERS-CALENDAR-1.0 (القرار 81أ): شاشة «الطلبات» الجديدة ═══
+   المكدس اللاصق في تمرير الصفحة نفسه (ب3-1: لا منطقة تمرير داخلية):
+   الشريط، فصف الشهر، فالتقويم، فعنوان اليوم — وكل الارتفاعات مقيسة حيّاً
+   (ب3-7: متغيرات تكتبها الشاشة من عناصرها فتصح بخط 200%؛ البدائل
+   الرمزية أدناه للإطار الأول قبل القياس). التقويم يحتفظ بارتفاعه
+   الكامل في الصفحة دائماً (ب3-2: القص والإزاحة وحدهما — طول الصفحة
+   رقم واحد، ح6). */
+.mds-ordcal {
+  --mds-ordcal-bar-h: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
+  --mds-ordcal-tools-h: calc(var(--mds-size-touch-min) + 2 * var(--mds-space-4));
+  --mds-ordcal-band-h: calc(
+    var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24)
+  );
+}
+
+/* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
+   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة (O02) كذلك: الشريط ثم
+   عنوان المجموعة الأولى ملاصق — .pd بلا حشوة عمودية. */
+.mds-ordcal[data-ordcal-mode] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-block-start: 0;
+}
+
+/* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، والصف 56 (أ1: اللمس 48
+   و4 فوقه و4 تحته — الحاشيتان معاً؛ كانت السفلية 0 فالصف 52 والقياس
+   الحي يكتب 52 فلا يطابق أ1 ولا البديل الرمزي calc(48+8)).
+   الالتفاف بين المجموعتين فقط (المكوّن يملكه).
+   أمر الجولة 3 (البند 2 — يحل محل هامش الشكل القديم وش9): الشريط
+   والأزرار الثلاثة داخل حاشية الشاشة على 360 و320 وخط 200% — الأرضية
+   تظل ممتدة للحافتين (الثابت يغطي ما يمر تحته) والمحتوى على هامش
+   الشاشة نفسه (16) بدل 4/12 قبالة الحافة. ولا تمرير أفقي بعد اليوم
+   (ش9 هُجر): عند الضيق يلفّ PeriodSwitcher أزراره سطراً ثانياً بسلوكه
+   المصمَّم («بدل أن تأكل التسمية») وتسميته تقصّ ب«…» كما وثّق §1.27-6 —
+   فلا يخرج عن الحافة شيء ولا يُطلب من المستخدم تمرير الصف. */
+.mds-ordcal-tools {
+  position: sticky;
+  top: var(--mds-ordcal-bar-h);
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block: var(--mds-space-4);
+}
+
+/* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
+   (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
+   (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
+   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1).
+   وضع الأسبوع: الحاوية نفسها شفافة للرسم واللمس معاً — الخلفية
+   يرسمها جذر الشبكة المقصوص عند حافة الطيّ (ب3-2 في MonthGrid.css)
+   فلا يمتد فوق العنوان وأول الطلبات شيء، والحاوية (وهي أعرض من
+   المرسوم باملتلاء الشهر في الصفحة) لا تلتقط لمساً أيضاً:
+   pointer-events: none عليها وauto على الشبكة المقصوصة — فمركز
+   عنوان اليوم ومركز أول صف يصيبانهما لا الحاوية (elementFromPoint). */
+.mds-ordcal-cal {
+  position: sticky;
+  top: calc(var(--mds-ordcal-bar-h) + var(--mds-ordcal-tools-h));
+  z-index: var(--mds-layer-sticky);
+  pointer-events: none;
+}
+
+.mds-ordcal-cal > .mds-month-grid {
+  pointer-events: auto;
+}
+
+/* أ1-6/ب3-5 — منطقة اليوم: الفراغ 8 فوق العنوان يختفي عند تثبيته
+   (العنوان يلتصق تحت الطيّ: أسماء + صف واحد + مقبض — ب3-3)، والمنطقة
+   لها ارتفاع أدنى = الشاشة − الثابت فوقها − شريط التبويبات، حتى
+   ينطوي يوم فيه طلبان ويوم بلا طلبات. */
+.mds-ordcal-day {
+  margin-block-start: var(--mds-space-8);
+  min-block-size: calc(
+    100dvh -
+      (var(--mds-ordcal-bar-h) + var(--mds-ordcal-tools-h) + var(--mds-ordcal-band-h)) -
+      var(--mds-ordcal-foot-h, var(--mds-size-tab-bar))
+  );
+}
+
+/* أ5 — عنوان اليوم: 48 دائماً (ظهور الزر لا يحرّك شيئاً)، العنوان
+   title-section والعدد caption ثانوي في الحالتين. */
+.mds-ordcal-hd {
+  position: sticky;
+  top: calc(var(--mds-ordcal-bar-h) + var(--mds-ordcal-tools-h) + var(--mds-ordcal-band-h));
+  z-index: calc(var(--mds-layer-sticky, 3) - 1);
+  background-color: var(--mds-color-canvas);
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-touch-min);
+  padding-block: var(--mds-space-4);
+}
+
+.mds-ordcal-hd-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* التراكوتا (أ5): نقطة «اليوم» وكلمتها — وحدة إشارة واحدة بعلامة
+   l6-today على الجذر (الفحص 34). العدد ثانوي في الحالتين. */
+.mds-ordcal-hd-today {
+  color: var(--mds-color-brand-signal-text);
+}
+
+.mds-ordcal-hd-count {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* أ5 — «N متأخرة» و«ارجع لليوم» في نهاية سطر اليوم: زرّان نصيان من
+   المكتبة (جولة المكوّنات — البند 3: «متأخرة» صار Button text sm،
+   14/600 بلون brand-text كما في نموذج 6-orders .lk، ولمسه 48 من
+   المكوّن نفسه) — الصنفان هنا لموضعهما وحده (في طرف السطر). */
+.mds-ordcal-late,
+.mds-ordcal-back {
+  margin-inline-start: auto;
+}
+
+/* أ6 (الجزء 1 من جولة الرابع) — فاصل صفوف اليوم في التقويم: الصورة
+   المعتمدة وعرض القائمة يرسمان الخط الشعري بين كل صفين، والقاعدة
+   العامة لفاصل القوائم (القرار 78ج: [data-ds-row] + [data-ds-row]
+   في list-divider.css) هي النمط القائم نفسه — الصفوف أبناء السطح
+   مباشرة والغلاف .mds-ordcal-row يحمل علامة data-ds-row (حضور ح14/ح15
+   وFLIP يحتاجان الغلاف) فيرسم الخط على الغلاف. علة واحدة هنا:
+   OrderRow ابن الغلاف بأرضية surface معتمة وترتيب الرسم يقدّم
+   العنصر الزائف على الأبناء فتغطيه أرضية الصف — فالخط يعلوها هنا
+   بـz-index داخل سياق عزل محصور في الغلاف نفسه (لا يفلت منه إلى
+   جوار البطاقة)، وهو عين عقد قاعدة المكتبة: «الرسم يعلو أرضية
+   المضغوط». الهندسة (المسافة والرمز واللون والبداية من نص إلى
+   نص) من القاعدة العامة نفسها — لا شيء يُكرر هنا. */
+.mds-ordcal-list .mds-ordcal-row + .mds-ordcal-row {
+  isolation: isolate;
+}
+
+.mds-ordcal-list .mds-ordcal-row + .mds-ordcal-row::before {
+  z-index: 1;
+}
+
+/* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day بلا بطاقة ولا رسم. */
+.mds-ordcal-empty {
+  margin: 0;
+  padding-block: var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* نقطة «اليوم» — منقولة من sim.css (.sim-today-dot). */
+.mds-ordcal-dot {
+  display: inline-block;
+  width: var(--mds-size-dot-signal);
+  height: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
+}

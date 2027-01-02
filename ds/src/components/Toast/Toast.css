@@ -45,6 +45,11 @@
 .mds-toast-action {
   display: inline-flex;
   flex: 0 0 auto;
+  /* إصلاح 13 (02/01/2027): مقعد الأفعال يقبل الفعلين المعتمدين —
+     «تراجع» و«عرض» (أمر المالك 29/12/2026) — بفجوة space-4 كالنموذج
+     المعتمد (SavedNotice بالمحاكي: sim-saved-notice__actions). مع فعل
+     واحد لا تتغير الصورة: الفجوة بين الأبناء. */
+  gap: var(--mds-space-4);
 }
 
 .mds-toast-action button {

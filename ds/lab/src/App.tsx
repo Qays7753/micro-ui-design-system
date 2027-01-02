@@ -20,6 +20,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
+import { RecordTable, ReviewQueueItem } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, formatMoney, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, DateLine, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
@@ -1446,7 +1447,7 @@ const NOTIF_DEMO_IDS = {
         </div>
         <div className="mds-type-caption lab-account-role">{accountCaption}</div>
       </div>
-      {/* ب5أ — «مشاريعي وأدواري»: الصف الحالي مع ✓ */}
+      {/* ب5أ — «مشاريعي وأعمالي» (البند 24): الصف الحالي مع ✓ */}
       <Section label={t('account.myProjects')}>
         <Surface>
           {projects.slice(0, 2).map((name, i) => (
@@ -2516,6 +2517,42 @@ const NOTIF_DEMO_IDS = {
             <EntityMark size="md" value={parties[0]} data-ds-check="entity-mark-md" />
             <EntityMark size="lg" value={parties[0]} data-ds-check="entity-mark-lg" />
           </div>
+          {/* إصلاح 12 (02/01/2027): مقاسا صفحات الحساب المعتمدة (البند 280،
+              MICRO-PANEL-2.0 K05 وK08): md-lg = 56 «صورتك» وxl = 112 بطاقة
+              صورة المشروع — بصورة وبحرف أول كنموذجي الحالتين. */}
+          <div className="lab-row" data-ds-check="entity-account-sizes">
+            <span className="lab-label">{t('state.accountSizes')}</span>
+            <span className="lab-entity">
+              <EntityMark size="md-lg" src={ENTITY_PHOTO_MD} data-ds-check="entity-mark-56" />
+              <span className="lab-name">56 — صورتك</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="md-lg" value={parties[0]} />
+              <span className="lab-name">56 — الحرف</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="xl" src={ENTITY_PHOTO_MD} data-ds-check="entity-mark-112" />
+              <span className="lab-name">112 — صورة المشروع</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="xl" value={parties[0]} />
+              <span className="lab-name">112 — الحرف</span>
+            </span>
+          </div>
+          {/* إصلاح 12: شارة الكاميرا (ACCOUNT-PANEL-1.0 §4.2): على 64 برأس
+              اللوحة — «أضف» بلا صورة و«غيّر» مع صورة. الاسم الذي يقرأه
+              القارئ على الزر في التطبيق؛ العيّنة شكلية. */}
+          <div className="lab-row" data-ds-check="entity-camera">
+            <span className="lab-label">{t('state.cameraBadge')}</span>
+            <span className="lab-entity">
+              <EntityMark size="lg" camera value={parties[0]} data-ds-check="entity-camera-add" />
+              <span className="lab-name">أضف — بلا صورة</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="lg" camera src={ENTITY_PHOTO_MD} data-ds-check="entity-camera-change" />
+              <span className="lab-name">غيّر — مع صورة</span>
+            </span>
+          </div>
           <div className="lab-row" data-ds-check="entity-object">
             <span className="lab-label">{t('state.fundTypes')}</span>
             {funds.map((fund) => {
@@ -2710,6 +2747,22 @@ const NOTIF_DEMO_IDS = {
               <NotificationsIcon />
             </IconButton>
           </div>
+          {/* إصلاح 75 (02/01/2027): كل أنواع الزر المعتمدة ظاهرة —
+              `primary` (زر «+» الممتلئ لصف الشهر في «الطلبات»،
+              MICRO-ORDERS-CALENDAR أ4 القرار 5) والحالة المعطّلة،
+              مع الأنواع الثلاثة الباقية فوق. */}
+          <div className="lab-row">
+            <span className="lab-label">ممتلئ — orders</span>
+            <IconButton label="طلب جديد" variant="primary" onPress={() => setToastText('طلب جديد')}>
+              <PlusIcon size={24} weight="fill" />
+            </IconButton>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.disabled')}</span>
+            <IconButton label={t('button.back')} disabled>
+              <BackIcon />
+            </IconButton>
+          </div>
           <div className="lab-row lab-row--full" data-ds-check="delivery-icons">
             <span className="lab-label">{t('state.deliveryIcons')}</span>
             {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
@@ -2757,11 +2810,14 @@ const NOTIF_DEMO_IDS = {
         {/* ---- TextField (BRIEF 9.3, 23.24(10)) ---- */}
         <section className="lab-section" id="text-field">
           <h2 className="lab-title">{t('lab.h.textField')}<span className="lab-tech">{t('title.textField')}</span></h2>
+          {/* إصلاح 17 (02/01/2027): لكل عينة تسميتها — «اسم المورد» كان
+              مكررًا في الستّ. القصة واحدة من نموذج واقعي: الاسم والهاتف
+              والمورد والزبون والملاحظة. */}
           <div className="lab-row">
-            <TextField id="field-supplier" label={t('field.supplier')} data-ds-check="text-field" />
+            <TextField id="field-supplier" label={t('manage.fName')} data-ds-check="text-field" />
           </div>
           <div className="lab-row">
-            <TextField id="field-phone" label={t('field.supplier')} placeholder={t('placeholder.phone')} />
+            <TextField id="field-phone" label={t('kv.phone')} placeholder={t('placeholder.phone')} />
           </div>
           <div className="lab-row">
             <TextField id="field-hint" label={t('field.supplier')} caption={t('help.supplierName')} />
@@ -2769,13 +2825,13 @@ const NOTIF_DEMO_IDS = {
           {/* Rule 67 (lesson sweep): optional fields ALONE carry the «اختياري»
               mark after the label, one uniform shape — required never marked. */}
           <div className="lab-row">
-            <TextField id="field-optional" label={t('field.supplier')} optional />
+            <TextField id="field-optional" label={t('f.note')} optional />
           </div>
           <div className="lab-row">
-            <TextField id="field-error" label={t('field.supplier')} state="error" caption={t('error.phoneFormat')} />
+            <TextField id="field-error" label={t('manage.fCustomer')} state="error" caption={t('manage.errNameRequired')} />
           </div>
           <div className="lab-row">
-            <TextField id="field-disabled" label={t('field.supplier')} disabled />
+            <TextField id="field-disabled" label={t('manage.fSupplier')} disabled />
           </div>
         </section>
 
@@ -3957,6 +4013,17 @@ const NOTIF_DEMO_IDS = {
               <InlineBanner tone="offline" label={t('banner.offline')} />
             </div>
           </div>
+          {/* إصلاح 86 (02/01/2027): نغمة الانتظار الصفراء بشريطها
+              الكامل — كما في المحاكي (CommonScreens: «الإشعارات مغلقة.
+              قد تفوتك طلبات.» — ساعة Regular يمين النص على الزوج الأصفر
+              rgb(138,82,0) على rgb(255,243,214)). كانت غائبة من العينات
+              إلا في بطاقات مانج المدمجة. */}
+          <div className="lab-row lab-row--full" data-ds-check="inline-banner-waiting">
+            <span className="lab-label">{t('badge.waiting')}</span>
+            <div className="lab-inline-banner-stage">
+              <InlineBanner tone="waiting" label={t('banner.notificationsClosed')} />
+            </div>
+          </div>
           {/* 276/3: size="sm" — الشريط المدمج في تدفق الصفحة (نموذج J13/J14/J15
               في رحلة الدخول): هامش 8/12 واستدارة radius-md وحشوة 10/12
               وأيقونة 22. */}
@@ -4044,6 +4111,27 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('button.undo')}</span>
             <div className="lab-toast-stage">
               <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
+            </div>
+          </div>
+          {/* إصلاح 13 (02/01/2027): الصيغة بفعلين — «عرض» و«تراجع»
+              (أمر المالك 29/12/2026، والنموذج المحاكي SavedNotice):
+              نص أزرار on-dark في مقعد الأفعال نفسه بفجوة space-4،
+              والمدة 5 ثوان كصيغة التراجع. «عرض» بوجهة في التطبيق؛
+              العيّنة تعيد تشغيل الإشعار بمفتاح. */}
+          <div className="lab-row lab-row--full" data-ds-check="toast-two-actions">
+            <span className="lab-label">بفعلين — «عرض» و«تراجع»</span>
+            <div className="lab-toast-stage">
+              <Toast
+                key={toastUndoKey}
+                label={t('toast.movementSaved')}
+                trailing={
+                  <>
+                    <Button variant="text" size="sm" mode="on-dark" onClick={() => setToastUndoKey(k => k + 1)}>عرض</Button>
+                    <Button variant="text" size="sm" mode="on-dark" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>
+                  </>
+                }
+                onDismiss={() => {}}
+              />
             </div>
           </div>
           {/* البند 4 (جولة المكوّنات): نص طويل — يلتف على سطرين عند خط
@@ -4502,6 +4590,10 @@ const NOTIF_DEMO_IDS = {
                 name, the search button — and the menu opens the same
                 navigation inside SidePanel. Open this page at 1024 or wider
                 to see the fixed navigation and the top bar with the search. */}
+            {/* إصلاح 10 (02/01/2027): حقل البحث المعتمد من A — SearchField
+                بكلمتي النموذج «ابحث في اللوحة» و«ابحث: اسم، هاتف، رقم حجز
+                أو إعلان» — بلا input خام، ومثال الصفحة من مراجعة الإعلانات
+                (ReviewQueueItem بكلمات «إعلان») بلا حجوزات توصيل. */}
             <div className="lab-admin-stage">
               <AdminFrame
                 data-ds-check="admin-frame"
@@ -4528,15 +4620,16 @@ const NOTIF_DEMO_IDS = {
                 value={adminPage}
                 onChange={setAdminPage}
                 title={adminPage === 'queue' ? 'بانتظارك' : adminPage === 'faults' ? 'الأعطال' : 'نظرة عامة'}
-                search={<input aria-label="ابحث في اللوحة" />}
+                search={<SearchField label="ابحث في اللوحة" placeholder="ابحث: اسم، هاتف، رقم حجز أو إعلان" />}
                 onSearch={() => setToastText('ابحث في اللوحة')}
                 searchLabel="ابحث في اللوحة"
                 menuCount="100+"
                 end={<span className="lab-admin-end">ق</span>}
               >
                 <div className="lab-admin-page">
-                  <ObjectRow label="الحجز 20931" caption="حجز لدى الإدارة: المبلغ المستلم غير صحيح" />
-                  <ObjectRow label="الحجز 20917" caption="حجز لدى الإدارة: الغرض لم يصل" />
+                  <ReviewQueueItem label="طحين أبيض 50 كغ" caption={'إعلان جديد\u00A0·\u00A0مخبز الأصيل للجملة'} age="3 ساعات" unread onPress={() => {}} />
+                  <ReviewQueueItem label="قماش ساتان، لفّة 25 م" caption="تعديل إعلان · مؤسسة الخطيب للأقمشة" age="ساعة" unread onPress={() => {}} />
+                  <ReviewQueueItem label="طقم صلاة مخملي" caption="إبلاغ عن إعلان · مخبز الأصيل للجملة" age="منذ 5 ساعات" onPress={() => {}} />
                 </div>
               </AdminFrame>
             </div>
@@ -4550,31 +4643,40 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.default')}</span>
             {/* Each side scrolls alone; below 1024 one side shows at a time
                 by `open` (the app owns «رجوع»). */}
+            {/* إصلاح 10: العرض المقسوم بمثال إدارة بلا حجوزات توصيل —
+                صفوف مراجعة الإعلانات (كلمات «إعلان») كالإطار فوقه. */}
             <div className="lab-admin-stage">
               <SplitView
                 data-ds-check="split-view"
                 list={
                   <div className="lab-admin-page">
-                    <ObjectRow label="الحجز 20931" caption="حجز لدى الإدارة: المبلغ المستلم غير صحيح" />
-                    <ObjectRow label="الحجز 20917" caption="حجز لدى الإدارة: الغرض لم يصل" />
+                    <ObjectRow label="طحين أبيض 50 كغ" caption="إعلان جديد · مخبز الأصيل للجملة" />
+                    <ObjectRow label="قماش ساتان، لفّة 25 م" caption="تعديل إعلان · مؤسسة الخطيب للأقمشة" />
                   </div>
                 }
                 listLabel="بانتظارك"
                 detailKey={splitOpen ? 'open' : 'closed'}
                 detail={
                   <div className="lab-admin-page">
-                    <p className="lab-name">الحجز 20931</p>
-                    <p className="lab-note">حجز لدى الإدارة: المبلغ المستلم غير صحيح</p>
+                    <p className="lab-name">طحين أبيض 50 كغ</p>
+                    <p className="lab-note">إعلان جديد · مخبز الأصيل للجملة</p>
                   </div>
                 }
-                detailLabel="الحجز 20931"
+                detailLabel="طحين أبيض 50 كغ"
                 open={splitOpen}
               />
             </div>
             <Button variant="text" size="sm" data-ds-exempt="" onClick={() => setSplitOpen(!splitOpen)}>
-              {splitOpen ? 'بانتظارك' : 'الحجز 20931'}
+              {splitOpen ? 'بانتظارك' : 'طحين أبيض 50 كغ'}
             </Button>
           </div>
+        </section>
+
+        {/* ---- RecordTable (MICRO-ADMIN/B، الإصلاح 80): سجل طويل قابل للترتيب ---- */}
+        <section className="lab-section" id="record-table">
+          <h2 className="lab-title">{t('lab.h.recordTable')}<span className="lab-tech">{t('title.recordTable')}</span></h2>
+          <p className="lab-note">{t('lab.recordTableHint')}</p>
+          <RecordTableGarden onSay={setToastText} />
         </section>
 
         <section className="lab-section" id="notifications-button">
@@ -4927,14 +5029,22 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <Surface>
-              <Toggle label={t('button.hideAmounts')} caption={t('banner.permission')} selected={toggleDemo} onChange={setToggleDemo} />
+              {/* إصلاح 17 (02/01/2027): سطر المفتاح المعتمد (MICRO-TOGGLE-1.0
+                  §6): «المبالغ ظاهرة الآن / مخفية الآن» يتغير مع المفتاح —
+                  لا جملة الصلاحيات (كانت غلطًا منذ الجولة الأولى). */}
+              <Toggle
+                label={t('button.hideAmounts')}
+                caption={toggleDemo ? t('panel.amountsHiddenNow') : t('panel.amountsShownNow')}
+                selected={toggleDemo}
+                onChange={setToggleDemo}
+              />
               <Toggle label={t('avail.available')} selected={toggleDemo2} onChange={setToggleDemo2} data-ds-check="toggle" />
             </Surface>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.disabled')}</span>
             <Surface>
-              <Toggle label={t('button.hideAmounts')} selected disabled />
+              <Toggle label={t('button.hideAmounts')} caption={t('panel.amountsHiddenNow')} selected disabled />
             </Surface>
           </div>
         </section>
@@ -6316,6 +6426,26 @@ const NOTIF_DEMO_IDS = {
         <section className="lab-section" id="key-value-list">
           <h2 className="lab-title">{t('lab.h.keyValueList')}<span className="lab-tech">{t('title.keyValueList')}</span></h2>
           <p className="lab-note">{t('lab.keyValueListHint')}</p>
+          {/* إصلاح 11 (02/01/2027): الشكل المعتمد أولًا — الاسم يمين
+              والقيمة يسار (layout=inline، قرار R3/5) قبل الشكل المكدّس. */}
+          {/* R3/5 (الوكيل الخامس، 1/1/2027): صف واحد — الاسم في الطرف
+              والقيمة في الطرف المقابل وخط شعري بين الصفوف، داخل بطاقة
+              Surface (نموذج design-kit/8-edit-movement ‏V01 ‎.sf/.ln:
+              تفاصيل الحركة). البطاقة يركّبها التطبيق حول القائمة. */}
+          <div className="lab-row lab-row--full" data-ds-check="key-value-inline">
+            <span className="lab-label">صف واحد داخل بطاقة — layout=inline</span>
+            <Surface>
+              <KeyValueList
+                layout="inline"
+                items={[
+                  { label: 'النوع', value: 'مصروف، مواد خام' },
+                  { label: 'من', value: 'الكاش' },
+                  { label: 'متى', value: '27/11/2026، 12:00 م' },
+                  { label: 'ملاحظة', value: 'خيوط وأزرار' },
+                ]}
+              />
+            </Surface>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             {/* §1.15-10's data: the phone, the region, the longest name
@@ -6338,24 +6468,6 @@ const NOTIF_DEMO_IDS = {
             <Well>
               <KeyValueList items={[]} state="loading" />
             </Well>
-          </div>
-          {/* R3/5 (الوكيل الخامس، 1/1/2027): صف واحد — الاسم في الطرف
-              والقيمة في الطرف المقابل وخط شعري بين الصفوف، داخل بطاقة
-              Surface (نموذج design-kit/8-edit-movement ‏V01 ‎.sf/.ln:
-              تفاصيل الحركة). البطاقة يركّبها التطبيق حول القائمة. */}
-          <div className="lab-row lab-row--full" data-ds-check="key-value-inline">
-            <span className="lab-label">صف واحد داخل بطاقة — layout=inline</span>
-            <Surface>
-              <KeyValueList
-                layout="inline"
-                items={[
-                  { label: 'النوع', value: 'مصروف، مواد خام' },
-                  { label: 'من', value: 'الكاش' },
-                  { label: 'متى', value: '27/11/2026، 12:00 م' },
-                  { label: 'ملاحظة', value: 'خيوط وأزرار' },
-                ]}
-              />
-            </Surface>
           </div>
         </section>
 
@@ -7681,6 +7793,58 @@ const NOTIF_DEMO_IDS = {
               <MetricSmall label={t('nav.finance')} />
             </Surface>
           </div>
+          {/* إصلاح 80 (02/01/2027): خيارات MICRO-ADMIN/B — الضغط والمقارنة
+              والتعطيل وonRetry. البطاقة بلا Surface: هي نفسها الرابط عند
+              الضغط (B/README: لا يُستعمل داخل Surface مع onPress). الفرق
+              بالعدد لا بالنسبة، واللون للفرق وحده حين يقول التطبيق أي
+              اتجاه خبر جيد — «إعلانات موقوفة» بلا لون. */}
+          <div className="lab-row lab-row--full" data-ds-check="metric-small-admin">
+            <span className="lab-label">ضغط ومقارنة فترتين — MICRO-ADMIN</span>
+            <div className="mds-tile-grid">
+              <MetricSmall
+                label="مسجلون جدد"
+                value="6"
+                onPress={() => setToastText('قائمة المسجلين الجدد')}
+                compare={{ label: 'آخر 7 أيام', value: 34, previousLabel: 'السبعة قبلها', previous: 26, better: 'more' }}
+              />
+              <MetricSmall
+                label="إعلانات جديدة"
+                value="11"
+                onPress={() => setToastText('قائمة الإعلانات الجديدة')}
+                compare={{ label: 'آخر 7 أيام', value: 58, previousLabel: 'السبعة قبلها', previous: 61, better: 'more' }}
+              />
+              <MetricSmall
+                label="إعلانات موقوفة"
+                value="2"
+                onPress={() => setToastText('قائمة الإعلانات الموقوفة')}
+                compare={{ label: 'آخر 7 أيام', value: 9, previousLabel: 'السبعة قبلها', previous: 5 }}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">مقارنة مبالغ — variant=money</span>
+            <div className="mds-tile-grid">
+              <MetricSmall
+                label="مجموع أسعار الإعلانات الجديدة"
+                value={<Money value="1284.750" size="lg" />}
+                onPress={() => setToastText('قائمة الإعلانات الجديدة')}
+                compare={{ label: 'آخر 7 أيام', value: '8420.500', previousLabel: 'السبعة قبلها', previous: '7965.250', better: 'more', variant: 'money' }}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.disabled')}</span>
+            <div className="mds-tile-grid">
+              <MetricSmall label="مسجلون جدد" value="0" onPress={() => {}} disabled />
+              <MetricSmall label="إعلانات جديدة" value="0" onPress={() => {}} disabled compare={{ label: 'آخر 7 أيام', value: 3, previousLabel: 'السبعة قبلها', previous: 8 }} />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">فشل التحميل — أعد المحاولة</span>
+            <div className="mds-tile-grid">
+              <MetricSmall label="مسجلون جدد" onRetry={() => setToastText('أعد المحاولة')} />
+            </div>
+          </div>
         </section>
 
         {/* ---- Tile (BRIEF 23.9): the 2x2 Bento grid ---- */}
@@ -8487,6 +8651,100 @@ const NOTIF_DEMO_IDS = {
  * rides. The month step follows ج3 (the 1st of the target month, or today
  * when the target IS the current month), and the week step rides ±7 days.
  */
+/* إصلاح 80 (02/01/2027): MICRO-ADMIN/B — صفحة RecordTable في المختبر
+ * (ملاحظة التركيب الرابعة في APPROVAL.md). البيانات من أمثلة B نفسها
+ * (examples.tsx): جدول الإعلانات (أرقام وترتيب و«حمّل المزيد»)، وجدول
+ * الناس (تواريخ وحالات)، والفراغ. المفاتيح تُدار هنا — الترتيب حقيقي
+ * باللمس، والفتح يحدد الصف. */
+function RecordTableGarden({ onSay }: { onSay: (s: string) => void }) {
+  const [sort, setSort] = useState<{ key: string; direction: 'asc' | 'desc' }>({ key: 'views', direction: 'desc' });
+  const [open, setOpen] = useState('');
+  const [more, setMore] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [grown, setGrown] = useState(false);
+  const L = (n: number) => <bdi dir="ltr">{n.toLocaleString('en-US')}</bdi>;
+  const ok = <StatusBadge tone="done" label="نشط" />;
+  const off = <StatusBadge tone="problem" label="موقوف" />;
+  const adsCols = [
+    { key: 'title', label: 'الإعلان', phone: 'title' },
+    { key: 'cat', label: 'القسم', phone: 'detail' },
+    { key: 'price', label: 'السعر', variant: 'number', sortable: true, phone: 'value' },
+    { key: 'views', label: 'المشاهدات', variant: 'number', sortable: true, phone: 'note', phoneLabel: true },
+    { key: 'taps', label: 'ضغطات التواصل', variant: 'number', sortable: true },
+  ] as const;
+  const ads = [
+    { id: '1', cells: { title: 'كراتين شحن مقوّاة', cat: 'التغليف', price: <Money value="0.420" size="md" />, views: L(1284), taps: L(63) } },
+    { id: '2', cells: { title: 'أكواب ورقية بغطاء', cat: 'التغليف', price: <Money value="0.045" size="md" />, views: L(912), taps: L(41) } },
+    { id: '3', cells: { title: 'قوالب كيك ورقية', cat: 'المطبخ', price: <Money value="2.750" size="md" />, views: L(388), taps: L(12) } },
+    { id: '4', cells: { title: 'لفائف تغليف شفافة', cat: 'التغليف', price: <Money value="6.900" size="md" />, views: L(204), taps: L(9) } },
+  ];
+  const peopleCols = [
+    { key: 'name', label: 'الاسم', sortable: true, phone: 'title' },
+    { key: 'role', label: 'الدور', phone: 'detail' },
+    { key: 'state', label: 'الحالة', phone: 'value' },
+    { key: 'login', label: 'آخر تسجيل دخول', variant: 'date', sortable: true, phone: 'note' },
+    { key: 'since', label: 'سجّل في', variant: 'date', sortable: true },
+  ] as const;
+  const people = [
+    { id: '1', cells: { name: 'سامر الحسن', role: 'صاحب مشروع ومورّد', state: ok, login: '30/12/2026', since: '14/09/2026' } },
+    { id: '2', cells: { name: 'هالة النعيمي', role: 'صاحبة مشروع', state: ok, login: '30/12/2026', since: '02/11/2026' } },
+    { id: '3', cells: { name: 'وليد الشريف', role: 'مورّد', state: off, login: '18/12/2026', since: '21/08/2026' } },
+    { id: '4', cells: { name: 'رغد الصالح', role: 'صاحبة مشروع', state: ok, login: null, since: '30/12/2026' } },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="record-table">
+        <span className="lab-label">جدول الإعلانات — ترتيب و«حمّل المزيد»</span>
+        <Surface>
+          <RecordTable
+            label="الإعلانات"
+            columns={adsCols}
+            items={ads}
+            emptyLabel="لا إعلانات تطابق هذا البحث."
+            onOpen={(id: string | number) => { setOpen(String(id)); onSay(`سجل: ${String(id)}`); }}
+            sort={sort}
+            onSort={setSort}
+            total="100+"
+            more={grown ? undefined : {
+              state: more,
+              onPress: () => {
+                setMore('loading');
+                window.setTimeout(() => { setGrown(true); setMore('idle'); }, 900);
+              },
+            }}
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">جدول الناس — تواريخ وحالات</span>
+        <Surface>
+          <RecordTable
+            label="الناس"
+            columns={peopleCols}
+            items={people.map((p) => ({ ...p, selected: p.id === open }))}
+            emptyLabel="لا أحد يطابق هذه الفلاتر."
+            onOpen={(id: string | number) => { setOpen(String(id)); onSay(`شخص: ${String(id)}`); }}
+            sort={{ key: 'login', direction: 'desc' }}
+            onSort={setSort}
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full" data-ds-check="record-table-empty">
+        <span className="lab-label">فراغ بلا نتائج</span>
+        <Surface>
+          <RecordTable
+            label="الإعلانات"
+            columns={adsCols}
+            items={[]}
+            onOpen={() => {}}
+            emptyLabel="لا إعلانات بعد."
+            emptyAction={<Button variant="secondary" onPress={() => onSay('امسح البحث')}>امسح البحث والفلاتر</Button>}
+          />
+        </Surface>
+      </div>
+    </div>
+  );
+}
+
 function LabTileFoldGarden() {
   const gridRef = useRef<MonthGridFoldHandle | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);

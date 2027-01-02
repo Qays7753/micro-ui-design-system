@@ -16,6 +16,15 @@ describe('Toast motion (ح27 — lives in the package)', () => {
     expect(typeof Toast).toBe('function');
   });
 
+  it('إصلاح 13: مقعد الأفعال يقبل الفعلين «عرض» و«تراجع» بفجوة space-4 (أمر المالك 29/12/2026)', () => {
+    const css = readFileSync(join(__dirname, 'Toast.css'), 'utf8');
+    const block = css.split('.mds-toast-action')[1]?.split('\n}')[0] ?? '';
+    expect(block).toContain('display: inline-flex');
+    expect(block).toContain('gap: var(--mds-space-4)');
+    // مع فعل واحد لا تتغير الصورة: الفجوة بين الأبناء فقط.
+    expect(block).not.toContain('margin');
+  });
+
   it('entry: opacity + 16px rise in toast.in 200 micro — from the tokens', () => {
     const css = readFileSync(join(__dirname, 'Toast.css'), 'utf8');
     expect(css).toContain('@keyframes mds-toast-in');

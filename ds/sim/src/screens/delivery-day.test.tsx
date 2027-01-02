@@ -274,7 +274,7 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     // قراءة الرأس (75(د): كلمة «اليوم» فيه).
     await act(async () => { await new Promise((r) => setTimeout(r, 250)); });
     // القرار 75(د): جاهزية «الطلبات» كلمة «اليوم» في رأس قسمها المدمج.
-    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
+    await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
     // كثافة اليوم (26/12/2026): العنوان نفسه تحمله 1235 اليوم و1212 في
     // يوم 1/12 — الصف المطلوب هو 1192 بعينه (رنا، تلاع العلي) فيُمسك
@@ -465,7 +465,7 @@ describe('S-توصيل — O-06 وO-16', () => {
     const ordersTab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(ordersTab);
     await act(async () => { await new Promise((r) => setTimeout(r, 250)); });
-    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
+    await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
     /* الصف OrderRow (جولة المكوّنات، البند 2أ): الضغط على عموده الداخلي. */
     const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت/))
