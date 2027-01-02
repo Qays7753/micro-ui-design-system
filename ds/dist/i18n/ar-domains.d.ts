@@ -1096,10 +1096,6 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "إلى";
     };
-    readonly 'tier.pricePerUnit': {
-        readonly kind: "badge";
-        readonly text: "السعر للعبوة";
-    };
     readonly 'tier.andAbove': {
         readonly kind: "badge";
         readonly text: "فما فوق";

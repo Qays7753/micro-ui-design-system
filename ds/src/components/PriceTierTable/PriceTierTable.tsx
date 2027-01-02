@@ -2,11 +2,13 @@
  * PriceTierTable — a listing's price tiers (BATCH2-SPECS §5.3 + market
  * §2.1.4 / A9).
  *
- * - A semantic three-column table: «من» / «إلى» / «السعر للعبوة»;
- *   the LAST tier's «إلى» reads «فما فوق»; the price column carries
- *   Money (tabular digits).
+ * - A semantic three-column table: «من» / «إلى» / the price column —
+ *   «سعر الكرتونة» with the listing's REAL unit (`unit` /
+ *   `unitForms.defined`; FIX-LIBRARY 83: never a fixed «للعبوة»), or
+ *   «سعر الوحدة» when no unit is given; the LAST tier's «إلى» reads
+ *   «فما فوق»; the price column carries Money (tabular digits).
  * - `columns="from"` (market §2.1.4): TWO columns — «الكمية» و«سعر
- *   الوحدة» — the quantity cell reads «من {n} {unit}»; no «إلى»: the
+ *   {unit}» (the real unit) — the quantity cell reads «من {n} {unit}»; no «إلى»: the
  *   table is ordered, and each tier's bound is the previous one's start.
  * - `highlight` (Decision 23/ت10): ONE highlighted row — background
  *   brand-signal-tint with the word «كميتك» (caption-strong,
@@ -19,14 +21,26 @@
  */
 import { t } from '../../i18n/ar';
 import { Money } from '../Money/index';
+import type { PriceTierUnitForms } from '../PriceTierBuilder/index';
 import type { PriceTierTableProps } from './PriceTierTable.types';
 import './PriceTierTable.css';
+
+/** The price column's heading (FIX-LIBRARY 83): the catalog's defined
+ *  form («الكرتونة») when the host passes `unitForms`, else the bare unit
+ *  word with its article from the dictionary («سعر الكرتونة»), else
+ *  «سعر الوحدة» — the heading names the real unit, never a fixed pack. */
+export function unitHeading(unit: string | undefined, unitForms?: PriceTierUnitForms): string {
+  if (unitForms?.defined) return t('tier.priceOfUnit', { unit: unitForms.defined });
+  if (!unit) return t('tier.unitPrice');
+  return t('tier.priceOfArticle', { unit });
+}
 
 export function PriceTierTable({
   items,
   variant = 'table',
   columns = 'range',
   unit,
+  unitForms,
   highlight,
   size = 'md',
   locked = false,
@@ -36,6 +50,7 @@ export function PriceTierTable({
   ref,
   ...rest
 }: PriceTierTableProps) {
+  const priceHeading = unitHeading(unit, unitForms);
   if (locked) {
     return (
       <div
@@ -111,13 +126,13 @@ export function PriceTierTable({
           {columns === 'from' ? (
             <>
               <th scope="col">{t('tier.quantity')}</th>
-              <th scope="col">{t('tier.unitPrice')}</th>
+              <th scope="col">{priceHeading}</th>
             </>
           ) : (
             <>
               <th scope="col">{t('tier.from')}</th>
               <th scope="col">{t('tier.to')}</th>
-              <th scope="col">{t('tier.pricePerUnit')}</th>
+              <th scope="col">{priceHeading}</th>
             </>
           )}
         </tr>

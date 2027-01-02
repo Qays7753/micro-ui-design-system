@@ -312,22 +312,23 @@ function PriceTierTableGarden() {
   const [hi, setHi] = useState(1);
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <PriceTierTable items={TIERS} />
+      {/* FIX-LIBRARY 41 — المعتمد أولًا (13-market S12/S13، السوق 2.0 §3.2):
+          بطاقات الكمية والسعر؛ الشريحة الداكنة هي التي تطابق الكمية. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">أسعار الكمية: البطاقة الداكنة تطابق الكمية</span>
+        <PriceTierTable variant="cards" unit="كرتونة" unitForms={{ singular: 'كرتونة', plural: 'كراتين', defined: 'الكرتونة' }} items={TIERS} highlight={hi} size="sm" />
+        <div className="lab-touch-row" role="group" aria-label="الكمية">
+          {[0, 1, 2].map((i) => (
+            <Button key={i} variant="text" size="sm" aria-pressed={hi === i} onPress={() => setHi(i)}>{`من ${TIERS[i].from}`}</Button>
+          ))}
+        </div>
       </div>
-      {/* جولة المكوّنات: البطاقات بمقاسَي السعر، والشريحة المطابقة تتبدل. */}
-      <div className="lab-row"><span className="lab-label">cards size="sm" (نموذج S12) — الشريحة {hi + 1} مطابقة</span>
-        {[0, 1, 2].map((i) => (
-          <Button key={i} variant="text" size="sm" aria-pressed={hi === i} onPress={() => setHi(i)}>{`من ${TIERS[i].from}`}</Button>
-        ))}
+      <div className="lab-row lab-row--full"><span className="lab-label">البطاقات بمقاس أكبر للسعر</span>
+        <PriceTierTable variant="cards" unit="كرتونة" unitForms={{ singular: 'كرتونة', plural: 'كراتين', defined: 'الكرتونة' }} items={TIERS} highlight={hi} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">cards size="sm" + highlight</span>
-        <PriceTierTable variant="cards" unit="كرتونة" items={TIERS} highlight={hi} size="sm" />
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — جدول الشرائح (يبقى لورقة المراجعة فقط)</span>
+        <PriceTierTable items={TIERS} unit="كرتونة" />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">cards size="md" (الافتراضي)</span>
-        <PriceTierTable variant="cards" unit="كرتونة" items={TIERS} highlight={hi} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.hidden'].text}</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">الزائر: الأرقام مخفية</span>
         <PriceTierTable items={TIERS} locked />
       </div>
     </div>
