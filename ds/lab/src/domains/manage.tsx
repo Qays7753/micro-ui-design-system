@@ -377,7 +377,7 @@ function BalanceRowGarden() {
           (R06). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
         <Surface>
-          <BalanceRow label="درج النقد" caption="صندوق" amount="-120.500" direction="out" trailing={{ label: 'سالب', tone: 'problem' }} />
+          <BalanceRow label="نقد" caption="صندوق" amount="-120.500" direction="out" trailing={{ label: 'سالب', tone: 'problem' }} />
         </Surface>
       </div>
       {/* جولة المكوّنات (31/12/2026، البند 3): المبلغ المفقود «—» لا صفر. */}
@@ -797,8 +797,8 @@ function Decision75DividerGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">مختلطة — كل خط من نص صفه</span>
         <Surface density="list">
           <ObjectRow leading="س" label="سلمى الحوراني" value={<Money value="45.000" />} />
-          <MovementRow label="بيع لرنا العبادي" caption="بيع · درج النقد" value="+25.000 د" direction="in" time="10:40 ص" />
-          <ObjectRow label="طباعة" caption="مصروف · درج النقد" value={<Money value={-7} />} />
+          <MovementRow label="بيع لرنا العبادي" caption="بيع · نقد" value="+25.000 د" direction="in" time="10:40 ص" />
+          <ObjectRow label="طباعة" caption="مصروف · نقد" value={<Money value={-7} />} />
           <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} mark="خ" />
         </Surface>
       </div>
@@ -839,7 +839,7 @@ function Decision75DividerGarden() {
           the new Tile option — valueVariant="amount-row" carries the
           balance as the Money line (16/24/600), and the negative rides
           valueTone="problem" (status-problem-fg text, NO background). */}
-      <div className="lab-row lab-row--full"><span className="lab-label">بلطات الصناديق 2× (خيار 75ج للثالث) — الرصيد بـamount-row والسالب بـproblem</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بلطات الصناديق 2× (خيار 75ج للثالث) بثلاثة صناديق قبل قرار الصندوقين</span>
         <div className="mds-tile-grid">
           {/* 78ب/79أ: corner="auto" — زوايا الشبكة الخارجية من موضع
               البلاطة (الفحص 50 يقيسها هندسياً) */}
@@ -867,7 +867,7 @@ function BoxesGridGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">ثلاثة صناديق + فعل «تحويل» الرابع — الفعل بلا خانة قيمة، والزوايا الأربع خارجية</span>
+        <span className="lab-label">قديم — ثلاثة صناديق + فعل «تحويل» الرابع (قبل قرار الصندوقين)</span>
         <div className="mds-tile-grid">
           <Tile label="درج النقد" tone="start" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
           <Tile label="الحساب البنكي" tone="start-end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
@@ -876,7 +876,7 @@ function BoxesGridGarden() {
         </div>
       </div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">ضوء «وصل هنا» (ح26) — عقد FundCard رجع للبلطات: اضغط لتعيد الضوء (الشبكة 2×2 بزوايا 78ب — الفحص 50)</span>
+        <span className="lab-label">قديم — ضوء «وصل هنا» (ح26) ببلطات ثلاثة صناديق (قبل قرار الصندوقين): اضغط لتعيد الضوء</span>
         <div className="mds-tile-grid">
           <Tile
             corner="auto"
