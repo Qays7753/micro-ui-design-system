@@ -888,17 +888,17 @@ const NOTIF_DEMO_IDS = {
     { value: 'khaled', label: parties[3], caption: '0781112223' },
   ];
   const [saleParty, setSaleParty] = useState<PartyOption | undefined>(undefined);
-  // 4.17 — FundPicker: §3.5-10's data (درج النقد 271.250 د، الحساب
-  // البنكي 327.250 د) for the three forms (1 / 3 / 5 funds) plus the
-  // transfer pair demo (the second disables the from-fund — criterion 2).
-  // The rows start UNCHOSEN (the error line demos after a save press) and
-  // the field form starts unchosen too. ROUND-FIX A3 (AUDIT-APPROVED §2):
-  // the cancelled «المحفظة» fund is gone (القرار 89: cash and account
-  // alone); the third row is the petty-cash box, kept below zero (−3) so
-  // the below-zero balance still has its sample.
+  // 4.17 — FundPicker: صندوقان فقط في كل عيّنة (قرار المالك 2027-01-02
+  // وقرار 89): «نقد» و«حساب» بأرصدتهما — الشكل المعتمد زرّان جنب
+  // بعضهما تحت كل واحد رصيده (كالمحاكي المنشور). عيّنات الثلاثة
+  // والخمسة صناديق القديمة معلَّمة «قديم» فتخفيها قاعدة المعرض.
   const fundItems: readonly FundOption[] = [
-    { value: 'cash', label: funds[0].name, balance: '271.250', leading: <FundCashIcon size={16} /> },
-    { value: 'bank', label: funds[1].name, balance: '327.250', leading: <FundBankIcon size={16} /> },
+    { value: 'cash', label: 'نقد', balance: '271.250', leading: <FundCashIcon size={16} /> },
+    { value: 'bank', label: 'حساب', balance: '327.250', leading: <FundBankIcon size={16} /> },
+  ];
+  /* قديم — لا يُعرض: عيّنات ما قبل قرار الصندوقين (3 و5 صناديق). */
+  const oldFundItems: readonly FundOption[] = [
+    ...fundItems,
     { value: 'petty', label: 'المصروف النثري', balance: '-3', leading: <FundCashIcon size={16} /> },
   ];
   const manyFunds: readonly FundOption[] = [
@@ -906,7 +906,7 @@ const NOTIF_DEMO_IDS = {
     { value: 'savings', label: 'صندوق التوفير', balance: '90', leading: <FundBankIcon size={16} /> },
     { value: 'reserve', label: 'صندوق الاحتياط', balance: '12.5', leading: <FundBankIcon size={16} /> },
   ];
-  const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
+  const [movementFund, setMovementFund] = useState<string | undefined>('cash');
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
   /* جولة المكوّنات (31/12/2026، البند 3): عيّنة الخطأ حيّة — بلا صندوق مختار يظهر
      سطر «اختر الصندوق»، واختيار صندوق يذهب به. */
@@ -5886,62 +5886,52 @@ const NOTIF_DEMO_IDS = {
           <h2 className="lab-title">{t('lab.h.fundPicker')}<span className="lab-tech">{t('title.fundPicker')}</span></h2>
           <p className="lab-note">{t('lab.fundPickerHint')}</p>
           <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('fundLab.chipsFund')}</span>
+            {/* القرار المعتمد (المالك 2027-01-02): زران جنب بعضهما — «نقد»
+                و«حساب» تحت كل واحد رصيده، كالمحاكي المنشور. أول عيّنة
+                (الشكل المعتمد) والمختار «نقد». */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={fundItems}
+              value={movementFund}
+              direction="out"
+              onChange={setMovementFund}
+              data-ds-check="fund-picker"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.oneFund')}</span>
-            {/* ONE fund: the plain row «من: درج النقد» (criterion 1). */}
+            {/* ONE fund: the plain row «من: نقد» (criterion 1). */}
             <FundPicker
               label={t('fundLab.fromFund')}
               items={[fundItems[0]]}
               value="cash"
               direction="out"
-              data-ds-check="fund-picker"
             />
           </div>
           <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('fundLab.chipsFund')}</span>
-            {/* 3 funds: full-width rows — the name first and whole, the
-                balance at the end (R2/3, ROUND-FIX A3); the save without a
-                choice shows the error with its icon (§3.5-4, R2/19). */}
-            <div className="lab-garden">
-              <FundPicker
-                label={t('fundLab.fromFund')}
-                items={fundItems}
-                value={movementFund}
-                direction="out"
-                onChange={setMovementFund}
-                state={movementFund === undefined ? 'idle' : 'idle'}
-              />
-              <Button
-                variant="secondary"
-                size="sm"
-                data-ds-exempt=""
-                onPress={() => undefined}
-              >
-                {t('button.saveMovement')}
-              </Button>
-            </div>
-          </div>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('fundLab.manyFunds')}</span>
-            {/* 5 funds: the TextField form with its sheet. */}
+            <span className="lab-label">صندوق تحت الصفر</span>
+            {/* Q08 (micro-r7/2/08 §9): نقد تحت الصفر — رصيد سالب أحمر بلا
+                إشارة زائدة، والاختيار يعمل. */}
             <FundPicker
               label={t('fundLab.fromFund')}
-              items={manyFunds}
-              value={manyFund}
+              items={fundItems.map((fund) => (fund.value === 'cash' ? { ...fund, balance: '-4.120' } : fund))}
+              value={movementFund}
               direction="out"
-              onChange={setManyFund}
+              onChange={setMovementFund}
             />
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.error')}</span>
             {/* جولة المكوّنات (31/12/2026، البند 3): الخطأ — لا صندوق مختار وسطر
-                «اختر الصندوق»؛ والرصيد غير المعروف بلا سطر رصيد (صندوق «المحفظة»). */}
-            <FundPicker label={t('fundLab.fromFund')} items={fundItems} value={errFund} onChange={setErrFund} state={errFund === undefined ? 'error' : 'idle'} />
+                «اختر الصندوق»؛ والرصيد غير المعروف بلا سطر رصيد. */}
+            <FundPicker label={t('fundLab.fromFund')} items={fundItems.map((fund) => ({ ...fund, balance: undefined }))} value={errFund} onChange={setErrFund} state={errFund === undefined ? 'error' : 'idle'} />
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.missing')}</span>
             <FundPicker
               label={t('fundLab.fromFund')}
-              items={fundItems.map((fund) => (fund.value === 'petty' ? { ...fund, balance: undefined } : fund))}
+              items={fundItems.map((fund) => (fund.value === 'bank' ? { ...fund, balance: undefined } : fund))}
               value={manyFund}
               direction="out"
               onChange={setManyFund}
@@ -5950,8 +5940,8 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.transferPair')}</span>
             {/* the transfer pair: «من» rides the ONE-fund row (a real
-                transfer leaves the cash drawer) and «إلى» the chips with
-                the SOURCE fund disabled (criterion 2 — «هذا صندوق
+                transfer leaves نقد) and «إلى» the two chips with the
+                SOURCE fund disabled (criterion 2 — «هذا صندوق
                 المصدر»). The pair stays STATIC during the scan: a live
                 from-picker would move the disabled chip onto a chip the
                 press scan collected as enabled (an honest no-op press). */}
@@ -5972,6 +5962,29 @@ const NOTIF_DEMO_IDS = {
                 onChange={setTransferTo}
               />
             </div>
+          </div>
+          <div className="lab-row lab-row--full" data-lab-gallery-old="">
+            <span className="lab-label">قديم — ثلاثة صناديق</span>
+            {/* قديم: عيّنة ما قبل قرار الصندوقين (قرار 89) — صف التمرير
+                (3+). تخفيها قاعدة «قديم» في المعرض. */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={oldFundItems}
+              value={movementFund}
+              direction="out"
+              onChange={setMovementFund}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-lab-gallery-old="">
+            <span className="lab-label">قديم — خمسة صناديق</span>
+            {/* قديم: عيّنة ما قبل قرار الصندوقين — حقل 5+. */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={manyFunds}
+              value={manyFund}
+              direction="out"
+              onChange={setManyFund}
+            />
           </div>
         </section>
 
