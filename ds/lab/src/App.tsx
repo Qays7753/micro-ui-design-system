@@ -4102,8 +4102,18 @@ const NOTIF_DEMO_IDS = {
         <section className="lab-section" id="page-header">
           <h2 className="lab-title">{t('lab.h.pageHeader')}<span className="lab-tech">{t('title.pageHeader')}</span></h2>
           <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.mainScreens')}</span>
+            <span className="lab-label">الشاشات الفرعية — سهم وعنوان (ج5)</span>
             <div className="lab-bar-stage" data-ds-check="page-header">
+              {/* البند 21 (تدقيق 2/1/2027): رأس الصفحة المعتمد سهم وعنوان
+                  فقط — لا زر «عملية جديدة» في الرأس؛ الإنشاء عبر ورقة
+                  العمليات السريعة (4.2). ج5 (الملحق 1.6): الرجوع IconButton
+                  بأيقونة back بذيل السهم، لا رابط نصي. */}
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>} />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">قديم — زر «عملية جديدة» في الرأس (خيار د1/هـ2 أُلغي بتدقيق 2/1: الإنشاء عبر ورقة العمليات السريعة)</span>
+            <div className="lab-bar-stage">
               {/* MA3.13 (MANAGE §3.13): the creation action in the title
                   line's end — the manage «عملية جديدة» button: secondary
                   sm on canvas (ت3: surface fill + hairline edge), the plus
