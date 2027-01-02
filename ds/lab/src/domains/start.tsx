@@ -1,13 +1,13 @@
 /**
  * start.tsx — جناح شاشات البداية في مختبر الأجنحة (micro-final/2-start
  * §11.1، القرار 87 — دفعة 0.21.0). كل عينة تفاعلية تملك حالة حقيقية.
- * الرسومات من art/ كما هي بلا تعديل. المكوّنات فقط — لا شاشة دخول
+ * الرسومات كلها من نسخة المكتبة الواحدة (StartArt وOPTION_ART وJ07_TILE_ART).
  * هنا (تُبنى في المحاكاة بعد نشر 0.20.0 بأمر الجزء 3).
  */
 import { useState } from 'react';
-import { StepList, StartCard, StartArt, PhotoCrop, Surface, Button, ShareIcon, PlusIcon, PhoneIcon, ar } from '@micro/ds';
+import { StepList, StartCard, StartArt, PhotoCrop, Surface, Button, ShareIcon, PlusIcon, PhoneIcon, ar, OPTION_ART, J07_TILE_ART } from '@micro/ds';
 import type { DomainSection } from './index';
-/* الرسومات من art/ كما هي بلا تعديل (§11.1 «تُستعمل كما هي») —
+/* الرسومات كما هي بلا تعديل من المكتبة (§11.1 «تُستعمل كما هي») —
    تُستورد نصًا وتُحقن داخل عنصر الرسم. */
 import { STEPLIST_STATE_ITEMS } from '@micro/ds';
 
@@ -113,15 +113,11 @@ function StepListGarden() {
 }
 
 
-/* رسوم الخيارات من art/ كما هي (J05: صاحب مشروع، مورّد، سائق، زائر). */
-import optionProject from '../art/option-project.svg';
-import optionSupplier from '../art/option-supplier.svg';
-import optionDriver from '../art/option-driver.svg';
-import optionAsk from '../art/option-ask.svg';
-import tileOrder from '../art/tile-order.svg?raw';
-import tileMarket from '../art/tile-market.svg?raw';
-import tileDelivery from '../art/tile-delivery.svg?raw';
-import tileAsk from '../art/tile-ask.svg?raw';
+/* 82 (أمر المكتبة 2027-01-02): رسوم الأدوار والبلاطات من نسخة المكتبة
+   الواحدة (OPTION_ART وJ07_TILE_ART من @micro/ds) — لا نسخة محلية.
+   الخيارات صورًا كما كانت (صندوق 60 يقيّد الرسم) عبر data URI، والبلاطات
+   نص الرسم نفسه كما كانت. */
+const svgSrc = (svg: string): string => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
 function StartCardGarden() {
   /* J05: اختيار متعدد — كل بطاقة مربع اختيار مستقل (aria-pressed). */
@@ -129,10 +125,10 @@ function StartCardGarden() {
   const toggle = (id: string) =>
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   const cards: ReadonlyArray<{ id: string; label: string; line: string; art: string; disabled?: boolean }> = [
-    { id: 'owner', label: 'أدير مشروعي', line: 'الطلبات والمالية والتوصيل.', art: optionProject },
-    { id: 'supplier', label: 'أبيع للمشاريع', line: 'أعرض موادي وخدماتي في السوق.', art: optionSupplier },
-    { id: 'driver', label: 'أوصّل الطلبات', line: 'نص طويل يلتف على سطرين كي يُرى ارتفاع البطاقة ينمو معه ولا يُقص.', art: optionDriver },
-    { id: 'visitor', label: 'أتصفّح وأسأل', line: 'أرى السوق، وأسأل مايكرو.', art: optionAsk, disabled: true },
+    { id: 'owner', label: 'أدير مشروعي', line: 'الطلبات والمالية والتوصيل.', art: svgSrc(OPTION_ART.project) },
+    { id: 'supplier', label: 'أبيع للمشاريع', line: 'أعرض موادي وخدماتي في السوق.', art: svgSrc(OPTION_ART.supplier) },
+    { id: 'driver', label: 'أوصّل الطلبات', line: 'نص طويل يلتف على سطرين كي يُرى ارتفاع البطاقة ينمو معه ولا يُقص.', art: svgSrc(OPTION_ART.driver) },
+    { id: 'visitor', label: 'أتصفّح وأسأل', line: 'أرى السوق، وأسأل مايكرو.', art: svgSrc(OPTION_ART.ask), disabled: true },
   ];
   return (
     <div>
@@ -156,10 +152,10 @@ function StartCardGarden() {
           الرسم أعلى (60) والنص أسفل، والسطر caption 13/20 كالنموذج. */}
       <div className="lab-row lab-row--full" data-ds-check="start-card-tile"><span className="lab-label">{ar['lab.startCard.tiles'].text}</span>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--mds-space-12)' }}>
-          <StartCard variant="tile" label="سجّل أول طلب" line="يظهر في التقويم بموعده." art={<span dangerouslySetInnerHTML={{ __html: tileOrder }} />} onPress={() => {}} />
-          <StartCard variant="tile" label="ابحث عن مورّد" line="مواد وخدمات لمشروعك." art={<span dangerouslySetInnerHTML={{ __html: tileMarket }} />} onPress={() => {}} />
-          <StartCard variant="tile" label="احجز توصيلاً" line="تختار السائق وتحجز معه." art={<span dangerouslySetInnerHTML={{ __html: tileDelivery }} />} onPress={() => {}} />
-          <StartCard variant="tile" label="اسأل مايكرو" line="اكتب أو تكلّم." art={<span dangerouslySetInnerHTML={{ __html: tileAsk }} />} onPress={() => {}} />
+          <StartCard variant="tile" label="سجّل أول طلب" line="يظهر في التقويم بموعده." art={<span dangerouslySetInnerHTML={{ __html: J07_TILE_ART.order }} />} onPress={() => {}} />
+          <StartCard variant="tile" label="ابحث عن مورّد" line="مواد وخدمات لمشروعك." art={<span dangerouslySetInnerHTML={{ __html: J07_TILE_ART.market }} />} onPress={() => {}} />
+          <StartCard variant="tile" label="احجز توصيلاً" line="تختار السائق وتحجز معه." art={<span dangerouslySetInnerHTML={{ __html: J07_TILE_ART.delivery }} />} onPress={() => {}} />
+          <StartCard variant="tile" label="اسأل مايكرو" line="اكتب أو تكلّم." art={<span dangerouslySetInnerHTML={{ __html: J07_TILE_ART.ask }} />} onPress={() => {}} />
         </div>
       </div>
     </div>
