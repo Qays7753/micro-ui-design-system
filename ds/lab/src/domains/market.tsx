@@ -32,14 +32,17 @@ const SATIN = PHOTOS.film;
  * في اختبار QuickActions نفسه). الرئيسية: أقسام الإدارة السبعة +
  * «كل الأقسام»؛ و«كل الأقسام»: 15 مواد ومعدات ثم 5 خدمات وغيرها. */
 const artItem = (key: string, label: string) => ({ value: key, label, art: CATEGORY_ART[key] });
+/* FIX-LIBRARY 40: ترتيب الرئيسية المعتمد (design-kit 13-market S01، والمحاكي):
+   التغليف، مواد غذائية، الأقمشة، المطاعم / العدد، التنظيف، الصيانة، وكل
+   الأقسام ثامناً دائماً (السوق 2.0 §1.4). */
 const CATEGORY_ART_HOME = [
   artItem('01-packaging', 'التغليف'),
   artItem('02-food', 'مواد غذائية'),
+  artItem('04-fabric', 'الأقمشة'),
   artItem('11-restaurant', 'المطاعم'),
   artItem('10-tools', 'العدد'),
   artItem('08-cleaning', 'التنظيف'),
   artItem('16-maintenance', 'الصيانة'),
-  artItem('12-industrial', 'معدات صناعية'),
   artItem('all', 'كل الأقسام'),
 ];
 const CATEGORY_ART_MATERIALS = [
@@ -433,11 +436,52 @@ function ReportSheetGarden() {
 }
 
 
-/* B3 (MARKET 2.1.2): the M-01 categories grid — rows=2 with
-   moreHref: two rows of 4, the 7 categories + «المزيد» as a
-   NAVIGATION LINK («كل الأقسام، 20»), never the operations sheet.
-   The presses count live (the press-stable discipline). */
+/* FIX-LIBRARY 40 — أقسام السوق برسوماتها المعتمدة (السوق 2.0 §1.4، S01/S15):
+   ثمانية مربعات مرسومة في الرئيسية 4×2 بترتيبها المعتمد، ثم «كل الأقسام»
+   ثلاثة في الصف: 15 مواد ومعدات ثم 5 خدمات وغيرها. الرسومات من
+   CATEGORY_ART كما هي. أيقونات المصروف مدخل آخر باسمه (expense-categories). */
 function CategoriesGridGarden() {
+  const [picked, setPicked] = useState<string[]>([]);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أقسام السوق في الرئيسية</span>
+        <QuickActions
+          items={CATEGORY_ART_HOME}
+          layout="grid"
+          art="home"
+          rows={2}
+          label="أقسام السوق"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — مواد ومعدات</span>
+        <QuickActions
+          items={CATEGORY_ART_MATERIALS}
+          layout="grid"
+          art="catalog"
+          label="مواد ومعدات"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — خدمات وغيرها</span>
+        <QuickActions
+          items={CATEGORY_ART_SERVICES}
+          layout="grid"
+          art="catalog"
+          label="خدمات وغيرها"
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{picked.length > 0 ? `فُتح قسم ${picked[picked.length - 1]}` : 'لم يُفتح قسم'}</span>
+      </div>
+    </div>
+  );
+}
+
+/* أقسام المصروف (اختيار التصنيف في نموذج مصروف) — أيقونات خطية لا رسومات
+   السوق، وباسمها الخاص حتى لا تُخلط بأقسام السوق (FIX-LIBRARY 40). */
+function ExpenseCategoriesGarden() {
   const [picked, setPicked] = useState<string[]>([]);
   const cats = [
     { value: 'materials', label: t('manage.catMaterials'), icon: <CatMaterialsIcon /> },
@@ -450,61 +494,17 @@ function CategoriesGridGarden() {
   ];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.categoriesGrid')}</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">أقسام المصروف</span>
         <QuickActions
           items={cats}
           layout="grid"
           rows={2}
-          moreHref="#market-compose"
-          label={t('market.categoriesGroup')}
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.categoriesGridRow1')}</span>
-        <QuickActions
-          items={cats}
-          layout="grid"
-          label={t('market.categoriesGroup')}
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      {/* MARKET 2.0 §1.4 (26/12/2026، القرار 91 «النسخ أولاً"): مربعات
-          الأقسام المرسومة — الرسومات من CATEGORY_ART كما نُقلت من
-          micro-r3-2/3-market/category-art بلا إعادة رسم، والأسماء
-          المختصرة عينات المختبر (جدول 3.7، حتى 12 حرفاً — سطر واحد
-          داخل المربع على 390 و360 و320). الرئيسية 4×2 (سبعة أقسام
-          الإدارة + «كل الأقسام»)، و«كل الأقسام» ثلاثة في الصف: 15
-          «مواد ومعدات» ثم 5 «خدمات وغيرها». */}
-      <div className="lab-row lab-row--full"><span className="lab-label">الأقسام المرسومة — الرئيسية 4×2 (§1.4)</span>
-        <QuickActions
-          items={CATEGORY_ART_HOME}
-          layout="grid"
-          art="home"
-          rows={2}
-          label="أقسام السوق"
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — مواد ومعدات، 3 في الصف (§1.4)</span>
-        <QuickActions
-          items={CATEGORY_ART_MATERIALS}
-          layout="grid"
-          art="catalog"
-          label="مواد ومعدات"
-          onPress={(v) => setPicked((p) => [...p, v])}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">كل الأقسام — خدمات وغيرها (§1.4)</span>
-        <QuickActions
-          items={CATEGORY_ART_SERVICES}
-          layout="grid"
-          art="catalog"
-          label="خدمات وغيرها"
+          label="أقسام المصروف"
           onPress={(v) => setPicked((p) => [...p, v])}
         />
       </div>
       <div className="lab-row lab-row--full" role="status">
-        <span className="lab-label">{picked.length > 0 ? `${t('state.opened')} ${picked[picked.length - 1]} (${picked.length})` : t('state.empty')}</span>
+        <span className="lab-label">{picked.length > 0 ? `اختير ${picked[picked.length - 1]}` : 'لم يُختر قسم'}</span>
       </div>
     </div>
   );
@@ -936,8 +936,9 @@ export const marketSections: DomainSection[] = [
   { id: 'supplier-header', name: t('lab.h.supplierHeader'), content: <SupplierHeaderGarden /> },
   { id: 'report-sheet', name: t('lab.h.reportSheet'), content: <ReportSheetGarden /> },
   { id: 'listing-status-badge', name: t('lab.h.listingStatusBadge'), content: <ListingStatusBadgeGarden /> },
-  /* B3 (السوق 2.1.2): the M-01 categories grid — rows=2 + moreHref. */
+  /* FIX-LIBRARY 40: أقسام السوق المرسومة أولًا، وأيقونات المصروف مدخل باسمه */
   { id: 'categories-grid', name: t('lab.h.categoriesGrid'), content: <CategoriesGridGarden /> },
+  { id: 'expense-categories', name: 'أقسام المصروف', content: <ExpenseCategoriesGarden /> },
   /* القسم 6 (السوق M-09): تفاصيل الإعلان — الشريط الفرعي والمعرض واللاصق */
   { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
   /* ROUND-FIX §9: الأشكال المعتمدة التي دخلت المكتبة */
