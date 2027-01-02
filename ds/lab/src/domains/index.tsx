@@ -43,6 +43,9 @@ import { toolRowSections } from './tool-row';
 /* ROUND-FIX §9 د4 (الوكيل الثاني): لوحة المؤشرات 2.0 — عيّنة اللوحة المعتمدة
    D01–D06 من مكوّنات المكتبة وحدها. */
 import { dashboardSections } from './dashboard';
+/* ONE-COPY P10 (الأمر 1، 2027-01-02): صفحة المساعدة منقول حرفاً من المحاكي
+ * إلى المكتبة (HelpPage) — هنا بياناتها وحالاتها الثلاث فقط. */
+import { helpSections } from './help';
 
 export const domainSections: DomainSection[] = [
   ...financeSections,
@@ -59,6 +62,7 @@ export const domainSections: DomainSection[] = [
   ...actionRowSections,
   ...toolRowSections,
   ...dashboardSections,
+  ...helpSections,
   // B1 finance — filled by finance.tsx
   // B2 orders & appointments — filled by orders.tsx
   // B3 delivery — filled by delivery.tsx

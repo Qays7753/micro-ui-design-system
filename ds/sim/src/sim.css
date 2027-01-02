@@ -3175,109 +3175,6 @@ button.sim-later--tap {
 /* ═══ المساعدة وقص الصورة والتنزيل (MICRO-HELP-PHOTO-INSTALL — خلف
    ═══ PANEL_NEXT_READY) — أنماط شاشات الثالث ═══ */
 
-/* H01: هوامش النموذج نفسها تحكم الإيقاع — فجوة الجسم العامة تُصفَّر
-   هنا كي لا تتضاعف فوقها (بلاغ المنسق: فراغ فوق العنوان وتحته أكبر
-   من النموذج). */
-.sim-screen__body--flow {
-  gap: 0;
-}
-
-/* H01 (.ak): بطاقة «اسأل مايكرو» — 72 ارتفاعاً، استدارة 20 */
-.sim-help-ask {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-12);
-  width: 100%;
-  min-block-size: var(--mds-size-row-with-mark);
-  padding: var(--mds-space-12) var(--mds-space-16);
-  border-radius: var(--mds-radius-lg);
-  background: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  font: inherit;
-  color: inherit;
-  text-align: start;
-}
-
-.sim-help-ask__mark {
-  display: inline-flex;
-  flex: none;
-}
-
-.sim-help-ask__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-2);
-  flex: 1;
-  min-width: 0;
-}
-
-.sim-help-ask__text b {
-  font-weight: 500;
-}
-
-.sim-help-ask__text small {
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-}
-
-/* H01 (.ct2): عنوانا القسم — 14/20/600 ثانوي */
-.sim-help-heading {
-  margin: var(--mds-space-24) 0 var(--mds-space-8);
-  font-size: var(--mds-type-label-size);
-  line-height: var(--mds-type-label-line);
-  font-weight: 600;
-  color: var(--mds-color-text-secondary);
-}
-
-/* H01/H02 (.fq): الأسئلة — سطح أبيض بحد، سطر 56 بفاصل شعري، السهم
-   يدور عند الفتح، والجواب secondary بإزاحة الحاشية */
-.sim-help-faq {
-  background: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-lg);
-}
-
-.sim-help-faq__item + .sim-help-faq__item {
-  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
-}
-
-.sim-help-faq__q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mds-space-12);
-  min-block-size: var(--mds-size-control-lg);
-  padding: var(--mds-space-8) var(--mds-space-16);
-  width: 100%;
-  font: inherit;
-  color: inherit;
-  text-align: start;
-  font-weight: 500;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-.sim-help-faq__q[aria-expanded='true'] {
-  font-weight: 600;
-}
-
-.sim-help-faq__chev {
-  flex: none;
-  transition: transform var(--mds-motion-duration-xs) ease;
-}
-
-.sim-help-faq__chev--open {
-  transform: rotate(180deg);
-}
-
-.sim-help-faq__a {
-  margin: 0;
-  padding: 0 var(--mds-space-16) var(--mds-space-16);
-  color: var(--mds-color-text-secondary);
-}
-
 /* H05-H08 (.ap في النموذج): رمز الشعار في مربع أبيض 56 استدارته 14
    بحد شعرة، والاسم وسطره */
 .sim-install-app {
@@ -3450,13 +3347,6 @@ button.sim-later--tap {
   font: inherit;
   min-block-size: var(--mds-size-control-sm);
   padding-inline: var(--mds-space-16);
-}
-
-/* H01: بطاقة «تواصل معنا، على واتساب» — بطاقة بيضاء استدارتها 16 */
-.sim-help-contact {
-  background: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-lg);
 }
 
 /* ── صفحة الإشعارات الكاملة (أمر المالك 26/12 الجزء 3-أ، خلف
