@@ -644,6 +644,10 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "هذا خارج صلاحياتك في هذا المشروع";
     };
+    readonly 'banner.notificationsClosed': {
+        readonly kind: "help";
+        readonly text: "الإشعارات مغلقة. قد تفوتك طلبات.";
+    };
     readonly 'errorState.loadFailed': {
         readonly kind: "error";
         readonly text: "تعذّر تحميل البيانات. أعد المحاولة.";
@@ -1208,9 +1212,89 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "عرض الشهر كاملاً";
     };
+    readonly 'recordTable.sort': {
+        readonly kind: "button";
+        readonly text: "رتّب";
+    };
+    readonly 'recordTable.textAsc': {
+        readonly kind: "caption";
+        readonly text: "من أ إلى ي";
+    };
+    readonly 'recordTable.textDesc': {
+        readonly kind: "caption";
+        readonly text: "من ي إلى أ";
+    };
+    readonly 'recordTable.numberAsc': {
+        readonly kind: "caption";
+        readonly text: "الأقل أولاً";
+    };
+    readonly 'recordTable.numberDesc': {
+        readonly kind: "caption";
+        readonly text: "الأكثر أولاً";
+    };
+    readonly 'recordTable.dateAsc': {
+        readonly kind: "caption";
+        readonly text: "الأقدم أولاً";
+    };
+    readonly 'recordTable.dateDesc': {
+        readonly kind: "caption";
+        readonly text: "الأحدث أولاً";
+    };
+    readonly 'recordTable.unknown': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
+    };
+    readonly 'recordTable.of': {
+        readonly kind: "caption";
+        readonly text: "من";
+    };
+    readonly 'recordTable.all': {
+        readonly kind: "caption";
+        readonly text: "العدد:";
+    };
+    readonly 'recordTable.more': {
+        readonly kind: "button";
+        readonly text: "حمّل المزيد";
+    };
+    readonly 'recordTable.moreFailed': {
+        readonly kind: "error";
+        readonly text: "لم يُحمَّل الباقي.";
+    };
+    readonly 'metricSmall.more': {
+        readonly kind: "caption";
+        readonly text: "أكثر بـ";
+    };
+    readonly 'metricSmall.less': {
+        readonly kind: "caption";
+        readonly text: "أقل بـ";
+    };
+    readonly 'metricSmall.same': {
+        readonly kind: "caption";
+        readonly text: "لا تغيّر";
+    };
+    readonly 'metricSmall.unknown': {
+        readonly kind: "caption";
+        readonly text: "لا مقارنة بعد";
+    };
+    readonly 'metricSmall.failed': {
+        readonly kind: "error";
+        readonly text: "لم يُحمَّل الرقم.";
+    };
     readonly 'datePicker.srName': {
         readonly kind: "screen-reader";
         readonly text: "{label}، {date}";
+    };
+    readonly 'title.recordTable': {
+        readonly kind: "title";
+        readonly text: "جدول السجلات";
+    };
+    readonly 'lab.h.recordTable': {
+        readonly kind: "title";
+        readonly text: "قائمة طويلة تُقارن بأعمدتها ويُفتح منها سجل";
+    };
+    readonly 'lab.recordTableHint': {
+        readonly kind: "sentence";
+        readonly text: "على الهاتف سطران لكل سجل بأربعة أماكن يختارها التطبيق، والترتيب من زر واحد يفتح ورقة. على الحاسوب أعمدة.";
     };
     readonly 'party.roleClient': {
         readonly kind: "badge";
@@ -4243,6 +4327,14 @@ export declare const arBase: {
     readonly 'state.withImage': {
         readonly kind: "badge";
         readonly text: "صورة الكيان";
+    };
+    readonly 'state.accountSizes': {
+        readonly kind: "badge";
+        readonly text: "مقاسات صفحات الحساب";
+    };
+    readonly 'state.cameraBadge': {
+        readonly kind: "badge";
+        readonly text: "شارة الكاميرا";
     };
     readonly 'state.imageFallback': {
         readonly kind: "badge";
@@ -8684,6 +8776,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "هذا خارج صلاحياتك في هذا المشروع";
     };
+    'banner.notificationsClosed': {
+        readonly kind: "help";
+        readonly text: "الإشعارات مغلقة. قد تفوتك طلبات.";
+    };
     'errorState.loadFailed': {
         readonly kind: "error";
         readonly text: "تعذّر تحميل البيانات. أعد المحاولة.";
@@ -9248,9 +9344,89 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "عرض الشهر كاملاً";
     };
+    'recordTable.sort': {
+        readonly kind: "button";
+        readonly text: "رتّب";
+    };
+    'recordTable.textAsc': {
+        readonly kind: "caption";
+        readonly text: "من أ إلى ي";
+    };
+    'recordTable.textDesc': {
+        readonly kind: "caption";
+        readonly text: "من ي إلى أ";
+    };
+    'recordTable.numberAsc': {
+        readonly kind: "caption";
+        readonly text: "الأقل أولاً";
+    };
+    'recordTable.numberDesc': {
+        readonly kind: "caption";
+        readonly text: "الأكثر أولاً";
+    };
+    'recordTable.dateAsc': {
+        readonly kind: "caption";
+        readonly text: "الأقدم أولاً";
+    };
+    'recordTable.dateDesc': {
+        readonly kind: "caption";
+        readonly text: "الأحدث أولاً";
+    };
+    'recordTable.unknown': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
+    };
+    'recordTable.of': {
+        readonly kind: "caption";
+        readonly text: "من";
+    };
+    'recordTable.all': {
+        readonly kind: "caption";
+        readonly text: "العدد:";
+    };
+    'recordTable.more': {
+        readonly kind: "button";
+        readonly text: "حمّل المزيد";
+    };
+    'recordTable.moreFailed': {
+        readonly kind: "error";
+        readonly text: "لم يُحمَّل الباقي.";
+    };
+    'metricSmall.more': {
+        readonly kind: "caption";
+        readonly text: "أكثر بـ";
+    };
+    'metricSmall.less': {
+        readonly kind: "caption";
+        readonly text: "أقل بـ";
+    };
+    'metricSmall.same': {
+        readonly kind: "caption";
+        readonly text: "لا تغيّر";
+    };
+    'metricSmall.unknown': {
+        readonly kind: "caption";
+        readonly text: "لا مقارنة بعد";
+    };
+    'metricSmall.failed': {
+        readonly kind: "error";
+        readonly text: "لم يُحمَّل الرقم.";
+    };
     'datePicker.srName': {
         readonly kind: "screen-reader";
         readonly text: "{label}، {date}";
+    };
+    'title.recordTable': {
+        readonly kind: "title";
+        readonly text: "جدول السجلات";
+    };
+    'lab.h.recordTable': {
+        readonly kind: "title";
+        readonly text: "قائمة طويلة تُقارن بأعمدتها ويُفتح منها سجل";
+    };
+    'lab.recordTableHint': {
+        readonly kind: "sentence";
+        readonly text: "على الهاتف سطران لكل سجل بأربعة أماكن يختارها التطبيق، والترتيب من زر واحد يفتح ورقة. على الحاسوب أعمدة.";
     };
     'party.roleClient': {
         readonly kind: "badge";
@@ -12192,6 +12368,14 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "صورة الكيان";
     };
+    'state.accountSizes': {
+        readonly kind: "badge";
+        readonly text: "مقاسات صفحات الحساب";
+    };
+    'state.cameraBadge': {
+        readonly kind: "badge";
+        readonly text: "شارة الكاميرا";
+    };
     'state.imageFallback': {
         readonly kind: "badge";
         readonly text: "حرف بديل";
@@ -13358,6 +13542,13 @@ export declare const pluralNouns: {
         readonly two: "طلبان";
         readonly few: "طلبات";
         readonly many: "طلبًا";
+    };
+    readonly suggestions: {
+        readonly zero: "لا اقتراحات";
+        readonly one: "اقتراح واحد";
+        readonly two: "اقتراحان";
+        readonly few: "اقتراحات";
+        readonly many: "اقتراحًا";
     };
     readonly tiers: {
         readonly zero: "شريحة";
