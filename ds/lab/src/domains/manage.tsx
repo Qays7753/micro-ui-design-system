@@ -478,14 +478,20 @@ function StatementGarden() {
           {
             title: 'قائمة الدخل',
             rows: [
-              // القرار 85 §2.4: قائمة الدخل كاملة — المبيعات والمردودات
-              // خضراء والمصاريف بترولية بلا «−» و«خسارتك» حمراء بلا
-              // إشارة والصفر والمجاميع العادية عادية.
+              // البند 35: صفوف قائمة الدخل كما في المحاكي (صفحة قائمة
+              // الدخل): المبيعات والمرتجعات وصافيها، والمصاريف وبنودها
+              // الخمسة المسنّدة (مواد وتغليف...) — لا «نقاط صفر».
+              // القرار 85 §2.4: المبيعات وصافيها أخضر، والمصاريف وبنودها
+              // بترولية بلا «−»، و«صافي الربح» أخضر.
               { mode: 'item', label: 'المبيعات', amount: { value: '720.000', direction: 'in' } },
               { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: '20.000', direction: 'out' } },
               { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: '700.000', direction: 'in' } },
               { mode: 'item', label: 'المصاريف', amount: { value: '445.250', direction: 'out' } },
-              { mode: 'item', label: 'نفقات صفر', amount: { value: '0.000', direction: 'out' } },
+              { mode: 'item', indent: 1, label: 'مواد وتغليف', amount: { value: '180.000', direction: 'out' } },
+              { mode: 'item', indent: 1, label: 'أدوات', amount: { value: '120.000', direction: 'out' } },
+              { mode: 'item', indent: 1, label: 'تنقّل', amount: { value: '45.250', direction: 'out' } },
+              { mode: 'item', indent: 1, label: 'كهرباء ومياه', amount: { value: '60.000', direction: 'out' } },
+              { mode: 'item', indent: 1, label: 'توصيل طلب', amount: { value: '40.000', direction: 'out' } },
               { mode: 'total', label: 'صافي الربح', amount: { value: '254.750', direction: 'in' } },
             ],
           },
