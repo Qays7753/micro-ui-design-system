@@ -67,3 +67,4 @@ export * from './components/InsightCard';
 export * from './components/Statement';
 export * from './components/AdminFrame';
 export * from './components/SplitView';
+export * from './components/HelpPage';

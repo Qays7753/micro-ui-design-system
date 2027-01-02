@@ -1,0 +1,116 @@
+/**
+ * HelpPage.css — منقول حرفاً من شاشة «المساعدة» في المحاكي (sim.css، كتلتا
+ * MICRO-HELP-PHOTO-INSTALL — .sim-help-*) والأصل حُذف هناك: نسخة واحدة هنا.
+ * الأسماء وحدها تغيّرت (sim-help- صار mds-help-)، وفجوة الجسم الصفرية التي كانت
+ * على .sim-screen__body--flow صارت على جذر المكوّن (.mds-help).
+ */
+
+/* الجذر: بلا فجوة بين القطع — هوامش العناوين وبطاقاتهما تحكم الإيقاع (H01). */
+.mds-help {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* H01 (.ak): بطاقة «اسأل مايكرو» — 72 ارتفاعاً، استدارة 20 */
+.mds-help-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  width: 100%;
+  min-block-size: var(--mds-size-row-with-mark);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border-radius: var(--mds-radius-lg);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+
+.mds-help-ask__mark {
+  display: inline-flex;
+  flex: none;
+}
+
+.mds-help-ask__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.mds-help-ask__text b {
+  font-weight: 500;
+}
+
+.mds-help-ask__text small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* H01 (.ct2): عنوانا القسم — 14/20/600 ثانوي */
+.mds-help-heading {
+  margin: var(--mds-space-24) 0 var(--mds-space-8);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: 600;
+  color: var(--mds-color-text-secondary);
+}
+
+/* H01/H02 (.fq): الأسئلة — سطح أبيض بحد، سطر 56 بفاصل شعري، السهم
+   يدور عند الفتح، والجواب secondary بإزاحة الحاشية */
+.mds-help-faq {
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+}
+
+.mds-help-faq__item + .mds-help-faq__item {
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-help-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-control-lg);
+  padding: var(--mds-space-8) var(--mds-space-16);
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.mds-help-faq__q[aria-expanded='true'] {
+  font-weight: 600;
+}
+
+.mds-help-faq__chev {
+  flex: none;
+  transition: transform var(--mds-motion-duration-xs) ease;
+}
+
+.mds-help-faq__chev--open {
+  transform: rotate(180deg);
+}
+
+.mds-help-faq__a {
+  margin: 0;
+  padding: 0 var(--mds-space-16) var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+/* H01: بطاقة «تواصل معنا، على واتساب» — بطاقة بيضاء استدارتها 16 */
+.mds-help-contact {
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+}
