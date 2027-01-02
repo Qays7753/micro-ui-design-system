@@ -74,7 +74,7 @@ export declare const arBase: {
     };
     readonly 'button.howCalculated': {
         readonly kind: "button";
-        readonly text: "كيف حُسبت؟";
+        readonly text: "كيف حُسب؟";
     };
     readonly 'button.hideAmounts': {
         readonly kind: "button";
@@ -4116,6 +4116,10 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "أضف طلباً";
     };
+    readonly 'toolRow.addListing': {
+        readonly kind: "button";
+        readonly text: "أضف إعلاناً";
+    };
     readonly 'filter.carTypes': {
         readonly kind: "sentence";
         readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
@@ -6480,6 +6484,158 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "موثّق";
     };
+    'searchFilters.showListings': {
+        readonly kind: "button";
+        readonly text: "اعرض {count}";
+    };
+    'searchFilters.sortLatest': {
+        readonly kind: "button";
+        readonly text: "الأحدث";
+    };
+    'searchFilters.groupType': {
+        readonly kind: "title";
+        readonly text: "النوع";
+    };
+    'searchFilters.groupPlace': {
+        readonly kind: "title";
+        readonly text: "المكان";
+    };
+    'searchFilters.groupPrice': {
+        readonly kind: "title";
+        readonly text: "السعر بالدينار";
+    };
+    'searchFilters.groupPayment': {
+        readonly kind: "title";
+        readonly text: "طرق الدفع";
+    };
+    'searchFilters.groupPosted': {
+        readonly kind: "title";
+        readonly text: "وقت النشر";
+    };
+    'searchFilters.groupPricing': {
+        readonly kind: "title";
+        readonly text: "التسعير";
+    };
+    'searchFilters.groupCondition': {
+        readonly kind: "title";
+        readonly text: "الحالة والتوفر";
+    };
+    'searchFilters.city': {
+        readonly kind: "caption";
+        readonly text: "المدينة";
+    };
+    'searchFilters.deliversTo': {
+        readonly kind: "caption";
+        readonly text: "يوصّل إلى";
+    };
+    'searchFilters.verifiedOnly': {
+        readonly kind: "title";
+        readonly text: "موثّق فقط";
+    };
+    'searchFilters.madeInJordan': {
+        readonly kind: "title";
+        readonly text: "صنع في الأردن";
+    };
+    'searchFilters.quickCity': {
+        readonly kind: "option";
+        readonly text: "في عمان";
+    };
+    'searchFilters.quickUnder10': {
+        readonly kind: "badge";
+        readonly text: "أقل من 10 د";
+    };
+    'searchFilters.quickWeek': {
+        readonly kind: "option";
+        readonly text: "آخر أسبوع";
+    };
+    'searchFilters.quickVerified': {
+        readonly kind: "option";
+        readonly text: "موثّق";
+    };
+    'searchFilters.quickJordan': {
+        readonly kind: "option";
+        readonly text: "صنع في الأردن";
+    };
+    'searchFilters.noResultMarket': {
+        readonly kind: "help";
+        readonly text: "لا إعلان بهذا التحديد. السبب: «في عمان»";
+    };
+    'searchFilters.removeCauseMarket': {
+        readonly kind: "button";
+        readonly text: "أزل «في عمان»";
+    };
+    'searchFilters.typeCartons': {
+        readonly kind: "option";
+        readonly text: "كراتين";
+    };
+    'searchFilters.typeBags': {
+        readonly kind: "option";
+        readonly text: "أكياس وعلب";
+    };
+    'searchFilters.typeRolls': {
+        readonly kind: "option";
+        readonly text: "لُفّ وملفّات";
+    };
+    'searchFilters.payCash': {
+        readonly kind: "option";
+        readonly text: "كاش";
+    };
+    'searchFilters.payCliq': {
+        readonly kind: "option";
+        readonly text: "CliQ أو تحويل";
+    };
+    'searchFilters.payLater': {
+        readonly kind: "option";
+        readonly text: "آجل";
+    };
+    'searchFilters.payCheque': {
+        readonly kind: "option";
+        readonly text: "شيكات";
+    };
+    'searchFilters.postedDay': {
+        readonly kind: "option";
+        readonly text: "آخر 24 ساعة";
+    };
+    'searchFilters.postedWeek': {
+        readonly kind: "option";
+        readonly text: "آخر أسبوع";
+    };
+    'searchFilters.postedMonth': {
+        readonly kind: "option";
+        readonly text: "آخر شهر";
+    };
+    'searchFilters.pricingFixed': {
+        readonly kind: "option";
+        readonly text: "سعر ثابت";
+    };
+    'searchFilters.pricingTiers': {
+        readonly kind: "option";
+        readonly text: "حسب الكمية";
+    };
+    'searchFilters.pricingFrom': {
+        readonly kind: "option";
+        readonly text: "يبدأ من";
+    };
+    'searchFilters.pricingRequest': {
+        readonly kind: "option";
+        readonly text: "السعر عند التواصل";
+    };
+    'searchFilters.condNew': {
+        readonly kind: "option";
+        readonly text: "جديد";
+    };
+    'searchFilters.condUsed': {
+        readonly kind: "option";
+        readonly text: "مستعمل";
+    };
+    'searchFilters.condAvailable': {
+        readonly kind: "option";
+        readonly text: "متوفر";
+    };
+    'searchFilters.condOnDemand': {
+        readonly kind: "option";
+        readonly text: "حسب الطلب";
+    };
     'gallery.imageOf': {
         readonly kind: "screen-reader";
         readonly text: "صورة {current} من {total}";
@@ -8118,7 +8274,7 @@ export declare const ar: {
     };
     'button.howCalculated': {
         readonly kind: "button";
-        readonly text: "كيف حُسبت؟";
+        readonly text: "كيف حُسب؟";
     };
     'button.hideAmounts': {
         readonly kind: "button";
@@ -12064,6 +12220,10 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "أضف طلباً";
     };
+    'toolRow.addListing': {
+        readonly kind: "button";
+        readonly text: "أضف إعلاناً";
+    };
     'filter.carTypes': {
         readonly kind: "sentence";
         readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
@@ -13369,6 +13529,20 @@ export declare const pluralNouns: {
         readonly two: "شريحتين";
         readonly few: "شرائح";
         readonly many: "شريحة";
+    };
+    readonly listings: {
+        readonly zero: "لا إعلانات";
+        readonly one: "إعلان واحد";
+        readonly two: "إعلانان";
+        readonly few: "إعلانات";
+        readonly many: "إعلانًا";
+    };
+    readonly otherListings: {
+        readonly zero: "لا إعلانات أخرى";
+        readonly one: "إعلان آخر";
+        readonly two: "إعلانان آخران";
+        readonly few: "إعلانات أخرى";
+        readonly many: "إعلانًا آخر";
     };
 };
 export type PluralNoun = keyof typeof pluralNouns;
