@@ -1,5 +1,5 @@
 import { fireEvent, render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ChartLine } from './ChartLine';
 
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
@@ -63,8 +63,9 @@ describe('ChartLine time direction (4-dashboard §3, ROUND-FIX د1)', () => {
     xs.forEach((x, i) => { if (i) expect(x).toBeGreaterThan(xs[i - 1]); });
     // The values grow with the index, so the line climbs: y shrinks to the right.
     expect(ys[ys.length - 1]).toBeLessThan(ys[0]);
-    const dot = Number((container.querySelector('.mds-chart-line-dot') as SVGCircleElement).getAttribute('cx'));
-    expect(dot).toBe(xs[xs.length - 1]);
+    // MICRO-ADMIN-C: the dot is drawn over the svg, by the same place.
+    const dot = container.querySelector('.mds-chart-line-dot') as HTMLElement;
+    expect(parseFloat(dot.style.insetInlineStart)).toBeCloseTo((1 - xs[xs.length - 1] / 320) * 100, 1);
   });
 
   it('the touch reads the point under the finger from the LEFT: a press at the right edge names the NEWEST value', () => {
@@ -96,4 +97,101 @@ describe('ChartLine time direction (4-dashboard §3, ROUND-FIX د1)', () => {
     const middle = labels.find((l) => !l.classList.contains('mds-chart-line-label--start') && !l.classList.contains('mds-chart-line-label--end'));
     if (middle) expect(parseFloat(middle.style.insetInlineStart)).toBeGreaterThan(30);
   });
+});
+
+describe('ChartLine — الدفعة ج من لوحة الإدارة', () => {
+  const xy = (s: string) => s.trim().split(/[\sLM]+/).filter((p) => p.includes(',')).map((p) => p.split(',').map(Number));
+  const gap = YEAR.concat(YEAR).map((d, i) => ({ label: `${i}`, value: i >= 8 && i <= 10 ? null : d.value }));
+
+  it('التلوين يتبع الخط: ينزل تحت أول نقطة، ويمر بنقاط الخط نفسها، ويعود تحت آخرها', () => {
+    const { container } = render(<ChartLine items={YEAR} />);
+    const line = xy(container.querySelector('.mds-chart-line-stroke')!.getAttribute('points')!);
+    const area = xy(container.querySelector('.mds-chart-line-area')!.getAttribute('d')!.replace('Z', ''));
+    expect(area.slice(1, -1)).toEqual(line);
+    expect(area[0][0]).toBe(line[0][0]);
+    expect(area[area.length - 1][0]).toBe(line[line.length - 1][0]);
+    expect(area[0][1]).toBe(area[area.length - 1][1]);
+  });
+
+  it('النقطة خارج الرسم الذي يتمدد، فتبقى دائرة', () => {
+    const { container } = render(<ChartLine items={YEAR} />);
+    expect(container.querySelector('svg .mds-chart-line-dot')).toBeNull();
+    expect(container.querySelector('svg circle')).toBeNull();
+    expect(container.querySelector('.mds-chart-line-dot')).not.toBeNull();
+  });
+
+  it('القيمة غير المعروفة تقطع الخط وتلوينه، ولا تُرسم صفراً، وشارتها «—»', () => {
+    const { container } = render(<ChartLine items={gap} />);
+    expect(container.querySelectorAll('.mds-chart-line-stroke')).toHaveLength(2);
+    expect(container.querySelectorAll('.mds-chart-line-area')).toHaveLength(2);
+    const plot = container.querySelector('.mds-chart-line-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 230 }) as DOMRect;
+    fireEvent.pointerDown(plot, { clientX: 90, pointerId: 1 });
+    expect(container.querySelector('.mds-chart-line-badge')!.textContent).toBe('—');
+    expect(container.querySelector('.mds-chart-line-scrub-dot')).toBeNull();
+  });
+
+  it('آخر قيمة غير معروفة: النقطة على آخر معروف، والاسم المقروء «غير معروف»', () => {
+    const items = YEAR.concat(YEAR).map((d, i) => ({ label: `${i}`, value: i >= 22 ? null : d.value }));
+    const { container } = render(<ChartLine items={items} />);
+    const x = 5 + (21 / 23) * 310;
+    expect(parseFloat((container.querySelector('.mds-chart-line-dot') as HTMLElement).style.insetInlineStart)).toBeCloseTo((1 - x / 320) * 100, 1);
+    expect(container.querySelector('.mds-chart-line')!.getAttribute('aria-label')).toContain('غير معروف');
+    expect(container.querySelector('.mds-chart-line')!.getAttribute('aria-label')).not.toContain('null');
+  });
+
+  it('كلها صفر: خط مستوٍ. وكلها غير معروفة: لا خط ولا نقطة', () => {
+    const { container, rerender } = render(<ChartLine items={YEAR.map((d) => ({ ...d, value: 0 }))} />);
+    const ys = xy(container.querySelector('.mds-chart-line-stroke')!.getAttribute('points')!).map((p) => p[1]);
+    expect(new Set(ys).size).toBe(1);
+    rerender(<ChartLine items={YEAR.map((d) => ({ ...d, value: null }))} />);
+    expect(container.querySelector('.mds-chart-line-stroke')).toBeNull();
+    expect(container.querySelector('.mds-chart-line-dot')).toBeNull();
+  });
+
+  it('المبالغ مخفية: لا رقم في الاسم المقروء', () => {
+    const { container } = render(<ChartLine items={YEAR} hidden />);
+    expect(container.querySelector('.mds-chart-line')!.getAttribute('aria-label')).not.toContain(String(YEAR[11].value));
+  });
+
+  it('التواريخ: تتسع كلها، أو الطرفان، أو الطرفان على سطرين', () => {
+    const width = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    const room = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(320);
+    const mode = () => render(<ChartLine items={YEAR} />).container.querySelector('.mds-chart-line-labels')!.className;
+    expect(mode()).toBe('mds-chart-line-labels');
+    room.mockReturnValue(290);
+    expect(mode()).toContain('--ends');
+    room.mockReturnValue(190);
+    expect(mode()).toContain('--stacked');
+    width.mockRestore();
+    room.mockRestore();
+  });
+
+  it('خ92: مع count الرقم عدد لا مبلغ — الشارة بلا «د» وبلا كسور', () => {
+    const { container } = render(<ChartLine items={YEAR} count />);
+    const plot = container.querySelector('.mds-chart-line-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 230 }) as DOMRect;
+    fireEvent.pointerDown(plot, { clientX: 220, pointerId: 1 });
+    const money = container.querySelector('.mds-chart-line-badge .mds-money') as HTMLElement;
+    expect(money).not.toBeNull();
+    expect(container.querySelector('.mds-chart-line-badge .mds-money-unit')).toBeNull();
+    expect(money.textContent).not.toContain('.');
+  });
+
+  it('خ92: الشارة لا تخرج من الرسم عند أول تاريخ — keepInside يزيحها', () => {
+    const { container } = render(<ChartLine items={YEAR} />);
+    const plot = container.querySelector('.mds-chart-line-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 230 }) as DOMRect;
+    // تظهر الشارة أولاً ثم يُزوَّر مقياسها: عند أول تاريخ نصفها خارج الرسم
+    fireEvent.pointerDown(plot, { clientX: 220, pointerId: 1 });
+    const badge = container.querySelector('.mds-chart-line-badge') as HTMLElement;
+    badge.getBoundingClientRect = () => ({ left: -60, right: 20, width: 80 }) as DOMRect;
+    fireEvent.pointerMove(plot, { clientX: 4, pointerId: 1 });
+    expect(badge.style.translate).toBe('60px'); // CSSOM يوحّد «60px 0»
+    // في وسط الرسم: لا إزاحة
+    badge.getBoundingClientRect = () => ({ left: 100, right: 180, width: 80 }) as DOMRect;
+    fireEvent.pointerMove(plot, { clientX: 140, pointerId: 1 });
+    expect(badge.style.translate).toBe('');
+  });
+
 });

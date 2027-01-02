@@ -31,6 +31,10 @@ EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".DS_Store"}
 # («ليست أدلة مصدر») لا تُبصَّم — كانت تُدرج فيُشير MANIFEST المرفوع إلى
 # محتوى غير موجود في نسخة نظيفة فيفشل --check هناك بمدخلات محذوفة.
 EXCLUDE_PATHS = {
+    # صور إصلاح المكتبة (FIX-LIBRARY القسم 5): مجلد غير متتبع لا يُرفع
+    # إلى main أبدًا — كان يُبصَّم فيشير MANIFEST المرفوع إلى ملفات غير
+    # موجودة في نسخة نظيفة فيفشل --check هناك (نمط EXCLUDE_PATHS نفسه).
+    "docs/plans/design-system-batch2/library-fix",
     "reviews/CONCEPTS",
     "reviews/UI-COMPLETION",
     "reviews/UI-SYSTEM-SHOWCASE/generated-concepts",

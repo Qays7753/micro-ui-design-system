@@ -439,7 +439,7 @@ export const arBase = {
   'lab.h.fundPicker': { kind: 'title', text: 'اختيار الصندوق' },
   'lab.fundPickerHint': { kind: 'help', text: 'الشكل يتبع عدد الصناديق.' },
   'fundLab.oneFund': { kind: 'badge', text: 'صندوق واحد' },
-  'fundLab.chipsFund': { kind: 'badge', text: 'ثلاثة صناديق' },
+  'fundLab.chipsFund': { kind: 'badge', text: 'صندوقان' },
   'fundLab.manyFunds': { kind: 'badge', text: 'خمسة صناديق' },
   'fundLab.transferPair': { kind: 'badge', text: 'زوج تحويل' },
   // PhotoUploader (§1.11 + addendum §2.3).
@@ -638,12 +638,6 @@ export const arBase = {
   'lab.googleSlotHint': { kind: 'help', text: 'حاوية زر Google وحدها، وهيكل ثم سطر خطأ.' },
   'lab.googleSlotBar': { kind: 'badge', text: 'وضع الشريط' },
   // LockedDetails (§1.20).
-  'lockedDetails.sentence': { kind: 'help', text: 'سجّل الدخول لرؤية السعر وطرق التواصل.' },
-  'lockedDetails.srFull': { kind: 'screen-reader', text: 'السعر وطرق التواصل تظهر بعد تسجيل الدخول' },
-  'lockedDetails.srCompact': { kind: 'screen-reader', text: 'السعر يظهر بعد تسجيل الدخول' },
-  'title.lockedDetails': { kind: 'title', text: 'التفاصيل المقفلة' },
-  'lab.h.lockedDetails': { kind: 'title', text: 'محتوى الزائر المقفل' },
-  'lab.lockedDetailsHint': { kind: 'help', text: 'أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.' },
   // MANAGE (PLAN-MANAGE MA1): R-19's age words (§1.1 — formatManageAge
   // returns the key, t() renders it; texts verbatim from
   // MANAGE-TEXT-REFERENCE C-11).
@@ -1095,7 +1089,6 @@ export const arBase = {
   'lab.marketCategories': { kind: 'badge', text: 'فئات السوق' },
   'toast.signInToSee': { kind: 'help', text: 'سجّل الدخول لرؤية السعر وطرق التواصل.' },
   'state.compact': { kind: 'badge', text: 'مختصر' },
-  'lockedDetails.sheetTitle': { kind: 'title', text: 'تفاصيل العرض' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
   'fundLab.toFund': { kind: 'badge', text: 'إلى الصندوق' },
   'title.partyPicker': { kind: 'title', text: 'منتقي الطرف' },

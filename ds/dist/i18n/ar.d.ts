@@ -1286,7 +1286,7 @@ export declare const arBase: {
     };
     readonly 'fundLab.chipsFund': {
         readonly kind: "badge";
-        readonly text: "ثلاثة صناديق";
+        readonly text: "صندوقان";
     };
     readonly 'fundLab.manyFunds': {
         readonly kind: "badge";
@@ -1935,30 +1935,6 @@ export declare const arBase: {
     readonly 'lab.googleSlotBar': {
         readonly kind: "badge";
         readonly text: "وضع الشريط";
-    };
-    readonly 'lockedDetails.sentence': {
-        readonly kind: "help";
-        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
-    };
-    readonly 'lockedDetails.srFull': {
-        readonly kind: "screen-reader";
-        readonly text: "السعر وطرق التواصل تظهر بعد تسجيل الدخول";
-    };
-    readonly 'lockedDetails.srCompact': {
-        readonly kind: "screen-reader";
-        readonly text: "السعر يظهر بعد تسجيل الدخول";
-    };
-    readonly 'title.lockedDetails': {
-        readonly kind: "title";
-        readonly text: "التفاصيل المقفلة";
-    };
-    readonly 'lab.h.lockedDetails': {
-        readonly kind: "title";
-        readonly text: "محتوى الزائر المقفل";
-    };
-    readonly 'lab.lockedDetailsHint': {
-        readonly kind: "help";
-        readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
     };
     readonly 'a.today': {
         readonly kind: "title";
@@ -3615,10 +3591,6 @@ export declare const arBase: {
     readonly 'state.compact': {
         readonly kind: "badge";
         readonly text: "مختصر";
-    };
-    readonly 'lockedDetails.sheetTitle': {
-        readonly kind: "title";
-        readonly text: "تفاصيل العرض";
     };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
@@ -9482,7 +9454,7 @@ export declare const ar: {
     };
     'fundLab.chipsFund': {
         readonly kind: "badge";
-        readonly text: "ثلاثة صناديق";
+        readonly text: "صندوقان";
     };
     'fundLab.manyFunds': {
         readonly kind: "badge";
@@ -10123,30 +10095,6 @@ export declare const ar: {
     'lab.googleSlotBar': {
         readonly kind: "badge";
         readonly text: "وضع الشريط";
-    };
-    'lockedDetails.sentence': {
-        readonly kind: "help";
-        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
-    };
-    'lockedDetails.srFull': {
-        readonly kind: "screen-reader";
-        readonly text: "السعر وطرق التواصل تظهر بعد تسجيل الدخول";
-    };
-    'lockedDetails.srCompact': {
-        readonly kind: "screen-reader";
-        readonly text: "السعر يظهر بعد تسجيل الدخول";
-    };
-    'title.lockedDetails': {
-        readonly kind: "title";
-        readonly text: "التفاصيل المقفلة";
-    };
-    'lab.h.lockedDetails': {
-        readonly kind: "title";
-        readonly text: "محتوى الزائر المقفل";
-    };
-    'lab.lockedDetailsHint': {
-        readonly kind: "help";
-        readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
     };
     'a.today': {
         readonly kind: "title";
@@ -11719,10 +11667,6 @@ export declare const ar: {
     'state.compact': {
         readonly kind: "badge";
         readonly text: "مختصر";
-    };
-    'lockedDetails.sheetTitle': {
-        readonly kind: "title";
-        readonly text: "تفاصيل العرض";
     };
     'fundLab.fromFund': {
         readonly kind: "badge";
