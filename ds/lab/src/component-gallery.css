@@ -1,147 +1,120 @@
-/*
- * معرض المكوّنات (component-gallery.tsx) — هياكل المعرض وحده: الشريط، فهرس
- * المجموعات، عنوان المجموعة، وعنوان كل مكوّن. العيّنات نفسها لا تُعادّ
- * تنسيقها هنا. كل القيم برموز المكتبة، وأسماء الأصناف lab-gallery-*.
- */
 
-/* الصفحة لا تتمرّر جانبيًا: ما يفيض من عيّنة (عيب في المكوّن نفسه) يُقصّ
-   عند حافة الشاشة ولا يُخرج الشاشة عن محورها. */
-.lab-gallery {
-  overflow-x: clip;
+/* ── الإطار على الحاسوب (FIX-LIBRARY §7، المهمة 4.2) ──
+   من 720px وأوسع: قائمة المكوّنات جانبًا وهاتف بجانبها. المقاسات المادية
+   للمسرح (720 و360 و780 و1024) قيم جهاز لا قيم مكوّن، فلا رمز لها. */
+
+.lab-gallery-desk {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) auto;
+  justify-content: center;
+  gap: var(--mds-space-24);
+  align-items: start;
+  padding: var(--mds-space-16) var(--mds-layout-screen-margin-tablet) var(--mds-space-24);
 }
 
-/* الطيّ والإسقاط بخاصية hidden: قواعد العيّنات (display: flex…) تتقدم على
-   قاعدة المتصفح، فهذه القاعدة هي التي تُخفي فعلًا داخل المعرض وحده. */
-.lab-gallery [hidden] {
-  display: none !important;
-}
-
-/* لا عنوان تقني ولا شرح تقني في المعرض: الاسم من جدول المعرض. */
-.lab-gallery .lab-title,
-.lab-gallery .lab-tech,
-.lab-gallery .lab-note {
-  display: none;
-}
-
-.lab-gallery-bar {
+.lab-gallery-side {
+  position: sticky;
+  top: var(--mds-space-8);
+  max-height: calc(100dvh - var(--mds-space-16));
+  overflow-y: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mds-space-4) var(--mds-space-8);
-  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone);
-  background-color: var(--mds-color-canvas);
-  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  padding-inline-end: var(--mds-space-4);
 }
 
-.lab-gallery-title {
-  flex: 1 1 0;
-  min-width: 0;
+.lab-gallery-side-group {
   margin: 0;
-  font-family: var(--mds-type-title-section-font);
-  font-size: var(--mds-type-title-section-size);
-  line-height: var(--mds-type-title-section-line);
-  font-weight: var(--mds-type-title-section-weight);
-  color: var(--mds-color-text-primary);
 }
 
-/* مفتاحا الخط سطر وحدهما تحت العنوان، فلا يُكسر العنوان بينهما */
-.lab-gallery-keys {
-  display: flex;
-  flex: 1 0 100%;
-  flex-wrap: wrap;
-  gap: var(--mds-space-8);
-}
-
-.lab-gallery-index {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mds-space-8);
-  padding: var(--mds-space-12) var(--mds-layout-screen-margin-phone) 0;
-}
-
-.lab-gallery-index a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--mds-size-touch-min);
-  padding-inline: var(--mds-space-12);
+.lab-gallery-side-name {
+  margin: 0 0 var(--mds-space-4);
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
-  color: var(--mds-color-brand-text);
-  text-decoration: none;
-  background-color: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-md);
+  color: var(--mds-color-text-secondary);
 }
 
-.lab-gallery-index a:active {
-  background-color: var(--mds-color-surface-pressed);
-}
-
-.lab-gallery-index a:focus-visible {
-  outline: var(--mds-border-focus-ring-width) solid var(--mds-color-brand-text);
-  outline-offset: var(--mds-border-focus-ring-offset);
-}
-
-.lab-gallery-group {
-  margin: var(--mds-space-24) 0 0;
-  font-family: var(--mds-type-title-section-font);
-  font-size: var(--mds-type-title-section-size);
-  line-height: var(--mds-type-title-section-line);
-  font-weight: var(--mds-type-title-section-weight);
-  color: var(--mds-color-text-primary);
-}
-
-.lab-gallery-root .lab-main {
-  padding-block-start: 0;
-}
-
-.lab-gallery-section {
-  gap: var(--mds-space-8);
-}
-
-.lab-gallery-head {
+.lab-gallery-side-items {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mds-space-4) var(--mds-space-12);
-  box-sizing: border-box;
-  width: 100%;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.lab-gallery-side-item {
   min-height: var(--mds-size-touch-min);
-  margin: 0;
-  padding: var(--mds-space-8) var(--mds-space-12);
+  padding: var(--mds-space-4) var(--mds-space-12);
   font: inherit;
-  text-align: start;
-  cursor: pointer;
-  color: var(--mds-color-text-primary);
-  background-color: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-md);
-}
-
-.lab-gallery-head:active {
-  background-color: var(--mds-color-surface-pressed);
-}
-
-.lab-gallery-head:focus-visible {
-  outline: var(--mds-border-focus-ring-width) solid var(--mds-color-brand-text);
-  outline-offset: var(--mds-border-focus-ring-offset);
-}
-
-.lab-gallery-name {
-  min-width: 0;
-  font-family: var(--mds-type-title-card-font);
-  font-size: var(--mds-type-title-card-size);
-  line-height: var(--mds-type-title-card-line);
-  font-weight: var(--mds-type-title-card-weight);
-}
-
-.lab-gallery-hint {
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
   font-weight: var(--mds-type-label-weight);
+  text-align: start;
+  color: var(--mds-color-text-primary);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid transparent;
+  border-radius: var(--mds-radius-md);
+  cursor: pointer;
+}
+
+.lab-gallery-side-item:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-gallery-side-item--on {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-text-primary);
+}
+
+.lab-gallery-side-item:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-color-brand-text);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* الهاتف: إطار 360×780 والمحتوى iframe بنافذته الحقيقية */
+.lab-gallery-stage {
+  box-sizing: content-box;
+  width: 360px;
+  height: 780px;
+  padding: var(--mds-space-8);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-xl);
+}
+
+/* اللابتوب لمداخل الإدارة: أقصى عرض 1024، ويتقلص للحفاظ على القائمة الجانبية */
+.lab-gallery-stage--laptop {
+  width: 1024px;
+  max-width: calc(100vw - 260px);
+  border-radius: var(--mds-radius-lg);
+}
+
+.lab-gallery-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background-color: var(--mds-color-canvas);
+}
+
+/* عرض التركيز: مدخل واحد مفتوح يملأ الصفحة (داخل المسرح أو بعمود الشاشة) */
+.lab-gallery-focus .lab-gallery-root {
+  padding-block: var(--mds-space-8);
+}
+
+.lab-gallery-bar--focus {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.lab-gallery-missing {
+  margin: 0;
+  padding: var(--mds-space-16) var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
   color: var(--mds-color-text-secondary);
 }
