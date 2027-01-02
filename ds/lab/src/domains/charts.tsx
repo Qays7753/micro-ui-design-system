@@ -369,10 +369,16 @@ function ChartQuadGarden() {
   ];
   return (
     <div>
+      {/* المرحلة ب: الشكل المعتمد أولاً (مالك D01 ثم الطلبات) قبل العيّنة الحية. */}
+      {STATES.slice(0, 2).map(([label, node]) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          {node}
+        </div>
+      ))}
       <div className="lab-row lab-row--full" data-ds-check="chart-quad-live"><span className="lab-label">تغيّر الرقم: الأرباع تتحول من حجمها</span>
         <QuadLiveCard />
       </div>
-      {STATES.map(([label, node]) => (
+      {STATES.slice(2).map(([label, node]) => (
         <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
           {node}
         </div>
