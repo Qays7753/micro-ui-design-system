@@ -277,92 +277,73 @@ function MarketCardGarden() {
 
 function GalleryGarden() {
   const [idx, setIdx] = useState(0);
-  const [navPresses, setNavPresses] = useState(0);
+  const [opened, setOpened] = useState(0);
   const [viewer, setViewer] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [savedLight, setSavedLight] = useState(false);
-  /* البند 382: كل ضغطة تترك أثراً مرئيًا — لعيّنتَي الأزرار فوق الصورة سطر
-     نتيجة بعدّاد (قانون المختبر، البند 256)، ولكل عيّنة مؤشرها الخاص حتى
-     لا يُحرّك سهمُ عيّنةٍ أخرى صورَها. */
-  const [s12Log, s12Press] = usePressLog('احفظ الإعلان');
-  const [s12Idx, setS12Idx] = useState(0);
-  const [darkLog, darkPress] = usePressLog('سهم المعرض');
+  const [savedDark, setSavedDark] = useState(false);
   const [reviewPresses, setReviewPresses] = useState(0);
-  const four = [
-    { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
-    { value: SATIN, caption: 'طحين أبيض 50 كغ' },
-    { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
-    { value: SATIN, caption: 'طحين أبيض 50 كغ' },
-  ];
+  const photos = LISTING_PHOTOS.map((value) => ({ value, caption: 'ملصقات مطبوعة باركود، رول 1000 ملصق' }));
+  /* FIX-LIBRARY 44 — المعتمد أولًا (السوق 2.0 §3.1، S12): صورة 4:3 من حافة
+   إلى حافة، والنقاط في شارة داكنة أسفل الصورة في الوسط، وزر الحفظ فوق
+   الصورة يمينًا أعلى. يُمرَّر بالإصبع. */
+  const saveButton = (pressed: boolean, onToggle: () => void) => (
+    <button type="button" aria-label="احفظ الإعلان" aria-pressed={pressed} onClick={onToggle}>
+      <SaveIcon size={20} weight={pressed ? 'fill' : 'regular'} />
+    </button>
+  );
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', '4')} ({navPresses})</span>
-        <Gallery items={four} value={idx} onChange={(v) => { setIdx(v); setNavPresses((n) => n + 1); }} />
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', String(photos.length))} — اسحب بالإصبع</span>
+        <div className="lab-market-gallery">
+          <Gallery
+            items={photos}
+            value={idx}
+            onChange={(v) => { setIdx(v); setOpened((n) => n + 1); }}
+            bleed
+            dots="overlay"
+            tone="light"
+            indent="frame"
+            overlays={{ end: saveButton(saved, () => setSaved((v) => !v)) }}
+          />
+        </div>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <Gallery items={[{ value: FLOUR, caption: 'طحين' }]} value={0} />
+      <div className="lab-row lab-row--full"><span className="lab-label">صورة واحدة: بلا نقاط</span>
+        <div className="lab-market-gallery">
+          <Gallery items={[{ value: PHOTOS.flour, caption: 'طحين أبيض 50 كغ' }]} value={0} bleed dots="overlay" tone="light" indent="frame" />
+        </div>
       </div>
-      {/* The viewer mode (ADDENDUM §1.2): the app's own trigger opens it —
-          the press-on-a-photo wiring is the host's (the spec pins no
-          inline-press prop); the specimen lives in a lab-sheet-stage so
-          the press scan keeps its stage discipline. */}
-      {/* جولة المكوّنات: أزرار الطرف فوق الصورة — الحفظ يبدّل حالته
-          (عادي/محفوظ/معطّل) في اللونين والبعدَين. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">overlays + dots="overlay": tone="light" وindent="frame" (نموذج S12) — احفظ/أزل الحفظ</span>
-        <Gallery
-          items={four}
-          bleed
-          dots="overlay"
-          tone="light"
-          indent="frame"
-          value={s12Idx}
-          onChange={(v) => { setS12Idx(v); s12Press('سهم المعرض'); }}
-          overlays={{ end: (
-            <button type="button" aria-label="احفظ الإعلان" onClick={() => { setSaved(!saved); s12Press('احفظ الإعلان'); }} aria-pressed={saved}>
-              <SaveIcon size={20} weight={saved ? 'fill' : 'regular'} />
-            </button>
-          ) }}
-        />
-        {s12Log ? <PressLog text={s12Log} /> : null}
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{`تحرّكت الصور ${opened} مرة`}</span>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">overlays بلون dark الافتراضي وبعد default — معطّل</span>
-        <Gallery
-          items={four}
-          onChange={() => darkPress('سهم المعرض')}
-          overlays={{ end: (
-            <button type="button" aria-label="احفظ الإعلان" disabled onClick={() => setSavedLight(!savedLight)}>
-              <SaveIcon size={20} weight={savedLight ? 'fill' : 'regular'} />
-            </button>
-          ) }}
-        />
-        {darkLog ? <PressLog text={darkLog} /> : null}
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
-        {/* The app's OWN trigger stays mounted in its own row (the 4.11
-            lesson: its press must not unmount it) — the specimen stage
-            below carries the viewer itself. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">عرض الصورة كبيرة</span>
         <div className="lab-touch-row">
           <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
         </div>
         <div className="lab-sheet-stage">
           {viewer ? (
-            <Gallery items={four} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
+            <Gallery items={photos} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
           ) : null}
         </div>
       </div>
-      {/* MICRO-ADMIN: mode="review" — كل الصور معاً للمراجع، برقمها وبشارة
-          «جديدة»/«مرفوضة» وزر الرفض/الإعادة تحت كل صورة. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.gallery.review'].text} ({reviewPresses})</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">مراجعة صور الإعلان (الإدارة)</span>
         <Gallery
           mode="review"
           items={[
-            { value: FLOUR, caption: 'طحين' },
-            { value: SATIN, caption: 'طحين', fresh: true },
-            { value: FLOUR, caption: 'طحين', fresh: true, rejected: true },
-            { value: SATIN, caption: 'طحين' },
+            { value: PHOTOS.labels, caption: 'ملصقات', fresh: true },
+            { value: PHOTOS.labels2, caption: 'ملصقات', fresh: true, rejected: true },
+            { value: PHOTOS.boxes, caption: 'ملصقات' },
+            { value: PHOTOS.film, caption: 'ملصقات' },
           ]}
           onOpen={() => setReviewPresses((n) => n + 1)}
           onReject={() => setReviewPresses((n) => n + 1)}
+        />
+        <span className="lab-label" role="status">{reviewPresses > 0 ? `عُدّلت ${reviewPresses} صورة` : ''}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — شريط الصور بأزرار السابق والتالي والنقاط تحته</span>
+        <Gallery
+          items={photos}
+          onChange={() => setOpened((n) => n + 1)}
+          overlays={{ end: saveButton(savedDark, () => setSavedDark((v) => !v)) }}
         />
       </div>
     </div>
