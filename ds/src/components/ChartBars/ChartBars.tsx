@@ -28,7 +28,7 @@ import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
-import { ChartTitle, axisCeiling, labelHidden, labelModeFor } from '../../lib/chart-kit';
+import { ChartTitle, axisCeiling, keepInside, labelHidden, labelModeFor } from '../../lib/chart-kit';
 import './ChartBars.css';
 
 /** The slot's share of the plot height, as a percentage string. */
@@ -51,6 +51,7 @@ export function ChartBars({
   previous,
   axis = false,
   hidden = false,
+  count = false,
   className,
   id,
   style,
@@ -58,6 +59,8 @@ export function ChartBars({
   ...rest
 }: ChartBarsProps) {
   const plot = useRef<HTMLDivElement>(null);
+  const badgeIn = useRef<HTMLSpanElement>(null);
+  const badgeEl = useRef<HTMLSpanElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
   /* 4-dashboard §4.4 (ROUND-FIX د3): on the axis chart the pressed day KEEPS
      its badge after the finger leaves (D05: «الضغط على يوم يظهر شارة داكنة»
@@ -181,6 +184,21 @@ export function ChartBars({
       ro.disconnect();
     };
   }, [items]);
+
+  /* خ92 (قرار المالك 2027-01-02): شارة اللمس داخل الشاشة عند الطرفين —
+     محتوى الشارة أوسع من خانة العمود الذي تظهر فوقه، فتُقاس بعد كل ظهور
+     أو انتقال وتُزاح (خاصية translate فوق تمركزها) حتى تدخل كاملة داخل
+     صندوق الرسم. في نمط المحور الحبة الداكنة هي الشارة نفسها فتُزاح
+     كلها؛ في الباقي يُزاح غلاف المحتوى. */
+  useLayoutEffect(() => {
+    const box = plot.current;
+    if (!box) return;
+    if (scrub === null && !(showAxis && selected !== null)) return;
+    if (hidden) return;
+    const el = showAxis ? badgeEl.current : badgeIn.current;
+    if (!el) return;
+    keepInside(el, box);
+  }, [scrub, selected, hidden, showAxis, items, count, labelMode]);
 
   const scrubFrom = (clientX: number) => {
     recheckLabels.current();
@@ -309,24 +327,34 @@ export function ChartBars({
               </span>
             )}
             {(scrub === i || (showAxis && selected === i)) && !hidden ? (
-              <span className="mds-chart-bars-badge">
-                {/* البند 5 من 1.2: حين يعرض المحور القصير تسمية الشارة
-                    اللمسية تعرض الاسم الكامل («22/11/2026 – 28/11/2026»)
-                    كما في §3.5: «اللمس يُظهر قيمة العمود» كاملة — وبلا
-                    قصير تبقى الشارة المبلغ وحده كما كانت. */}
-                {d.shortLabel ? (
-                  <span className="mds-chart-bars-badge-label mds-type-caption">{d.label}</span>
-                ) : null}
-                {/* القرار 85 §2.7: the touched/beside value takes its color from
-                    the §2.4 table with NO sign — a loss bar reads red
-                    (the label beside it names it), a profit bar green. */}
-                <Money value={Math.abs(d.value)} direction={d.value < 0 ? 'loss' : 'in'} size="md" whole={showAxis} />
-                {/* 4-dashboard §4.4: الشارة تعرض الماضي تحت قيمة اليوم. */}
-                {showPrevious && prevValues[i] > 0 ? (
-                  <span className="mds-chart-bars-badge-previous mds-type-caption">
-                    {t('chart.previousShort')} <Money value={prevValues[i]} size="inherit" whole={showAxis} unit={showAxis ? 'none' : undefined} />
-                  </span>
-                ) : null}
+              <span className="mds-chart-bars-badge" ref={badgeEl}>
+                {/* خ92: المحتوى في غلاف واحد يُقاس ويُزاح حتى لا يخرج من
+                    الرسم عند الطرفين (المحتوى أوسع من خانة العمود). */}
+                <span className="mds-chart-bars-badge-in" ref={badgeIn}>
+                  {/* البند 5 من 1.2: حين يعرض المحور القصير تسمية الشارة
+                      اللمسية تعرض الاسم الكامل («22/11/2026 – 28/11/2026»)
+                      كما في §3.5: «اللمس يُظهر قيمة العمود» كاملة — وبلا
+                      قصير تبقى الشارة المبلغ وحده كما كانت. */}
+                  {d.shortLabel ? (
+                    <span className="mds-chart-bars-badge-label mds-type-caption">{d.label}</span>
+                  ) : null}
+                  {/* القرار 85 §2.7: the touched/beside value takes its color from
+                      the §2.4 table with NO sign — a loss bar reads red
+                      (the label beside it names it), a profit bar green.
+                      خ92: مع `count` الرقم عدد لا مبلغ — يُكتب بلا «د»
+                      وبلا لون مال (Money whole بلا وحدة). */}
+                  {count ? (
+                    <Money value={Math.abs(d.value)} size="md" whole unit="none" />
+                  ) : (
+                    <Money value={Math.abs(d.value)} direction={d.value < 0 ? 'loss' : 'in'} size="md" whole={showAxis} />
+                  )}
+                  {/* 4-dashboard §4.4: الشارة تعرض الماضي تحت قيمة اليوم. */}
+                  {showPrevious && prevValues[i] > 0 ? (
+                    <span className="mds-chart-bars-badge-previous mds-type-caption">
+                      {t('chart.previousShort')} <Money value={prevValues[i]} size="inherit" whole={showAxis} unit={showAxis || count ? 'none' : undefined} />
+                    </span>
+                  ) : null}
+                </span>
               </span>
             ) : null}
             {/* خ4 (لوحة §3.8) + البند 6 من 1.2: القيمة المكتوبة من
@@ -339,8 +367,13 @@ export function ChartBars({
                 style={{ insetBlockEnd: `calc(100% - ${zeroOffset} + var(--mds-space-4))` }}
               >
                 {/* §2.7: «الخسارة تحت الخط وبالأحمر» — the written value
-                    above a below-zero bar rides the loss red, unsigned. */}
-                <Money value={Math.abs(d.value)} direction="loss" size="md" />
+                    above a below-zero bar rides the loss red, unsigned.
+                    خ92: مع `count` يُكتب بلا «د». */}
+                {count ? (
+                  <Money value={Math.abs(d.value)} size="md" whole unit="none" />
+                ) : (
+                  <Money value={Math.abs(d.value)} direction="loss" size="md" />
+                )}
               </span>
             ) : null}
             <span className="mds-chart-bars-label">

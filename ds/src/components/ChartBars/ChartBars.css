@@ -134,21 +134,40 @@
   background-color: var(--mds-role-chart-scrub);
 }
 
-/* The touch badge (23.13): above the scrubbed bar. */
+/* The touch badge (23.13): above the scrubbed bar. خ92: the content
+   lives in ONE inner wrapper — it is wider than the bar's slot, so it is
+   measured and shifted inside the plot (keepInside) instead of hanging
+   out of the screen at the first and last dates. */
 .mds-chart-bars-badge {
   position: absolute;
   inset-block-start: var(--mds-space-8);
   inset-inline: 0;
   display: flex;
-  /* البند 5 من 1.2: الاسم الكامل والمبلغ معا في الشارة — مسافة رمز
-     بينهما (المبلغ وحده حين لا قصير: المسافة لا تظهر). */
-  gap: var(--mds-space-4);
   justify-content: center;
   /* F12.4: no layer outside layer.* — the badge rides the content layer
      token over the bars (the Gallery precedent: an explicit content-layer
      stacking order paints over plain siblings without inventing a raw
      layer value). */
   z-index: var(--mds-layer-content);
+}
+
+.mds-chart-bars-badge-in {
+  display: flex;
+  /* لا تنكمش: عرض المحتوى نفسه هو الذي يُقاس ويُزاح داخل الرسم (خ92). */
+  flex: 0 0 auto;
+  align-items: baseline;
+  /* البند 5 من 1.2: الاسم الكامل والمبلغ معا في الشارة — مسافة رمز
+     بينهما (المبلغ وحده حين لا قصير: المسافة لا تظهر). */
+  gap: var(--mds-space-4);
+  white-space: nowrap;
+}
+
+/* في نمط المحور (D05) الحبة الداكنة هي الشارة نفسها — محتواها في
+   الغلاف عمود، والإزاحة (خ92) تعمل على الشارة كلها هناك. */
+.mds-chart-bars--axis .mds-chart-bars-badge-in {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
 }
 
 /* §8.2: the negative's written value — INSIDE the bar zone under the

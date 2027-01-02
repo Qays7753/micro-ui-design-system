@@ -39,17 +39,20 @@
   animation: mds-chart-line-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro) both 1;
 }
 
-/* The last point: dot-signal in chart-highlight (§8.4). */
+/* The last point: dot-signal in chart-highlight (§8.4). فوق الرسم لا
+   داخله: الرسم يتمدد مع العرض، والنقطة لا. */
 .mds-chart-line-dot {
-  fill: var(--mds-role-chart-highlight);
-  stroke: none;
-  vector-effect: non-scaling-stroke;
+  position: absolute;
+  inline-size: var(--mds-size-dot-signal);
+  block-size: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-chart-highlight);
+  transform: translate(50%, -50%);
+  pointer-events: none;
 }
 
 .mds-chart-line-scrub-dot {
-  fill: var(--mds-role-chart-scrub);
-  stroke: none;
-  vector-effect: non-scaling-stroke;
+  background-color: var(--mds-role-chart-scrub);
 }
 
 @keyframes mds-chart-line-in {
@@ -71,19 +74,36 @@
 }
 
 /* The x labels: up to four, centred on their points; the oldest hugs the
-   LEFT edge and the newest the right (4-dashboard §3, د1). */
+   LEFT edge and the newest the right (4-dashboard §3, د1). MICRO-ADMIN-C:
+   لها سطرها تحت الرسم، داخل المكوّن. كانت معلّقة تحته خارج ارتفاعه،
+   فتقع على حافة البطاقة. والارتفاع سطر النص نفسه، فيكبر مع الخط. */
 .mds-chart-line-labels {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 100%;
-  block-size: var(--mds-size-chart-label-height);
+  position: relative;
+  block-size: var(--mds-type-caption-line);
+  /* أقل فراغ بين تاريخين متجاورين؛ يقرؤه قياس الاتساع. */
+  gap: var(--mds-space-8);
 }
 
 .mds-chart-line-label {
   position: absolute;
-  transform: translateX(-50%);
+  transform: translateX(50%);
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
+}
+
+/* لا تتسع كلها: يبقى الطرفان. المخفي يبقى مقيساً. */
+.mds-chart-line-labels--ends .mds-chart-line-label:not(.mds-chart-line-label--start, .mds-chart-line-label--end),
+.mds-chart-line-labels--stacked .mds-chart-line-label:not(.mds-chart-line-label--start, .mds-chart-line-label--end) {
+  visibility: hidden;
+}
+
+/* ولا يتسع الطرفان معاً (خط 200%): الأقدم يساراً، والأحدث يميناً تحته. */
+.mds-chart-line-labels--stacked {
+  block-size: calc(var(--mds-type-caption-line) * 2);
+}
+
+.mds-chart-line-labels--stacked .mds-chart-line-label--end {
+  inset-block-end: 0;
 }
 
 /* Edge labels align INSIDE the plot (VISUAL-REVIEW-B item 4): the
