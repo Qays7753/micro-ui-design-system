@@ -67,7 +67,7 @@ function MovementRowGarden() {
           الصفر» بلون التنبيه، والتاريخ في السطر الثاني. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeBelowZero'].text}</span>
         <Surface>
-          <MovementRow label="إيجار المحل" caption="المحفظة" value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="24/12" onPress={press} />
+          <MovementRow label="إيجار المحل" caption="نقد" value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="24/12" onPress={press} />
         </Surface>
       </div>
       {/* المبالغ الكبيرة: سبع خانات لا تُقص والفلس صغير 75% (R06/R13). */}
