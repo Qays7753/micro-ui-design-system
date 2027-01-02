@@ -14,6 +14,14 @@
  *   the terracotta fill — decision 2: the fill belongs to the send, the
  *   stop and FINISHING the recording alone) at the end. Raising the
  *   finger never ends anything here — the buttons do (VOICE §3 step 5).
+ *   52 (2027-01-02, the owner's eye): THE LOGO ITSELF IS THE WAVE — the
+ *   row's middle seats `<MicroLogo motion="listen" level>` (micro-r6's
+ *   listen: the pieces pulse with the level, the ring opens around
+ *   them); the 5-bar column wave is gone. While ARMING the same seat
+ *   plays `arm` (open and standing — r6's bar for the same place). The
+ *   `level` prop is accepted (number or per-frame function — the host
+ *   owns the microphone; under motion.brand.logo.listen.floor it reads
+ *   as silence).
  *   - «ألغِ» deletes the recording alone and reports `cancelled`; the
  *     field's own text is never touched.
  *   - ✓ places the text for REVIEW and never sends: the composed text
@@ -68,7 +76,9 @@ const WARNING_SECONDS = 50;
 /** VOICE §4 case 14 (the reference's † value, tuned on a real device):
  * a live recording with no speech stops by itself after 10 seconds. */
 const SILENCE_SECONDS = 10;
-const BAR_LEVELS: readonly number[] = [0.4, 0.7, 1, 0.6, 0.35];
+/** 52: مقاس شعار التسجيل داخل الصف — نفس مقاس شعار الرسالة في المحادثة
+ *  (size.logo-message: أقرب شعار يرافقه المستخدم في «اسأل»). */
+const LOGO_SIZE: number = getToken('size.logo-message');
 
 /** ASK-2-3: انتظار النص بعد ✓. علامة مايكرو التي تفكر، وسطر يتبدّل حين
  *  يطول الانتظار (المدة نفسها في AskThinking). */
@@ -98,6 +108,7 @@ export function VoiceInput({
   capture,
   transcript,
   stage,
+  level = 0,
   onRecordingChange,
   className,
   id,
@@ -403,7 +414,9 @@ export function VoiceInput({
 
   /** The shared recording cluster (§3.2): «ألغِ» at the start, the wave +
    *  the live word + the clock while live («لحظة…» while arming), and ✓
-   *  at the end — live only (step 4). */
+   *  at the end — live only (step 4). 52 (2027-01-02, the owner's eye):
+   *  the LOGO is the wave — `listen` follows `level` while the capture
+   *  runs, and `arm` stands open before it (micro-r6's own bars). */
   const recordingCluster = (flat: boolean) => (
     <>
       <IconButton
@@ -418,10 +431,8 @@ export function VoiceInput({
       <div className={flat ? 'mds-voice-inline' : 'mds-voice-bar-body'} role="status" aria-label={statusLabel}>
         {live ? (
           <>
-            <span className="mds-voice-wave" aria-hidden="true">
-              {BAR_LEVELS.map((level, index) => (
-                <span key={index} className="mds-voice-wave-bar" style={{ height: 'var(--mds-size-voice-bar-max)' }} data-level={level} />
-              ))}
+            <span className="mds-voice-logo" aria-hidden="true">
+              <MicroLogo size={LOGO_SIZE} motion="listen" level={level} />
             </span>
             <span className="mds-voice-live mds-type-body" aria-hidden="true">{liveWord}</span>
             <span
@@ -435,7 +446,12 @@ export function VoiceInput({
         ) : converting ? (
           <Converting />
         ) : (
-          <span className="mds-voice-live mds-type-body" aria-hidden="true">{t('voice.moment')}</span>
+          <>
+            <span className="mds-voice-logo" aria-hidden="true">
+              <MicroLogo size={LOGO_SIZE} motion="arm" />
+            </span>
+            <span className="mds-voice-live mds-type-body" aria-hidden="true">{t('voice.moment')}</span>
+          </>
         )}
       </div>
       {live ? (

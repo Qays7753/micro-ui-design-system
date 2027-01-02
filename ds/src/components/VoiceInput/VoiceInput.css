@@ -62,37 +62,15 @@
   color: var(--mds-color-on-anchor);
 }
 
-/* The wave: 5 bars, transform: scaleY animates the level (§1.12-5). */
-.mds-voice-wave {
-  display: flex;
+/* 52 (2027-01-02, the owner's eye): the LOGO is the wave — the row's
+   middle seats <MicroLogo motion="listen"> (its own player drives the
+   pieces and the ring per r6), and `arm` stands open before the
+   capture. The old 5-bar column wave is gone with r6's approval of the
+   logo's own listen; the seat just holds the logo's own square. */
+.mds-voice-logo {
+  display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: var(--mds-space-4);
-  height: var(--mds-size-voice-bar-max);
-}
-
-.mds-voice-wave-bar {
-  inline-size: var(--mds-size-voice-bar-width);
-  block-size: var(--mds-size-voice-bar-max);
-  min-block-size: var(--mds-size-voice-bar-min);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-role-voice-wave);
-  transform-origin: center;
-  /* A8/F5.6 (ح36): the wave's update rides brand.listen.update (80) on
-     linear — the audio-follow rate, not the xs step. */
-  animation: mds-voice-wave var(--mds-motion-brand-listen-update) var(--mds-motion-ease-linear) infinite alternate;
-}
-
-/* A8/F5.5: the bars stagger on the ladder's step (motion.stagger.step —
-   30, was the old flat 20). */
-.mds-voice-wave-bar:nth-child(1) { animation-delay: calc(var(--mds-motion-stagger-step) * 0); }
-.mds-voice-wave-bar:nth-child(2) { animation-delay: calc(var(--mds-motion-stagger-step) * 2); }
-.mds-voice-wave-bar:nth-child(3) { animation-delay: calc(var(--mds-motion-stagger-step) * 1); }
-.mds-voice-wave-bar:nth-child(4) { animation-delay: calc(var(--mds-motion-stagger-step) * 3); }
-.mds-voice-wave-bar:nth-child(5) { animation-delay: calc(var(--mds-motion-stagger-step) * 0.5); }
-
-@keyframes mds-voice-wave {
-  from { transform: scaleY(0.35); }
-  to { transform: scaleY(1); }
 }
 
 /* The live text: one line truncated from the start (§1.12-6). */
@@ -193,11 +171,6 @@
   color: var(--mds-color-text-secondary);
 }
 
-/* BRIEF 23.14: reduced motion — the bars rest mid-length, the word says
-   «يسجّل». */
-@media (prefers-reduced-motion: reduce) {
-  .mds-voice-wave-bar {
-    animation: none;
-    transform: scaleY(0.5);
-  }
-}
+/* BRIEF 23.14: reduced motion — the logo's own reduced channel (r6 §10:
+   the line rests around it, the pieces all open their colour with the
+   voice) carries the whole story; nothing extra here. */

@@ -43,12 +43,17 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     expect(container.querySelector('.mds-icon-button')).toBeNull();
   });
 
-  it('§3.2: the recording row is «ألغِ» + the wave + «يسجّل» + the clock + ✓ — five bars on surface (criterion 2)', () => {
+  it('§3.2: the recording row is «ألغِ» + the wave + «يسجّل» + the clock + ✓ — the LOGO is the wave (52, micro-r6 listen)', () => {
     const { container } = render(<VoiceInput />);
     press(screen.getByRole('button', { name: ar['voice.start'].text }));
     const bar = container.querySelector('.mds-voice-bar') as HTMLElement;
     expect(bar).not.toBeNull();
-    expect(bar.querySelectorAll('.mds-voice-wave-bar')).toHaveLength(5);
+    // 52: the logo itself is the wave — motion="listen" follows `level`;
+    // the 5-bar column wave is gone.
+    const logo = bar.querySelector('.mds-voice-logo .mds-micro-logo') as HTMLElement;
+    expect(logo).not.toBeNull();
+    expect(logo.getAttribute('data-motion')).toBe('listen');
+    expect(bar.querySelector('.mds-voice-wave-bar')).toBeNull();
     // «ألغِ» at the start (bare) and ✓ at the end (the label rides
     // voice.stop «أنهِ التسجيل»); the old stop icon is gone.
     expect(screen.getByRole('button', { name: ar['voice.cancel'].text })).not.toBeNull();
@@ -188,7 +193,11 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     expect(seen[seen.length - 1]).toEqual([true, undefined]);
     const cluster = container.querySelector('.mds-voice-inline') as HTMLElement;
     expect(cluster).not.toBeNull();
-    expect(cluster.querySelector('.mds-voice-wave')).toBeNull();
+    // 52: while arming the logo stands OPEN (arm) — but no wave yet: the
+    // listen motion begins only at the capture (rule 4).
+    const logo = cluster.querySelector('.mds-voice-logo .mds-micro-logo') as HTMLElement;
+    expect(logo).not.toBeNull();
+    expect(logo.getAttribute('data-motion')).toBe('arm');
     expect(container.querySelector('.mds-voice-clock')).toBeNull();
     expect(container.querySelector('.mds-voice-finish')).toBeNull();
     expect(cluster.textContent).toContain(ar['voice.moment'].text);
@@ -205,7 +214,10 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     expect(seen.some((s) => s[0] === true && s[1] === undefined)).toBe(true);
     expect(seen[seen.length - 1]).toEqual([true, 'started']);
     const cluster = container.querySelector('.mds-voice-inline') as HTMLElement;
-    expect(cluster.querySelectorAll('.mds-voice-wave-bar')).toHaveLength(5);
+    // 52: the logo switched to listen — the wave is the logo itself
+    const logo = cluster.querySelector('.mds-voice-logo .mds-micro-logo') as HTMLElement;
+    expect(logo).not.toBeNull();
+    expect(logo.getAttribute('data-motion')).toBe('listen');
     expect(container.querySelector('.mds-voice-clock')).not.toBeNull();
     expect(container.querySelector('.mds-voice-finish')).not.toBeNull();
   });
@@ -285,7 +297,10 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     const cluster = container.querySelector('.mds-voice-inline') as HTMLElement;
     expect(cluster).not.toBeNull();
     expect(cluster.getAttribute('role')).toBe('status');
-    expect(cluster.querySelectorAll('.mds-voice-wave-bar').length).toBe(5);
+    expect(cluster.querySelectorAll('.mds-voice-wave-bar').length).toBe(0);
+    const logo = cluster.querySelector('.mds-voice-logo .mds-micro-logo') as HTMLElement;
+    expect(logo).not.toBeNull();
+    expect(logo.getAttribute('data-motion')).toBe('listen');
     expect(cluster.querySelector('.mds-voice-live')?.textContent).toBe(ar['voice.recordingWord'].text);
     expect(cluster.querySelector('.mds-voice-clock')).not.toBeNull();
     // «ألغِ» rides at the row's start and ✓ at its end (§3.2)
