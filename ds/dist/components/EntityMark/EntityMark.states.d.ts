@@ -5,5 +5,5 @@
  * (spec 3.1 §2.3.4, unit أ4): the src photo with its center crop and the
  * failed-load letter fallback.
  */
-export declare const EntityMarkStates: readonly ["initial", "sizes", "fundTypes", "approved", "pending", "withImage"];
+export declare const EntityMarkStates: readonly ["initial", "sizes", "accountSizes", "fundTypes", "approved", "pending", "withImage", "camera"];
 export type EntityMarkStateId = (typeof EntityMarkStates)[number];

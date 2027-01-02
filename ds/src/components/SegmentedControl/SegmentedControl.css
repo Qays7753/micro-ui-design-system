@@ -194,3 +194,35 @@
   min-height: var(--mds-size-segmented-compact);
   border-radius: var(--mds-radius-segment-rounded);
 }
+
+/* ═══ MICRO-ADMIN-C: بعرض كلامه، على اللابتوب وحده. breakpoint.laptop-min
+   = 1024 على جذر 16 = 64rem. دون هذا العرض لا يتغير شيء. ═══ */
+@media (min-width: 64rem) {
+  .mds-segmented--content {
+    /* الحاوي المقيس عرضه صفر من داخله، فلا يصلح لعرض يأتي من الكلام. */
+    container-type: normal;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .mds-segmented--content .mds-segmented-segment {
+    flex: 0 1 auto;
+    min-inline-size: var(--mds-size-segment-min-width);
+    max-inline-size: none;
+  }
+
+  /* المختار أعرض خطاً. كل اسم يحجز عرضه بالخط العريض من البداية، فلا
+     يتحرك الإطار ولا الأسماء حين يتغير الاختيار. */
+  .mds-segmented--content .mds-segmented-segment-label {
+    display: grid;
+  }
+
+  .mds-segmented--content .mds-segmented-segment-label::after {
+    content: attr(data-label);
+    block-size: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: var(--mds-type-label-strong-weight);
+  }
+}

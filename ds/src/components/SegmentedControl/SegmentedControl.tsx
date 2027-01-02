@@ -11,6 +11,8 @@
  *   every label is ONE line (long options ellipsize — the one-line contract).
  * - Every segment is ≥ 72 wide and they share the width equally when the
  *   control fills its container (23.20); 4 segments maximum.
+ * - MICRO-ADMIN-C: `layout="content"` sizes the control to its words from
+ *   breakpoint.laptop-min up; below it nothing changes.
  * - Selection is not color alone: the selected label is bold (label-strong)
  *   and the segment's aria-pressed/aria-checked state is announced (23.2).
  * - Press: surface-pressed background on the segment (23.2), no scale, no
@@ -35,6 +37,7 @@ export function SegmentedControl({
   disabled = false,
   equal = false,
   shape = 'pill',
+  layout = 'fill',
   label,
   className,
   id,
@@ -62,6 +65,7 @@ export function SegmentedControl({
         equal ? 'mds-segmented--equal' : '',
         /* البند 272: الشكل المستطيل المدوّر (نموذج V08 ‏.sg). */
         shape === 'rounded' ? 'mds-segmented--rounded' : '',
+        layout === 'content' ? 'mds-segmented--content' : '',
         className,
       ]
         .filter(Boolean)
@@ -78,6 +82,7 @@ export function SegmentedControl({
           selected={segment.value === value}
           disabled={disabled || segment.disabled === true}
           onChange={onChange}
+          content={layout === 'content'}
         />
       ))}
     </div>
@@ -90,11 +95,14 @@ function Segment({
   selected,
   disabled,
   onChange,
+  content,
 }: {
   segment: SegmentOption;
   selected: boolean;
   disabled: boolean;
   onChange: (value: string) => void;
+  /** بعرض كلامه: الاسم يحجز عرضه بالخط العريض (SegmentedControl.css). */
+  content: boolean;
 }) {
   const { isPressed, pressProps } = usePress({ onPress: () => onChange(segment.value), disabled });
   const classes = [
@@ -121,7 +129,7 @@ function Segment({
       {...pressProps}
     >
       {segment.leading ? <span className="mds-segmented-segment-icon" aria-hidden="true">{segment.leading}</span> : null}
-      <span className="mds-segmented-segment-label">{segment.label}</span>
+      <span className="mds-segmented-segment-label" data-label={content ? segment.label : undefined}>{segment.label}</span>
     </button>
   );
 }

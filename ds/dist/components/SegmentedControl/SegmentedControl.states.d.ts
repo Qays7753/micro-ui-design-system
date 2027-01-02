@@ -8,5 +8,5 @@
  * presses every visible button) — the gate exercises the disabled look by
  * flipping the native property.
  */
-export declare const SegmentedControlStates: readonly ["default", "selected", "pressed", "focused", "disabled", "threeSegments", "fourSegments", "withIcon", "rounded"];
+export declare const SegmentedControlStates: readonly ["default", "selected", "pressed", "focused", "disabled", "threeSegments", "fourSegments", "withIcon", "rounded", "contentWidth"];
 export type SegmentedControlStateId = (typeof SegmentedControlStates)[number];

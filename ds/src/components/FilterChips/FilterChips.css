@@ -132,8 +132,9 @@
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-surface);
-  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
-              border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  /* FIX-LIBRARY 49 (الوكيل 2، 2/1/2027): «مختار» is the fill alone (A14,
+     decision 49/Y7) — the reference paints the selected chip's colour at
+     once; the 0.12s colour fade was not approved and is gone. */
 }
 
 /* The selected chip (A14, Decision 49 / Y7): the anchor FILL with
@@ -293,12 +294,6 @@
   color: var(--mds-color-disabled-fg);
 }
 
-/* Reduced motion: the xs background/border fade stops (23.14). */
-@media (prefers-reduced-motion: reduce) {
-  .mds-filter-chip::after {
-    transition: none;
-  }
-}
 
 /* ==================================================================
    layout="cells"† + menu† — DESIGN-STANDARD-4.0 ADDENDUM-B (owner

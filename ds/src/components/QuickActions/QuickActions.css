@@ -275,12 +275,15 @@ a.mds-quick-actions-tile {
   flex: none;
   scroll-snap-align: start;
   /* R2/8 (31/12/2026): البلاطة تتسع لاسمها — العرض المحسوب أربعة في
-     الصف يبقى حده الأدنى، وعلى خط 200% تكبر البلاطة بقدر تسميتها
-     (كلمة واحدة لا تُقص ولا تركب جارتها) والدرج وحده يمتص العرض. */
-  width: max(
-    calc((100cqw - 4 * var(--mds-layout-chip-gap) - var(--mds-layout-scroll-peek-min)) / 4),
-    max-content
-  );
+     الصف يبقى أساس العرض، وعلى خط 200% تكبر البلاطة بقدر تسميتها
+     (كلمة واحدة لا تُقص ولا تركب جارتها) والدرج وحده يمتص العرض.
+     إصلاح 7 (02/01/2027): كان العرض `max(calc(…), max-content)` وهو CSS
+     غير صالح (الكلمة المفتاحية داخل max() تُسقط السطر كله —
+     `CSS.supports` = false) فانكمضت البلاطات إلى 36–54 بدل 72 المتساوية.
+     الصيغة الصحيحة: width بالمقدار المحسوب، وmin-width: max-content
+     يحمل قاعدة الاتساع نفسها. */
+  width: calc((100cqw - 4 * var(--mds-layout-chip-gap) - var(--mds-layout-scroll-peek-min)) / 4);
+  min-width: max-content;
   min-height: var(--mds-size-quick-drawer);
   padding-block: var(--mds-space-8);
   justify-content: center;

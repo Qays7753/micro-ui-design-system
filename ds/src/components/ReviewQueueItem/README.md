@@ -10,6 +10,6 @@
 - **`selected`**: العنصر المفتوح بجانب القائمة — قرص مدوّر (radius-md) بخلفية brand-selected-bg داخل البطاقة، والكلام على خطه (حاشية 8 من الجانبين).
 
 ```tsx
-<ReviewQueueItem label="قماش ساتان، لفّة 25 م" caption="تعديل عرض · مؤسسة الخطيب للأقمشة" age="3 أيام" ageTone="problem" onPress={open} />
+<ReviewQueueItem label="قماش ساتان، لفّة 25 م" caption="تعديل إعلان · مؤسسة الخطيب للأقمشة" age="3 أيام" ageTone="problem" onPress={open} />
 <ReviewQueueItem label="يزن القضاة" caption="سائق جديد · الزرقاء" age="10 دقائق" selected onPress={open} />
 ```

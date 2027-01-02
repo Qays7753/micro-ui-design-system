@@ -266,6 +266,17 @@
   white-space: nowrap;
 }
 
+/* FIX-LIBRARY 49 (الوكيل 2، 2/1/2027): the channel pair's label is the
+   BUTTON type — 16/24/600 as S14's .bt (measured on the reference: 16px,
+   600, line 24; the lab drew the sm label-strong 14/20). The old delivery
+   pair keeps #90's label-strong; this rule outranks it for the channel
+   pair only, sticky or not. */
+.mds-contact-bar--channel .mds-contact-bar-row .mds-contact-bar-link {
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+}
+
 .mds-contact-bar-channel-call {
   background-color: var(--mds-role-primary-bg);
   color: var(--mds-role-primary-ink);
