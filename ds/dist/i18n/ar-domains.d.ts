@@ -1218,11 +1218,11 @@ export declare const arDomains: {
     };
     readonly 'searchFilters.noResultMarket': {
         readonly kind: "help";
-        readonly text: "لا إعلان بهذا التحديد. السبب: «أقل من 10 د»";
+        readonly text: "لا إعلان بهذا التحديد. السبب: «في عمان»";
     };
     readonly 'searchFilters.removeCauseMarket': {
         readonly kind: "button";
-        readonly text: "أزل «أقل من 10 د»";
+        readonly text: "أزل «في عمان»";
     };
     readonly 'searchFilters.typeCartons': {
         readonly kind: "option";

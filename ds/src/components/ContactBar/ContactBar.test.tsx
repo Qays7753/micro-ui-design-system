@@ -327,3 +327,17 @@ describe('ContactBar pair="channel" + offline (13-market S14)', () => {
     expect(css).toContain('.mds-contact-bar--offline .mds-contact-bar-link');
   });
 });
+
+describe('FIX-LIBRARY 49 — the channel pair label is the button type (S14 .bt 16/600)', () => {
+  it('the channel rule sets the button size/line and outranks the sticky label-strong rule (#90) for the channel pair alone', () => {
+    const css = readFileSync(join(__dirname, 'ContactBar.css'), 'utf8');
+    const rule = css.match(/\.mds-contact-bar--channel \.mds-contact-bar-row \.mds-contact-bar-link\s*\{([^}]*)\}/);
+    expect(rule).not.toBeNull();
+    expect(rule![1]).toContain('font-size: var(--mds-type-button-size)');
+    expect(rule![1]).toContain('line-height: var(--mds-type-button-line)');
+    // the rule comes AFTER the sticky #90 rule in the file, so the channel pair wins at equal specificity
+    expect(css.indexOf('.mds-contact-bar--channel .mds-contact-bar-row .mds-contact-bar-link')).toBeGreaterThan(
+      css.indexOf('.mds-contact-bar--sticky .mds-contact-bar-row .mds-button'),
+    );
+  });
+});

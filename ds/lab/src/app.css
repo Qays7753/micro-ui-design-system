@@ -2128,6 +2128,14 @@ button.lab-pending:disabled {
   padding: 12px;
 }
 
+/* FIX-LIBRARY 84 (الوكيل 2): ست حالات في سطر الشارات الواحد فاضت عن 328
+   على الهاتف (عرض المستند 566 بدل 360) — السطر يلتف ولا يمدّ الصفحة. */
+.lab-badge-row--wrap {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding-block: var(--mds-space-8);
+}
+
 /* ── MICRO-R7 (micro-r7/4/01-logo-first): مسرح حركة أول دخول ──
    المتحوّل على المسرح يجعله الحاوية الحاصرة للطبقة الثابتة: الطبقة
    position: fixed داخل المسرح فتصبح نسبياً له (أي سلف بمتحوّل يصير

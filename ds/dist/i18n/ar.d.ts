@@ -74,7 +74,7 @@ export declare const arBase: {
     };
     readonly 'button.howCalculated': {
         readonly kind: "button";
-        readonly text: "كيف حُسبت؟";
+        readonly text: "كيف حُسب؟";
     };
     readonly 'button.hideAmounts': {
         readonly kind: "button";
@@ -6558,11 +6558,11 @@ export declare const ar: {
     };
     'searchFilters.noResultMarket': {
         readonly kind: "help";
-        readonly text: "لا إعلان بهذا التحديد. السبب: «أقل من 10 د»";
+        readonly text: "لا إعلان بهذا التحديد. السبب: «في عمان»";
     };
     'searchFilters.removeCauseMarket': {
         readonly kind: "button";
-        readonly text: "أزل «أقل من 10 د»";
+        readonly text: "أزل «في عمان»";
     };
     'searchFilters.typeCartons': {
         readonly kind: "option";
@@ -8274,7 +8274,7 @@ export declare const ar: {
     };
     'button.howCalculated': {
         readonly kind: "button";
-        readonly text: "كيف حُسبت؟";
+        readonly text: "كيف حُسب؟";
     };
     'button.hideAmounts': {
         readonly kind: "button";

@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { offersCountWord, SupplierHeader } from './SupplierHeader';
 
@@ -58,7 +60,10 @@ describe('SupplierHeader market options (A9 — السوق 2.1.6)', () => {
     );
     expect(container.querySelector('.mds-supplier-header--sm')).toBeTruthy();
     expect(container.querySelector('.mds-supplier-header-name')?.className).toContain('mds-type-body-strong');
-    expect(container.querySelector('.mds-supplier-header-verified')?.textContent).toBe(ar['supplier.verified'].text);
+    // FIX-LIBRARY 84 (13-market S12 .rw): «موثّق · 12 إعلانًا آخر» is ONE secondary line under the name
+    const caption = container.querySelector('.mds-supplier-header-caption');
+    expect(caption?.textContent).toContain(`${ar['supplier.verified'].text}\u00A0·\u00A012 إعلانًا آخر`);
+    expect(container.querySelector('.mds-supplier-header-verified')).toBeNull();
     const link = container.querySelector('.mds-supplier-header-link');
     expect(link?.getAttribute('href')).toBe('#m04');
     expect(link?.querySelector('svg')).toBeTruthy();
@@ -78,6 +83,22 @@ describe('SupplierHeader market options (A9 — السوق 2.1.6)', () => {
 });
 
 describe('SupplierHeader pressable row (هـ.3 — MICRO-VISUAL-POLISH-1.0)', () => {
+  it('FIX-LIBRARY 84 (S12 .rw): card draws the white card and the arrow alone; the md page header keeps «عرضاً»', () => {
+    const { container, unmount } = render(
+      <SupplierHeader size="sm" card label="مؤسسة الخطيب للتغليف" approved items={6} onPress={() => {}} />,
+    );
+    const root = container.querySelector('.mds-supplier-header') as HTMLElement;
+    expect(root.className).toContain('mds-supplier-header--card');
+    expect(container.querySelector('.mds-supplier-header-action-label')).toBeNull();
+    expect(container.querySelector('.mds-supplier-header-action svg')).toBeTruthy();
+    expect(container.querySelector('.mds-supplier-header-caption')?.textContent).toBe(`${ar['supplier.verified'].text}\u00A0·\u00A06 إعلانات أخرى`);
+    const css = readFileSync(join(__dirname, 'SupplierHeader.css'), 'utf8');
+    expect(css).toMatch(/\.mds-supplier-header--card\s*\{[^}]*--mds-radius-lg/);
+    unmount();
+    const md = render(<SupplierHeader label="مخبز الأصيل" items={12} />);
+    expect(md.container.querySelector('.mds-supplier-header-caption')?.textContent).toContain('12 عرضاً');
+  });
+
   it('onPress: الصف كله زر واحد — role=button ومساس لوحة المفاتيح Enter وSpace وذيل الفعل بالتسمية والسهم', async () => {
     const pressed: string[] = [];
     const { container } = render(
