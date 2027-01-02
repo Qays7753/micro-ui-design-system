@@ -474,7 +474,8 @@
 | المكوّن | المواصفات |
 |---|---|
 | `Metric` | تسمية `label` + قيمة `display-hero` + وحدة `body-strong` + سطر فرق (سهم وكلمة) + رابط مصدر `caption-strong` (23.8). التحميل هيكل رمادي، لا صفر |
-| `MetricSmall` | نفس التشريح بقيمة `number-lg` |
+| `MetricSmall` | نفس التشريح بقيمة `number-lg`. **MICRO-ADMIN/B (إصلاح 80):** `onPress` (الرقم يفتح القائمة التي حُسب منها — البطاقة نفسها الرابط، بلا Surface)، و`compare` (فترتان تحت الرقم بشريطين على مقياس واحد والفرق بالعدد لا بالنسبة)، و`disabled`، و`onRetry` |
+| `RecordTable` | **MICRO-ADMIN/B (إصلاح 80):** قائمة طويلة تُقارَن بأكثر من عمود ويُفتح منها سجل. على الحاسوب أعمدة مرتبة من رأس كل عمود، وعلى الهاتف سطران بأربعة أماكن يختارها التطبيق لكل عمود، والترتيب من زر واحد يفتح ورقة. «حمّل المزيد» في الأسفل مع «50 من 132»، وفشل التحميل لا يمسح الظاهر. **لا يُستعمل** لجدول يُقرأ (`DataTable`) ولا لقائمة قصيرة (`ObjectRow`) ولا لعناصر تنتظر قراراً (`ReviewQueueItem`) |
 | `Money` | القسم 8. صيغ: عادي، بإشارة، لك/عليك، مخفي (23.22) |
 | `AmountVisibilityToggle` | زر إخفاء المبالغ وإظهارها (23.22) |
 | `ObjectRow` | 72 (سطران) أو 56 (سطر). `EntityMark` 44 في البداية، وعنوان `body-strong` بسطر واحد، وسطر ثانٍ `caption`، وفي النهاية قيمة + `StatusBadge`. **بلا فواصل.** الضغط المطول = قائمة إجراءات؛ السحب الجانبي اختياري ودائماً له بديل |
@@ -1299,7 +1300,7 @@
 | الخاصية | القيم | ملاحظات |
 |---|---|---|
 | `size` | `sm` · `md` · `lg` | كل مكوّن يقبل جزءاً منها فقط، ويوثّقه. `Button`: `md` (52) و`sm` (44). `EntityMark`: `sm` (32) و`md` (44) و`lg` (64) |
-| `variant` | `primary` · `secondary` · `text` · `danger` | للأزرار فقط |
+| `variant` | `primary` · `secondary` · `text` · `danger` | للأزرار. **MICRO-ADMIN/B (إصلاح 80):** ولعمود `RecordTable`: `text` · `number` · `date`، ولمقارنة `MetricSmall`: `count` (الافتراضي) · `money` — بلا الاسم `kind` مطلقًا |
 | `tone` | `neutral` · `info` · `done` · `waiting` · `problem` | المعنى اللوني: `StatusBadge`، و`InlineBanner`، وسطر الفرق |
 | `state` | `idle` · `loading` · `error` · `empty` | حالة البيانات في المكوّن |
 | `saveState` | `draft` · `sending` · `saved` · `failed` | لـ`SaveState` وما يعرض حالة الحفظ |
@@ -1307,7 +1308,7 @@
 | `disabled` · `selected` · `draft` · `locked` | `true` / `false` | `locked` = مقفل للزائر |
 | `label` · `caption` · `value` | نص أو رقم | العنوان، والسطر الثاني، والقيمة. النص يُمرَّر من ملف النصوص |
 | `leading` · `trailing` | عنصر | ما في البداية (يمين) وما في النهاية (يسار) |
-| `onPress` · `onLongPress` · `onChange` · `onDismiss` · `onRetry` | دالة | أسماء الأحداث |
+| `onPress` · `onLongPress` · `onChange` · `onDismiss` · `onRetry` | دالة | أسماء الأحداث. **MICRO-ADMIN/B (إصلاح 80):** ومعها `onOpen` (فتح سجل من RecordTable) و`onSort` (طلب ترتيب عمود) |
 
 - **إخفاء المبالغ لا يُمرَّر كخاصية** لكل مكوّن، بل من سياق عام يوفره التطبيق (23.22).
 - **ممنوع:** خصائص لون أو مسافة أو حجم بقيم حرة (مثل `color="#..."` أو `padding={14}`).

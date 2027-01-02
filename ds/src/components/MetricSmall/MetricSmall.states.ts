@@ -7,6 +7,11 @@ export const MetricSmallStates = [
   'missing',
   'loading',
   'noDiff',
+  'press',
+  'disabled',
+  'compare',
+  'compareUnknown',
+  'failed',
 ] as const;
 
 export type MetricSmallStateId = (typeof MetricSmallStates)[number];
