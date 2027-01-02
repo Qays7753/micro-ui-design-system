@@ -4,6 +4,7 @@
 # تُؤخذ من merge-base مع origin/main لا من الـcommit، فلا يُضعف الفحص بتعديلها في الفرع:
 # قائمة الـcommit يجب أن تكون جزءاً من قائمة merge-base، وقائمة استثنائه لا تزيد عليها.
 # إن لم يكن في merge-base قائمة بعد (أول دفعة)، تُستعمل ملفات الـcommit نفسه.
+# مخرجات الفحص تُكتب في ملخص الخطوة (Summary) لتُقرأ من صفحة التشغيل بلا سجلات.
 name: sim-shape
 
 on:
@@ -52,15 +53,28 @@ jobs:
             git show "$MB:$D/ds-sim-shape.py"        > "$T/ds-sim-shape.py"
             git show "$MB:$D/sim-shape-baseline.txt" > "$T/sim-shape-baseline.txt"
             git show "$MB:$D/sim-shape-exempt.txt"   > "$T/sim-shape-exempt.txt"
-            echo "gate, baseline and exempt list: from the merge-base $MB"
+            echo "gate, baseline and exempt list: from the merge-base $MB" | tee /tmp/sim-shape-source.txt
             echo '== prove =='
-            python "$T/ds-sim-shape.py" --fixtures "$PWD/$D/fixtures/ds-sim-shape" --prove
+            python "$T/ds-sim-shape.py" --fixtures "$PWD/$D/fixtures/ds-sim-shape" --prove 2>&1 | tee /tmp/sim-shape-prove.log
             echo '== check =='
-            python "$T/ds-sim-shape.py" --target "$PWD" --trusted "$T"
+            python "$T/ds-sim-shape.py" --target "$PWD" --trusted "$T" 2>&1 | tee /tmp/sim-shape-check.log
           else
-            echo "merge-base has no baseline yet — using the commit's own files"
+            echo "merge-base has no baseline yet — using the commit's own files" | tee /tmp/sim-shape-source.txt
             echo '== prove =='
-            python "$D/ds-sim-shape.py" --prove
+            python "$D/ds-sim-shape.py" --prove 2>&1 | tee /tmp/sim-shape-prove.log
             echo '== check =='
-            python "$D/ds-sim-shape.py"
+            python "$D/ds-sim-shape.py" 2>&1 | tee /tmp/sim-shape-check.log
           fi
+      - name: Summary (the gate output, readable without the logs)
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## sim-shape"
+            echo
+            cat /tmp/sim-shape-source.txt 2>/dev/null || true
+            echo
+            echo '```'
+            cat /tmp/sim-shape-prove.log /tmp/sim-shape-check.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
