@@ -3,12 +3,13 @@
  * (BATCH2-SPECS §5.3 + market §2.1.4 / DESIGN-STANDARD-4.0 A9).
  *
  * The tiers of a listing detail: a three-column table — «من»، «إلى»،
- * «السعر للعبوة» — the last tier's «إلى» reads «فما فوق», the price
+ * «سعر {unit}» (the listing's real unit) — the last tier's «إلى» reads «فما فوق», the price
  * column is Money. Visitor: LockedDetails in the full shape (3 rows),
  * and NO number in the page (ق1). EDITING is PriceTierBuilder, NOT this.
  */
 import type { HTMLAttributes, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
+import type { PriceTierUnitForms } from '../PriceTierBuilder/index';
 export interface PriceTier {
     /** The tier's lower bound (quantity). */
     from: number;
@@ -35,8 +36,14 @@ export interface PriceTierTableProps extends HTMLAttributes<HTMLDivElement> {
      *  `range` keeps the three-column shape exactly as it was. */
     columns?: 'range' | 'from';
     /** The app's unit word riding the `from` cells («كراتين») — market
-     *  §2.1.4; ignored in the default `range` shape. */
+     *  §2.1.4; ignored in the default `range` shape. Also names the price
+     *  column's heading («سعر الكرتونة» — the bare word gets its article
+     *  from the dictionary; FIX-LIBRARY 83). */
     unit?: string;
+    /** The unit's catalog forms (the Builder's `unitForms`): when given,
+     *  `defined` («الكرتونة») names the price column exactly — for a unit
+     *  word that already carries its article, pass it here. */
+    unitForms?: PriceTierUnitForms;
     /** Market §2.1.4 + Decision 23 (ت10): highlights ONE row — the tier
      *  matching the calculator's quantity. The row's background is
      *  brand-signal-tint with the word «كميتك» (caption-strong,

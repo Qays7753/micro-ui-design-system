@@ -24,16 +24,17 @@ import {
   Money,
   PriceTierTable,
   QuantityStepper,
+  Surface,
   t,
 } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
 
 /* شرائح النموذج حرفياً (S12): من 2 رول ‏8.500، من 10 ‏7.500، من 50 ‏6.300
-   (بكسل PriceTier كما في حدائق السوق — قيمة "kit-n" للتعريف). */
+   — المبلغ بالدينار (FIX-LIBRARY 47: كانت 8500 فظهرت «8,500.000 د»). */
 const KIT_TIERS: readonly PriceTier[] = [
-  { value: 'kit-2', from: 2, price: 8500 },
-  { value: 'kit-10', from: 10, price: 7500 },
-  { value: 'kit-50', from: 50, price: 6300 },
+  { value: 'kit-2', from: 2, price: 8.5 },
+  { value: 'kit-10', from: 10, price: 7.5 },
+  { value: 'kit-50', from: 50, price: 6.3 },
 ];
 
 /** الشريحة المطابقة لعددٍ ما: آخر شريحة يبلغها العدد (كما تحسب الشاشة). */
@@ -45,8 +46,10 @@ function tierIndexFor(qty: number, tiers: readonly PriceTier[]): number {
   return idx;
 }
 
-/** S12 .ts/.ti + .qt معاً: البطاقات تتبدّل مع العدّاد والمجموع يتبع
- *  الشريحة — عيّنة واحدة تثبت عقدَي المكوّنين باللمس الحقيقي. */
+/** S12 .pc كلها (FIX-LIBRARY 41): بطاقة السعر المعتمدة — Surface بيضاء
+ *  ‏328، استدارة 16، حشوة 12 — وفيها بطاقات الشرائح (الشريحة الداكنة تتبدّل
+ *  مع العدّاد) والعدّاد بوجهَي النموذج و«المجموع تقريباً» في طرف الصف.
+ *  عيّنة واحدة تثبت عقدَي المكوّنين باللمس الحقيقي. */
 function KitTierCardsGarden() {
   const [qty, setQty] = useState(2);
   const tierIndex = tierIndexFor(qty, KIT_TIERS);
@@ -55,14 +58,16 @@ function KitTierCardsGarden() {
     <div className="lab-garden" data-ds-check="market-kit-tiers">
       <div className="lab-row lab-row--full">
         <span className="lab-label">
-          {`أسعار الكمية ببطاقات S12 — الشريحة المختارة تتبدّل مع العدد (العدد ${qty} والشريحة ${tierIndex + 1} من ${KIT_TIERS.length})`}
+          {`السعر حسب الكمية — البطاقة الداكنة هي شريحة الكمية (${qty})`}
         </span>
-        <div className="lab-sheet-stage">
+        <Surface className="lab-market-price-card">
           <PriceTierTable
             variant="cards"
             unit="رول"
+            unitForms={{ singular: 'رول', plural: 'رولات', defined: 'الرول' }}
             items={KIT_TIERS}
             highlight={tierIndex}
+            size="sm"
           />
           <div className="lab-market-kit-qt">
             <QuantityStepper
@@ -71,12 +76,13 @@ function KitTierCardsGarden() {
               min={2}
               step={2}
               variant="face"
-              total={<Money value={estimate} />}
+              size="lg"
+              total={<Money size="inherit" value={estimate} />}
               totalLabel="المجموع تقريباً"
               onChange={setQty}
             />
           </div>
-        </div>
+        </Surface>
       </div>
     </div>
   );
@@ -86,23 +92,23 @@ function KitTierCardsGarden() {
  *  ومضاعف 2 كما في النموذج، و«−» تقف عند الحد. */
 function KitStepperTotalGarden() {
   const [qty, setQty] = useState(2);
-  const [hits, setHits] = useState(0);
   return (
     <div className="lab-garden" data-ds-check="market-kit-stepper">
       <div className="lab-row lab-row--full">
         <span className="lab-label">
-          عدّاد الكمية مع «المجموع تقريباً» (S12) — من أقل طلب 2 وبمضاعف 2، والسعر 8.500 للرول في الشريحة الأولى (نُقر {hits} مرة — العدد {qty})
+          {`عداد الكمية بالمضاعف 2 من أقل طلب 2 (العدد ${qty})`}
         </span>
-        <div className="lab-sheet-stage">
+        <div className="lab-market-kit-qt">
           <QuantityStepper
             label={t('market.quantityLabel', { unit: 'رول' })}
             value={qty}
             min={2}
             step={2}
             variant="face"
-            total={<Money value={qty * 8500} />}
+            size="lg"
+            total={<Money size="inherit" value={qty * 8.5} />}
             totalLabel="المجموع تقريباً"
-            onChange={(v) => { setQty(v); setHits((n) => n + 1); }}
+            onChange={setQty}
           />
         </div>
       </div>

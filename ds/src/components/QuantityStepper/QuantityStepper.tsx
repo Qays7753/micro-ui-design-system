@@ -149,6 +149,7 @@ export function QuantityStepper({
     'mds-quantity-stepper',
     disabled ? 'mds-quantity-stepper--disabled' : '',
     total !== undefined ? 'mds-quantity-stepper--with-total' : '',
+    variant === 'face' ? 'mds-quantity-stepper--face' : '',
     size === 'lg' ? 'mds-quantity-stepper--lg' : '',
     className,
   ]

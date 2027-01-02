@@ -550,7 +550,7 @@ export const arBase = {
   'tier.editRow': { kind: 'title', text: 'عدّل الشريحة' },
   'tier.from': { kind: 'badge', text: 'من كمية' },
   'tier.to': { kind: 'badge', text: 'إلى كمية' },
-  'tier.price': { kind: 'title', text: 'السعر للعبوة' },
+  'tier.price': { kind: 'title', text: 'سعر الوحدة' },
   'tier.upTo': { kind: 'badge', text: 'فما فوق' },
   'tier.range': { kind: 'title', text: '{from} إلى {to}' },
   'tier.rangeUp': { kind: 'title', text: '{from} فما فوق' },
@@ -562,6 +562,7 @@ export const arBase = {
   // A9 (السوق 2.1.11): نموذج «من كمية» وحدوده
   'tier.fromRow': { kind: 'title', text: 'من {from} {unit}' },
   'tier.priceOfUnit': { kind: 'badge', text: 'سعر {unit}' },
+  'tier.priceOfArticle': { kind: 'badge', text: 'سعر ال{unit}' },
   'tier.firstFromCaption': { kind: 'help', text: 'تبدأ من الحد الأدنى للطلب.' },
   'tier.errorNeedStart': { kind: 'error', text: 'أدخل كمية البداية' },
   'tier.errorAbovePrev': { kind: 'error', text: 'أدخل كمية أكبر من {n}.' },
