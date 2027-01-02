@@ -145,7 +145,7 @@ function AskComputedResultGarden() {
       {/* القرار 85 §2.6/§8: رقم النتيجة يأخذ لون معناه — الخسارة حمراء
           وبلا قيمة عادي. */}
       <AskComputedResult label="خسارتك هذا الشهر" value="140.000" trailing="د" direction="loss" items={SOURCE} />
-      {/* MICRO-R8: كلمة مكان الرقم («قادم») وفعل مكان «كيف حُسبت؟» —
+      {/* MICRO-R8: كلمة مكان الرقم («قادم») وفعل مكان «كيف حُسب؟» —
           القيم من المضيف والفعل يظهر نتيجته على الصفحة. */}
       <AskComputedResult
         label="الطلب 1175"

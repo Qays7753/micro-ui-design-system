@@ -14,7 +14,7 @@ export interface AskComputedResultProps extends Omit<HTMLAttributes<HTMLDivEleme
   value?: string;
   /** MICRO-R8: كلمة مكان الرقم («قادم»). تظهر بمقاس الرقم، ولا وحدة معها. */
   word?: string;
-  /** MICRO-R8: فعل مكان «كيف حُسبت؟» («افتح الطلب»). مع `word` وحدها. */
+  /** MICRO-R8: فعل مكان «كيف حُسب؟» («افتح الطلب»). مع `word` وحدها. */
   action?: { label: string; onPress: () => void };
   /** The value's money meaning (القرار 85 §2.6/§8): the «اسأل» result's
    *  number takes the meaning's color — in green / out petrol /
