@@ -41,7 +41,7 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     expect(screen.queryByText('مبيعات الأسبوع')).toBeNull();
     expect(container.querySelector('.mds-ask-computed-value')?.textContent).toContain('1,280');
     expect(screen.getByRole('button', { name: ar['sr.howCalculated'].text.replace('{label}', 'مبيعات الأسبوع') })).not.toBeNull();
-    /* ف21: «كيف حُسبت؟» بلا خط تحت — brand-text نصي، وبنموذج
+    /* ف21: «كيف حُسب؟» بلا خط تحت — brand-text نصي، وبنموذج
        الرحلة (.lnk) label-strong 14/600: لا `font: inherit` في CSS
        يلغي صنف النوع (قياس سابق: جسم 16/400). */
     const link = container.querySelector('.mds-ask-computed-link') as HTMLElement;
