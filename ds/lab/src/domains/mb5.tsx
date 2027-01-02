@@ -8,8 +8,9 @@
  * specimens follow the known fix list: no overflowing min-widths, 48
  * touch floors, wrap-not-clip at 200%, no horizontal overflow at 320.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
+  Button,
   CalendarPlusIcon,
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
@@ -31,24 +32,14 @@ function QuickActionsGarden() {
   ];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <QuickActions items={items} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
-        <QuickActions items={items.map((it, i) => ({ ...it, disabled: i % 2 === 1 }))} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
-        <QuickActions items={[]} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.h.qaList')}</span>
-        <QuickActions items={items} layout="list" onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
-      </div>
       {/* القرار 81ب (MICRO-FINANCE-UI-1.1 §2.3): درج الأزرار السريعة — ثمانية
           بالترتيب الثابت، أول أربعة كاملة و24 من الخامس،
           و«بيع» المميزة أولاً بأيقونة وزن Fill —
           وأيقونات §5: الطلب calendar-plus والسحب user-circle-minus
           والإيداع user-circle-plus، والتحصيل/السداد movement-in/out
-          والتحويل transfer (الربط من التطبيق — §8.2). */}
+          والتحويل transfer (الربط من التطبيق — §8.2).
+          إصلاح 8 (02/01/2027): الدرج المعتمد أول العرض؛ الرقائق الأربع
+          القديمة موسومة «قديم» فتخرج من المعرض وتبقى بالفهرس. */}
       <div className="lab-row lab-row--full"><span className="lab-label">الدرج (القرار 81ب)</span>
         <QuickActions
           layout="drawer"
@@ -56,15 +47,27 @@ function QuickActionsGarden() {
           items={[
             { value: 'sale', label: 'بيع', fullLabel: 'بيع مباشر', featured: true, icon: <OpSaleIcon weight="fill" /> },
             { value: 'collect', label: 'تحصيل', fullLabel: 'تحصيل من زبون', icon: <MovementInIcon /> },
-            { value: 'expense', label: 'مصروف', fullLabel: 'مصصروف أو شراء', icon: <OpExpenseIcon /> },
+            { value: 'expense', label: 'مصروف', fullLabel: 'مصروف أو شراء', icon: <OpExpenseIcon /> },
             { value: 'order', label: 'طلب', fullLabel: 'طلب جديد بموعد', icon: <CalendarPlusIcon /> },
             { value: 'pay', label: 'سداد', fullLabel: 'سداد دين عليك', icon: <MovementOutIcon /> },
             { value: 'withdraw', label: 'سحب', fullLabel: 'سحب لنفسك', icon: <UserCircleMinusIcon /> },
             { value: 'deposit', label: 'إيداع', fullLabel: 'إيداع من مالك', icon: <UserCirclePlusIcon /> },
-            { value: 'transfer', label: 'تحويل', fullLabel: 'تحول بين الصناديق', icon: <TransferIcon /> },
+            { value: 'transfer', label: 'تحويل', fullLabel: 'تحويل بين الصناديق', icon: <TransferIcon /> },
           ]}
           onPress={(v) => { setLast(`درج: ${v}`); setPresses((n) => n + 1); }}
         />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.h.qaList')}</span>
+        <QuickActions items={items} layout="list" onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <QuickActions items={[]} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — رقائق ما قبل القرار 81ب، بديلها الدرج</span>
+        <QuickActions items={items} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — معطّل (رقائق ما قبل 81ب)</span>
+        <QuickActions items={items.map((it, i) => ({ ...it, disabled: i % 2 === 1 }))} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{last ? `${last} (${presses})` : 'لم يُختر بعد'}</span></div>
     </div>
@@ -115,6 +118,12 @@ function ChoiceGridGarden() {
 function NameFieldGarden() {
   const [name, setName] = useState('');
   const [picked, setPicked] = useState('');
+  // إصلاح 14 (02/01/2027): حالة الاقتراحات ظاهرة — القائمة المفتوحة تحت
+  // الحقل كما في المحاكي (نموذج «اسم الزبون»)، وعدّها المعلن للقارئ
+  // بصيغة عربية صحيحة: «اقتراح واحد» عند المطابقة الواحدة (كانت
+  // «1 اقتراحات»). الزر يكتب الاسم ويُركِّز الحقل — الكتابة اليدوية
+  // تفعل مثلها.
+  const sugRef = useRef<HTMLDivElement>(null);
   // §2.3 item 10: the app's own data, in the app's order.
   const suggestions = [
     { value: 'سلمى الحوراني', caption: 'المتبقي 25.000 د' },
@@ -127,6 +136,26 @@ function NameFieldGarden() {
   ];
   return (
     <div>
+      <div className="lab-row lab-row--full" ref={sugRef} data-ds-check="name-field-suggestions">
+        <span className="lab-label">الاقتراحات — القائمة المفتوحة</span>
+        <NameField
+          label={t('manage.fCustomer')}
+          value={name}
+          onChange={setName}
+          suggestions={suggestions}
+          onSelect={setPicked}
+        />
+        <Button
+          variant="text"
+          size="sm"
+          onPress={() => {
+            setName('سلمى الحوراني');
+            sugRef.current?.querySelector('input')?.focus();
+          }}
+        >
+          اكتب اسمًا
+        </Button>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <NameField label={t('manage.fCustomer')} value={name} onChange={setName} suggestions={suggestions} onSelect={setPicked} />
       </div>

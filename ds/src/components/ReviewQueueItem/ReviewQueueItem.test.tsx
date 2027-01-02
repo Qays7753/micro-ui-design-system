@@ -13,10 +13,10 @@ const press = (el: Element) => {
 describe('ReviewQueueItem (BATCH2-SPECS §6.1)', () => {
   it('renders the row anatomy: mark, title, caption, age, dot', () => {
     const { container } = render(
-      <ReviewQueueItem label="طحين أبيض 50 كغ" caption="عرض جديد · مخبز الأصيل للجملة" age="3 ساعات" unread />,
+      <ReviewQueueItem label="طحين أبيض 50 كغ" caption="إعلان جديد · مخبز الأصيل للجملة" age="3 ساعات" unread />,
     );
     expect(screen.getByText('طحين أبيض 50 كغ')).not.toBeNull();
-    expect(screen.getByText('عرض جديد · مخبز الأصيل للجملة')).not.toBeNull();
+    expect(screen.getByText('إعلان جديد · مخبز الأصيل للجملة')).not.toBeNull();
     expect(screen.getByText(ar['review.sinceAgo'].text.replace('{duration}', '3 ساعات'))).not.toBeNull();
     expect(container.querySelector('.mds-review-queue-item-dot')).not.toBeNull();
     // C5 (#62): no mark by default — the queue row starts with its text;
@@ -33,14 +33,14 @@ describe('ReviewQueueItem (BATCH2-SPECS §6.1)', () => {
 
   it('the sr name reads the unread word first, «،» between the pieces (§6.1 item 7)', () => {
     render(
-      <ReviewQueueItem label="طحين أبيض 50 كغ" caption="عرض جديد · مخبز الأصيل للجملة" age="3 ساعات" unread onPress={() => {}} />,
+      <ReviewQueueItem label="طحين أبيض 50 كغ" caption="إعلان جديد · مخبز الأصيل للجملة" age="3 ساعات" unread onPress={() => {}} />,
     );
     const row = screen.getByRole('button');
     expect(row.getAttribute('aria-label')).toBe(
       [
         ar['sr.unread'].text,
         'طحين أبيض 50 كغ',
-        'عرض جديد · مخبز الأصيل للجملة',
+        'إعلان جديد · مخبز الأصيل للجملة',
         ar['review.sinceAgo'].text.replace('{duration}', '3 ساعات'),
       ].join(ar['sr.listSeparator'].text),
     );

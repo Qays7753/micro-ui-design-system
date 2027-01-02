@@ -228,6 +228,9 @@ export const arBase = {
   'banner.offline': { kind: 'error', text: 'انقطع الاتصال بالإنترنت' },
   'banner.backOnline': { kind: 'help', text: 'عاد الاتصال، لديك مسودة' },
   'banner.permission': { kind: 'help', text: 'هذا خارج صلاحياتك في هذا المشروع' },
+  // إصلاح 86 (02/01/2027): نص شريط الانتظار كما في المحاكي المعتمد
+  // (CommonScreens — الشاشات المشتركة): «الإشعارات مغلقة. قد تفوتك طلبات.»
+  'banner.notificationsClosed': { kind: 'help', text: 'الإشعارات مغلقة. قد تفوتك طلبات.' },
   'errorState.loadFailed': { kind: 'error', text: 'تعذّر تحميل البيانات. أعد المحاولة.' },
   'errorState.updatedAt': { kind: 'help', text: 'آخر تحديث {time}' },
 
@@ -1267,6 +1270,8 @@ export const arBase = {
   'state.fundTypes': { kind: 'badge', text: 'أنواع الصناديق' },
   'state.badged': { kind: 'badge', text: 'بشارة تحقق' },
   'state.withImage': { kind: 'badge', text: 'صورة الكيان' },
+  'state.accountSizes': { kind: 'badge', text: 'مقاسات صفحات الحساب' },
+  'state.cameraBadge': { kind: 'badge', text: 'شارة الكاميرا' },
   'state.imageFallback': { kind: 'badge', text: 'حرف بديل' },
   'state.single': { kind: 'badge', text: 'صورة واحدة' },
   'title.button': { kind: 'title', text: 'الزر' },
@@ -1670,6 +1675,9 @@ export const pluralNouns = {
   // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count
   // words — «لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلبًا».
   dayOrders: { zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: 'طلبات', many: 'طلبًا' },
+  // إصلاح 14 (02/01/2027): عدّ اقتراحات حقل الاسم بصيغة عربية صحيحة —
+  // «اقتراح واحد» و«اقتراحان» بدل «1 اقتراحات» (24.8).
+  suggestions: { zero: 'لا اقتراحات', one: 'اقتراح واحد', two: 'اقتراحان', few: 'اقتراحات', many: 'اقتراحًا' },
   // PriceTierBuilder (السوق 2.1.11): the counted tier of the minimum
   // hint «أضف {count} على الأقل» — the dual is the accusative after
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).

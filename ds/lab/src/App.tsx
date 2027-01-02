@@ -2325,6 +2325,42 @@ const NOTIF_DEMO_IDS = {
             <EntityMark size="md" value={parties[0]} data-ds-check="entity-mark-md" />
             <EntityMark size="lg" value={parties[0]} data-ds-check="entity-mark-lg" />
           </div>
+          {/* إصلاح 12 (02/01/2027): مقاسا صفحات الحساب المعتمدة (البند 280،
+              MICRO-PANEL-2.0 K05 وK08): md-lg = 56 «صورتك» وxl = 112 بطاقة
+              صورة المشروع — بصورة وبحرف أول كنموذجي الحالتين. */}
+          <div className="lab-row" data-ds-check="entity-account-sizes">
+            <span className="lab-label">{t('state.accountSizes')}</span>
+            <span className="lab-entity">
+              <EntityMark size="md-lg" src={ENTITY_PHOTO_MD} data-ds-check="entity-mark-56" />
+              <span className="lab-name">56 — صورتك</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="md-lg" value={parties[0]} />
+              <span className="lab-name">56 — الحرف</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="xl" src={ENTITY_PHOTO_MD} data-ds-check="entity-mark-112" />
+              <span className="lab-name">112 — صورة المشروع</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="xl" value={parties[0]} />
+              <span className="lab-name">112 — الحرف</span>
+            </span>
+          </div>
+          {/* إصلاح 12: شارة الكاميرا (ACCOUNT-PANEL-1.0 §4.2): على 64 برأس
+              اللوحة — «أضف» بلا صورة و«غيّر» مع صورة. الاسم الذي يقرأه
+              القارئ على الزر في التطبيق؛ العيّنة شكلية. */}
+          <div className="lab-row" data-ds-check="entity-camera">
+            <span className="lab-label">{t('state.cameraBadge')}</span>
+            <span className="lab-entity">
+              <EntityMark size="lg" camera value={parties[0]} data-ds-check="entity-camera-add" />
+              <span className="lab-name">أضف — بلا صورة</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="lg" camera src={ENTITY_PHOTO_MD} data-ds-check="entity-camera-change" />
+              <span className="lab-name">غيّر — مع صورة</span>
+            </span>
+          </div>
           <div className="lab-row" data-ds-check="entity-object">
             <span className="lab-label">{t('state.fundTypes')}</span>
             {funds.map((fund) => {
@@ -2519,6 +2555,22 @@ const NOTIF_DEMO_IDS = {
               <NotificationsIcon />
             </IconButton>
           </div>
+          {/* إصلاح 75 (02/01/2027): كل أنواع الزر المعتمدة ظاهرة —
+              `primary` (زر «+» الممتلئ لصف الشهر في «الطلبات»،
+              MICRO-ORDERS-CALENDAR أ4 القرار 5) والحالة المعطّلة،
+              مع الأنواع الثلاثة الباقية فوق. */}
+          <div className="lab-row">
+            <span className="lab-label">ممتلئ — orders</span>
+            <IconButton label="طلب جديد" variant="primary" onPress={() => setToastText('طلب جديد')}>
+              <PlusIcon size={24} weight="fill" />
+            </IconButton>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.disabled')}</span>
+            <IconButton label={t('button.back')} disabled>
+              <BackIcon />
+            </IconButton>
+          </div>
           <div className="lab-row lab-row--full" data-ds-check="delivery-icons">
             <span className="lab-label">{t('state.deliveryIcons')}</span>
             {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
@@ -2566,11 +2618,14 @@ const NOTIF_DEMO_IDS = {
         {/* ---- TextField (BRIEF 9.3, 23.24(10)) ---- */}
         <section className="lab-section" id="text-field">
           <h2 className="lab-title">{t('lab.h.textField')}<span className="lab-tech">{t('title.textField')}</span></h2>
+          {/* إصلاح 17 (02/01/2027): لكل عينة تسميتها — «اسم المورد» كان
+              مكررًا في الستّ. القصة واحدة من نموذج واقعي: الاسم والهاتف
+              والمورد والزبون والملاحظة. */}
           <div className="lab-row">
-            <TextField id="field-supplier" label={t('field.supplier')} data-ds-check="text-field" />
+            <TextField id="field-supplier" label={t('manage.fName')} data-ds-check="text-field" />
           </div>
           <div className="lab-row">
-            <TextField id="field-phone" label={t('field.supplier')} placeholder={t('placeholder.phone')} />
+            <TextField id="field-phone" label={t('kv.phone')} placeholder={t('placeholder.phone')} />
           </div>
           <div className="lab-row">
             <TextField id="field-hint" label={t('field.supplier')} caption={t('help.supplierName')} />
@@ -2578,13 +2633,13 @@ const NOTIF_DEMO_IDS = {
           {/* Rule 67 (lesson sweep): optional fields ALONE carry the «اختياري»
               mark after the label, one uniform shape — required never marked. */}
           <div className="lab-row">
-            <TextField id="field-optional" label={t('field.supplier')} optional />
+            <TextField id="field-optional" label={t('f.note')} optional />
           </div>
           <div className="lab-row">
-            <TextField id="field-error" label={t('field.supplier')} state="error" caption={t('error.phoneFormat')} />
+            <TextField id="field-error" label={t('manage.fCustomer')} state="error" caption={t('manage.errNameRequired')} />
           </div>
           <div className="lab-row">
-            <TextField id="field-disabled" label={t('field.supplier')} disabled />
+            <TextField id="field-disabled" label={t('manage.fSupplier')} disabled />
           </div>
         </section>
 
@@ -3766,6 +3821,17 @@ const NOTIF_DEMO_IDS = {
               <InlineBanner tone="offline" label={t('banner.offline')} />
             </div>
           </div>
+          {/* إصلاح 86 (02/01/2027): نغمة الانتظار الصفراء بشريطها
+              الكامل — كما في المحاكي (CommonScreens: «الإشعارات مغلقة.
+              قد تفوتك طلبات.» — ساعة Regular يمين النص على الزوج الأصفر
+              rgb(138,82,0) على rgb(255,243,214)). كانت غائبة من العينات
+              إلا في بطاقات مانج المدمجة. */}
+          <div className="lab-row lab-row--full" data-ds-check="inline-banner-waiting">
+            <span className="lab-label">{t('badge.waiting')}</span>
+            <div className="lab-inline-banner-stage">
+              <InlineBanner tone="waiting" label={t('banner.notificationsClosed')} />
+            </div>
+          </div>
           {/* 276/3: size="sm" — الشريط المدمج في تدفق الصفحة (نموذج J13/J14/J15
               في رحلة الدخول): هامش 8/12 واستدارة radius-md وحشوة 10/12
               وأيقونة 22. */}
@@ -3853,6 +3919,27 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('button.undo')}</span>
             <div className="lab-toast-stage">
               <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
+            </div>
+          </div>
+          {/* إصلاح 13 (02/01/2027): الصيغة بفعلين — «عرض» و«تراجع»
+              (أمر المالك 29/12/2026، والنموذج المحاكي SavedNotice):
+              نص أزرار on-dark في مقعد الأفعال نفسه بفجوة space-4،
+              والمدة 5 ثوان كصيغة التراجع. «عرض» بوجهة في التطبيق؛
+              العيّنة تعيد تشغيل الإشعار بمفتاح. */}
+          <div className="lab-row lab-row--full" data-ds-check="toast-two-actions">
+            <span className="lab-label">بفعلين — «عرض» و«تراجع»</span>
+            <div className="lab-toast-stage">
+              <Toast
+                key={toastUndoKey}
+                label={t('toast.movementSaved')}
+                trailing={
+                  <>
+                    <Button variant="text" size="sm" mode="on-dark" onClick={() => setToastUndoKey(k => k + 1)}>عرض</Button>
+                    <Button variant="text" size="sm" mode="on-dark" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>
+                  </>
+                }
+                onDismiss={() => {}}
+              />
             </div>
           </div>
           {/* البند 4 (جولة المكوّنات): نص طويل — يلتف على سطرين عند خط
@@ -4720,14 +4807,22 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <Surface>
-              <Toggle label={t('button.hideAmounts')} caption={t('banner.permission')} selected={toggleDemo} onChange={setToggleDemo} />
+              {/* إصلاح 17 (02/01/2027): سطر المفتاح المعتمد (MICRO-TOGGLE-1.0
+                  §6): «المبالغ ظاهرة الآن / مخفية الآن» يتغير مع المفتاح —
+                  لا جملة الصلاحيات (كانت غلطًا منذ الجولة الأولى). */}
+              <Toggle
+                label={t('button.hideAmounts')}
+                caption={toggleDemo ? t('panel.amountsHiddenNow') : t('panel.amountsShownNow')}
+                selected={toggleDemo}
+                onChange={setToggleDemo}
+              />
               <Toggle label={t('avail.available')} selected={toggleDemo2} onChange={setToggleDemo2} data-ds-check="toggle" />
             </Surface>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.disabled')}</span>
             <Surface>
-              <Toggle label={t('button.hideAmounts')} selected disabled />
+              <Toggle label={t('button.hideAmounts')} caption={t('panel.amountsHiddenNow')} selected disabled />
             </Surface>
           </div>
         </section>
@@ -6086,6 +6181,26 @@ const NOTIF_DEMO_IDS = {
         <section className="lab-section" id="key-value-list">
           <h2 className="lab-title">{t('lab.h.keyValueList')}<span className="lab-tech">{t('title.keyValueList')}</span></h2>
           <p className="lab-note">{t('lab.keyValueListHint')}</p>
+          {/* إصلاح 11 (02/01/2027): الشكل المعتمد أولًا — الاسم يمين
+              والقيمة يسار (layout=inline، قرار R3/5) قبل الشكل المكدّس. */}
+          {/* R3/5 (الوكيل الخامس، 1/1/2027): صف واحد — الاسم في الطرف
+              والقيمة في الطرف المقابل وخط شعري بين الصفوف، داخل بطاقة
+              Surface (نموذج design-kit/8-edit-movement ‏V01 ‎.sf/.ln:
+              تفاصيل الحركة). البطاقة يركّبها التطبيق حول القائمة. */}
+          <div className="lab-row lab-row--full" data-ds-check="key-value-inline">
+            <span className="lab-label">صف واحد داخل بطاقة — layout=inline</span>
+            <Surface>
+              <KeyValueList
+                layout="inline"
+                items={[
+                  { label: 'النوع', value: 'مصروف، مواد خام' },
+                  { label: 'من', value: 'الكاش' },
+                  { label: 'متى', value: '27/11/2026، 12:00 م' },
+                  { label: 'ملاحظة', value: 'خيوط وأزرار' },
+                ]}
+              />
+            </Surface>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             {/* §1.15-10's data: the phone, the region, the longest name
@@ -6108,24 +6223,6 @@ const NOTIF_DEMO_IDS = {
             <Well>
               <KeyValueList items={[]} state="loading" />
             </Well>
-          </div>
-          {/* R3/5 (الوكيل الخامس، 1/1/2027): صف واحد — الاسم في الطرف
-              والقيمة في الطرف المقابل وخط شعري بين الصفوف، داخل بطاقة
-              Surface (نموذج design-kit/8-edit-movement ‏V01 ‎.sf/.ln:
-              تفاصيل الحركة). البطاقة يركّبها التطبيق حول القائمة. */}
-          <div className="lab-row lab-row--full" data-ds-check="key-value-inline">
-            <span className="lab-label">صف واحد داخل بطاقة — layout=inline</span>
-            <Surface>
-              <KeyValueList
-                layout="inline"
-                items={[
-                  { label: 'النوع', value: 'مصروف، مواد خام' },
-                  { label: 'من', value: 'الكاش' },
-                  { label: 'متى', value: '27/11/2026، 12:00 م' },
-                  { label: 'ملاحظة', value: 'خيوط وأزرار' },
-                ]}
-              />
-            </Surface>
           </div>
         </section>
 

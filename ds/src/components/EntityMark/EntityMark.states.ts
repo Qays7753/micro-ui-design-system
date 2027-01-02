@@ -8,10 +8,12 @@
 export const EntityMarkStates = [
   'initial',
   'sizes',
+  'accountSizes',
   'fundTypes',
   'approved',
   'pending',
   'withImage',
+  'camera',
 ] as const;
 
 export type EntityMarkStateId = (typeof EntityMarkStates)[number];

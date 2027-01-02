@@ -111,3 +111,14 @@ describe('NameField border (lib-review R2/19 — one border for every field)', (
     expect(rule).not.toContain('solid var(--mds-color-surface-edge)');
   });
 });
+
+describe('NameField suggestions count (إصلاح 14 — correct Arabic plural, 24.8)', () => {
+  it('the polite count is pluralAr with the suggestions noun — «اقتراح واحد» not «1 اقتراحات»', () => {
+    const src = readFileSync(join(__dirname, 'NameField.tsx'), 'utf8');
+    expect(src).toContain("pluralAr(rows.length, pluralNouns.suggestions)");
+    expect(src).not.toContain("t('sr.suggestions'");
+    // The dictionary carries the six plural forms.
+    const ar = readFileSync(join(__dirname, '../../i18n/ar.ts'), 'utf8');
+    expect(ar).toContain("suggestions: { zero: 'لا اقتراحات', one: 'اقتراح واحد', two: 'اقتراحان', few: 'اقتراحات', many: 'اقتراحًا' }");
+  });
+});
