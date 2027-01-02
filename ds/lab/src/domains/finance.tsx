@@ -20,8 +20,10 @@ import type { MoneyQuadCell } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
 
-const CASH = ar['fund.cashDrawer'].text;
-const BANK = ar['fund.bankAccount'].text;
+/* البند 33: كلمتا الصندوقين المعتمدتان (قرار الصندوقين 89 + ملف
+   31/12) — لا «درج النقد» ولا «الحساب البنكي» في العيّنات الحية. */
+const CASH = ar['f.cash'].text;
+const BANK = ar['f.account'].text;
 const WALLET = ar['fund.walletName'].text;
 
 function MovementRowGarden() {
@@ -67,7 +69,7 @@ function MovementRowGarden() {
           الصفر» بلون التنبيه، والتاريخ في السطر الثاني. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeBelowZero'].text}</span>
         <Surface>
-          <MovementRow label="إيجار المحل" caption="المحفظة" value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="24/12" onPress={press} />
+          <MovementRow label="إيجار المحل" caption="نقد" value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="24/12" onPress={press} />
         </Surface>
       </div>
       {/* المبالغ الكبيرة: سبع خانات لا تُقص والفلس صغير 75% (R06/R13). */}
@@ -134,7 +136,7 @@ function TransferRowGarden() {
           (06-rows §1). */}
       <div className="lab-row lab-row--full"><span className="lab-label">مسار طويل يمشي (06-rows)</span>
         <Surface>
-          <TransferRow from="درج النقد الرئيسي في الفرع الأول بوسط البلد" to="الحساب البنكي" value="45.750" time="26/11" onPress={() => setPressed(pressed + 1)} />
+          <TransferRow from="صندوق النقد الرئيسي في الفرع الأول بوسط البلد" to="الحساب البنكي" value="45.750" time="26/11" onPress={() => setPressed(pressed + 1)} />
         </Surface>
       </div>
       {/* المبالغ الكبيرة: سبع خانات بفلس صغير (R06/R13). */}
@@ -432,6 +434,16 @@ function MoneyQuadGarden() {
         { ...forYou, value: '1,257,500.500' },
         { ...against, value: '4,472,000.000' },
       ], { label: 'يبقى لك', value: '1,057,250' })}
+      {/* البند 37 (Q08): صندوق تحت الصفر — بيانات الحالة نفسها من
+          المرجع: نقد −120.500 حمراء بلا إشارة زائدة، والوسط موجب
+          «يبقى لك» (44.000 = −120.500 + 1,379.000 + 257.500 −
+          1,472.000). */}
+      {quadOf('صندوق تحت الصفر — القطعة الحمراء (Q08)', [
+        { ...cash, value: '-120.500' },
+        account,
+        forYou,
+        against,
+      ], { label: 'يبقى لك', value: '44.000' })}
       {quadOf('الحساب غير معروف — «—» لا صفر (Q07)', [
         cash,
         { ...account, value: null },

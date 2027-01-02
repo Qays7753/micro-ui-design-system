@@ -1286,7 +1286,7 @@ export declare const arBase: {
     };
     readonly 'fundLab.chipsFund': {
         readonly kind: "badge";
-        readonly text: "ثلاثة صناديق";
+        readonly text: "صندوقان";
     };
     readonly 'fundLab.manyFunds': {
         readonly kind: "badge";
@@ -9482,7 +9482,7 @@ export declare const ar: {
     };
     'fundLab.chipsFund': {
         readonly kind: "badge";
-        readonly text: "ثلاثة صناديق";
+        readonly text: "صندوقان";
     };
     'fundLab.manyFunds': {
         readonly kind: "badge";

@@ -439,7 +439,7 @@ export const arBase = {
   'lab.h.fundPicker': { kind: 'title', text: 'اختيار الصندوق' },
   'lab.fundPickerHint': { kind: 'help', text: 'الشكل يتبع عدد الصناديق.' },
   'fundLab.oneFund': { kind: 'badge', text: 'صندوق واحد' },
-  'fundLab.chipsFund': { kind: 'badge', text: 'ثلاثة صناديق' },
+  'fundLab.chipsFund': { kind: 'badge', text: 'صندوقان' },
   'fundLab.manyFunds': { kind: 'badge', text: 'خمسة صناديق' },
   'fundLab.transferPair': { kind: 'badge', text: 'زوج تحويل' },
   // PhotoUploader (§1.11 + addendum §2.3).

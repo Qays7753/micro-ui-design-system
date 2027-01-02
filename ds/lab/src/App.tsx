@@ -22,7 +22,7 @@ import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTION
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, DateLine, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, areas, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -210,63 +210,149 @@ const SECTIONS: { id: string; name: string }[] = [
 ];
 
 /**
- * K1 (DESIGN-STANDARD-4.0, A4) — the title+search box garden: the bar's
- * own middle with the live search flow. The sample owns its query, its
- * results and its recents EXACTLY the way a screen would (K1.3: the
- * library stores nothing) — the recents list grows from real submitted
- * searches, the states ride the live draft, and the applied row proves
- * the filtered screen.
+ * البند 19 (تدقيق 2/1/2027): شريط الشاشة المعتمد (MICRO-SEARCH-1.0) —
+ * القائمة والجرس ومربع اسم الصفحة الذي يكبر بحثاً حقيقياً في «الطلبات»:
+ * يفتح فيضغط الحقل، والكتابة تُظهر نتائج حية بجزئها المطابق عريضاً،
+ * وبلا نتائج سطر «لا يوجد … في الطلبات»، و«بحثت عنه» للسابقة وكل
+ * سطر فيه «✕»، وبعد «بحث» يعود المربع إلى اسمه وحدّه بلون brand-text،
+ * وتحت الشريط شارة الكلمة (§7). زر القائمة يفتح لوحة الحساب المعتمدة
+ * وحدها (البند 20: لا قائمة جانبية غلط). شكل K1 القديم (البحث داخل
+ * ContextBar) معلَّم «قديم» فتخفيه قاعدة المعرض، والكود باقٍ.
  */
 function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: () => void }) {
-  const [query, setQuery] = useState('');
-  const [applied, setApplied] = useState<string | null>(null);
-  const [state, setState] = useState<'idle' | 'loading' | 'empty' | 'error'>('idle');
-  const [recents, setRecents] = useState<string[]>(['فستان سهرة', 'سلمى الحوراني']);
-  const runSearch = (text: string) => {
-    if (!text) { setState('idle'); return; }
-    setState('loading');
-    setTimeout(() => setState(text.includes('؟') ? 'error' : 'empty'), 400);
+  const ORDERS = [
+    { label: 'كراتين تغليف — حجز 1042', caption: 'مخبز الأصيل للجملة', trailing: 'الغد 9:00 ص' },
+    { label: 'سلمى الحوراني — طلب 1172', caption: 'وارد 187 دينار و500 فلس', trailing: 'اليوم 11:53 ص' },
+    { label: 'رنا العبادي — طلب 1041', caption: '150 حبة', trailing: 'أمس' },
+    { label: 'أبو محمد — طلب 989', caption: 'جملة الخميس', trailing: 'الأحد' },
+  ];
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState('');
+  const [appliedWord, setAppliedWord] = useState<string | null>(null);
+  const [recents, setRecents] = useState<string[]>(['كراتين', 'سلمى الحوراني']);
+  const query = value.trim();
+  const matches = query ? ORDERS.filter((o) => `${o.label} ${o.caption}`.includes(query)) : [];
+  const mark = (text: string) => {
+    const at = query ? text.indexOf(query) : -1;
+    return at < 0 ? text : <>{text.slice(0, at)}<strong>{query}</strong>{text.slice(at + query.length)}</>;
   };
-  /* 121: the × of a recent row must stay pressable WHILE results show —
-     the garden opens with results rendered (the clear-all row) so the
-     stacking is visible on the page itself: the recents first, then the
-     panel with «امسح الكل» UNDER them, never covering them. */
-  const [withResults, setWithResults] = useState(true);
+  const submit = (word: string) => {
+    const clean = word.trim();
+    if (!clean) return;
+    setAppliedWord(clean);
+    setValue(clean);
+    setRecents((list) => [clean, ...list.filter((x) => x !== clean)].slice(0, 5));
+    setOpen(false);
+  };
   return (
     <div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين)، والعمليات الأخيرة برأس قسمها «عمليات البحث الأخيرة» وزر حذفها الهادئ بلا دائرة (R2-S5) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
-        <div className="lab-bar-stage" data-ds-check="context-bar-search">
+        <span className="lab-label">الشريط المعتمد: المربع يكبر بحثاً في «الطلبات» — نتائج بجزئها المطابق عريضاً، وبلا نتائج «لا يوجد»، و«بحثت عنه»، وبعد البحث شارة الكلمة تحت الشريط</span>
+        <div className="lab-search-page-stage" data-ds-check="context-bar-search">
+          <PageSearch
+            title="الطلبات"
+            prefix="ابحث في"
+            openLabel="الطلبات. اضغط للبحث في الطلبات"
+            inputLabel="ابحث في الطلبات"
+            cancelText="إلغاء"
+            clearLabel="امسح"
+            open={open}
+            value={value}
+            applied={Boolean(appliedWord)}
+            start={<IconButton label="القائمة" aria-haspopup="dialog" onPress={onMenu}><MenuIcon /></IconButton>}
+            end={<><NotificationsBell count={2} label="الإشعارات" onPress={() => {}} /><AskButton onPress={onAsk} /></>}
+            results={query ? (
+              matches.length ? (
+                <div className="lab-search-panel">
+                  <p className="lab-search-panel-note">في الطلبات فقط</p>
+                  <Surface>
+                    {matches.map((o) => (
+                      <ObjectRow key={o.label} label={mark(o.label)} caption={mark(o.caption)} trailing={o.trailing} onPress={() => {}} />
+                    ))}
+                  </Surface>
+                </div>
+              ) : (
+                <div className="lab-search-panel">
+                  <p className="lab-search-panel-note">لا يوجد «{query}» في الطلبات</p>
+                  <p className="lab-search-panel-note">هذا البحث في هذه الصفحة فقط. جرّب كلمة أقصر.</p>
+                </div>
+              )
+            ) : (
+              <div className="lab-search-panel">
+                <p className="lab-search-panel-note">بحثت عنه</p>
+                <Surface>
+                  {recents.map((word) => (
+                    <ObjectRow
+                      key={word}
+                      label={word}
+                      trailing={(
+                        <button
+                          type="button"
+                          className="lab-key"
+                          aria-label={`امسح ${word}`}
+                          onClick={(event) => { event.stopPropagation(); setRecents((list) => list.filter((x) => x !== word)); }}
+                        >
+                          ✕
+                        </button>
+                      )}
+                      onPress={() => { setValue(word); setOpen(true); }}
+                    />
+                  ))}
+                </Surface>
+              </div>
+            )}
+            navigation={(
+              <nav className="lab-search-nav" aria-label="التنقل">
+                <button type="button">السوق</button>
+                <button type="button">المالية</button>
+                <button type="button">الطلبات</button>
+              </nav>
+            )}
+            onOpen={() => setOpen(true)}
+            onCancel={() => { setOpen(false); setValue(appliedWord ?? ''); }}
+            onValueChange={setValue}
+            onSubmit={submit}
+          >
+            <div className="lab-search-page-body">
+              {appliedWord ? (
+                <FilterChips
+                  layout="applied"
+                  label="كلمة البحث المعتمدة"
+                  leading={[{ value: 'word', label: appliedWord }]}
+                  value={['word']}
+                  onChange={() => { setAppliedWord(null); setValue(''); }}
+                />
+              ) : null}
+              <Surface>
+                {ORDERS.map((o) => (
+                  <ObjectRow key={o.label} label={o.label} caption={o.caption} trailing={o.trailing} onPress={() => {}} />
+                ))}
+              </Surface>
+            </div>
+          </PageSearch>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">قديم — مربع العنوان والبحث داخل الشريط قبل MICRO-SEARCH-1.0: الكتابة تدير الحالات، وتقديم البحث يثبّت الصف المعتمد ويُنمي السابقة، والقائمة نفسها مكدسة تحت النتائج (121)</span>
+        <div className="lab-bar-stage">
           <ContextBar
             variant="main"
             label="الطلبات"
             leading={<IconButton label="القائمة" onPress={onMenu}><MenuIcon /></IconButton>}
             search={{
-              onQueryChange: runSearch,
-              onSubmit: (text) => {
-                setApplied(text);
+              onQueryChange: () => {},
+              onSubmit: (text: string) => {
                 setRecents((list) => [text, ...list.filter((x) => x !== text)].slice(0, 5));
               },
-              onCancel: () => setState('idle'),
+              onCancel: () => {},
             }}
-            query={query}
+            query={value}
             recent={recents}
-            onRecentPress={(text) => { setQuery(text); runSearch(text); setApplied(text); }}
-            onRecentRemove={(text) => setRecents((list) => list.filter((x) => x !== text))}
-            searchState={state}
-            applied={applied ?? undefined}
-            onClearApplied={() => setApplied(null)}
-            results={withResults ? (
-              <div className="lab-search-results">
-                <button type="button" onClick={() => setRecents([])}>امسح الكل</button>
-              </div>
-            ) : undefined}
+            onRecentPress={(text: string) => { setValue(text); setAppliedWord(text); }}
+            onRecentRemove={(text: string) => setRecents((list) => list.filter((x) => x !== text))}
             trailing={<AskButton onPress={onAsk} />}
           />
         </div>
-        <button type="button" className="lab-key" onClick={() => setWithResults((v) => !v)}>
-          {withResults ? 'أخفِ النتائج' : 'أظهر النتائج'}
-        </button>
       </div>
       <div className="lab-row lab-row--full">
         <span className="lab-label">الفرعي مع «⋯» (القرار 35)</span>
@@ -275,29 +361,6 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
             label="حجز 1042"
             leading={<IconButton label="رجوع" onPress={() => {}}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>}
             onMore={() => {}}
-            trailing={<AskButton onPress={onAsk} />}
-          />
-        </div>
-      </div>
-      <div className="lab-row lab-row--full">
-        <span className="lab-label">أول فتح للبحث بلا سجل — سطر الإرشاد (R4-3: العين الجديدة)، والعدسة دائمة والستارة تتلاشى</span>
-        <div className="lab-bar-stage" data-ds-check="context-bar-search-idle">
-          {/* بلا recents وبلا نتائج: أول ما يُفتح يظهر سطر «اكتب للبحث…»
-              بدل شاشة معتمة صامتة — عدسة مربع الشريط دائمة (R2-S1) */}
-          {/* البند 187 (m18): رمز مايكرو لا يجلس على canvas — عراض
-              AskButton الحقيقية (كما في الشريطين أعلاه وفي الشاشات
-              الفعلية) تجلس على سطحه هو؛ الرمز نفسه لم يتغير (كان
-              IconButton عارياً حول AskSymbolIcon). */}
-          <ContextBar
-            variant="main"
-            label="المالية"
-            leading={<IconButton label="القائمة" onPress={() => {}}><MenuIcon /></IconButton>}
-            search={{
-              onQueryChange: () => {},
-              onSubmit: () => {},
-              onCancel: () => {},
-            }}
-            searchState="idle"
             trailing={<AskButton onPress={onAsk} />}
           />
         </div>
@@ -705,6 +768,18 @@ const NOTIF_DEMO_IDS = {
   const [guestCategory, setGuestCategory] = useState<readonly string[]>([]);
   const guestCategories = ['مخبوزات', 'ألبان', 'تنظيف'];
   const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
+  /* البند 19 (تدقيق 2/1/2027): بحث السوق الحي داخل عينة المربع —
+     الجزء المطابق عريض (§6)، و«بحثت عنه» للسابقة (B03)، والاعتماد
+     شارة تحت الشريط (§7). */
+  const [psRecents, setPsRecents] = useState<string[]>(['طحين', 'خبز']);
+  const [guestSearchOpen, setGuestSearchOpen] = useState(false);
+  const [guestSearchValue, setGuestSearchValue] = useState('');
+  const pageSearchQuery = searchValue.trim();
+  const pageSearchMatches = pageSearchQuery ? marketListings.filter((l) => l.includes(pageSearchQuery)) : [];
+  const pageSearchMark = (text: string) => {
+    const found = pageSearchQuery ? text.indexOf(pageSearchQuery) : -1;
+    return found < 0 ? text : <>{text.slice(0, found)}<strong>{pageSearchQuery}</strong>{text.slice(found + pageSearchQuery.length)}</>;
+  };
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
   /* Decision 74(أ): the app never arms the label anymore — icon alone
@@ -891,17 +966,17 @@ const NOTIF_DEMO_IDS = {
     { value: 'khaled', label: parties[3], caption: '0781112223' },
   ];
   const [saleParty, setSaleParty] = useState<PartyOption | undefined>(undefined);
-  // 4.17 — FundPicker: §3.5-10's data (درج النقد 271.250 د، الحساب
-  // البنكي 327.250 د) for the three forms (1 / 3 / 5 funds) plus the
-  // transfer pair demo (the second disables the from-fund — criterion 2).
-  // The rows start UNCHOSEN (the error line demos after a save press) and
-  // the field form starts unchosen too. ROUND-FIX A3 (AUDIT-APPROVED §2):
-  // the cancelled «المحفظة» fund is gone (القرار 89: cash and account
-  // alone); the third row is the petty-cash box, kept below zero (−3) so
-  // the below-zero balance still has its sample.
+  // 4.17 — FundPicker: صندوقان فقط في كل عيّنة (قرار المالك 2027-01-02
+  // وقرار 89): «نقد» و«حساب» بأرصدتهما — الشكل المعتمد زرّان جنب
+  // بعضهما تحت كل واحد رصيده (كالمحاكي المنشور). عيّنات الثلاثة
+  // والخمسة صناديق القديمة معلَّمة «قديم» فتخفيها قاعدة المعرض.
   const fundItems: readonly FundOption[] = [
-    { value: 'cash', label: funds[0].name, balance: '271.250', leading: <FundCashIcon size={16} /> },
-    { value: 'bank', label: funds[1].name, balance: '327.250', leading: <FundBankIcon size={16} /> },
+    { value: 'cash', label: 'نقد', balance: '271.250', leading: <FundCashIcon size={16} /> },
+    { value: 'bank', label: 'حساب', balance: '327.250', leading: <FundBankIcon size={16} /> },
+  ];
+  /* قديم — لا يُعرض: عيّنات ما قبل قرار الصندوقين (3 و5 صناديق). */
+  const oldFundItems: readonly FundOption[] = [
+    ...fundItems,
     { value: 'petty', label: 'المصروف النثري', balance: '-3', leading: <FundCashIcon size={16} /> },
   ];
   const manyFunds: readonly FundOption[] = [
@@ -909,13 +984,39 @@ const NOTIF_DEMO_IDS = {
     { value: 'savings', label: 'صندوق التوفير', balance: '90', leading: <FundBankIcon size={16} /> },
     { value: 'reserve', label: 'صندوق الاحتياط', balance: '12.5', leading: <FundBankIcon size={16} /> },
   ];
-  const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
+  const [movementFund, setMovementFund] = useState<string | undefined>('cash');
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
   /* جولة المكوّنات (31/12/2026، البند 3): عيّنة الخطأ حيّة — بلا صندوق مختار يظهر
      سطر «اختر الصندوق»، واختيار صندوق يذهب به. */
   const [errFund, setErrFund] = useState<string | undefined>(undefined);
   const [transferFrom] = useState<string | undefined>('cash');
   const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
+  /* البند 37: ورقتا التعديل والإلغاء (V02/V05) — تفتحان بالضغط داخل
+     إطار الهاتف (قَبول 4.17). الحركة الأصلية: مصروف 7.000 من نقد،
+     والأرصدة نقد 271.250 وحساب 324.250 وربح الشهر 412.000. */
+  const [editSheetOpen, setEditSheetOpen] = useState(false);
+  const [cancelSheetOpen, setCancelSheetOpen] = useState(false);
+  const [editAmount, setEditAmount] = useState('7.000');
+  const [editFund, setEditFund] = useState('cash');
+  const editFils = Math.round(Number.parseFloat(editAmount || '0') * 1000) || 0;
+  const editValid = editFils > 0;
+  const editUnchanged = editValid && editFils === 7000 && editFund === 'cash';
+  /* «بعد الحفظ» يعرض ما سيتغير وحده (§3): تغيير الصندوق يُظهر
+     القديم والجديد معاً، وربح الشهر يتبع المبلغ وحده. */
+  const editRows = !editValid || editUnchanged
+    ? []
+    : editFund === 'cash'
+      ? [
+          { label: 'نقد', now: '271.250', after: `${((271250 + 7000 - editFils) / 1000).toFixed(3)}` },
+          { label: 'ربح الشهر', now: '412.000', after: `${((412000 + 7000 - editFils) / 1000).toFixed(3)}` },
+        ]
+      : [
+          { label: 'نقد', now: '271.250', after: '278.250' },
+          { label: 'حساب', now: '324.250', after: `${((324250 - editFils) / 1000).toFixed(3)}` },
+          ...(editFils === 7000
+            ? []
+            : [{ label: 'ربح الشهر', now: '412.000', after: `${((412000 + 7000 - editFils) / 1000).toFixed(3)}` }]),
+        ];
   // 4.18 — PhotoUploader: §1.11-10's data (4 photos, the first the
   // cover, one UPLOADING — the pulse with no buttons). The FAILED tile
   // (with its retry) rides the tests only: its retry unmounts on its own
@@ -2244,22 +2345,93 @@ const NOTIF_DEMO_IDS = {
               items={[{ label: 'نقد', now: '271.250', after: '166.250' }]}
             />
           </div>
-          {/* ROUND-FIX §9 د5: ورقة «ألغِ الحركة» (micro-r3-2/4-edit-movement
-              V05 و§4) — صف الحركة ثم «بعد الإلغاء» بالجدول نفسه. المقاسات
-              المعتمدة: الصف 52، «الآن» 15 ثانوي، «بعده» 18/600. يُركّبان في
-              ConfirmSheet حين يُضاف موضع المحتوى (DIAGNOSIS 334، للرابع). */}
+{/* البند 37 (micro-r3-2/4-edit-movement V02، المحاكي أ): ورقة
+              «عدّل المصروف» تفتح بالضغط على «عدّل» داخل إطار الهاتف —
+              النموذج معبأ (المبلغ، جهة الانطلاق، متى؟) و«بعد الحفظ»
+              يتبدل مع كل رقم تكتبه، والزر يتعطل حين لا يتغير شيء. */}
+          <div className="lab-row lab-row--full" data-ds-check="before-after-edit-sheet">
+            <span className="lab-label">ورقة «عدّل المصروف» (V02): تفتح بالضغط على «عدّل» — وتحت الحقل «بعد الحفظ»</span>
+            <div className="lab-sheet-stage lab-sheet-stage--full">
+              <Button variant="primary" onPress={() => setEditSheetOpen(true)}>عدّل</Button>
+              {editSheetOpen ? (
+                <Sheet label="عدّل المصروف" size="full" onDismiss={() => setEditSheetOpen(false)}>
+                  <AmountField
+                    label={t('f.amount')}
+                    value={editAmount}
+                    onChange={setEditAmount}
+                    state={editValid ? 'idle' : 'error'}
+                    caption={editValid ? undefined : 'أدخل مبلغاً أكبر من صفر'}
+                  />
+                  <div>
+                    <small>جهة الانطلاق</small>
+                    <SegmentedControl
+                      label="جهة الانطلاق"
+                      equal
+                      shape="rounded"
+                      leading={[
+                        { value: 'cash', label: 'نقد' },
+                        { value: 'account', label: 'حساب' },
+                      ]}
+                      value={editFund}
+                      onChange={setEditFund}
+                    />
+                  </div>
+                  <div>
+                    <small>متى؟</small>
+                    <DateLine value="2026-12-27" today="2026-12-27" onChange={() => setToastText('فتح التقويم')} />
+                  </div>
+                  <BeforeAfter
+                    heading="بعد الحفظ"
+                    items={editRows}
+                    belowZeroHint="الرصيد سالب، وقد توجد عملية غير مسجّلة."
+                  />
+                  <ActionBar
+                    label="احفظ التعديل"
+                    onPress={() => setEditSheetOpen(false)}
+                    disabled={!editValid || editUnchanged}
+                  />
+                </Sheet>
+              ) : null}
+            </div>
+          </div>
+          {/* البند 37 (V05 + ترتيب D3): ورقة «تلغي هذه الحركة؟» تفتح
+              بالضغط على «ألغِ الحركة» ذا الحد الأحمر — صفها كما في
+              القائمة، ثم «بعد الإلغاء»، فالنص الحرفي، ف«رجوع» فوق
+              «ألغِ الحركة» الحمراء تحتها بعرض كامل. */}
           <div className="lab-row lab-row--full" data-ds-check="before-after-cancel">
-            <span className="lab-label">ورقة «ألغِ الحركة» (V05): صف الحركة، ثم «بعد الإلغاء» — جدول بالقياس المعتمد</span>
-            <Surface>
-              <MovementRow label="مواد خام" caption="خبوط وأزرار · الكاش" value="7.000" direction="out" onPress={() => setToastText('فتحت الحركة')} />
-            </Surface>
-            <BeforeAfter
-              heading="بعد الإلغاء"
-              items={[
-                { label: 'الكاش', now: '271.250', after: '278.250' },
-                { label: 'ربح الشهر', now: '412.000', after: '419.000' },
-              ]}
-            />
+            <span className="lab-label">ورقة «تلغي هذه الحركة؟» (V05): تفتح بالضغط على «ألغِ الحركة»</span>
+            <div className="lab-sheet-stage">
+              <Button variant="danger" mode="canvas" onPress={() => setCancelSheetOpen(true)}>ألغِ الحركة</Button>
+              {cancelSheetOpen ? (
+                <Sheet label="تلغي هذه الحركة؟" variant="choice" onDismiss={() => setCancelSheetOpen(false)}>
+                  <Surface density="list">
+                    <MovementRow
+                      label="مواد خام"
+                      caption="صادر · نقد"
+                      value="7.000"
+                      direction="out"
+                      onPress={() => setToastText('فتحت الحركة')}
+                    />
+                  </Surface>
+                  <BeforeAfter
+                    heading="بعد الإلغاء"
+                    items={[
+                      { label: 'نقد', now: '271.250', after: '278.250' },
+                      { label: 'ربح الشهر', now: '412.000', after: '419.000' },
+                    ]}
+                  />
+                  <p className="lab-note">
+                    تبقى ظاهرة في الحركات، وعليها «ملغاة».
+                    <br />
+                    لا يمكن إرجاعها. إن احتجتها، سجّلها من جديد.
+                  </p>
+                  <div className="lab-garden">
+                    <Button variant="secondary" mode="canvas" stretch onPress={() => setCancelSheetOpen(false)}>رجوع</Button>
+                    <Button variant="danger" stretch onPress={() => setToastText('أُلغيت الحركة')}>ألغِ الحركة</Button>
+                  </div>
+                </Sheet>
+              ) : null}
+            </div>
           </div>
         </section>
 
@@ -5884,62 +6056,52 @@ const NOTIF_DEMO_IDS = {
           <h2 className="lab-title">{t('lab.h.fundPicker')}<span className="lab-tech">{t('title.fundPicker')}</span></h2>
           <p className="lab-note">{t('lab.fundPickerHint')}</p>
           <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('fundLab.chipsFund')}</span>
+            {/* القرار المعتمد (المالك 2027-01-02): زران جنب بعضهما — «نقد»
+                و«حساب» تحت كل واحد رصيده، كالمحاكي المنشور. أول عيّنة
+                (الشكل المعتمد) والمختار «نقد». */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={fundItems}
+              value={movementFund}
+              direction="out"
+              onChange={setMovementFund}
+              data-ds-check="fund-picker"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.oneFund')}</span>
-            {/* ONE fund: the plain row «من: درج النقد» (criterion 1). */}
+            {/* ONE fund: the plain row «من: نقد» (criterion 1). */}
             <FundPicker
               label={t('fundLab.fromFund')}
               items={[fundItems[0]]}
               value="cash"
               direction="out"
-              data-ds-check="fund-picker"
             />
           </div>
           <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('fundLab.chipsFund')}</span>
-            {/* 3 funds: full-width rows — the name first and whole, the
-                balance at the end (R2/3, ROUND-FIX A3); the save without a
-                choice shows the error with its icon (§3.5-4, R2/19). */}
-            <div className="lab-garden">
-              <FundPicker
-                label={t('fundLab.fromFund')}
-                items={fundItems}
-                value={movementFund}
-                direction="out"
-                onChange={setMovementFund}
-                state={movementFund === undefined ? 'idle' : 'idle'}
-              />
-              <Button
-                variant="secondary"
-                size="sm"
-                data-ds-exempt=""
-                onPress={() => undefined}
-              >
-                {t('button.saveMovement')}
-              </Button>
-            </div>
-          </div>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('fundLab.manyFunds')}</span>
-            {/* 5 funds: the TextField form with its sheet. */}
+            <span className="lab-label">صندوق تحت الصفر</span>
+            {/* Q08 (micro-r7/2/08 §9): نقد تحت الصفر — رصيد سالب أحمر بلا
+                إشارة زائدة، والاختيار يعمل. */}
             <FundPicker
               label={t('fundLab.fromFund')}
-              items={manyFunds}
-              value={manyFund}
+              items={fundItems.map((fund) => (fund.value === 'cash' ? { ...fund, balance: '-4.120' } : fund))}
+              value={movementFund}
               direction="out"
-              onChange={setManyFund}
+              onChange={setMovementFund}
             />
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.error')}</span>
             {/* جولة المكوّنات (31/12/2026، البند 3): الخطأ — لا صندوق مختار وسطر
-                «اختر الصندوق»؛ والرصيد غير المعروف بلا سطر رصيد (صندوق «المحفظة»). */}
-            <FundPicker label={t('fundLab.fromFund')} items={fundItems} value={errFund} onChange={setErrFund} state={errFund === undefined ? 'error' : 'idle'} />
+                «اختر الصندوق»؛ والرصيد غير المعروف بلا سطر رصيد. */}
+            <FundPicker label={t('fundLab.fromFund')} items={fundItems.map((fund) => ({ ...fund, balance: undefined }))} value={errFund} onChange={setErrFund} state={errFund === undefined ? 'error' : 'idle'} />
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.missing')}</span>
             <FundPicker
               label={t('fundLab.fromFund')}
-              items={fundItems.map((fund) => (fund.value === 'petty' ? { ...fund, balance: undefined } : fund))}
+              items={fundItems.map((fund) => (fund.value === 'bank' ? { ...fund, balance: undefined } : fund))}
               value={manyFund}
               direction="out"
               onChange={setManyFund}
@@ -5948,8 +6110,8 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.transferPair')}</span>
             {/* the transfer pair: «من» rides the ONE-fund row (a real
-                transfer leaves the cash drawer) and «إلى» the chips with
-                the SOURCE fund disabled (criterion 2 — «هذا صندوق
+                transfer leaves نقد) and «إلى» the two chips with the
+                SOURCE fund disabled (criterion 2 — «هذا صندوق
                 المصدر»). The pair stays STATIC during the scan: a live
                 from-picker would move the disabled chip onto a chip the
                 press scan collected as enabled (an honest no-op press). */}
@@ -5970,6 +6132,29 @@ const NOTIF_DEMO_IDS = {
                 onChange={setTransferTo}
               />
             </div>
+          </div>
+          <div className="lab-row lab-row--full" data-lab-gallery-old="">
+            <span className="lab-label">قديم — ثلاثة صناديق</span>
+            {/* قديم: عيّنة ما قبل قرار الصندوقين (قرار 89) — صف التمرير
+                (3+). تخفيها قاعدة «قديم» في المعرض. */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={oldFundItems}
+              value={movementFund}
+              direction="out"
+              onChange={setMovementFund}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-lab-gallery-old="">
+            <span className="lab-label">قديم — خمسة صناديق</span>
+            {/* قديم: عيّنة ما قبل قرار الصندوقين — حقل 5+. */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={manyFunds}
+              value={manyFund}
+              direction="out"
+              onChange={setManyFund}
+            />
           </div>
         </section>
 
@@ -6775,11 +6960,13 @@ const NOTIF_DEMO_IDS = {
           <p className="lab-note">{t('lab.pageSearchHint')}</p>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
-            {/* الحقل موجود دائماً ولا يُنشأ عند الضغط (B03 — لوحة مفاتيح
-                iPhone من أول ضغطة): الحالة المغلقة هي الراحة، والفتح
-                بضغط المربع يفتح الحقل في الضغطة نفسها، والنتائج من
-                التطبيق (السابقة والنتائج والحالات)، وapplied يلوّن الحد
-                بعد اعتماد كلمة. */}
+            {/* البند 19 (تدقيق 2/1/2027): المربع المعتمد كما في السوق الحقيقي —
+                البحث الحي في السوق وحده: الكتابة تفلتر الإعلانات بجزئها المطابق
+                عريضاً، وبلا نتائج «لا يوجد … في السوق» والأقسام تبقى، و«بحثت
+                عنه» للسابقة وكل سطر فيه «✕»، وبعد «بحث» يعود المربع إلى اسمه
+                وتحت الشريط شارة الكلمة بمعها العدد (§7) والمسح ضغطة عليها.
+                زر القائمة يفتح لوحة الحساب المعتمدة (البند 20: لا قائمة
+                جانبية غلط). الحقل موجود دائماً (B03)، وapplied يلوّن الحد. */}
             <div className="lab-search-page-stage" data-ds-check="page-search">
               <PageSearch
                 title="السوق"
@@ -6791,14 +6978,70 @@ const NOTIF_DEMO_IDS = {
                 open={searchOpen}
                 value={searchValue}
                 applied={searchApplied}
-                start={<IconButton label="القائمة" onPress={() => setToastText('القائمة')}><MenuIcon /></IconButton>}
+                start={<IconButton label="القائمة" aria-haspopup="dialog" onPress={() => setAccountOpen(true)}><MenuIcon /></IconButton>}
                 end={<><NotificationsBell count={bellCount} arrivalKey={`a${bellArrival}`} label={t('sr.notifications')} onPress={() => setBellCount(0)} /><AskButton onPress={() => setAskOpen(true)} /></>}
                 results={
-                  <div className="lab-search-panel">
-                    {searchValue.trim()
-                      ? <p className="lab-search-panel-note">النتائج عن «{searchValue.trim()}» — تُركّبها شاشة التطبيق (results من التطبيق)</p>
-                      : <p className="lab-search-panel-note">عمليات البحث الأخيرة وحالاتها — تُركّبها شاشة التطبيق</p>}
-                  </div>
+                  searchValue.trim() ? (
+                    pageSearchMatches.length ? (
+                      <div className="lab-search-panel">
+                        <p className="lab-search-panel-note">في السوق فقط</p>
+                        <Surface>
+                          {pageSearchMatches.map((listing) => (
+                            <ObjectRow
+                              key={listing}
+                              label={pageSearchMark(listing)}
+                              caption={suppliers[1]}
+                              onPress={() => setToastText(listing)}
+                            />
+                          ))}
+                        </Surface>
+                      </div>
+                    ) : (
+                      <div className="lab-search-panel">
+                        <p className="lab-search-panel-note">لا يوجد «{searchValue.trim()}» في السوق</p>
+                        <p className="lab-search-panel-note">هذا البحث في هذه الصفحة فقط. جرّب كلمة أقصر.</p>
+                        <Surface>
+                          {guestCategories.map((c) => (
+                            <ObjectRow key={c} label={c} onPress={() => setToastText(c)} />
+                          ))}
+                        </Surface>
+                      </div>
+                    )
+                  ) : (
+                    psRecents.length ? (
+                      <div className="lab-search-panel">
+                        <p className="lab-search-panel-note">بحثت عنه</p>
+                        <Surface>
+                          {psRecents.map((word) => (
+                            <ObjectRow
+                              key={word}
+                              label={word}
+                              trailing={(
+                                <button
+                                  type="button"
+                                  className="lab-key"
+                                  aria-label={`امسح ${word}`}
+                                  onClick={(event) => { event.stopPropagation(); setPsRecents((list) => list.filter((x) => x !== word)); }}
+                                >
+                                  ✕
+                                </button>
+                              )}
+                              onPress={() => { setSearchValue(word); }}
+                            />
+                          ))}
+                        </Surface>
+                      </div>
+                    ) : (
+                      <div className="lab-search-panel">
+                        <p className="lab-search-panel-note">اكتب للبحث في السوق: المادة، أو المورّد</p>
+                        <Surface>
+                          {guestCategories.map((c) => (
+                            <ObjectRow key={c} label={c} onPress={() => setToastText(c)} />
+                          ))}
+                        </Surface>
+                      </div>
+                    )
+                  )
                 }
                 navigation={(
                   <nav className="lab-search-nav" aria-label={t('lab.variant.navigate')}>
@@ -6810,11 +7053,26 @@ const NOTIF_DEMO_IDS = {
                   </nav>
                 )}
                 onOpen={() => setSearchOpen(true)}
-                onCancel={() => { setSearchOpen(false); setSearchApplied(false); }}
+                onCancel={() => { setSearchOpen(false); setSearchApplied(false); setSearchValue(''); }}
                 onValueChange={setSearchValue}
-                onSubmit={() => setSearchApplied(true)}
+                onSubmit={(word) => {
+                  const clean = word.trim();
+                  if (!clean) return;
+                  setSearchApplied(true);
+                  setPsRecents((list) => [clean, ...list.filter((x) => x !== clean)].slice(0, 5));
+                  setSearchOpen(false);
+                }}
               >
                 <div className="lab-search-page-body">
+                  {searchApplied ? (
+                    <FilterChips
+                      layout="applied"
+                      label="كلمة البحث المعتمدة"
+                      leading={[{ value: 'word', label: searchValue.trim() }]}
+                      value={['word']}
+                      onChange={() => { setSearchApplied(false); setSearchValue(''); }}
+                    />
+                  ) : null}
                   <FilterChips
                     label={t('nav.market')}
                     leading={[
@@ -6826,8 +7084,62 @@ const NOTIF_DEMO_IDS = {
                     onChange={setPageSearchChips}
                   />
                   <Surface>
-                    {['فستان سهرة سلمى الحوراني', 'دقيق قمح فاخر 50 كغ', 'خيمة أعراس شمال عمّان'].map((listing) => (
+                    {(searchApplied && searchValue.trim() ? pageSearchMatches : marketListings).map((listing) => (
                       <ObjectRow key={listing} label={listing} onPress={() => setToastText(listing)} />
+                    ))}
+                  </Surface>
+                </div>
+              </PageSearch>
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">الزائر بلا حساب (§8): الحقل داخل الصفحة تحت الشريط، مكتوب فيه «ابحث في السوق» من البداية، والفتح صعود 60</span>
+            {/* البند 19 (§8): بحث الزائر بالطريقة نفسها — placement="below"
+                يضع المربع داخل الصفحة تحت شريط الزائر (الشعار و«ادخل»)،
+                ويختفي الشريط عند الفتح، والحركة صعود 60 إلى مكان الشريط
+                بالمدة والمنحنى نفسيهما. */}
+            <div className="lab-search-page-stage" data-ds-check="page-search-guest">
+              <PageSearch
+                title="السوق"
+                prefix="ابحث في"
+                openLabel="السوق. اضغط للبحث في السوق"
+                inputLabel="ابحث في السوق"
+                cancelText="إلغاء"
+                clearLabel="امسح"
+                placement="below"
+                open={guestSearchOpen}
+                value={guestSearchValue}
+                start={<IconButton label="القائمة" onPress={() => setToastText('القائمة')}><MenuIcon /></IconButton>}
+                guestBar={(
+                  <div className="lab-search-guest-bar">
+                    <span className="mds-type-title-card">مايكرو</span>
+                    <Button variant="text" onClick={() => setToastText('ادخل')}>ادخل</Button>
+                  </div>
+                )}
+                results={guestSearchValue.trim() ? (
+                  <div className="lab-search-panel">
+                    <Surface>
+                      {marketListings
+                        .filter((listing) => listing.includes(guestSearchValue.trim()))
+                        .map((listing) => (
+                          <ObjectRow key={listing} label={listing} caption={suppliers[1]} onPress={() => setToastText(listing)} />
+                        ))}
+                    </Surface>
+                  </div>
+                ) : (
+                  <div className="lab-search-panel">
+                    <p className="lab-search-panel-note">اكتب للبحث في السوق: المادة، أو المورّد</p>
+                  </div>
+                )}
+                onOpen={() => setGuestSearchOpen(true)}
+                onCancel={() => { setGuestSearchOpen(false); setGuestSearchValue(''); }}
+                onValueChange={setGuestSearchValue}
+                onSubmit={(word) => setGuestSearchValue(word)}
+              >
+                <div className="lab-search-page-body">
+                  <Surface>
+                    {marketListings.map((listing) => (
+                      <ObjectRow key={listing} label={listing} caption={suppliers[1]} onPress={() => setToastText(listing)} />
                     ))}
                   </Surface>
                 </div>
@@ -7445,10 +7757,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 corner="auto"
                 contentHeight
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon size={20} />}
                 value={<Money value="271.250" size="lg" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 corner="auto"
@@ -7462,10 +7774,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 corner="auto"
                 contentHeight
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon size={20} />}
                 value={<Money value="327.250" size="lg" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 corner="auto"
@@ -7489,19 +7801,19 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="271.250" />}
                 trailing={t('lab.moneyTilesUnsaved')}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="327.250" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 align="center"
@@ -7559,10 +7871,10 @@ const NOTIF_DEMO_IDS = {
                 align="center"
                 corner="none"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="271.250" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
@@ -7582,11 +7894,11 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="-3.000" />}
                 status={<StatusBadge tone="problem" label={t('money.badgeBelowZero')} />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 align="center"
@@ -7635,19 +7947,19 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" value={null} unknown="short" />}
                 trailing={t('lab.moneyTilesWriteBalance')}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="327.250" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
             </div>
           </div>
@@ -7658,10 +7970,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="0.000" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
@@ -7681,10 +7993,10 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="a"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" value={null} state="loading" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
             </div>
           </div>
@@ -7697,18 +8009,18 @@ const NOTIF_DEMO_IDS = {
               <Tile
                 align="center"
                 amountBand="c"
-                label={t('fund.cashDrawer')}
+                label={t('f.cash')}
                 leading={<FundCashIcon />}
                 value={<Money size="inherit" fils="small" value="12,472.000" />}
-                onPress={() => setToastText(t('fund.cashDrawer'))}
+                onPress={() => setToastText(t('f.cash'))}
               />
               <Tile
                 align="center"
                 amountBand="c"
-                label={t('fund.bankAccount')}
+                label={t('f.account')}
                 leading={<FundBankIcon />}
                 value={<Money size="inherit" fils="small" value="98,327.250" />}
-                onPress={() => setToastText(t('fund.bankAccount'))}
+                onPress={() => setToastText(t('f.account'))}
               />
               <Tile
                 align="center"

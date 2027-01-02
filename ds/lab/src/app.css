@@ -2402,3 +2402,14 @@ button.lab-pending:disabled {
   padding: 0 var(--mds-space-16) var(--mds-space-24);
   background-color: var(--mds-color-canvas);
 }
+
+/* البند 19 (تدقيق 2/1/2027، MICRO-SEARCH-1.0 §8): شريط الزائر في نموذج
+   البحث — الشعار و«ادخل» فوق المربع داخل الصفحة، ويختفي الشريط عند الفتح. */
+.lab-search-guest-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--mds-space-12);
+  block-size: var(--mds-size-control-lg);
+  box-sizing: border-box;
+}
