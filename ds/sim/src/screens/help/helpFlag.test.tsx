@@ -20,7 +20,7 @@ describe('PANEL_NEXT_READY = false على main (لا مدخل)', () => {
     expect(container.querySelector('[data-sim-screen-body="help"]')).toBeNull();
     expect(container.querySelector('[data-sim-screen-body="cropProject"]')).toBeNull();
     expect(container.querySelector('[data-sim-screen-body="cropPerson"]')).toBeNull();
-    expect(container.querySelector('.sim-help-ask')).toBeNull();
+    expect(container.querySelector('.mds-help-ask')).toBeNull();
     expect(container.querySelector('.sim-install-app')).toBeNull();
   });
 });

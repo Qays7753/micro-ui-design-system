@@ -613,7 +613,17 @@
     "in",
     "out",
     "editable",
-    "brandText"
+    "brandText",
+    "askTitle",
+    "askCaption",
+    "onAsk",
+    "questionsTitle",
+    "defaultOpen",
+    "contactTitle",
+    "contactCaption",
+    "onContact",
+    "q",
+    "a"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -1268,7 +1278,17 @@
     "in": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSplit's IN side (HeroSurface split, design-kit/4-dashboard §4.1): the period's «دخل» — {label, value, change}, the app's own word, MONEY data and ratio node; a field of the split value object, not a design value.",
     "out": "ROUND-FIX §9 (accepted option names, owner 31/12/2026; الوكيل الثالث يسجّل، صاحبه الثاني): HeroSplit's OUT side (HeroSurface split, design-kit/4-dashboard §4.1): the period's «خرج» — {label, value, change}, the app's own word, MONEY data and ratio node; a field of the split value object, not a design value.",
     "editable": "ROUND-FIX §9 task 5 (الوكيل الثالث، 1/1/2027): ObjectRow — the caption is an EDITABLE VALUE painted brand-text (MICRO-PANEL-2.0 §8 «القيمة القابلة للتعديل: caption بلون brand-text»: «الاسم» over «سلمى الحوراني» in K05, «اسم المشروع» in K08); off = the caption stays text-secondary (read-only values such as the email). A boolean state flag in the 23.18 style (disabled/selected/draft/locked), not a design value.",
-    "brandText": "ROUND-FIX §9b task 3 (الوكيل الثالث، 1/1/2027): ObjectRow — a flag for the account panel's add row «أنشئ مشروعاً جديداً» (MICRO-PANEL-2.0 K07, measured on the model): the title and the bare leading icon ride brand-text (rgb(11,106,117)) instead of text-primary / text-secondary. The shape alone; the default look is unchanged."
+    "brandText": "ROUND-FIX §9b task 3 (الوكيل الثالث، 1/1/2027): ObjectRow — a flag for the account panel's add row «أنشئ مشروعاً جديداً» (MICRO-PANEL-2.0 K07, measured on the model): the title and the bare leading icon ride brand-text (rgb(11,106,117)) instead of text-primary / text-secondary. The shape alone; the default look is unchanged.",
+    "askTitle": "ONE-COPY P10 (الأمر 1، 2027-01-02): HelpPage — the «اسأل مايكرو» card's title; every word comes from the host through props",
+    "askCaption": "HelpPage — the ask card's second line (same reference)",
+    "onAsk": "HelpPage — the ask card's press: the host opens the conversation; the library draws and fires",
+    "questionsTitle": "HelpPage — the questions section heading (same reference)",
+    "defaultOpen": "HelpPage (H02) — the question open when the page first shows: its index (default 2, the third), or null for all closed",
+    "contactTitle": "HelpPage — the contact section heading (same reference)",
+    "contactCaption": "HelpPage — the contact row's caption (same reference)",
+    "onContact": "HelpPage — the contact row's press: the host opens what it opens; no link and no navigation in the library",
+    "q": "HelpPage item — the question in people's words (app data, not a design value)",
+    "a": "HelpPage item — the answer that opens in place (app data)"
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
@@ -2823,7 +2843,7 @@
       "rawPx": 0
     },
     "ds/sim/src/screens/help/HelpScreen.tsx": {
-      "rawButtons": 2,
+      "rawButtons": 0,
       "outsideOverrides": 0,
       "colorValues": 0,
       "rawPx": 0

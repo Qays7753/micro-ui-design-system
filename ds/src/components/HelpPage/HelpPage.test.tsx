@@ -19,8 +19,8 @@ function setup() {
       contactTitle="لم تجد جوابك؟" contactLabel="تواصل معنا" contactCaption="على واتساب" onContact={on.contact}
     />,
   );
-  const questions = () => Array.from(view.container.querySelectorAll<HTMLButtonElement>('.mds-help-faq__q'));
-  const answers = () => Array.from(view.container.querySelectorAll('.mds-help-faq__a')).map((p) => p.textContent);
+  const questions = () => Array.from(view.container.querySelectorAll<HTMLButtonElement>('.mds-help-faq-q'));
+  const answers = () => Array.from(view.container.querySelectorAll('.mds-help-faq-a')).map((p) => p.textContent);
   return { ...view, on, questions, answers };
 }
 

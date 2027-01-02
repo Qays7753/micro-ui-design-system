@@ -41,10 +41,10 @@ export function HelpPage({
     <div className={['mds-help', className].filter(Boolean).join(' ')} {...rest}>
       {/* §1: «اسأل مايكرو» أولاً — لأنه يجيب فوراً */}
       <button type="button" className="mds-help-ask" onClick={onAsk}>
-        <span className="mds-help-ask__mark" aria-hidden="true">
+        <span className="mds-help-ask-mark" aria-hidden="true">
           <MicroLogo size={40} />
         </span>
-        <span className="mds-help-ask__text">
+        <span className="mds-help-ask-text">
           <b>{askTitle}</b>
           <small>{askCaption}</small>
         </span>
@@ -54,16 +54,16 @@ export function HelpPage({
       <h2 className="mds-help-heading">{questionsTitle}</h2>
       <div className="mds-help-faq">
         {items.map((item, i) => (
-          <div key={item.q} className="mds-help-faq__item">
+          <div key={item.q} className="mds-help-faq-item">
             <button
               type="button"
-              className="mds-help-faq__q"
+              className="mds-help-faq-q"
               aria-expanded={open === i}
               onClick={() => setOpen(open === i ? null : i)}
             >
               {item.q}
               <svg
-                className={open === i ? 'mds-help-faq__chev mds-help-faq__chev--open' : 'mds-help-faq__chev'}
+                className={open === i ? 'mds-help-faq-chev mds-help-faq-chev--open' : 'mds-help-faq-chev'}
                 width="18"
                 height="18"
                 viewBox="0 0 256 256"
@@ -73,7 +73,7 @@ export function HelpPage({
                 <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.34,90.34L128,165,202.66,90.34a8,8,0,0,1,11,11.32Z" />
               </svg>
             </button>
-            {open === i ? <p className="mds-help-faq__a">{item.a}</p> : null}
+            {open === i ? <p className="mds-help-faq-a">{item.a}</p> : null}
           </div>
         ))}
       </div>
