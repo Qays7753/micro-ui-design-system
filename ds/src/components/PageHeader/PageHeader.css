@@ -10,7 +10,9 @@
   /* On canvas, under the context bar; content follows the screen
      margins (23.20: 16 phone). */
   padding-inline: var(--mds-layout-screen-margin-phone);
-  min-height: var(--mds-size-touch-min);
+  /* البند 85 (تدقيق 2/1/2027): رأس القسم 56 — مثل بقية الأشرطة
+     (size.control-lg)، لا أرضية اللمس 48. القياس قبل التغيير: 48. */
+  min-height: var(--mds-size-control-lg);
   background-color: var(--mds-color-canvas);
 }
 
