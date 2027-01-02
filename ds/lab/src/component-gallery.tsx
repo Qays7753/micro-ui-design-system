@@ -39,6 +39,7 @@ import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent
 import { Children, isValidElement } from 'react';
 import { Button } from '@micro/ds';
 import { GALLERY_GROUPS as GROUPS, GALLERY_LEFT_OUT as LEFT_OUT, GALLERY_LOOK as LOOK } from './gallery';
+import { SCREENS } from './screens';
 import './component-gallery.css';
 
 export type GalleryMode = 'catalog' | 'gallery';
@@ -64,14 +65,32 @@ const DESKTOP_MIN = 720;
 /* مداخل لوحة الإدارة: إطار لابتوب أعرض من الهاتف */
 const LAPTOP_ENTRIES = new Set(['admin-frame', 'split-view', 'record-table']);
 
-/** وصلة المسرح: الملف نفسه بوضع المعرض وتركيز المدخل المختار */
-export function stageHref(id: string): string {
-  return `${window.location.pathname}?view=gallery&focus=${encodeURIComponent(id)}`;
+/** وصلة المسرح: الملف نفسه بوضع المعرض وهدفه — مدخل بـfocus وشاشة بـscreen */
+export function stageHref(target: StageTarget): string {
+  const param = target.kind === 'screen' ? 'screen' : 'focus';
+  return `${window.location.pathname}?view=gallery&${param}=${encodeURIComponent(target.id)}`;
 }
 
 /** مداخل لوحة الإدارة يعرضها المسرح بإطار لابتوب لا هاتف */
 export function isLaptopEntry(id: string): boolean {
   return LAPTOP_ENTRIES.has(id);
+}
+
+/** هدف المسرح: مدخل مكوّن أو شاشة (4.3) */
+export interface StageTarget { kind: 'entry' | 'screen'; id: string }
+
+/** مجموعة «الشاشات» من سجل screens/ — تختفي ما دامت فارغة (4.3) */
+const SCREENS_GROUP_ID = 'screens';
+const SCREENS_GROUP = SCREENS.length > 0
+  ? [{ id: SCREENS_GROUP_ID, name: 'الشاشات', items: SCREENS.map((screen) => ({ id: screen.id, name: screen.name })) }]
+  : [];
+const VIEW_GROUPS = [...GROUPS, ...SCREENS_GROUP];
+
+/** اسم الشاشة من سجلها */
+const SCREEN_NAME_INDEX = new Map(SCREENS.map((screen) => [screen.id, screen.name] as const));
+
+function screenName(id: string): string {
+  return SCREEN_NAME_INDEX.get(id) ?? id;
 }
 
 /** داخل إطار؟ (الإطار المسرحي على الحاسوب) — يعمل من file:// أيضًا */
@@ -398,16 +417,25 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
       ? new URLSearchParams(window.location.search).get('focus')
       : null
   ));
+  const [screenId, setScreenId] = useState<string | null>(() => (
+    mode === 'gallery' && typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('screen')
+      : null
+  ));
   const [wide, setWide] = useState(() => (
     typeof window !== 'undefined' && window.matchMedia(`(min-width: ${DESKTOP_MIN}px)`).matches
   ));
-  const [pick, setPick] = useState<string>(() => GROUPS[0]?.items[0]?.id ?? '');
+  const [stage, setStage] = useState<StageTarget>(() => (
+    { kind: 'entry', id: GROUPS[0]?.items[0]?.id ?? '' }
+  ));
   const [stageSrc, setStageSrc] = useState<string>('');
 
+  const stageKey = (target: StageTarget): string => `${target.kind}:${target.id}`;
+
   useLayoutEffect(() => {
-    if (mode !== 'gallery' || focusId !== null || !rootRef.current) return;
+    if (mode !== 'gallery' || focusId !== null || screenId !== null || !rootRef.current) return;
     arrangeGallery(rootRef.current, catalogNames);
-  }, [mode, focusId, children, catalogNames]);
+  }, [mode, focusId, screenId, children, catalogNames]);
 
   useLayoutEffect(() => {
     if (mode !== 'gallery' || focusId === null || !focusRootRef.current) return;
@@ -424,55 +452,61 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
 
   /* أوّل وصلة للمسرح عند فتح الإطار، وتغييرها عند تعذّر الرسائل فقط */
   useEffect(() => {
-    if (mode !== 'gallery' || !wide || focusId !== null) return;
-    setStageSrc((current) => current || stageHref(pick));
-  }, [mode, wide, focusId, pick]);
+    if (mode !== 'gallery' || !wide || focusId !== null || screenId !== null) return;
+    setStageSrc((current) => current || stageHref(stage));
+  }, [mode, wide, focusId, screenId, stage]);
 
-  /* المسرح جاهز: أرسل قياس الخط الحالي (التركيز في الوصلة نفسها) */
+  /* المسرح جاهز: أرسل قياس الخط الحالي (الهدف في الوصلة نفسها) */
   const onStageLoad = () => {
     stageLoadedRef.current = true;
-    ackRef.current = pick;
+    ackRef.current = stageKey(stage);
     iframeRef.current?.contentWindow?.postMessage({ type: 'lab-scale', scale }, '*');
   };
 
-  /* اختيار مدخل: رسالة إلى الإطار، وإن لم تصل رسالة التأكيد تُبدَّل الوصلة */
+  /* اختيار هدف: رسالة إلى الإطار، وإن لم تصل رسالة التأكيد تُبدَّل الوصلة */
   useEffect(() => {
-    if (mode !== 'gallery' || !wide || focusId !== null || !stageSrc) return;
-    if (stageSrc !== stageHref(pick)) {
+    if (mode !== 'gallery' || !wide || focusId !== null || screenId !== null || !stageSrc) return;
+    if (stageSrc !== stageHref(stage)) {
       /* بعد تبديل الوصلة يدويًا: لا رسائل حتى يُحمَّل الإطار من جديد */
       const win = iframeRef.current?.contentWindow;
       if (!win || !stageLoadedRef.current) return;
-      win.postMessage({ type: 'lab-focus', id: pick }, '*');
+      win.postMessage({ type: 'lab-stage', kind: stage.kind, id: stage.id }, '*');
       const timer = window.setTimeout(() => {
-        if (ackRef.current !== pick) setStageSrc(stageHref(pick));
+        if (ackRef.current !== stageKey(stage)) setStageSrc(stageHref(stage));
       }, 600);
       return () => window.clearTimeout(timer);
     }
-  }, [pick, mode, wide, focusId, stageSrc]);
+  }, [stage, mode, wide, focusId, screenId, stageSrc]);
 
-  /* تأكيد وصول التركيز من الإطار */
+  /* تأكيد وصول الهدف من الإطار */
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      const data = event.data as { type?: string; id?: string } | null;
-      if (data?.type === 'lab-focus-ack' && typeof data.id === 'string') ackRef.current = data.id;
+      const data = event.data as { type?: string; kind?: string; id?: string } | null;
+      if (data?.type === 'lab-stage-ack' && typeof data.id === 'string') ackRef.current = `${data.kind}:${data.id}`;
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, []);
 
-  /* الرسائل من الإطار الخارجي: التركيز وقياس الخط يعملان في الملف نفسه
+  /* الرسائل من الإطار الخارجي: الهدف وقياس الخط يعملان في الملف نفسه
      من file:// كما من https، فالاتجاه '*' والرسائل لا تحمل أسرارًا */
   useEffect(() => {
     if (mode !== 'gallery') return;
     const onMessage = (event: MessageEvent) => {
-      const data = event.data as { type?: string; id?: string; scale?: number } | null;
+      const data = event.data as { type?: string; kind?: 'entry' | 'screen'; id?: string; scale?: number } | null;
       if (!data || typeof data.type !== 'string') return;
-      if (data.type === 'lab-focus' && typeof data.id === 'string') {
-        setFocusId(data.id);
+      if (data.type === 'lab-stage' && typeof data.id === 'string' && (data.kind === 'entry' || data.kind === 'screen')) {
+        if (data.kind === 'entry') {
+          setScreenId(null);
+          setFocusId(data.id);
+        } else {
+          setFocusId(null);
+          setScreenId(data.id);
+        }
         try {
-          window.history.replaceState(null, '', stageHref(data.id));
+          window.history.replaceState(null, '', stageHref({ kind: data.kind, id: data.id }));
         } catch { /* file:// مع مسارات غريبة: الوصلة تبقى كما كانت */ }
-        (event.source as Window | null)?.postMessage({ type: 'lab-focus-ack', id: data.id }, '*');
+        (event.source as Window | null)?.postMessage({ type: 'lab-stage-ack', kind: data.kind, id: data.id }, '*');
       } else if (data.type === 'lab-scale' && (data.scale === 100 || data.scale === 200)) {
         document.documentElement.style.fontSize = `${data.scale}%`;
       }
@@ -532,6 +566,30 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
 
   const main: ReactNode = extractMain(children);
 
+  /* عرض الشاشة (4.3): الشاشة المختارة تملأ الهاتف — في المسرح على الحاسوب
+     وبعرض الشاشة على الهاتف؛ خارج المسرح شريط رجوع ومفتاحا الخط */
+  if (screenId !== null) {
+    const screen = SCREENS.find((item) => item.id === screenId);
+    const ScreenComponent = screen?.Component;
+    return (
+      <div className="lab-page lab-gallery lab-gallery-screen" data-ds-check="component-gallery">
+        {!isEmbedded() && (
+          <header className="lab-gallery-bar lab-gallery-bar--focus">
+            <Button variant="text" size="sm" onPress={() => {
+              setScreenId(null);
+              try {
+                window.history.replaceState(null, '', `${window.location.pathname}?view=gallery`);
+              } catch { /* تبقى الوصلة كما هي */ }
+            }}>رجوع</Button>
+            <h1 className="lab-gallery-title">{screen ? screen.name : ''}</h1>
+            <ScaleKeys scale={scale} onScale={onScale} />
+          </header>
+        )}
+        <div className="lab-gallery-screen-root">{ScreenComponent ? <ScreenComponent /> : null}</div>
+      </div>
+    );
+  }
+
   /* عرض التركيز: مدخل واحد مفتوح الحالات يملأ الصفحة (هذا ما يعرضه إطار
      المسرح على الحاسوب)؛ خارج المسرح يظهر شريط رجوع ومفتاحا الخط */
   if (focusId !== null) {
@@ -577,7 +635,8 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
   };
 
   /* على الحاسوب (4.2): قائمة المكوّنات جانبًا، وهاتف 360×780 بجانبها يعرض
-     المدخل المختار من الملف نفسه، ومداخل الإدارة في إطار لابتوب */
+     الهدف المختار من الملف نفسه، ومداخل الإدارة في إطار لابتوب. مجموعة
+     «الشاشات» (4.3) تظهر في القائمة حين توجد شاشات */
   if (wide) {
     return (
       <div className="lab-page lab-gallery lab-gallery--desk" data-ds-check="component-gallery">
@@ -588,30 +647,33 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
         </header>
         <div className="lab-gallery-desk">
           <nav className="lab-gallery-side" aria-label="قائمة المكوّنات">
-            {GROUPS.map((group) => (
+            {VIEW_GROUPS.map((group) => (
               <section key={group.id} className="lab-gallery-side-group" aria-labelledby={`lab-side-${group.id}`}>
                 <h3 className="lab-gallery-side-name" id={`lab-side-${group.id}`}>{group.name}</h3>
                 <div className="lab-gallery-side-items">
-                  {group.items.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={item.id === pick ? 'lab-gallery-side-item lab-gallery-side-item--on' : 'lab-gallery-side-item'}
-                      aria-current={item.id === pick ? 'true' : undefined}
-                      onClick={() => setPick(item.id)}
-                    >
-                      {item.name}
-                    </button>
-                  ))}
+                  {group.items.map((item) => {
+                    const on = stage.kind === (group.id === SCREENS_GROUP_ID ? 'screen' : 'entry') && stage.id === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={on ? 'lab-gallery-side-item lab-gallery-side-item--on' : 'lab-gallery-side-item'}
+                        aria-current={on ? 'true' : undefined}
+                        onClick={() => setStage({ kind: group.id === SCREENS_GROUP_ID ? 'screen' : 'entry', id: item.id })}
+                      >
+                        {item.name}
+                      </button>
+                    );
+                  })}
                 </div>
               </section>
             ))}
           </nav>
-          <div className={isLaptopEntry(pick) ? 'lab-gallery-stage lab-gallery-stage--laptop' : 'lab-gallery-stage'}>
+          <div className={stage.kind === 'entry' && isLaptopEntry(stage.id) ? 'lab-gallery-stage lab-gallery-stage--laptop' : 'lab-gallery-stage'}>
             {stageSrc ? (
               <iframe
                 ref={iframeRef}
-                title={`عيّنة: ${entryName(pick, catalogNames ?? {})}`}
+                title={`عيّنة: ${stage.kind === 'entry' ? entryName(stage.id, catalogNames ?? {}) : screenName(stage.id)}`}
                 src={stageSrc}
                 onLoad={onStageLoad}
               />
@@ -630,12 +692,35 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
         <ScaleKeys scale={scale} onScale={onScale} />
       </header>
       <nav className="lab-gallery-index" aria-label="مجموعات المكوّنات">
-        {GROUPS.map((group) => (
+        {VIEW_GROUPS.map((group) => (
           <a key={group.id} href={`#lab-gallery-${group.id}`}>{group.name}</a>
         ))}
       </nav>
       <div className="lab-gallery-root" ref={rootRef} onClick={onClick} onKeyDown={onKeyDown}>
         {main}
+        {SCREENS.length > 0 && (
+          <section className="lab-section lab-gallery-screens" id="lab-screens" aria-labelledby="lab-gallery-screens">
+            <h2 className="lab-gallery-group" id="lab-gallery-screens">الشاشات</h2>
+            <div className="lab-gallery-screens-list">
+              {SCREENS.map((screen) => (
+                <button
+                  key={screen.id}
+                  type="button"
+                  className="lab-gallery-screen-item"
+                  onClick={() => {
+                    setScreenId(screen.id);
+                    setFocusId(null);
+                    try {
+                      window.history.replaceState(null, '', stageHref({ kind: 'screen', id: screen.id }));
+                    } catch { /* تبقى الوصلة كما هي */ }
+                  }}
+                >
+                  {screen.name}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
