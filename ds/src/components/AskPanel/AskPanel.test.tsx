@@ -602,25 +602,20 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     );
   });
 
-  it('§4.2: the amount mode — the number grows in number-lg, the unit rides at the end, OUR keypad opens WITH the question (pre-0.20.0 item 2: the pad is ours, not the phone\'s)', () => {
+  it('§4.2 (81): the amount mode — the phone\'s own number keyboard writes the amount, no custom pad inside Ask', () => {
     const { container } = render(
       <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={() => {}} />,
     );
     const input = screen.getByLabelText(ar['ask.amountEntry'].text) as HTMLInputElement;
     expect(input.placeholder).toBe(ar['ask.amountPlaceholder'].text);
-    // pre-0.20.0 item 2: the pad opens BY ITSELF with the amount question
-    let pad = container.querySelector('.mds-ask-panel-keypad');
-    expect(pad).not.toBeNull();
-    // the field's touch closes it (the toggle), and re-opens it when closed
-    fireEvent.pointerDown(input, { pointerId: 1 });
+    // 81 (2027-01-02): the PHONE's number keyboard — inputMode="decimal",
+    // writable, and NO custom AmountKeypad under the box.
+    expect(input.getAttribute('inputmode')).toBe('decimal');
+    expect(input.readOnly).toBe(false);
     expect(container.querySelector('.mds-ask-panel-keypad')).toBeNull();
-    fireEvent.pointerDown(input, { pointerId: 1 });
-    pad = container.querySelector('.mds-ask-panel-keypad');
-    expect(pad).not.toBeNull();
-    // a key lands: 7 → the one money shape «7.000» + the unit «د»
-    const seven = Array.from(pad!.querySelectorAll('button')).find((k) => k.textContent === '7')!;
-    press(seven);
-    expect(input.value).toBe('7.000');
+    // typing 7 → the field carries the raw digits, the unit rides at the end
+    fireEvent.change(input, { target: { value: '7' } });
+    expect(input.value).toBe('7');
     expect(container.querySelector('.mds-ask-panel-amount-unit')?.textContent).toBe(
       ar['money.unit'].text,
     );
@@ -642,12 +637,11 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
       <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={onSend} />,
     );
     const input = screen.getByLabelText(ar['ask.amountEntry'].text);
-    fireEvent.click(input);
-    const pad = container.querySelector('.mds-ask-panel-keypad')!;
-    const zero = Array.from(pad.querySelectorAll('button')).find((k) => k.textContent === '0')!;
-    press(zero);
+    // 81: the phone's keyboard — zero alone never shows the send button;
+    // a real amount does.
+    fireEvent.change(input, { target: { value: '0' } });
     // the display keeps the one money shape (79ز: three decimals ALWAYS)
-    expect((input as HTMLInputElement).value).toBe('0.000');
+    expect((input as HTMLInputElement).value).toBe('0');
     expect(container.querySelector('.mds-ask-panel-send')).toBeNull();
   });
 
@@ -657,11 +651,8 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
       <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={onSend} />,
     );
     const input = screen.getByLabelText(ar['ask.amountEntry'].text);
-    fireEvent.click(input);
-    const pad = container.querySelector('.mds-ask-panel-keypad')!;
-    const keys = Array.from(pad.querySelectorAll('button'));
-    const seven = keys.find((k) => k.textContent === '7')!;
-    press(seven);
+    // 81: typing on the phone's keyboard, then the send button
+    fireEvent.change(input, { target: { value: '7' } });
     const send = container.querySelector('.mds-ask-panel-send') as HTMLElement;
     expect(send).not.toBeNull();
     press(send);
@@ -697,7 +688,7 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     press(screen.getByRole('button', { name: ar['voice.start'].text }));
     press(screen.getByRole('button', { name: ar['voice.stop'].text }));
     const input = screen.getByLabelText(ar['ask.amountEntry'].text) as HTMLInputElement;
-    expect(input.value).toBe('7.000');
+    expect(input.value).toBe('7');
     expect(onSend).not.toHaveBeenCalled();
   });
 
