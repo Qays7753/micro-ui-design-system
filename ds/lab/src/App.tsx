@@ -20,9 +20,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
+import { RecordTable, ReviewQueueItem } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, areas, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -38,6 +39,9 @@ const RAMI_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/sv
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
+/* 52 (أمر المكتبة 2027-01-02): حديقة التسجيل بمراحلها — يركّبها قسم
+   voice-input في الفهرس (العيّنة الحية التي تقيسها البوابة). */
+import { VoiceInputGarden } from './domains/ask';
 /* R6 (micro-r6، القرار 93): صفحة حركة الشعار ومسرح مقارنتها. */
 import { MicroLogoBareStage, MicroLogoSection, LogoFirstSection, microLogoBareParams } from './micro-logo';
 /* جولة الخامس (عيب الجزء 1): مشهد معزول لدليل بكسل محرف الإرسال/الإيقاف. */
@@ -934,11 +938,6 @@ const NOTIF_DEMO_IDS = {
   const [driverPhotos, setDriverPhotos] = useState<readonly PhotoItem[]>([
     { value: 'driver-photo', url: DRIVER_PHOTO },
   ]);
-  // 4.19 — VoiceInput: the garden rests with the mic ALONE (value
-  // undefined): a resting review area would unmount when the scan's mic
-  // press starts the recording (the 4.11 lesson); the review with
-  // §1.12-10's data «كم بعت اليوم؟» demos through the flow and the tests.
-  const [transcript, setTranscript] = useState<string | undefined>(undefined);
   // 4.20 — SlideToConfirm: the driver step's full cycle — the confirm
   // rides the real flow (loading → done), and the track always returns
   // to idle so every scan press finds it mounted (the 4.11 lesson).
@@ -4382,6 +4381,10 @@ const NOTIF_DEMO_IDS = {
                 name, the search button — and the menu opens the same
                 navigation inside SidePanel. Open this page at 1024 or wider
                 to see the fixed navigation and the top bar with the search. */}
+            {/* إصلاح 10 (02/01/2027): حقل البحث المعتمد من A — SearchField
+                بكلمتي النموذج «ابحث في اللوحة» و«ابحث: اسم، هاتف، رقم حجز
+                أو إعلان» — بلا input خام، ومثال الصفحة من مراجعة الإعلانات
+                (ReviewQueueItem بكلمات «إعلان») بلا حجوزات توصيل. */}
             <div className="lab-admin-stage">
               <AdminFrame
                 data-ds-check="admin-frame"
@@ -4408,15 +4411,16 @@ const NOTIF_DEMO_IDS = {
                 value={adminPage}
                 onChange={setAdminPage}
                 title={adminPage === 'queue' ? 'بانتظارك' : adminPage === 'faults' ? 'الأعطال' : 'نظرة عامة'}
-                search={<input aria-label="ابحث في اللوحة" />}
+                search={<SearchField label="ابحث في اللوحة" placeholder="ابحث: اسم، هاتف، رقم حجز أو إعلان" />}
                 onSearch={() => setToastText('ابحث في اللوحة')}
                 searchLabel="ابحث في اللوحة"
                 menuCount="100+"
                 end={<span className="lab-admin-end">ق</span>}
               >
                 <div className="lab-admin-page">
-                  <ObjectRow label="الحجز 20931" caption="حجز لدى الإدارة: المبلغ المستلم غير صحيح" />
-                  <ObjectRow label="الحجز 20917" caption="حجز لدى الإدارة: الغرض لم يصل" />
+                  <ReviewQueueItem label="طحين أبيض 50 كغ" caption={'إعلان جديد\u00A0·\u00A0مخبز الأصيل للجملة'} age="3 ساعات" unread onPress={() => {}} />
+                  <ReviewQueueItem label="قماش ساتان، لفّة 25 م" caption="تعديل إعلان · مؤسسة الخطيب للأقمشة" age="ساعة" unread onPress={() => {}} />
+                  <ReviewQueueItem label="طقم صلاة مخملي" caption="إبلاغ عن إعلان · مخبز الأصيل للجملة" age="منذ 5 ساعات" onPress={() => {}} />
                 </div>
               </AdminFrame>
             </div>
@@ -4430,31 +4434,40 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.default')}</span>
             {/* Each side scrolls alone; below 1024 one side shows at a time
                 by `open` (the app owns «رجوع»). */}
+            {/* إصلاح 10: العرض المقسوم بمثال إدارة بلا حجوزات توصيل —
+                صفوف مراجعة الإعلانات (كلمات «إعلان») كالإطار فوقه. */}
             <div className="lab-admin-stage">
               <SplitView
                 data-ds-check="split-view"
                 list={
                   <div className="lab-admin-page">
-                    <ObjectRow label="الحجز 20931" caption="حجز لدى الإدارة: المبلغ المستلم غير صحيح" />
-                    <ObjectRow label="الحجز 20917" caption="حجز لدى الإدارة: الغرض لم يصل" />
+                    <ObjectRow label="طحين أبيض 50 كغ" caption="إعلان جديد · مخبز الأصيل للجملة" />
+                    <ObjectRow label="قماش ساتان، لفّة 25 م" caption="تعديل إعلان · مؤسسة الخطيب للأقمشة" />
                   </div>
                 }
                 listLabel="بانتظارك"
                 detailKey={splitOpen ? 'open' : 'closed'}
                 detail={
                   <div className="lab-admin-page">
-                    <p className="lab-name">الحجز 20931</p>
-                    <p className="lab-note">حجز لدى الإدارة: المبلغ المستلم غير صحيح</p>
+                    <p className="lab-name">طحين أبيض 50 كغ</p>
+                    <p className="lab-note">إعلان جديد · مخبز الأصيل للجملة</p>
                   </div>
                 }
-                detailLabel="الحجز 20931"
+                detailLabel="طحين أبيض 50 كغ"
                 open={splitOpen}
               />
             </div>
             <Button variant="text" size="sm" data-ds-exempt="" onClick={() => setSplitOpen(!splitOpen)}>
-              {splitOpen ? 'بانتظارك' : 'الحجز 20931'}
+              {splitOpen ? 'بانتظارك' : 'طحين أبيض 50 كغ'}
             </Button>
           </div>
+        </section>
+
+        {/* ---- RecordTable (MICRO-ADMIN/B، الإصلاح 80): سجل طويل قابل للترتيب ---- */}
+        <section className="lab-section" id="record-table">
+          <h2 className="lab-title">{t('lab.h.recordTable')}<span className="lab-tech">{t('title.recordTable')}</span></h2>
+          <p className="lab-note">{t('lab.recordTableHint')}</p>
+          <RecordTableGarden onSay={setToastText} />
         </section>
 
         <section className="lab-section" id="notifications-button">
@@ -6115,18 +6128,15 @@ const NOTIF_DEMO_IDS = {
           </div>
         </section>
 
-        {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input ---- */}
+        {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input.
+             52 (أمر المكتبة 2027-01-02): البوابة تعتمد عيّنة المختبر —
+             «اضغط الميكروفون…» يفتح التسجيل فعلاً فتقاس الحالات — فصار
+             القسم يركّب حديقة «اسأل» نفسها (المراحل كاملة)، مع فهرس
+             القسم في SECTIONS أعلاه. ---- */}
         <section className="lab-section" id="voice-input">
           <h2 className="lab-title">{t('lab.h.voiceInput')}<span className="lab-tech">{t('title.voiceInput')}</span></h2>
           <p className="lab-note">{t('lab.voiceInputHint')}</p>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.default')}</span>
-            <VoiceInput
-              value={transcript}
-              onChange={setTranscript}
-              data-ds-check="voice-input"
-            />
-          </div>
+          <VoiceInputGarden />
         </section>
 
         {/* ---- SlideToConfirm (§1.13): the driver's confirm-by-slide ---- */}
@@ -7445,6 +7455,58 @@ const NOTIF_DEMO_IDS = {
               <MetricSmall label={t('nav.finance')} />
             </Surface>
           </div>
+          {/* إصلاح 80 (02/01/2027): خيارات MICRO-ADMIN/B — الضغط والمقارنة
+              والتعطيل وonRetry. البطاقة بلا Surface: هي نفسها الرابط عند
+              الضغط (B/README: لا يُستعمل داخل Surface مع onPress). الفرق
+              بالعدد لا بالنسبة، واللون للفرق وحده حين يقول التطبيق أي
+              اتجاه خبر جيد — «إعلانات موقوفة» بلا لون. */}
+          <div className="lab-row lab-row--full" data-ds-check="metric-small-admin">
+            <span className="lab-label">ضغط ومقارنة فترتين — MICRO-ADMIN</span>
+            <div className="mds-tile-grid">
+              <MetricSmall
+                label="مسجلون جدد"
+                value="6"
+                onPress={() => setToastText('قائمة المسجلين الجدد')}
+                compare={{ label: 'آخر 7 أيام', value: 34, previousLabel: 'السبعة قبلها', previous: 26, better: 'more' }}
+              />
+              <MetricSmall
+                label="إعلانات جديدة"
+                value="11"
+                onPress={() => setToastText('قائمة الإعلانات الجديدة')}
+                compare={{ label: 'آخر 7 أيام', value: 58, previousLabel: 'السبعة قبلها', previous: 61, better: 'more' }}
+              />
+              <MetricSmall
+                label="إعلانات موقوفة"
+                value="2"
+                onPress={() => setToastText('قائمة الإعلانات الموقوفة')}
+                compare={{ label: 'آخر 7 أيام', value: 9, previousLabel: 'السبعة قبلها', previous: 5 }}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">مقارنة مبالغ — variant=money</span>
+            <div className="mds-tile-grid">
+              <MetricSmall
+                label="مجموع أسعار الإعلانات الجديدة"
+                value={<Money value="1284.750" size="lg" />}
+                onPress={() => setToastText('قائمة الإعلانات الجديدة')}
+                compare={{ label: 'آخر 7 أيام', value: '8420.500', previousLabel: 'السبعة قبلها', previous: '7965.250', better: 'more', variant: 'money' }}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.disabled')}</span>
+            <div className="mds-tile-grid">
+              <MetricSmall label="مسجلون جدد" value="0" onPress={() => {}} disabled />
+              <MetricSmall label="إعلانات جديدة" value="0" onPress={() => {}} disabled compare={{ label: 'آخر 7 أيام', value: 3, previousLabel: 'السبعة قبلها', previous: 8 }} />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">فشل التحميل — أعد المحاولة</span>
+            <div className="mds-tile-grid">
+              <MetricSmall label="مسجلون جدد" onRetry={() => setToastText('أعد المحاولة')} />
+            </div>
+          </div>
         </section>
 
         {/* ---- Tile (BRIEF 23.9): the 2x2 Bento grid ---- */}
@@ -8251,6 +8313,100 @@ const NOTIF_DEMO_IDS = {
  * rides. The month step follows ج3 (the 1st of the target month, or today
  * when the target IS the current month), and the week step rides ±7 days.
  */
+/* إصلاح 80 (02/01/2027): MICRO-ADMIN/B — صفحة RecordTable في المختبر
+ * (ملاحظة التركيب الرابعة في APPROVAL.md). البيانات من أمثلة B نفسها
+ * (examples.tsx): جدول الإعلانات (أرقام وترتيب و«حمّل المزيد»)، وجدول
+ * الناس (تواريخ وحالات)، والفراغ. المفاتيح تُدار هنا — الترتيب حقيقي
+ * باللمس، والفتح يحدد الصف. */
+function RecordTableGarden({ onSay }: { onSay: (s: string) => void }) {
+  const [sort, setSort] = useState<{ key: string; direction: 'asc' | 'desc' }>({ key: 'views', direction: 'desc' });
+  const [open, setOpen] = useState('');
+  const [more, setMore] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [grown, setGrown] = useState(false);
+  const L = (n: number) => <bdi dir="ltr">{n.toLocaleString('en-US')}</bdi>;
+  const ok = <StatusBadge tone="done" label="نشط" />;
+  const off = <StatusBadge tone="problem" label="موقوف" />;
+  const adsCols = [
+    { key: 'title', label: 'الإعلان', phone: 'title' },
+    { key: 'cat', label: 'القسم', phone: 'detail' },
+    { key: 'price', label: 'السعر', variant: 'number', sortable: true, phone: 'value' },
+    { key: 'views', label: 'المشاهدات', variant: 'number', sortable: true, phone: 'note', phoneLabel: true },
+    { key: 'taps', label: 'ضغطات التواصل', variant: 'number', sortable: true },
+  ] as const;
+  const ads = [
+    { id: '1', cells: { title: 'كراتين شحن مقوّاة', cat: 'التغليف', price: <Money value="0.420" size="md" />, views: L(1284), taps: L(63) } },
+    { id: '2', cells: { title: 'أكواب ورقية بغطاء', cat: 'التغليف', price: <Money value="0.045" size="md" />, views: L(912), taps: L(41) } },
+    { id: '3', cells: { title: 'قوالب كيك ورقية', cat: 'المطبخ', price: <Money value="2.750" size="md" />, views: L(388), taps: L(12) } },
+    { id: '4', cells: { title: 'لفائف تغليف شفافة', cat: 'التغليف', price: <Money value="6.900" size="md" />, views: L(204), taps: L(9) } },
+  ];
+  const peopleCols = [
+    { key: 'name', label: 'الاسم', sortable: true, phone: 'title' },
+    { key: 'role', label: 'الدور', phone: 'detail' },
+    { key: 'state', label: 'الحالة', phone: 'value' },
+    { key: 'login', label: 'آخر تسجيل دخول', variant: 'date', sortable: true, phone: 'note' },
+    { key: 'since', label: 'سجّل في', variant: 'date', sortable: true },
+  ] as const;
+  const people = [
+    { id: '1', cells: { name: 'سامر الحسن', role: 'صاحب مشروع ومورّد', state: ok, login: '30/12/2026', since: '14/09/2026' } },
+    { id: '2', cells: { name: 'هالة النعيمي', role: 'صاحبة مشروع', state: ok, login: '30/12/2026', since: '02/11/2026' } },
+    { id: '3', cells: { name: 'وليد الشريف', role: 'مورّد', state: off, login: '18/12/2026', since: '21/08/2026' } },
+    { id: '4', cells: { name: 'رغد الصالح', role: 'صاحبة مشروع', state: ok, login: null, since: '30/12/2026' } },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="record-table">
+        <span className="lab-label">جدول الإعلانات — ترتيب و«حمّل المزيد»</span>
+        <Surface>
+          <RecordTable
+            label="الإعلانات"
+            columns={adsCols}
+            items={ads}
+            emptyLabel="لا إعلانات تطابق هذا البحث."
+            onOpen={(id: string | number) => { setOpen(String(id)); onSay(`سجل: ${String(id)}`); }}
+            sort={sort}
+            onSort={setSort}
+            total="100+"
+            more={grown ? undefined : {
+              state: more,
+              onPress: () => {
+                setMore('loading');
+                window.setTimeout(() => { setGrown(true); setMore('idle'); }, 900);
+              },
+            }}
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">جدول الناس — تواريخ وحالات</span>
+        <Surface>
+          <RecordTable
+            label="الناس"
+            columns={peopleCols}
+            items={people.map((p) => ({ ...p, selected: p.id === open }))}
+            emptyLabel="لا أحد يطابق هذه الفلاتر."
+            onOpen={(id: string | number) => { setOpen(String(id)); onSay(`شخص: ${String(id)}`); }}
+            sort={{ key: 'login', direction: 'desc' }}
+            onSort={setSort}
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full" data-ds-check="record-table-empty">
+        <span className="lab-label">فراغ بلا نتائج</span>
+        <Surface>
+          <RecordTable
+            label="الإعلانات"
+            columns={adsCols}
+            items={[]}
+            onOpen={() => {}}
+            emptyLabel="لا إعلانات بعد."
+            emptyAction={<Button variant="secondary" onPress={() => onSay('امسح البحث')}>امسح البحث والفلاتر</Button>}
+          />
+        </Surface>
+      </div>
+    </div>
+  );
+}
+
 function LabTileFoldGarden() {
   const gridRef = useRef<MonthGridFoldHandle | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);

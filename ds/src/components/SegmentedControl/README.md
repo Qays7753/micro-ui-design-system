@@ -24,6 +24,7 @@
 | `value` | نص | قيمة الجزء المحدد؛ التحكم كامل من التطبيق (البند 11) |
 | `onChange` | دالة | تُبلِّغ بقيمة الجزء الجديد |
 | `disabled` | منطقي | يعطّل الأجزاء كلها؛ يمكن تعطيل جزء واحد من عناصر `leading` |
+| `layout` | `fill` · `content` | `fill` هو الافتراضي. `content` بعرض كلامه، على اللابتوب وحده (القسم التالي) |
 | `label` | نص | اسم المجموعة لقارئ الشاشة (23.17) |
 
 ## الشكل (9.1)
@@ -33,6 +34,19 @@
 - الجزء ≥ 72، والأجزاء متساوية العرض حين يملأ الحاوية (23.20). **4 أجزاء كحد أقصى**.
 - الضغط: خلفية `surface-pressed` بلا تصغير ولا تموّج (23.2)، والحلقة 2px `brand-text` بإزاحة 2.
 - التحديد ليس باللون وحده: التسمية غامقة والحالة معلنة بـ`aria-pressed` (23.2).
+
+## بعرض كلامه على اللابتوب: `layout="content"` (MICRO-ADMIN-C)
+
+- **من 1024 وحدها** (`breakpoint.laptop-min`). دونها لا فرق بينه وبين الافتراضي.
+- **يُستعمل** حين يكون المبدّل وحده فوق محتوى عريض: أقسام السوق، والفترات.
+- **لا يُستعمل** داخل نافذة جانبية أو عمود ضيق. هناك يملأ العرض، وهذا الافتراضي.
+- يبدأ من بداية السطر (اليمين)، ولا يتجاوز عرض مكانه. إن ضاق المكان التفّت الأسماء على سطرين.
+- الإطار لا يتحرك حين يتغير الاختيار: كل اسم يحجز عرضه بالخط العريض.
+- مع `equal` على اللابتوب: `content` يغلب، وكل جزء بعرض اسمه.
+
+```tsx
+<SegmentedControl layout="content" label="أقسام السوق" leading={sections} value={section} onChange={setSection} />
+```
 
 ## أربعة خيارات على خط 200% (R2/9، 31/12/2026)
 
@@ -47,7 +61,7 @@
 
 ## حالات القائمة (9.0)
 
-`SegmentedControl.states.ts`: default، selected، pressed، focused، disabled، threeSegments، fourSegments، withIcon.
+`SegmentedControl.states.ts`: default، selected، pressed، focused، disabled، threeSegments، fourSegments، withIcon، contentWidth.
 
 ## مثال
 

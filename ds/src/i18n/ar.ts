@@ -421,7 +421,31 @@ export const arBase = {
   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
   'month.collapseToWeek': { kind: 'button', text: 'عرض الأسبوع' },
   'month.expandToMonth': { kind: 'button', text: 'عرض الشهر كاملاً' },
+  // MICRO-ADMIN ب (31/12/2026، الإصلاح 80): RecordTable وMetricSmall —
+  // أُسطر 0-common.patch يدويًا قبل datePicker.srName كما في ملاحظات
+  // APPROVAL.md (الملف تغيّر بعد بناء الرقعة).
+  'recordTable.sort': { kind: 'button', text: 'رتّب' },
+  'recordTable.textAsc': { kind: 'caption', text: 'من أ إلى ي' },
+  'recordTable.textDesc': { kind: 'caption', text: 'من ي إلى أ' },
+  'recordTable.numberAsc': { kind: 'caption', text: 'الأقل أولاً' },
+  'recordTable.numberDesc': { kind: 'caption', text: 'الأكثر أولاً' },
+  'recordTable.dateAsc': { kind: 'caption', text: 'الأقدم أولاً' },
+  'recordTable.dateDesc': { kind: 'caption', text: 'الأحدث أولاً' },
+  'recordTable.unknown': { kind: 'screen-reader', text: 'غير معروف' },
+  'recordTable.of': { kind: 'caption', text: 'من' },
+  'recordTable.all': { kind: 'caption', text: 'العدد:' },
+  'recordTable.more': { kind: 'button', text: 'حمّل المزيد' },
+  'recordTable.moreFailed': { kind: 'error', text: 'لم يُحمَّل الباقي.' },
+  'metricSmall.more': { kind: 'caption', text: 'أكثر بـ' },
+  'metricSmall.less': { kind: 'caption', text: 'أقل بـ' },
+  'metricSmall.same': { kind: 'caption', text: 'لا تغيّر' },
+  'metricSmall.unknown': { kind: 'caption', text: 'لا مقارنة بعد' },
+  'metricSmall.failed': { kind: 'error', text: 'لم يُحمَّل الرقم.' },
   'datePicker.srName': { kind: 'screen-reader', text: '{label}، {date}' },
+  // إصلاح 80: عناوين صفحة RecordTable في المختبر.
+  'title.recordTable': { kind: 'title', text: 'جدول السجلات' },
+  'lab.h.recordTable': { kind: 'title', text: 'قائمة طويلة تُقارن بأعمدتها ويُفتح منها سجل' },
+  'lab.recordTableHint': { kind: 'sentence', text: 'على الهاتف سطران لكل سجل بأربعة أماكن يختارها التطبيق، والترتيب من زر واحد يفتح ورقة. على الحاسوب أعمدة.' },
   // PartyPicker (§1.10): the role words, the add row, the empty line.
   'party.roleClient': { kind: 'badge', text: 'زبوناً' },
   'party.roleSupplier': { kind: 'badge', text: 'مورداً' },
@@ -553,7 +577,7 @@ export const arBase = {
   'tier.editRow': { kind: 'title', text: 'عدّل الشريحة' },
   'tier.from': { kind: 'badge', text: 'من كمية' },
   'tier.to': { kind: 'badge', text: 'إلى كمية' },
-  'tier.price': { kind: 'title', text: 'السعر للعبوة' },
+  'tier.price': { kind: 'title', text: 'سعر الوحدة' },
   'tier.upTo': { kind: 'badge', text: 'فما فوق' },
   'tier.range': { kind: 'title', text: '{from} إلى {to}' },
   'tier.rangeUp': { kind: 'title', text: '{from} فما فوق' },
@@ -565,6 +589,7 @@ export const arBase = {
   // A9 (السوق 2.1.11): نموذج «من كمية» وحدوده
   'tier.fromRow': { kind: 'title', text: 'من {from} {unit}' },
   'tier.priceOfUnit': { kind: 'badge', text: 'سعر {unit}' },
+  'tier.priceOfArticle': { kind: 'badge', text: 'سعر ال{unit}' },
   'tier.firstFromCaption': { kind: 'help', text: 'تبدأ من الحد الأدنى للطلب.' },
   'tier.errorNeedStart': { kind: 'error', text: 'أدخل كمية البداية' },
   'tier.errorAbovePrev': { kind: 'error', text: 'أدخل كمية أكبر من {n}.' },
