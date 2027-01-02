@@ -46,12 +46,16 @@ export const GROUPS: AreaGroupDef[] = [
   {
     id: 'charts', name: 'الرسوم', items: [
       ['chart-bars', 'أعمدة الأيام'],
-      ['chart-ranked', 'ترتيب الزبائن'],
+      /* البند 34: الأكثر مبيعاً منتجات لا زبائن. */
+      ['chart-ranked', 'الأكثر مبيعاً'],
       ['chart-stacked', 'توزيع المصاريف'],
       ['chart-balance', 'ميزان الدخل والخرج'],
       ['chart-quad', 'أرقام حول رقم'],
       ['chart-ring', 'حلقة المصاريف'],
       ['chart-tanks', 'نسب الإنجاز'],
+      /* البند 79: الغلاف والخط يبقيان (الخط عاد بالبند 92). */
+      ['chart-card', 'غلاف الرسم'],
+      ['chart-line', 'خط تغير سنة'],
     ],
   },
 ];
@@ -63,12 +67,7 @@ export const LEFT_OUT: Record<string, string> = {
   'tiles-boxes-152': 'حديقة قياس',
   'line-item-row': 'غير مستعمل — المحاكي يستعمل ObjectRow مع ورقة التعديل (3-11)',
   'amount-keypad': 'قرار المالك 2027-01-02 — لوحة أرقام الهاتف: الكتابة بحقل المبلغ',
-  'chart-card': 'قديم',
-  'chart-compare': 'قديم',
-  'chart-line': 'قديم',
   'debt-card': 'قديم',
-  'debt-summary': 'قديم',
-  'ledger-row': 'قديم',
   'insight-card': 'قديم',
   'fund-card': 'قديم',
 };

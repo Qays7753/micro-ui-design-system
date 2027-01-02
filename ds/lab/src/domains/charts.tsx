@@ -11,7 +11,7 @@
  */
 import { useState } from 'react';
 import {
-  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartQuad, ChartRing, ChartRanked, ChartStacked, ChartTanks,
+  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartLine, ChartQuad, ChartRing, ChartRanked, ChartStacked, ChartTanks,
   ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
   Surface, Tile,
   ar, t,
@@ -278,19 +278,6 @@ function ChartStackedGarden() {
       <Surface>
         <ChartStacked label="خارج الشهر: المواد 60% والتوصيل 25%" items={MONTH_OUT} />
       </Surface>
-    </div>
-  );
-}
-
-function ChartCompareGarden() {
-  const [log, press] = usePressLog();
-  return (
-    <div className="lab-row lab-row--full">
-      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="هذا الأسبوع أعلى من الماضي في 6 من 7 أيام" caption="مقارنة الأسبوعين" onPress={() => press('اسأل عن هذا')}>
-        <ChartCompare items={TWO_WEEKS} />
-      </ChartCard>
-      <PressLog text={log} />
     </div>
   );
 }
@@ -649,7 +636,7 @@ function ChartsCompose() {
       <AskAnswer>
         <p>مبيعاتك هذا الأسبوع أعلى من الأسبوع الماضي.</p>
         <ChartCard label="مقارنة الأسبوعين داخل الجواب">
-          <ChartCompare items={TWO_WEEKS} />
+          <ChartBars items={TWO_WEEKS} />
         </ChartCard>
       </AskAnswer>
       <Metric label="مبيعات الأسبوع" value="1,280" trailing="د" />
@@ -664,7 +651,6 @@ export const chartSections: DomainSection[] = [
   { id: 'chart-ranked', name: t('lab.h.chartRanked'), content: <ChartRankedGarden /> },
   { id: 'chart-line', name: t('lab.h.chartLine'), content: <ChartLineGarden /> },
   { id: 'chart-stacked', name: t('lab.h.chartStacked'), content: <ChartStackedGarden /> },
-  { id: 'chart-compare', name: t('lab.h.chartCompare'), content: <ChartCompareGarden /> },
   { id: 'chart-balance', name: t('lab.h.chartBalance'), content: <ChartBalanceGarden /> },
   { id: 'chart-quad', name: t('lab.h.chartQuad'), content: <ChartQuadGarden /> },
   { id: 'chart-ring', name: t('lab.h.chartRing'), content: <ChartRingGarden /> },

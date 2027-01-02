@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AgendaList } from './components/AgendaList/index';
 import { BalanceRow } from './components/BalanceRow/index';
-import { LedgerRow } from './components/LedgerRow/index';
 import { LineItemRow } from './components/LineItemRow/index';
 import { MovementRow } from './components/MovementRow/index';
 import { ObjectRow } from './components/ObjectRow/index';
@@ -106,17 +105,6 @@ describe('الخط الرفيع بين الصفوف — القرار 78ج (كل 
     const css = cssOf('ObjectRow/ObjectRow.css');
     expect(css).toContain('var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)');
     expect(cssOf('BalanceRow/BalanceRow.css')).not.toContain('mds-row-divider-lead');
-  });
-
-  it('LedgerRow: the rows carry the marker and the lead composition', () => {
-    const { container } = render(
-      <div>
-        <LedgerRow label="بيع" caption={['ن']} amount={{ value: 25, direction: 'in' }} />
-        <LedgerRow label="طلب" caption={['ن']} amount={{ value: 12, direction: 'out' }} />
-      </div>,
-    );
-    expect(container.querySelectorAll('[data-ds-row]')).toHaveLength(2);
-    expect(cssOf('LedgerRow/LedgerRow.css')).toContain('mds-row-divider-lead');
   });
 
   it('TransferRow: the rows carry the marker and the circle-40/mark lead pair (MICRO-R7 06-rows §1)', () => {

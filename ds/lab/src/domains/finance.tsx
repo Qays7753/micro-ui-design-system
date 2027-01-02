@@ -12,7 +12,7 @@
 import { useState } from 'react';
 import {
   AmountVisibilityProvider, AskButton, Button, ContextBar, DebtCard,
-  DebtSummary, FundCard, HeroSurface, Money, MoneyQuad, MovementRow, NotificationsButton, PageHeader,
+  FundCard, HeroSurface, Money, MoneyQuad, MovementRow, NotificationsButton, PageHeader,
   PaymentProgress, ProjectSwitcher, Section, Surface, TabBar, TabBarTab, TransferRow,
   ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon,
   HandArrowDownIcon, HandArrowUpIcon, FundBankIcon, FundCashIcon } from '@micro/ds';
@@ -260,29 +260,6 @@ function DebtCardGarden() {
   );
 }
 
-function DebtSummaryGarden() {
-  return (
-    <div>
-      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُصلَح ولا يُستعمل في مكان جديد.</p>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <DebtSummary forYou={{ value: '57.500', counted: 'من زبونين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
-        <DebtSummary forYou={{ value: '12,450.125', counted: 'من موردين' }} againstYou={{ value: 0, counted: 'لا شيء' }} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
-        <DebtSummary forYou={{ value: 1, counted: 'x' }} againstYou={{ value: 2, counted: 'y' }} state="loading" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
-        <DebtSummary forYou={{ value: 1, counted: 'x' }} againstYou={{ value: 2, counted: 'y' }} state="error" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
-        <DebtSummary forYou={{ value: 0, counted: 'لا شيء' }} againstYou={{ value: 0, counted: 'لا شيء' }} state="empty" />
-      </div>
-    </div>
-  );
-}
-
 function PaymentProgressGarden() {
   const [paid, setPaid] = useState(35);
   return (
@@ -371,7 +348,17 @@ function FinanceCompose() {
         </Surface>
       </Section>
       <Section label={t('title.debts')}>
-        <DebtSummary forYou={{ value: '57.500', counted: 'من زبونين' }} againstYou={{ value: '1,280', counted: 'من مورد واحد' }} />
+        {/* البند 79: بديل DebtSummary الأرشيفي — ملخّص الفلوس نفسه
+            (MoneyQuad بأرقام شاشة المالية في المحاكي أ). */}
+        <MoneyQuad
+          items={[
+            { label: 'نقد', icon: <FundCashIcon size={20} />, value: '892.750', tone: 'plain' },
+            { label: 'حساب', icon: <FundBankIcon size={20} />, value: '1,379.000', tone: 'plain' },
+            { label: 'لك', icon: <HandArrowDownIcon size={20} />, value: '57.500', tone: 'in' },
+            { label: 'عليك', icon: <HandArrowUpIcon size={20} />, value: '1,472.000', tone: 'out' },
+          ]}
+          center={{ label: 'يبقى لك', value: '1,057.250', onPress: () => setFundOpened('يبقى لك') }}
+        />
         <div style={{ display: 'grid', gap: 12, marginTop: 12, maxWidth: '100%' }}>
           <DebtCard
             label="سلمى الحوراني"
@@ -485,7 +472,6 @@ export const financeSections: DomainSection[] = [
   { id: 'transfer-row', name: t('lab.h.transferRow'), content: <TransferRowGarden /> },
   { id: 'fund-card', name: t('lab.h.fundCard'), content: <FundCardGarden /> },
   { id: 'debt-card', name: t('lab.h.debtCard'), content: <DebtCardGarden /> },
-  { id: 'debt-summary', name: t('lab.h.debtSummary'), content: <DebtSummaryGarden /> },
   { id: 'payment-progress', name: t('lab.h.paymentProgress'), content: <PaymentProgressGarden /> },
   { id: 'finance-compose', name: t('lab.h.financeCompose'), content: <FinanceCompose /> },
 ];

@@ -53,7 +53,6 @@ export const LEFT_OUT: Record<string, string> = {
   'market-card': 'عيّنة مركّبة',
   'filter-cells': 'قديم',
   'supplier-header': 'قديم',
-  'locked-details': 'قديم',
   'listing-status-badge': 'قديم',
 };
 
