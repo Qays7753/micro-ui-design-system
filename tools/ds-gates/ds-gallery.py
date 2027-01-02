@@ -51,7 +51,7 @@ FORBIDDEN = {
     "slide-to-confirm", "driver-approval-status", "driver-approval-card", "status-track",
     "driver-card", "route-line", "rating-stars", "filter-cells", "chart-card", "chart-compare",
     "chart-line", "debt-card", "debt-summary", "ledger-row", "insight-card", "order-card",
-    "day-timeline", "decision-card", "fund-card", "notification-center", "supplier-header",
+    "day-timeline", "decision-card", "fund-card", "notification-center", "notifications-button", "supplier-header",
     "locked-details", "listing-status-badge",
 }
 BRAND = "الدخول بحساب Google"

@@ -39,7 +39,6 @@ export const GROUPS: AreaGroupDef[] = [
   },
   {
     id: 'messages', name: 'الإشعارات', items: [
-      ['notifications-button', 'زر الإشعارات'],
       ['notifications-bell', 'جرس الإشعارات'],
       ['notification-banner', 'بطاقة الإشعار'],
       ['notifications-page', 'صفحة الإشعارات'],
@@ -61,6 +60,8 @@ export const GROUPS: AreaGroupDef[] = [
 ];
 
 export const LEFT_OUT: Record<string, string> = {
+  // البند 23 (تدقيق 2/1/2027): جرس واحد — الجرس المعتمد NotificationsBell.
+  'notifications-button': 'البند 23 — جرس واحد: NotificationsBell هو المعتمد',
   'orders-compose': 'صفحة تركيب',
   'panel-pages': 'صفحة تركيب',
   'delivery-compose': 'صفحة تركيب',

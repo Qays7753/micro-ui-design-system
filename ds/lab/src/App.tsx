@@ -1357,7 +1357,7 @@ const NOTIF_DEMO_IDS = {
                 >
                   <MenuIcon />
                   {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
-                </IconButton>                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
+                </IconButton>                <NotificationsBell count={notifUnread} label={t('sr.notifications')} onPress={() => setNotifOpen(true)} />
               </ContextBar>
               {/* 72ب (17/12/2026، البند 145-ب): نمط الشريط الفرعي بعد
                   القرار — زر الرجوع وحده في خانة البداية والاسم يملأ
@@ -1917,7 +1917,7 @@ const NOTIF_DEMO_IDS = {
               }
               trailing={
                 <>
-                  <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+                  <NotificationsBell count={notifUnread} label={t('sr.notifications')} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                   {/* MICRO-R6 §4/§5: the invite plays NOW (the app owns
                       the when); the bubble under the bar is MicroLogoTip
                       in the app — the K1.5 bubble left with the roll. */}
@@ -4265,7 +4265,7 @@ const NOTIF_DEMO_IDS = {
                 }
                 trailing={
                   <>
-                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+                    <NotificationsBell count={notifUnread} label={t('sr.notifications')} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                     <AskButton selected onPress={() => setAskOpen(true)} />
                   </>
                 }
@@ -4588,9 +4588,9 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.unread')} · 9+</span>
             <NotificationsButton value={12} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
           </div>
-          {/* D9 (جولة الإصلاح): الشكل المعتمد — مربع أبيض وعدد — صار على
-              NotificationsButton نفسه؛ وNotificationsBell (قسمه أدناه) يبقى
-              بلا استعمال. */}
+          {/* البند 23 (تدقيق 2/1/2027): جرس واحد — NotificationsBell هو
+              المعتمد في كل الأشرطة، وهذا المدخل خرج من المعرض
+              (LEFT_OUT)؛ العينة باقية في الكود بلا عرض. */}
         </section>
 
         {/* ---- AskButton (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2/§3): the Ask Micro bar tile ---- */}
