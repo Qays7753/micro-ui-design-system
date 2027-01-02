@@ -934,6 +934,7 @@
     "m09-detail": "ListingCard",
     "ask-panel-options": "AskPanel",
     "market-kit-tiers": "PriceTierTable",
+    "expense-categories": "QuickActions",
     "market-kit-stepper": "QuantityStepper",
     "market-kit-contact": "ContactBar"
   },

@@ -237,6 +237,38 @@
   color: var(--mds-color-text-primary);
 }
 
+/* FIX-LIBRARY 41/75 (design-kit 13-market S12 .qt): مع «المجموع تقريباً»
+   الصف يملأ عرض بطاقته (‏302 من 328) — الزران والرقم في طرفه الأيمن
+   والمجموع في طرفه الأيسر. كان الصف inline-flex بعرض محتواه (244) فيبقى
+   المجموع في وسط البطاقة. */
+.mds-quantity-stepper--with-total {
+  display: flex;
+}
+
+/* وترتيب الصف كالنموذج: المجموع في الطرف الأيسر (أول عنصر في هذه الجزيرة
+   LTR)، والزران والرقم في الطرف الأيمن. الهامش التلقائي فيزيائي (يمين)
+   لأن الهامش المنطقي على العنصر يتجه باتجاهه هو (RTL) فيُدفع إلى اليمين. */
+.mds-quantity-stepper--with-total .mds-quantity-stepper-total {
+  order: -1;
+  margin-right: auto;
+  margin-left: 0;
+}
+
+/* وجه النموذج (‏variant="face"): مناطق اللمس 48 متلاصقة كما في S12 — الوجه
+   ‏40 في كل منطقة يترك 8 بين وجهين متجاورين. */
+.mds-quantity-stepper--face {
+  gap: 0;
+}
+
+/* size="lg": مبلغ المجموع برقم number-md (‏20/24/500 — S12 .qt .to .nm)،
+   ولو مرّره التطبيق بـMoney بمقاسه العادي. */
+.mds-quantity-stepper--lg .mds-quantity-stepper-total-value .mds-money {
+  font-family: var(--mds-type-number-md-font);
+  font-size: var(--mds-type-number-md-size);
+  line-height: var(--mds-type-number-md-line);
+  font-weight: var(--mds-type-number-md-weight);
+}
+
 /* ── 276/7: size="lg" — عدّاد تفاصيل الإعلان (نموذج 13-market S12 .qt) ──
    كانت قواعد في MarketDetailKit.css تعيد تنسيق المكوّن من خارجه؛ صارت
    خيارًا يعيد القيم نفسها: الرقم 20/24/500 بخط العرض (type.number-md)
