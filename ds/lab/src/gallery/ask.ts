@@ -51,6 +51,14 @@ export const GROUPS: AreaGroupDef[] = [
       ['ask-about-this', 'زر «اسأل عن هذا»'],
       ['ask-points', 'نقاط السبب والرأي'],
       ['ask-section', 'جزء من الجواب'],
+      /* 55 (أمر المكتبة 2027-01-02): كل أنواع الأجوبة المعتمدة في
+         micro-ask-2 (الدفعات الثلاث) ظاهرة بلا فتح شيء. */
+      ['ask-2-batch2', 'البداية والإذن والحد والتذكّر'],
+      ['ask-2-kinds', 'أنواع الأجوبة'],
+      ['ask-2-special', 'الحالات الخاصة'],
+      ['ask-2-hidden', 'المبالغ مخفية'],
+      ['ask-2-failures', 'الأعطال'],
+      ['ask-2-context', 'المحادثة السابقة والسياق'],
     ],
   },
   {
@@ -67,11 +75,6 @@ export const LEFT_OUT: Record<string, string> = {
   'ask-decision-74': 'حديقة قرار',
   'ask-decision-75': 'حديقة قرار',
   'decision-75-divider': 'حديقة قرار',
-  'ask-2-kinds': 'حديقة عيّنات',
-  'ask-2-special': 'حديقة عيّنات',
-  'ask-2-hidden': 'حديقة عيّنات',
-  'ask-2-failures': 'حديقة عيّنات',
-  'ask-2-context': 'حديقة عيّنات',
 };
 
 export const LOOK: Record<string, LookRule> = {
