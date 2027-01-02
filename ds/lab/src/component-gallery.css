@@ -118,3 +118,52 @@
   line-height: var(--mds-type-body-line);
   color: var(--mds-color-text-secondary);
 }
+
+/* ── الشاشات (FIX-LIBRARY §7، المهمة 4.3) ──
+   مجموعة «الشاشات» تُخفى ما دام سجل screens/ فارغًا، وكل شاشة زر يفتحها
+   ملء الهاتف. إضافة شاشة ملف جديد في screens/ بلا تعديل هنا. */
+
+.lab-gallery-screens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-24);
+}
+
+.lab-gallery-screens-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.lab-gallery-screen-item {
+  min-height: var(--mds-size-touch-min);
+  padding: var(--mds-space-4) var(--mds-space-12);
+  font: inherit;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  text-align: start;
+  color: var(--mds-color-text-primary);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  cursor: pointer;
+}
+
+.lab-gallery-screen-item:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-gallery-screen-item:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-color-brand-text);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* الشاشة تملأ الصفحة: عرض الهاتف على الهاتف، والمسرح على الحاسوب */
+.lab-gallery-screen-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
