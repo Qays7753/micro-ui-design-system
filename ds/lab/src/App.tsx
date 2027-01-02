@@ -4283,6 +4283,12 @@ const NOTIF_DEMO_IDS = {
         {/* ---- ProjectSwitcher (BRIEF 9.1 + 23.20): the project trigger ---- */}
         <section className="lab-section" id="project-switcher">
           <h2 className="lab-title">{t('lab.h.projectSwitcher')}<span className="lab-tech">{t('title.projectSwitcher')}</span></h2>
+          {/* البند 86 (تدقيق 2/1/2027): الشكل المعتمد أولاً — K12: مشروع
+              واحد ودور واحد: لا سهم ولا تبديل (MICRO-PANEL-2.0 §2). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">المعتمد (K12): مشروع واحد ودور واحد — بلا سهم ولا تبديل</span>
+            <ProjectSwitcher label={projects[0]} caption={t('role.owner')} locked onPress={() => {}} data-ds-check="project-switcher-k12" />
+          </div>
           {/* K4 (المعيار 4.0، A4): شكل رأس اللوحة — الاسم بtitle-card
               والسهم يدور 180° حين تفتح قائمة المشاريع تحته في مكانها.
               المفتاح يفتح ويغلق القائمة الحية تحت الرأس (P1 بلا عنوان
