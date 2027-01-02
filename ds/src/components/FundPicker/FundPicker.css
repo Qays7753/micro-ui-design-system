@@ -244,3 +244,7 @@
 .mds-fund-row-selected {
   color: var(--mds-color-brand-anchor);
 }
+
+.mds-fund-chips::-webkit-scrollbar {
+  display: none;
+}

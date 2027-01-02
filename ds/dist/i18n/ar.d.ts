@@ -1286,7 +1286,7 @@ export declare const arBase: {
     };
     readonly 'fundLab.chipsFund': {
         readonly kind: "badge";
-        readonly text: "ثلاثة صناديق";
+        readonly text: "صندوقان";
     };
     readonly 'fundLab.manyFunds': {
         readonly kind: "badge";
@@ -1638,7 +1638,7 @@ export declare const arBase: {
     };
     readonly 'tier.price': {
         readonly kind: "title";
-        readonly text: "السعر للعبوة";
+        readonly text: "سعر الوحدة";
     };
     readonly 'tier.upTo': {
         readonly kind: "badge";
@@ -1679,6 +1679,10 @@ export declare const arBase: {
     readonly 'tier.priceOfUnit': {
         readonly kind: "badge";
         readonly text: "سعر {unit}";
+    };
+    readonly 'tier.priceOfArticle': {
+        readonly kind: "badge";
+        readonly text: "سعر ال{unit}";
     };
     readonly 'tier.firstFromCaption': {
         readonly kind: "help";
@@ -6428,10 +6432,6 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "إلى";
     };
-    'tier.pricePerUnit': {
-        readonly kind: "badge";
-        readonly text: "السعر للعبوة";
-    };
     'tier.andAbove': {
         readonly kind: "badge";
         readonly text: "فما فوق";
@@ -9326,7 +9326,7 @@ export declare const ar: {
     };
     'fundLab.chipsFund': {
         readonly kind: "badge";
-        readonly text: "ثلاثة صناديق";
+        readonly text: "صندوقان";
     };
     'fundLab.manyFunds': {
         readonly kind: "badge";
@@ -9670,7 +9670,7 @@ export declare const ar: {
     };
     'tier.price': {
         readonly kind: "title";
-        readonly text: "السعر للعبوة";
+        readonly text: "سعر الوحدة";
     };
     'tier.upTo': {
         readonly kind: "badge";
@@ -9711,6 +9711,10 @@ export declare const ar: {
     'tier.priceOfUnit': {
         readonly kind: "badge";
         readonly text: "سعر {unit}";
+    };
+    'tier.priceOfArticle': {
+        readonly kind: "badge";
+        readonly text: "سعر ال{unit}";
     };
     'tier.firstFromCaption': {
         readonly kind: "help";
