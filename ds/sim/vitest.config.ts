@@ -3,14 +3,33 @@
  * ds/sim — Vitest + Testing Library (PLAN-SIM tech table). The library rides
  * the same '@micro/ds' source alias as the app builds, so the tests exercise
  * the real component code. Environment: jsdom (React DOM testing).
+ *
+ * مشروعان (ONE-COPY، الملحق 9 — المفاتيح على main = النسخة المنشورة):
+ * - normal: كل ملفات الاختبار عدا القديمة، بقيم المفاتيح المنشورة.
+ * - legacy: الملفات الـ71 التي تفحص الشاشات القديمة (قائمتها في
+ *   coordinator/ORDER-1-legacy-tests.txt وحده)، وVITE_SIM_LEGACY_SCREENS=1
+ *   يعيد فيها القيم القديمة (state/featureFlags.ts). `npm test` يشغّل الاثنين.
  */
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 const simDir = fileURLToPath(new URL('.', import.meta.url));
 const dsDir = resolve(simDir, '..');
+
+const legacyList = resolve(dsDir, '..', 'coordinator', 'ORDER-1-legacy-tests.txt');
+const legacyTests: string[] = existsSync(legacyList)
+  ? readFileSync(legacyList, 'utf8').split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'))
+  : [];
+
+const shared = {
+  environment: 'jsdom',
+  globals: false,
+  setupFiles: ['src/test-setup.ts'],
+  css: false,
+};
 
 export default defineConfig({
   plugins: [react()],
@@ -35,10 +54,25 @@ export default defineConfig({
     ],
   },
   test: {
-    environment: 'jsdom',
-    globals: false,
-    include: ['src/**/*.test.{ts,tsx}'],
-    setupFiles: ['src/test-setup.ts'],
-    css: false,
+    projects: [
+      {
+        extends: true,
+        test: {
+          ...shared,
+          name: 'normal',
+          include: ['src/**/*.test.{ts,tsx}'],
+          exclude: [...configDefaults.exclude, ...legacyTests],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          ...shared,
+          name: 'legacy',
+          include: legacyTests,
+          env: { VITE_SIM_LEGACY_SCREENS: '1' },
+        },
+      },
+    ],
   },
 });
