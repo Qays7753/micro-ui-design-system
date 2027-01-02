@@ -63,6 +63,7 @@ const TOP7 = [
   ...TOP5,
   { label: 'مقهى الحصن', value: 240 },
   { label: 'بقالة النور', value: 180 },
+
 ];
 
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
@@ -144,6 +145,25 @@ function ChartBarsGarden() {
           <ChartBars label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} items={DAYS} />
         </Surface>
       </div>
+      {/* البند 92 (المالك 2027-01-02): مشاهدات الإعلان — الأعداد بلا
+          «د» (رمز count)، والشارة عند الطرفين داخل الشاشة. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مشاهدات الإعلان، آخر 7 أيام</span>
+        <Surface>
+          <ChartBars
+            label="مشاهدات الإعلان، آخر 7 أيام"
+            items={[
+              { label: 'سبت', value: 85 },
+              { label: 'أحد', value: 120 },
+              { label: 'إثنين', value: 64 },
+              { label: 'ثلاثاء', value: 142 },
+              { label: 'أربعاء', value: 96 },
+              { label: 'خميس', value: 188 },
+              { label: 'الجمعة', value: 121 },
+            ]}
+            count
+          />
+        </Surface>
+      </div>
       {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
           يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
           لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
@@ -218,15 +238,33 @@ function ChartRankedGarden() {
   );
 }
 
+/* البند 92 (المالك 2027-01-02): ChartLine عاد للمكتبة (الدفعة ج من
+   لوحة الإدارة): مشاهدات الإعلان — الأعداد بلا «د» برمز count،
+   والشارة داخل الشاشة عند الطرفين، والقيمة غير المعروفة تقطع الخط. */
 function ChartLineGarden() {
   const [log, press] = usePressLog();
+  const VIEWS = Array.from({ length: 30 }, (_, i) => ({
+    label: `${i + 1}/12/2026`,
+    value: Math.round(24 + i * 1.2 + 11 * Math.sin(i * 1.7)),
+  }));
   return (
-    <div className="lab-row lab-row--full">
-      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => press('اسأل عن هذا')}>
-        <ChartLine items={YEAR} />
-      </ChartCard>
-      <PressLog text={log} />
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مشاهدات الإعلان، آخر 30 يوماً</span>
+        <ChartCard label="مشاهدات الإعلان، آخر 30 يوماً" onPress={() => press('اسأل عن هذا')}>
+          <ChartLine items={VIEWS} count />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => press('اسأل عن هذا')}>
+          <ChartLine items={YEAR} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قيمة غير معروفة</span>
+        <ChartCard label="مشاهدات الإعلان، آخر 30 يوماً" onPress={() => press('اسأل عن هذا')}>
+          <ChartLine items={VIEWS.map((d, i) => (i >= 12 && i <= 15 ? { ...d, value: null } : d))} count />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full" role="status"><PressLog text={log} /></div>
     </div>
   );
 }

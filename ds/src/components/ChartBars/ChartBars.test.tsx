@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ar, t } from '../../i18n/ar';
 import { ChartBars } from './ChartBars';
 
@@ -571,4 +571,58 @@ describe('ChartBars — the approved axis chart (4-dashboard §4.4, ROUND-FIX د
     // المفتاح 12 تحت الأيام (فجوة الجذر 8 + 4) — D01.
     expect(css).toMatch(/\.mds-chart-bars--axis \.mds-chart-bars-legend\s*\{[^}]*margin-block-start:\s*var\(--mds-space-4\)/);
   });
+
+  it('خ92: مع count الرقم عدد لا مبلغ — الشارة بلا «د»', () => {
+    const { container } = render(
+      <ChartBars
+        items={[
+          { label: 'أمس', value: 43 },
+          { label: 'اليوم', value: 56 },
+        ]}
+        count
+      />,
+    );
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    fireEvent.pointerDown(plot, { clientX: 10, pointerId: 1 });
+    const badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
+    expect(badge).not.toBeNull();
+    // الرقم بلا وحدة «د» وبلا كسور — والمحتوى داخل غلاف واحد يُزاح (خ92)
+    expect(badge.querySelector('.mds-money-unit')).toBeNull();
+    expect(badge.querySelector('.mds-chart-bars-badge-in .mds-money')?.textContent).not.toContain('.');
+    fireEvent.pointerUp(plot);
+  });
+
+  it('خ92: غلاف الشارة يُزاح حتى يدخل الرسم عند أول عمود وآخره', () => {
+    const items = [
+      { label: '22/11/2026', shortLabel: '22/11', value: 120 },
+      { label: '29/11/2026', shortLabel: '29/11', value: 310 },
+    ];
+    /* قياس على مستوى النموذج: الشارة تُبنى من جديد مع كل عمود يلمسه
+       الإصبع، فتعيين المقياس على عنصر واحد تفوّته. */
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function mockRect(this: HTMLElement) {
+        if (this.classList.contains('mds-chart-bars-badge-in')) return { left: -30, right: 90, width: 120 } as DOMRect;
+        if (this.classList.contains('mds-chart-bars-plot')) return { left: 0, right: 300, width: 300 } as DOMRect;
+        return { left: 0, right: 0, width: 0 } as DOMRect;
+      });
+    const { container } = render(<ChartBars items={items} />);
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    fireEvent.pointerDown(plot, { clientX: 280, pointerId: 1 });
+    expect(container.querySelector('.mds-chart-bars-badge-in')).not.toBeNull();
+    // عند أول تاريخ نصف الشارة خارج الرسم (يسار الشاشة) — تُزاح داخلَه
+    fireEvent.pointerMove(plot, { clientX: 6, pointerId: 1 });
+    expect((container.querySelector('.mds-chart-bars-badge-in') as HTMLElement)!.style.translate).toBe('30px');
+    // في وسط الرسم: لا إزاحة
+    rect.mockImplementation(function mockRect2(this: HTMLElement) {
+      if (this.classList.contains('mds-chart-bars-badge-in')) return { left: 100, right: 220, width: 120 } as DOMRect;
+      if (this.classList.contains('mds-chart-bars-plot')) return { left: 0, right: 300, width: 300 } as DOMRect;
+      return { left: 0, right: 0, width: 0 } as DOMRect;
+    });
+    fireEvent.pointerMove(plot, { clientX: 280, pointerId: 1 });
+    expect((container.querySelector('.mds-chart-bars-badge-in') as HTMLElement)!.style.translate).toBe('');
+    rect.mockRestore();
+    fireEvent.pointerUp(plot);
+  });
+
 });
