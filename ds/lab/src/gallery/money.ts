@@ -72,4 +72,22 @@ export const LEFT_OUT: Record<string, string> = {
   'fund-card': 'قديم',
 };
 
-export const LOOK: Record<string, LookRule> = {};
+export const LOOK: Record<string, LookRule> = {
+  /* المرحلة ب (§4ب): المعتمد أولاً، وكل نوع معتمد ظاهر بلا فتح —
+     الحالات الطويلة والخطأ والتحميل تُفتح بالضغط. */
+  'amount-field': { pick: ['text=افتراضي', 'text=نموذج البيع', 'text=فوق سطح داكن'] },
+  'fund-picker': { pick: ['text=صندوقان', 'text=صندوق واحد', 'text=صندوق تحت الصفر', 'text=زوج تحويل'] },
+  'movement-row': { pick: ['text=وارد', 'text=صادر'] },
+  'transfer-row': { pick: ['text=عادي', 'text=تحويل'] },
+  'balance-row': { pick: ['text=صف', 'text=لك / عليك'] },
+  'hero': { pick: ['text=مع فلوس', 'text=الربح — بطاقة'] },
+  'tile': { pick: ['text=شبكة', 'text=بطاقات المال', 'text=«رصيدك»', 'text=صندوق واحد', 'text=تحت الصفر'] },
+  'before-after': { pick: ['text=تغيّر الصندوقان', 'text=ورقة عدّل', 'text=ورقة تلغي'] },
+  'money': { pick: ['text=افتراضي', 'text=وارد', 'text=صادر', 'text=تحويل', 'text=الرصيد'] },
+  'money-quad': { pick: ['text=يبقى لك', 'text=صندوق تحت الصفر'] },
+  'payment-progress': { pick: ['text=عادي', 'text=المدفوع'] },
+  'needs-you': { pick: ['text=أكثر من ثلاثة', 'text=شيء واحد'] },
+  'chart-bars': { pick: ['text=عادي', 'text=مشاهدات الإعلان', 'text=الأسبوع الماضي'] },
+  'chart-line': { pick: ['text=مشاهدات الإعلان', 'text=عادي'] },
+  'chart-quad': { pick: ['text=مالك', 'text=الطلبات', 'text=تغيّر الرقم'] },
+};
