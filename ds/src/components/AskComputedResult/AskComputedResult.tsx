@@ -11,10 +11,10 @@
  *   (the sim must not repeat the figure; ف3's exhibit was the box
  *   repeating «294.750 د» under a sentence already carrying it).
  * - ق1: NO source (items) → the component does not render at all.
- * - The link opens the second sheet (sheet-2): «مصدر الرقم», the way
- *   line, and the source rows.
+ * - The link opens the second sheet (sheet-2): «كيف حُسب الرقم»
+ *   (ASK-2 §2), the way line, and the source rows.
  * - Screen reader (§7.5 item 7): «<label>، <value>» and the link reads
- *   «كيف حُسبت <label>».
+ *   «كيف حُسب؟ <label>».
  */
 import { Fragment, useState } from 'react';
 import { t } from '../../i18n/ar';
