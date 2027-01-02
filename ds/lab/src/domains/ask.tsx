@@ -38,14 +38,14 @@ function AskContextChipGarden() {
   // «من: …» line in micro's size at weight 400).
   return (
     <div>
+      <div className="lab-row"><span className="lab-label">{t('lab.h.askContextChipCaption')}</span>
+        <AskContextChip label="ورشة الياسمين للخياطة" caption="من: المالية" />
+      </div>
       <div className="lab-row"><span className="lab-label">{t('state.normal')}</span>
-        <AskContextChip label="المالية · ورشة الياسمين للخياطة · مالك" />
+        <AskContextChip label="ورشة الياسمين للخياطة" caption="من: مشروعي الآن" />
       </div>
       <div className="lab-row"><span className="lab-label">{t('state.short')}</span>
         <AskContextChip label="المالية" />
-      </div>
-      <div className="lab-row"><span className="lab-label">{t('lab.h.askContextChipCaption')}</span>
-        <AskContextChip label="ورشة الياسمين للخياطة" caption="من: مشروعي الآن" />
       </div>
     </div>
   );
@@ -237,7 +237,7 @@ const REMEMBERED = [
   ['المحل مغلق يوم الجمعة', '12/12/2026'],
   ['أحسب أجرة عملي 3 دنانير في الساعة', '03/12/2026'],
   ['لا أبيع بالدين لزبون جديد', '28/11/2026'],
-  ['موسم الأعراس عندي من أيار إلى أيلول', '20/11/2026'],
+  ['موسم الأعراس لديّ من أيار إلى أيلول', '20/11/2026'],
 ] as const;
 
 function AskPointsGarden() {
@@ -375,18 +375,46 @@ function AskPanelGarden() {
   const nextEchoScreen = () => setEchoScreen((v) => (v === 'قارن مع الشهر الماضي' ? 'قارن مع العام الماضي' : 'قارن مع الشهر الماضي'));
   return (
     <div>
+      {/* 54 (أمر المكتبة 2027-01-02): الفتح الفارغ كما في المحاكي — أول
+          صف في الحديقة (الشكل المعتمد أولًا في المعرض): رأس بسطرين
+          (المشروع ثم «من: المالية»)، والشعار في وسط المحادثة الفارغة،
+          وسؤال اليوم، وثلاثة أسئلة كاملة في عمود أولها بسببه ثم «كل
+          الأسئلة» (MICRO-R8 القسم 2). إعادة الفتح (الزر أو X) تعيد
+          تجميع وحدات الشعار — مرة لكل فتح (§2.2). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">الفتح الفارغ: الشعار في الوسط وسؤال اليوم، وثلاثة أسئلة أولها بسببه</span>
+        <div className="lab-sheet-stage">
+          <Button size="sm" variant="secondary" onPress={() => setWelcomeKey((k) => k + 1)}>
+            أعد فتح البداية (فتح #<span>{welcomeKey + 1}</span>)
+          </Button>
+          <AskPanel
+            key={'welcome-' + welcomeKey}
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
+            empty
+            welcome="كيف أساعدك اليوم؟"
+            placeholder="اسأل أو اطلب…"
+            suggestionsLayout="list"
+            suggestions={[{ text: 'ما يجب أن أدفعه هذا الأسبوع؟', line: '3 دفعات فات موعدها' }, 'من أحصّل منه أولًا؟', 'كم ربحت هذا الشهر؟']}
+            onAllSuggestions={() => { setSent(ar['ask.allQuestions'].text); panelPress(ar['ask.allQuestions'].text); }}
+            onSuggestion={(q) => { setSent(q); panelPress(q); }}
+            onHistory={() => setSent(ar['ask.historyTitle'].text)}
+            onDismiss={() => setWelcomeKey((k) => k + 1)}
+          />
+        </div>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <div className="lab-sheet-stage">
           <AskPanel
             key={sampleKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             value={echo}
             onDismiss={() => setSampleKey((k) => k + 1)}
             onSend={(v) => { setSent(v); nextEcho(); }}
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer
-              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'من عليه دين لي؟']}
               onSuggestion={(s) => setSent(s)}
             >
               <p>
@@ -400,7 +428,8 @@ function AskPanelGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('ask.stateBusy')}: زر history وstop</span>
         <div className="lab-sheet-stage">
           <AskPanel
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             busy
             onHistory={() => setSent(ar['ask.historyTitle'].text)}
             onStop={() => setSent(ar['ask.stopAnswer'].text)}
@@ -414,7 +443,8 @@ function AskPanelGarden() {
         <div className="lab-sheet-stage">
           <AskPanel
             key={'screen-' + screenKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
            
             value={echoScreen}
             busy={screenBusy}
@@ -425,37 +455,12 @@ function AskPanelGarden() {
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer
-              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'من عليه دين لي؟']}
               onSuggestion={(s) => setSent(s)}
             >
               <p>بعت <Money value={1280} /> هذا الأسبوع.</p>
             </AskAnswer>
           </AskPanel>
-        </div>
-      </div>
-      {/* §2.2 (0.20.0) — البداية: the landing's own open moment — the
-          symbol's four units assemble, then the question appears, then
-          the suggestions slide from the end side. The header carries no
-          symbol in ANY state anymore (§2.1); this row stages the ONE
-          assembly the panel owns. Every reopen (this button, or the
-          panel's own X — the stage's remount rule) replays the assemble
-          — the live count keeps the sample honest for the live gate
-          (ds-lab-live): the press's page change is visible. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">§2.2 البداية: وحدات الرمز تتجمع (motion.brand.assemble) ثم السؤال ثم الاقتراحات — مرة لكل فتح</span>
-        <div className="lab-sheet-stage">
-          <Button size="sm" variant="secondary" onPress={() => setWelcomeKey((k) => k + 1)}>
-            أعد فتح البداية (فتح #<span>{welcomeKey + 1}</span>)
-          </Button>
-          <AskPanel
-            key={'welcome-' + welcomeKey}
-            label="ورشة الياسمين للخياطة"
-            caption="من: المالية"
-            empty
-            welcome="كيف أساعدك اليوم؟"
-            suggestions={['شو عندي اليوم؟', 'كم دخل هذا الأسبوع؟', 'مين عليه دين لي؟', 'كم في الصناديق الآن؟']}
-            onSuggestion={(q) => { setSent(q); panelPress(q); }}
-            onDismiss={() => setWelcomeKey((k) => k + 1)}
-          />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">§2.1/§2.4: busy — الرأس بلا رمز في كل حالاته، وزر الإيقاف في المربع (رمز التفكير 24 شأن المحادثة عبر AskThinking)</span>
@@ -465,7 +470,8 @@ function AskPanelGarden() {
           </Button>
           <AskPanel
             key={'think-' + thinkKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
            
             busy={thinkBusy}
             onStop={() => setThinkBusy(false)}
@@ -486,7 +492,8 @@ function AskPanelGarden() {
           </Button>
           <AskPanel
             key={'pulse-' + pulseKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
            
             busy={pulseBusy}
             onStop={() => setPulseBusy(false)}
@@ -512,7 +519,8 @@ function AskPanelGarden() {
               removes, a fresh one takes its place. */}
           <AskPanel
             key={'offline-' + offlineKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             state="offline"
             onDismiss={() => setOfflineKey((k) => k + 1)}
           >
@@ -536,7 +544,7 @@ function AskPanelGarden() {
             onChange={setListTyping}
             suggestionsLayout="list"
             match="دين"
-            suggestions={[{ text: 'مين عليه دين لي؟', line: '3 دفعات فات موعدها' }, 'كم الدين عليّ الآن؟', 'كم دخل هذا الأسبوع؟']}
+            suggestions={[{ text: 'من عليه دين لي؟', line: '3 دفعات فات موعدها' }, 'كم عليّ من دين الآن؟', 'كم دخل هذا الأسبوع؟']}
             onAllSuggestions={() => setSent(ar['ask.allQuestions'].text)}
             onSuggestion={(s) => setSent(s)}
             onSend={(v) => { setSent(v); setListTyping(''); }}
@@ -548,13 +556,13 @@ function AskPanelGarden() {
         <div className="lab-sheet-stage">
           <AskPanel
             key={'notice-' + listKey}
-            label="Zman Greens"
+            label="ورشة الياسمين للخياطة"
             caption="من: مشروعي الآن"
             empty
             welcome="كيف أساعدك اليوم؟"
-            notice={{ label: 'دفعة عبوات كونكريت فات موعدها منذ يومين', tone: 'waiting', onPress: () => setSent('فُتحت الدفعة') }}
+            notice={{ label: 'دفعة من سلمى الحوراني فات موعدها منذ يومين', tone: 'waiting', onPress: () => setSent('فُتحت الدفعة') }}
             suggestionsLayout="list"
-            suggestions={[{ text: 'كم ربحت هذا الشهر؟', icon: 'chart' }, { text: 'سجّل مصروف 12 ديناراً للتغليف', icon: 'note' }, { text: 'كيف أزيد ربحي؟', icon: 'advice' }]}
+            suggestions={[{ text: 'كم ربحت هذا الشهر؟', icon: 'chart' }, { text: 'سجّل مصروف 12 ديناراً للخيوط', icon: 'note' }, { text: 'كيف أزيد ربحي؟', icon: 'advice' }]}
             onAllSuggestions={() => setSent(ar['ask.allQuestions'].text)}
             onSuggestion={(s) => setSent(s)}
             onSend={(v) => setSent(v)}
@@ -657,7 +665,8 @@ function AskDecision74Garden() {
           message. Three flat turns: the probe reads the exact px. */}
       <div className="lab-row lab-row--full"><span className="lab-label">المسافات: 24 بين دور ودور، 16 بين السؤال وجوابه، 12 داخل الجواب — بلا وقت على أي رسالة</span>
         <div className="lab-sheet-stage">
-          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+          <AskPanel label="ورشة الياسمين للخياطة"
+            caption="من: المالية" onDismiss={() => {}}>
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer>
               <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
@@ -682,7 +691,8 @@ function AskDecision74Garden() {
       <div className="lab-row lab-row--full"><span className="lab-label">74(ب) لحظة الإرسال: السؤال في الأعلى بتمريرة واحدة، والبث يكبر للأسفل بلا أي تمرير</span>
         <div className="lab-sheet-stage" data-ds-check="ask-74-stream">
           <AskPanel
-            label="المالية · ورشة الياسمين · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             value={draft74}
             onChange={setDraft74}
             onSend={send74}
@@ -711,7 +721,7 @@ function AskDecision74Garden() {
                * (الشريط 280) في كل عرض؛ ستة (سقف القناة 4 يعرضها). */
               const sugg74 = last74 && complete74 && !streaming
                 ? ['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟',
-                   'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']
+                   'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'من عليه دين لي؟']
                 : undefined;
               return (
                 <div key={`${turn.q}-${i}`}>
@@ -732,7 +742,8 @@ function AskDecision74Garden() {
           triple keeps both contracts measurable at a glance. */}
       <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) «انسخ» تحت آخر جواب مكتمل وحده، والاقتراحات بشفافية sm بعد اكتماله</span>
         <div className="lab-sheet-stage" data-ds-check="ask-74-actions">
-          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+          <AskPanel label="ورشة الياسمين للخياطة"
+            caption="من: المالية" onDismiss={() => {}}>
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer>
               <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
@@ -744,7 +755,7 @@ function AskDecision74Garden() {
             <AskUserMessage label="وما أعلى يوم؟" />
             <AskAnswer
               actions={[{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]}
-              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'من عليه دين لي؟']}
               onSuggestion={(q) => sugg74Press(q)}
             >
               <p>الخميس بفارق واضح.</p>
@@ -759,7 +770,8 @@ function AskDecision74Garden() {
           mic, the stop, the send are all real. */}
       <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) موجة الصوت داخل الحقل نفسه مكان النص الإرشادي — و(ج) مربع الكتابة يتبع حافة لوحة المفاتيح عبر visualViewport (على جهاز حقيقي؛ «تنتظر عين المالك»)</span>
         <div className="lab-sheet-stage" data-ds-check="ask-74-voice">
-          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+          <AskPanel label="ورشة الياسمين للخياطة"
+            caption="من: المالية" onDismiss={() => {}}>
             <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
             <AskAnswer>
               <p>الداخل مرتفع قليلاً.</p>
@@ -792,10 +804,11 @@ function AskDecision75Garden() {
         <div className="lab-sheet-stage">
           <AskPanel
             key={emptyKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             empty
             welcome="كيف أساعدك في ورشة الياسمين اليوم؟"
-            suggestions={['والمصروف؟', 'كم صافي الشهر؟', 'أعلى يوم مبيعاً؟', 'قارن بالشهر الماضي', 'كم في الصناديق الآن؟', 'مين عليه دين لي؟']}
+            suggestions={['والمصروف؟', 'كم صافي الشهر؟', 'أعلى يوم مبيعاً؟', 'قارن بالشهر الماضي', 'كم في الصناديق الآن؟', 'من عليه دين لي؟']}
             onSuggestion={(s) => setSent75(s)}
             onRecordingChange={(on) => { if (on) setEmptyKey((k) => k + 1); }}
             onDismiss={() => {}}
@@ -806,7 +819,8 @@ function AskDecision75Garden() {
         <div className="lab-sheet-stage lab-sheet-stage--wide">
           <AskPanel
             key={filledKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             onRecordingChange={(on) => { if (on) setFilledKey((k) => k + 1); }}
             onDismiss={() => setFilledKey((k) => k + 1)}
             onSend={(v) => setSent75(v)}
@@ -1250,7 +1264,8 @@ function AskPanelOptionsGarden() {
         <div className="lab-sheet-stage">
           <AskPanel
             key={amountKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             inputMode={mode}
             onModeChange={() => { setAmountKey((k) => k + 1); }}
             /* #79/DIAGNOSIS-PHONE (ds-states): the specimen measures the
@@ -1274,7 +1289,8 @@ function AskPanelOptionsGarden() {
         <div className="lab-sheet-stage">
           <AskPanel
             key={placeholderKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
             placeholder="أو اكتب جوابك…"
             onDismiss={() => setPlaceholderKey((k) => k + 1)}
           >
@@ -1296,7 +1312,8 @@ function AskPanelOptionsGarden() {
           <div className="lab-sheet-stage">
             <AskPanel
               key={voiceKey}
-              label="المالية · ورشة الياسمين للخياطة · مالك"
+              label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
               recording={armed}
               capture={captured}
               transcript={speech}
@@ -1317,28 +1334,32 @@ function AskPanelOptionsGarden() {
         <div className="lab-voice-lines">
           <div className="lab-sheet-stage">
             <AskPanel
-              label="المالية · مالك"
+              label="ورشة الياسمين للخياطة"
+              caption="من: المالية"
               voiceNotice="hint"
               onDismiss={() => {}}
             />
           </div>
           <div className="lab-sheet-stage">
             <AskPanel
-              label="المالية · مالك"
+              label="ورشة الياسمين للخياطة"
+              caption="من: المالية"
               voiceNotice="press"
               onDismiss={() => {}}
             />
           </div>
           <div className="lab-sheet-stage">
             <AskPanel
-              label="المالية · مالك"
+              label="ورشة الياسمين للخياطة"
+              caption="من: المالية"
               permissionDenied
               onDismiss={() => {}}
             />
           </div>
           <div className="lab-sheet-stage">
             <AskPanel
-              label="المالية · مالك"
+              label="ورشة الياسمين للخياطة"
+              caption="من: المالية"
               supported={false}
               onDismiss={() => {}}
             />

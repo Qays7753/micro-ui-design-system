@@ -22,7 +22,7 @@ import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTION
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, formatMoney, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, DateLine, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, DateLine, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, areas, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -183,7 +183,6 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'permission-notice', name: t('title.permissionNotice') },
   { id: 'object-sheet', name: t('title.objectSheet') },
   { id: 'google-sign-in-slot', name: t('title.googleSlot') },
-  { id: 'locked-details', name: t('title.lockedDetails') },
   { id: 'notification-center', name: t('title.notificationCenter') },
   { id: 'guest-shell', name: t('title.guestShell') },
   { id: 'object-row', name: t('title.objectRow') },
@@ -761,13 +760,16 @@ const NOTIF_DEMO_IDS = {
   ]);
   const notifUnread = notifItems.filter((n) => n.unread === true).length;
   // 4.33 — GuestShell: the visitor's market screen (10.2(9)). The
-  // public listing rows (§1.20-10's own data — the supplier stays
-  // visible, the price rides the compact LockedDetails); the search
-  // and the category chips are the visitor's own.
+  // public listing rows (the supplier stays visible and the price
+  // shows — القرار 41); the search and the category chips are the
+  // visitor's own.
   const [guestQuery, setGuestQuery] = useState('');
   const [guestCategory, setGuestCategory] = useState<readonly string[]>([]);
   const guestCategories = ['مخبوزات', 'ألبان', 'تنظيف'];
-  const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
+  /* البند 79 (القرار 41): السعر للزائر ظاهر — إعلانات السوق نفسها
+     في المحاكي (طحين ع1 وخبز ع3) بأسعارها الحقيقية؛ بلا محتوى مقفل. */
+  const marketListings = ['طحين أبيض فاخر 50 كغ', 'خبز صاج طازج — ربطة 10', 'كعك بالسمسم — كيس 1 كغ'];
+  const marketListingPrices = ['22.000', '1.500', '3.000'];
   /* البند 19 (تدقيق 2/1/2027): بحث السوق الحي داخل عينة المربع —
      الجزء المطابق عريض (§6)، و«بحثت عنه» للسابقة (B03)، والاعتماد
      شارة تحت الشريط (§7). */
@@ -1133,10 +1135,6 @@ const NOTIF_DEMO_IDS = {
   // spec describes it), the busy guard, and the error line with its
   // live retry. The full/bar forms both show; the cycle key walks the
   // states a real app walks.
-  // 4.31 — LockedDetails: the visitor taps the listing row and the
-  // details sheet opens — the public parts stay, and LockedDetails (md)
-  // stands where the price, the tiers, and the contact will appear.
-  const [lockedOpen, setLockedOpen] = useState(false);
   const [googleState, setGoogleState] = useState<'loading' | 'idle' | 'busy' | 'error'>('loading');
   const cycleGoogle = () => {
     setGoogleState((cur) => (cur === 'loading' ? 'idle' : cur === 'idle' ? 'busy' : cur === 'busy' ? 'error' : 'loading'));
@@ -1359,7 +1357,7 @@ const NOTIF_DEMO_IDS = {
                 >
                   <MenuIcon />
                   {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
-                </IconButton>                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
+                </IconButton>                <NotificationsBell count={notifUnread} label={t('sr.notifications')} onPress={() => setNotifOpen(true)} />
               </ContextBar>
               {/* 72ب (17/12/2026، البند 145-ب): نمط الشريط الفرعي بعد
                   القرار — زر الرجوع وحده في خانة البداية والاسم يملأ
@@ -1810,25 +1808,6 @@ const NOTIF_DEMO_IDS = {
           />
         </ObjectSheet>
       ) : null}
-      {lockedOpen ? (
-        /* 4.31 — §1.20-10's data: the visitor's view of «طحين أبيض 50
-            كغ» from مخبز الأصيل — the public supplier line stays, and the
-            locked block stands in the price/tiers/contact's place (the
-            gallery joins with its own unit in 5.4). */
-        <Sheet label={t('lockedDetails.sheetTitle')} onDismiss={() => setLockedOpen(false)}>
-          <Surface>
-            <KeyValueList
-              items={[
-                { label: 'المورد', value: 'مخبز الأصيل' },
-                { label: 'المنتج', value: 'طحين أبيض 50 كغ' },
-              ]}
-            />
-          </Surface>
-          <Surface>
-            <LockedDetails />
-          </Surface>
-        </Sheet>
-      ) : null}
       {objectActionsOpen ? (
         /* 23.24(7) — the more button's actions menu: a content-height
             sheet of 56 rows; the destructive action in status-problem-fg.
@@ -1938,7 +1917,7 @@ const NOTIF_DEMO_IDS = {
               }
               trailing={
                 <>
-                  <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+                  <NotificationsBell count={notifUnread} label={t('sr.notifications')} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                   {/* MICRO-R6 §4/§5: the invite plays NOW (the app owns
                       the when); the bubble under the bar is MicroLogoTip
                       in the app — the K1.5 bubble left with the roll. */}
@@ -4286,7 +4265,7 @@ const NOTIF_DEMO_IDS = {
                 }
                 trailing={
                   <>
-                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+                    <NotificationsBell count={notifUnread} label={t('sr.notifications')} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                     <AskButton selected onPress={() => setAskOpen(true)} />
                   </>
                 }
@@ -4609,9 +4588,9 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.unread')} · 9+</span>
             <NotificationsButton value={12} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
           </div>
-          {/* D9 (جولة الإصلاح): الشكل المعتمد — مربع أبيض وعدد — صار على
-              NotificationsButton نفسه؛ وNotificationsBell (قسمه أدناه) يبقى
-              بلا استعمال. */}
+          {/* البند 23 (تدقيق 2/1/2027): جرس واحد — NotificationsBell هو
+              المعتمد في كل الأشرطة، وهذا المدخل خرج من المعرض
+              (LEFT_OUT)؛ العينة باقية في الكود بلا عرض. */}
         </section>
 
         {/* ---- AskButton (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2/§3): the Ask Micro bar tile ---- */}
@@ -6747,30 +6726,6 @@ const NOTIF_DEMO_IDS = {
           </div>
         </section>
 
-        {/* ---- LockedDetails (§1.20): the visitor's locked content ---- */}
-        <section className="lab-section" id="locked-details">
-          <h2 className="lab-title">{t('lab.h.lockedDetails')}<span className="lab-tech">{t('title.lockedDetails')}</span></h2>
-          <div className="lab-row lab-row--full"><span className="lab-label">قديم — بانتظار قرار المالك بالأرشفة (القسم 5 من ROUND-FIX)؛ لا يُستعمل في موضع جديد</span></div>
-          <p className="lab-note">{t('lab.lockedDetailsHint')}</p>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.default')}</span>
-            {/* §1.20-10's data: the «طحين أبيض 50 كغ» listing from
-                مخبز الأصيل — shown as the card the visitor taps. The full
-                form carries the ghosts (static), the sentence, and the
-                Google slot. */}
-            <Surface>
-              <ObjectRow
-                label="طحين أبيض 50 كغ"
-                caption="مخبز الأصيل"
-                onPress={() => setLockedOpen(true)}
-              />
-            </Surface>
-          </div>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.compact')}</span>
-            <LockedDetails size="sm" />
-          </div>
-        </section>
 
         {/* ---- NotificationCenter (§1.23 + micro-r4/1): the notifications sheet + the page ---- */}
         <section className="lab-section" id="notification-center">
@@ -7217,8 +7172,8 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.default')}</span>
             {/* The visitor's market screen (10.2(9) = 10.2(8) inside the
                 shell): the search, the category chips, and the public
-                listing rows — the price area carries LockedDetails
-                (compact) for the unsigned visitor. The bar: the SYMBOL
+                listing rows — the price shows for the unsigned visitor
+                (القرار 41). The bar: the SYMBOL
                 alone at 28 (the brand rule — the full lockup is
                 forbidden below 144 width) and Google's own bar slot.
                 NO TabBar, no Ask, no bell. Scroll the content and the
@@ -7234,12 +7189,12 @@ const NOTIF_DEMO_IDS = {
                     onChange={(next) => setGuestCategory(next.slice(-1))}
                   />
                   <Surface>
-                    {marketListings.map((listing) => (
+                    {marketListings.map((listing, i) => (
                       <ObjectRow
                         key={listing}
                         label={listing}
                         caption={suppliers[1]}
-                        value={<LockedDetails size="sm" />}
+                        value={<Money value={marketListingPrices[i]} />}
                         onPress={() => setToastText(t('toast.signInToSee'))}
                       />
                     ))}
