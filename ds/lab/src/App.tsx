@@ -22,7 +22,7 @@ import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTION
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, DateLine, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, areas, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -991,6 +991,32 @@ const NOTIF_DEMO_IDS = {
   const [errFund, setErrFund] = useState<string | undefined>(undefined);
   const [transferFrom] = useState<string | undefined>('cash');
   const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
+  /* البند 37: ورقتا التعديل والإلغاء (V02/V05) — تفتحان بالضغط داخل
+     إطار الهاتف (قَبول 4.17). الحركة الأصلية: مصروف 7.000 من نقد،
+     والأرصدة نقد 271.250 وحساب 324.250 وربح الشهر 412.000. */
+  const [editSheetOpen, setEditSheetOpen] = useState(false);
+  const [cancelSheetOpen, setCancelSheetOpen] = useState(false);
+  const [editAmount, setEditAmount] = useState('7.000');
+  const [editFund, setEditFund] = useState('cash');
+  const editFils = Math.round(Number.parseFloat(editAmount || '0') * 1000) || 0;
+  const editValid = editFils > 0;
+  const editUnchanged = editValid && editFils === 7000 && editFund === 'cash';
+  /* «بعد الحفظ» يعرض ما سيتغير وحده (§3): تغيير الصندوق يُظهر
+     القديم والجديد معاً، وربح الشهر يتبع المبلغ وحده. */
+  const editRows = !editValid || editUnchanged
+    ? []
+    : editFund === 'cash'
+      ? [
+          { label: 'نقد', now: '271.250', after: `${((271250 + 7000 - editFils) / 1000).toFixed(3)}` },
+          { label: 'ربح الشهر', now: '412.000', after: `${((412000 + 7000 - editFils) / 1000).toFixed(3)}` },
+        ]
+      : [
+          { label: 'نقد', now: '271.250', after: '278.250' },
+          { label: 'حساب', now: '324.250', after: `${((324250 - editFils) / 1000).toFixed(3)}` },
+          ...(editFils === 7000
+            ? []
+            : [{ label: 'ربح الشهر', now: '412.000', after: `${((412000 + 7000 - editFils) / 1000).toFixed(3)}` }]),
+        ];
   // 4.18 — PhotoUploader: §1.11-10's data (4 photos, the first the
   // cover, one UPLOADING — the pulse with no buttons). The FAILED tile
   // (with its retry) rides the tests only: its retry unmounts on its own
@@ -2319,22 +2345,93 @@ const NOTIF_DEMO_IDS = {
               items={[{ label: 'نقد', now: '271.250', after: '166.250' }]}
             />
           </div>
-          {/* ROUND-FIX §9 د5: ورقة «ألغِ الحركة» (micro-r3-2/4-edit-movement
-              V05 و§4) — صف الحركة ثم «بعد الإلغاء» بالجدول نفسه. المقاسات
-              المعتمدة: الصف 52، «الآن» 15 ثانوي، «بعده» 18/600. يُركّبان في
-              ConfirmSheet حين يُضاف موضع المحتوى (DIAGNOSIS 334، للرابع). */}
+{/* البند 37 (micro-r3-2/4-edit-movement V02، المحاكي أ): ورقة
+              «عدّل المصروف» تفتح بالضغط على «عدّل» داخل إطار الهاتف —
+              النموذج معبأ (المبلغ، جهة الانطلاق، متى؟) و«بعد الحفظ»
+              يتبدل مع كل رقم تكتبه، والزر يتعطل حين لا يتغير شيء. */}
+          <div className="lab-row lab-row--full" data-ds-check="before-after-edit-sheet">
+            <span className="lab-label">ورقة «عدّل المصروف» (V02): تفتح بالضغط على «عدّل» — وتحت الحقل «بعد الحفظ»</span>
+            <div className="lab-sheet-stage lab-sheet-stage--full">
+              <Button variant="primary" onPress={() => setEditSheetOpen(true)}>عدّل</Button>
+              {editSheetOpen ? (
+                <Sheet label="عدّل المصروف" size="full" onDismiss={() => setEditSheetOpen(false)}>
+                  <AmountField
+                    label={t('f.amount')}
+                    value={editAmount}
+                    onChange={setEditAmount}
+                    state={editValid ? 'idle' : 'error'}
+                    caption={editValid ? undefined : 'أدخل مبلغاً أكبر من صفر'}
+                  />
+                  <div>
+                    <small>جهة الانطلاق</small>
+                    <SegmentedControl
+                      label="جهة الانطلاق"
+                      equal
+                      shape="rounded"
+                      leading={[
+                        { value: 'cash', label: 'نقد' },
+                        { value: 'account', label: 'حساب' },
+                      ]}
+                      value={editFund}
+                      onChange={setEditFund}
+                    />
+                  </div>
+                  <div>
+                    <small>متى؟</small>
+                    <DateLine value="2026-12-27" today="2026-12-27" onChange={() => setToastText('فتح التقويم')} />
+                  </div>
+                  <BeforeAfter
+                    heading="بعد الحفظ"
+                    items={editRows}
+                    belowZeroHint="الرصيد سالب، وقد توجد عملية غير مسجّلة."
+                  />
+                  <ActionBar
+                    label="احفظ التعديل"
+                    onPress={() => setEditSheetOpen(false)}
+                    disabled={!editValid || editUnchanged}
+                  />
+                </Sheet>
+              ) : null}
+            </div>
+          </div>
+          {/* البند 37 (V05 + ترتيب D3): ورقة «تلغي هذه الحركة؟» تفتح
+              بالضغط على «ألغِ الحركة» ذا الحد الأحمر — صفها كما في
+              القائمة، ثم «بعد الإلغاء»، فالنص الحرفي، ف«رجوع» فوق
+              «ألغِ الحركة» الحمراء تحتها بعرض كامل. */}
           <div className="lab-row lab-row--full" data-ds-check="before-after-cancel">
-            <span className="lab-label">ورقة «ألغِ الحركة» (V05): صف الحركة، ثم «بعد الإلغاء» — جدول بالقياس المعتمد</span>
-            <Surface>
-              <MovementRow label="مواد خام" caption="خبوط وأزرار · الكاش" value="7.000" direction="out" onPress={() => setToastText('فتحت الحركة')} />
-            </Surface>
-            <BeforeAfter
-              heading="بعد الإلغاء"
-              items={[
-                { label: 'الكاش', now: '271.250', after: '278.250' },
-                { label: 'ربح الشهر', now: '412.000', after: '419.000' },
-              ]}
-            />
+            <span className="lab-label">ورقة «تلغي هذه الحركة؟» (V05): تفتح بالضغط على «ألغِ الحركة»</span>
+            <div className="lab-sheet-stage">
+              <Button variant="danger" mode="canvas" onPress={() => setCancelSheetOpen(true)}>ألغِ الحركة</Button>
+              {cancelSheetOpen ? (
+                <Sheet label="تلغي هذه الحركة؟" variant="choice" onDismiss={() => setCancelSheetOpen(false)}>
+                  <Surface density="list">
+                    <MovementRow
+                      label="مواد خام"
+                      caption="صادر · نقد"
+                      value="7.000"
+                      direction="out"
+                      onPress={() => setToastText('فتحت الحركة')}
+                    />
+                  </Surface>
+                  <BeforeAfter
+                    heading="بعد الإلغاء"
+                    items={[
+                      { label: 'نقد', now: '271.250', after: '278.250' },
+                      { label: 'ربح الشهر', now: '412.000', after: '419.000' },
+                    ]}
+                  />
+                  <p className="lab-note">
+                    تبقى ظاهرة في الحركات، وعليها «ملغاة».
+                    <br />
+                    لا يمكن إرجاعها. إن احتجتها، سجّلها من جديد.
+                  </p>
+                  <div className="lab-garden">
+                    <Button variant="secondary" mode="canvas" stretch onPress={() => setCancelSheetOpen(false)}>رجوع</Button>
+                    <Button variant="danger" stretch onPress={() => setToastText('أُلغيت الحركة')}>ألغِ الحركة</Button>
+                  </div>
+                </Sheet>
+              ) : null}
+            </div>
           </div>
         </section>
 
