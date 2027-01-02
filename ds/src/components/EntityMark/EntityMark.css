@@ -135,6 +135,30 @@
   box-shadow: 0 0 0 var(--mds-border-hairline) var(--mds-color-surface);
 }
 
+/* إصلاح 12 (02/01/2027): شارة الكاميرا (ACCOUNT-PANEL-1.0 §4.2 والنموذج
+   المعتمد 3-panel/K01): دائرة بحجم `size.entity-badge + 2×overlap` (26 على
+   النموذج) من `surface` بحد شعري `border.hairline` بلون `surface-edge`
+   و`radius-full`، وأيقونة كاميرا Bold 14 بلون `text-primary` — قيست على
+   النموذج نفسه. بزاوية النهاية السفلى، بارزة خارج العلامة بقدر
+   `size.entity-badge-overlap` (4): زاوية البداية محجوزة لشارة التحقق.
+   على عكس شارة التحقق المحتواة داخل الزاوية، هذه تتداخل خارج الحافة
+   كالنموذج — الحاوية المضيفة (رأس اللوحة) تراها ضمن مساحتها. */
+.mds-entity-mark-camera {
+  position: absolute;
+  bottom: calc(-1 * var(--mds-size-entity-badge-overlap));
+  inset-inline-end: calc(-1 * var(--mds-size-entity-badge-overlap));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--mds-size-entity-badge) + 2 * var(--mds-size-entity-badge-overlap));
+  height: calc(var(--mds-size-entity-badge) + 2 * var(--mds-size-entity-badge-overlap));
+  box-sizing: border-box;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
 /* 1.7 §3.1: the mark on the canvas floor (ContextBar) — entity-bg-canvas;
    entity-bg is 1.02:1 against canvas, invisible. */
 .mds-entity-mark--canvas {

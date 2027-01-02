@@ -166,7 +166,10 @@ const ICONS = [
   { semantic: 'minus', phosphor: 'minus', weights: ['regular'], size: 20, flip: false },
   { semantic: 'calendar', phosphor: 'calendar-blank', weights: ['regular'], size: 20, flip: false },
   { semantic: 'clock', phosphor: 'clock', weights: ['regular'], size: 20, flip: false },
-  { semantic: 'camera', phosphor: 'camera', weights: ['regular'], size: 24, flip: false },
+  // camera: Bold joins Regular for EntityMark's camera badge (إصلاح 12 —
+  // ACCOUNT-PANEL-1.0 §4.2: Camera Bold 14; the approved 3-panel model
+  // carries the Bold path on the badge).
+  { semantic: 'camera', phosphor: 'camera', weights: ['regular', 'bold'], size: 24, flip: false },
   { semantic: 'mic', phosphor: 'microphone', weights: ['regular'], size: 24, flip: false },
   { semantic: 'stop', phosphor: 'stop', weights: ['regular'], size: 24, flip: false },
   { semantic: 'trash', phosphor: 'trash', weights: ['regular'], size: 24, flip: false },

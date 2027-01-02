@@ -22,6 +22,7 @@
  *   beside it, which is what the screen reader reads.
  */
 import { useState } from 'react';
+import { CameraIcon } from '../../icons';
 import { EntityApprovedIcon } from '../../icons';
 import { EntityPendingIcon } from '../../icons';
 import type { EntityMarkProps } from './EntityMark.types';
@@ -54,6 +55,7 @@ export function EntityMark({
   variant = 'surface',
   value,
   src,
+  camera,
   tone,
   children,
   className,
@@ -100,6 +102,14 @@ export function EntityMark({
       {BadgeIcon ? (
         <span className="mds-entity-mark-badge">
           <BadgeIcon size={14} />
+        </span>
+      ) : null}
+      {/* إصلاح 12: شارة الكاميرا — دائرة سطح بحد شعري وأيقونة كاميرا
+          Bold 14، بزاوية النهاية السفلى، بارزة بقدار التداخل (4).
+          زاوية البداية محجوزة لشارة التحقق فوقها. */}
+      {camera ? (
+        <span className="mds-entity-mark-camera" aria-hidden="true">
+          <CameraIcon size={14} weight="bold" />
         </span>
       ) : null}
     </span>

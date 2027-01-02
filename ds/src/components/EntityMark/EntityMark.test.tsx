@@ -221,5 +221,31 @@ describe('EntityMark (BRIEF 23.5, 23.24(4))', () => {
       expect(block).not.toContain('rem');
     }
   });
+
+  it('إصلاح 12: شارة الكاميرا تُرسم مع camera فقط — Camera Bold 14 (ACCOUNT-PANEL-1.0 §4.2)', () => {
+    const { container } = render(<EntityMark value={PERSON} size="lg" camera />);
+    const badge = container.querySelector('.mds-entity-mark-camera') as HTMLElement | null;
+    expect(badge).not.toBeNull();
+    // Camera Bold 14 rides the badge (the approved model's path weight).
+    expect(badge?.querySelector('svg[width="14"]')).not.toBeNull();
+    // Without the flag nothing renders.
+    const plain = render(<EntityMark value={PERSON} size="lg" />);
+    expect(plain.container.querySelector('.mds-entity-mark-camera')).toBeNull();
+  });
+
+  it('إصلاح 12: الشارة بزاوية النهاية السفلى، بارزة بقدر التداخل فقط — والحجم من الرموز بلا px خام', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    const block = css.split('.mds-entity-mark-camera')[1]?.split('\n}')[0] ?? '';
+    // The END corner (the start corner is the verification badge's).
+    expect(block).toContain('inset-inline-end');
+    // Pokes OUT by exactly the overlap token — a negative calc, not raw px.
+    expect(block).toMatch(/bottom:\s*calc\(-1 \* var\(--mds-size-entity-badge-overlap\)\)/);
+    expect(block).toMatch(/inset-inline-end:\s*calc\(-1 \* var\(--mds-size-entity-badge-overlap\)\)/);
+    // 26 composed from tokens (entity-badge + 2×overlap), never written raw.
+    expect(block).toMatch(/width:\s*calc\(var\(--mds-size-entity-badge\) \+ 2 \* var\(--mds-size-entity-badge-overlap\)\)/);
+    expect(block).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    expect(block).toContain('background-color: var(--mds-color-surface)');
+    expect(block).toContain('color: var(--mds-color-text-primary)');
+  });
 });
 
