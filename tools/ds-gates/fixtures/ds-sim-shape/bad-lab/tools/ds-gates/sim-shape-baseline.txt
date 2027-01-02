@@ -1,0 +1,11 @@
+ds/lab/src/screens/CleanLab.tsx |  | div | padding | 4
+ds/sim/src/screens/CleanScreen.tsx |  | div | color | var(--mds-color-text-primary)
+ds/sim/src/sim.css |  | .sim-b | @apply | flex
+ds/sim/src/sim.css |  | .sim-card | --sim-gap | 2px
+ds/sim/src/sim.css |  | .sim-card | color | var(--mds-color-text-primary)
+ds/sim/src/sim.css |  | .sim-card | padding | 4px
+ds/sim/src/sim.css |  | .sim-wrap .mds-btn | @rule | .sim-wrap .mds-btn
+ds/sim/src/sim.css |  | .sim-wrap .mds-btn | border-radius | 4px
+ds/sim/src/sim.css | @media (min-width: 1px) | .sim-card | width | 100%
+ds/sim/src/sim.css | @theme |  | --color-x | 1
+ds/sim/src/sim.css | @theme |  | @theme | @theme

@@ -1,0 +1,80 @@
+# sim-shape — لا شكل جديد في ds/sim/src ولا في ds/lab/src (ONE-COPY، القاعدة 1).
+# يعمل على كل دفع إلى أي فرع وعلى كل pull_request، ولا يفحص إلا بوابة sim-shape (مع --prove).
+# القائمة (sim-shape-baseline.txt) وقائمة الاستثناء (sim-shape-exempt.txt) والسكربت نفسه
+# تُؤخذ من merge-base مع origin/main لا من الـcommit، فلا يُضعف الفحص بتعديلها في الفرع:
+# قائمة الـcommit يجب أن تكون جزءاً من قائمة merge-base، وقائمة استثنائه لا تزيد عليها.
+# إن لم يكن في merge-base قائمة بعد (أول دفعة)، تُستعمل ملفات الـcommit نفسه.
+# مخرجات الفحص تُكتب في ملخص الخطوة (Summary) لتُقرأ من صفحة التشغيل بلا سجلات.
+name: sim-shape
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sim-shape:
+    name: sim-shape
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # كل التاريخ: يلزم لmerge-base مع origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find the merge-base with origin/main
+        id: base
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! git rev-parse --verify -q origin/main >/dev/null; then
+            git fetch --no-tags --prune origin '+refs/heads/main:refs/remotes/origin/main'
+          fi
+          # أكثر من merge-base واحد (commit دمج): يؤخذ الأحدث تاريخاً
+          MB="$(git merge-base --all HEAD origin/main \
+            | while read -r c; do git log -1 --format='%ct %H' "$c"; done \
+            | sort -n | tail -1 | cut -d' ' -f2)"
+          echo "merge-base: $MB"
+          echo "commit=$MB" >> "$GITHUB_OUTPUT"
+      - name: sim-shape gate (--prove, then the check)
+        shell: bash
+        run: |
+          set -euo pipefail
+          MB="${{ steps.base.outputs.commit }}"
+          D=tools/ds-gates
+          if [ -n "$MB" ] && git cat-file -e "$MB:$D/sim-shape-baseline.txt" 2>/dev/null; then
+            T=/tmp/sim-shape-base
+            mkdir -p "$T"
+            git show "$MB:$D/ds-sim-shape.py"        > "$T/ds-sim-shape.py"
+            git show "$MB:$D/sim-shape-baseline.txt" > "$T/sim-shape-baseline.txt"
+            git show "$MB:$D/sim-shape-exempt.txt"   > "$T/sim-shape-exempt.txt"
+            echo "gate, baseline and exempt list: from the merge-base $MB" | tee /tmp/sim-shape-source.txt
+            echo '== prove =='
+            python "$T/ds-sim-shape.py" --fixtures "$PWD/$D/fixtures/ds-sim-shape" --prove 2>&1 | tee /tmp/sim-shape-prove.log
+            echo '== check =='
+            python "$T/ds-sim-shape.py" --target "$PWD" --trusted "$T" 2>&1 | tee /tmp/sim-shape-check.log
+          else
+            echo "merge-base has no baseline yet — using the commit's own files" | tee /tmp/sim-shape-source.txt
+            echo '== prove =='
+            python "$D/ds-sim-shape.py" --prove 2>&1 | tee /tmp/sim-shape-prove.log
+            echo '== check =='
+            python "$D/ds-sim-shape.py" 2>&1 | tee /tmp/sim-shape-check.log
+          fi
+      - name: Summary (the gate output, readable without the logs)
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## sim-shape"
+            echo
+            cat /tmp/sim-shape-source.txt 2>/dev/null || true
+            echo
+            echo '```'
+            cat /tmp/sim-shape-prove.log /tmp/sim-shape-check.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
