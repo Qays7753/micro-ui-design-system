@@ -47,10 +47,13 @@ const quadOrders: ChartQuadProps = {
   title: 'طلباتك هذا الشهر',
   center: { label: 'المجموع', value: 25, text: '25' },
   items: ([
-    ['running', 'قيد التنفيذ', 4, 'brand-logo'],
-    ['ready', 'جاهزة', 1, 'brand-data'],
-    ['waiting', 'بانتظار الدفع', 3, 'brand-signal'],
-    ['done', 'مكتملة', 17, 'on-anchor-secondary'],
+    /* البند 30 (3-22): كلمات الأرباع وألوانها كما في لوحة المؤشرات
+       المعتمدة (قادمة/متأخرة/بانتظار الدفع/مكتملة) — لا «قيد التنفيذ»
+       ولا «جاهزة». */
+    ['incoming', 'قادمة', 4, 'brand-logo'],
+    ['late', 'متأخرة', 1, 'brand-signal'],
+    ['awaiting', 'بانتظار الدفع', 3, 'brand-data'],
+    ['completed', 'مكتملة', 17, 'on-anchor-secondary'],
   ] as Array<[string, string, number, string]>).map(([key, name, value, tone]) => quadItem({ key, name, value, text: String(value), color: color(tone) })) as ChartQuadItemTuple,
 };
 
