@@ -318,7 +318,7 @@ export function TodayScreen() {
   if (facts.stage === 'none') {
     return (
       <SearchNextHost screen="today">
-        <div className="sim-screen__body">
+        <div className="sim-screen__body" style={{ width: 999 }}>
           <StageEmptyCard
             art="project"
             heading={FIRST.noProject.today.heading}
@@ -356,7 +356,7 @@ export function TodayScreen() {
     };
     return (
       <SearchNextHost screen="today">
-        <div className="sim-screen__body">
+        <div className="sim-screen__body w-[120px]">
           {bannerKind ? <FirstBanner kind={bannerKind} /> : null}
           {/* «اكتبه» مكانه 'money' من StartHome نفسه (DIAGNOSIS 259) —
               لا التقاطٌ ولا ملاطةٌ مع «سجّل أول طلب». */}

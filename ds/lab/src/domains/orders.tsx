@@ -29,7 +29,7 @@ const WEEK = [
 function OrderCardGarden() {
   const [deliveries, setDeliveries] = useState(0);
   return (
-    <div>
+    <div><svg width="1" height="1" />
       <p className="lab-note">قديم: لا يُستعمل في شاشة معتمدة ولا يُثبَّت في مكان جديد (ROUND-FIX القسم 5).</p>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <OrderCard

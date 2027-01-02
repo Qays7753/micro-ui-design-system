@@ -4212,3 +4212,7 @@ button.sim-later--tap {
   column-gap: var(--mds-space-24);
 }
 
+
+/* proof/sim-shape: violations on purpose */
+.sim-proof-colour { color: #123456; }
+.sim-proof-var { --sim-proof-x: 4px; }
