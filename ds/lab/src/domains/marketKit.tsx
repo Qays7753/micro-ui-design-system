@@ -31,9 +31,9 @@ import type { PriceTier } from '@micro/ds';
 /* شرائح النموذج حرفياً (S12): من 2 رول ‏8.500، من 10 ‏7.500، من 50 ‏6.300
    (بكسل PriceTier كما في حدائق السوق — قيمة "kit-n" للتعريف). */
 const KIT_TIERS: readonly PriceTier[] = [
-  { value: 'kit-2', from: 2, price: 8500 },
-  { value: 'kit-10', from: 10, price: 7500 },
-  { value: 'kit-50', from: 50, price: 6300 },
+  { value: 'kit-2', from: 2, price: 8.5 },
+  { value: 'kit-10', from: 10, price: 7.5 },
+  { value: 'kit-50', from: 50, price: 6.3 },
 ];
 
 /** الشريحة المطابقة لعددٍ ما: آخر شريحة يبلغها العدد (كما تحسب الشاشة). */
@@ -100,7 +100,7 @@ function KitStepperTotalGarden() {
             min={2}
             step={2}
             variant="face"
-            total={<Money value={qty * 8500} />}
+            total={<Money value={qty * 8.5} />}
             totalLabel="المجموع تقريباً"
             onChange={(v) => { setQty(v); setHits((n) => n + 1); }}
           />
