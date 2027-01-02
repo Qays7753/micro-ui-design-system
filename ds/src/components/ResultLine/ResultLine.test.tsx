@@ -79,11 +79,12 @@ describe('ResultLine (MICRO-R7 3/10-search §2, MICRO-MARKET-2.0 §2.4)', () => 
   it('the approved shapes ride the package CSS verbatim, bound to tokens (10-search component.css)', () => {
     const css = readFileSync(join(__dirname, 'ResultLine.css'), 'utf8');
     const line = css.split('.mds-result-line {')[1]?.split('}')[0] ?? '';
-    expect(line).toContain('justify-content: space-between');
-    expect(line).toContain('min-block-size: var(--mds-size-touch-min)');
-    const sort = css.split('.mds-result-sort {')[1]?.split('}')[0] ?? '';
+    // FIX-LIBRARY 45 (market §2.4, S05 .rs): the row is 56 with a 16 gap
+    expect(line).toContain('gap: var(--mds-space-16)');
+    expect(line).toContain('min-block-size: var(--mds-size-context-bar)');
+    const sort = css.split('.mds-result-sort,\n.mds-result-clear {')[1]?.split('}')[0] ?? '';
     expect(sort).toContain('color: var(--mds-color-brand-text)');
-    expect(sort).toContain('font-weight: var(--mds-type-button-weight)');
+    expect(sort).toContain('font-weight: var(--mds-type-label-strong-weight)');
     expect(sort).toContain('gap: var(--mds-layout-badge-icon-gap)');
     const none = css.split('.mds-result-none {')[1]?.split('}')[0] ?? '';
     expect(none).toContain('padding: var(--mds-space-20) var(--mds-space-16) var(--mds-space-16)');

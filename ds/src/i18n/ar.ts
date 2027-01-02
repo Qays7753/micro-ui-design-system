@@ -1234,6 +1234,7 @@ export const arBase = {
   'toolRow.myAds': { kind: 'button', text: 'إعلاناتي' },
   'toolRow.products': { kind: 'button', text: 'المنتجات' },
   'toolRow.addOrder': { kind: 'button', text: 'أضف طلباً' },
+  'toolRow.addListing': { kind: 'button', text: 'أضف إعلاناً' },
   /* 0.21.0 (MICRO-CARS-1.0 + §2.2): كلمات مختبر خلايا الفلاتر. */
   'filter.carTypes': { kind: 'sentence', text: 'أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية' },
   'filter.marketCells': { kind: 'sentence', text: 'فلاتر السوق — القائمة 216' },
@@ -1675,6 +1676,10 @@ export const pluralNouns = {
   // hint «أضف {count} على الأقل» — the dual is the accusative after
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).
   tiers: { zero: 'شريحة', one: 'شريحة', two: 'شريحتين', few: 'شرائح', many: 'شريحة' },
+  // FIX-LIBRARY 45/84 (13-market S05 وS12): «5 إعلانات»، «إعلانان»،
+  // «11 إعلانًا»؛ وسطر المورّد «موثّق · 6 إعلانات أخرى».
+  listings: { zero: 'لا إعلانات', one: 'إعلان واحد', two: 'إعلانان', few: 'إعلانات', many: 'إعلانًا' },
+  otherListings: { zero: 'لا إعلانات أخرى', one: 'إعلان آخر', two: 'إعلانان آخران', few: 'إعلانات أخرى', many: 'إعلانًا آخر' },
 } as const satisfies Record<string, PluralForms>;
 
 export type PluralNoun = keyof typeof pluralNouns;

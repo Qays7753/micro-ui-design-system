@@ -1144,6 +1144,158 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "موثّق";
     };
+    readonly 'searchFilters.showListings': {
+        readonly kind: "button";
+        readonly text: "اعرض {count}";
+    };
+    readonly 'searchFilters.sortLatest': {
+        readonly kind: "button";
+        readonly text: "الأحدث";
+    };
+    readonly 'searchFilters.groupType': {
+        readonly kind: "title";
+        readonly text: "النوع";
+    };
+    readonly 'searchFilters.groupPlace': {
+        readonly kind: "title";
+        readonly text: "المكان";
+    };
+    readonly 'searchFilters.groupPrice': {
+        readonly kind: "title";
+        readonly text: "السعر بالدينار";
+    };
+    readonly 'searchFilters.groupPayment': {
+        readonly kind: "title";
+        readonly text: "طرق الدفع";
+    };
+    readonly 'searchFilters.groupPosted': {
+        readonly kind: "title";
+        readonly text: "وقت النشر";
+    };
+    readonly 'searchFilters.groupPricing': {
+        readonly kind: "title";
+        readonly text: "التسعير";
+    };
+    readonly 'searchFilters.groupCondition': {
+        readonly kind: "title";
+        readonly text: "الحالة والتوفر";
+    };
+    readonly 'searchFilters.city': {
+        readonly kind: "caption";
+        readonly text: "المدينة";
+    };
+    readonly 'searchFilters.deliversTo': {
+        readonly kind: "caption";
+        readonly text: "يوصّل إلى";
+    };
+    readonly 'searchFilters.verifiedOnly': {
+        readonly kind: "title";
+        readonly text: "موثّق فقط";
+    };
+    readonly 'searchFilters.madeInJordan': {
+        readonly kind: "title";
+        readonly text: "صنع في الأردن";
+    };
+    readonly 'searchFilters.quickCity': {
+        readonly kind: "option";
+        readonly text: "في عمان";
+    };
+    readonly 'searchFilters.quickUnder10': {
+        readonly kind: "badge";
+        readonly text: "أقل من 10 د";
+    };
+    readonly 'searchFilters.quickWeek': {
+        readonly kind: "option";
+        readonly text: "آخر أسبوع";
+    };
+    readonly 'searchFilters.quickVerified': {
+        readonly kind: "option";
+        readonly text: "موثّق";
+    };
+    readonly 'searchFilters.quickJordan': {
+        readonly kind: "option";
+        readonly text: "صنع في الأردن";
+    };
+    readonly 'searchFilters.noResultMarket': {
+        readonly kind: "help";
+        readonly text: "لا إعلان بهذا التحديد. السبب: «في عمان»";
+    };
+    readonly 'searchFilters.removeCauseMarket': {
+        readonly kind: "button";
+        readonly text: "أزل «في عمان»";
+    };
+    readonly 'searchFilters.typeCartons': {
+        readonly kind: "option";
+        readonly text: "كراتين";
+    };
+    readonly 'searchFilters.typeBags': {
+        readonly kind: "option";
+        readonly text: "أكياس وعلب";
+    };
+    readonly 'searchFilters.typeRolls': {
+        readonly kind: "option";
+        readonly text: "لُفّ وملفّات";
+    };
+    readonly 'searchFilters.payCash': {
+        readonly kind: "option";
+        readonly text: "كاش";
+    };
+    readonly 'searchFilters.payCliq': {
+        readonly kind: "option";
+        readonly text: "CliQ أو تحويل";
+    };
+    readonly 'searchFilters.payLater': {
+        readonly kind: "option";
+        readonly text: "آجل";
+    };
+    readonly 'searchFilters.payCheque': {
+        readonly kind: "option";
+        readonly text: "شيكات";
+    };
+    readonly 'searchFilters.postedDay': {
+        readonly kind: "option";
+        readonly text: "آخر 24 ساعة";
+    };
+    readonly 'searchFilters.postedWeek': {
+        readonly kind: "option";
+        readonly text: "آخر أسبوع";
+    };
+    readonly 'searchFilters.postedMonth': {
+        readonly kind: "option";
+        readonly text: "آخر شهر";
+    };
+    readonly 'searchFilters.pricingFixed': {
+        readonly kind: "option";
+        readonly text: "سعر ثابت";
+    };
+    readonly 'searchFilters.pricingTiers': {
+        readonly kind: "option";
+        readonly text: "حسب الكمية";
+    };
+    readonly 'searchFilters.pricingFrom': {
+        readonly kind: "option";
+        readonly text: "يبدأ من";
+    };
+    readonly 'searchFilters.pricingRequest': {
+        readonly kind: "option";
+        readonly text: "السعر عند التواصل";
+    };
+    readonly 'searchFilters.condNew': {
+        readonly kind: "option";
+        readonly text: "جديد";
+    };
+    readonly 'searchFilters.condUsed': {
+        readonly kind: "option";
+        readonly text: "مستعمل";
+    };
+    readonly 'searchFilters.condAvailable': {
+        readonly kind: "option";
+        readonly text: "متوفر";
+    };
+    readonly 'searchFilters.condOnDemand': {
+        readonly kind: "option";
+        readonly text: "حسب الطلب";
+    };
     readonly 'gallery.imageOf': {
         readonly kind: "screen-reader";
         readonly text: "صورة {current} من {total}";
