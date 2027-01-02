@@ -5595,6 +5595,10 @@ const NOTIF_DEMO_IDS = {
               className="lab-month-full"
               month="11/2026"
               mode="single"
+              /* البند 22 (تدقيق 2/1/2027): الشكل المعتمد أولاً — بلاطات
+                 (R4/4: خلايا تقويم الطلبات بلاطات لا دوائر)، وتشريح
+                 الدوائر يبقى في الأشكال التالية. */
+              cellShape="tile"
               value={monthDay}
               items={monthItems}
               today="2026-11-27"
