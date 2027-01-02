@@ -61,7 +61,7 @@ export const arBase = {
   'button.reviewAndSave': { kind: 'button', text: 'راجع واحفظ' },
   'button.all': { kind: 'button', text: 'الكل' },
   'button.undo': { kind: 'button', text: 'تراجع' },
-  'button.howCalculated': { kind: 'button', text: 'كيف حُسبت؟' },
+  'button.howCalculated': { kind: 'button', text: 'كيف حُسب؟' },
   'button.hideAmounts': { kind: 'button', text: 'إخفاء المبالغ' },
   'button.showAmounts': { kind: 'button', text: 'إظهار المبالغ' },
   'metric.sourceFrom': { kind: 'button', text: 'من {counted}' },
