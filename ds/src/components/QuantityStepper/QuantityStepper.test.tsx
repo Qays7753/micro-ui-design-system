@@ -209,6 +209,19 @@ describe('QuantityStepper variant="face" + total (13-market S12)', () => {
     expect(css).toContain('.mds-quantity-stepper-total');
   });
 
+  it('FIX-LIBRARY 41/75 (S12 .qt): the face variant has its own root class with no gap, a total makes the row fill its card, and lg sizes the total figure 20/500', () => {
+    const { container } = render(
+      <QuantityStepper label="الكمية" value={2} min={2} step={2} variant="face" size="lg" total={<span>17.000 د</span>} />,
+    );
+    const root = container.querySelector('.mds-quantity-stepper');
+    expect(root?.className).toContain('mds-quantity-stepper--face');
+    expect(root?.className).toContain('mds-quantity-stepper--with-total');
+    const css = readFileSync(join(__dirname, 'QuantityStepper.css'), 'utf8');
+    expect(css).toMatch(/\.mds-quantity-stepper--face\s*\{\s*gap:\s*0;/);
+    expect(css).toMatch(/\.mds-quantity-stepper--with-total\s*\{\s*display:\s*flex;/);
+    expect(css).toMatch(/\.mds-quantity-stepper--lg \.mds-quantity-stepper-total-value \.mds-money\s*\{[^}]*--mds-type-number-md-size/);
+  });
+
   it('the total slot renders the app label over the app amount node', () => {
     const { container } = render(
       <QuantityStepper

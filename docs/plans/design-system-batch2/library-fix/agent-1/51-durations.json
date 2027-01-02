@@ -1,0 +1,106 @@
+{
+  "first": {
+    "label": "أول مرة",
+    "r6_expected_ms": 2405,
+    "r6_note": "الصفحة ظاهرة عند 2100",
+    "measured_settled_ms": 2727,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "daily": {
+    "label": "كل يوم",
+    "r6_expected_ms": 635,
+    "r6_note": "الصفحة ظاهرة عند 410",
+    "measured_settled_ms": 926,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "back": {
+    "label": "بعد غياب",
+    "r6_expected_ms": 1855,
+    "r6_note": "الصفحة ظاهرة عند 1550",
+    "measured_settled_ms": 2073,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "btn": {
+    "label": "زر اسأل",
+    "r6_expected_ms": 1080,
+    "r6_note": null,
+    "measured_settled_ms": 1293,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "tip": {
+    "label": "البطاقة تحت الزر",
+    "r6_expected_ms": 1080,
+    "r6_note": "تظهر عند 1000 وتبقى 6000",
+    "measured_settled_ms": 1259,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "start": {
+    "label": "بداية قصيرة",
+    "r6_expected_ms": 1060,
+    "r6_note": "الوصول عند 400",
+    "measured_settled_ms": 1329,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "press": {
+    "label": "الإصبع على الزر",
+    "r6_expected_ms": 300,
+    "r6_note": "ثم تثبت",
+    "measured_settled_ms": 521,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "arm": {
+    "label": "الميكروفون يتجهز",
+    "r6_expected_ms": 380,
+    "r6_note": "الوصول عند 380 ثم تثبت",
+    "measured_settled_ms": 916,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "hear": {
+    "label": "يستمع",
+    "r6_expected_ms": null,
+    "r6_note": "نبضة كل 640",
+    "measured_settled_ms": 3450,
+    "held_or_loop": true,
+    "timeout": false
+  },
+  "think": {
+    "label": "يفكر",
+    "r6_expected_ms": null,
+    "r6_note": "دورة كل 860",
+    "measured_settled_ms": null,
+    "held_or_loop": true,
+    "timeout": true
+  },
+  "answer": {
+    "label": "وصل الجواب",
+    "r6_expected_ms": 420,
+    "r6_note": "الكتابة 1320",
+    "measured_settled_ms": 639,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "confirm": {
+    "label": "ينتظر التأكيد",
+    "r6_expected_ms": 340,
+    "r6_note": "ثم تثبت",
+    "measured_settled_ms": 589,
+    "held_or_loop": false,
+    "timeout": false
+  },
+  "saved": {
+    "label": "تم الحفظ",
+    "r6_expected_ms": 520,
+    "r6_note": null,
+    "measured_settled_ms": 797,
+    "held_or_loop": false,
+    "timeout": false
+  }
+}

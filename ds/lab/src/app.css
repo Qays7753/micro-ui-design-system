@@ -2122,6 +2122,12 @@ button.lab-pending:disabled {
   margin-top: 8px;
 }
 
+/* FIX-LIBRARY 41 (الوكيل 2): بطاقة السعر المعتمدة في تفاصيل الإعلان
+   (design-kit/13-market S12 .pc) — بيضاء، 328، استدارة 16، حشوة 12. */
+.lab-market-price-card.mds-surface {
+  padding: 12px;
+}
+
 /* ── MICRO-R7 (micro-r7/4/01-logo-first): مسرح حركة أول دخول ──
    المتحوّل على المسرح يجعله الحاوية الحاصرة للطبقة الثابتة: الطبقة
    position: fixed داخل المسرح فتصبح نسبياً له (أي سلف بمتحوّل يصير
