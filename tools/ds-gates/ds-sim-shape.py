@@ -125,7 +125,7 @@ perspective perspective-origin cursor select appearance caret accent pointer-eve
 align vertical-align list overflow overscroll object touch will-change field-sizing
 mask prose scheme color-scheme text-shadow inset-shadow inset-ring
 from via to through stroke fill columns""".split())
-TW_VARIANT = re.compile(r"^!?([a-z][a-z0-9-]*|\[[^\]\[]*\])(-[a-z0-9-]+|-\[[^\]\[]*\])*$")
+TW_VARIANT = re.compile(r"^!?([a-z0-9][a-z0-9-]*|\[[^\]\[]*\])(-[a-z0-9-]+|-\[[^\]\[]*\])*$")
 
 
 def is_tailwind(tok):
@@ -361,6 +361,39 @@ def skip_regex(src, i):
     return i
 
 
+def skip_ws_comments(src, j):
+    """يقفز المسافات وتعليقات /* */ (تُكتب بين خصائص JSX)."""
+    n = len(src)
+    while j < n:
+        if src[j].isspace():
+            j += 1
+        elif src.startswith("/*", j):
+            k = src.find("*/", j + 2)
+            j = n if k < 0 else k + 2
+        else:
+            break
+    return j
+
+
+def blank_comments(src, out, start, end):
+    """يبيّض التعليقات في نطاق (السلاسل تبقى)."""
+    j = start
+    while j < end:
+        c = src[j]
+        if c in "\"'`":
+            j = skip_js_string(src, j)
+            continue
+        if src.startswith("/*", j):
+            k = src.find("*/", j + 2)
+            k = end if k < 0 else k + 2
+            for q in range(j, min(k, end)):
+                if out[q] != "\n":
+                    out[q] = " "
+            j = k
+            continue
+        j += 1
+
+
 def parse_tag(src, i):
     """src[i] هو «<»: يحلّل وسم JSX. يرجع dict أو None إن لم يكن وسماً."""
     n = len(src)
@@ -377,8 +410,7 @@ def parse_tag(src, i):
     j = m.end()
     attrs = {}
     while j < n:
-        while j < n and src[j].isspace():
-            j += 1
+        j = skip_ws_comments(src, j)
         if j >= n:
             return None
         if src[j] == ">":
@@ -396,13 +428,9 @@ def parse_tag(src, i):
         attr = am.group(0)
         if attr in TYPE_RESERVED:
             return None
-        j = am.end()
-        while j < n and src[j].isspace():
-            j += 1
+        j = skip_ws_comments(src, am.end())
         if j < n and src[j] == "=":
-            j += 1
-            while j < n and src[j].isspace():
-                j += 1
+            j = skip_ws_comments(src, j + 1)
             if j >= n:
                 return None
             if src[j] in "\"'":
@@ -421,12 +449,12 @@ def parse_tag(src, i):
 
 
 def tokenize_js(src, is_tsx):
-    """يرجع (النص والتعليقات بيضاء، الوسوم). الوسم: name وattrs وstart وend (نهاية وسم الفتح)."""
+    """يرجع (النص والتعليقات بيضاء، الوسوم). الوسم: name وattrs وstart وend (نهاية وسم الفتح).
+
+    تعبيرات الخصائص (caption={<span …>}) تُقرأ كأنها كود مستقل، فلا يفلت وسم داخلها."""
     n = len(src)
     out = list(src)
     tags = []
-    stack = []            # ('jsx', name) داخل أبناء وسم، أو ('brace',) داخل {…}
-    i = 0
 
     def prev_significant(pos):
         k = pos - 1
@@ -441,67 +469,76 @@ def tokenize_js(src, is_tsx):
         m = NAME_RE.search(src, max(0, k - 12), k + 1)
         return bool(m and m.group(0) in REGEX_KEYWORDS and m.end() == k + 1)
 
-    while i < n:
-        c = src[i]
-        in_jsx = bool(stack) and stack[-1][0] == "jsx"
-        if in_jsx and c != "<" and c != "{":
-            i += 1          # نص JSX: لا سلاسل ولا تعليقات فيه
-            continue
-        if c == "/" and src.startswith("//", i):
-            j = src.find("\n", i)
-            j = n if j < 0 else j
-            out[i:j] = [" "] * (j - i)
-            i = j
-            continue
-        if c == "/" and src.startswith("/*", i):
-            j = src.find("*/", i + 2)
-            j = n if j < 0 else j + 2
-            for k in range(i, j):
-                if out[k] != "\n":
-                    out[k] = " "
-            i = j
-            continue
-        if c in "\"'`":
-            i = skip_js_string(src, i)
-            continue
-        if c == "/":
-            i = skip_regex(src, i) if regex_allowed(i) else i + 1
-            continue
-        if c == "{":
-            stack.append(("brace",))
-            i += 1
-            continue
-        if c == "}":
-            if stack and stack[-1][0] == "brace":
-                stack.pop()
-            i += 1
-            continue
-        if is_tsx and c == "<":
-            k = prev_significant(i)
-            candidate = k < 0 or out[k] in REGEX_PRECEDERS or out[k] in ">})"
-            if not candidate and k >= 0 and (out[k].isalnum() or out[k] in "_$"):
-                m = NAME_RE.search(src, max(0, k - 12), k + 1)
-                candidate = bool(m and m.group(0) in REGEX_KEYWORDS and m.end() == k + 1)
-            tag = parse_tag(src, i) if (candidate or in_jsx) else None
-            if tag is None:
+    def run(lo, hi, stack):
+        """يمشي على [lo, hi) — stack: ('jsx', name) داخل أبناء وسم، أو ('brace',) داخل {…}."""
+        i = lo
+        while i < hi:
+            c = src[i]
+            in_jsx = bool(stack) and stack[-1][0] == "jsx"
+            if in_jsx and c != "<" and c != "{":
+                i += 1          # نص JSX: لا سلاسل ولا تعليقات فيه
+                continue
+            if c == "/" and src.startswith("//", i):
+                j = src.find("\n", i)
+                j = min(n if j < 0 else j, hi)
+                out[i:j] = [" "] * (j - i)
+                i = j
+                continue
+            if c == "/" and src.startswith("/*", i):
+                j = src.find("*/", i + 2)
+                j = min(n if j < 0 else j + 2, hi)
+                for k in range(i, j):
+                    if out[k] != "\n":
+                        out[k] = " "
+                i = j
+                continue
+            if c in "\"'`":
+                i = skip_js_string(src, i)
+                continue
+            if c == "/":
+                i = skip_regex(src, i) if regex_allowed(i) else i + 1
+                continue
+            if c == "{":
+                stack.append(("brace",))
                 i += 1
                 continue
-            # نوع لا وسم: <Foo> بلا خصائص يتبعه «(» أو «,» أو «;» أو «=>»
-            if not tag["closing"] and not tag["attrs"] and not tag["self"]:
-                if re.match(r"\s*(\(|\)|,|;|=>|\?\.|\.|extends\b)", src[tag["end"]:]):
-                    i = tag["end"]
+            if c == "}":
+                if stack and stack[-1][0] == "brace":
+                    stack.pop()
+                i += 1
+                continue
+            if is_tsx and c == "<":
+                k = prev_significant(i)
+                candidate = k < 0 or out[k] in REGEX_PRECEDERS or out[k] in ">})"
+                if not candidate and k >= 0 and (out[k].isalnum() or out[k] in "_$"):
+                    m = NAME_RE.search(src, max(0, k - 12), k + 1)
+                    candidate = bool(m and m.group(0) in REGEX_KEYWORDS and m.end() == k + 1)
+                tag = parse_tag(src, i) if (candidate or in_jsx) else None
+                if tag is None or tag["end"] > hi:
+                    i += 1
                     continue
-            tags.append(tag)
-            i = tag["end"]
-            if tag["closing"]:
-                for idx in range(len(stack) - 1, -1, -1):
-                    if stack[idx][0] == "jsx":
-                        del stack[idx:]
-                        break
-            elif not tag["self"]:
-                stack.append(("jsx", tag["name"]))
-            continue
-        i += 1
+                # نوع لا وسم: <Foo> بلا خصائص يتبعه «(» أو «,» أو «;» أو «=>»
+                if not tag["closing"] and not tag["attrs"] and not tag["self"]:
+                    if re.match(r"\s*(\(|\)|,|;|=>|\?\.|\.|extends\b)", src[tag["end"]:]):
+                        i = tag["end"]
+                        continue
+                tags.append(tag)
+                blank_comments(src, out, tag["start"], tag["end"])
+                i = tag["end"]
+                if tag["closing"]:
+                    for idx in range(len(stack) - 1, -1, -1):
+                        if stack[idx][0] == "jsx":
+                            del stack[idx:]
+                            break
+                elif not tag["self"]:
+                    stack.append(("jsx", tag["name"]))
+                for kind, _val, s, e in tag["attrs"].values():
+                    if kind == "expr":
+                        run(s, e, [])
+                continue
+            i += 1
+
+    run(0, n, [])
     return "".join(out), tags
 
 
@@ -777,7 +814,7 @@ def scan_ts(text, rel, is_tsx, starts):
 
     if is_tsx:
         for tag in tags:
-            if tag["name"] in SVG_TAGS:
+            if tag["name"] in SVG_TAGS and not tag["closing"]:
                 out.append((line_of(starts, tag["start"]), "", tag["name"], "jsx", ws(masked[tag["start"]:tag["end"]])))
             style = tag["attrs"].get("style")
             if style and style[0] == "expr":
@@ -793,6 +830,11 @@ def scan_ts(text, rel, is_tsx, starts):
                     for tok in t.split():
                         if is_tailwind(tok):
                             out.append((line_of(starts, cn[2]), "", "className", "class", tok))
+        # رسم SVG مركّب في سلسلة (صورة بديلة): «<rect …>» داخل نص لا وسم
+        known = {t["start"] for t in tags}
+        for m in re.finditer(r"<(svg|path|circle|rect|line|polyline|polygon)\b[^<>]*>", masked):
+            if m.start() not in known:
+                out.append((line_of(starts, m.start()), "", m.group(1), "string", ws(m.group(0))))
     else:
         # كائن مقيَّد بـCSSProperties: بعد as، أو في تعريف نوعه CSSProperties
         for m in re.finditer(r"\}\s*\)?\s*as\s+(?:React\.)?CSSProperties\b", masked):
@@ -827,8 +869,20 @@ def scan_ts(text, rel, is_tsx, starts):
             if rest[:1] == "{":
                 v_text = rest[:match_brace(rest, 0)]
             else:
-                stop = re.search(r"[;\n]", rest)
-                v_text = rest[:stop.start()] if stop else rest[:200]
+                j, depth = 0, 0      # القيمة حتى «;» في العمق صفر (قد تمتد أسطراً)
+                while j < len(rest) and j < 500:
+                    ch = rest[j]
+                    if ch in "\"'`":
+                        j = skip_js_string(rest, j)
+                        continue
+                    if ch in "([{":
+                        depth += 1
+                    elif ch in ")]}":
+                        depth -= 1
+                    elif depth == 0 and ch == ";":
+                        break
+                    j += 1
+                v_text = rest[:j]
             out.append((line_of(starts, m.start()), "", "style.prop", name, norm_value(ws(v_text))))
     # style.cssText = "color: red; width: 1px"
     for m in re.finditer(r"\.cssText\s*=\s*", masked):
@@ -840,6 +894,7 @@ def scan_ts(text, rel, is_tsx, starts):
                     name, value = decl.split(":", 1)
                     if is_listed(name):
                         out.append((line_of(starts, m.start()), "", "cssText", ws(name).lower(), ws(value)))
+    out.sort(key=lambda e: e[0])      # بترتيب المصدر: ترقيم التكرار #2 #3 ثابت
     return out
 
 
