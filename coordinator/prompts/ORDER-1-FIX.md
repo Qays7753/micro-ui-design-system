@@ -23,7 +23,9 @@ Agent 1: ORDER-1 was checked. Parts 0, 2 and 3 stay as they are. Fix only the ga
 
 5. Move proof/sim-shape: add one commit on top of it with your fixed gate and the same five violations. No force-push. The run must be red and must name all five.
 
-6. Run: the gate, --prove, and the quick check-all. Push to save/agent-1 only, and wait for the green sim-shape run on your last commit.
+6. Two rows are missing from the component table in docs/plans/design-system-batch2/REPORT.md, so ds-structure fails on main: OrdersCalendar (ONE-COPY P01) and RecordTable. Add them the way you added HelpPage. ds-structure must pass.
+
+7. Run: the gate, --prove, and the quick check-all. Push to save/agent-1 only, and wait for the green sim-shape run on your last commit.
 
 Report: the commit, the two new totals and the added entries, the result of the test in point 1, the links to the green and the red run, and anything you could not do. If your ORDER-1 report was not sent yet, send it too, in the same answer. Then stop.
 

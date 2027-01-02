@@ -475,5 +475,8 @@ P20: النافذة تقليد لنافذة إذن الهاتف نفسها، و�
 ## مشاكل مسجلة خارج الأجزاء
 - **94:** فحص الأنواع في `ds` يفشل: `lab/src/screens/ask/start-j05-roles.tsx` السطر 43 (TS7053). كان على main قبل دمج `one-copy`.
 - **95:** فحص القواعد في `ds` يفشل: `ChartLine.tsx` السطر 129، `useLayoutEffect` بعد خروج مشروط. كان على main قبل الدمج.
+- **96:** أربعة فحوص قديمة تفشل على `main` (ظهرت عند فحص ORDER-1، والوكيل الأول لم يزد عليها شيئاً):
+  - `ds-structure`: سطران ناقصان في جدول المكوّنات، OrdersCalendar وRecordTable. الإصلاح في `ORDER-1-FIX.md`.
+  - `ds-props`: 22 اسم خاصية غير مسجل. `ds-copy`: 5 نصوص أطول من الحد أو ببداية ممنوعة. `ds-dup`: كتلة CSS مكررة بين AmountField وOrdersCalendar. تنتظر قرار المالك.
 
 مقارنة صور Claude Design مع المكتبة: `coordinator/DESIGN-VS-LIBRARY.md`.

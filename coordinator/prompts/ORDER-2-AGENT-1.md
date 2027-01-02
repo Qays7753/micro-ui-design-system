@@ -24,7 +24,7 @@ HOW TO MOVE A PART
 5. What places pieces on a page (order, gaps between pieces, sticky position, scrolling) stays in the simulator.
 6. In the same commit: the simulator calls the component, and the old markup and its CSS are deleted. Then run ds-sim-shape.py --prune. Before you delete a class, grep that no other file uses it. If another file uses it, that file calls the component too. If that file is not in your parts, leave the class and write it in the report.
 7. In the same commit: the gallery calls the component with its real states. If ds/lab has a hand-drawn copy of the same piece (appendix 13), replace it.
-8. A new component has the same files as HelpPage: tsx, types, css, states, one short behaviour test, README, index. A piece that fits inside an existing component you own becomes an option of it, not a new component. The default look of an existing component never changes.
+8. A new component has the same files as HelpPage: tsx, types, css, states, one short behaviour test, README, index. Add its row to the component table in docs/plans/design-system-batch2/REPORT.md, as HelpPage did, and its new prop names to config.json, or ds-structure and ds-props fail. A piece that fits inside an existing component you own becomes an option of it, not a new component. The default look of an existing component never changes.
 9. Dead code is not moved and not deleted. Write its name.
 
 COMPONENTS
@@ -104,7 +104,7 @@ PICTURES
 - Put them in docs/plans/design-system-batch2/one-copy/<part number>/.
 
 CHECKS, ONCE AT THE END
-Library tests, both simulator test projects, typecheck, lint and build in ds and ds/sim, and the quick check-all. Merge origin/main, save, and wait for the sim-shape run on your last commit. It must be green. One test fails on main already: src/screens/market/detail.test.tsx "M-09". Do not investigate it unless a part says so.
+Library tests, both simulator test projects, typecheck, lint and build in ds and ds/sim, and the quick check-all. Merge origin/main, save, and wait for the sim-shape run on your last commit. It must be green. One test fails on main already: src/screens/market/detail.test.tsx "M-09". Do not investigate it. Three static gates also fail on main already: ds-props, ds-copy and ds-dup. Compare your result with origin/main: you may not add a new failure line.
 
 REPORT, SHORT, IN ARABIC
 1. A table, one row per part: the commit on save/agent-1, the component, done or waiting, pixel difference.
