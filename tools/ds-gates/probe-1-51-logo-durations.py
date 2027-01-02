@@ -83,11 +83,8 @@ def main() -> int:
         wait_lab_ready(page)
         page.evaluate("document.getElementById('micro-logo')?.scrollIntoView()")
         page.wait_for_timeout(400)
-        # make sure the motion is LIVE (not pinned)
-        pinned = page.get_by_role("button", name="مثبّت")
-        if pinned.count():
-            pinned.first.click()
-            page.wait_for_timeout(200)
+        # pickScene itself unpins (setAt(undefined)) — no extra click: the
+        # pin toggle would RE-pin (undefined → 300) instead.
         for scene_key, (label, expected, note) in R6_TABLE.items():
             # Arm the observer FIRST, then the scene click replays the motion
             # (pickScene bumps the run counter — the motion restarts with the
