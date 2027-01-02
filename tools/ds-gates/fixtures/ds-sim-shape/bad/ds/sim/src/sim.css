@@ -1,0 +1,7 @@
+.sim-card { display: flex; gap: 8px; color: var(--mds-color-text-primary); padding: 4px; --sim-gap: 2px; }
+@media (min-width: 1px) { .sim-card { width: 100%; } }
+.sim-wrap .mds-btn { border-radius: 4px; }
+@theme { --color-x: 1; }
+.sim-b { @apply flex; }
+
+.sim-new { color: #ff0000; }

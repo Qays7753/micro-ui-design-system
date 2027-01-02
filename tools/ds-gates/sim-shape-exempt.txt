@@ -1,0 +1,15 @@
+# sim-shape: الملفات المستثناة من الفحص، بالاسم تماماً (بلا wildcard).
+# أدوات المحاكي نفسها (P38، قرار المالك 2027-01-02): تبقى في المحاكي.
+# CSS الخاص بها داخل sim.css ليس مستثنى: يُسجَّل مثل الباقي.
+# لا شيء في ds/lab مستثنى. بطاقة إذن الصوت في ask/AskScreen.tsx (P20) تُسجَّل ولا تُستثنى.
+# القائمة تنقص فقط بأداة --prune، وفي CI تُؤخذ من merge-base مع origin/main.
+ds/sim/src/shell/SimPanel.tsx
+ds/sim/src/shell/SimBar.tsx
+ds/sim/src/shell/TasksSheet.tsx
+ds/sim/src/shell/WhatsNewSheet.tsx
+ds/sim/src/shell/RoleScreen.tsx
+ds/sim/src/shell/VersionBadge.tsx
+ds/sim/src/screens/start/StartShow.tsx
+ds/sim/src/screens/start/StartShow.css
+ds/sim/src/motion/lab/MotionLab.tsx
+ds/sim/src/tasks/tasks.ts
