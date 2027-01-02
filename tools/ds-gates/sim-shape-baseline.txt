@@ -973,12 +973,12 @@ ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | animation | none
 ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | animation | none #2
 ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | animation | none #3
 ds/sim/src/motion/sheetMotionBridge.ts |  | style.prop | transition | `transform ${dur}ms var(--ds-motion-ease-micro)`
-ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | 
+ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | (empty)
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | 1
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | String( MOTION.screen['underlay-opacity'] + (1 - MOTION.screen['underlay-opacity']) * progress, )
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | opacity | String(MOTION.screen['underlay-opacity'])
-ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | 
-ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition |  #2
+ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | (empty)
+ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | (empty) #2
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | `transform ${Math.round(dur)}ms var(--ds-motion-ease-micro), opacity ${Math.round(dur)}ms var(--ds-motion-ease-micro)`
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | `transform ${Math.round(dur)}ms var(--ds-motion-ease-micro), opacity ${Math.round(dur)}ms var(--ds-motion-ease-micro)` #2
 ds/sim/src/motion/useEdgeBack.ts |  | style.prop | transition | `transform ${Math.round(dur)}ms var(--ds-motion-ease-micro)`
@@ -998,10 +998,10 @@ ds/sim/src/screens/indicators/DashboardNext.tsx |  | path | jsx | <path d={point
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | span | animation-delay | `${i * 0.05}s`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | span | block-size | `${(now / (axisMax * 1000)) * 100}%`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | span | block-size | `${(was / (axisMax * 1000)) * 100}%`
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | 
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size |  #2
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size |  #3
-ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size |  #4
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty)
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty) #2
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty) #3
+ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | (empty) #4
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | `${Math.min(fs, fit)}px`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | style.prop | font-size | beside ? `${Math.min(fs, Math.floor(both))}px` : `${Math.min(fs, Math.max(12, Math.floor(alone)))}px`
 ds/sim/src/screens/indicators/DashboardNext.tsx |  | svg | jsx | <svg viewBox="0 0 358 132" width="100%" height="132" preserveAspectRatio="none" role="img" aria-label={chartAria} >
@@ -1609,7 +1609,7 @@ ds/sim/src/screens/panel/PanelScreens.css |  | .sim-wipe-what | border-radius | 
 ds/sim/src/screens/panel/PanelScreens.css |  | .sim-wipe-what | padding | var(--mds-space-16)
 ds/sim/src/screens/panel/PanelScreens.css |  | body .mds-sheet | @rule | body .mds-sheet
 ds/sim/src/screens/panel/PanelScreens.tsx |  | span | background | circleBg
-ds/sim/src/screens/panel/PanelScreens.tsx |  | style.prop | padding-block-end | 
+ds/sim/src/screens/panel/PanelScreens.tsx |  | style.prop | padding-block-end | (empty)
 ds/sim/src/screens/panel/PanelScreens.tsx |  | style.prop | padding-block-end | kb + 'px'
 ds/sim/src/screens/parts.tsx |  | circle | string | <circle cx="200" cy="132" r="44" fill="#F4F6F8"/>
 ds/sim/src/screens/parts.tsx |  | rect | string | <rect width="400" height="300" fill="${bg}"/>

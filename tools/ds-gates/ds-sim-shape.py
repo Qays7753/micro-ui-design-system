@@ -17,6 +17,7 @@ ds/sim/src وds/lab/src في قائمة (sim-shape-baseline.txt) وترفض أي
 
 القائمة: سطر لكل عنصر، مفروزة: «file | at-rule | selector or element | property | value».
 العنصر نفسه مرتين في ملف واحد يأخذ #2 ثم #3. لا أرقام أسطر فيها.
+القيمة الفارغة تُكتب (empty) كي لا ينتهي السطر بمسافة.
 - عنصر ليس في القائمة → FAIL، ولو لم يتغيّر المجموع. القيمة المتغيّرة عنصر جديد.
 - ملف جديد فيه عنصر → FAIL. عنصر اختفى → FAIL حتى يُشغَّل --prune.
 - --prune يحذف فقط أسطر عناصرها لم تعد موجودة. لا خيار يضيف.
@@ -933,11 +934,13 @@ def scan(target, exempt):
 
 
 def entry_lines(entries):
-    """{سطر القائمة: (ملف، سطر المصدر)} مع #2 و#3 للتكرار، مفروزة."""
+    """{سطر القائمة: (ملف، سطر المصدر)} مع #2 و#3 للتكرار، مفروزة.
+
+    القيمة الفارغة تُكتب (empty) كي لا ينتهي السطر بمسافة (git diff --check)."""
     lines, seen = {}, Counter()
     for rel in sorted(entries):
         for ln, at, sel, prop, value in entries[rel]:
-            key = " | ".join(esc(f) for f in (rel, at, sel, prop, value))
+            key = " | ".join(esc(f) for f in (rel, at, sel, prop, value or "(empty)"))
             seen[key] += 1
             text = key if seen[key] == 1 else f"{key} #{seen[key]}"
             lines[text] = (rel, ln)
