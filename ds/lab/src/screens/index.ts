@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 /**
  * سجل شاشات المختبر (FIX-LIBRARY §3 و§7 المهمة 4.3).
  *
