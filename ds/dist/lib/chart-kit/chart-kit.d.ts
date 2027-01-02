@@ -68,4 +68,11 @@ export declare function useOnScreen(ref: RefObject<HTMLElement | null>): {
 };
 /** يجمع أسماء CSS، ويهمل الفارغ. */
 export declare function names(...list: Array<string | false | null | undefined>): string;
+/**
+ * خ92 (قرار المالك 2027-01-02): شارة اللمس داخل الشاشة عند الطرفين —
+ * تُقاس بعد كل ظهور (المضيف يقرأ نتيجتها) وتُزاح بخاصية `translate`
+ * (مضافةً على تمركزها، لا تُبدله) حتى تدخل كاملة داخل صندوق الرسم.
+ * شارة أضيق من الصندوق تُترك مكانها، وأوسع منه تُلصق بأوله.
+ */
+export declare function keepInside(el: HTMLElement, box: HTMLElement): void;
 export {};

@@ -63,6 +63,11 @@ export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
   /** Hidden amounts: the written values and the touch badge hide; the
    *  bars stay (§8.0 المخفية). */
   hidden?: boolean;
+  /** خ92 (قرار المالك 2027-01-02): the series counts things, not money —
+   *  the touch badge (and the below-zero written value) write the number
+   *  WITHOUT «د» (مشاهدات الإعلان). A state flag, not a design value
+   *  (23.18's `count`). */
+  count?: boolean;
   /** React 19 ref-as-prop on the chart's root. */
   ref?: Ref<HTMLDivElement>;
 }
