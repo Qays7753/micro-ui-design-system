@@ -94,6 +94,15 @@ export function ChartLine({
     return () => watch.disconnect();
   }, [items]);
 
+  /* خ92: الشارة تُقاس بعد كل ظهور أو انتقال وتُزاح حتى تدخل كاملة في
+     الرسم — عند أول تاريخ كانت نصفها خارج الشاشة. */
+  useLayoutEffect(() => {
+    const el = badge.current;
+    const box = plot.current;
+    if (!el || !box || scrub === null || hidden) return;
+    keepInside(el, box);
+  }, [scrub, hidden, items, count]);
+
   // ق1: fewer than 12 points — never a line (the app draws bars).
   if (items.length < 12) return null;
   const values = items.map((d: ChartLinePoint) => d.value);
@@ -123,15 +132,6 @@ export function ChartLine({
     insetBlockStart: `${(y(p.v) / H) * 100}%`,
   });
   const touched = scrub === null ? undefined : known.find((p) => p.i === scrub);
-
-  /* خ92: الشارة تُقاس بعد كل ظهور أو انتقال وتُزاح حتى تدخل كاملة في
-     الرسم — عند أول تاريخ كانت نصفها خارج الشاشة. */
-  useLayoutEffect(() => {
-    const el = badge.current;
-    const box = plot.current;
-    if (!el || !box || scrub === null || hidden) return;
-    keepInside(el, box);
-  }, [scrub, hidden, items, count]);
 
   // Four labels at most, from the latest backwards.
   // Four labels at most (§8.4), from the latest. With the edge labels now

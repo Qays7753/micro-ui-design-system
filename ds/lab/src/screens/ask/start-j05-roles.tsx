@@ -8,7 +8,9 @@ import { StartCard, Button, OPTION_ART, IconButton, ArrowBackIcon, ar } from '@m
 
 export const SCREEN_NAME = 'البداية: الأدوار';
 
-const ROLES: ReadonlyArray<{ id: string; label: string; line: string }> = [
+type RoleId = 'owner' | 'supplier' | 'driver' | 'visitor';
+
+const ROLES: ReadonlyArray<{ id: RoleId; label: string; line: string }> = [
   { id: 'owner', label: 'أدير مشروعي', line: 'الطلبات والمالية والتوصيل.' },
   { id: 'supplier', label: 'أبيع للمشاريع', line: 'أعرض موادي وخدماتي في السوق.' },
   { id: 'driver', label: 'أوصّل الطلبات', line: 'أستقبل حجوزات بأسعاري.' },
