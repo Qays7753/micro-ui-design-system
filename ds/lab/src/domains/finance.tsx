@@ -67,7 +67,7 @@ function MovementRowGarden() {
           الصفر» بلون التنبيه، والتاريخ في السطر الثاني. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeBelowZero'].text}</span>
         <Surface>
-          <MovementRow label="إيجار المحل" caption="نقد" value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="24/12" onPress={press} />
+          <MovementRow label="إيجار المحل" caption="المحفظة" value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="24/12" onPress={press} />
         </Surface>
       </div>
       {/* المبالغ الكبيرة: سبع خانات لا تُقص والفلس صغير 75% (R06/R13). */}
@@ -432,6 +432,16 @@ function MoneyQuadGarden() {
         { ...forYou, value: '1,257,500.500' },
         { ...against, value: '4,472,000.000' },
       ], { label: 'يبقى لك', value: '1,057,250' })}
+      {/* البند 37 (Q08): صندوق تحت الصفر — بيانات الحالة نفسها من
+          المرجع: نقد −120.500 حمراء بلا إشارة زائدة، والوسط موجب
+          «يبقى لك» (44.000 = −120.500 + 1,379.000 + 257.500 −
+          1,472.000). */}
+      {quadOf('صندوق تحت الصفر — القطعة الحمراء (Q08)', [
+        { ...cash, value: '-120.500' },
+        account,
+        forYou,
+        against,
+      ], { label: 'يبقى لك', value: '44.000' })}
       {quadOf('الحساب غير معروف — «—» لا صفر (Q07)', [
         cash,
         { ...account, value: null },

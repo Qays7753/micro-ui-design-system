@@ -50,7 +50,7 @@ function NeedsYouGarden() {
               sentence: <>حصّل <Money value={45} /> من سلمى الحوراني</>,
               reason: 'تأخرت 5 أيام، طلب 1172',
               urgent: true,
-              action: { label: 'سجّل التحصيل', onPress: () => fire('سجّل التحصيل 45') },
+              action: { label: 'حصّل', onPress: () => fire('حصّل 45') },
               onPress: () => fire('فتح دين سلمى'),
             },
             {
@@ -97,7 +97,7 @@ function NeedsYouGarden() {
               sentence: <>حصّل <Money value={3} /> من رنا العبادي</>,
               reason: 'ينتهي اليوم 6:00 م',
               urgent: true,
-              action: { label: 'سجّل التحصيل', onPress: () => fire('سجّل التحصيل 3') },
+              action: { label: 'حصّل', onPress: () => fire('حصّل 3') },
               onPress: () => fire('دين رنا'),
             },
           ]}
@@ -113,7 +113,7 @@ function NeedsYouGarden() {
               sentence: <>حصّل <Money value={1274250} /> من مؤسسة الورشة الياسمين للخياطة والمطرزات الفنية</>,
               reason: 'تأخرت 3 أسابيع',
               urgent: true,
-              action: { label: 'سجّل التحصيل', onPress: () => fire('سجّل التحصيل مليون') },
+              action: { label: 'حصّل', onPress: () => fire('حصّل مليون') },
               onPress: () => fire('دين الورشة'),
             },
             {
@@ -478,20 +478,14 @@ function StatementGarden() {
           {
             title: 'قائمة الدخل',
             rows: [
-              // البند 35: صفوف قائمة الدخل كما في المحاكي (صفحة قائمة
-              // الدخل): المبيعات والمرتجعات وصافيها، والمصاريف وبنودها
-              // الست مسنّدة (مواد وتغليف...) — لا «نقاط صفر».
-              // القرار 85 §2.4: المبيعات وصافيها أخضر، والمصاريف وبنودها
-              // بترولية بلا «−»، و«صافي الربح» أخضر.
+              // القرار 85 §2.4: قائمة الدخل كاملة — المبيعات والمردودات
+              // خضراء والمصاريف بترولية بلا «−» و«خسارتك» حمراء بلا
+              // إشارة والصفر والمجاميع العادية عادية.
               { mode: 'item', label: 'المبيعات', amount: { value: '720.000', direction: 'in' } },
               { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: '20.000', direction: 'out' } },
               { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: '700.000', direction: 'in' } },
               { mode: 'item', label: 'المصاريف', amount: { value: '445.250', direction: 'out' } },
-              { mode: 'item', indent: 1, label: 'مواد وتغليف', amount: { value: '180.000', direction: 'out' } },
-              { mode: 'item', indent: 1, label: 'أدوات', amount: { value: '120.000', direction: 'out' } },
-              { mode: 'item', indent: 1, label: 'تنقّل', amount: { value: '45.250', direction: 'out' } },
-              { mode: 'item', indent: 1, label: 'كهرباء ومياه', amount: { value: '60.000', direction: 'out' } },
-              { mode: 'item', indent: 1, label: 'توصيل طلب', amount: { value: '40.000', direction: 'out' } },
+              { mode: 'item', label: 'نفقات صفر', amount: { value: '0.000', direction: 'out' } },
               { mode: 'total', label: 'صافي الربح', amount: { value: '254.750', direction: 'in' } },
             ],
           },
@@ -845,7 +839,7 @@ function Decision75DividerGarden() {
           the new Tile option — valueVariant="amount-row" carries the
           balance as the Money line (16/24/600), and the negative rides
           valueTone="problem" (status-problem-fg text, NO background). */}
-      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بلطات الصناديق 2× (خيار 75ج للثالث) بثلاثة صناديق قبل قرار الصندوقين</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">بلطات الصناديق 2× (خيار 75ج للثالث) — الرصيد بـamount-row والسالب بـproblem</span>
         <div className="mds-tile-grid">
           {/* 78ب/79أ: corner="auto" — زوايا الشبكة الخارجية من موضع
               البلاطة (الفحص 50 يقيسها هندسياً) */}
@@ -873,7 +867,7 @@ function BoxesGridGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">قديم — ثلاثة صناديق + فعل «تحويل» الرابع (قبل قرار الصندوقين)</span>
+        <span className="lab-label">ثلاثة صناديق + فعل «تحويل» الرابع — الفعل بلا خانة قيمة، والزوايا الأربع خارجية</span>
         <div className="mds-tile-grid">
           <Tile label="درج النقد" tone="start" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
           <Tile label="الحساب البنكي" tone="start-end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
@@ -882,7 +876,7 @@ function BoxesGridGarden() {
         </div>
       </div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">قديم — ضوء «وصل هنا» (ح26) ببلطات ثلاثة صناديق (قبل قرار الصندوقين): اضغط لتعيد الضوء</span>
+        <span className="lab-label">ضوء «وصل هنا» (ح26) — عقد FundCard رجع للبلطات: اضغط لتعيد الضوء (الشبكة 2×2 بزوايا 78ب — الفحص 50)</span>
         <div className="mds-tile-grid">
           <Tile
             corner="auto"
