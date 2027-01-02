@@ -163,3 +163,18 @@ export function useOnScreen(ref: RefObject<HTMLElement | null>): { seen: boolean
 export function names(...list: Array<string | false | null | undefined>): string {
   return list.filter(Boolean).join(' ');
 }
+
+/**
+ * خ92 (قرار المالك 2027-01-02): شارة اللمس داخل الشاشة عند الطرفين —
+ * تُقاس بعد كل ظهور (المضيف يقرأ نتيجتها) وتُزاح بخاصية `translate`
+ * (مضافةً على تمركزها، لا تُبدله) حتى تدخل كاملة داخل صندوق الرسم.
+ * شارة أضيق من الصندوق تُترك مكانها، وأوسع منه تُلصق بأوله.
+ */
+export function keepInside(el: HTMLElement, box: HTMLElement): void {
+  const b = el.getBoundingClientRect();
+  const p = box.getBoundingClientRect();
+  const overStart = p.left - b.left;
+  const overEnd = b.right - p.right;
+  const shift = overStart > 0 ? overStart : overEnd > 0 ? -overEnd : 0;
+  el.style.translate = shift ? `${shift}px 0` : '';
+}

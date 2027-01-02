@@ -20,7 +20,6 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { BalanceRow } from '../BalanceRow/index';
-import { LedgerRow } from '../LedgerRow/index';
 import { LineItemRow } from '../LineItemRow/index';
 import { MovementRow } from '../MovementRow/index';
 import { ObjectRow } from '../ObjectRow/index';
@@ -71,7 +70,6 @@ describe('Surface list divider (القرار 75أ)', () => {
       render(<BalanceRow label="سلمى" amount={15} />).container.querySelector('[data-ds-check="balance-row"]'),
       render(<BalanceRow label="سلمى" amount={15} layout="sentence" />).container.querySelector('[data-ds-check="balance-row"]'),
       render(<OrderRow label="طلب 20931" caption={[]} />).container.querySelector('[data-ds-check="order-row"]'),
-      render(<LedgerRow label="حركة" caption={[]} amount={{ value: 12, direction: "in" }} />).container.querySelector('[data-ds-check="ledger-row"]'),
       render(<LineItemRow label="بضاعة" quantity={2} />).container.querySelector('[data-ds-check="line-item-row"]'),
       render(<TransferRow from="درج الكاش" to="الحساب البنكي" value={12} time="أمس 9:15" />).container.querySelector('[data-ds-check="transfer-row"]'),
     ];
@@ -99,10 +97,6 @@ describe('Surface list divider (القرار 75أ)', () => {
     for (const rel of ['../MovementRow/MovementRow.css', '../TransferRow/TransferRow.css', '../BalanceRow/BalanceRow.css']) {
       expect(css(rel)).not.toContain('mds-row-divider-lead');
     }
-    // LedgerRow: the with-mark variant carries the 44 lead.
-    expect(css('../LedgerRow/LedgerRow.css')).toContain(
-      '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)\n  );',
-    );
     // OrderRow: the cover lead (64 EntityMark + row-gap); the bare row
     // hands 0 (the Surface rule's fallback).
     expect(css('../OrderRow/OrderRow.css')).toContain(

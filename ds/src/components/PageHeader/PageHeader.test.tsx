@@ -95,7 +95,7 @@ describe('PageHeader (BRIEF 9.1, 23.16, 23.20)', () => {
     // the end slot centers its content on the title's line (the 48 touch
     // floor is the header's own min-height, the row never grows for it)
     const css = readFileSync(join(__dirname, 'PageHeader.css'), 'utf8');
-    expect(css).toContain('min-height: var(--mds-size-touch-min)');
+    expect(css).toContain('min-height: var(--mds-size-control-lg)');
     expect(css).toContain('align-items: center');
     expect(PageHeaderStates).toContain('mainScreen');
   });
