@@ -998,6 +998,13 @@ const NOTIF_DEMO_IDS = {
      والأرصدة نقد 271.250 وحساب 324.250 وربح الشهر 412.000. */
   const [editSheetOpen, setEditSheetOpen] = useState(false);
   const [cancelSheetOpen, setCancelSheetOpen] = useState(false);
+  /* البند 36: بند في نموذج البيع — صف ObjectRow يُضغط فيفتح ورقة
+     «تعديل البند» (الوصف والعدّاد وسعر الوحدة — P-62 وconf94 ب3). */
+  const [saleLineOpen, setSaleLineOpen] = useState(false);
+  const [saleLineQty, setSaleLineQty] = useState(1);
+  const [saleLinePrice, setSaleLinePrice] = useState('7.500');
+  /* المجموع = الكمية × سعر الوحدة (فلساً) — كما يحسبه النموذج. */
+  const saleLineTotal = `${((Math.round(Number.parseFloat(saleLinePrice || '0') * 1000) || 0) * saleLineQty) / 1000}`;
   const [editAmount, setEditAmount] = useState('7.000');
   const [editFund, setEditFund] = useState('cash');
   const editFils = Math.round(Number.parseFloat(editAmount || '0') * 1000) || 0;
@@ -2431,6 +2438,39 @@ const NOTIF_DEMO_IDS = {
                     <Button variant="secondary" mode="canvas" stretch onPress={() => setCancelSheetOpen(false)}>رجوع</Button>
                     <Button variant="danger" stretch onPress={() => setToastText('أُلغيت الحركة')}>ألغِ الحركة</Button>
                   </div>
+                </Sheet>
+              ) : null}
+            </div>
+          </div>
+        </section>
+
+        {/* ---- البند 36: بند في نموذج البيع (ObjectRow + ورقة التعديل) ---- */}
+        <section className="lab-section" id="sale-line">
+          <h2 className="lab-title">بند في نموذج البيع<span className="lab-tech">ObjectRow + Sheet</span></h2>
+          {/* conf94 ب3 + P-62 (البند 36): صف البند ObjectRow قابل للضغط
+              يفتح ورقة «تعديل البند» — الوصف والكمية والسعر داخل الورقة،
+              لا عدّاد داخل الصف. الضغط يعيد فتح التعديل، والحفظ يحدّث
+              الصف (المجموع = الكمية × سعر الوحدة). */}
+          <div className="lab-row lab-row--full" data-ds-check="sale-line">
+            <span className="lab-label">البند يُضغط فيفتح ورقة «تعديل البند»</span>
+            <div className="lab-sheet-stage">
+              <Surface>
+                <ObjectRow
+                  label="طقم شموع معطرة — 3 عطور"
+                  caption={<span>{`${saleLineQty} طقم · `}<Money value={saleLineTotal} /></span>}
+                  value={<Money value={saleLineTotal} />}
+                  leading={false}
+                  onPress={() => setSaleLineOpen(true)}
+                />
+              </Surface>
+              {saleLineOpen ? (
+                <Sheet label="تعديل البند" size="full" onDismiss={() => setSaleLineOpen(false)}>
+                  <p className="lab-note">التعديل لهذا الطلب فقط</p>
+                  <TextField label="الوصف" value="طقم شموع معطرة — 3 عطور" onChange={() => setToastText('غيّرت الوصف')} />
+                  <QuantityStepper label="الكمية" value={saleLineQty} fractional min={0} unit="طقم" onChange={(n) => { if (n > 0) setSaleLineQty(n); }} />
+                  <AmountField label="سعر البيع للوحدة" value={saleLinePrice} onChange={setSaleLinePrice} />
+                  <Button variant="text" onPress={() => { setSaleLineOpen(false); setToastText('حُذف البند'); }}>حذف البند</Button>
+                  <ActionBar label="حفظ" onPress={() => setSaleLineOpen(false)} />
                 </Sheet>
               ) : null}
             </div>

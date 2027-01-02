@@ -21,7 +21,9 @@ export const GROUPS: AreaGroupDef[] = [
   },
   {
     id: 'rows', name: 'الصفوف والقوائم', items: [
-      ['line-item-row', 'بند في فاتورة'],
+      /* البند 36: بند النموذج صف ObjectRow يُضغط ويُعدّل بورقة —
+         LineItemRow نفسها خرجت (غير مستعمل في أي شاشة معتمدة). */
+      ['sale-line', 'بند في نموذج البيع'],
       ['movement-row', 'صف حركة مالية'],
       ['transfer-row', 'صف تحويل بين صندوقين'],
       ['balance-row', 'صف المستحق'],
@@ -63,6 +65,7 @@ export const LEFT_OUT: Record<string, string> = {
   'charts-compose': 'صفحة تركيب',
   'dashboard-2': 'صفحة تركيب',
   'tiles-boxes-152': 'حديقة قياس',
+  'line-item-row': 'غير مستعمل — المحاكي يستعمل ObjectRow مع ورقة التعديل (3-11)',
   'chart-card': 'قديم',
   'chart-compare': 'قديم',
   'chart-line': 'قديم',
