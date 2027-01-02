@@ -30,6 +30,22 @@
 8. **P01:** تُعاد الصور والمفاتيح على وضع النسخة المنشورة، ثم رابط يفتحه المالك على iPhone. يُدمج بعد موافقته وقبل أن يبدأ أول وكيل.
 9. **أول أمر لوكيل واحد:** الفحص التلقائي على GitHub، ثم المفاتيح، ثم P10 فقط.
 
+## اعتماد الخطة وتعديلاتها (المالك، 2027-01-02)
+
+**الفحص `sim-shape`:** يشمل `ds/sim/src` و`ds/lab/src`، وخصائص CSS المخصصة (`--*`)، والعرض والارتفاع، وأصناف Tailwind. الموجود يُسجَّل ولا يزيد. القائمة سطر لكل عنصر، وأداتها تحذف فقط. المشرف يولّدها من جديد عند كل دمج.
+**حماية main:** لا يدخل commit إلا إذا نجح عليه `sim-shape`، بلا استثناء للمالك.
+**الرفع:** الوكيل على فرعه وحده. المشرف يفحص كل جزء ويدمجه.
+
+**لكل أوامر النقل:**
+1. الرمز إذا ساوت قيمته تماماً وناسب معناه. وإلا يبقى الرقم ويُسجَّل في `raw_values_allowlist` مع السبب. ممنوع التقريب.
+2. من ينقل جزءاً يستبدل نسخته المرسومة في `ds/lab` باستدعاء المكوّن (الملحق 13).
+3. كل مكوّن مشترك له وكيل واحد (الملحق 12). غير المالك يكتب طلبه في التقرير.
+4. قواعد الملحق 3: كل واحدة بجزء ووكيل، أو بسبب بقائها.
+5. الأشكال الـ89 التي لم تظهر في المتصفح تُفتح وتُصوَّر قبل النقل (الملحق 4).
+6. الملفات المولّدة يولّدها المشرف بعد الدمج.
+
+**التوزيع:** الملحق 7.
+
 ## وضع المفاتيح في كل بناء وصورة
 كما في النسخة المنشورة 0.20.7: كل المفاتيح في `featureFlags.ts` مفتوحة (و`VITE_MARKET_NEXT=1` و`VITE_MONEY_NEXT=1`)، و`PROJECT_SWITCH_READY` وحده مطفأ. تحققت من ذلك في ملفات `gh-pages`.
 
@@ -38,7 +54,7 @@
 
 | الرقم | الاسم | الملف في المحاكي | المقابل في المكتبة | أين الأحدث المعتمد | ماذا ينتقل | ماذا يبقى | شُوهد | الحالة |
 |---|---|---|---|---|---|---|---|---|
-| P01 | تقويم الطلبات | screens/owner/OrdersScreen.tsx | OrdersCalendar | المحاكي | الشهر والطي والصف العلوي وعنوان اليوم والصفوف | البيانات والحالة والأحداث والقائمة | — | انتهى. المحاكي يستدعيه من المكتبة، والنسخة القديمة محذوفة، و32 صورة متطابقة. الطي بالسحب: المشكلة 93، أمر صغير لاحق |
+| P01 | تقويم الطلبات | screens/owner/OrdersScreen.tsx | OrdersCalendar | المحاكي | الشهر والطي والصف العلوي وعنوان اليوم والصفوف | البيانات والحالة والأحداث والقائمة | — | انتهى. المحاكي يستدعيه من المكتبة، والنسخة القديمة محذوفة، و32 صورة متطابقة. الطي بالسحب: المشكلة 93، في أمر الوكيل الرابع |
 | P02 | القائمة الجانبية «حسابي» | screens/panel/PanelScreens.tsx، PanelScreens.css | SidePanel (إطار)، ProjectSwitcher، ObjectRow | المحاكي | بطاقة الحساب، الصف بدائرته الملونة، ورقة الصورة، عناوين الأقسام | الصفوف وترتيبها، الأحداث | 25/25 | لم يبدأ |
 | P03 | صفحات الحساب الداخلية ومسح البيانات | screens/panel/PanelScreens.tsx، ProjectDataSheets.tsx | ObjectRow، Surface، EntityMark، StepList؛ لا مقابل للصف والبطاقة | المحاكي | صف الصفحة وبطاقتها، صورة الحساب، الأجهزة، أرقام المسح وتحذيره | بيانات الحساب، خطوات المسح | 22/24 | لم يبدأ |
 | P04 | شاشات الإعدادات القديمة | screens/settings/SettingsScreens.tsx | ObjectRow، EntityMark | P02 وP03 يحلان محلها | لا شيء إن وافق المالك على الحذف | — | 6/6 | لم يبدأ. لا يُنقل، يُحذف مع P37 في آخر خطوة (Manus) |
@@ -70,7 +86,7 @@
 | P30 | رسالة الصباح في الإشعارات | screens/NotificationsScreen.tsx | NotificationsPage، Surface | غير معروف | البطاقة وعنوانها وسطرها | النص والأحداث | 3/3 | لم يبدأ |
 | P31 | شريط خطوات النماذج | screens/driver/DriverApplyScreens.tsx، owner/BookingFormScreen.tsx | لا مقابل (StepList قائمة، وStatusTrack لا يستعمله المحاكي) | غير معروف (موجود في المحاكي وحده، ولا اعتماد مسجل وجدته) | العدد والشريط | رقم الخطوة | 3/3 | لم يبدأ |
 | P32 | ملف السائق | screens/owner/DriverFileScreen.tsx، DriverScreens.tsx، AdminScreens.tsx | EntityMark، RatingStars، Gallery، KeyValueList | غير معروف (موجود في المحاكي وحده، ولا اعتماد مسجل وجدته) | الرأس والتقييم، الصورة البديلة، الحقائق، الوثائق | بيانات السائق | 14/14 | لم يبدأ. اختيار المالك: المحاكي |
-| P33 | قطع التوصيل والسائق | delivery/parts.tsx، screens/driver/*، DriverPickSheet.tsx | SearchFilters، IconButton، RouteLine، PhotoUploader | غير معروف | زر الحفظ، خانات الفلتر، صف الوثيقة، التنبيه المثبت، سطر الطريق، الملاحظة | الحجوزات والأحداث | 2/10 | لم يبدأ. اختيار المالك: المكتبة |
+| P33 | قطع التوصيل والسائق | delivery/parts.tsx، screens/driver/*، DriverPickSheet.tsx | SearchFilters، IconButton، RouteLine، PhotoUploader | غير معروف | زر الحفظ، خانات الفلتر، صف الوثيقة، التنبيه المثبت، سطر الطريق، الملاحظة، رأس «مبالغ عند السائقين» (BalancesScreen.tsx) | الحجوزات والأحداث | 2/10 | لم يبدأ. اختيار المالك: المكتبة |
 | P34 | نصوص وحالات مشتركة | screens/common/CommonScreens.tsx، App.tsx، screens/reviewer/*، BookingFormScreen.tsx | Section، EmptyState، InlineBanner، TextField (رسالة الخطأ)، Money | غير معروف | نص المساعدة والخطأ، عنوان قسم النموذج، الفراغ، شريط انقطاع الإنترنت | محتواها ومكانها وهيكل الصفحة | 16/20 | لم يبدأ. آخر النقل وحده. القائمة الفاضية والمبلغ المكتبة، عنوان القسم المحاكي، ونصوص المساعدة والخطأ مكوّن جديد واحد بإذن المالك |
 | P35 | حركة الانتقال وتبدّل القيم | motion/motion.css، screenPresence.tsx، edgeBack.tsx، valueSwap.tsx، saveButton.tsx | رموز الحركة في tokens.json؛ لا مقابل للمكوّنات | غير معروف | ينتظر القرار | ينتظر القرار | 3/7 | لم يبدأ. في النهاية وبأمر منفصل |
 | P36 | أشكال موجودة في المكتبة ولا يعرضها معرضها | لا نسخة مرسومة في المحاكي | 16 مكوّناً، القائمة في الملحق 2 | المكتبة | لا كود ينتقل؛ الأشكال تُضاف إلى المعرض | استعمالها كما هو | — | لم يبدأ |
@@ -147,63 +163,76 @@
 - StartArt: رسوم البداية بأشكالها
 - Tile: سطر متأخر
 
-## الملحق 3: قواعد في المحاكي تغيّر مكوّناً من المكتبة
+## الملحق 3: الـ55 قاعدة في المحاكي تغيّر مكوّناً من المكتبة
 
-- `.sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar`
-- `.sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar`
-- `.sim-screen-layer[data-ds-screen^='exit-'] .mds-action-bar`
-- `[data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='en`
-- `.sim-product-component .mds-amount-field`
-- `.sim-dash-hero .mds-amount-visibility-toggle`
-- `.mds-balance-facts`
-- `.mds-balance-head`
-- `.sim-ask-first .mds-button`
-- `.sim-market-mine .sim-actions-row > .mds-button:only-child`
-- `.sim-market-start .sim-actions-row > .mds-button:only-child`
-- `.sim-edit-act:not(.sim-edit-act--confirm) .mds-button--danger`
-- `.sim-start-fixed .mds-button--primary`
-- `.sim-start-j07-amount .mds-button--text`
-- `.sim-start-j07-amount .mds-button--text .mds-button-label`
-- `.mds-card-grid`
-- `.sim-app--shell[data-sim-dev-bar] .mds-context-bar`
-- `.sim-screen[data-ordcal-view] > .mds-context-bar`
-- `.mds-day-quiet`
-- `.sim-product-component .mds-icon-button`
-- `.kit-banner .mds-inline-banner`
-- `.sim-delivery-selection .mds-inline-banner`
-- `.sim-ppage-security > .mds-inline-banner`
-- `.sim-screen[data-sim-screen-body='notifications'] > .mds-notifications`
-- `.sim-ask-first .mds-object-row`
-- `.sim-searchnext-group .mds-object-row`
-- `.sim-account-driver-apply .mds-object-row-label`
-- `.sim-searchnext-group .mds-object-row > .mds-object-row-text`
-- `.mds-ordcal`
-- `.sim-screen--searchnext .mds-ordcal`
-- `[data-sim-font='200'] .mds-ordcal`
-- `.sim-screen--searchnext > .mds-page-search`
-- `.sim-searchnext-guest > .mds-page-search`
-- `.kit-pc .mds-quantity-stepper`
-- `.sim-review-step .mds-review-card + .mds-review-card`
-- `.sim-ppage-security > .mds-section`
-- `body .mds-sheet`
-- `[data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-panel`
-- `[data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-panel`
-- `[data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-scrim`
-- `[data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-scrim`
-- `.mds-sheet--size-full .mds-sheet-title-full`
-- `.sim-start-j12-shell .mds-side-panel-body`
-- `html[data-ds-motion-reduced='true'] .mds-skeleton`
-- `.sim-start .mds-step-list`
-- `.sim-start[data-start-screen='browser'] .mds-step-list`
-- `.sim-start[data-start-screen='createAccount'] .mds-step-list`
-- `.sim-start[data-start-screen='driverWait'] .mds-step-list`
-- `.sim-start-j07 .mds-tab-bar`
-- `.sim-product-component .mds-text-field`
-- `.sim-guest-tiles .mds-tile-action-text`
-- `.sim-notifications-undo .mds-toast`
-- `.sim-a84-new .mds-type-caption`
-- `.sim-a84-tile .mds-type-caption`
-- `.sim-ask-pair .mds-type-caption`
+كل قاعدة لها جزء ووكيل، أو سبب بقائها. التي تبقى ترتب القطع في الصفحة ولا تغيّر شكلها، فتبقى مسجّلة في قائمة الفحص.
+
+| القاعدة | الجزء | الوكيل | أين تذهب، أو لماذا تبقى |
+|---|---|---|---|
+| `.sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `.sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `.sim-screen-layer[data-ds-screen^='exit-'] .mds-action-bar` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `[data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='en` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `.sim-product-component .mds-amount-field` | — | يبقى | عرض الخانات جنب بعض في سطر المكوّنات (P26) |
+| `.sim-dash-hero .mds-amount-visibility-toggle` | P05 | 2 | تختفي مع استعمال HeroSurface |
+| `.mds-balance-facts` | P33 | 3 | رأس «مبالغ عند السائقين»، في BalancesScreen |
+| `.mds-balance-head` | P33 | 3 | رأس «مبالغ عند السائقين»، في BalancesScreen |
+| `.sim-ask-first .mds-button` | P21 | 5 | العرض الكامل: خيار `stretch` الموجود في Button إن تطابقت الصورة |
+| `.sim-market-mine .sim-actions-row > .mds-button:only-child` | — | يبقى | زر وحيد يملأ السطر (P16) |
+| `.sim-market-start .sim-actions-row > .mds-button:only-child` | — | يبقى | زر وحيد يملأ السطر (P16) |
+| `.sim-edit-act:not(.sim-edit-act--confirm) .mds-button--danger` | P24 | 4، والخيار عند 2 | Button خطر هادئ |
+| `.sim-start-fixed .mds-button--primary` | P07 | 2 | داخل إطار شاشات البداية وStepList |
+| `.sim-start-j07-amount .mds-button--text` | P08 | 2 | داخل بطاقة «كم معك الآن؟» |
+| `.sim-start-j07-amount .mds-button--text .mds-button-label` | P08 | 2 | داخل بطاقة «كم معك الآن؟» |
+| `.mds-card-grid` | P37 | Manus | ميتة: أول اثنتين لا يستعملهما أي ملف، والثالثة في AccountPanel القديم |
+| `.sim-app--shell[data-sim-dev-bar] .mds-context-bar` | — | يبقى | شريط المطوّر، أداة المحاكي (P38) |
+| `.sim-screen[data-ordcal-view] > .mds-context-bar` | — | يبقى | تثبيت الشريط أعلى الصفحة |
+| `.mds-day-quiet` | P27 | 3 | سطر اليوم الفارغ، في TodayScreen وPanelScreens |
+| `.sim-product-component .mds-icon-button` | — | يبقى | محاذاة الزر مع الخانة (P26) |
+| `.kit-banner .mds-inline-banner` | P14 | 4 | داخل تنبيه الإعلان وبطاقة «كيف تشتري» |
+| `.sim-delivery-selection .mds-inline-banner` | — | يبقى | توزيع العرض بين قطعتين (P33) |
+| `.sim-ppage-security > .mds-inline-banner` | — | يبقى | المسافة بين قطعتين (P03) |
+| `.sim-screen[data-sim-screen-body='notifications'] > .mds-notifications` | — | يبقى | القائمة تملأ ارتفاع الصفحة |
+| `.sim-ask-first .mds-object-row` | P21 | 5، والخيار عند 1 | ObjectRow بلا حشوة جانبية |
+| `.sim-searchnext-group .mds-object-row` | P18 | 3، والخيار عند 1 | ObjectRow في نتائج البحث |
+| `.sim-account-driver-apply .mds-object-row-label` | P37 | Manus | ميتة: أول اثنتين لا يستعملهما أي ملف، والثالثة في AccountPanel القديم |
+| `.sim-searchnext-group .mds-object-row > .mds-object-row-text` | P18 | 3، والخيار عند 1 | ObjectRow في نتائج البحث |
+| `.mds-ordcal` | — | يبقى | الصفحة تخبر التقويم بارتفاع شريط التبويبات |
+| `.sim-screen--searchnext .mds-ordcal` | — | يبقى | الصفحة تخبر التقويم أن لا شريط فوقه |
+| `[data-sim-font='200'] .mds-ordcal` | P01، مع المشكلة 93 | 4 | ارتفاع صف الأدوات مكتوب رقماً (138) في المحاكي وحده. المكوّن يقيسه بنفسه، وإلا أخطأ في التطبيق مع الخط الكبير |
+| `.sim-screen--searchnext > .mds-page-search` | — | يبقى | البحث يملأ ارتفاع الصفحة |
+| `.sim-searchnext-guest > .mds-page-search` | P37 | Manus | ميتة: أول اثنتين لا يستعملهما أي ملف، والثالثة في AccountPanel القديم |
+| `.kit-pc .mds-quantity-stepper` | P14 | 4 | داخل تنبيه الإعلان وبطاقة «كيف تشتري» |
+| `.sim-review-step .mds-review-card + .mds-review-card` | — | يبقى | المسافة بين قطعتين (P25) |
+| `.sim-ppage-security > .mds-section` | — | يبقى | المسافة بين قطعتين (P03) |
+| `body .mds-sheet` | P03 | 1 | طبقة الورقة فوق صفحة الحساب |
+| `[data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-panel` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `[data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-panel` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `[data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-scrim` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `[data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-scrim` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `.mds-sheet--size-full .mds-sheet-title-full` | P17 | 3، والخيار عند 1 | Sheet: العنوان الطويل ينكسر |
+| `.sim-start-j12-shell .mds-side-panel-body` | P07 | 2، والخيار عند 1 | SidePanel بلا حشوة |
+| `html[data-ds-motion-reduced='true'] .mds-skeleton` | P35 | 2 | تنتقل مع حركة الانتقال |
+| `.sim-start .mds-step-list` | P07 | 2 | داخل إطار شاشات البداية وStepList |
+| `.sim-start[data-start-screen='browser'] .mds-step-list` | P07 | 2 | داخل إطار شاشات البداية وStepList |
+| `.sim-start[data-start-screen='createAccount'] .mds-step-list` | P07 | 2 | داخل إطار شاشات البداية وStepList |
+| `.sim-start[data-start-screen='driverWait'] .mds-step-list` | P07 | 2 | داخل إطار شاشات البداية وStepList |
+| `.sim-start-j07 .mds-tab-bar` | P08 | 2 | الارتفاع 84 إلى TabBar؛ مكانه أسفل الصفحة يبقى |
+| `.sim-product-component .mds-text-field` | — | يبقى | عرض الخانات جنب بعض (P26) |
+| `.sim-guest-tiles .mds-tile-action-text` | P09 | 3، والخيار عند 4 | Tile |
+| `.sim-notifications-undo .mds-toast` | P30 | 1 | Toast |
+| `.sim-a84-new .mds-type-caption` | P21 | 5 | لون السطر الثانوي داخل القطعة |
+| `.sim-a84-tile .mds-type-caption` | P21 | 5 | لون السطر الثانوي داخل القطعة |
+| `.sim-ask-pair .mds-type-caption` | P21 | 5 | لون السطر الثانوي داخل القطعة |
+
+**العدد:** 55. تنتقل 37، وتبقى 15، وميتة 3.
+
+قواعد وجدتها عند مراجعة الملفات ولم تكن في القائمة:
+- `[data-sim-ask-loading] .mds-ask-button svg` (دوران الشعار أثناء التفكير، قاعدتان): P35، الوكيل 2.
+- `.sim-start-fixed .mds-button-icon svg` (22): P07، الوكيل 2. و`.sim-start .mds-inline-banner + .sim-start-gslot`: P07، الوكيل 2.
+- `.sim-ppage-security .mds-section > .sim-ppage-note`: P03، الوكيل 1.
+- `#finance-funds .mds-tile-grid > .sim-money-tile-span-row`: تبقى، ترتيب القطع.
+- `html[data-sim-motion='off'] .ds-motion-root`: تبقى، أداة المحاكي (P38).
 
 ## الملحق 4: الكود الميت (لا يُنقل، ويُسجّل مع P37)
 
@@ -239,6 +268,9 @@
 - **P33** `sim-apply-doc` `sim-delivery-cells` `sim-driver-acceptall` `sim-driver-pinned` `sim-driverpick-caption` `sim-driverpick-route`
 - **P34** `sim-form-section__error` `sim-money` `sim-sheet__section` `sim-later--tap`
 - **P35** `sim-edge-underlay` `sim-screen-layer--leaving` `sim-value-swap__flash` `sim-value-swap__old`
+
+**توزيعها:** الوكيل 1: 7، 2: 14، 3: 28، 4: 12، 5: 14. ثم P34: 4 (الوكيل 1)، وP35: 4 (الوكيل 2)، وP20: 6 لا تنتقل.
+**قبل النقل:** تُفتح حالة كل شكل وتُصوَّر. ما لا يمكن فتحه يُكتب اسمه في التقرير، ولا يُحسب متطابقاً.
 
 ## الملحق 5: P27 وP33 وP34 بالتفصيل
 
@@ -289,20 +321,28 @@
 
 P20: النافذة تقليد لنافذة إذن الهاتف نفسها، ولا مقابل لها. بانتظار قرار المالك.
 
-## الملحق 7: من يشترك في ملف يذهب لوكيل واحد
+## الملحق 7: التوزيع والترتيب (اعتمده المالك 2027-01-02)
 
-| المجموعة | الأجزاء | الملفات المشتركة |
+| الخطوة | من | الأجزاء |
 |---|---|---|
-| الحساب | P02 P03 P12 P29 P30 | PanelScreens.tsx (P02 P03) |
-| البداية | P05 P06 P07 P08 P28 | StartFlow.tsx (P06 P07)، StartHome.tsx (P07 P08) |
-| السوق والتوصيل | P09 P13 P14 P15 P16 P17 P18 P19 P27 P31 P32 P33 | MarketSheets.tsx، MarketNextHome.tsx، MarketNextSection.tsx، MarketNextFlow.tsx، SupplierListings.tsx، SearchNext.tsx، parts.tsx، DriverScreens.tsx، AdminScreens.tsx، BookingFormScreen.tsx، DriverApplyScreens.tsx |
-| المالية والطلبات | P11 P22 P23 P24 P25 P26 | EditMovementSheets.tsx، PriorDebtForm.tsx، FundsScreen.tsx، MoneyReviewScreen.tsx، OrderPage.tsx |
-| اسأل | P20 P21 P36 | AskScreen.tsx |
+| 1 | الوكيل 1 وحده | ORDER-1: المشكلتان 94 و95، والفحص، والمفاتيح، وP10. يسجّل استثناء P38 وبقاء P20 |
+| 2 | الوكيلان 1 و4 | الأول يبدأ بـP02، والرابع يبدأ بـP14 |
+| 3 | الوكلاء 2 و3 و5، بعد فحص أول جزء من 1 و4 ودمجه | الجدول التالي |
+| 4 | الوكيل 4 بعد انتهاء 3 | P11 وP24 (يشتركان مع السوق والتوصيل في FinanceScreen.tsx وSheets.tsx) |
+| 5 | الوكيل 1 وحده | P34. يملك في هذه الخطوة كل مكوّن يلمسه |
+| 6 | الوكيل 2 وحده | P35، ويفحصه المالك على iPhone |
+| 7 | Manus، بأمر منفصل | حذف P04 وP37 والميت، بعد التأكد أن التطبيق الحقيقي لا يستعمله |
 
-- FinanceScreen.tsx (P11 وP27) وSheets.tsx (P24 وP33) يربطان «المالية» بـ«السوق والتوصيل»: تبدأ المالية بعد أن تنتهي السوق والتوصيل.
-- P34 في ملفات كل المجموعات: آخر النقل، وكيل واحد وحده.
-- ثم P35، ثم حذف P04 وP37 والميت.
-- `sim.css` مشترك بين الكل: كل وكيل يحذف أسطر أجزائه وحدها.
+| الوكيل | أجزاؤه بالترتيب |
+|---|---|
+| 1 | P02، P03، P12، P29، P30 |
+| 2 | P05، P07، P06، P08، P28 |
+| 3 | P09، P13، P15، P16، P17، P18، P19، P31، P32، P33، P27 |
+| 4 | P14، P22، P23، P25، P26، والمشكلة 93، ثم P11 وP24 في الخطوة 4 |
+| 5 | P21، P36، P39، P40 (بلا RatingStars وDriverCard قبل انتهاء P32) |
+
+- المشرف يدمج وكيلاً بعد الآخر، لا الخمسة معاً، ويولّد بعد كل دمج: dist وstandalone وMANIFEST وقائمة الفحص.
+- `sim.css` مشترك: كل وكيل يحذف أسطر أجزائه وحدها، ولا يرتب الملف.
 
 ## الملحق 8: فحص التقويم P01 (2027-01-02، مفاتيح المنشور)
 
@@ -336,7 +376,7 @@ P20: النافذة تقليد لنافذة إذن الهاتف نفسها، و�
 
 **وافق المالك أيضاً (2027-01-02):**
 - دمج `one-copy` في `main`. لم يجرّب النسخة الجديدة على iPhone؛ جرّب التقويم سابقاً واكتفى بذلك. أمر بالدمج في 2027-01-02.
-- إصلاح المشكلة 93 (طي الشهر بالسحب) بأمر صغير بعد الدمج.
+- إصلاح المشكلة 93 (طي الشهر بالسحب): في أمر الوكيل الرابع (الملحق 7).
 - P20 تبقى في المحاكي.
 - مكوّن جديد واحد في المكتبة لنصوص المساعدة والخطأ (P34).
 
@@ -351,6 +391,48 @@ P20: النافذة تقليد لنافذة إذن الهاتف نفسها، و�
 **السبب:** قائمة التسليم قالت «المكتبة أولاً، ثم المحاكاة»، وأوامر المنسق لم تفرضها. في جولة R8 أُعطي `ds/src` للوكيل الرابع وحده، والباقون ملفات المحاكي وحدها.
 
 **لم يُفحص بعد:** مقارنة كل صورة معتمدة بالمكتبة. الجدول بُني من كود المحاكي، فما لم يُركَّب في أي مكان لا يظهر فيه. هذا الفحص لازم قبل أوامر باقي الوكلاء.
+
+## الملحق 12: لكل مكوّن وكيل واحد يعدّله
+
+- المالك وحده يعدّل ملفات المكوّن. غيره يستعمله، ويكتب في التقرير: المكوّن، والخيار الناقص، والقيم كما هي في المحاكي.
+- المشرف يضع الطلبات المعروفة في أول أمر المالك، وينقل الجديد منها إليه.
+- المكوّن الجديد يملكه من ينقله.
+
+| المكوّن | المالك | من يحتاجه | الطلب المعروف من الآن |
+|---|---|---|---|
+| ObjectRow | 1 | 3 و5 | صف نتائج البحث (P18)، السطر الثاني والمسافة حول الوثيقة ونهاية الصف (P27 وP33)، بلا حشوة جانبية (P21) |
+| Sheet | 1 | 3 | العنوان الطويل ينكسر (P17)، مسافة المحتوى (P33) |
+| SidePanel | 1 | 2 | بلا حشوة (P07) |
+| EntityMark | 1 | 3 | الصورة البديلة للسائق (P32) |
+| EmptyState | 1 | 2 و3 و4 | الحالة الفارغة في P05 وP16 وP26 |
+| Toast | 1 | 2 | رسالة «فُرّغت الحقول» (P28)، بلا تغيير متوقع |
+| Button | 2 | 4 | خطر هادئ (P24) |
+| StepList | 2 | 1 و4 | خطوات المسح (P03) وتنزيل التطبيق (P11) |
+| HeroSurface | 2 | 3 | سطر المقارنة والرابط في البطاقة الداكنة (P27) |
+| Tile | 4 | 3 | نص المربعات في صفحة الزائر (P09) |
+| InlineBanner | 4 | 3 | تنبيه توقف الاستقبال (P33) |
+| SegmentedControl | 4 | — | اختيار الصندوق (P24) |
+
+**القائمة الكاملة (152):**
+- **الوكيل 1:** ObjectRow، EntityMark، Toast، Surface، Section، TextField، Sheet، ConfirmSheet، ObjectSheet، SidePanel، ProjectSwitcher، EmptyState، ErrorState، Skeleton، Switch، Toggle، Checkbox، Radio، Well، PhotoCrop، NotificationsPage، NotificationBanner، NotificationCenter، NotificationRow، NotificationsBell، NotificationsButton، PermissionNotice
+- **الوكيل 2:** Button، IconButton، ActionBar، StepList، StartArt، StartCard، SlideName، GoogleSignInSlot، MicroLogo، MicroLogoFirst، HeroSurface، TabBar، QuickActions، ChoiceGrid، Metric، AmountVisibilityToggle، ChartBalance، ChartBars، ChartCard، ChartLine، ChartQuad، ChartRanked، ChartRing، ChartStacked، ChartTanks، InsightCard، Statement، SaveState
+- **الوكيل 3:** ContextBar، PageHeader، PageSearch، SearchField، SearchFilters، ResultLine، FilterChips، ListingCard، ListingStatusBadge، SellerLine، PlaceLine، PriceTierBuilder، PhotoUploader، GuestShell، ReportItem، ReportSheet، DecisionCard، DriverCard، DriverApprovalCard، DriverApprovalStatus، RatingStars، RouteLine، StatusTrack، SlideToConfirm، NeedsYou، NextActionCard، StatusBadge، OrderRow، OrderCard، Disclosure
+- **الوكيل 4:** Money، MoneyQuad، AmountField، AmountKeypad، BalanceRow، BeforeAfter، MovementRow، MovementTypeControl، TransferRow، LineItemRow، FundCard، FundPicker، Tile، DebtCard، PaymentProgress، PeriodSwitcher، ReviewCard، SegmentedControl، DateLine، DatePicker، DateQuickChips، TimePicker، DurationPicker، SlotPicker، WeekStrip، MonthGrid، DayTimeline، OrdersCalendar، AgendaList، PartyPicker، NameField، KeyValueList، QuantityStepper، MetricSmall، InlineBanner، ListingHeader، Gallery، PriceTierTable، ContactBar، SupplierHeader، DataTable، ActivityLog
+- **الوكيل 5:** AskAboutThis، AskAnswer، AskButton، AskComputedResult، AskConsent، AskContextChip، AskDraftCard، AskLimit، AskNavResult، AskPanel، AskPoints، AskReplies، AskSection، AskThinking، AskTrial، AskUserMessage، VoiceInput، TextArea، RecordTable، AdminFrame، SplitView، ReviewQueueItem، LinkedObjects، ObjectCard، ToolRow
+
+## الملحق 13: النسخ المرسومة في المعرض
+
+| الجزء | الوكيل | الملف في `ds/lab/src` |
+|---|---|---|
+| P02 وP03 | 1 | panel-pages.tsx، وعيّنتا الحساب والقائمة الجانبية في App.tsx (`lab-account-*` و`lab-side-panel-*` و`lab-panel-*`) |
+| P07 وP08 | 2 | domains/start.tsx، screens/ask/start-j01 إلى start-j16، start-parts.tsx |
+| P05 | 2 | domains/dashboard.tsx |
+| P09 | 3 | screens/ask/guest-entry.tsx |
+| P17 وP33 | 3 | domains/delivery.tsx (`lab-fav-*` و`lab-result-line` و`lab-driver-grid`) |
+| P14 | 4 | domains/marketKit.tsx، domains/market.tsx (`lab-m09-*`) |
+| P21 | 5 | screens/ask/ask-all-questions.tsx، ask-previous-chats.tsx |
+
+هذه من قراءة الكود. كل وكيل يتأكد عند النقل، وأي نسخة أخرى لجزئه يستبدلها أيضاً.
 
 ## مشاكل مسجلة خارج الأجزاء
 - **94:** فحص الأنواع في `ds` يفشل: `lab/src/screens/ask/start-j05-roles.tsx` السطر 43 (TS7053). كان على main قبل دمج `one-copy`.
