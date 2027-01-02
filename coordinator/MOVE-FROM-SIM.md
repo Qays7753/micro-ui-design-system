@@ -24,3 +24,25 @@ commit محلي `cffe43d96` فوق main `5c93b1242`، ورقعته `preview/orde
 | الأدوات | sim-pricing، sim-tool | 85 |
 | التوصيل والسائق | sim-driver*، sim-delivery، sim-track، sim-apply | مؤجل |
 العدد من أسماء الأصناف، ولم يُفتح كل سطر. بعضه ترتيب صفحة لا شكل مكوّن.
+
+## الجرد بالقياس (2027-01-02، 84 شاشة وورقة ثم 33 والمفاتيح مفتوحة)
+**السبب:** المحاكي المنشور الذي يراه المالك مبني و«trial flags on» (رسالة نشر gh-pages). وعلى `main` ثمانية مفاتيح مطفأة في `featureFlags.ts`، وشاشاتها الأحدث مكتوبة بتنسيق المحاكي نفسه لا بمكوّنات المكتبة. فمن يبني المحاكي من `main` بلا المفاتيح يرى الشكل القديم. كل مقارنة بعد اليوم تُبنى والمفاتيح مفتوحة (عدا PROJECT_SWITCH).
+
+### أ. مرسوم في المحاكي وحده (ينتقل كما هو)
+| الجزء | الأصناف | المصدر |
+|---|---|---|
+| التقويم | (نُقل، ينتظر الرفع) | OrdersCalendar |
+| لوحة الحساب وصفحاتها | sim-apanel، sim-ppage | screens/panel |
+| لوحة المؤشرات | sim-dash | DashboardNext |
+| البداية وأول يوم | sim-start | screens/start |
+| المساعدة والتثبيت | sim-help، sim-install | screens/panel |
+| رئيسية السوق وتفاصيل الإعلان | sim-next، kit- | MarketNext*، MarketDetailKit |
+| البحث | sim-searchnext | SearchNext |
+| رأس يوم الحركات | sim-mov-head | movements |
+| بطاقة الزائر وزر Google | sim-guest-hero، sim-start-gbutton | RoleScreen/market |
+
+### ب. مكوّن مكتبة يستعمله المحاكي بشكل لا تعرضه المكتبة (المفاتيح مطفأة)
+Button text على الخلفية، DurationPicker natural-width، FilterChips links، ListingCard unavailable، Money shrunk وtitle، ObjectRow neutral وcurrent، OrderRow cover، Sheet full وsize-full وchoice، StartArt band، Tile late.
+
+### ج. لم يُفحص
+الأشكال داخل الأوراق والتفاصيل والضغطات كلها، وشاشات: محرر الإعلان، قص الصورة، إعلان حي، البحث مفتوحاً، والتوصيل (مؤجل). القياس يكشف الشكل لا الكلمات ولا الحركة.
