@@ -1156,6 +1156,30 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "{title}، {back}";
     };
+    readonly 'ordersCalendar.srAdd': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف طلباً ليوم {day}";
+    };
+    readonly 'ordersCalendar.srProducts': {
+        readonly kind: "screen-reader";
+        readonly text: "المنتجات";
+    };
+    readonly 'ordersCalendar.srList': {
+        readonly kind: "screen-reader";
+        readonly text: "اعرض كقائمة";
+    };
+    readonly 'ordersCalendar.srCalendar': {
+        readonly kind: "screen-reader";
+        readonly text: "اعرض كتقويم";
+    };
+    readonly 'ordersCalendar.late': {
+        readonly kind: "button";
+        readonly text: "{count} متأخرة";
+    };
+    readonly 'ordersCalendar.emptyDay': {
+        readonly kind: "caption";
+        readonly text: "لا توجد طلبات في هذا اليوم";
+    };
     readonly 'period.backToToday': {
         readonly kind: "button";
         readonly text: "العودة إلى اليوم";
@@ -9415,6 +9439,30 @@ export declare const ar: {
     'chart.srTitleReturn': {
         readonly kind: "screen-reader";
         readonly text: "{title}، {back}";
+    };
+    'ordersCalendar.srAdd': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف طلباً ليوم {day}";
+    };
+    'ordersCalendar.srProducts': {
+        readonly kind: "screen-reader";
+        readonly text: "المنتجات";
+    };
+    'ordersCalendar.srList': {
+        readonly kind: "screen-reader";
+        readonly text: "اعرض كقائمة";
+    };
+    'ordersCalendar.srCalendar': {
+        readonly kind: "screen-reader";
+        readonly text: "اعرض كتقويم";
+    };
+    'ordersCalendar.late': {
+        readonly kind: "button";
+        readonly text: "{count} متأخرة";
+    };
+    'ordersCalendar.emptyDay': {
+        readonly kind: "caption";
+        readonly text: "لا توجد طلبات في هذا اليوم";
     };
     'period.backToToday': {
         readonly kind: "button";

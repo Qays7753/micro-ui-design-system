@@ -29,8 +29,9 @@ export const GROUPS: AreaGroupDef[] = [
   },
   {
     id: 'calendar', name: 'التقويم والمواعيد', items: [
-      ['month-grid', 'تقويم الشهر'],
-      ['week-strip', 'شريط الأسبوع'],
+      ['orders-calendar', 'تقويم الطلبات'],
+      ['month-grid', 'اختيار يوم أو مدة'],
+      ['week-strip', 'أسبوع مشروع بلا طلبات'],
       ['agenda-list', 'قائمة الأيام'],
       ['date-picker', 'اختيار التاريخ'],
       ['period-switcher', 'تبديل الفترة'],

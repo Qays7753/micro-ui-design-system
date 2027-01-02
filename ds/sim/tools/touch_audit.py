@@ -1854,16 +1854,16 @@ def main():
             time.sleep(0.5)  # الطبقة الخارجة (المالية وبطلها) تُرفع بعد 120
             # القرار 75(د) على واجهة 81أ الجديدة (أ5): سطر «اليوم» مدموج
             # في رأس قسم اليوم المختار تحت التقويم — النقطة وكلمة «اليوم»
-            # والعدد وشارة المتأخرين في الرأس (‎.sim-ordcal-hd — لا
+            # والعدد وشارة المتأخرين في الرأس (‎.mds-ordcal-hd — لا
             # ‎.sim-ord-day-head القديم)، بلا سطر منفصل فوق التقويم وبلا
             # بطاقة داكنة (القرار 3). العد في الطبقة الحية وحدها (الخارجة
             # تُرفع بعد اللفح).
             live = ".sim-screen-layer:not(.sim-screen-layer--leaving) "
             a.record("الطلبات", "رأس قسم اليوم المدمج (L6)",
-                     f"الرأس: نقطة + «اليوم» + العدد ({page.locator(live + '.sim-today-dot').count()}) وبلا سطر منفصل",
-                     page.locator(live + '.sim-ordcal-hd[data-ds-signal-line="l6-today"]').count() == 1
-                     and page.locator(live + ".sim-today-dot").count() == 1
-                     and page.locator(live + '.sim-ordcal-hd__today:has-text("اليوم")').count() == 1
+                     f"الرأس: نقطة + «اليوم» + العدد ({page.locator(live + '.mds-ordcal-dot').count()}) وبلا سطر منفصل",
+                     page.locator(live + '.mds-ordcal-hd[data-ds-signal-line="l6-today"]').count() == 1
+                     and page.locator(live + ".mds-ordcal-dot").count() == 1
+                     and page.locator(live + '.mds-ordcal-hd-today:has-text("اليوم")').count() == 1
                      and page.locator(live + ".mds-hero-surface").count() == 0)
             # القرار 77 (19/12/2026): صف الأفعال مدمج في سطر مبدّل الشهر —
             # زر + أيقوني (aria-label بالنص الكامل) وأيقونة المنتجات وبلطة
@@ -1901,10 +1901,10 @@ def main():
             )
             # §4.1: اختيار يوم من الشبكة يعرض طلباته تحته بلا تمرير تلقائي
             # (الأحد 29/11 فيه طلب 1195) — واجهة 81أ: قائمة اليوم في
-            # ‎.sim-ordcal-list تحت التقويم (بلا ‎.sim-view-layer القديم).
+            # ‎.mds-ordcal-list تحت التقويم (بلا ‎.sim-view-layer القديم).
             a.tap('.mds-month-grid button:has-text("29")', "يوم 29/11 من الشبكة")
             time.sleep(0.5)
-            day_rows = a.count('.sim-ordcal-list .mds-order-row')
+            day_rows = a.count('.mds-ordcal-list .mds-order-row')
             a.record("الطلبات", "يوم محدد من الشبكة", f"طلبات اليوم المحدد تحته بصف OrderRow ({day_rows})", a.body() == "orders" and day_rows >= 1)
             # قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المثبّت
             # 27/11 فيه موعد بمدة (جلسة القياس 45 دقيقة) — ومع ذلك طلباته
@@ -1912,7 +1912,7 @@ def main():
             # في «الطلبات» أبدًا.
             a.tap('.mds-month-grid button:has-text("27")', "اليوم المثبّت 27/11 من الشبكة")
             time.sleep(0.5)
-            today_rows = a.count('.sim-ordcal-list .mds-order-row')
+            today_rows = a.count('.mds-ordcal-list .mds-order-row')
             no_timeline = a.count('.mds-day-timeline, [data-ds-check="day-timeline"]')
             a.record(
                 "الطلبات",
@@ -1958,8 +1958,8 @@ def main():
             # فتح طلب من وضع الأسبوع: أول صف في قائمة اليوم تحت الشريط
             # المطوي يفتح صفحة الطلب نفسها (P-21) — الورقة رأسها اسم
             # العميل وقيمتها تحمل رقم الطلب.
-            week_oid = page.evaluate("(() => document.querySelector('.sim-orow')?.getAttribute('data-flip-key') ?? null)()")
-            a.tap('.sim-orow >> nth=0', "أول طلب من وضع الأسبوع")
+            week_oid = page.evaluate("(() => document.querySelector('.mds-ordcal-row')?.getAttribute('data-flip-key') ?? null)()")
+            a.tap('.mds-ordcal-row >> nth=0', "أول طلب من وضع الأسبوع")
             s = a.wait_sheet()
             a.record(
                 "الطلبات",
@@ -1988,7 +1988,7 @@ def main():
             # «⋯» في رأس صفحة الطلب (conf90 ج1-1) حتى نافذة الإلغاء
             # ونافذة المرتجع — بلا تنفيذ: الفحص أن كل نافذة تفتح
             # بمحتواها ثم تُغلق بلا تغيير في حالة الطلب.
-            a.tap('.sim-orow >> nth=0', "فتح طلب اليوم 27/11 (مجدول) لقائمة «⋯»")
+            a.tap('.mds-ordcal-row >> nth=0', "فتح طلب اليوم 27/11 (مجدول) لقائمة «⋯»")
             s = a.wait_sheet()
             a.tap('.mds-sheet button[aria-label="إجراءات"]', "«⋯» في رأس صفحة الطلب")
             s2 = a.wait_sheet()
@@ -2017,7 +2017,7 @@ def main():
             # فصف «مرتجع» فنافذته بحقل المبلغ، ثم إغلاق بلا تنفيذ.
             a.tap('.mds-month-grid button:has-text("14")', "يوم 14/11 من الشبكة (الطلب المكتمل 1180)")
             time.sleep(0.5)
-            a.tap('.sim-orow >> nth=0', "طلب 1180 المكتمل")
+            a.tap('.mds-ordcal-row >> nth=0', "طلب 1180 المكتمل")
             s = a.wait_sheet()
             a.tap('.mds-sheet button[aria-label="إجراءات"]', "«⋯» في رأس الطلب المكتمل")
             s2 = a.wait_sheet()

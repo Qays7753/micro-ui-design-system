@@ -376,7 +376,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(screen.getByRole('heading', { name: 'كل طلب يظهر في يومه' })).toBeTruthy();
     expect(screen.getByText('سجّل أول طلب، ويذكّرك مايكرو بموعده.')).toBeTruthy();
     expect(document.querySelector('[data-ds-check="month-grid-tile"]')).toBeNull();
-    expect(document.querySelector('.sim-ordcal-tools')).toBeNull();
+    expect(document.querySelector('.mds-ordcal-tools')).toBeNull();
     await press(screen.getByRole('button', { name: 'سجّل أول طلب' }));
     expect(screen.getByText('أضف بنداً واحداً على الأقل.')).toBeTruthy();
     cleanup();
@@ -386,7 +386,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
     expect(document.querySelector('[data-ds-check="month-grid-tile"]')).toBeTruthy();
     expect(screen.queryByText('كل طلب يظهر في يومه')).toBeNull();
     // الطلب غداً 9:00 ص: عدّاده في عنوان يومه حين يُختار (اليوم بلا طلبات).
-    expect(document.querySelector('.sim-ordcal-hd')?.textContent).toContain('لا طلبات');
+    expect(document.querySelector('.mds-ordcal-hd')?.textContent).toContain('لا طلبات');
   });
 
   it('T01 — التوصيل قبل أول حجز: بطاقة «سائقون من كل المحافظات» بلا مربعين وزرها يفتح دليل السائقين؛ وبعد أول حجز «حجوزاتي» كما كانت', async () => {

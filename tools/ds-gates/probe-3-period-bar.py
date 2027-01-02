@@ -118,7 +118,7 @@ LAB_STRIP_JS = """
 
 SIM_TOOLS_JS = """
 () => {
-  const row = document.querySelector('.sim-ordcal-tools');
+  const row = document.querySelector('.mds-ordcal-tools');
   if (!row) return null;
   const bar = row.querySelector('.mds-period-bar');
   if (!bar) return null;

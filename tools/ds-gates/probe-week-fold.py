@@ -62,9 +62,9 @@ def cdp_touch_drag_hold(cdp, page, x, y, up_px, steps):
 MEASURE = r"""
 () => {
   const grid = document.querySelector('.mds-month-grid--tile');
-  const hd = document.querySelector('.sim-ordcal-hd');
-  const firstRow = document.querySelector('.sim-orow');
-  const empty = document.querySelector('.sim-ordcal-empty');
+  const hd = document.querySelector('.mds-ordcal-hd');
+  const firstRow = document.querySelector('.mds-ordcal-row');
+  const empty = document.querySelector('.mds-ordcal-empty');
   const r = (el) => el ? el.getBoundingClientRect() : null;
   const hit = (el) => {
     if (!el) return null;
@@ -73,9 +73,9 @@ MEASURE = r"""
     if (!h) return { name: 'none', inGrid: null };
     return {
       name: (typeof h.className === 'string' && h.className.split(' ')[0]) || h.tagName,
-      inGrid: !!h.closest('.mds-month-grid, .sim-ordcal-cal'),
-      inTitle: !!h.closest('.sim-ordcal-hd'),
-      inRow: !!h.closest('.sim-orow'),
+      inGrid: !!h.closest('.mds-month-grid, .mds-ordcal-cal'),
+      inTitle: !!h.closest('.mds-ordcal-hd'),
+      inRow: !!h.closest('.mds-ordcal-row'),
     };
   };
   const clipRaw = grid ? grid.style.getPropertyValue('--mds-month-clip') : null;
@@ -90,20 +90,20 @@ MEASURE = r"""
     handleBottom: (grid && grid.querySelector('.mds-month-collapse'))
       ? Math.round(grid.querySelector('.mds-month-collapse').getBoundingClientRect().bottom) : null,
     hdTop: hd ? Math.round(hd.getBoundingClientRect().top) : null,
-    rows: document.querySelectorAll('.sim-orow').length,
+    rows: document.querySelectorAll('.mds-ordcal-row').length,
     titleHit: hit(hd),
     rowHit: hit(firstRow),
     emptyHit: hit(empty),
     // الشريط اللاصق الحي (56/56/92)
     vars: (() => {
-      const body = document.querySelector('.sim-ordcal');
+      const body = document.querySelector('.mds-ordcal');
       if (!body) return null;
       const cs = getComputedStyle(body);
       const px = (v) => { const m = /^([\d.]+)px$/.exec(v.trim()); return m ? parseFloat(m[1]) : null; };
       return {
-        barH: px(cs.getPropertyValue('--sim-ordcal-bar-h')),
-        toolsH: px(cs.getPropertyValue('--sim-ordcal-tools-h')),
-        bandH: px(cs.getPropertyValue('--sim-ordcal-band-h')),
+        barH: px(cs.getPropertyValue('--mds-ordcal-bar-h')),
+        toolsH: px(cs.getPropertyValue('--mds-ordcal-tools-h')),
+        bandH: px(cs.getPropertyValue('--mds-ordcal-band-h')),
       };
     })(),
   };
@@ -251,7 +251,7 @@ def run_case(page, sim, engine, results, ctx, dmy, label, want_rows, shots=False
     # أول طلب في وضع الأسبوع يُضغط باللمس فتفتح صفحته
     if want_rows:
         sim.fold_to_week()
-        row = page.locator('.sim-orow').first
+        row = page.locator('.mds-ordcal-row').first
         oid = row.get_attribute('data-flip-key')
         sim.tap(row)
         sheet_text = ''

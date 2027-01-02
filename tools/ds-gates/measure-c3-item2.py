@@ -86,9 +86,9 @@ def main():
               });
             }"""
             # التقويم
-            out['calendar_rows'] = page.evaluate(row_js, '.sim-ordcal .mds-order-row')
+            out['calendar_rows'] = page.evaluate(row_js, '.mds-ordcal .mds-order-row')
             out['calendar_card'] = box(page, """() => {
-              const s = document.querySelector('.sim-ordcal .mds-surface'); if (!s) return null;
+              const s = document.querySelector('.mds-ordcal .mds-surface'); if (!s) return null;
               const cs = getComputedStyle(s); const r = s.querySelector('.mds-order-row, .mds-object-row');
               const text = r?.querySelector('.mds-object-row-title');
               return { surfacePad: cs.paddingInlineStart, surfaceW: Math.round(s.getBoundingClientRect().width),
@@ -98,9 +98,9 @@ def main():
             }""")
             # القائمة
             tap(page, page.get_by_role('button', name='اعرض كقائمة'), 1200)
-            out['list_rows'] = page.evaluate(row_js, '.sim-ordcal .mds-agenda-list .mds-object-row')
+            out['list_rows'] = page.evaluate(row_js, '.mds-ordcal .mds-agenda-list .mds-object-row')
             out['list_card'] = box(page, """() => {
-              const s = document.querySelector('.sim-ordcal .mds-agenda-list .mds-surface'); if (!s) return null;
+              const s = document.querySelector('.mds-ordcal .mds-agenda-list .mds-surface'); if (!s) return null;
               const cs = getComputedStyle(s); const r = s.querySelector('.mds-object-row');
               const text = r?.querySelector('.mds-object-row-title');
               return { surfacePad: cs.paddingInlineStart, surfaceW: Math.round(s.getBoundingClientRect().width),
@@ -110,7 +110,7 @@ def main():
             }""")
             # طلب 1210 في القائمة
             out['order_1210_list'] = box(page, """() => {
-              const r = [...document.querySelectorAll('.sim-ordcal .mds-agenda-list .mds-object-row')]
+              const r = [...document.querySelectorAll('.mds-ordcal .mds-agenda-list .mds-object-row')]
                 .find((x) => (x.textContent ?? '').includes('طلب 1210'));
               if (!r) return null;
               const t = r.querySelector('.mds-object-row-title');
@@ -121,7 +121,7 @@ def main():
                        endText: end?.textContent };
             }""")
             # صفحة الطلب 1210: ارتفاع الورقة أول إطار وبعد الاستقرار
-            r1210 = page.locator('.sim-ordcal .mds-agenda-list .mds-object-row', has_text='طلب 1210').first
+            r1210 = page.locator('.mds-ordcal .mds-agenda-list .mds-object-row', has_text='طلب 1210').first
             tap(page, r1210, 250)
             out['sheet_first'] = box(page, """() => { const p = document.querySelector('.mds-sheet-panel'); if (!p) return null;
               const b = p.getBoundingClientRect(); return { h: Math.round(b.height), top: Math.round(b.top), vh: innerHeight, cls: p.className.slice(0, 80) }; }""")

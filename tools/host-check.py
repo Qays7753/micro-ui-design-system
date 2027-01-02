@@ -131,7 +131,7 @@ CONTAINER_JUDGMENTS = [
     (r"\.sim-recon-questions", "screen", "إيقاع مجموعات المطابقة."),
     (r"\.sim-product-component", "screen", "تركيب صف المنتج (قيم 120/22 خام موثقة)."),
     (r"\.sim-screen\[data-ordcal-view='calendar'\]", "screen", "تثبيت شريط السياق في تقويم الطلبات."),
-    (r"\.sim-ordcal-cal", "screen", "حاوية التقويم (المسافة والسحب)."),
+    (r"\.mds-ordcal-cal", "screen", "حاوية التقويم (المسافة والسحب)."),
     (r"\.sim-market-detail", "screen", "صف المورد يملأ سطحه."),
     (r"\.sim-market-mine \.sim-actions-row", "screen", "قاعدة الفرد الوحيد P6.1 على صف يركّبه التطبيق."),
     (r"\.sim-filter-row", "form", "تركيب «مربع+عداد» — عدّاد Checkbox خيار مكتبة (للأول)."),

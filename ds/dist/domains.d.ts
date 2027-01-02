@@ -14,6 +14,7 @@ export * from './components/FundCard';
 export * from './components/DebtCard';
 export * from './components/PaymentProgress';
 export * from './components/OrderCard';
+export * from './components/OrdersCalendar';
 export * from './components/WeekStrip';
 export * from './components/DayTimeline';
 export * from './components/AgendaList';

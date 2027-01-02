@@ -402,6 +402,13 @@ export const arBase = {
   // MICRO-R7 (2/09-week-and-month §ب): وسط شريط الشهر يرجع لليوم —
   // التلميح «اليوم 27» في الشهر الحالي و«ارجع لليوم» في غيره، والقارئ
   // يسمع الشهر ثم الفعل.
+  // OrdersCalendar (نُقل من المحاكي 02/01/2027، النصوص كما كانت فيه).
+  'ordersCalendar.srAdd': { kind: 'screen-reader', text: 'أضف طلباً ليوم {day}' },
+  'ordersCalendar.srProducts': { kind: 'screen-reader', text: 'المنتجات' },
+  'ordersCalendar.srList': { kind: 'screen-reader', text: 'اعرض كقائمة' },
+  'ordersCalendar.srCalendar': { kind: 'screen-reader', text: 'اعرض كتقويم' },
+  'ordersCalendar.late': { kind: 'button', text: '{count} متأخرة' },
+  'ordersCalendar.emptyDay': { kind: 'caption', text: 'لا توجد طلبات في هذا اليوم' },
   'period.backToToday': { kind: 'button', text: 'العودة إلى اليوم' },
   'period.todayHint': { kind: 'button', text: 'اليوم {day}' },
   'period.srNow': { kind: 'screen-reader', text: '{label}، العودة إلى اليوم' },
