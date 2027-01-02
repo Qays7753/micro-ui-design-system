@@ -1,4 +1,4 @@
-You are Agent 1. Repo: Qays7753/micro-ui-design-system. This is one complete order with three parts. Do them in order, work to the end, and do not stop to ask. Write any question in the report and continue with the rest. Write the report in Arabic.
+You are Agent 1. Repo: Qays7753/micro-ui-design-system. This is one complete order with four parts, 0 to 3. Do them in order, work to the end, and do not stop to ask. Write any question in the report and continue with the rest. Write the report in Arabic.
 
 THE GOAL
 The library ds/src is the only place where a shape is drawn. The simulator ds/sim keeps data, state, events and the order of pieces on a page, and imports every shape from the library. You move approved code AS IT IS. Do not redraw it, improve it or rename its words.
@@ -13,6 +13,12 @@ SAVING
 - To save, build a commit from a temporary index (GIT_INDEX_FILE) whose parents are the last save and HEAD, then push it to save/agent-1. Never force-push. Outside that temporary index, never use git add -A.
 - The token is used only in the push command. Never write it into a file, a git remote, a log or the report.
 - If a save fails three times, stop and say so.
+
+PART 0: TWO SMALL FAILURES THAT ARE ALREADY ON MAIN
+In ds/, typecheck and lint fail today. Fix only these two, with no visual change, in one commit:
+- Typecheck: ds/lab/src/screens/ask/start-j05-roles.tsx line 43 (TS7053). Fix the type. No "any", no ts-ignore.
+- Lint: ds/src/components/ChartLine/ChartLine.tsx line 129, a hook that runs after a conditional return. Move the hook above the return. No lint-disable.
+Run the ChartLine tests, typecheck and lint in ds. This commit goes to main together with part 1.
 
 PART 1: THE GATE
 Create:
