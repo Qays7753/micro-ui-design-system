@@ -594,7 +594,7 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5, MICRO-
 
   it('full anatomy CSS: 100% window, the safe area above, flat top pair, canvas with fields directly (MICRO-R7 12 §2)', () => {
     const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
-    expect(css).toContain('.mds-sheet--size-full .mds-sheet-panel');
+    expect(css).toContain('.mds-sheet--size-full > .mds-sheet-panel');  // البند 27: الابن المباشر وحده
     expect(css).toContain('height: 100%');
     expect(css).toContain('env(safe-area-inset-top)');
     // 13.20 (ف9 — R2 §8ب): الزاويتان العلويتان مسطحتان بالتهجئة
@@ -605,7 +605,7 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5, MICRO-
     expect(css).not.toMatch(/border-(top|bottom)-(left|right)[^:]*:/);
     // MICRO-R7 12 §2: أرضية شاشة الكتابة canvas — والحقول بيضاء فوقها
     expect(css).toContain(
-      '.mds-sheet--size-full .mds-sheet-panel,\n.mds-sheet--size-full .mds-sheet-contextbar {\n  background-color: var(--mds-color-canvas);\n}',
+      '.mds-sheet--size-full > .mds-sheet-panel,\n.mds-sheet--size-full > .mds-sheet-contextbar {\n  background-color: var(--mds-color-canvas);\n}',
     );
     // the context-bar header at the token height, title truncated
     expect(css).toContain('min-block-size: var(--mds-size-context-bar)');
