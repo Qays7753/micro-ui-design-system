@@ -17,11 +17,17 @@ It also holds the gallery's other promises:
 - left out: no delivery component and no «قديم»/«غير مستعمل» section (ROUND-FIX
   §5) is an entry.
 - width: the page never scrolls sideways (scrollWidth = 360).
+- overflow (FIX-LIBRARY §7, task 4.4): every entry fits the phone at 360 —
+  no visible content beyond the screen edge, except inside a scrollable
+  container (auto/scroll/hidden: scrollers scroll, clips hide). Filed
+  overflows are pinned to their owner's item below.
+- old visible (task 4.4): no sample row marked «قديم» or «غير مستعمل» is
+  visible inside an entry.
 
-Known and filed: an entry whose emptiness is a sample defect owned by another
-agent is pinned here with its DIAGNOSIS item. A pinned entry that is still
-empty does not fail the gate; one that is fine now fails it («remove the pin»),
-so the list may only shrink.
+Known and filed: an entry whose emptiness or sideways overflow is filed for
+another owner's item is pinned here with that item. A pinned entry that is
+still empty or overflowing does not fail the gate; one that is fine now fails
+it («remove the pin»), so the lists may only shrink.
 """
 from pathlib import Path
 
@@ -31,8 +37,15 @@ from common import CONFIG, Gate, gate_main, browser_session, LocalServer, wait_l
 
 ROOT = Path(__file__).resolve().parents[2]
 WIDTH = 360
-# Entries whose empty look is filed for their sample's owner: {id: DIAGNOSIS item}
+# Entries whose empty look is filed for their sample's owner: {id: item}
 PINNED = {}  # ask-thinking (DIAGNOSIS 395) was pinned until its sample passed the mark (agent 5, fbc38bec2)
+# Entries whose sideways overflow at 360 is filed for their owner's item:
+# {id: 'owner, item'}. Measured on both engines at 100% and 200%
+# (2027-01-02, agent 4, task 4.4): the art sample and the chart badge.
+PINNED_OVERFLOW = {
+    "start-art": "الوكيل الأول، البند 82 (عرض الرسمة يتجاوز الشاشة)",
+    "chart-tanks": "الوكيل الثالث، البند 92 (شارة اللمس تخرج من الشاشة)",
+}
 # Delivery (deferred) and §5 (waiting for the owner) — never gallery entries
 FORBIDDEN = {
     "slide-to-confirm", "driver-approval-status", "driver-approval-card", "status-track",
@@ -50,6 +63,14 @@ PROBE_JS = r"""
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
   };
+  const scrollableAncestor = (el) => {
+    for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+      const cs = getComputedStyle(node);
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden')
+          && node.scrollWidth > node.clientWidth + 1) return true;
+    }
+    return false;
+  };
   const sections = [...document.querySelectorAll('section[data-lab-gallery-section]')];
   const entries = sections.map((sec) => {
     const head = sec.querySelector(':scope > [data-lab-gallery-head]');
@@ -58,7 +79,26 @@ PROBE_JS = r"""
     let nodes = 0;
     for (const b of blocks) b.querySelectorAll('[class*="mds-"]').forEach((n) => { if (shown(n)) nodes += 1; });
     const content = blocks.reduce((h, b) => h + b.getBoundingClientRect().height, 0);
-    return { id: sec.id, name: head?.querySelector('.lab-gallery-name')?.textContent ?? '', blocks: blocks.length, nodes, content: Math.round(content) };
+    /* فيض المدخل: محتوى ظاهر خارج حافة الشاشة (يمينًا أو يسارًا) وليس داخل
+       وعاء تمرير — الوعاء auto/scroll/hidden يمرّر محتواه فهو ليس فيضًا */
+    let over = null;
+    for (const el of sec.querySelectorAll('*')) {
+      if (!shown(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0) continue;
+      if ((r.right > 361 || r.left < -1) && !scrollableAncestor(el)) {
+        if (!over) over = { right: r.right, left: r.left };
+        over.right = Math.max(over.right, r.right);
+        over.left = Math.min(over.left, r.left);
+      }
+    }
+    const oldVisible = [...sec.querySelectorAll('.lab-row')].filter((row) =>
+      shown(row) && /^(قديم|غير مستعمل)/.test((row.querySelector('.lab-label')?.textContent ?? '').trim())
+    ).length;
+    return { id: sec.id, name: head?.querySelector('.lab-gallery-name')?.textContent ?? '',
+             blocks: blocks.length, nodes, content: Math.round(content),
+             over: over ? { right: Math.round(over.right), left: Math.round(over.left) } : null,
+             oldVisible };
   });
   const words = [];
   const chrome = [...document.querySelectorAll('.lab-gallery-title, .lab-gallery-name, .lab-gallery-group, .lab-gallery-hint, .lab-gallery-index a')];
@@ -145,6 +185,24 @@ def run(gate: Gate, target, args):  # noqa: ARG001
                         gate.ok(tag + "/look", f"{len(entries) - len(empty)} of {len(entries)} entries show their component"
                                                + (f"; filed: {', '.join(pinned)}" if pinned else "")
                                                + (f"; pinned but showing here: {', '.join(shown)}" if shown else ""))
+                    # overflow (task 4.4): every entry fits the phone at 360
+                    overflowing = [e for e in entries if e["over"]]
+                    unexpected_over = [e for e in overflowing if e["id"] not in PINNED_OVERFLOW]
+                    for e in unexpected_over[:10]:
+                        gate.fail(tag + "/overflow", f"«{e['name']}» (#{e['id']}) overflows the phone: "
+                                                     f"right edge {e['over']['right']}px, left edge {e['over']['left']}px "
+                                                     f"beyond the {WIDTH}px screen")
+                    if not unexpected_over:
+                        pinned_over = [f"#{e['id']} ({PINNED_OVERFLOW[e['id']]})" for e in overflowing]
+                        gate.ok(tag + "/overflow", f"{len(entries) - len(overflowing)} of {len(entries)} entries fit the phone"
+                                                   + (f"; filed: {', '.join(pinned_over)}" if pinned_over else ""))
+                    # old visible (task 4.4): no «قديم/غير مستعمل» row shows
+                    old_visible = [e for e in entries if e["oldVisible"]]
+                    for e in old_visible[:10]:
+                        gate.fail(tag + "/old-visible", f"«{e['name']}» (#{e['id']}) shows {e['oldVisible']} row(s) "
+                                                         "marked قديم/غير مستعمل — the mark must hide the row")
+                    if not old_visible:
+                        gate.ok(tag + "/old-visible", "no قديم/غير مستعمل row is visible")
                     if probe["words"]:
                         for w in probe["words"][:10]:
                             gate.fail(tag + "/words", f"technical word in {w}")
