@@ -123,3 +123,19 @@
 .mds-supplier-header-action svg {
   color: var(--mds-color-text-secondary);
 }
+
+/* ── FIX-LIBRARY 84 (design-kit 13-market S12 .rw): بطاقة المورّد ──
+   الصف الصغير يرسم بطاقته بنفسه: سطح أبيض، استدارة 16، حد شعري، حشوة
+   10/16، والارتفاع 66؛ العلامة 44 والاسمان (16/24/500 ثم 13/20 ثانوي)
+   والسهم في الطرف الآخر. */
+.mds-supplier-header--card {
+  padding: var(--mds-space-10) var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface);
+  box-sizing: border-box;
+}
+/* S12 .m: الاسم وسطره بلا فجوة (24 + 20 = 44 = العلامة) فالصف 66. */
+.mds-supplier-header--card .mds-supplier-header-id {
+  gap: 0;
+}

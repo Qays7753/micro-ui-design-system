@@ -5,6 +5,18 @@
  * وحالاته الأخرى خلف ضغطة واحدة على اسمه. الأسماء واللافتات عربية بسيطة
  * ولا تظهر فيها كلمة تقنية.
  *
+ * الجداول الثلاثة (GROUPS وLEFT_OUT وLOOK) في `./gallery/`: خمسة ملفات
+ * بمناطق الوكلاء الخمسة (FIX-LIBRARY §2 و§3) و`index.ts` يدمجها بترتيبها
+ * نفسه؛ معرّف في ملفين يفشل اختبار `ds/src/gallery-merge.test.ts`.
+ *
+ * الإطار على الحاسوب (FIX-LIBRARY §7 المهمة 4.2): من 720px وأوسع تعرض
+ * الصفحة قائمة المكوّنات جانبًا وهاتفًا بجانبها، وهاتف حقيقي: إطار iframe
+ * بعرض 360 وارتفاع 780 يحمل الملف نفسه (‏`?view=gallery&focus=<المعرّف>`)
+ * فيقرأ عرضه ومسافاته وشرائطه الثابتة وأوراقه من نافذته هو، لا من مربع
+ * مصطنع. مداخل لوحة الإدارة تأخذ إطار لابتوب أعرض. تحت 720: بلا إطار وبعرض
+ * الشاشة كما كان. والوصلة تعمل من file:// كما من رابط raw.githack: الرسائل
+ * بين الإطارين بـpostMessage والاتجاه '*'، والمعرّف في الوصلة نفسها.
+ *
  * كيف يعيد استعمال العيّنات: الصفحة لا تنسخ عيّنة ولا تضيف مكوّناً. الفهرس
  * نفسه (شجرة `App` في وضع الفهرس: `nav` + `header` + `main.lab-main`) يُمرَّر
  * إليها أبناءً، فهي في وضع «gallery» تعرض الـ`main` وحده وتعيد ترتيب أقسامه
@@ -12,7 +24,7 @@
  * مكوّن عناصر هيكل خارجية لا تمسّ عقدة عيّنة. في وضع «catalog» تعيد الأبناء
  * كما هم، فالفهرس وبواباته لا يتغيّران.
  *
- * الطيّ (القسم 9ب، المهمّة 1): كل قسم يُظهر «كتلة الشكل» وهو مطويّ — أي
+ * الطيّ (القسم 9ب، المهمة 1): كل قسم يُظهر «كتلة الشكل» وهو مطويّ — أي
  * الكتلة التي فيها الشكل المعتمد للمكوّن — وكل الكتل مفتوحًا، ومجموعة واحدة
  * مفتوحة في الوقت نفسه. الكتل هي أبناء القسم بعد العنوان وشرحه
  * (‏`.lab-title` و`.lab-note` ليستا كتلة: قبل 9ب كان الشرح يُحسب أول كتلة
@@ -22,309 +34,15 @@
  * الجانبية مفتوحة داخل مسرحها، وغير ذلك)؛ وفيها أيضًا أزرار الاختبار التي
  * يخفيها المدخل المطوي (‏«احفظ الحركة» ونحوها).
  */
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Children, isValidElement } from 'react';
 import { Button } from '@micro/ds';
+import { GALLERY_GROUPS as GROUPS, GALLERY_LEFT_OUT as LEFT_OUT, GALLERY_LOOK as LOOK } from './gallery';
+import { SCREENS } from './screens';
 import './component-gallery.css';
 
 export type GalleryMode = 'catalog' | 'gallery';
-
-interface GalleryItem { id: string; name: string }
-interface GalleryGroup { id: string; name: string; items: GalleryItem[] }
-
-const items = (pairs: [string, string][]): GalleryItem[] => pairs.map(([id, name]) => ({ id, name }));
-
-/* المجموعات بالترتيب الذي يراه المالك. */
-const GROUPS: GalleryGroup[] = [
-  {
-    id: 'buttons', name: 'الأزرار', items: items([
-      ['button', 'الزر'],
-      ['icon-button', 'زر بأيقونة'],
-      ['action-bar', 'شريط الأزرار'],
-      ['quick-actions', 'الأزرار السريعة'],
-      ['quantity-stepper', 'عداد الكمية'],
-      ['ask-button', 'زر «اسأل مايكرو»'],
-    ]),
-  },
-  {
-    id: 'fields', name: 'الحقول والاختيار', items: items([
-      ['text-field', 'حقل النص'],
-      ['name-field', 'حقل الاسم'],
-      ['text-area', 'نص متعدد الأسطر'],
-      ['search-field', 'البحث'],
-      ['amount-field', 'حقل المبلغ'],
-      ['amount-keypad', 'لوحة كتابة المبالغ'],
-      ['voice-input', 'التسجيل الصوتي'],
-      ['photo-uploader', 'إضافة الصور'],
-      ['photo-crop', 'قص الصورة'],
-      ['party-picker', 'اختيار الشخص'],
-      ['fund-picker', 'اختيار الصندوق'],
-      ['price-tier-builder', 'شرائح السعر'],
-      ['price-tier-table', 'جدول شرائح السعر'],
-      ['choice-grid', 'شبكة الاختيار'],
-      ['checkbox', 'مربع الاختيار'],
-      ['radio', 'اختيار واحد من قائمة'],
-      ['toggle', 'مفتاح يعمل فورًا'],
-      ['switch', 'مفتاح التشغيل'],
-      ['segmented-control', 'التبديل بين الخيارات'],
-      ['filter-chips', 'رقائق التصفية'],
-      ['search-filters', 'تصفية النتائج'],
-      ['date-quick-chips', 'التواريخ السريعة'],
-      ['time-picker', 'اختيار الوقت'],
-      ['duration-picker', 'اختيار المدة'],
-      ['movement-type-control', 'نوع الحركة'],
-    ]),
-  },
-  {
-    id: 'rows', name: 'الصفوف والقوائم', items: items([
-      ['object-row', 'الصف'],
-      ['line-item-row', 'بند في فاتورة'],
-      ['order-row', 'صف الطلب'],
-      ['movement-row', 'صف حركة مالية'],
-      ['transfer-row', 'صف تحويل بين صندوقين'],
-      ['balance-row', 'صف المستحق'],
-      ['notification-row', 'صف إشعار'],
-      ['tool-row', 'صف الأداة'],
-      ['date-line', 'سطر التاريخ'],
-      ['key-value-list', 'قائمة معلومات'],
-      ['data-table', 'الجدول'],
-      ['activity-log', 'سجل الأحداث'],
-      ['linked-objects', 'روابط مرتبطة'],
-      ['disclosure', 'السؤال الموسّع'],
-    ]),
-  },
-  {
-    id: 'cards', name: 'البطاقات والرسائل', items: items([
-      ['surface', 'السطح'],
-      ['well', 'الصندوق الغائر'],
-      ['section', 'القسم'],
-      ['hero', 'السطح البطل'],
-      ['tile', 'البلاطة'],
-      ['object-card', 'بطاقة عنصر'],
-      ['next-action-card', 'بطاقة الخطوة التالية'],
-      ['metric', 'المقياس'],
-      ['metric-small', 'المقياس الصغير'],
-      ['before-after', 'قبل وبعد'],
-      ['badge', 'شارة الحالة'],
-      ['entity', 'علامة الشخص أو المتجر'],
-      ['slide-name', 'الاسم المتحرك'],
-      ['skeleton', 'هيكل التحميل'],
-      ['empty-state', 'لا توجد بيانات'],
-      ['error-state', 'رسالة الفشل'],
-      ['inline-banner', 'شريط التنبيه'],
-      ['toast', 'الإشعار العابر'],
-      ['save-state', 'حالة الحفظ'],
-      ['permission-notice', 'إشعار الصلاحيات'],
-      ['start-card', 'بطاقة البداية'],
-      ['start-art', 'رسمة البداية'],
-      ['step-list', 'الخطوات المرقّمة'],
-      ['google-sign-in-slot', 'الدخول بحساب Google'],
-    ]),
-  },
-  {
-    id: 'money', name: 'المال', items: items([
-      ['controls', 'إخفاء المبالغ'],
-      ['money', 'المبلغ'],
-      ['money-quad', 'ملخّص الفلوس'],
-      ['payment-progress', 'تقدّم السداد'],
-      ['needs-you', 'يحتاجك'],
-      ['statement', 'قائمة الدخل'],
-    ]),
-  },
-  {
-    id: 'charts', name: 'الرسوم', items: items([
-      ['chart-bars', 'أعمدة الأيام'],
-      ['chart-ranked', 'ترتيب الزبائن'],
-      ['chart-stacked', 'توزيع المصاريف'],
-      ['chart-balance', 'ميزان الدخل والخرج'],
-      ['chart-quad', 'أرقام حول رقم'],
-      ['chart-ring', 'حلقة المصاريف'],
-      ['chart-tanks', 'نسب الإنجاز'],
-    ]),
-  },
-  {
-    id: 'calendar', name: 'التقويم والمواعيد', items: items([
-      ['month-grid', 'تقويم الشهر'],
-      ['week-strip', 'شريط الأسبوع'],
-      ['agenda-list', 'قائمة الأيام'],
-      ['date-picker', 'اختيار التاريخ'],
-      ['period-switcher', 'تبديل الفترة'],
-      ['slot-picker', 'اختيار موعد'],
-    ]),
-  },
-  {
-    id: 'market', name: 'السوق', items: items([
-      ['listing-card', 'بطاقة الإعلان'],
-      ['categories-grid', 'شبكة الأقسام'],
-      ['gallery', 'صور الإعلان'],
-      ['market-kit-tiers', 'بطاقات شرائح السعر'],
-      ['market-kit-stepper', 'الكمية والسعر'],
-      ['contact-bar', 'اتصال وواتساب'],
-      ['market-kit-contact', 'الاتصال بالمورد'],
-      ['listing-header', 'رأس الإعلان'],
-      ['place-line', 'سطر المدينة'],
-      ['seller-line', 'سطر البائع'],
-      ['result-line', 'عدد النتائج والترتيب'],
-    ]),
-  },
-  {
-    id: 'ask', name: 'اسأل مايكرو', items: items([
-      ['ask-panel', 'لوحة السؤال'],
-      ['ask-user-message', 'رسالة السؤال'],
-      ['ask-thinking', 'انتظار الجواب'],
-      ['ask-answer', 'الجواب النصي'],
-      ['ask-computed-result', 'جواب برقم ومصدره'],
-      ['ask-nav-result', 'جواب بعنصر من المتجر'],
-      ['ask-replies', 'أزرار الجواب'],
-      ['ask-context-chip', 'رقاقة سياق السؤال'],
-      ['ask-draft-card', 'بطاقة مسودة'],
-      ['ask-trial', 'تجربة داخل المحادثة'],
-      ['ask-consent', 'طلب الإذن'],
-      ['ask-limit', 'جواب خارج الصلاحيات'],
-      ['ask-about-this', 'زر «اسأل عن هذا»'],
-      ['ask-points', 'نقاط السبب والرأي'],
-      ['ask-section', 'جزء من الجواب'],
-    ]),
-  },
-  {
-    id: 'admin', name: 'لوحة الإدارة', items: items([
-      ['admin-frame', 'نافذة الإدارة'],
-      ['split-view', 'القائمة والتفاصيل'],
-      ['review-queue-item', 'صف المراجعة'],
-      ['review-card', 'بطاقة المراجعة'],
-      ['report-item', 'صف البلاغ'],
-      ['report-sheet', 'ورقة البلاغ'],
-    ]),
-  },
-  {
-    id: 'messages', name: 'الإشعارات', items: items([
-      ['notifications-button', 'زر الإشعارات'],
-      ['notifications-bell', 'جرس الإشعارات'],
-      ['notification-banner', 'بطاقة الإشعار'],
-      ['notifications-page', 'صفحة الإشعارات'],
-    ]),
-  },
-  {
-    id: 'navigation', name: 'التنقل والأوراق', items: items([
-      ['tab-bar', 'شريط التبويبات'],
-      ['page-header', 'رأس الصفحة'],
-      ['context-bar', 'الشريط العلوي'],
-      ['project-switcher', 'تبديل المشروع'],
-      ['side-panel', 'اللوحة الجانبية'],
-      ['page-search', 'بحث الصفحة'],
-      ['sheet', 'الورقة'],
-      ['confirm-sheet', 'ورقة التأكيد'],
-      ['object-sheet', 'ورقة التفاصيل'],
-      ['micro-logo', 'شعار مايكرو'],
-      ['micro-logo-first', 'شعار أول دخول'],
-      ['guest-shell', 'شاشة الزائر'],
-    ]),
-  },
-];
-
-/* ما لا يظهر في المعرض وسببه. يُذكر كل صف في تقرير الوكيل الرابع. */
-const LEFT_OUT: Record<string, string> = {
-  /* أدوات المختبر لا مكوّنات */
-  'text-override': 'أداة مختبر',
-  /* صفحات تركيب كاملة، لا مكوّن واحد */
-  'manage-operations': 'صفحة تركيب',
-  'manage-compose': 'صفحة تركيب',
-  'finance-compose': 'صفحة تركيب',
-  'orders-compose': 'صفحة تركيب',
-  'delivery-compose': 'صفحة تركيب',
-  'market-compose': 'صفحة تركيب',
-  'review-compose': 'صفحة تركيب',
-  'charts-compose': 'صفحة تركيب',
-  'ask-compose': 'صفحة تركيب',
-  'm09-detail': 'صفحة تركيب',
-  'panel-pages': 'صفحة تركيب',
-  'dashboard-2': 'صفحة تركيب',
-  /* حدائق قياس وخيارات، لا مكوّن */
-  'manage-options': 'حديقة خيارات',
-  'tiles-boxes-152': 'حديقة قياس',
-  'surface-press-154': 'حديقة قياس',
-  'action-row': 'تركيب مضيف',
-  'ask-panel-options': 'حديقة خيارات',
-  'ask-decision-74': 'حديقة قرار',
-  'ask-decision-75': 'حديقة قرار',
-  'decision-75-divider': 'حديقة قرار',
-  'market-tier-builder': 'عيّنة مكررة لشرائح السعر',
-  'market-card': 'عيّنة مركّبة',
-  /* حدائق عيّنات «اسأل 2» (أنواع الأجوبة وحالاتها): عيّنات مكوّنات معروضة
-     فوق، لا مكوّن جديدًا */
-  'ask-2-kinds': 'حديقة عيّنات',
-  'ask-2-special': 'حديقة عيّنات',
-  'ask-2-hidden': 'حديقة عيّنات',
-  'ask-2-failures': 'حديقة عيّنات',
-  'ask-2-context': 'حديقة عيّنات',
-  /* «قديم» أو «غير مستعمل» — القسم 5 من ROUND-FIX */
-  'filter-cells': 'قديم',
-  'chart-card': 'قديم',
-  'chart-compare': 'قديم',
-  'chart-line': 'قديم',
-  'debt-card': 'قديم',
-  'debt-summary': 'قديم',
-  'ledger-row': 'قديم',
-  'insight-card': 'قديم',
-  'order-card': 'قديم',
-  'day-timeline': 'قديم',
-  'decision-card': 'قديم',
-  'fund-card': 'قديم',
-  'notification-center': 'غير مستعمل',
-  'supplier-header': 'قديم',
-  'locked-details': 'قديم',
-  'listing-status-badge': 'قديم',
-  /* التوصيل مؤجّل (القسم 9ب، المهمّة 2: «السحب للتأكيد» يخرج) */
-  'slide-to-confirm': 'توصيل',
-  'driver-approval-status': 'توصيل',
-  'driver-approval-card': 'توصيل',
-  'status-track': 'توصيل',
-  'driver-card': 'توصيل',
-  'route-line': 'توصيل',
-  'rating-stars': 'توصيل',
-};
-
-/**
- * كتلة الشكل لكل مكوّن يحتاج غير أول كتلة صالحة، وأزرار الاختبار التي
- * يخفيها المدخل المطوي.
- * - `pick`: كتل تحتوي واحدًا من المحدّدات تُظهر معًا مطويّة. `text=…` يعني
- *   لافتة الكتلة (‏`.lab-label` الأولى) يساوي نصّها الكلمة. بلا `pick`:
- *   أول كتلة غير مستبعدة.
- * - `hide`: عناصر داخل كتل الشكل تُخفى في المدخل المطوي وحده (أزرار
- *   الاختبار التي يبثّها المختبر، لا جزءًا من المكوّن).
- */
-interface LookRule { pick?: string[]; hide?: string[] }
-const FORM_TEST_BUTTON = ':scope > .mds-button, :scope > .lab-garden > .mds-button';
-const LOOK: Record<string, LookRule> = {
-  /* الحقل واللوحة تحته معًا؛ زرّا «خطأ» اختبار المختبر */
-  'amount-keypad': { pick: ['[data-ds-check="keypad-field"]', '[data-ds-check="amount-keypad"]'], hide: [FORM_TEST_BUTTON] },
-  'date-picker': { hide: [FORM_TEST_BUTTON] },
-  'split-view': { hide: [FORM_TEST_BUTTON] },
-  'google-sign-in-slot': { hide: [FORM_TEST_BUTTON] },
-  /* أول الكتل مفاتيح اختيار العيّنة، والشكل في الكتلة التي بعدها */
-  'photo-crop': { pick: ['.mds-photo-crop-stage'] },
-  /* الحقل والخطأ والمعطّل في عيّنة واحدة: مطويًا يظهر الحقل وحده */
-  'time-picker': { hide: [FORM_TEST_BUTTON, ':scope > .lab-garden > .lab-natural-pair'] },
-  'duration-picker': { hide: [':scope > .lab-garden > .lab-natural-pair'] },
-  /* الشكل المعتمد للجرس: عدد فوق مربع أبيض (D9)، لا الجرس بلا عدد */
-  'notifications-button': { pick: ['text=غير مقروء'] },
-  'notifications-bell': { hide: [FORM_TEST_BUTTON] },
-  'start-art': { pick: ['text=welcome'] },
-  'step-list': { pick: ['text=الوسط'] },
-  /* الشكل المعتمد هو عيّنة «افتراضي»، لا الحالة القابلة للتمرير */
-  'linked-objects': { pick: ['text=افتراضي'] },
-  'object-card': { pick: ['text=افتراضي'] },
-  /* بطاقة السؤال (R3/7) هي الشكل المعتمد، لا الصف العاري */
-  'disclosure': { pick: ['text=بطاقة الأسئلة'] },
-  /* ما يُفتح فوق الصفحة يُرسم داخل مسرحه (إطار بحجم الهاتف) */
-  'side-panel': { pick: ['[data-ds-check="side-panel-specimen"]'] },
-  'notification-banner': { pick: ['[data-ds-check="notification-banner"]'] },
-  'notifications-page': { pick: ['[data-ds-check="notifications-page"]'] },
-  'object-sheet': { pick: ['[data-ds-check="object-sheet-specimen"]'] },
-  'micro-logo': { pick: ['text=ساكن: الرمز والاسم'] },
-  'micro-logo-first': { pick: ['.first-stage'] },
-};
 
 const OTHERS_GROUP = 'أخرى';
 const CHROME = 'data-lab-gallery-chrome';
@@ -338,6 +56,58 @@ const LATIN = /[A-Za-z]/;
 const ARABIC = /[\u0600-\u06FF]/;
 /* ما ليس كتلة عيّنة: عنوان القسم وشرحه التقني */
 const NON_BLOCK = new Set(['lab-title', 'lab-tech', 'lab-note']);
+
+/* ── الإطار على الحاسوب (4.2) ── */
+/* من هذا العرض وأوسع: قائمة جانبية وهاتف بجانبها. مقاسات المسرح المادية
+   (هاتف 360×780 ولابتوب 1024) في component-gallery.css: قيم جهاز لا قيم
+   مكوّن، فلا رمز لها في tokens.json */
+const DESKTOP_MIN = 720;
+/* مداخل لوحة الإدارة: إطار لابتوب أعرض من الهاتف */
+const LAPTOP_ENTRIES = new Set(['admin-frame', 'split-view', 'record-table']);
+
+/** وصلة المسرح: الملف نفسه بوضع المعرض وهدفه — مدخل بـfocus وشاشة بـscreen */
+export function stageHref(target: StageTarget): string {
+  const param = target.kind === 'screen' ? 'screen' : 'focus';
+  return `${window.location.pathname}?view=gallery&${param}=${encodeURIComponent(target.id)}`;
+}
+
+/** مداخل لوحة الإدارة يعرضها المسرح بإطار لابتوب لا هاتف */
+export function isLaptopEntry(id: string): boolean {
+  return LAPTOP_ENTRIES.has(id);
+}
+
+/** هدف المسرح: مدخل مكوّن أو شاشة (4.3) */
+export interface StageTarget { kind: 'entry' | 'screen'; id: string }
+
+/** مجموعة «الشاشات» من سجل screens/ — تختفي ما دامت فارغة (4.3) */
+const SCREENS_GROUP_ID = 'screens';
+const SCREENS_GROUP = SCREENS.length > 0
+  ? [{ id: SCREENS_GROUP_ID, name: 'الشاشات', items: SCREENS.map((screen) => ({ id: screen.id, name: screen.name })) }]
+  : [];
+const VIEW_GROUPS = [...GROUPS, ...SCREENS_GROUP];
+
+/** اسم الشاشة من سجلها */
+const SCREEN_NAME_INDEX = new Map(SCREENS.map((screen) => [screen.id, screen.name] as const));
+
+function screenName(id: string): string {
+  return SCREEN_NAME_INDEX.get(id) ?? id;
+}
+
+/** داخل إطار؟ (الإطار المسرحي على الحاسوب) — يعمل من file:// أيضًا */
+function isEmbedded(): boolean {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+/** اسم المدخل من جدول المعرض، وعلى الأفق من أسماء الفهرس */
+const NAME_INDEX = new Map(GROUPS.flatMap((group) => group.items.map((item) => [item.id, item.name] as const)));
+
+function entryName(id: string, catalogNames: Record<string, string>): string {
+  return NAME_INDEX.get(id) ?? catalogNames[id] ?? id;
+}
 
 function elementChildren(parent: Element): HTMLElement[] {
   return Array.from(parent.children) as HTMLElement[];
@@ -418,6 +188,24 @@ function setOpen(section: HTMLElement, open: boolean) {
   head?.setAttribute('aria-expanded', open ? 'true' : 'false');
   const hint = head?.querySelector('.lab-gallery-hint');
   if (hint) hint.textContent = open ? 'إخفاء الحالات' : 'الحالات';
+}
+
+/** رأس المدخل: الاسم وزر الحالات — عنصر هيكل خارج عقدة العيّنة */
+function placeHead(section: HTMLElement, name: string) {
+  const head = document.createElement('button');
+  head.type = 'button';
+  head.className = 'lab-gallery-head';
+  head.setAttribute(HEAD_ATTR, '');
+  head.setAttribute(CHROME, '');
+  head.setAttribute('aria-expanded', 'false');
+  const title = document.createElement('span');
+  title.className = 'lab-gallery-name';
+  title.textContent = name;
+  const hint = document.createElement('span');
+  hint.className = 'lab-gallery-hint';
+  hint.textContent = 'الحالات';
+  head.append(title, hint);
+  section.insertBefore(head, section.firstChild);
 }
 
 /**
@@ -504,20 +292,7 @@ export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, s
     section.style.order = String(order++);
     section.removeAttribute('hidden');
     section.setAttribute(SECTION_ATTR, '');
-    const head = document.createElement('button');
-    head.type = 'button';
-    head.className = 'lab-gallery-head';
-    head.setAttribute(HEAD_ATTR, '');
-    head.setAttribute(CHROME, '');
-    head.setAttribute('aria-expanded', 'false');
-    const title = document.createElement('span');
-    title.className = 'lab-gallery-name';
-    title.textContent = name;
-    const hint = document.createElement('span');
-    hint.className = 'lab-gallery-hint';
-    hint.textContent = 'الحالات';
-    head.append(title, hint);
-    section.insertBefore(head, section.firstChild);
+    placeHead(section, name);
     simplifyLabels(section);
     setOpen(section, false);
   };
@@ -564,6 +339,33 @@ export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, s
   return report;
 }
 
+/**
+ * عرض التركيز (4.2): المدخل المختار وحده يملأ الصفحة — داخل إطار المسرح
+ * على الحاسوب، وبعرض الشاشة على الهاتف. القسم يُفتح بحالاته كاملة، ورأسه
+ * يحمل اسمه وزر الحالات، وأسطر «قديم» مستبعدة كما في المعرض.
+ */
+export function arrangeFocus(root: HTMLElement, focusId: string, catalogNames: Record<string, string> = {}): boolean {
+  const main = root.querySelector('main.lab-main');
+  if (!main) return false;
+  root.querySelectorAll(`[${CHROME}]`).forEach((node) => node.remove());
+  const sections = elementChildren(main).filter((el) => el.tagName === 'SECTION');
+  const target = sections.find((el) => el.id === focusId);
+  sections.forEach((el) => { if (el !== target) el.setAttribute('hidden', ''); });
+  elementChildren(main).forEach((el) => {
+    if (el.tagName !== 'SECTION') el.setAttribute('hidden', '');
+  });
+  if (!target) return false;
+  target.removeAttribute('hidden');
+  target.setAttribute(SECTION_ATTR, '');
+  placeHead(target, entryName(focusId, catalogNames));
+  simplifyLabels(target);
+  setOpen(target, true);
+  target.querySelectorAll<HTMLElement>('.lab-row').forEach((row) => {
+    if (isOld(row)) hide(row);
+  });
+  return true;
+}
+
 export interface ComponentGalleryProps {
   mode: GalleryMode;
   /** خط 100 أو 200: مفتاحا المعرض يقرآنه ويضبطانه كما في الفهرس */
@@ -578,13 +380,146 @@ export interface ComponentGalleryProps {
   children: ReactNode;
 }
 
+/** الـ`main` وحده من شجرة الفهرس: ابنًا مباشرًا، أو داخل صفحة الفهرس
+ *  (div.lab-page: nav + header + main) كما يمرره App. */
+function extractMain(children: ReactNode): ReactNode {
+  let main: ReactNode = null;
+  Children.forEach(children, (child) => {
+    if (!isValidElement(child)) return;
+    if (child.type === 'main') main = child;
+    else {
+      const inner = (child.props as { children?: ReactNode }).children;
+      Children.forEach(inner, (grandchild) => {
+        if (isValidElement(grandchild) && grandchild.type === 'main') main = grandchild;
+      });
+    }
+  });
+  return main;
+}
+
+function ScaleKeys({ scale, onScale }: { scale: 100 | 200; onScale: (next: 100 | 200) => void }) {
+  return (
+    <div className="lab-gallery-keys" role="group" aria-label="حجم الخط">
+      <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(100)}>خط عادي</button>
+      <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(200)}>خط كبير</button>
+    </div>
+  );
+}
+
 export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, children }: ComponentGalleryProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const focusRootRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const stageLoadedRef = useRef(false);
+  const ackRef = useRef<string>('');
+  const [focusId, setFocusId] = useState<string | null>(() => (
+    mode === 'gallery' && typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('focus')
+      : null
+  ));
+  const [screenId, setScreenId] = useState<string | null>(() => (
+    mode === 'gallery' && typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('screen')
+      : null
+  ));
+  const [wide, setWide] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia(`(min-width: ${DESKTOP_MIN}px)`).matches
+  ));
+  const [stage, setStage] = useState<StageTarget>(() => (
+    { kind: 'entry', id: GROUPS[0]?.items[0]?.id ?? '' }
+  ));
+  const [stageSrc, setStageSrc] = useState<string>('');
+
+  const stageKey = (target: StageTarget): string => `${target.kind}:${target.id}`;
 
   useLayoutEffect(() => {
-    if (mode !== 'gallery' || !rootRef.current) return;
+    if (mode !== 'gallery' || focusId !== null || screenId !== null || !rootRef.current) return;
     arrangeGallery(rootRef.current, catalogNames);
-  }, [mode, children, catalogNames]);
+  }, [mode, focusId, screenId, children, catalogNames]);
+
+  useLayoutEffect(() => {
+    if (mode !== 'gallery' || focusId === null || !focusRootRef.current) return;
+    arrangeFocus(focusRootRef.current, focusId, catalogNames ?? {});
+  }, [mode, focusId, children, catalogNames]);
+
+  /* قاطع الحاسوب (4.2): من 720 وأوسع قائمة جانبية ومسرح هاتف */
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${DESKTOP_MIN}px)`);
+    const onChange = () => setWide(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  /* أوّل وصلة للمسرح عند فتح الإطار، وتغييرها عند تعذّر الرسائل فقط */
+  useEffect(() => {
+    if (mode !== 'gallery' || !wide || focusId !== null || screenId !== null) return;
+    setStageSrc((current) => current || stageHref(stage));
+  }, [mode, wide, focusId, screenId, stage]);
+
+  /* المسرح جاهز: أرسل قياس الخط الحالي (الهدف في الوصلة نفسها) */
+  const onStageLoad = () => {
+    stageLoadedRef.current = true;
+    ackRef.current = stageKey(stage);
+    iframeRef.current?.contentWindow?.postMessage({ type: 'lab-scale', scale }, '*');
+  };
+
+  /* اختيار هدف: رسالة إلى الإطار، وإن لم تصل رسالة التأكيد تُبدَّل الوصلة */
+  useEffect(() => {
+    if (mode !== 'gallery' || !wide || focusId !== null || screenId !== null || !stageSrc) return;
+    if (stageSrc !== stageHref(stage)) {
+      /* بعد تبديل الوصلة يدويًا: لا رسائل حتى يُحمَّل الإطار من جديد */
+      const win = iframeRef.current?.contentWindow;
+      if (!win || !stageLoadedRef.current) return;
+      win.postMessage({ type: 'lab-stage', kind: stage.kind, id: stage.id }, '*');
+      const timer = window.setTimeout(() => {
+        if (ackRef.current !== stageKey(stage)) setStageSrc(stageHref(stage));
+      }, 600);
+      return () => window.clearTimeout(timer);
+    }
+  }, [stage, mode, wide, focusId, screenId, stageSrc]);
+
+  /* تأكيد وصول الهدف من الإطار */
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { type?: string; kind?: string; id?: string } | null;
+      if (data?.type === 'lab-stage-ack' && typeof data.id === 'string') ackRef.current = `${data.kind}:${data.id}`;
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  /* الرسائل من الإطار الخارجي: الهدف وقياس الخط يعملان في الملف نفسه
+     من file:// كما من https، فالاتجاه '*' والرسائل لا تحمل أسرارًا */
+  useEffect(() => {
+    if (mode !== 'gallery') return;
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { type?: string; kind?: 'entry' | 'screen'; id?: string; scale?: number } | null;
+      if (!data || typeof data.type !== 'string') return;
+      if (data.type === 'lab-stage' && typeof data.id === 'string' && (data.kind === 'entry' || data.kind === 'screen')) {
+        if (data.kind === 'entry') {
+          setScreenId(null);
+          setFocusId(data.id);
+        } else {
+          setFocusId(null);
+          setScreenId(data.id);
+        }
+        try {
+          window.history.replaceState(null, '', stageHref({ kind: data.kind, id: data.id }));
+        } catch { /* file:// مع مسارات غريبة: الوصلة تبقى كما كانت */ }
+        (event.source as Window | null)?.postMessage({ type: 'lab-stage-ack', kind: data.kind, id: data.id }, '*');
+      } else if (data.type === 'lab-scale' && (data.scale === 100 || data.scale === 200)) {
+        document.documentElement.style.fontSize = `${data.scale}%`;
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [mode]);
+
+  /* قياس الخط في المسرح يتبع مفتاحي الخارج */
+  useEffect(() => {
+    if (mode !== 'gallery' || !wide || focusId !== null) return;
+    iframeRef.current?.contentWindow?.postMessage({ type: 'lab-scale', scale }, '*');
+  }, [scale, mode, wide, focusId]);
 
   /* الفهرس والمعرض يُفتحان من أعلى الصفحة (القسم 9ب، المهمّة 3): عيّنات
      المسرح الساكنة تركّز لوحها عند التركيب (‏Sheet يركّز لوحه عند الفتح،
@@ -629,19 +564,53 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
 
   if (mode === 'catalog') return <>{children}</>;
 
-  /* الـ`main` وحده من شجرة الفهرس: ابنًا مباشرًا، أو داخل صفحة الفهرس
-     (div.lab-page: nav + header + main) كما يمرره App. */
-  let main: ReactNode = null;
-  Children.forEach(children, (child) => {
-    if (!isValidElement(child)) return;
-    if (child.type === 'main') main = child;
-    else {
-      const inner = (child.props as { children?: ReactNode }).children;
-      Children.forEach(inner, (grandchild) => {
-        if (isValidElement(grandchild) && grandchild.type === 'main') main = grandchild;
-      });
-    }
-  });
+  const main: ReactNode = extractMain(children);
+
+  /* عرض الشاشة (4.3): الشاشة المختارة تملأ الهاتف — في المسرح على الحاسوب
+     وبعرض الشاشة على الهاتف؛ خارج المسرح شريط رجوع ومفتاحا الخط */
+  if (screenId !== null) {
+    const screen = SCREENS.find((item) => item.id === screenId);
+    const ScreenComponent = screen?.Component;
+    return (
+      <div className="lab-page lab-gallery lab-gallery-screen" data-ds-check="component-gallery">
+        {!isEmbedded() && (
+          <header className="lab-gallery-bar lab-gallery-bar--focus">
+            <Button variant="text" size="sm" onPress={() => {
+              setScreenId(null);
+              try {
+                window.history.replaceState(null, '', `${window.location.pathname}?view=gallery`);
+              } catch { /* تبقى الوصلة كما هي */ }
+            }}>رجوع</Button>
+            <h1 className="lab-gallery-title">{screen ? screen.name : ''}</h1>
+            <ScaleKeys scale={scale} onScale={onScale} />
+          </header>
+        )}
+        <div className="lab-gallery-screen-root">{ScreenComponent ? <ScreenComponent /> : null}</div>
+      </div>
+    );
+  }
+
+  /* عرض التركيز: مدخل واحد مفتوح الحالات يملأ الصفحة (هذا ما يعرضه إطار
+     المسرح على الحاسوب)؛ خارج المسرح يظهر شريط رجوع ومفتاحا الخط */
+  if (focusId !== null) {
+    return (
+      <div className="lab-page lab-gallery lab-gallery-focus" data-ds-check="component-gallery">
+        {!isEmbedded() && (
+          <header className="lab-gallery-bar lab-gallery-bar--focus">
+            <Button variant="text" size="sm" onPress={() => {
+              setFocusId(null);
+              try {
+                window.history.replaceState(null, '', `${window.location.pathname}?view=gallery`);
+              } catch { /* تبقى الوصلة كما هي */ }
+            }}>رجوع</Button>
+            <h1 className="lab-gallery-title">{entryName(focusId, catalogNames ?? {})}</h1>
+            <ScaleKeys scale={scale} onScale={onScale} />
+          </header>
+        )}
+        <div className="lab-gallery-root" ref={focusRootRef}>{main}</div>
+      </div>
+    );
+  }
 
   const toggle = (section: HTMLElement | null) => {
     if (!section || !rootRef.current) return;
@@ -665,28 +634,96 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
     toggle(head.closest('section'));
   };
 
+  /* على الحاسوب (4.2): قائمة المكوّنات جانبًا، وهاتف 360×780 بجانبها يعرض
+     الهدف المختار من الملف نفسه، ومداخل الإدارة في إطار لابتوب. مجموعة
+     «الشاشات» (4.3) تظهر في القائمة حين توجد شاشات */
+  if (wide) {
+    return (
+      <div className="lab-page lab-gallery lab-gallery--desk" data-ds-check="component-gallery">
+        <header className="lab-gallery-bar">
+          <Button variant="text" size="sm" onPress={onBack}>رجوع</Button>
+          <h1 className="lab-gallery-title">مكوّنات مايكرو</h1>
+          <ScaleKeys scale={scale} onScale={onScale} />
+        </header>
+        <div className="lab-gallery-desk">
+          <nav className="lab-gallery-side" aria-label="قائمة المكوّنات">
+            {VIEW_GROUPS.map((group) => (
+              <section key={group.id} className="lab-gallery-side-group" aria-labelledby={`lab-side-${group.id}`}>
+                <h3 className="lab-gallery-side-name" id={`lab-side-${group.id}`}>{group.name}</h3>
+                <div className="lab-gallery-side-items">
+                  {group.items.map((item) => {
+                    const on = stage.kind === (group.id === SCREENS_GROUP_ID ? 'screen' : 'entry') && stage.id === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={on ? 'lab-gallery-side-item lab-gallery-side-item--on' : 'lab-gallery-side-item'}
+                        aria-current={on ? 'true' : undefined}
+                        onClick={() => setStage({ kind: group.id === SCREENS_GROUP_ID ? 'screen' : 'entry', id: item.id })}
+                      >
+                        {item.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </nav>
+          <div className={stage.kind === 'entry' && isLaptopEntry(stage.id) ? 'lab-gallery-stage lab-gallery-stage--laptop' : 'lab-gallery-stage'}>
+            {stageSrc ? (
+              <iframe
+                ref={iframeRef}
+                title={`عيّنة: ${stage.kind === 'entry' ? entryName(stage.id, catalogNames ?? {}) : screenName(stage.id)}`}
+                src={stageSrc}
+                onLoad={onStageLoad}
+              />
+            ) : null}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="lab-page lab-gallery" data-ds-check="component-gallery">
       <header className="lab-gallery-bar">
         <Button variant="text" size="sm" onPress={onBack}>رجوع</Button>
         <h1 className="lab-gallery-title">مكوّنات مايكرو</h1>
-        <div className="lab-gallery-keys" role="group" aria-label="حجم الخط">
-          <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(100)}>خط عادي</button>
-          <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(200)}>خط كبير</button>
-        </div>
+        <ScaleKeys scale={scale} onScale={onScale} />
       </header>
       <nav className="lab-gallery-index" aria-label="مجموعات المكوّنات">
-        {GROUPS.map((group) => (
+        {VIEW_GROUPS.map((group) => (
           <a key={group.id} href={`#lab-gallery-${group.id}`}>{group.name}</a>
         ))}
       </nav>
       <div className="lab-gallery-root" ref={rootRef} onClick={onClick} onKeyDown={onKeyDown}>
         {main}
+        {SCREENS.length > 0 && (
+          <section className="lab-section lab-gallery-screens" id="lab-screens" aria-labelledby="lab-gallery-screens">
+            <h2 className="lab-gallery-group" id="lab-gallery-screens">الشاشات</h2>
+            <div className="lab-gallery-screens-list">
+              {SCREENS.map((screen) => (
+                <button
+                  key={screen.id}
+                  type="button"
+                  className="lab-gallery-screen-item"
+                  onClick={() => {
+                    setScreenId(screen.id);
+                    setFocusId(null);
+                    try {
+                      window.history.replaceState(null, '', stageHref({ kind: 'screen', id: screen.id }));
+                    } catch { /* تبقى الوصلة كما هي */ }
+                  }}
+                >
+                  {screen.name}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
 }
 
-export const GALLERY_GROUPS = GROUPS;
-export const GALLERY_LEFT_OUT = LEFT_OUT;
-export const GALLERY_LOOK = LOOK;
+export { GALLERY_GROUPS, GALLERY_LEFT_OUT, GALLERY_LOOK } from './gallery';

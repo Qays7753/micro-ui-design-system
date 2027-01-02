@@ -89,14 +89,15 @@ function typeAndSend(q: string) {
   fireEvent.pointerUp(send, { pointerId: 1 });
 }
 
-/** كتابة مبلغ في وضع المبلغ: بند ما قبل النشر 2 — لوحتنا لا لوحة الهاتف،
- * فاللوحة تفتح مع السؤال نفسه (بلا ضغط الحقل)، والمفاتيح جاهزة. */
+/** كتابة مبلغ في وضع المبلغ: القرار 81 (2027-01-02) — لوحة أرقام الهاتف
+ * لا لوحة خاصة، فالكتابة على الحقل نفسه، ثم زر الإرسال. */
 function keypadAmount(digits: string[]) {
-  // بند 2: اللوحة فُتحت مع السؤال — لمس الحقل ليس شرطًا بعد الآن
-  expect(document.querySelector('.mds-ask-panel-keypad')).not.toBeNull();
-  for (const d of digits) {
-    fireEvent.click(screen.getByRole('button', { name: d }));
-  }
+  const field = screen.getByLabelText('أدخل المبلغ') as HTMLInputElement;
+  expect(field.getAttribute('inputmode')).toBe('decimal');
+  // أسماء الأرقام المعربة إلى الأرقام (لوحة الهاتف تكتب الأرقام)
+  const map: Record<string, string> = { صفر: '0', واحد: '1', اثنان: '2', ثلاثة: '3', أربعة: '4', خمسة: '5', ستة: '6', سبعة: '7', ثمانية: '8', تسعة: '9', '٫': '.' };
+  const typed = digits.map((d) => map[d] ?? d).join('');
+  fireEvent.change(field, { target: { value: typed } });
   fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
   fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
 }
@@ -140,11 +141,12 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(document.querySelector('.mds-ask-panel-amount-input')).toBeNull();
     expect(screen.queryByRole('button', { name: 'أوقف الإجابة' })).not.toBeNull();
     await settle();
-    // بعد القول: السؤال نصاً ووضع المبلغ معه — واللوحة فُتحت وحدها
-    // (بند ما قبل النشر 2: لحظة يضع السؤالُ المربعَ في وضع المبلغ).
+    // بعد القول: السؤال نصاً ووضع المبلغ معه — والحقل جاهز للكتابة
+    // بلوحة أرقام الهاتف (القرار 81: لا لوحة خاصة داخل «اسأل»).
     expect(screen.getByText('كم دفعت؟')).toBeTruthy();
-    expect(document.querySelector('.mds-ask-panel-amount-input')).not.toBeNull();
-    expect(document.querySelector('.mds-ask-panel-keypad')).not.toBeNull();
+    const amountField = screen.getByLabelText('أدخل المبلغ') as HTMLInputElement;
+    expect(amountField.getAttribute('inputmode')).toBe('decimal');
+    expect(document.querySelector('.mds-ask-panel-keypad')).toBeNull();
   });
 
   test('بند ما قبل النشر 4: «دفعت كهرباء» و«اشتريت قماش» تُفهمان — الفعل أمر بذاته، والبند من كلامه', async () => {

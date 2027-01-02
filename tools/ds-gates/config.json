@@ -696,6 +696,8 @@
       "إلغاء"
     ],
     "brief_verbatim_overrides": {
+      "searchFilters.quickUnder10": "micro-r7/3/10-search §1 (L07/L08، معتمد 27/12) verbatim «أقل من 10 د» (4 words); the badge/option word ceiling yields for this key only — الوكيل الثاني، FIX-LIBRARY 43، 2/1/2027",
+      "searchFilters.noResultMarket": "micro-r7/3/10-search §4.8 (P03) verbatim «لا إعلان بهذا التحديد. السبب: …»; the spec mandates the wording so the help ceiling and 24.3's lexicon yield for this key only — الوكيل الثاني، FIX-LIBRARY 43، 2/1/2027",
     "panel.install": "MICRO-PANEL-2.0 §4 (معتمد من المالك كما هو، القرار 87) verbatim «ثبّت مايكرو على هاتفك» (4 words); the badge word ceiling yields to the approved panel spec for this key only — الوكيل الثالث، جولة الإصلاح 31/12/2026",
     "panel.signInSecurityLine": "MICRO-PANEL-2.0 §3 (معتمد من المالك كما هو، القرار 87) verbatim «حساب Google، وحذف الحساب»; the spec mandates the wording so 24.3's lexicon yields for this key only — الوكيل الثالث، جولة الإصلاح 31/12/2026",
       "saveState.draft": "BRIEF 11 [مؤكد] mandates the badge text «مسودة · لم تُحفظ» verbatim (3 words); plan 8-و preamble: «إن تعارض أي حد مع الموجز، الموجز يغلب». Word-count ceiling waived for this key only; banned-phrase/lexicon checks still apply.",
@@ -935,6 +937,7 @@
     "ask-panel-options": "AskPanel",
     "market-kit-tiers": "PriceTierTable",
     "expense-categories": "QuickActions",
+    "market-row": "ToolRow",
     "market-kit-stepper": "QuantityStepper",
     "market-kit-contact": "ContactBar"
   },

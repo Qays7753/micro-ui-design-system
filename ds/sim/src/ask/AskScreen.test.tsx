@@ -384,10 +384,10 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
     typeAndSend('سجّل مصروف');
     await settle();
     expect(screen.getByText('كم دفعت؟')).toBeTruthy();
-    expect(document.querySelector('.mds-ask-panel-keypad')).not.toBeNull();
-    for (const d of ['سبعة']) {
-      fireEvent.click(screen.getByRole('button', { name: d }));
-    }
+    // القرار 81: لوحة أرقام الهاتف على الحقل — لا لوحة خاصة
+    const amountField = screen.getByLabelText('أدخل المبلغ') as HTMLInputElement;
+    expect(amountField.getAttribute('inputmode')).toBe('decimal');
+    fireEvent.change(amountField, { target: { value: '7' } });
     fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
     await settle();
