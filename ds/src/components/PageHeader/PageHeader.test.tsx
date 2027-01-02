@@ -82,7 +82,7 @@ describe('PageHeader (BRIEF 9.1, 23.16, 23.20)', () => {
     expect(PageHeaderStates).toContain('collapsedOnScroll');
   });
 
-  it('accepts the hide-amounts IconButton in its end slot (1.7 ت1: «مشروع اليوم»)', () => {
+  it('accepts the hide-amounts IconButton in its end slot (1.7 ت1: «مشروعي الآن»)', () => {
     const { container } = render(
       <PageHeader
         label={ar['nav.todayLong'].text}

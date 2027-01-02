@@ -80,7 +80,7 @@ export const arBase = {
   'badge.neutral': { kind: 'badge', text: 'محايد' },
   'badge.cancelled': { kind: 'badge', text: 'ملغى' },
   'nav.today': { kind: 'badge', text: 'اليوم' },
-  'nav.todayLong': { kind: 'badge', text: 'مشروع اليوم' },
+  'nav.todayLong': { kind: 'badge', text: 'مشروعي الآن' }  /* البند 28 (تدقيق 2/1/2027): «مشروع اليوم» قديم */,
   'nav.agenda': { kind: 'badge', text: 'المواعيد' },
   'nav.finance': { kind: 'badge', text: 'المالية' },
   'nav.orders': { kind: 'badge', text: 'الطلبات' },
