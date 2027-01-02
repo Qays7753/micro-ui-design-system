@@ -16,8 +16,22 @@ describe('PriceTierTable (BATCH2-SPECS §5.3)', () => {
     render(<PriceTierTable items={TIERS} />);
     expect(screen.getByRole('columnheader', { name: ar['tier.from'].text })).not.toBeNull();
     expect(screen.getByRole('columnheader', { name: ar['tier.to'].text })).not.toBeNull();
-    expect(screen.getByRole('columnheader', { name: ar['tier.pricePerUnit'].text })).not.toBeNull();
+    expect(screen.getByRole('columnheader', { name: ar['tier.unitPrice'].text })).not.toBeNull();
     expect(screen.getAllByRole('row').length).toBe(4); // header + 3 tiers
+  });
+
+  it('FIX-LIBRARY 83: the price column names the real unit of the listing, never a fixed «للعبوة»', () => {
+    const { container, unmount } = render(<PriceTierTable items={TIERS} unit="ربطة" unitForms={{ singular: 'ربطة', plural: 'ربطات', defined: 'الربطة' }} />);
+    expect(screen.getByRole('columnheader', { name: 'سعر الربطة' })).not.toBeNull();
+    expect(container.textContent).not.toContain('للعبوة');
+    unmount();
+    const bare = render(<PriceTierTable items={TIERS} />);
+    expect(bare.container.textContent).not.toContain('للعبوة');
+    expect(screen.getByRole('columnheader', { name: 'سعر الوحدة' })).not.toBeNull();
+    bare.unmount();
+    // without the catalog forms the unit word gets its article
+    render(<PriceTierTable items={TIERS} unit="كرتونة" />);
+    expect(screen.getByRole('columnheader', { name: 'سعر الكرتونة' })).not.toBeNull();
   });
 
   it('the LAST tier reads «فما فوق» in the إلى column', () => {
@@ -50,7 +64,7 @@ describe('PriceTierTable market options (A9 — السوق 2.1.4 + القرار 
       <PriceTierTable items={TIERS} columns="from" unit="كراتين" />,
     );
     const heads = [...container.querySelectorAll('th')].map((th) => th.textContent);
-    expect(heads).toEqual([ar['tier.quantity'].text, ar['tier.unitPrice'].text]);
+    expect(heads).toEqual([ar['tier.quantity'].text, 'سعر الكراتين']);
     const firstQty = container.querySelector('tbody tr td')?.textContent ?? '';
     expect(firstQty).toContain(ar['tier.fromQty'].text.replace('{n}', '10').replace('{unit}', 'كراتين'));
     expect(container.querySelectorAll('tbody tr td')).toHaveLength(6);

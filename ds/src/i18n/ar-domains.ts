@@ -313,7 +313,6 @@ export const arDomains = {
   'listing.byRequest': { kind: 'badge', text: 'بالطلب' },
   'tier.from': { kind: 'badge', text: 'من' },
   'tier.to': { kind: 'badge', text: 'إلى' },
-  'tier.pricePerUnit': { kind: 'badge', text: 'السعر للعبوة' },
   'tier.andAbove': { kind: 'badge', text: 'فما فوق' },
   'tier.tableName': { kind: 'title', text: 'شرائح السعر' },
   // A9 (السوق 2.1.4): عمودا from والصف المبرز (ت10 — القرار 23)
