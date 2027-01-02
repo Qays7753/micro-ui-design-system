@@ -49,20 +49,24 @@ const INCOMPLETE_DAYS = [
   { label: '29/11', value: 240 },
 ];
 
+/* البند 34 (قرار المالك 2027-01-02): «الأكثر مبيعاً» منتجات لا زبائن —
+   منتجات بذرة المحاكي نفسها بأسعارها وكمياتها الحقيقية من طلباتها. */
 const TOP5 = [
-  { label: 'مخبز الأصيل للجملة', value: 1840 },
-  { label: 'مؤسسة الخطيب للأقمشة', value: 1220 },
-  { label: 'مطعم الديوان', value: 860 },
-  { label: 'صيدلية النهر', value: 540 },
-  { label: 'مكتبة الياسمين', value: 300 },
+  { label: 'توزيعة عصاريات وصباريات', value: 600, caption: '300 قطعة' },
+  { label: 'توزيعة عرس — عصاريات وشموع', value: 450, caption: '200 قطعة' },
+  { label: 'توزيعة مطبوعة UV DTF — عصارية', value: 375, caption: '150 قطعة' },
+  { label: 'شمعة معطرة — قارورة كونكريت', value: 375, caption: '150 قطعة' },
+  { label: 'استيكر مخصص — شعار الزبون', value: 225, caption: '150 قطعة' },
 ];
 
 /* 79/ف21: سبعة عملاء (بقية عدد > 0) يُظهرون رابط «عرض الكل» —
    الرابط النصي بلا خط تحت النص وبلون brand-text وحده (R2 §6). */
+/* 79/ف21: سبعة منتجات (بقية عدد > 0) تُظهر رابط «عرض الكل» — الرابط
+   النصي بلا خط تحت النص وبلون brand-text وحده (R2 §6). */
 const TOP7 = [
   ...TOP5,
-  { label: 'مقهى الحصن', value: 240 },
-  { label: 'بقالة النور', value: 180 },
+  { label: 'صبارية — عبوة كونكريت', value: 90, caption: '45 قطعة' },
+  { label: 'صبار صغير — عبوة كونكريت', value: 36, caption: '24 قطعة' },
 ];
 
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
@@ -144,6 +148,25 @@ function ChartBarsGarden() {
           <ChartBars label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} items={DAYS} />
         </Surface>
       </div>
+      {/* البند 92 (المالك 2027-01-02): مشاهدات الإعلان — الأعداد بلا
+          «د» (رمز count)، والشارة عند الطرفين داخل الشاشة. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">مشاهدات الإعلان، آخر 7 أيام</span>
+        <Surface>
+          <ChartBars
+            label="مشاهدات الإعلان، آخر 7 أيام"
+            items={[
+              { label: 'سبت', value: 85 },
+              { label: 'أحد', value: 120 },
+              { label: 'إثنين', value: 64 },
+              { label: 'ثلاثاء', value: 142 },
+              { label: 'أربعاء', value: 96 },
+              { label: 'خميس', value: 188 },
+              { label: 'الجمعة', value: 121 },
+            ]}
+            count
+          />
+        </Surface>
+      </div>
       {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
           يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
           لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
@@ -208,25 +231,43 @@ function ChartRankedGarden() {
   return (
     <div className="lab-row lab-row--full" data-ds-check="chart-ranked-all"><span className="lab-label">{t('state.normal')}</span>
       <Surface>
-        <ChartRanked label="أعلى 5 زبائن بالقيمة هذا الشهر" items={TOP5} onPress={() => press('الكل')} />
+        <ChartRanked label="الأكثر مبيعاً هذا الشهر" items={TOP5} onPress={() => press('الكل')} />
       </Surface>
       <Surface>
-        <ChartRanked label="أعلى الزبائن هذا الشهر" items={TOP7} onPress={() => press('الكل')} />
+        <ChartRanked label="الأكثر مبيعاً هذا الشهر" items={TOP7} onPress={() => press('الكل')} />
       </Surface>
       <PressLog text={log} />
     </div>
   );
 }
 
+/* البند 92 (المالك 2027-01-02): ChartLine عاد للمكتبة (الدفعة ج من
+   لوحة الإدارة): مشاهدات الإعلان — الأعداد بلا «د» برمز count،
+   والشارة داخل الشاشة عند الطرفين، والقيمة غير المعروفة تقطع الخط. */
 function ChartLineGarden() {
   const [log, press] = usePressLog();
+  const VIEWS = Array.from({ length: 30 }, (_, i) => ({
+    label: `${i + 1}/12/2026`,
+    value: Math.round(24 + i * 1.2 + 11 * Math.sin(i * 1.7)),
+  }));
   return (
-    <div className="lab-row lab-row--full">
-      <p className="lab-note">قديم — ينتظر قرار المالك بالحذف (القسم 5 من ROUND-FIX): لا يُستعمل في شاشة معتمدة الآن ولا في مكان جديد.</p><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => press('اسأل عن هذا')}>
-        <ChartLine items={YEAR} />
-      </ChartCard>
-      <PressLog text={log} />
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مشاهدات الإعلان، آخر 30 يوماً</span>
+        <ChartCard label="مشاهدات الإعلان، آخر 30 يوماً" onPress={() => press('اسأل عن هذا')}>
+          <ChartLine items={VIEWS} count />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => press('اسأل عن هذا')}>
+          <ChartLine items={YEAR} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قيمة غير معروفة</span>
+        <ChartCard label="مشاهدات الإعلان، آخر 30 يوماً" onPress={() => press('اسأل عن هذا')}>
+          <ChartLine items={VIEWS.map((d, i) => (i >= 12 && i <= 15 ? { ...d, value: null } : d))} count />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full" role="status"><PressLog text={log} /></div>
     </div>
   );
 }

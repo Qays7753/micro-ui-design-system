@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, formatMoney, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaDownIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, StartArt, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, Switch, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, PickerSteeringIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, ProjectsBadgeIcon, ProfileIcon, ToolsCalcIcon, InstallFillIcon, ArrowNextIcon, InfoIcon, DeviceIcon, SafetyShieldIcon, UserSwitchIcon, UserPlusIcon, HelpFillIcon, NotifyFillIcon, ChevronDownIcon, SegmentedControl, Sheet, Skeleton, SlideName, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, ChartIcon, AdminFrame, SplitView, t, overrideTexts, resetTextOverrides, ar } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, parseDateParts, MonthGrid, DatePicker, DateLine, PartyPicker, FundPicker, PhotoUploader, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -825,6 +825,8 @@ const NOTIF_DEMO_IDS = {
   const [searchDemo, setSearchDemo] = useState('');
   const [noteDemo, setNoteDemo] = useState('');
   const [amountDemo, setAmountDemo] = useState('');
+  /* البند 86: قيمة عيّنة «الرقم المكتوب» في نموذج البيع. */
+  const [writtenDemo, setWrittenDemo] = useState('12.500');
   // 4.7 — the AmountKeypad demo: the field above, the pad below (its keys
   // APPLY to the value; the long backspace press clears it — §1.4).
   const [keypadValue, setKeypadValue] = useState('');
@@ -996,6 +998,13 @@ const NOTIF_DEMO_IDS = {
      والأرصدة نقد 271.250 وحساب 324.250 وربح الشهر 412.000. */
   const [editSheetOpen, setEditSheetOpen] = useState(false);
   const [cancelSheetOpen, setCancelSheetOpen] = useState(false);
+  /* البند 36: بند في نموذج البيع — صف ObjectRow يُضغط فيفتح ورقة
+     «تعديل البند» (الوصف والعدّاد وسعر الوحدة — P-62 وconf94 ب3). */
+  const [saleLineOpen, setSaleLineOpen] = useState(false);
+  const [saleLineQty, setSaleLineQty] = useState(1);
+  const [saleLinePrice, setSaleLinePrice] = useState('7.500');
+  /* المجموع = الكمية × سعر الوحدة (فلساً) — كما يحسبه النموذج. */
+  const saleLineTotal = `${((Math.round(Number.parseFloat(saleLinePrice || '0') * 1000) || 0) * saleLineQty) / 1000}`;
   const [editAmount, setEditAmount] = useState('7.000');
   const [editFund, setEditFund] = useState('cash');
   const editFils = Math.round(Number.parseFloat(editAmount || '0') * 1000) || 0;
@@ -2429,6 +2438,39 @@ const NOTIF_DEMO_IDS = {
                     <Button variant="secondary" mode="canvas" stretch onPress={() => setCancelSheetOpen(false)}>رجوع</Button>
                     <Button variant="danger" stretch onPress={() => setToastText('أُلغيت الحركة')}>ألغِ الحركة</Button>
                   </div>
+                </Sheet>
+              ) : null}
+            </div>
+          </div>
+        </section>
+
+        {/* ---- البند 36: بند في نموذج البيع (ObjectRow + ورقة التعديل) ---- */}
+        <section className="lab-section" id="sale-line">
+          <h2 className="lab-title">بند في نموذج البيع<span className="lab-tech">ObjectRow + Sheet</span></h2>
+          {/* conf94 ب3 + P-62 (البند 36): صف البند ObjectRow قابل للضغط
+              يفتح ورقة «تعديل البند» — الوصف والكمية والسعر داخل الورقة،
+              لا عدّاد داخل الصف. الضغط يعيد فتح التعديل، والحفظ يحدّث
+              الصف (المجموع = الكمية × سعر الوحدة). */}
+          <div className="lab-row lab-row--full" data-ds-check="sale-line">
+            <span className="lab-label">البند يُضغط فيفتح ورقة «تعديل البند»</span>
+            <div className="lab-sheet-stage">
+              <Surface>
+                <ObjectRow
+                  label="طقم شموع معطرة — 3 عطور"
+                  caption={<span>{`${saleLineQty} طقم · `}<Money value={saleLineTotal} /></span>}
+                  value={<Money value={saleLineTotal} />}
+                  leading={false}
+                  onPress={() => setSaleLineOpen(true)}
+                />
+              </Surface>
+              {saleLineOpen ? (
+                <Sheet label="تعديل البند" size="full" onDismiss={() => setSaleLineOpen(false)}>
+                  <p className="lab-note">التعديل لهذا الطلب فقط</p>
+                  <TextField label="الوصف" value="طقم شموع معطرة — 3 عطور" onChange={() => setToastText('غيّرت الوصف')} />
+                  <QuantityStepper label="الكمية" value={saleLineQty} fractional min={0} unit="طقم" onChange={(n) => { if (n > 0) setSaleLineQty(n); }} />
+                  <AmountField label="سعر البيع للوحدة" value={saleLinePrice} onChange={setSaleLinePrice} />
+                  <Button variant="text" onPress={() => { setSaleLineOpen(false); setToastText('حُذف البند'); }}>حذف البند</Button>
+                  <ActionBar label="حفظ" onPress={() => setSaleLineOpen(false)} />
                 </Sheet>
               ) : null}
             </div>
@@ -4081,8 +4123,18 @@ const NOTIF_DEMO_IDS = {
         <section className="lab-section" id="page-header">
           <h2 className="lab-title">{t('lab.h.pageHeader')}<span className="lab-tech">{t('title.pageHeader')}</span></h2>
           <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.mainScreens')}</span>
+            <span className="lab-label">الشاشات الفرعية — سهم وعنوان (ج5)</span>
             <div className="lab-bar-stage" data-ds-check="page-header">
+              {/* البند 21 (تدقيق 2/1/2027): رأس الصفحة المعتمد سهم وعنوان
+                  فقط — لا زر «عملية جديدة» في الرأس؛ الإنشاء عبر ورقة
+                  العمليات السريعة (4.2). ج5 (الملحق 1.6): الرجوع IconButton
+                  بأيقونة back بذيل السهم، لا رابط نصي. */}
+              <PageHeader label={t('title.movements')} leading={<IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))}><ArrowNextIcon /> {/* D9: سهم الرجوع بذيل */}</IconButton>} />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">قديم — زر «عملية جديدة» في الرأس (خيار د1/هـ2 أُلغي بتدقيق 2/1: الإنشاء عبر ورقة العمليات السريعة)</span>
+            <div className="lab-bar-stage">
               {/* MA3.13 (MANAGE §3.13): the creation action in the title
                   line's end — the manage «عملية جديدة» button: secondary
                   sm on canvas (ت3: surface fill + hairline edge), the plus
@@ -5078,6 +5130,15 @@ const NOTIF_DEMO_IDS = {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.default')}</span>
             <AmountField label="المبلغ" value={amountDemo} onChange={setAmountDemo} data-ds-check="amount-field" />
+          </div>
+          {/* البند 86 (قرار المالك: لوحة أرقام الهاتف): تحت الحقل في
+              نموذج البيع سطر «الرقم المكتوب» بالكلمات — الرقم الذي
+              كتبته يقرأ كلاماً (منسّق المكتبة نفسه: formatMoney.aria)،
+              ويتبدل مع كل كتابة. */}
+          <div className="lab-row lab-row--full" data-ds-check="amount-field-written">
+            <span className="lab-label">نموذج البيع: سطر «الرقم المكتوب» بالكلمات تحت الحقل</span>
+            <AmountField label="المبلغ" value={writtenDemo} onChange={setWrittenDemo} />
+            <p className="lab-note">الرقم المكتوب: {formatMoney(writtenDemo, { texts: getMoneyTexts() }).aria}</p>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.errorRow')}</span>
