@@ -1,0 +1,2255 @@
+From cffe43d96b7e958a1e287c153ed5a4dcac8fea55 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 2 Jan 2027 10:49:35 +0000
+Subject: [PATCH] =?UTF-8?q?feat(OrdersCalendar):=20=D8=AA=D9=82=D9=88?=
+ =?UTF-8?q?=D9=8A=D9=85=20=D8=A7=D9=84=D8=B7=D9=84=D8=A8=D8=A7=D8=AA=20?=
+ =?UTF-8?q?=D9=86=D8=B3=D8=AE=D8=A9=20=D9=88=D8=A7=D8=AD=D8=AF=D8=A9=20?=
+ =?UTF-8?q?=E2=80=94=20=D9=86=D9=8F=D9=82=D9=84=20=D9=85=D9=86=20=D8=A7?=
+ =?UTF-8?q?=D9=84=D9=85=D8=AD=D8=A7=D9=83=D9=8A=20=D8=A5=D9=84=D9=89=20?=
+ =?UTF-8?q?=D8=A7=D9=84=D9=85=D9=83=D8=AA=D8=A8=D8=A9=20=D9=88=D8=A7=D9=84?=
+ =?UTF-8?q?=D9=85=D8=AD=D8=A7=D9=83=D9=8A=20=D9=8A=D8=B3=D8=AA=D8=AF=D8=B9?=
+ =?UTF-8?q?=D9=8A=D9=87?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01H7uzc6YuNaBfd1wYUXFqSN
+---
+ ds/lab/src/domains/orders.tsx                 |  24 +-
+ ds/lab/src/gallery/index.ts                   |   2 +-
+ ds/lab/src/gallery/navigation.ts              |   5 +-
+ ds/lab/src/samples/orders-calendar.tsx        |  88 ++++
+ ds/lab/src/screens/navigation/orders.css      |  30 ++
+ ds/lab/src/screens/navigation/orders.tsx      |  47 +++
+ ds/sim/src/screens/delivery-day.test.tsx      |   4 +-
+ ds/sim/src/screens/orders-calendar.test.tsx   |  10 +-
+ ds/sim/src/screens/orders-day.test.tsx        |  32 +-
+ ds/sim/src/screens/owner/OrdersScreen.tsx     | 392 +++---------------
+ .../src/screens/owner/firstProject.test.tsx   |   4 +-
+ ds/sim/src/screens/screens.test.tsx           |   4 +-
+ ds/sim/src/sim.css                            | 185 +--------
+ ds/sim/tools/touch_audit.py                   |  24 +-
+ ds/src/components/AgendaList/AgendaList.css   |   2 +
+ .../OrdersCalendar/OrdersCalendar.css         | 171 ++++++++
+ .../OrdersCalendar/OrdersCalendar.states.ts   |   4 +
+ .../OrdersCalendar/OrdersCalendar.test.tsx    |  70 ++++
+ .../OrdersCalendar/OrdersCalendar.tsx         | 353 ++++++++++++++++
+ .../OrdersCalendar/OrdersCalendar.types.ts    |  44 ++
+ ds/src/components/OrdersCalendar/README.md    |  21 +
+ ds/src/components/OrdersCalendar/index.ts     |   3 +
+ ds/src/domains.ts                             |   1 +
+ ds/src/i18n/ar.ts                             |   7 +
+ tools/ds-gates/measure-c3-item2.py            |  12 +-
+ tools/ds-gates/measure-c3-item3.py            |  16 +-
+ tools/ds-gates/probe-3-period-bar.py          |   2 +-
+ tools/ds-gates/probe-r4-order-time.py         |   2 +-
+ tools/ds-gates/probe-week-fold.py             |  24 +-
+ tools/host-check.py                           |   2 +-
+ 30 files changed, 993 insertions(+), 592 deletions(-)
+ create mode 100644 ds/lab/src/samples/orders-calendar.tsx
+ create mode 100644 ds/lab/src/screens/navigation/orders.css
+ create mode 100644 ds/lab/src/screens/navigation/orders.tsx
+ create mode 100644 ds/src/components/OrdersCalendar/OrdersCalendar.css
+ create mode 100644 ds/src/components/OrdersCalendar/OrdersCalendar.states.ts
+ create mode 100644 ds/src/components/OrdersCalendar/OrdersCalendar.test.tsx
+ create mode 100644 ds/src/components/OrdersCalendar/OrdersCalendar.tsx
+ create mode 100644 ds/src/components/OrdersCalendar/OrdersCalendar.types.ts
+ create mode 100644 ds/src/components/OrdersCalendar/README.md
+ create mode 100644 ds/src/components/OrdersCalendar/index.ts
+
+diff --git a/ds/lab/src/domains/orders.tsx b/ds/lab/src/domains/orders.tsx
+index 076a71c3f..eeb3e72e5 100644
+--- a/ds/lab/src/domains/orders.tsx
++++ b/ds/lab/src/domains/orders.tsx
+@@ -9,9 +9,11 @@
+  * stage-4 pieces do NOT exist yet — their places are left and listed in
+  * REPORT-B under «يُكمَّل بعد الدمج».
+  */
+-import { useState } from 'react';
++import { useCallback, useRef, useState } from 'react';
+ import {AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText, IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField, Section, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon, formatPeriod } from '@micro/ds';
+ import type { DomainSection } from './index';
++import { OrdersCalendarSample } from '../samples/orders-calendar';
++import '../screens/navigation/orders.css';
+ import { usePressLog, PressLog } from '../press-log';
+ 
+ const WEEK = [
+@@ -75,6 +77,10 @@ function WeekStripGarden() {
+   const [pickedError, setPickedError] = useState('2026-11-27');
+   return (
+     <div>
++      {/* كما يظهر في شاشة «الطلبات» قبل أول طلب: أيام بلا نقاط. */}
++      <div className="lab-row lab-row--full"><span className="lab-label">قبل أول طلب</span>
++        <WeekStrip className="mds-week-strip--contained" items={WEEK.map(({ date }) => ({ date }))} value={picked} today="2026-11-27" weekStart={0} onChange={setPicked} />
++      </div>
+       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+         <WeekStrip className="mds-week-strip--contained" items={WEEK} value={picked} today="2026-11-27" onChange={(v) => { setPicked(v); setPresses((n) => n + 1); }} />
+       </div>
+@@ -91,6 +97,21 @@ function WeekStripGarden() {
+   );
+ }
+ 
++/** تقويم الطلبات: المكوّن نفسه الذي يستدعيه المحاكي، داخل نافذة تتمرر. */
++function OrdersCalendarGarden() {
++  const stage = useRef<HTMLDivElement | null>(null);
++  const scroller = useCallback(() => stage.current, []);
++  const [said, setSaid] = useState('');
++  return (
++    <div>
++      <div className="lab-orders-stage" ref={stage} data-ds-check="orders-calendar">
++        <OrdersCalendarSample className="lab-orders-body" scroller={scroller} say={setSaid} style={{ '--mds-ordcal-bar-h': '0px' } as React.CSSProperties} />
++      </div>
++      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{said || 'مرّر لينطوي الشهر إلى أسبوع'}</span></div>
++    </div>
++  );
++}
++
+ function DayTimelineGarden() {
+   const [opened, setOpen] = useState('');
+   const [presses, setPresses] = useState(0);
+@@ -332,6 +353,7 @@ function OrdersCompose() {
+ 
+ export const ordersSections: DomainSection[] = [
+   { id: 'order-card', name: t('lab.h.orderCard'), content: <OrderCardGarden /> },
++  { id: 'orders-calendar', name: 'تقويم الطلبات', content: <OrdersCalendarGarden /> },
+   { id: 'week-strip', name: t('lab.h.weekStrip'), content: <WeekStripGarden /> },
+   { id: 'day-timeline', name: t('lab.h.dayTimeline'), content: <DayTimelineGarden /> },
+   { id: 'agenda-list', name: t('lab.h.agendaList'), content: <AgendaListGarden /> },
+diff --git a/ds/lab/src/gallery/index.ts b/ds/lab/src/gallery/index.ts
+index aa5d2e18a..980fab4fa 100644
+--- a/ds/lab/src/gallery/index.ts
++++ b/ds/lab/src/gallery/index.ts
+@@ -62,7 +62,7 @@ const SEQ: Readonly<Record<string, number>> = {
+   'start-art': 66, 'step-list': 67, 'google-sign-in-slot': 68, controls: 69, money: 70,
+   'money-quad': 71, 'payment-progress': 72, 'needs-you': 73, statement: 74, 'chart-bars': 75,
+   'chart-ranked': 76, 'chart-stacked': 77, 'chart-balance': 78, 'chart-quad': 79,
+-  'chart-ring': 80, 'chart-tanks': 81, 'month-grid': 82, 'week-strip': 83, 'agenda-list': 84,
++  'chart-ring': 80, 'chart-tanks': 81, 'orders-calendar': 81.5, 'month-grid': 82, 'week-strip': 83, 'agenda-list': 84,
+   'date-picker': 85, 'period-switcher': 86, 'slot-picker': 87, 'listing-card': 88,
+   'categories-grid': 89, gallery: 90, 'market-kit-tiers': 91, 'market-kit-stepper': 92,
+   'contact-bar': 93, 'market-kit-contact': 94, 'listing-header': 95, 'place-line': 96,
+diff --git a/ds/lab/src/gallery/navigation.ts b/ds/lab/src/gallery/navigation.ts
+index 9a4c14287..f0b138337 100644
+--- a/ds/lab/src/gallery/navigation.ts
++++ b/ds/lab/src/gallery/navigation.ts
+@@ -29,8 +29,9 @@ export const GROUPS: AreaGroupDef[] = [
+   },
+   {
+     id: 'calendar', name: 'التقويم والمواعيد', items: [
+-      ['month-grid', 'تقويم الشهر'],
+-      ['week-strip', 'شريط الأسبوع'],
++      ['orders-calendar', 'تقويم الطلبات'],
++      ['month-grid', 'اختيار يوم أو مدة'],
++      ['week-strip', 'أسبوع مشروع بلا طلبات'],
+       ['agenda-list', 'قائمة الأيام'],
+       ['date-picker', 'اختيار التاريخ'],
+       ['period-switcher', 'تبديل الفترة'],
+diff --git a/ds/lab/src/samples/orders-calendar.tsx b/ds/lab/src/samples/orders-calendar.tsx
+new file mode 100644
+index 000000000..6cc447c2c
+--- /dev/null
++++ b/ds/lab/src/samples/orders-calendar.tsx
+@@ -0,0 +1,88 @@
++/**
++ * بيانات تقويم الطلبات وحالته في المختبر. الشكل كله من OrdersCalendar في
++ * المكتبة، وهو نفسه ما تستدعيه شاشة «الطلبات» في المحاكي: هنا بيانات فقط.
++ */
++import { useState } from 'react';
++import { AgendaList, OrdersCalendar } from '@micro/ds';
++import type { OrderRowProps, OrdersCalendarProps, OrdersCalendarView } from '@micro/ds';
++
++const TODAY = '2026-11-27';
++type Seed = readonly [id: string, day: string, time: string, title: string, qty: string, customer: string, duration?: string];
++
++const ORDERS: readonly Seed[] = [
++  ['1205', '2026-11-14', '11:00 ص', 'شمعة معطرة — قارورة كونكريت', '× 40', 'سلمى الحوراني'],
++  ['1206', '2026-11-20', '4:00 م', 'توزيعة عصاريات وصباريات', '× 60', 'خالد الزعبي'],
++  ['1209', '2026-11-26', '12:00 م', 'صبارية — عبوة كونكريت', '× 80', 'رنا العبادي'],
++  ['1226', TODAY, '9:00 ص', 'توزيعة عصارية — عبوة كونكريت', '× 150', 'رنا العبادي'],
++  ['1227', TODAY, '9:30 ص', 'شمعة معطرة — قارورة كونكريت', '× 200', 'سلمى الحوراني'],
++  ['1228', TODAY, '10:00 ص', 'صبارية — عبوة كونكريت', '× 300', 'خالد الزعبي'],
++  ['1229', TODAY, '10:30 ص', 'استيكر مخصص — شعار الزبون', '× 150', 'أبو محمد (محل النور للهدايا)'],
++  ['1210', TODAY, '11:00 ص', 'جلسة اختيار — عينات الأعراس', '', 'سلمى الحوراني', '45 دقيقة'],
++  ['1230', TODAY, '12:00 م', 'توزيعة عصاريات وصباريات', '× 200', 'رنا العبادي'],
++  ['1232', TODAY, '1:00 م', 'توزيعة كونكريت مخصصة — شكل الزبون', '× 150', 'خالد الزعبي'],
++  ['1234', TODAY, '2:00 م', 'توزيعة عرس — عصاريات وشموع', '× 300', 'رنا العبادي', '45 دقيقة'],
++  ['1240', '2026-11-28', '10:00 ص', 'صبار صغير — عبوة كونكريت', '× 20', 'خالد الزعبي'],
++  ['1241', '2026-11-29', '1:00 م', 'استيكر مخصص — شعار الزبون', '× 150', 'سلمى الحوراني'],
++  ['1242', '2026-11-30', '5:00 م', 'شمعة معطرة — قارورة كونكريت', '× 30', 'رنا العبادي'],
++];
++
++const dmy = (iso: string) => iso.split('-').reverse().join('/');
++const countText = (n: number) =>
++  n === 0 ? 'لا طلبات' : n === 1 ? 'طلب واحد' : n === 2 ? 'طلبان' : n <= 10 ? `${n} طلبات` : `${n} طلبًا`;
++
++const ITEMS = Object.fromEntries(
++  ORDERS.map(([, day]) => [dmy(day), { count: ORDERS.filter((o) => o[1] === day).length, attention: false }]),
++);
++
++export function OrdersCalendarSample({
++  say = () => undefined,
++  ...host
++}: { say?: (text: string) => void } & Partial<OrdersCalendarProps>) {
++  const [day, setDay] = useState(TODAY);
++  const [view, setView] = useState<OrdersCalendarView>('calendar');
++  const rowOf = ([id, , time, title, qty, customer, duration]: Seed): OrderRowProps => ({
++    label: title,
++    labelLines: 2,
++    density: 'tight',
++    caption: [qty, customer, `طلب ${id}`].filter(Boolean),
++    value: time,
++    ...(duration ? { extraStatus: { label: duration, tone: 'neutral' as const } } : {}),
++    onPress: () => say(`طلب ${id}`),
++  });
++  const ofDay = (iso: string) => ORDERS.filter((o) => o[1] === iso);
++  const upcoming = [
++    { iso: TODAY, label: 'اليوم', today: true },
++    { iso: '2026-11-28', label: 'غداً' },
++    { iso: '2026-11-29', label: 'الأحد 29/11' },
++    { iso: '2026-11-30', label: 'الاثنين 30/11' },
++  ];
++  return (
++    <OrdersCalendar
++      view={view}
++      value={day}
++      today={TODAY}
++      max="31/12/2027"
++      items={ITEMS}
++      countText={countText(ofDay(day).length)}
++      rows={ofDay(day).map((o) => ({ id: o[0], row: rowOf(o) }))}
++      onChange={setDay}
++      onAdd={() => say('طلب جديد')}
++      onProducts={() => say('المنتجات')}
++      onViewChange={setView}
++      {...host}
++    >
++      <AgendaList
++        tight
++        mark={false}
++        items={upcoming.map(({ iso, ...head }) => ({
++          ...head,
++          count: countText(ofDay(iso).length),
++          date: iso,
++          rows: ofDay(iso).map((o) => ({ label: o[3], time: o[2], detail: rowOf(o) })),
++        }))}
++        initialDate={TODAY}
++        headerFormat="numeric"
++      />
++    </OrdersCalendar>
++  );
++}
+diff --git a/ds/lab/src/screens/navigation/orders.css b/ds/lab/src/screens/navigation/orders.css
+new file mode 100644
+index 000000000..f8fdb5341
+--- /dev/null
++++ b/ds/lab/src/screens/navigation/orders.css
+@@ -0,0 +1,30 @@
++/* ما يخص المضيف وحده: الصفحة وهامشها وثبات الشريط. الباقي من المكتبة. */
++.lab-orders {
++  min-height: 100dvh;
++  background: var(--mds-color-canvas);
++}
++
++.lab-orders > .mds-context-bar {
++  position: sticky;
++  top: 0;
++}
++
++.lab-orders-body {
++  padding-inline: var(--mds-layout-screen-margin-phone);
++  padding-block-end: var(--mds-layout-scroll-end-padding);
++}
++
++.lab-orders-foot {
++  position: fixed;
++  inset-inline: 0;
++  bottom: 0;
++  z-index: var(--mds-layer-bars);
++}
++
++/* نموذج المعرض: نافذة هاتف تتمرر لحالها، فينطوي الشهر داخلها. */
++.lab-orders-stage {
++  height: 560px;
++  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
++  overflow-y: auto;
++  background: var(--mds-color-canvas);
++}
+diff --git a/ds/lab/src/screens/navigation/orders.tsx b/ds/lab/src/screens/navigation/orders.tsx
+new file mode 100644
+index 000000000..6d059a325
+--- /dev/null
++++ b/ds/lab/src/screens/navigation/orders.tsx
+@@ -0,0 +1,47 @@
++/**
++ * «الطلبات»: تقويم الطلبات من المكتبة كما يستدعيه المحاكي، تحت الشريط
++ * العلوي وفوق التبويبات، بتمرير الصفحة نفسها.
++ */
++import { useState } from 'react';
++import {
++  AskButton, ContextBar, IconButton, MenuIcon, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon,
++  NavTodayIcon, NotificationsButton, TabBar, TabBarTab,
++} from '@micro/ds';
++import { OrdersCalendarSample } from '../../samples/orders-calendar';
++import './orders.css';
++
++export const SCREEN_NAME = 'الطلبات';
++
++const barOf = (root: HTMLElement) =>
++  root.closest('.lab-orders')?.querySelector<HTMLElement>('.mds-context-bar') ?? null;
++
++export default function OrdersScreen() {
++  const [said, setSaid] = useState('');
++  return (
++    <div className="lab-orders">
++      <ContextBar
++        label="الطلبات"
++        variant="main"
++        search={{}}
++        leading={<IconButton variant="secondary" label="القائمة" onPress={() => setSaid('القائمة')}><MenuIcon /></IconButton>}
++        trailing={(
++          <>
++            <NotificationsButton value={3} onPress={() => setSaid('الإشعارات')} />
++            <AskButton showLabel={false} onPress={() => setSaid('اسأل مايكرو')} />
++          </>
++        )}
++      />
++      <OrdersCalendarSample className="lab-orders-body" say={setSaid} contextBar={barOf} />
++      <p className="mds-visually-hidden" role="status">{said}</p>
++      <div className="lab-orders-foot">
++      <TabBar value={1} onChange={() => undefined}>
++        <TabBarTab label="المالية" icon={NavFinanceIcon} onPress={() => setSaid('المالية')} />
++        <TabBarTab label="الطلبات" icon={NavOrdersIcon} selected onPress={() => undefined} />
++        <TabBarTab label="مشروعي الآن" icon={NavTodayIcon} onPress={() => setSaid('مشروعي الآن')} />
++        <TabBarTab label="التوصيل" icon={NavDeliveryIcon} onPress={() => setSaid('التوصيل')} />
++        <TabBarTab label="السوق" icon={NavMarketIcon} onPress={() => setSaid('السوق')} />
++      </TabBar>
++      </div>
++    </div>
++  );
++}
+diff --git a/ds/sim/src/screens/delivery-day.test.tsx b/ds/sim/src/screens/delivery-day.test.tsx
+index 14c28312d..2bb51cbb3 100644
+--- a/ds/sim/src/screens/delivery-day.test.tsx
++++ b/ds/sim/src/screens/delivery-day.test.tsx
+@@ -274,7 +274,7 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
+     // قراءة الرأس (75(د): كلمة «اليوم» فيه).
+     await act(async () => { await new Promise((r) => setTimeout(r, 250)); });
+     // القرار 75(د): جاهزية «الطلبات» كلمة «اليوم» في رأس قسمها المدمج.
+-    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
++    await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
+     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
+     // كثافة اليوم (26/12/2026): العنوان نفسه تحمله 1235 اليوم و1212 في
+     // يوم 1/12 — الصف المطلوب هو 1192 بعينه (رنا، تلاع العلي) فيُمسك
+@@ -465,7 +465,7 @@ describe('S-توصيل — O-06 وO-16', () => {
+     const ordersTab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
+     await press(ordersTab);
+     await act(async () => { await new Promise((r) => setTimeout(r, 250)); });
+-    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
++    await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
+     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
+     /* الصف OrderRow (جولة المكوّنات، البند 2أ): الضغط على عموده الداخلي. */
+     const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت/))
+diff --git a/ds/sim/src/screens/orders-calendar.test.tsx b/ds/sim/src/screens/orders-calendar.test.tsx
+index f31c0b211..b95b20a32 100644
+--- a/ds/sim/src/screens/orders-calendar.test.tsx
++++ b/ds/sim/src/screens/orders-calendar.test.tsx
+@@ -75,10 +75,10 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا
+     expect(todayCell.className).toContain('mds-month-cell-button--selected');
+     expect(todayCell.className).toContain('mds-month-cell-button--today');
+     // العنوان (أ5): النقطة وكلمة «اليوم» والعدد العربي — 13 طلبًا (كثافة اليوم)
+-    const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
++    const hd = document.querySelector('.mds-ordcal-hd') as HTMLElement;
+     expect(hd).toBeTruthy();
+     expect(hd.getAttribute('data-ds-signal-line')).toBe('l6-today');
+-    expect(hd.querySelector('.sim-today-dot')).toBeTruthy();
++    expect(hd.querySelector('.mds-ordcal-dot')).toBeTruthy();
+     expect(hd.textContent).toContain('اليوم');
+     expect(hd.textContent).toContain('13 طلبًا');
+   });
+@@ -90,7 +90,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا
+     await press(day29);
+     expect(stateRef?.selectedDate).toBe('2026-11-29');
+     // العنوان: «الأحد 29/11» + «طلب واحد» + زر «العودة إلى اليوم» (لا شارة متأخرة)
+-    const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
++    const hd = document.querySelector('.mds-ordcal-hd') as HTMLElement;
+     expect(hd.textContent).toContain('29/11');
+     expect(hd.textContent).toContain('طلب واحد');
+     const back = screen.getByRole('button', { name: 'العودة إلى اليوم' }) as HTMLElement;
+@@ -148,7 +148,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا
+     // 1/12 صار يوم الـ15 طلبًا (الوكيل الرابع — بيانات Zman Greens):
+     // السهم يختار أول الشهر والقائمة له — العنوان يوم الـ15 طلبًا وصفوفه فيه
+     // (العدّ يستثني صفوف الخروج h15: طلبا 27/11 يظهران يلفحان 120 قبل السقوط)
+-    const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
++    const hd = document.querySelector('.mds-ordcal-hd') as HTMLElement;
+     expect(hd.textContent).toContain('الثلاثاء 01/12');
+     expect(hd.textContent).toContain('15 طلب');
+     const staying = [...document.querySelectorAll('.mds-order-row')].filter(
+@@ -178,7 +178,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا
+     mount();
+     // لا حالة شهر مستقلة: الشهر مشتق من selectedDate في كل شيء
+     // (data-month فوق) — ولا صفات الطيّ القديمة على الجسم
+-    const body = document.querySelector('.sim-ordcal') as HTMLElement;
++    const body = document.querySelector('.mds-ordcal') as HTMLElement;
+     expect(body.hasAttribute('data-month-collapsed')).toBe(false);
+     expect(document.querySelector('.sim-ord-day-region')).toBeNull();
+     expect(document.querySelector('.sim-ord-day-head')).toBeNull();
+diff --git a/ds/sim/src/screens/orders-day.test.tsx b/ds/sim/src/screens/orders-day.test.tsx
+index ccac30d51..74560d5a1 100644
+--- a/ds/sim/src/screens/orders-day.test.tsx
++++ b/ds/sim/src/screens/orders-day.test.tsx
+@@ -70,7 +70,7 @@ async function ownerOrders() {
+   // انتظار جاهزية الشاشة نفسها (انتقال التبويب يركّبها بعد اللمسة) —
+   // القرار 81أ: جاهزية «الطلبات» كلمة «اليوم» في عنوان اليوم الجديد
+   // (العنوان 48 دائماً والعدد بجانبه).
+-  await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
++  await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
+ }
+ 
+ /** بلاطة التبديل بين طريقتي العرض (4.1) — اسمها حسب الوجهة؛ تُنتظر
+@@ -433,7 +433,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل
+     await press(tab);
+     // انتظار جاهزية الشاشة بعد انتقال التبويب (بطلها أول عنوانها).
+     // القرار 81أ: جاهزية «الطلبات» كلمة «اليوم» في عنوانها الجديد.
+-    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
++    await screen.findByText('اليوم', { selector: '.mds-ordcal-hd-today' });
+     // المواعيد من اليوم فصاعدًا تحمل طلبات الريف
+     await switchView('list');
+     const body = document.body.textContent ?? '';
+@@ -491,21 +491,21 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير
+     // القائمة تفتح على صف الأدوات نفسه (الشهر بسهميه ثم + الداكن فالمنتجات
+     // فزر العرض) — مبدّل واحد لا زرين نصيين.
+     expect(document.querySelector('.sim-view-toggle-row')).toBeNull();
+-    const toolsRow = () => document.querySelector('.sim-ordcal-tools');
++    const toolsRow = () => document.querySelector('.mds-ordcal-tools');
+     // مواضع الأزرار قبل التبديل — MICRO-R7 (2/09 §ب، قرار المالك
+     // «اليمين هو التالي»): «التالي» أولاً على اليمين و«السابق» آخره،
+     // ووسط الشريط زر الرجوع لليوم (onToday إلى backToToday — srNow
+     // «{label}، العودة إلى اليوم» كما النموذج).
+-    const posBefore = [...document.querySelectorAll('.sim-ordcal-tools button')]
++    const posBefore = [...document.querySelectorAll('.mds-ordcal-tools button')]
+       .map((b) => b.getAttribute('aria-label'));
+     expect(posBefore).toEqual(['الشهر التالي', '11/2026، العودة إلى اليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
+     await switchView('list');
+     // نفس الصف ما زال في مكانه (لا صف يتيم ولا أزرار نصية)
+-    expect(document.querySelector('.sim-ordcal-tools')).toBe(toolsRow());
++    expect(document.querySelector('.mds-ordcal-tools')).toBe(toolsRow());
+     expect(document.querySelector('.sim-actions-row')).toBeNull();
+-    expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-ordcal-tools")).toBeTruthy();
++    expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .mds-ordcal-tools")).toBeTruthy();
+     // والزر الأخير وحده بدل أيقونته وعنوانه
+-    const posAfter = [...document.querySelectorAll('.sim-ordcal-tools button')]
++    const posAfter = [...document.querySelectorAll('.mds-ordcal-tools button')]
+       .map((b) => b.getAttribute('aria-label'));
+     expect(posAfter).toEqual(['الشهر التالي', '11/2026، العودة إلى اليوم', 'الشهر السابق', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كتقويم']);
+     const toggle = screen.getByRole('button', { name: 'اعرض كتقويم' });
+@@ -516,21 +516,21 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير
+     await ownerOrders();
+     // لا سطر منفصل فوق التقويم: مساحة L6 القديمة حُذفت كلها
+     expect(document.querySelector('[data-section-kind="now"]')).toBeNull();
+-    expect(document.querySelectorAll('.sim-today-dot').length).toBe(1);
+-    const head = document.querySelector('.sim-ordcal-hd') as HTMLElement;
++    expect(document.querySelectorAll('.mds-ordcal-dot').length).toBe(1);
++    const head = document.querySelector('.mds-ordcal-hd') as HTMLElement;
+     expect(head).toBeTruthy();
+     // العنوان = النقطة وكلمة «اليوم» بالتراكوتا والعدد العربي ثانوي
+     // (أ5) — وحدة إشارة واحدة بعلامة l6-today (الفحص 34)
+     expect(head.getAttribute('data-ds-signal-line')).toBe('l6-today');
+-    expect(head.querySelector('.sim-today-dot')).toBeTruthy();
+-    expect(head.querySelector('.sim-ordcal-hd__today')?.textContent).toBe('اليوم');
++    expect(head.querySelector('.mds-ordcal-dot')).toBeTruthy();
++    expect(head.querySelector('.mds-ordcal-hd-today')?.textContent).toBe('اليوم');
+     // كثافة اليوم (26/12/2026): 13 طلبًا — العدد العربي للجملة
+-    expect(head.querySelector('.sim-ordcal-hd__count')?.textContent).toContain('13 طلبًا');
++    expect(head.querySelector('.mds-ordcal-hd-count')?.textContent).toContain('13 طلبًا');
+     // القرار 4: شارة «لا متأخرة» حُذفت — لا كلمة «متأخرة» حين لا
+     // متأخر في البيانات (البذرة لا متأخر فيها)، ولا شارة إطلاقاً
+     expect(head.textContent).not.toContain('متأخرة');
+     // العدد لا يتكرر: لا قيمة عدد أخرى في الشاشة خارج العنوان
+-    expect(document.querySelectorAll('.sim-ordcal-hd__count').length).toBe(1);
++    expect(document.querySelectorAll('.mds-ordcal-hd-count').length).toBe(1);
+   });
+ 
+   test('القرار 77: لا صف أفعال مستقل في العرضين — الأزرار الثلاثة على سطر المبدّل دائماً', async () => {
+@@ -550,7 +550,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير
+     //     زر + ما زال على سطر المبدّل — الشريط واحد في العرضين.
+     await switchView('list');
+     await waitFor(() => {
+-      expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-ordcal-tools")).toBeTruthy();
++      expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .mds-ordcal-tools")).toBeTruthy();
+     });
+     expect(screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ }).closest('.mds-period-switcher')).toBeTruthy();
+   });
+@@ -595,7 +595,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير
+   test('أمر 27/12 ج2/ج3: عقد CSS — صف الأدوات داخل صفحة البحث لا يختفي، وعلى 320 سطر واحد', () => {
+     const css = readFileSync(join(__dirname, '../sim.css'), 'utf8');
+     // (1) حجز الشريط يصفر داخل مضيف البحث
+-    expect(css).toMatch(/\.sim-screen--searchnext \.sim-ordcal \{\s*--sim-ordcal-bar-h: 0px;\s*\}/);
++    expect(css).toMatch(/\.sim-screen--searchnext \.mds-ordcal \{\s*--mds-ordcal-bar-h: 0px;\s*\}/);
+     // (2) القائمة معزولة الرسم فعناوينها تحت صف الأدوات دائماً —
+     //     جولة المكوّنات (أمر المالك، البند 3): العقد صار خيار `tight`
+     //     في المكوّن نفسه (AgendaList.css) والشاشة تستعمله؛ لا قاعدة
+@@ -612,6 +612,6 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير
+     // والشاشة تطلب خيار المواعيد لا قاعدة من خارجها
+     const screen = readFileSync(join(__dirname, 'owner/OrdersScreen.tsx'), 'utf8');
+     expect(screen).toMatch(/<AgendaList\s+tight\s/);
+-    expect(css).not.toMatch(/\.sim-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);
++    expect(css).not.toMatch(/\.mds-ordcal(?:-tools)? \.(?:mds-agenda-list|mds-period-switcher|mds-order-row|mds-agenda-list-group)/);
+   });
+ });
+diff --git a/ds/sim/src/screens/owner/OrdersScreen.tsx b/ds/sim/src/screens/owner/OrdersScreen.tsx
+index 0cddb7966..23de2c5d1 100644
+--- a/ds/sim/src/screens/owner/OrdersScreen.tsx
++++ b/ds/sim/src/screens/owner/OrdersScreen.tsx
+@@ -53,26 +53,16 @@
+ import {
+   AgendaList,
+   Button,
+-  CalendarIcon,
+-  CategoryStoreIcon,
+   ConfirmSheet,
+-  IconButton,
+-  IsolatedText,
+-  MonthGrid,
+-  OrderRow,
+-  PeriodSwitcher,
++  OrdersCalendar,
+   formatDuration,
+-  PlusIcon,
+-  Surface,
+   Toast,
+-  ViewListIcon,
+-  useMonthFold,
+   usePresence,
+   WeekStrip,
+ } from '@micro/ds';
+ import type { OrderRowProps } from '@micro/ds';
+-import type { AgendaDay, MonthGridFoldHandle, Tone } from '@micro/ds';
+-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
++import type { AgendaDay, Tone } from '@micro/ds';
++import { useEffect, useRef, useState } from 'react';
+ import { useSim, useSimDispatch } from '../../state/store';
+ import { projectView } from '../parts';
+ import { SearchNextHost } from '../search/SearchNext';
+@@ -108,12 +98,6 @@ function isoToDmy(iso: string): string {
+   return `${d}/${m}/${y}`; // DD/MM/YYYY بأرقام غربية متساوية العرض (ف-ح4)
+ }
+ 
+-/** 'D/M/YYYY' → ISO 'YYYY-MM-DD'. */
+-function dmyToIso(dmy: string): string {
+-  const [d, m, y] = dmy.split('/');
+-  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+-}
+-
+ /** القرار 83 (PRODUCT-FIRST-NAMING): عنوان الطلب المعروض — ما
+  *  يبيعه المشروع. ما كتبه المالك نصاً (content — عنوان الطلب بعقد
+  *  OrderPage ج1-8)، وإلا بنوده بالاشتقاق نفسه الذي يكتبه النموذج
+@@ -165,6 +149,10 @@ function weekStripDays(iso: string): { date: string }[] {
+   return Array.from({ length: 7 }, (_, i) => ({ date: isoPlusDays(start, i) }));
+ }
+ 
++/** الشريط الثابت فوق التقويم في شاشة المحاكاة. */
++const barOf = (root: HTMLElement) =>
++  root.closest('.sim-screen')?.querySelector<HTMLElement>('.mds-context-bar') ?? null;
++
+ export function OrdersScreen() {
+   const state = useSim();
+   const dispatch = useSimDispatch();
+@@ -186,48 +174,6 @@ export function OrdersScreen() {
+   /* MICRO-R8: متى يظهر التقويم — من البيانات (البند 3: R01 وN03). */
+   const facts = firstFacts(state);
+ 
+-  /* ── الطيّ: محرك المكتبة على تمرير الصفحة نفسها (ت7: النافذة) ── */
+-  const gridRef = useRef<MonthGridFoldHandle | null>(null);
+-  /** ج3 — الشهر خطوة: 1 من الشهر الهدف، وإن كان الشهر الحالي: اليوم. */
+-  const monthStep = (delta: 1 | -1) => {
+-    const [y, m] = selected.split('-').map(Number);
+-    const total = y * 12 + (m - 1) + delta;
+-    const ny = Math.floor(total / 12);
+-    const nm = (total % 12) + 1;
+-    const first = `${ny}-${String(nm).padStart(2, '0')}-01`;
+-    dispatch({ type: 'ui/selectDate', date: first.slice(0, 7) === SIM_TODAY.slice(0, 7) ? SIM_TODAY : first });
+-  };
+-  /** ج3 — الأسبوع خطوة: ±7 أيام من المختار. */
+-  const weekStep = (delta: 1 | -1) => {
+-    dispatch({ type: 'ui/selectDate', date: isoPlusDays(selected, delta * 7) });
+-  };
+-  const fold = useMonthFold({ grid: gridRef, onMonthStep: monthStep, onWeekStep: weekStep });
+-
+-  /* ج3 — النقض في وضع الأسبوع: أي تغيير لليوم المختار (اختيار من
+-   * الشبكة في وضع الأسبوع، أو خطوة أسبوع، أو «ارجع لليوم») يضبط
+-   * التمرير على D الجديدة في الإطار نفسه مع الشبكة (لا نصف طيّ — م3).
+-   * «الوضع أسبوع» يُقرأ قبل تغيير اليوم لا بعده: isWeek آخر قيمة
+-   * عاشها التمرير، والوضع الراهن للشبكة قبل الالتزام. أول تركيب
+-   * (فتح الشاشة/الرجوع إليها) لا ينقض شيئاً — ت9 يعيد المكان (م8). */
+-  /* البند 212ج: إسناد المرجع أثناء الرسم ممنوع (react-compiler) —
+-     المزامنة في useLayoutEffect قبل أثر selected (ترتيب الإعلان) فلا
+-     يتغير المعنى: عند تغير fold وselected معاً في الإطار نفسه تسبق
+-     المزامنةُ الأثرَ فيرى القيمة الجديدة كما كان. */
+-  const foldRef = useRef(fold);
+-  useLayoutEffect(() => {
+-    foldRef.current = fold;
+-  }, [fold]);
+-  const selectedSnapRef = useRef<string | null>(null);
+-  useLayoutEffect(() => {
+-    if (selectedSnapRef.current === null) {
+-      selectedSnapRef.current = selected;
+-      return;
+-    }
+-    if (selectedSnapRef.current === selected) return;
+-    selectedSnapRef.current = selected;
+-    if (foldRef.current.isWeek) foldRef.current.scrollTo('week', 'auto');
+-  }, [selected]);
+-
+   /* ج3 — حفظ طلب جديد من «+»: selectedDate يتبع تاريخ الطلب المحفوظ
+    * (النموذج يفتح بتاريخ المختار، وقد يغيّره المستخدم فيه). الطلب
+    * الجديد يُكشف بمقارنة المعرفات — لا مصدر آخر يضيف طلبات والشاشة
+@@ -242,46 +188,6 @@ export function OrdersScreen() {
+     }
+   }, [orders, selected, dispatch]);
+ 
+-  /* ── ب3-7: القياس الحي لللاصق — كل ارتفاع من عنصره لا من رقم ──
+-   * الشريط، وصف الشهر، وطيات الطيّ (أسماء + صف واحد + مقبض). تُكتب
+-   * متغيرات CSS على جسم الشاشة فتصح الإزاحات بخط 200% (ResizeObserver
+-   * يعيد القراءة حين تنمو الأسطر)، وقيم jsdom الصفرية لا تُكتب.
+-   * عناصر الشبكة تُسأل من DOM المكدس نفسه لا من gridRef: تأثيرات
+-   * الابن (التي تسند foldRef) تجري بعد تأثيرات الأب كله، فالقراءة
+-   * عبر الجذر في أول تركيب — أو عند أي إعادة تركيب للتقويم (العودة
+-   * من «القائمة») — تجد قيمة فارغة فلا يُكتب نطاق الطيّ أبداً ويبقى
+-   * البديل الرمزي وحده (يصح عند 100% ويكذب عند 200%): 56/56/92 حية
+-   * الآن في كل تركيب. */
+-  const stackRef = useRef<HTMLDivElement | null>(null);
+-  const toolsRef = useRef<HTMLDivElement | null>(null);
+-  useLayoutEffect(() => {
+-    if (view !== 'calendar') return undefined;
+-    const stack = stackRef.current;
+-    if (!stack) return undefined;
+-    const bar = stack.closest('.sim-screen')?.querySelector<HTMLElement>('.mds-context-bar') ?? null;
+-    const tools = toolsRef.current;
+-    const names = stack.querySelector<HTMLElement>('.mds-month-days') ?? null;
+-    const row = stack.querySelector<HTMLElement>('.mds-month-week') ?? null;
+-    const hz = stack.querySelector<HTMLElement>('.mds-month-collapse') ?? null;
+-    const write = () => {
+-      const barH = bar?.offsetHeight ?? 0;
+-      const toolsH = tools?.offsetHeight ?? 0;
+-      const bandH = (names?.offsetHeight ?? 0) + (row?.offsetHeight ?? 0) + (hz?.offsetHeight ?? 0);
+-      if (barH > 0) stack.style.setProperty('--sim-ordcal-bar-h', `${barH}px`);
+-      if (toolsH > 0) stack.style.setProperty('--sim-ordcal-tools-h', `${toolsH}px`);
+-      if (bandH > 0) stack.style.setProperty('--sim-ordcal-band-h', `${bandH}px`);
+-    };
+-    write();
+-    if (typeof ResizeObserver === 'undefined') return undefined;
+-    const ro = new ResizeObserver(write);
+-    if (bar) ro.observe(bar);
+-    if (tools) ro.observe(tools);
+-    if (names) ro.observe(names);
+-    if (row) ro.observe(row);
+-    if (hz) ro.observe(hz);
+-    return () => ro.disconnect();
+-  }, [view]);
+-
+   /* ── ج2: الظهور — أي طلب في أي يوم ─────────────────────────────
+    * المحاكاة تستعمل التاريخ المخطط لكل الحالات (المرجع ج2: «في
+    * التطبيق تُطبَّق القاعدة أعلاه» — المسلَّم على تاريخه الفعلي عند
+@@ -326,15 +232,6 @@ export function OrdersScreen() {
+     return () => window.clearTimeout(t);
+   }, [focusNextId]);
+ 
+-  /* ── أ5: عنوان اليوم — 48 دائماً فظهور الزر لا يحرّك شيئاً ────── */
+-  const isToday = selected === SIM_TODAY;
+-  /** أ5 — «N متأخرة» يفتح القائمة على المتأخرة (القسم المثبّت أولها). */
+-  const openLateList = () => {
+-    scrollToTopOf('orders');
+-    dispatch({ type: 'ui/ordersView', view: 'list' });
+-  };
+-  const backToToday = () => dispatch({ type: 'ui/selectDate', date: SIM_TODAY });
+-
+   // §4.3/S3 — القائمة: أجندة من اليوم فصاعداً والمتأخرة مثبّتة، والبحث
+   // المعتمد يفلترهما. اعتماد البحث في عرض التقويم ينقل إلى القائمة.
+   const searchQuery = state.ui.search.trim();
+@@ -440,39 +337,6 @@ export function OrdersScreen() {
+       }
+     : null;
+ 
+-  /* أ4/أ5 — كلمة «+» تتبع اليوم المختار (K3.3) في وسمه المتاح
+-   * لقارئ الشاشة — الشكل أيقونة دائماً في العرضين (O02). */
+-  const selectedDmy = dateDisplay(selected) ?? '';
+-  const addOrderAria = `أضف طلباً ليوم ${selectedDmy}`;
+-
+-  /** أ4 — التبديل وجهة جديدة تبدأ من الأعلى (عيب جولة 4). */
+-  const switchToList = (
+-    <IconButton
+-      label="اعرض كقائمة"
+-      variant="secondary"
+-      onPress={() => {
+-        scrollToTopOf('orders');
+-        dispatch({ type: 'ui/ordersView', view: 'list' });
+-      }}
+-    >
+-      <ViewListIcon size={20} />
+-    </IconButton>
+-  );
+-  const switchToCalendar = (
+-    <IconButton
+-      label="اعرض كتقويم"
+-      variant="secondary"
+-      onPress={() => {
+-        scrollToTopOf('orders');
+-        dispatch({ type: 'ui/ordersView', view: 'calendar' });
+-      }}
+-    >
+-      <CalendarIcon size={20} />
+-    </IconButton>
+-  );
+-
+-  /** ب1 — الصف الأول في وضع الأسبوع: أسماء + صف المرساة + المقبض. */
+-
+   /* MICRO-R8 (R01–R03 وN03): قبل أول طلب لا تقويم — شريط الأسبوع وبطاقة
+      «كل طلب يظهر في يومه» وزرها يفتح نموذج الطلب (تقويم الطلبات بعد
+      أول طلب كما هو)؛ والمالك بلا مشروع يرى بطاقة «هنا طلبات مشروعك»
+@@ -482,7 +346,7 @@ export function OrdersScreen() {
+     return (
+       <SimEdgeBack>
+         <SearchNextHost screen="orders" data-ordcal-view={view}>
+-          <div className="sim-screen__body sim-ordcal">
++          <div className="sim-screen__body mds-ordcal">
+             {none ? null : (
+               <WeekStrip
+                 items={weekStripDays(selected)}
+@@ -517,208 +381,50 @@ export function OrdersScreen() {
+         القائم نفسه خلف SEARCH_NEXT_READY=false، وPageSearch عند فتحه —
+         الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */}
+     <SearchNextHost screen="orders" data-ordcal-view={view}>
+-      <div
+-        className="sim-screen__body sim-ordcal"
+-        ref={stackRef}
++      {/* نسخة واحدة في المكتبة (أمر المالك 02/01/2027): الشكل والطيّ
++          والقياس في OrdersCalendar، وهنا البيانات والوجهات وحدها. */}
++      <OrdersCalendar
++        className="sim-screen__body"
+         data-sim-orders-view={view}
+         {...staggerRootAttrs(stagger)}
++        view={view}
++        value={selected}
++        today={SIM_TODAY}
++        max={MAX_DMY}
++        items={monthItems}
++        countText={selectedCountText}
++        lateCount={lateCount}
++        rows={heldSelected.map((o) => ({ id: o.id, row: orderRow(o) }))}
++        rowsRef={selectedRowsRef}
++        rowProps={(id) => ({
++          ...{ 'data-sim-presence': selectedPresence(id), 'data-flip-key': id },
++          onAnimationEnd: (e) => {
++            if (selectedPresence(id) === 'leaving' && e.target === e.currentTarget) selectedPresenceEnd(id);
++          },
++        })}
++        contextBar={barOf}
++        onChange={(date) => dispatch({ type: 'ui/selectDate', date })}
++        onAdd={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
++        onProducts={() => dispatch({ type: 'ui/navigate', screen: 'products', kind: 'forward' })}
++        onViewChange={(next) => {
++          /* أ4 — التبديل وجهة جديدة تبدأ من الأعلى (عيب جولة 4). */
++          scrollToTopOf('orders');
++          dispatch({ type: 'ui/ordersView', view: next });
++        }}
++        onLatePress={() => {
++          /* أ5 — «N متأخرة» يفتح القائمة على المتأخرة أولها. */
++          scrollToTopOf('orders');
++          dispatch({ type: 'ui/ordersView', view: 'list' });
++        }}
+       >
+-        {/* أمر المنسق 27/12 (نموذج 6-orders O02): شريط الأدوات في
+-            القائمة هو نفسه في التقويم — الشهر بسهميه ثم «+» الداكن فزر
+-            المنتجات فزر التبديل — صف واحد يُرسم مرة في العرضين، فلا
+-            يتحرك شيء عند التبديل إلا أيقونة الزر الأخير وعنوانه.
+-            أثناء الطيّ للأسبوع (في التقويم وحده — لا شبكة في القائمة)
+-            يسمّي السهمان الأسبوع (ج5 — weekArrows بخطوة ±7). */}
+-        <div className="sim-ordcal-tools" ref={toolsRef}>
+-          <PeriodSwitcher
+-            value={{ size: 'month', start: `01/${selected.slice(5, 7)}/${selected.slice(0, 4)}` }}
+-            items={['month']}
+-            weekStart={0}
+-            max={MAX_DMY}
+-            today={SIM_TODAY}
+-            /* MICRO-R7 (2/09-week-and-month §ب — رفعة 24c6af20): وسط
+-               شريط الحجم الواحد زر يرجع لليوم — backToToday الموجودة
+-               (ui/selectDate SIM_TODAY: في الشهر الحالي يختار اليوم إن
+-               كان يوم آخر مختاراً، وفي غيره يعيد شهر اليوم)، وتلميحه
+-               يُحسب من قيمة الفترة واليوم (اليوم 27 في الشهر الحالي
+-               و«ارجع لليوم» خارجه — M01/M02) وhideJump صارت بلا حاجة
+-               هنا (البند 10 في «يختلف عن المعتمد»). */
+-            onToday={backToToday}
+-            {...(view === 'calendar' && fold.isWeek
+-              ? { weekArrows: { from: selected, onStep: weekStep } }
+-              : {})}
+-            onChange={(v) => {
+-              // ج3 — الشهر التالي/السابق: 1 من ذلك الشهر، وإن كان
+-              // الشهر الحالي: اليوم. التمرير يبقى 0.
+-              const iso = dmyToIso(v.start);
+-              dispatch({
+-                type: 'ui/selectDate',
+-                date: iso.slice(0, 7) === SIM_TODAY.slice(0, 7) ? SIM_TODAY : iso,
+-              });
+-            }}
+-            /* أ4 — من اليسار إلى الداخل: القائمة ثم المنتجات ثم «+»
+-                (الافتراضيان secondary والزائد primary ممتلئ). */
+-            trailing={
+-              <>
+-                <IconButton
+-                  variant="primary"
+-                  label={addOrderAria}
+-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
+-                >
+-                  <PlusIcon size={20} />
+-                </IconButton>
+-                <IconButton
+-                  variant="secondary"
+-                  label="المنتجات"
+-                  onPress={() => dispatch({ type: 'ui/navigate', screen: 'products', kind: 'forward' })}
+-                >
+-                  <CategoryStoreIcon size={20} />
+-                </IconButton>
+-                {view === 'calendar' ? switchToList : switchToCalendar}
+-              </>
+-            }
+-          />
+-        </div>
+-        {view === 'calendar' ? (
+-          <>
+-            {/* ب3 — التقويم لاصق تحت صف الشهر، محتفظاً بارتفاعه الكامل
+-                في الصفحة دائماً (القص على الشبكة نفسها). أ2 — عرض
+-                الشبكة = الشاشة − 14 من كل جهة فتقع حافة المربع الأول
+-                على هامش 16 مع حافة البطاقة (الجسم بحاشية 16 والشبكة
+-                تمتد 2 = inset المربع). today بساعة المحاكاة المثبتة
+-                (م9 — لا Date داخل المكوّن). */}
+-            <div className="sim-ordcal-cal">
+-              <MonthGrid
+-                bleed
+-                month={`${selected.slice(5, 7)}/${selected.slice(0, 4)}`}
+-                mode="single"
+-                cellShape="tile"
+-                foldRef={gridRef}
+-                onToggle={fold.toggle}
+-                today={SIM_TODAY}
+-                value={isoToDmy(selected)}
+-                items={monthItems}
+-                weekStart={0}
+-                max={MAX_DMY}
+-                data-ds-check="month-grid-tile"
+-                onChange={(v) => {
+-                  // ج3 — ضغط يوم: ذلك اليوم. في الشهر لا يُلمس التمرير
+-                  // (لا يطوي ولا يقفز)، وفي الأسبوع ينقض للـD الجديدة
+-                  // (useLayoutEffect أعلاه — في الإطار نفسه).
+-                  if (typeof v === 'string') dispatch({ type: 'ui/selectDate', date: dmyToIso(v) });
+-                }}
+-              />
+-            </div>
+-            {/* أ5/أ1-6 — منطقة اليوم: الفراغ 8 يختفي عند تثبيت العنوان
+-                (margin-block-start أعلاه)، والعنوان لاصق تحت الطيّ،
+-                والقائمة لها ارتفاع أدنى (ب3-5) حتى ينطوي يوم بلا
+-                طلبات. */}
+-            <div className="sim-ordcal-day">
+-              {/* ج5 — تغيير اليوم يُعلن مرة واحدة: العنوان حي والجملة
+-                  نفسها «اليوم، لا طلبات» / «الثلاثاء 29/12، طلبان».
+-                  48 دائماً — ظهور الزر لا يحرّك شيئاً. وحدة إشارة
+-                  واحدة (النقطة والكلمة) بعلامة l6-today (الفحص 34). */}
+-              <div
+-                className="sim-ordcal-hd"
+-                role="heading"
+-                aria-level={2}
+-                data-ds-signal-line={isToday ? 'l6-today' : undefined}
+-              >
+-                <span className="sim-ordcal-hd__main" aria-live="polite">
+-                  {isToday ? (
+-                    <>
+-                      <span className="sim-today-dot" aria-hidden="true" />
+-                      <span className="sim-ordcal-hd__today">اليوم</span>
+-                      {/* المطابقة مع الصورة: «اليوم» ثم العدد بلا فاصل «•»
+-                          بينهما — وحدة الإشارة هي نقطة التراكوتا قبل
+-                          الكلمة وحدها (أ5)، والفاصل المحذوف كان يشوش
+-                          الوحدة. */}
+-                      <span className="sim-ordcal-hd__count">{selectedCountText}</span>
+-                    </>
+-                  ) : (
+-                    <>
+-                      <IsolatedText
+-                        text={`${weekdayAr(selected)} ${dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}`}
+-                      />
+-                      <span className="sim-ordcal-hd__count">{selectedCountText}</span>
+-                    </>
+-                  )}
+-                </span>
+-                {isToday ? (
+-                  lateCount ? (
+-                    <Button variant="text" size="sm" className="sim-ordcal-late" onPress={openLateList}>
+-                      {lateCount} متأخرة
+-                    </Button>
+-                  ) : null
+-                ) : (
+-                  <Button variant="text" className="sim-ordcal-back" onPress={backToToday}>
+-                    العودة إلى اليوم
+-                  </Button>
+-                )}
+-              </div>
+-              <div className="sim-ordcal-list">
+-                {heldSelected.length ? (
+-                  /* heldSelected لا selectedOrders: الخارج الأخير يظل
+-                     مرسوماً يلفح 120 (ح15) قبل أن يسقط القسم.
+-                     القرار 78ج + المطابقة مع الصورة: الصفوف أبناء السطح
+-                     مباشرة بلا غلاف sim-rows — الغلاف يفصل الصف عن السطح
+-                     فينكسر مبدّل الأبناء المباشرين، وفاصل القوائم العام
+-                     ([data-ds-row] + [data-ds-row] من list-divider.css)
+-                     يرسم الخط الشعري بين كل صفين متلاصقين كما في الصورة
+-                     المعتمدة وفي عرض القائمة: من نص إلى نص، لا شيء فوق
+-                     الأول ولا بعد الأخير. حاوية التركيز نفسها صارت السطح
+-                     (focusNextInList يقريء [data-flip-key] من أي حاوي). */
+-                  <Surface flip density="list" ref={selectedRowsRef}>
+-                    {heldSelected.map((o) => (
+-                      <div
+-                        key={o.id}
+-                        className="sim-orow"
+-                        data-ds-row=""
+-                        data-sim-presence={selectedPresence(o.id)}
+-                        data-flip-key={o.id}
+-                        onAnimationEnd={(e) => {
+-                          if (selectedPresence(o.id) === 'leaving' && e.target === e.currentTarget) selectedPresenceEnd(o.id);
+-                        }}
+-                      >
+-                        {/* أ6 + القرار 83 (المنتج أولاً، PRODUCT-FIRST-
+-                            NAMING): السطر الأول عنوان الطلب (ما يبيعه
+-                            المشروع — o.content) ونهايته الوقت، والثاني
+-                            اسم العميل إن وُجد ثم رقم الطلب ونهايته
+-                            الحالة (لثلاثها وحدها — عمود النهاية الحر).
+-                            لا «بدون اسم» إن غاب الاسم: السطر الثاني
+-                            يبدأ برقم الطلب وحده. البحث يجد الطلب باسم
+-                            العميل كما كان (orderSearchText يشمله)،
+-                            والاسم المقروء بالترتيب المرسوم نفسه (label
+-                            ثم caption — بناء sr في OrderRow). */}
+-                        {/* MICRO-R7 (06-rows §3): الكمية أول السطر الثاني،
+-                            والوقت في عمود النهاية والحالة كلمة تحته —
+-                            قارئ الشاشة يسمع الكل مرة واحدة (sr في OrderRow).
+-                            الصف نفسه في القائمة (orderRow). */}
+-                        <OrderRow {...orderRow(o)} />
+-                      </div>
+-                    ))}
+-                  </Surface>
+-                ) : (
+-                  /* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day
+-                     بلا بطاقة ولا رسم. */
+-                  <p className="sim-ordcal-empty">لا توجد طلبات في هذا اليوم</p>
+-                )}
+-              </div>
+-            </div>
+-          </>
+-        ) : (
+-          /* O02 (أمر المنسق 27/12): القائمة بعد شريط الأدوات نفسه —
+-             «متأخرة» أول المجموعات (overdueDay) ثم الأيام من اليوم،
+-             بمجموعات متراصة كما في النموذج (بلا قسم مثبّت فوقها). */
+-          <AgendaList
+-            tight
+-            mark={false}
+-            items={overdueDay ? [overdueDay, ...agendaDays] : agendaDays}
+-            initialDate={SIM_TODAY}
+-            headerFormat="numeric"
+-          />
+-        )}
+-      </div>
++        <AgendaList
++          tight
++          mark={false}
++          items={overdueDay ? [overdueDay, ...agendaDays] : agendaDays}
++          initialDate={SIM_TODAY}
++          headerFormat="numeric"
++        />
++      </OrdersCalendar>
+       {/* ح38/مانج P-78 — التأكيد بنص المرجع d.hide_tracker وزره
+           a.hide_tracker («حذف من المتتبّع»). */}
+       {detrackId ? (
+diff --git a/ds/sim/src/screens/owner/firstProject.test.tsx b/ds/sim/src/screens/owner/firstProject.test.tsx
+index ef53fa864..b0d2973cd 100644
+--- a/ds/sim/src/screens/owner/firstProject.test.tsx
++++ b/ds/sim/src/screens/owner/firstProject.test.tsx
+@@ -376,7 +376,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
+     expect(screen.getByRole('heading', { name: 'كل طلب يظهر في يومه' })).toBeTruthy();
+     expect(screen.getByText('سجّل أول طلب، ويذكّرك مايكرو بموعده.')).toBeTruthy();
+     expect(document.querySelector('[data-ds-check="month-grid-tile"]')).toBeNull();
+-    expect(document.querySelector('.sim-ordcal-tools')).toBeNull();
++    expect(document.querySelector('.mds-ordcal-tools')).toBeNull();
+     await press(screen.getByRole('button', { name: 'سجّل أول طلب' }));
+     expect(screen.getByText('أضف بنداً واحداً على الأقل.')).toBeTruthy();
+     cleanup();
+@@ -386,7 +386,7 @@ describe('MICRO-R8 — القسم 4: المشروع الجديد في «مشرو
+     expect(document.querySelector('[data-ds-check="month-grid-tile"]')).toBeTruthy();
+     expect(screen.queryByText('كل طلب يظهر في يومه')).toBeNull();
+     // الطلب غداً 9:00 ص: عدّاده في عنوان يومه حين يُختار (اليوم بلا طلبات).
+-    expect(document.querySelector('.sim-ordcal-hd')?.textContent).toContain('لا طلبات');
++    expect(document.querySelector('.mds-ordcal-hd')?.textContent).toContain('لا طلبات');
+   });
+ 
+   it('T01 — التوصيل قبل أول حجز: بطاقة «سائقون من كل المحافظات» بلا مربعين وزرها يفتح دليل السائقين؛ وبعد أول حجز «حجوزاتي» كما كانت', async () => {
+diff --git a/ds/sim/src/screens/screens.test.tsx b/ds/sim/src/screens/screens.test.tsx
+index d0146c2dc..c2187aa76 100644
+--- a/ds/sim/src/screens/screens.test.tsx
++++ b/ds/sim/src/screens/screens.test.tsx
+@@ -449,8 +449,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
+     // التقويم (القرار 81أ) — كلمة «اليوم» بالتراكوتا والعدد العربي،
+     // و«N متأخرة» إن وُجدت وحدها (لا شارة «لا متأخرة» — 81أ/4)، والأزرار
+     // الثلاثة على سطر المبدّل.
+-    expect(screen.getByText('اليوم', { selector: '.sim-ordcal-hd__today' })).toBeTruthy();
+-    expect(screen.getByText('13 طلبًا', { selector: '.sim-ordcal-hd__count' })).toBeTruthy();
++    expect(screen.getByText('اليوم', { selector: '.mds-ordcal-hd-today' })).toBeTruthy();
++    expect(screen.getByText('13 طلبًا', { selector: '.mds-ordcal-hd-count' })).toBeTruthy();
+     expect(screen.queryByText(/متأخرة/)).toBeNull();
+     expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
+     expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();
+diff --git a/ds/sim/src/sim.css b/ds/sim/src/sim.css
+index 30a3e35bf..8e30a4cb3 100644
+--- a/ds/sim/src/sim.css
++++ b/ds/sim/src/sim.css
+@@ -1581,19 +1581,10 @@ button.sim-later--tap {
+ 
+ 
+ 
+-/* ══ MICRO-ORDERS-CALENDAR-1.0 (القرار 81أ): شاشة «الطلبات» الجديدة ═══
+-   المكدس اللاصق في تمرير الصفحة نفسه (ب3-1: لا منطقة تمرير داخلية):
+-   الشريط، فصف الشهر، فالتقويم، فعنوان اليوم — وكل الارتفاعات مقيسة حيّاً
+-   (ب3-7: متغيرات تكتبها الشاشة من عناصرها فتصح بخط 200%؛ البدائل
+-   الرمزية أدناه للإطار الأول قبل القياس). التقويم يحتفظ بارتفاعه
+-   الكامل في الصفحة دائماً (ب3-2: القص والإزاحة وحدهما — طول الصفحة
+-   رقم واحد، ح6). */
+-.sim-ordcal {
+-  --sim-ordcal-bar-h: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
+-  --sim-ordcal-tools-h: calc(var(--mds-size-touch-min) + 2 * var(--mds-space-4));
+-  --sim-ordcal-band-h: calc(
+-    var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24)
+-  );
++/* شاشة «الطلبات»: شكلها كله في المكتبة (OrdersCalendar). هنا ما يخص
++   المضيف وحده: تثبيت الشريط العلوي، وارتفاع شريط التبويبات. */
++.mds-ordcal {
++  --mds-ordcal-foot-h: var(--sim-tabbar-h, var(--mds-size-tab-bar));
+ }
+ 
+ /* أ1: الشريط العلوي ثابت في هذه الشاشة في عرضيها (أمر المنسق 27/12،
+@@ -1604,164 +1595,14 @@ button.sim-later--tap {
+   top: 0;
+ }
+ 
+-/* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
+-   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة (O02) كذلك: الشريط ثم
+-   عنوان المجموعة الأولى ملاصق — .pd بلا حشوة عمودية. */
+-.sim-ordcal[data-sim-orders-view] {
+-  gap: 0;
+-  padding-block-start: 0;
+-}
+-
+-/* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، والصف 56 (أ1: اللمس 48
+-   و4 فوقه و4 تحته — الحاشيتان معاً؛ كانت السفلية 0 فالصف 52 والقياس
+-   الحي يكتب 52 فلا يطابق أ1 ولا البديل الرمزي calc(48+8)).
+-   الالتفاف بين المجموعتين فقط (المكوّن يملكه).
+-   أمر الجولة 3 (البند 2 — يحل محل هامش الشكل القديم وش9): الشريط
+-   والأزرار الثلاثة داخل حاشية الشاشة على 360 و320 وخط 200% — الأرضية
+-   تظل ممتدة للحافتين (الثابت يغطي ما يمر تحته) والمحتوى على هامش
+-   الشاشة نفسه (16) بدل 4/12 قبالة الحافة. ولا تمرير أفقي بعد اليوم
+-   (ش9 هُجر): عند الضيق يلفّ PeriodSwitcher أزراره سطراً ثانياً بسلوكه
+-   المصمَّم («بدل أن تأكل التسمية») وتسميته تقصّ ب«…» كما وثّق §1.27-6 —
+-   فلا يخرج عن الحافة شيء ولا يُطلب من المستخدم تمرير الصف. */
+-.sim-ordcal-tools {
+-  position: sticky;
+-  top: var(--sim-ordcal-bar-h);
+-  z-index: var(--mds-layer-sticky);
+-  background-color: var(--mds-color-canvas);
+-  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+-  padding-inline: var(--mds-layout-screen-margin-phone);
+-  padding-block: var(--mds-space-4);
+-}
+-
+ /* البند 2 تابع: بخط 200% يلفّ الصف أزراره سطراً ثانياً (سلوك
+    PeriodSwitcher المصمَّم) فارتفاعه يكبر عن أصله — والثوابت اللاصقة
+    تحته (التقويم ومنطقة اليوم) تتبع الارتفاع الجديد. القيمة مقيسة من
+    البناء: 138 = حاشيتا الصف 8 + سطر التسمية 80 + الفجوة 4 + سطر
+    الأزرار 48 (لم يعد ممكناً اشتقاقه من الرموز لأن سطر التسمية من
+    خطه لا من رمز ثابت). */
+-[data-sim-font='200'] .sim-ordcal {
+-  --sim-ordcal-tools-h: 138px;
+-}
+-
+-/* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
+-   (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
+-   (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
+-   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1).
+-   وضع الأسبوع: الحاوية نفسها شفافة للرسم واللمس معاً — الخلفية
+-   يرسمها جذر الشبكة المقصوص عند حافة الطيّ (ب3-2 في MonthGrid.css)
+-   فلا يمتد فوق العنوان وأول الطلبات شيء، والحاوية (وهي أعرض من
+-   المرسوم باملتلاء الشهر في الصفحة) لا تلتقط لمساً أيضاً:
+-   pointer-events: none عليها وauto على الشبكة المقصوصة — فمركز
+-   عنوان اليوم ومركز أول صف يصيبانهما لا الحاوية (elementFromPoint). */
+-.sim-ordcal-cal {
+-  position: sticky;
+-  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h));
+-  z-index: var(--mds-layer-sticky);
+-  pointer-events: none;
+-}
+-
+-.sim-ordcal-cal > .mds-month-grid {
+-  pointer-events: auto;
+-}
+-
+-/* أ1-6/ب3-5 — منطقة اليوم: الفراغ 8 فوق العنوان يختفي عند تثبيته
+-   (العنوان يلتصق تحت الطيّ: أسماء + صف واحد + مقبض — ب3-3)، والمنطقة
+-   لها ارتفاع أدنى = الشاشة − الثابت فوقها − شريط التبويبات، حتى
+-   ينطوي يوم فيه طلبان ويوم بلا طلبات. */
+-.sim-ordcal-day {
+-  margin-block-start: var(--mds-space-8);
+-  min-block-size: calc(
+-    100dvh -
+-      (var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h)) -
+-      var(--sim-tabbar-h, var(--mds-size-tab-bar))
+-  );
+-}
+-
+-/* أ5 — عنوان اليوم: 48 دائماً (ظهور الزر لا يحرّك شيئاً)، العنوان
+-   title-section والعدد caption ثانوي في الحالتين. */
+-.sim-ordcal-hd {
+-  position: sticky;
+-  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h));
+-  z-index: calc(var(--mds-layer-sticky, 3) - 1);
+-  background-color: var(--mds-color-canvas);
+-  display: flex;
+-  align-items: center;
+-  gap: var(--mds-space-8);
+-  min-block-size: var(--mds-size-touch-min);
+-  padding-block: var(--mds-space-4);
+-}
+-
+-.sim-ordcal-hd__main {
+-  display: inline-flex;
+-  align-items: baseline;
+-  gap: var(--mds-space-8);
+-  font-family: var(--mds-type-title-section-font);
+-  font-size: var(--mds-type-title-section-size);
+-  line-height: var(--mds-type-title-section-line);
+-  font-weight: var(--mds-type-title-section-weight);
+-  color: var(--mds-color-text-primary);
+-}
+-
+-/* التراكوتا (أ5): نقطة «اليوم» وكلمتها — وحدة إشارة واحدة بعلامة
+-   l6-today على الجذر (الفحص 34). العدد ثانوي في الحالتين. */
+-.sim-ordcal-hd__today {
+-  color: var(--mds-color-brand-signal-text);
+-}
+-
+-.sim-ordcal-hd__count {
+-  font-family: var(--mds-type-caption-font);
+-  font-size: var(--mds-type-caption-size);
+-  line-height: var(--mds-type-caption-line);
+-  color: var(--mds-color-text-secondary);
+-}
+-
+-/* أ5 — «N متأخرة» و«ارجع لليوم» في نهاية سطر اليوم: زرّان نصيان من
+-   المكتبة (جولة المكوّنات — البند 3: «متأخرة» صار Button text sm،
+-   14/600 بلون brand-text كما في نموذج 6-orders .lk، ولمسه 48 من
+-   المكوّن نفسه) — الصنفان هنا لموضعهما وحده (في طرف السطر). */
+-.sim-ordcal-late,
+-.sim-ordcal-back {
+-  margin-inline-start: auto;
+-}
+-
+-/* أ6 — قائمة اليوم: البطاقة على هامش الجسم (16) وبين الصفين حد
+-   شعري بلا فراغ (المكوّن يملكه)، والوقت caption ثانوي في نهاية
+-   السطر الأول. */
+-.sim-orow-time {
+-  font-family: var(--mds-type-caption-font);
+-  font-size: var(--mds-type-caption-size);
+-  line-height: var(--mds-type-caption-line);
+-  color: var(--mds-color-text-secondary);
+-}
+-
+-/* أ6 (الجزء 1 من جولة الرابع) — فاصل صفوف اليوم في التقويم: الصورة
+-   المعتمدة وعرض القائمة يرسمان الخط الشعري بين كل صفين، والقاعدة
+-   العامة لفاصل القوائم (القرار 78ج: [data-ds-row] + [data-ds-row]
+-   في list-divider.css) هي النمط القائم نفسه — الصفوف أبناء السطح
+-   مباشرة والغلاف .sim-orow يحمل علامة data-ds-row (حضور ح14/ح15
+-   وFLIP يحتاجان الغلاف) فيرسم الخط على الغلاف. علة واحدة هنا:
+-   OrderRow ابن الغلاف بأرضية surface معتمة وترتيب الرسم يقدّم
+-   العنصر الزائف على الأبناء فتغطيه أرضية الصف — فالخط يعلوها هنا
+-   بـz-index داخل سياق عزل محصور في الغلاف نفسه (لا يفلت منه إلى
+-   جوار البطاقة)، وهو عين عقد قاعدة المكتبة: «الرسم يعلو أرضية
+-   المضغوط». الهندسة (المسافة والرمز واللون والبداية من نص إلى
+-   نص) من القاعدة العامة نفسها — لا شيء يُكرر هنا. */
+-.sim-ordcal-list .sim-orow + .sim-orow {
+-  isolation: isolate;
+-}
+-
+-.sim-ordcal-list .sim-orow + .sim-orow::before {
+-  z-index: 1;
+-}
+-
+-/* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day بلا بطاقة ولا رسم. */
+-.sim-ordcal-empty {
+-  margin: 0;
+-  padding-block: var(--mds-space-12);
+-  color: var(--mds-color-text-secondary);
+-  font-family: var(--mds-type-caption-font);
+-  font-size: var(--mds-type-caption-size);
+-  line-height: var(--mds-type-caption-line);
++[data-sim-font='200'] .mds-ordcal {
++  --mds-ordcal-tools-h: 138px;
+ }
+ 
+ /* الجزء 2 (أمر المالك 27/12 — القائمة مع البحث): داخل صفحة البحث
+@@ -1771,8 +1612,8 @@ button.sim-later--tap {
+    والتقويم وعنوان اليوم تحته بالمقادير نفسها. بدونه كان top:56 (حجز
+    الشريط) يدفع الصف إلى وسط المحتوى فيتمرر ما فوقه، وعنوان «اليوم»
+    الأجندة يقع مكانه فيُرسم فوقه ويختفي الشريط كله. */
+-.sim-screen--searchnext .sim-ordcal {
+-  --sim-ordcal-bar-h: 0px;
++.sim-screen--searchnext .mds-ordcal {
++  --mds-ordcal-bar-h: 0px;
+ }
+ 
+ /* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
+@@ -1792,16 +1633,6 @@ button.sim-later--tap {
+   margin-inline-start: auto;
+ }
+ 
+-/* L6: نقطة «الآن» في بداية سطر «اليوم» — dot-signal بالتراكوتا داخل
+-   خانة أيقونة الصف (ت4: صف أيقونة — ارتفاعه row-plain). */
+-.sim-today-dot {
+-  display: inline-block;
+-  width: var(--mds-size-dot-signal);
+-  height: var(--mds-size-dot-signal);
+-  border-radius: var(--mds-radius-full);
+-  background-color: var(--mds-color-brand-signal);
+-}
+-
+ /* ══ المجموعة 3 (MAIN-SCREENS-1.1 §5): محتوى لوحة الحساب ════════════════
+    القِشرة (SidePanel) من المكتبة: الحشوات والمناطق الآمنة والتمرير
+    الواحد والستار والطبقات. وهنا جسم المحتوى: الرأس والأقسام بفواصل
+diff --git a/ds/sim/tools/touch_audit.py b/ds/sim/tools/touch_audit.py
+index 8eef4715b..cd8aac75a 100644
+--- a/ds/sim/tools/touch_audit.py
++++ b/ds/sim/tools/touch_audit.py
+@@ -1854,16 +1854,16 @@ def main():
+             time.sleep(0.5)  # الطبقة الخارجة (المالية وبطلها) تُرفع بعد 120
+             # القرار 75(د) على واجهة 81أ الجديدة (أ5): سطر «اليوم» مدموج
+             # في رأس قسم اليوم المختار تحت التقويم — النقطة وكلمة «اليوم»
+-            # والعدد وشارة المتأخرين في الرأس (‎.sim-ordcal-hd — لا
++            # والعدد وشارة المتأخرين في الرأس (‎.mds-ordcal-hd — لا
+             # ‎.sim-ord-day-head القديم)، بلا سطر منفصل فوق التقويم وبلا
+             # بطاقة داكنة (القرار 3). العد في الطبقة الحية وحدها (الخارجة
+             # تُرفع بعد اللفح).
+             live = ".sim-screen-layer:not(.sim-screen-layer--leaving) "
+             a.record("الطلبات", "رأس قسم اليوم المدمج (L6)",
+-                     f"الرأس: نقطة + «اليوم» + العدد ({page.locator(live + '.sim-today-dot').count()}) وبلا سطر منفصل",
+-                     page.locator(live + '.sim-ordcal-hd[data-ds-signal-line="l6-today"]').count() == 1
+-                     and page.locator(live + ".sim-today-dot").count() == 1
+-                     and page.locator(live + '.sim-ordcal-hd__today:has-text("اليوم")').count() == 1
++                     f"الرأس: نقطة + «اليوم» + العدد ({page.locator(live + '.mds-ordcal-dot').count()}) وبلا سطر منفصل",
++                     page.locator(live + '.mds-ordcal-hd[data-ds-signal-line="l6-today"]').count() == 1
++                     and page.locator(live + ".mds-ordcal-dot").count() == 1
++                     and page.locator(live + '.mds-ordcal-hd-today:has-text("اليوم")').count() == 1
+                      and page.locator(live + ".mds-hero-surface").count() == 0)
+             # القرار 77 (19/12/2026): صف الأفعال مدمج في سطر مبدّل الشهر —
+             # زر + أيقوني (aria-label بالنص الكامل) وأيقونة المنتجات وبلطة
+@@ -1901,10 +1901,10 @@ def main():
+             )
+             # §4.1: اختيار يوم من الشبكة يعرض طلباته تحته بلا تمرير تلقائي
+             # (الأحد 29/11 فيه طلب 1195) — واجهة 81أ: قائمة اليوم في
+-            # ‎.sim-ordcal-list تحت التقويم (بلا ‎.sim-view-layer القديم).
++            # ‎.mds-ordcal-list تحت التقويم (بلا ‎.sim-view-layer القديم).
+             a.tap('.mds-month-grid button:has-text("29")', "يوم 29/11 من الشبكة")
+             time.sleep(0.5)
+-            day_rows = a.count('.sim-ordcal-list .mds-order-row')
++            day_rows = a.count('.mds-ordcal-list .mds-order-row')
+             a.record("الطلبات", "يوم محدد من الشبكة", f"طلبات اليوم المحدد تحته بصف OrderRow ({day_rows})", a.body() == "orders" and day_rows >= 1)
+             # قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المثبّت
+             # 27/11 فيه موعد بمدة (جلسة القياس 45 دقيقة) — ومع ذلك طلباته
+@@ -1912,7 +1912,7 @@ def main():
+             # في «الطلبات» أبدًا.
+             a.tap('.mds-month-grid button:has-text("27")', "اليوم المثبّت 27/11 من الشبكة")
+             time.sleep(0.5)
+-            today_rows = a.count('.sim-ordcal-list .mds-order-row')
++            today_rows = a.count('.mds-ordcal-list .mds-order-row')
+             no_timeline = a.count('.mds-day-timeline, [data-ds-check="day-timeline"]')
+             a.record(
+                 "الطلبات",
+@@ -1958,8 +1958,8 @@ def main():
+             # فتح طلب من وضع الأسبوع: أول صف في قائمة اليوم تحت الشريط
+             # المطوي يفتح صفحة الطلب نفسها (P-21) — الورقة رأسها اسم
+             # العميل وقيمتها تحمل رقم الطلب.
+-            week_oid = page.evaluate("(() => document.querySelector('.sim-orow')?.getAttribute('data-flip-key') ?? null)()")
+-            a.tap('.sim-orow >> nth=0', "أول طلب من وضع الأسبوع")
++            week_oid = page.evaluate("(() => document.querySelector('.mds-ordcal-row')?.getAttribute('data-flip-key') ?? null)()")
++            a.tap('.mds-ordcal-row >> nth=0', "أول طلب من وضع الأسبوع")
+             s = a.wait_sheet()
+             a.record(
+                 "الطلبات",
+@@ -1988,7 +1988,7 @@ def main():
+             # «⋯» في رأس صفحة الطلب (conf90 ج1-1) حتى نافذة الإلغاء
+             # ونافذة المرتجع — بلا تنفيذ: الفحص أن كل نافذة تفتح
+             # بمحتواها ثم تُغلق بلا تغيير في حالة الطلب.
+-            a.tap('.sim-orow >> nth=0', "فتح طلب اليوم 27/11 (مجدول) لقائمة «⋯»")
++            a.tap('.mds-ordcal-row >> nth=0', "فتح طلب اليوم 27/11 (مجدول) لقائمة «⋯»")
+             s = a.wait_sheet()
+             a.tap('.mds-sheet button[aria-label="إجراءات"]', "«⋯» في رأس صفحة الطلب")
+             s2 = a.wait_sheet()
+@@ -2017,7 +2017,7 @@ def main():
+             # فصف «مرتجع» فنافذته بحقل المبلغ، ثم إغلاق بلا تنفيذ.
+             a.tap('.mds-month-grid button:has-text("14")', "يوم 14/11 من الشبكة (الطلب المكتمل 1180)")
+             time.sleep(0.5)
+-            a.tap('.sim-orow >> nth=0', "طلب 1180 المكتمل")
++            a.tap('.mds-ordcal-row >> nth=0', "طلب 1180 المكتمل")
+             s = a.wait_sheet()
+             a.tap('.mds-sheet button[aria-label="إجراءات"]', "«⋯» في رأس الطلب المكتمل")
+             s2 = a.wait_sheet()
+diff --git a/ds/src/components/AgendaList/AgendaList.css b/ds/src/components/AgendaList/AgendaList.css
+index 3c0b8c7bc..9b2c5fcc1 100644
+--- a/ds/src/components/AgendaList/AgendaList.css
++++ b/ds/src/components/AgendaList/AgendaList.css
+@@ -25,6 +25,8 @@
+    scrim, and its sticky duty is untouched (the rung is about stacking
+    against siblings, not the stick itself). */
+ .mds-agenda-list-heading {
++  /* عنصر h2: هامش المتصفح يُصفّر هنا، لا عند المضيف. */
++  margin: 0;
+   position: sticky;
+   top: 0;
+   z-index: var(--mds-layer-sticky);
+diff --git a/ds/src/components/OrdersCalendar/OrdersCalendar.css b/ds/src/components/OrdersCalendar/OrdersCalendar.css
+new file mode 100644
+index 000000000..615fd0e1d
+--- /dev/null
++++ b/ds/src/components/OrdersCalendar/OrdersCalendar.css
+@@ -0,0 +1,171 @@
++/**
++ * OrdersCalendar.css — منقول حرفاً من شاشة «الطلبات» في المحاكي (sim.css،
++ * كتلة MICRO-ORDERS-CALENDAR-1.0)، والأصل حُذف هناك: نسخة واحدة هنا.
++ * الأسماء وحدها تغيّرت (sim- صار mds-). ما يخص المضيف بقي عنده: تثبيت
++ * شريطه العلوي، وارتفاع شريط تبويباته (--mds-ordcal-foot-h).
++ */
++/* ══ MICRO-ORDERS-CALENDAR-1.0 (القرار 81أ): شاشة «الطلبات» الجديدة ═══
++   المكدس اللاصق في تمرير الصفحة نفسه (ب3-1: لا منطقة تمرير داخلية):
++   الشريط، فصف الشهر، فالتقويم، فعنوان اليوم — وكل الارتفاعات مقيسة حيّاً
++   (ب3-7: متغيرات تكتبها الشاشة من عناصرها فتصح بخط 200%؛ البدائل
++   الرمزية أدناه للإطار الأول قبل القياس). التقويم يحتفظ بارتفاعه
++   الكامل في الصفحة دائماً (ب3-2: القص والإزاحة وحدهما — طول الصفحة
++   رقم واحد، ح6). */
++.mds-ordcal {
++  --mds-ordcal-bar-h: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
++  --mds-ordcal-tools-h: calc(var(--mds-size-touch-min) + 2 * var(--mds-space-4));
++  --mds-ordcal-band-h: calc(
++    var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24)
++  );
++}
++
++/* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
++   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة (O02) كذلك: الشريط ثم
++   عنوان المجموعة الأولى ملاصق — .pd بلا حشوة عمودية. */
++.mds-ordcal[data-ordcal-mode] {
++  display: flex;
++  flex-direction: column;
++  gap: 0;
++  padding-block-start: 0;
++}
++
++/* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، والصف 56 (أ1: اللمس 48
++   و4 فوقه و4 تحته — الحاشيتان معاً؛ كانت السفلية 0 فالصف 52 والقياس
++   الحي يكتب 52 فلا يطابق أ1 ولا البديل الرمزي calc(48+8)).
++   الالتفاف بين المجموعتين فقط (المكوّن يملكه).
++   أمر الجولة 3 (البند 2 — يحل محل هامش الشكل القديم وش9): الشريط
++   والأزرار الثلاثة داخل حاشية الشاشة على 360 و320 وخط 200% — الأرضية
++   تظل ممتدة للحافتين (الثابت يغطي ما يمر تحته) والمحتوى على هامش
++   الشاشة نفسه (16) بدل 4/12 قبالة الحافة. ولا تمرير أفقي بعد اليوم
++   (ش9 هُجر): عند الضيق يلفّ PeriodSwitcher أزراره سطراً ثانياً بسلوكه
++   المصمَّم («بدل أن تأكل التسمية») وتسميته تقصّ ب«…» كما وثّق §1.27-6 —
++   فلا يخرج عن الحافة شيء ولا يُطلب من المستخدم تمرير الصف. */
++.mds-ordcal-tools {
++  position: sticky;
++  top: var(--mds-ordcal-bar-h);
++  z-index: var(--mds-layer-sticky);
++  background-color: var(--mds-color-canvas);
++  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
++  padding-inline: var(--mds-layout-screen-margin-phone);
++  padding-block: var(--mds-space-4);
++}
++
++/* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
++   (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
++   (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
++   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1).
++   وضع الأسبوع: الحاوية نفسها شفافة للرسم واللمس معاً — الخلفية
++   يرسمها جذر الشبكة المقصوص عند حافة الطيّ (ب3-2 في MonthGrid.css)
++   فلا يمتد فوق العنوان وأول الطلبات شيء، والحاوية (وهي أعرض من
++   المرسوم باملتلاء الشهر في الصفحة) لا تلتقط لمساً أيضاً:
++   pointer-events: none عليها وauto على الشبكة المقصوصة — فمركز
++   عنوان اليوم ومركز أول صف يصيبانهما لا الحاوية (elementFromPoint). */
++.mds-ordcal-cal {
++  position: sticky;
++  top: calc(var(--mds-ordcal-bar-h) + var(--mds-ordcal-tools-h));
++  z-index: var(--mds-layer-sticky);
++  pointer-events: none;
++}
++
++.mds-ordcal-cal > .mds-month-grid {
++  pointer-events: auto;
++}
++
++/* أ1-6/ب3-5 — منطقة اليوم: الفراغ 8 فوق العنوان يختفي عند تثبيته
++   (العنوان يلتصق تحت الطيّ: أسماء + صف واحد + مقبض — ب3-3)، والمنطقة
++   لها ارتفاع أدنى = الشاشة − الثابت فوقها − شريط التبويبات، حتى
++   ينطوي يوم فيه طلبان ويوم بلا طلبات. */
++.mds-ordcal-day {
++  margin-block-start: var(--mds-space-8);
++  min-block-size: calc(
++    100dvh -
++      (var(--mds-ordcal-bar-h) + var(--mds-ordcal-tools-h) + var(--mds-ordcal-band-h)) -
++      var(--mds-ordcal-foot-h, var(--mds-size-tab-bar))
++  );
++}
++
++/* أ5 — عنوان اليوم: 48 دائماً (ظهور الزر لا يحرّك شيئاً)، العنوان
++   title-section والعدد caption ثانوي في الحالتين. */
++.mds-ordcal-hd {
++  position: sticky;
++  top: calc(var(--mds-ordcal-bar-h) + var(--mds-ordcal-tools-h) + var(--mds-ordcal-band-h));
++  z-index: calc(var(--mds-layer-sticky, 3) - 1);
++  background-color: var(--mds-color-canvas);
++  display: flex;
++  align-items: center;
++  gap: var(--mds-space-8);
++  min-block-size: var(--mds-size-touch-min);
++  padding-block: var(--mds-space-4);
++}
++
++.mds-ordcal-hd-main {
++  display: inline-flex;
++  align-items: baseline;
++  gap: var(--mds-space-8);
++  font-family: var(--mds-type-title-section-font);
++  font-size: var(--mds-type-title-section-size);
++  line-height: var(--mds-type-title-section-line);
++  font-weight: var(--mds-type-title-section-weight);
++  color: var(--mds-color-text-primary);
++}
++
++/* التراكوتا (أ5): نقطة «اليوم» وكلمتها — وحدة إشارة واحدة بعلامة
++   l6-today على الجذر (الفحص 34). العدد ثانوي في الحالتين. */
++.mds-ordcal-hd-today {
++  color: var(--mds-color-brand-signal-text);
++}
++
++.mds-ordcal-hd-count {
++  font-family: var(--mds-type-caption-font);
++  font-size: var(--mds-type-caption-size);
++  line-height: var(--mds-type-caption-line);
++  color: var(--mds-color-text-secondary);
++}
++
++/* أ5 — «N متأخرة» و«ارجع لليوم» في نهاية سطر اليوم: زرّان نصيان من
++   المكتبة (جولة المكوّنات — البند 3: «متأخرة» صار Button text sm،
++   14/600 بلون brand-text كما في نموذج 6-orders .lk، ولمسه 48 من
++   المكوّن نفسه) — الصنفان هنا لموضعهما وحده (في طرف السطر). */
++.mds-ordcal-late,
++.mds-ordcal-back {
++  margin-inline-start: auto;
++}
++
++/* أ6 (الجزء 1 من جولة الرابع) — فاصل صفوف اليوم في التقويم: الصورة
++   المعتمدة وعرض القائمة يرسمان الخط الشعري بين كل صفين، والقاعدة
++   العامة لفاصل القوائم (القرار 78ج: [data-ds-row] + [data-ds-row]
++   في list-divider.css) هي النمط القائم نفسه — الصفوف أبناء السطح
++   مباشرة والغلاف .mds-ordcal-row يحمل علامة data-ds-row (حضور ح14/ح15
++   وFLIP يحتاجان الغلاف) فيرسم الخط على الغلاف. علة واحدة هنا:
++   OrderRow ابن الغلاف بأرضية surface معتمة وترتيب الرسم يقدّم
++   العنصر الزائف على الأبناء فتغطيه أرضية الصف — فالخط يعلوها هنا
++   بـz-index داخل سياق عزل محصور في الغلاف نفسه (لا يفلت منه إلى
++   جوار البطاقة)، وهو عين عقد قاعدة المكتبة: «الرسم يعلو أرضية
++   المضغوط». الهندسة (المسافة والرمز واللون والبداية من نص إلى
++   نص) من القاعدة العامة نفسها — لا شيء يُكرر هنا. */
++.mds-ordcal-list .mds-ordcal-row + .mds-ordcal-row {
++  isolation: isolate;
++}
++
++.mds-ordcal-list .mds-ordcal-row + .mds-ordcal-row::before {
++  z-index: 1;
++}
++
++/* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day بلا بطاقة ولا رسم. */
++.mds-ordcal-empty {
++  margin: 0;
++  padding-block: var(--mds-space-12);
++  color: var(--mds-color-text-secondary);
++  font-family: var(--mds-type-caption-font);
++  font-size: var(--mds-type-caption-size);
++  line-height: var(--mds-type-caption-line);
++}
++
++/* نقطة «اليوم» — منقولة من sim.css (.sim-today-dot). */
++.mds-ordcal-dot {
++  display: inline-block;
++  width: var(--mds-size-dot-signal);
++  height: var(--mds-size-dot-signal);
++  border-radius: var(--mds-radius-full);
++  background-color: var(--mds-color-brand-signal);
++}
+diff --git a/ds/src/components/OrdersCalendar/OrdersCalendar.states.ts b/ds/src/components/OrdersCalendar/OrdersCalendar.states.ts
+new file mode 100644
+index 000000000..e02d185d1
+--- /dev/null
++++ b/ds/src/components/OrdersCalendar/OrdersCalendar.states.ts
+@@ -0,0 +1,4 @@
++/** OrdersCalendar.states.ts — محور حالات تقويم الطلبات. */
++export const OrdersCalendarStates = ['month', 'week', 'other-day', 'empty-day', 'late', 'list'] as const;
++
++export type OrdersCalendarStateId = (typeof OrdersCalendarStates)[number];
+diff --git a/ds/src/components/OrdersCalendar/OrdersCalendar.test.tsx b/ds/src/components/OrdersCalendar/OrdersCalendar.test.tsx
+new file mode 100644
+index 000000000..bfe519ac0
+--- /dev/null
++++ b/ds/src/components/OrdersCalendar/OrdersCalendar.test.tsx
+@@ -0,0 +1,70 @@
++import { cleanup, fireEvent, render, screen } from '@testing-library/react';
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { afterEach, describe, expect, test, vi } from 'vitest';
++import { OrdersCalendar } from './index';
++import type { OrdersCalendarProps } from './index';
++
++afterEach(cleanup);
++
++function setup(props: Partial<OrdersCalendarProps> = {}) {
++  const on = { change: vi.fn(), add: vi.fn(), products: vi.fn(), view: vi.fn(), late: vi.fn() };
++  const view = render(
++    <OrdersCalendar
++      value="2026-11-27" today="2026-11-27" max="31/12/2027" items={{ '27/11/2026': { count: 1, attention: false } }}
++      countText="طلب واحد" rows={[{ id: '1226', row: { label: 'توزيعة عصارية', caption: ['طلب 1226'], value: '9:00 ص' } }]}
++      onChange={on.change} onAdd={on.add} onProducts={on.products} onViewChange={on.view} onLatePress={on.late}
++      {...props}
++    >
++      <p>القائمة هنا</p>
++    </OrdersCalendar>,
++  );
++  return { ...view, on };
++}
++
++describe('OrdersCalendar', () => {
++  test('اليوم: العنوان والعدد والصف، بلا «العودة إلى اليوم»', () => {
++    const { container } = setup();
++    expect(container.querySelector('.mds-ordcal-hd')?.textContent).toBe('اليومطلب واحد');
++    expect(screen.getByText('توزيعة عصارية')).toBeTruthy();
++    expect(container.querySelector('.mds-ordcal-back')).toBeNull();
++    expect(container.querySelector('.mds-ordcal-late')).toBeNull();
++  });
++
++  test('يوم آخر بلا طلبات: اسمه وتاريخه، والرجوع لليوم', () => {
++    const { container, on } = setup({ value: '2026-11-05', rows: [], countText: 'لا طلبات' });
++    expect(container.querySelector('.mds-ordcal-hd')?.textContent).toContain('الخميس 05/11');
++    expect(screen.getByText('لا توجد طلبات في هذا اليوم')).toBeTruthy();
++    fireEvent.click(container.querySelector('.mds-ordcal-back') as HTMLElement);
++    expect(on.change).toHaveBeenCalledWith('2026-11-27');
++  });
++
++  test('الأزرار تبلّغ المضيف، والقائمة تأخذ مكان الشهر تحت الشريط نفسه', () => {
++    const { container, on, rerender } = setup({ lateCount: 2 });
++    fireEvent.click(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
++    fireEvent.click(screen.getByRole('button', { name: 'المنتجات' }));
++    fireEvent.click(screen.getByRole('button', { name: 'اعرض كقائمة' }));
++    fireEvent.click(screen.getByRole('button', { name: '2 متأخرة' }));
++    expect(on.add).toHaveBeenCalledOnce();
++    expect(on.products).toHaveBeenCalledOnce();
++    expect(on.view).toHaveBeenCalledWith('list');
++    expect(on.late).toHaveBeenCalledOnce();
++    rerender(
++      <OrdersCalendar view="list" value="2026-11-27" today="2026-11-27" items={{}} countText="" rows={[]}
++        onChange={on.change} onAdd={on.add} onProducts={on.products} onViewChange={on.view}>
++        <p>القائمة هنا</p>
++      </OrdersCalendar>,
++    );
++    expect(screen.getByText('القائمة هنا')).toBeTruthy();
++    expect(container.querySelector('.mds-month-grid')).toBeNull();
++    expect(container.querySelector('.mds-ordcal-tools')).toBeTruthy();
++  });
++
++  test('نسخة واحدة: شاشة المحاكي تستدعيه ولا ترسم أجزاءه', () => {
++    const sim = join(__dirname, '../../../sim/src');
++    const page = readFileSync(join(sim, 'screens/owner/OrdersScreen.tsx'), 'utf8');
++    expect(page).toContain('<OrdersCalendar');
++    expect(page).not.toMatch(/<(MonthGrid|PeriodSwitcher)\b/);
++    expect(readFileSync(join(sim, 'sim.css'), 'utf8')).not.toMatch(/\.mds-ordcal-(tools|cal|day|hd|list)\b/);
++  });
++});
+diff --git a/ds/src/components/OrdersCalendar/OrdersCalendar.tsx b/ds/src/components/OrdersCalendar/OrdersCalendar.tsx
+new file mode 100644
+index 000000000..83c5e2a73
+--- /dev/null
++++ b/ds/src/components/OrdersCalendar/OrdersCalendar.tsx
+@@ -0,0 +1,353 @@
++/**
++ * OrdersCalendar — تقويم الطلبات (MICRO-ORDERS-CALENDAR-1.0، القرار 81أ):
++ * شريط الشهر بأزراره، والشهر مربعات تنطوي لأسبوع مع التمرير، وعنوان اليوم
++ * المختار، وطلباته.
++ *
++ * منقول حرفاً من شاشة «الطلبات» في المحاكي (أمر المالك 02/01/2027: نسخة
++ * واحدة في المكتبة، والمحاكي يستدعيها). البيانات والوجهات عند المضيف:
++ * المكوّن يعرض اليوم المختار ويبلّغ بالضغطات، ولا يعرف طلباً ولا مخزناً.
++ */
++import { useLayoutEffect, useRef } from 'react';
++import { t } from '../../i18n/ar';
++import { CalendarIcon, CategoryStoreIcon, PlusIcon, ViewListIcon } from '../../icons';
++import { IsolatedText } from '../../lib/isolate';
++import { Button } from '../Button/index';
++import { IconButton } from '../IconButton/index';
++import { MonthGrid, useMonthFold, type MonthGridFoldHandle } from '../MonthGrid/index';
++import { OrderRow } from '../OrderRow/index';
++import { PeriodSwitcher } from '../PeriodSwitcher/index';
++import { Surface } from '../Surface/index';
++import type { OrdersCalendarProps } from './OrdersCalendar.types';
++import './OrdersCalendar.css';
++
++const WEEKDAYS = [
++  'sr.weekday.0', 'sr.weekday.1', 'sr.weekday.2', 'sr.weekday.3', 'sr.weekday.4', 'sr.weekday.5', 'sr.weekday.6',
++] as const;
++
++/** ISO 'YYYY-MM-DD' → 'DD/MM/YYYY'. */
++function dateDisplay(iso: string): string {
++  const [y, m, d] = iso.split('-');
++  return `${d}/${m}/${y}`;
++}
++
++/** 'D/M/YYYY' → ISO 'YYYY-MM-DD'. */
++function dmyToIso(dmy: string): string {
++  const [d = '', m = '', y = ''] = dmy.split('/');
++  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
++}
++
++function weekdayAr(iso: string): string {
++  const key = WEEKDAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()];
++  return key ? t(key) : '';
++}
++
++/** ISO ± أيام (أسبوع ج3 بخطوة ±7) — UTC فلا تعتمد ساعة الجهاز (م9). */
++function isoPlusDays(iso: string, days: number): string {
++  const [y = 0, m = 1, d = 1] = iso.split('-').map(Number);
++  const t = Date.UTC(y, m - 1, d) + days * 86400000;
++  const dt = new Date(t);
++  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
++}
++
++export function OrdersCalendar({
++  view = 'calendar',
++  value: selected,
++  today,
++  max,
++  items,
++  countText,
++  lateCount = 0,
++  rows,
++  rowProps,
++  rowsRef,
++  onChange,
++  onAdd,
++  onProducts,
++  onViewChange,
++  onLatePress,
++  contextBar,
++  scroller,
++  className,
++  children,
++  ...rest
++}: OrdersCalendarProps) {
++  /* ── الطيّ: محرك المكتبة على تمرير الصفحة نفسها (ت7: النافذة) ── */
++  const gridRef = useRef<MonthGridFoldHandle | null>(null);
++  /** ج3 — الشهر خطوة: 1 من الشهر الهدف، وإن كان الشهر الحالي: اليوم. */
++  const monthStep = (delta: 1 | -1) => {
++    const [y = 0, m = 1] = selected.split('-').map(Number);
++    const total = y * 12 + (m - 1) + delta;
++    const ny = Math.floor(total / 12);
++    const nm = (total % 12) + 1;
++    const first = `${ny}-${String(nm).padStart(2, '0')}-01`;
++    onChange(first.slice(0, 7) === today.slice(0, 7) ? today : first);
++  };
++  /** ج3 — الأسبوع خطوة: ±7 أيام من المختار. */
++  const weekStep = (delta: 1 | -1) => {
++    onChange(isoPlusDays(selected, delta * 7));
++  };
++  const fold = useMonthFold({ grid: gridRef, onMonthStep: monthStep, onWeekStep: weekStep, ...(scroller ? { scroller } : {}) });
++
++  /* ج3 — النقض في وضع الأسبوع: أي تغيير لليوم المختار (اختيار من
++   * الشبكة في وضع الأسبوع، أو خطوة أسبوع، أو «ارجع لليوم») يضبط
++   * التمرير على D الجديدة في الإطار نفسه مع الشبكة (لا نصف طيّ — م3).
++   * «الوضع أسبوع» يُقرأ قبل تغيير اليوم لا بعده: isWeek آخر قيمة
++   * عاشها التمرير، والوضع الراهن للشبكة قبل الالتزام. أول تركيب
++   * (فتح الشاشة/الرجوع إليها) لا ينقض شيئاً — ت9 يعيد المكان (م8). */
++  /* البند 212ج: إسناد المرجع أثناء الرسم ممنوع (react-compiler) —
++     المزامنة في useLayoutEffect قبل أثر selected (ترتيب الإعلان) فلا
++     يتغير المعنى: عند تغير fold وselected معاً في الإطار نفسه تسبق
++     المزامنةُ الأثرَ فيرى القيمة الجديدة كما كان. */
++  const foldRef = useRef(fold);
++  useLayoutEffect(() => {
++    foldRef.current = fold;
++  }, [fold]);
++  const selectedSnapRef = useRef<string | null>(null);
++  useLayoutEffect(() => {
++    if (selectedSnapRef.current === null) {
++      selectedSnapRef.current = selected;
++      return;
++    }
++    if (selectedSnapRef.current === selected) return;
++    selectedSnapRef.current = selected;
++    if (foldRef.current.isWeek) foldRef.current.scrollTo('week', 'auto');
++  }, [selected]);
++
++  /* ── ب3-7: القياس الحي لللاصق — كل ارتفاع من عنصره لا من رقم ──
++   * الشريط، وصف الشهر، وطيات الطيّ (أسماء + صف واحد + مقبض). تُكتب
++   * متغيرات CSS على جسم الشاشة فتصح الإزاحات بخط 200% (ResizeObserver
++   * يعيد القراءة حين تنمو الأسطر)، وقيم jsdom الصفرية لا تُكتب.
++   * عناصر الشبكة تُسأل من DOM المكدس نفسه لا من gridRef: تأثيرات
++   * الابن (التي تسند foldRef) تجري بعد تأثيرات الأب كله، فالقراءة
++   * عبر الجذر في أول تركيب — أو عند أي إعادة تركيب للتقويم (العودة
++   * من «القائمة») — تجد قيمة فارغة فلا يُكتب نطاق الطيّ أبداً ويبقى
++   * البديل الرمزي وحده (يصح عند 100% ويكذب عند 200%): 56/56/92 حية
++   * الآن في كل تركيب. */
++  const stackRef = useRef<HTMLDivElement | null>(null);
++  const toolsRef = useRef<HTMLDivElement | null>(null);
++  useLayoutEffect(() => {
++    if (view !== 'calendar') return undefined;
++    const stack = stackRef.current;
++    if (!stack) return undefined;
++    const bar = contextBar?.(stack) ?? null;
++    const tools = toolsRef.current;
++    const names = stack.querySelector<HTMLElement>('.mds-month-days') ?? null;
++    const row = stack.querySelector<HTMLElement>('.mds-month-week') ?? null;
++    const hz = stack.querySelector<HTMLElement>('.mds-month-collapse') ?? null;
++    const write = () => {
++      const barH = bar?.offsetHeight ?? 0;
++      const toolsH = tools?.offsetHeight ?? 0;
++      const bandH = (names?.offsetHeight ?? 0) + (row?.offsetHeight ?? 0) + (hz?.offsetHeight ?? 0);
++      if (barH > 0) stack.style.setProperty('--mds-ordcal-bar-h', `${barH}px`);
++      if (toolsH > 0) stack.style.setProperty('--mds-ordcal-tools-h', `${toolsH}px`);
++      if (bandH > 0) stack.style.setProperty('--mds-ordcal-band-h', `${bandH}px`);
++    };
++    write();
++    if (typeof ResizeObserver === 'undefined') return undefined;
++    const ro = new ResizeObserver(write);
++    if (bar) ro.observe(bar);
++    if (tools) ro.observe(tools);
++    if (names) ro.observe(names);
++    if (row) ro.observe(row);
++    if (hz) ro.observe(hz);
++    return () => ro.disconnect();
++  }, [view, contextBar]);
++
++  /* ── أ5: عنوان اليوم — 48 دائماً فظهور الزر لا يحرّك شيئاً ────── */
++  const isToday = selected === today;
++  const backToToday = () => onChange(today);
++
++  const switchToList = (
++    <IconButton label={t('ordersCalendar.srList')} variant="secondary" onPress={() => onViewChange('list')}>
++      <ViewListIcon size={20} />
++    </IconButton>
++  );
++  const switchToCalendar = (
++    <IconButton label={t('ordersCalendar.srCalendar')} variant="secondary" onPress={() => onViewChange('calendar')}>
++      <CalendarIcon size={20} />
++    </IconButton>
++  );
++
++  return (
++    <div
++      {...rest}
++      className={['mds-ordcal', className].filter(Boolean).join(' ')}
++      ref={stackRef}
++      data-ordcal-mode={view}
++    >
++      <div className="mds-ordcal-tools" ref={toolsRef}>
++        <PeriodSwitcher
++          value={{ size: 'month', start: `01/${selected.slice(5, 7)}/${selected.slice(0, 4)}` }}
++          items={['month']}
++          weekStart={0}
++          max={max}
++          today={today}
++          /* MICRO-R7 (2/09-week-and-month §ب — رفعة 24c6af20): وسط
++             شريط الحجم الواحد زر يرجع لليوم — backToToday الموجودة
++             (ui/selectDate today: في الشهر الحالي يختار اليوم إن
++             كان يوم آخر مختاراً، وفي غيره يعيد شهر اليوم)، وتلميحه
++             يُحسب من قيمة الفترة واليوم (اليوم 27 في الشهر الحالي
++             و«ارجع لليوم» خارجه — M01/M02) وhideJump صارت بلا حاجة
++             هنا (البند 10 في «يختلف عن المعتمد»). */
++          onToday={backToToday}
++          {...(view === 'calendar' && fold.isWeek
++            ? { weekArrows: { from: selected, onStep: weekStep } }
++            : {})}
++          onChange={(v) => {
++            // ج3 — الشهر التالي/السابق: 1 من ذلك الشهر، وإن كان
++            // الشهر الحالي: اليوم. التمرير يبقى 0.
++            const iso = dmyToIso(v.start);
++            onChange(iso.slice(0, 7) === today.slice(0, 7) ? today : iso);
++          }}
++          /* أ4 — من اليسار إلى الداخل: القائمة ثم المنتجات ثم «+»
++              (الافتراضيان secondary والزائد primary ممتلئ). */
++          trailing={
++            <>
++              <IconButton
++                variant="primary"
++                label={t('ordersCalendar.srAdd', { day: dateDisplay(selected) })}
++                onPress={onAdd}
++              >
++                <PlusIcon size={20} />
++              </IconButton>
++              <IconButton
++                variant="secondary"
++                label={t('ordersCalendar.srProducts')}
++                onPress={onProducts}
++              >
++                <CategoryStoreIcon size={20} />
++              </IconButton>
++              {view === 'calendar' ? switchToList : switchToCalendar}
++            </>
++          }
++        />
++      </div>
++      {view === 'calendar' ? (
++        <>
++          {/* ب3 — التقويم لاصق تحت صف الشهر، محتفظاً بارتفاعه الكامل
++              في الصفحة دائماً (القص على الشبكة نفسها). أ2 — عرض
++              الشبكة = الشاشة − 14 من كل جهة فتقع حافة المربع الأول
++              على هامش 16 مع حافة البطاقة (الجسم بحاشية 16 والشبكة
++              تمتد 2 = inset المربع). today بساعة المحاكاة المثبتة
++              (م9 — لا Date داخل المكوّن). */}
++          <div className="mds-ordcal-cal">
++            <MonthGrid
++              bleed
++              month={`${selected.slice(5, 7)}/${selected.slice(0, 4)}`}
++              mode="single"
++              cellShape="tile"
++              foldRef={gridRef}
++              onToggle={fold.toggle}
++              today={today}
++              value={dateDisplay(selected)}
++              items={items}
++              weekStart={0}
++              max={max}
++              data-ds-check="month-grid-tile"
++              onChange={(v) => {
++                // ج3 — ضغط يوم: ذلك اليوم. في الشهر لا يُلمس التمرير
++                // (لا يطوي ولا يقفز)، وفي الأسبوع ينقض للـD الجديدة
++                // (useLayoutEffect أعلاه — في الإطار نفسه).
++                if (typeof v === 'string') onChange(dmyToIso(v));
++              }}
++            />
++          </div>
++          {/* أ5/أ1-6 — منطقة اليوم: الفراغ 8 يختفي عند تثبيت العنوان
++              (margin-block-start أعلاه)، والعنوان لاصق تحت الطيّ،
++              والقائمة لها ارتفاع أدنى (ب3-5) حتى ينطوي يوم بلا
++              طلبات. */}
++          <div className="mds-ordcal-day">
++            {/* ج5 — تغيير اليوم يُعلن مرة واحدة: العنوان حي والجملة
++                نفسها «اليوم، لا طلبات» / «الثلاثاء 29/12، طلبان».
++                48 دائماً — ظهور الزر لا يحرّك شيئاً. وحدة إشارة
++                واحدة (النقطة والكلمة) بعلامة l6-today (الفحص 34). */}
++            <div
++              className="mds-ordcal-hd"
++              role="heading"
++              aria-level={2}
++              data-ds-signal-line={isToday ? 'l6-today' : undefined}
++            >
++              <span className="mds-ordcal-hd-main" aria-live="polite">
++                {isToday ? (
++                  <>
++                    <span className="mds-ordcal-dot" aria-hidden="true" />
++                    <span className="mds-ordcal-hd-today">{t('period.today')}</span>
++                    {/* المطابقة مع الصورة: «اليوم» ثم العدد بلا فاصل «•»
++                        بينهما — وحدة الإشارة هي نقطة التراكوتا قبل
++                        الكلمة وحدها (أ5)، والفاصل المحذوف كان يشوش
++                        الوحدة. */}
++                    <span className="mds-ordcal-hd-count">{countText}</span>
++                  </>
++                ) : (
++                  <>
++                    <IsolatedText
++                      text={`${weekdayAr(selected)} ${dateDisplay(selected).split('/').slice(0, 2).join('/')}`}
++                    />
++                    <span className="mds-ordcal-hd-count">{countText}</span>
++                  </>
++                )}
++              </span>
++              {isToday ? (
++                lateCount ? (
++                  <Button variant="text" size="sm" className="mds-ordcal-late" onPress={onLatePress}>
++                    {t('ordersCalendar.late', { count: lateCount })}
++                  </Button>
++                ) : null
++              ) : (
++                <Button variant="text" className="mds-ordcal-back" onPress={backToToday}>
++                  {t('period.backToToday')}
++                </Button>
++              )}
++            </div>
++            <div className="mds-ordcal-list">
++              {rows.length ? (
++                /* rows من المضيف: الخارج الأخير يظل
++                   مرسوماً يلفح 120 (ح15) قبل أن يسقط القسم.
++                   القرار 78ج + المطابقة مع الصورة: الصفوف أبناء السطح
++                   مباشرة بلا غلاف sim-rows — الغلاف يفصل الصف عن السطح
++                   فينكسر مبدّل الأبناء المباشرين، وفاصل القوائم العام
++                   ([data-ds-row] + [data-ds-row] من list-divider.css)
++                   يرسم الخط الشعري بين كل صفين متلاصقين كما في الصورة
++                   المعتمدة وفي عرض القائمة: من نص إلى نص، لا شيء فوق
++                   الأول ولا بعد الأخير. حاوية التركيز نفسها صارت السطح
++                   (focusNextInList يقريء [data-flip-key] من أي حاوي). */
++                <Surface flip density="list" ref={rowsRef}>
++                  {rows.map(({ id: rowId, row }) => (
++                    <div
++                      key={rowId}
++                      className="mds-ordcal-row"
++                      data-ds-row=""
++                      {...rowProps?.(rowId)}
++                    >
++                      {/* أ6 + القرار 83 (المنتج أولاً، PRODUCT-FIRST-
++                          NAMING): السطر الأول عنوان الطلب (ما يبيعه
++                          المشروع — o.content) ونهايته الوقت، والثاني
++                          اسم العميل إن وُجد ثم رقم الطلب ونهايته
++                          الحالة (لثلاثها وحدها — عمود النهاية الحر).
++                          لا «بدون اسم» إن غاب الاسم: السطر الثاني
++                          يبدأ برقم الطلب وحده. البحث يجد الطلب باسم
++                          العميل كما كان (orderSearchText يشمله)،
++                          والاسم المقروء بالترتيب المرسوم نفسه (label
++                          ثم caption — بناء sr في OrderRow). */}
++                      {/* MICRO-R7 (06-rows §3): الكمية أول السطر الثاني،
++                          والوقت في عمود النهاية والحالة كلمة تحته —
++                          قارئ الشاشة يسمع الكل مرة واحدة (sr في OrderRow).
++                          الصف نفسه في القائمة (orderRow). */}
++                      <OrderRow {...row} />
++                    </div>
++                  ))}
++                </Surface>
++              ) : (
++                /* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day
++                   بلا بطاقة ولا رسم. */
++                <p className="mds-ordcal-empty">{t('ordersCalendar.emptyDay')}</p>
++              )}
++            </div>
++          </div>
++        </>
++      ) : (
++        children
++      )}
++    </div>
++  );
++}
+diff --git a/ds/src/components/OrdersCalendar/OrdersCalendar.types.ts b/ds/src/components/OrdersCalendar/OrdersCalendar.types.ts
+new file mode 100644
+index 000000000..da1660c4e
+--- /dev/null
++++ b/ds/src/components/OrdersCalendar/OrdersCalendar.types.ts
+@@ -0,0 +1,44 @@
++/** OrdersCalendar.types.ts — تقويم الطلبات (MICRO-ORDERS-CALENDAR-1.0). */
++import type { HTMLAttributes, ReactNode, Ref } from 'react';
++import type { MonthGridProps } from '../MonthGrid/index';
++import type { OrderRowProps } from '../OrderRow/index';
++
++export type OrdersCalendarView = 'calendar' | 'list';
++
++export interface OrdersCalendarRow {
++  readonly id: string;
++  /** صف الطلب كما هو في OrderRow. */
++  readonly row: OrderRowProps;
++}
++
++export interface OrdersCalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
++  /** التقويم، أو القائمة (children) تحت شريط الأدوات نفسه. */
++  view?: OrdersCalendarView;
++  /** اليوم المختار، 'YYYY-MM-DD'. الشهر المعروض مشتق منه. */
++  value: string;
++  /** اليوم، 'YYYY-MM-DD' — من المضيف، لا من ساعة الجهاز. */
++  today: string;
++  /** آخر يوم يُختار، 'DD/MM/YYYY'. */
++  max?: string;
++  /** عدد طلبات كل يوم (النقاط)، بمفتاح 'DD/MM/YYYY'. */
++  items: NonNullable<MonthGridProps['items']>;
++  /** عدد طلبات اليوم المختار بالكلمات: «13 طلبًا» أو «لا طلبات». */
++  countText: string;
++  /** عدد كل الطلبات المتأخرة؛ الصفر بلا زر. */
++  lateCount?: number;
++  /** طلبات اليوم المختار بترتيب المضيف. */
++  rows: readonly OrdersCalendarRow[];
++  /** خصائص غلاف الصف (حركة الدخول والخروج عند المضيف). */
++  rowProps?: (id: string) => HTMLAttributes<HTMLDivElement>;
++  rowsRef?: Ref<HTMLDivElement>;
++  onChange: (date: string) => void;
++  onAdd: () => void;
++  onProducts: () => void;
++  onViewChange: (view: OrdersCalendarView) => void;
++  onLatePress?: () => void;
++  /** الشريط الثابت فوق التقويم، ليلتصق تحته بارتفاعه المقيس. */
++  contextBar?: (root: HTMLElement) => HTMLElement | null;
++  /** منطقة التمرير؛ الافتراض تمرير الصفحة نفسها. */
++  scroller?: () => HTMLElement | null;
++  children?: ReactNode;
++}
+diff --git a/ds/src/components/OrdersCalendar/README.md b/ds/src/components/OrdersCalendar/README.md
+new file mode 100644
+index 000000000..df790c19f
+--- /dev/null
++++ b/ds/src/components/OrdersCalendar/README.md
+@@ -0,0 +1,21 @@
++# OrdersCalendar
++
++الحالة: معتمد من المالك (القرار 81أ، MICRO-ORDERS-CALENDAR-1.0). نُقل من المحاكي كما هو في 02/01/2027.
++
++شريط الشهر بأزراره، والشهر مربعات تنطوي لأسبوع مع التمرير، وعنوان اليوم المختار، وطلباته.
++
++## متى يُستعمل
++- شاشة «الطلبات».
++
++## متى لا يُستعمل
++| الحالة | البديل |
++|---|---|
++| اختيار تاريخ في نموذج | `DatePicker` |
++| اختيار فترة للأرقام | `PeriodSwitcher` |
++| مشروع بلا طلبات بعد | `WeekStrip` وبطاقة البداية |
++
++## القواعد
++- نسخة واحدة: المحاكي والمختبر يستدعيان هذا المكوّن. لا يُعاد تركيب أجزائه في شاشة.
++- الترتيب والعدد والوجهات من المضيف. التاريخ `today` من المضيف، لا من ساعة الجهاز.
++- التمرير للصفحة نفسها. إن كان فوقه شريط ثابت، يعيده المضيف في `contextBar`.
++- ارتفاع شريط التبويبات يكتبه المضيف في `--mds-ordcal-foot-h`.
+diff --git a/ds/src/components/OrdersCalendar/index.ts b/ds/src/components/OrdersCalendar/index.ts
+new file mode 100644
+index 000000000..daef8be0e
+--- /dev/null
++++ b/ds/src/components/OrdersCalendar/index.ts
+@@ -0,0 +1,3 @@
++export { OrdersCalendar } from './OrdersCalendar';
++export type { OrdersCalendarProps, OrdersCalendarRow, OrdersCalendarView } from './OrdersCalendar.types';
++export { OrdersCalendarStates, type OrdersCalendarStateId } from './OrdersCalendar.states';
+diff --git a/ds/src/domains.ts b/ds/src/domains.ts
+index 4fb3556f0..fef560a57 100644
+--- a/ds/src/domains.ts
++++ b/ds/src/domains.ts
+@@ -14,6 +14,7 @@ export * from './components/FundCard';
+ export * from './components/DebtCard';
+ export * from './components/PaymentProgress';
+ export * from './components/OrderCard';
++export * from './components/OrdersCalendar';
+ export * from './components/WeekStrip';
+ export * from './components/DayTimeline';
+ export * from './components/AgendaList';
+diff --git a/ds/src/i18n/ar.ts b/ds/src/i18n/ar.ts
+index 12fbb57c3..1d1ddd261 100644
+--- a/ds/src/i18n/ar.ts
++++ b/ds/src/i18n/ar.ts
+@@ -402,6 +402,13 @@ export const arBase = {
+   // MICRO-R7 (2/09-week-and-month §ب): وسط شريط الشهر يرجع لليوم —
+   // التلميح «اليوم 27» في الشهر الحالي و«ارجع لليوم» في غيره، والقارئ
+   // يسمع الشهر ثم الفعل.
++  // OrdersCalendar (نُقل من المحاكي 02/01/2027، النصوص كما كانت فيه).
++  'ordersCalendar.srAdd': { kind: 'screen-reader', text: 'أضف طلباً ليوم {day}' },
++  'ordersCalendar.srProducts': { kind: 'screen-reader', text: 'المنتجات' },
++  'ordersCalendar.srList': { kind: 'screen-reader', text: 'اعرض كقائمة' },
++  'ordersCalendar.srCalendar': { kind: 'screen-reader', text: 'اعرض كتقويم' },
++  'ordersCalendar.late': { kind: 'button', text: '{count} متأخرة' },
++  'ordersCalendar.emptyDay': { kind: 'caption', text: 'لا توجد طلبات في هذا اليوم' },
+   'period.backToToday': { kind: 'button', text: 'العودة إلى اليوم' },
+   'period.todayHint': { kind: 'button', text: 'اليوم {day}' },
+   'period.srNow': { kind: 'screen-reader', text: '{label}، العودة إلى اليوم' },
+diff --git a/tools/ds-gates/measure-c3-item2.py b/tools/ds-gates/measure-c3-item2.py
+index d90ce1105..87ecebd38 100644
+--- a/tools/ds-gates/measure-c3-item2.py
++++ b/tools/ds-gates/measure-c3-item2.py
+@@ -86,9 +86,9 @@ def main():
+               });
+             }"""
+             # التقويم
+-            out['calendar_rows'] = page.evaluate(row_js, '.sim-ordcal .mds-order-row')
++            out['calendar_rows'] = page.evaluate(row_js, '.mds-ordcal .mds-order-row')
+             out['calendar_card'] = box(page, """() => {
+-              const s = document.querySelector('.sim-ordcal .mds-surface'); if (!s) return null;
++              const s = document.querySelector('.mds-ordcal .mds-surface'); if (!s) return null;
+               const cs = getComputedStyle(s); const r = s.querySelector('.mds-order-row, .mds-object-row');
+               const text = r?.querySelector('.mds-object-row-title');
+               return { surfacePad: cs.paddingInlineStart, surfaceW: Math.round(s.getBoundingClientRect().width),
+@@ -98,9 +98,9 @@ def main():
+             }""")
+             # القائمة
+             tap(page, page.get_by_role('button', name='اعرض كقائمة'), 1200)
+-            out['list_rows'] = page.evaluate(row_js, '.sim-ordcal .mds-agenda-list .mds-object-row')
++            out['list_rows'] = page.evaluate(row_js, '.mds-ordcal .mds-agenda-list .mds-object-row')
+             out['list_card'] = box(page, """() => {
+-              const s = document.querySelector('.sim-ordcal .mds-agenda-list .mds-surface'); if (!s) return null;
++              const s = document.querySelector('.mds-ordcal .mds-agenda-list .mds-surface'); if (!s) return null;
+               const cs = getComputedStyle(s); const r = s.querySelector('.mds-object-row');
+               const text = r?.querySelector('.mds-object-row-title');
+               return { surfacePad: cs.paddingInlineStart, surfaceW: Math.round(s.getBoundingClientRect().width),
+@@ -110,7 +110,7 @@ def main():
+             }""")
+             # طلب 1210 في القائمة
+             out['order_1210_list'] = box(page, """() => {
+-              const r = [...document.querySelectorAll('.sim-ordcal .mds-agenda-list .mds-object-row')]
++              const r = [...document.querySelectorAll('.mds-ordcal .mds-agenda-list .mds-object-row')]
+                 .find((x) => (x.textContent ?? '').includes('طلب 1210'));
+               if (!r) return null;
+               const t = r.querySelector('.mds-object-row-title');
+@@ -121,7 +121,7 @@ def main():
+                        endText: end?.textContent };
+             }""")
+             # صفحة الطلب 1210: ارتفاع الورقة أول إطار وبعد الاستقرار
+-            r1210 = page.locator('.sim-ordcal .mds-agenda-list .mds-object-row', has_text='طلب 1210').first
++            r1210 = page.locator('.mds-ordcal .mds-agenda-list .mds-object-row', has_text='طلب 1210').first
+             tap(page, r1210, 250)
+             out['sheet_first'] = box(page, """() => { const p = document.querySelector('.mds-sheet-panel'); if (!p) return null;
+               const b = p.getBoundingClientRect(); return { h: Math.round(b.height), top: Math.round(b.top), vh: innerHeight, cls: p.className.slice(0, 80) }; }""")
+diff --git a/tools/ds-gates/measure-c3-item3.py b/tools/ds-gates/measure-c3-item3.py
+index 68bd75171..40ea48a72 100644
+--- a/tools/ds-gates/measure-c3-item3.py
++++ b/tools/ds-gates/measure-c3-item3.py
+@@ -45,14 +45,14 @@ ROW_JS = """(sel) => {
+ 
+ ORDERS_JS = """() => {
+   const q = (s) => document.querySelector(s);
+-  const grid = q('.sim-ordcal-cal .mds-month-grid');
++  const grid = q('.mds-ordcal-cal .mds-month-grid');
+   const gcs = grid ? getComputedStyle(grid) : null;
+-  const period = q('.sim-ordcal-tools .mds-period-switcher');
++  const period = q('.mds-ordcal-tools .mds-period-switcher');
+   const pcs = period ? getComputedStyle(period) : null;
+-  const agenda = q('.sim-ordcal .mds-agenda-list');
++  const agenda = q('.mds-ordcal .mds-agenda-list');
+   const acs = agenda ? getComputedStyle(agenda) : null;
+-  const group = q('.sim-ordcal .mds-agenda-list-group');
+-  const late = q('.sim-ordcal-late');
++  const group = q('.mds-ordcal .mds-agenda-list-group');
++  const late = q('.mds-ordcal-late');
+   const lcs = late ? getComputedStyle(late) : null;
+   return {
+     grid: grid ? { marginInline: gcs.marginInlineStart, left: Math.round(grid.getBoundingClientRect().left),
+@@ -93,7 +93,7 @@ PANEL_JS = """() => {
+ }"""
+ 
+ LATE_JS = """() => {
+-  const lates = [...document.querySelectorAll('.sim-ordcal-late, .sim-ordcal-hd .mds-button')];
++  const lates = [...document.querySelectorAll('.mds-ordcal-late, .mds-ordcal-hd .mds-button')];
+   const el = lates.find((e) => (e.textContent ?? '').includes('متأخرة'));
+   if (!el) return { found: false, candidates: lates.map((e) => e.className + '|' + e.textContent) };
+   const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
+@@ -193,10 +193,10 @@ def main():
+                 tap(page, page.get_by_role('tab', name='الطلبات'), 1300)
+                 key = f'{vw}x{vh}'
+                 o = out[key] = {}
+-                o['calendar_row'] = page.evaluate(ROW_JS, '.sim-ordcal .mds-order-row')
++                o['calendar_row'] = page.evaluate(ROW_JS, '.mds-ordcal .mds-order-row')
+                 o['orders'] = page.evaluate(ORDERS_JS)
+                 tap(page, page.get_by_role('button', name='اعرض كقائمة'), 1200)
+-                o['list_row'] = page.evaluate(ROW_JS, '.sim-ordcal .mds-agenda-list .mds-order-row')
++                o['list_row'] = page.evaluate(ROW_JS, '.mds-ordcal .mds-agenda-list .mds-order-row')
+                 o['list_orders'] = page.evaluate(ORDERS_JS)
+                 # نموذج البيع: طلب جديد ← الوقت
+                 tap(page, page.get_by_role('button', name='أضف طلباً ليوم 27/11/2026'), 900)
+diff --git a/tools/ds-gates/probe-3-period-bar.py b/tools/ds-gates/probe-3-period-bar.py
+index 0f3a930bc..d76870662 100644
+--- a/tools/ds-gates/probe-3-period-bar.py
++++ b/tools/ds-gates/probe-3-period-bar.py
+@@ -118,7 +118,7 @@ LAB_STRIP_JS = """
+ 
+ SIM_TOOLS_JS = """
+ () => {
+-  const row = document.querySelector('.sim-ordcal-tools');
++  const row = document.querySelector('.mds-ordcal-tools');
+   if (!row) return null;
+   const bar = row.querySelector('.mds-period-bar');
+   if (!bar) return null;
+diff --git a/tools/ds-gates/probe-r4-order-time.py b/tools/ds-gates/probe-r4-order-time.py
+index d1f9c545d..7d982d45c 100644
+--- a/tools/ds-gates/probe-r4-order-time.py
++++ b/tools/ds-gates/probe-r4-order-time.py
+@@ -101,7 +101,7 @@ def main():
+             # ── (1) «الطلبات»: هيكل الشاشة ثم فتح النموذج ──
+             page.get_by_role('tab', name='الطلبات').click(timeout=10000)
+             page.wait_for_timeout(1300)
+-            check('orders-screen-ready', page.locator('.sim-ordcal-hd__today').count() > 0)
++            check('orders-screen-ready', page.locator('.mds-ordcal-hd-today').count() > 0)
+             w = overflow(page)
+             check('orders-no-overflow', w <= 360, f'عرض المحتوى {w}px')
+             add_btn = page.get_by_role('button', name='أضف طلباً ليوم 27/11/2026')
+diff --git a/tools/ds-gates/probe-week-fold.py b/tools/ds-gates/probe-week-fold.py
+index cbd62740e..4d018a04d 100644
+--- a/tools/ds-gates/probe-week-fold.py
++++ b/tools/ds-gates/probe-week-fold.py
+@@ -62,9 +62,9 @@ def cdp_touch_drag_hold(cdp, page, x, y, up_px, steps):
+ MEASURE = r"""
+ () => {
+   const grid = document.querySelector('.mds-month-grid--tile');
+-  const hd = document.querySelector('.sim-ordcal-hd');
+-  const firstRow = document.querySelector('.sim-orow');
+-  const empty = document.querySelector('.sim-ordcal-empty');
++  const hd = document.querySelector('.mds-ordcal-hd');
++  const firstRow = document.querySelector('.mds-ordcal-row');
++  const empty = document.querySelector('.mds-ordcal-empty');
+   const r = (el) => el ? el.getBoundingClientRect() : null;
+   const hit = (el) => {
+     if (!el) return null;
+@@ -73,9 +73,9 @@ MEASURE = r"""
+     if (!h) return { name: 'none', inGrid: null };
+     return {
+       name: (typeof h.className === 'string' && h.className.split(' ')[0]) || h.tagName,
+-      inGrid: !!h.closest('.mds-month-grid, .sim-ordcal-cal'),
+-      inTitle: !!h.closest('.sim-ordcal-hd'),
+-      inRow: !!h.closest('.sim-orow'),
++      inGrid: !!h.closest('.mds-month-grid, .mds-ordcal-cal'),
++      inTitle: !!h.closest('.mds-ordcal-hd'),
++      inRow: !!h.closest('.mds-ordcal-row'),
+     };
+   };
+   const clipRaw = grid ? grid.style.getPropertyValue('--mds-month-clip') : null;
+@@ -90,20 +90,20 @@ MEASURE = r"""
+     handleBottom: (grid && grid.querySelector('.mds-month-collapse'))
+       ? Math.round(grid.querySelector('.mds-month-collapse').getBoundingClientRect().bottom) : null,
+     hdTop: hd ? Math.round(hd.getBoundingClientRect().top) : null,
+-    rows: document.querySelectorAll('.sim-orow').length,
++    rows: document.querySelectorAll('.mds-ordcal-row').length,
+     titleHit: hit(hd),
+     rowHit: hit(firstRow),
+     emptyHit: hit(empty),
+     // الشريط اللاصق الحي (56/56/92)
+     vars: (() => {
+-      const body = document.querySelector('.sim-ordcal');
++      const body = document.querySelector('.mds-ordcal');
+       if (!body) return null;
+       const cs = getComputedStyle(body);
+       const px = (v) => { const m = /^([\d.]+)px$/.exec(v.trim()); return m ? parseFloat(m[1]) : null; };
+       return {
+-        barH: px(cs.getPropertyValue('--sim-ordcal-bar-h')),
+-        toolsH: px(cs.getPropertyValue('--sim-ordcal-tools-h')),
+-        bandH: px(cs.getPropertyValue('--sim-ordcal-band-h')),
++        barH: px(cs.getPropertyValue('--mds-ordcal-bar-h')),
++        toolsH: px(cs.getPropertyValue('--mds-ordcal-tools-h')),
++        bandH: px(cs.getPropertyValue('--mds-ordcal-band-h')),
+       };
+     })(),
+   };
+@@ -251,7 +251,7 @@ def run_case(page, sim, engine, results, ctx, dmy, label, want_rows, shots=False
+     # أول طلب في وضع الأسبوع يُضغط باللمس فتفتح صفحته
+     if want_rows:
+         sim.fold_to_week()
+-        row = page.locator('.sim-orow').first
++        row = page.locator('.mds-ordcal-row').first
+         oid = row.get_attribute('data-flip-key')
+         sim.tap(row)
+         sheet_text = ''
+diff --git a/tools/host-check.py b/tools/host-check.py
+index eaa687199..4f833110e 100644
+--- a/tools/host-check.py
++++ b/tools/host-check.py
+@@ -131,7 +131,7 @@ CONTAINER_JUDGMENTS = [
+     (r"\.sim-recon-questions", "screen", "إيقاع مجموعات المطابقة."),
+     (r"\.sim-product-component", "screen", "تركيب صف المنتج (قيم 120/22 خام موثقة)."),
+     (r"\.sim-screen\[data-ordcal-view='calendar'\]", "screen", "تثبيت شريط السياق في تقويم الطلبات."),
+-    (r"\.sim-ordcal-cal", "screen", "حاوية التقويم (المسافة والسحب)."),
++    (r"\.mds-ordcal-cal", "screen", "حاوية التقويم (المسافة والسحب)."),
+     (r"\.sim-market-detail", "screen", "صف المورد يملأ سطحه."),
+     (r"\.sim-market-mine \.sim-actions-row", "screen", "قاعدة الفرد الوحيد P6.1 على صف يركّبه التطبيق."),
+     (r"\.sim-filter-row", "form", "تركيب «مربع+عداد» — عدّاد Checkbox خيار مكتبة (للأول)."),
+-- 
+2.43.0
+
