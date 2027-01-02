@@ -141,6 +141,22 @@ function NextActionCardGarden() {
   const fire = (n: string) => setFired((f) => [...f, n]);
   return (
     <div>
+      {/* إصلاح 16 (02/01/2027): مثال من «يتطلب إجراءً» — رزقة المالك لا
+          السائق والتوصيل — بكلمات النموذج المعتمد نفسه (micro-r7/2
+          05-needs-you/states/N01: «حصّل 45.000 د من سلمى الحوراني —
+          تأخرت 5 أيام، طلب 1172» وزر «سجّل التحصيل»). يُعرض أولًا؛
+          عينات التوصيل بعده تبقى كما هي (البطاقة نفسها تُستعمل هناك). */}
+      <div className="lab-row lab-row--full" data-ds-check="next-action-owner">
+        <span className="lab-label">من «يتطلب إجراءً» — مالك</span>
+        <NextActionCard
+          status={{ label: 'مبلغ متأخر', tone: 'waiting' }}
+          label="بانتظار قرارك"
+          sentence="حصّل 45.000 د من سلمى الحوراني"
+          explanation="تأخرت 5 أيام، طلب 1172."
+          primary={{ label: 'سجّل التحصيل', onPress: () => fire('تحصيل') }}
+          deadline="ينتهي غداً 8:00 م"
+        />
+      </div>
       {/* ت8 (B3): the card's label line — its own name in
           brand-signal-text caption-strong above the badge. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Label'].text}</span>
