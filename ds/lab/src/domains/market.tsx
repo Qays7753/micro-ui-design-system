@@ -19,10 +19,13 @@ import {
 import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
 import { usePressLog, PressLog } from '../press-log';
+import { PHOTOS, LISTING_PHOTOS } from './marketPhotos';
 
 // lib-review R1/18: the lab works from file:// with no network — inline SVGs stand in for the photos.
-const FLOUR = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 216%27%3E%3Crect width=%27288%27 height=%27216%27 fill=%27%23c9b48a%27/%3E%3Ccircle cx=%27144%27 cy=%2779%27 r=%2741%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 216h288V142c-48-21-96-21-144-10s-96-15-144-10z%27 fill=%27%238a7a52%27/%3E%3C/svg%3E';
-const SATIN = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 216%27%3E%3Crect width=%27288%27 height=%27216%27 fill=%27%238a9ec9%27/%3E%3Ccircle cx=%27144%27 cy=%2779%27 r=%2741%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 216h288V142c-48-21-96-21-144-10s-96-15-144-10z%27 fill=%27%234a5a8a%27/%3E%3C/svg%3E';
+/* FIX-LIBRARY 39: صور العيّنات صور النموذج نفسها (marketPhotos) — كانت
+   رسومًا تجريدية (شمس وتلال). */
+const FLOUR = PHOTOS.flour;
+const SATIN = PHOTOS.film;
 /* MARKET 2.0 §1.4.1 (القرار 91): عينات مربعات الأقسام المرسومة — الرسمة
  * من CATEGORY_ART كما هي (الأسماء المختصرة عينات المختبر من جدول 3.7،
  * حتى 12 حرفاً — سطر واحد داخل المربع على 390 و360 و320، وإثباتها
@@ -112,19 +115,77 @@ function PriceTierBuilderGarden() {
 }
 
 function ListingCardGarden() {
+  /* FIX-LIBRARY 39 — المعتمد أولًا (micro-r7/3/11-ads A01): بطاقة السوق في
+   شبكة عمودين: صورة مربعة وعليها الحفظ، ثم السعر ووحدته سطرًا واحدًا، ثم
+   الاسم في سطرين، ثم المدينة والوقت. كل ضغطة تترك أثرًا. */
+  const [saved, setSaved] = useState<Record<string, boolean>>({ boxes: true });
+  const [opened, setOpened] = useState(0);
+  const toggle = (key: string) => setSaved((all) => ({ ...all, [key]: !all[key] }));
+  const open = () => setOpened((n) => n + 1);
   return (
     <div>
-      <div className="lab-grid-2">
-        <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
-        <ListingCard label={'قماش ساتان،\u00A0لفّة 25 م'} value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+      <div className="lab-row lab-row--full"><span className="lab-label">أحدث الإعلانات</span>
+        <div className="lab-grid-2">
+          <ListingCard
+            label="كراتين شحن مضلعة 30×40 سم، خمس طبقات"
+            image={PHOTOS.boxes}
+            aspect="square"
+            price={{ prefix: 'من', amount: 0.45, unit: 'الكرتونة' }}
+            lines={['عمان', 'منذ 3 ساعات']}
+            verified
+            saved={saved.boxes}
+            onSave={() => toggle('boxes')}
+            onPress={open}
+          />
+          <ListingCard
+            label="تمر مجحول ممتاز، كرتونة 10 كغ"
+            image={PHOTOS.dates}
+            aspect="square"
+            price={{ prefix: 'من', amount: 35, unit: 'الكرتونة' }}
+            lines={['عمان', 'منذ 3 ساعات']}
+            saved={saved.dates}
+            onSave={() => toggle('dates')}
+            onPress={open}
+          />
+        </div>
       </div>
-      <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
-        <ListingCard label="طحين أبيض 50 كغ" value={2} caption="عبوة" tone="tiers" supplier="مخبز الأصيل للجملة" />
-        <ListingCard label="قماش ساتان" supplier="مؤسسة الخطيب للأقمشة" unavailable />
+      <div className="lab-row lab-row--full"><span className="lab-label">شاهدتها مؤخراً — البطاقة الصغيرة</span>
+        <div className="mds-card-strip">
+          <ListingCard
+            label="طحين أبيض 50 كغ"
+            image={PHOTOS.flour}
+            size="mini"
+            price={{ prefix: 'من', amount: 27.5, unit: 'الكيس' }}
+            saved={saved.flour}
+            onSave={() => toggle('flour')}
+            onPress={open}
+          />
+          <ListingCard label="أكواب ورقية 1000 كوب" image={PHOTOS.cups} size="mini" price={{ amount: 12 }} onPress={open} />
+          <ListingCard label="شريط تغليف شفاف 500 م" image={PHOTOS.film} size="mini" price={{ prefix: 'من', amount: 4 }} onPress={open} />
+        </div>
       </div>
-      <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
-        <ListingCard label="زائر يرى" locked caption="عبوة" supplier="مخبز الأصيل للجملة" />
-        <ListingCard label="…" state="loading" />
+      <div className="lab-row lab-row--full"><span className="lab-label">حالات: السعر عند التواصل، غير متاح، بلا صورة، إعلانك، تحميل</span>
+        <div className="lab-grid-2">
+          <ListingCard label="خيط بوليستر 5000 م" image={PHOTOS.labels2} aspect="square" price={{ byRequest: true }} lines={['عمان']} onPress={open} />
+          <ListingCard label="شريط تغليف شفاف 500 م" image={PHOTOS.film} aspect="square" state="unavailable" onRemove={() => setOpened((n) => n + 1)} />
+        </div>
+        <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
+          <ListingCard label="بلوك خرساني 20×20×40" icon={<CatMaterialsIcon />} aspect="square" price={{ amount: 0.9, unit: 'القطعة' }} lines={['إربد', 'منذ يومين']} onPress={open} />
+          <ListingCard label="أكواب ورقية 1000 كوب" image={PHOTOS.cups} aspect="square" price={{ amount: 12, unit: 'العبوة' }} tag={{ label: 'إعلانك', fullLabel: 'هذا إعلانك' }} onPress={open} />
+        </div>
+        <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
+          <ListingCard label="…" aspect="square" price={{ amount: 12 }} state="loading" />
+          <ListingCard label="ملصقات حرارية 50×30، رول 1000 ملصق" image={PHOTOS.labels} aspect="square" price={{ amount: 6.3, unit: 'الرول' }} lines={['الزرقاء', 'منذ أسبوع']} onPress={open} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{opened > 0 ? `فُتح إعلان ${opened} مرة` : 'لم يُفتح إعلان'}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قديم — بطاقة الدفعة الثانية (الاسم ثم البائع ثم السعر)</span>
+        <div className="lab-grid-2">
+          <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
+          <ListingCard label={'قماش ساتان،\u00A0لفّة 25 م'} value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+        </div>
       </div>
     </div>
   );
@@ -140,7 +201,7 @@ function MarketCardGarden() {
   const [savePresses, setSavePresses] = useState(0);
   const [removed, setRemoved] = useState(0);
   const [miniSaved, setMiniSaved] = useState(false);
-  const BOX = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 288 288%27%3E%3Crect width=%27288%27 height=%27288%27 fill=%27%23c9c9c9%27/%3E%3Ccircle cx=%27144%27 cy=%27106%27 r=%2754%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 288h288V190c-48-28-96-28-144-14s-96-20-144-14z%27 fill=%27%238a8a8a%27/%3E%3C/svg%3E';
+  const BOX = PHOTOS.boxesSmall;
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('market.marketCard')} ({savePresses})</span>
@@ -570,8 +631,8 @@ function M09Detail() {
   const [shared, setShared] = useState(false);
   const [reported, setReported] = useState(false);
   const [descOpen, setDescOpen] = useState(false);
-  const NAME = 'طحين أبيض 50 كغ — كراتين مضلعة';
-  const photos = [FLOUR, SATIN, FLOUR, SATIN].map((v) => ({ value: v, caption: NAME }));
+  const NAME = 'ملصقات مطبوعة باركود، رول 1000 ملصق';
+  const photos = LISTING_PHOTOS.map((v) => ({ value: v, caption: NAME }));
   const estimate = qty * 2.5;
   return (
     <div>
@@ -592,8 +653,8 @@ function M09Detail() {
               value={idx}
               onChange={(v) => { setIdx(v); setPresses((n) => n + 1); }}
               bleed
-              overlays={{
-                end: (
+              dots="overlay"
+              overlays={{ end: (
                   <button
                     type="button"
                     aria-label={t('listing.saveOf', { name: NAME })}
@@ -602,8 +663,7 @@ function M09Detail() {
                   >
                     <SaveIcon size={24} weight={saved ? 'fill' : 'regular'} />
                   </button>
-                ),
-              }}
+              ) }}
             />
             <div className="lab-m09-tags">
               <StatusBadge tone="neutral" icon={<CategoryFoodIcon size={14} />} label="مواد غذائية" />
