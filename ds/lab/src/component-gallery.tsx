@@ -6,8 +6,16 @@
  * ولا تظهر فيها كلمة تقنية.
  *
  * الجداول الثلاثة (GROUPS وLEFT_OUT وLOOK) في `./gallery/`: خمسة ملفات
- * بمناطق الوكلاء الخمسة (FIX-LIBRARY §2 و§3) و`index.ts` يدمجها بترتيبها نفسه؛
- * معرّف في ملفين يفشل اختبار `ds/src/gallery-merge.test.ts`.
+ * بمناطق الوكلاء الخمسة (FIX-LIBRARY §2 و§3) و`index.ts` يدمجها بترتيبها
+ * نفسه؛ معرّف في ملفين يفشل اختبار `ds/src/gallery-merge.test.ts`.
+ *
+ * الإطار على الحاسوب (FIX-LIBRARY §7 المهمة 4.2): من 720px وأوسع تعرض
+ * الصفحة قائمة المكوّنات جانبًا وهاتفًا بجانبها، وهاتف حقيقي: إطار iframe
+ * بعرض 360 وارتفاع 780 يحمل الملف نفسه (‏`?view=gallery&focus=<المعرّف>`)
+ * فيقرأ عرضه ومسافاته وشرائطه الثابتة وأوراقه من نافذته هو، لا من مربع
+ * مصطنع. مداخل لوحة الإدارة تأخذ إطار لابتوب أعرض. تحت 720: بلا إطار وبعرض
+ * الشاشة كما كان. والوصلة تعمل من file:// كما من رابط raw.githack: الرسائل
+ * بين الإطارين بـpostMessage والاتجاه '*'، والمعرّف في الوصلة نفسها.
  *
  * كيف يعيد استعمال العيّنات: الصفحة لا تنسخ عيّنة ولا تضيف مكوّناً. الفهرس
  * نفسه (شجرة `App` في وضع الفهرس: `nav` + `header` + `main.lab-main`) يُمرَّر
@@ -16,7 +24,7 @@
  * مكوّن عناصر هيكل خارجية لا تمسّ عقدة عيّنة. في وضع «catalog» تعيد الأبناء
  * كما هم، فالفهرس وبواباته لا يتغيّران.
  *
- * الطيّ (القسم 9ب، المهمّة 1): كل قسم يُظهر «كتلة الشكل» وهو مطويّ — أي
+ * الطيّ (القسم 9ب، المهمة 1): كل قسم يُظهر «كتلة الشكل» وهو مطويّ — أي
  * الكتلة التي فيها الشكل المعتمد للمكوّن — وكل الكتل مفتوحًا، ومجموعة واحدة
  * مفتوحة في الوقت نفسه. الكتل هي أبناء القسم بعد العنوان وشرحه
  * (‏`.lab-title` و`.lab-note` ليستا كتلة: قبل 9ب كان الشرح يُحسب أول كتلة
@@ -26,12 +34,12 @@
  * الجانبية مفتوحة داخل مسرحها، وغير ذلك)؛ وفيها أيضًا أزرار الاختبار التي
  * يخفيها المدخل المطوي (‏«احفظ الحركة» ونحوها).
  */
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Children, isValidElement } from 'react';
 import { Button } from '@micro/ds';
-import './component-gallery.css';
 import { GALLERY_GROUPS as GROUPS, GALLERY_LEFT_OUT as LEFT_OUT, GALLERY_LOOK as LOOK } from './gallery';
+import './component-gallery.css';
 
 export type GalleryMode = 'catalog' | 'gallery';
 
@@ -47,6 +55,40 @@ const LATIN = /[A-Za-z]/;
 const ARABIC = /[\u0600-\u06FF]/;
 /* ما ليس كتلة عيّنة: عنوان القسم وشرحه التقني */
 const NON_BLOCK = new Set(['lab-title', 'lab-tech', 'lab-note']);
+
+/* ── الإطار على الحاسوب (4.2) ── */
+/* من هذا العرض وأوسع: قائمة جانبية وهاتف بجانبها. مقاسات المسرح المادية
+   (هاتف 360×780 ولابتوب 1024) في component-gallery.css: قيم جهاز لا قيم
+   مكوّن، فلا رمز لها في tokens.json */
+const DESKTOP_MIN = 720;
+/* مداخل لوحة الإدارة: إطار لابتوب أعرض من الهاتف */
+const LAPTOP_ENTRIES = new Set(['admin-frame', 'split-view', 'record-table']);
+
+/** وصلة المسرح: الملف نفسه بوضع المعرض وتركيز المدخل المختار */
+export function stageHref(id: string): string {
+  return `${window.location.pathname}?view=gallery&focus=${encodeURIComponent(id)}`;
+}
+
+/** مداخل لوحة الإدارة يعرضها المسرح بإطار لابتوب لا هاتف */
+export function isLaptopEntry(id: string): boolean {
+  return LAPTOP_ENTRIES.has(id);
+}
+
+/** داخل إطار؟ (الإطار المسرحي على الحاسوب) — يعمل من file:// أيضًا */
+function isEmbedded(): boolean {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+/** اسم المدخل من جدول المعرض، وعلى الأفق من أسماء الفهرس */
+const NAME_INDEX = new Map(GROUPS.flatMap((group) => group.items.map((item) => [item.id, item.name] as const)));
+
+function entryName(id: string, catalogNames: Record<string, string>): string {
+  return NAME_INDEX.get(id) ?? catalogNames[id] ?? id;
+}
 
 function elementChildren(parent: Element): HTMLElement[] {
   return Array.from(parent.children) as HTMLElement[];
@@ -127,6 +169,24 @@ function setOpen(section: HTMLElement, open: boolean) {
   head?.setAttribute('aria-expanded', open ? 'true' : 'false');
   const hint = head?.querySelector('.lab-gallery-hint');
   if (hint) hint.textContent = open ? 'إخفاء الحالات' : 'الحالات';
+}
+
+/** رأس المدخل: الاسم وزر الحالات — عنصر هيكل خارج عقدة العيّنة */
+function placeHead(section: HTMLElement, name: string) {
+  const head = document.createElement('button');
+  head.type = 'button';
+  head.className = 'lab-gallery-head';
+  head.setAttribute(HEAD_ATTR, '');
+  head.setAttribute(CHROME, '');
+  head.setAttribute('aria-expanded', 'false');
+  const title = document.createElement('span');
+  title.className = 'lab-gallery-name';
+  title.textContent = name;
+  const hint = document.createElement('span');
+  hint.className = 'lab-gallery-hint';
+  hint.textContent = 'الحالات';
+  head.append(title, hint);
+  section.insertBefore(head, section.firstChild);
 }
 
 /**
@@ -213,20 +273,7 @@ export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, s
     section.style.order = String(order++);
     section.removeAttribute('hidden');
     section.setAttribute(SECTION_ATTR, '');
-    const head = document.createElement('button');
-    head.type = 'button';
-    head.className = 'lab-gallery-head';
-    head.setAttribute(HEAD_ATTR, '');
-    head.setAttribute(CHROME, '');
-    head.setAttribute('aria-expanded', 'false');
-    const title = document.createElement('span');
-    title.className = 'lab-gallery-name';
-    title.textContent = name;
-    const hint = document.createElement('span');
-    hint.className = 'lab-gallery-hint';
-    hint.textContent = 'الحالات';
-    head.append(title, hint);
-    section.insertBefore(head, section.firstChild);
+    placeHead(section, name);
     simplifyLabels(section);
     setOpen(section, false);
   };
@@ -273,6 +320,33 @@ export function arrangeGallery(root: HTMLElement, catalogNames: Record<string, s
   return report;
 }
 
+/**
+ * عرض التركيز (4.2): المدخل المختار وحده يملأ الصفحة — داخل إطار المسرح
+ * على الحاسوب، وبعرض الشاشة على الهاتف. القسم يُفتح بحالاته كاملة، ورأسه
+ * يحمل اسمه وزر الحالات، وأسطر «قديم» مستبعدة كما في المعرض.
+ */
+export function arrangeFocus(root: HTMLElement, focusId: string, catalogNames: Record<string, string> = {}): boolean {
+  const main = root.querySelector('main.lab-main');
+  if (!main) return false;
+  root.querySelectorAll(`[${CHROME}]`).forEach((node) => node.remove());
+  const sections = elementChildren(main).filter((el) => el.tagName === 'SECTION');
+  const target = sections.find((el) => el.id === focusId);
+  sections.forEach((el) => { if (el !== target) el.setAttribute('hidden', ''); });
+  elementChildren(main).forEach((el) => {
+    if (el.tagName !== 'SECTION') el.setAttribute('hidden', '');
+  });
+  if (!target) return false;
+  target.removeAttribute('hidden');
+  target.setAttribute(SECTION_ATTR, '');
+  placeHead(target, entryName(focusId, catalogNames));
+  simplifyLabels(target);
+  setOpen(target, true);
+  target.querySelectorAll<HTMLElement>('.lab-row').forEach((row) => {
+    if (isOld(row)) hide(row);
+  });
+  return true;
+}
+
 export interface ComponentGalleryProps {
   mode: GalleryMode;
   /** خط 100 أو 200: مفتاحا المعرض يقرآنه ويضبطانه كما في الفهرس */
@@ -287,13 +361,131 @@ export interface ComponentGalleryProps {
   children: ReactNode;
 }
 
+/** الـ`main` وحده من شجرة الفهرس: ابنًا مباشرًا، أو داخل صفحة الفهرس
+ *  (div.lab-page: nav + header + main) كما يمرره App. */
+function extractMain(children: ReactNode): ReactNode {
+  let main: ReactNode = null;
+  Children.forEach(children, (child) => {
+    if (!isValidElement(child)) return;
+    if (child.type === 'main') main = child;
+    else {
+      const inner = (child.props as { children?: ReactNode }).children;
+      Children.forEach(inner, (grandchild) => {
+        if (isValidElement(grandchild) && grandchild.type === 'main') main = grandchild;
+      });
+    }
+  });
+  return main;
+}
+
+function ScaleKeys({ scale, onScale }: { scale: 100 | 200; onScale: (next: 100 | 200) => void }) {
+  return (
+    <div className="lab-gallery-keys" role="group" aria-label="حجم الخط">
+      <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(100)}>خط عادي</button>
+      <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(200)}>خط كبير</button>
+    </div>
+  );
+}
+
 export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, children }: ComponentGalleryProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const focusRootRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const stageLoadedRef = useRef(false);
+  const ackRef = useRef<string>('');
+  const [focusId, setFocusId] = useState<string | null>(() => (
+    mode === 'gallery' && typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('focus')
+      : null
+  ));
+  const [wide, setWide] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia(`(min-width: ${DESKTOP_MIN}px)`).matches
+  ));
+  const [pick, setPick] = useState<string>(() => GROUPS[0]?.items[0]?.id ?? '');
+  const [stageSrc, setStageSrc] = useState<string>('');
 
   useLayoutEffect(() => {
-    if (mode !== 'gallery' || !rootRef.current) return;
+    if (mode !== 'gallery' || focusId !== null || !rootRef.current) return;
     arrangeGallery(rootRef.current, catalogNames);
-  }, [mode, children, catalogNames]);
+  }, [mode, focusId, children, catalogNames]);
+
+  useLayoutEffect(() => {
+    if (mode !== 'gallery' || focusId === null || !focusRootRef.current) return;
+    arrangeFocus(focusRootRef.current, focusId, catalogNames ?? {});
+  }, [mode, focusId, children, catalogNames]);
+
+  /* قاطع الحاسوب (4.2): من 720 وأوسع قائمة جانبية ومسرح هاتف */
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${DESKTOP_MIN}px)`);
+    const onChange = () => setWide(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  /* أوّل وصلة للمسرح عند فتح الإطار، وتغييرها عند تعذّر الرسائل فقط */
+  useEffect(() => {
+    if (mode !== 'gallery' || !wide || focusId !== null) return;
+    setStageSrc((current) => current || stageHref(pick));
+  }, [mode, wide, focusId, pick]);
+
+  /* المسرح جاهز: أرسل قياس الخط الحالي (التركيز في الوصلة نفسها) */
+  const onStageLoad = () => {
+    stageLoadedRef.current = true;
+    ackRef.current = pick;
+    iframeRef.current?.contentWindow?.postMessage({ type: 'lab-scale', scale }, '*');
+  };
+
+  /* اختيار مدخل: رسالة إلى الإطار، وإن لم تصل رسالة التأكيد تُبدَّل الوصلة */
+  useEffect(() => {
+    if (mode !== 'gallery' || !wide || focusId !== null || !stageSrc) return;
+    if (stageSrc !== stageHref(pick)) {
+      /* بعد تبديل الوصلة يدويًا: لا رسائل حتى يُحمَّل الإطار من جديد */
+      const win = iframeRef.current?.contentWindow;
+      if (!win || !stageLoadedRef.current) return;
+      win.postMessage({ type: 'lab-focus', id: pick }, '*');
+      const timer = window.setTimeout(() => {
+        if (ackRef.current !== pick) setStageSrc(stageHref(pick));
+      }, 600);
+      return () => window.clearTimeout(timer);
+    }
+  }, [pick, mode, wide, focusId, stageSrc]);
+
+  /* تأكيد وصول التركيز من الإطار */
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { type?: string; id?: string } | null;
+      if (data?.type === 'lab-focus-ack' && typeof data.id === 'string') ackRef.current = data.id;
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  /* الرسائل من الإطار الخارجي: التركيز وقياس الخط يعملان في الملف نفسه
+     من file:// كما من https، فالاتجاه '*' والرسائل لا تحمل أسرارًا */
+  useEffect(() => {
+    if (mode !== 'gallery') return;
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { type?: string; id?: string; scale?: number } | null;
+      if (!data || typeof data.type !== 'string') return;
+      if (data.type === 'lab-focus' && typeof data.id === 'string') {
+        setFocusId(data.id);
+        try {
+          window.history.replaceState(null, '', stageHref(data.id));
+        } catch { /* file:// مع مسارات غريبة: الوصلة تبقى كما كانت */ }
+        (event.source as Window | null)?.postMessage({ type: 'lab-focus-ack', id: data.id }, '*');
+      } else if (data.type === 'lab-scale' && (data.scale === 100 || data.scale === 200)) {
+        document.documentElement.style.fontSize = `${data.scale}%`;
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [mode]);
+
+  /* قياس الخط في المسرح يتبع مفتاحي الخارج */
+  useEffect(() => {
+    if (mode !== 'gallery' || !wide || focusId !== null) return;
+    iframeRef.current?.contentWindow?.postMessage({ type: 'lab-scale', scale }, '*');
+  }, [scale, mode, wide, focusId]);
 
   /* الفهرس والمعرض يُفتحان من أعلى الصفحة (القسم 9ب، المهمّة 3): عيّنات
      المسرح الساكنة تركّز لوحها عند التركيب (‏Sheet يركّز لوحه عند الفتح،
@@ -338,19 +530,29 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
 
   if (mode === 'catalog') return <>{children}</>;
 
-  /* الـ`main` وحده من شجرة الفهرس: ابنًا مباشرًا، أو داخل صفحة الفهرس
-     (div.lab-page: nav + header + main) كما يمرره App. */
-  let main: ReactNode = null;
-  Children.forEach(children, (child) => {
-    if (!isValidElement(child)) return;
-    if (child.type === 'main') main = child;
-    else {
-      const inner = (child.props as { children?: ReactNode }).children;
-      Children.forEach(inner, (grandchild) => {
-        if (isValidElement(grandchild) && grandchild.type === 'main') main = grandchild;
-      });
-    }
-  });
+  const main: ReactNode = extractMain(children);
+
+  /* عرض التركيز: مدخل واحد مفتوح الحالات يملأ الصفحة (هذا ما يعرضه إطار
+     المسرح على الحاسوب)؛ خارج المسرح يظهر شريط رجوع ومفتاحا الخط */
+  if (focusId !== null) {
+    return (
+      <div className="lab-page lab-gallery lab-gallery-focus" data-ds-check="component-gallery">
+        {!isEmbedded() && (
+          <header className="lab-gallery-bar lab-gallery-bar--focus">
+            <Button variant="text" size="sm" onPress={() => {
+              setFocusId(null);
+              try {
+                window.history.replaceState(null, '', `${window.location.pathname}?view=gallery`);
+              } catch { /* تبقى الوصلة كما هي */ }
+            }}>رجوع</Button>
+            <h1 className="lab-gallery-title">{entryName(focusId, catalogNames ?? {})}</h1>
+            <ScaleKeys scale={scale} onScale={onScale} />
+          </header>
+        )}
+        <div className="lab-gallery-root" ref={focusRootRef}>{main}</div>
+      </div>
+    );
+  }
 
   const toggle = (section: HTMLElement | null) => {
     if (!section || !rootRef.current) return;
@@ -374,15 +576,58 @@ export function ComponentGallery({ mode, scale, onScale, onBack, catalogNames, c
     toggle(head.closest('section'));
   };
 
+  /* على الحاسوب (4.2): قائمة المكوّنات جانبًا، وهاتف 360×780 بجانبها يعرض
+     المدخل المختار من الملف نفسه، ومداخل الإدارة في إطار لابتوب */
+  if (wide) {
+    return (
+      <div className="lab-page lab-gallery lab-gallery--desk" data-ds-check="component-gallery">
+        <header className="lab-gallery-bar">
+          <Button variant="text" size="sm" onPress={onBack}>رجوع</Button>
+          <h1 className="lab-gallery-title">مكوّنات مايكرو</h1>
+          <ScaleKeys scale={scale} onScale={onScale} />
+        </header>
+        <div className="lab-gallery-desk">
+          <nav className="lab-gallery-side" aria-label="قائمة المكوّنات">
+            {GROUPS.map((group) => (
+              <section key={group.id} className="lab-gallery-side-group" aria-labelledby={`lab-side-${group.id}`}>
+                <h3 className="lab-gallery-side-name" id={`lab-side-${group.id}`}>{group.name}</h3>
+                <div className="lab-gallery-side-items">
+                  {group.items.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={item.id === pick ? 'lab-gallery-side-item lab-gallery-side-item--on' : 'lab-gallery-side-item'}
+                      aria-current={item.id === pick ? 'true' : undefined}
+                      onClick={() => setPick(item.id)}
+                    >
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </nav>
+          <div className={isLaptopEntry(pick) ? 'lab-gallery-stage lab-gallery-stage--laptop' : 'lab-gallery-stage'}>
+            {stageSrc ? (
+              <iframe
+                ref={iframeRef}
+                title={`عيّنة: ${entryName(pick, catalogNames ?? {})}`}
+                src={stageSrc}
+                onLoad={onStageLoad}
+              />
+            ) : null}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="lab-page lab-gallery" data-ds-check="component-gallery">
       <header className="lab-gallery-bar">
         <Button variant="text" size="sm" onPress={onBack}>رجوع</Button>
         <h1 className="lab-gallery-title">مكوّنات مايكرو</h1>
-        <div className="lab-gallery-keys" role="group" aria-label="حجم الخط">
-          <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(100)}>خط عادي</button>
-          <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => onScale(200)}>خط كبير</button>
-        </div>
+        <ScaleKeys scale={scale} onScale={onScale} />
       </header>
       <nav className="lab-gallery-index" aria-label="مجموعات المكوّنات">
         {GROUPS.map((group) => (

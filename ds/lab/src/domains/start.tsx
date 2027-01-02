@@ -228,27 +228,21 @@ function StartArtGarden() {
   );
 }
 
-const CROP_SRC = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 90%27%3E%3Crect width=%27120%27 height=%2790%27 fill=%27%23E38C6E%27/%3E%3Ccircle cx=%2730%27 cy=%2730%27 r=%2718%27 fill=%27%23F2B49B%27/%3E%3Crect x=%2770%27 y=%2740%27 width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%230E3E46%27/%3E%3C/svg%3E';
+/* FIX-LIBRARY 42: صورة القص الحقيقية — صورة النموذج نفسها (design-kit/10-help-photo-install assets/img-02.webp، مصغّرة). */
+import cropFabric from '../art/crop-fabric.webp';
+const CROP_FABRIC = cropFabric;
 
 function PhotoCropGarden() {
-  const [shape, setShape] = useState<'square' | 'circle'>('square');
-  const [log, setLog] = useState('لم يُغيَّر شيء بعد');
+  const [log, setLog] = useState('لم يتغيّر شيء بعد');
   return (
     <div>
-      <div className="lab-row">
-        <Button variant="text" size="sm" aria-pressed={shape === 'square'} onPress={() => setShape('square')}>
-          صورة المشروع (مربع)
-        </Button>
-        <Button variant="text" size="sm" aria-pressed={shape === 'circle'} onPress={() => setShape('circle')}>
-          صورتك (دائرة)
-        </Button>
-      </div>
+      {/* FIX-LIBRARY 42 — المعتمد أولًا (10-help-photo-install H03): صورة حقيقية
+          (صورة النموذج نفسها: لفافات قماش) تحت إطار مربع ثابت، وأزرار القص
+          المعتمدة وحدها. */}
       <div className="lab-row lab-row--full">
-        {/* النسخ المعتمد (micro-r5): عنوان وأزرار وlabels
-            كلها خصائص نصية للمكوّن، والشاشة كاملة فيه. */}
         <PhotoCrop
-          shape={shape}
-          src={CROP_SRC}
+          shape="square"
+          src={CROP_FABRIC}
           title="صورة المشروع"
           hint="حرّك الصورة بإصبعك حتى تستقيم"
           stageLabel="موضع الصورة"
@@ -256,14 +250,32 @@ function PhotoCropGarden() {
           closeLabel="إغلاق"
           changeText="صورة أخرى"
           confirmText="استعملها"
-          onChange={(v) => setLog(`{x:${Math.round(v.x)}, y:${Math.round(v.y)}, size:${Math.round(v.size)}, zoom:${v.zoom.toFixed(2)}}`)}
-          onConfirm={(v) => setLog(`استُعملت: {x:${Math.round(v.x)}, y:${Math.round(v.y)}, size:${Math.round(v.size)}}`)}
-          onChangePhoto={() => setLog('صورة أخرى — تُختار من جهازك')}
-          onClose={() => setLog('أغلِقت')}
+          onChange={() => setLog('تحرّكت الصورة أو تكبّرت')}
+          onConfirm={() => setLog('استُعملت الصورة')}
+          onChangePhoto={() => setLog('تُختار صورة أخرى من الهاتف')}
+          onClose={() => setLog('أُغلقت الشاشة')}
         />
       </div>
-      <div className="lab-row lab-row--full">
-        <span className="lab-label">موضع القص المعطى للشاشة: {log}</span>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{log}</span>
+      </div>
+      {/* H04: الصورة الشخصية — الإطار دائرة. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">صورتك الشخصية — الإطار دائرة</span>
+        <PhotoCrop
+          shape="circle"
+          src={CROP_FABRIC}
+          title="صورتك"
+          hint="حرّك الصورة بإصبعك حتى تستقيم"
+          stageLabel="موضع الصورة"
+          zoomLabel="تكبير الصورة"
+          closeLabel="إغلاق"
+          changeText="صورة أخرى"
+          confirmText="استعملها"
+          onChange={() => setLog('تحرّكت الصورة أو تكبّرت')}
+          onConfirm={() => setLog('استُعملت الصورة')}
+          onChangePhoto={() => setLog('تُختار صورة أخرى من الهاتف')}
+          onClose={() => setLog('أُغلقت الشاشة')}
+        />
       </div>
     </div>
   );
