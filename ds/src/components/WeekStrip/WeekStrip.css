@@ -134,7 +134,9 @@
   width: var(--mds-size-dot-event);
   height: var(--mds-size-dot-event);
   border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-text-secondary);
+  /* البند 74 (تدقيق 2/1/2027): لون النقطة المعتمد داكن قريب الأسود
+     (text-primary) لا الرمادي الفاتح. */
+  background-color: var(--mds-color-text-primary);
 }
 
 
